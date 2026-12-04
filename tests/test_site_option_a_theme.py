@@ -150,6 +150,7 @@ def test_five_wording_cleanups_on_built_pages(built_option_a: tuple[Path, Path, 
     site_dir, site_with_obs, site_no_cm, spec_dir = built_option_a
     pages = [
         site_dir / "index.html",
+        site_dir / "papers" / "index.html",
         site_dir / "map" / "index.html",
         site_dir / "walkthrough" / "index.html",
         site_dir / "desk" / "index.html",
@@ -184,6 +185,7 @@ def test_five_wording_cleanups_on_built_pages(built_option_a: tuple[Path, Path, 
         assert nav_match is not None
         assert re.findall(r"<a\b[^>]*>([^<]+)</a>", nav_match.group(1)) == [
             "Home",
+            "Papers",
             "Map",
             "Diseases",
             "Walkthrough",

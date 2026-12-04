@@ -408,25 +408,28 @@
     });
   }
 
-  // 6. Desk exported papers filter
-  var paperFilter = document.getElementById('desk-paper-filter');
-  var paperTable = document.getElementById('desk-papers-table');
-  var paperCount = document.getElementById('desk-paper-count');
-  if (paperFilter && paperTable && paperTable.tBodies.length > 0) {
-    var rows = Array.prototype.slice.call(paperTable.tBodies[0].rows);
-    paperFilter.addEventListener('input', function (e) {
-      var q = (e.target.value || '').toLowerCase();
+  // 6. Exported papers table filters (Diseases & Papers pages)
+  function wireTableFilter(inputId, tableId, countId) {
+    var filterInput = document.getElementById(inputId);
+    var tableEl = document.getElementById(tableId);
+    var countEl = document.getElementById(countId);
+    if (!filterInput || !tableEl || tableEl.tBodies.length === 0) return;
+    var rows = Array.prototype.slice.call(tableEl.tBodies[0].rows);
+    filterInput.addEventListener('input', function (e) {
+      var q = (e.target.value || '').trim().toLowerCase();
       var shown = 0;
       rows.forEach(function (r) {
         var hide = !!(q && r.textContent.toLowerCase().indexOf(q) < 0);
         r.hidden = hide;
         if (!hide) shown++;
       });
-      if (paperCount) {
-        paperCount.textContent = shown + ' of ' + rows.length + ' papers';
+      if (countEl) {
+        countEl.textContent = shown + ' of ' + rows.length + (rows.length === 1 ? ' paper' : ' papers');
       }
     });
   }
+  wireTableFilter('desk-paper-filter', 'desk-papers-table', 'desk-paper-count');
+  wireTableFilter('papers-list-filter', 'papers-list-table', 'papers-list-count');
 
   // 7. Claims Map Ledger Search, Segmented Kind Filter, and Hub-Graph Node Click-to-Filter
   var cmapRoot = document.querySelector('[data-claims-map]');

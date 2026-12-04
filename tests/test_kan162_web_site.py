@@ -276,6 +276,7 @@ def test_home_join_line_agent_strip_hero_graph_and_alpha_gate(
 
     for rel in (
         "index.html",
+        "papers/index.html",
         "map/index.html",
         "walkthrough/index.html",
         "desk/index.html",
@@ -305,11 +306,11 @@ def test_home_join_line_agent_strip_hero_graph_and_alpha_gate(
     # join.txt is docs/JOIN.md served verbatim
     assert join_txt == (REPO_ROOT / "docs" / "JOIN.md").read_text(encoding="utf-8")
 
-    # Clean top-level navigation: Home, Map, Diseases, Walkthrough, Points, Join (no non-clickable group labels or jump links)
+    # Clean top-level navigation: Home, Papers, Map, Diseases, Walkthrough, Points, Join (no non-clickable group labels or jump links)
     nav_match = re.search(r'<nav class="nav-bar"[^>]*>(.*?)</nav>', home, re.S)
     assert nav_match is not None
     nav_html = nav_match.group(1)
-    assert re.findall(r"<a\b[^>]*>([^<]+)</a>", nav_html) == ["Home", "Map", "Diseases", "Walkthrough", "Points", "Join"]
+    assert re.findall(r"<a\b[^>]*>([^<]+)</a>", nav_html) == ["Home", "Papers", "Map", "Diseases", "Walkthrough", "Points", "Join"]
     assert "nav-group-name" not in home
     assert "#progress" not in nav_html
     assert "#updates" not in nav_html
@@ -411,7 +412,7 @@ def test_home_join_line_agent_strip_hero_graph_and_alpha_gate(
 
     _assert_offline_and_valid_links(
         site_dir,
-        ("index.html", "map/index.html", "walkthrough/index.html", "desk/index.html", "points/index.html", "join/index.html"),
+        ("index.html", "papers/index.html", "map/index.html", "walkthrough/index.html", "desk/index.html", "points/index.html", "join/index.html"),
     )
 
 

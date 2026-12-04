@@ -73,6 +73,7 @@ def test_favicon_and_header_brand_svg_render_in_multipage_and_specimens(
 
     multipage_rels = (
         ("index.html", "assets/favicon.svg"),
+        ("papers/index.html", "../assets/favicon.svg"),
         ("map/index.html", "../assets/favicon.svg"),
         ("walkthrough/index.html", "../assets/favicon.svg"),
         ("desk/index.html", "../assets/favicon.svg"),
@@ -112,6 +113,7 @@ def test_tagline_and_internal_format_jargon_removed_while_join_md_untouched(
 
     pages = [
         site_dir / "index.html",
+        site_dir / "papers" / "index.html",
         site_dir / "map" / "index.html",
         site_dir / "walkthrough" / "index.html",
         site_dir / "desk" / "index.html",

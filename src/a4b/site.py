@@ -302,14 +302,33 @@ def _paper_url(doc: dict[str, Any]) -> str | None:
     return None
 
 
-def _paper_info(entries: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+def _entry_rel_path(entry_dir: Any, resolved_root: Path | None) -> str | None:
+    if resolved_root is None or not entry_dir:
+        return None
+    try:
+        rel = Path(entry_dir).resolve().relative_to(resolved_root).as_posix()
+    except ValueError:
+        return None
+    if rel and rel != "." and ".." not in rel.split("/") and re.fullmatch(r"[A-Za-z0-9._/-]+", rel):
+        return f"papers/{rel}"
+    return None
+
+
+def _paper_info(entries: list[dict[str, Any]], papers_root: Path | None = None) -> dict[str, dict[str, Any]]:
+    resolved_root = papers_root.resolve() if papers_root is not None else None
     info = {}
     for en in entries:
         doc = yaml.safe_load((Path(en["dir"]) / "paper.yaml").read_text(encoding="utf-8"))
         title = doc.get("title")
+        raw_journal = doc.get("journal")
+        journal = _clean_title(raw_journal) if isinstance(raw_journal, str) and raw_journal.strip() else None
+        contributor = _entry_contributor_key({"dir": en.get("dir"), "paper_id": en["paper_id"], "paper": doc})
         info[en["paper_id"]] = {
             "title": _clean_title(title) if isinstance(title, str) and title.strip() else "untitled paper",
             "year": doc.get("year") if isinstance(doc.get("year"), int) else None,
+            "journal": journal,
+            "contributor": contributor,
+            "entry_rel": _entry_rel_path(en.get("dir"), resolved_root),
             "licence": doc.get("license"), "access_status": doc.get("access_status"),
             "retracted": doc.get("retracted") is True, "url": _paper_url(doc),
             "contexts": en["contexts"], "claims": {c["claim_id"]: c for c in en["claims"]}}
@@ -703,7 +722,9 @@ def site_data(view: dict[str, Any], combined: dict[str, Any] | None, papers: dic
         "genes": genes_out, "regulation": regulation,
         **({} if regulation else {"regulation_empty_reason": _why_no_row(view, "tissue", "effect")}), "tissues": tissues, "drugs": drugs_out, "claims": claims,
         "entry_problem_claims": sorted({p["claim_id"] for p in view["entry_problems"]}),
-        "papers": [{"paper_id": pid, "title": p["title"], "year": p["year"], "url": _href(p["url"]),
+        "papers": [{"paper_id": pid, "title": p["title"], "year": p["year"],
+                    "journal": p.get("journal"), "contributor": p.get("contributor"),
+                    "entry_rel": p.get("entry_rel"), "url": _href(p["url"]),
                     "licence": p["licence"] if isinstance(p["licence"], str) else None,
                     "quotes_permitted": quote_permitted(p["licence"], p["access_status"]), "retracted": p["retracted"],
                     "claims_on_page": len(here & set(p["claims"])), "claims_in_paper": len(p["claims"])}
@@ -2121,14 +2142,7 @@ def contributor_profiles(entries: list[dict[str, Any]], papers_root: Path | None
         year = paper_doc.get("year") if isinstance(paper_doc.get("year"), int) else None
         n_claims = len(entry["claims"])
         pts = _entry_points(n_claims)
-        entry_rel: str | None = None
-        if resolved_root is not None and entry.get("dir"):
-            try:
-                rel = Path(entry["dir"]).resolve().relative_to(resolved_root).as_posix()
-                if rel and rel != "." and ".." not in rel.split("/") and re.fullmatch(r"[A-Za-z0-9._/-]+", rel):
-                    entry_rel = f"papers/{rel}"
-            except ValueError:
-                entry_rel = None
+        entry_rel = _entry_rel_path(entry.get("dir"), resolved_root)
         prof = groups.setdefault(
             group,
             {"contributor": key, "papers": 0, "claims": 0, "points": 0, "entries": []},
@@ -2166,7 +2180,7 @@ def disease_data(disease_ids: list[str], papers_root: str | Path, views_dir: str
     _refuse_demo(papers_root)
     reg = reg or Registry.load()
     table = _source_table()
-    papers = _paper_info(load_entries(papers_root, reg))
+    papers = _paper_info(load_entries(papers_root, reg), papers_root=papers_root)
     with tempfile.TemporaryDirectory(prefix="a4b_site_") as tmp:
         staged = _stage_views(views_dir, [OPEN] + (["combined"] if include_share_alike else []), Path(tmp))
         for raw in disease_ids:

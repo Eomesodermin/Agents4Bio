@@ -1089,6 +1089,10 @@ table.clean-table tbody tr:hover {
 .cmap-node-group:hover circle {
   stroke: var(--accent);
 }
+.map-preview-banner {
+  margin-bottom: var(--s-3);
+  font-size: var(--text-sm);
+}
 
 .claims-ledger {
   border-top: 1px solid var(--line-hair);

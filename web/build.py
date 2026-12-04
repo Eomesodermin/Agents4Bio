@@ -45,6 +45,7 @@ GITHUB_REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 SAFE_ENTRY_REL_RE = re.compile(r"^papers/[A-Za-z0-9._/-]+$")
 SAFE_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,79}$")
 DEMO_PAPER_IDS = {"PMC0000001"}
+MAP_PREVIEW_LINK_CAP = 200
 OBSERVED_IN_DISEASE_LABEL = (
     "Measured in patients, samples or models with this disease, not an experiment on this gene."
 )
@@ -1123,11 +1124,19 @@ def load_checked_export(
 
         for p in d_doc["papers"]:
             pid = p["paper_id"]
+            raw_journal = p.get("journal")
+            journal = raw_journal.strip() if isinstance(raw_journal, str) and raw_journal.strip() else None
+            raw_contrib = p.get("contributor")
+            contrib = raw_contrib.strip() if isinstance(raw_contrib, str) and raw_contrib.strip() else None
+            entry_rel = _safe_entry_rel(p.get("entry_rel"))
             if pid not in papers_by_id:
                 papers_by_id[pid] = {
                     "paper_id": pid,
                     "title": p["title"],
                     "year": p["year"],
+                    "journal": journal,
+                    "contributor": contrib,
+                    "entry_rel": entry_rel,
                     "url": _safe_https_url(p.get("url")),
                     "licence": p.get("licence"),
                     "retracted": bool(p["retracted"]),
@@ -1137,6 +1146,12 @@ def load_checked_export(
                 }
             else:
                 papers_by_id[pid]["claims_on_exported_pages"] += int(p["claims_on_page"])
+                if papers_by_id[pid]["journal"] is None and journal is not None:
+                    papers_by_id[pid]["journal"] = journal
+                if papers_by_id[pid]["contributor"] is None and contrib is not None:
+                    papers_by_id[pid]["contributor"] = contrib
+                if papers_by_id[pid]["entry_rel"] is None and entry_rel is not None:
+                    papers_by_id[pid]["entry_rel"] = entry_rel
                 if d_label not in papers_by_id[pid]["diseases"]:
                     papers_by_id[pid]["diseases"].append(d_label)
 
@@ -1146,6 +1161,17 @@ def load_checked_export(
         if share_alike:
             for sa in d_doc["share_alike_sources"]:
                 sa_sources_by_id[sa["source"]] = sa
+
+    if contributors_doc is not None:
+        for prof in contributors_doc["contributors"]:
+            cname = prof["contributor"]
+            for entry in prof["entries"]:
+                pid = entry["paper_id"]
+                if pid in papers_by_id:
+                    if papers_by_id[pid]["contributor"] is None:
+                        papers_by_id[pid]["contributor"] = cname
+                    if papers_by_id[pid]["entry_rel"] is None:
+                        papers_by_id[pid]["entry_rel"] = _safe_entry_rel(entry.get("entry_rel"))
 
     papers_list = sorted(papers_by_id.values(), key=lambda x: x["paper_id"])
     total_claims_in_exported_papers = sum(p["claims_in_paper"] for p in papers_list)
@@ -1243,9 +1269,43 @@ def _shorten(txt: str, limit: int = 24) -> str:
     return s if len(s) <= limit else (s[: limit - 3].rstrip() + "...")
 
 
-def _render_claims_map_focal_svg(cm: dict[str, Any], nodes_by_id: dict[str, dict[str, Any]]) -> str:
+def _map_link_sort_key(lk: dict[str, Any], nodes_by_id: dict[str, dict[str, Any]]) -> tuple[Any, ...]:
+    src = nodes_by_id[lk["source"]]
+    tgt = nodes_by_id[lk["target"]]
+    n_papers = int(lk["n_papers"])
+    n_claims = int(lk["n_claims"])
+    max_end_papers = max(int(src["n_papers"]), int(tgt["n_papers"]))
+    sum_end_claims = int(src["n_claims"]) + int(tgt["n_claims"])
+    return (
+        0 if n_papers >= 2 else 1,
+        0 if lk["status"] == "edge" else 1,
+        -n_papers,
+        -n_claims,
+        -max_end_papers,
+        -sum_end_claims,
+        src["label"].lower(),
+        tgt["label"].lower(),
+        str(lk["key"]),
+    )
+
+
+def _select_map_preview_links(
+    links: list[dict[str, Any]],
+    nodes_by_id: dict[str, dict[str, Any]],
+    cap: int = MAP_PREVIEW_LINK_CAP,
+) -> tuple[list[dict[str, Any]], bool]:
+    """Sort multi-paper links first and cap rendered links to `cap` for fast map previews."""
+    ordered = sorted(links, key=lambda lk: _map_link_sort_key(lk, nodes_by_id))
+    return ordered[:cap], len(ordered) > cap
+
+
+def _render_claims_map_focal_svg(
+    cm: dict[str, Any],
+    nodes_by_id: dict[str, dict[str, Any]],
+    links: list[dict[str, Any]] | None = None,
+) -> str:
     """Render a quiet, legible SVG subgraph of the highest-signal nodes & links (edges bold #66FCF1, claims #45A29E)."""
-    links = cm["links"]
+    links = cm["links"] if links is None else links
     if not links:
         return ""
 
@@ -1409,8 +1469,12 @@ def _render_claims_map_hero(export: dict[str, Any], site_url: str) -> str:
         sub = "Every paper entry merged to main appears here once compiled into claims_map.json."
     else:
         cnt = cm["counts"]
+        if cnt["links"] > MAP_PREVIEW_LINK_CAP:
+            prefix_txt = f"Preview of top {MAP_PREVIEW_LINK_CAP:,} of {cnt['links']:,}"
+        else:
+            prefix_txt = f"Map preview: {cnt['links']:,}"
         sub = (
-            f"{cnt['links']:,} {_plural(cnt['links'], 'link')} across {cnt['nodes']:,} {_plural(cnt['nodes'], 'entity', 'entities')} "
+            f"{prefix_txt} {_plural(cnt['links'], 'link')} across {cnt['nodes']:,} {_plural(cnt['nodes'], 'entity', 'entities')} "
             f"from {cnt['claims']:,} {_plural(cnt['claims'], 'claim')} "
             f"({cnt['edge']:,} multi-paper {_plural(cnt['edge'], 'edge')}, {cnt['claim']:,} single-paper {_plural(cnt['claim'], 'claim')})."
         )
@@ -1423,7 +1487,10 @@ def _render_claims_map_hero(export: dict[str, Any], site_url: str) -> str:
     """
 
 
-def _render_claims_map_body(export: dict[str, Any]) -> str:
+def _render_claims_map_body(
+    export: dict[str, Any],
+    papers_href: str = "../papers/index.html",
+) -> str:
     cm = export["claims_map"]
     observed_disease_html = _render_observed_disease_section(export["observed_disease_edges"])
 
@@ -1444,22 +1511,33 @@ def _render_claims_map_body(export: dict[str, Any]) -> str:
     nodes_by_id = {n["id"]: n for n in cm["nodes"]}
     ind_rules = cm["independence_rules"]
 
-    sorted_links = sorted(
-        cm["links"],
-        key=lambda lk: (
-            lk["status"] == "edge",
-            int(lk["n_papers"]),
-            int(lk["n_claims"]),
-            nodes_by_id[lk["source"]]["label"].lower(),
-        ),
-        reverse=True,
-    )
+    total_links = len(cm["links"])
+    total_undirected = sum(1 for lk in cm["links"] if _is_observational_link(lk))
+    preview_links, is_capped = _select_map_preview_links(cm["links"], nodes_by_id, cap=MAP_PREVIEW_LINK_CAP)
+    preview_edges = sum(1 for lk in preview_links if lk["status"] == "edge")
+    preview_claims = len(preview_links) - preview_edges
+    preview_undirected = sum(1 for lk in preview_links if _is_observational_link(lk))
 
-    n_undirected = sum(1 for lk in sorted_links if _is_observational_link(lk))
-    focal_svg_html = _render_claims_map_focal_svg(cm, nodes_by_id)
+    if is_capped:
+        preview_banner_html = (
+            f'<div class="progress-surface map-preview-banner" data-map-preview-banner="capped">'
+            f'<strong>Map preview:</strong> Showing top {len(preview_links):,} of {total_links:,} map links '
+            f'(multi-paper links prioritized) &mdash; preview. '
+            f'See <a href="{e(papers_href)}">Papers</a> for the full list.'
+            f"</div>"
+        )
+    else:
+        preview_banner_html = (
+            f'<div class="progress-surface map-preview-banner" data-map-preview-banner="preview">'
+            f'<strong>Map preview</strong> (capped at {MAP_PREVIEW_LINK_CAP:,} links so the page stays fast; '
+            f'see <a href="{e(papers_href)}">Papers</a> for the full list).'
+            f"</div>"
+        )
+
+    focal_svg_html = _render_claims_map_focal_svg(cm, nodes_by_id, links=preview_links)
 
     rows_html: list[str] = []
-    for lk in sorted_links:
+    for lk in preview_links:
         src = nodes_by_id[lk["source"]]
         tgt = nodes_by_id[lk["target"]]
         is_edge = lk["status"] == "edge"
@@ -1582,24 +1660,25 @@ def _render_claims_map_body(export: dict[str, Any]) -> str:
           <div class="metric-label">Single-paper claims</div>
         </div>
         <div class="metric-item">
-          <div class="metric-value">{n_undirected:,}</div>
+          <div class="metric-value">{total_undirected:,}</div>
           <div class="metric-label">Associations (no direction)</div>
         </div>
       </div>
 
+      {preview_banner_html}
       {focal_svg_html}
 
       <div class="section-head">
         <h2>Inspect links, papers, and claims</h2>
-        <span id="claims-map-count" class="muted" style="font-size:var(--text-sm);">{len(sorted_links):,} of {len(sorted_links):,} links shown</span>
+        <span id="claims-map-count" class="muted" style="font-size:var(--text-sm);">{len(preview_links):,} of {len(preview_links):,} links shown</span>
       </div>
 
       <div class="search-toolbar">
         <div class="segmented-bar" role="tablist" aria-label="Filter claims map links">
-          <button type="button" class="seg-tab" role="tab" aria-selected="true" data-cmap-tab="all">All ({len(sorted_links):,})</button>
-          <button type="button" class="seg-tab" role="tab" aria-selected="false" data-cmap-tab="edge">Edges: 2+ papers ({cnt['edge']:,})</button>
-          <button type="button" class="seg-tab" role="tab" aria-selected="false" data-cmap-tab="claim">Single-paper ({cnt['claim']:,})</button>
-          <button type="button" class="seg-tab" role="tab" aria-selected="false" data-cmap-tab="undirected">Associations, no direction ({n_undirected:,})</button>
+          <button type="button" class="seg-tab" role="tab" aria-selected="true" data-cmap-tab="all">All ({len(preview_links):,})</button>
+          <button type="button" class="seg-tab" role="tab" aria-selected="false" data-cmap-tab="edge">Edges: 2+ papers ({preview_edges:,})</button>
+          <button type="button" class="seg-tab" role="tab" aria-selected="false" data-cmap-tab="claim">Single-paper ({preview_claims:,})</button>
+          <button type="button" class="seg-tab" role="tab" aria-selected="false" data-cmap-tab="undirected">Associations, no direction ({preview_undirected:,})</button>
         </div>
         <input id="claims-map-filter" class="search-field" type="search" placeholder="Filter by gene, disease, CURIE, or PMCID..." />
       </div>
@@ -1875,6 +1954,7 @@ def _render_shell(
     if single_file_css is not None:
         if single_file_nav_mode == "walkthrough":
             home_href = "home.html"
+            papers_href = "home.html#records"
             map_href = "claims_map.html"
             desk_href = "home.html#records"
             wt_href = "#walkthrough"
@@ -1883,6 +1963,7 @@ def _render_shell(
             join_txt_href = "home.html#top"
         elif single_file_nav_mode == "map":
             home_href = "home.html"
+            papers_href = "home.html#records"
             map_href = "#top"
             desk_href = "home.html#records"
             wt_href = "walkthrough.html"
@@ -1891,6 +1972,7 @@ def _render_shell(
             join_txt_href = "home.html#top"
         else:
             home_href = "#top"
+            papers_href = "#records"
             map_href = "claims_map.html"
             desk_href = "#records"
             wt_href = "#walkthrough"
@@ -1905,6 +1987,7 @@ def _render_shell(
     else:
         prefix = "../" * depth
         home_href = f"{prefix}index.html"
+        papers_href = f"{prefix}papers/index.html"
         map_href = f"{prefix}map/index.html"
         desk_href = f"{prefix}desk/index.html"
         wt_href = f"{prefix}walkthrough/index.html"
@@ -1933,6 +2016,7 @@ def _render_shell(
       </a>
       <nav class="nav-bar" aria-label="Primary">
         <a href="{e(home_href)}"{_cls("home")}>Home</a>
+        <a href="{e(papers_href)}"{_cls("papers")}>Papers</a>
         <a href="{e(map_href)}"{_cls("map")}>Map</a>
         <a href="{e(desk_href)}"{_cls("desk")}>Diseases</a>
         <a href="{e(wt_href)}"{_cls("walkthrough")}>Walkthrough</a>
@@ -2097,6 +2181,31 @@ def _render_home_hero(
     """
 
 
+def _contributor_link_html(
+    contributor: str | None,
+    contributor_slugs: dict[str, str] | None,
+    *,
+    prefix: str = "",
+    missing_label: str = "Not recorded",
+) -> str:
+    if not contributor:
+        return f'<span class="muted">{e(missing_label)}</span>'
+    if contributor_slugs:
+        slug = contributor_slugs.get(contributor)
+        if slug is None:
+            cf = contributor.casefold()
+            for name, candidate_slug in contributor_slugs.items():
+                if name.casefold() == cf:
+                    slug = candidate_slug
+                    break
+        if slug is not None:
+            return (
+                f'<a class="code-id contributor-link" href="{e(prefix)}contributors/{e(slug)}/index.html">'
+                f"{e(contributor)}</a>"
+            )
+    return f'<span class="code-id">{e(contributor)}</span>'
+
+
 def _render_points_table_block(
     points_doc: dict[str, Any] | None,
     *,
@@ -2153,14 +2262,8 @@ def _render_points_table_block(
     for r in rows:
         if r["contributor"] is None:
             who_html = f'<span class="muted">{e(r["contributor_label"])}</span>'
-        elif contributor_slugs and r["contributor"] in contributor_slugs:
-            slug = contributor_slugs[r["contributor"]]
-            who_html = (
-                f'<a class="code-id contributor-link" href="{e(prefix)}contributors/{e(slug)}/index.html">'
-                f'{e(r["contributor"])}</a>'
-            )
         else:
-            who_html = f'<span class="code-id">{e(r["contributor"])}</span>'
+            who_html = _contributor_link_html(r["contributor"], contributor_slugs, prefix=prefix)
         body_rows.append(
             f"""<tr>
               <td>{who_html}</td>
@@ -2361,6 +2464,135 @@ def _render_contributor_body(
     """
 
 
+def _render_papers_hero(export: dict[str, Any], site_url: str) -> str:
+    c = export["counts"]
+    n_p = int(c["papers_in_export"])
+    n_c = int(c["claims_in_exported_papers"])
+    if n_p == 0:
+        sub = "Merged paper entries appear here with their journal, claims count, contributor, and repository entry link."
+    else:
+        sub = (
+            f"{n_p:,} {_plural(n_p, 'paper')} and {n_c:,} {_plural(n_c, 'claim')} entered so far. "
+            f"Each row links to the published article and its checked entry."
+        )
+    return f"""
+    <section class="hero-opening" style="padding-bottom:var(--s-3);">
+      <h1>Submitted papers</h1>
+      <p class="hero-sub">{e(sub)}</p>
+      {_render_join_box(site_url, include_controls=False)}
+    </section>
+    """
+
+
+def _render_papers_body(
+    export: dict[str, Any],
+    built_at: str,
+    *,
+    github_repo: str = DEFAULT_GITHUB_REPO,
+    contributor_slugs: dict[str, str] | None = None,
+) -> str:
+    papers = sorted(
+        export["papers"],
+        key=lambda p: (-int(p["claims_in_paper"]), -(p["year"] or 0), p["paper_id"]),
+    )
+    clean_repo = github_repo.strip() if GITHUB_REPO_RE.fullmatch((github_repo or "").strip()) else ""
+
+    if not papers:
+        table_html = """
+        <div class="progress-surface">
+          No papers are included in this export yet.
+        </div>
+        """
+    else:
+        rows_html: list[str] = []
+        for p in papers:
+            pid = p["paper_id"]
+            paper_url = _safe_https_url(p.get("url"))
+            pid_html = (
+                f'<a href="{e(paper_url)}" target="_blank" rel="noopener noreferrer">{e(pid)}</a>'
+                if paper_url
+                else e(pid)
+            )
+            title_html = (
+                f'<a href="{e(paper_url)}" target="_blank" rel="noopener noreferrer">{e(p["title"])}</a>'
+                if paper_url
+                else e(p["title"])
+            )
+            retracted_html = ' <span class="status-pill status-refused">x Retracted</span>' if p.get("retracted") else ""
+
+            journal = p.get("journal")
+            year = p.get("year")
+            if journal and year is not None:
+                journal_year_html = f"{e(journal)} &middot; {int(year)}"
+            elif journal:
+                journal_year_html = e(journal)
+            elif year is not None:
+                journal_year_html = str(int(year))
+            else:
+                journal_year_html = '<span class="muted">Not stated</span>'
+
+            contrib_html = _contributor_link_html(
+                p.get("contributor"),
+                contributor_slugs,
+                prefix="../",
+                missing_label="Not recorded",
+            )
+
+            entry_rel = _safe_entry_rel(p.get("entry_rel"))
+            if clean_repo and entry_rel:
+                entry_href = f"https://github.com/{clean_repo}/tree/main/{entry_rel}"
+                entry_html = f'<a href="{e(entry_href)}" target="_blank" rel="noopener noreferrer">{e(entry_rel)}</a>'
+            elif entry_rel:
+                entry_html = f'<span class="muted">{e(entry_rel)}</span>'
+            else:
+                entry_html = '<span class="muted">Not stated</span>'
+
+            rows_html.append(
+                f"""<tr>
+                  <td class="code-id"><strong>{pid_html}</strong>{retracted_html}</td>
+                  <td>{title_html}</td>
+                  <td>{journal_year_html}</td>
+                  <td>{int(p['claims_in_paper']):,}</td>
+                  <td>{contrib_html}</td>
+                  <td class="code-id">{entry_html}</td>
+                </tr>"""
+            )
+
+        table_html = f"""
+        <div class="search-toolbar">
+          <span id="papers-list-count" class="muted" style="font-size:var(--text-sm);">{len(papers):,} of {len(papers):,} {_plural(len(papers), 'paper')}</span>
+          <input id="papers-list-filter" class="search-field" type="search" placeholder="Filter by title, PMCID, journal, or contributor..." />
+        </div>
+        <div class="table-surface">
+          <table id="papers-list-table" class="clean-table">
+            <thead>
+              <tr>
+                <th>Paper</th>
+                <th>Title</th>
+                <th>Journal &amp; year</th>
+                <th>Claims</th>
+                <th>Contributor</th>
+                <th>Entry</th>
+              </tr>
+            </thead>
+            <tbody>
+              {''.join(rows_html)}
+            </tbody>
+          </table>
+        </div>
+        """
+
+    return f"""
+    <section id="papers" class="page-section" style="border-top:none;padding-top:var(--s-2);">
+      <div class="section-head">
+        <h2>All papers ({len(papers):,})</h2>
+        <span class="muted" style="font-size:var(--text-sm);">Last updated {e(built_at)} &middot; <a href="../map/index.html">Open Map preview &rarr;</a></span>
+      </div>
+      {table_html}
+    </section>
+    """
+
+
 def _render_home_body(
     export: dict[str, Any],
     built_at: str,
@@ -2368,6 +2600,7 @@ def _render_home_body(
     include_inline_join_summary: bool = False,
     desk_href: str = "desk/index.html",
     map_href: str = "map/index.html",
+    papers_href: str = "papers/index.html",
     contributor_slugs: dict[str, str] | None = None,
 ) -> str:
     c = export["counts"]
@@ -2658,7 +2891,7 @@ def _render_home_body(
     <section id="updates" class="page-section">
       <div class="section-head">
         <h2>Exported paper entries</h2>
-        <span class="muted" style="font-size:var(--text-sm);">Last updated {e(built_at)}</span>
+        <span class="muted" style="font-size:var(--text-sm);">Last updated {e(built_at)} &middot; <a href="{e(papers_href)}">Browse all papers &rarr;</a></span>
       </div>
       <div class="table-surface">
         <table class="clean-table">
@@ -3017,12 +3250,30 @@ def build_first_slice(
             page_rel_path="",
             og_title=f"{SITE_NAME}: An open map of biology, built by agents.",
         ),
+        "papers/index.html": _render_shell(
+            "Papers",
+            "papers",
+            1,
+            _render_papers_hero(export, site_url=site_url),
+            _render_papers_body(
+                export,
+                stamp,
+                github_repo=github_repo,
+                contributor_slugs=contributor_slugs,
+            ),
+            stamp,
+            with_hero_graph=False,
+            enable_alpha_service=enable_alpha_service,
+            brand_icon_svg=brand_icon_svg,
+            site_url=site_url,
+            page_rel_path="papers/",
+        ),
         "map/index.html": _render_shell(
             "Claims map",
             "map",
             1,
             _render_claims_map_hero(export, site_url=site_url),
-            _render_claims_map_body(export),
+            _render_claims_map_body(export, papers_href="../papers/index.html"),
             stamp,
             with_hero_graph=False,
             enable_alpha_service=enable_alpha_service,
@@ -3174,7 +3425,7 @@ def build_single_file_specimens(
         "map",
         0,
         _render_claims_map_hero(export, site_url=site_url),
-        _render_claims_map_body(export),
+        _render_claims_map_body(export, papers_href="home.html#records"),
         stamp,
         with_hero_graph=False,
         single_file_css=combined_css,
@@ -3205,6 +3456,7 @@ def build_single_file_specimens(
             include_inline_join_summary=True,
             desk_href="#records",
             map_href="claims_map.html",
+            papers_href="#records",
         ),
         stamp,
         with_hero_graph=True,
