@@ -59,6 +59,18 @@ not all named, when no dataset ID named behind either is shared or appears anywh
 when neither names a dataset ID (different paper IDs). Each link says which rule made it an edge. Version 0.1 claims
 are left out and listed with the reason.
 
+The export also writes `points.json` (`site.contributor_points`, described by `$defs/contributorPoints` in
+`src/a4b/site_export.schema.json`) and names it in `index.json`. It holds one row per `provenance.contributor` across
+version 0.2 entries under `papers/`, with papers entered, claims entered, and points computed from `site.POINT_WEIGHTS`
+and `site.MAX_CLAIM_POINTS_PER_PAPER` (`10` points per paper plus `1` point per claim, capped at `100` claim points per
+paper, while `claims` keeps total claims entered), sorted by points descending then contributor name, plus
+`counts.entries_left_out` for entries under `papers/` that are not in format 0.2 (shown in one sentence under the table
+when non-zero).
+Contributor names are compared without case (`casefold`), showing the spelling of the first entry in sorted paper order,
+while non-printable names and names matching the reserved no-contributor label are refused. Entries with no
+`provenance.contributor` are grouped into one `No contributor recorded` row. Claims are not yet verified, so points
+count entries rather than correctness.
+
 On a disease page, a version 0.2 claim that observes a gene in the disease (a difference between groups, an
 association or an occurrence, with no perturbation) links to the gene with the type `observed_in_disease`, shown as
 "measured in patients, samples or models with this disease, not an experiment on this gene", with its direction and
@@ -123,7 +135,7 @@ papers. Titles have markup removed. The real catalogue is not used in this round
 ## Agentic submission front end (`web/`)
 
 `web/build.py` renders the first slice of the multi-page preview site (`Home`, `Claims map`, `Walkthrough`, `Desk`,
-`Join`, and `join.txt` served verbatim from `docs/JOIN.md`) from the JSON written by `a4b export-site-data` on the Smoky
+`Points`, `Join`, and `join.txt` served verbatim from `docs/JOIN.md`) from the JSON written by `a4b export-site-data` on the Smoky
 Electric layout with the five-colour palette (`#0B0C10` page ground, `#1F2833` surfaces, `#C5C6C7` text, `#66FCF1`
 primary aqua accent, `#45A29E` secondary teal accent, with all extra tints derived strictly from those five colours).
 Above the fold on Home sit a quiet drifting graph background behind the hero only, the one-line copy box
@@ -162,9 +174,11 @@ and a separate `deploy` job with `needs: build` and `pages: write`, `id-token: w
 Open Targets slice is cached under the fixed key `open-targets-v1-MONDO_0001734`, so the slice is fetched once per cache
 key and is not automatically refreshed unless the key is bumped.
 `web/build.py` writes a `.a4b_site_build` marker file into `--out-dir` and refuses to overwrite any non-empty directory
-lacking that marker, re-validates `index.json`, every `<disease>.json`, and optional `claims_map.json` against the
-export schemas and `src/a4b/open_targets_sources.tsv`, strips any verbatim `quote` fields from real paper entries before
-rendering, shows `Not available yet` wherever `a4b export-site-data` does not yet carry a count, leaderboard, check
+lacking that marker, re-validates `index.json`, every `<disease>.json`, optional `claims_map.json`, and optional
+`points.json` against the export schemas and `src/a4b/open_targets_sources.tsv`, strips any verbatim `quote` fields from
+real paper entries before rendering, renders contributor points on `points/index.html` (linked from `People` in the
+navigation) and in the `#contributors` section on `Home` (showing a plain notice instead of an empty table when no
+format 0.2 entries exist), shows `Not available yet` wherever `a4b export-site-data` does not yet carry a count, check
 verdict, or open queue, keeps sign-in gated behind `enable_alpha_service=False` until the alpha submit service is live,
 and validates the invented walkthrough fixture (`tests/fixtures/kan163_walkthrough_entry/`) at build time. All pages
 carry `noindex, nofollow` and `robots.txt` disallows crawlers.

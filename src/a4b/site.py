@@ -1983,25 +1983,109 @@ def claims_map(rows: list[dict[str, Any]], years: dict[str, Any], left_out: list
     }
 
 
-def claims_map_input(papers_root: Path, reg: Registry) -> tuple[list[dict[str, Any]], dict[str, Any], list[dict]]:
-    """For the entries under papers_root: the rows of `claims_normalised`, the year of each version 0.2 paper, and
-    each claim of a version 0.1 entry, which the claims map leaves out, with the reason. Raises on a paper_id carried
-    by two entry folders."""
-    entries, years, left_out, v01_ids = [], {}, [], []
+def _read_v02_and_v01(papers_root: Path, reg: Registry) -> tuple[list[dict[str, Any]], list[dict[str, Any]], int]:
+    """Read validated version 0.2 entries, left-out version 0.1 claims, and the count of non-0.2 entries; raise on duplicate paper_id."""
+    entries, left_out, v01_ids = [], [], []
     repo = find_repo_root()
     for p in sorted(papers_root.rglob("paper.yaml")):
         if entry_version(p.parent) == "0.2":
-            entry = read_entry(p.parent, reg, repo)
-            entries.append(entry)
-            years[entry["paper_id"]] = entry["paper"].get("year")
+            entries.append(read_entry(p.parent, reg, repo))
         else:
             doc = yaml.safe_load((p.parent / "claims.yaml").read_text(encoding="utf-8"))
             left_out += [{"paper_id": doc["paper_id"], "claim_id": c["claim_id"], "reason": V01_LEFT_OUT}
                          for c in doc["claims"]]
             v01_ids.append(doc["paper_id"])
     check_unique_paper_ids([e["paper_id"] for e in entries] + v01_ids, papers_root)
+    return entries, left_out, len(v01_ids)
+
+
+def _claims_map_rows_and_years(entries: list[dict[str, Any]],
+                               left_out: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, Any], list[dict]]:
+    years = {entry["paper_id"]: entry["paper"].get("year") for entry in entries}
     seen = dataset_ids_seen(entries)
     return [r for entry in entries for r in normal_claim_rows(entry, seen[entry["paper_id"]])], years, left_out
+
+
+def claims_map_input(papers_root: Path, reg: Registry) -> tuple[list[dict[str, Any]], dict[str, Any], list[dict]]:
+    """For the entries under papers_root: the rows of `claims_normalised`, the year of each version 0.2 paper, and
+    each claim of a version 0.1 entry, which the claims map leaves out, with the reason. Raises on a paper_id carried
+    by two entry folders."""
+    entries, left_out, _ = _read_v02_and_v01(papers_root, reg)
+    return _claims_map_rows_and_years(entries, left_out)
+
+
+# ---------------------------------------------------------------- contributor points
+
+POINTS_FILE = "points.json"
+POINT_WEIGHTS = {"paper": 10, "claim": 1}
+MAX_CLAIM_POINTS_PER_PAPER = 100
+NO_CONTRIBUTOR_LABEL = "No contributor recorded"
+
+
+def contributor_points(entries: list[dict[str, Any]], entries_left_out: int = 0) -> dict[str, Any]:
+    """Points per provenance.contributor across validated version 0.2 entries.
+
+    Each entry earns `POINT_WEIGHTS["paper"]` plus at most `MAX_CLAIM_POINTS_PER_PAPER` claim points, while `claims`
+    keeps the total claims entered. Contributor names are compared without case (casefold), keeping the spelling of the
+    first entry in sorted paper order; non-printable names and names matching `NO_CONTRIBUTOR_LABEL` (casefold) are
+    refused. Entries that omit provenance or carry a blank contributor are counted together in one row
+    (`contributor: None`, labelled `NO_CONTRIBUTOR_LABEL`). Rows are sorted by points descending, then contributor name
+    ascending.
+    """
+    if entries_left_out < 0:
+        raise ValueError(f"entries_left_out must be >= 0, got {entries_left_out}")
+    ordered = sorted(
+        entries,
+        key=lambda e: (e.get("paper_id") or e["paper"].get("paper_id") or "", e.get("dir") or ""),
+    )
+    w_paper, w_claim = POINT_WEIGHTS["paper"], POINT_WEIGHTS["claim"]
+    cap = MAX_CLAIM_POINTS_PER_PAPER
+    tallies: dict[str | None, list[int]] = {}
+    display_names: dict[str | None, str | None] = {}
+    for entry in ordered:
+        where = entry.get("dir") or entry.get("paper_id") or entry["paper"].get("paper_id") or "<entry>"
+        prov = entry["paper"].get("provenance")
+        raw = prov.get("contributor") if isinstance(prov, dict) else None
+        if raw is not None and not isinstance(raw, str):
+            raise ValueError(f"{where}: provenance.contributor must be a string, got {type(raw).__name__}")
+        key = raw.strip() if isinstance(raw, str) and raw.strip() else None
+        if key is not None:
+            if not key.isprintable():
+                raise ValueError(f"{where}: provenance.contributor {key!r} contains non-printable characters")
+            if key.casefold() == NO_CONTRIBUTOR_LABEL.casefold():
+                raise ValueError(
+                    f"{where}: provenance.contributor {key!r} matches reserved label {NO_CONTRIBUTOR_LABEL!r}"
+                )
+        group = key.casefold() if key is not None else None
+        display_names.setdefault(group, key)
+        n_claims = len(entry["claims"])
+        cur = tallies.setdefault(group, [0, 0, 0])
+        cur[0] += 1
+        cur[1] += n_claims
+        cur[2] += w_paper + min(n_claims * w_claim, cap)
+    rows = [
+        {
+            "contributor": display_names[group],
+            "contributor_label": display_names[group] if display_names[group] is not None else NO_CONTRIBUTOR_LABEL,
+            "papers": n_papers,
+            "claims": n_claims,
+            "points": n_points,
+        }
+        for group, (n_papers, n_claims, n_points) in tallies.items()
+    ]
+    rows.sort(key=lambda r: (-r["points"], r["contributor"] is None, (r["contributor"] or "").casefold()))
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "weights": {"paper": w_paper, "claim": w_claim},
+        "counts": {
+            "contributors": len(rows),
+            "papers": sum(r["papers"] for r in rows),
+            "claims": sum(r["claims"] for r in rows),
+            "points": sum(r["points"] for r in rows),
+            "entries_left_out": entries_left_out,
+        },
+        "rows": rows,
+    }
 
 
 # ---------------------------------------------------------------- build
@@ -2042,11 +2126,15 @@ def _summary(disease: str, data: dict[str, Any], fname: str) -> dict[str, Any]:
 
 def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir: str | Path, out_dir: str | Path,
                      include_share_alike: bool = False, reg: Registry | None = None) -> dict[str, Any]:
-    """Write one JSON file of site_data per disease, the claims map (claims_map.json) and index.json listing them,
+    """Write one JSON file of site_data per disease, claims_map.json, points.json and index.json listing them,
     into out_dir. Nothing is written unless every disease passes the checks."""
+    papers_path = Path(papers_root)
     reg = reg or Registry.load()
-    pages = list(disease_data(disease_ids, papers_root, views_dir, include_share_alike, reg))
-    claims = claims_map(*claims_map_input(Path(papers_root), reg), reg)
+    pages = list(disease_data(disease_ids, papers_path, views_dir, include_share_alike, reg))
+    v02_entries, left_out, n_entries_left_out = _read_v02_and_v01(papers_path, reg)
+    normal_rows, years, left_out = _claims_map_rows_and_years(v02_entries, left_out)
+    claims = claims_map(normal_rows, years, left_out, reg)
+    points = contributor_points(v02_entries, entries_left_out=n_entries_left_out)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     written = []
@@ -2056,13 +2144,17 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
         written.append(_summary(disease, data, fname))
     (out_dir / CLAIMS_MAP_FILE).write_text(json.dumps(claims, ensure_ascii=False, indent=1, allow_nan=False),
                                            encoding="utf-8")
+    (out_dir / POINTS_FILE).write_text(json.dumps(points, ensure_ascii=False, indent=1, allow_nan=False),
+                                       encoding="utf-8")
     index = {"schema_version": SCHEMA_VERSION, "build": {"layers": [OPEN] + ([SHARE_ALIKE] if include_share_alike else []),
              "share_alike": include_share_alike},
              "diseases": [{k: w[k] for k in ("id", "name", "file", "genes", "claims")} for w in written],
-             "claims_map": CLAIMS_MAP_FILE}
+             "claims_map": CLAIMS_MAP_FILE,
+             "points": POINTS_FILE}
     (out_dir / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1, allow_nan=False), encoding="utf-8")
     return {"out_dir": str(out_dir), "diseases": written, "layers": index["build"]["layers"],
-            "claims_map": {"file": CLAIMS_MAP_FILE, **claims["counts"]}}
+            "claims_map": {"file": CLAIMS_MAP_FILE, **claims["counts"]},
+            "points": {"file": POINTS_FILE, **points["counts"]}}
 
 
 def build_site(disease_ids: list[str], papers_root: str | Path, views_dir: str | Path, out_dir: str | Path,

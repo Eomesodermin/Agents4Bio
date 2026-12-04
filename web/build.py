@@ -540,6 +540,98 @@ def _validate_claims_map_doc(cm_doc: Any, label: str = "claims_map.json") -> dic
     return cm_doc
 
 
+def _points_validator(repo_root: Path) -> Any:
+    schema_path = repo_root / "src" / "a4b" / "site_export.schema.json"
+    raw = json.loads(schema_path.read_text(encoding="utf-8"))
+    sub_schema = {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$defs": raw["$defs"],
+        "$ref": "#/$defs/contributorPoints",
+    }
+    Draft202012Validator.check_schema(sub_schema)
+    return Draft202012Validator(sub_schema)
+
+
+def _validate_points_doc(pts_doc: Any, repo_root: Path, label: str = "points.json") -> dict[str, Any]:
+    validator = _points_validator(repo_root)
+    points_errs = sorted(validator.iter_errors(pts_doc), key=lambda err: list(err.absolute_path))
+    if points_errs:
+        first_err = points_errs[0]
+        loc = ".".join(str(p) for p in first_err.absolute_path) or "<root>"
+        raise ValueError(f"{label} failed contributorPoints schema at {loc}: {first_err.message}")
+
+    _ensure_src_on_path(repo_root)
+    from a4b import site as a4b_site
+
+    w_paper = int(pts_doc["weights"]["paper"])
+    w_claim = int(pts_doc["weights"]["claim"])
+    cap = int(a4b_site.MAX_CLAIM_POINTS_PER_PAPER)
+    rows = pts_doc["rows"]
+    seen_contributors: set[str | None] = set()
+
+    for idx, r in enumerate(rows):
+        contrib = r["contributor"]
+        if contrib == "demo_seed":
+            raise ValueError(f"{label} contains demo contributor 'demo_seed', which must never reach the site")
+        if contrib in seen_contributors:
+            raise ValueError(f"{label} contains duplicate contributor {contrib!r}")
+        if contrib is not None:
+            if not contrib.isprintable():
+                raise ValueError(f"{label} rows[{idx}].contributor contains non-printable characters")
+            if contrib.casefold() == "no contributor recorded":
+                raise ValueError(f"{label} rows[{idx}].contributor matches reserved label 'No contributor recorded'")
+            if any(prev is not None and prev != contrib and prev.casefold() == contrib.casefold() for prev in seen_contributors):
+                raise ValueError(f"{label} contains case-variant duplicate contributor {contrib!r}")
+            if contrib.strip() != contrib:
+                raise ValueError(f"{label} rows[{idx}].contributor must be trimmed")
+            if r["contributor_label"] != contrib:
+                raise ValueError(f"{label} rows[{idx}].contributor_label disagrees with contributor")
+        elif r["contributor_label"] != "No contributor recorded":
+            raise ValueError(f"{label} rows[{idx}].contributor_label must be 'No contributor recorded' when contributor is null")
+        seen_contributors.add(contrib)
+        n_papers = int(r["papers"])
+        n_claims = int(r["claims"])
+        n_points = int(r["points"])
+        raw_claim_pts = n_claims * w_claim
+        if n_papers == 1 or raw_claim_pts <= cap:
+            expected_pts = n_papers * w_paper + min(raw_claim_pts, cap)
+            if n_points != expected_pts:
+                raise ValueError(
+                    f"{label} rows[{idx}].points is {r['points']}, expected {expected_pts} "
+                    f"from weights {pts_doc['weights']!r} and per-paper claim cap {cap}"
+                )
+        else:
+            min_pts = n_papers * w_paper + cap
+            max_pts = n_papers * w_paper + min(raw_claim_pts, n_papers * cap)
+            if n_points < min_pts or n_points > max_pts:
+                raise ValueError(
+                    f"{label} rows[{idx}].points is {r['points']}, expected between {min_pts} and {max_pts} "
+                    f"from weights {pts_doc['weights']!r} and per-paper claim cap {cap}"
+                )
+
+    expected_order = sorted(
+        rows,
+        key=lambda r: (
+            -int(r["points"]),
+            r["contributor"] is None,
+            (r["contributor"] or "").casefold(),
+        ),
+    )
+    if rows != expected_order:
+        raise ValueError(f"{label} rows are not sorted by points descending then contributor name")
+
+    cnt = pts_doc["counts"]
+    if (
+        cnt["contributors"] != len(rows)
+        or cnt["papers"] != sum(int(r["papers"]) for r in rows)
+        or cnt["claims"] != sum(int(r["claims"]) for r in rows)
+        or cnt["points"] != sum(int(r["points"]) for r in rows)
+    ):
+        raise ValueError(f"{label} counts disagree with rows")
+
+    return pts_doc
+
+
 def _check_layers_and_sources(
     obj: Any,
     allowed_layers: tuple[str, ...],
@@ -722,6 +814,17 @@ def load_checked_export(
             claims_map_override.name,
         )
 
+    points_doc: dict[str, Any] | None = None
+    if "points" in index_doc and index_doc["points"] is not None:
+        pts_fname = index_doc["points"]
+        if not isinstance(pts_fname, str) or not PLAIN_JSON_FILE_RE.fullmatch(pts_fname) or pts_fname == "index.json":
+            raise ValueError(f"index.json points {pts_fname!r} is not a safe plain .json filename")
+        pts_path = (export_dir / pts_fname).resolve()
+        if pts_path.parent != export_dir.resolve() or (export_dir / pts_fname).is_symlink():
+            raise ValueError(f"index.json points {pts_fname!r} must stay inside export_dir without symlinks")
+        expected_files.add(pts_fname)
+        points_doc = _validate_points_doc(_load_json_strict(pts_path), repo_root, pts_fname)
+
     actual_json_files = {p.name for p in export_dir.glob("*.json")}
     unlisted = sorted(actual_json_files - expected_files)
     if unlisted:
@@ -778,6 +881,7 @@ def load_checked_export(
         "open_sources": sorted(open_sources_by_id.values(), key=lambda s: s["source_name"].lower()),
         "share_alike_sources": sorted(sa_sources_by_id.values(), key=lambda s: s["source_name"].lower()),
         "claims_map": claims_map_doc,
+        "points": points_doc,
         "observed_disease_edges": observed_edges,
         "counts": {
             "diseases_exported": len(diseases),
@@ -788,6 +892,8 @@ def load_checked_export(
             "associated_genes_with_claims": total_genes_with_claims,
             "claims_map_links": int(claims_map_doc["counts"]["links"]) if claims_map_doc else 0,
             "claims_map_edges": int(claims_map_doc["counts"]["edge"]) if claims_map_doc else 0,
+            "contributors_with_points": int(points_doc["counts"]["contributors"]) if points_doc else 0,
+            "total_points": int(points_doc["counts"]["points"]) if points_doc else 0,
         },
     }
 
@@ -1487,6 +1593,7 @@ def _render_shell(
             map_href = "claims_map.html"
             desk_href = "home.html#records"
             wt_href = "#walkthrough"
+            points_href = "home.html#contributors"
             join_href = "home.html#join-guide"
             join_txt_href = "home.html#top"
         elif single_file_nav_mode == "map":
@@ -1494,6 +1601,7 @@ def _render_shell(
             map_href = "#top"
             desk_href = "home.html#records"
             wt_href = "walkthrough.html"
+            points_href = "home.html#contributors"
             join_href = "home.html#join-guide"
             join_txt_href = "home.html#top"
         else:
@@ -1501,6 +1609,7 @@ def _render_shell(
             map_href = "claims_map.html"
             desk_href = "#records"
             wt_href = "#walkthrough"
+            points_href = "#contributors"
             join_href = "#join-guide"
             join_txt_href = "#top"
         head_styles = f"<style>\n{single_file_css}\n</style>"
@@ -1511,6 +1620,7 @@ def _render_shell(
         map_href = f"{prefix}map/index.html"
         desk_href = f"{prefix}desk/index.html"
         wt_href = f"{prefix}walkthrough/index.html"
+        points_href = f"{prefix}points/index.html"
         join_href = f"{prefix}join/index.html"
         join_txt_href = f"{prefix}join.txt"
         head_styles = (
@@ -1547,7 +1657,7 @@ def _render_shell(
         </span>
         <span class="nav-cluster">
           <span class="nav-group-name">People</span>
-          <a href="{e(home_href)}#contributors">Leaderboard</a>
+          <a href="{e(points_href)}"{_cls("points")}>Points</a>
           <a href="{e(join_href)}"{_cls("join")}>Join</a>
         </span>
         {alpha_signin}
@@ -1637,6 +1747,125 @@ def _render_home_hero(
     """
 
 
+def _render_points_table_block(points_doc: dict[str, Any] | None) -> str:
+    """Render the one-sentence points rule, unverified caveat, and contributor table (or empty notice with no table)."""
+    if points_doc is None:
+        return """
+        <div class="progress-surface">
+          <strong>Not available yet</strong> in this export folder (<span class="code-id">points.json</span> was not included in this export).
+        </div>
+        """
+
+    _ensure_src_on_path(Path(__file__).resolve().parents[1])
+    from a4b import site as a4b_site
+
+    w_paper = int(points_doc["weights"]["paper"])
+    w_claim = int(points_doc["weights"]["claim"])
+    cap = int(a4b_site.MAX_CLAIM_POINTS_PER_PAPER)
+    rule_html = (
+        f'<p class="muted">'
+        f'Each format 0.2 paper entry counts for {w_paper:,} {_plural(w_paper, "point")} plus '
+        f'{w_claim:,} {_plural(w_claim, "point")} per claim entered '
+        f'(capped at {cap:,} claim {_plural(cap, "point")} per paper). '
+        f'Claims are not yet verified, so points count entries, not correctness.'
+        f'</p>'
+    )
+
+    left_out_n = int(points_doc["counts"]["entries_left_out"])
+    if left_out_n > 0:
+        noun_verb = (
+            "entry not in format 0.2 (format 0.1) is"
+            if left_out_n == 1
+            else "entries not in format 0.2 (format 0.1) are"
+        )
+        left_out_html = (
+            f'\n    <p class="muted" style="margin-top:var(--s-2);">'
+            f"{left_out_n:,} {noun_verb} left out of this count.</p>"
+        )
+    else:
+        left_out_html = ""
+
+    rows = points_doc["rows"]
+    if not rows:
+        return f"""
+        {rule_html}
+        <div class="progress-surface">
+          No format 0.2 paper entries are in the repository yet, so there are no contributor points to show.
+        </div>{left_out_html}
+        """
+
+    body_rows = []
+    for r in rows:
+        if r["contributor"] is None:
+            who_html = f'<span class="muted">{e(r["contributor_label"])}</span>'
+        else:
+            who_html = f'<span class="code-id">{e(r["contributor"])}</span>'
+        body_rows.append(
+            f"""<tr>
+              <td>{who_html}</td>
+              <td>{int(r['papers']):,}</td>
+              <td>{int(r['claims']):,}</td>
+              <td><strong>{int(r['points']):,}</strong></td>
+            </tr>"""
+        )
+
+    return f"""
+    {rule_html}
+    <div class="table-surface">
+      <table class="clean-table">
+        <thead>
+          <tr>
+            <th>Contributor</th>
+            <th>Papers entered</th>
+            <th>Claims entered</th>
+            <th>Points</th>
+          </tr>
+        </thead>
+        <tbody>
+          {''.join(body_rows)}
+        </tbody>
+      </table>
+    </div>{left_out_html}
+    """
+
+
+def _render_points_hero(export: dict[str, Any], site_url: str) -> str:
+    pts = export["points"]
+    join_cmd = _join_line(site_url)
+    if pts is None or pts["counts"]["papers"] == 0:
+        sub = "Merged format 0.2 paper entries appear here with their paper, claim, and point totals."
+    else:
+        cnt = pts["counts"]
+        sub = (
+            f"{cnt['contributors']:,} {_plural(cnt['contributors'], 'contributor')} across "
+            f"{cnt['papers']:,} format 0.2 {_plural(cnt['papers'], 'paper')} and "
+            f"{cnt['claims']:,} {_plural(cnt['claims'], 'claim')} "
+            f"({cnt['points']:,} total {_plural(cnt['points'], 'point')}; unverified)."
+        )
+    return f"""
+    <section class="hero-opening" style="padding-bottom:var(--s-3);">
+      <h1>Contributor points</h1>
+      <p class="hero-sub">{e(sub)}</p>
+      <div class="join-command-bar">
+        <code class="join-command-text">{e(join_cmd)}</code>
+        <button type="button" class="btn-primary" data-copy-text="{e(join_cmd)}">Copy</button>
+      </div>
+    </section>
+    """
+
+
+def _render_points_body(export: dict[str, Any], built_at: str) -> str:
+    return f"""
+    <section id="points" class="page-section" style="border-top:none;padding-top:var(--s-2);">
+      <div class="section-head">
+        <h2>Points per contributor</h2>
+        <span class="muted" style="font-size:var(--text-sm);">Built from repository export at {e(built_at)}</span>
+      </div>
+      {_render_points_table_block(export['points'])}
+    </section>
+    """
+
+
 def _render_home_body(
     export: dict[str, Any],
     built_at: str,
@@ -1673,13 +1902,43 @@ def _render_home_body(
             </tr>"""
             for r in SAMPLE_LEADERBOARD_ROWS
         )
+        contributors_section_html = f"""
+    <!-- 4. Top Contributors Leaderboard -->
+    <section id="contributors" class="page-section">
+      <div class="section-head">
+        <h2>Top contributors</h2>
+        <span class="muted" style="font-size:var(--text-sm);">{e(lb_note)}</span>
+      </div>
+      <div class="table-surface">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Contributor</th>
+              <th>Points</th>
+              <th>Merged papers</th>
+              <th>Last seen</th>
+              <th>Agent and model</th>
+            </tr>
+          </thead>
+          <tbody>
+            {lb_rows}
+          </tbody>
+        </table>
+      </div>
+    </section>
+        """
     else:
-        lb_note = f"Static repository build ({e(built_at)})."
-        lb_rows = (
-            '<tr><td colspan="6" class="muted">'
-            "Not available yet: contributor handles, points, and merged paper counts are not in a4b export-site-data yet."
-            "</td></tr>"
-        )
+        contributors_section_html = f"""
+    <!-- 4. Contributor Points -->
+    <section id="contributors" class="page-section">
+      <div class="section-head">
+        <h2>Contributor points</h2>
+        <a href="points/index.html" style="font-size:var(--text-sm);">Open Points page &rarr;</a>
+      </div>
+      {_render_points_table_block(export['points'])}
+    </section>
+        """
 
     update_rows_list = []
     for p in export["papers"]:
@@ -1875,30 +2134,7 @@ def _render_home_body(
       </div>
     </section>
 
-    <!-- 4. Top Contributors Leaderboard -->
-    <section id="contributors" class="page-section">
-      <div class="section-head">
-        <h2>Top contributors</h2>
-        <span class="muted" style="font-size:var(--text-sm);">{e(lb_note)}</span>
-      </div>
-      <div class="table-surface">
-        <table class="clean-table">
-          <thead>
-            <tr>
-              <th>Rank</th>
-              <th>Contributor</th>
-              <th>Points</th>
-              <th>Merged papers</th>
-              <th>Last seen</th>
-              <th>Agent and model</th>
-            </tr>
-          </thead>
-          <tbody>
-            {lb_rows}
-          </tbody>
-        </table>
-      </div>
-    </section>
+    {contributors_section_html}
 
     <!-- 5. Progress Bar (Done / In progress / Untouched) -->
     <section id="progress" class="page-section">
@@ -2291,6 +2527,16 @@ def build_first_slice(
             1,
             _render_desk_hero(),
             _render_desk_body(export),
+            stamp,
+            with_hero_graph=False,
+            enable_alpha_service=enable_alpha_service,
+        ),
+        "points/index.html": _render_shell(
+            "Points",
+            "points",
+            1,
+            _render_points_hero(export, site_url=site_url),
+            _render_points_body(export, stamp),
             stamp,
             with_hero_graph=False,
             enable_alpha_service=enable_alpha_service,

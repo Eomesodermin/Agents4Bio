@@ -388,7 +388,7 @@ def test_home_join_line_agent_strip_hero_graph_and_alpha_gate(
 
     _assert_offline_and_valid_links(
         site_dir,
-        ("index.html", "map/index.html", "walkthrough/index.html", "desk/index.html", "join/index.html"),
+        ("index.html", "map/index.html", "walkthrough/index.html", "desk/index.html", "points/index.html", "join/index.html"),
     )
 
 

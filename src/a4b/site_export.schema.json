@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "SiteExport",
-  "description": "One disease page as written by `a4b export-site-data` (site.site_data). Every row carries its licence layer; only the open layer, and with --include-share-alike the share-alike layer, can appear. Raw codes travel with a plain-language label. Effect sizes are optional and absent until they are recomputed from deposited data. The claims map written beside the disease files is described by $defs/claimsMap.",
+  "description": "One disease page as written by `a4b export-site-data` (site.site_data). Every row carries its licence layer; only the open layer, and with --include-share-alike the share-alike layer, can appear. Raw codes travel with a plain-language label. Effect sizes are optional and absent until they are recomputed from deposited data. The claims map and contributor points written beside the disease files are described by $defs/claimsMap and $defs/contributorPoints.",
   "type": "object",
   "required": ["schema_version", "disease", "build", "stats", "share_alike_additions", "coverage", "gene_order", "genes",
                "regulation", "tissues", "drugs", "claims", "entry_problem_claims", "papers", "sources",
@@ -214,6 +214,29 @@
         "left_out": {"type": "array", "items": {"type": "object", "additionalProperties": false,
           "required": ["paper_id", "claim_id", "reason"],
           "properties": {"paper_id": {"type": "string"}, "claim_id": {"type": "string"}, "reason": {"type": "string"}}}}
+      }
+    },
+    "contributorPoints": {
+      "description": "points.json, written by `a4b export-site-data` beside the disease files (site.contributor_points): points per provenance.contributor (compared without case, showing the spelling of the first entry in sorted paper order) across version 0.2 entries under papers/, plus counts.entries_left_out for entries not in format 0.2. Each paper earns 10 paper points plus 1 point per claim entered, capped at 100 claim points per paper, while claims records total claims entered. Claims are not yet verified, so points count entries rather than correctness.",
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "weights", "counts", "rows"],
+      "properties": {
+        "schema_version": {"const": "0.1"},
+        "weights": {"type": "object", "additionalProperties": false,
+                    "required": ["paper", "claim"],
+                    "properties": {"paper": {"$ref": "#/$defs/count"}, "claim": {"$ref": "#/$defs/count"}}},
+        "counts": {"type": "object", "additionalProperties": false,
+                   "required": ["contributors", "papers", "claims", "points", "entries_left_out"],
+                   "properties": {"contributors": {"$ref": "#/$defs/count"}, "papers": {"$ref": "#/$defs/count"},
+                                  "claims": {"$ref": "#/$defs/count"}, "points": {"$ref": "#/$defs/count"},
+                                  "entries_left_out": {"$ref": "#/$defs/count"}}},
+        "rows": {"type": "array", "items": {"type": "object", "additionalProperties": false,
+          "required": ["contributor", "contributor_label", "papers", "claims", "points"],
+          "properties": {"contributor": {"type": ["string", "null"], "minLength": 1},
+                         "contributor_label": {"type": "string", "minLength": 1},
+                         "papers": {"type": "integer", "minimum": 1},
+                         "claims": {"$ref": "#/$defs/count"},
+                         "points": {"$ref": "#/$defs/count"}}}}
       }
     }
   }
