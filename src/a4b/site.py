@@ -2025,12 +2025,12 @@ NO_CONTRIBUTOR_LABEL = "No contributor recorded"
 def contributor_points(entries: list[dict[str, Any]], entries_left_out: int = 0) -> dict[str, Any]:
     """Points per provenance.contributor across validated version 0.2 entries.
 
-    Each entry earns `POINT_WEIGHTS["paper"]` plus at most `MAX_CLAIM_POINTS_PER_PAPER` claim points, while `claims`
-    keeps the total claims entered. Contributor names are compared without case (casefold), keeping the spelling of the
-    first entry in sorted paper order; non-printable names and names matching `NO_CONTRIBUTOR_LABEL` (casefold) are
-    refused. Entries that omit provenance or carry a blank contributor are counted together in one row
-    (`contributor: None`, labelled `NO_CONTRIBUTOR_LABEL`). Rows are sorted by points descending, then contributor name
-    ascending.
+    Each entry with at least one claim earns `POINT_WEIGHTS["paper"]` plus at most `MAX_CLAIM_POINTS_PER_PAPER`
+    claim points (zero-claim entries earn 0 points), while `claims` keeps the total claims entered. Contributor names
+    are compared without case (casefold), keeping the spelling of the first entry in sorted paper order; non-printable
+    names and names matching `NO_CONTRIBUTOR_LABEL` (casefold) are refused. Entries that omit provenance or carry a
+    blank contributor are counted together in one row (`contributor: None`, labelled `NO_CONTRIBUTOR_LABEL`). Rows are
+    sorted by points descending, then contributor name ascending.
     """
     if entries_left_out < 0:
         raise ValueError(f"entries_left_out must be >= 0, got {entries_left_out}")
@@ -2062,7 +2062,8 @@ def contributor_points(entries: list[dict[str, Any]], entries_left_out: int = 0)
         cur = tallies.setdefault(group, [0, 0, 0])
         cur[0] += 1
         cur[1] += n_claims
-        cur[2] += w_paper + min(n_claims * w_claim, cap)
+        if n_claims > 0:
+            cur[2] += w_paper + min(n_claims * w_claim, cap)
     rows = [
         {
             "contributor": display_names[group],

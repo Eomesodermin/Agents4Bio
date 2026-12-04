@@ -709,17 +709,30 @@ def _validate_points_doc(pts_doc: Any, repo_root: Path, label: str = "points.jso
         n_claims = int(r["claims"])
         n_points = int(r["points"])
         raw_claim_pts = n_claims * w_claim
-        if n_papers == 1 or raw_claim_pts <= cap:
-            expected_pts = n_papers * w_paper + min(raw_claim_pts, cap)
+        if n_claims == 0:
+            if n_points != 0:
+                raise ValueError(
+                    f"{label} rows[{idx}].points is {r['points']}, expected 0 "
+                    f"from weights {pts_doc['weights']!r} and per-paper claim cap {cap}"
+                )
+        elif n_papers == 1:
+            expected_pts = w_paper + min(raw_claim_pts, cap)
             if n_points != expected_pts:
                 raise ValueError(
                     f"{label} rows[{idx}].points is {r['points']}, expected {expected_pts} "
                     f"from weights {pts_doc['weights']!r} and per-paper claim cap {cap}"
                 )
         else:
-            min_pts = n_papers * w_paper + cap
-            max_pts = n_papers * w_paper + min(raw_claim_pts, n_papers * cap)
-            if n_points < min_pts or n_points > max_pts:
+            k_max = min(n_papers, n_claims)
+            achievable = any(
+                k * w_paper + (k - 1) * min(w_claim, cap) + min((n_claims - k + 1) * w_claim, cap)
+                <= n_points
+                <= k * w_paper + min(raw_claim_pts, k * cap)
+                for k in range(1, k_max + 1)
+            )
+            if not achievable:
+                min_pts = w_paper + min(raw_claim_pts, cap)
+                max_pts = k_max * w_paper + min(raw_claim_pts, k_max * cap)
                 raise ValueError(
                     f"{label} rows[{idx}].points is {r['points']}, expected between {min_pts} and {max_pts} "
                     f"from weights {pts_doc['weights']!r} and per-paper claim cap {cap}"

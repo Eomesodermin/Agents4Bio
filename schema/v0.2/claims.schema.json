@@ -15,23 +15,37 @@
       "const": "0.2"
     },
     "paper_id": {
-      "type": "string"
+      "type": "string",
+      "maxLength": 200
     },
     "claims": {
       "type": "array",
+      "maxItems": 1000,
       "items": {
         "$ref": "#/$defs/claim"
       }
     },
     "citations": {
       "type": "array",
+      "maxItems": 250,
       "items": {
-        "type": "object"
+        "type": "object",
+        "maxProperties": 16,
+        "additionalProperties": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ],
+          "maxLength": 1000
+        }
       }
     },
     "discrepancies": {
       "description": "Places where the paper disagrees with itself or with a repository record. Each holds the two statements as written and where each came from. It holds no verdict.",
       "type": "array",
+      "maxItems": 250,
       "items": {
         "$ref": "#/$defs/discrepancy"
       }
@@ -194,7 +208,8 @@
         "properties": {
           "label": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 200
           }
         }
       },
@@ -229,7 +244,8 @@
             },
             "unit": {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "maxLength": 200
             }
           }
         },
@@ -245,7 +261,8 @@
             },
             "unit": {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "maxLength": 200
             }
           }
         }
@@ -267,7 +284,8 @@
         "properties": {
           "label": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 200
           }
         }
       },
@@ -287,7 +305,8 @@
           },
           "unit": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 200
           }
         },
         "x-reason": "a dose_response or time_course comparison carries a range ({min, max, unit} or {label}), not a single value"
@@ -313,10 +332,12 @@
         },
         "label": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "maxLength": 500
         },
         "id": {
           "type": "string",
+          "maxLength": 200,
           "pattern": "^(?!(UNRESOLVED|PENDING):)\\S+$",
           "x-reason": "an unresolved participant has no id; leave it out and give the label",
           "$ref": "#/$defs/one_line"
@@ -337,22 +358,27 @@
         },
         "unit": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "maxLength": 200
         },
         "defined_as": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "maxLength": 2000
         },
         "source": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "maxLength": 500
         },
         "description": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "maxLength": 2000
         },
         "taxon": {
           "type": "string",
+          "maxLength": 100,
           "pattern": "^NCBITaxon:[0-9]+$",
           "description": "The species of a gene, RNA or protein, given when its context has a host_taxon. Any NCBI Taxonomy identifier is accepted.",
           "$ref": "#/$defs/one_line"
@@ -718,6 +744,7 @@
         "modifications": {
           "type": "array",
           "minItems": 1,
+          "maxItems": 50,
           "items": {
             "type": "object",
             "required": [
@@ -744,6 +771,7 @@
         "isoform": {
           "type": "string",
           "minLength": 1,
+          "maxLength": 200,
           "description": "The isoform, as a label."
         },
         "relative_to_total": {
@@ -900,7 +928,8 @@
         },
         "detail": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "maxLength": 2000
         },
         "dose": {
           "$ref": "#/$defs/quantity"
@@ -1056,6 +1085,7 @@
           "description": "The covariates of an adjusted model. Left out for an unadjusted result.",
           "type": "array",
           "minItems": 1,
+          "maxItems": 100,
           "items": {
             "$ref": "#/$defs/covariate"
           }
@@ -1191,7 +1221,8 @@
       "additionalProperties": false,
       "properties": {
         "claim_id": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 200
         },
         "subject": {
           "$ref": "#/$defs/participant"
@@ -1227,15 +1258,18 @@
             "string",
             "number",
             "null"
-          ]
+          ],
+          "maxLength": 500
         },
         "context_id": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 200
         },
         "conditions": {
           "description": "A set: order carries no meaning.",
           "type": "array",
           "uniqueItems": true,
+          "maxItems": 50,
           "items": {
             "$ref": "#/$defs/condition"
           }
@@ -1262,6 +1296,7 @@
         },
         "qualifiers": {
           "type": "object",
+          "maxProperties": 50,
           "description": "Notes that do not change what the claim means. Never a dose, a time, a condition, a comparison, a significance or a form: those have their own fields ($defs/reserved_qualifier_keys)."
         },
         "notes": {
@@ -1277,10 +1312,12 @@
             {
               "type": "array",
               "minItems": 1,
+              "maxItems": 100,
               "uniqueItems": true,
               "items": {
                 "type": "string",
-                "minLength": 1
+                "minLength": 1,
+                "maxLength": 200
               }
             },
             {
@@ -1307,9 +1344,11 @@
             {
               "type": "array",
               "items": {
-                "type": "string"
+                "type": "string",
+                "maxLength": 200
               },
-              "minItems": 1
+              "minItems": 1,
+              "maxItems": 50
             },
             {
               "$ref": "#/$defs/migration_unknown"
@@ -1322,6 +1361,7 @@
             "object",
             "null"
           ],
+          "maxProperties": 100,
           "description": "Free-form, with these keys defined and checked in a4b.schema_v02: p_value (a number, or {value, relation} with relation below, equal or above), stars (1 to 4), ci ({low, high} and an optional level), numerator and denominator (counts), read_from_figure and approximate (true or false). Every other key is allowed."
         },
         "rests_on": {
@@ -1347,31 +1387,36 @@
           ],
           "properties": {
             "section": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 500
             },
             "figure_or_table": {
               "type": [
                 "string",
                 "null"
-              ]
+              ],
+              "maxLength": 500
             },
             "quote": {
               "type": [
                 "string",
                 "null"
-              ]
+              ],
+              "maxLength": 4000
             },
             "sentence_sha256": {
               "type": [
                 "string",
                 "null"
-              ]
+              ],
+              "maxLength": 128
             },
             "short_anchor": {
               "type": [
                 "string",
                 "null"
-              ]
+              ],
+              "maxLength": 500
             }
           }
         }
@@ -1908,6 +1953,7 @@
       "description": "Text a field never leaves blank: at least one character that is not a space or a line break.",
       "type": "string",
       "minLength": 1,
+      "maxLength": 2000,
       "pattern": "\\S",
       "x-reason": "this field holds words, not only spaces or line breaks"
     },
@@ -1943,9 +1989,11 @@
           "description": "The claims the disagreement touches. Each is a claim_id in this file (checked in a4b.schema_v02).",
           "type": "array",
           "uniqueItems": true,
+          "maxItems": 100,
           "items": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 200
           }
         }
       }
@@ -1972,15 +2020,18 @@
           },
           "repository": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 500
           },
           "accession": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 500
           },
           "field": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 500
           }
         }
       },

@@ -23,7 +23,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from a4b import catalogue, cli, paper_search, paper_text, site
-from a4b.grounding import MAX_ANCHOR_WORDS, sentence_locator
+from a4b.grounding import MAX_ANCHOR_WORDS, sentence_locator, word_runs
 from a4b.paper_check_v02 import MAX_ENTRY_FILE_BYTES, check_entry
 from a4b.paper_search import reuse_licence
 
@@ -554,20 +554,18 @@ COPIES: dict[str, tuple[str, Callable[[dict[str, Any]], Any]]] = {
         "claims.yaml: $.claims[0].notes", lambda d: _claim(d, "K152.c01").update(notes=", ".join(RUN.split()))),
     "slash-joined words": (
         "claims.yaml: $.claims[0].notes", lambda d: _claim(d, "K152.c01").update(notes="/".join(RUN.split()))),
-    "zero-width space in word": (
-        "claims.yaml: $.claims[0].notes",
-        lambda d: _claim(d, "K152.c01").update(notes=RUN.replace("fixture", "fix\u200bture"))),
-    "word joiner in word": (
-        "claims.yaml: $.claims[0].notes",
-        lambda d: _claim(d, "K152.c01").update(notes=RUN.replace("fixture", "fix\u2060ture"))),
-    "soft hyphen in word": (
-        "claims.yaml: $.claims[0].notes",
-        lambda d: _claim(d, "K152.c01").update(notes=RUN.replace("fixture", "fix\u00adture"))),
     "fi ligature in word": (
         "claims.yaml: $.claims[0].notes",
         lambda d: _claim(d, "K152.c01").update(notes=RUN.replace("fixture", "\ufb01xture"))),
     "a statement read from a figure": (
         "claims.yaml: $.discrepancies[0].statements[0].quote", lambda d: _with_figure_discrepancy(d, RUN)),
+}
+
+
+INVISIBLE_COPIES: dict[str, str] = {
+    "zero-width space in word": RUN.replace("fixture", "fix\u200bture"),
+    "word joiner in word": RUN.replace("fixture", "fix\u2060ture"),
+    "soft hyphen in word": RUN.replace("fixture", "fix\u00adture"),
 }
 
 
@@ -596,6 +594,24 @@ def test_nine_words_of_the_paper_in_any_field_are_refused(tmp_path, where, statu
         f"{path}: the paper is {status}, which does not permit reuse, so no field holds 9 or more consecutive words of "
         "its text; write this in your own words"
     ]
+
+
+@pytest.mark.parametrize("status", ["free_to_read_no_reuse", "closed_access"])
+@pytest.mark.parametrize("kind", list(INVISIBLE_COPIES))
+def test_invisible_format_chars_caught_by_word_runs_and_refused_at_format(tmp_path, kind, status) -> None:
+    text = INVISIBLE_COPIES[kind]
+    assert word_runs(text, MAX_ANCHOR_WORDS + 1) & word_runs(PAPER_TEXT, MAX_ANCHOR_WORDS + 1, paper=True)
+
+    def edit(docs: dict[str, Any]) -> None:
+        _hashed(docs)
+        _claim(docs, "K152.c01")["notes"] = text
+
+    text_file = tmp_path / "paper.txt"
+    text_file.write_text(PAPER_TEXT, encoding="utf-8")
+    out = check_entry(make_entry(tmp_path, status, edit), text_file)
+    assert out["result"] == "refused"
+    assert [e["kind"] for e in out["errors"]] == ["FORMAT"]
+    assert "disallowed control or format character" in out["errors"][0]["message"]
 
 
 def test_eight_words_of_the_paper_and_words_in_another_order_pass(tmp_path) -> None:

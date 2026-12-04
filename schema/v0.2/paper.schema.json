@@ -19,10 +19,12 @@
       "const": "0.2"
     },
     "registry_version": {
-      "type": "string"
+      "type": "string",
+      "maxLength": 200
     },
     "paper_id": {
       "type": "string",
+      "maxLength": 200,
       "pattern": "^(PMC[0-9A-Z_]+|PMID[0-9]+|DOI_[A-Za-z0-9_]+)$",
       "$ref": "claims.schema.json#/$defs/one_line"
     },
@@ -41,23 +43,27 @@
       "type": [
         "string",
         "null"
-      ]
+      ],
+      "maxLength": 500
     },
     "pmcid": {
       "type": [
         "string",
         "null"
-      ]
+      ],
+      "maxLength": 500
     },
     "doi": {
       "type": [
         "string",
         "null"
-      ]
+      ],
+      "maxLength": 500
     },
     "title": {
       "type": "string",
-      "minLength": 5
+      "minLength": 5,
+      "maxLength": 1000
     },
     "year": {
       "type": "integer",
@@ -68,7 +74,8 @@
       "type": [
         "string",
         "null"
-      ]
+      ],
+      "maxLength": 500
     },
     "access_status": {
       "enum": [
@@ -81,13 +88,15 @@
       "type": [
         "string",
         "null"
-      ]
+      ],
+      "maxLength": 500
     },
     "preprint_of": {
       "type": [
         "string",
         "null"
-      ]
+      ],
+      "maxLength": 500
     },
     "retracted": {
       "type": "boolean",
@@ -103,13 +112,16 @@
       ],
       "properties": {
         "contributor": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 200
         },
         "agent": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 200
         },
         "model": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 200
         }
       }
     },

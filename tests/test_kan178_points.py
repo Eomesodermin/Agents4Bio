@@ -213,7 +213,7 @@ def test_points_counts_casefold_merge_padding_ordering_and_v01_left_out(
     e6 = _write_v02_entry(papers_root, "PMC0000706", 1, contributor="fake_acct_beta")
     e7 = _write_v02_entry(papers_root, "PMC0000707", 12, contributor="fake_acct_alpha")
     e8 = _write_v02_entry(papers_root, "PMC0000708", 12, contributor="Fake_Acct_Alpha2")
-    # Review v0.2 entry with 0 claims -> 1 paper, 0 claims, 10 points
+    # Review v0.2 entry with 0 claims -> 1 paper, 0 claims, 0 points (no paper bonus without claims)
     e9 = _write_v02_entry(papers_root, "PMC0000709", 0, contributor="fake_acct_review", kind="review")
     # Legacy v0.1 entry -> left out of format 0.2 points, counted in counts.entries_left_out
     _write_v01_entry(papers_root, "PMC0000799", contributor="fake_acct_v01_only")
@@ -242,7 +242,7 @@ def test_points_counts_casefold_merge_padding_ordering_and_v01_left_out(
         {"contributor": "fake_acct_alpha", "contributor_label": "fake_acct_alpha", "papers": 1, "claims": 12, "points": 22},
         {"contributor": "Fake_Acct_Alpha2", "contributor_label": "Fake_Acct_Alpha2", "papers": 1, "claims": 12, "points": 22},
         {"contributor": "fake_acct_beta", "contributor_label": "fake_acct_beta", "papers": 2, "claims": 2, "points": 22},
-        {"contributor": "fake_acct_review", "contributor_label": "fake_acct_review", "papers": 1, "claims": 0, "points": 10},
+        {"contributor": "fake_acct_review", "contributor_label": "fake_acct_review", "papers": 1, "claims": 0, "points": 0},
     ]
     assert pts_direct["weights"] == {"paper": 10, "claim": 1}
     assert pts_direct["rows"] == expected_rows
@@ -250,7 +250,7 @@ def test_points_counts_casefold_merge_padding_ordering_and_v01_left_out(
         "contributors": 6,
         "papers": 9,
         "claims": 34,
-        "points": 124,
+        "points": 114,
         "entries_left_out": 1,
     }
 
@@ -261,7 +261,7 @@ def test_points_counts_casefold_merge_padding_ordering_and_v01_left_out(
         "contributors": 6,
         "papers": 9,
         "claims": 34,
-        "points": 124,
+        "points": 114,
         "entries_left_out": 1,
     }
     assert json.loads((exp_dir / "index.json").read_text(encoding="utf-8"))["points"] == "points.json"
@@ -275,7 +275,7 @@ def test_points_counts_casefold_merge_padding_ordering_and_v01_left_out(
         built_at="2026-12-04 08:30 UTC",
     )
     assert build_summary["counts"]["contributors_with_points"] == 6
-    assert build_summary["counts"]["total_points"] == 124
+    assert build_summary["counts"]["total_points"] == 114
 
     points_html = (site_dir / "points" / "index.html").read_text(encoding="utf-8")
     home_html = (site_dir / "index.html").read_text(encoding="utf-8")
@@ -292,7 +292,7 @@ def test_points_counts_casefold_merge_padding_ordering_and_v01_left_out(
         ("fake_acct_alpha", "1", "12", "22"),
         ("Fake_Acct_Alpha2", "1", "12", "22"),
         ("fake_acct_beta", "2", "2", "22"),
-        ("fake_acct_review", "1", "0", "10"),
+        ("fake_acct_review", "1", "0", "0"),
     ]
     left_out_sentence = "1 entry not in format 0.2 (format 0.1) is left out of this count."
     for sec in (points_sec, home_contrib_sec):
@@ -675,17 +675,18 @@ def test_per_paper_claim_points_cap_and_validation(
             ],
         }
 
-    # Valid multi-paper capped cases accepted (including 1 paper with 150 claims + 1 paper with 0 claims -> 120)
-    for valid_args in ((1, 250, 110), (2, 170, 140), (2, 150, 120), (2, 300, 220)):
+    # Valid multi-paper capped cases accepted (including 1 paper with 150 claims + 1 paper with 0 claims -> 110)
+    for valid_args in ((1, 0, 0), (1, 250, 110), (2, 170, 140), (2, 150, 110), (2, 150, 121), (2, 300, 220)):
         doc = _single_row_doc(*valid_args)
         assert web_build._validate_points_doc(doc, REPO_ROOT) == doc
 
     # Impossible points rejected:
+    # - 0-claim entry with non-zero bonus
     # - uncapped single-paper > 110
     # - multi-paper > 10 * papers + claims (even when <= 110 * papers)
     # - multi-paper > 110 * papers
-    # - points < 10 * papers when papers > 0
-    # - multi-paper under-count below min achievable (2 papers, 150 claims -> min 120)
-    for bad_args in ((1, 250, 260), (2, 150, 171), (2, 300, 221), (2, 5, 19), (2, 150, 115), (2, 150, 119)):
+    # - unachievable split between active papers
+    # - multi-paper under-count below min achievable (2 papers, 150 claims -> min 110)
+    for bad_args in ((1, 0, 10), (1, 250, 260), (2, 150, 171), (2, 300, 221), (2, 5, 19), (2, 150, 109), (2, 150, 115), (2, 150, 119)):
         with pytest.raises(ValueError, match="expected"):
             web_build._validate_points_doc(_single_row_doc(*bad_args), REPO_ROOT)

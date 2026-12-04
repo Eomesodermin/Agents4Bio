@@ -17,22 +17,26 @@
       "const": "0.2"
     },
     "paper_id": {
-      "type": "string"
+      "type": "string",
+      "maxLength": 200
     },
     "models": {
       "type": "array",
+      "maxItems": 500,
       "items": {
         "$ref": "#/$defs/model"
       }
     },
     "contexts": {
       "type": "array",
+      "maxItems": 500,
       "items": {
         "$ref": "#/$defs/context"
       }
     },
     "experiments": {
       "type": "array",
+      "maxItems": 500,
       "items": {
         "$ref": "#/$defs/experiment"
       }
@@ -44,6 +48,7 @@
       "anyOf": [
         {
           "type": "string",
+          "maxLength": 100,
           "pattern": "^NCBITaxon:[0-9]+$",
           "$ref": "claims.schema.json#/$defs/one_line"
         },
@@ -108,6 +113,7 @@
         },
         "site": {
           "type": "array",
+          "maxItems": 50,
           "items": {
             "$ref": "#/$defs/anatomy_participant"
           }
@@ -121,10 +127,12 @@
           "properties": {
             "label": {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "maxLength": 500
             },
             "cell_type": {
               "type": "array",
+              "maxItems": 50,
               "items": {
                 "$ref": "#/$defs/cell_type_participant"
               }
@@ -238,13 +246,15 @@
       "properties": {
         "model_id": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "maxLength": 200
         },
         "taxon": {
           "$ref": "#/$defs/taxon"
         },
         "perturbations": {
           "type": "array",
+          "maxItems": 50,
           "items": {
             "$ref": "claims.schema.json#/$defs/perturbation"
           }
@@ -254,6 +264,7 @@
         },
         "models_disease": {
           "type": "array",
+          "maxItems": 50,
           "items": {
             "type": "object",
             "required": [
@@ -269,6 +280,7 @@
               "quote": {
                 "type": "string",
                 "minLength": 1,
+                "maxLength": 4000,
                 "description": "The authors' sentence presenting this system as a model of the disease."
               }
             }
@@ -290,11 +302,13 @@
       "additionalProperties": false,
       "properties": {
         "context_id": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 200
         },
         "model_id": {
           "type": "string",
           "minLength": 1,
+          "maxLength": 200,
           "description": "The model this context belongs to. A patient sample has none."
         },
         "taxon": {
@@ -308,10 +322,12 @@
           "type": [
             "string",
             "null"
-          ]
+          ],
+          "maxLength": 500
         },
         "anatomy": {
           "type": "array",
+          "maxItems": 50,
           "items": {
             "$ref": "#/$defs/anatomy_participant"
           },
@@ -321,10 +337,12 @@
           "type": [
             "string",
             "null"
-          ]
+          ],
+          "maxLength": 500
         },
         "cell_type": {
           "type": "array",
+          "maxItems": 50,
           "items": {
             "$ref": "#/$defs/cell_type_participant"
           },
@@ -369,7 +387,8 @@
           ]
         },
         "age_or_stage": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 500
         },
         "disease_state": {
           "description": "The state of the sample itself, for a sample from a patient or from an animal that has the disease without being engineered to: a participant of kind disease (a label, and an id when one resolved; a disease with no standard term is written by its label alone), the word healthy, or null when not stated. An engineered model records its disease on the model.",
@@ -411,15 +430,18 @@
       "additionalProperties": false,
       "properties": {
         "experiment_id": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 200
         },
         "locator": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 500
         },
         "assay": {
           "description": "An OBI or EFO assay identifier, or UNRESOLVED:<words> as in version 0.1. Assays are not participants, and the note does not restate this field.",
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "maxLength": 500
         },
         "design": {
           "enum": [
@@ -439,7 +461,8 @@
           ]
         },
         "context_id": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 200
         },
         "variable": {
           "description": "The perturbation the experiment applies. It carries its own delivery unless it repeats one of the perturbations of its context's model, whose delivery then applies; a drug given to a knockout mouse carries its own. a4b.schema_v02 checks this, since it reads the model and the context.",
@@ -479,7 +502,8 @@
           "type": [
             "integer",
             "string"
-          ]
+          ],
+          "maxLength": 200
         },
         "reported_unit": {
           "enum": [
@@ -516,13 +540,15 @@
               "type": [
                 "string",
                 "null"
-              ]
+              ],
+              "maxLength": 500
             }
           }
         },
         "datasets": {
           "description": "The datasets the experiment used, each named once (checked in a4b.schema_v02).",
           "type": "array",
+          "maxItems": 100,
           "items": {
             "$ref": "#/$defs/dataset"
           }
@@ -556,6 +582,7 @@
         "dataset_id": {
           "description": "The bare accession, or a registered name for a cohort with no accession. The pattern is the rule. The whitespace guard is there because the Python regex library lets $ match before a final line break. An id that ends in a version number gets its own reason.",
           "type": "string",
+          "maxLength": 200,
           "if": {
             "type": "string",
             "pattern": "\\.v?[0-9]+(\\.p[0-9]+)?$"

@@ -21,6 +21,7 @@ import re
 import stat
 import sys
 import traceback
+import unicodedata
 from collections.abc import Iterator
 from typing import Any, NoReturn
 
@@ -42,7 +43,20 @@ USAGE_EXIT = 3
 OPEN_ACCESS = "open_access_reuse"
 CLOSED_ACCESS = "closed_access"
 MAX_ENTRY_FILE_BYTES = 5_000_000
+MAX_STRING_LENGTH = 4_000
+MAX_COLLECTION_ITEMS = 1_000
+MAX_NESTING_DEPTH = 16
+MAX_TOTAL_NODES = 100_000
 EMPTY_SENTENCE_SHA256 = sentence_sha256("")
+_ALLOWED_CONTROL = frozenset({"\n", "\r", "\t"})
+_ALLOWED_MATH_FORMAT = frozenset({"\u2061", "\u2062", "\u2063", "\u2064"})
+_SUPP_PREFIX_RE = re.compile(
+    r"(?i)\b(?:supplementary|supplemental|additional\s+file(?:\s+\d+)?|appendix|extended\s+data|supporting\s+information)\b"
+)
+_FIG_TABLE_MENTION_RE = re.compile(
+    r"(?i)\b(figures?|figs?\.?|tables?)\s+([0-9][A-Za-z0-9,\s&\-–—.]*?)(?=\s*(?:\band\s+)?\b(?:figures?|figs?\.?|tables?)\b|$)"
+)
+_LABEL_LINE_RE = re.compile(r"^\[([^\[\]\n]+)\]$", re.MULTILINE)
 
 
 class UsageError(Exception):
@@ -75,9 +89,61 @@ class _NoAliasLoader(yaml.SafeLoader):
         return super().compose_node(parent, index)
 
 
+def _is_disallowed_char(ch: str) -> bool:
+    if ch in _ALLOWED_CONTROL or ch in _ALLOWED_MATH_FORMAT:
+        return False
+    code = ord(ch)
+    if (
+        0x180B <= code <= 0x180D
+        or code == 0x180F
+        or 0xFE00 <= code <= 0xFE0F
+        or 0xE0100 <= code <= 0xE01EF
+    ):
+        return True
+    return unicodedata.category(ch) in {"Cc", "Cf", "Cs", "Co"}
+
+
+def _first_disallowed_char(text: str) -> tuple[int, str] | None:
+    if not any(_is_disallowed_char(ch) for ch in set(text)):
+        return None
+    for idx, ch in enumerate(text):
+        if _is_disallowed_char(ch):
+            return idx, ch
+    return None
+
+
+def _disallowed_char_in_doc(doc: Any, label: str) -> str | None:
+    stack: list[tuple[Any, str]] = [(doc, "$")]
+    while stack:
+        val, path = stack.pop()
+        if isinstance(val, str):
+            hit = _first_disallowed_char(val)
+            if hit is not None:
+                _, ch = hit
+                return (
+                    f"{label}: {path} contains disallowed control or format character "
+                    f"U+{ord(ch):04X} ({unicodedata.name(ch, 'UNKNOWN')})"
+                )
+        elif isinstance(val, dict):
+            for key, item in val.items():
+                if isinstance(key, str):
+                    hit = _first_disallowed_char(key)
+                    if hit is not None:
+                        _, ch = hit
+                        return (
+                            f"{label}: {path} key contains disallowed control or format character "
+                            f"U+{ord(ch):04X} ({unicodedata.name(ch, 'UNKNOWN')})"
+                        )
+                stack.append((item, f"{path}.{key}"))
+        elif isinstance(val, list):
+            for i, item in enumerate(val):
+                stack.append((item, f"{path}[{i}]"))
+    return None
+
+
 def _read_entry_file(name: str, path: Path) -> tuple[Any, str | None]:
     """(document, problem) for one entry file, refusing a link, a file that is not regular, a file over the size
-    limit and aliases before any object is built."""
+    limit, disallowed control/BiDi/format characters, and aliases before any object is built."""
     label = f"{name}.yaml"
     try:
         mode = os.lstat(path).st_mode
@@ -94,15 +160,28 @@ def _read_entry_file(name: str, path: Path) -> tuple[Any, str | None]:
     if len(raw) > MAX_ENTRY_FILE_BYTES:
         return None, f"{label}: is larger than {MAX_ENTRY_FILE_BYTES} bytes"
     try:
-        return yaml.load(raw.decode("utf-8"), Loader=_NoAliasLoader), None
+        text = raw.decode("utf-8")
     except UnicodeDecodeError as exc:
         return None, f"{label}: not UTF-8 text (byte {exc.start}: {exc.reason})"
+    hit = _first_disallowed_char(text)
+    if hit is not None:
+        idx, ch = hit
+        return None, (
+            f"{label}: contains disallowed control or format character "
+            f"U+{ord(ch):04X} ({unicodedata.name(ch, 'UNKNOWN')}) at character {idx}"
+        )
+    try:
+        doc = yaml.load(text, Loader=_NoAliasLoader)
     except _AliasUsed:
         return None, f"{label}: YAML aliases are not used in entries; write each value out"
     except RecursionError:
         return None, f"{label}: nested too deeply"
     except (yaml.YAMLError, ValueError) as exc:
         return None, f"{label}: invalid YAML: {exc}"
+    char_problem = _disallowed_char_in_doc(doc, label)
+    if char_problem:
+        return None, char_problem
+    return doc, None
 
 
 def _load_entry(entry_dir: Path) -> tuple[dict[str, Any], list[str]]:
@@ -384,6 +463,101 @@ def _get_text(entry: dict[str, Any], text: str | None, fetch: bool) -> tuple[str
     return fetched, source, None, ids
 
 
+def _extract_fig_table_refs(text: str) -> set[tuple[str, int]]:
+    refs: set[tuple[str, int]] = set()
+    for clause in re.split(r"[;]", text):
+        for m in _FIG_TABLE_MENTION_RE.finditer(clause):
+            last_sep = max(
+                clause.rfind(",", 0, m.start()),
+                clause.rfind(" and ", 0, m.start()),
+                clause.rfind("&", 0, m.start()),
+            )
+            segment_prefix = clause[last_sep + 1 : m.start()] if last_sep >= 0 else clause[: m.start()]
+            if _SUPP_PREFIX_RE.search(segment_prefix):
+                continue
+            if re.match(r"^\s*[—–-]\s*(?:figure|table)\s+supplement\b", clause[m.end():], re.I):
+                continue
+            kind = "table" if m.group(1).lower().startswith("table") else "figure"
+            for num in re.findall(r"(?<![A-Za-z0-9])([0-9]+)", m.group(2)):
+                refs.add((kind, int(num)))
+    return refs
+
+
+def _figure_label_problems(claims: list[dict[str, Any]], text: str) -> list[str]:
+    """When the article text includes XML-derived [Figure N]/[Table N] labels, check main figure/table references."""
+    available: set[tuple[str, int]] = set()
+    for label in _LABEL_LINE_RE.findall(text):
+        available |= _extract_fig_table_refs(label)
+    if not available:
+        return []
+    problems: list[str] = []
+    for claim in claims:
+        if claim["rests_on"] not in ("figure", "both"):
+            continue
+        fot = (claim["locator"].get("figure_or_table") or "").strip()
+        missing = sorted(_extract_fig_table_refs(fot) - available)
+        if missing:
+            names = ", ".join(f"{kind.title()} {num}" for kind, num in missing)
+            problems.append(
+                f"{claim['claim_id']}: locator.figure_or_table {fot!r} names {names}, "
+                "which does not appear in the article's figure or table labels"
+            )
+    return problems
+
+
+def _submission_problems(entry: dict[str, Any]) -> list[str]:
+    problems: list[str] = []
+    paper = entry["paper"]
+    if paper.get("kind") == "review":
+        problems.append(
+            "paper.yaml: $.kind: 'review' entries are not accepted for submission; "
+            "reviews yield no claims (docs/PROCEDURE.md step 1)"
+        )
+    if not entry["claims"]["claims"]:
+        problems.append("claims.yaml: $.claims: at least 1 claim is required; entries with zero claims are not accepted")
+    if paper.get("access_status") == OPEN_ACCESS and entry["claims"].get("citations"):
+        problems.append("claims.yaml: $.citations: citations are only for review entries, which are not accepted")
+    prov = paper.get("provenance")
+    contrib = prov.get("contributor") if isinstance(prov, dict) else None
+    if isinstance(contrib, str) and not contrib.isprintable():
+        problems.append("paper.yaml: $.provenance.contributor: contains non-printable characters")
+
+    total_nodes = 0
+    for name, doc in entry.items():
+        stack: list[tuple[Any, str, int]] = [(doc, "$", 0)]
+        while stack:
+            val, path, depth = stack.pop()
+            total_nodes += 1
+            if total_nodes > MAX_TOTAL_NODES:
+                problems.append(f"{name}.yaml: {path}: entry exceeds {MAX_TOTAL_NODES} items")
+                return problems
+            if depth > MAX_NESTING_DEPTH:
+                problems.append(f"{name}.yaml: {path}: nested deeper than {MAX_NESTING_DEPTH} levels")
+                return problems
+            if isinstance(val, str):
+                if len(val) > MAX_STRING_LENGTH:
+                    problems.append(
+                        f"{name}.yaml: {path}: length {len(val)} exceeds {MAX_STRING_LENGTH} characters"
+                    )
+            elif isinstance(val, dict):
+                if len(val) > MAX_COLLECTION_ITEMS:
+                    problems.append(f"{name}.yaml: {path}: has {len(val)} keys (limit {MAX_COLLECTION_ITEMS})")
+                    continue
+                for k, v in val.items():
+                    if isinstance(k, str) and len(k) > MAX_STRING_LENGTH:
+                        problems.append(
+                            f"{name}.yaml: {path}: key length {len(k)} exceeds {MAX_STRING_LENGTH} characters"
+                        )
+                    stack.append((v, f"{path}.{k}", depth + 1))
+            elif isinstance(val, list):
+                if len(val) > MAX_COLLECTION_ITEMS:
+                    problems.append(f"{name}.yaml: {path}: has {len(val)} items (limit {MAX_COLLECTION_ITEMS})")
+                    continue
+                for i, v in enumerate(val):
+                    stack.append((v, f"{path}[{i}]", depth + 1))
+    return problems
+
+
 def _format_problems(entry: dict[str, Any], file_problems: list[str]) -> list[str]:
     old = _old_format(entry.get("paper"))
     if old:
@@ -391,7 +565,12 @@ def _format_problems(entry: dict[str, Any], file_problems: list[str]) -> list[st
     if file_problems:
         return file_problems
     try:
-        return validate_entry_docs(entry) or _identifier_problems(entry["paper"]) + _licence_problems(entry["paper"])
+        return (
+            validate_entry_docs(entry)
+            or _submission_problems(entry)
+            + _identifier_problems(entry["paper"])
+            + _licence_problems(entry["paper"])
+        )
     except RecursionError:
         return ["entry: nested too deeply"]
 
@@ -437,6 +616,8 @@ def check_entry(entry_dir: Path, text_file: Path | None = None, fetch: bool = Tr
             out["identity"] = "checked against the article's own identifiers"
     if text is not None:
         for problem in _quote_problems(entry, text):
+            error("QUOTE", problem)
+        for problem in _figure_label_problems(entry["claims"]["claims"], text):
             error("QUOTE", problem)
         if entry["paper"]["access_status"] != OPEN_ACCESS and not out["errors"]:
             for problem in _copied_text_problems(entry, text):
