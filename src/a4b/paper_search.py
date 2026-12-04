@@ -3,6 +3,10 @@
 Nothing is indexed or cached here. Each call asks Europe PMC for the topic plus fixed filters and keeps a short list of
 metadata fields per paper. The abstract and every other free-text field of the response are dropped.
 
+Unless told otherwise, the command also asks GitHub which of the papers found are entered on the main branch of the
+public repository or claimed by an open pull request there. Whatever GitHub answers is used only to test whether a PMCID
+that Europe PMC returned is in a set. No text from it is printed and no URL from it is followed.
+
 `priority_sets.yaml`, beside this module, names topic queries worth working through first.
 """
 
@@ -11,7 +15,9 @@ from __future__ import annotations
 import http.client
 from importlib import resources
 import json
+import os
 from pathlib import Path
+import random
 import re
 import time
 import urllib.error
@@ -49,6 +55,17 @@ IDENTIFIER = re.compile(r"[^\s\x00-\x1f\x7f-\x9f]+")
 CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f]")
 COLUMNS = ["pmcid", "pmid", "doi", "year", "journal", "licence", "access_status", "preprint", "has_suppl", "has_data",
            "has_accessions", "title"]
+UPSTREAM_REPO = "Harlan144/Agents4Bio"
+GITHUB_API = "https://api.github.com"
+# Without a token GitHub allows 60 requests an hour per address: two listings before the search, then shard folders.
+UPSTREAM_REQUESTS = 3
+UPSTREAM_PULLS = 100
+UPSTREAM_PMCID = re.compile(r"PMC[0-9]{1,12}")
+UPSTREAM_SHARD = re.compile(r"PMC[0-9]{1,4}")
+PULL_TITLE = re.compile(r"(PMC[0-9]{1,12}):")
+TOKEN = re.compile(r"[\x21-\x7e]+")
+ORDERS = ("shuffled", "relevance")
+SHUFFLE_BLOCK = 25
 
 
 _VERSION = r"[0-9]+(?:\.[0-9]+)?"
@@ -265,11 +282,115 @@ def _page(query: str, cursor: str, size: int) -> dict:
     return payload
 
 
-def search(topic: str, limit: int, papers_root: str | Path, access: str = "reuse") -> dict:
-    """Up to `limit` papers not yet entered, most relevant first, then the entered papers met on the way, marked.
+class _UpstreamUnavailable(Exception):
+    """GitHub did not give a usable answer. The message is built here and never holds text from the response."""
+
+
+def _github(path: str) -> object:
+    """The JSON GitHub's REST API gives for `path` of UPSTREAM_REPO, without following a redirect.
+
+    A token in GITHUB_TOKEN or GH_TOKEN is sent, to GITHUB_API only."""
+    headers = {"User-Agent": catalogue.USER_AGENT, "Accept": "application/vnd.github+json"}
+    token = (os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or "").strip()
+    if token:
+        if not TOKEN.fullmatch(token):
+            raise _UpstreamUnavailable("the GitHub token in the environment is not printable ASCII without spaces")
+        headers["Authorization"] = f"Bearer {token}"
+    request = urllib.request.Request(f"{GITHUB_API}/repos/{UPSTREAM_REPO}/{path}", headers=headers)
+    try:
+        with urllib.request.build_opener(_RefuseRedirect).open(request, timeout=30) as response:
+            body = response.read(MAX_RESPONSE_BYTES + 1)
+    except urllib.error.HTTPError as e:
+        limit = ", which is how it refuses past its hourly request limit" if e.code in (403, 429) else ""
+        raise _UpstreamUnavailable(f"GitHub answered {e.code}{limit}") from None
+    except (OSError, http.client.HTTPException) as e:
+        raise _UpstreamUnavailable(f"GitHub could not be reached, {type(e).__name__}") from None
+    if len(body) > MAX_RESPONSE_BYTES:
+        raise _UpstreamUnavailable(f"GitHub's answer was larger than {MAX_RESPONSE_BYTES} bytes")
+    try:
+        return json.loads(body)
+    except ValueError:
+        raise _UpstreamUnavailable("GitHub's answer was not JSON") from None
+
+
+def _folders(path: str, pattern: re.Pattern) -> set[str]:
+    """The folders directly inside `path` on upstream main whose names match `pattern` in full."""
+    payload = _github(f"git/trees/main:{path}")
+    if not isinstance(payload, dict) or not isinstance(payload.get("tree"), list) or payload.get("truncated"):
+        raise _UpstreamUnavailable(f"GitHub's listing of {path} was cut short or not a listing")
+    return {e["path"] for e in payload["tree"] if isinstance(e, dict) and e.get("type") == "tree"
+            and isinstance(e.get("path"), str) and pattern.fullmatch(e["path"])}
+
+
+def _claimed() -> tuple[set[str], bool]:
+    """The PMCIDs that open pull requests on upstream claim, by a branch named PMC<id> or a title "PMC<id>: ...", and
+    whether the one page read was full, so that older pull requests were not read."""
+    pulls = _github(f"pulls?state=open&sort=created&direction=desc&per_page={UPSTREAM_PULLS}")
+    if not isinstance(pulls, list) or not all(isinstance(p, dict) for p in pulls):
+        raise _UpstreamUnavailable("GitHub's list of open pull requests was not a list")
+    claimed = set()
+    for pull in pulls:
+        head, title = pull.get("head"), pull.get("title")
+        branch = head.get("ref") if isinstance(head, dict) else None
+        if isinstance(branch, str) and UPSTREAM_PMCID.fullmatch(branch):
+            claimed.add(branch)
+        if isinstance(title, str) and (m := PULL_TITLE.match(title)):
+            claimed.add(m.group(1))
+    return claimed, len(pulls) >= UPSTREAM_PULLS
+
+
+class _Upstream:
+    """What UPSTREAM_REPO holds, read in at most UPSTREAM_REQUESTS requests.
+
+    Two requests are made at once: the open pull requests and the shard folders of papers/ on main. If either fails,
+    nothing from upstream is used. A shard's own listing is read only when a paper found sits in a shard that exists
+    upstream, while requests remain. Papers in a shard that was not read stay open and are counted in `unchecked`."""
+
+    def __init__(self):
+        self.state = {"repo": UPSTREAM_REPO, "status": "checked", "reason": None, "entered": 0, "claimed": 0,
+                      "unchecked": 0, "pulls_cut": False}
+        self.requests_left = UPSTREAM_REQUESTS - 2
+        self.listed: dict[str, set[str]] = {}
+        try:
+            self.claimed, self.state["pulls_cut"] = _claimed()
+            self.shards = _folders("papers", UPSTREAM_SHARD)
+        except _UpstreamUnavailable as e:
+            self.claimed, self.shards = set(), set()
+            self.state.update(status="unavailable", reason=str(e))
+
+    def status(self, pmcid: str) -> str:
+        shard = pmcid[:7]
+        in_shard = bool(UPSTREAM_PMCID.fullmatch(pmcid)) and shard in self.shards
+        if in_shard and shard not in self.listed and self.requests_left > 0:
+            self.requests_left -= 1
+            try:
+                self.listed[shard] = _folders(f"papers/{shard}", UPSTREAM_PMCID)
+            except _UpstreamUnavailable as e:
+                self.requests_left = 0
+                self.state["reason"] = str(e)
+        if pmcid in self.listed.get(shard, ()):
+            self.state["entered"] += 1
+            return "entered"
+        if pmcid in self.claimed:
+            self.state["claimed"] += 1
+            return "claimed"
+        self.state["unchecked"] += in_shard and shard not in self.listed
+        return "open"
+
+
+def search(topic: str, limit: int, papers_root: str | Path, access: str = "reuse", *, order: str = "relevance",
+           seed: int | None = None, upstream: bool = False) -> dict:
+    """Up to `limit` papers not yet entered or claimed, then the entered and claimed papers met on the way, marked.
 
     Paging goes on until `limit` open papers are found, the hits run out, or MAX_PAGES pages have been read; the last
-    case sets `page_cap_reached`. `shown` counts the open papers and `entered` the entered ones."""
+    case sets `page_cap_reached`. `shown` counts the open papers, `entered` the entered ones and `claimed` those an
+    open pull request on UPSTREAM_REPO claims. With `upstream`, GitHub is asked what UPSTREAM_REPO holds; without it
+    only papers under papers_root count as entered.
+
+    Order "relevance" lists the open papers most relevant first. Order "shuffled" shuffles each run of SHUFFLE_BLOCK
+    of them, with `seed` when it is given, so that agents reading the same table spread over its rows."""
+    if order not in ORDERS:
+        raise SearchError(f"--order must be one of {list(ORDERS)}, not {order!r}")
     if type(limit) is not int:
         raise SearchError(f"--limit must be a whole number, not {limit!r}")
     if limit < 1:
@@ -278,10 +399,11 @@ def search(topic: str, limit: int, papers_root: str | Path, access: str = "reuse
         raise SearchError(f"--limit must be at most {MAX_LIMIT}")
     query = build_query(topic, access)
     entered = entered_ids(papers_root)
+    remote = _Upstream() if upstream else None
     rows: list[dict] = []
     cursor, hit_count, capped = "*", None, False
     for _ in range(MAX_PAGES):
-        any_entered = any(r["status"] == "entered" for r in rows)
+        any_entered = any(r["status"] != "open" for r in rows)
         payload = _page(query, cursor, PAGE_SIZE if any_entered else min(PAGE_SIZE, limit - len(rows)))
         results = payload["resultList"]["result"]
         if hit_count is None:
@@ -293,9 +415,12 @@ def search(topic: str, limit: int, papers_root: str | Path, access: str = "reuse
                 break
             row = _row(record, access)
             keys = {id_key(row[k]) for k in ("pmcid", "pmid", "doi") if row[k]}
-            row["status"] = "entered" if keys & entered else "open"
-            # An entered paper is listed but does not take one of the `limit` places.
-            limit += row["status"] == "entered"
+            if keys & entered:
+                row["status"] = "entered"
+            else:
+                row["status"] = remote.status(row["pmcid"]) if remote else "open"
+            # An entered or claimed paper is listed but does not take one of the `limit` places.
+            limit += row["status"] != "open"
             rows.append(row)
         following = payload.get("nextCursorMark")
         if len(rows) >= min(limit, hit_count) or not results or not following or following == cursor:
@@ -304,10 +429,34 @@ def search(topic: str, limit: int, papers_root: str | Path, access: str = "reuse
         time.sleep(catalogue.EPMC_PAUSE)
     else:
         capped = True
-    rows.sort(key=lambda r: r["status"] == "entered")
+    open_rows = [r for r in rows if r["status"] == "open"]
+    if order == "shuffled":
+        rng = random.Random(seed)
+        for start in range(0, len(open_rows), SHUFFLE_BLOCK):
+            block = open_rows[start:start + SHUFFLE_BLOCK]
+            rng.shuffle(block)
+            open_rows[start:start + SHUFFLE_BLOCK] = block
     n_entered = sum(r["status"] == "entered" for r in rows)
-    return {"query": query, "hit_count": hit_count, "shown": len(rows) - n_entered, "entered": n_entered,
-            "page_cap_reached": capped, "papers": rows}
+    state = remote.state if remote else {"repo": UPSTREAM_REPO, "status": "offline"}
+    return {"query": query, "hit_count": hit_count, "shown": len(open_rows), "entered": n_entered,
+            "claimed": len(rows) - len(open_rows) - n_entered, "page_cap_reached": capped, "order": order,
+            "seed": seed, "upstream": state, "papers": open_rows + [r for r in rows if r["status"] != "open"]}
+
+
+def upstream_notes(state: dict) -> list[str]:
+    """One line for each thing about upstream that the reader was not shown in full."""
+    if state["status"] == "offline":
+        return []
+    if state["status"] == "unavailable":
+        return [f"{state['repo']} was not checked ({state['reason']}); only papers in this clone are left out."]
+    notes = []
+    if state["unchecked"]:
+        why = state["reason"] or f"limit of {UPSTREAM_REQUESTS} requests to GitHub a run"
+        notes.append(f"{state['unchecked']} papers listed sit in folders of {state['repo']} that were not read ({why}) "
+                     "and may be entered there.")
+    if state["pulls_cut"]:
+        notes.append(f"Only the {UPSTREAM_PULLS} newest open pull requests of {state['repo']} were read.")
+    return notes
 
 
 def render(result: dict) -> str:
@@ -317,6 +466,15 @@ def render(result: dict) -> str:
     if result["page_cap_reached"]:
         lines.append(f"Stopped at the cap of {MAX_PAGES} pages with fewer open papers than asked for; "
                      "later hits were not read.")
+    state = result["upstream"]
+    if state["status"] == "checked":
+        lines.append(f"{state['repo']} was checked: {state['entered']} of the entered papers are on its main branch "
+                     f"and not in this clone; {state['claimed']} more are claimed by an open pull request there and "
+                     "left out too.")
+    lines += upstream_notes(state)
+    if result["order"] == "shuffled":
+        lines.append(f"The rows are shuffled within each {SHUFFLE_BLOCK} of relevance order, so any row is a fine "
+                     "choice (--order relevance gives the fixed order).")
     open_rows = [r for r in result["papers"] if r["status"] == "open"]
     if not open_rows:
         return "\n".join(lines)

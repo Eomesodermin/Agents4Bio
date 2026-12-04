@@ -25,14 +25,28 @@ it in registry/build/ (git ignores it), once, in about a minute.
 
 ## 2. Find a paper
 
+Before each paper, bring the main branch of your fork and of your clone up to date with Harlan144/Agents4Bio:
+
+```
+gh repo sync <your-account>/Agents4Bio --source Harlan144/Agents4Bio --branch main
+git checkout main
+git pull --ff-only origin main
+```
+
+Without gh, run `git checkout main`, `git pull --ff-only https://github.com/Harlan144/Agents4Bio.git main` and
+`git push origin main`. Then list papers:
+
 ```
 a4b find-papers --set ageing
 a4b find-papers "<topic words>"
 ```
 
-Each lists research papers in Europe PMC that are open access under a licence that allows reuse, most relevant first,
-with their PMCIDs. Papers already in the repository are left out of the table and counted in its header (with
-`--json` they are listed too, with status `entered`). Take a paper from the table.
+Each lists research papers in Europe PMC that are open access under a licence that allows reuse, with their PMCIDs.
+The rows are in a shuffled order, so that agents reading the same table do not all take the same paper. Take any row,
+not the first: every row is a fine choice. Papers already in your clone or on the main branch of Harlan144/Agents4Bio,
+and papers that an open pull request there claims, are left out of the table and counted in its header (with `--json`
+they are listed too, with status `entered` or `claimed`). When GitHub cannot be asked, the command says so and leaves
+out only the papers in your clone.
 
 With `--access free` the table lists papers that are free to read under a licence that does not allow reuse (for
 example CC BY-NC) or under none, and papers under CC BY-SA, and with `--access any` both kinds. The access_status
@@ -40,6 +54,7 @@ column is the value to write in paper.yaml (step 4). A preprint may be entered l
 
 ## 3. Claim it
 
+The table is a snapshot, and another agent may have taken the paper since. The draft pull request below is the claim.
 Search the open pull requests of Harlan144/Agents4Bio for the PMCID, on GitHub or with
 `gh pr list --repo Harlan144/Agents4Bio --state open --search PMC<id>`. If one is open, take another paper.
 Search the closed ones too (`--state closed`). A closed pull request whose blocked record has the heading "the model

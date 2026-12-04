@@ -77,7 +77,8 @@ def _find(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], t
 
     monkeypatch.setattr(catalogue, "http_get", respond)
     (tmp_path / "papers").mkdir(exist_ok=True)
-    code = cli.main(["find-papers", "fake topic", "--papers-root", str(tmp_path / "papers"), *argv])
+    code = cli.main(["find-papers", "fake topic", "--offline", "--order", "relevance",
+                     "--papers-root", str(tmp_path / "papers"), *argv])
     out = capsys.readouterr()
     return code, out.out, out.err, queries
 

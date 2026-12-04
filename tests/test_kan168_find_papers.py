@@ -139,7 +139,7 @@ def _http(status, body=b"", headers=()):
 
 
 def _run(capsys, *argv):
-    code = cli.main(["find-papers", *argv])
+    code = cli.main(["find-papers", "--offline", "--order", "relevance", *argv])
     out = capsys.readouterr()
     return code, out.out, out.err
 

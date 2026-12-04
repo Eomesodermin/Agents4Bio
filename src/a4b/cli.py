@@ -17,7 +17,8 @@ from a4b.figures import FigureError, FigureRefused, fetch_figures
 from a4b.imports import LAYERS, build_open_targets_tables
 from a4b.models import run_dataset_models, run_models_from_tables
 from a4b.paper_check_v02 import _Parser
-from a4b.paper_search import ACCESS_FILTERS, MAX_LIMIT, SearchError, load_sets, render, render_sets, search
+from a4b.paper_search import (ACCESS_FILTERS, MAX_LIMIT, ORDERS, UPSTREAM_REPO, SearchError, load_sets, render,
+                              render_sets, search, upstream_notes)
 from a4b.registry import Registry
 from a4b.schema_v02 import id_pattern
 from a4b.sdk import peek_local_file
@@ -207,6 +208,13 @@ def main(argv: list[str] | None = None) -> int:
     p_fp.add_argument("--papers-root", default="papers",
                       help="folder holding paper entries; papers entered there are left out of the table and counted "
                            "in its header (--json lists them last, marked entered)")
+    p_fp.add_argument("--order", choices=ORDERS, default="shuffled",
+                      help="shuffled (the default): the open papers in a shuffled order, so that agents reading the "
+                           "same table do not all take one row; relevance: most relevant first")
+    p_fp.add_argument("--seed", type=int, default=None, help="make the shuffled order repeatable")
+    p_fp.add_argument("--offline", action="store_true",
+                      help=f"do not ask GitHub which papers are entered on the main branch of {UPSTREAM_REPO} or "
+                           "claimed by an open pull request there; without it those are left out and counted too")
     p_fp.add_argument("--json", action="store_true")
 
     sub.add_parser("fetch-figures", help=FETCH_FIGURES_HELP)
@@ -335,10 +343,13 @@ def main(argv: list[str] | None = None) -> int:
                 if args.set not in sets:
                     raise SearchError(f"no priority set named {args.set!r}; known sets: {sorted(sets)}")
                 topic = sets[args.set]["query"]
-            result = search(topic, args.limit, args.papers_root, args.access)
+            result = search(topic, args.limit, args.papers_root, args.access, order=args.order, seed=args.seed,
+                            upstream=not args.offline)
         except SearchError as e:
             print(f"find-papers failed: {e}", file=sys.stderr)
             return 2
+        for note in upstream_notes(result["upstream"]):
+            print(f"find-papers: {note}", file=sys.stderr)
         print(json.dumps(result, indent=2) if args.json else render(result))
         return 0
 
