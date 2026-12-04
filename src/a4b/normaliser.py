@@ -47,7 +47,7 @@ from typing import Any
 
 import yaml
 
-from a4b.schema_v02 import ENTRY_FILES, association_key, fixed_list, validate_entry_docs
+from a4b.schema_v02 import ENTRY_FILES, association_key, fixed_list, qualified_id, validate_entry_docs
 
 VERSIONS = ("0.1", "0.2")
 ALPHA = 0.05
@@ -301,11 +301,6 @@ def claim_key(claim: dict[str, Any], context: str) -> str:
     elif predicate in EFFECT_OF_SOMETHING_APPLIED:
         predicate = "effect_on"
     return association_key({**claim, "predicate": predicate, "context_id": context})
-
-
-def qualified_id(paper_id: str, claim_id: str) -> str:
-    """A claim_id is unique only within its entry, so across entries it carries its paper_id."""
-    return claim_id if claim_id.startswith(paper_id + ".") else f"{paper_id}.{claim_id}"
 
 
 def read_entry(paper_dir: str | Path, reg: Any = None, repo_root: Path | None = None) -> dict[str, Any]:

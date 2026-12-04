@@ -217,9 +217,28 @@ def check_unique_experiment_ids(exp_doc: dict[str, Any]) -> list[str]:
     return errors
 
 
+def qualified_id(paper_id: str, claim_id: str) -> str:
+    """A claim_id is unique only within its entry, so across entries it carries its paper_id."""
+    return claim_id if claim_id.startswith(paper_id + ".") else f"{paper_id}.{claim_id}"
+
+
 def check_unique_claim_ids(claims_doc: dict[str, Any]) -> list[str]:
-    """Claim IDs must be unique within claims.yaml."""
-    return _check_unique_ids(claims_doc.get("claims", []), "claims", "claim_id")
+    """Claim IDs must be unique within claims.yaml after qualifying with paper_id."""
+    paper_id = claims_doc.get("paper_id")
+    first: dict[str, str] = {}
+    errors: list[str] = []
+    for i, claim in enumerate(claims_doc.get("claims", [])):
+        val = claim.get("claim_id")
+        if not isinstance(val, str):
+            continue
+        key = qualified_id(paper_id, val) if isinstance(paper_id, str) and paper_id else val
+        if key not in first:
+            first[key] = val
+        else:
+            seen = first[key]
+            same = "" if seen == val else f", colliding with {seen!r} as {key!r}"
+            errors.append(f"$.claims[{i}].claim_id: duplicate claim_id {val!r}{same}")
+    return errors
 
 
 def check_supported_by_claims(claims_doc: dict[str, Any], repo_root: Path | None = None) -> list[str]:
