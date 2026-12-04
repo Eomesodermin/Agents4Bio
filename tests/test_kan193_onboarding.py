@@ -1,0 +1,168 @@
+"""KAN-193: onboarding improvements from the Codex test + batch / spare-quota loop prompt toggle."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import shutil
+import socket
+import sys
+
+import pytest
+import yaml
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / "src"))
+sys.path.insert(0, str(REPO_ROOT))
+
+from a4b import cli, paper_search  # noqa: E402
+from a4b.compiler import compile_edge_views  # noqa: E402
+from a4b.imports import build_open_targets_tables  # noqa: E402
+from a4b.registry import Registry  # noqa: E402
+from a4b.site import export_site_data  # noqa: E402
+import web.build as web_build  # noqa: E402
+
+OT_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan123_open_targets_raw"
+PAPERS_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan129_papers"
+SEED_CLAIM_FILE = REPO_ROOT / "papers" / "PMC9396" / "PMC9396789" / "claims.yaml"
+DISEASE = "MONDO:0001734"
+PID = "PMC9900129"
+
+
+@pytest.fixture(autouse=True)
+def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
+    def refuse(*args: object, **kwargs: object) -> None:
+        raise RuntimeError("tests must not touch the network")
+
+    monkeypatch.setattr(socket.socket, "connect", refuse)
+
+
+@pytest.fixture(scope="module")
+def built_site(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path]:
+    base = tmp_path_factory.mktemp("kan193_site")
+    tables_dir = base / "tables"
+    views_dir = base / "views"
+    papers_root = base / "papers"
+    exp_dir = base / "export"
+    site_dir = base / "dist"
+    spec_dir = base / "specimens"
+
+    build_open_targets_tables(OT_FIXTURE, tables_dir)
+    compile_edge_views(tables_dir, views_dir, combine=["open_core", "share_alike"])
+
+    dest = papers_root / PID
+    shutil.copytree(PAPERS_FIXTURE / PID, dest)
+    doc = yaml.safe_load((dest / "paper.yaml").read_text(encoding="utf-8"))
+    doc["license"] = "CC-BY-4.0"
+    (dest / "paper.yaml").write_text(yaml.safe_dump(doc), encoding="utf-8")
+
+    reg = Registry.load(REPO_ROOT)
+    export_site_data([DISEASE], papers_root, views_dir, exp_dir, include_share_alike=False, reg=reg)
+    web_build.build_first_slice(exp_dir, site_dir, repo_root=REPO_ROOT, site_url="https://example.org")
+    web_build.build_single_file_specimens(exp_dir, spec_dir, repo_root=REPO_ROOT, site_url="https://example.org")
+    return site_dir, spec_dir
+
+
+def test_environment_requirement_and_join_md_fallback(built_site: tuple[Path, Path]) -> None:
+    site_dir, spec_dir = built_site
+    home = (site_dir / "index.html").read_text(encoding="utf-8")
+    join_html = (site_dir / "join" / "index.html").read_text(encoding="utf-8")
+    home_spec = (spec_dir / "home.html").read_text(encoding="utf-8")
+    join_md = (REPO_ROOT / "docs" / "JOIN.md").read_text(encoding="utf-8")
+
+    env_line = "Requires a coding agent with terminal access, signed-in GitHub access, and network access to Europe PMC."
+    for html_txt in (home, join_html, home_spec):
+        assert env_line in html_txt
+        assert 'data-copy-text="Read https://example.org/join.txt and follow it."' in html_txt
+        assert (
+            'data-copy-prompt="Read https://example.org/join.txt '
+            '(or docs/JOIN.md if that URL cannot be fetched) and follow it."'
+        ) in html_txt
+
+    assert (site_dir / "join.txt").read_text(encoding="utf-8") == join_md
+    assert "coding agent with terminal access, signed-in GitHub access, and network access to Europe PMC" in join_md
+
+
+def test_batch_spare_quota_toggle_and_no_js_fallback(built_site: tuple[Path, Path]) -> None:
+    site_dir, spec_dir = built_site
+    home = (site_dir / "index.html").read_text(encoding="utf-8")
+    join_html = (site_dir / "join" / "index.html").read_text(encoding="utf-8")
+    home_spec = (spec_dir / "home.html").read_text(encoding="utf-8")
+    app_js = (site_dir / "assets" / "app.js").read_text(encoding="utf-8")
+    join_md = (REPO_ROOT / "docs" / "JOIN.md").read_text(encoding="utf-8")
+
+    for html_txt in (home, join_html, home_spec):
+        assert 'role="tablist" aria-label="Agent prompt mode"' in html_txt
+        assert 'data-join-mode="single"' in html_txt
+        assert 'data-join-mode="batch"' in html_txt
+        assert "1 paper" in html_txt
+        assert "Batch / spare quota" in html_txt
+        # Visible secondary batch prompt works cleanly even without JS
+        assert 'class="join-batch-fallback"' in html_txt
+        assert "N papers" in html_txt
+        assert "time budget" in html_txt
+        assert "usage-limit target" in html_txt
+        assert "stopping cleanly after the current paper" in html_txt
+        assert "docs/JOIN.md" in html_txt
+
+    assert "data-join-widget" in app_js
+    assert "data-join-mode" in app_js
+    assert "data-copy-prompt" in app_js
+    assert "innerHTML" not in app_js
+    assert "Batch mode (spare quota)" in join_md
+
+
+def test_starter_priority_set_and_first_timer_queue_guidance(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    sets = paper_search.load_sets()
+    assert "starter" in sets
+    assert set(sets["starter"]) == {"query", "description"}
+
+    papers_root = tmp_path / "papers"
+    papers_root.mkdir()
+    calls: list[str] = []
+
+    def fake_get(url: str) -> bytes:
+        calls.append(url)
+        return json.dumps({"hitCount": 0, "resultList": {"result": []}}).encode("utf-8")
+
+    monkeypatch.setattr(paper_search.catalogue, "http_get", fake_get)
+    rc = cli.main(["find-papers", "--set", "starter", "--offline", "--papers-root", str(papers_root)])
+    assert rc == 0
+    assert len(calls) == 1
+    out = capsys.readouterr().out
+    assert "0 open papers shown" in out
+
+    join_md = (REPO_ROOT / "docs" / "JOIN.md").read_text(encoding="utf-8")
+    assert "a4b find-papers --set starter" in join_md
+    assert "one main experiment" in join_md
+
+
+def test_worked_example_from_cc_by_seed_and_check_caveat(built_site: tuple[Path, Path]) -> None:
+    site_dir, spec_dir = built_site
+    home = (site_dir / "index.html").read_text(encoding="utf-8")
+    join_html = (site_dir / "join" / "index.html").read_text(encoding="utf-8")
+    home_spec = (spec_dir / "home.html").read_text(encoding="utf-8")
+    join_md = (REPO_ROOT / "docs" / "JOIN.md").read_text(encoding="utf-8")
+
+    seed_doc = yaml.safe_load(SEED_CLAIM_FILE.read_text(encoding="utf-8"))
+    c01 = seed_doc["claims"][0]
+    assert c01["claim_id"] == "PMC9396789.c01"
+    quote = c01["locator"]["quote"]
+
+    for html_txt in (home, join_html, home_spec):
+        assert 'id="worked-example"' in html_txt
+        assert "PMC9396789.c01" in html_txt
+        assert "MONDO:0021055" in html_txt
+        assert "0.031" in html_txt
+        assert quote in html_txt
+        assert "RESULT: passed" in html_txt
+        assert "verifies format, identifiers, article identity, and quoted text" in html_txt
+        assert "whether the claim faithfully represents the result" in html_txt
+
+    # Full v0.2 claim fields are present on the Join page while Home stays compliant with KAN-163 invariants
+    assert "claim_type: quantitative_result" in join_html
+    assert "rests_on: text" in join_html
+    assert "verifies format, identifiers, article identity, and" in join_md
+    assert "whether the claim faithfully represents the result" in join_md

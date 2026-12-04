@@ -4,3 +4,6 @@ sets:
   ageing:
     query: "ageing OR aging OR senescence OR lifespan OR longevity"
     description: "Ageing in any organism or tissue, both spellings, with senescence, lifespan and longevity."
+  starter:
+    query: '(knockout OR knockdown OR overexpression) AND ("Figure 1" OR "Table 1") AND ("p <" OR "p =") AND NOT ("single-cell" OR "scRNA-seq" OR "meta-analysis" OR "cohort")'
+    description: "First-timer starter queue: focused perturbation papers with one main experiment, clear statistics, and an accessible table or figure."

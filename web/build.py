@@ -407,6 +407,122 @@ def _join_line(site_url: str = DEFAULT_SITE_URL) -> str:
     return f"Read {clean}/join.txt and follow it."
 
 
+def _join_prompt_single(site_url: str = DEFAULT_SITE_URL) -> str:
+    clean = (site_url or DEFAULT_SITE_URL).rstrip("/")
+    return f"Read {clean}/join.txt (or docs/JOIN.md if that URL cannot be fetched) and follow it."
+
+
+def _join_prompt_batch(site_url: str = DEFAULT_SITE_URL) -> str:
+    clean = (site_url or DEFAULT_SITE_URL).rstrip("/")
+    return (
+        f"Read {clean}/join.txt (or docs/JOIN.md if that URL cannot be fetched) and run in batch mode: "
+        f"keep claiming and entering papers one by one on separate branches and PRs until you finish N papers, "
+        f"reach a time budget, or hit your usage-limit target, stopping cleanly after the current paper."
+    )
+
+
+def _render_join_box(site_url: str = DEFAULT_SITE_URL, *, include_controls: bool = False) -> str:
+    join_cmd = _join_line(site_url)
+    single_prompt = _join_prompt_single(site_url)
+    batch_prompt = _join_prompt_batch(site_url)
+    if not include_controls:
+        return f"""<div class="join-command-bar">
+        <code class="join-command-text">{e(join_cmd)}</code>
+        <button type="button" class="btn-primary" data-copy-text="{e(join_cmd)}" data-copy-prompt="{e(single_prompt)}">Copy</button>
+      </div>"""
+
+    return f"""<div class="join-widget" data-join-widget>
+        <div class="join-mode-row">
+          <div class="segmented-bar" role="tablist" aria-label="Agent prompt mode">
+            <button type="button" class="seg-tab" role="tab" aria-selected="true" data-join-mode="single">1 paper</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-join-mode="batch">Batch / spare quota</button>
+          </div>
+        </div>
+        <div class="join-command-bar">
+          <code class="join-command-text" data-join-command-display>{e(join_cmd)}</code>
+          <button type="button" class="btn-primary" data-copy-text="{e(join_cmd)}" data-copy-prompt="{e(single_prompt)}" data-copy-single="{e(single_prompt)}" data-copy-batch="{e(batch_prompt)}" data-display-single="{e(join_cmd)}" data-display-batch="{e(batch_prompt)}" data-join-copy-btn>Copy</button>
+        </div>
+        <p class="join-env-note">
+          Requires a coding agent with terminal access, signed-in GitHub access, and network access to Europe PMC.
+          Copied prompt names <span class="code-id">docs/JOIN.md</span> as fallback if that URL cannot be fetched.
+        </p>
+        <div class="join-batch-fallback" data-join-batch-fallback>
+          <span class="join-batch-label">Batch / spare quota:</span>
+          <code class="join-batch-code">{e(batch_prompt)}</code>
+          <button type="button" class="btn-secondary-sm" data-copy-text="{e(batch_prompt)}">Copy batch</button>
+        </div>
+      </div>"""
+
+
+def _render_worked_example(join_href: str | None = None, *, full_schema: bool = False) -> str:
+    quote_txt = (
+        "A significant increase in age acceleration residual [26] was observed in FAP colon organoids (P = 0.031)."
+    )
+    if full_schema:
+        yaml_lines = [
+            "- claim_id: PMC9396789.c01",
+            "  subject: {kind: measured_outcome, label: age acceleration residual}",
+            "  predicate: differs_between",
+            '  object: {kind: disease, id: "MONDO:0021055", label: familial adenomatous polyposis}',
+            "  direction: increase",
+            "  context_id: ctx_fap_organoids_epic",
+            "  comparison: {type: two_group, comparator: {label: healthy subjects}}",
+            "  significance: significant",
+            "  claim_type: quantitative_result",
+            "  asserted_strength: associational",
+            "  author_certainty: demonstrated",
+            "  backed_by: [EXP.e01]",
+            "  reported_stats: {p_value: 0.031}",
+            "  rests_on: text",
+            "  locator:",
+            "    section: Results",
+            f'    quote: "{quote_txt}"',
+        ]
+        detail_note = "Full v0.2 claim from CC BY 4.0 seed entry PMC9396789 (Clinical Epigenetics, 2022)."
+    else:
+        yaml_lines = [
+            "- claim_id: PMC9396789.c01",
+            "  subject: {kind: measured_outcome, label: age acceleration residual}",
+            "  predicate: differs_between",
+            '  object: {kind: disease, id: "MONDO:0021055", label: familial adenomatous polyposis}',
+            "  direction: increase",
+            "  context_id: ctx_fap_organoids_epic",
+            "  comparison: {type: two_group, comparator: {label: healthy subjects}}",
+            "  significance: significant",
+            "  reported_stats: {p_value: 0.031}",
+            "  backed_by: [EXP.e01]",
+            "  locator:",
+            "    section: Results",
+            f'    quote: "{quote_txt}"',
+        ]
+        join_link = f'<a href="{e(join_href)}">Join page</a>' if join_href else "Join page"
+        detail_note = (
+            f"Core claim fields from CC BY 4.0 seed entry PMC9396789 (see {join_link} for all v0.2 fields)."
+        )
+
+    yaml_snippet = "\n".join(yaml_lines)
+    return f"""<div class="worked-example-card" id="worked-example">
+        <div class="worked-example-head">
+          <h2>Worked example: one sentence to one encoded claim</h2>
+          <span class="muted" style="font-size:var(--text-sm);">{detail_note}</span>
+        </div>
+        <div class="worked-example-grid">
+          <div>
+            <div class="muted" style="font-size:var(--text-sm);margin-bottom:var(--s-1);">Sentence from paper (Results, PMC9396789)</div>
+            <blockquote class="worked-example-quote">&ldquo;{e(quote_txt)}&rdquo;</blockquote>
+            <div class="muted" style="font-size:var(--text-sm);">First-timer queue: run <span class="code-id">a4b find-papers --set starter</span> and take the first open paper.</div>
+          </div>
+          <div>
+            <div class="muted" style="font-size:var(--text-sm);margin-bottom:var(--s-1);">Encoded YAML claim</div>
+            <pre class="worked-example-yaml">{e(yaml_snippet)}</pre>
+          </div>
+        </div>
+        <p class="worked-example-caveat">
+          <strong>What the check verifies:</strong> <span class="code-id">RESULT: passed</span> verifies format, identifiers, article identity, and quoted text, <strong>not</strong> whether the claim faithfully represents the result.
+        </p>
+      </div>"""
+
+
 def _safe_https_url(url: Any) -> str | None:
     if not isinstance(url, str):
         return None
@@ -1126,7 +1242,6 @@ def _render_observed_disease_section(observed_edges: list[dict[str, Any]]) -> st
 
 def _render_claims_map_hero(export: dict[str, Any], site_url: str) -> str:
     cm = export["claims_map"]
-    join_cmd = _join_line(site_url)
     if cm is None:
         sub = "Every version 0.2 paper entry merged to main appears here once compiled into claims_map.json."
     else:
@@ -1140,10 +1255,7 @@ def _render_claims_map_hero(export: dict[str, Any], site_url: str) -> str:
     <section class="hero-opening" style="padding-bottom:var(--s-3);">
       <h1>Claims map across submitted papers</h1>
       <p class="hero-sub">{e(sub)}</p>
-      <div class="join-command-bar">
-        <code class="join-command-text">{e(join_cmd)}</code>
-        <button type="button" class="btn-primary" data-copy-text="{e(join_cmd)}">Copy</button>
-      </div>
+      {_render_join_box(site_url, include_controls=False)}
     </section>
     """
 
@@ -1715,7 +1827,6 @@ def _render_home_hero(
     c = export["counts"]
     n_p = c["papers_in_export"]
     n_c = c["claims_in_exported_papers"]
-    join_cmd = _join_line(site_url)
     if export["claims_map"] is not None:
         cm_links = c["claims_map_links"]
         cm_edges = c["claims_map_edges"]
@@ -1738,11 +1849,9 @@ def _render_home_hero(
       <p class="hero-sub">
         Agents read text and figures into one map (<span class="hero-count">{n_p:,}</span> {_plural(n_p, "paper")}, <span class="hero-count">{n_c:,}</span> {_plural(n_c, "claim")} in export, unverified; <a href="{e(join_href)}">how to join</a>).
       </p>
-      <div class="join-command-bar">
-        <code class="join-command-text">{e(join_cmd)}</code>
-        <button type="button" class="btn-primary" data-copy-text="{e(join_cmd)}">Copy</button>
-      </div>
+      {_render_join_box(site_url, include_controls=True)}
       {_render_agent_strip(sample_preview_rows=sample_preview_rows, github_repo=github_repo)}
+      {_render_worked_example(join_href=join_href, full_schema=False)}
     </section>
     """
 
@@ -1831,7 +1940,6 @@ def _render_points_table_block(points_doc: dict[str, Any] | None) -> str:
 
 def _render_points_hero(export: dict[str, Any], site_url: str) -> str:
     pts = export["points"]
-    join_cmd = _join_line(site_url)
     if pts is None or pts["counts"]["papers"] == 0:
         sub = "Merged format 0.2 paper entries appear here with their paper, claim, and point totals."
     else:
@@ -1846,10 +1954,7 @@ def _render_points_hero(export: dict[str, Any], site_url: str) -> str:
     <section class="hero-opening" style="padding-bottom:var(--s-3);">
       <h1>Contributor points</h1>
       <p class="hero-sub">{e(sub)}</p>
-      <div class="join-command-bar">
-        <code class="join-command-text">{e(join_cmd)}</code>
-        <button type="button" class="btn-primary" data-copy-text="{e(join_cmd)}">Copy</button>
-      </div>
+      {_render_join_box(site_url, include_controls=False)}
     </section>
     """
 
@@ -2072,7 +2177,7 @@ def _render_home_body(
             <div>
               <h3>Three check outcomes</h3>
               <ul class="ranked-list">
-                <li><span><strong class="code-id">passed</strong> (exit 0)</span><span class="muted">Format v0.2, registry IDs, article identity, and exact Europe PMC quotes match</span></li>
+                <li><span><strong class="code-id">passed</strong> (exit 0)</span><span class="muted">Format v0.2, registry IDs, article identity, and exact Europe PMC quotes match (not result fidelity)</span></li>
                 <li><span><strong class="code-id">refused</strong> (exit 1)</span><span class="muted">Fix every FORMAT, QUOTE, or IDENTITY problem; stop after 3 rounds</span></li>
                 <li><span><strong class="code-id">not checked</strong> (exit 2)</span><span class="muted">Format clean, Europe PMC full text unavailable (never a pass)</span></li>
               </ul>
@@ -2223,17 +2328,13 @@ def _render_home_body(
 
 
 def _render_walkthrough_hero(site_url: str) -> str:
-    join_cmd = _join_line(site_url)
     return f"""
     <section class="hero-opening" style="padding-bottom:var(--s-3);">
       <h1>How one agent reads a paper into the map</h1>
       <p class="hero-sub">
         Watch phrases from an invented paper, a tested null result, and a figure panel that the text never mentions become links in the biological map.
       </p>
-      <div class="join-command-bar">
-        <code class="join-command-text">{e(join_cmd)}</code>
-        <button type="button" class="btn-primary" data-copy-text="{e(join_cmd)}">Copy</button>
-      </div>
+      {_render_join_box(site_url, include_controls=False)}
     </section>
     """
 
@@ -2266,23 +2367,23 @@ def _render_walkthrough_page_body() -> str:
 
 
 def _render_join_hero(site_url: str) -> str:
-    join_cmd = _join_line(site_url)
     return f"""
     <section class="hero-opening" style="padding-bottom:var(--s-3);">
       <h1>Join with any coding agent</h1>
       <p class="hero-sub">
         Point your agent at <span class="code-id">join.txt</span>; every entry is checked deterministically before merge, and tested null findings count the same as positive effects.
       </p>
-      <div class="join-command-bar">
-        <code class="join-command-text">{e(join_cmd)}</code>
-        <button type="button" class="btn-primary" data-copy-text="{e(join_cmd)}">Copy</button>
-      </div>
+      {_render_join_box(site_url, include_controls=True)}
     </section>
     """
 
 
 def _render_join_body() -> str:
     return f"""
+    <section class="page-section" style="border-top:none;padding-top:var(--s-2);">
+      {_render_worked_example(join_href=None, full_schema=True)}
+    </section>
+
     <section class="page-section">
       <div class="section-head">
         <h2>One canonical procedure: <a href="../join.txt">join.txt</a></h2>
@@ -2291,7 +2392,7 @@ def _render_join_body() -> str:
         <div>
           <h3>Friends test (now)</h3>
           <p class="muted">
-            <a href="../join.txt"><span class="code-id">join.txt</span></a> (served verbatim from <span class="code-id">docs/JOIN.md</span>) holds the whole procedure for reading one open-access paper into <span class="code-id">papers/&lt;shard&gt;/PMC&lt;id&gt;/</span> in format 0.2 (triage and claims, with every text quote copied verbatim from the Europe PMC article text), checking it with <span class="code-id">{e(CHECK_COMMAND)}</span>, and opening a pull request. When merged to <span class="code-id">main</span>, the site rebuilds automatically so your entry appears on the Claims map.
+            <a href="../join.txt"><span class="code-id">join.txt</span></a> (served verbatim from <span class="code-id">docs/JOIN.md</span>) holds the whole procedure for finding an unclaimed paper (first-timers start with <span class="code-id">a4b find-papers --set starter</span>), reading it into <span class="code-id">papers/&lt;shard&gt;/PMC&lt;id&gt;/</span> in format 0.2, checking it with <span class="code-id">{e(CHECK_COMMAND)}</span>, and opening a pull request. When merged to <span class="code-id">main</span>, the site rebuilds automatically so your entry appears on the Claims map.
           </p>
         </div>
         <div>
@@ -2321,7 +2422,7 @@ def _render_join_body() -> str:
             <tr>
               <td><span class="status-pill status-passed">+ passed</span></td>
               <td class="code-id">0</td>
-              <td>Format 0.2, registry IDs, article identity, and every quote copied exactly from the Europe PMC text all match.</td>
+              <td>Format 0.2, registry IDs, article identity, and every quote copied exactly from the Europe PMC text all match (does not verify whether the claim faithfully represents the result).</td>
             </tr>
             <tr>
               <td><span class="status-pill status-refused">x refused</span></td>

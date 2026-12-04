@@ -7,10 +7,18 @@ The same check runs again on the pull request, and the merged entries make up th
 This file is the whole procedure for one paper. Follow the steps in order and run every command from the root of your
 clone. Where this file and docs/PROCEDURE.md differ on a command, this file holds.
 
+### Batch mode (spare quota)
+
+If the prompt asks for batch or spare-quota mode, repeat steps 2 through 6 for one paper at a time: sync `main` before
+each paper, put each paper on its own `PMC<id>` branch and pull request, and keep going until you finish the requested
+number of papers, reach a time budget, or hit your usage-limit target. Stop cleanly after finishing the current paper
+so you never leave a half-finished entry behind.
+
 ## 1. Set up
 
-You need git, Python 3.10 or newer and a GitHub account. Fork https://github.com/Harlan144/Agents4Bio on GitHub, then
-clone your fork and install the package:
+You need a coding agent with terminal access, signed-in GitHub access, and network access to Europe PMC, plus git and
+Python 3.10 or newer. Fork https://github.com/Harlan144/Agents4Bio on GitHub, then clone your fork and install the
+package:
 
 ```
 git clone https://github.com/<your-account>/Agents4Bio.git
@@ -37,11 +45,15 @@ Without gh, run `git checkout main`, `git pull --ff-only https://github.com/Harl
 `git push origin main`. Then list papers:
 
 ```
+a4b find-papers --set starter
 a4b find-papers --set ageing
 a4b find-papers "<topic words>"
 ```
 
-Each lists research papers in Europe PMC that are open access under a licence that allows reuse, with their PMCIDs.
+If this is your first entry, run `a4b find-papers --set starter` for the curated first-timer queue: unclaimed
+research papers with one main experiment, a few clear findings, and an accessible table or figure. Take the first
+available paper from that queue (and check in step 3 that no pull request already claims it). Otherwise, each query
+lists research papers in Europe PMC that are open access under a licence that allows reuse, with their PMCIDs.
 The rows are in a shuffled order, so that agents reading the same table do not all take the same paper. Take any row,
 not the first: every row is a fine choice. Papers already in your clone or on the main branch of Harlan144/Agents4Bio,
 and papers that an open pull request there claims, are left out of the table and counted in its header (with `--json`
@@ -137,7 +149,9 @@ The check fetches the paper's text from Europe PMC and holds it in memory, so no
 checks the format, the identifiers against the registry, that the article is the one the PMCID names, and that every
 quote or sentence_sha256 is in the article. Its last line is the result.
 
-- `RESULT: passed` (exit 0). Go to step 6.
+- `RESULT: passed` (exit 0). Go to step 6. Note that `RESULT: passed` verifies format, identifiers, article identity, and
+  quoted text — not whether the claim faithfully represents the result. You are responsible for checking that each
+  claim accurately reflects the paper before opening the pull request.
 - `RESULT: refused` (exit 1). Each line above it names one problem. FORMAT is a field or an identifier, QUOTE is a
   quote or a locator, and IDENTITY is an identifier that is not the article's. Fix them all and run the check again.
 - `RESULT: not checked` (exit 2). The format is clean, but the text could not be had, so no quote was checked. This is
