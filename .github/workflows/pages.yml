@@ -1,5 +1,5 @@
-# Rebuild and deploy the public site to GitHub Pages whenever main updates, on manual/gate dispatch, or daily.
-# Never triggered by pull-request events; both jobs require refs/heads/main on Harlan144/Agents4Bio.
+# Rebuild and deploy the public site to GitHub Pages whenever main updates, on manual/gate dispatch, or every 15 minutes.
+# Never triggered by PR events; both jobs require refs/heads/main on Harlan144/Agents4Bio.
 # One-time repository setting required: Settings -> Pages -> Build and deployment -> Source: GitHub Actions.
 name: Pages
 
@@ -9,7 +9,7 @@ on:
       - main
   workflow_dispatch:
   schedule:
-    - cron: "17 6 * * *"
+    - cron: "*/15 * * * *"
 
 permissions: {}
 
@@ -61,11 +61,17 @@ jobs:
           a4b ot-build-tables "$RAW_DIR" --out-dir _site_work/tables
           a4b compile-edges --tables-dir _site_work/tables --out-dir _site_work/views
           a4b export-site-data MONDO:0001734 --papers-root papers --views-dir _site_work/views --out-dir _site_work/export
+      - name: Count open non-stale draft PRs
+        env:
+          GH_REPO: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python -I scripts/count_in_progress_prs.py --repo "$GH_REPO" --out _site_work/in_progress.json --allow-api-error
       - name: Build static site (serves docs/JOIN.md as join.txt)
         env:
           GH_REPO: ${{ github.repository }}
         run: |
-          python -I web/build.py --export-dir _site_work/export --site-url "https://agents4bio.com" --github-repo "$GH_REPO" --out-dir _site_dist
+          python -I web/build.py --export-dir _site_work/export --site-url "https://agents4bio.com" --github-repo "$GH_REPO" --in-progress-json _site_work/in_progress.json --out-dir _site_dist
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: _site_dist

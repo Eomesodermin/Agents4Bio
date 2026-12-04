@@ -253,6 +253,34 @@ ul, ol {
   color: var(--ink-secondary);
   margin-bottom: var(--s-3);
 }
+.hero-live-note {
+  margin: calc(-1 * var(--s-2)) auto var(--s-3) auto;
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+}
+.hero-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+  background: var(--dark-stage);
+  border: 1px solid var(--dark-line);
+  color: var(--dark-muted);
+}
+.hero-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--r-pill);
+  background: var(--accent-secondary);
+  flex-shrink: 0;
+}
+.hero-live-dot.is-active {
+  background: var(--accent);
+}
+.hero-live-dot.is-unavailable {
+  background: var(--dark-line);
+}
 
 /* One-Line Join Copy Box (`Read <site>/join.txt and follow it.`) */
 .join-command-bar {

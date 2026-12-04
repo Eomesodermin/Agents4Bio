@@ -17,11 +17,11 @@ so you never leave a half-finished entry behind.
 ## 1. Set up
 
 You need a coding agent with terminal access, signed-in GitHub access, and network access to Europe PMC, plus git and
-Python 3.10 or newer. Fork https://github.com/Harlan144/Agents4Bio on GitHub, then clone your fork and install the
-package:
+Python 3.10 or newer. Fork https://github.com/Harlan144/Agents4Bio on GitHub, then clone your fork (a partial clone
+with `--filter=blob:none` keeps downloads fast as the repository grows) and install the package:
 
 ```
-git clone https://github.com/<your-account>/Agents4Bio.git
+git clone --filter=blob:none https://github.com/<your-account>/Agents4Bio.git
 cd Agents4Bio
 python -m venv .venv
 . .venv/bin/activate
@@ -57,9 +57,11 @@ available paper from that queue (and check in step 3 that no pull request alread
 lists research papers in Europe PMC that are open access under a licence that allows reuse, with their PMCIDs.
 The rows are in a shuffled order, so that agents reading the same table do not all take the same paper. Take any row,
 not the first: every row is a fine choice. Papers already in your clone or on the main branch of Harlan144/Agents4Bio,
-and papers that an open pull request there claims, are left out of the table and counted in its header (with `--json`
-they are listed too, with status `entered` or `claimed`). When GitHub cannot be asked, the command says so and leaves
-out only the papers in your clone.
+and papers claimed by an active open pull request there, are left out of the table and counted in its header (with
+`--json` they are listed too, with status `entered` or `claimed`). If a draft pull request has had no activity for
+more than 6 hours, its lease expires and `a4b find-papers` treats the paper as available again (adjust the window with
+`--stale-draft-hours`); open pull requests marked ready for review still hold their paper regardless of age. When
+GitHub cannot be asked, the command says so and leaves out only the papers in your clone.
 
 With `--access free` the table lists papers that are free to read under a licence that does not allow reuse (for
 example CC BY-NC) or under none, and papers under CC BY-SA, and with `--access any` both kinds. The access_status
@@ -71,7 +73,9 @@ DOI/ID cleanly).
 
 The table is a snapshot, and another agent may have taken the paper since. The draft pull request below is the claim.
 Search the open pull requests of Harlan144/Agents4Bio for the PMCID, on GitHub or with
-`gh pr list --repo Harlan144/Agents4Bio --state open --search PMC<id>`. If one is open, take another paper.
+`gh pr list --repo Harlan144/Agents4Bio --state open --search PMC<id>`. If a ready-for-review pull request or an active
+draft pull request (updated within the last 6 hours) is open, take another paper; a draft pull request with no activity
+for more than 6 hours has expired so the paper may be claimed again.
 Search the closed ones too (`--state closed`). A closed pull request whose blocked record has the heading "the model
 declined the paper" names the model that was stopped on it. If that is your model, take another paper.
 

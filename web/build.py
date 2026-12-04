@@ -1861,22 +1861,90 @@ def _render_shell(
 """
 
 
+def _load_in_progress_doc(path: Path) -> dict[str, Any]:
+    """Load and validate an ``in_progress.json`` summary written by ``scripts/count_in_progress_prs.py``."""
+    doc = _load_json_strict(path)
+    if not isinstance(doc, dict):
+        raise ValueError(f"{path.name} must be a JSON object")
+
+    status = doc.get("status", "ok")
+    if status not in ("ok", "unavailable"):
+        raise ValueError(f"{path.name} status must be 'ok' or 'unavailable', got {status!r}")
+
+    drafts: int | None = None
+    open_prs: int | None = None
+    if status == "ok":
+        raw_drafts = doc.get("in_progress_drafts")
+        if not isinstance(raw_drafts, int) or isinstance(raw_drafts, bool) or raw_drafts < 0:
+            raise ValueError(f"{path.name} in_progress_drafts must be a non-negative integer")
+        drafts = raw_drafts
+        raw_open = doc.get("open_prs")
+        if raw_open is not None:
+            if not isinstance(raw_open, int) or isinstance(raw_open, bool) or raw_open < 0:
+                raise ValueError(f"{path.name} open_prs must be a non-negative integer or null")
+            open_prs = raw_open
+
+    checked_label = ""
+    raw_checked = doc.get("checked_at")
+    if raw_checked is not None:
+        if not isinstance(raw_checked, str) or not raw_checked.strip():
+            raise ValueError(f"{path.name} checked_at must be a non-empty string when provided")
+        text = raw_checked.strip()
+        iso_text = text[:-1] + "+00:00" if text.endswith("Z") else text
+        try:
+            dt = datetime.fromisoformat(iso_text)
+        except ValueError:
+            checked_label = text
+        else:
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            checked_label = dt.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+
+    return {
+        "status": status,
+        "in_progress_drafts": drafts,
+        "open_prs": open_prs,
+        "checked_label": checked_label,
+    }
+
+
+def _render_in_progress_note(in_progress: dict[str, Any] | None) -> str:
+    if in_progress is None:
+        return ""
+    checked_label = in_progress["checked_label"]
+    suffix = f" &middot; updated {e(checked_label)}" if checked_label else ""
+    if in_progress["status"] == "unavailable":
+        dot_cls = "hero-live-dot is-unavailable"
+        label = f"In-progress count unavailable right now{suffix}"
+    else:
+        n = int(in_progress["in_progress_drafts"])
+        dot_cls = "hero-live-dot is-active" if n > 0 else "hero-live-dot"
+        label = f"{n:,} {_plural(n, 'paper')} in progress right now{suffix}"
+    return (
+        f'\n      <p class="hero-live-note" data-in-progress-note>'
+        f'<span class="hero-live-pill"><span class="{dot_cls}" aria-hidden="true"></span>'
+        f'<span>{label}</span></span></p>'
+    )
+
+
 def _render_home_hero(
     export: dict[str, Any],
     site_url: str,
     sample_preview_rows: bool,
     github_repo: str,
     join_href: str,
+    in_progress: dict[str, Any] | None = None,
 ) -> str:
     c = export["counts"]
     n_p = c["papers_in_export"]
     n_c = c["claims_in_exported_papers"]
+    live_note = _render_in_progress_note(in_progress)
     return f"""
     <section class="hero-opening">
       <h1>An open map of biology, built by agents.</h1>
       <p class="hero-sub">
         Point your coding agent at a paper and its public data to add its claims, figure results, and datasets (<span class="hero-count">{n_p:,}</span> {_plural(n_p, "paper")}, <span class="hero-count">{n_c:,}</span> {_plural(n_c, "claim")} so far; <a href="{e(join_href)}">how to join</a>).
-      </p>
+      </p>{live_note}
       {_render_join_box(site_url, include_controls=True)}
       {_render_agent_strip(sample_preview_rows=sample_preview_rows, github_repo=github_repo)}
       {_render_worked_example(join_href=join_href, full_schema=False)}
@@ -2578,6 +2646,7 @@ def build_first_slice(
     github_repo: str = DEFAULT_GITHUB_REPO,
     enable_alpha_service: bool = False,
     claims_map_override: Path | None = None,
+    in_progress_json: str | Path | None = None,
 ) -> dict[str, Any]:
     """Validate `export_dir` + KAN-163 fixture and write the multi-page static site into `out_dir`."""
     if theme not in CANDIDATE_THEMES:
@@ -2596,6 +2665,7 @@ def build_first_slice(
             )
 
     export = load_checked_export(exp_path, root, claims_map_override=claims_map_override)
+    in_progress = _load_in_progress_doc(Path(in_progress_json)) if in_progress_json is not None else None
     load_validated_walkthrough(root)
     join_txt_content = _read_join_txt_from_docs(root)
 
@@ -2625,6 +2695,7 @@ def build_first_slice(
                 sample_preview_rows=False,
                 github_repo=github_repo,
                 join_href="join/index.html",
+                in_progress=in_progress,
             ),
             _render_home_body(export, stamp, sample_preview_rows=False),
             stamp,
@@ -2823,6 +2894,11 @@ def main(argv: list[str] | None = None) -> int:
         help="Optional explicit claims_map.json file to embed when previewing before KAN-156 merges.",
     )
     parser.add_argument(
+        "--in-progress-json",
+        default=None,
+        help="Optional JSON file from scripts/count_in_progress_prs.py showing live in-progress PR count.",
+    )
+    parser.add_argument(
         "--build-specimens",
         default=None,
         help="Write self-contained single-file claims_map.html, home.html, and walkthrough.html into this folder.",
@@ -2839,6 +2915,7 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     cm_override = Path(args.claims_map_json) if args.claims_map_json else None
+    in_progress_path = Path(args.in_progress_json) if args.in_progress_json else None
 
     def _run(exp_dir: Path) -> dict[str, Any]:
         if args.build_specimens:
@@ -2858,6 +2935,7 @@ def main(argv: list[str] | None = None) -> int:
             site_url=args.site_url,
             github_repo=args.github_repo,
             claims_map_override=cm_override,
+            in_progress_json=in_progress_path,
         )
 
     if args.export_dir:

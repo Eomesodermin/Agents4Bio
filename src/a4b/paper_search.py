@@ -12,9 +12,11 @@ that Europe PMC returned is in a set. No text from it is printed and no URL from
 
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
 import http.client
 from importlib import resources
 import json
+import math
 import os
 from pathlib import Path
 import random
@@ -61,6 +63,7 @@ GITHUB_API = "https://api.github.com"
 # Without a token GitHub allows 60 requests an hour per address: two listings before the search, then shard folders.
 UPSTREAM_REQUESTS = 3
 UPSTREAM_PULLS = 100
+DEFAULT_STALE_DRAFT_HOURS = 6.0
 UPSTREAM_PMCID = re.compile(r"PMC[0-9]{1,12}")
 UPSTREAM_SHARD = re.compile(r"PMC[0-9]{1,4}")
 PULL_TITLE = re.compile(r"(PMC[0-9]{1,12}):")
@@ -346,21 +349,70 @@ def _folders(path: str, pattern: re.Pattern) -> set[str]:
             and isinstance(e.get("path"), str) and pattern.fullmatch(e["path"])}
 
 
-def _claimed() -> tuple[set[str], bool]:
-    """The PMCIDs that open pull requests on upstream claim, by a branch named PMC<id> or a title "PMC<id>: ...", and
-    whether the one page read was full, so that older pull requests were not read."""
+def _utcnow() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def _parse_utc_timestamp(value: object) -> datetime | None:
+    """Parse an ISO-8601 timestamp with timezone into UTC, else None."""
+    if not isinstance(value, str):
+        return None
+    text = value.strip()
+    if not text:
+        return None
+    if text.endswith(("Z", "z")):
+        text = text[:-1] + "+00:00"
+    try:
+        parsed = datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        return None
+    return parsed.astimezone(timezone.utc)
+
+
+def _validate_stale_draft_hours(hours: object) -> float:
+    if isinstance(hours, bool) or not isinstance(hours, (int, float)) or not math.isfinite(hours) or hours <= 0:
+        raise SearchError(f"--stale-draft-hours must be greater than 0, not {hours!r}")
+    return float(hours)
+
+
+def _pull_pmcids(pull: dict) -> set[str]:
+    pmcids: set[str] = set()
+    head, title = pull.get("head"), pull.get("title")
+    branch = head.get("ref") if isinstance(head, dict) else None
+    if isinstance(branch, str) and UPSTREAM_PMCID.fullmatch(branch):
+        pmcids.add(branch)
+    if isinstance(title, str) and (m := PULL_TITLE.match(title)):
+        pmcids.add(m.group(1))
+    return pmcids
+
+
+def _claimed(stale_draft_hours: float = DEFAULT_STALE_DRAFT_HOURS, *,
+             now: datetime | None = None) -> tuple[set[str], bool, int, int]:
+    """The PMCIDs that active open pull requests on upstream claim, whether the one page read was full, the count of
+    expired draft PRs skipped, and the count of draft PRs with unreadable updated_at kept active."""
     pulls = _github(f"pulls?state=open&sort=created&direction=desc&per_page={UPSTREAM_PULLS}")
     if not isinstance(pulls, list) or not all(isinstance(p, dict) for p in pulls):
         raise _UpstreamUnavailable("GitHub's list of open pull requests was not a list")
-    claimed = set()
+    now_utc = _utcnow() if now is None else now
+    cutoff = timedelta(hours=stale_draft_hours)
+    claimed: set[str] = set()
+    expired_drafts = 0
+    unreadable_draft_timestamps = 0
     for pull in pulls:
-        head, title = pull.get("head"), pull.get("title")
-        branch = head.get("ref") if isinstance(head, dict) else None
-        if isinstance(branch, str) and UPSTREAM_PMCID.fullmatch(branch):
-            claimed.add(branch)
-        if isinstance(title, str) and (m := PULL_TITLE.match(title)):
-            claimed.add(m.group(1))
-    return claimed, len(pulls) >= UPSTREAM_PULLS
+        pmcids = _pull_pmcids(pull)
+        if not pmcids:
+            continue
+        if pull.get("draft") is True:
+            updated_at = _parse_utc_timestamp(pull.get("updated_at"))
+            if updated_at is None:
+                unreadable_draft_timestamps += 1
+            elif now_utc - updated_at > cutoff:
+                expired_drafts += 1
+                continue
+        claimed.update(pmcids)
+    return claimed, len(pulls) >= UPSTREAM_PULLS, expired_drafts, unreadable_draft_timestamps
 
 
 class _Upstream:
@@ -370,17 +422,23 @@ class _Upstream:
     nothing from upstream is used. A shard's own listing is read only when a paper found sits in a shard that exists
     upstream, while requests remain. Papers in a shard that was not read stay open and are counted in `unchecked`."""
 
-    def __init__(self):
+    def __init__(self, stale_draft_hours: float = DEFAULT_STALE_DRAFT_HOURS):
         self.state = {"repo": UPSTREAM_REPO, "status": "checked", "reason": None, "entered": 0, "claimed": 0,
-                      "unchecked": 0, "pulls_cut": False}
+                      "unchecked": 0, "pulls_cut": False, "expired_drafts": 0,
+                      "unreadable_draft_timestamps": 0, "stale_draft_hours": stale_draft_hours}
         self.requests_left = UPSTREAM_REQUESTS - 2
         self.listed: dict[str, set[str]] = {}
         try:
-            self.claimed, self.state["pulls_cut"] = _claimed()
-            self.shards = _folders("papers", UPSTREAM_SHARD)
+            claimed, pulls_cut, expired_drafts, unreadable_drafts = _claimed(stale_draft_hours)
+            shards = _folders("papers", UPSTREAM_SHARD)
         except _UpstreamUnavailable as e:
             self.claimed, self.shards = set(), set()
-            self.state.update(status="unavailable", reason=str(e))
+            self.state.update(status="unavailable", reason=str(e), pulls_cut=False, expired_drafts=0,
+                              unreadable_draft_timestamps=0)
+        else:
+            self.claimed, self.shards = claimed, shards
+            self.state.update(pulls_cut=pulls_cut, expired_drafts=expired_drafts,
+                              unreadable_draft_timestamps=unreadable_drafts)
 
     def status(self, pmcid: str) -> str:
         shard = pmcid[:7]
@@ -403,16 +461,19 @@ class _Upstream:
 
 
 def search(topic: str, limit: int, papers_root: str | Path, access: str = "reuse", *, order: str = "relevance",
-           seed: int | None = None, upstream: bool = False) -> dict:
+           seed: int | None = None, upstream: bool = False,
+           stale_draft_hours: float = DEFAULT_STALE_DRAFT_HOURS) -> dict:
     """Up to `limit` papers not yet entered or claimed, then the entered and claimed papers met on the way, marked.
 
     Paging goes on until `limit` open papers are found, the hits run out, or MAX_PAGES pages have been read; the last
     case sets `page_cap_reached`. `shown` counts the open papers, `entered` the entered ones and `claimed` those an
-    open pull request on UPSTREAM_REPO claims. With `upstream`, GitHub is asked what UPSTREAM_REPO holds; without it
+    active open pull request on UPSTREAM_REPO claims. With `upstream`, GitHub is asked what UPSTREAM_REPO holds;
+    draft pull requests inactive for more than `stale_draft_hours` expire and no longer block papers; without `upstream`
     only papers under papers_root count as entered.
 
     Order "relevance" lists the open papers most relevant first. Order "shuffled" shuffles each run of SHUFFLE_BLOCK
     of them, with `seed` when it is given, so that agents reading the same table spread over its rows."""
+    stale_draft_hours = _validate_stale_draft_hours(stale_draft_hours)
     if order not in ORDERS:
         raise SearchError(f"--order must be one of {list(ORDERS)}, not {order!r}")
     if type(limit) is not int:
@@ -423,7 +484,7 @@ def search(topic: str, limit: int, papers_root: str | Path, access: str = "reuse
         raise SearchError(f"--limit must be at most {MAX_LIMIT}")
     query = build_query(topic, access)
     entered = entered_ids(papers_root)
-    remote = _Upstream() if upstream else None
+    remote = _Upstream(stale_draft_hours=stale_draft_hours) if upstream else None
     rows: list[dict] = []
     cursor, hit_count, capped = "*", None, False
     for _ in range(MAX_PAGES):
@@ -480,6 +541,16 @@ def upstream_notes(state: dict) -> list[str]:
                      "and may be entered there.")
     if state["pulls_cut"]:
         notes.append(f"Only the {UPSTREAM_PULLS} newest open pull requests of {state['repo']} were read.")
+    if state.get("expired_drafts"):
+        n = state["expired_drafts"]
+        hours = state.get("stale_draft_hours", DEFAULT_STALE_DRAFT_HOURS)
+        noun = "pull request" if n == 1 else "pull requests"
+        notes.append(f"{n} expired draft {noun} on {state['repo']} (inactive for more than {hours:g}h) "
+                     "no longer claim papers.")
+    if state.get("unreadable_draft_timestamps"):
+        n = state["unreadable_draft_timestamps"]
+        noun = "pull request" if n == 1 else "pull requests"
+        notes.append(f"{n} draft {noun} on {state['repo']} had missing or unreadable updated_at and stayed active.")
     return notes
 
 

@@ -222,7 +222,9 @@ def test_papers_entered_or_claimed_upstream_are_left_out_and_counted(web, root, 
         ("PMC0000002", "claimed"), ("PMC0000003", "entered"), ("PMC0000004", "claimed")]
     assert (result["shown"], result["entered"], result["claimed"]) == (3, 1, 2)
     assert result["upstream"] == {"repo": "Harlan144/Agents4Bio", "status": "checked", "reason": None, "entered": 1,
-                                  "claimed": 2, "unchecked": 0, "pulls_cut": False}
+                                  "claimed": 2, "unchecked": 0, "pulls_cut": False, "expired_drafts": 0,
+                                  "unreadable_draft_timestamps": 0,
+                                  "stale_draft_hours": paper_search.DEFAULT_STALE_DRAFT_HOURS}
     assert site.paths(GITHUB) == [f"{REPO}/pulls?state=open&sort=created&direction=desc&per_page=100",
                                   f"{REPO}/git/trees/main:papers", f"{REPO}/git/trees/main:papers/PMC0000"]
 
@@ -322,7 +324,9 @@ def test_when_github_refuses_or_is_unreachable_the_clone_alone_is_used_and_it_is
     result = json.loads(out)
     assert code == 0 and err == f"find-papers: {line}\n"
     assert result["upstream"] == {"repo": "Harlan144/Agents4Bio", "status": "unavailable", "reason": reason,
-                                  "entered": 0, "claimed": 0, "unchecked": 0, "pulls_cut": False}
+                                  "entered": 0, "claimed": 0, "unchecked": 0, "pulls_cut": False,
+                                  "expired_drafts": 0, "unreadable_draft_timestamps": 0,
+                                  "stale_draft_hours": paper_search.DEFAULT_STALE_DRAFT_HOURS}
     assert (result["shown"], result["entered"], result["claimed"]) == (2, 1, 0)
 
 

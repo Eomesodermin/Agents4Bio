@@ -13,8 +13,8 @@ from a4b._common import LAYERS, MissingDatasetsDependencyError, import_datasets_
 from a4b.ast_guard import lint_adapter_ast
 from a4b.figures import FigureError, FigureRefused, fetch_figures
 from a4b.paper_check_v02 import _Parser
-from a4b.paper_search import (ACCESS_FILTERS, MAX_LIMIT, ORDERS, UPSTREAM_REPO, SearchError, load_sets, render,
-                              render_sets, search, upstream_notes)
+from a4b.paper_search import (ACCESS_FILTERS, DEFAULT_STALE_DRAFT_HOURS, MAX_LIMIT, ORDERS, UPSTREAM_REPO, SearchError,
+                              load_sets, render, render_sets, search, upstream_notes)
 from a4b.registry import Registry
 from a4b.schema_v02 import id_pattern
 from a4b.verify import generate_verification_pack
@@ -209,6 +209,9 @@ def main(argv: list[str] | None = None) -> int:
     p_fp.add_argument("--offline", action="store_true",
                       help=f"do not ask GitHub which papers are entered on the main branch of {UPSTREAM_REPO} or "
                            "claimed by an open pull request there; without it those are left out and counted too")
+    p_fp.add_argument("--stale-draft-hours", type=float, default=DEFAULT_STALE_DRAFT_HOURS,
+                      help="expire draft pull requests inactive for more than this many hours "
+                           f"(default {DEFAULT_STALE_DRAFT_HOURS:g}; must be > 0)")
     p_fp.add_argument("--json", action="store_true")
 
     sub.add_parser("fetch-figures", help=FETCH_FIGURES_HELP)
@@ -363,7 +366,7 @@ def _dispatch(args: argparse.Namespace) -> int:
                     raise SearchError(f"no priority set named {args.set!r}; known sets: {sorted(sets)}")
                 topic = sets[args.set]["query"]
             result = search(topic, args.limit, args.papers_root, args.access, order=args.order, seed=args.seed,
-                            upstream=not args.offline)
+                            upstream=not args.offline, stale_draft_hours=args.stale_draft_hours)
         except SearchError as e:
             print(f"find-papers failed: {e}", file=sys.stderr)
             return 2
