@@ -362,7 +362,7 @@ Most refusals added after the first pilot give the plain message of the `jsonsch
 
 ## Marks
 
-A mark names a claim a reader should look at again. It is not an error, and a marked entry still validates. `entry_marks(entry)` in `a4b.schema_v02` takes an entry that validates and returns a list of `(claim_id, mark, sentence)`. No command prints the marks yet.
+A mark names a claim a reader should look at again. It is not an error, and a marked entry still validates. `entry_marks(entry)` in `a4b.schema_v02` takes an entry that validates and returns a list of `(claim_id, mark, sentence)`. `a4b check-paper` prints each one as a MARK line.
 
 The effect predicates are `increases`, `decreases`, `required_for`, `sufficient_for` and `no_effect_on`, the list `$defs/applied_effect_predicates` in `claims.schema.json`. An experiment applied something when its `design` is `randomised_controlled_trial`, `non_randomised_intervention` or `controlled_laboratory_experiment`. Every other design, `mendelian_randomisation` and `in_silico_reanalysis` among them, applied nothing.
 

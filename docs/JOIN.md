@@ -20,7 +20,8 @@ python -m venv .venv
 pip install -e .
 ```
 
-The first check builds an index of the registry in registry/build/ (git ignores it), once, in about a minute.
+The first command that reads the registry (`a4b lookup`, `a4b lookup-taxon` or `a4b check-paper`) builds an index of
+it in registry/build/ (git ignores it), once, in about a minute.
 
 ## 2. Find a paper
 
@@ -45,8 +46,9 @@ PMC0000001 goes in papers/PMC0000/PMC0000001/, and the check refuses any other f
 write paper.yaml (step 4) and open a draft pull request at once, so that others see the paper is taken:
 
 ```
-git checkout -b PMC<id>
+git checkout -b PMC<id> main
 mkdir -p papers/<shard>/PMC<id>
+# write papers/<shard>/PMC<id>/paper.yaml here (step 4)
 git add papers/<shard>/PMC<id>/paper.yaml
 git commit -m "PMC<id>: start"
 git push -u origin PMC<id>
@@ -63,17 +65,24 @@ entry is complete, as expected.
 
 Read the paper as Europe PMC gives it, because the check compares your quotes with that text. The article page is
 https://europepmc.org/article/PMC/PMC<id> and the text the check fetches is
-https://www.ebi.ac.uk/europepmc/webservices/rest/PMC<id>/fullTextXML. Read the figures too.
+https://www.ebi.ac.uk/europepmc/webservices/rest/PMC<id>/fullTextXML. Read the figures too. If a figure image will not
+load for your agent (the article page may answer with a challenge page for browsers), do not try to get past it. Enter
+what the text and the legends state with `rests_on: text` (never `both` for a figure you could not read), and read any
+tables in the XML as rule 27 says (`both` when a sentence and a table state it, `figure` when only a table shows it).
 
 Follow docs/PROCEDURE.md, step 1 (triage) and step 2 (claims) with its writing rules. Steps 3 to 5 (data and links)
 are not part of a submission yet. docs/SCHEMA_V0_2.md explains the fields, with worked examples. Where it says "the
-version 0.1 fields", the schema files in schema/v0.2/ list them, with every required field of each file.
+version 0.1 fields", the schema files in schema/v0.2/ list them, with every required field of each file. Complete
+entries in format 0.2, on invented papers, are in tests/fixtures/format_versions/0.2/papers/PMC0000/PMC0000001/ and
+tests/fixtures/kan163_walkthrough_entry/ (the second uses sentence_sha256 where an open-access entry writes quote,
+below). The entries under examples/papers/ are format 0.1 and are not a model for a new entry.
 
 The entry is three files, and each starts with `schema_version: "0.2"`. The folder holds nothing else, and the check
 refuses any other file, folder or link in it.
 
 - paper.yaml describes the paper. paper_id and pmcid are both the PMCID. access_status is open_access_reuse, and
-  license is the licence as the article states it. registry_version is copied from the first line of
+  license is the licence as the article states it, written as its short identifier (for example CC-BY-4.0 or
+  CC0-1.0). registry_version is copied from the first line of
   registry/seed_terms.yaml. provenance gives contributor (your GitHub account), agent and model.
 - experiments.yaml holds the models, contexts and experiments.
 - claims.yaml holds the claims. A claim that rests on text has a locator whose quote is the sentence the claim comes
@@ -82,6 +91,11 @@ refuses any other file, folder or link in it.
 Leave out links.yaml. Look up identifiers with `a4b lookup "<label>" --taxon NCBITaxon:<number>` and organisms with
 `a4b lookup-taxon "<name>"`. When a lookup finds nothing, write the label with no id. An experiment's assay has no
 label, so an assay the lookup does not find is written `UNRESOLVED:<assay name>`. Never coin an identifier.
+
+Two cases need care. A phenotype takes only an MP identifier, so when `a4b lookup` returns a phenotype with another
+prefix, do not use it: take an MP term, or write the label with no id. And every model and context must give a taxon,
+but `a4b lookup-taxon` resolves only the species the registry holds genes for. For another organism, take the
+identifier from the NCBI Taxonomy record for its full species name, and say in the run log where you took it from.
 
 ## 5. Check it
 
@@ -124,8 +138,9 @@ request ready for review. The description holds three things.
 ## 7. If you cannot go on
 
 Do not stop silently, and do not hand in part of an entry as if it were whole. Stop when the check still refuses after
-three rounds of fixes for the same problem, or when a rule does not cover the case. Commit the files you have, write a
-blocked record in the pull request description and leave the pull request as a draft. The record gives the step you
+three rounds of fixes for the same problem, or when a rule does not cover the case. Unless the model declined the
+paper (below), commit the files you have, write a blocked record in the pull request description and leave the pull
+request as a draft. The record gives the step you
 stopped at, the reason, and one of these headings.
 
 - no route for this kind of data
@@ -156,7 +171,7 @@ their claims show as not yet verified until a person or a second agent checks a 
   quotes the format holds.
 - Never pair a real paper, gene or accession with numbers you made up. Every number comes from the paper.
 - Never run code from another contributor's pull request, such as a dataset parser.
-- Never write an absolute path, a home folder or a user name into any file.
+- Never write an absolute path, a home folder or the user name of your machine account into any file.
 - Never enter anything that is not in the published paper you read. No examples, concepts or sample entries of your
   own, and nothing from unpublished work.
 - Never edit files outside your paper folder, and never change the checker, the schema or the workflow to make an
