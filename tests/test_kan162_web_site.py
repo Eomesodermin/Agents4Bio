@@ -160,26 +160,43 @@ def test_five_colour_palette_convex_hull_wcag_contrast_and_cvd_cues() -> None:
 
     tokens_css = (REPO_ROOT / "web" / "assets" / "tokens.css").read_text(encoding="utf-8")
     site_css = (REPO_ROOT / "web" / "assets" / "site.css").read_text(encoding="utf-8")
+    site_css_no_comments = re.sub(r"/\*.*?\*/", "", site_css, flags=re.S)
 
-    # Every #RRGGBB hex across tokens.css, site.css, and STRIKING_SIMPLE_TOKENS must derive from the 5 base colours
-    all_hexes = set(re.findall(r"#[0-9A-Fa-f]{6}\b", tokens_css + "\n" + site_css + "\n" + web_build.STRIKING_SIMPLE_TOKENS))
+    # Zero hardcoded hex colors in site.css rules; all hexes live in tokens.css / STRIKING_SIMPLE_TOKENS
+    assert not re.findall(r"#[0-9A-Fa-f]{3,8}\b", site_css_no_comments)
     for b in web_build.BASE_PALETTE_HEXES:
-        assert b in {h.upper() for h in all_hexes}
-    for hx in sorted(all_hexes):
-        assert _in_five_colour_convex_hull(hx), f"{hx} introduces a new hue outside the 5-colour palette"
+        assert b in tokens_css.upper()
+        assert b in web_build.STRIKING_SIMPLE_TOKENS.upper()
 
     vals = dict(re.findall(r"(--[a-z-]+):\s*(#[0-9A-Fa-f]{6});", web_build.STRIKING_SIMPLE_TOKENS))
-    assert vals["--bg-page"].upper() == "#0B0C10"
-    assert vals["--bg-surface"].upper() == "#1F2833"
-    assert vals["--ink-primary"].upper() == "#C5C6C7"
-    assert vals["--accent"].upper() == "#66FCF1"
-    assert vals["--accent-secondary"].upper() == "#45A29E"
+    token_vals = dict(re.findall(r"(--[a-z-]+):\s*(#[0-9A-Fa-f]{6});", tokens_css))
+    assert vals == token_vals
 
-    # WCAG AA (>= 4.5:1) verified on both #0B0C10 and #1F2833
-    assert _contrast("#C5C6C7", "#0B0C10") == pytest.approx(11.43, abs=0.05)
-    assert _contrast("#C5C6C7", "#1F2833") == pytest.approx(8.71, abs=0.05)
-    assert _contrast(vals["--ink-secondary"], "#0B0C10") >= 7.5
-    assert _contrast(vals["--ink-secondary"], "#1F2833") >= 5.5
+    # Option A light page ground & surfaces
+    assert "color-scheme: light;" in web_build.STRIKING_SIMPLE_TOKENS
+    assert vals["--bg-page"].upper() == "#F8FAFB"
+    assert vals["--bg-surface"].upper() == "#FFFFFF"
+    assert vals["--ink-primary"].upper() == "#111820"
+    assert vals["--ink-secondary"].upper() == "#4B5765"
+    assert vals["--accent"].upper() == "#1E7A76"
+    assert vals["--accent-secondary"].upper() == "#45A29E"
+    assert vals["--accent-ink"].upper() == "#FFFFFF"
+
+    # WCAG AA (>= 4.5:1) verified on light surfaces (#F8FAFB and #FFFFFF)
+    assert _contrast(vals["--ink-primary"], vals["--bg-page"]) >= 15.0
+    assert _contrast(vals["--ink-primary"], vals["--bg-surface"]) >= 16.0
+    assert _contrast(vals["--ink-secondary"], vals["--bg-page"]) >= 6.5
+    assert _contrast(vals["--ink-secondary"], vals["--bg-surface"]) >= 7.0
+    assert _contrast(vals["--accent"], vals["--bg-page"]) >= 4.5
+    assert _contrast(vals["--accent"], vals["--bg-surface"]) >= 5.0
+    assert _contrast(vals["--accent-ink"], vals["--accent"]) >= 5.0
+    assert _contrast(vals["--accent-ink"], vals["--accent-hover"]) >= 7.0
+
+    # Smoky Electric dark hero/header palette WCAG AA (>= 4.5:1) on #0B0C10 and #1F2833
+    assert _contrast(vals["--dark-ink"], "#0B0C10") >= 15.0
+    assert _contrast(vals["--dark-ink"], "#1F2833") >= 12.0
+    assert _contrast(vals["--dark-muted"], "#0B0C10") >= 9.0
+    assert _contrast(vals["--dark-muted"], "#1F2833") >= 7.5
     assert _contrast("#66FCF1", "#0B0C10") == pytest.approx(15.60, abs=0.05)
     assert _contrast("#66FCF1", "#1F2833") == pytest.approx(11.89, abs=0.05)
     assert _contrast("#45A29E", "#0B0C10") == pytest.approx(6.44, abs=0.05)
@@ -189,13 +206,14 @@ def test_five_colour_palette_convex_hull_wcag_contrast_and_cvd_cues() -> None:
     br, bg_c, bb = _hex_rgb("#0B0C10")
     ar, ag, ab = _hex_rgb("#66FCF1")
     worst_canvas_px = (br * 0.84 + ar * 0.16, bg_c * 0.84 + ag * 0.16, bb * 0.84 + ab * 0.16)
-    assert _contrast_rgb(_hex_rgb("#C5C6C7"), worst_canvas_px) >= 7.5
-    assert _contrast_rgb(_hex_rgb(vals["--ink-secondary"]), worst_canvas_px) >= 5.0
+    assert _contrast_rgb(_hex_rgb(vals["--dark-ink"]), worst_canvas_px) >= 10.0
+    assert _contrast_rgb(_hex_rgb(vals["--dark-muted"]), worst_canvas_px) >= 6.5
 
     # Semantic states have AA contrast + non-colour border/dash distinguishability
-    assert _contrast(vals["--pos-fg"], vals["--pos-bg"]) >= 10.0
-    assert _contrast(vals["--neg-fg"], vals["--neg-bg"]) >= 10.0
-    assert _contrast(vals["--fig-fg"], vals["--fig-bg"]) >= 7.5
+    assert _contrast(vals["--pos-fg"], vals["--pos-bg"]) >= 5.0
+    assert _contrast(vals["--neg-fg"], vals["--neg-bg"]) >= 7.0
+    assert _contrast(vals["--fig-fg"], vals["--fig-bg"]) >= 5.0
+    assert _contrast(vals["--null-fg"], vals["--null-bg"]) >= 5.0
     assert "border: 1px solid var(--pos-fg)" in site_css
     assert "border: 1px dashed var(--neg-fg)" in site_css
     assert "border: 1px dotted var(--line-strong)" in site_css
@@ -287,9 +305,14 @@ def test_home_join_line_agent_strip_hero_graph_and_alpha_gate(
     # join.txt is docs/JOIN.md served verbatim
     assert join_txt == (REPO_ROOT / "docs" / "JOIN.md").read_text(encoding="utf-8")
 
-    # Header navigation groups: Research, Live, People
-    for nav_grp in ("Research", "Live", "People"):
-        assert f'<span class="nav-group-name">{nav_grp}</span>' in home
+    # Clean top-level navigation: Home, Map, Diseases, Walkthrough, Points, Join (no non-clickable group labels or jump links)
+    nav_match = re.search(r'<nav class="nav-bar"[^>]*>(.*?)</nav>', home, re.S)
+    assert nav_match is not None
+    nav_html = nav_match.group(1)
+    assert re.findall(r"<a\b[^>]*>([^<]+)</a>", nav_html) == ["Home", "Map", "Diseases", "Walkthrough", "Points", "Join"]
+    assert "nav-group-name" not in home
+    assert "#progress" not in nav_html
+    assert "#updates" not in nav_html
 
     # Exact join line near the top, above the fold
     assert "Read &lt;site&gt;/join.txt and follow it." in home
@@ -1090,3 +1113,5 @@ def test_claims_map_page_observed_disease_edges_and_pages_workflow(
     assert deploy_job["permissions"] == {"pages": "write", "id-token": "write"}
     assert "a4b export-site-data" in pages_raw
     assert "python -I web/build.py" in pages_raw
+    assert '--site-url "https://agents4bio.com"' in pages_raw
+    assert "steps.pages.outputs.base_url" not in pages_raw

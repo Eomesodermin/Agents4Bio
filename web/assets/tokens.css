@@ -1,60 +1,63 @@
 /* Agents for Biology
- * Canonical 5-colour palette ("Striking and Simple" on Smoky Electric base):
- *   1. Near-black      #0B0C10  (page ground, button ink on bright aqua)
- *   2. Dark blue-gray  #1F2833  (surfaces, cards, lines)
- *   3. Light gray      #C5C6C7  (primary text: 11.43:1 on #0B0C10, 8.71:1 on #1F2833)
- *   4. Bright aqua     #66FCF1  (primary accent: links, join line, live marks; 15.60:1 / 11.89:1)
- *   5. Muted teal      #45A29E  (secondary accent, hover, chart lines; 6.44:1 / 4.91:1)
- * Every extra tint/shade below is a strict linear interpolation of these five colours (zero new hues).
+ * Option A ("Dark Hero Band + Crisp White Body"):
+ *   - Light body ground & crisp white surfaces (:root) with high-contrast deep-teal accent (#1E7A76)
+ *   - Smoky Electric dark tokens (#0B0C10 / #1F2833 / #F2F5F7 / #66FCF1 / #45A29E) scoped onto
+ *     .hero-backdrop-wrap, .site-header, and dark code/YAML <pre> blocks.
  */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
+  /* Smoky Electric dark palette tokens (scoped onto dark hero band, header, and code blocks) */
   --palette-black: #0B0C10;
   --palette-slate: #1F2833;
   --palette-gray: #C5C6C7;
   --palette-aqua: #66FCF1;
   --palette-teal: #45A29E;
 
-  --bg-page: #0B0C10;
-  --bg-surface: #1F2833;
-  --bg-stage: #151B22;        /* 52% #1F2833 + 48% #0B0C10 */
-  --bg-inset: #192029;        /* 72% #1F2833 + 28% #0B0C10 */
-  --bg-hover: #253C44;        /* 84% #1F2833 + 16% #45A29E */
-  --bg-share-alike: #1B222C;  /* 80% #1F2833 + 20% #0B0C10 */
+  --dark-stage: #151B22;
+  --dark-inset: #192029;
+  --dark-hover: #253C44;
+  --dark-line: #363E48;
+  --dark-ink: #F2F5F7;
+  --dark-muted: #B8C0C8;
+  --dark-accent-soft: #1B3638;
+  --dark-elevation: 0 2px 10px rgba(11, 12, 16, 0.42);
+  --dark-hover-elevation: 0 12px 28px rgba(11, 12, 16, 0.62);
 
-  --line-hair: #363E48;       /* 86% #1F2833 + 14% #C5C6C7 */
-  --line-strong: #45A29E;     /* Muted teal secondary accent / chart & focus lines */
+  /* Light page ground & body */
+  --bg-page: #F8FAFB;
+  --bg-surface: #FFFFFF;
+  --bg-stage: #F1F5F8;
+  --bg-inset: #EEF3F6;
+  --bg-hover: #E6F2F1;
+  --bg-share-alike: #F3F6F8;
 
-  --ink-primary: #C5C6C7;     /* 11.43:1 on #0B0C10, 8.71:1 on #1F2833 */
-  --ink-secondary: #A0A3A6;   /* 78% #C5C6C7 + 22% #1F2833 (7.71:1 on #0B0C10, 5.88:1 on #1F2833) */
+  --line-hair: #DCE3E8;
+  --line-strong: #2A8B87;
 
-  --accent: #66FCF1;          /* Bright aqua: links, join line, live marks */
-  --accent-secondary: #45A29E;/* Muted teal: secondary accent, hover, chart lines */
-  --accent-hover: #45A29E;
-  --accent-soft: #1B3638;     /* 72% #0B0C10 + 28% #45A29E (10.27:1 behind #66FCF1) */
-  --accent-ink: #0B0C10;      /* 15.60:1 on #66FCF1, 6.44:1 on #45A29E */
+  --ink-primary: #111820;
+  --ink-secondary: #4B5765;
 
-  /* Colour-blind distinguishable semantic states (derived strictly within the 5-colour hull,
-   * paired with solid vs dashed vs dotted borders and explicit symbols):
-   * - Up / Passed: high-chroma aqua #66FCF1 on #182D2F (11.52:1) + solid border
-   * - Down / Refused: zero-chroma light gray #C5C6C7 on #101319 (10.87:1) + dashed border
-   * - Figure catch: 50/50 aqua-teal #56CFC8 on #15272A (8.23:1) + #45A29E spotlight
-   * - Null / Pending: muted gray #A0A3A6 on #151B22 (6.84:1) + dotted border
-   */
-  --pos-fg: #66FCF1;
-  --pos-bg: #182D2F;
-  --neg-fg: #C5C6C7;
-  --neg-bg: #101319;
-  --fig-fg: #56CFC8;
-  --fig-bg: #15272A;
-  --null-fg: #A0A3A6;
-  --null-bg: #151B22;
-  --warn-fg: #C5C6C7;
-  --warn-bg: #151B22;
+  --accent: #1E7A76;
+  --accent-secondary: #45A29E;
+  --accent-hover: #145B58;
+  --accent-soft: #E5F5F4;
+  --accent-ink: #FFFFFF;
 
-  --surface-elevation: 0 2px 10px rgba(11, 12, 16, 0.42);
-  --surface-hover-elevation: 0 12px 28px rgba(11, 12, 16, 0.62);
+  /* High-contrast colour-blind-safe semantic tokens on light surfaces */
+  --pos-fg: #136B67;
+  --pos-bg: #E6F6F5;
+  --neg-fg: #374151;
+  --neg-bg: #F1F3F5;
+  --fig-fg: #186A74;
+  --fig-bg: #E6F3F6;
+  --null-fg: #52606D;
+  --null-bg: #F3F5F7;
+  --warn-fg: #374151;
+  --warn-bg: #F3F5F7;
+
+  --surface-elevation: 0 1px 3px rgba(11, 12, 16, 0.06), 0 1px 2px rgba(11, 12, 16, 0.04);
+  --surface-hover-elevation: 0 8px 24px rgba(11, 12, 16, 0.09);
 
   /* Typography (Newsreader headings, Inter body + tabular figures, JetBrains Mono for IDs/CLI only) */
   --font-display: "Newsreader", Georgia, serif;

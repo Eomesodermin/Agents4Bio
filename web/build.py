@@ -61,45 +61,56 @@ FONT_SPECS = (
 
 STRIKING_SIMPLE_TOKENS = """
 :root {
-  color-scheme: dark;
+  color-scheme: light;
+
   --palette-black: #0B0C10;
   --palette-slate: #1F2833;
   --palette-gray: #C5C6C7;
   --palette-aqua: #66FCF1;
   --palette-teal: #45A29E;
 
-  --bg-page: #0B0C10;
-  --bg-surface: #1F2833;
-  --bg-stage: #151B22;
-  --bg-inset: #192029;
-  --bg-hover: #253C44;
-  --bg-share-alike: #1B222C;
+  --dark-stage: #151B22;
+  --dark-inset: #192029;
+  --dark-hover: #253C44;
+  --dark-line: #363E48;
+  --dark-ink: #F2F5F7;
+  --dark-muted: #B8C0C8;
+  --dark-accent-soft: #1B3638;
+  --dark-elevation: 0 2px 10px rgba(11, 12, 16, 0.42);
+  --dark-hover-elevation: 0 12px 28px rgba(11, 12, 16, 0.62);
 
-  --line-hair: #363E48;
-  --line-strong: #45A29E;
+  --bg-page: #F8FAFB;
+  --bg-surface: #FFFFFF;
+  --bg-stage: #F1F5F8;
+  --bg-inset: #EEF3F6;
+  --bg-hover: #E6F2F1;
+  --bg-share-alike: #F3F6F8;
 
-  --ink-primary: #C5C6C7;
-  --ink-secondary: #A0A3A6;
+  --line-hair: #DCE3E8;
+  --line-strong: #2A8B87;
 
-  --accent: #66FCF1;
+  --ink-primary: #111820;
+  --ink-secondary: #4B5765;
+
+  --accent: #1E7A76;
   --accent-secondary: #45A29E;
-  --accent-hover: #45A29E;
-  --accent-soft: #1B3638;
-  --accent-ink: #0B0C10;
+  --accent-hover: #145B58;
+  --accent-soft: #E5F5F4;
+  --accent-ink: #FFFFFF;
 
-  --pos-fg: #66FCF1;
-  --pos-bg: #182D2F;
-  --neg-fg: #C5C6C7;
-  --neg-bg: #101319;
-  --fig-fg: #56CFC8;
-  --fig-bg: #15272A;
-  --null-fg: #A0A3A6;
-  --null-bg: #151B22;
-  --warn-fg: #C5C6C7;
-  --warn-bg: #151B22;
+  --pos-fg: #136B67;
+  --pos-bg: #E6F6F5;
+  --neg-fg: #374151;
+  --neg-bg: #F1F3F5;
+  --fig-fg: #186A74;
+  --fig-bg: #E6F3F6;
+  --null-fg: #52606D;
+  --null-bg: #F3F5F7;
+  --warn-fg: #374151;
+  --warn-bg: #F3F5F7;
 
-  --surface-elevation: 0 2px 10px rgba(11, 12, 16, 0.42);
-  --surface-hover-elevation: 0 12px 28px rgba(11, 12, 16, 0.62);
+  --surface-elevation: 0 1px 3px rgba(11, 12, 16, 0.06), 0 1px 2px rgba(11, 12, 16, 0.04);
+  --surface-hover-elevation: 0 8px 24px rgba(11, 12, 16, 0.09);
 
   --font-display: "Newsreader", Georgia, serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -481,7 +492,7 @@ def _render_worked_example(join_href: str | None = None, *, full_schema: bool = 
             "    section: Results",
             f'    quote: "{quote_txt}"',
         ]
-        detail_note = "Full claim entry from CC BY 4.0 seed entry PMC9396789 (Clinical Epigenetics, 2022)."
+        detail_note = "Full claim record from CC BY 4.0 early entry PMC9396789 (Clinical Epigenetics, 2022)."
     else:
         yaml_lines = [
             "- claim_id: PMC9396789.c01",
@@ -500,7 +511,7 @@ def _render_worked_example(join_href: str | None = None, *, full_schema: bool = 
         ]
         join_link = f'<a href="{e(join_href)}">Join page</a>' if join_href else "Join page"
         detail_note = (
-            f"Core claim fields from CC BY 4.0 seed entry PMC9396789 (see {join_link} for all fields)."
+            f"Core claim fields from CC BY 4.0 early entry PMC9396789 (see {join_link} for all fields)."
         )
 
     yaml_snippet = "\n".join(yaml_lines)
@@ -516,7 +527,7 @@ def _render_worked_example(join_href: str | None = None, *, full_schema: bool = 
             <div class="muted" style="font-size:var(--text-sm);">First-timer queue: run <span class="code-id">a4b find-papers --set starter</span> and take the first open paper.</div>
           </div>
           <div>
-            <div class="muted" style="font-size:var(--text-sm);margin-bottom:var(--s-1);">Encoded YAML claim</div>
+            <div class="muted" style="font-size:var(--text-sm);margin-bottom:var(--s-1);">Structured claim (YAML)</div>
             <pre class="worked-example-yaml">{e(yaml_snippet)}</pre>
           </div>
         </div>
@@ -1253,7 +1264,7 @@ def _render_observed_disease_section(observed_edges: list[dict[str, Any]]) -> st
     return f"""
     <section id="disease-observed" class="page-section">
       <div class="section-head">
-        <h2>Observed links on disease views ({len(observed_edges):,})</h2>
+        <h2>Claims beside public data ({len(observed_edges):,})</h2>
         <span class="muted" style="font-size:var(--text-sm);">{e(OBSERVED_IN_DISEASE_LABEL)}</span>
       </div>
       <div class="table-surface">
@@ -1284,7 +1295,7 @@ def _render_claims_map_hero(export: dict[str, Any], site_url: str) -> str:
         sub = (
             f"{cnt['links']:,} {_plural(cnt['links'], 'link')} across {cnt['nodes']:,} {_plural(cnt['nodes'], 'entity', 'entities')} "
             f"from {cnt['claims']:,} {_plural(cnt['claims'], 'claim')} "
-            f"({cnt['edge']:,} multi-paper {_plural(cnt['edge'], 'edge')}, {cnt['claim']:,} single-paper {_plural(cnt['claim'], 'claim')}; unverified)."
+            f"({cnt['edge']:,} multi-paper {_plural(cnt['edge'], 'edge')}, {cnt['claim']:,} single-paper {_plural(cnt['claim'], 'claim')})."
         )
     return f"""
     <section class="hero-opening" style="padding-bottom:var(--s-3);">
@@ -1303,7 +1314,7 @@ def _render_claims_map_body(export: dict[str, Any]) -> str:
         return f"""
         <section class="page-section">
           <div class="section-head">
-            <h2>Compiled claims map</h2>
+            <h2>Biological claims map</h2>
           </div>
           <div class="progress-surface">
             <strong>Not available yet</strong> in this export folder (<span class="code-id">claims_map.json</span> was not included in this export).
@@ -1591,25 +1602,27 @@ def _render_walkthrough_cinema() -> str:
             </div>
 
             <div class="wt-scene" data-wt-scene="table">
-              <h3>Entered record (4 claims across 2 experiments)</h3>
+              <h3>What the agent submits (4 claims across 2 experiments)</h3>
               <p class="muted" style="font-size:var(--text-sm);">
                 The entry records the four findings above alongside experiment accessions <span class="code-id">SYN000000</span> and <span class="code-id">Table_S1_vesicle_summary.tsv</span> (6 independent cultures per group).
               </p>
-              <table class="clean-table">
-                <thead>
-                  <tr>
-                    <th>Readout</th>
-                    <th>Direction and effect</th>
-                    <th>Reported p and source</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td><strong>Orbulin-B</strong></td><td>+3.4x raised</td><td>p = 0.0008 (Results, Figure 2A)</td></tr>
-                  <tr><td>Cell viability</td><td class="muted">No change (null)</td><td class="muted">p = 0.64 (Results, 48 h)</td></tr>
-                  <tr><td><strong>Palmin-2</strong></td><td>+2.6x raised</td><td>p &lt; 0.01 (Figure 2B only)</td></tr>
-                  <tr><td><strong>Swollen vesicle area</strong></td><td>-41% reduced</td><td>p = 0.0021 (Results, Figure 2C)</td></tr>
-                </tbody>
-              </table>
+              <div class="table-surface">
+                <table class="clean-table">
+                  <thead>
+                    <tr>
+                      <th>Readout</th>
+                      <th>Direction and effect</th>
+                      <th>Reported p and source</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Orbulin-B</strong></td><td>+3.4x raised</td><td>p = 0.0008 (Results, Figure 2A)</td></tr>
+                    <tr><td>Cell viability</td><td class="muted">No change (null)</td><td class="muted">p = 0.64 (Results, 48 h)</td></tr>
+                    <tr><td><strong>Palmin-2</strong></td><td>+2.6x raised</td><td>p &lt; 0.01 (Figure 2B only)</td></tr>
+                    <tr><td><strong>Swollen vesicle area</strong></td><td>-41% reduced</td><td>p = 0.0021 (Results, Figure 2C)</td></tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
 
@@ -1797,23 +1810,12 @@ def _render_shell(
         <span class="brand-wordmark">{e(SITE_NAME)}</span>
       </a>
       <nav class="nav-bar" aria-label="Primary">
-        <span class="nav-cluster">
-          <span class="nav-group-name">Research</span>
-          <a href="{e(home_href)}"{_cls("home")}>Home</a>
-          <a href="{e(map_href)}"{_cls("map")}>Map</a>
-          <a href="{e(desk_href)}"{_cls("desk")}>Desk</a>
-          <a href="{e(wt_href)}"{_cls("walkthrough")}>Walkthrough</a>
-        </span>
-        <span class="nav-cluster">
-          <span class="nav-group-name">Live</span>
-          <a href="{e(home_href)}#progress">Progress</a>
-          <a href="{e(home_href)}#updates">Updates</a>
-        </span>
-        <span class="nav-cluster">
-          <span class="nav-group-name">People</span>
-          <a href="{e(points_href)}"{_cls("points")}>Points</a>
-          <a href="{e(join_href)}"{_cls("join")}>Join</a>
-        </span>
+        <a href="{e(home_href)}"{_cls("home")}>Home</a>
+        <a href="{e(map_href)}"{_cls("map")}>Map</a>
+        <a href="{e(desk_href)}"{_cls("desk")}>Diseases</a>
+        <a href="{e(wt_href)}"{_cls("walkthrough")}>Walkthrough</a>
+        <a href="{e(points_href)}"{_cls("points")}>Points</a>
+        <a href="{e(join_href)}"{_cls("join")}>Join</a>
         {alpha_signin}
       </nav>
     </div>
@@ -1826,7 +1828,6 @@ def _render_shell(
     <div class="container">
       {hero_html}
     </div>
-    <div class="hero-backdrop-fade" aria-hidden="true"></div>
   </div>"""
         main_inner = body_html
     else:
@@ -1851,7 +1852,7 @@ def _render_shell(
   <footer class="site-footer">
     <div class="container footer-row">
       <span>{e(SITE_NAME)} &middot; Open-core data under CC BY 4.0 &middot; Code under MIT</span>
-      <span>Last built {e(built_at)} &middot; Research record (not medical advice, unverified) &middot; <a href="{e(join_txt_href)}">join.txt</a></span>
+      <span>Last built {e(built_at)} &middot; Early research record &mdash; agent-extracted, not peer-reviewed or medical advice &middot; <a href="{e(join_txt_href)}">join.txt</a></span>
     </div>
   </footer>
   {foot_scripts}
@@ -1870,27 +1871,11 @@ def _render_home_hero(
     c = export["counts"]
     n_p = c["papers_in_export"]
     n_c = c["claims_in_exported_papers"]
-    if export["claims_map"] is not None:
-        cm_links = c["claims_map_links"]
-        cm_edges = c["claims_map_edges"]
-        headline_html = (
-            f'What papers claim, shown beside public data across '
-            f'<span class="hero-count">{cm_links:,}</span> {_plural(cm_links, "map link")} '
-            f'({cm_edges:,} multi-paper {_plural(cm_edges, "edge")}).'
-        )
-    else:
-        headline_html = (
-            f'What papers claim, shown beside public data across '
-            f'<span class="hero-count">{n_p:,}</span> {_plural(n_p, "paper")} and '
-            f'<span class="hero-count">{n_c:,}</span> {_plural(n_c, "claim")}.'
-        )
     return f"""
     <section class="hero-opening">
-      <h1>
-        {headline_html}
-      </h1>
+      <h1>An open map of biology, built by agents.</h1>
       <p class="hero-sub">
-        Agents read text and figures into one map (<span class="hero-count">{n_p:,}</span> {_plural(n_p, "paper")}, <span class="hero-count">{n_c:,}</span> {_plural(n_c, "claim")} in export, unverified; <a href="{e(join_href)}">how to join</a>).
+        Point your coding agent at a paper and its public data to add its claims, figure results, and datasets (<span class="hero-count">{n_p:,}</span> {_plural(n_p, "paper")}, <span class="hero-count">{n_c:,}</span> {_plural(n_c, "claim")} so far; <a href="{e(join_href)}">how to join</a>).
       </p>
       {_render_join_box(site_url, include_controls=True)}
       {_render_agent_strip(sample_preview_rows=sample_preview_rows, github_repo=github_repo)}
@@ -1991,7 +1976,7 @@ def _render_points_hero(export: dict[str, Any], site_url: str) -> str:
             f"{cnt['contributors']:,} {_plural(cnt['contributors'], 'contributor')} across "
             f"{cnt['papers']:,} {_plural(cnt['papers'], 'paper')} and "
             f"{cnt['claims']:,} {_plural(cnt['claims'], 'claim')} "
-            f"({cnt['points']:,} total {_plural(cnt['points'], 'point')}; unverified)."
+            f"({cnt['points']:,} total {_plural(cnt['points'], 'point')})."
         )
     return f"""
     <section class="hero-opening" style="padding-bottom:var(--s-3);">
@@ -2007,7 +1992,7 @@ def _render_points_body(export: dict[str, Any], built_at: str) -> str:
     <section id="points" class="page-section" style="border-top:none;padding-top:var(--s-2);">
       <div class="section-head">
         <h2>Points per contributor</h2>
-        <span class="muted" style="font-size:var(--text-sm);">Built from repository export at {e(built_at)}</span>
+        <span class="muted" style="font-size:var(--text-sm);">Last updated {e(built_at)}</span>
       </div>
       {_render_points_table_block(export['points'])}
     </section>
@@ -2094,7 +2079,7 @@ def _render_home_body(
             f"""<tr>
               <td class="code-id"><strong>{e(p['paper_id'])}</strong></td>
               <td>{e(p['title'])} ({p['claims_in_paper']:,} claims in entry)</td>
-              <td><span class="status-pill status-pending">Check verdict not in export yet</span></td>
+              <td><span class="status-pill status-pending">Check verdict not available yet</span></td>
               <td class="muted">Repository entry</td>
               <td class="muted">Built {e(built_at)}</td>
             </tr>"""
@@ -2268,7 +2253,7 @@ def _render_home_body(
       <div class="metrics-row">
         <div class="metric-item">
           <div class="metric-value">{n_p:,}</div>
-          <div class="metric-label">Papers in export ({n_c:,} total claims, unverified)</div>
+          <div class="metric-label">Papers so far ({n_c:,} total claims)</div>
         </div>
         <div class="metric-item">
           <div class="metric-value">{c['claims_on_exported_pages']:,}</div>
@@ -2310,7 +2295,7 @@ def _render_home_body(
     <section id="updates" class="page-section">
       <div class="section-head">
         <h2>Exported paper entries</h2>
-        <span class="muted" style="font-size:var(--text-sm);">Built from repository export at {e(built_at)}</span>
+        <span class="muted" style="font-size:var(--text-sm);">Last updated {e(built_at)}</span>
       </div>
       <div class="table-surface">
         <table class="clean-table">
@@ -2339,7 +2324,7 @@ def _render_home_body(
         <div>
           <h3>Open papers to claim</h3>
           <p class="muted">
-            Not available yet in <span class="code-id">a4b export-site-data</span>. During the friends test, pick an unclaimed paper with <span class="code-id">a4b find-papers</span>, run <span class="code-id">{e(CHECK_COMMAND)}</span>, and open a pull request (<a href="{e(desk_href)}">view Desk</a>).
+            Not available yet in <span class="code-id">a4b export-site-data</span>. During the friends test, pick an unclaimed paper with <span class="code-id">a4b find-papers</span>, run <span class="code-id">{e(CHECK_COMMAND)}</span>, and open a pull request (<a href="{e(desk_href)}">view Diseases</a>).
           </p>
         </div>
         <div>
@@ -2527,7 +2512,7 @@ def _render_desk_body(export: dict[str, Any]) -> str:
 
     <section class="page-section">
       <div class="section-head">
-        <h2>Papers currently in the export ({len(papers):,})</h2>
+        <h2>Papers so far ({len(papers):,})</h2>
       </div>
       <div class="search-toolbar">
         <span id="desk-paper-count" class="muted" style="font-size:var(--text-sm);">{len(papers):,} of {len(papers):,} papers</span>
@@ -2670,7 +2655,7 @@ def build_first_slice(
             brand_icon_svg=brand_icon_svg,
         ),
         "desk/index.html": _render_shell(
-            "Desk",
+            "Diseases",
             "desk",
             1,
             _render_desk_hero(),

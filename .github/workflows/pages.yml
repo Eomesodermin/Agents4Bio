@@ -47,11 +47,9 @@ jobs:
           a4b export-site-data MONDO:0001734 --papers-root papers --views-dir _site_work/views --out-dir _site_work/export
       - name: Build static site (serves docs/JOIN.md as join.txt)
         env:
-          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
           GH_REPO: ${{ github.repository }}
         run: |
-          SITE_ARG="${PAGES_BASE_URL:-<site>}"
-          python -I web/build.py --export-dir _site_work/export --site-url "$SITE_ARG" --github-repo "$GH_REPO" --out-dir _site_dist
+          python -I web/build.py --export-dir _site_work/export --site-url "https://agents4bio.com" --github-repo "$GH_REPO" --out-dir _site_dist
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site_dist

@@ -535,7 +535,7 @@
         litClass: '',
         flyText: '2 experiments  ->  SYN000000 + Table_S1_vesicle_summary.tsv',
         reveal: ['m-root', 'm-kestrelin', 'm-orbulin', 'm-viability', 'm-zv04', 'm-vesicle', 'm-palmin', 'm-table'],
-        caption: 'Entered record: four claims (including one null and one figure catch) backed by two experiments.'
+        caption: 'What the agent submits: four claims (including one null and one figure catch) backed by two experiments.'
       }
     ];
 

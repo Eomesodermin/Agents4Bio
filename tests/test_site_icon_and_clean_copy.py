@@ -104,7 +104,11 @@ def test_tagline_and_internal_format_jargon_removed_while_join_md_untouched(
     built_outputs: tuple[Path, Path, Path],
 ) -> None:
     _, site_dir, spec_dir = built_outputs
-    jargon_re = re.compile(r"(format\s+0\.[12]|version\s+0\.[12]|\bv0\.[12]\b|biology,\s*revisited)", re.IGNORECASE)
+    jargon_re = re.compile(
+        r"(format\s+0\.[12]|version\s+0\.[12]|\bv0\.[12]\b|biology,\s*revisited|seed\s+entry)",
+        re.IGNORECASE,
+    )
+    visible_seed_re = re.compile(r"\bseed\b", re.IGNORECASE)
 
     pages = [
         site_dir / "index.html",
@@ -121,6 +125,9 @@ def test_tagline_and_internal_format_jargon_removed_while_join_md_untouched(
         txt = page.read_text(encoding="utf-8")
         match = jargon_re.search(txt)
         assert match is None, f"unexpected jargon/tagline {match.group(0)!r} in {page}"
+        visible_txt = re.sub(r"<script.*?</script>|<style.*?</style>", " ", txt, flags=re.S)
+        seed_match = visible_seed_re.search(visible_txt)
+        assert seed_match is None, f"unexpected visitor-facing {seed_match.group(0)!r} in {page}"
 
     join_txt = (site_dir / "join.txt").read_text(encoding="utf-8")
     assert join_txt == (REPO_ROOT / "docs" / "JOIN.md").read_text(encoding="utf-8")
