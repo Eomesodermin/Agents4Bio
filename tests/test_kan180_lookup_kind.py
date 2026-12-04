@@ -25,6 +25,7 @@ from a4b.schema_v02 import id_pattern
 FAKE_TAXON = "NCBITaxon:999999901"
 MP_TERM, OTHER_PHENOTYPE, SEED_PHENOTYPE = "MP:9990001", "FAKEPHENO:0000001", "FAKEPHENO:0000002"
 RETYPED = "MP:9990003"  # a phenotype in the v1 file that the seed holds as a disease
+RENAMED = "MONDO:9990005"  # a disease the seed holds under another name than the v1 file
 V1_TERMS = [
     *({"id": f"FAKEGENE{i}", "type": "gene", "taxon": FAKE_TAXON, "name": "FAKE_GLOW", "synonyms": []}
       for i in range(3)),
@@ -34,7 +35,10 @@ V1_TERMS = [
     {"id": "MP:9990002", "type": "phenotype", "name": "FAKE_dim FAKE_GLOW two", "synonyms": []},
     {"id": OTHER_PHENOTYPE, "type": "phenotype", "name": "FAKE_dim FAKE_GLOW three", "synonyms": []},
     {"id": RETYPED, "type": "phenotype", "name": "FAKE_dim FAKE_GLOW one more", "synonyms": ["FAKE_v1_synonym"]},
-    *({"id": f"MP:999001{i}", "type": "phenotype", "name": "FAKE_pool", "synonyms": []} for i in range(3)),
+    *({"id": f"MP:999001{i}", "type": "phenotype", "name": "FAKE_pool", "synonyms": []} for i in range(4)),
+    {"id": "MONDO:9990003", "type": "disease", "name": "FAKE_v1", "synonyms": []},
+    {"id": "MONDO:9990004", "type": "disease", "name": "FAKE_old", "synonyms": []},
+    {"id": RENAMED, "type": "disease", "name": "FAKE_old extra", "synonyms": []},
     {"id": "CHEBI:99900001", "type": "chemical", "name": "FAKE_GLOW compound", "synonyms": []},
     {"id": "UBERON:9990009", "type": "anatomy", "name": "FAKE_GLOW compound gland", "synonyms": []},
     {"id": "MONDO:9990001", "type": "disease", "name": "FAKE_GLOW disease", "synonyms": []},
@@ -45,7 +49,8 @@ SEED = {"registry_version": "FAKE_registry",
         "terms": [{"id": SEED_PHENOTYPE, "type": "phenotype", "name": "FAKE_GLOW span", "synonyms": []},
                   {"id": "MONDO:9990002", "type": "disease", "name": "FAKE_GLOW compound habit", "synonyms": []},
                   {"id": RETYPED, "type": "disease", "name": "FAKE_dim FAKE_GLOW one more", "synonyms": []},
-                  *({"id": f"MP:999001{i}", "type": "disease", "name": "FAKE_pool", "synonyms": []} for i in range(2)),
+                  *({"id": f"MP:999001{i}", "type": "disease", "name": "FAKE_pool", "synonyms": []} for i in range(3)),
+                  {"id": RENAMED, "type": "disease", "name": "FAKE_renamed", "synonyms": []},
                   {"id": FAKE_TAXON, "type": "taxon", "name": "FAKE_species", "synonyms": []}]}
 TERMS = {t["id"]: t for t in [*V1_TERMS, *SEED["terms"]] if t["type"] != "taxon"}
 WEAKER = "Weaker matches"
@@ -57,7 +62,8 @@ def reg(tmp_path_factory) -> Registry:
     data = tmp_path_factory.mktemp("kan180") / "registry"
     data.mkdir()
     (data / "seed_terms.yaml").write_text(yaml.safe_dump(SEED), encoding="utf-8")
-    taxon = {"id": FAKE_TAXON, "type": "taxon", "name": "FAKE_species", "rank": "species", "synonyms": []}
+    taxon = {"id": FAKE_TAXON, "type": "taxon", "name": "FAKE_species", "rank": "species",
+             "synonyms": ["FAKE_ncbi_syn"]}
     header = "\t".join(["fake_gene", "human_gene", "relation_type", "ensembl_homology_type", "member_type",
                         "is_high_confidence", "goc_score", "wga_coverage"])
     texts = {"terms.jsonl.gz": "".join(json.dumps(t) + "\n" for t in V1_TERMS),
@@ -166,7 +172,28 @@ def test_seed_type_wins_over_the_v1_type(run) -> None:
     assert [h["id"] for h in json.loads(out)] == [MP_TERM]
     assert err == ""
     _, out, _ = run("FAKE_pool", "--kind", "phenotype", "--limit", "1")
-    assert [h["id"] for h in json.loads(out)] == ["MP:9990012"]
+    assert [h["id"] for h in json.loads(out)] == ["MP:9990013"]
+
+
+def test_weaker_match_on_a_merged_v1_synonym_is_announced(run) -> None:
+    """The only weaker match of the disease is the v1 synonym of the term the seed holds as a disease."""
+    _, out, err = run("FAKE_v1", "--kind", "disease", "--limit", "1")
+    assert [h["id"] for h in json.loads(out)] == ["MONDO:9990003"]
+    assert WEAKER in err
+
+
+def test_v1_name_the_seed_replaced_is_not_a_weaker_match(run, reg: Registry) -> None:
+    assert reg.get(RENAMED)["name"] == "FAKE_renamed"
+    _, out, err = run("FAKE_old", "--kind", "disease", "--limit", "1")
+    assert [h["id"] for h in json.loads(out)] == ["MONDO:9990004"]
+    assert err == ""
+
+
+def test_without_kind_a_seed_taxon_is_not_found_by_its_taxonomy_synonym(run, reg: Registry) -> None:
+    assert "FAKE_ncbi_syn" in reg.get(FAKE_TAXON)["synonyms"]
+    rc, out, _ = run("FAKE_ncbi_syn")
+    assert rc == 0
+    assert json.loads(out) == []
 
 
 def test_kind_taxon_is_refused(run, reg: Registry) -> None:
