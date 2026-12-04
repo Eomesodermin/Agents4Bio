@@ -1,0 +1,55 @@
+schema_version: "0.2"
+paper_id: "PMC3797560"
+models: []
+contexts:
+  - context_id: ctx_fap_colorectum
+    taxon: NCBITaxon:9606
+    strain_or_population: "Japanese"
+    anatomy:
+      - {kind: anatomy, id: UBERON:0012652, label: colorectum}
+    cell_type: []
+    model_system: human_in_vivo
+    sex: mixed
+    age_or_stage: "16-70 years (mean 39.7 +/- 12.8 aspirin, 36.7 +/- 13.9 placebo)"
+    disease_state: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+  - context_id: ctx_fap_ae_women
+    taxon: NCBITaxon:9606
+    strain_or_population: "Japanese"
+    anatomy:
+      - {kind: anatomy, id: UBERON:0012652, label: colorectum}
+    cell_type: []
+    model_system: human_in_vivo
+    sex: female
+    age_or_stage: "<40 years"
+    disease_state: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+experiments:
+  - experiment_id: PMC3797560.e01
+    locator: "Table 1"
+    assay: "UNRESOLVED:clinical questionnaire, colonoscopy, and APC protein truncation test"
+    design: randomised_controlled_trial
+    context_id: ctx_fap_colorectum
+    reported_n: 34
+    reported_unit: patient
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC3797560.e02
+    locator: "Results, Table 2, Figure 2"
+    assay: "UNRESOLVED:colonoscopy with 2-mm scale endoscopic photography"
+    design: randomised_controlled_trial
+    context_id: ctx_fap_colorectum
+    variable:
+      action: treatment
+      entity: {kind: chemical, id: CHEBI:15365, label: aspirin}
+      dose: {value: 100, unit: mg/day}
+      time: {min: 6, max: 10, unit: months}
+      delivery: {mode: systemic}
+    reported_n: 34
+    reported_unit: patient
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC3797560.e03
+    locator: "Results, Adverse events of aspirin on FAP patients"
+    assay: "OBI:0001986"
+    design: case_series
+    context_id: ctx_fap_ae_women
+    reported_n: 3
+    reported_unit: patient
+    data_availability: {kind: not_deposited, accession_or_file: null}

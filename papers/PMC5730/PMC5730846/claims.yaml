@@ -1,0 +1,2112 @@
+schema_version: "0.2"
+paper_id: "PMC5730846"
+claims:
+  - claim_id: PMC5730846.c01
+    subject: {kind: protein, id: ENSG00000103197, label: Tsc2}
+    predicate: binds
+    object: {kind: protein, label: Hsp70}
+    direction: present
+    context_id: ctx_hek293
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e01]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1A"
+      quote: "Endogenous Tsc2 was immunoprecipitated from HEK293 cells and it was shown to interact with both Hsp70 and Hsp90 and their co‐chaperones including HOP, Cdc37p50, PP5, and p23, but not Aha1 (Figs 1A and EV1)."
+  - claim_id: PMC5730846.c02
+    subject: {kind: protein, id: ENSG00000103197, label: Tsc2}
+    predicate: binds
+    object: {kind: protein, label: Hsp90}
+    direction: present
+    context_id: ctx_hek293
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e01]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1A"
+      quote: "Endogenous Tsc2 was immunoprecipitated from HEK293 cells and it was shown to interact with both Hsp70 and Hsp90 and their co‐chaperones including HOP, Cdc37p50, PP5, and p23, but not Aha1 (Figs 1A and EV1)."
+  - claim_id: PMC5730846.c03
+    subject: {kind: protein, id: ENSG00000103197, label: Tsc2}
+    predicate: binds
+    object: {kind: protein, id: ENSG00000168439, label: HOP}
+    direction: present
+    context_id: ctx_hek293
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e01]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1A"
+      quote: "Endogenous Tsc2 was immunoprecipitated from HEK293 cells and it was shown to interact with both Hsp70 and Hsp90 and their co‐chaperones including HOP, Cdc37p50, PP5, and p23, but not Aha1 (Figs 1A and EV1)."
+  - claim_id: PMC5730846.c04
+    subject: {kind: protein, id: ENSG00000103197, label: Tsc2}
+    predicate: binds
+    object: {kind: protein, id: ENSG00000105401, label: Cdc37p50}
+    direction: present
+    context_id: ctx_hek293
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e01]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1A"
+      quote: "Endogenous Tsc2 was immunoprecipitated from HEK293 cells and it was shown to interact with both Hsp70 and Hsp90 and their co‐chaperones including HOP, Cdc37p50, PP5, and p23, but not Aha1 (Figs 1A and EV1)."
+  - claim_id: PMC5730846.c05
+    subject: {kind: protein, id: ENSG00000103197, label: Tsc2}
+    predicate: binds
+    object: {kind: protein, id: ENSG00000011485, label: PP5}
+    direction: present
+    context_id: ctx_hek293
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e01]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1A"
+      quote: "Endogenous Tsc2 was immunoprecipitated from HEK293 cells and it was shown to interact with both Hsp70 and Hsp90 and their co‐chaperones including HOP, Cdc37p50, PP5, and p23, but not Aha1 (Figs 1A and EV1)."
+  - claim_id: PMC5730846.c06
+    subject: {kind: protein, id: ENSG00000103197, label: Tsc2}
+    predicate: binds
+    object: {kind: protein, id: ENSG00000110958, label: p23}
+    direction: present
+    context_id: ctx_hek293
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e01]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1A"
+      quote: "Endogenous Tsc2 was immunoprecipitated from HEK293 cells and it was shown to interact with both Hsp70 and Hsp90 and their co‐chaperones including HOP, Cdc37p50, PP5, and p23, but not Aha1 (Figs 1A and EV1)."
+  - claim_id: PMC5730846.c07
+    subject: {kind: protein, id: ENSG00000103197, label: Tsc2}
+    predicate: not_associated_with
+    object: {kind: protein, id: ENSG00000100591, label: Aha1}
+    direction: "null"
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: IgG control immunoprecipitate}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e01]
+    rests_on: both
+    notes: "Non-interaction in co-immunoprecipitation written with not_associated_with because binds requires direction present."
+    locator:
+      section: Results
+      figure_or_table: "Figure EV1"
+      quote: "Endogenous Tsc2 was immunoprecipitated from HEK293 cells and it was shown to interact with both Hsp70 and Hsp90 and their co‐chaperones including HOP, Cdc37p50, PP5, and p23, but not Aha1 (Figs 1A and EV1)."
+  - claim_id: PMC5730846.c08
+    subject: {action: treatment, entity: {kind: chemical, label: JG-98}, dose: {value: 10, unit: uM}}
+    predicate: decreases
+    object: {kind: protein, id: ENSG00000103197, label: Tsc2}
+    direction: decrease
+    context_id: ctx_hek293
+    comparison: {type: time_course, time: {min: 0, max: 8, unit: h}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e02]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1B"
+      quote: "We next showed that treating HEK293 cells with the Hsp70 inhibitor JG‐98 (Fig 1B) (Li et al, 2013b), or Hsp90 inhibitors ganetespib GB (Fig 1C) (Ying et al, 2012), or SNX2112 (Fig 1D) (Barrott et al, 2013) cause the degradation of Tsc2."
+  - claim_id: PMC5730846.c09
+    subject: {action: treatment, entity: {kind: chemical, label: JG-98}, dose: {value: 10, unit: uM}}
+    predicate: no_effect_on
+    object: {kind: protein, id: ENSG00000165699, label: Tsc1}
+    direction: "null"
+    context_id: ctx_hek293
+    comparison: {type: time_course, time: {min: 0, max: 8, unit: h}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e02]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1B"
+      quote: "Surprisingly, inhibition of Hsp70 or Hsp90 did not affect the stability of Tsc1 (Fig 1B–D)."
+  - claim_id: PMC5730846.c10
+    subject: {action: treatment, entity: {kind: chemical, label: GB}, dose: {value: 1, unit: uM}}
+    predicate: decreases
+    object: {kind: protein, id: ENSG00000103197, label: Tsc2}
+    direction: decrease
+    context_id: ctx_hek293
+    comparison: {type: time_course, time: {min: 0, max: 24, unit: h}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e03]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1C"
+      quote: "We next showed that treating HEK293 cells with the Hsp70 inhibitor JG‐98 (Fig 1B) (Li et al, 2013b), or Hsp90 inhibitors ganetespib GB (Fig 1C) (Ying et al, 2012), or SNX2112 (Fig 1D) (Barrott et al, 2013) cause the degradation of Tsc2."
+  - claim_id: PMC5730846.c11
+    subject: {action: treatment, entity: {kind: chemical, label: GB}, dose: {value: 1, unit: uM}}
+    predicate: no_effect_on
+    object: {kind: protein, id: ENSG00000165699, label: Tsc1}
+    direction: "null"
+    context_id: ctx_hek293
+    comparison: {type: time_course, time: {min: 0, max: 24, unit: h}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e03]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1C"
+      quote: "Surprisingly, inhibition of Hsp70 or Hsp90 did not affect the stability of Tsc1 (Fig 1B–D)."
+  - claim_id: PMC5730846.c12
+    subject: {action: treatment, entity: {kind: chemical, label: GB}, dose: {value: 1, unit: uM}}
+    predicate: decreases
+    object: {kind: protein, label: Akt}
+    direction: decrease
+    context_id: ctx_hek293
+    comparison: {type: time_course, time: {min: 0, max: 24, unit: h}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e03]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1C"
+      quote: "It is noteworthy that we used the degradation of Akt and phospho‐S473‐Akt as a positive control for Hsp90 inhibition in cells, since Akt is a bona fide Hsp90 client protein."
+  - claim_id: PMC5730846.c13
+    subject: {action: treatment, entity: {kind: chemical, label: GB}, dose: {value: 1, unit: uM}}
+    predicate: decreases
+    object:
+      kind: protein
+      label: Akt
+      form:
+        modifications:
+          - {type: phosphorylation, residue: S, position: 473}
+    direction: decrease
+    context_id: ctx_hek293
+    comparison: {type: time_course, time: {min: 0, max: 24, unit: h}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e03]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1C"
+      quote: "It is noteworthy that we used the degradation of Akt and phospho‐S473‐Akt as a positive control for Hsp90 inhibition in cells, since Akt is a bona fide Hsp90 client protein."
+  - claim_id: PMC5730846.c14
+    subject: {action: treatment, entity: {kind: chemical, label: SNX2112}, dose: {value: 2, unit: uM}}
+    predicate: decreases
+    object: {kind: protein, id: ENSG00000103197, label: Tsc2}
+    direction: decrease
+    context_id: ctx_hek293
+    comparison: {type: time_course, time: {min: 0, max: 24, unit: h}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e04]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1D"
+      quote: "We next showed that treating HEK293 cells with the Hsp70 inhibitor JG‐98 (Fig 1B) (Li et al, 2013b), or Hsp90 inhibitors ganetespib GB (Fig 1C) (Ying et al, 2012), or SNX2112 (Fig 1D) (Barrott et al, 2013) cause the degradation of Tsc2."
+  - claim_id: PMC5730846.c15
+    subject: {action: treatment, entity: {kind: chemical, label: SNX2112}, dose: {value: 2, unit: uM}}
+    predicate: no_effect_on
+    object: {kind: protein, id: ENSG00000165699, label: Tsc1}
+    direction: "null"
+    context_id: ctx_hek293
+    comparison: {type: time_course, time: {min: 0, max: 24, unit: h}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e04]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1D"
+      quote: "Surprisingly, inhibition of Hsp70 or Hsp90 did not affect the stability of Tsc1 (Fig 1B–D)."
+  - claim_id: PMC5730846.c16
+    subject: {action: treatment, entity: {kind: chemical, label: SNX2112}, dose: {value: 2, unit: uM}}
+    predicate: decreases
+    object: {kind: protein, label: Akt}
+    direction: decrease
+    context_id: ctx_hek293
+    comparison: {type: time_course, time: {min: 0, max: 24, unit: h}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e04]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1D"
+      quote: "It is noteworthy that we used the degradation of Akt and phospho‐S473‐Akt as a positive control for Hsp90 inhibition in cells, since Akt is a bona fide Hsp90 client protein."
+  - claim_id: PMC5730846.c17
+    subject: {action: treatment, entity: {kind: chemical, label: SNX2112}, dose: {value: 2, unit: uM}}
+    predicate: decreases
+    object:
+      kind: protein
+      label: Akt
+      form:
+        modifications:
+          - {type: phosphorylation, residue: S, position: 473}
+    direction: decrease
+    context_id: ctx_hek293
+    comparison: {type: time_course, time: {min: 0, max: 24, unit: h}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e04]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1D"
+      quote: "It is noteworthy that we used the degradation of Akt and phospho‐S473‐Akt as a positive control for Hsp90 inhibition in cells, since Akt is a bona fide Hsp90 client protein."
+  - claim_id: PMC5730846.c18
+    subject: {action: treatment, entity: {kind: chemical, id: CHEBI:52717, label: BZ}, dose: {value: 50, unit: nM}, time: {value: 2, unit: h}}
+    predicate: increases
+    object: {kind: protein, id: ENSG00000103197, label: Tsc2}
+    direction: increase
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: untreated HEK293 cells}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e05]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1E"
+      quote: "Treating HEK293 cells with 50 nM proteasome inhibitor bortezomib (BZ) for 2 h stabilizes Tsc2 (Fig 1E)."
+  - claim_id: PMC5730846.c19
+    subject: {action: treatment, entity: {kind: chemical, id: CHEBI:52717, label: BZ}, dose: {value: 50, unit: nM}, time: {value: 1, unit: h}}
+    predicate: increases
+    object: {kind: protein, id: ENSG00000103197, label: Tsc2}
+    direction: increase
+    context_id: ctx_hek293
+    conditions:
+      - {role: under, entity: {action: treatment, entity: {kind: chemical, label: GB}, dose: {value: 1, unit: uM}, time: {value: 8, unit: h}}}
+    comparison: {type: two_group, comparator: {label: HEK293 cells treated with 1 uM GB alone for 8 h}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e06]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1F"
+      quote: "We next showed that treating HEK293 cells with BZ for 1 h prior to addition of GB (Hsp90 inhibitor) blocked the degradation of Tsc2 (Fig 1F)."
+  - claim_id: PMC5730846.c20
+    subject: {action: treatment, entity: {kind: chemical, id: CHEBI:52717, label: BZ}, dose: {value: 50, unit: nM}, time: {value: 4, unit: h}}
+    predicate: increases
+    object:
+      kind: protein
+      id: ENSG00000103197
+      label: Tsc2
+      form:
+        modifications:
+          - {type: ubiquitination}
+    direction: increase
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: untreated HEK293 cells expressing Tsc2-FLAG}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e07]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1G"
+      quote: "Tsc2 is ubiquitinated upon inhibition of Hsp70, Hsp90, or the proteasome (Fig 1G)."
+  - claim_id: PMC5730846.c21
+    subject: {action: treatment, entity: {kind: chemical, label: GB}, dose: {value: 1, unit: uM}, time: {value: 4, unit: h}}
+    predicate: increases
+    object:
+      kind: protein
+      id: ENSG00000103197
+      label: Tsc2
+      form:
+        modifications:
+          - {type: ubiquitination}
+    direction: increase
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: untreated HEK293 cells expressing Tsc2-FLAG}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e07]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1G"
+      quote: "Tsc2 is ubiquitinated upon inhibition of Hsp70, Hsp90, or the proteasome (Fig 1G)."
+  - claim_id: PMC5730846.c22
+    subject: {action: treatment, entity: {kind: chemical, label: JG-98}, dose: {value: 10, unit: uM}, time: {value: 4, unit: h}}
+    predicate: increases
+    object:
+      kind: protein
+      id: ENSG00000103197
+      label: Tsc2
+      form:
+        modifications:
+          - {type: ubiquitination}
+    direction: increase
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: untreated HEK293 cells expressing Tsc2-FLAG}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e07]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1G"
+      quote: "Tsc2 is ubiquitinated upon inhibition of Hsp70, Hsp90, or the proteasome (Fig 1G)."
+  - claim_id: PMC5730846.c23
+    subject: {kind: protein, id: ENSG00000165699, label: Tsc1}
+    predicate: binds
+    object: {kind: protein, label: Hsp70}
+    direction: present
+    context_id: ctx_hek293
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e08]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2A"
+      quote: "We first immunoprecipitated endogenous Tsc1 from HEK293 cells and detected both Hsp70 and Hsp90 (Fig 2A)."
+  - claim_id: PMC5730846.c24
+    subject: {kind: protein, id: ENSG00000165699, label: Tsc1}
+    predicate: binds
+    object: {kind: protein, label: Hsp90}
+    direction: present
+    context_id: ctx_hek293
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e08]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2A"
+      quote: "We first immunoprecipitated endogenous Tsc1 from HEK293 cells and detected both Hsp70 and Hsp90 (Fig 2A)."
+  - claim_id: PMC5730846.c25
+    subject: {kind: protein, id: ENSG00000165699, label: Tsc1}
+    predicate: binds
+    object: {kind: protein, id: ENSG00000011485, label: PP5}
+    direction: present
+    context_id: ctx_hek293
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e08]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2A"
+      quote: "We also observed Tsc1 interaction with Hsp90 co‐chaperones PP5 and Cdc37p50 (Fig 2A) but not Aha1, HOP, or p23 (Fig EV2A)."
+  - claim_id: PMC5730846.c26
+    subject: {kind: protein, id: ENSG00000165699, label: Tsc1}
+    predicate: binds
+    object: {kind: protein, id: ENSG00000105401, label: Cdc37p50}
+    direction: present
+    context_id: ctx_hek293
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e08]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2A"
+      quote: "We also observed Tsc1 interaction with Hsp90 co‐chaperones PP5 and Cdc37p50 (Fig 2A) but not Aha1, HOP, or p23 (Fig EV2A)."
+  - claim_id: PMC5730846.c27
+    subject: {kind: protein, id: ENSG00000165699, label: Tsc1}
+    predicate: not_associated_with
+    object: {kind: protein, id: ENSG00000100591, label: Aha1}
+    direction: "null"
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: IgG control immunoprecipitate}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e08]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure EV2A"
+      quote: "We also observed Tsc1 interaction with Hsp90 co‐chaperones PP5 and Cdc37p50 (Fig 2A) but not Aha1, HOP, or p23 (Fig EV2A)."
+  - claim_id: PMC5730846.c28
+    subject: {kind: protein, id: ENSG00000165699, label: Tsc1}
+    predicate: not_associated_with
+    object: {kind: protein, id: ENSG00000168439, label: HOP}
+    direction: "null"
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: IgG control immunoprecipitate}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e08]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure EV2A"
+      quote: "We also observed Tsc1 interaction with Hsp90 co‐chaperones PP5 and Cdc37p50 (Fig 2A) but not Aha1, HOP, or p23 (Fig EV2A)."
+  - claim_id: PMC5730846.c29
+    subject: {kind: protein, id: ENSG00000165699, label: Tsc1}
+    predicate: not_associated_with
+    object: {kind: protein, id: ENSG00000110958, label: p23}
+    direction: "null"
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: IgG control immunoprecipitate}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e08]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure EV2A"
+      quote: "We also observed Tsc1 interaction with Hsp90 co‐chaperones PP5 and Cdc37p50 (Fig 2A) but not Aha1, HOP, or p23 (Fig EV2A)."
+  - claim_id: PMC5730846.c30
+    subject: {kind: protein, id: ENSG00000165699, label: Tsc1}
+    predicate: binds
+    object: {kind: protein, id: ENSG00000132155, label: Raf-1}
+    direction: present
+    context_id: ctx_hek293
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e08]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2A"
+      quote: "We also co‐immunoprecipitated Hsp90 client proteins Raf‐1, Akt, Cdk4, glucocorticoid receptor (GR), and Tsc2 (Fig 2A)."
+  - claim_id: PMC5730846.c31
+    subject: {kind: protein, id: ENSG00000165699, label: Tsc1}
+    predicate: binds
+    object: {kind: protein, label: Akt}
+    direction: present
+    context_id: ctx_hek293
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e08]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2A"
+      quote: "We also co‐immunoprecipitated Hsp90 client proteins Raf‐1, Akt, Cdk4, glucocorticoid receptor (GR), and Tsc2 (Fig 2A)."
+  - claim_id: PMC5730846.c32
+    subject: {kind: protein, id: ENSG00000165699, label: Tsc1}
+    predicate: binds
+    object: {kind: protein, id: ENSG00000135446, label: Cdk4}
+    direction: present
+    context_id: ctx_hek293
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e08]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2A"
+      quote: "We also co‐immunoprecipitated Hsp90 client proteins Raf‐1, Akt, Cdk4, glucocorticoid receptor (GR), and Tsc2 (Fig 2A)."
+  - claim_id: PMC5730846.c33
+    subject: {kind: protein, id: ENSG00000165699, label: Tsc1}
+    predicate: binds
+    object: {kind: protein, id: ENSG00000113580, label: glucocorticoid receptor (GR)}
+    direction: present
+    context_id: ctx_hek293
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e08]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2A"
+      quote: "We also co‐immunoprecipitated Hsp90 client proteins Raf‐1, Akt, Cdk4, glucocorticoid receptor (GR), and Tsc2 (Fig 2A)."
+  - claim_id: PMC5730846.c34
+    subject: {kind: protein, id: ENSG00000165699, label: Tsc1}
+    predicate: binds
+    object: {kind: protein, id: ENSG00000103197, label: Tsc2}
+    direction: present
+    context_id: ctx_hek293
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e08]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2A"
+      quote: "We also co‐immunoprecipitated Hsp90 client proteins Raf‐1, Akt, Cdk4, glucocorticoid receptor (GR), and Tsc2 (Fig 2A)."
+  - claim_id: PMC5730846.c35
+    subject: {kind: protein, id: ENSG00000165699, label: Tsc1}
+    predicate: binds
+    object: {kind: protein, id: ENSG00000080824, label: Hsp90α}
+    direction: present
+    context_id: ctx_hek293
+    qualifiers: {domain: "M-domain (aa 285-619)"}
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e09]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2B"
+      quote: "Tsc1 interacts with the Hsp90α M‐ and C‐domains (Fig 2B), whereas Tsc2 bound only to the Hsp90α C‐domain (Fig 2B)."
+  - claim_id: PMC5730846.c36
+    subject: {kind: protein, id: ENSG00000165699, label: Tsc1}
+    predicate: binds
+    object: {kind: protein, id: ENSG00000080824, label: Hsp90α}
+    direction: present
+    context_id: ctx_hek293
+    qualifiers: {domain: "C-domain (aa 620-732)"}
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e09]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2B"
+      quote: "Tsc1 interacts with the Hsp90α M‐ and C‐domains (Fig 2B), whereas Tsc2 bound only to the Hsp90α C‐domain (Fig 2B)."
+  - claim_id: PMC5730846.c37
+    subject: {kind: protein, id: ENSG00000103197, label: Tsc2}
+    predicate: binds
+    object: {kind: protein, id: ENSG00000080824, label: Hsp90α}
+    direction: present
+    context_id: ctx_hek293
+    qualifiers: {domain: "C-domain (aa 620-732)"}
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e09]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2B"
+      quote: "Tsc1 interacts with the Hsp90α M‐ and C‐domains (Fig 2B), whereas Tsc2 bound only to the Hsp90α C‐domain (Fig 2B)."
+  - claim_id: PMC5730846.c38
+    subject: {action: mutation, entity: {kind: gene, id: ENSG00000080824, label: Hsp90α}, detail: "deletion of MEEVD TPR domain-binding site (αΔTPR)"}
+    predicate: decreases
+    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000165699, label: Tsc1}}
+    direction: decrease
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: wild-type Hsp90α-FLAG}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e10]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2C"
+      quote: "Deletion of MEEVD from Hsp90α (α∆TPR) or Hsp90β (β∆TPR) completely abrogated the interaction of Hsp90 with Tsc1 (Fig 2C)."
+  - claim_id: PMC5730846.c39
+    subject: {action: mutation, entity: {kind: gene, id: ENSG00000096384, label: Hsp90β}, detail: "deletion of MEEVD TPR domain-binding site (βΔTPR)"}
+    predicate: decreases
+    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000165699, label: Tsc1}}
+    direction: decrease
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: wild-type Hsp90β-FLAG}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e11]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2C"
+      quote: "Deletion of MEEVD from Hsp90α (α∆TPR) or Hsp90β (β∆TPR) completely abrogated the interaction of Hsp90 with Tsc1 (Fig 2C)."
+  - claim_id: PMC5730846.c40
+    subject: {kind: protein, id: ENSG00000165699, label: Tsc1}
+    predicate: binds
+    object: {kind: protein, id: ENSG00000080824, label: Hsp90α}
+    direction: present
+    context_id: ctx_hek293
+    qualifiers: {fragment: "Tsc1 fragment D (aa 998-1164)", target_domain: "Hsp90α middle domain"}
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e12]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2D-E"
+      quote: "Our data indicate that the carboxy‐domain of Tsc1 (amino acid 998–1,164 or fragment D) interacts with Hsp90α (Fig 2D). In fact, Tsc1‐D‐HA interacts with the middle domain of Hsp90α‐FLAG (Fig 2E)."
+  - claim_id: PMC5730846.c41
+    subject: {kind: protein, id: ENSG00000165699, label: Tsc1-D}
+    predicate: binds
+    object: {kind: protein, id: ENSG00000080824, label: Hsp90α}
+    direction: present
+    context_id: ctx_cell_free
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e13]
+    reported_stats: {kd_uM: 0.48, sd_uM: 0.19}
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2F"
+      quote: "The titration fit to a single‐site binding equation with a Kd of 0.48 ± 0.19 μM (Fig 2F)."
+  - claim_id: PMC5730846.c42
+    subject: {action: treatment, entity: {kind: chemical, id: CHEBI:16761, label: ADP}}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: binding affinity, measures: {kind: protein, id: ENSG00000080824, label: Hsp90α}}
+    direction: "null"
+    context_id: ctx_cell_free
+    qualifiers: {partner: "Tsc1-D-His6"}
+    comparison: {type: two_group, comparator: {label: no nucleotide}}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e13]
+    reported_stats: {kd_uM: 0.81, sd_uM: 0.14}
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2F"
+      quote: "This Kd was not significantly affected by the presence of ADP or non‐hydrolyzing AMPPNP (Fig 2F)."
+  - claim_id: PMC5730846.c43
+    subject: {action: treatment, entity: {kind: chemical, id: CHEBI:47785, label: AMPPNP}}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: binding affinity, measures: {kind: protein, id: ENSG00000080824, label: Hsp90α}}
+    direction: "null"
+    context_id: ctx_cell_free
+    qualifiers: {partner: "Tsc1-D-His6"}
+    comparison: {type: two_group, comparator: {label: no nucleotide}}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e13]
+    reported_stats: {kd_uM: 0.24, sd_uM: 0.09}
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2F"
+      quote: "This Kd was not significantly affected by the presence of ADP or non‐hydrolyzing AMPPNP (Fig 2F)."
+  - claim_id: PMC5730846.c44
+    subject: {action: treatment, entity: {kind: chemical, label: GB}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: binding affinity, measures: {kind: protein, id: ENSG00000080824, label: Hsp90α}}
+    direction: decrease
+    context_id: ctx_cell_free
+    qualifiers: {partner: "Tsc1-D-His6"}
+    comparison: {type: two_group, comparator: {label: no inhibitor}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [PMC5730846.e13]
+    reported_stats: {kd_uM_min: 5}
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2F"
+      quote: "However, the presence of GB produced a Kd of > 5 μM, therefore suggesting Tsc1‐D‐His6 binding to Hsp90 is significantly reduced in the presence of GB."
+  - claim_id: PMC5730846.c45
+    subject: {action: treatment, entity: {kind: chemical, label: GB}, dose: {value: 10, unit: uM}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: ATPase activity, measures: {kind: protein, id: ENSG00000080824, label: Hsp90α}}
+    direction: decrease
+    context_id: ctx_cell_free
+    comparison: {type: two_group, comparator: {label: Hsp90α alone}}
+    significance: not_reported
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e14]
+    reported_stats: {relative_atpase_activity_pct: 24, read_from_figure: true, approximate: true}
+    rests_on: both
+    notes: "Approximate relative ATPase activity (~24% of baseline) read from the purple dashed GB line in Figure 2G."
+    locator:
+      section: Results
+      figure_or_table: "Figure 2G"
+      quote: "10 μM GB inhibited Hsp90α ATPase activity (Fig 2G)."
+  - claim_id: PMC5730846.c46
+    subject: {action: treatment, entity: {kind: protein, id: ENSG00000165699, label: Tsc1-D}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: ATPase activity, measures: {kind: protein, id: ENSG00000080824, label: Hsp90α}}
+    direction: decrease
+    context_id: ctx_cell_free
+    comparison: {type: dose_response, dose: {min: 0.003, max: 2.9, unit: "molar ratio Tsc1-D:Hsp90alpha"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e14]
+    reported_stats: {p_value: {value: 0.0001, relation: below}, stars: 4}
+    rests_on: both
+    notes: "Figure 2G shows **P < 0.005 at 0.003:1 (~55% activity) and ****P < 0.0001 at 0.03:1 (~28%), 0.29:1 (~16%), and 2.9:1 (~0%)."
+    locator:
+      section: Results
+      figure_or_table: "Figure 2G"
+      quote: "Addition of Tsc1‐D also significantly inhibited the ATPase activity of Hsp90α (Figs 2G and EV2D)."
+  - claim_id: PMC5730846.c47
+    subject: {action: knockout, entity: {kind: gene, id: ENSMUSG00000026812, label: TSC1}}
+    predicate: increases
+    object: {kind: measured_outcome, label: ATPase activity, measures: {kind: protein, label: Hsp90}}
+    direction: increase
+    context_id: ctx_mouse_brain_tsc1_cko
+    comparison: {type: two_group, comparator: {label: Tsc1-WT littermate controls}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e15]
+    reported_stats: {p_value: {value: 0.005, relation: below}, stars: 2}
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2H"
+      quote: "Our data show that the conditional knockout of TSC1 in mouse brain caused a significant increase in ATPase activity compared to the control samples (Fig 2H)."
+  - claim_id: PMC5730846.c48
+    subject: {action: knockout, entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}}
+    predicate: decreases
+    object: {kind: protein, id: ENSMUSG00000062312, label: ErbB2}
+    direction: decrease
+    context_id: ctx_mouse_brain_tsc1_cko
+    comparison: {type: two_group, comparator: {label: Tsc1-WT littermate controls}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e16]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2I"
+      quote: "Conditional inactivation of Tsc1 in mouse brains caused a down‐regulation of the kinase clients such ErbB2 and Ulk1 and non‐kinase client proteins such as estrogen receptor (ER) and GR (Fig 2I)."
+  - claim_id: PMC5730846.c49
+    subject: {action: knockout, entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}}
+    predicate: decreases
+    object: {kind: protein, id: ENSMUSG00000029512, label: Ulk1}
+    direction: decrease
+    context_id: ctx_mouse_brain_tsc1_cko
+    comparison: {type: two_group, comparator: {label: Tsc1-WT littermate controls}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e16]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2I"
+      quote: "Conditional inactivation of Tsc1 in mouse brains caused a down‐regulation of the kinase clients such ErbB2 and Ulk1 and non‐kinase client proteins such as estrogen receptor (ER) and GR (Fig 2I)."
+  - claim_id: PMC5730846.c50
+    subject: {action: knockout, entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}}
+    predicate: decreases
+    object: {kind: protein, label: estrogen receptor (ER)}
+    direction: decrease
+    context_id: ctx_mouse_brain_tsc1_cko
+    comparison: {type: two_group, comparator: {label: Tsc1-WT littermate controls}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e16]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2I"
+      quote: "Conditional inactivation of Tsc1 in mouse brains caused a down‐regulation of the kinase clients such ErbB2 and Ulk1 and non‐kinase client proteins such as estrogen receptor (ER) and GR (Fig 2I)."
+  - claim_id: PMC5730846.c51
+    subject: {action: knockout, entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}}
+    predicate: decreases
+    object: {kind: protein, id: ENSMUSG00000024431, label: GR}
+    direction: decrease
+    context_id: ctx_mouse_brain_tsc1_cko
+    comparison: {type: two_group, comparator: {label: Tsc1-WT littermate controls}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e16]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2I"
+      quote: "Conditional inactivation of Tsc1 in mouse brains caused a down‐regulation of the kinase clients such ErbB2 and Ulk1 and non‐kinase client proteins such as estrogen receptor (ER) and GR (Fig 2I)."
+  - claim_id: PMC5730846.c52
+    subject: {action: knockout, entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}}
+    predicate: decreases
+    object:
+      kind: protein
+      id: ENSMUSG00000027646
+      label: c-Src
+      form:
+        modifications:
+          - {type: phosphorylation, residue: Y, position: 416}
+    direction: decrease
+    context_id: ctx_tsc1_ko_mef
+    comparison: {type: two_group, comparator: {label: wild-type MEF cells}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e17]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3A"
+      quote: "Absence of Tsc1 significantly reduced both the activity and the stability of kinase clients phospho‐Y416‐c‐Src, total c‐Src, ErbB2, Ulk1, Raf‐1, and Cdk4, and non‐kinase clients phospho‐S211‐GR, total GR, FLCN, and Tsc2 (Fig 3A)."
+  - claim_id: PMC5730846.c53
+    subject: {action: knockout, entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}}
+    predicate: decreases
+    object: {kind: protein, id: ENSMUSG00000027646, label: c-Src}
+    direction: decrease
+    context_id: ctx_tsc1_ko_mef
+    comparison: {type: two_group, comparator: {label: wild-type MEF cells}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e17]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3A"
+      quote: "Absence of Tsc1 significantly reduced both the activity and the stability of kinase clients phospho‐Y416‐c‐Src, total c‐Src, ErbB2, Ulk1, Raf‐1, and Cdk4, and non‐kinase clients phospho‐S211‐GR, total GR, FLCN, and Tsc2 (Fig 3A)."
+  - claim_id: PMC5730846.c54
+    subject: {action: knockout, entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}}
+    predicate: decreases
+    object: {kind: protein, id: ENSMUSG00000062312, label: ErbB2}
+    direction: decrease
+    context_id: ctx_tsc1_ko_mef
+    comparison: {type: two_group, comparator: {label: wild-type MEF cells}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e17]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3A"
+      quote: "Absence of Tsc1 significantly reduced both the activity and the stability of kinase clients phospho‐Y416‐c‐Src, total c‐Src, ErbB2, Ulk1, Raf‐1, and Cdk4, and non‐kinase clients phospho‐S211‐GR, total GR, FLCN, and Tsc2 (Fig 3A)."
+  - claim_id: PMC5730846.c55
+    subject: {action: knockout, entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}}
+    predicate: decreases
+    object: {kind: protein, id: ENSMUSG00000029512, label: Ulk1}
+    direction: decrease
+    context_id: ctx_tsc1_ko_mef
+    comparison: {type: two_group, comparator: {label: wild-type MEF cells}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e17]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3A"
+      quote: "Absence of Tsc1 significantly reduced both the activity and the stability of kinase clients phospho‐Y416‐c‐Src, total c‐Src, ErbB2, Ulk1, Raf‐1, and Cdk4, and non‐kinase clients phospho‐S211‐GR, total GR, FLCN, and Tsc2 (Fig 3A)."
+  - claim_id: PMC5730846.c56
+    subject: {action: knockout, entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}}
+    predicate: decreases
+    object: {kind: protein, id: ENSMUSG00000000441, label: Raf-1}
+    direction: decrease
+    context_id: ctx_tsc1_ko_mef
+    comparison: {type: two_group, comparator: {label: wild-type MEF cells}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e17]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3A"
+      quote: "Absence of Tsc1 significantly reduced both the activity and the stability of kinase clients phospho‐Y416‐c‐Src, total c‐Src, ErbB2, Ulk1, Raf‐1, and Cdk4, and non‐kinase clients phospho‐S211‐GR, total GR, FLCN, and Tsc2 (Fig 3A)."
+  - claim_id: PMC5730846.c57
+    subject: {action: knockout, entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}}
+    predicate: decreases
+    object: {kind: protein, id: ENSMUSG00000006728, label: Cdk4}
+    direction: decrease
+    context_id: ctx_tsc1_ko_mef
+    comparison: {type: two_group, comparator: {label: wild-type MEF cells}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e17]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3A"
+      quote: "Absence of Tsc1 significantly reduced both the activity and the stability of kinase clients phospho‐Y416‐c‐Src, total c‐Src, ErbB2, Ulk1, Raf‐1, and Cdk4, and non‐kinase clients phospho‐S211‐GR, total GR, FLCN, and Tsc2 (Fig 3A)."
+  - claim_id: PMC5730846.c58
+    subject: {action: knockout, entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}}
+    predicate: decreases
+    object:
+      kind: protein
+      id: ENSMUSG00000024431
+      label: GR
+      form:
+        modifications:
+          - {type: phosphorylation, residue: S, position: 211}
+    direction: decrease
+    context_id: ctx_tsc1_ko_mef
+    comparison: {type: two_group, comparator: {label: wild-type MEF cells}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e17]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3A"
+      quote: "Absence of Tsc1 significantly reduced both the activity and the stability of kinase clients phospho‐Y416‐c‐Src, total c‐Src, ErbB2, Ulk1, Raf‐1, and Cdk4, and non‐kinase clients phospho‐S211‐GR, total GR, FLCN, and Tsc2 (Fig 3A)."
+  - claim_id: PMC5730846.c59
+    subject: {action: knockout, entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}}
+    predicate: decreases
+    object: {kind: protein, id: ENSMUSG00000024431, label: GR}
+    direction: decrease
+    context_id: ctx_tsc1_ko_mef
+    comparison: {type: two_group, comparator: {label: wild-type MEF cells}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e17]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3A"
+      quote: "Absence of Tsc1 significantly reduced both the activity and the stability of kinase clients phospho‐Y416‐c‐Src, total c‐Src, ErbB2, Ulk1, Raf‐1, and Cdk4, and non‐kinase clients phospho‐S211‐GR, total GR, FLCN, and Tsc2 (Fig 3A)."
+  - claim_id: PMC5730846.c60
+    subject: {action: knockout, entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}}
+    predicate: decreases
+    object: {kind: protein, id: ENSMUSG00000032633, label: FLCN}
+    direction: decrease
+    context_id: ctx_tsc1_ko_mef
+    comparison: {type: two_group, comparator: {label: wild-type MEF cells}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e17]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3A"
+      quote: "Absence of Tsc1 significantly reduced both the activity and the stability of kinase clients phospho‐Y416‐c‐Src, total c‐Src, ErbB2, Ulk1, Raf‐1, and Cdk4, and non‐kinase clients phospho‐S211‐GR, total GR, FLCN, and Tsc2 (Fig 3A)."
+  - claim_id: PMC5730846.c61
+    subject: {action: knockout, entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}}
+    predicate: decreases
+    object: {kind: protein, id: ENSMUSG00000002496, label: Tsc2}
+    direction: decrease
+    context_id: ctx_tsc1_ko_mef
+    comparison: {type: two_group, comparator: {label: wild-type MEF cells}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e17]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3A"
+      quote: "Absence of Tsc1 significantly reduced both the activity and the stability of kinase clients phospho‐Y416‐c‐Src, total c‐Src, ErbB2, Ulk1, Raf‐1, and Cdk4, and non‐kinase clients phospho‐S211‐GR, total GR, FLCN, and Tsc2 (Fig 3A)."
+  - claim_id: PMC5730846.c62
+    subject: {action: overexpression, entity: {kind: gene, id: ENSG00000165699, label: Tsc1}}
+    predicate: decreases
+    object: {kind: protein, id: ENSG00000141736, label: ErbB2}
+    direction: decrease
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: empty vector control}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e18]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3B"
+      quote: "Over‐expression of Tsc1 also caused a reduction in the stability of the Hsp90 kinase clients such as ErbB2, Ulk1, and Raf‐1 (Fig 3B)."
+  - claim_id: PMC5730846.c63
+    subject: {action: overexpression, entity: {kind: gene, id: ENSG00000165699, label: Tsc1}}
+    predicate: decreases
+    object: {kind: protein, id: ENSG00000177169, label: Ulk1}
+    direction: decrease
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: empty vector control}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e18]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3B"
+      quote: "Over‐expression of Tsc1 also caused a reduction in the stability of the Hsp90 kinase clients such as ErbB2, Ulk1, and Raf‐1 (Fig 3B)."
+  - claim_id: PMC5730846.c64
+    subject: {action: overexpression, entity: {kind: gene, id: ENSG00000165699, label: Tsc1}}
+    predicate: decreases
+    object: {kind: protein, id: ENSG00000132155, label: Raf-1}
+    direction: decrease
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: empty vector control}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e18]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3B"
+      quote: "Over‐expression of Tsc1 also caused a reduction in the stability of the Hsp90 kinase clients such as ErbB2, Ulk1, and Raf‐1 (Fig 3B)."
+  - claim_id: PMC5730846.c65
+    subject: {action: overexpression, entity: {kind: gene, id: ENSG00000165699, label: Tsc1}}
+    predicate: increases
+    object: {kind: protein, id: ENSG00000113580, label: GR}
+    direction: increase
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: empty vector control}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e18]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3B"
+      quote: "Conversely, high levels of Tsc1 increased the total amount of GR (Fig 3B), but did not impact the stability of Cdk4 kinase."
+  - claim_id: PMC5730846.c66
+    subject: {action: overexpression, entity: {kind: gene, id: ENSG00000165699, label: Tsc1}}
+    predicate: no_effect_on
+    object: {kind: protein, id: ENSG00000135446, label: Cdk4}
+    direction: "null"
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: empty vector control}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e18]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3B"
+      quote: "Conversely, high levels of Tsc1 increased the total amount of GR (Fig 3B), but did not impact the stability of Cdk4 kinase."
+  - claim_id: PMC5730846.c67
+    subject: {action: overexpression, entity: {kind: gene, id: ENSG00000165699, label: Tsc1}}
+    predicate: increases
+    object: {kind: protein, id: ENSG00000154803, label: FLCN}
+    direction: increase
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: empty vector control}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [PMC5730846.e18]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3B"
+      quote: "It also had a slight positive impact on the stability of both FLCN and Tsc2 (Fig 3B)."
+  - claim_id: PMC5730846.c68
+    subject: {action: overexpression, entity: {kind: gene, id: ENSG00000165699, label: Tsc1}}
+    predicate: increases
+    object: {kind: protein, id: ENSG00000103197, label: Tsc2}
+    direction: increase
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: empty vector control}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [PMC5730846.e18]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3B"
+      quote: "It also had a slight positive impact on the stability of both FLCN and Tsc2 (Fig 3B)."
+  - claim_id: PMC5730846.c69
+    subject: {action: overexpression, entity: {kind: gene, id: ENSG00000165699, label: Tsc1}}
+    predicate: increases
+    object: {kind: protein, id: ENSG00000001626, label: CFTR}
+    direction: increase
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: pcDNA3 empty vector control}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e18]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3C"
+      quote: "Over‐expression of Tsc1 significantly increased CFTR protein, suggesting a deceleration in Hsp90 chaperone activity and, consequently, an increase in CFTR expression."
+  - claim_id: PMC5730846.c70
+    subject: {kind: protein, id: ENSG00000165699, label: Tsc1}
+    predicate: binds
+    object: {kind: protein, id: ENSG00000080824, label: Hsp90α}
+    direction: present
+    context_id: ctx_cell_free
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e19]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3D"
+      quote: "Tsc1 directly associates with bacterially expressed and purified Hsp90α‐His6 (Fig 3D) and Tsc2 (Fig 3E)."
+  - claim_id: PMC5730846.c71
+    subject: {kind: protein, id: ENSG00000165699, label: Tsc1}
+    predicate: binds
+    object: {kind: protein, id: ENSG00000103197, label: Tsc2}
+    direction: present
+    context_id: ctx_cell_free
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e19]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3E"
+      quote: "Tsc1 directly associates with bacterially expressed and purified Hsp90α‐His6 (Fig 3D) and Tsc2 (Fig 3E)."
+  - claim_id: PMC5730846.c72
+    subject: {kind: protein, id: ENSG00000103197, label: Tsc2}
+    predicate: not_associated_with
+    object: {kind: protein, id: ENSG00000080824, label: Hsp90α}
+    direction: "null"
+    context_id: ctx_cell_free
+    comparison: {type: two_group, comparator: {label: Tsc2 with Hsp90α-His6 and Tsc1}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e19]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3F"
+      quote: "Surprisingly, direct interaction of Tsc2 and Hsp90α‐His6 did not occur in vitro; however, pre‐incubation of Hsp90α‐His6 with Tsc1 facilitated the formation of Hsp90α:Tsc1:Tsc2 complex (Fig 3F)."
+  - claim_id: PMC5730846.c73
+    subject: {action: treatment, entity: {kind: protein, id: ENSG00000165699, label: Tsc1}}
+    predicate: increases
+    object: {kind: measured_outcome, label: binding to Hsp90α, measures: {kind: protein, id: ENSG00000103197, label: Tsc2}}
+    direction: increase
+    context_id: ctx_cell_free
+    comparison: {type: two_group, comparator: {label: Hsp90α-His6 and Tsc2 without Tsc1}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e19]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3F"
+      quote: "Surprisingly, direct interaction of Tsc2 and Hsp90α‐His6 did not occur in vitro; however, pre‐incubation of Hsp90α‐His6 with Tsc1 facilitated the formation of Hsp90α:Tsc1:Tsc2 complex (Fig 3F)."
+  - claim_id: PMC5730846.c74
+    subject: {action: treatment, entity: {kind: chemical, label: GB}, dose: {min: 1, max: 10, unit: uM}, time: {value: 1, unit: h}}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: binding to Hsp90α, measures: {kind: protein, id: ENSG00000165699, label: Tsc1}}
+    direction: "null"
+    context_id: ctx_cell_free
+    comparison: {type: dose_response, dose: {min: 1, max: 10, unit: uM}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e19]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3G"
+      quote: "To explore whether Tsc2 may directly interact with Hsp90 in this trimeric complex, we first showed that treating the Tsc1:Hsp90 complex with Hsp90 inhibitor GB did not disrupt Hsp90 interaction with Tsc1 (Fig 3G)."
+  - claim_id: PMC5730846.c75
+    subject: {action: treatment, entity: {kind: chemical, label: GB}, dose: {min: 1, max: 10, unit: uM}, time: {value: 1, unit: h}}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: binding to Tsc2, measures: {kind: protein, id: ENSG00000165699, label: Tsc1}}
+    direction: "null"
+    context_id: ctx_cell_free
+    comparison: {type: dose_response, dose: {min: 1, max: 10, unit: uM}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e19]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3H"
+      quote: "The interaction of Tsc1:Tsc2 was also not disrupted with GB (Fig 3H)."
+  - claim_id: PMC5730846.c76
+    subject: {action: treatment, entity: {kind: chemical, label: GB}, dose: {min: 1, max: 10, unit: uM}, time: {value: 1, unit: h}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: binding to Tsc1:Hsp90α complex, measures: {kind: protein, id: ENSG00000103197, label: Tsc2}}
+    direction: decrease
+    context_id: ctx_cell_free
+    comparison: {type: dose_response, dose: {min: 1, max: 10, unit: uM}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e19]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3I"
+      quote: "However, treating the trimeric Tsc1:Tsc2:Hsp90α complex with GB led to dissociation of Tsc2 from the complex (Fig 3I), whereas Tsc1:Hsp90 interaction from these treated samples was unaffected (Fig 3J)."
+  - claim_id: PMC5730846.c77
+    subject: {action: treatment, entity: {kind: chemical, label: GB}, dose: {min: 1, max: 10, unit: uM}, time: {value: 1, unit: h}}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: binding to Hsp90α in trimeric complex supernatant, measures: {kind: protein, id: ENSG00000165699, label: Tsc1}}
+    direction: "null"
+    context_id: ctx_cell_free
+    comparison: {type: dose_response, dose: {min: 1, max: 10, unit: uM}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e19]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3J"
+      quote: "However, treating the trimeric Tsc1:Tsc2:Hsp90α complex with GB led to dissociation of Tsc2 from the complex (Fig 3I), whereas Tsc1:Hsp90 interaction from these treated samples was unaffected (Fig 3J)."
+  - claim_id: PMC5730846.c78
+    subject: {action: mutation, entity: {kind: gene, label: L117P-Tsc1-HA}, detail: "L117P pathogenic missense mutant overexpression (6 ug)"}
+    predicate: increases
+    object: {kind: protein, id: ENSMUSG00000002496, label: Tsc2}
+    direction: increase
+    context_id: ctx_tsc1_ko_mef
+    comparison: {type: two_group, comparator: {label: empty vector transfected Tsc1-/- MEFs}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [PMC5730846.e20]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure EV3A"
+      quote: "However, over‐expression of this mutant (i.e., using 6 μg L117P‐Tsc1‐HA plasmid for transfection) slightly stabilized the L117P‐Tsc1 as well as Tsc2 in the Tsc1−/− MEF cells (Fig EV3A)."
+  - claim_id: PMC5730846.c79
+    subject: {action: treatment, entity: {kind: chemical, id: CHEBI:52717, label: BZ}, dose: {value: 50, unit: nM}, time: {value: 2, unit: h}}
+    predicate: increases
+    object: {kind: protein, label: L117P-Tsc1-HA}
+    direction: increase
+    context_id: ctx_tsc1_ko_mef
+    comparison: {type: two_group, comparator: {label: untreated L117P-Tsc1-HA transfected Tsc1-/- MEFs}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e20]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure EV3B"
+      quote: "We next showed that transfection of the Tsc1−/− MEF cells with either 1 μg of empty vector or L117P‐Tsc1‐HA plasmid for 24 h and followed by treatment with 50 nM proteasome inhibitor BZ led to increased stability of L117P‐Tsc1‐HA (Fig EV3B)."
+  - claim_id: PMC5730846.c80
+    subject: {kind: protein, label: L117P-Tsc1-HA}
+    predicate: binds
+    object: {kind: protein, id: ENSMUSG00000002496, label: Tsc2}
+    direction: present
+    context_id: ctx_tsc1_ko_mef
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e20]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure EV3C"
+      quote: "Finally, we overexpressed (6 μg L117P‐Tsc1‐HA plasmid) in Tsc1−/− MEF cells followed by immunoprecipitation and detection of Tsc2 and Hsp90 Co‐IP by immunoblotting (Fig EV3C)."
+  - claim_id: PMC5730846.c81
+    subject: {kind: protein, label: L117P-Tsc1-HA}
+    predicate: binds
+    object: {kind: protein, label: Hsp90}
+    direction: present
+    context_id: ctx_tsc1_ko_mef
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e20]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure EV3C"
+      quote: "Finally, we overexpressed (6 μg L117P‐Tsc1‐HA plasmid) in Tsc1−/− MEF cells followed by immunoprecipitation and detection of Tsc2 and Hsp90 Co‐IP by immunoblotting (Fig EV3C)."
+  - claim_id: PMC5730846.c82
+    subject: {action: knockout, entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: ATP-agarose binding, measures: {kind: protein, label: Hsp90}}
+    direction: decrease
+    context_id: ctx_tsc1_ko_mef
+    comparison: {type: two_group, comparator: {label: wild-type MEF cells}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e21]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 4A"
+      quote: "Here we used the wild‐type and Tsc1−/− MEF cell lines and showed that absence of Tsc1 significantly reduces Hsp90 binding to ATP‐agarose (Fig 4A)."
+  - claim_id: PMC5730846.c83
+    subject: {action: overexpression, entity: {kind: gene, id: ENSG00000165699, label: Tsc1-HA}}
+    predicate: increases
+    object: {kind: measured_outcome, label: ATP-agarose binding, measures: {kind: protein, label: Hsp90}}
+    direction: increase
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: empty vector control}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e22]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 4B"
+      quote: "Conversely, over‐expression of Tsc1‐HA or its Hsp90‐binding fragment Tsc1‐D‐FLAG in HEK293 cells increased Hsp90 binding to ATP‐agarose (Fig 4B and C)."
+  - claim_id: PMC5730846.c84
+    subject: {action: overexpression, entity: {kind: gene, id: ENSG00000165699, label: Tsc1-D-FLAG}, detail: "fragment D (aa 998-1164)"}
+    predicate: increases
+    object: {kind: measured_outcome, label: ATP-agarose binding, measures: {kind: protein, label: Hsp90}}
+    direction: increase
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: empty vector control}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e22]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 4C"
+      quote: "Conversely, over‐expression of Tsc1‐HA or its Hsp90‐binding fragment Tsc1‐D‐FLAG in HEK293 cells increased Hsp90 binding to ATP‐agarose (Fig 4B and C)."
+  - claim_id: PMC5730846.c85
+    subject: {action: knockout, entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: biotinylated GB binding, measures: {kind: protein, label: Hsp90}}
+    direction: decrease
+    context_id: ctx_tsc1_ko_mef
+    conditions:
+      - {role: under, entity: {action: treatment, entity: {kind: chemical, label: biotinylated GB}, dose: {value: 1, unit: uM}}}
+    comparison: {type: two_group, comparator: {label: wild-type MEF cells}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e21]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 4D"
+      quote: "We obtained similar results with the Hsp90 inhibitor GB, where lack of Tsc1 in MEF cells significantly reduced the binding of Hsp90 to 1 μM biotinylated GB (Fig 4D)."
+  - claim_id: PMC5730846.c86
+    subject: {action: overexpression, entity: {kind: gene, id: ENSG00000165699, label: Tsc1-HA}}
+    predicate: increases
+    object: {kind: measured_outcome, label: biotinylated GB binding, measures: {kind: protein, label: Hsp90}}
+    direction: increase
+    context_id: ctx_hek293
+    conditions:
+      - {role: under, entity: {action: treatment, entity: {kind: chemical, label: biotinylated GB}, dose: {value: 0.1, unit: uM}}}
+    comparison: {type: two_group, comparator: {label: empty vector control}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e22]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 4E"
+      quote: "However, over‐expression of Tsc1‐HA or Tsc1‐D‐FLAG in HEK293 cells increased the binding of Hsp90 to 0.1 μM biotinylated GB (Fig 4E and F)."
+  - claim_id: PMC5730846.c87
+    subject: {action: overexpression, entity: {kind: gene, id: ENSG00000165699, label: Tsc1-D-FLAG}, detail: "fragment D (aa 998-1164)"}
+    predicate: increases
+    object: {kind: measured_outcome, label: biotinylated GB binding, measures: {kind: protein, label: Hsp90}}
+    direction: increase
+    context_id: ctx_hek293
+    conditions:
+      - {role: under, entity: {action: treatment, entity: {kind: chemical, label: biotinylated GB}, dose: {value: 0.1, unit: uM}}}
+    comparison: {type: two_group, comparator: {label: empty vector control}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e22]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 4F"
+      quote: "However, over‐expression of Tsc1‐HA or Tsc1‐D‐FLAG in HEK293 cells increased the binding of Hsp90 to 0.1 μM biotinylated GB (Fig 4E and F)."
+  - claim_id: PMC5730846.c88
+    subject: {action: mutation, entity: {kind: gene, id: ENSG00000080824, label: Hsp90α}, detail: "D93A open conformation mutant"}
+    predicate: decreases
+    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000165699, label: Tsc1}}
+    direction: decrease
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: wild-type Hsp90α-FLAG}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e23]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 4G"
+      quote: "However, Tsc1 binding with the “open” conformation mutant D93A was reduced (Fig 4G)."
+  - claim_id: PMC5730846.c89
+    subject: {action: mutation, entity: {kind: gene, id: ENSG00000080824, label: Hsp90α}, detail: "E47A closed conformation mutant"}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000165699, label: Tsc1-D-HA}}
+    direction: "null"
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: wild-type Hsp90α-FLAG}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e23]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 4H"
+      quote: "We repeated these experiments with Tsc1‐D‐HA and show that this fragment binds with the same affinity to the wild‐type Hsp90α‐FLAG, E47A, and D93A mutants (Fig 4H)."
+  - claim_id: PMC5730846.c90
+    subject: {action: mutation, entity: {kind: gene, id: ENSG00000080824, label: Hsp90α}, detail: "D93A open conformation mutant"}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000165699, label: Tsc1-D-HA}}
+    direction: "null"
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: wild-type Hsp90α-FLAG}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e23]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 4H"
+      quote: "We repeated these experiments with Tsc1‐D‐HA and show that this fragment binds with the same affinity to the wild‐type Hsp90α‐FLAG, E47A, and D93A mutants (Fig 4H)."
+  - claim_id: PMC5730846.c91
+    subject: {action: knockout, entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}}
+    predicate: increases
+    object: {kind: measured_outcome, label: Hsp90 binding, measures: {kind: protein, id: ENSMUSG00000021037, label: Aha1}}
+    direction: increase
+    context_id: ctx_tsc1_ko_mef
+    comparison: {type: two_group, comparator: {label: wild-type MEF cells}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e24]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5A"
+      quote: "To gain further insight into the mechanism of Tsc1 competition with Aha1 for binding to Hsp90, we first showed that Hsp90 binds stronger to Aha1 in the absence of Tsc1 in MEF cells (Fig 5A)."
+  - claim_id: PMC5730846.c92
+    subject: {action: mutation, entity: {kind: gene, id: ENSG00000080824, label: Hsp90α}, detail: "Y313E phosphomimetic mutant"}
+    predicate: decreases
+    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000165699, label: Tsc1}}
+    direction: decrease
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: wild-type Hsp90α-FLAG}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e25]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5B"
+      quote: "Here, we showed that Hsp90α‐Y313E does not interact with Tsc1 (Fig 5B)."
+  - claim_id: PMC5730846.c93
+    subject: {action: mutation, entity: {kind: gene, id: ENSG00000080824, label: Hsp90α}, detail: "V410E mutant"}
+    predicate: decreases
+    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000165699, label: Tsc1}}
+    direction: decrease
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: wild-type Hsp90α-FLAG}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e25]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5C"
+      quote: "Like Aha1, Tsc1 interaction with Hsp90α‐V410E (Fig 5C) was completely abrogated."
+  - claim_id: PMC5730846.c94
+    subject: {action: mutation, entity: {kind: gene, id: ENSG00000080824, label: Hsp90α}, detail: "V410E mutant"}
+    predicate: decreases
+    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000100591, label: Aha1}}
+    direction: decrease
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: wild-type Hsp90α-FLAG}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e25]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5C"
+      quote: "Like Aha1, Tsc1 interaction with Hsp90α‐V410E (Fig 5C) was completely abrogated."
+  - claim_id: PMC5730846.c95
+    subject: {action: mutation, entity: {kind: gene, id: ENSG00000080824, label: Hsp90α}, detail: "V410E on one protomer of Hsp90α dimer (V410E-FLAG:WT-HA)"}
+    predicate: decreases
+    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000165699, label: Tsc1}}
+    direction: decrease
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: Hsp90α WT-FLAG:WT-HA homodimer}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e25]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5D"
+      quote: "Tsc1 however did not bind to Hsp90α‐V410E‐FLAG:WT‐HA, suggesting that Tsc1 interacts symmetrically with both subunits of the Hsp90 dimer."
+  - claim_id: PMC5730846.c96
+    subject: {action: mutation, entity: {kind: gene, id: ENSG00000080824, label: Hsp90α}, detail: "V410E on one protomer of Hsp90α dimer (V410E-FLAG:WT-HA)"}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: binding, measures: {kind: protein, id: ENSG00000100591, label: Aha1}}
+    direction: "null"
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: Hsp90α WT-FLAG:WT-HA homodimer}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e25]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5D"
+      quote: "We co‐immunoprecipitated Aha1 in this sample, which is in agreement with Aha1 interaction with one subunit of the Hsp90 dimer (Fig 5D; Retzlaff et al, 2010; Mollapour et al, 2014)."
+  - claim_id: PMC5730846.c97
+    subject: {kind: protein, id: ENSG00000165699, label: Tsc1-D}
+    predicate: not_associated_with
+    object: {kind: protein, id: ENSG00000100591, label: Aha1}
+    direction: "null"
+    context_id: ctx_hek293
+    comparison: {type: two_group, comparator: {label: empty vector control}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e25]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5E"
+      quote: "We next confirmed that as with the full‐length Tsc1, Tsc1‐D does not co‐immunoprecipitate Aha1 from HEK293 cells (Fig 5E)."
+  - claim_id: PMC5730846.c98
+    subject: {kind: protein, id: ENSG00000165699, label: Tsc1-D-FLAG}
+    predicate: binds
+    object: {kind: protein, id: ENSG00000165699, label: Tsc1-D-HA}
+    direction: present
+    context_id: ctx_hek293
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e25]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5F"
+      quote: "Immunoprecipitation of Tsc1‐D‐FLAG led to co‐immunoprecipitation of Tsc1‐D‐HA (Fig 5F)."
+  - claim_id: PMC5730846.c99
+    subject: {kind: protein, id: ENSG00000165699, label: Tsc1-D-His6}
+    predicate: component_of
+    object: {kind: complex, label: Tsc1-D dimer}
+    direction: present
+    context_id: ctx_cell_free
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e26]
+    reported_stats: {apparent_mw_kDa: 52, monomer_mw_kDa: 22.1}
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5G"
+      quote: "Gel filtration of the purified protein indicates that Tsc1‐D‐His6 exists as a dimer in solution, as it migrates with an apparent size of approximately twice the predicted molecular weight of the monomer (22.1 kDa; Fig 5G)."
+  - claim_id: PMC5730846.c100
+    subject: {action: treatment, entity: {kind: protein, id: ENSG00000100591, label: Aha1-FLAG}, dose: {value: 200, unit: ng}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: Tsc1-D-His6 binding, measures: {kind: protein, id: ENSG00000080824, label: Hsp90α}}
+    direction: decrease
+    context_id: ctx_cell_free
+    comparison: {type: two_group, comparator: {label: Hsp90α:Tsc1-D-His6 complex without Aha1-FLAG}}
+    significance: not_reported
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e27]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5H"
+      quote: "We found that addition of 200 ng recombinant Aha1‐FLAG completely disrupted Hsp90α and Tsc1‐D‐His6 interaction (Fig 5H)."
+  - claim_id: PMC5730846.c101
+    subject: {action: treatment, entity: {kind: protein, id: ENSG00000165699, label: Tsc1-D-His6}, dose: {value: 1, unit: ng}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: Aha1-FLAG binding, measures: {kind: protein, id: ENSG00000080824, label: Hsp90α}}
+    direction: decrease
+    context_id: ctx_cell_free
+    comparison: {type: two_group, comparator: {label: Aha1-FLAG:Hsp90α complex without Tsc1-D-His6}}
+    significance: not_reported
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e27]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5I"
+      quote: "Our data show that addition of 1 ng Tsc1‐D‐His6 was sufficient to completely disrupt the Aha1:Hsp90α complex (Fig 5I)."
+  - claim_id: PMC5730846.c102
+    subject: {action: treatment, entity: {kind: protein, id: ENSG00000100591, label: Aha1}, dose: {value: 1.3, unit: uM}}
+    predicate: increases
+    object: {kind: measured_outcome, label: ATPase activity, measures: {kind: protein, id: ENSG00000080824, label: Hsp90α}}
+    direction: increase
+    context_id: ctx_cell_free
+    comparison: {type: two_group, comparator: {label: Hsp90α alone}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e28]
+    reported_stats: {p_value: {value: 0.0005, relation: below}, stars: 3, relative_atpase_activity_pct: 440, read_from_figure: true, approximate: true}
+    rests_on: both
+    notes: "Approximate relative ATPase activity (~440%) read from Figure 5J; significance ***P < 0.0005 from Figure 5J legend."
+    locator:
+      section: Results
+      figure_or_table: "Figure 5J"
+      quote: "Our data show that Aha1 stimulates and Tsc1 inhibits Hsp90α ATPase (Figs 5J and EV4A and B)."
+  - claim_id: PMC5730846.c103
+    subject: {action: treatment, entity: {kind: protein, id: ENSG00000165699, label: Tsc1-D}, dose: {value: 1, unit: uM}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: ATPase activity, measures: {kind: protein, id: ENSG00000080824, label: Hsp90α}}
+    direction: decrease
+    context_id: ctx_cell_free
+    comparison: {type: two_group, comparator: {label: Hsp90α alone}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e28]
+    reported_stats: {p_value: {value: 0.05, relation: below}, stars: 1, relative_atpase_activity_pct: 0, read_from_figure: true, approximate: true}
+    rests_on: both
+    notes: "Approximate relative ATPase activity (~0%) read from Figure 5J; significance *P < 0.05 from Figure 5J legend."
+    locator:
+      section: Results
+      figure_or_table: "Figure 5J"
+      quote: "Our data show that Aha1 stimulates and Tsc1 inhibits Hsp90α ATPase (Figs 5J and EV4A and B)."
+  - claim_id: PMC5730846.c104
+    subject: {action: treatment, entity: {kind: protein, id: ENSG00000100591, label: Aha1}, dose: {value: 1.3, unit: uM}}
+    predicate: increases
+    object: {kind: measured_outcome, label: ATPase activity, measures: {kind: protein, id: ENSG00000080824, label: Hsp90α}}
+    direction: increase
+    context_id: ctx_cell_free
+    conditions:
+      - {role: under, entity: {action: treatment, entity: {kind: protein, id: ENSG00000165699, label: Tsc1-D}, dose: {value: 1, unit: uM}}}
+    comparison: {type: two_group, comparator: {label: Hsp90α alone}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e28]
+    reported_stats: {p_value: {value: 0.05, relation: below}, stars: 1, relative_atpase_activity_pct: 140, read_from_figure: true, approximate: true}
+    rests_on: both
+    notes: "Text states stimulating Hsp90alpha ATPase to approximately 100%, while Figure 5J bar shows ~140% with *P < 0.05 compared against Hsp90alpha alone."
+    locator:
+      section: Results
+      figure_or_table: "Figure 5J"
+      quote: "We also show that addition of 1.3 μM Aha1 to Hsp90α after incubation with 1 μM Tsc1 was capable of stimulating Hsp90α ATPase to approximately 100% (Figs 5J and EV4B)."
+  - claim_id: PMC5730846.c105
+    subject: {action: treatment, entity: {kind: protein, id: ENSG00000100591, label: Aha1-Y223E-FLAG}, detail: "Y223E phosphomimetic mutant", dose: {value: 1, unit: ng}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: Tsc1-D-His6 binding, measures: {kind: protein, id: ENSG00000080824, label: Hsp90α}}
+    direction: decrease
+    context_id: ctx_cell_free
+    comparison: {type: two_group, comparator: {label: Hsp90α:Tsc1-D-His6 complex without Aha1-Y223E-FLAG}}
+    significance: not_reported
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e29]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6A"
+      quote: "Our data show that addition of 1 ng of phosphomimetic Y223E mutant completely dissociated Hsp90α from Tsc1‐D‐His6 (Fig 6A) as opposed to 200 ng WT Aha1 (Fig 5H)."
+  - claim_id: PMC5730846.c106
+    subject: {kind: protein, label: Tsc1-FLAG}
+    predicate: expressed_in
+    object: {kind: organism, id: NCBITaxon:4932, label: S. cerevisiae containing Hsp90α}
+    direction: present
+    context_id: ctx_yeast_hhsp90a
+    conditions:
+      - {role: under, entity: {action: treatment, entity: {kind: chemical, id: CHEBI:28260, label: galactose}, time: {value: 4, unit: h}}}
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e30]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6B"
+      quote: "Tsc1‐FLAG was detectable only in S. cerevisiae containing Hsp90α (Fig 6B) and this expression caused lethality in yeast cells (Fig 6C)."
+  - claim_id: PMC5730846.c107
+    subject: {action: overexpression, entity: {kind: gene, label: TSC1-FLAG}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: cell viability}
+    direction: decrease
+    context_id: ctx_yeast_hhsp90a
+    conditions:
+      - {role: under, entity: {action: treatment, entity: {kind: chemical, id: CHEBI:28260, label: galactose}}}
+    comparison: {type: two_group, comparator: {label: GAL1-EV empty vector in Hsp90α yeast on galactose}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e30]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6C"
+      quote: "Tsc1‐FLAG was detectable only in S. cerevisiae containing Hsp90α (Fig 6B) and this expression caused lethality in yeast cells (Fig 6C)."
+  - claim_id: PMC5730846.c108
+    subject: {action: overexpression, entity: {kind: gene, label: human Aha1}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: Tsc1-FLAG binding to Hsp90α, measures: {kind: protein, label: Tsc1-FLAG}}
+    direction: decrease
+    context_id: ctx_yeast_hhsp90a
+    conditions:
+      - {role: under, entity: {action: overexpression, entity: {kind: gene, label: TSC1-FLAG}}}
+    comparison: {type: two_group, comparator: {label: empty vector (ADH-pRS424) in Hsp90α yeast expressing Tsc1-FLAG}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [PMC5730846.e30]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6D"
+      quote: "Presence of human Aha1 slightly reduced the interaction of Tsc1‐FLAG with Hsp90α and this association was completely abrogated in the presence of the phosphomimetic Aha1‐Y223E mutant (Fig 6D)."
+  - claim_id: PMC5730846.c109
+    subject: {action: mutation, entity: {kind: gene, label: Aha1-Y223E}, detail: "Y223E phosphomimetic mutant overexpression under ADH1 promoter"}
+    predicate: decreases
+    object: {kind: measured_outcome, label: Tsc1-FLAG binding to Hsp90α, measures: {kind: protein, label: Tsc1-FLAG}}
+    direction: decrease
+    context_id: ctx_yeast_hhsp90a
+    conditions:
+      - {role: under, entity: {action: overexpression, entity: {kind: gene, label: TSC1-FLAG}}}
+    comparison: {type: two_group, comparator: {label: empty vector (ADH-pRS424) in Hsp90α yeast expressing Tsc1-FLAG}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e30]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6D"
+      quote: "Presence of human Aha1 slightly reduced the interaction of Tsc1‐FLAG with Hsp90α and this association was completely abrogated in the presence of the phosphomimetic Aha1‐Y223E mutant (Fig 6D)."
+  - claim_id: PMC5730846.c110
+    subject: {action: mutation, entity: {kind: gene, label: Aha1-Y223E}, detail: "Y223E phosphomimetic mutant overexpression under ADH1 promoter"}
+    predicate: increases
+    object: {kind: measured_outcome, label: cell viability}
+    direction: increase
+    context_id: ctx_yeast_hhsp90a
+    conditions:
+      - {role: under, entity: {action: overexpression, entity: {kind: gene, label: TSC1-FLAG}}}
+    comparison: {type: two_group, comparator: {label: empty vector in Hsp90α yeast expressing Tsc1-FLAG on galactose}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e30]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6E"
+      quote: "This mutant also rescued the toxic effect of Tsc1‐FLAG in yeast cells (Fig 6E)."
+  - claim_id: PMC5730846.c111
+    subject: {action: treatment, entity: {kind: chemical, label: DPH}, dose: {value: 20, unit: uM}, time: {value: 6, unit: h}}
+    predicate: increases
+    object: {kind: measured_outcome, label: Hsp90 binding, measures: {kind: protein, id: ENSMUSG00000021037, label: Aha1}}
+    direction: increase
+    context_id: ctx_wt_mef
+    comparison: {type: two_group, comparator: {label: untreated wild-type MEF cells}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e31]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6F"
+      quote: "DPH‐mediated activation of c‐Abl and hyperphosphorylation of Aha1 in the wild‐type MEF cells increased Hsp90 binding to Aha1 but abrogated its interaction with Tsc1 (Fig 6F)."
+  - claim_id: PMC5730846.c112
+    subject: {action: treatment, entity: {kind: chemical, label: DPH}, dose: {value: 20, unit: uM}, time: {value: 6, unit: h}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: Hsp90 binding, measures: {kind: protein, id: ENSMUSG00000026812, label: Tsc1}}
+    direction: decrease
+    context_id: ctx_wt_mef
+    comparison: {type: two_group, comparator: {label: untreated wild-type MEF cells}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e31]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6F"
+      quote: "DPH‐mediated activation of c‐Abl and hyperphosphorylation of Aha1 in the wild‐type MEF cells increased Hsp90 binding to Aha1 but abrogated its interaction with Tsc1 (Fig 6F)."
+  - claim_id: PMC5730846.c113
+    subject: {action: treatment, entity: {kind: chemical, label: GNF-5}, dose: {value: 5, unit: uM}, time: {value: 24, unit: h}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: Hsp90 binding, measures: {kind: protein, id: ENSMUSG00000021037, label: Aha1}}
+    direction: decrease
+    context_id: ctx_wt_mef
+    comparison: {type: two_group, comparator: {label: untreated wild-type MEF cells}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e31]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6G"
+      quote: "Inhibition of c‐Abl in wild‐type MEF cells reduced phosphorylation of Aha1 and its association with Hsp90 and led to enhanced interaction of Tsc1 with Hsp90 (Fig 6G)."
+  - claim_id: PMC5730846.c114
+    subject: {action: treatment, entity: {kind: chemical, label: GNF-5}, dose: {value: 5, unit: uM}, time: {value: 24, unit: h}}
+    predicate: increases
+    object: {kind: measured_outcome, label: Hsp90 binding, measures: {kind: protein, id: ENSMUSG00000026812, label: Tsc1}}
+    direction: increase
+    context_id: ctx_wt_mef
+    comparison: {type: two_group, comparator: {label: untreated wild-type MEF cells}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e31]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6G"
+      quote: "Inhibition of c‐Abl in wild‐type MEF cells reduced phosphorylation of Aha1 and its association with Hsp90 and led to enhanced interaction of Tsc1 with Hsp90 (Fig 6G)."
+  - claim_id: PMC5730846.c115
+    subject: {action: treatment, entity: {kind: chemical, label: GNF-5}, dose: {value: 5, unit: uM}, time: {value: 24, unit: h}}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: Hsp90 binding, measures: {kind: protein, id: ENSMUSG00000021037, label: Aha1}}
+    direction: "null"
+    context_id: ctx_tsc1_ko_mef
+    comparison: {type: two_group, comparator: {label: untreated Tsc1-/- MEF cells}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e32]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6G"
+      quote: "Interestingly, Aha1 did not dissociate from Hsp90 in Tsc1−/− MEF cells treated with GNF‐5 (Fig 6G)."
+  - claim_id: PMC5730846.c116
+    subject: {action: knockout, entity: {kind: gene, id: ENSMUSG00000026842, label: c-Abl}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: Hsp90 binding, measures: {kind: protein, id: ENSMUSG00000021037, label: Aha1}}
+    direction: decrease
+    context_id: ctx_cabl_ko_mef
+    comparison: {type: two_group, comparator: {label: wild-type MEF cells}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e33]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6H"
+      quote: "Absence of c‐Abl in this MEF cell line, and therefore lack of Aha1‐Y223 phosphorylation, abrogated Aha1 interaction with Hsp90, which is consistent with our previous work (Dunn et al, 2015; Fig 6H)."
+  - claim_id: PMC5730846.c117
+    subject: {action: knockout, entity: {kind: gene, id: ENSMUSG00000026842, label: c-Abl}}
+    predicate: increases
+    object: {kind: measured_outcome, label: Hsp90 binding, measures: {kind: protein, id: ENSMUSG00000026812, label: Tsc1}}
+    direction: increase
+    context_id: ctx_cabl_ko_mef
+    comparison: {type: two_group, comparator: {label: wild-type MEF cells}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e33]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6H"
+      quote: "Conversely, Tsc1 binding to Hsp90 was enhanced in the c‐Abl−/− MEF cells compared to the wild‐type MEF cells (Fig 6H)."
+  - claim_id: PMC5730846.c118
+    subject: {action: knockdown, entity: {kind: gene, id: ENSMUSG00000026812, label: TSC1}}
+    predicate: increases
+    object: {kind: measured_outcome, label: Hsp90 binding, measures: {kind: protein, id: ENSMUSG00000021037, label: Aha1}}
+    direction: increase
+    context_id: ctx_cabl_ko_mef
+    comparison: {type: two_group, comparator: {label: non-targeting siRNA transfected c-Abl-/- MEF cells}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC5730846.e34]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6I"
+      quote: "Lastly, silencing of TSC1 by siRNA in c‐Abl−/− MEF cells restored Aha1 binding with Hsp90 (Fig 6I, Appendix Table S1)."
+  - claim_id: PMC5730846.c119
+    subject: {kind: protein, label: Hsp90}
+    predicate: required_for
+    object: {kind: protein, id: ENSG00000103197, label: Tsc2}
+    direction: present
+    context_id: ctx_hek293
+    claim_type: interpretation
+    supported_by_claims: [PMC5730846.c01, PMC5730846.c02, PMC5730846.c08, PMC5730846.c10, PMC5730846.c14, PMC5730846.c18, PMC5730846.c19, PMC5730846.c20, PMC5730846.c21, PMC5730846.c22]
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [PMC5730846.e01, PMC5730846.e02, PMC5730846.e03, PMC5730846.e04, PMC5730846.e07]
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Taken together, Tsc2 appears to be a new client of Hsp70 and Hsp90, and pharmacologic inhibition of Hsp90 leads to ubiquitination and degradation of Tsc2 in the proteasome."
+  - claim_id: PMC5730846.c120
+    subject: {action: treatment, entity: {kind: protein, id: ENSG00000165699, label: Tsc1}}
+    predicate: increases
+    object: {kind: measured_outcome, label: binding to Hsp90α, measures: {kind: protein, id: ENSG00000103197, label: Tsc2}}
+    direction: increase
+    context_id: ctx_cell_free
+    claim_type: interpretation
+    supported_by_claims: [PMC5730846.c70, PMC5730846.c71, PMC5730846.c72, PMC5730846.c73, PMC5730846.c76]
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [PMC5730846.e19]
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Taken together, our data, at least qualitatively, suggest that the co‐chaperone Tsc1 acts as a loading scaffold facilitating the direct binding of Tsc2 to Hsp90 (Fig 3K)."
+  - claim_id: PMC5730846.c121
+    subject: {action: treatment, entity: {kind: protein, id: ENSG00000165699, label: Tsc1}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: ATPase activity, measures: {kind: protein, id: ENSG00000080824, label: Hsp90α}}
+    direction: decrease
+    context_id: ctx_cell_free
+    claim_type: interpretation
+    supported_by_claims: [PMC5730846.c46, PMC5730846.c47, PMC5730846.c99, PMC5730846.c100, PMC5730846.c101, PMC5730846.c103]
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [PMC5730846.e14, PMC5730846.e15, PMC5730846.e27, PMC5730846.e28]
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Our data suggest that Tsc1 and Aha1 compete for binding to the same sites in the middle domain of Hsp90 in order to fine‐tune its ATPase activity."
+citations: []

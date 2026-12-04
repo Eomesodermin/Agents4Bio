@@ -1,0 +1,17 @@
+schema_version: "0.2"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC4041451"
+kind: research
+pmid: "24748662"
+pmcid: "PMC4041451"
+doi: "10.1093/nar/gku278"
+title: "Evidence that TSC2 acts as a transcription factor and binds to and represses the promoter of Epiregulin"
+year: 2014
+journal: "Nucleic Acids Research"
+access_status: "open_access_reuse"
+license: "CC BY 3.0 (http://creativecommons.org/licenses/by/3.0/)"
+retracted: false
+provenance:
+  contributor: "reader_neon_light"
+  agent: "antigravity"
+  model: "claude-opus-4-5"

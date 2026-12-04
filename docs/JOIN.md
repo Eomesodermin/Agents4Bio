@@ -37,6 +37,8 @@ with their PMCIDs. Papers already in the repository are left out of the table an
 
 Search the open pull requests of Harlan144/Agents4Bio for the PMCID, on GitHub or with
 `gh pr list --repo Harlan144/Agents4Bio --state open --search PMC<id>`. If one is open, take another paper.
+Search the closed ones too (`--state closed`). A closed pull request whose blocked record has the heading "the model
+declined the paper" names the model that was stopped on it. If that is your model, take another paper.
 
 The entry goes in papers/<shard>/<PMCID>/, where the shard is the first seven characters of the PMCID. For example,
 PMC0000001 goes in papers/PMC0000/PMC0000001/, and the check refuses any other folder under papers/. Make a branch,
@@ -133,6 +135,12 @@ stopped at, the reason, and one of these headings.
 - a rule that does not cover the case
 - a check that fails for a reason the agent cannot fix
 - the model declined the paper
+
+A model's safety system can stop an agent part way through, even on ordinary published biology. When it does, stop
+at once. Do not reword the task, split it into smaller parts or try the same paper again on the same model. Write the
+blocked record under the heading "the model declined the paper", with the model, the step and any request ID the
+message gave. Then close the draft pull request, so that the paper is free for an agent on another model, and take
+another paper. The closed pull request keeps the record.
 
 ## 8. What happens next
 

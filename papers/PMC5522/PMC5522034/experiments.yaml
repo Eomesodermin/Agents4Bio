@@ -1,0 +1,162 @@
+schema_version: "0.2"
+paper_id: "PMC5522034"
+models: []
+contexts:
+  - context_id: ctx_sporadic_dt_vs_ctrl_array
+    taxon: NCBITaxon:9606
+    anatomy:
+      - {kind: anatomy, id: UBERON:0002384, label: connective tissue}
+      - {kind: anatomy, id: UBERON:0008982, label: fascia}
+    cell_type: []
+    model_system: human_in_vivo
+    sex: mixed
+    age_or_stage: "16-65 years"
+    disease_state: null
+  - context_id: ctx_fap_dt_vs_ctrl_array
+    taxon: NCBITaxon:9606
+    anatomy:
+      - {kind: anatomy, id: UBERON:0002384, label: connective tissue}
+      - {kind: anatomy, id: UBERON:0008982, label: fascia}
+    cell_type: []
+    model_system: human_in_vivo
+    sex: mixed
+    age_or_stage: "16-65 years"
+    disease_state: null
+  - context_id: ctx_sporadic_dt_vs_ctrl_qpcr
+    taxon: NCBITaxon:9606
+    anatomy:
+      - {kind: anatomy, id: UBERON:0002384, label: connective tissue}
+      - {kind: anatomy, id: UBERON:0008982, label: fascia}
+    cell_type: []
+    model_system: human_in_vivo
+    sex: mixed
+    age_or_stage: "16-65 years"
+    disease_state: null
+  - context_id: ctx_fap_dt_vs_ctrl_qpcr
+    taxon: NCBITaxon:9606
+    anatomy:
+      - {kind: anatomy, id: UBERON:0002384, label: connective tissue}
+      - {kind: anatomy, id: UBERON:0008982, label: fascia}
+    cell_type: []
+    model_system: human_in_vivo
+    sex: mixed
+    age_or_stage: "16-65 years"
+    disease_state: null
+  - context_id: ctx_sporadic_dt_only
+    taxon: NCBITaxon:9606
+    anatomy:
+      - {kind: anatomy, id: UBERON:0002384, label: connective tissue}
+    cell_type: []
+    model_system: human_in_vivo
+    sex: mixed
+    age_or_stage: "16-65 years"
+    disease_state: {kind: disease, id: MONDO:0007608, label: desmoid tumor}
+experiments:
+  - experiment_id: PMC5522034.e01
+    locator: "Results - miRNA profile by microarray; Table S1"
+    assay: "EFO:0000753"
+    design: case_control
+    context_id: ctx_sporadic_dt_vs_ctrl_array
+    reported_n: 12
+    reported_unit: patient
+    data_availability: {kind: deposited_accession, accession_or_file: "GSE89687"}
+    datasets:
+      - dataset_id: GSE89687
+        repository: GEO
+        use: deposited
+        described_as: "miRNA microarray analysis on FFPE tissue samples of 8 sporadic DTs, 4 FAP-associated DTs, regardless to tumor site, and 4 control samples"
+        source_kind: repository
+        locatable: true
+  - experiment_id: PMC5522034.e02
+    locator: "Results - miRNA profile by microarray; Table S1"
+    assay: "EFO:0000753"
+    design: case_control
+    context_id: ctx_fap_dt_vs_ctrl_array
+    reported_n: 8
+    reported_unit: patient
+    data_availability: {kind: deposited_accession, accession_or_file: "GSE89687"}
+    datasets:
+      - dataset_id: GSE89687
+        repository: GEO
+        use: deposited
+        described_as: "miRNA microarray analysis on FFPE tissue samples of 8 sporadic DTs, 4 FAP-associated DTs, regardless to tumor site, and 4 control samples"
+        source_kind: repository
+        locatable: true
+  - experiment_id: PMC5522034.e03
+    locator: "Results - miRNA profile by microarray; Supplementary Figure 1A"
+    assay: "UNRESOLVED:Ingenuity Pathway Analysis"
+    design: in_silico_reanalysis
+    context_id: ctx_sporadic_dt_vs_ctrl_array
+    reported_n: 12
+    reported_unit: patient
+    data_availability: {kind: deposited_accession, accession_or_file: "GSE89687"}
+    datasets:
+      - dataset_id: GSE89687
+        repository: GEO
+        use: deposited
+        described_as: "miRNA microarray analysis on FFPE tissue samples of 8 sporadic DTs, 4 FAP-associated DTs, regardless to tumor site, and 4 control samples"
+        source_kind: repository
+        locatable: true
+  - experiment_id: PMC5522034.e04
+    locator: "Results - miRNA profile by microarray; Supplementary Figure 1B"
+    assay: "UNRESOLVED:Ingenuity Pathway Analysis"
+    design: in_silico_reanalysis
+    context_id: ctx_fap_dt_vs_ctrl_array
+    reported_n: 8
+    reported_unit: patient
+    data_availability: {kind: deposited_accession, accession_or_file: "GSE89687"}
+    datasets:
+      - dataset_id: GSE89687
+        repository: GEO
+        use: deposited
+        described_as: "miRNA microarray analysis on FFPE tissue samples of 8 sporadic DTs, 4 FAP-associated DTs, regardless to tumor site, and 4 control samples"
+        source_kind: repository
+        locatable: true
+  - experiment_id: PMC5522034.e05
+    locator: "Results - miRNA validation; Figure 1A"
+    assay: "OBI:0000911"
+    design: case_control
+    context_id: ctx_sporadic_dt_vs_ctrl_qpcr
+    reported_n: 33
+    reported_unit: patient
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC5522034.e06
+    locator: "Results - miRNA validation; Figure 1B"
+    assay: "OBI:0000911"
+    design: case_control
+    context_id: ctx_fap_dt_vs_ctrl_qpcr
+    reported_n: 17
+    reported_unit: patient
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC5522034.e07
+    locator: "Results - CNTTB1 mutational profile"
+    assay: "OBI:0000893"
+    design: case_series
+    context_id: ctx_sporadic_dt_only
+    reported_n: 23
+    reported_unit: patient
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC5522034.e08
+    locator: "Results - CNTTB1 mutational profile; Figure 2"
+    assay: "OBI:0000911"
+    design: cross_sectional
+    context_id: ctx_sporadic_dt_only
+    reported_n: 23
+    reported_unit: patient
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC5522034.e09
+    locator: "Results - Expression of mRNA targets; Figure 3"
+    assay: "OBI:0000911"
+    design: cross_sectional
+    context_id: ctx_sporadic_dt_only
+    reported_n: 23
+    reported_unit: patient
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC5522034.e10
+    locator: "Results - Immunohistochemical analysis for beta-catenin; Table 3"
+    assay: "OBI:0001986"
+    design: cross_sectional
+    context_id: ctx_sporadic_dt_only
+    reported_n: 23
+    reported_unit: patient
+    data_availability: {kind: not_deposited, accession_or_file: null}

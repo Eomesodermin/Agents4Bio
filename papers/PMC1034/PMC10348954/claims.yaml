@@ -1,0 +1,204 @@
+schema_version: "0.2"
+paper_id: "PMC10348954"
+claims:
+  - claim_id: PMC10348954.c01
+    subject: {kind: gene, id: ENSG00000121634, label: GJA8}
+    predicate: associated_with
+    object: {kind: disease, id: "MONDO:0004975", label: Alzheimer disease}
+    direction: not_stated
+    context_id: ctx_ukb_pheweb
+    comparison:
+      type: two_group
+      comparator: {label: unaffected controls}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC10348954.e02]
+    notes: "The paper refers to 'the disease phenotype using UKBiobank PheWeb' in the context of LOAD/Alzheimer disease and does not name the comparator group explicitly; unaffected controls was supplied as the comparator. Not listed in Table 3."
+    rests_on: text
+    locator:
+      section: "Rare variants identification in LOAD samples"
+      quote: "Significant associations were observed between 9 genes (GJA8, CHRNB3, GDF9, ALDH3A2, GSR, CHRNA1, GDA, KLC4, and MAGI1) and the disease phenotype using UKBiobank PheWeb."
+
+  - claim_id: PMC10348954.c02
+    subject: {kind: gene, id: ENSG00000147432, label: CHRNB3}
+    predicate: associated_with
+    object: {kind: disease, id: "MONDO:0004975", label: Alzheimer disease}
+    direction: not_stated
+    context_id: ctx_ukb_pheweb
+    comparison:
+      type: two_group
+      comparator: {label: unaffected controls}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC10348954.e02]
+    reported_stats:
+      p_value: 2.5e-09
+    notes: "Table 3 lists variant rs149775276 (c.C985T p.H329Y; c.C763T p.H255Y) in CHRNB3 with UKBiobank PheWeb p = 2.50e-09. The paper refers to 'the disease phenotype' without naming the comparator group; unaffected controls was supplied as the comparator."
+    rests_on: both
+    locator:
+      section: "Rare variants identification in LOAD samples"
+      figure_or_table: "Table 3"
+      quote: "Significant associations were observed between 9 genes (GJA8, CHRNB3, GDF9, ALDH3A2, GSR, CHRNA1, GDA, KLC4, and MAGI1) and the disease phenotype using UKBiobank PheWeb."
+
+  - claim_id: PMC10348954.c03
+    subject: {kind: gene, id: ENSG00000164404, label: GDF9}
+    predicate: associated_with
+    object: {kind: disease, id: "MONDO:0004975", label: Alzheimer disease}
+    direction: not_stated
+    context_id: ctx_ukb_pheweb
+    comparison:
+      type: two_group
+      comparator: {label: unaffected controls}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC10348954.e02]
+    reported_stats:
+      p_value: 3.7e-08
+    notes: "Table 3 lists variant rs61754582 (c.C1360T p.R454C; c.C1096T p.R366C) in GDF9 with UKBiobank PheWeb p = 3.7e-8. The paper refers to 'the disease phenotype' without naming the comparator group; unaffected controls was supplied as the comparator."
+    rests_on: both
+    locator:
+      section: "Rare variants identification in LOAD samples"
+      figure_or_table: "Table 3"
+      quote: "Significant associations were observed between 9 genes (GJA8, CHRNB3, GDF9, ALDH3A2, GSR, CHRNA1, GDA, KLC4, and MAGI1) and the disease phenotype using UKBiobank PheWeb."
+
+  - claim_id: PMC10348954.c04
+    subject: {kind: gene, id: ENSG00000072210, label: ALDH3A2}
+    predicate: associated_with
+    object: {kind: disease, id: "MONDO:0004975", label: Alzheimer disease}
+    direction: not_stated
+    context_id: ctx_ukb_pheweb
+    comparison:
+      type: two_group
+      comparator: {label: unaffected controls}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC10348954.e02]
+    reported_stats:
+      p_value: 2.5e-09
+    notes: "Table 3 lists variant rs72547571 (c.C943T p.P315S) in ALDH3A2 with UKBiobank PheWeb p = 2.5e-09. The paper refers to 'the disease phenotype' without naming the comparator group; unaffected controls was supplied as the comparator."
+    rests_on: both
+    locator:
+      section: "Rare variants identification in LOAD samples"
+      figure_or_table: "Table 3"
+      quote: "Significant associations were observed between 9 genes (GJA8, CHRNB3, GDF9, ALDH3A2, GSR, CHRNA1, GDA, KLC4, and MAGI1) and the disease phenotype using UKBiobank PheWeb."
+
+  - claim_id: PMC10348954.c05
+    subject: {kind: gene, id: ENSG00000104687, label: GSR}
+    predicate: associated_with
+    object: {kind: disease, id: "MONDO:0004975", label: Alzheimer disease}
+    direction: not_stated
+    context_id: ctx_ukb_pheweb
+    comparison:
+      type: two_group
+      comparator: {label: unaffected controls}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC10348954.e02]
+    reported_stats:
+      p_value: 2.9e-15
+    notes: "Table 3 lists variant rs200685394 (c.C1253T p.T418M; c.C1412T p.T471M; c.C1340T p.T447M; c.C1499T p.T500M) in GSR with UKBiobank PheWeb p = 2.90e-15. The paper refers to 'the disease phenotype' without naming the comparator group; unaffected controls was supplied as the comparator."
+    rests_on: both
+    locator:
+      section: "Rare variants identification in LOAD samples"
+      figure_or_table: "Table 3"
+      quote: "Significant associations were observed between 9 genes (GJA8, CHRNB3, GDF9, ALDH3A2, GSR, CHRNA1, GDA, KLC4, and MAGI1) and the disease phenotype using UKBiobank PheWeb."
+
+  - claim_id: PMC10348954.c06
+    subject: {kind: gene, id: ENSG00000138435, label: CHRNA1}
+    predicate: associated_with
+    object: {kind: disease, id: "MONDO:0004975", label: Alzheimer disease}
+    direction: not_stated
+    context_id: ctx_ukb_pheweb
+    comparison:
+      type: two_group
+      comparator: {label: unaffected controls}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC10348954.e02]
+    notes: "The paper refers to 'the disease phenotype using UKBiobank PheWeb' in the context of LOAD/Alzheimer disease and does not name the comparator group explicitly; unaffected controls was supplied as the comparator. Not listed in Table 3."
+    rests_on: text
+    locator:
+      section: "Rare variants identification in LOAD samples"
+      quote: "Significant associations were observed between 9 genes (GJA8, CHRNB3, GDF9, ALDH3A2, GSR, CHRNA1, GDA, KLC4, and MAGI1) and the disease phenotype using UKBiobank PheWeb."
+
+  - claim_id: PMC10348954.c07
+    subject: {kind: gene, id: ENSG00000119125, label: GDA}
+    predicate: associated_with
+    object: {kind: disease, id: "MONDO:0004975", label: Alzheimer disease}
+    direction: not_stated
+    context_id: ctx_ukb_pheweb
+    comparison:
+      type: two_group
+      comparator: {label: unaffected controls}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC10348954.e02]
+    reported_stats:
+      p_value: 1.8e-13
+    notes: "Table 3 lists variant rs61752956 (c.G790A p.V264M; c.G568A p.V190M; c.G664A p.V222M) in GDA with UKBiobank PheWeb p = 1.8e-13. The paper refers to 'the disease phenotype' without naming the comparator group; unaffected controls was supplied as the comparator."
+    rests_on: both
+    locator:
+      section: "Rare variants identification in LOAD samples"
+      figure_or_table: "Table 3"
+      quote: "Significant associations were observed between 9 genes (GJA8, CHRNB3, GDF9, ALDH3A2, GSR, CHRNA1, GDA, KLC4, and MAGI1) and the disease phenotype using UKBiobank PheWeb."
+
+  - claim_id: PMC10348954.c08
+    subject: {kind: gene, id: ENSG00000137171, label: KLC4}
+    predicate: associated_with
+    object: {kind: disease, id: "MONDO:0004975", label: Alzheimer disease}
+    direction: not_stated
+    context_id: ctx_ukb_pheweb
+    comparison:
+      type: two_group
+      comparator: {label: unaffected controls}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC10348954.e02]
+    reported_stats:
+      p_value: 3.5e-11
+    notes: "Table 3 lists variant rs754560631 (c.G856C p.A286P; c.G1087C p.A363P; c.G1141C p.A381P) in KLC4 with UKBiobank PheWeb p = 3.50e-11. The paper refers to 'the disease phenotype' without naming the comparator group; unaffected controls was supplied as the comparator."
+    rests_on: both
+    locator:
+      section: "Rare variants identification in LOAD samples"
+      figure_or_table: "Table 3"
+      quote: "Significant associations were observed between 9 genes (GJA8, CHRNB3, GDF9, ALDH3A2, GSR, CHRNA1, GDA, KLC4, and MAGI1) and the disease phenotype using UKBiobank PheWeb."
+
+  - claim_id: PMC10348954.c09
+    subject: {kind: gene, id: ENSG00000151276, label: MAGI1}
+    predicate: associated_with
+    object: {kind: disease, id: "MONDO:0004975", label: Alzheimer disease}
+    direction: not_stated
+    context_id: ctx_ukb_pheweb
+    comparison:
+      type: two_group
+      comparator: {label: unaffected controls}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC10348954.e02]
+    reported_stats:
+      p_value: 3.1e-22
+    notes: "Table 3 lists variant rs554948124 (c.C968T p.T323M) in MAGI1 with UKBiobank PheWeb p = 3.10e-22. The paper refers to 'the disease phenotype' without naming the comparator group; unaffected controls was supplied as the comparator."
+    rests_on: both
+    locator:
+      section: "Rare variants identification in LOAD samples"
+      figure_or_table: "Table 3"
+      quote: "Significant associations were observed between 9 genes (GJA8, CHRNB3, GDF9, ALDH3A2, GSR, CHRNA1, GDA, KLC4, and MAGI1) and the disease phenotype using UKBiobank PheWeb."
+citations: []

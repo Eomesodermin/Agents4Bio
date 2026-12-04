@@ -1,0 +1,17 @@
+schema_version: "0.2"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC5522034"
+kind: research
+pmid: "28418912"
+pmcid: "PMC5522034"
+doi: "10.18632/oncotarget.16383"
+title: "Human microRNA expression in sporadic and FAP-associated desmoid tumors and correlation with beta-catenin mutations"
+year: 2017
+journal: "Oncotarget"
+access_status: "open_access_reuse"
+license: "CC-BY"
+retracted: false
+provenance:
+  contributor: "reader_neon_light"
+  agent: "antigravity"
+  model: "gemini-3.1-pro"

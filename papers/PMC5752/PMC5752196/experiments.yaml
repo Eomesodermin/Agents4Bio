@@ -1,0 +1,3701 @@
+schema_version: '0.2'
+paper_id: PMC5752196
+models:
+- model_id: m_gtr1_del
+  taxon: NCBITaxon:4896
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      label: gtr1
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_gtr2_del
+  taxon: NCBITaxon:4896
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      label: gtr2
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_lam1_del
+  taxon: NCBITaxon:4896
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      label: lam1
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_lam2_del
+  taxon: NCBITaxon:4896
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      label: lam2
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_lam3_del
+  taxon: NCBITaxon:4896
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      label: lam3
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_lam4_del
+  taxon: NCBITaxon:4896
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      label: lam4
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_iml1_del
+  taxon: NCBITaxon:4896
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      label: iml1
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_npr2_del
+  taxon: NCBITaxon:4896
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      label: npr2
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_npr3_del
+  taxon: NCBITaxon:4896
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      label: npr3
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_iml1_npr2_del
+  taxon: NCBITaxon:4896
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      label: iml1
+  - action: knockout
+    entity:
+      kind: gene
+      label: npr2
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_gtr1_q61l
+  taxon: NCBITaxon:4896
+  perturbations:
+  - action: mutation
+    entity:
+      kind: gene
+      label: gtr1
+    detail: Q61L (GTP-locked)
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_iml1_r854a
+  taxon: NCBITaxon:4896
+  perturbations:
+  - action: mutation
+    entity:
+      kind: gene
+      label: iml1
+    detail: R854A (GAP-domain arginine finger mutation)
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_tsc1_del
+  taxon: NCBITaxon:4896
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      label: tsc1
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_tsc2_del
+  taxon: NCBITaxon:4896
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      label: tsc2
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_tsc1_gtr1_del
+  taxon: NCBITaxon:4896
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      label: tsc1
+  - action: knockout
+    entity:
+      kind: gene
+      label: gtr1
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_tsc2_gtr1_del
+  taxon: NCBITaxon:4896
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      label: tsc2
+  - action: knockout
+    entity:
+      kind: gene
+      label: gtr1
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_tsc1_iml1_del
+  taxon: NCBITaxon:4896
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      label: tsc1
+  - action: knockout
+    entity:
+      kind: gene
+      label: iml1
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_tsc2_iml1_del
+  taxon: NCBITaxon:4896
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      label: tsc2
+  - action: knockout
+    entity:
+      kind: gene
+      label: iml1
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_tor2_13
+  taxon: NCBITaxon:4896
+  perturbations:
+  - action: mutation
+    entity:
+      kind: gene
+      label: tor2
+    detail: tor2-13 temperature-sensitive hypomorphic allele
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_tor2_287
+  taxon: NCBITaxon:4896
+  perturbations:
+  - action: mutation
+    entity:
+      kind: gene
+      label: tor2
+    detail: tor2-287 temperature-sensitive hypomorphic allele
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_tor2_e2221k
+  taxon: NCBITaxon:4896
+  perturbations:
+  - action: mutation
+    entity:
+      kind: gene
+      label: tor2
+    detail: E2221K activating allele
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_rhb1_del_tor2_ek
+  taxon: NCBITaxon:4896
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      label: rhb1
+  - action: mutation
+    entity:
+      kind: gene
+      label: tor2
+    detail: E2221K activating allele
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_arg3_d4
+  taxon: NCBITaxon:4896
+  perturbations:
+  - action: mutation
+    entity:
+      kind: gene
+      label: arg3
+    detail: arg3-D4 arginine auxotrophic allele
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_leu1_32
+  taxon: NCBITaxon:4896
+  perturbations:
+  - action: mutation
+    entity:
+      kind: gene
+      label: leu1
+    detail: leu1-32 leucine auxotrophic allele
+  delivery:
+    mode: in_culture
+  models_disease: []
+contexts:
+- context_id: ctx_spombe
+  taxon: NCBITaxon:4896
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: exponential phase or stationary dilution at 30C unless noted
+- context_id: ctx_gtr1_del
+  taxon: NCBITaxon:4896
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: exponential phase or stationary dilution at 30C unless noted
+  model_id: m_gtr1_del
+- context_id: ctx_gtr2_del
+  taxon: NCBITaxon:4896
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: exponential phase or stationary dilution at 30C unless noted
+  model_id: m_gtr2_del
+- context_id: ctx_lam1_del
+  taxon: NCBITaxon:4896
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: exponential phase or stationary dilution at 30C unless noted
+  model_id: m_lam1_del
+- context_id: ctx_lam2_del
+  taxon: NCBITaxon:4896
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: exponential phase or stationary dilution at 30C unless noted
+  model_id: m_lam2_del
+- context_id: ctx_lam3_del
+  taxon: NCBITaxon:4896
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: exponential phase or stationary dilution at 30C unless noted
+  model_id: m_lam3_del
+- context_id: ctx_lam4_del
+  taxon: NCBITaxon:4896
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: exponential phase or stationary dilution at 30C unless noted
+  model_id: m_lam4_del
+- context_id: ctx_iml1_del
+  taxon: NCBITaxon:4896
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: exponential phase or stationary dilution at 30C unless noted
+  model_id: m_iml1_del
+- context_id: ctx_npr2_del
+  taxon: NCBITaxon:4896
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: exponential phase or stationary dilution at 30C unless noted
+  model_id: m_npr2_del
+- context_id: ctx_npr3_del
+  taxon: NCBITaxon:4896
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: exponential phase or stationary dilution at 30C unless noted
+  model_id: m_npr3_del
+- context_id: ctx_iml1_npr2_del
+  taxon: NCBITaxon:4896
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: exponential phase or stationary dilution at 30C unless noted
+  model_id: m_iml1_npr2_del
+- context_id: ctx_gtr1_q61l
+  taxon: NCBITaxon:4896
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: exponential phase or stationary dilution at 30C unless noted
+  model_id: m_gtr1_q61l
+- context_id: ctx_iml1_r854a
+  taxon: NCBITaxon:4896
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: exponential phase or stationary dilution at 30C unless noted
+  model_id: m_iml1_r854a
+- context_id: ctx_tsc1_del
+  taxon: NCBITaxon:4896
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: exponential phase or stationary dilution at 30C unless noted
+  model_id: m_tsc1_del
+- context_id: ctx_tsc2_del
+  taxon: NCBITaxon:4896
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: exponential phase or stationary dilution at 30C unless noted
+  model_id: m_tsc2_del
+- context_id: ctx_tsc1_gtr1_del
+  taxon: NCBITaxon:4896
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: exponential phase or stationary dilution at 30C unless noted
+  model_id: m_tsc1_gtr1_del
+- context_id: ctx_tsc2_gtr1_del
+  taxon: NCBITaxon:4896
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: exponential phase or stationary dilution at 30C unless noted
+  model_id: m_tsc2_gtr1_del
+- context_id: ctx_tsc1_iml1_del
+  taxon: NCBITaxon:4896
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: exponential phase or stationary dilution at 30C unless noted
+  model_id: m_tsc1_iml1_del
+- context_id: ctx_tsc2_iml1_del
+  taxon: NCBITaxon:4896
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: exponential phase or stationary dilution at 30C unless noted
+  model_id: m_tsc2_iml1_del
+- context_id: ctx_tor2_13
+  taxon: NCBITaxon:4896
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: exponential phase or stationary dilution at 30C unless noted
+  model_id: m_tor2_13
+- context_id: ctx_tor2_287
+  taxon: NCBITaxon:4896
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: exponential phase or stationary dilution at 30C unless noted
+  model_id: m_tor2_287
+- context_id: ctx_tor2_e2221k
+  taxon: NCBITaxon:4896
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: exponential phase or stationary dilution at 30C unless noted
+  model_id: m_tor2_e2221k
+- context_id: ctx_rhb1_del_tor2_ek
+  taxon: NCBITaxon:4896
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: exponential phase or stationary dilution at 30C unless noted
+  model_id: m_rhb1_del_tor2_ek
+- context_id: ctx_arg3_d4
+  taxon: NCBITaxon:4896
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: exponential phase or stationary dilution at 30C unless noted
+  model_id: m_arg3_d4
+- context_id: ctx_leu1_32
+  taxon: NCBITaxon:4896
+  anatomy: []
+  cell_type: []
+  model_system: microbial_culture
+  sex: not_reported
+  age_or_stage: exponential phase or stationary dilution at 30C unless noted
+  model_id: m_leu1_32
+experiments:
+- experiment_id: E01
+  locator: Figure 1A,B
+  assay: OBI:0000615
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: 2
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: E02
+  locator: Figure 1C; Figure 1—figure supplement 1B–E
+  assay: OBI:0001700
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: E03
+  locator: Figure 1D,E
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: lam1
+    delivery:
+      mode: in_culture
+- experiment_id: E04
+  locator: Figure 1D,E
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: lam2
+    delivery:
+      mode: in_culture
+- experiment_id: E05
+  locator: Figure 1D,E
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: lam3
+    delivery:
+      mode: in_culture
+- experiment_id: E06
+  locator: Figure 1D,E
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: lam4
+    delivery:
+      mode: in_culture
+- experiment_id: E07
+  locator: Figure 1D
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: gtr1
+    delivery:
+      mode: in_culture
+- experiment_id: E08
+  locator: Figure 1E
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: gtr2
+    delivery:
+      mode: in_culture
+- experiment_id: E09
+  locator: Figure 1D
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: lam1
+    delivery:
+      mode: in_culture
+- experiment_id: E10
+  locator: Figure 1D
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: lam2
+    delivery:
+      mode: in_culture
+- experiment_id: E11
+  locator: Figure 1D
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: lam3
+    delivery:
+      mode: in_culture
+- experiment_id: E12
+  locator: Figure 1D
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: lam4
+    delivery:
+      mode: in_culture
+- experiment_id: E13
+  locator: Figure 1E
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: lam1
+    delivery:
+      mode: in_culture
+- experiment_id: E14
+  locator: Figure 1E
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: lam2
+    delivery:
+      mode: in_culture
+- experiment_id: E15
+  locator: Figure 1E
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: lam3
+    delivery:
+      mode: in_culture
+- experiment_id: E16
+  locator: Figure 1E
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: lam4
+    delivery:
+      mode: in_culture
+- experiment_id: E17
+  locator: Figure 2A
+  assay: OBI:0003855
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>200'
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: E18
+  locator: Figure 2—figure supplement 1
+  assay: OBI:0003855
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>200'
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: gtr1
+    delivery:
+      mode: in_culture
+- experiment_id: E19
+  locator: Figure 2—figure supplement 1
+  assay: OBI:0003855
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>200'
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: gtr2
+    delivery:
+      mode: in_culture
+- experiment_id: E20
+  locator: Figure 2B; Figure 2—figure supplement 2A
+  assay: OBI:0003855
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>200'
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: lam1
+    delivery:
+      mode: in_culture
+- experiment_id: E21
+  locator: Figure 2B; Figure 2—figure supplement 2B
+  assay: OBI:0003855
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>200'
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: lam2
+    delivery:
+      mode: in_culture
+- experiment_id: E22
+  locator: Figure 2B; Figure 2—figure supplement 2C
+  assay: OBI:0003855
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>200'
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: lam3
+    delivery:
+      mode: in_culture
+- experiment_id: E23
+  locator: Figure 2B; Figure 2—figure supplement 2D
+  assay: OBI:0003855
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>200'
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: lam4
+    delivery:
+      mode: in_culture
+- experiment_id: E24
+  locator: Figure 2D
+  assay: OBI:0003855
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>200'
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: lam1
+    detail: lam1GCC-AAA (G2A, C4A, C5A)
+    delivery:
+      mode: in_culture
+- experiment_id: E25
+  locator: Figure 2D
+  assay: OBI:0003855
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>200'
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: lam1
+    detail: lam1LL-AA (L21A, L22A)
+    delivery:
+      mode: in_culture
+- experiment_id: E26
+  locator: Figure 3A,C; Figure 3—figure supplement 1A
+  assay: OBI:0003855
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>200'
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: E27
+  locator: Figure 3B
+  assay: OBI:0003855
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>200'
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: lam1
+    detail: NLS-mCherry-lam1GCC-AAA artificial nuclear targeting
+    delivery:
+      mode: in_culture
+- experiment_id: E28
+  locator: Figure 4A,B
+  assay: OBI:0000615
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: E29
+  locator: Figure 4—figure supplement 2A–C
+  assay: OBI:0001700
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: E30
+  locator: Figure 4C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: iml1
+    delivery:
+      mode: in_culture
+- experiment_id: E31
+  locator: Figure 4C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: npr2
+    delivery:
+      mode: in_culture
+- experiment_id: E32
+  locator: Figure 4C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: npr3
+    delivery:
+      mode: in_culture
+- experiment_id: E33
+  locator: Figure 4C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_iml1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: npr2
+    delivery:
+      mode: in_culture
+- experiment_id: E34
+  locator: Figure 4C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_iml1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: npr3
+    delivery:
+      mode: in_culture
+- experiment_id: E35
+  locator: Figure 4C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_npr2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: npr3
+    delivery:
+      mode: in_culture
+- experiment_id: E36
+  locator: Figure 4C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_iml1_npr2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: npr3
+    delivery:
+      mode: in_culture
+- experiment_id: E37
+  locator: Figure 4D,E; Figure 4—figure supplement 2D–F
+  assay: OBI:0003855
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>200'
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: E38
+  locator: Figure 4E; Figure 4—figure supplement 2F
+  assay: OBI:0003855
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>200'
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: iml1
+    delivery:
+      mode: in_culture
+- experiment_id: E39
+  locator: Figure 4E; Figure 4—figure supplement 2F
+  assay: OBI:0003855
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>200'
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: npr2
+    delivery:
+      mode: in_culture
+- experiment_id: E40
+  locator: Figure 4E; Figure 4—figure supplement 2F
+  assay: OBI:0003855
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>200'
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: npr3
+    delivery:
+      mode: in_culture
+- experiment_id: E41
+  locator: Figure 4—figure supplement 2G,H
+  assay: OBI:0000616
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: iml1
+    delivery:
+      mode: in_culture
+- experiment_id: E42
+  locator: Figure 4—figure supplement 2G,H
+  assay: OBI:0000616
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: npr2
+    delivery:
+      mode: in_culture
+- experiment_id: E43
+  locator: Figure 4—figure supplement 2G,H
+  assay: OBI:0000616
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: npr3
+    delivery:
+      mode: in_culture
+- experiment_id: E44
+  locator: Figure 5A
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: iml1
+    delivery:
+      mode: in_culture
+- experiment_id: E45
+  locator: Figure 5A
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: npr2
+    delivery:
+      mode: in_culture
+- experiment_id: E46
+  locator: Figure 5A
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: npr3
+    delivery:
+      mode: in_culture
+- experiment_id: E47
+  locator: Figure 5B
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: iml1
+    delivery:
+      mode: in_culture
+- experiment_id: E48
+  locator: Figure 5B
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: npr2
+    delivery:
+      mode: in_culture
+- experiment_id: E49
+  locator: Figure 5B
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: npr3
+    delivery:
+      mode: in_culture
+- experiment_id: E50
+  locator: Figure 5C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: gtr1
+    detail: Q61L (GTP-locked)
+    delivery:
+      mode: in_culture
+- experiment_id: E51
+  locator: Figure 5C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: gtr1
+    detail: S16N (GDP-locked)
+    delivery:
+      mode: in_culture
+- experiment_id: E52
+  locator: Figure 5C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: gtr2
+    detail: gtr2QL (GTP-locked)
+    delivery:
+      mode: in_culture
+- experiment_id: E53
+  locator: Figure 5C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: gtr2
+    detail: gtr2SN (GDP-locked)
+    delivery:
+      mode: in_culture
+- experiment_id: E54
+  locator: Figure 5D
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: gtr1
+    detail: S16N (GDP-locked)
+    delivery:
+      mode: in_culture
+- experiment_id: E55
+  locator: Figure 5D
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: gtr1
+    detail: Q61L (GTP-locked)
+    delivery:
+      mode: in_culture
+- experiment_id: E56
+  locator: Figure 5E
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr1_q61l
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: iml1
+    delivery:
+      mode: in_culture
+- experiment_id: E57
+  locator: Figure 5E
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr1_q61l
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: npr2
+    delivery:
+      mode: in_culture
+- experiment_id: E58
+  locator: Figure 5E
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr1_q61l
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: npr3
+    delivery:
+      mode: in_culture
+- experiment_id: E59
+  locator: Figure 5F
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_iml1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: gtr1
+    detail: S16N (GDP-locked)
+    delivery:
+      mode: in_culture
+- experiment_id: E60
+  locator: Figure 5F
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_npr2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: gtr1
+    detail: S16N (GDP-locked)
+    delivery:
+      mode: in_culture
+- experiment_id: E61
+  locator: Figure 5F
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_npr3_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: gtr1
+    detail: S16N (GDP-locked)
+    delivery:
+      mode: in_culture
+- experiment_id: E62
+  locator: Figure 4—figure supplement 2I
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: iml1
+    detail: R854A (GAP-domain arginine finger mutation)
+    delivery:
+      mode: in_culture
+- experiment_id: E63a
+  locator: Figure 5G
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:9168
+      label: rapamycin
+    dose:
+      value: 100
+      unit: ng/ml
+    delivery:
+      mode: in_culture
+- experiment_id: E63b
+  locator: Figure 5G
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:27732
+      label: caffeine
+    dose:
+      value: 10
+      unit: mM
+    delivery:
+      mode: in_culture
+- experiment_id: E64a
+  locator: Figure 5G
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:9168
+      label: rapamycin
+    dose:
+      value: 100
+      unit: ng/ml
+    delivery:
+      mode: in_culture
+- experiment_id: E64b
+  locator: Figure 5G
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:27732
+      label: caffeine
+    dose:
+      value: 10
+      unit: mM
+    delivery:
+      mode: in_culture
+- experiment_id: E65a
+  locator: Figure 5G
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr1_q61l
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:9168
+      label: rapamycin
+    dose:
+      value: 100
+      unit: ng/ml
+    delivery:
+      mode: in_culture
+- experiment_id: E65b
+  locator: Figure 5G
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr1_q61l
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:27732
+      label: caffeine
+    dose:
+      value: 10
+      unit: mM
+    delivery:
+      mode: in_culture
+- experiment_id: E66a
+  locator: Figure 5G
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_iml1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:9168
+      label: rapamycin
+    dose:
+      value: 100
+      unit: ng/ml
+    delivery:
+      mode: in_culture
+- experiment_id: E66b
+  locator: Figure 5G
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_iml1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:27732
+      label: caffeine
+    dose:
+      value: 10
+      unit: mM
+    delivery:
+      mode: in_culture
+- experiment_id: E67a
+  locator: Figure 5G
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_npr2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:9168
+      label: rapamycin
+    dose:
+      value: 100
+      unit: ng/ml
+    delivery:
+      mode: in_culture
+- experiment_id: E67b
+  locator: Figure 5G
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_npr2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:27732
+      label: caffeine
+    dose:
+      value: 10
+      unit: mM
+    delivery:
+      mode: in_culture
+- experiment_id: E68a
+  locator: Figure 5G
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_npr3_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:9168
+      label: rapamycin
+    dose:
+      value: 100
+      unit: ng/ml
+    delivery:
+      mode: in_culture
+- experiment_id: E68b
+  locator: Figure 5G
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_npr3_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:27732
+      label: caffeine
+    dose:
+      value: 10
+      unit: mM
+    delivery:
+      mode: in_culture
+- experiment_id: E69a
+  locator: Figure 5—figure supplement 1A
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_lam1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:9168
+      label: rapamycin
+    dose:
+      value: 100
+      unit: ng/ml
+    delivery:
+      mode: in_culture
+- experiment_id: E69b
+  locator: Figure 5—figure supplement 1A
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_lam1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:27732
+      label: caffeine
+    dose:
+      value: 10
+      unit: mM
+    delivery:
+      mode: in_culture
+- experiment_id: E70a
+  locator: Figure 5—figure supplement 1A
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_lam2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:9168
+      label: rapamycin
+    dose:
+      value: 100
+      unit: ng/ml
+    delivery:
+      mode: in_culture
+- experiment_id: E70b
+  locator: Figure 5—figure supplement 1A
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_lam2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:27732
+      label: caffeine
+    dose:
+      value: 10
+      unit: mM
+    delivery:
+      mode: in_culture
+- experiment_id: E71a
+  locator: Figure 5—figure supplement 1A
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_lam3_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:9168
+      label: rapamycin
+    dose:
+      value: 100
+      unit: ng/ml
+    delivery:
+      mode: in_culture
+- experiment_id: E71b
+  locator: Figure 5—figure supplement 1A
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_lam3_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:27732
+      label: caffeine
+    dose:
+      value: 10
+      unit: mM
+    delivery:
+      mode: in_culture
+- experiment_id: E72a
+  locator: Figure 5—figure supplement 1A
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_lam4_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:9168
+      label: rapamycin
+    dose:
+      value: 100
+      unit: ng/ml
+    delivery:
+      mode: in_culture
+- experiment_id: E72b
+  locator: Figure 5—figure supplement 1A
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_lam4_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:27732
+      label: caffeine
+    dose:
+      value: 10
+      unit: mM
+    delivery:
+      mode: in_culture
+- experiment_id: E73a
+  locator: Figure 5H
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: tor2
+    detail: tor2-13 temperature-sensitive hypomorphic allele
+    delivery:
+      mode: in_culture
+- experiment_id: E73b
+  locator: Figure 5I
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: tor2
+    detail: tor2-287 temperature-sensitive hypomorphic allele
+    delivery:
+      mode: in_culture
+- experiment_id: E74a
+  locator: Figure 5H
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: tor2
+    detail: tor2-13 temperature-sensitive hypomorphic allele
+    delivery:
+      mode: in_culture
+- experiment_id: E74b
+  locator: Figure 5I
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: tor2
+    detail: tor2-287 temperature-sensitive hypomorphic allele
+    delivery:
+      mode: in_culture
+- experiment_id: E75a
+  locator: Figure 5J
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_iml1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: tor2
+    detail: tor2-13 temperature-sensitive hypomorphic allele
+    delivery:
+      mode: in_culture
+- experiment_id: E75b
+  locator: Figure 5K
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_iml1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: tor2
+    detail: tor2-287 temperature-sensitive hypomorphic allele
+    delivery:
+      mode: in_culture
+- experiment_id: E76a
+  locator: Figure 5J
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_npr2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: tor2
+    detail: tor2-13 temperature-sensitive hypomorphic allele
+    delivery:
+      mode: in_culture
+- experiment_id: E76b
+  locator: Figure 5K
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_npr2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: tor2
+    detail: tor2-287 temperature-sensitive hypomorphic allele
+    delivery:
+      mode: in_culture
+- experiment_id: E77a
+  locator: Figure 5J
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_npr3_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: tor2
+    detail: tor2-13 temperature-sensitive hypomorphic allele
+    delivery:
+      mode: in_culture
+- experiment_id: E77b
+  locator: Figure 5K
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_npr3_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: tor2
+    detail: tor2-287 temperature-sensitive hypomorphic allele
+    delivery:
+      mode: in_culture
+- experiment_id: E78a
+  locator: Figure 5—figure supplement 1B
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_lam1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: tor2
+    detail: tor2-13 temperature-sensitive hypomorphic allele
+    delivery:
+      mode: in_culture
+- experiment_id: E78b
+  locator: Figure 5—figure supplement 1C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_lam1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: tor2
+    detail: tor2-287 temperature-sensitive hypomorphic allele
+    delivery:
+      mode: in_culture
+- experiment_id: E79a
+  locator: Figure 5—figure supplement 1B
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_lam2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: tor2
+    detail: tor2-13 temperature-sensitive hypomorphic allele
+    delivery:
+      mode: in_culture
+- experiment_id: E79b
+  locator: Figure 5—figure supplement 1C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_lam2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: tor2
+    detail: tor2-287 temperature-sensitive hypomorphic allele
+    delivery:
+      mode: in_culture
+- experiment_id: E80a
+  locator: Figure 5—figure supplement 1B
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_lam3_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: tor2
+    detail: tor2-13 temperature-sensitive hypomorphic allele
+    delivery:
+      mode: in_culture
+- experiment_id: E80b
+  locator: Figure 5—figure supplement 1C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_lam3_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: tor2
+    detail: tor2-287 temperature-sensitive hypomorphic allele
+    delivery:
+      mode: in_culture
+- experiment_id: E81a
+  locator: Figure 5—figure supplement 1B
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_lam4_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: tor2
+    detail: tor2-13 temperature-sensitive hypomorphic allele
+    delivery:
+      mode: in_culture
+- experiment_id: E81b
+  locator: Figure 5—figure supplement 1C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_lam4_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: tor2
+    detail: tor2-287 temperature-sensitive hypomorphic allele
+    delivery:
+      mode: in_culture
+- experiment_id: E82
+  locator: Figure 5I
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_tor2_287
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: gtr1
+    delivery:
+      mode: in_culture
+- experiment_id: E83
+  locator: Figure 5I
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_tor2_287
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: gtr2
+    delivery:
+      mode: in_culture
+- experiment_id: E84
+  locator: Figure 5K
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_tor2_287
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: iml1
+    delivery:
+      mode: in_culture
+- experiment_id: E85
+  locator: Figure 5K
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_tor2_287
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: npr2
+    delivery:
+      mode: in_culture
+- experiment_id: E86
+  locator: Figure 5K
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_tor2_287
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: npr3
+    delivery:
+      mode: in_culture
+- experiment_id: E87
+  locator: Figure 5—figure supplement 1C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_tor2_287
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: lam1
+    delivery:
+      mode: in_culture
+- experiment_id: E88
+  locator: Figure 5—figure supplement 1C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_tor2_287
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: lam2
+    delivery:
+      mode: in_culture
+- experiment_id: E89
+  locator: Figure 5—figure supplement 1C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_tor2_287
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: lam3
+    delivery:
+      mode: in_culture
+- experiment_id: E90
+  locator: Figure 5—figure supplement 1C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_tor2_287
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: lam4
+    delivery:
+      mode: in_culture
+- experiment_id: E91
+  locator: Figure 5L
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_tsc1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: gtr1
+    delivery:
+      mode: in_culture
+- experiment_id: E92
+  locator: Figure 5L
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_tsc2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: gtr1
+    delivery:
+      mode: in_culture
+- experiment_id: E93
+  locator: Figure 5M
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_tsc1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: iml1
+    delivery:
+      mode: in_culture
+- experiment_id: E94
+  locator: Figure 5M
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_tsc2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: iml1
+    delivery:
+      mode: in_culture
+- experiment_id: E95
+  locator: Figure 5—figure supplement 1D
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_tsc1_gtr1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:9168
+      label: rapamycin
+    dose:
+      value: 100
+      unit: ng/ml
+    delivery:
+      mode: in_culture
+- experiment_id: E96
+  locator: Figure 5—figure supplement 1D
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_tsc2_gtr1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:9168
+      label: rapamycin
+    dose:
+      value: 100
+      unit: ng/ml
+    delivery:
+      mode: in_culture
+- experiment_id: E97
+  locator: Figure 5—figure supplement 1D
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_tsc1_iml1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:9168
+      label: rapamycin
+    dose:
+      value: 100
+      unit: ng/ml
+    delivery:
+      mode: in_culture
+- experiment_id: E98
+  locator: Figure 5—figure supplement 1D
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_tsc2_iml1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:9168
+      label: rapamycin
+    dose:
+      value: 100
+      unit: ng/ml
+    delivery:
+      mode: in_culture
+- experiment_id: E99
+  locator: Figure 6A
+  assay: OBI:0000616
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: exposure
+      label: nitrogen starvation
+    delivery:
+      mode: in_culture
+- experiment_id: E100
+  locator: Figure 6A
+  assay: OBI:0000616
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: tsc1
+    delivery:
+      mode: in_culture
+- experiment_id: E101
+  locator: Figure 6A
+  assay: OBI:0000616
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: tsc2
+    delivery:
+      mode: in_culture
+- experiment_id: E102
+  locator: Figure 6B
+  assay: OBI:0000616
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: tor2
+    detail: E2221K activating allele
+    delivery:
+      mode: in_culture
+- experiment_id: E103
+  locator: Figure 6B
+  assay: OBI:0000616
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: rhb1
+    detail: rhb1-DA4 activating allele
+    delivery:
+      mode: in_culture
+- experiment_id: E104
+  locator: Figure 6C,E
+  assay: OBI:0000616
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: gtr1
+    delivery:
+      mode: in_culture
+- experiment_id: E105
+  locator: Figure 6C
+  assay: OBI:0000616
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: gtr2
+    delivery:
+      mode: in_culture
+- experiment_id: E106
+  locator: Figure 6D
+  assay: OBI:0000616
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: gtr1
+    detail: Q61L (GTP-locked)
+    delivery:
+      mode: in_culture
+- experiment_id: E107
+  locator: Figure 6D
+  assay: OBI:0000616
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: gtr1
+    detail: S16N (GDP-locked)
+    delivery:
+      mode: in_culture
+- experiment_id: E108
+  locator: Figure 6E
+  assay: OBI:0000616
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: iml1
+    delivery:
+      mode: in_culture
+- experiment_id: E109
+  locator: Figure 6F
+  assay: OBI:0000616
+  design: controlled_laboratory_experiment
+  context_id: ctx_iml1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: gtr1
+    detail: S16N (GDP-locked)
+    delivery:
+      mode: in_culture
+- experiment_id: E110
+  locator: Figure 6G
+  assay: OBI:0000616
+  design: controlled_laboratory_experiment
+  context_id: ctx_tsc2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: gtr1
+    delivery:
+      mode: in_culture
+- experiment_id: E111
+  locator: Figure 6H
+  assay: OBI:0000616
+  design: controlled_laboratory_experiment
+  context_id: ctx_tsc2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: iml1
+    delivery:
+      mode: in_culture
+- experiment_id: E112
+  locator: Figure 6I
+  assay: OBI:0000616
+  design: controlled_laboratory_experiment
+  context_id: ctx_tor2_e2221k
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: gtr1
+    delivery:
+      mode: in_culture
+- experiment_id: E113
+  locator: Figure 6I
+  assay: OBI:0000616
+  design: controlled_laboratory_experiment
+  context_id: ctx_tor2_e2221k
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: iml1
+    delivery:
+      mode: in_culture
+- experiment_id: E114
+  locator: Figure 6J
+  assay: OBI:0000616
+  design: controlled_laboratory_experiment
+  context_id: ctx_rhb1_del_tor2_ek
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: gtr1
+    delivery:
+      mode: in_culture
+- experiment_id: E115
+  locator: Figure 6J
+  assay: OBI:0000616
+  design: controlled_laboratory_experiment
+  context_id: ctx_rhb1_del_tor2_ek
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: iml1
+    delivery:
+      mode: in_culture
+- experiment_id: E116
+  locator: Figure 6K
+  assay: OBI:0000616
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: 4
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: package/elife-30880-fig6-data1.xlsx
+  variable:
+    action: treatment
+    entity:
+      kind: exposure
+      label: nitrogen starvation
+    time:
+      value: 1
+      unit: h
+    delivery:
+      mode: in_culture
+- experiment_id: E117
+  locator: Figure 6K
+  assay: OBI:0000616
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: 4
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: package/elife-30880-fig6-data1.xlsx
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: gtr1
+    delivery:
+      mode: in_culture
+- experiment_id: E118
+  locator: Figure 6K
+  assay: OBI:0000616
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: 4
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: package/elife-30880-fig6-data1.xlsx
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: gtr2
+    delivery:
+      mode: in_culture
+- experiment_id: E119
+  locator: Figure 6K
+  assay: OBI:0000616
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: 4
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: package/elife-30880-fig6-data1.xlsx
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: iml1
+    delivery:
+      mode: in_culture
+- experiment_id: E120
+  locator: Figure 6K
+  assay: OBI:0000616
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: 4
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: package/elife-30880-fig6-data1.xlsx
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: tsc2
+    delivery:
+      mode: in_culture
+- experiment_id: E121
+  locator: Figure 7A,B
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:31206
+      label: NH4Cl
+    dose:
+      value: 5
+      unit: mg/ml
+    delivery:
+      mode: in_culture
+- experiment_id: E122
+  locator: Figure 7A,B
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:31206
+      label: NH4Cl
+    dose:
+      value: 5
+      unit: mg/ml
+    delivery:
+      mode: in_culture
+- experiment_id: E123
+  locator: Figure 7A,B
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr1_q61l
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:31206
+      label: NH4Cl
+    dose:
+      value: 5
+      unit: mg/ml
+    delivery:
+      mode: in_culture
+- experiment_id: E124
+  locator: Figure 7A,B
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_iml1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:31206
+      label: NH4Cl
+    dose:
+      value: 5
+      unit: mg/ml
+    delivery:
+      mode: in_culture
+- experiment_id: E125
+  locator: Figure 7A,B
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_npr2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:31206
+      label: NH4Cl
+    dose:
+      value: 5
+      unit: mg/ml
+    delivery:
+      mode: in_culture
+- experiment_id: E126
+  locator: Figure 7A,B
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_npr3_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:31206
+      label: NH4Cl
+    dose:
+      value: 5
+      unit: mg/ml
+    delivery:
+      mode: in_culture
+- experiment_id: E127
+  locator: Figure 7—figure supplement 1A,B
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_lam1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:31206
+      label: NH4Cl
+    dose:
+      value: 5
+      unit: mg/ml
+    delivery:
+      mode: in_culture
+- experiment_id: E128
+  locator: Figure 7—figure supplement 1A,B
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_lam2_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:31206
+      label: NH4Cl
+    dose:
+      value: 5
+      unit: mg/ml
+    delivery:
+      mode: in_culture
+- experiment_id: E129
+  locator: Figure 7—figure supplement 1A,B
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_lam3_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:31206
+      label: NH4Cl
+    dose:
+      value: 5
+      unit: mg/ml
+    delivery:
+      mode: in_culture
+- experiment_id: E130
+  locator: Figure 7—figure supplement 1A,B
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_lam4_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:31206
+      label: NH4Cl
+    dose:
+      value: 5
+      unit: mg/ml
+    delivery:
+      mode: in_culture
+- experiment_id: E131
+  locator: Figure 7B,C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: gtr1
+    delivery:
+      mode: in_culture
+- experiment_id: E132
+  locator: Figure 7B,C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: gtr2
+    delivery:
+      mode: in_culture
+- experiment_id: E133
+  locator: Figure 7B,C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: gtr1
+    detail: Q61L (GTP-locked)
+    delivery:
+      mode: in_culture
+- experiment_id: E134
+  locator: Figure 7B,C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: iml1
+    delivery:
+      mode: in_culture
+- experiment_id: E135
+  locator: Figure 7B,C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: npr2
+    delivery:
+      mode: in_culture
+- experiment_id: E136
+  locator: Figure 7B,C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: npr3
+    delivery:
+      mode: in_culture
+- experiment_id: E137
+  locator: Figure 7—figure supplement 1B,C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: lam1
+    delivery:
+      mode: in_culture
+- experiment_id: E138
+  locator: Figure 7—figure supplement 1B,C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: lam2
+    delivery:
+      mode: in_culture
+- experiment_id: E139
+  locator: Figure 7—figure supplement 1B,C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: lam3
+    delivery:
+      mode: in_culture
+- experiment_id: E140
+  locator: Figure 7—figure supplement 1B,C
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: lam4
+    delivery:
+      mode: in_culture
+- experiment_id: E141
+  locator: Figure 7—figure supplement 1D
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_arg3_d4
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: gtr1
+    delivery:
+      mode: in_culture
+- experiment_id: E142
+  locator: Figure 7—figure supplement 1D
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_arg3_d4
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: iml1
+    delivery:
+      mode: in_culture
+- experiment_id: E143
+  locator: Figure 7—figure supplement 1E
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_leu1_32
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: gtr1
+    delivery:
+      mode: in_culture
+- experiment_id: E144
+  locator: Figure 7—figure supplement 1E
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_leu1_32
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: iml1
+    delivery:
+      mode: in_culture
+- experiment_id: E145
+  locator: Figure 7D
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: pub1
+    delivery:
+      mode: in_culture
+- experiment_id: E146
+  locator: Figure 7D
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: any1
+    delivery:
+      mode: in_culture
+- experiment_id: E147
+  locator: Figure 7D
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_iml1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: pub1
+    delivery:
+      mode: in_culture
+- experiment_id: E148
+  locator: Figure 7D
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_iml1_del
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: any1
+    delivery:
+      mode: in_culture
+- experiment_id: E149
+  locator: Figure 7E
+  assay: OBI:0003855
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>200'
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: E150
+  locator: Figure 7E
+  assay: OBI:0003855
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>200'
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: gtr1
+    delivery:
+      mode: in_culture
+- experiment_id: E151
+  locator: Figure 7E
+  assay: OBI:0003855
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: '>200'
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: iml1
+    delivery:
+      mode: in_culture
+- experiment_id: E152
+  locator: Figure 7F
+  assay: OBI:0003855
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr1_del
+  reported_n: '>200'
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: pub1
+    delivery:
+      mode: in_culture
+- experiment_id: E153
+  locator: Figure 7G
+  assay: OBI:0003855
+  design: controlled_laboratory_experiment
+  context_id: ctx_gtr1_del
+  reported_n: '>200'
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: any1
+    delivery:
+      mode: in_culture
+- experiment_id: E154
+  locator: Figure 7F
+  assay: OBI:0003855
+  design: controlled_laboratory_experiment
+  context_id: ctx_iml1_del
+  reported_n: '>200'
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: pub1
+    delivery:
+      mode: in_culture
+- experiment_id: E155
+  locator: Figure 7G
+  assay: OBI:0003855
+  design: controlled_laboratory_experiment
+  context_id: ctx_iml1_del
+  reported_n: '>200'
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: any1
+    delivery:
+      mode: in_culture
+- experiment_id: E156
+  locator: Figure 7—figure supplement 1F
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_tor2_13
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:31206
+      label: NH4Cl
+    dose:
+      value: 5
+      unit: mg/ml
+    delivery:
+      mode: in_culture
+- experiment_id: E157
+  locator: Figure 7—figure supplement 1F
+  assay: EFO:0002907
+  design: controlled_laboratory_experiment
+  context_id: ctx_tor2_287
+  reported_n: '>2'
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:31206
+      label: NH4Cl
+    dose:
+      value: 5
+      unit: mg/ml
+    delivery:
+      mode: in_culture
+- experiment_id: E158
+  locator: Figure 7—figure supplement 1G
+  assay: UNRESOLVED:particle analyzer
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: package/elife-30880-fig7-figsupp1-data1.xlsx
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: tor2
+    detail: tor2-13 temperature-sensitive hypomorphic allele
+    delivery:
+      mode: in_culture
+- experiment_id: E159
+  locator: Figure 7—figure supplement 1G
+  assay: UNRESOLVED:particle analyzer
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: package/elife-30880-fig7-figsupp1-data1.xlsx
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: tor2
+    detail: tor2-287 temperature-sensitive hypomorphic allele
+    delivery:
+      mode: in_culture
+- experiment_id: E160
+  locator: Figure 7—figure supplement 1G
+  assay: UNRESOLVED:particle analyzer
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: package/elife-30880-fig7-figsupp1-data1.xlsx
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: gtr1
+    delivery:
+      mode: in_culture
+- experiment_id: E161
+  locator: Figure 7—figure supplement 1G
+  assay: UNRESOLVED:particle analyzer
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: package/elife-30880-fig7-figsupp1-data1.xlsx
+  variable:
+    action: mutation
+    entity:
+      kind: gene
+      label: gtr1
+    detail: Q61L (GTP-locked)
+    delivery:
+      mode: in_culture
+- experiment_id: E162
+  locator: Figure 7—figure supplement 1G
+  assay: UNRESOLVED:particle analyzer
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: package/elife-30880-fig7-figsupp1-data1.xlsx
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: iml1
+    delivery:
+      mode: in_culture
+- experiment_id: E163
+  locator: Figure 7—figure supplement 1G
+  assay: UNRESOLVED:particle analyzer
+  design: controlled_laboratory_experiment
+  context_id: ctx_spombe
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: package/elife-30880-fig7-figsupp1-data1.xlsx
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      label: lam1
+    delivery:
+      mode: in_culture

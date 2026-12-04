@@ -1,0 +1,241 @@
+schema_version: "0.2"
+paper_id: "PMC9396789"
+models: []
+contexts:
+  - context_id: ctx_fap_organoids_epic
+    taxon: NCBITaxon:9606
+    strain_or_population: "White"
+    anatomy:
+      - {kind: anatomy, id: UBERON:0008971, label: left colon}
+    cell_type:
+      - {kind: cell_type, id: CL:0002253, label: epithelial cell of large intestine}
+    model_system: human_organoid_or_stem
+    sex: mixed
+    age_or_stage: "19-74 years (passages 8-10 organoids)"
+    disease_state: null
+  - context_id: ctx_fap_organoids_qpcr
+    taxon: NCBITaxon:9606
+    strain_or_population: "White"
+    anatomy:
+      - {kind: anatomy, id: UBERON:0008971, label: left colon}
+    cell_type:
+      - {kind: cell_type, id: CL:0002253, label: epithelial cell of large intestine}
+    model_system: human_organoid_or_stem
+    sex: not_reported
+    age_or_stage: "not_reported"
+    disease_state: null
+  - context_id: ctx_tcga_coad
+    taxon: NCBITaxon:9606
+    anatomy:
+      - {kind: anatomy, id: UBERON:0001155, label: colon}
+    cell_type: []
+    model_system: human_in_vivo
+    sex: not_reported
+    age_or_stage: "not_reported"
+    disease_state: null
+  - context_id: ctx_tcga_coad_survival
+    taxon: NCBITaxon:9606
+    anatomy:
+      - {kind: anatomy, id: UBERON:0001155, label: colon}
+    cell_type: []
+    model_system: human_in_vivo
+    sex: not_reported
+    age_or_stage: "not_reported"
+    disease_state: {kind: disease, id: MONDO:0005575, label: colorectal cancer}
+  - context_id: ctx_gse193535
+    taxon: NCBITaxon:9606
+    anatomy:
+      - {kind: anatomy, id: UBERON:0001155, label: colon}
+    cell_type: []
+    model_system: human_in_vivo
+    sex: not_reported
+    age_or_stage: "not_reported"
+    disease_state: null
+  - context_id: ctx_colocare
+    taxon: NCBITaxon:9606
+    anatomy:
+      - {kind: anatomy, id: UBERON:0001155, label: colon}
+    cell_type: []
+    model_system: human_in_vivo
+    sex: not_reported
+    age_or_stage: "not_reported"
+    disease_state: null
+  - context_id: ctx_gepia2_colon
+    taxon: NCBITaxon:9606
+    anatomy:
+      - {kind: anatomy, id: UBERON:0001159, label: sigmoid colon}
+      - {kind: anatomy, id: UBERON:0001157, label: transverse colon}
+    cell_type: []
+    model_system: human_in_vivo
+    sex: not_reported
+    age_or_stage: "not_reported"
+    disease_state: healthy
+experiments:
+  - experiment_id: EXP.e01
+    locator: "Results; Fig. 1; Table 1; Additional file 1: Fig. S1; Additional file 4: Table S2"
+    assay: "OBI:0001332"
+    design: case_control
+    context_id: ctx_fap_organoids_epic
+    reported_n: 23
+    reported_unit: donor
+    data_availability:
+      kind: deposited_accession
+      accession_or_file: "GSE19646"
+    datasets:
+      - dataset_id: GSE19646
+        repository: GEO
+        use: deposited
+        described_as: "Illumina Infinium MethylationEPIC array data of normal colon organoids from FAP subjects (n = 7) and healthy individuals (n = 16)"
+        source_kind: repository
+        locatable: true
+  - experiment_id: EXP.e02
+    locator: "Results; Additional file 5: Table S3"
+    assay: "UNRESOLVED:MissMethyl GO enrichment and Fisher exact test"
+    design: case_control
+    context_id: ctx_fap_organoids_epic
+    reported_n: 23
+    reported_unit: donor
+    data_availability:
+      kind: supplementary_table
+      accession_or_file: "Additional file 5: Table S3"
+    datasets:
+      - dataset_id: GSE19646
+        repository: GEO
+        use: deposited
+        described_as: "FAP and healthy colon organoid EPIC array dataset"
+        source_kind: repository
+        locatable: true
+  - experiment_id: EXP.e03
+    locator: "Results; Methods: Cellular imaging and viability analysis"
+    assay: "OBI:0003583"
+    design: case_control
+    context_id: ctx_fap_organoids_epic
+    reported_n: "not_reported"
+    reported_unit: not_reported
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: EXP.e04
+    locator: "Results; Additional file 3: Fig. S2"
+    assay: "OBI:0002119"
+    design: case_control
+    context_id: ctx_fap_organoids_epic
+    reported_n: "not_reported"
+    reported_unit: not_reported
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: EXP.e05
+    locator: "Results; Additional file 4: Table S2"
+    assay: "OBI:0001332"
+    design: in_silico_reanalysis
+    context_id: ctx_tcga_coad
+    reported_n: 36
+    reported_unit: donor
+    data_availability:
+      kind: supplementary_table
+      accession_or_file: "Additional file 4: Table S2"
+    datasets:
+      - dataset_id: TCGA-COAD
+        repository: TCGA
+        use: reused
+        described_as: "TCGA-COAD matched CRC tumor and NAT DNA methylation cohort (n = 36 pairs)"
+        source_kind: repository
+        locatable: true
+  - experiment_id: EXP.e06
+    locator: "Results; Additional file 4: Table S2"
+    assay: "OBI:0001332"
+    design: in_silico_reanalysis
+    context_id: ctx_gse193535
+    reported_n: 47
+    reported_unit: donor
+    data_availability:
+      kind: supplementary_table
+      accession_or_file: "Additional file 4: Table S2"
+    datasets:
+      - dataset_id: GSE193535
+        repository: GEO
+        use: reused
+        described_as: "GSE193535 matched CRC tumor and NAT DNA methylation cohort (n = 47 pairs)"
+        source_kind: repository
+        locatable: true
+  - experiment_id: EXP.e07
+    locator: "Results; Additional file 4: Table S2"
+    assay: "OBI:0001332"
+    design: in_silico_reanalysis
+    context_id: ctx_colocare
+    reported_n: 78
+    reported_unit: donor
+    data_availability:
+      kind: supplementary_table
+      accession_or_file: "Additional file 4: Table S2"
+    datasets:
+      - dataset_id: GSE101764
+        repository: GEO
+        use: reused
+        described_as: "ColoCare (GSE101764) matched CRC tumor and NAT DNA methylation cohort (n = 78 pairs)"
+        source_kind: repository
+        locatable: true
+  - experiment_id: EXP.e08
+    locator: "Results; Additional file 6: Table S4"
+    assay: "OBI:0000893"
+    design: case_control
+    context_id: ctx_fap_organoids_qpcr
+    reported_n: 10
+    reported_unit: donor
+    data_availability:
+      kind: supplementary_table
+      accession_or_file: "Additional file 6: Table S4"
+  - experiment_id: EXP.e09
+    locator: "Results; Additional file 6: Table S4"
+    assay: "EFO:0008896"
+    design: in_silico_reanalysis
+    context_id: ctx_tcga_coad
+    reported_n: "not_reported"
+    reported_unit: donor
+    data_availability:
+      kind: supplementary_table
+      accession_or_file: "Additional file 6: Table S4"
+    datasets:
+      - dataset_id: TCGA-COAD
+        repository: TCGA
+        use: reused
+        described_as: "TCGA-COAD HT-Seq RNA-seq counts of tumor versus matched NAT"
+        source_kind: repository
+        locatable: true
+  - experiment_id: EXP.e10
+    locator: "Results"
+    assay: "UNRESOLVED:GEPIA2 survival analysis"
+    design: in_silico_reanalysis
+    context_id: ctx_tcga_coad_survival
+    reported_n: "not_reported"
+    reported_unit: patient
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+    datasets:
+      - dataset_id: TCGA-COAD
+        repository: TCGA
+        use: reused
+        described_as: "TCGA-COAD cohort analyzed in GEPIA2"
+        source_kind: repository
+        locatable: true
+      - use: reused
+        described_as: "GEPIA2 web tool"
+        source_kind: web_tool
+        locatable: false
+  - experiment_id: EXP.e11
+    locator: "Results"
+    assay: "UNRESOLVED:GEPIA2 gene expression correlation"
+    design: in_silico_reanalysis
+    context_id: ctx_gepia2_colon
+    reported_n: "not_reported"
+    reported_unit: donor
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+    datasets:
+      - use: reused
+        described_as: "GEPIA2 sigmoid and transverse colon normal tissue (GTEx)"
+        source_kind: web_tool
+        locatable: false

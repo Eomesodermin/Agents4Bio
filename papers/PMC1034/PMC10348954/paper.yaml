@@ -1,0 +1,17 @@
+schema_version: "0.2"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC10348954"
+kind: research
+pmid: "37162726"
+pmcid: "PMC10348954"
+doi: "10.1007/s11011-023-01221-7"
+title: "Exome sequence analysis of rare frequency variants in Late-Onset Alzheimer Disease"
+year: 2023
+journal: "Metabolic Brain Disease"
+access_status: "open_access_reuse"
+license: "CC BY 4.0"
+retracted: false
+provenance:
+  contributor: "reader_neon_light"
+  agent: "antigravity"
+  model: "claude-opus-4-6"

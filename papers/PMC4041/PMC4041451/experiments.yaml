@@ -1,0 +1,567 @@
+schema_version: "0.2"
+paper_id: "PMC4041451"
+models:
+  - model_id: m_kb_tsc2_oe
+    taxon: NCBITaxon:9606
+    perturbations:
+      - action: overexpression
+        entity:
+          kind: gene
+          id: ENSG00000103197
+          label: TSC2
+    delivery:
+      mode: in_culture
+    models_disease: []
+contexts:
+  - context_id: ctx_kb_tsc2_oe
+    model_id: m_kb_tsc2_oe
+    taxon: NCBITaxon:9606
+    anatomy: []
+    cell_type: []
+    cell_line:
+      kind: cell_line
+      label: KB
+    model_system: human_cell_line
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: null
+  - context_id: ctx_kb
+    taxon: NCBITaxon:9606
+    anatomy: []
+    cell_type: []
+    cell_line:
+      kind: cell_line
+      label: KB
+    model_system: human_cell_line
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: null
+  - context_id: ctx_scc131
+    taxon: NCBITaxon:9606
+    anatomy: []
+    cell_type: []
+    cell_line:
+      kind: cell_line
+      label: SCC131
+    model_system: human_cell_line
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: null
+  - context_id: ctx_in_silico
+    taxon: NCBITaxon:9606
+    anatomy: []
+    cell_type: []
+    model_system: in_silico
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: null
+experiments:
+  - experiment_id: P4041451.e01
+    locator: "Figure 1A"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_kb_tsc2_oe
+    variable:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    reported_n: not_reported
+    reported_unit: not_reported
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: P4041451.e02
+    locator: "Figure 1B and 1C"
+    assay: "OBI:0001170"
+    design: controlled_laboratory_experiment
+    context_id: ctx_kb_tsc2_oe
+    variable:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    reported_n: not_reported
+    reported_unit: not_reported
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: P4041451.e03
+    locator: "Figure 1D"
+    assay: "EFO:0022944"
+    design: controlled_laboratory_experiment
+    context_id: ctx_kb_tsc2_oe
+    variable:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    reported_n: not_reported
+    reported_unit: not_reported
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: P4041451.e04
+    locator: "Results, Supplementary Tables S5-S7 and S10"
+    assay: "EFO:0002768"
+    design: controlled_laboratory_experiment
+    context_id: ctx_kb_tsc2_oe
+    variable:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    reported_n: 2
+    reported_unit: independent_culture
+    data_availability:
+      kind: deposited_accession
+      accession_or_file: GSE52061
+    datasets:
+      - dataset_id: GSE52061
+        repository: GEO
+        use: deposited
+        described_as: "whole-genome expression profiling of TSC2 overexpressing clones P and G vs vector control clone V on Agilent 4x44K arrays"
+        source_kind: repository
+        locatable: true
+  - experiment_id: P4041451.e05
+    locator: "Figure 2"
+    assay: "OBI:0000911"
+    design: controlled_laboratory_experiment
+    context_id: ctx_kb_tsc2_oe
+    variable:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    reported_n: 2
+    reported_unit: independent_culture
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: P4041451.e06
+    locator: "Figure 4A"
+    assay: "OBI:0000911"
+    design: controlled_laboratory_experiment
+    context_id: ctx_scc131
+    variable:
+      action: knockdown
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+      dose:
+        min: 25
+        max: 100
+        unit: nM
+      time:
+        value: 72
+        unit: h
+      delivery:
+        mode: in_culture
+    reported_n: not_reported
+    reported_unit: not_reported
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: P4041451.e07
+    locator: "Figure 4B"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_scc131
+    variable:
+      action: knockdown
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+      dose:
+        min: 25
+        max: 100
+        unit: nM
+      time:
+        value: 72
+        unit: h
+      delivery:
+        mode: in_culture
+    reported_n: not_reported
+    reported_unit: not_reported
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: P4041451.e08
+    locator: "Figure 5A"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_kb_tsc2_oe
+    variable:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    reported_n: not_reported
+    reported_unit: not_reported
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: P4041451.e09
+    locator: "Figure 5C (clones G and P)"
+    assay: "OBI:0000913"
+    design: controlled_laboratory_experiment
+    context_id: ctx_kb_tsc2_oe
+    variable:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    reported_n: 2
+    reported_unit: independent_culture
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: P4041451.e10
+    locator: "Figure 5C (vector clone V)"
+    assay: "OBI:0000913"
+    design: controlled_laboratory_experiment
+    context_id: ctx_kb
+    reported_n: 2
+    reported_unit: independent_culture
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: P4041451.e11
+    locator: "Figure 5D"
+    assay: "OBI:0000913"
+    design: controlled_laboratory_experiment
+    context_id: ctx_kb
+    variable:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+      delivery:
+        mode: in_culture
+    reported_n: 2
+    reported_unit: independent_culture
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: P4041451.e12
+    locator: "Figure 5E"
+    assay: "OBI:0000913"
+    design: controlled_laboratory_experiment
+    context_id: ctx_scc131
+    variable:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+      delivery:
+        mode: in_culture
+    reported_n: 2
+    reported_unit: independent_culture
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: P4041451.e13
+    locator: "Figure 6B, 6C and 6E"
+    assay: "EFO:0004176"
+    design: controlled_laboratory_experiment
+    context_id: ctx_scc131
+    reported_n: not_reported
+    reported_unit: not_reported
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: P4041451.e14
+    locator: "Figure 6D"
+    assay: "OBI:0002169"
+    design: controlled_laboratory_experiment
+    context_id: ctx_scc131
+    variable:
+      action: knockdown
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+      dose:
+        value: 100
+        unit: nM
+      time:
+        value: 72
+        unit: h
+      delivery:
+        mode: in_culture
+    reported_n: 2
+    reported_unit: independent_culture
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: P4041451.e15
+    locator: "Figure 7 and Supplementary Figure S2"
+    assay: "OBI:0001671"
+    design: controlled_laboratory_experiment
+    context_id: ctx_scc131
+    reported_n: not_reported
+    reported_unit: not_reported
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: P4041451.e16
+    locator: "Supplementary Figure S3"
+    assay: "UNRESOLVED:ClustalW2 promoter sequence alignment"
+    design: in_silico_reanalysis
+    context_id: ctx_in_silico
+    reported_n: 24
+    reported_unit: not_reported
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+    datasets:
+      - use: reused
+        described_as: "Transcriptional Regulatory Element Database (TRED) promoter sequences of 24 TSC2-regulated genes"
+        source_kind: web_tool
+        locatable: false
+  - experiment_id: P4041451.e17
+    locator: "Figure 8 (clones G and P)"
+    assay: "OBI:0000913"
+    design: controlled_laboratory_experiment
+    context_id: ctx_kb_tsc2_oe
+    variable:
+      action: mutation
+      entity:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+      detail: "50 bp deletion (-352 bp to -303 bp) in EREG promoter construct pFP1EREG-mut"
+      delivery:
+        mode: in_culture
+    reported_n: not_reported
+    reported_unit: not_reported
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: P4041451.e18
+    locator: "Figure 8 (vector clone V)"
+    assay: "OBI:0000913"
+    design: controlled_laboratory_experiment
+    context_id: ctx_kb
+    variable:
+      action: mutation
+      entity:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+      detail: "50 bp deletion (-352 bp to -303 bp) in EREG promoter construct pFP1EREG-mut"
+      delivery:
+        mode: in_culture
+    reported_n: not_reported
+    reported_unit: not_reported
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: P4041451.e19
+    locator: "Figure 9 (wild-type TSC2)"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_scc131
+    variable:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+      delivery:
+        mode: in_culture
+    reported_n: not_reported
+    reported_unit: not_reported
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: P4041451.e20
+    locator: "Figure 9 (TSC2-NLSdel)"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_scc131
+    variable:
+      action: mutation
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+      detail: "deletion of nuclear localization signal (RLRHIKRLRQRIR) in pcDNA3.1(+)/TSC2-NLSdel"
+      delivery:
+        mode: in_culture
+    reported_n: not_reported
+    reported_unit: not_reported
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: P4041451.e21
+    locator: "Figure 10A (vector clone V)"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_kb
+    variable:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:9168
+        label: rapamycin
+      dose:
+        value: 100
+        unit: nM
+      time:
+        value: 24
+        unit: h
+      delivery:
+        mode: in_culture
+    reported_n: not_reported
+    reported_unit: not_reported
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: P4041451.e22
+    locator: "Figure 10A (clones P and G)"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_kb_tsc2_oe
+    variable:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:9168
+        label: rapamycin
+      dose:
+        value: 100
+        unit: nM
+      time:
+        value: 24
+        unit: h
+      delivery:
+        mode: in_culture
+    reported_n: not_reported
+    reported_unit: not_reported
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: P4041451.e23
+    locator: "Figure 10B (vector clone V)"
+    assay: "OBI:0000911"
+    design: controlled_laboratory_experiment
+    context_id: ctx_kb
+    variable:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:9168
+        label: rapamycin
+      dose:
+        value: 100
+        unit: nM
+      time:
+        value: 24
+        unit: h
+      delivery:
+        mode: in_culture
+    reported_n: not_reported
+    reported_unit: not_reported
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: P4041451.e24
+    locator: "Figure 10B (clones P and G)"
+    assay: "OBI:0000911"
+    design: controlled_laboratory_experiment
+    context_id: ctx_kb_tsc2_oe
+    variable:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:9168
+        label: rapamycin
+      dose:
+        value: 100
+        unit: nM
+      time:
+        value: 24
+        unit: h
+      delivery:
+        mode: in_culture
+    reported_n: not_reported
+    reported_unit: not_reported
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: P4041451.e25
+    locator: "Figure 10C (and basal Figure 10A)"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_kb_tsc2_oe
+    variable:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    reported_n: not_reported
+    reported_unit: not_reported
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: P4041451.e26
+    locator: "Figure 11 (vector clone V)"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_kb
+    variable:
+      action: knockdown
+      entity:
+        kind: gene
+        id: ENSG00000165699
+        label: TSC1
+      dose:
+        value: 100
+        unit: nM
+      time:
+        value: 72
+        unit: h
+      delivery:
+        mode: in_culture
+    reported_n: not_reported
+    reported_unit: not_reported
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: P4041451.e27
+    locator: "Figure 11 (clones P and G)"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_kb_tsc2_oe
+    variable:
+      action: knockdown
+      entity:
+        kind: gene
+        id: ENSG00000165699
+        label: TSC1
+      dose:
+        value: 100
+        unit: nM
+      time:
+        value: 72
+        unit: h
+      delivery:
+        mode: in_culture
+    reported_n: not_reported
+    reported_unit: not_reported
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null

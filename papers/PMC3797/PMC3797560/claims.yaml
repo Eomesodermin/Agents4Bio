@@ -1,0 +1,625 @@
+schema_version: "0.2"
+paper_id: "PMC3797560"
+claims:
+  - claim_id: PMC3797560.c01
+    subject:
+      kind: other
+      label: baseline characteristics
+      description: "sex, age, surgical history, drinking status, smoking status, and APC gene mutation"
+    predicate: not_associated_with
+    object:
+      kind: other
+      label: aspirin group
+      description: "FAP patients randomized to the aspirin group"
+    direction: "null"
+    context_id: ctx_fap_colorectum
+    comparison:
+      type: two_group
+      comparator: {label: placebo group}
+      time: {label: baseline}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC3797560.e01]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Table 1"
+      quote: "There were no statistically significant differences between the two groups regarding sex, age, surgical history, drinking status, smoking status, and APC gene mutation."
+    notes: "Table 1 also lists body mass index, treatment period, compliance, and proportion with mean tumor diameter <2 mm without p values."
+
+  - claim_id: PMC3797560.c02
+    subject:
+      action: treatment
+      entity: {kind: chemical, id: CHEBI:15365, label: aspirin}
+      dose: {value: 100, unit: mg/day}
+      time: {min: 6, max: 10, unit: months}
+    predicate: decreases
+    object:
+      kind: measured_outcome
+      label: mean diameter
+      measures: {kind: disease, id: MONDO:0021392, label: colorectal polyps}
+    direction: decrease
+    context_id: ctx_fap_colorectum
+    comparison:
+      type: two_group
+      comparator: {label: placebo group}
+      time: {label: end of trial}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [PMC3797560.e02]
+    reported_stats:
+      response_ratio: 2.33
+      ci: {low: 0.72, high: 7.55, level: 95}
+      aspirin_reduced_n: 7
+      aspirin_total_n: 17
+      placebo_reduced_n: 3
+      placebo_total_n: 17
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Table 2"
+      quote: "Subjects in the aspirin group tended to demonstrate greater reduction in the diameter of their colorectal polyps, the primary end point, than the subjects in the placebo group, with a response ratio of 2.33 (95% confidence interval: 0.72–7.55)."
+    notes: "Primary endpoint; not statistically significant (95% CI spans 1). Measured as response ratio of subjects with reduced polyps (7/17 aspirin vs 3/17 placebo)."
+
+  - claim_id: PMC3797560.c03
+    subject:
+      action: treatment
+      entity: {kind: chemical, id: CHEBI:15365, label: aspirin}
+      dose: {value: 100, unit: mg/day}
+      time: {min: 6, max: 10, unit: months}
+    predicate: decreases
+    object:
+      kind: measured_outcome
+      label: number
+      measures: {kind: disease, id: MONDO:0021392, label: colorectal polyps}
+    direction: decrease
+    context_id: ctx_fap_colorectum
+    conditions:
+      - role: only_in
+        entity:
+          kind: other
+          label: "subjects with mean baseline polyp diameter <=2 mm"
+          description: "FAP patients whose mean colorectal polyp diameter at baseline was 2 mm or less (14 aspirin, 11 placebo)"
+    comparison:
+      type: two_group
+      comparator: {label: placebo group}
+      time: {label: end of trial}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC3797560.e02]
+    reported_stats:
+      p_value: 0.046
+      aspirin_reduced_n: 5
+      aspirin_total_n: 14
+      placebo_reduced_n: 0
+      placebo_total_n: 11
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Table 2"
+      quote: "Five of 14 subjects had a significant reduction in the number of polyps in the aspirin group, while no patient had a change in the placebo group (Table 2)."
+    notes: "Table 2 labels this row as number of subjects with reduced polyps (5/14 vs 0/11, P = 0.046, Fisher's exact probability test), whereas the Results text refers to a reduction in the number of polyps."
+
+  - claim_id: PMC3797560.c04
+    subject:
+      action: treatment
+      entity: {kind: chemical, id: CHEBI:15365, label: aspirin}
+      dose: {value: 100, unit: mg/day}
+      time: {min: 6, max: 10, unit: months}
+    predicate: no_effect_on
+    object:
+      kind: disease
+      id: MONDO:0021392
+      label: colorectal polyps
+    direction: "null"
+    context_id: ctx_fap_colorectum
+    conditions:
+      - role: only_in
+        entity:
+          kind: other
+          label: "subjects with mean baseline polyp diameter >2 mm"
+          description: "FAP patients whose mean colorectal polyp diameter at baseline was >2 mm (3 aspirin, 6 placebo)"
+    comparison:
+      type: two_group
+      comparator: {label: placebo group}
+      time: {label: end of trial}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC3797560.e02]
+    reported_stats:
+      response_ratio: 1.33
+      ci: {low: 0.43, high: 4.13, level: 95}
+      aspirin_reduced_n: 2
+      aspirin_total_n: 3
+      placebo_reduced_n: 3
+      placebo_total_n: 6
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Table 2"
+    notes: "Reported in Table 2 only (not discussed in the text); 95% CI 0.43-4.13 spans 1."
+
+  - claim_id: PMC3797560.c05
+    subject:
+      kind: measured_outcome
+      label: diameter
+      measures: {kind: disease, id: MONDO:0021392, label: colorectal polyps}
+      unit: mm
+    predicate: not_associated_with
+    object:
+      kind: other
+      label: aspirin group
+      description: "FAP patients randomized to the aspirin group"
+    direction: "null"
+    context_id: ctx_fap_colorectum
+    comparison:
+      type: two_group
+      comparator: {label: placebo group}
+      time: {label: before intervention}
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC3797560.e02]
+    reported_stats:
+      aspirin_mean_mm: 1.66
+      aspirin_sd_mm: 0.61
+      placebo_mean_mm: 1.78
+      placebo_sd_mm: 0.96
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Although we should view this small-size study with caution, the diameter of polyps before intervention was almost the same in the aspirin group (1.66 ± 0.61 mm [mean ± SD]) and placebo group (1.78 ± 0.96 mm)."
+
+  - claim_id: PMC3797560.c06
+    subject:
+      action: treatment
+      entity: {kind: chemical, id: CHEBI:15365, label: aspirin}
+      dose: {value: 100, unit: mg/day}
+      time: {min: 6, max: 10, unit: months}
+    predicate: decreases
+    object:
+      kind: measured_outcome
+      label: diameter
+      measures: {kind: disease, id: MONDO:0021392, label: colorectal polyps}
+      unit: mm
+    direction: decrease
+    context_id: ctx_fap_colorectum
+    comparison:
+      type: two_group
+      comparator: {label: placebo group}
+      time: {label: after intervention}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC3797560.e02]
+    reported_stats:
+      p_value: {value: 0.05, relation: below}
+      aspirin_mean_mm: 1.09
+      aspirin_sd_mm: 0.75
+      placebo_mean_mm: 1.41
+      placebo_sd_mm: 0.78
+    rests_on: text
+    locator:
+      section: Results
+      figure_or_table: "Figure 2"
+      quote: "After intervention, the diameter of polyps significantly decreased in the aspirin group (1.09 ± 0.75 mm [P <0.05]) compared with that in the placebo group (1.41 ± 0.78 mm) (Fig. 2)."
+    notes: "The sentence cites Fig. 2, which plots paired before-vs-after trajectories within each arm (P = 0.07 aspirin, P = 0.49 placebo), whereas the text compares aspirin vs placebo after intervention (P < 0.05). The concluding sentence of the paragraph groups this under subgroup analysis items."
+
+  - claim_id: PMC3797560.c07
+    subject:
+      action: treatment
+      entity: {kind: chemical, id: CHEBI:15365, label: aspirin}
+      dose: {value: 100, unit: mg/day}
+      time: {min: 6, max: 10, unit: months}
+    predicate: no_effect_on
+    object:
+      kind: measured_outcome
+      label: mean colorectal polyp diameter
+      measures: {kind: disease, id: MONDO:0021392, label: colorectal polyps}
+      unit: mm
+    direction: "null"
+    context_id: ctx_fap_colorectum
+    comparison:
+      type: two_group
+      comparator: {label: baseline before aspirin treatment}
+      time: {label: after intervention}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC3797560.e02]
+    reported_stats:
+      p_value: 0.07
+      read_from_figure: true
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 2A"
+    notes: "Paired before-vs-after comparison within the aspirin group (n = 17) shown in Figure 2A (P = 0.07, not significant at P < 0.05)."
+
+  - claim_id: PMC3797560.c08
+    subject:
+      kind: measured_outcome
+      label: mean colorectal polyp diameter
+      measures: {kind: disease, id: MONDO:0021392, label: colorectal polyps}
+      unit: mm
+    predicate: not_associated_with
+    object:
+      kind: other
+      label: placebo group after intervention
+      description: "FAP patients after 6-10 months of placebo"
+    direction: "null"
+    context_id: ctx_fap_colorectum
+    comparison:
+      type: two_group
+      comparator: {label: baseline before placebo}
+      time: {label: after intervention}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC3797560.e02]
+    reported_stats:
+      p_value: 0.49
+      read_from_figure: true
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 2B"
+    notes: "Paired before-vs-after comparison within the placebo group (n = 17) shown in Figure 2B (P = 0.49)."
+
+  - claim_id: PMC3797560.c09
+    subject:
+      kind: measured_outcome
+      label: number
+      measures: {kind: disease, id: MONDO:0021392, label: colorectal polyps}
+    predicate: not_associated_with
+    object:
+      kind: other
+      label: aspirin group
+      description: "FAP patients randomized to the aspirin group"
+    direction: "null"
+    context_id: ctx_fap_colorectum
+    comparison:
+      type: two_group
+      comparator: {label: placebo group}
+      time: {label: before intervention}
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC3797560.e02]
+    reported_stats:
+      aspirin_mean: 2.82
+      aspirin_sd: 1.54
+      placebo_mean: 2.53
+      placebo_sd: 1.38
+    rests_on: text
+    locator:
+      section: Results
+      quote: "The number of polyps before intervention was almost the same in the aspirin group (2.82 ± 1.54 [mean ± SD]) and placebo group (2.53 ± 1.38)."
+
+  - claim_id: PMC3797560.c10
+    subject:
+      action: treatment
+      entity: {kind: chemical, id: CHEBI:15365, label: aspirin}
+      dose: {value: 100, unit: mg/day}
+      time: {min: 6, max: 10, unit: months}
+    predicate: decreases
+    object:
+      kind: measured_outcome
+      label: number
+      measures: {kind: disease, id: MONDO:0021392, label: colorectal polyps}
+    direction: decrease
+    context_id: ctx_fap_colorectum
+    comparison:
+      type: two_group
+      comparator: {label: placebo group}
+      time: {label: after intervention}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC3797560.e02]
+    reported_stats:
+      p_value: {value: 0.05, relation: below}
+      aspirin_mean: 2.18
+      aspirin_sd: 1.69
+      placebo_mean: 2.53
+      placebo_sd: 1.38
+    rests_on: text
+    locator:
+      section: Results
+      quote: "After intervention, the number of polyps significantly decreased in the aspirin group (2.18 ± 1.69 [P <0.05]) compared with that in the placebo group (2.53 ± 1.38)."
+    notes: "The concluding sentence of the paragraph groups this under subgroup analysis items."
+
+  - claim_id: PMC3797560.c11
+    subject:
+      action: treatment
+      entity: {kind: chemical, id: CHEBI:15365, label: aspirin}
+      dose: {value: 100, unit: mg/day}
+      time: {min: 6, max: 10, unit: months}
+    predicate: decreases
+    object:
+      kind: measured_outcome
+      label: height
+      measures: {kind: disease, id: MONDO:0021392, label: colorectal polyps}
+    direction: decrease
+    context_id: ctx_fap_colorectum
+    comparison:
+      type: two_group
+      comparator: {label: placebo group}
+      time: {label: end of trial}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [PMC3797560.e02]
+    reported_stats:
+      response_ratio: 2.0
+      ci: {low: 0.87, high: 4.62, level: 95}
+      aspirin_reduced_n: 10
+      aspirin_total_n: 17
+      placebo_reduced_n: 5
+      placebo_total_n: 17
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Table 2"
+      quote: "The polyp height tended to exhibit a greater decrease in the aspirin group with a response ratio of 2.0 (Table 2)."
+    notes: "Not statistically significant (95% CI 0.87-4.62 spans 1)."
+
+  - claim_id: PMC3797560.c12
+    subject:
+      kind: disease
+      id: MONDO:0005575
+      label: colorectal cancer
+    predicate: occurs_in
+    object:
+      kind: disease
+      id: MONDO:0021055
+      label: familial adenomatous polyposis
+    direction: present
+    context_id: ctx_fap_colorectum
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC3797560.e02]
+    reported_stats:
+      numerator: 0
+      denominator: 34
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Moreover, none of the subjects developed colorectal cancer."
+    notes: "Zero of 17 subjects in the aspirin group and zero of 17 subjects in the placebo group developed colorectal cancer during the 6-10 month trial."
+
+  - claim_id: PMC3797560.c13
+    subject:
+      action: treatment
+      entity: {kind: chemical, id: CHEBI:15365, label: aspirin}
+      dose: {value: 100, unit: mg/day}
+      time: {min: 6, max: 10, unit: months}
+    predicate: increases
+    object:
+      kind: measured_outcome
+      label: severe adverse effects
+    direction: increase
+    context_id: ctx_fap_colorectum
+    comparison:
+      type: two_group
+      comparator: {label: placebo group}
+      time: {label: during trial}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [PMC3797560.e02]
+    reported_stats:
+      p_value: 0.23
+      numerator: 3
+      denominator: 17
+      placebo_numerator: 0
+      placebo_denominator: 17
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Of 17 subjects assigned to the aspirin group, three experienced severe adverse effects (18%) (P =0.23, vs. placebo group)."
+
+  - claim_id: PMC3797560.c14
+    subject:
+      kind: disease
+      label: anastomotic ulcer
+    predicate: occurs_in
+    object:
+      kind: disease
+      id: MONDO:0021055
+      label: familial adenomatous polyposis
+    direction: present
+    context_id: ctx_fap_colorectum
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity: {kind: chemical, id: CHEBI:15365, label: aspirin}
+          dose: {value: 100, unit: mg/day}
+          time: {min: 6, max: 10, unit: months}
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC3797560.e02]
+    reported_stats:
+      numerator: 1
+      denominator: 17
+    rests_on: text
+    locator:
+      section: Results
+      figure_or_table: "Figure S1"
+      quote: "A giant anastomotic ulcer was detected at the suture site of the ileal porch in one of the subjects (Fig. S1); therefore, the drug was discontinued after colonoscopy."
+    notes: "The ulcer healed as confirmed by endoscopy 6 months after discontinuing aspirin."
+
+  - claim_id: PMC3797560.c15
+    subject:
+      kind: disease
+      label: aphtha in the large intestine
+    predicate: occurs_in
+    object:
+      kind: disease
+      id: MONDO:0021055
+      label: familial adenomatous polyposis
+    direction: present
+    context_id: ctx_fap_colorectum
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity: {kind: chemical, id: CHEBI:15365, label: aspirin}
+          dose: {value: 100, unit: mg/day}
+          time: {min: 6, max: 10, unit: months}
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC3797560.e02]
+    reported_stats:
+      numerator: 1
+      denominator: 17
+    rests_on: text
+    locator:
+      section: Results
+      quote: "These effects included anastomotic ulcer, aphtha in the large intestine, and progression of anemia (3 mg/dL reduction of Hg)."
+    notes: "Occurred in 1 of 17 aspirin-group subjects (no history of surgery) and disappeared at the next colonoscopy after discontinuing aspirin."
+
+  - claim_id: PMC3797560.c16
+    subject:
+      kind: disease
+      id: MONDO:0002280
+      label: anemia
+    predicate: occurs_in
+    object:
+      kind: disease
+      id: MONDO:0021055
+      label: familial adenomatous polyposis
+    direction: present
+    context_id: ctx_fap_colorectum
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity: {kind: chemical, id: CHEBI:15365, label: aspirin}
+          dose: {value: 100, unit: mg/day}
+          time: {min: 6, max: 10, unit: months}
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC3797560.e02]
+    reported_stats:
+      numerator: 1
+      denominator: 17
+      hemoglobin_reduction_mg_per_dL: 3
+    rests_on: text
+    locator:
+      section: Results
+      quote: "These effects included anastomotic ulcer, aphtha in the large intestine, and progression of anemia (3 mg/dL reduction of Hg)."
+    notes: "Progression of anemia (3 mg/dL reduction of hemoglobin; paper reports mg/dL) occurred in 1 of 17 aspirin-group subjects (no history of surgery) and improved after cessation of aspirin."
+
+  - claim_id: PMC3797560.c17
+    subject:
+      kind: protein
+      id: ENSG00000168036
+      label: β-catenin
+    predicate: expressed_in
+    object:
+      kind: disease
+      id: MONDO:0021392
+      label: colorectal polyps
+    direction: present
+    context_id: ctx_fap_ae_women
+    conditions:
+      - role: only_in
+        entity:
+          kind: other
+          label: "aspirin-treated subjects with severe adverse effects"
+          description: "the 3 nonsmoking women aged <40 years who experienced severe adverse effects on aspirin"
+    qualifiers:
+      staining_level: "high"
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC3797560.e03]
+    reported_stats:
+      numerator: 3
+      denominator: 3
+    rests_on: text
+    locator:
+      section: Results
+      quote: "All of these subjects were nonsmoking women aged <40 years with high β-catenin staining of their polyps on immunohistochemical examination."
+
+  - claim_id: PMC3797560.c18
+    subject:
+      action: treatment
+      entity: {kind: chemical, id: CHEBI:15365, label: aspirin}
+      dose: {value: 100, unit: mg/day}
+      time: {min: 6, max: 10, unit: months}
+    predicate: decreases
+    object:
+      kind: disease
+      id: MONDO:0005484
+      label: colorectal adenoma
+    direction: decrease
+    context_id: ctx_fap_colorectum
+    claim_type: interpretation
+    supported_by_claims:
+      - PMC3797560.c02
+      - PMC3797560.c03
+      - PMC3797560.c06
+      - PMC3797560.c10
+      - PMC3797560.c11
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [PMC3797560.e02]
+    rests_on: text
+    locator:
+      section: Discussion
+      quote: "In conclusion, the potential for aspirin to reduce colorectal adenoma growth or development in patients with FAP is indicated."
+
+  - claim_id: PMC3797560.c19
+    subject:
+      action: treatment
+      entity: {kind: chemical, id: CHEBI:15365, label: aspirin}
+      dose: {value: 100, unit: mg/day}
+      time: {min: 6, max: 10, unit: months}
+    predicate: increases
+    object:
+      kind: measured_outcome
+      label: severe adverse effects
+    direction: increase
+    context_id: ctx_fap_colorectum
+    claim_type: interpretation
+    supported_by_claims:
+      - PMC3797560.c13
+      - PMC3797560.c14
+      - PMC3797560.c15
+      - PMC3797560.c16
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [PMC3797560.e02]
+    rests_on: text
+    locator:
+      section: Discussion
+      quote: "All of our subjects who experienced adverse effects were in the aspirin group, and improvement was observed after discontinuation of exposure, suggesting a causative relationship."
+citations: []

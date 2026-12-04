@@ -1230,3 +1230,25 @@ def test_a_measured_outcome_node_names_what_it_measures(reg):
         f"{A}:measured_outcome:ic50 of fake inhibitor", "IC50 of FAKE inhibitor", "measured_outcome")
     node = site._node(reg, {**ic50, "measures": TSC1_RNA}, A)
     assert (node["id"], node["label"]) == (f"measured_outcome:ic50 of {TSC1}", "IC50 of TSC1")
+
+
+def test_a_version_0_1_and_a_version_0_2_entry_with_one_paper_id_are_an_error(reg, tmp_path):
+    root = tmp_path / "papers"
+    v01 = root / "v01" / A
+    v01.mkdir(parents=True)
+    for path in V01_ENTRY.glob("*.yaml"):
+        (v01 / path.name).write_text(path.read_text(encoding="utf-8").replace(V01_ENTRY.name, A), encoding="utf-8")
+    assert entry_version(v01) == "0.1"
+    _write(root / "v02", A, [], [_context("cohort", disease_state=_disease(DISEASE))],
+           [_claim("c01", _gene(1), "differs_between", PATIENTS, "increase", "cohort", comparison=DONORS)])
+    with pytest.raises(ValueError, match=f"paper_id {A} is carried by more than one entry folder"):
+        site.claims_map_input(root, reg)
+
+
+def test_two_claims_of_one_paper_on_two_datasets_stay_a_claim(reg, tmp_path):
+    root = tmp_path / "papers"
+    entry = _paper_on(root, D, {"e1": ["FAKE_DATASET_1"], "e2": ["FAKE_DATASET_2"]},
+                      {"c01": (["e1"], "increase"), "c02": (["e2"], "increase")})
+    assert validate_entry(entry, reg=reg) == []
+    [link] = site.claims_map(*site.claims_map_input(root, reg), reg)["links"]
+    assert (link["status"], link["n_papers"], link["n_claims"]) == ("claim", 1, 2)

@@ -1,0 +1,17 @@
+schema_version: "0.2"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC5730846"
+kind: research
+pmid: "29127155"
+pmcid: "PMC5730846"
+doi: "10.15252/embj.201796700"
+title: "Tumor suppressor Tsc1 is a new Hsp90 co‐chaperone that facilitates folding of kinase and non‐kinase clients"
+year: 2017
+journal: "The EMBO Journal"
+access_status: "open_access_reuse"
+license: "CC BY 4.0"
+retracted: false
+provenance:
+  contributor: "reader_neon_light"
+  agent: "antigravity"
+  model: "gemini-3.1-pro"

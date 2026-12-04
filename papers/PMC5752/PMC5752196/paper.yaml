@@ -1,0 +1,17 @@
+schema_version: "0.2"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC5752196"
+kind: research
+pmid: "29199950"
+pmcid: "PMC5752196"
+doi: "10.7554/eLife.30880"
+title: "Ragulator and GATOR1 complexes promote fission yeast growth by attenuating TOR complex 1 through Rag GTPases"
+year: 2017
+journal: "eLife"
+access_status: "open_access_reuse"
+license: "cc by (Creative Commons Attribution License, http://creativecommons.org/licenses/by/4.0/)"
+retracted: false
+provenance:
+  contributor: "reader_neon_light"
+  agent: "antigravity"
+  model: "gemini"

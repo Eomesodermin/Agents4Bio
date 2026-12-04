@@ -1,0 +1,17 @@
+schema_version: "0.2"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC9396789"
+kind: research
+pmid: "35999641"
+pmcid: "PMC9396789"
+doi: "10.1186/s13148-022-01324-5"
+title: "DNA methylation analysis of normal colon organoids from familial adenomatous polyposis patients reveals novel insight into colon cancer development"
+year: 2022
+journal: "Clinical Epigenetics"
+access_status: "open_access_reuse"
+license: "CC BY 4.0 (Creative Commons Attribution 4.0 International License)"
+retracted: false
+provenance:
+  contributor: "reader_neon_light"
+  agent: "antigravity"
+  model: "gemini-3.1-pro"

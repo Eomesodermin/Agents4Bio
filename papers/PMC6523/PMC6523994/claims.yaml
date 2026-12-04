@@ -1,0 +1,2645 @@
+schema_version: "0.2"
+paper_id: "PMC6523994"
+claims:
+  - claim_id: PMC6523994.c01
+    subject:
+      action: treatment
+      entity:
+        kind: chemical
+        id: "CHEBI:35456"
+        label: "CdCl2"
+      dose:
+        value: 100
+        unit: "uM"
+    predicate: decreases
+    object:
+      kind: measured_outcome
+      label: "root growth"
+      unit: "cm"
+    direction: decrease
+    context_id: ctx_col0_root
+    comparison:
+      type: two_group
+      comparator:
+        label: "½ MS control"
+      time:
+        value: 48
+        unit: "h"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e01]
+    reported_stats:
+      cd_root_elongation_cm: 0.12
+      control_root_elongation_cm: 0.52
+      read_from_figure: true
+      approximate: true
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1B"
+      quote: "We found that root growth was significantly decreased after 48 h of Cd treatment (Figure 1B) with subtle growth after 72 h."
+    notes: "Root elongation values at 48 h were read approximately from Figure 1B."
+  - claim_id: PMC6523994.c02
+    subject:
+      action: treatment
+      entity:
+        kind: chemical
+        id: "CHEBI:35456"
+        label: "CdCl2"
+      dose:
+        value: 100
+        unit: "uM"
+    predicate: decreases
+    object:
+      kind: measured_outcome
+      label: "root growth"
+      unit: "cm"
+    direction: decrease
+    context_id: ctx_col0_root
+    comparison:
+      type: time_course
+      comparator:
+        label: "½ MS control"
+      time:
+        min: 24
+        max: 72
+        unit: "h"
+    significance: not_reported
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e01]
+    reported_stats:
+      cd_24h_cm: 0.29
+      cd_48h_cm: 0.12
+      cd_72h_cm: 0.05
+      control_24h_cm: 0.43
+      control_48h_cm: 0.52
+      control_72h_cm: 0.60
+      read_from_figure: true
+      approximate: true
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1B"
+      quote: "Therefore, Cd repressed root growth in a time-dependent manner."
+    notes: "Root elongation values across 24, 48, and 72 h were read approximately from Figure 1B; Repeated Measures ANOVA is named in Methods without a separate p-value for the overall time trend."
+  - claim_id: PMC6523994.c03
+    subject:
+      action: treatment
+      entity:
+        kind: chemical
+        id: "CHEBI:35456"
+        label: "CdCl2"
+      dose:
+        value: 100
+        unit: "uM"
+    predicate: increases
+    object:
+      kind: measured_outcome
+      label: "occurrences of subapical root hairs"
+      measures:
+        kind: cell_type
+        label: "root hair"
+    direction: increase
+    context_id: ctx_col0_root_tip
+    comparison:
+      type: time_course
+      comparator:
+        label: "½ MS control"
+      time:
+        min: 24
+        max: 72
+        unit: "h"
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e02]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2"
+      quote: "The occurrences of subapical root hairs were dramatically increased as incubation time increased."
+  - claim_id: PMC6523994.c04
+    subject:
+      action: treatment
+      entity:
+        kind: chemical
+        id: "CHEBI:35456"
+        label: "CdCl2"
+      dose:
+        value: 100
+        unit: "uM"
+    predicate: increases
+    object:
+      kind: measured_outcome
+      label: "deformities in root hair tip growth"
+      measures:
+        kind: cell_type
+        label: "root hair"
+    direction: increase
+    context_id: ctx_col0_root_tip
+    comparison:
+      type: two_group
+      comparator:
+        label: "½ MS control"
+      time:
+        min: 48
+        max: 72
+        unit: "h"
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e02]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2"
+      quote: "Deformities in root hair tip growth were detected with either basipetal or a topical enlargement from prolonged Cd stress after 48 h and 72 h (Figure 2)."
+  - claim_id: PMC6523994.c05
+    subject:
+      kind: gene_set
+      label: "149 up-regulated genes in 5-day-old root hair cells"
+      defined_as: "the 149 genes up-regulated (padj < 0.01) in root hair cells compared to whole root tip control of 5-day-old seedlings"
+    predicate: occurs_in
+    object:
+      kind: gene_set
+      label: "published root-hair-enriched gene sets"
+      defined_as: "genes reported as enriched in Arabidopsis root hairs by Deal and Henikoff (2010), Becker et al. (2014), and Lan et al. (2013)"
+    direction: present
+    context_id: ctx_root_hair
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e03, PMC6523994.e05]
+    reported_stats:
+      numerator: 122
+      denominator: 149
+    rests_on: text
+    locator:
+      section: Results
+      figure_or_table: "Supplementary Figure S2"
+      quote: "Most of these genes (122 of 149) were also identified as enriched genes in root hairs from published data sets by tilling array (Deal and Henikoff, 2010), microarray (Becker et al., 2014), and RNA-Seq (Lan et al., 2013) (Supplementary Figure S2)."
+  - claim_id: PMC6523994.c06
+    subject:
+      kind: gene_set
+      label: "149 up-regulated genes in 5-day-old root hair cells"
+      defined_as: "the 149 genes up-regulated (padj < 0.01) in root hair cells compared to whole root tip control of 5-day-old seedlings"
+    predicate: occurs_in
+    object:
+      kind: gene_set
+      label: "Becker et al. (2014) root hair microarray gene set"
+      defined_as: "root-hair-enriched genes identified by microarray in Becker et al. (2014)"
+    direction: present
+    context_id: ctx_root_hair
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e03, PMC6523994.e05]
+    reported_stats:
+      numerator: 107
+      denominator: 149
+      overlap_percent: 72
+    rests_on: text
+    locator:
+      section: Results
+      figure_or_table: "Supplementary Figure S2"
+      quote: "The highest overlapping detection rate (107 out of 149, 72%) was achieved in comparison with the microarray data set (Becker et al., 2014), validating the approach taken in this study."
+  - claim_id: PMC6523994.c07
+    subject:
+      kind: gene_set
+      label: "149 up-regulated root hair genes at 0 h"
+      defined_as: "149 genes involved in cell wall organization, root development, and root hair cell differentiation up-regulated in root hair cells vs whole root tip of 5-day-old seedlings"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: increase
+    context_id: ctx_root_hair
+    comparison:
+      type: two_group
+      comparator:
+        kind: anatomy
+        label: "whole root tip"
+      time:
+        value: 0
+        unit: "h"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e03]
+    reported_stats:
+      n_up_regulated_genes: 149
+      p_value_adjusted:
+        value: 0.01
+        relation: below
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 4B"
+      quote: "We found a total of 149 up-regulated genes involved in cell wall organization, root development, and root hair cell differentiation from the comparison of root hair cells to the WRT control of 5-day-old seedlings using PAT-Seq."
+  - claim_id: PMC6523994.c08
+    subject:
+      kind: gene_set
+      label: "differentially expressed genes in root hair cells"
+      defined_as: "hundreds of differentially expressed genes (padj < 0.01) in root hair cells compared to WRT and non-hair epidermal cells across 0, 24, 48, and 72 h"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: not_stated
+    context_id: ctx_root_hair
+    comparison:
+      type: two_group
+      comparator:
+        label: "whole root tip and non-hair epidermal cells"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e03, PMC6523994.e04]
+    reported_stats:
+      adf_vs_gl2_0h_up: 98
+      adf_vs_gl2_0h_down: 187
+      adf_vs_gl2_24h_up: 163
+      adf_vs_gl2_24h_down: 421
+      adf_vs_gl2_48h_up: 197
+      adf_vs_gl2_48h_down: 668
+      adf_vs_gl2_72h_up: 151
+      adf_vs_gl2_72h_down: 570
+      adf_vs_wrt_0h_up: 149
+      adf_vs_wrt_0h_down: 502
+      adf_vs_wrt_24h_up: 129
+      adf_vs_wrt_24h_down: 322
+      adf_vs_wrt_48h_up: 115
+      adf_vs_wrt_48h_down: 426
+      adf_vs_wrt_72h_up: 98
+      adf_vs_wrt_72h_down: 373
+      p_value_adjusted:
+        value: 0.01
+        relation: below
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 4B"
+      quote: "We found hundreds of differentially expressed genes from root hair cells when compared to WRT and non-hair epidermal cells (Figure 4B; padj < 0.01)."
+    notes: "Per-comparison up and down DE-gene counts are read directly from Figure 4B labels."
+  - claim_id: PMC6523994.c09
+    subject:
+      kind: gene_set
+      label: "genes up-regulated in root hairs vs non-hair epidermal cells"
+      defined_as: "genes significantly up-regulated (padj < 0.01) in root hair cells compared to non-hair epidermal cells at corresponding time points (0, 48, 72 h)"
+    predicate: enriched_in
+    object:
+      kind: pathway_or_process
+      label: "root hair elongation"
+    direction: present
+    context_id: ctx_root_hair
+    comparison:
+      type: two_group
+      comparator:
+        label: "all annotated Arabidopsis genes"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e03, PMC6523994.e04]
+    reported_stats:
+      fdr_threshold: 0.05
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5A"
+      quote: "In a comparison of root hairs and non-hair epidermal cells at the corresponding time point of Cd treatment, the genes governing root hair elongation, root hair cell differentiation, and cell wall organization were markedly up-regulated (Figure 5A)."
+  - claim_id: PMC6523994.c10
+    subject:
+      kind: gene_set
+      label: "genes up-regulated in root hairs vs non-hair epidermal cells"
+      defined_as: "genes significantly up-regulated (padj < 0.01) in root hair cells compared to non-hair epidermal cells at corresponding time points (0, 24, 48, 72 h)"
+    predicate: enriched_in
+    object:
+      kind: pathway_or_process
+      label: "root hair cell differentiation"
+    direction: present
+    context_id: ctx_root_hair
+    comparison:
+      type: two_group
+      comparator:
+        label: "all annotated Arabidopsis genes"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e03, PMC6523994.e04]
+    reported_stats:
+      fdr_threshold: 0.05
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5A"
+      quote: "In a comparison of root hairs and non-hair epidermal cells at the corresponding time point of Cd treatment, the genes governing root hair elongation, root hair cell differentiation, and cell wall organization were markedly up-regulated (Figure 5A)."
+  - claim_id: PMC6523994.c11
+    subject:
+      kind: gene_set
+      label: "genes up-regulated in root hairs vs non-hair epidermal cells"
+      defined_as: "genes significantly up-regulated (padj < 0.01) in root hair cells compared to non-hair epidermal cells at corresponding time points (48, 72 h)"
+    predicate: enriched_in
+    object:
+      kind: pathway_or_process
+      label: "cell wall organization"
+    direction: present
+    context_id: ctx_root_hair
+    comparison:
+      type: two_group
+      comparator:
+        label: "all annotated Arabidopsis genes"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e03, PMC6523994.e04]
+    reported_stats:
+      fdr_threshold: 0.05
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5A"
+      quote: "In a comparison of root hairs and non-hair epidermal cells at the corresponding time point of Cd treatment, the genes governing root hair elongation, root hair cell differentiation, and cell wall organization were markedly up-regulated (Figure 5A)."
+  - claim_id: PMC6523994.c12
+    subject:
+      kind: gene_set
+      label: "genes up-regulated in root hairs vs non-hair epidermal cells under prolonged Cd"
+      defined_as: "genes significantly up-regulated (padj < 0.01) in root hair cells compared to non-hair epidermal cells under prolonged Cd treatment (48 h)"
+    predicate: enriched_in
+    object:
+      kind: pathway_or_process
+      label: "zinc(II) ion transmembrane transport"
+    direction: present
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        label: "all annotated Arabidopsis genes"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    reported_stats:
+      fdr_threshold: 0.05
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5A"
+      quote: "Under prolonged Cd treatment, increased expression of genes responsible for zinc(II) ion transmembrane transport, xyloglucan metabolic pathway, and developmental growth involved in morphogenesis were detected (Figure 5A)."
+  - claim_id: PMC6523994.c13
+    subject:
+      kind: gene_set
+      label: "genes up-regulated in root hairs vs non-hair epidermal cells under prolonged Cd"
+      defined_as: "genes significantly up-regulated (padj < 0.01) in root hair cells compared to non-hair epidermal cells under Cd treatment (24, 48, 72 h)"
+    predicate: enriched_in
+    object:
+      kind: pathway_or_process
+      label: "xyloglucan metabolic pathway"
+    direction: present
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        label: "all annotated Arabidopsis genes"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    reported_stats:
+      fdr_threshold: 0.05
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5A"
+      quote: "Under prolonged Cd treatment, increased expression of genes responsible for zinc(II) ion transmembrane transport, xyloglucan metabolic pathway, and developmental growth involved in morphogenesis were detected (Figure 5A)."
+  - claim_id: PMC6523994.c14
+    subject:
+      kind: gene_set
+      label: "genes up-regulated in root hairs vs non-hair epidermal cells under prolonged Cd"
+      defined_as: "genes significantly up-regulated (padj < 0.01) in root hair cells compared to non-hair epidermal cells under prolonged Cd treatment (72 h)"
+    predicate: enriched_in
+    object:
+      kind: pathway_or_process
+      label: "developmental growth involved in morphogenesis"
+    direction: present
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        label: "all annotated Arabidopsis genes"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    reported_stats:
+      fdr_threshold: 0.05
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5A"
+      quote: "Under prolonged Cd treatment, increased expression of genes responsible for zinc(II) ion transmembrane transport, xyloglucan metabolic pathway, and developmental growth involved in morphogenesis were detected (Figure 5A)."
+  - claim_id: PMC6523994.c15
+    subject:
+      kind: gene_set
+      label: "Cd stress-affected differentially expressed genes"
+      defined_as: "genes differentially expressed in root hairs under Cd stress"
+    predicate: enriched_in
+    object:
+      kind: pathway_or_process
+      label: "phenylpropanoid biosynthesis"
+    direction: present
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        label: "all annotated Arabidopsis KEGG genes"
+    significance: asserted_without_test
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    rests_on: text
+    locator:
+      section: Results
+      quote: "The Kyoto Encyclopedia of Genes and Genomes (KEGG) analysis revealed that the Cd stress-affected genes are associated with phenylpropanoid biosynthesis, oxidative phosphorylation, and phagosome function, suggesting a group of common regulators in this stress response."
+  - claim_id: PMC6523994.c16
+    subject:
+      kind: gene_set
+      label: "Cd stress-affected differentially expressed genes"
+      defined_as: "genes differentially expressed in root hairs under Cd stress"
+    predicate: enriched_in
+    object:
+      kind: pathway_or_process
+      label: "oxidative phosphorylation"
+    direction: present
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        label: "all annotated Arabidopsis KEGG genes"
+    significance: asserted_without_test
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    rests_on: text
+    locator:
+      section: Results
+      quote: "The Kyoto Encyclopedia of Genes and Genomes (KEGG) analysis revealed that the Cd stress-affected genes are associated with phenylpropanoid biosynthesis, oxidative phosphorylation, and phagosome function, suggesting a group of common regulators in this stress response."
+  - claim_id: PMC6523994.c17
+    subject:
+      kind: gene_set
+      label: "Cd stress-affected differentially expressed genes"
+      defined_as: "genes differentially expressed in root hairs under Cd stress"
+    predicate: enriched_in
+    object:
+      kind: pathway_or_process
+      label: "phagosome function"
+    direction: present
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        label: "all annotated Arabidopsis KEGG genes"
+    significance: asserted_without_test
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    rests_on: text
+    locator:
+      section: Results
+      quote: "The Kyoto Encyclopedia of Genes and Genomes (KEGG) analysis revealed that the Cd stress-affected genes are associated with phenylpropanoid biosynthesis, oxidative phosphorylation, and phagosome function, suggesting a group of common regulators in this stress response."
+  - claim_id: PMC6523994.c18
+    subject:
+      kind: gene_set
+      label: "genes up-regulated in root hairs vs non-hair epidermal cells"
+      defined_as: "up-regulated genes identified from root hairs compared to non-hair epidermal cells"
+    predicate: enriched_in
+    object:
+      kind: pathway_or_process
+      label: "divalent metal ion transport"
+    direction: present
+    context_id: ctx_root_hair
+    comparison:
+      type: two_group
+      comparator:
+        label: "all annotated Arabidopsis genes"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e03, PMC6523994.e04]
+    reported_stats:
+      fdr_threshold: 0.05
+    rests_on: text
+    locator:
+      section: Discussion
+      figure_or_table: "Figure 5A"
+      quote: "Up-regulated genes identified from root hairs compared to non-hair epidermal cells were enriched in divalent metal ion transport and cellular response to extracellular stimuli, indicating that these groups of genes were responsible to the Cd-induced root hair defects, including increased root hair formation and shifted root hair clusters toward the root tip (Figure 5A)."
+  - claim_id: PMC6523994.c19
+    subject:
+      kind: gene_set
+      label: "genes up-regulated in root hairs vs non-hair epidermal cells"
+      defined_as: "up-regulated genes identified from root hairs compared to non-hair epidermal cells"
+    predicate: enriched_in
+    object:
+      kind: pathway_or_process
+      label: "cellular response to extracellular stimuli"
+    direction: present
+    context_id: ctx_root_hair
+    comparison:
+      type: two_group
+      comparator:
+        label: "all annotated Arabidopsis genes"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e03, PMC6523994.e04]
+    reported_stats:
+      fdr_threshold: 0.05
+    rests_on: text
+    locator:
+      section: Discussion
+      figure_or_table: "Figure 5A"
+      quote: "Up-regulated genes identified from root hairs compared to non-hair epidermal cells were enriched in divalent metal ion transport and cellular response to extracellular stimuli, indicating that these groups of genes were responsible to the Cd-induced root hair defects, including increased root hair formation and shifted root hair clusters toward the root tip (Figure 5A)."
+  - claim_id: PMC6523994.c20
+    subject:
+      kind: gene_set
+      label: "genes down-regulated in root hairs vs non-hair epidermal cells under Cd stress"
+      defined_as: "genes significantly down-regulated (padj < 0.01) in root hair cells compared to non-hair epidermal cells under Cd stress (24, 48, 72 h)"
+    predicate: enriched_in
+    object:
+      kind: pathway_or_process
+      label: "translation"
+    direction: present
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        label: "all annotated Arabidopsis genes"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    reported_stats:
+      fdr_threshold: 0.05
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5B"
+      quote: "However, regulatory genes in translation and ncRNA processing were down-regulated under Cd stress."
+  - claim_id: PMC6523994.c21
+    subject:
+      kind: gene_set
+      label: "genes down-regulated in root hairs vs non-hair epidermal cells under Cd stress"
+      defined_as: "genes significantly down-regulated (padj < 0.01) in root hair cells compared to non-hair epidermal cells under Cd stress"
+    predicate: enriched_in
+    object:
+      kind: pathway_or_process
+      label: "ncRNA processing"
+    direction: present
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        label: "all annotated Arabidopsis genes"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    reported_stats:
+      fdr_threshold: 0.05
+    rests_on: text
+    locator:
+      section: Results
+      figure_or_table: "Figure 5B"
+      quote: "However, regulatory genes in translation and ncRNA processing were down-regulated under Cd stress."
+  - claim_id: PMC6523994.c22
+    subject:
+      kind: rna
+      id: "AT3G18780"
+      label: "ACT2"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: increase
+    context_id: ctx_root_hair
+    comparison:
+      type: two_group
+      comparator:
+        label: "non-hair epidermal cells or whole root tip (unstated in sentence)"
+      time:
+        value: 0
+        unit: "h"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e03]
+    reported_stats:
+      log2_fold_change: 3.12
+      p_value_adjusted: 0.01
+    rests_on: text
+    locator:
+      section: Results
+      quote: "The PAT-Seq detected up-regulation of a group of root hair genes including ACT2 (Actin 2, AT3G18780, log2FC = 3.12, padj = 0.01), ACT8 (AT1G49240, log2FC = 3.28, padj = 0.008) and CSLD2 (cellulose synthase like D2, AT5G16910, log2FC = 5.2, padj = 0.008) from 5-day-old root hairs."
+    notes: "Comparator is not explicitly restated in this sentence (preceding sentences compare 5-day-old root hairs with non-hair epidermal cells and WRT)."
+  - claim_id: PMC6523994.c23
+    subject:
+      kind: rna
+      id: "AT1G49240"
+      label: "ACT8"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: increase
+    context_id: ctx_root_hair
+    comparison:
+      type: two_group
+      comparator:
+        label: "non-hair epidermal cells or whole root tip (unstated in sentence)"
+      time:
+        value: 0
+        unit: "h"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e03]
+    reported_stats:
+      log2_fold_change: 3.28
+      p_value_adjusted: 0.008
+    rests_on: text
+    locator:
+      section: Results
+      quote: "The PAT-Seq detected up-regulation of a group of root hair genes including ACT2 (Actin 2, AT3G18780, log2FC = 3.12, padj = 0.01), ACT8 (AT1G49240, log2FC = 3.28, padj = 0.008) and CSLD2 (cellulose synthase like D2, AT5G16910, log2FC = 5.2, padj = 0.008) from 5-day-old root hairs."
+    notes: "Comparator is not explicitly restated in this sentence (preceding sentences compare 5-day-old root hairs with non-hair epidermal cells and WRT)."
+  - claim_id: PMC6523994.c24
+    subject:
+      kind: rna
+      id: "AT5G16910"
+      label: "CSLD2"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: increase
+    context_id: ctx_root_hair
+    comparison:
+      type: two_group
+      comparator:
+        label: "non-hair epidermal cells or whole root tip (unstated in sentence)"
+      time:
+        value: 0
+        unit: "h"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e03]
+    reported_stats:
+      log2_fold_change: 5.2
+      p_value_adjusted: 0.008
+    rests_on: text
+    locator:
+      section: Results
+      quote: "The PAT-Seq detected up-regulation of a group of root hair genes including ACT2 (Actin 2, AT3G18780, log2FC = 3.12, padj = 0.01), ACT8 (AT1G49240, log2FC = 3.28, padj = 0.008) and CSLD2 (cellulose synthase like D2, AT5G16910, log2FC = 5.2, padj = 0.008) from 5-day-old root hairs."
+    notes: "Comparator is not explicitly restated in this sentence (preceding sentences compare 5-day-old root hairs with non-hair epidermal cells and WRT)."
+  - claim_id: PMC6523994.c25
+    subject:
+      kind: rna
+      id: "AT5G57530"
+      label: "XTH12"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: increase
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        label: "non-hair epidermal cells (GL2)"
+      time:
+        value: 24
+        unit: "h"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    reported_stats:
+      log2_fold_change: 5.16
+      p_value_adjusted: 0.001
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Elevated expression was also found in xyloglucan endotransglucosylase/hydrolase (XTH) family, such as XTH12 (AT5G57530, log2FC = 5.16, padj = 0.001), XTH14, and XTH26 (AT4G28850, log2FC = 5.31, padj = 0.004), after 24 h of Cd stress."
+    notes: "Comparator inferred from the paragraph's root-hairs vs non-hair-epidermal-cells comparison."
+  - claim_id: PMC6523994.c26
+    subject:
+      kind: rna
+      id: "AT4G25820"
+      label: "XTH14"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: increase
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        label: "non-hair epidermal cells (GL2)"
+      time:
+        value: 24
+        unit: "h"
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Elevated expression was also found in xyloglucan endotransglucosylase/hydrolase (XTH) family, such as XTH12 (AT5G57530, log2FC = 5.16, padj = 0.001), XTH14, and XTH26 (AT4G28850, log2FC = 5.31, padj = 0.004), after 24 h of Cd stress."
+    notes: "Locus ID AT4G25820 taken from Discussion for ATXTH14; comparator inferred from the paragraph's root-hairs vs non-hair-epidermal-cells comparison."
+  - claim_id: PMC6523994.c27
+    subject:
+      kind: rna
+      id: "AT4G28850"
+      label: "XTH26"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: increase
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        label: "non-hair epidermal cells (GL2)"
+      time:
+        value: 24
+        unit: "h"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    reported_stats:
+      log2_fold_change: 5.31
+      p_value_adjusted: 0.004
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Elevated expression was also found in xyloglucan endotransglucosylase/hydrolase (XTH) family, such as XTH12 (AT5G57530, log2FC = 5.16, padj = 0.001), XTH14, and XTH26 (AT4G28850, log2FC = 5.31, padj = 0.004), after 24 h of Cd stress."
+    notes: "Comparator inferred from the paragraph's root-hairs vs non-hair-epidermal-cells comparison."
+  - claim_id: PMC6523994.c28
+    subject:
+      kind: rna
+      id: "AT4G11420"
+      label: "eIF3A"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: decrease
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        label: "non-hair root epidermal cells"
+      time:
+        value: 24
+        unit: "h"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    reported_stats:
+      log2_fold_change: 4.3
+      p_value_adjusted: 0.000074
+    rests_on: text
+    locator:
+      section: Results
+      quote: "For example, we found reduced gene expression of eukaryotic translation initiation factor 3 family, including eIF3A (AT4G11420, log2FC = 4.3, padj = 7.4 × 10-5) after 24 h of Cd stress as well as eIF3B-2 (AT5G25780, log2FC = 5.97, padj = 0.003) and eIF3K (AT4G33250, log2FC = 4.9, padj = 0.009) after 72 h of Cd stress in root hairs."
+    notes: "The paper states reduced gene expression in root hairs while printing a positive log2FC magnitude (4.3)."
+  - claim_id: PMC6523994.c29
+    subject:
+      kind: rna
+      id: "AT5G25780"
+      label: "eIF3B-2"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: decrease
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        label: "non-hair root epidermal cells"
+      time:
+        value: 72
+        unit: "h"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    reported_stats:
+      log2_fold_change: 5.97
+      p_value_adjusted: 0.003
+    rests_on: text
+    locator:
+      section: Results
+      quote: "For example, we found reduced gene expression of eukaryotic translation initiation factor 3 family, including eIF3A (AT4G11420, log2FC = 4.3, padj = 7.4 × 10-5) after 24 h of Cd stress as well as eIF3B-2 (AT5G25780, log2FC = 5.97, padj = 0.003) and eIF3K (AT4G33250, log2FC = 4.9, padj = 0.009) after 72 h of Cd stress in root hairs."
+    notes: "The paper states reduced gene expression in root hairs while printing a positive log2FC magnitude (5.97)."
+  - claim_id: PMC6523994.c30
+    subject:
+      kind: rna
+      id: "AT4G33250"
+      label: "eIF3K"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: decrease
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        label: "non-hair root epidermal cells"
+      time:
+        value: 72
+        unit: "h"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    reported_stats:
+      log2_fold_change: 4.9
+      p_value_adjusted: 0.009
+    rests_on: text
+    locator:
+      section: Results
+      quote: "For example, we found reduced gene expression of eukaryotic translation initiation factor 3 family, including eIF3A (AT4G11420, log2FC = 4.3, padj = 7.4 × 10-5) after 24 h of Cd stress as well as eIF3B-2 (AT5G25780, log2FC = 5.97, padj = 0.003) and eIF3K (AT4G33250, log2FC = 4.9, padj = 0.009) after 72 h of Cd stress in root hairs."
+    notes: "The paper states reduced gene expression in root hairs while printing a positive log2FC magnitude (4.9)."
+  - claim_id: PMC6523994.c31
+    subject:
+      kind: rna
+      id: "AT1G48410"
+      label: "AGO1"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: decrease
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        kind: cell_type
+        label: "non-hair root epidermal cells"
+      time:
+        value: 72
+        unit: "h"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    reported_stats:
+      log2_fold_change: 5.32
+      p_value_adjusted: 0.007
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Also, a group of argonaute genes were down-regulated in root hairs after 72 h of Cd stress, such as AGO1 (AT1G48410, log2FC = 5.32, padj = 0.007) and AGO4 (AT2G27040, log2FC = 5.61, padj = 0.009), compared to non-hair root epidermal cells."
+    notes: "The paper states down-regulated in root hairs while printing a positive log2FC magnitude (5.32)."
+  - claim_id: PMC6523994.c32
+    subject:
+      kind: rna
+      id: "AT2G27040"
+      label: "AGO4"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: decrease
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        kind: cell_type
+        label: "non-hair root epidermal cells"
+      time:
+        value: 72
+        unit: "h"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    reported_stats:
+      log2_fold_change: 5.61
+      p_value_adjusted: 0.009
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Also, a group of argonaute genes were down-regulated in root hairs after 72 h of Cd stress, such as AGO1 (AT1G48410, log2FC = 5.32, padj = 0.007) and AGO4 (AT2G27040, log2FC = 5.61, padj = 0.009), compared to non-hair root epidermal cells."
+    notes: "The paper states down-regulated in root hairs while printing a positive log2FC magnitude (5.61)."
+  - claim_id: PMC6523994.c33
+    subject:
+      kind: measured_outcome
+      label: "number of root hair-specific DE-PACs"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: increase
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        kind: anatomy
+        label: "whole root control"
+      time:
+        value: 24
+        unit: "h"
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    reported_stats:
+      de_pacs_24h: 363
+      de_pacs_0h: 48
+      de_pacs_48h: 14
+      de_pacs_72h: 37
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6A"
+      quote: "The highest number of root hair-specific DE-PACs was identified from 24 h Cd treatment when compared to the whole root control (Figure 6A)."
+  - claim_id: PMC6523994.c34
+    subject:
+      kind: measured_outcome
+      label: "number of root hair-specific DE-PACs"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: increase
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        kind: cell_type
+        label: "non-hair epidermal cells"
+      time:
+        value: 48
+        unit: "h"
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    reported_stats:
+      de_pacs_48h: 628
+      de_pacs_0h: 215
+      de_pacs_24h: 105
+      de_pacs_72h: 203
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6A"
+      quote: "However, when compared to non-hair epidermal cells, the highest number of DE-PACs was found at 48 h Cd treatment (Figure 6A)."
+  - claim_id: PMC6523994.c35
+    subject:
+      kind: other
+      label: "5′ UTR-derived DE-PACs"
+      description: "differentially expressed poly(A) clusters located in the 5' UTR"
+    predicate: occurs_in
+    object:
+      kind: cellular_component
+      label: "5′ UTR"
+    direction: present
+    context_id: ctx_root_hair
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e03, PMC6523994.e04]
+    reported_stats:
+      count: 3
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Across all cell types and stress treatments, there were only three DE-PACs detected from 5′ UTR, two of them were identified from the comparison between root hair and non-hair cells at 0 and 48 h."
+  - claim_id: PMC6523994.c36
+    subject:
+      kind: other
+      label: "majority of DE-PACs"
+      description: "differentially expressed poly(A) clusters across cell types and treatments"
+    predicate: occurs_in
+    object:
+      kind: cellular_component
+      label: "3′ UTR"
+    direction: present
+    context_id: ctx_root_hair
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e03, PMC6523994.e04]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6A"
+      quote: "The majority of DE-PACs were found in the 3′ UTR."
+  - claim_id: PMC6523994.c37
+    subject:
+      kind: gene_set
+      label: "genes with differentially expressed PACs"
+      defined_as: "genes containing differentially expressed poly(A) clusters (padj < 0.05)"
+    predicate: positively_associated_with
+    object:
+      kind: gene_set
+      label: "genes with altered overall expression"
+      defined_as: "differentially expressed genes (padj < 0.01) across cell type comparisons"
+    direction: increase
+    context_id: ctx_root_hair
+    comparison:
+      type: continuous
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e03, PMC6523994.e04]
+    rests_on: text
+    locator:
+      section: Results
+      figure_or_table: "Supplementary Figure S4"
+      quote: "The majority of differentially expressed PACs were shown to be associated with genes with altered overall expression (Supplementary Figure S4), indicating APA may contribute to gene expression regulation."
+  - claim_id: PMC6523994.c38
+    subject:
+      kind: gene_set
+      label: "DE-PAC-affected genes in root hairs vs non-hair epidermal cells"
+      defined_as: "genes with differentially expressed PACs detected from root hairs compared to non-hair epidermal cells under Cd stress"
+    predicate: enriched_in
+    object:
+      kind: pathway_or_process
+      label: "plant epidermal cell differentiation"
+    direction: present
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        label: "all annotated Arabidopsis genes"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    reported_stats:
+      fdr_threshold: 0.05
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6B"
+      quote: "DE-PAC-affected genes detected from root hairs under Cd stress were enriched in plant epidermal cell differentiation and in root morphogenesis (Figure 6B,C), revealing that APA might be responsible for root hair defects under stress by quantitatively adjusting poly(A) site usage."
+  - claim_id: PMC6523994.c39
+    subject:
+      kind: gene_set
+      label: "DE-PAC-affected genes in root hairs vs whole root tip"
+      defined_as: "genes with differentially expressed PACs detected from root hairs compared to whole root tip under Cd stress"
+    predicate: enriched_in
+    object:
+      kind: pathway_or_process
+      label: "root morphogenesis"
+    direction: present
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        label: "all annotated Arabidopsis genes"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    reported_stats:
+      fdr_threshold: 0.05
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6C"
+      quote: "DE-PAC-affected genes detected from root hairs under Cd stress were enriched in plant epidermal cell differentiation and in root morphogenesis (Figure 6B,C), revealing that APA might be responsible for root hair defects under stress by quantitatively adjusting poly(A) site usage."
+  - claim_id: PMC6523994.c40
+    subject:
+      kind: gene_set
+      label: "DE-PAC-affected genes in root hairs vs whole root tip"
+      defined_as: "genes with differentially expressed PACs detected from root hairs compared to whole root tip"
+    predicate: enriched_in
+    object:
+      kind: pathway_or_process
+      label: "ribosome biogenesis"
+    direction: present
+    context_id: ctx_root_hair
+    comparison:
+      type: two_group
+      comparator:
+        label: "all annotated Arabidopsis genes"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e03, PMC6523994.e04]
+    reported_stats:
+      fdr_threshold: 0.05
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6C"
+      quote: "DE-PAC was also found to alter expression of genes playing functional roles in ribosome biogenesis, translation, and DNA recombination (Figure 6B,C), providing clues for the regulatory components in APA machinery."
+  - claim_id: PMC6523994.c41
+    subject:
+      kind: gene_set
+      label: "DE-PAC-affected genes in root hairs"
+      defined_as: "genes with differentially expressed PACs detected from root hairs compared to non-hair epidermal cells and whole root tip"
+    predicate: enriched_in
+    object:
+      kind: pathway_or_process
+      label: "translation"
+    direction: present
+    context_id: ctx_root_hair
+    comparison:
+      type: two_group
+      comparator:
+        label: "all annotated Arabidopsis genes"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e03, PMC6523994.e04]
+    reported_stats:
+      fdr_threshold: 0.05
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6B,C"
+      quote: "DE-PAC was also found to alter expression of genes playing functional roles in ribosome biogenesis, translation, and DNA recombination (Figure 6B,C), providing clues for the regulatory components in APA machinery."
+  - claim_id: PMC6523994.c42
+    subject:
+      kind: gene_set
+      label: "DE-PAC-affected genes in root hairs vs whole root tip"
+      defined_as: "genes with differentially expressed PACs detected from root hairs compared to whole root tip"
+    predicate: enriched_in
+    object:
+      kind: pathway_or_process
+      label: "DNA recombination"
+    direction: present
+    context_id: ctx_root_hair
+    comparison:
+      type: two_group
+      comparator:
+        label: "all annotated Arabidopsis genes"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e03, PMC6523994.e04]
+    reported_stats:
+      fdr_threshold: 0.05
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6C"
+      quote: "DE-PAC was also found to alter expression of genes playing functional roles in ribosome biogenesis, translation, and DNA recombination (Figure 6B,C), providing clues for the regulatory components in APA machinery."
+  - claim_id: PMC6523994.c43
+    subject:
+      kind: gene_set
+      label: "genes with differentially expressed PACs under Cd stress"
+      defined_as: "genes with differentially expressed poly(A) clusters under Cd stress"
+    predicate: enriched_in
+    object:
+      kind: pathway_or_process
+      label: "pentose and glucuronate interconversion pathways"
+    direction: present
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        label: "all annotated Arabidopsis genes"
+    significance: asserted_without_test
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    rests_on: text
+    locator:
+      section: Abstract
+      quote: "Differentially expressed poly(A) sites were identified, which largely contributed to altered gene expression, and enriched in pentose and glucuronate interconversion pathways as well as phenylpropanoid biosynthesis pathways."
+  - claim_id: PMC6523994.c44
+    subject:
+      kind: gene_set
+      label: "genes with differentially expressed PACs under Cd stress"
+      defined_as: "genes with differentially expressed poly(A) clusters under Cd stress"
+    predicate: enriched_in
+    object:
+      kind: pathway_or_process
+      label: "phenylpropanoid biosynthesis pathways"
+    direction: present
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        label: "all annotated Arabidopsis genes"
+    significance: asserted_without_test
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    rests_on: text
+    locator:
+      section: Abstract
+      quote: "Differentially expressed poly(A) sites were identified, which largely contributed to altered gene expression, and enriched in pentose and glucuronate interconversion pathways as well as phenylpropanoid biosynthesis pathways."
+  - claim_id: PMC6523994.c45
+    subject:
+      kind: gene_set
+      label: "DE-PACs under prolonged Cd treatment"
+      defined_as: "genes with differentially expressed PACs under prolonged Cd treatment"
+    predicate: enriched_in
+    object:
+      kind: pathway_or_process
+      label: "antioxidant activity"
+    direction: present
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        label: "all annotated Arabidopsis genes"
+    significance: asserted_without_test
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    rests_on: text
+    locator:
+      section: Discussion
+      quote: "Under prolonged Cd treatment, DE-PACs were also associated with antioxidant activity and peroxidase activity, which can be explained by the induced ROS generation under Cd stress (Chmielowska-Bąk et al., 2014)."
+  - claim_id: PMC6523994.c46
+    subject:
+      kind: gene_set
+      label: "DE-PACs under prolonged Cd treatment"
+      defined_as: "genes with differentially expressed PACs under prolonged Cd treatment"
+    predicate: enriched_in
+    object:
+      kind: pathway_or_process
+      label: "peroxidase activity"
+    direction: present
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        label: "all annotated Arabidopsis genes"
+    significance: asserted_without_test
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    rests_on: text
+    locator:
+      section: Discussion
+      quote: "Under prolonged Cd treatment, DE-PACs were also associated with antioxidant activity and peroxidase activity, which can be explained by the induced ROS generation under Cd stress (Chmielowska-Bąk et al., 2014)."
+  - claim_id: PMC6523994.c47
+    subject:
+      kind: rna
+      id: "AT5G51060"
+      label: "RHD2"
+      form:
+        isoform: "CDS PAC"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: increase
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        kind: anatomy
+        label: "WRT"
+      time:
+        value: 72
+        unit: "h"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    reported_stats:
+      log2_fold_change: 6.18
+      p_value: 0.003
+    rests_on: text
+    locator:
+      section: Results
+      quote: "We found DE-PAC usages from several genes related to root hair defects such as overexpressed PAC in the CDS region of RHD2 (root hair defective 2, AT5G51060, log2FC = 6.18, p value = 0.003), and in 3′ UTR of CSLD2 (AT5G16910, log2FC = 4.56, p value = 0.007) in root hairs compared to WRT after 72 h of Cd stress."
+  - claim_id: PMC6523994.c48
+    subject:
+      kind: rna
+      id: "AT5G16910"
+      label: "CSLD2"
+      form:
+        isoform: "3′ UTR PAC"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: increase
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        kind: anatomy
+        label: "WRT"
+      time:
+        value: 72
+        unit: "h"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    reported_stats:
+      log2_fold_change: 4.56
+      p_value: 0.007
+    rests_on: text
+    locator:
+      section: Results
+      quote: "We found DE-PAC usages from several genes related to root hair defects such as overexpressed PAC in the CDS region of RHD2 (root hair defective 2, AT5G51060, log2FC = 6.18, p value = 0.003), and in 3′ UTR of CSLD2 (AT5G16910, log2FC = 4.56, p value = 0.007) in root hairs compared to WRT after 72 h of Cd stress."
+  - claim_id: PMC6523994.c49
+    subject:
+      kind: rna
+      id: "AT2G27040"
+      label: "AGO4"
+      form:
+        isoform: "3′ UTR PAC"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: decrease
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        label: "non-hair epidermal cells or WRT (unstated in sentence)"
+      time:
+        value: 24
+        unit: "h"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    reported_stats:
+      log2_fold_change: 4.64
+      p_value: 0.007
+    rests_on: text
+    locator:
+      section: Results
+      quote: "PAT-Seq detected specifically reduced PAC usage in root hair cells at 3′ UTR region of AGO4 (AT2G27040, log2FC = 4.64, p value = 0.007) and in CDS regions of several components in the family of eIF3 including eIF3A (AT4G11420) and eIF3G1 after 24 h of Cd stress."
+    notes: "Comparator is not explicitly named in this sentence; paper states reduced PAC usage while printing a positive log2FC magnitude (4.64)."
+  - claim_id: PMC6523994.c50
+    subject:
+      kind: rna
+      id: "AT4G11420"
+      label: "eIF3A"
+      form:
+        isoform: "CDS PAC"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: decrease
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        label: "non-hair epidermal cells or WRT (unstated in sentence)"
+      time:
+        value: 24
+        unit: "h"
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    rests_on: text
+    locator:
+      section: Results
+      quote: "PAT-Seq detected specifically reduced PAC usage in root hair cells at 3′ UTR region of AGO4 (AT2G27040, log2FC = 4.64, p value = 0.007) and in CDS regions of several components in the family of eIF3 including eIF3A (AT4G11420) and eIF3G1 after 24 h of Cd stress."
+    notes: "Comparator is not explicitly named in this sentence."
+  - claim_id: PMC6523994.c51
+    subject:
+      kind: rna
+      id: "AT3G11400"
+      label: "eIF3G1"
+      form:
+        isoform: "CDS PAC"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: decrease
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        label: "non-hair epidermal cells or WRT (unstated in sentence)"
+      time:
+        value: 24
+        unit: "h"
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    rests_on: text
+    locator:
+      section: Results
+      quote: "PAT-Seq detected specifically reduced PAC usage in root hair cells at 3′ UTR region of AGO4 (AT2G27040, log2FC = 4.64, p value = 0.007) and in CDS regions of several components in the family of eIF3 including eIF3A (AT4G11420) and eIF3G1 after 24 h of Cd stress."
+    notes: "Comparator is not explicitly named in this sentence."
+  - claim_id: PMC6523994.c52
+    subject:
+      kind: rna
+      id: "AT4G23100"
+      label: "GSH1"
+      form:
+        isoform: "CDS PAC"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: decrease
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        kind: cell_type
+        label: "non-hair epidermal cells"
+      time:
+        value: 24
+        unit: "h"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    reported_stats:
+      log2_fold_change: 5.03
+      p_value: 0.005
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Under prolonged Cd stress, we found a reduced PAC usage in root hair cells compared to non-hair epidermal cells at CDS region in GSH1 (glutathione synthetase 1, AT4G23100) after 24 h (log2FC = 5.03, p value = 0.005) and 72 h (log2FC = 5.33, p value = 0.003), and at 3′ UTR in GDH1 (glutamate dehydrogenase, AT5G18170) after 48 h of Cd stress."
+    notes: "Paper states reduced PAC usage in root hair cells while printing a positive log2FC magnitude (5.03)."
+  - claim_id: PMC6523994.c53
+    subject:
+      kind: rna
+      id: "AT4G23100"
+      label: "GSH1"
+      form:
+        isoform: "CDS PAC"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: decrease
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        kind: cell_type
+        label: "non-hair epidermal cells"
+      time:
+        value: 72
+        unit: "h"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    reported_stats:
+      log2_fold_change: 5.33
+      p_value: 0.003
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Under prolonged Cd stress, we found a reduced PAC usage in root hair cells compared to non-hair epidermal cells at CDS region in GSH1 (glutathione synthetase 1, AT4G23100) after 24 h (log2FC = 5.03, p value = 0.005) and 72 h (log2FC = 5.33, p value = 0.003), and at 3′ UTR in GDH1 (glutamate dehydrogenase, AT5G18170) after 48 h of Cd stress."
+    notes: "Paper states reduced PAC usage in root hair cells while printing a positive log2FC magnitude (5.33)."
+  - claim_id: PMC6523994.c54
+    subject:
+      kind: rna
+      id: "AT5G18170"
+      label: "GDH1"
+      form:
+        isoform: "3′ UTR PAC"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: decrease
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        kind: cell_type
+        label: "non-hair epidermal cells"
+      time:
+        value: 48
+        unit: "h"
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Under prolonged Cd stress, we found a reduced PAC usage in root hair cells compared to non-hair epidermal cells at CDS region in GSH1 (glutathione synthetase 1, AT4G23100) after 24 h (log2FC = 5.03, p value = 0.005) and 72 h (log2FC = 5.33, p value = 0.003), and at 3′ UTR in GDH1 (glutamate dehydrogenase, AT5G18170) after 48 h of Cd stress."
+  - claim_id: PMC6523994.c55
+    subject:
+      kind: rna
+      id: "AT1G08930"
+      label: "ERD6"
+      form:
+        isoform: "3′ UTR PAC"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: decrease
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        kind: cell_type
+        label: "non-hair epidermal cells"
+      time:
+        value: 72
+        unit: "h"
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    rests_on: text
+    locator:
+      section: Results
+      quote: "In a comparison of root hairs with non-hair epidermal cells after 72 h of Cd stress, reduced PAC usage at 3′ UTR of ERD6 (AT1G08930) was detected, whereas an increased PAC usage at CDS was found in ERD14 (AT1G76180, log2FC = 4.34, p value = 0.0001) was noticed."
+  - claim_id: PMC6523994.c56
+    subject:
+      kind: rna
+      id: "AT1G76180"
+      label: "ERD14"
+      form:
+        isoform: "CDS PAC"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: increase
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        kind: cell_type
+        label: "non-hair epidermal cells"
+      time:
+        value: 72
+        unit: "h"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    reported_stats:
+      log2_fold_change: 4.34
+      p_value: 0.0001
+    rests_on: text
+    locator:
+      section: Results
+      quote: "In a comparison of root hairs with non-hair epidermal cells after 72 h of Cd stress, reduced PAC usage at 3′ UTR of ERD6 (AT1G08930) was detected, whereas an increased PAC usage at CDS was found in ERD14 (AT1G76180, log2FC = 4.34, p value = 0.0001) was noticed."
+  - claim_id: PMC6523994.c57
+    subject:
+      kind: rna
+      id: "AT2G47270"
+      label: "UPBEAT1"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: not_stated
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        kind: cell_type
+        label: "non-hair epidermal cells"
+      time:
+        value: 24
+        unit: "h"
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    reported_stats:
+      p_value: 0.006
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Specifically, we detected differential poly(A) site usage (p value = 0.092) and differential gene expression (p value = 0.006) of a transcription factor, UPBEAT1, in root hair cells at 24 h under Cd stress when compared to non-hair epidermal cells."
+    notes: "Direction of UPBEAT1 differential expression is not stated in this Results sentence (Figure 8 schematic depicts an upward arrow for oxidative stress-responsive genes including UPBEAT1)."
+  - claim_id: PMC6523994.c58
+    subject:
+      kind: rna
+      id: "AT2G47270"
+      label: "UPBEAT1"
+      form:
+        isoform: "poly(A) site"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: not_stated
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        kind: cell_type
+        label: "non-hair epidermal cells"
+      time:
+        value: 24
+        unit: "h"
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    reported_stats:
+      p_value: 0.092
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Specifically, we detected differential poly(A) site usage (p value = 0.092) and differential gene expression (p value = 0.006) of a transcription factor, UPBEAT1, in root hair cells at 24 h under Cd stress when compared to non-hair epidermal cells."
+    notes: "Marked not_significant under Writing Rule 22 because the printed p value (0.092) exceeds the 0.05 threshold."
+  - claim_id: PMC6523994.c59
+    subject:
+      kind: rna
+      id: "AT5G22410"
+      label: "RH18"
+      form:
+        isoform: "proximal poly(A) site"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: decrease
+    context_id: ctx_root_hair
+    comparison:
+      type: two_group
+      comparator:
+        kind: cell_type
+        label: "non-hair epidermal cells"
+      time:
+        value: 0
+        unit: "h"
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e03]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 7A"
+      quote: "In a comparison between root hairs and non-hair epidermal cells from 5-day-old seedlings, RH18 (root hair specific 18, AT5G22410) preferred to use the more proximal poly(A) site in non-hair epidermal cells, whereas usage of this preference was altered in root hairs (Figure 7A)."
+  - claim_id: PMC6523994.c60
+    subject:
+      kind: rna
+      id: "AT1G77180"
+      label: "SKIP"
+      form:
+        isoform: "alternative poly(A) site"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: not_stated
+    context_id: ctx_root_hair
+    comparison:
+      type: two_group
+      comparator:
+        label: "non-hair epidermal cells or WRT (unstated in sentence)"
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: suggested
+    backed_by: [PMC6523994.e03, PMC6523994.e04]
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Our PAT-Seq data also suggested one transcriptional factor, SKIP (SNW/SKI-interacting protein, AT1G77180) switched its preference on poly(A) site usage."
+    notes: "Comparator and time point are not stated in this Results sentence."
+  - claim_id: PMC6523994.c61
+    subject:
+      kind: rna
+      id: "AT5G62690"
+      label: "TUB2"
+      form:
+        isoform: "proximal poly(A) site"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: increase
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        kind: cell_type
+        label: "non-hair epidermal cells"
+      time:
+        value: 24
+        unit: "h"
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 7B"
+      quote: "After 24 h of Cd stress, the preferred site was the proximal one in TUB2 (tubulin beta-2/beta-3 chain, AT5G62690) from the root hairs compared to non-hair epidermal cells and WRT (Figure 7B)."
+  - claim_id: PMC6523994.c62
+    subject:
+      kind: rna
+      id: "AT5G62690"
+      label: "TUB2"
+      form:
+        isoform: "proximal poly(A) site"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: increase
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        kind: anatomy
+        label: "WRT"
+      time:
+        value: 24
+        unit: "h"
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 7B"
+      quote: "After 24 h of Cd stress, the preferred site was the proximal one in TUB2 (tubulin beta-2/beta-3 chain, AT5G62690) from the root hairs compared to non-hair epidermal cells and WRT (Figure 7B)."
+  - claim_id: PMC6523994.c63
+    subject:
+      kind: rna
+      id: "AT5G06640"
+      label: "EXT10"
+      form:
+        isoform: "alternative poly(A) site"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: not_stated
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        label: "non-hair epidermal cells or WRT (unstated in sentence)"
+      time:
+        value: 24
+        unit: "h"
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    rests_on: text
+    locator:
+      section: Discussion
+      quote: "After 24 h of Cd stress, poly(A) switching was detected in several genes encoding cell wall proteins, EXT10 (AT5G06640), EXT12 (AT4G13390), and ATXTH14 (AT4G25820)."
+    notes: "Comparator is not stated in this Discussion sentence (Table S3 lists EXT10 under ADF vs WRT at 24 h)."
+  - claim_id: PMC6523994.c64
+    subject:
+      kind: rna
+      id: "AT4G13390"
+      label: "EXT12"
+      form:
+        isoform: "alternative poly(A) site"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: not_stated
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        label: "non-hair epidermal cells or WRT (unstated in sentence)"
+      time:
+        value: 24
+        unit: "h"
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    rests_on: text
+    locator:
+      section: Discussion
+      quote: "After 24 h of Cd stress, poly(A) switching was detected in several genes encoding cell wall proteins, EXT10 (AT5G06640), EXT12 (AT4G13390), and ATXTH14 (AT4G25820)."
+    notes: "Comparator is not stated in this Discussion sentence (Table S3 lists EXT12 under ADF vs WRT at 24 h)."
+  - claim_id: PMC6523994.c65
+    subject:
+      kind: rna
+      id: "AT4G25820"
+      label: "ATXTH14"
+      form:
+        isoform: "alternative poly(A) site"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: not_stated
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        label: "non-hair epidermal cells or WRT (unstated in sentence)"
+      time:
+        value: 24
+        unit: "h"
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    rests_on: text
+    locator:
+      section: Discussion
+      quote: "After 24 h of Cd stress, poly(A) switching was detected in several genes encoding cell wall proteins, EXT10 (AT5G06640), EXT12 (AT4G13390), and ATXTH14 (AT4G25820)."
+    notes: "Comparator is not stated in this Discussion sentence (Table S3 lists ATXTH14 under ADF vs WRT at 24 h)."
+  - claim_id: PMC6523994.c66
+    subject:
+      kind: rna
+      id: "AT1G55850"
+      label: "ATCSLE1"
+      form:
+        isoform: "alternative poly(A) site"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: not_stated
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        kind: cell_type
+        label: "non-hair epidermal cells"
+      time:
+        label: "48 h or 72 h"
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    rests_on: text
+    locator:
+      section: Discussion
+      quote: "We also found altered poly(A) site usage in ATCSLE1 (AT1G55850) and RH19 (root hair specific 19, AT5G67400) compared to non-hair epidermal cells after 48 h or 72 h of Cd stress."
+  - claim_id: PMC6523994.c67
+    subject:
+      kind: rna
+      id: "AT5G67400"
+      label: "RH19"
+      form:
+        isoform: "alternative poly(A) site"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: not_stated
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    comparison:
+      type: two_group
+      comparator:
+        kind: cell_type
+        label: "non-hair epidermal cells"
+      time:
+        label: "48 h or 72 h"
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e04]
+    rests_on: text
+    locator:
+      section: Discussion
+      quote: "We also found altered poly(A) site usage in ATCSLE1 (AT1G55850) and RH19 (root hair specific 19, AT5G67400) compared to non-hair epidermal cells after 48 h or 72 h of Cd stress."
+  - claim_id: PMC6523994.c68
+    subject:
+      kind: rna
+      id: "AT1G43160"
+      label: "RAP2.6"
+      form:
+        isoform: "alternative poly(A) site"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: not_stated
+    context_id: ctx_root_hair
+    comparison:
+      type: two_group
+      comparator:
+        label: "non-hair epidermal cells or WRT (unstated in sentence)"
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e03, PMC6523994.e04]
+    rests_on: text
+    locator:
+      section: Discussion
+      quote: "APA switching events were detected in mRNAs encoding two transcription factors, SKIP and RAP2.6 (AT1G43160)."
+    notes: "Comparator and time point are not stated in this Discussion sentence."
+  - claim_id: PMC6523994.c69
+    subject:
+      kind: rna
+      id: "AT5G52510"
+      label: "SCL8"
+      form:
+        isoform: "alternative poly(A) site"
+    predicate: differs_between
+    object:
+      kind: cell_type
+      label: "root hair cells"
+    direction: not_stated
+    context_id: ctx_root_hair
+    comparison:
+      type: two_group
+      comparator:
+        label: "non-hair epidermal cells or WRT (unstated in sentence)"
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e03, PMC6523994.e04]
+    rests_on: text
+    locator:
+      section: Discussion
+      quote: "We also found altered usage of poly(A) sites in mRNAs encoded by SCL8 (scarecrow-like 8, AT5G52510), which encodes a GRAS transcription factor specifically expressed in trichomes (Morohashi and Grotewold, 2009)."
+    notes: "Comparator and time point are not stated in this Discussion sentence."
+  - claim_id: PMC6523994.c70
+    subject:
+      kind: other
+      label: "A+T-rich poly(A) signal"
+      description: "single-nucleotide A+T-rich polyadenylation signal composition around PACs"
+    predicate: occurs_in
+    object:
+      kind: cellular_component
+      label: "3′ UTR"
+    direction: present
+    context_id: ctx_root_hair
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e03, PMC6523994.e04]
+    rests_on: text
+    locator:
+      section: Results
+      figure_or_table: "Supplementary Figure S3A"
+      quote: "Similar to what has been revealed from Arabidopsis leaf and seed tissue (Wu et al., 2011), we found an A+T-rich signal used in 3′ UTR (Supplementary Figure S3A) and an A+G-rich signal used in coding regions (Supplementary Figure S3B)."
+  - claim_id: PMC6523994.c71
+    subject:
+      kind: other
+      label: "A+G-rich poly(A) signal"
+      description: "single-nucleotide A+G-rich polyadenylation signal composition around PACs"
+    predicate: occurs_in
+    object:
+      kind: cellular_component
+      label: "coding regions"
+    direction: present
+    context_id: ctx_root_hair
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC6523994.e03, PMC6523994.e04]
+    rests_on: text
+    locator:
+      section: Results
+      figure_or_table: "Supplementary Figure S3B"
+      quote: "Similar to what has been revealed from Arabidopsis leaf and seed tissue (Wu et al., 2011), we found an A+T-rich signal used in 3′ UTR (Supplementary Figure S3A) and an A+G-rich signal used in coding regions (Supplementary Figure S3B)."
+  - claim_id: PMC6523994.c72
+    subject:
+      kind: pathway_or_process
+      label: "alternative polyadenylation (APA)"
+    predicate: mediates
+    object:
+      kind: pathway_or_process
+      label: "cadmium stress response in root hair cells"
+    direction: present
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    claim_type: interpretation
+    supported_by_claims: [PMC6523994.c37, PMC6523994.c47, PMC6523994.c48, PMC6523994.c61]
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [PMC6523994.e04]
+    rests_on: text
+    locator:
+      section: Abstract
+      quote: "Our findings suggest that APA plays a functional role as a potential stress modulator in root hair cells under cadmium treatment."
+  - claim_id: PMC6523994.c73
+    subject:
+      kind: gene
+      id: "AT2G47270"
+      label: "UPBEAT1"
+    predicate: mediates
+    object:
+      kind: pathway_or_process
+      label: "root hair development"
+    direction: present
+    context_id: ctx_root_hair
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: "CHEBI:35456"
+            label: "CdCl2"
+          dose:
+            value: 100
+            unit: "uM"
+    claim_type: interpretation
+    supported_by_claims: [PMC6523994.c57, PMC6523994.c58]
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [PMC6523994.e04]
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Thus, our findings suggest a potential function of UPBEAT1 in root hair development under Cd stress through differential poly(A) site usage."
+citations: []
+discrepancies:
+  - discrepancy_id: PMC6523994.d01
+    kind: within_paper
+    statements:
+      - quote: "After 24 h of Cd stress, the preferred site was the proximal one in TUB2 (tubulin beta-2/beta-3 chain, AT5G62690) from the root hairs compared to non-hair epidermal cells and WRT (Figure 7B)."
+        locator:
+          section: Results
+          figure_or_table: "Figure 7B"
+      - quote: "In agreement with a role of tubulin in cytoskeleton modification under ROS (Livanos et al., 2014), we detected poly(A) site switching in TUB2 (Figure 7A)."
+        locator:
+          section: Discussion
+    claim_ids: [PMC6523994.c61, PMC6523994.c62]
+  - discrepancy_id: PMC6523994.d02
+    kind: within_paper
+    statements:
+      - quote: "In a comparison between root hairs and non-hair epidermal cells from 5-day-old seedlings, RH18 (root hair specific 18, AT5G22410) preferred to use the more proximal poly(A) site in non-hair epidermal cells, whereas usage of this preference was altered in root hairs (Figure 7A)."
+        locator:
+          section: Results
+          figure_or_table: "Figure 7A"
+      - quote: "In comparison between root hairs and non-hair cells, we found poly(A) site switching in RH18 (Figure 7B), which suggests a negative role in regulating root hair length (Won et al., 2010)."
+        locator:
+          section: Discussion
+    claim_ids: [PMC6523994.c59]

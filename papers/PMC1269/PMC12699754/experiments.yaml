@@ -1,0 +1,102 @@
+schema_version: "0.2"
+paper_id: "PMC12699754"
+models: []
+contexts:
+  - context_id: ctx_fap_ipaa
+    taxon: NCBITaxon:9606
+    anatomy: []
+    cell_type: []
+    model_system: human_in_vivo
+    sex: mixed
+    age_or_stage: "median 48 years (IQR 33-58.5)"
+    disease_state:
+      kind: disease
+      id: MONDO:0021055
+      label: familial adenomatous polyposis
+  - context_id: ctx_fap_ipaa_endoscopy
+    taxon: NCBITaxon:9606
+    anatomy:
+      - kind: anatomy
+        label: ileal pouch
+    cell_type: []
+    model_system: human_in_vivo
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state:
+      kind: disease
+      id: MONDO:0021055
+      label: familial adenomatous polyposis
+  - context_id: ctx_fap_ipaa_post2002_full
+    taxon: NCBITaxon:9606
+    anatomy:
+      - kind: anatomy
+        label: ileal pouch
+    cell_type: []
+    model_system: human_in_vivo
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state:
+      kind: disease
+      id: MONDO:0021055
+      label: familial adenomatous polyposis
+experiments:
+  - experiment_id: PMC12699754.e01
+    locator: "Results: Mortality and pouch loss, Table 1, Table 2"
+    assay: "UNRESOLVED:retrospective clinical record review"
+    design: retrospective_cohort
+    context_id: ctx_fap_ipaa
+    reported_n: 40
+    reported_unit: patient
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: PMC12699754.e02
+    locator: "Results: Dysplasia, polyps and pouchitis"
+    assay: "OBI:0002564"
+    design: retrospective_cohort
+    context_id: ctx_fap_ipaa
+    reported_n: 40
+    reported_unit: patient
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: PMC12699754.e03
+    locator: "Results: Dysplasia, polyps and pouchitis, Figure 1"
+    assay: "UNRESOLVED:lower gastrointestinal endoscopy"
+    design: retrospective_cohort
+    context_id: ctx_fap_ipaa_endoscopy
+    reported_n: 230
+    reported_unit: event
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: PMC12699754.e04
+    locator: "Results: Dysplasia, polyps and pouchitis"
+    assay: "UNRESOLVED:lower gastrointestinal endoscopy"
+    design: retrospective_cohort
+    context_id: ctx_fap_ipaa_post2002_full
+    reported_n: 18
+    reported_unit: patient
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: PMC12699754.e05
+    locator: "Results: Dysplasia, polyps and pouchitis, Figure 2"
+    assay: "UNRESOLVED:lower gastrointestinal endoscopy"
+    design: retrospective_cohort
+    context_id: ctx_fap_ipaa_endoscopy
+    reported_n: 35
+    reported_unit: event
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: PMC12699754.e06
+    locator: "Results: Dysplasia, polyps and pouchitis"
+    assay: "UNRESOLVED:lower gastrointestinal endoscopy"
+    design: retrospective_cohort
+    context_id: ctx_fap_ipaa_endoscopy
+    reported_n: 36
+    reported_unit: patient
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null

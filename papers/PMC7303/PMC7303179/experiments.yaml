@@ -1,0 +1,269 @@
+schema_version: "0.2"
+paper_id: "PMC7303179"
+models:
+  - model_id: m_3h9_1b1_dko
+    taxon: NCBITaxon:9606
+    perturbations:
+      - action: knockout
+        entity: {kind: gene, id: ENSG00000165699, label: TSC1}
+      - action: knockout
+        entity: {kind: gene, id: ENSG00000103197, label: TSC2}
+    delivery: {mode: in_culture}
+    models_disease: []
+contexts:
+  - context_id: ctx_danish_suspected_tsc
+    taxon: NCBITaxon:9606
+    strain_or_population: "Danish"
+    anatomy: []
+    cell_type: []
+    model_system: human_in_vivo
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: null
+  - context_id: ctx_danish_tsc_variants
+    taxon: NCBITaxon:9606
+    strain_or_population: "Danish"
+    anatomy: []
+    cell_type: []
+    model_system: human_in_vivo
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: {kind: disease, id: MONDO:0001734, label: tuberous sclerosis complex}
+  - context_id: ctx_danish_prenatal_rhabdomyoma
+    taxon: NCBITaxon:9606
+    strain_or_population: "Danish"
+    anatomy: []
+    cell_type: []
+    model_system: human_in_vivo
+    sex: not_reported
+    age_or_stage: "prenatal"
+    disease_state: {kind: disease, id: MONDO:0006123, label: cardiac rhabdomyoma}
+  - context_id: ctx_3h9_1b1
+    taxon: NCBITaxon:9606
+    model_id: m_3h9_1b1_dko
+    anatomy: []
+    cell_type: []
+    cell_line: {kind: cell_line, label: "3H9-1B1 (TSC2/TSC1 double knockout HEK 293 T)"}
+    model_system: human_cell_line
+    sex: not_reported
+    age_or_stage: "not_reported"
+experiments:
+  - experiment_id: PMC7303179.e01
+    locator: "Results, Identification of sequence variants; Supplementary Tables 3 and 4"
+    assay: "OBI:0000626"
+    design: case_series
+    context_id: ctx_danish_suspected_tsc
+    reported_n: 327
+    reported_unit: patient
+    data_availability: {kind: supplementary_table, accession_or_file: "41598_2020_66588_MOESM1_ESM.pdf"}
+  - experiment_id: PMC7303179.e02
+    locator: "Results, Identification of sequence variants; Tables 1 and 2; Figure 3; Supplementary Tables 3 and 4"
+    assay: "OBI:0000626"
+    design: case_series
+    context_id: ctx_danish_tsc_variants
+    reported_n: 168
+    reported_unit: patient
+    data_availability: {kind: supplementary_table, accession_or_file: "41598_2020_66588_MOESM1_ESM.pdf"}
+  - experiment_id: PMC7303179.e03
+    locator: "Discussion"
+    assay: "OBI:0000626"
+    design: case_series
+    context_id: ctx_danish_prenatal_rhabdomyoma
+    reported_n: 6
+    reported_unit: patient
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC7303179.e04
+    locator: "Figure 2; Table 3"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_3h9_1b1
+    variable:
+      action: mutation
+      entity: {kind: gene, id: ENSG00000103197, label: TSC2}
+      detail: "c.815C>A, p.(Ala272Asp)"
+      delivery: {mode: in_culture}
+    reported_n: 2
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC7303179.e05
+    locator: "Figure 2; Table 3"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_3h9_1b1
+    variable:
+      action: mutation
+      entity: {kind: gene, id: ENSG00000103197, label: TSC2}
+      detail: "c.856A>G, p.(Met286Val)"
+      delivery: {mode: in_culture}
+    reported_n: 2
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC7303179.e06
+    locator: "Figure 2; Table 3"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_3h9_1b1
+    variable:
+      action: mutation
+      entity: {kind: gene, id: ENSG00000103197, label: TSC2}
+      detail: "c.1220_1240del, p.(Tyr407_Arg413del)"
+      delivery: {mode: in_culture}
+    reported_n: 2
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC7303179.e07
+    locator: "Figure 2; Table 3"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_3h9_1b1
+    variable:
+      action: mutation
+      entity: {kind: gene, id: ENSG00000103197, label: TSC2}
+      detail: "c.1283_1285del, p.(Ser428del)"
+      delivery: {mode: in_culture}
+    reported_n: 2
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC7303179.e08
+    locator: "Figure 2; Table 3"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_3h9_1b1
+    variable:
+      action: mutation
+      entity: {kind: gene, id: ENSG00000103197, label: TSC2}
+      detail: "c.1292C>T, p.(Ala431Val)"
+      delivery: {mode: in_culture}
+    reported_n: 2
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC7303179.e09
+    locator: "Figure 2; Table 3"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_3h9_1b1
+    variable:
+      action: mutation
+      entity: {kind: gene, id: ENSG00000103197, label: TSC2}
+      detail: "c.1699_1701dup, p.(Leu568dup)"
+      delivery: {mode: in_culture}
+    reported_n: 2
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC7303179.e10
+    locator: "Figure 2; Table 3"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_3h9_1b1
+    variable:
+      action: mutation
+      entity: {kind: gene, id: ENSG00000103197, label: TSC2}
+      detail: "c.1853T>C, p.(Leu618Pro)"
+      delivery: {mode: in_culture}
+    reported_n: 2
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC7303179.e11
+    locator: "Figure 2; Table 3"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_3h9_1b1
+    variable:
+      action: mutation
+      entity: {kind: gene, id: ENSG00000103197, label: TSC2}
+      detail: "c.1915C>T, p.(Arg639Trp)"
+      delivery: {mode: in_culture}
+    reported_n: 2
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC7303179.e12
+    locator: "Figure 2; Table 3"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_3h9_1b1
+    variable:
+      action: mutation
+      entity: {kind: gene, id: ENSG00000103197, label: TSC2}
+      detail: "c.1292C>T/c.1915C>T, p.(Ala431Val/Arg639Trp)"
+      delivery: {mode: in_culture}
+    reported_n: 2
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC7303179.e13
+    locator: "Figure 2; Table 3"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_3h9_1b1
+    variable:
+      action: mutation
+      entity: {kind: gene, id: ENSG00000103197, label: TSC2}
+      detail: "c.2326T>G, p.(Tyr776Asp)"
+      delivery: {mode: in_culture}
+    reported_n: 2
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC7303179.e14
+    locator: "Figure 2; Table 3"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_3h9_1b1
+    variable:
+      action: mutation
+      entity: {kind: gene, id: ENSG00000103197, label: TSC2}
+      detail: "c.4672G>A, p.(Glu1558Lys)"
+      delivery: {mode: in_culture}
+    reported_n: 2
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC7303179.e15
+    locator: "Figure 2; Table 3"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_3h9_1b1
+    variable:
+      action: mutation
+      entity: {kind: gene, id: ENSG00000103197, label: TSC2}
+      detail: "c.5043C>G, p.(Asn1681Lys)"
+      delivery: {mode: in_culture}
+    reported_n: 2
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC7303179.e16
+    locator: "Figure 2"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_3h9_1b1
+    variable:
+      action: mutation
+      entity: {kind: gene, id: ENSG00000103197, label: TSC2}
+      detail: "p.(Arg611Gln)"
+      delivery: {mode: in_culture}
+    reported_n: 2
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC7303179.e17
+    locator: "Figure 2"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_3h9_1b1
+    variable:
+      action: other
+      entity: {kind: gene, id: ENSG00000103197, label: TSC2}
+      detail: "absence of exogenous TSC2 (TSC1/S6K only)"
+      delivery: {mode: in_culture}
+    reported_n: 2
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC7303179.e18
+    locator: "Figure 2"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_3h9_1b1
+    variable:
+      action: other
+      entity: {kind: gene, id: ENSG00000103197, label: TSC2}
+      detail: "GFPTSC2 control construct"
+      delivery: {mode: in_culture}
+    reported_n: 2
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}

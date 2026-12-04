@@ -1,0 +1,650 @@
+schema_version: "0.2"
+paper_id: "PMC7589977"
+claims:
+  - claim_id: PMC7589977.c01
+    subject:
+      kind: measured_outcome
+      label: microbial diversity
+    predicate: differs_between
+    object:
+      kind: disease
+      label: chronic pouchitis
+    direction: decrease
+    context_id: ctx_faecal_cohort
+    comparison:
+      type: two_group
+      comparator:
+        label: patients with normal pouch function
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC7589977.e01]
+    reported_stats:
+      p_value: {value: 0.001, relation: below}
+      p_value_adjustment: Holm
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1A"
+      quote: "Faecal samples collected from patients with chronic pouchitis had lower microbial diversity and richness compared to patients with normal pouch function (p < 0.001 and p = 0.009) and HCs (p < 0.001 and p < 0.001) (Figure 1)."
+    notes: "Measured using the Shannon diversity index (Shannon H index in Figure 1A)."
+
+  - claim_id: PMC7589977.c02
+    subject:
+      kind: measured_outcome
+      label: microbial richness
+    predicate: differs_between
+    object:
+      kind: disease
+      label: chronic pouchitis
+    direction: decrease
+    context_id: ctx_faecal_cohort
+    comparison:
+      type: two_group
+      comparator:
+        label: patients with normal pouch function
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC7589977.e01]
+    reported_stats:
+      p_value: 0.009
+      p_value_adjustment: Holm
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1B"
+      quote: "Faecal samples collected from patients with chronic pouchitis had lower microbial diversity and richness compared to patients with normal pouch function (p < 0.001 and p = 0.009) and HCs (p < 0.001 and p < 0.001) (Figure 1)."
+    notes: "Measured as observed number of amplicon sequencing variants (ASVs) in Figure 1B."
+
+  - claim_id: PMC7589977.c03
+    subject:
+      kind: measured_outcome
+      label: microbial diversity
+    predicate: differs_between
+    object:
+      kind: disease
+      label: chronic pouchitis
+    direction: decrease
+    context_id: ctx_faecal_cohort
+    comparison:
+      type: two_group
+      comparator:
+        label: HCs
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC7589977.e01]
+    reported_stats:
+      p_value: {value: 0.001, relation: below}
+      p_value_adjustment: Holm
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1A"
+      quote: "Faecal samples collected from patients with chronic pouchitis had lower microbial diversity and richness compared to patients with normal pouch function (p < 0.001 and p = 0.009) and HCs (p < 0.001 and p < 0.001) (Figure 1)."
+    notes: "Measured using the Shannon diversity index (Shannon H index in Figure 1A); HCs are healthy controls."
+
+  - claim_id: PMC7589977.c04
+    subject:
+      kind: measured_outcome
+      label: microbial richness
+    predicate: differs_between
+    object:
+      kind: disease
+      label: chronic pouchitis
+    direction: decrease
+    context_id: ctx_faecal_cohort
+    comparison:
+      type: two_group
+      comparator:
+        label: HCs
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC7589977.e01]
+    reported_stats:
+      p_value: {value: 0.001, relation: below}
+      p_value_adjustment: Holm
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1B"
+      quote: "Faecal samples collected from patients with chronic pouchitis had lower microbial diversity and richness compared to patients with normal pouch function (p < 0.001 and p = 0.009) and HCs (p < 0.001 and p < 0.001) (Figure 1)."
+    notes: "Measured as observed number of amplicon sequencing variants (ASVs) in Figure 1B; HCs are healthy controls."
+
+  - claim_id: PMC7589977.c05
+    subject:
+      kind: measured_outcome
+      label: microbial diversity
+    predicate: not_associated_with
+    object:
+      kind: disease
+      id: MONDO:0021055
+      label: familial adenomatous polyposis
+    direction: "null"
+    context_id: ctx_faecal_cohort
+    comparison:
+      type: two_group
+      comparator:
+        label: patients with chronic pouchitis
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC7589977.e01]
+    reported_stats:
+      p_value: 0.39
+      p_value_adjustment: Holm
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1A"
+      quote: "Faecal samples from patients with FAP did not significantly differ in microbial diversity or richness compared to patients with chronic pouchitis (p = 0.39 and p = 0.78) (Figure 1)."
+    notes: "Measured using the Shannon diversity index (Shannon H index in Figure 1A)."
+
+  - claim_id: PMC7589977.c06
+    subject:
+      kind: measured_outcome
+      label: microbial richness
+    predicate: not_associated_with
+    object:
+      kind: disease
+      id: MONDO:0021055
+      label: familial adenomatous polyposis
+    direction: "null"
+    context_id: ctx_faecal_cohort
+    comparison:
+      type: two_group
+      comparator:
+        label: patients with chronic pouchitis
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC7589977.e01]
+    reported_stats:
+      p_value: 0.78
+      p_value_adjustment: Holm
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1B"
+      quote: "Faecal samples from patients with FAP did not significantly differ in microbial diversity or richness compared to patients with chronic pouchitis (p = 0.39 and p = 0.78) (Figure 1)."
+    notes: "Measured as observed number of amplicon sequencing variants (ASVs) in Figure 1B."
+
+  - claim_id: PMC7589977.c07
+    subject:
+      kind: measured_outcome
+      label: microbial diversity
+    predicate: differs_between
+    object:
+      kind: other
+      label: patients with normal pouch function
+      description: "asymptomatic patients with ulcerative colitis after ileal pouch-anal anastomosis with no history or symptoms of pouchitis"
+    direction: decrease
+    context_id: ctx_faecal_cohort
+    comparison:
+      type: two_group
+      comparator:
+        label: HCs without disease in the colon or rectum
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC7589977.e01]
+    reported_stats:
+      p_value: 0.005
+      p_value_adjustment: Holm
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1A"
+      quote: "In general, microbial diversity and richness were also lower in patients with normal pouch function compared to HCs without disease in the colon or rectum (p = 0.005 and p = 0.003) (Figure 1)."
+    notes: "Measured using the Shannon diversity index (Shannon H index in Figure 1A)."
+
+  - claim_id: PMC7589977.c08
+    subject:
+      kind: measured_outcome
+      label: microbial richness
+    predicate: differs_between
+    object:
+      kind: other
+      label: patients with normal pouch function
+      description: "asymptomatic patients with ulcerative colitis after ileal pouch-anal anastomosis with no history or symptoms of pouchitis"
+    direction: decrease
+    context_id: ctx_faecal_cohort
+    comparison:
+      type: two_group
+      comparator:
+        label: HCs without disease in the colon or rectum
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC7589977.e01]
+    reported_stats:
+      p_value: 0.003
+      p_value_adjustment: Holm
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1B"
+      quote: "In general, microbial diversity and richness were also lower in patients with normal pouch function compared to HCs without disease in the colon or rectum (p = 0.005 and p = 0.003) (Figure 1)."
+    notes: "Measured as observed number of amplicon sequencing variants (ASVs) in Figure 1B."
+
+  - claim_id: PMC7589977.c09
+    subject:
+      kind: organism
+      label: genus Bacteroides
+    predicate: occurs_in
+    object:
+      kind: other
+      label: patients with a normally functioning pouch and HCs
+      description: "patients with normal pouch function after IPAA for ulcerative colitis and healthy controls"
+    direction: present
+    context_id: ctx_faecal_cohort
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC7589977.e01]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2A"
+      quote: "For most of the patients with a normally functioning pouch and HCs, the most abundant genera were the genus Bacteroides, or the genus Prevotella for the remaining few (Figure 2A)."
+    notes: "Most abundant genus in most patients with a normally functioning pouch and HCs."
+
+  - claim_id: PMC7589977.c10
+    subject:
+      kind: organism
+      label: genus Prevotella
+    predicate: occurs_in
+    object:
+      kind: other
+      label: patients with a normally functioning pouch and HCs
+      description: "patients with normal pouch function after IPAA for ulcerative colitis and healthy controls"
+    direction: present
+    context_id: ctx_faecal_cohort
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC7589977.e01]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2A"
+      quote: "For most of the patients with a normally functioning pouch and HCs, the most abundant genera were the genus Bacteroides, or the genus Prevotella for the remaining few (Figure 2A)."
+    notes: "Most abundant genus in the remaining few patients with a normally functioning pouch and HCs."
+
+  - claim_id: PMC7589977.c11
+    subject:
+      kind: organism
+      label: genus Faecalibacterium
+    predicate: occurs_in
+    object:
+      kind: other
+      label: patients with normal pouch function and HCs
+      description: "patients with normal pouch function after IPAA for ulcerative colitis and healthy controls"
+    direction: present
+    context_id: ctx_faecal_cohort
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC7589977.e01]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2A"
+      quote: "Subsequently, the genus Faecalibacterium or Dialister from the phylum Firmicutes was the most abundant genera in patients with normal pouch function and HCs (Figure 2A)."
+    notes: "Next most abundant genus after Bacteroides or Prevotella in patients with normal pouch function and HCs."
+
+  - claim_id: PMC7589977.c12
+    subject:
+      kind: organism
+      label: genus Dialister
+    predicate: occurs_in
+    object:
+      kind: other
+      label: patients with normal pouch function and HCs
+      description: "patients with normal pouch function after IPAA for ulcerative colitis and healthy controls"
+    direction: present
+    context_id: ctx_faecal_cohort
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC7589977.e01]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2A"
+      quote: "Subsequently, the genus Faecalibacterium or Dialister from the phylum Firmicutes was the most abundant genera in patients with normal pouch function and HCs (Figure 2A)."
+    notes: "Next most abundant genus after Bacteroides or Prevotella in patients with normal pouch function and HCs."
+
+  - claim_id: PMC7589977.c13
+    subject:
+      kind: measured_outcome
+      label: non-detection among the 20 most abundant genera
+      measures:
+        kind: organism
+        label: genus Bacteroides
+    predicate: occurs_in
+    object:
+      kind: disease
+      label: chronic pouchitis
+    direction: present
+    context_id: ctx_faecal_cohort
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: CHEBI:100241
+            label: ciprofloxacin
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: chemical
+            id: CHEBI:6909
+            label: metronidazole
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC7589977.e01]
+    reported_stats:
+      numerator: 2
+      denominator: 3
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2A"
+      quote: "The two chronic pouchitis patients (patient ID: Pouchitis_001 and Pouchitis_005) with no detection of the genus Bacteroides had both received continues long-term treatment with ciprofloxacin and metronidazole (Figure 2A)."
+    notes: "Two of the three chronic pouchitis patients receiving continuous antibiotics (Pouchitis_001 and Pouchitis_005) showed 0% Bacteroides in Figure 2A."
+
+  - claim_id: PMC7589977.c14
+    subject:
+      kind: organism
+      label: genus Bacteroides
+    predicate: occurs_in
+    object:
+      kind: disease
+      label: chronic pouchitis
+    direction: present
+    context_id: ctx_faecal_cohort
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity:
+            kind: other
+            label: continuous antibiotics
+            description: "continuous long-term antibiotic treatment for pouchitis"
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC7589977.e01]
+    reported_stats:
+      numerator: 1
+      denominator: 3
+      relative_abundance_percent: 41.4
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2A"
+      quote: "The remaining chronic pouchitis patients (patient ID: Pouchitis_007) receiving continuous antibiotics had Bacteroides as the most prevalent genera."
+    notes: "Patient Pouchitis_007 had 41.4% relative abundance of Bacteroides in Figure 2A (1 of 3 chronic pouchitis patients receiving continuous antibiotics)."
+
+  - claim_id: PMC7589977.c15
+    subject:
+      kind: measured_outcome
+      label: microbial community composition
+    predicate: differs_between
+    object:
+      kind: other
+      label: patients with normal pouch function, FAP, and chronic pouchitis
+      description: "all three pouch patient groups compared pairwise with healthy controls in PCA"
+    direction: not_stated
+    context_id: ctx_faecal_cohort
+    comparison:
+      type: two_group
+      comparator:
+        label: HCs
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC7589977.e01]
+    reported_stats:
+      p_value: {value: 0.05, relation: below}
+      pc1_variance_percent: 38.7
+      pc2_variance_percent: 14.9
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2B"
+      quote: "Throughout the principal component analysis (PCA) plot, it was possible to separate HCs from all other groups (p < 0.05, Figure 2B)."
+    notes: "Permutation test of pairwise linear regression on PCA of Hellinger-transformed ASV abundances; PC2 variance (14.9%) read from Figure 2B axis label."
+
+  - claim_id: PMC7589977.c16
+    subject:
+      kind: measured_outcome
+      label: microbial community composition
+    predicate: not_associated_with
+    object:
+      kind: other
+      label: patients with a normal pouch function, FAP and chronic pouchitis
+      description: "pairwise comparisons among the three pouch patient groups in PCA"
+    direction: "null"
+    context_id: ctx_faecal_cohort
+    comparison:
+      type: two_group
+      comparator:
+        label: pairwise comparisons among normal pouch function, FAP and chronic pouchitis
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC7589977.e01]
+    reported_stats:
+      p_value_min: 0.14
+      p_value_max: 0.26
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2B"
+      quote: "Albeit pairwise comparisons of patients with a normal pouch function, FAP and chronic pouchitis were not statistically significant (p-value between 0.14 and 0.26), this suggests a gradient in the microbial composition going from HCs through normal pouch function, and FAP to chronic pouchitis."
+    notes: "Collective statement reporting non-significant pairwise permutation tests (p = 0.14 to 0.26) among the three pouch groups."
+
+  - claim_id: PMC7589977.c17
+    subject:
+      kind: measured_outcome
+      label: microbial composition
+    predicate: differs_between
+    object:
+      kind: disease
+      label: chronic pouchitis
+    direction: not_stated
+    context_id: ctx_faecal_cohort
+    comparison:
+      type: multi_level
+      comparator:
+        label: HCs, normal pouch function, and FAP
+    claim_type: interpretation
+    supported_by_claims: [PMC7589977.c15, PMC7589977.c16]
+    asserted_strength: associational
+    author_certainty: suggested
+    backed_by: [PMC7589977.e01]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2B"
+      quote: "Albeit pairwise comparisons of patients with a normal pouch function, FAP and chronic pouchitis were not statistically significant (p-value between 0.14 and 0.26), this suggests a gradient in the microbial composition going from HCs through normal pouch function, and FAP to chronic pouchitis."
+
+  - claim_id: PMC7589977.c18
+    subject:
+      kind: organism
+      label: ASVs from genus Bacteroides
+    predicate: associated_with
+    object:
+      kind: other
+      label: HCs
+      description: "healthy controls without disease in the colon or rectum"
+    direction: not_stated
+    context_id: ctx_faecal_cohort
+    comparison:
+      type: continuous
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC7589977.e01]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2C"
+      quote: "Inspecting the ASVs with heights absolute weights on the PC1 axis (Figure 2C) several ASVs from genus Bacteroides were associated primarily with HCs, while ASVs from the family Enterobacteriaceae, especially genus Escherichia primarily were associated to patients with chronic pouchitis."
+    notes: "Identified from PC1 loading weights in Figure 2C (4 Bacteroides ASVs with positive PC1 weights)."
+
+  - claim_id: PMC7589977.c19
+    subject:
+      kind: organism
+      label: ASVs from the family Enterobacteriaceae
+    predicate: associated_with
+    object:
+      kind: disease
+      label: chronic pouchitis
+    direction: not_stated
+    context_id: ctx_faecal_cohort
+    comparison:
+      type: continuous
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC7589977.e01]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2C"
+      quote: "Inspecting the ASVs with heights absolute weights on the PC1 axis (Figure 2C) several ASVs from genus Bacteroides were associated primarily with HCs, while ASVs from the family Enterobacteriaceae, especially genus Escherichia primarily were associated to patients with chronic pouchitis."
+    notes: "Identified from PC1 loading weights in Figure 2C (Enterobacteriaceae and Escherichia ASVs with negative PC1 weights)."
+
+  - claim_id: PMC7589977.c20
+    subject:
+      kind: organism
+      label: genus Escherichia
+    predicate: associated_with
+    object:
+      kind: disease
+      label: chronic pouchitis
+    direction: not_stated
+    context_id: ctx_faecal_cohort
+    comparison:
+      type: continuous
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC7589977.e01]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2C"
+      quote: "Inspecting the ASVs with heights absolute weights on the PC1 axis (Figure 2C) several ASVs from genus Bacteroides were associated primarily with HCs, while ASVs from the family Enterobacteriaceae, especially genus Escherichia primarily were associated to patients with chronic pouchitis."
+    notes: "Identified from PC1 loading weights in Figure 2C (9 Escherichia ASVs with negative PC1 weights)."
+
+  - claim_id: PMC7589977.c21
+    subject:
+      kind: organism
+      label: phylum Proteobacteria
+    predicate: differs_between
+    object:
+      kind: disease
+      label: chronic pouchitis
+    direction: decrease
+    context_id: ctx_faecal_cohort
+    comparison:
+      type: two_group
+      comparator:
+        label: patients with a normal functioning pouch and healthy individuals
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC7589977.e01]
+    rests_on: text
+    locator:
+      section: Discussion
+      quote: "The abundance of the phylum Proteobacteria was increased in both patients with a normal functioning pouch and healthy individuals compared to chronic pouchitis patients."
+
+  - claim_id: PMC7589977.c22
+    subject:
+      kind: organism
+      label: phylum Firmicutes
+    predicate: differs_between
+    object:
+      kind: disease
+      label: chronic pouchitis
+    direction: decrease
+    context_id: ctx_faecal_cohort
+    comparison:
+      type: two_group
+      comparator:
+        label: patients with a normal pouch function and healthy individuals
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC7589977.e01]
+    rests_on: text
+    locator:
+      section: Discussion
+      quote: "In general, we found that the abundance of several bacterial taxa, including taxa from the phylum Firmicutes and Proteobacteria, were lower in patients with chronic pouchitis, compared to patients with a normal pouch function and healthy individuals."
+
+  - claim_id: PMC7589977.c23
+    subject:
+      kind: other
+      label: dysbiosis of the microbiota
+      description: "lower microbial diversity and richness and altered bacterial composition of the gut microbiota"
+    predicate: associated_with
+    object:
+      kind: disease
+      id: MONDO:0005312
+      label: pouch inflammation
+    direction: not_stated
+    context_id: ctx_faecal_cohort
+    claim_type: interpretation
+    supported_by_claims: [PMC7589977.c01, PMC7589977.c02, PMC7589977.c03, PMC7589977.c04]
+    asserted_strength: associational
+    author_certainty: speculated
+    backed_by: [PMC7589977.e01]
+    rests_on: text
+    locator:
+      section: Discussion
+      quote: "This lower diversity and richness in stool samples from patients with an inflamed pouch compared to non-inflamed pouches could indicate a link between dysbiosis of the microbiota and pouch inflammation."
+
+citations: []
+discrepancies:
+  - discrepancy_id: PMC7589977.d01
+    kind: paper_vs_repository
+    statements:
+      - quote: "Overall, 38 participants were included in the study, 11 patients with normal pouch function, 9 patients with chronic pouchitis, 6 patients with FAP but without registered episodes of pouchitis, and 12 HCs."
+        locator:
+          section: Results
+      - quote: "PRJNA646261 holds 24 SRA runs/samples (11 Normal pouch, 6 FAP, 7 Healthy); the 9 Chronic pouchitis and 5 additional Healthy samples are not in PRJNA646261."
+        repository: SRA
+        accession: PRJNA646261
+        field: run_count_and_sample_attributes
+    claim_ids: []

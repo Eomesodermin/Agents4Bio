@@ -1,0 +1,51 @@
+schema_version: "0.2"
+paper_id: "PMC10348954"
+models: []
+contexts:
+  - context_id: ctx_hippocampus_cohort
+    taxon: NCBITaxon:9606
+    strain_or_population: Korean
+    anatomy:
+      - {kind: anatomy, id: "UBERON:0001954", label: hippocampus}
+    cell_type: []
+    model_system: human_in_vivo
+    sex: mixed
+    age_or_stage: "LOAD 77.16 +/- 7.16 y; EOAD 61.06 +/- 21.3 y; Control 74.09 +/- 9.43 y"
+    disease_state: null
+  - context_id: ctx_ukb_pheweb
+    taxon: NCBITaxon:9606
+    anatomy: []
+    cell_type: []
+    model_system: in_silico
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: null
+experiments:
+  - experiment_id: PMC10348954.e01
+    locator: "Materials and methods; Table 1"
+    assay: "EFO:0005396"
+    design: in_silico_reanalysis
+    context_id: ctx_hippocampus_cohort
+    reported_n: 63
+    reported_unit: donor
+    data_availability: {kind: deposited_accession, accession_or_file: "PRJNA532465"}
+    datasets:
+      - dataset_id: PRJNA532465
+        repository: NCBI SRA
+        use: reused
+        described_as: "Post-mortem hippocampal regions of 52 AD and 11 age-matched control samples were retrieved."
+        source_kind: repository
+        locatable: true
+  - experiment_id: PMC10348954.e02
+    locator: "Data processing; Rare variants identification in LOAD samples; Table 3"
+    assay: "UNRESOLVED:UKBiobank PheWeb phenome-wide association"
+    design: in_silico_reanalysis
+    context_id: ctx_ukb_pheweb
+    reported_n: not_reported
+    reported_unit: not_reported
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    datasets:
+      - use: reused
+        described_as: "UKBiobank PheWeb"
+        source_kind: web_tool
+        locatable: false

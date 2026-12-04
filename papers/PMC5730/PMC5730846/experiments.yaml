@@ -1,0 +1,470 @@
+schema_version: "0.2"
+paper_id: "PMC5730846"
+models:
+  - model_id: m_tsc1_gfap_cko
+    taxon: NCBITaxon:10090
+    perturbations:
+      - action: knockout
+        entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}
+    delivery:
+      mode: conditional
+      driver:
+        label: "GFAP-Cre"
+        cell_type:
+          - {kind: cell_type, id: CL:0000125, label: glia}
+    models_disease: []
+  - model_id: m_tsc1_ko_mef
+    taxon: NCBITaxon:10090
+    perturbations:
+      - action: knockout
+        entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}
+    delivery:
+      mode: not_stated
+    models_disease: []
+  - model_id: m_cabl_ko_mef
+    taxon: NCBITaxon:10090
+    perturbations:
+      - action: knockout
+        entity: {kind: gene, id: ENSMUSG00000026842, label: c-Abl}
+    delivery:
+      mode: not_stated
+    models_disease: []
+  - model_id: m_yeast_yhsp90
+    taxon: NCBITaxon:4932
+    perturbations: []
+    delivery:
+      mode: not_stated
+    models_disease: []
+  - model_id: m_yeast_hhsp90a
+    taxon: NCBITaxon:4932
+    perturbations: []
+    delivery:
+      mode: not_stated
+    models_disease: []
+contexts:
+  - context_id: ctx_hek293
+    taxon: NCBITaxon:9606
+    anatomy: []
+    cell_type: []
+    cell_line: {kind: cell_line, label: HEK293}
+    model_system: human_cell_line
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: null
+  - context_id: ctx_wt_mef
+    taxon: NCBITaxon:10090
+    anatomy: []
+    cell_type: []
+    cell_line: {kind: cell_line, label: wild-type MEF}
+    model_system: animal_cell_line
+    sex: not_reported
+    age_or_stage: embryo
+    disease_state: null
+  - context_id: ctx_tsc1_ko_mef
+    taxon: NCBITaxon:10090
+    model_id: m_tsc1_ko_mef
+    anatomy: []
+    cell_type: []
+    cell_line: {kind: cell_line, label: "Tsc1-/- MEF"}
+    model_system: animal_cell_line
+    sex: not_reported
+    age_or_stage: embryo
+  - context_id: ctx_cabl_ko_mef
+    taxon: NCBITaxon:10090
+    model_id: m_cabl_ko_mef
+    anatomy: []
+    cell_type: []
+    cell_line: {kind: cell_line, label: "c-Abl-/- MEF"}
+    model_system: animal_cell_line
+    sex: not_reported
+    age_or_stage: embryo
+  - context_id: ctx_mouse_brain_wt
+    taxon: NCBITaxon:10090
+    anatomy:
+      - {kind: anatomy, id: UBERON:0000955, label: brain}
+    cell_type: []
+    model_system: animal_in_vivo
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: healthy
+  - context_id: ctx_mouse_brain_tsc1_cko
+    taxon: NCBITaxon:10090
+    model_id: m_tsc1_gfap_cko
+    anatomy:
+      - {kind: anatomy, id: UBERON:0000955, label: brain}
+    cell_type: []
+    model_system: animal_in_vivo
+    sex: not_reported
+    age_or_stage: not_reported
+  - context_id: ctx_cell_free
+    taxon: NCBITaxon:9606
+    anatomy: []
+    cell_type: []
+    model_system: cell_free
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: null
+  - context_id: ctx_yeast_yhsp90
+    taxon: NCBITaxon:4932
+    model_id: m_yeast_yhsp90
+    strain_or_population: "PP30 expressing yHsp90"
+    anatomy: []
+    cell_type: []
+    model_system: microbial_culture
+    sex: not_reported
+    age_or_stage: not_reported
+  - context_id: ctx_yeast_hhsp90a
+    taxon: NCBITaxon:4932
+    model_id: m_yeast_hhsp90a
+    strain_or_population: "PP30 expressing human Hsp90α"
+    anatomy: []
+    cell_type: []
+    model_system: microbial_culture
+    sex: not_reported
+    age_or_stage: not_reported
+experiments:
+  - experiment_id: PMC5730846.e01
+    locator: "Figure 1A; Figure EV1"
+    assay: "OBI:0001700"
+    design: controlled_laboratory_experiment
+    context_id: ctx_hek293
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 1"}
+  - experiment_id: PMC5730846.e02
+    locator: "Figure 1B"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_hek293
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: JG-98}
+      dose: {value: 10, unit: uM}
+      delivery: {mode: in_culture}
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 1"}
+  - experiment_id: PMC5730846.e03
+    locator: "Figure 1C"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_hek293
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: GB}
+      dose: {value: 1, unit: uM}
+      delivery: {mode: in_culture}
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 1"}
+  - experiment_id: PMC5730846.e04
+    locator: "Figure 1D"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_hek293
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: SNX2112}
+      dose: {value: 2, unit: uM}
+      delivery: {mode: in_culture}
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 1"}
+  - experiment_id: PMC5730846.e05
+    locator: "Figure 1E"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_hek293
+    variable:
+      action: treatment
+      entity: {kind: chemical, id: CHEBI:52717, label: BZ}
+      dose: {value: 50, unit: nM}
+      time: {value: 2, unit: h}
+      delivery: {mode: in_culture}
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 1"}
+  - experiment_id: PMC5730846.e06
+    locator: "Figure 1F"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_hek293
+    variable:
+      action: treatment
+      entity: {kind: chemical, id: CHEBI:52717, label: BZ}
+      dose: {value: 50, unit: nM}
+      time: {value: 1, unit: h}
+      delivery: {mode: in_culture}
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 1"}
+  - experiment_id: PMC5730846.e07
+    locator: "Figure 1G"
+    assay: "OBI:0001700"
+    design: controlled_laboratory_experiment
+    context_id: ctx_hek293
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 1"}
+  - experiment_id: PMC5730846.e08
+    locator: "Figure 2A; Figure EV2A"
+    assay: "OBI:0001700"
+    design: controlled_laboratory_experiment
+    context_id: ctx_hek293
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 2"}
+  - experiment_id: PMC5730846.e09
+    locator: "Figure 2B"
+    assay: "OBI:0001700"
+    design: controlled_laboratory_experiment
+    context_id: ctx_hek293
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 2"}
+  - experiment_id: PMC5730846.e10
+    locator: "Figure 2C"
+    assay: "OBI:0001700"
+    design: controlled_laboratory_experiment
+    context_id: ctx_hek293
+    variable:
+      action: mutation
+      entity: {kind: gene, id: ENSG00000080824, label: Hsp90α}
+      detail: "deletion of MEEVD TPR domain-binding site (αΔTPR)"
+      delivery: {mode: in_culture}
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 2"}
+  - experiment_id: PMC5730846.e11
+    locator: "Figure 2C"
+    assay: "OBI:0001700"
+    design: controlled_laboratory_experiment
+    context_id: ctx_hek293
+    variable:
+      action: mutation
+      entity: {kind: gene, id: ENSG00000096384, label: Hsp90β}
+      detail: "deletion of MEEVD TPR domain-binding site (βΔTPR)"
+      delivery: {mode: in_culture}
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 2"}
+  - experiment_id: PMC5730846.e12
+    locator: "Figure 2D-E"
+    assay: "OBI:0001700"
+    design: controlled_laboratory_experiment
+    context_id: ctx_hek293
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 2"}
+  - experiment_id: PMC5730846.e13
+    locator: "Figure 2F"
+    assay: "UNRESOLVED:fluorescence anisotropy binding assay"
+    design: controlled_laboratory_experiment
+    context_id: ctx_cell_free
+    reported_n: 3
+    reported_unit: not_reported
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 2"}
+  - experiment_id: PMC5730846.e14
+    locator: "Figure 2G; Figure EV2D"
+    assay: "UNRESOLVED:PiPer phosphate ATPase assay"
+    design: controlled_laboratory_experiment
+    context_id: ctx_cell_free
+    reported_n: 3
+    reported_unit: not_reported
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 2"}
+  - experiment_id: PMC5730846.e15
+    locator: "Figure 2H; Figure EV2F"
+    assay: "UNRESOLVED:PiPer phosphate ATPase assay"
+    design: controlled_laboratory_experiment
+    context_id: ctx_mouse_brain_tsc1_cko
+    variable:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}
+    reported_n: 5
+    reported_unit: animal
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 2"}
+  - experiment_id: PMC5730846.e16
+    locator: "Figure 2I"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_mouse_brain_tsc1_cko
+    variable:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}
+    reported_n: 5
+    reported_unit: animal
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 2"}
+  - experiment_id: PMC5730846.e17
+    locator: "Figure 3A"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_tsc1_ko_mef
+    variable:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 3"}
+  - experiment_id: PMC5730846.e18
+    locator: "Figure 3B-C"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_hek293
+    variable:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000165699, label: Tsc1}
+      delivery: {mode: in_culture}
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 3"}
+  - experiment_id: PMC5730846.e19
+    locator: "Figure 3D-J"
+    assay: "OBI:0001700"
+    design: controlled_laboratory_experiment
+    context_id: ctx_cell_free
+    reported_n: 3
+    reported_unit: not_reported
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 3"}
+  - experiment_id: PMC5730846.e20
+    locator: "Figure EV3A-C"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_tsc1_ko_mef
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Expanded View"}
+  - experiment_id: PMC5730846.e21
+    locator: "Figure 4A, D"
+    assay: "UNRESOLVED:ATP-agarose and biotinylated GB pulldown"
+    design: controlled_laboratory_experiment
+    context_id: ctx_tsc1_ko_mef
+    variable:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 4"}
+  - experiment_id: PMC5730846.e22
+    locator: "Figure 4B-C, E-F"
+    assay: "UNRESOLVED:ATP-agarose and biotinylated GB pulldown"
+    design: controlled_laboratory_experiment
+    context_id: ctx_hek293
+    variable:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000165699, label: Tsc1}
+      delivery: {mode: in_culture}
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 4"}
+  - experiment_id: PMC5730846.e23
+    locator: "Figure 4G-H"
+    assay: "OBI:0001700"
+    design: controlled_laboratory_experiment
+    context_id: ctx_hek293
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 4"}
+  - experiment_id: PMC5730846.e24
+    locator: "Figure 5A"
+    assay: "OBI:0001700"
+    design: controlled_laboratory_experiment
+    context_id: ctx_tsc1_ko_mef
+    variable:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 5"}
+  - experiment_id: PMC5730846.e25
+    locator: "Figure 5B-F"
+    assay: "OBI:0001700"
+    design: controlled_laboratory_experiment
+    context_id: ctx_hek293
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 5"}
+  - experiment_id: PMC5730846.e26
+    locator: "Figure 5G"
+    assay: "UNRESOLVED:gel filtration chromatography"
+    design: controlled_laboratory_experiment
+    context_id: ctx_cell_free
+    reported_n: 1
+    reported_unit: not_reported
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 5"}
+  - experiment_id: PMC5730846.e27
+    locator: "Figure 5H-I"
+    assay: "OBI:0001700"
+    design: controlled_laboratory_experiment
+    context_id: ctx_cell_free
+    reported_n: 3
+    reported_unit: not_reported
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 5"}
+  - experiment_id: PMC5730846.e28
+    locator: "Figure 5J; Figure EV4B"
+    assay: "UNRESOLVED:PiPer phosphate ATPase assay"
+    design: controlled_laboratory_experiment
+    context_id: ctx_cell_free
+    reported_n: 3
+    reported_unit: not_reported
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 5"}
+  - experiment_id: PMC5730846.e29
+    locator: "Figure 6A"
+    assay: "OBI:0001700"
+    design: controlled_laboratory_experiment
+    context_id: ctx_cell_free
+    reported_n: 3
+    reported_unit: not_reported
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 6"}
+  - experiment_id: PMC5730846.e30
+    locator: "Figure 6B-E"
+    assay: "UNRESOLVED:yeast expression, Co-IP, and spot dilution growth assay"
+    design: controlled_laboratory_experiment
+    context_id: ctx_yeast_hhsp90a
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 6"}
+  - experiment_id: PMC5730846.e31
+    locator: "Figure 6F-G"
+    assay: "OBI:0001700"
+    design: controlled_laboratory_experiment
+    context_id: ctx_wt_mef
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 6"}
+  - experiment_id: PMC5730846.e32
+    locator: "Figure 6G"
+    assay: "OBI:0001700"
+    design: controlled_laboratory_experiment
+    context_id: ctx_tsc1_ko_mef
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: GNF-5}
+      dose: {value: 5, unit: uM}
+      time: {value: 24, unit: h}
+      delivery: {mode: in_culture}
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 6"}
+  - experiment_id: PMC5730846.e33
+    locator: "Figure 6H"
+    assay: "OBI:0001700"
+    design: controlled_laboratory_experiment
+    context_id: ctx_cabl_ko_mef
+    variable:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000026842, label: c-Abl}
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 6"}
+  - experiment_id: PMC5730846.e34
+    locator: "Figure 6I"
+    assay: "OBI:0001700"
+    design: controlled_laboratory_experiment
+    context_id: ctx_cabl_ko_mef
+    variable:
+      action: knockdown
+      entity: {kind: gene, id: ENSMUSG00000026812, label: TSC1}
+      delivery: {mode: in_culture}
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 6"}

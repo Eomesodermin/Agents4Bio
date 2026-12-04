@@ -1,0 +1,682 @@
+schema_version: "0.2"
+paper_id: "PMC5522034"
+claims:
+  - claim_id: PMC5522034.c01
+    subject:
+      kind: gene_set
+      label: "98 miRNAs dysregulated in sporadic desmoid tumors"
+      defined_as: "93 sporadic-specific and 5 shared miRNAs (miR-409-3p, miR-487b, miR-601, miR-542-5p, miR-4707-5p) differentially expressed out of 2080 miRNAs in sporadic desmoid tumors vs normal controls (p < 0.05, fold change >= 2)"
+    predicate: differs_between
+    object: {kind: disease, label: "sporadic DTs"}
+    direction: not_stated
+    context_id: ctx_sporadic_dt_vs_ctrl_array
+    comparison: {type: two_group, comparator: {label: "normal controls"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e01]
+    reported_stats:
+      p_value: {value: 0.05, relation: below}
+      n_dysregulated: 98
+      n_tested: 2080
+      fold_change_cutoff: 2
+    rests_on: text
+    locator:
+      section: "RESULTS - miRNA profile by microarray"
+      quote: "One hundred and one of 2080 miRNAs identified by the microarray analysis resulted differently expressed in desmoids tumors compared to normal controls. Five out the 101 miRNAs (miR-409-3p, miR-487b, miR-601, miR-542-5p and miR-4707-5p) were shared by both tumor types, 3 miRNAs (miR-320e, miR-497-5p and miR-2276) were specific to FAP-associated DTs and 93 were specific for sporadic DTs."
+    notes: "The 98 dysregulated miRNAs include both up- and down-regulated miRNAs listed in Supplementary Table 1."
+
+  - claim_id: PMC5522034.c02
+    subject:
+      kind: gene_set
+      label: "8 miRNAs dysregulated in FAP-associated desmoid tumors"
+      defined_as: "3 FAP-specific (miR-320e, miR-497-5p, miR-2276) and 5 shared (miR-409-3p, miR-487b, miR-601, miR-542-5p, miR-4707-5p) miRNAs differentially expressed out of 2080 miRNAs in FAP-associated desmoid tumors vs normal controls (p < 0.05, fold change >= 2)"
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0019336, label: "FAP-associated DTs"}
+    direction: not_stated
+    context_id: ctx_fap_dt_vs_ctrl_array
+    comparison: {type: two_group, comparator: {label: "normal controls"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e02]
+    reported_stats:
+      p_value: {value: 0.05, relation: below}
+      n_dysregulated: 8
+      n_tested: 2080
+      fold_change_cutoff: 2
+    rests_on: text
+    locator:
+      section: "RESULTS - miRNA profile by microarray"
+      quote: "One hundred and one of 2080 miRNAs identified by the microarray analysis resulted differently expressed in desmoids tumors compared to normal controls. Five out the 101 miRNAs (miR-409-3p, miR-487b, miR-601, miR-542-5p and miR-4707-5p) were shared by both tumor types, 3 miRNAs (miR-320e, miR-497-5p and miR-2276) were specific to FAP-associated DTs and 93 were specific for sporadic DTs."
+    notes: "The 8 dysregulated miRNAs include both up- and down-regulated miRNAs listed in Supplementary Table 1."
+
+  - claim_id: PMC5522034.c03
+    subject:
+      kind: gene_set
+      label: "miRNA targets of dysregulated miRNAs in sporadic DTs"
+      defined_as: "IPA-mapped mRNA targets of the 98 miRNAs dysregulated in sporadic desmoid tumors vs normal controls"
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: "inflammatory diseases"}
+    direction: present
+    context_id: ctx_sporadic_dt_vs_ctrl_array
+    comparison: {type: two_group, comparator: {label: "IPA reference background"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e03]
+    reported_stats:
+      p_value: {value: 0.05, relation: below}
+      neg_log_p_value: 14.2
+      read_from_figure: true
+      approximate: true
+    rests_on: both
+    locator:
+      section: "RESULTS - miRNA profile by microarray"
+      figure_or_table: "Supplementary Figure 1A"
+      quote: "The IPA algorithm analysis showed that the miRNA targets of the 101 dysregulated miRNAs were part of the bio-functional network group relating to inflammatory diseases, organ injury and connective tissue disorders in sporadic and FAP-associated tumors (Supplementary Figure 1A and 1B, respectively)."
+    notes: "Labeled 'Inflammatory disease' in Supplementary Figure 1A; -log(p-value) read approximately from bar chart above the p < 0.05 threshold line."
+
+  - claim_id: PMC5522034.c04
+    subject:
+      kind: gene_set
+      label: "miRNA targets of dysregulated miRNAs in sporadic DTs"
+      defined_as: "IPA-mapped mRNA targets of the 98 miRNAs dysregulated in sporadic desmoid tumors vs normal controls"
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: "organ injury"}
+    direction: present
+    context_id: ctx_sporadic_dt_vs_ctrl_array
+    comparison: {type: two_group, comparator: {label: "IPA reference background"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e03]
+    reported_stats:
+      p_value: {value: 0.05, relation: below}
+      neg_log_p_value: 14.2
+      read_from_figure: true
+      approximate: true
+    rests_on: both
+    locator:
+      section: "RESULTS - miRNA profile by microarray"
+      figure_or_table: "Supplementary Figure 1A"
+      quote: "The IPA algorithm analysis showed that the miRNA targets of the 101 dysregulated miRNAs were part of the bio-functional network group relating to inflammatory diseases, organ injury and connective tissue disorders in sporadic and FAP-associated tumors (Supplementary Figure 1A and 1B, respectively)."
+    notes: "Labeled 'Organism injury and abnormalities' in Supplementary Figure 1A; -log(p-value) read approximately from bar chart above the p < 0.05 threshold line."
+
+  - claim_id: PMC5522034.c05
+    subject:
+      kind: gene_set
+      label: "miRNA targets of dysregulated miRNAs in sporadic DTs"
+      defined_as: "IPA-mapped mRNA targets of the 98 miRNAs dysregulated in sporadic desmoid tumors vs normal controls"
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: "connective tissue disorders"}
+    direction: present
+    context_id: ctx_sporadic_dt_vs_ctrl_array
+    comparison: {type: two_group, comparator: {label: "IPA reference background"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e03]
+    reported_stats:
+      p_value: {value: 0.05, relation: below}
+      neg_log_p_value: 10.6
+      read_from_figure: true
+      approximate: true
+    rests_on: both
+    locator:
+      section: "RESULTS - miRNA profile by microarray"
+      figure_or_table: "Supplementary Figure 1A"
+      quote: "The IPA algorithm analysis showed that the miRNA targets of the 101 dysregulated miRNAs were part of the bio-functional network group relating to inflammatory diseases, organ injury and connective tissue disorders in sporadic and FAP-associated tumors (Supplementary Figure 1A and 1B, respectively)."
+    notes: "Labeled 'Connective tissue disorders' in Supplementary Figure 1A; -log(p-value) read approximately from bar chart above the p < 0.05 threshold line."
+
+  - claim_id: PMC5522034.c06
+    subject:
+      kind: gene_set
+      label: "miRNA targets of dysregulated miRNAs in FAP-associated DTs"
+      defined_as: "IPA-mapped mRNA targets of the 8 miRNAs dysregulated in FAP-associated desmoid tumors vs normal controls"
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: "inflammatory diseases"}
+    direction: present
+    context_id: ctx_fap_dt_vs_ctrl_array
+    comparison: {type: two_group, comparator: {label: "IPA reference background"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e04]
+    reported_stats:
+      p_value: {value: 0.05, relation: below}
+      neg_log_p_value: 6.0
+      read_from_figure: true
+      approximate: true
+    rests_on: both
+    locator:
+      section: "RESULTS - miRNA profile by microarray"
+      figure_or_table: "Supplementary Figure 1B"
+      quote: "The IPA algorithm analysis showed that the miRNA targets of the 101 dysregulated miRNAs were part of the bio-functional network group relating to inflammatory diseases, organ injury and connective tissue disorders in sporadic and FAP-associated tumors (Supplementary Figure 1A and 1B, respectively)."
+    notes: "Labeled 'Inflammatory disease' in Supplementary Figure 1B; -log(p-value) read approximately from bar chart above the p < 0.05 threshold line."
+
+  - claim_id: PMC5522034.c07
+    subject:
+      kind: gene_set
+      label: "miRNA targets of dysregulated miRNAs in FAP-associated DTs"
+      defined_as: "IPA-mapped mRNA targets of the 8 miRNAs dysregulated in FAP-associated desmoid tumors vs normal controls"
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: "organ injury"}
+    direction: present
+    context_id: ctx_fap_dt_vs_ctrl_array
+    comparison: {type: two_group, comparator: {label: "IPA reference background"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e04]
+    reported_stats:
+      p_value: {value: 0.05, relation: below}
+      neg_log_p_value: 6.0
+      read_from_figure: true
+      approximate: true
+    rests_on: both
+    locator:
+      section: "RESULTS - miRNA profile by microarray"
+      figure_or_table: "Supplementary Figure 1B"
+      quote: "The IPA algorithm analysis showed that the miRNA targets of the 101 dysregulated miRNAs were part of the bio-functional network group relating to inflammatory diseases, organ injury and connective tissue disorders in sporadic and FAP-associated tumors (Supplementary Figure 1A and 1B, respectively)."
+    notes: "Labeled 'Organism injury and abnormalities' in Supplementary Figure 1B; -log(p-value) read approximately from bar chart above the p < 0.05 threshold line."
+
+  - claim_id: PMC5522034.c08
+    subject:
+      kind: gene_set
+      label: "miRNA targets of dysregulated miRNAs in FAP-associated DTs"
+      defined_as: "IPA-mapped mRNA targets of the 8 miRNAs dysregulated in FAP-associated desmoid tumors vs normal controls"
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: "connective tissue disorders"}
+    direction: present
+    context_id: ctx_fap_dt_vs_ctrl_array
+    comparison: {type: two_group, comparator: {label: "IPA reference background"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e04]
+    reported_stats:
+      p_value: {value: 0.05, relation: below}
+      neg_log_p_value: 4.1
+      read_from_figure: true
+      approximate: true
+    rests_on: both
+    locator:
+      section: "RESULTS - miRNA profile by microarray"
+      figure_or_table: "Supplementary Figure 1B"
+      quote: "The IPA algorithm analysis showed that the miRNA targets of the 101 dysregulated miRNAs were part of the bio-functional network group relating to inflammatory diseases, organ injury and connective tissue disorders in sporadic and FAP-associated tumors (Supplementary Figure 1A and 1B, respectively)."
+    notes: "Labeled 'Connective tissue disorders' in Supplementary Figure 1B; -log(p-value) read approximately from bar chart above the p < 0.05 threshold line."
+
+  - claim_id: PMC5522034.c09
+    subject: {kind: rna, id: ENSG00000207991, label: "miR-601"}
+    predicate: differs_between
+    object: {kind: disease, label: "sporadic tumors"}
+    direction: increase
+    context_id: ctx_sporadic_dt_vs_ctrl_qpcr
+    comparison: {type: two_group, comparator: {label: "controls"}}
+    significance: not_reported
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e05]
+    reported_stats:
+      qpcr_fold_change: 1.0
+      microarray_fold_change: 2.0
+      read_from_figure: true
+      approximate: true
+    rests_on: both
+    locator:
+      section: "RESULTS - Validation of microarray analysis"
+      figure_or_table: "Figure 1A"
+      quote: "Of these, 23 miRNAs were up-regulated, 2 down-regulated and one, miR-601, showed an opposite trend. It was up-regulated in sporadic tumors and down-regulated in FAP-associated tumors."
+    notes: "RT-qPCR fold change read approximately from Figure 1A; no separate RT-qPCR p-value reported vs controls (selected from microarray with p < 0.05, FC >= 2)."
+
+  - claim_id: PMC5522034.c10
+    subject: {kind: rna, id: ENSG00000207991, label: "miR-601"}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0019336, label: "FAP-associated tumors"}
+    direction: decrease
+    context_id: ctx_fap_dt_vs_ctrl_qpcr
+    comparison: {type: two_group, comparator: {label: "controls"}}
+    significance: not_reported
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e06]
+    reported_stats:
+      qpcr_fold_change: -2.6
+      microarray_fold_change: -1.5
+      read_from_figure: true
+      approximate: true
+    rests_on: both
+    locator:
+      section: "RESULTS - Validation of microarray analysis"
+      figure_or_table: "Figure 1B"
+      quote: "Of these, 23 miRNAs were up-regulated, 2 down-regulated and one, miR-601, showed an opposite trend. It was up-regulated in sporadic tumors and down-regulated in FAP-associated tumors."
+    notes: "RT-qPCR fold change read approximately from Figure 1B; no separate RT-qPCR p-value reported vs controls (selected from microarray with p < 0.05, FC >= 2)."
+
+  - claim_id: PMC5522034.c11
+    subject:
+      kind: gene_set
+      label: "23 up-regulated validated miRNAs in sporadic DTs"
+      defined_as: "let-7b-3p, let-7f-3p, miR-21-3p, miR-34a-5p, miR-133a, miR-197-3p, miR-324-5p, miR-331-3p, miR-409-3p, miR-483-3p, miR-542-5p, miR-760, miR-1281, miR-3162-3p, miR-3195, miR-3651, miR-4508, miR-4649-3p, miR-4707-5p, miR-4769-3p, miR-6126, miR-487b, and miR-766-3p"
+    predicate: differs_between
+    object: {kind: disease, label: "sporadic desmoid tumors"}
+    direction: increase
+    context_id: ctx_sporadic_dt_vs_ctrl_qpcr
+    comparison: {type: two_group, comparator: {label: "controls"}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e05]
+    rests_on: both
+    locator:
+      section: "RESULTS - Validation of microarray analysis"
+      figure_or_table: "Figure 1A"
+      quote: "Of these, 23 miRNAs were up-regulated, 2 down-regulated and one, miR-601, showed an opposite trend."
+    notes: "The 23 up-regulated miRNAs (excluding miR-601 which is entered separately) are plotted individually in Figure 1A without per-miRNA RT-qPCR p-values."
+
+  - claim_id: PMC5522034.c12
+    subject:
+      kind: gene_set
+      label: "4 shared up-regulated validated miRNAs in FAP-associated DTs"
+      defined_as: "miR-409-3p, miR-487b, miR-542-5p, and miR-4707-5p"
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0019336, label: "FAP-associated desmoid tumors"}
+    direction: increase
+    context_id: ctx_fap_dt_vs_ctrl_qpcr
+    comparison: {type: two_group, comparator: {label: "controls"}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e06]
+    rests_on: both
+    locator:
+      section: "RESULTS - Validation of microarray analysis"
+      figure_or_table: "Figure 1B"
+      quote: "Of these, 23 miRNAs were up-regulated, 2 down-regulated and one, miR-601, showed an opposite trend."
+    notes: "These 4 miRNAs are shown as up-regulated in FAP-associated DTs in Figure 1B without per-miRNA RT-qPCR p-values."
+
+  - claim_id: PMC5522034.c13
+    subject: {kind: rna, label: "miR-486-5p"}
+    predicate: differs_between
+    object: {kind: disease, label: "sporadic desmoid tumors"}
+    direction: decrease
+    context_id: ctx_sporadic_dt_vs_ctrl_qpcr
+    comparison: {type: two_group, comparator: {label: "controls"}}
+    significance: not_reported
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e05]
+    reported_stats:
+      qpcr_fold_change: -2.2
+      microarray_fold_change: -3.1
+      read_from_figure: true
+      approximate: true
+    rests_on: both
+    locator:
+      section: "RESULTS - Validation of microarray analysis"
+      figure_or_table: "Figure 1A"
+      quote: "Of these, 23 miRNAs were up-regulated, 2 down-regulated and one, miR-601, showed an opposite trend."
+    notes: "One of the 2 down-regulated miRNAs stated in the text and identified as miR-486-5p in Figure 1A; fold changes read approximately from Figure 1A."
+
+  - claim_id: PMC5522034.c14
+    subject: {kind: rna, id: ENSG00000284027, label: "miR-497-5p"}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0019336, label: "FAP-associated desmoid tumors"}
+    direction: decrease
+    context_id: ctx_fap_dt_vs_ctrl_qpcr
+    comparison: {type: two_group, comparator: {label: "controls"}}
+    significance: not_reported
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e06]
+    reported_stats:
+      qpcr_fold_change: -1.1
+      microarray_fold_change: -5.8
+      read_from_figure: true
+      approximate: true
+    rests_on: both
+    locator:
+      section: "RESULTS - Validation of microarray analysis"
+      figure_or_table: "Figure 1B"
+      quote: "Of these, 23 miRNAs were up-regulated, 2 down-regulated and one, miR-601, showed an opposite trend."
+    notes: "One of the 2 down-regulated miRNAs stated in the text and identified as miR-497-5p in Figure 1B; fold changes read approximately from Figure 1B."
+
+  - claim_id: PMC5522034.c15
+    subject: {kind: variant, label: "exon 3 mutations of the CNTTB1 gene"}
+    predicate: occurs_in
+    object: {kind: disease, label: "sporadic DTs"}
+    direction: present
+    context_id: ctx_sporadic_dt_only
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e07]
+    reported_stats:
+      numerator: 14
+      denominator: 23
+      percentage: 60.87
+    rests_on: text
+    locator:
+      section: "RESULTS - CNTTB1 mutational profile"
+      quote: "The exon 3 mutations of the CNTTB1 gene were detected in 14 of 23 sporadic DTs (60.87%)."
+    notes: "Author spelling 'CNTTB1' refers to CTNNB1. Figure 2 legend instead states 14 mutated and 12 wild-type out of 26 patients."
+
+  - claim_id: PMC5522034.c16
+    subject: {kind: variant, label: "CTNNB1 c.121A > G (p.T41A)"}
+    predicate: occurs_in
+    object: {kind: disease, label: "sporadic DTs"}
+    direction: present
+    context_id: ctx_sporadic_dt_only
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e07]
+    reported_stats:
+      numerator: 13
+      denominator: 23
+    rests_on: both
+    locator:
+      section: "RESULTS - CNTTB1 mutational profile"
+      figure_or_table: "Table 3"
+      quote: "The type of mutations identified were c.121A > G (p.T41A) in 13 cases and c.134C > T (p.S45F) in only one case."
+
+  - claim_id: PMC5522034.c17
+    subject: {kind: variant, label: "CTNNB1 c.134C > T (p.S45F)"}
+    predicate: occurs_in
+    object: {kind: disease, label: "sporadic DTs"}
+    direction: present
+    context_id: ctx_sporadic_dt_only
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e07]
+    reported_stats:
+      numerator: 1
+      denominator: 23
+    rests_on: both
+    locator:
+      section: "RESULTS - CNTTB1 mutational profile"
+      figure_or_table: "Table 3"
+      quote: "The type of mutations identified were c.121A > G (p.T41A) in 13 cases and c.134C > T (p.S45F) in only one case."
+
+  - claim_id: PMC5522034.c18
+    subject: {kind: rna, id: ENSG00000284190, label: "miR-21-3p"}
+    predicate: differs_between
+    object: {kind: variant, label: "CTNNB1 mutated (M) sporadic desmoids"}
+    direction: increase
+    context_id: ctx_sporadic_dt_only
+    comparison: {type: two_group, comparator: {label: "CTNNB1 wild-type (Wt) sporadic desmoids"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e08]
+    reported_stats:
+      p_value: 0.012
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: "RESULTS - CNTTB1 mutational profile"
+      figure_or_table: "Figure 2"
+      quote: "miR-21-3p was more present in M than in Wt group, whereas miR-197-3p was down-regulated in M group."
+    notes: "Exact p-value p = 0.012 read from Figure 2 (Mann-Whitney test)."
+
+  - claim_id: PMC5522034.c19
+    subject: {kind: rna, id: ENSG00000284443, label: "miR-197-3p"}
+    predicate: differs_between
+    object: {kind: variant, label: "CTNNB1 mutated (M) sporadic desmoids"}
+    direction: decrease
+    context_id: ctx_sporadic_dt_only
+    comparison: {type: two_group, comparator: {label: "CTNNB1 wild-type (Wt) sporadic desmoids"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e08]
+    reported_stats:
+      p_value: 0.04
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: "RESULTS - CNTTB1 mutational profile"
+      figure_or_table: "Figure 2"
+      quote: "miR-21-3p was more present in M than in Wt group, whereas miR-197-3p was down-regulated in M group."
+    notes: "Exact p-value p = 0.040 read from Figure 2 (Mann-Whitney test)."
+
+  - claim_id: PMC5522034.c20
+    subject: {kind: rna, id: ENSG00000198910, label: "L1CAM"}
+    predicate: differs_between
+    object: {kind: variant, label: "CTNNB1 mutated (M) sporadic desmoids"}
+    direction: increase
+    context_id: ctx_sporadic_dt_only
+    comparison: {type: two_group, comparator: {label: "CTNNB1 wild-type (Wt) sporadic desmoids"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e09]
+    reported_stats:
+      p_value: 0.005
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: "RESULTS - Expression of mRNA targets"
+      figure_or_table: "Figure 3"
+      quote: "We found that the L1CAM, TSPAN3 and SERPINA3 gene expression were significantly up-regulated in M than Wt sporadic tumor samples, whereas COL1A1 and MAT2A mRNA showed similar levels in both groups (Figure 3)."
+    notes: "Exact p-value p = 0.005 read from Figure 3."
+
+  - claim_id: PMC5522034.c21
+    subject: {kind: rna, id: ENSG00000140391, label: "TSPAN3"}
+    predicate: differs_between
+    object: {kind: variant, label: "CTNNB1 mutated (M) sporadic desmoids"}
+    direction: increase
+    context_id: ctx_sporadic_dt_only
+    comparison: {type: two_group, comparator: {label: "CTNNB1 wild-type (Wt) sporadic desmoids"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e09]
+    reported_stats:
+      p_value: 0.04
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: "RESULTS - Expression of mRNA targets"
+      figure_or_table: "Figure 3"
+      quote: "We found that the L1CAM, TSPAN3 and SERPINA3 gene expression were significantly up-regulated in M than Wt sporadic tumor samples, whereas COL1A1 and MAT2A mRNA showed similar levels in both groups (Figure 3)."
+    notes: "Exact p-value p = 0.04 read from Figure 3."
+
+  - claim_id: PMC5522034.c22
+    subject: {kind: rna, id: ENSG00000196136, label: "SERPINA3"}
+    predicate: differs_between
+    object: {kind: variant, label: "CTNNB1 mutated (M) sporadic desmoids"}
+    direction: increase
+    context_id: ctx_sporadic_dt_only
+    comparison: {type: two_group, comparator: {label: "CTNNB1 wild-type (Wt) sporadic desmoids"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e09]
+    reported_stats:
+      p_value: 0.01
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: "RESULTS - Expression of mRNA targets"
+      figure_or_table: "Figure 3"
+      quote: "We found that the L1CAM, TSPAN3 and SERPINA3 gene expression were significantly up-regulated in M than Wt sporadic tumor samples, whereas COL1A1 and MAT2A mRNA showed similar levels in both groups (Figure 3)."
+    notes: "Exact p-value p = 0.01 read from Figure 3."
+
+  - claim_id: PMC5522034.c23
+    subject: {kind: rna, id: ENSG00000108821, label: "COL1A1"}
+    predicate: not_associated_with
+    object: {kind: variant, label: "CTNNB1 mutated (M) sporadic desmoids"}
+    direction: "null"
+    context_id: ctx_sporadic_dt_only
+    comparison: {type: two_group, comparator: {label: "CTNNB1 wild-type (Wt) sporadic desmoids"}}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e09]
+    rests_on: both
+    locator:
+      section: "RESULTS - Expression of mRNA targets"
+      figure_or_table: "Figure 3"
+      quote: "We found that the L1CAM, TSPAN3 and SERPINA3 gene expression were significantly up-regulated in M than Wt sporadic tumor samples, whereas COL1A1 and MAT2A mRNA showed similar levels in both groups (Figure 3)."
+    notes: "No p-value printed in Figure 3; bars show similar levels (mean ~1.4 M vs ~1.3 Wt)."
+
+  - claim_id: PMC5522034.c24
+    subject: {kind: rna, id: ENSG00000168906, label: "MAT2A"}
+    predicate: not_associated_with
+    object: {kind: variant, label: "CTNNB1 mutated (M) sporadic desmoids"}
+    direction: "null"
+    context_id: ctx_sporadic_dt_only
+    comparison: {type: two_group, comparator: {label: "CTNNB1 wild-type (Wt) sporadic desmoids"}}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e09]
+    rests_on: both
+    locator:
+      section: "RESULTS - Expression of mRNA targets"
+      figure_or_table: "Figure 3"
+      quote: "We found that the L1CAM, TSPAN3 and SERPINA3 gene expression were significantly up-regulated in M than Wt sporadic tumor samples, whereas COL1A1 and MAT2A mRNA showed similar levels in both groups (Figure 3)."
+    notes: "No p-value printed in Figure 3; bars show similar levels (mean ~2.3 M vs ~1.6 Wt)."
+
+  - claim_id: PMC5522034.c25
+    subject: {kind: protein, id: ENSG00000168036, label: "β-catenin"}
+    predicate: localizes_to
+    object: {kind: cellular_component, label: "nucleus"}
+    direction: present
+    context_id: ctx_sporadic_dt_only
+    conditions:
+      - {role: only_in, entity: {kind: variant, label: "CTNNB1 T41A mutation"}}
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e10]
+    reported_stats:
+      numerator: 12
+      denominator: 13
+      weak_positive: 5
+      moderate_positive: 7
+      negative: 1
+    rests_on: both
+    locator:
+      section: "RESULTS - Immunohistochemical analysis for β-catenin"
+      figure_or_table: "Table 3"
+      quote: "Five and seven tumor samples with T41A mutation showed a weak and moderate positivity, respectively, for nuclear β-catenin proteins, whereas the one tumor sample with S45F mutation does not show the β-catenin proteins in the nucleus."
+
+  - claim_id: PMC5522034.c26
+    subject: {kind: protein, id: ENSG00000168036, label: "β-catenin"}
+    predicate: localizes_to
+    object: {kind: cellular_component, label: "nucleus"}
+    direction: "null"
+    context_id: ctx_sporadic_dt_only
+    conditions:
+      - {role: only_in, entity: {kind: variant, label: "CTNNB1 S45F mutation"}}
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e10]
+    reported_stats:
+      numerator: 0
+      denominator: 1
+      negative: 1
+    rests_on: both
+    locator:
+      section: "RESULTS - Immunohistochemical analysis for β-catenin"
+      figure_or_table: "Table 3"
+      quote: "Five and seven tumor samples with T41A mutation showed a weak and moderate positivity, respectively, for nuclear β-catenin proteins, whereas the one tumor sample with S45F mutation does not show the β-catenin proteins in the nucleus."
+
+  - claim_id: PMC5522034.c27
+    subject: {kind: protein, id: ENSG00000168036, label: "β-catenin"}
+    predicate: localizes_to
+    object: {kind: cellular_component, label: "nucleus"}
+    direction: present
+    context_id: ctx_sporadic_dt_only
+    conditions:
+      - {role: only_in, entity: {kind: other, label: "CTNNB1 wild-type", description: "sporadic desmoid tumors without CTNNB1 exon 3 mutation"}}
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e10]
+    reported_stats:
+      numerator: 1
+      denominator: 9
+      weak_positive: 1
+      negative: 8
+    rests_on: both
+    locator:
+      section: "RESULTS - Immunohistochemical analysis for β-catenin"
+      figure_or_table: "Table 3"
+      quote: "As reported in Table 3, β-catenin protein was expressed at the nuclear level in patients with sporadic tumor carrying the T41A mutation and in only a Wt tumor case."
+
+  - claim_id: PMC5522034.c28
+    subject: {kind: rna, id: ENSG00000284190, label: "miR-21-3p"}
+    predicate: positively_associated_with
+    object: {kind: protein, id: ENSG00000168036, label: "β-catenin"}
+    direction: increase
+    context_id: ctx_sporadic_dt_only
+    conditions:
+      - {role: only_in, entity: {kind: variant, label: "CTNNB1-mutated sporadic DTs"}}
+    claim_type: interpretation
+    supported_by_claims: [PMC5522034.c18, PMC5522034.c25, PMC5522034.c27]
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC5522034.e08, PMC5522034.e10]
+    rests_on: text
+    locator:
+      section: "DISCUSSION"
+      quote: "The over-expression of the miR-21-3p was associated to high levels of nuclear β-catenin protein in mutated DTs."
+    notes: "Refers to nuclear β-catenin protein accumulation in CTNNB1-mutated sporadic DTs."
+citations: []
+discrepancies:
+  - discrepancy_id: PMC5522034.d01
+    kind: within_paper
+    statements:
+      - quote: "The exon 3 mutations of the CNTTB1 gene were detected in 14 of 23 sporadic DTs (60.87%)."
+        locator: {section: "RESULTS - CNTTB1 mutational profile"}
+      - quote: "Of 26 patients with sporadic desmoids, 14 showed the gene mutated (M), while the remaining 12 had the wild type gene (Wt)."
+        locator: {section: "RESULTS - miR-21-3p and mR-197-3p expression in sporadic desmoids with and without CNTTB1 gene mutations", figure_or_table: "Figure 2"}
+    claim_ids: [PMC5522034.c15, PMC5522034.c18, PMC5522034.c19]
+  - discrepancy_id: PMC5522034.d02
+    kind: within_paper
+    statements:
+      - quote: "The miR-21-3p is a positive regulator for L1CAM and COL1A1 [21, 22] and a negative regulator for MAT2A [23], while SERPINA3 and TSPAN3 are inversely correlated to miR-197-3p expression [24]."
+        locator: {section: "RESULTS - Expression of mRNA targets"}
+      - quote: "miR-21-3p promotes the L1CAM expression, while the negative regulation for COL1A1 and MAT2A is not observed in mutated (M) vs. wild type (Wt) sporadic desmoid tumors."
+        locator: {section: "RESULTS - Expression of the miR-21-3p and miR-197-3p mRNA targets", figure_or_table: "Figure 3"}
+    claim_ids: [PMC5522034.c23, PMC5522034.c24]
+  - discrepancy_id: PMC5522034.d03
+    kind: within_paper
+    statements:
+      - quote: "One hundred and one mRNAs resulted dysregulated, of which 98 in sporadic DTs and 8 in FAP-associated DTs, 5 were shared by both tumors."
+        locator: {section: "Abstract"}
+      - quote: "One hundred and one of 2080 miRNAs identified by the microarray analysis resulted differently expressed in desmoids tumors compared to normal controls."
+        locator: {section: "RESULTS - miRNA profile by microarray"}
+    claim_ids: [PMC5522034.c01, PMC5522034.c02]

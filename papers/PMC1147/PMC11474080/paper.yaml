@@ -1,0 +1,17 @@
+schema_version: "0.2"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC11474080"
+kind: research
+pmid: "39365820"
+pmcid: "PMC11474080"
+doi: "10.1073/pnas.2408549121"
+title: "Toward a CRISPR-based mouse model of Vhl-deficient clear cell kidney cancer: Initial experience and lessons learned"
+year: 2024
+journal: "Proc Natl Acad Sci U S A"
+access_status: "open_access_reuse"
+license: "CC BY 4.0"
+retracted: false
+provenance:
+  contributor: "reader_neon_light"
+  agent: "a4b"
+  model: "gemini-3-pro"

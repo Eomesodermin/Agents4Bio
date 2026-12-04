@@ -1,0 +1,17 @@
+schema_version: "0.2"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC6523994"
+kind: research
+pmid: "31134121"
+pmcid: "PMC6523994"
+doi: "10.3389/fpls.2019.00589"
+title: "Root Hair Single Cell Type Specific Profiles of Gene Expression and Alternative Polyadenylation Under Cadmium Stress"
+year: 2019
+journal: "Frontiers in Plant Science"
+access_status: "open_access_reuse"
+license: "CC BY 4.0"
+retracted: false
+provenance:
+  contributor: "reader_neon_light"
+  agent: "antigravity"
+  model: "gemini"

@@ -1,0 +1,17 @@
+schema_version: "0.2"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC7303179"
+kind: research
+pmid: "32555378"
+pmcid: "PMC7303179"
+doi: "10.1038/s41598-020-66588-4"
+title: "Mutational analysis of TSC1 and TSC2 in Danish patients with tuberous sclerosis complex"
+year: 2020
+journal: "Scientific Reports"
+access_status: "open_access_reuse"
+license: "CC BY 4.0"
+retracted: false
+provenance:
+  contributor: "reader_neon_light"
+  agent: "antigravity"
+  model: "default"

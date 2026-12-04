@@ -1,0 +1,201 @@
+schema_version: "0.2"
+paper_id: "PMC6523994"
+models:
+  - model_id: m_adf8_intact
+    taxon: NCBITaxon:3702
+    perturbations:
+      - action: other
+        entity:
+          kind: other
+          label: "ADF8p:NTF/ACT2p:BirA"
+          description: "transgenic root-hair-specific nuclear GFP reporter construct for FACS isolation"
+    delivery:
+      mode: germline
+    models_disease: []
+  - model_id: m_gl2_intact
+    taxon: NCBITaxon:3702
+    perturbations:
+      - action: other
+        entity:
+          kind: other
+          label: "GL2p:NTF/ACT2p:BirA"
+          description: "transgenic non-hair-epidermal-specific nuclear GFP reporter construct for FACS isolation"
+    delivery:
+      mode: germline
+    models_disease: []
+contexts:
+  - context_id: ctx_col0_root
+    taxon: NCBITaxon:3702
+    strain_or_population: "Col-0 (CS60000)"
+    anatomy:
+      - kind: anatomy
+        label: "primary root"
+    cell_type: []
+    model_system: plant_whole_organism
+    sex: not_reported
+    age_or_stage: "5-day-old seedlings"
+  - context_id: ctx_col0_root_tip
+    taxon: NCBITaxon:3702
+    strain_or_population: "Col-0 (CS60000)"
+    anatomy:
+      - kind: anatomy
+        label: "root tip"
+    cell_type:
+      - kind: cell_type
+        label: "root hair"
+    model_system: plant_whole_organism
+    sex: not_reported
+    age_or_stage: "5-day-old seedlings"
+  - context_id: ctx_root_hair
+    model_id: m_adf8_intact
+    taxon: NCBITaxon:3702
+    strain_or_population: "Col-0 (ADF8p:NTF/ACT2p:BirA)"
+    anatomy:
+      - kind: anatomy
+        label: "root"
+    cell_type:
+      - kind: cell_type
+        label: "root hair cell"
+    model_system: plant_whole_organism
+    sex: not_reported
+    age_or_stage: "5-day-old seedlings"
+  - context_id: ctx_non_hair
+    model_id: m_gl2_intact
+    taxon: NCBITaxon:3702
+    strain_or_population: "Col-0 (GL2p:NTF/ACT2p:BirA)"
+    anatomy:
+      - kind: anatomy
+        label: "root"
+    cell_type:
+      - kind: cell_type
+        label: "non-hair epidermal cell"
+    model_system: plant_whole_organism
+    sex: not_reported
+    age_or_stage: "5-day-old seedlings"
+  - context_id: ctx_wrt
+    taxon: NCBITaxon:3702
+    strain_or_population: "Col-0 (CS60000)"
+    anatomy:
+      - kind: anatomy
+        label: "whole root tip"
+    cell_type: []
+    model_system: plant_whole_organism
+    sex: not_reported
+    age_or_stage: "5-day-old seedlings"
+experiments:
+  - experiment_id: PMC6523994.e01
+    locator: "Figure 1"
+    assay: "UNRESOLVED:root length measurement"
+    design: controlled_laboratory_experiment
+    context_id: ctx_col0_root
+    variable:
+      action: treatment
+      entity:
+        kind: chemical
+        id: "CHEBI:35456"
+        label: "CdCl2"
+      dose:
+        value: 100
+        unit: "uM"
+      delivery:
+        mode: systemic
+    reported_n: "35-40 seedlings per experiment (4 repeats)"
+    reported_unit: plant
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: PMC6523994.e02
+    locator: "Figure 2"
+    assay: "OBI:0002119"
+    design: controlled_laboratory_experiment
+    context_id: ctx_col0_root_tip
+    variable:
+      action: treatment
+      entity:
+        kind: chemical
+        id: "CHEBI:35456"
+        label: "CdCl2"
+      dose:
+        value: 100
+        unit: "uM"
+      delivery:
+        mode: systemic
+    reported_n: "not_reported"
+    reported_unit: not_reported
+    data_availability:
+      kind: not_deposited
+      accession_or_file: null
+  - experiment_id: PMC6523994.e03
+    locator: "Figure 4, Figure 5, Figure 6, Figure 7A, Table S2, Table S3"
+    assay: "EFO:0008851"
+    design: cross_sectional
+    context_id: ctx_root_hair
+    reported_n: 3
+    reported_unit: population
+    data_availability:
+      kind: deposited_accession
+      accession_or_file: "PRJNA477396"
+    datasets:
+      - dataset_id: PRJNA477396
+        repository: "NCBI SRA"
+        use: deposited
+        described_as: "PAT-Seq libraries of FACS-sorted root hair cells (ADF8p:NTF/ACT2p:BirA), non-hair epidermal cells (GL2p:NTF/ACT2p:BirA), and whole root tip (Col-0) at 0 h (3 biological replicates)"
+        source_kind: repository
+        locatable: true
+  - experiment_id: PMC6523994.e04
+    locator: "Figure 4, Figure 5, Figure 6, Figure 7B, Table S2, Table S3"
+    assay: "EFO:0008851"
+    design: controlled_laboratory_experiment
+    context_id: ctx_root_hair
+    variable:
+      action: treatment
+      entity:
+        kind: chemical
+        id: "CHEBI:35456"
+        label: "CdCl2"
+      dose:
+        value: 100
+        unit: "uM"
+      delivery:
+        mode: systemic
+    reported_n: 3
+    reported_unit: population
+    data_availability:
+      kind: deposited_accession
+      accession_or_file: "PRJNA477396"
+    datasets:
+      - dataset_id: PRJNA477396
+        repository: "NCBI SRA"
+        use: deposited
+        described_as: "PAT-Seq libraries of FACS-sorted root hair cells (ADF8p:NTF/ACT2p:BirA), non-hair epidermal cells (GL2p:NTF/ACT2p:BirA), and whole root tip (Col-0) after 24, 48, and 72 h of 100 uM CdCl2 (3 biological replicates)"
+        source_kind: repository
+        locatable: true
+  - experiment_id: PMC6523994.e05
+    locator: "Results, Supplementary Figure S2"
+    assay: "EFO:0008851"
+    design: in_silico_reanalysis
+    context_id: ctx_root_hair
+    reported_n: 3
+    reported_unit: population
+    data_availability:
+      kind: deposited_accession
+      accession_or_file: "PRJNA477396"
+    datasets:
+      - dataset_id: PRJNA477396
+        repository: "NCBI SRA"
+        use: deposited
+        described_as: "PAT-Seq libraries of FACS-sorted 5-day-old root hair cells vs whole root tip"
+        source_kind: repository
+        locatable: true
+      - use: reused
+        described_as: "published root hair enriched genes by tiling array (Deal and Henikoff, 2010)"
+        source_kind: repository
+        locatable: false
+      - use: reused
+        described_as: "published root hair enriched genes by microarray (Becker et al., 2014)"
+        source_kind: repository
+        locatable: false
+      - use: reused
+        described_as: "published root hair enriched genes by RNA-Seq (Lan et al., 2013)"
+        source_kind: repository
+        locatable: false

@@ -10,3 +10,4 @@ Model: <model>
 Run log: for each main finding, entered, entered with a loss, or left out, and why.
 
 Blocked (only if you stopped): the step, one heading from docs/JOIN.md, and the reason.
+If the model declined the paper, also the model and any request ID, and close this pull request.

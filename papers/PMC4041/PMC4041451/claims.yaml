@@ -1,0 +1,2673 @@
+schema_version: "0.2"
+paper_id: "PMC4041451"
+claims:
+  - claim_id: P4041451.c01
+    subject:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    predicate: increases
+    object:
+      kind: protein
+      id: ENSG00000103197
+      label: TSC2
+    direction: increase
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: vector control clone V
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e01]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1A"
+      quote: "Following transfection of the pcDNA3.1(+)/TSC2 construct in KB cells and G418 selection, we identified three TSC2 overexpressing clones (viz., G, C and P), using western blotting and RT-PCR (Figure 1A and B)."
+    notes: "Clones G, C, and P show increased 200 kDa TSC2 protein relative to vector clone V and parental KB cells; clones L and Q in Figure 1A are unmarked and not claimed as overexpressing."
+
+  - claim_id: P4041451.c02
+    subject:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    predicate: increases
+    object:
+      kind: rna
+      id: ENSG00000103197
+      label: TSC2
+    direction: increase
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: vector control clone V
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e02]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1B"
+      quote: "Following transfection of the pcDNA3.1(+)/TSC2 construct in KB cells and G418 selection, we identified three TSC2 overexpressing clones (viz., G, C and P), using western blotting and RT-PCR (Figure 1A and B)."
+
+  - claim_id: P4041451.c03
+    subject:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    predicate: increases
+    object:
+      kind: rna
+      id: ENSG00000103197
+      label: TSC2
+    direction: increase
+    context_id: ctx_kb_tsc2_oe
+    qualifiers:
+      amplicons: "TSC2 transcription activation domain (TAD) 1 and 2"
+    comparison:
+      type: two_group
+      comparator:
+        label: vector clone V
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e02]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1C"
+      quote: "These two clones also showed an increased expression of TSC2 transcription activation domain (TAD) 1 and 2 in comparison to the vector clone V (Figure 1C)."
+
+  - claim_id: P4041451.c04
+    subject:
+      kind: protein
+      id: ENSG00000103197
+      label: TSC2
+    predicate: localizes_to
+    object:
+      kind: cellular_component
+      label: cytoplasm
+    direction: increase
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: vector clone V
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [P4041451.e03]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1D"
+      quote: "Further, the immunofluorescence analysis showed an increased expression of TSC2 in the cytoplasm as well as in the nucleus of cells from clones P and G in comparison to the vector clone V (Figure 1D)."
+
+  - claim_id: P4041451.c05
+    subject:
+      kind: protein
+      id: ENSG00000103197
+      label: TSC2
+    predicate: localizes_to
+    object:
+      kind: cellular_component
+      label: nucleus
+    direction: increase
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: vector clone V
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [P4041451.e03]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1D"
+      quote: "Further, the immunofluorescence analysis showed an increased expression of TSC2 in the cytoplasm as well as in the nucleus of cells from clones P and G in comparison to the vector clone V (Figure 1D)."
+
+  - claim_id: P4041451.c06
+    subject:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    predicate: decreases
+    object:
+      kind: rna
+      id: ENSG00000124882
+      label: EREG
+    direction: decrease
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: vector control clone V
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e04]
+    reported_stats:
+      clone_p_value: -4.75
+      clone_g_value: -3.49
+      p_value:
+        value: 0.05
+        relation: below
+      clone_p_p_value: 0.03535542
+      clone_g_p_value: 0.02448029
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Supplementary Table S7"
+      quote: "Our interest in analyzing the genes regulated by TSC2 was directed at delineating its nuclear function (transcription), which drew our attention to the gene EREG (Epiregulin) as it was drastically downregulated in microarray experiments (−4.75-fold in clone P and −3.49 -fold in clone G) (Supplementary Table S7)."
+    notes: "The text calls -4.75 and -3.49 fold changes; Supplementary Table S5 notes the values are log2(Cy5/Cy3) ratios. EREG was the most downregulated gene in the microarray."
+
+  - claim_id: P4041451.c07
+    subject:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    predicate: increases
+    object:
+      kind: rna
+      id: ENSG00000047617
+      label: ANO2
+    direction: increase
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: vector clone V
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e04]
+    reported_stats:
+      clone_p_value: 3.67
+      clone_g_value: 2.16
+      clone_p_p_value: 0.013904903552674147
+      clone_g_p_value: 0.0148699
+      p_value:
+        value: 0.05
+        relation: below
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Supplementary Table S6"
+      quote: "As observed in microarray experiments, ANO2 and MAPK4 were significantly upregulated, and EREG and UCA1 were significantly downregulated in TSC2 overexpressing clones P and G as compared to the vector clone V."
+    notes: "Exact log2(Cy5/Cy3) values and per-clone p-values are from Supplementary Table S6."
+
+  - claim_id: P4041451.c08
+    subject:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    predicate: increases
+    object:
+      kind: rna
+      id: ENSG00000141639
+      label: MAPK4
+    direction: increase
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: vector clone V
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e04]
+    reported_stats:
+      clone_p_value: 2.29
+      clone_g_value: 1.26
+      clone_p_p_value: 0.017898455661804518
+      clone_g_p_value: 0.030616717
+      p_value:
+        value: 0.05
+        relation: below
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Supplementary Table S6"
+      quote: "As observed in microarray experiments, ANO2 and MAPK4 were significantly upregulated, and EREG and UCA1 were significantly downregulated in TSC2 overexpressing clones P and G as compared to the vector clone V."
+    notes: "Exact log2(Cy5/Cy3) values and per-clone p-values are from Supplementary Table S6."
+
+  - claim_id: P4041451.c09
+    subject:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    predicate: decreases
+    object:
+      kind: rna
+      id: ENSG00000214049
+      label: UCA1
+    direction: decrease
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: vector clone V
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e04]
+    reported_stats:
+      clone_p_value: -3.14
+      clone_g_value: -1.84
+      clone_p_p_value: 0.011227116706471358
+      clone_g_p_value: 0.007872554
+      p_value:
+        value: 0.05
+        relation: below
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Supplementary Table S7"
+      quote: "As observed in microarray experiments, ANO2 and MAPK4 were significantly upregulated, and EREG and UCA1 were significantly downregulated in TSC2 overexpressing clones P and G as compared to the vector clone V."
+    notes: "Exact log2(Cy5/Cy3) values and per-clone p-values are from Supplementary Table S7."
+
+  - claim_id: P4041451.c10
+    subject:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    predicate: increases
+    object:
+      kind: rna
+      id: ENSG00000131711
+      label: MAP1B
+    direction: increase
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: vector clone V
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e04]
+    reported_stats:
+      clone_p_value: 1.93
+      clone_g_value: 1.74
+      clone_p_p_value: 0.023566005600172982
+      clone_g_p_value: 0.041693665
+      p_value:
+        value: 0.05
+        relation: below
+    rests_on: figure
+    locator:
+      section: Discussion
+      figure_or_table: "Supplementary Table S6"
+      quote: "Interestingly, two of the genes, MAP1B (Supplementary Table S6) and CCND1 (Supplementary Table S10), found in our study were also identified as TSC2 regulated genes by Sen et al. (12)."
+    notes: "Direction and statistics come from Supplementary Table S6; Discussion states only that MAP1B was regulated."
+
+  - claim_id: P4041451.c11
+    subject:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    predicate: decreases
+    object:
+      kind: rna
+      id: ENSG00000110092
+      label: CCND1
+    direction: decrease
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: vector clone V
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e04]
+    reported_stats:
+      clone_p_value: -0.46
+      clone_g_value: -0.75
+      clone_p_p_value: 0.008808556737997984
+      clone_g_p_value: 0.02052278957331263
+      p_value:
+        value: 0.05
+        relation: below
+    rests_on: figure
+    locator:
+      section: Discussion
+      figure_or_table: "Supplementary Table S10"
+      quote: "Interestingly, two of the genes, MAP1B (Supplementary Table S6) and CCND1 (Supplementary Table S10), found in our study were also identified as TSC2 regulated genes by Sen et al. (12)."
+    notes: "Direction and statistics come from Supplementary Table S10; Discussion states only that CCND1 was regulated."
+
+  - claim_id: P4041451.c12
+    subject:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    predicate: increases
+    object:
+      kind: rna
+      id: ENSG00000047617
+      label: ANO2
+    direction: increase
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: vector clone V
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e05]
+    reported_stats:
+      p_value:
+        value: 0.001
+        relation: below
+      stars: 3
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2"
+      quote: "As observed in microarray experiments, ANO2 and MAPK4 were significantly upregulated, and EREG and UCA1 were significantly downregulated in TSC2 overexpressing clones P and G as compared to the vector clone V. Each bar represents the mean ± SD of triplicate experiments performed twice. ***P < 0.001."
+    notes: "Figure 2 shows normalized expression (approximate: ~0.07 in V, ~0.56 in P, ~0.41 in G) with *** for both clone P vs V and clone G vs V."
+
+  - claim_id: P4041451.c13
+    subject:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    predicate: increases
+    object:
+      kind: rna
+      id: ENSG00000141639
+      label: MAPK4
+    direction: increase
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: vector clone V
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e05]
+    reported_stats:
+      p_value:
+        value: 0.001
+        relation: below
+      stars: 3
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2"
+      quote: "As observed in microarray experiments, ANO2 and MAPK4 were significantly upregulated, and EREG and UCA1 were significantly downregulated in TSC2 overexpressing clones P and G as compared to the vector clone V. Each bar represents the mean ± SD of triplicate experiments performed twice. ***P < 0.001."
+    notes: "Figure 2 shows normalized expression (approximate: ~1 in V, ~32 in P, ~9 in G) with *** for both clone P vs V and clone G vs V."
+
+  - claim_id: P4041451.c14
+    subject:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    predicate: decreases
+    object:
+      kind: rna
+      id: ENSG00000124882
+      label: EREG
+    direction: decrease
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: vector clone V
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e05]
+    reported_stats:
+      p_value:
+        value: 0.001
+        relation: below
+      stars: 3
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2"
+      quote: "As observed in microarray experiments, ANO2 and MAPK4 were significantly upregulated, and EREG and UCA1 were significantly downregulated in TSC2 overexpressing clones P and G as compared to the vector clone V. Each bar represents the mean ± SD of triplicate experiments performed twice. ***P < 0.001."
+    notes: "Figure 2 shows normalized expression (approximate: ~11.5 in V, ~0.3 in P, ~0.5 in G) with *** for both clone P vs V and clone G vs V."
+
+  - claim_id: P4041451.c15
+    subject:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    predicate: decreases
+    object:
+      kind: rna
+      id: ENSG00000214049
+      label: UCA1
+    direction: decrease
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: vector clone V
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e05]
+    reported_stats:
+      p_value:
+        value: 0.001
+        relation: below
+      stars: 3
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2"
+      quote: "As observed in microarray experiments, ANO2 and MAPK4 were significantly upregulated, and EREG and UCA1 were significantly downregulated in TSC2 overexpressing clones P and G as compared to the vector clone V. Each bar represents the mean ± SD of triplicate experiments performed twice. ***P < 0.001."
+    notes: "Figure 2 shows normalized expression (approximate: ~0.42 in V, ~0.01 in P, ~0.19 in G) with *** for both clone P vs V and clone G vs V."
+
+  - claim_id: P4041451.c16
+    subject:
+      action: knockdown
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+      dose:
+        min: 25
+        max: 100
+        unit: nM
+      time:
+        value: 72
+        unit: h
+    predicate: decreases
+    object:
+      kind: rna
+      id: ENSG00000103197
+      label: TSC2
+    direction: decrease
+    context_id: ctx_scc131
+    comparison:
+      type: dose_response
+      comparator:
+        label: Mock (100 nM scrambled siRNA)
+      dose:
+        min: 25
+        max: 100
+        unit: nM
+      time:
+        value: 72
+        unit: h
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e06]
+    reported_stats:
+      p_value:
+        value: 0.001
+        relation: below
+      stars: 3
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 4A"
+      quote: "Note, the knockdown of TSC2 in a dose-dependent manner (top panel) leads to a concomitant induction of the EREG expression (bottom panel)."
+    notes: "Figure 4A top panel shows 25 nM vs Mock is ns, 50 nM is * (P < 0.05), and 100 nM is *** (P < 0.001)."
+
+  - claim_id: P4041451.c17
+    subject:
+      action: knockdown
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+      dose:
+        min: 25
+        max: 100
+        unit: nM
+      time:
+        value: 72
+        unit: h
+    predicate: increases
+    object:
+      kind: rna
+      id: ENSG00000124882
+      label: EREG
+    direction: increase
+    context_id: ctx_scc131
+    comparison:
+      type: dose_response
+      comparator:
+        label: Mock (100 nM scrambled siRNA)
+      dose:
+        min: 25
+        max: 100
+        unit: nM
+      time:
+        value: 72
+        unit: h
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e06]
+    reported_stats:
+      p_value:
+        value: 0.001
+        relation: below
+      stars: 3
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 4A"
+      quote: "Note, the knockdown of TSC2 in a dose-dependent manner (top panel) leads to a concomitant induction of the EREG expression (bottom panel)."
+    notes: "Figure 4A bottom panel shows 25 nM vs Mock is ns, 50 nM is * (P < 0.05, ~1.6-fold), and 100 nM is *** (P < 0.001, ~3.3-fold)."
+
+  - claim_id: P4041451.c18
+    subject:
+      action: knockdown
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+      dose:
+        min: 25
+        max: 100
+        unit: nM
+      time:
+        value: 72
+        unit: h
+    predicate: decreases
+    object:
+      kind: protein
+      id: ENSG00000103197
+      label: TSC2
+    direction: decrease
+    context_id: ctx_scc131
+    comparison:
+      type: dose_response
+      comparator:
+        label: Mock (100 nM scrambled siRNA)
+      dose:
+        min: 25
+        max: 100
+        unit: nM
+      time:
+        value: 72
+        unit: h
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e07]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 4B"
+      quote: "Note, knockdown of TSC2 protein in a dose-dependent manner (top panel) leads to a concomitant induction of EREG expression (middle panel)."
+
+  - claim_id: P4041451.c19
+    subject:
+      action: knockdown
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+      dose:
+        min: 25
+        max: 100
+        unit: nM
+      time:
+        value: 72
+        unit: h
+    predicate: increases
+    object:
+      kind: protein
+      id: ENSG00000124882
+      label: EREG
+    direction: increase
+    context_id: ctx_scc131
+    comparison:
+      type: dose_response
+      comparator:
+        label: Mock (100 nM scrambled siRNA)
+      dose:
+        min: 25
+        max: 100
+        unit: nM
+      time:
+        value: 72
+        unit: h
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e07]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 4B"
+      quote: "Note, knockdown of TSC2 protein in a dose-dependent manner (top panel) leads to a concomitant induction of EREG expression (middle panel)."
+
+  - claim_id: P4041451.c20
+    subject:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    predicate: decreases
+    object:
+      kind: protein
+      id: ENSG00000124882
+      label: EREG
+    direction: decrease
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: clone V
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e08]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5A"
+      quote: "As expected, EREG was downregulated in clones P and G in comparison to clone V (Figure 5A)."
+
+  - claim_id: P4041451.c21
+    subject:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    predicate: decreases
+    object:
+      kind: measured_outcome
+      label: promoter activity
+      measures:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+    direction: decrease
+    context_id: ctx_kb_tsc2_oe
+    qualifiers:
+      construct: "pFP1EREG (-857 bp to +165 bp)"
+    comparison:
+      type: two_group
+      comparator:
+        label: vector control clone V
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e09]
+    reported_stats:
+      p_value:
+        value: 0.001
+        relation: below
+      stars: 3
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5C"
+      quote: "Further, the results demonstrated that the TSC2 overexpressing cells from stable clones G and P showed decreased luciferase reporter activity for the pFP1EREG construct relative to cells from the vector control clone V (Figure 5C)."
+    notes: "Figure 5C shows *** (P < 0.001) for both Clone G vs Clone V and Clone P vs Clone V."
+
+  - claim_id: P4041451.c22
+    subject:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    predicate: decreases
+    object:
+      kind: measured_outcome
+      label: promoter activity
+      measures:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+    direction: decrease
+    context_id: ctx_kb
+    qualifiers:
+      construct: "pFP1EREG (-857 bp to +165 bp)"
+    comparison:
+      type: two_group
+      comparator:
+        label: empty vector pcDNA3.1(+)
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e11]
+    reported_stats:
+      p_value:
+        value: 0.01
+        relation: below
+      stars: 2
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5D"
+      quote: "Co-transfection of TSC2 [pcDNA3.1(+)/TSC2] with the pFP1EREG construct in KB and SCC131 cells corroborated the above results (Figure 5D and E)."
+
+  - claim_id: P4041451.c23
+    subject:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    predicate: no_effect_on
+    object:
+      kind: other
+      label: "promoter activity of EREG deletion constructs pFP2EREG, pFP3EREG and pFP4EREG"
+      description: "EREG promoter deletion constructs pFP2EREG (-568 to +165 bp), pFP3EREG (-163 to +165 bp), and pFP4EREG (-857 to -568 bp)"
+    direction: "null"
+    context_id: ctx_kb
+    comparison:
+      type: two_group
+      comparator:
+        label: empty vector pcDNA3.1(+)
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e11]
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 5D"
+    notes: "Figure 5D marks (+) vs (-) pcDNA3.1(+)/TSC2 as ns for pFP2EREG, pFP3EREG, and pFP4EREG in KB cells."
+
+  - claim_id: P4041451.c24
+    subject:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    predicate: decreases
+    object:
+      kind: measured_outcome
+      label: promoter activity
+      measures:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+    direction: decrease
+    context_id: ctx_scc131
+    qualifiers:
+      construct: "pFP1EREG (-857 bp to +165 bp)"
+    comparison:
+      type: two_group
+      comparator:
+        label: empty vector pcDNA3.1(+)
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e12]
+    reported_stats:
+      p_value:
+        value: 0.01
+        relation: below
+      stars: 2
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5E"
+      quote: "Co-transfection of TSC2 [pcDNA3.1(+)/TSC2] with the pFP1EREG construct in KB and SCC131 cells corroborated the above results (Figure 5D and E)."
+
+  - claim_id: P4041451.c25
+    subject:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    predicate: no_effect_on
+    object:
+      kind: other
+      label: "promoter activity of EREG deletion constructs pFP2EREG, pFP3EREG and pFP4EREG"
+      description: "EREG promoter deletion constructs pFP2EREG (-568 to +165 bp), pFP3EREG (-163 to +165 bp), and pFP4EREG (-857 to -568 bp)"
+    direction: "null"
+    context_id: ctx_scc131
+    comparison:
+      type: two_group
+      comparator:
+        label: empty vector pcDNA3.1(+)
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e12]
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 5E"
+    notes: "Figure 5E marks (+) vs (-) pcDNA3.1(+)/TSC2 as ns for pFP2EREG, pFP3EREG, and pFP4EREG in SCC131 cells."
+
+  - claim_id: P4041451.c26
+    subject:
+      kind: measured_outcome
+      label: promoter activity
+      measures:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+    predicate: differs_between
+    object:
+      kind: other
+      label: pFP1EREG (-857 bp to +165 bp)
+      description: "EREG promoter deletion construct pFP1EREG (-857 bp to +165 bp)"
+    direction: increase
+    context_id: ctx_kb
+    comparison:
+      type: two_group
+      comparator:
+        label: empty vector pGL3-Basic
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P4041451.e10]
+    reported_stats:
+      p_value:
+        value: 0.001
+        relation: below
+      stars: 3
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5C"
+      quote: "Under both conditions, the largest construct pFP1EREG displayed the highest promoter activity (Figure 5B, C, D and E)."
+    notes: "Baseline promoter activity of pFP1EREG vs pGL3-Basic in vector clone V."
+
+  - claim_id: P4041451.c27
+    subject:
+      kind: measured_outcome
+      label: promoter activity
+      measures:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+    predicate: differs_between
+    object:
+      kind: other
+      label: pFP2EREG (-568 bp to +165 bp)
+      description: "EREG promoter deletion construct pFP2EREG (-568 bp to +165 bp)"
+    direction: increase
+    context_id: ctx_kb
+    comparison:
+      type: two_group
+      comparator:
+        label: empty vector pGL3-Basic
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P4041451.e10]
+    reported_stats:
+      p_value:
+        value: 0.01
+        relation: below
+      stars: 2
+      read_from_figure: true
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 5C"
+    notes: "Baseline promoter activity of pFP2EREG vs pGL3-Basic in vector clone V."
+
+  - claim_id: P4041451.c28
+    subject:
+      kind: measured_outcome
+      label: promoter activity
+      measures:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+    predicate: differs_between
+    object:
+      kind: other
+      label: pFP3EREG (-163 bp to +165 bp)
+      description: "EREG promoter deletion construct pFP3EREG (-163 bp to +165 bp)"
+    direction: increase
+    context_id: ctx_kb
+    comparison:
+      type: two_group
+      comparator:
+        label: empty vector pGL3-Basic
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P4041451.e10]
+    reported_stats:
+      p_value:
+        value: 0.05
+        relation: below
+      stars: 1
+      read_from_figure: true
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 5C"
+    notes: "Baseline promoter activity of pFP3EREG vs pGL3-Basic in vector clone V."
+
+  - claim_id: P4041451.c29
+    subject:
+      kind: measured_outcome
+      label: promoter activity
+      measures:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+    predicate: differs_between
+    object:
+      kind: other
+      label: pFP4EREG (-857 bp to -568 bp)
+      description: "EREG promoter deletion construct pFP4EREG (-857 bp to -568 bp)"
+    direction: increase
+    context_id: ctx_kb
+    comparison:
+      type: two_group
+      comparator:
+        label: empty vector pGL3-Basic
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P4041451.e10]
+    reported_stats:
+      p_value:
+        value: 0.001
+        relation: below
+      stars: 3
+      read_from_figure: true
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 5C"
+    notes: "Baseline promoter activity of pFP4EREG vs pGL3-Basic in vector clone V."
+
+  - claim_id: P4041451.c30
+    subject:
+      kind: measured_outcome
+      label: promoter activity
+      measures:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+    predicate: differs_between
+    object:
+      kind: other
+      label: pFP1EREG (-857 bp to +165 bp)
+      description: "EREG promoter deletion construct pFP1EREG (-857 bp to +165 bp)"
+    direction: increase
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: empty vector pGL3-Basic
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P4041451.e09]
+    reported_stats:
+      p_value:
+        value: 0.001
+        relation: below
+      stars: 3
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5C"
+      quote: "Under both conditions, the largest construct pFP1EREG displayed the highest promoter activity (Figure 5B, C, D and E)."
+    notes: "Promoter activity of pFP1EREG vs pGL3-Basic in TSC2-overexpressing clones G and P (both ***)."
+
+  - claim_id: P4041451.c31
+    subject:
+      kind: measured_outcome
+      label: promoter activity
+      measures:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+    predicate: differs_between
+    object:
+      kind: other
+      label: pFP2EREG (-568 bp to +165 bp)
+      description: "EREG promoter deletion construct pFP2EREG (-568 bp to +165 bp)"
+    direction: increase
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: empty vector pGL3-Basic
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P4041451.e09]
+    reported_stats:
+      p_value:
+        value: 0.001
+        relation: below
+      stars: 3
+      read_from_figure: true
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 5C"
+    notes: "Promoter activity of pFP2EREG vs pGL3-Basic in TSC2-overexpressing clones G and P (both ***)."
+
+  - claim_id: P4041451.c32
+    subject:
+      kind: measured_outcome
+      label: promoter activity
+      measures:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+    predicate: not_associated_with
+    object:
+      kind: other
+      label: pFP3EREG (-163 bp to +165 bp)
+      description: "EREG promoter deletion construct pFP3EREG (-163 bp to +165 bp)"
+    direction: "null"
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: empty vector pGL3-Basic
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P4041451.e09]
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 5C"
+    notes: "Figure 5C marks pFP3EREG vs pGL3-Basic as ns in both clone G and clone P."
+
+  - claim_id: P4041451.c34
+    subject:
+      kind: measured_outcome
+      label: promoter activity
+      measures:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+    predicate: differs_between
+    object:
+      kind: other
+      label: pFP1EREG (-857 bp to +165 bp)
+      description: "EREG promoter deletion construct pFP1EREG (-857 bp to +165 bp)"
+    direction: increase
+    context_id: ctx_kb
+    comparison:
+      type: two_group
+      comparator:
+        label: empty vector pGL3-Basic
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P4041451.e11]
+    reported_stats:
+      p_value:
+        value: 0.001
+        relation: below
+      stars: 3
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5D"
+      quote: "Under both conditions, the largest construct pFP1EREG displayed the highest promoter activity (Figure 5B, C, D and E)."
+    notes: "Baseline pFP1EREG (with empty pcDNA3.1(+)) vs pGL3-Basic in KB cells."
+
+  - claim_id: P4041451.c35
+    subject:
+      kind: measured_outcome
+      label: promoter activity
+      measures:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+    predicate: differs_between
+    object:
+      kind: other
+      label: pFP2EREG (-568 bp to +165 bp)
+      description: "EREG promoter deletion construct pFP2EREG (-568 bp to +165 bp)"
+    direction: increase
+    context_id: ctx_kb
+    comparison:
+      type: two_group
+      comparator:
+        label: empty vector pGL3-Basic
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P4041451.e11]
+    reported_stats:
+      p_value:
+        value: 0.01
+        relation: below
+      stars: 2
+      read_from_figure: true
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 5D"
+    notes: "Baseline pFP2EREG (with empty pcDNA3.1(+)) vs pGL3-Basic in KB cells."
+
+  - claim_id: P4041451.c36
+    subject:
+      kind: measured_outcome
+      label: promoter activity
+      measures:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+    predicate: not_associated_with
+    object:
+      kind: other
+      label: pFP3EREG (-163 bp to +165 bp)
+      description: "EREG promoter deletion construct pFP3EREG (-163 bp to +165 bp)"
+    direction: "null"
+    context_id: ctx_kb
+    comparison:
+      type: two_group
+      comparator:
+        label: empty vector pGL3-Basic
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P4041451.e11]
+    reported_stats:
+      p_value: 0.07
+      read_from_figure: true
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 5D"
+    notes: "Figure 5D prints p = 0.07 for pFP3EREG (with empty pcDNA3.1(+)) vs pGL3-Basic in KB cells."
+
+  - claim_id: P4041451.c37
+    subject:
+      kind: measured_outcome
+      label: promoter activity
+      measures:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+    predicate: differs_between
+    object:
+      kind: other
+      label: pFP4EREG (-857 bp to -568 bp)
+      description: "EREG promoter deletion construct pFP4EREG (-857 bp to -568 bp)"
+    direction: increase
+    context_id: ctx_kb
+    comparison:
+      type: two_group
+      comparator:
+        label: empty vector pGL3-Basic
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P4041451.e11]
+    reported_stats:
+      p_value:
+        value: 0.05
+        relation: below
+      stars: 1
+      read_from_figure: true
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 5D"
+    notes: "Baseline pFP4EREG (with empty pcDNA3.1(+)) vs pGL3-Basic in KB cells."
+
+  - claim_id: P4041451.c38
+    subject:
+      kind: measured_outcome
+      label: promoter activity
+      measures:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+    predicate: differs_between
+    object:
+      kind: other
+      label: pFP1EREG (-857 bp to +165 bp)
+      description: "EREG promoter deletion construct pFP1EREG (-857 bp to +165 bp)"
+    direction: increase
+    context_id: ctx_scc131
+    comparison:
+      type: two_group
+      comparator:
+        label: empty vector pGL3-Basic
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P4041451.e12]
+    reported_stats:
+      p_value:
+        value: 0.001
+        relation: below
+      stars: 3
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5E"
+      quote: "Under both conditions, the largest construct pFP1EREG displayed the highest promoter activity (Figure 5B, C, D and E)."
+    notes: "Baseline pFP1EREG (with empty pcDNA3.1(+)) vs pGL3-Basic in SCC131 cells."
+
+  - claim_id: P4041451.c39
+    subject:
+      kind: measured_outcome
+      label: promoter activity
+      measures:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+    predicate: differs_between
+    object:
+      kind: other
+      label: pFP2EREG (-568 bp to +165 bp)
+      description: "EREG promoter deletion construct pFP2EREG (-568 bp to +165 bp)"
+    direction: increase
+    context_id: ctx_scc131
+    comparison:
+      type: two_group
+      comparator:
+        label: empty vector pGL3-Basic
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P4041451.e12]
+    reported_stats:
+      p_value:
+        value: 0.01
+        relation: below
+      stars: 2
+      read_from_figure: true
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 5E"
+    notes: "Baseline pFP2EREG (with empty pcDNA3.1(+)) vs pGL3-Basic in SCC131 cells."
+
+  - claim_id: P4041451.c40
+    subject:
+      kind: measured_outcome
+      label: promoter activity
+      measures:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+    predicate: differs_between
+    object:
+      kind: other
+      label: pFP3EREG (-163 bp to +165 bp)
+      description: "EREG promoter deletion construct pFP3EREG (-163 bp to +165 bp)"
+    direction: increase
+    context_id: ctx_scc131
+    comparison:
+      type: two_group
+      comparator:
+        label: empty vector pGL3-Basic
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P4041451.e12]
+    reported_stats:
+      p_value:
+        value: 0.01
+        relation: below
+      stars: 2
+      read_from_figure: true
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 5E"
+    notes: "Baseline pFP3EREG (with empty pcDNA3.1(+)) vs pGL3-Basic in SCC131 cells."
+
+  - claim_id: P4041451.c41
+    subject:
+      kind: measured_outcome
+      label: promoter activity
+      measures:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+    predicate: differs_between
+    object:
+      kind: other
+      label: pFP4EREG (-857 bp to -568 bp)
+      description: "EREG promoter deletion construct pFP4EREG (-857 bp to -568 bp)"
+    direction: increase
+    context_id: ctx_scc131
+    comparison:
+      type: two_group
+      comparator:
+        label: empty vector pGL3-Basic
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P4041451.e12]
+    reported_stats:
+      p_value:
+        value: 0.01
+        relation: below
+      stars: 2
+      read_from_figure: true
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 5E"
+    notes: "Baseline pFP4EREG (with empty pcDNA3.1(+)) vs pGL3-Basic in SCC131 cells."
+
+  - claim_id: P4041451.c42
+    subject:
+      kind: protein
+      id: ENSG00000103197
+      label: TSC2
+    predicate: binds
+    object:
+      kind: gene
+      id: ENSG00000124882
+      label: EREG
+    direction: present
+    context_id: ctx_scc131
+    qualifiers:
+      region: "EREG promoter sub-region 1 (-857 bp to -303 bp)"
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: suggested
+    backed_by: [P4041451.e13]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6B"
+      quote: "In the PCR for the sub-region 1 (EREGF/EREGR primer set), an expected size PCR product of 554 bp was observed in the input and ChIP lanes with the anti-TSC2 antibody (Figure 6B, INP and +Ab lanes), suggesting binding of TSC2 to the EREG promoter in this region."
+
+  - claim_id: P4041451.c43
+    subject:
+      kind: protein
+      id: ENSG00000103197
+      label: TSC2
+    predicate: not_associated_with
+    object:
+      kind: gene
+      id: ENSG00000124882
+      label: EREG
+    direction: "null"
+    context_id: ctx_scc131
+    qualifiers:
+      region: "EREG promoter sub-region 2 (-325 bp to +165 bp)"
+      assay_finding: "no ChIP-PCR binding detected"
+    comparison:
+      type: two_group
+      comparator:
+        label: no-antibody negative control (-Ab) and input DNA (INP)
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: suggested
+    backed_by: [P4041451.e13]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6C"
+      quote: "On the other hand, an expected size PCR product of 491 bp was observed only in the input lane, whereas no amplification was observed in the ChIP lane with the anti-TSC2 antibody for the sub-region 2 (Figure 6C, INP and +Ab lanes), suggesting non-binding of TSC2 to this region."
+
+  - claim_id: P4041451.c44
+    subject:
+      kind: protein
+      id: ENSG00000185591
+      label: SP1
+    predicate: binds
+    object:
+      kind: gene
+      id: ENSG00000254827
+      label: SLC22A18AS
+    direction: present
+    context_id: ctx_scc131
+    qualifiers:
+      region: "P1 promoter of SLC22A18AS"
+      role_in_paper: "surrogate positive control for ChIP"
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [P4041451.e13]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6E"
+      quote: "As expected, a PCR product of 601 bp was observed in both the input and ChIP lanes with an anti-SP1 antibody (Figure 6E), suggesting that our ChIP protocol was working."
+
+  - claim_id: P4041451.c45
+    subject:
+      kind: measured_outcome
+      label: ChIP-qPCR fold enrichment
+      measures:
+        kind: protein
+        id: ENSG00000103197
+        label: TSC2
+    predicate: differs_between
+    object:
+      kind: other
+      label: "EREG promoter sub-region 1 (-857 bp to -303 bp)"
+      description: "EREG promoter sub-region 1 spanning -857 bp to -303 bp"
+    direction: increase
+    context_id: ctx_scc131
+    comparison:
+      type: two_group
+      comparator:
+        kind: other
+        label: "EREG promoter sub-region 2 (-325 bp to +165 bp)"
+        description: "EREG promoter sub-region 2 spanning -325 bp to +165 bp"
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P4041451.e14]
+    reported_stats:
+      sub_region_1_fold_enrichment: 32.5
+      sub_region_2_fold_enrichment: 4.5
+      read_from_figure: true
+      approximate: true
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6D"
+      quote: "The results showed that the sub-region 1 of the promoter was specifically enriched compared to the sub-region 2 (Figure 6D)."
+    notes: "Fold enrichment values (~32.5 vs ~4.5, normalized to rabbit IgG) are approximate and read from Figure 6D."
+
+  - claim_id: P4041451.c46
+    subject:
+      action: knockdown
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+      dose:
+        value: 100
+        unit: nM
+      time:
+        value: 72
+        unit: h
+    predicate: decreases
+    object:
+      kind: measured_outcome
+      label: TSC2 ChIP-qPCR enrichment at EREG promoter sub-region 1
+      measures:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+    direction: decrease
+    context_id: ctx_scc131
+    comparison:
+      type: two_group
+      comparator:
+        label: untransfected SCC131 cells (UT)
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e14]
+    reported_stats:
+      ut_fold_enrichment: 32.5
+      tsc2_sirna_fold_enrichment: 10.0
+      read_from_figure: true
+      approximate: true
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6D"
+      quote: "Further to validate the specific binding to the EREG promoter, TSC2 was knocked down in SCC131 cells and the ChIP assay was performed. The results showed the loss in enrichment of the sub-region 1 (Figure 6D)."
+    notes: "Fold enrichment values (~32.5 in UT vs ~10.0 in TSC2 siRNA) are approximate and read from Figure 6D."
+
+  - claim_id: P4041451.c47
+    subject:
+      kind: protein
+      id: ENSG00000103197
+      label: TSC2
+    predicate: binds
+    object:
+      kind: gene
+      id: ENSG00000124882
+      label: EREG
+    direction: present
+    context_id: ctx_scc131
+    qualifiers:
+      region: "EREG promoter probe 11 (−352 bp to −303 bp)"
+      assay_detail: "EMSA shift and anti-TSC2 supershift, competed by 50X unlabeled probe"
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [P4041451.e15]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 7"
+      quote: "Only the probe 11, spanning −352 bp to −303 bp, showed a supershift following preincubation of the nuclear extract from SCC131 cells with end-labeled probes and an anti-TSC2 antibody (Supplementary Figure S2). We repeated EMSA experiments with the probe 11, and the results showed that TSC2 indeed binds to the EREG promoter in this region (Figure 7)."
+
+  - claim_id: P4041451.c48
+    subject:
+      kind: protein
+      id: ENSG00000103197
+      label: TSC2
+    predicate: not_associated_with
+    object:
+      kind: gene
+      id: ENSG00000124882
+      label: EREG
+    direction: "null"
+    context_id: ctx_scc131
+    qualifiers:
+      region: "EREG promoter probes 1 to 10 (-857 bp to -352 bp)"
+      assay_detail: "no supershift observed with anti-TSC2 antibody in EMSA"
+    comparison:
+      type: two_group
+      comparator:
+        label: EMSA reaction without anti-TSC2 antibody
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [P4041451.e15]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Supplementary Figure S2"
+      quote: "Only the probe 11, spanning −352 bp to −303 bp, showed a supershift following preincubation of the nuclear extract from SCC131 cells with end-labeled probes and an anti-TSC2 antibody (Supplementary Figure S2)."
+
+  - claim_id: P4041451.c49
+    subject:
+      kind: protein
+      id: ENSG00000103197
+      label: TSC2
+    predicate: not_associated_with
+    object:
+      kind: gene
+      id: ENSG00000124882
+      label: EREG
+    direction: "null"
+    context_id: ctx_scc131
+    qualifiers:
+      region: "six 15 bp overlapping sub-probes of EREG probe 11"
+      assay_detail: "no binding observed by EMSA (data not shown)"
+    comparison:
+      type: two_group
+      comparator:
+        label: free probe control
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [P4041451.e15]
+    rests_on: text
+    locator:
+      section: Results
+      quote: "In order to further narrow the TSC2 binding region on the promoter, the probe 11 was split into six 15 bp overlapping sub-probes. However, we did not observe any binding of TSC2 to these sub-probes by EMSA (data not shown)."
+
+  - claim_id: P4041451.c50
+    subject:
+      kind: other
+      label: "5’GCCTTG3’ motif"
+      description: "conserved 5'GCCTTG3' sequence motif present in EREG probe 11"
+    predicate: occurs_in
+    object:
+      kind: gene_set
+      label: "promoters of 24 TSC2 regulated genes"
+      defined_as: "putative promoter sequences of 24 of the top 20 upregulated and top 20 downregulated TSC2-regulated genes retrieved from TRED"
+    direction: present
+    context_id: ctx_in_silico
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: suggested
+    backed_by: [P4041451.e16]
+    reported_stats:
+      numerator: 11
+      denominator: 24
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Supplementary Figure S3"
+      quote: "Further, the ClustalW2 alignment of putative promoter sequences of 24 TSC2 regulated genes with the EREG probe 11 sequence suggested conservation of the 5’GCCTTG3’ motif in 11/24 promoters analyzed (Supplementary Figure S3)."
+
+  - claim_id: P4041451.c51
+    subject:
+      action: mutation
+      entity:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+      detail: "50 bp deletion (-352 bp to -303 bp) in EREG promoter construct pFP1EREG-mut"
+    predicate: decreases
+    object:
+      kind: measured_outcome
+      label: promoter activity
+      measures:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+    direction: decrease
+    context_id: ctx_kb
+    comparison:
+      type: two_group
+      comparator:
+        label: wild-type pFP1EREG construct in vector clone V
+    significance: not_reported
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e18]
+    reported_stats:
+      pfp1ereg_rlu: 38
+      pfp1ereg_mut_rlu: 2
+      read_from_figure: true
+      approximate: true
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 8"
+      quote: "The expected results were inconclusive as the deletion of the region led to the loss of promoter activity in the pFP1EREG-mut construct (Figure 8)."
+    notes: "RLU values (~38 vs ~2 in Clone V) are approximate and read from Figure 8; statistical brackets in Figure 8 compare pFP1EREG and pFP1EREG-mut against pGL3-Basic rather than directly against each other."
+
+  - claim_id: P4041451.c52
+    subject:
+      action: mutation
+      entity:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+      detail: "50 bp deletion (-352 bp to -303 bp) in EREG promoter construct pFP1EREG-mut"
+    predicate: decreases
+    object:
+      kind: measured_outcome
+      label: promoter activity
+      measures:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+    direction: decrease
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: wild-type pFP1EREG construct in clones P and G
+    significance: not_reported
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e17]
+    reported_stats:
+      pfp1ereg_rlu_clone_g: 6.7
+      pfp1ereg_mut_rlu_clone_g: 0.9
+      pfp1ereg_rlu_clone_p: 7.0
+      pfp1ereg_mut_rlu_clone_p: 2.2
+      read_from_figure: true
+      approximate: true
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 8"
+      quote: "The expected results were inconclusive as the deletion of the region led to the loss of promoter activity in the pFP1EREG-mut construct (Figure 8)."
+    notes: "RLU values are approximate and read from Figure 8; statistical brackets compare against pGL3-Basic rather than directly between pFP1EREG and pFP1EREG-mut."
+
+  - claim_id: P4041451.c53
+    subject:
+      kind: measured_outcome
+      label: promoter activity
+      measures:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+    predicate: not_associated_with
+    object:
+      kind: other
+      label: pFP1EREG-mut (-857 to +165 bp with 50 bp deletion)
+      description: "EREG promoter construct pFP1EREG-mut lacking -352 bp to -303 bp"
+    direction: "null"
+    context_id: ctx_kb
+    comparison:
+      type: two_group
+      comparator:
+        label: empty vector pGL3-Basic
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P4041451.e18]
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 8"
+    notes: "Figure 8 marks pFP1EREG-mut vs pGL3-Basic as ns in clone V, whereas wild-type pFP1EREG vs pGL3-Basic is *** (P < 0.001)."
+
+  - claim_id: P4041451.c54
+    subject:
+      kind: measured_outcome
+      label: promoter activity
+      measures:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+    predicate: not_associated_with
+    object:
+      kind: other
+      label: pFP1EREG-mut (-857 to +165 bp with 50 bp deletion)
+      description: "EREG promoter construct pFP1EREG-mut lacking -352 bp to -303 bp"
+    direction: "null"
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: empty vector pGL3-Basic
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P4041451.e17]
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 8"
+    notes: "Figure 8 marks pFP1EREG-mut vs pGL3-Basic as ns in both clone G and clone P, whereas wild-type pFP1EREG vs pGL3-Basic is ** in clone G and * in clone P."
+
+  - claim_id: P4041451.c55
+    subject:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    predicate: increases
+    object:
+      kind: protein
+      id: ENSG00000103197
+      label: TSC2
+    direction: increase
+    context_id: ctx_scc131
+    comparison:
+      type: two_group
+      comparator:
+        label: vector (pcDNA3.1(+)) transfected cells
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e19]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 9"
+      quote: "The results showed the overexpression of TSC2 in cells transfected with the full-length TSC2 wild-type (pcDNA3.1(+)/TSC2) and pcDNA3.1(+)/TSC2-NLSdel constructs as compared to the vector (pcDNA3.1(+)) transfected cells (Figure 9)."
+
+  - claim_id: P4041451.c56
+    subject:
+      action: mutation
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+      detail: "deletion of nuclear localization signal (RLRHIKRLRQRIR) in pcDNA3.1(+)/TSC2-NLSdel"
+    predicate: increases
+    object:
+      kind: protein
+      id: ENSG00000103197
+      label: TSC2
+    direction: increase
+    context_id: ctx_scc131
+    comparison:
+      type: two_group
+      comparator:
+        label: vector (pcDNA3.1(+)) transfected cells
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e20]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 9"
+      quote: "The results showed the overexpression of TSC2 in cells transfected with the full-length TSC2 wild-type (pcDNA3.1(+)/TSC2) and pcDNA3.1(+)/TSC2-NLSdel constructs as compared to the vector (pcDNA3.1(+)) transfected cells (Figure 9)."
+
+  - claim_id: P4041451.c57
+    subject:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    predicate: decreases
+    object:
+      kind: protein
+      id: ENSG00000124882
+      label: EREG
+    direction: decrease
+    context_id: ctx_scc131
+    comparison:
+      type: two_group
+      comparator:
+        label: vector (pcDNA3.1(+)) transfected cells
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e19]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 9"
+      quote: "As expected, the level of EREG was reduced in cells transfected with the wild-type TSC2 construct as compared to the vector transfected cells (Figure 9)."
+
+  - claim_id: P4041451.c58
+    subject:
+      action: mutation
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+      detail: "deletion of nuclear localization signal (RLRHIKRLRQRIR) in pcDNA3.1(+)/TSC2-NLSdel"
+    predicate: increases
+    object:
+      kind: protein
+      id: ENSG00000124882
+      label: EREG
+    direction: increase
+    context_id: ctx_scc131
+    comparison:
+      type: two_group
+      comparator:
+        label: wild-type TSC2 construct (pcDNA3.1(+)/TSC2) transfected cells
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e20]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 9"
+      quote: "However, the level of EREG in pcDNA3.1(+)/TSC2-NLSdel transfected cells was more than the wild-type TSC2 construct transfected cells and similar to the vector control (Figure 9), suggesting that the deletion of NLS indeed abolishes the TSC2-mediated EREG repression."
+
+  - claim_id: P4041451.c59
+    subject:
+      action: mutation
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+      detail: "deletion of nuclear localization signal (RLRHIKRLRQRIR) in pcDNA3.1(+)/TSC2-NLSdel"
+    predicate: no_effect_on
+    object:
+      kind: protein
+      id: ENSG00000124882
+      label: EREG
+    direction: "null"
+    context_id: ctx_scc131
+    comparison:
+      type: two_group
+      comparator:
+        label: vector control (pcDNA3.1(+)) transfected cells
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e20]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 9"
+      quote: "However, the level of EREG in pcDNA3.1(+)/TSC2-NLSdel transfected cells was more than the wild-type TSC2 construct transfected cells and similar to the vector control (Figure 9), suggesting that the deletion of NLS indeed abolishes the TSC2-mediated EREG repression."
+
+  - claim_id: P4041451.c60
+    subject:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    predicate: increases
+    object:
+      kind: protein
+      id: ENSG00000108443
+      label: p-S6K1
+      form:
+        modifications:
+          - type: phosphorylation
+            residue: T
+            position: 389
+    direction: increase
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: vector clone V
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e25]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 10A"
+      quote: "The basal level of p-S6K1 in clones P and G was higher than the vector clone V (Figure 10A)."
+    notes: "Phospho site Thr389 is identified from the anti-p-pS6K1 (Thr389) antibody in Materials and Methods."
+
+  - claim_id: P4041451.c61
+    subject:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    predicate: increases
+    object:
+      kind: protein
+      id: ENSG00000118515
+      label: p-SGK1
+      form:
+        modifications:
+          - type: phosphorylation
+            residue: S
+            position: 422
+    direction: increase
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: vector control clone V
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e25]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 10C"
+      quote: "The results also showed an increased level of p-SGK1 in TSC2 overexpressing clones as compared to the vector control clone V (Figure 10C), suggesting that an increased level of TSC2 leads to increased activity of mTORC2."
+    notes: "Phospho site S422 is identified from the anti-SGK1 (phosphor S422) antibody in Materials and Methods."
+
+  - claim_id: P4041451.c62
+    subject:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:9168
+        label: rapamycin
+      dose:
+        value: 100
+        unit: nM
+      time:
+        value: 24
+        unit: h
+    predicate: decreases
+    object:
+      kind: protein
+      id: ENSG00000108443
+      label: p-S6K1
+      form:
+        modifications:
+          - type: phosphorylation
+            residue: T
+            position: 389
+    direction: decrease
+    context_id: ctx_kb
+    comparison:
+      type: two_group
+      comparator:
+        label: DMSO vehicle control in vector clone V
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e21]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 10A"
+      quote: "Upon 24 h of the rapamycin treatment, the level of p-S6K1 decreased in the vector clone V and the TSC2 overexpressing clones P and G, confirming the inhibition of mTORC1 (Figure 10A)."
+
+  - claim_id: P4041451.c63
+    subject:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:9168
+        label: rapamycin
+      dose:
+        value: 100
+        unit: nM
+      time:
+        value: 24
+        unit: h
+    predicate: decreases
+    object:
+      kind: protein
+      id: ENSG00000108443
+      label: p-S6K1
+      form:
+        modifications:
+          - type: phosphorylation
+            residue: T
+            position: 389
+    direction: decrease
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: DMSO vehicle control in clones P and G
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e22]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 10A"
+      quote: "Upon 24 h of the rapamycin treatment, the level of p-S6K1 decreased in the vector clone V and the TSC2 overexpressing clones P and G, confirming the inhibition of mTORC1 (Figure 10A)."
+
+  - claim_id: P4041451.c64
+    subject:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:9168
+        label: rapamycin
+      dose:
+        value: 100
+        unit: nM
+      time:
+        value: 24
+        unit: h
+    predicate: decreases
+    object:
+      kind: protein
+      id: ENSG00000118515
+      label: p-SGK1
+      form:
+        modifications:
+          - type: phosphorylation
+            residue: S
+            position: 422
+    direction: decrease
+    context_id: ctx_kb
+    comparison:
+      type: two_group
+      comparator:
+        label: DMSO vehicle control in vector clone V
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e21]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 10A"
+      quote: "The results showed a partial inhibition of mTORC2 activity, as shown by the modest decrease in the level of p-SGK1 in the vector clone V and the TSC2 overexpressing clones P and G (Figure 10A)."
+
+  - claim_id: P4041451.c65
+    subject:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:9168
+        label: rapamycin
+      dose:
+        value: 100
+        unit: nM
+      time:
+        value: 24
+        unit: h
+    predicate: decreases
+    object:
+      kind: protein
+      id: ENSG00000118515
+      label: p-SGK1
+      form:
+        modifications:
+          - type: phosphorylation
+            residue: S
+            position: 422
+    direction: decrease
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: DMSO vehicle control in clones P and G
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e22]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 10A"
+      quote: "The results showed a partial inhibition of mTORC2 activity, as shown by the modest decrease in the level of p-SGK1 in the vector clone V and the TSC2 overexpressing clones P and G (Figure 10A)."
+
+  - claim_id: P4041451.c66
+    subject:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:9168
+        label: rapamycin
+      dose:
+        value: 100
+        unit: nM
+      time:
+        value: 24
+        unit: h
+    predicate: no_effect_on
+    object:
+      kind: protein
+      id: ENSG00000124882
+      label: EREG
+    direction: "null"
+    context_id: ctx_kb
+    comparison:
+      type: two_group
+      comparator:
+        label: DMSO vehicle control in vector clone V
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e21]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 10A"
+      quote: "As observed by western blot and qRT-PCR analyses, the expression of EREG did not change both at the protein and transcript levels post rapamycin treatment in TSC2 overexpressing clones as well as in the vector clone V (Figure 10A and B)."
+
+  - claim_id: P4041451.c67
+    subject:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:9168
+        label: rapamycin
+      dose:
+        value: 100
+        unit: nM
+      time:
+        value: 24
+        unit: h
+    predicate: no_effect_on
+    object:
+      kind: protein
+      id: ENSG00000124882
+      label: EREG
+    direction: "null"
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: DMSO vehicle control in clones P and G
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e22]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 10A"
+      quote: "As observed by western blot and qRT-PCR analyses, the expression of EREG did not change both at the protein and transcript levels post rapamycin treatment in TSC2 overexpressing clones as well as in the vector clone V (Figure 10A and B)."
+
+  - claim_id: P4041451.c68
+    subject:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:9168
+        label: rapamycin
+      dose:
+        value: 100
+        unit: nM
+      time:
+        value: 24
+        unit: h
+    predicate: no_effect_on
+    object:
+      kind: rna
+      id: ENSG00000124882
+      label: EREG
+    direction: "null"
+    context_id: ctx_kb
+    comparison:
+      type: two_group
+      comparator:
+        label: DMSO vehicle control in vector clone V
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e23]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 10B"
+      quote: "As observed by western blot and qRT-PCR analyses, the expression of EREG did not change both at the protein and transcript levels post rapamycin treatment in TSC2 overexpressing clones as well as in the vector clone V (Figure 10A and B)."
+
+  - claim_id: P4041451.c69
+    subject:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:9168
+        label: rapamycin
+      dose:
+        value: 100
+        unit: nM
+      time:
+        value: 24
+        unit: h
+    predicate: no_effect_on
+    object:
+      kind: rna
+      id: ENSG00000124882
+      label: EREG
+    direction: "null"
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: DMSO vehicle control in clones P and G
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e24]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 10B"
+      quote: "As observed by western blot and qRT-PCR analyses, the expression of EREG did not change both at the protein and transcript levels post rapamycin treatment in TSC2 overexpressing clones as well as in the vector clone V (Figure 10A and B)."
+
+  - claim_id: P4041451.c70
+    subject:
+      action: knockdown
+      entity:
+        kind: gene
+        id: ENSG00000165699
+        label: TSC1
+      dose:
+        value: 100
+        unit: nM
+      time:
+        value: 72
+        unit: h
+    predicate: decreases
+    object:
+      kind: protein
+      id: ENSG00000165699
+      label: TSC1
+    direction: decrease
+    context_id: ctx_kb
+    comparison:
+      type: two_group
+      comparator:
+        label: scrambled oligo (-) transfected clone V cells
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e26]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 11"
+      quote: "The results showed a drastic decrease in the level of TSC1 in TSC1 siRNA transfected cells (+) as compared to scrambled oligo (−) transfected cells (Figure 11)."
+
+  - claim_id: P4041451.c71
+    subject:
+      action: knockdown
+      entity:
+        kind: gene
+        id: ENSG00000165699
+        label: TSC1
+      dose:
+        value: 100
+        unit: nM
+      time:
+        value: 72
+        unit: h
+    predicate: decreases
+    object:
+      kind: protein
+      id: ENSG00000165699
+      label: TSC1
+    direction: decrease
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: scrambled oligo (-) transfected clone P and G cells
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e27]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 11"
+      quote: "The results showed a drastic decrease in the level of TSC1 in TSC1 siRNA transfected cells (+) as compared to scrambled oligo (−) transfected cells (Figure 11)."
+
+  - claim_id: P4041451.c72
+    subject:
+      action: knockdown
+      entity:
+        kind: gene
+        id: ENSG00000165699
+        label: TSC1
+      dose:
+        value: 100
+        unit: nM
+      time:
+        value: 72
+        unit: h
+    predicate: no_effect_on
+    object:
+      kind: protein
+      id: ENSG00000103197
+      label: TSC2
+    direction: "null"
+    context_id: ctx_kb
+    comparison:
+      type: two_group
+      comparator:
+        label: scrambled oligo (-) transfected clone V cells
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e26]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 11"
+      quote: "However, we did not observe any change in the levels of TSC2 and EREG (Figure 11), suggesting that TSC1 has no effect on the expression of EREG."
+
+  - claim_id: P4041451.c73
+    subject:
+      action: knockdown
+      entity:
+        kind: gene
+        id: ENSG00000165699
+        label: TSC1
+      dose:
+        value: 100
+        unit: nM
+      time:
+        value: 72
+        unit: h
+    predicate: no_effect_on
+    object:
+      kind: protein
+      id: ENSG00000103197
+      label: TSC2
+    direction: "null"
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: scrambled oligo (-) transfected clone P and G cells
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e27]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 11"
+      quote: "However, we did not observe any change in the levels of TSC2 and EREG (Figure 11), suggesting that TSC1 has no effect on the expression of EREG."
+
+  - claim_id: P4041451.c74
+    subject:
+      action: knockdown
+      entity:
+        kind: gene
+        id: ENSG00000165699
+        label: TSC1
+      dose:
+        value: 100
+        unit: nM
+      time:
+        value: 72
+        unit: h
+    predicate: no_effect_on
+    object:
+      kind: protein
+      id: ENSG00000124882
+      label: EREG
+    direction: "null"
+    context_id: ctx_kb
+    comparison:
+      type: two_group
+      comparator:
+        label: scrambled oligo (-) transfected clone V cells
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e26]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 11"
+      quote: "However, we did not observe any change in the levels of TSC2 and EREG (Figure 11), suggesting that TSC1 has no effect on the expression of EREG."
+
+  - claim_id: P4041451.c75
+    subject:
+      action: knockdown
+      entity:
+        kind: gene
+        id: ENSG00000165699
+        label: TSC1
+      dose:
+        value: 100
+        unit: nM
+      time:
+        value: 72
+        unit: h
+    predicate: no_effect_on
+    object:
+      kind: protein
+      id: ENSG00000124882
+      label: EREG
+    direction: "null"
+    context_id: ctx_kb_tsc2_oe
+    comparison:
+      type: two_group
+      comparator:
+        label: scrambled oligo (-) transfected clone P and G cells
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e27]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 11"
+      quote: "However, we did not observe any change in the levels of TSC2 and EREG (Figure 11), suggesting that TSC1 has no effect on the expression of EREG."
+
+  - claim_id: P4041451.c76
+    subject:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    predicate: decreases
+    object:
+      kind: measured_outcome
+      label: transcription
+      measures:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+    direction: decrease
+    context_id: ctx_kb_tsc2_oe
+    claim_type: interpretation
+    supported_by_claims:
+      - P4041451.c06
+      - P4041451.c14
+      - P4041451.c17
+      - P4041451.c21
+      - P4041451.c22
+      - P4041451.c24
+      - P4041451.c42
+      - P4041451.c47
+      - P4041451.c67
+      - P4041451.c69
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P4041451.e04, P4041451.e05, P4041451.e09, P4041451.e24]
+    rests_on: text
+    locator:
+      section: Discussion
+      quote: "Our results showed that the TSC2-mediated transcriptional repression of EREG was insensitive to rapamycin, suggesting that it was independent of mTORC1 and thus non-canonical in nature."
+
+  - claim_id: P4041451.c77
+    subject:
+      kind: other
+      label: "TSC2 nuclear localization signal (NLS)"
+      description: "nuclear localization signal (RLRHIKRLRQRIR) of TSC2"
+    predicate: required_for
+    object:
+      kind: measured_outcome
+      label: repression of EREG expression
+      measures:
+        kind: gene
+        id: ENSG00000124882
+        label: EREG
+    direction: present
+    context_id: ctx_scc131
+    claim_type: interpretation
+    supported_by_claims:
+      - P4041451.c57
+      - P4041451.c58
+      - P4041451.c59
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [P4041451.e20]
+    rests_on: text
+    locator:
+      section: Results
+      figure_or_table: "Figure 9"
+      quote: "However, the level of EREG in pcDNA3.1(+)/TSC2-NLSdel transfected cells was more than the wild-type TSC2 construct transfected cells and similar to the vector control (Figure 9), suggesting that the deletion of NLS indeed abolishes the TSC2-mediated EREG repression."
+
+  - claim_id: P4041451.c78
+    subject:
+      action: overexpression
+      entity:
+        kind: gene
+        id: ENSG00000103197
+        label: TSC2
+    predicate: increases
+    object:
+      kind: complex
+      label: mTORC2
+    direction: increase
+    context_id: ctx_kb_tsc2_oe
+    claim_type: interpretation
+    supported_by_claims:
+      - P4041451.c61
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [P4041451.e25]
+    rests_on: text
+    locator:
+      section: Results
+      figure_or_table: "Figure 10C"
+      quote: "The results also showed an increased level of p-SGK1 in TSC2 overexpressing clones as compared to the vector control clone V (Figure 10C), suggesting that an increased level of TSC2 leads to increased activity of mTORC2."
+citations: []

@@ -1,0 +1,276 @@
+schema_version: "0.2"
+paper_id: "PMC11474080"
+models:
+  - model_id: m_ksp_cre_aav
+    taxon: NCBITaxon:10090
+    perturbations:
+      - action: knockout
+        entity: {kind: gene, id: ENSMUSG00000033933, label: Vhl}
+      - action: knockout
+        entity: {kind: gene, id: ENSMUSG00000042323, label: Pbrm1}
+      - action: knockout
+        entity: {kind: gene, id: ENSMUSG00000003308, label: Keap1}
+      - action: knockout
+        entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}
+    delivery:
+      mode: site_delivered
+      site:
+        - {kind: anatomy, id: UBERON:0002113, label: kidney}
+    models_disease:
+      - disease: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+        quote: "Combined loss of Vhl, Pbrm1, Keap1, and Tsc1 is sufficient to drive ccRCC development."
+  - model_id: m_creless_aav
+    taxon: NCBITaxon:10090
+    perturbations:
+      - action: knockout
+        entity: {kind: gene, id: ENSMUSG00000033933, label: Vhl}
+      - action: knockout
+        entity: {kind: gene, id: ENSMUSG00000042323, label: Pbrm1}
+      - action: knockout
+        entity: {kind: gene, id: ENSMUSG00000003308, label: Keap1}
+      - action: knockout
+        entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}
+    delivery:
+      mode: site_delivered
+      site:
+        - {kind: anatomy, id: UBERON:0002113, label: kidney}
+    models_disease:
+      - disease: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+        quote: "Combined loss of Vhl, Pbrm1, Keap1, and Tsc1 is sufficient to drive ccRCC development."
+contexts:
+  - context_id: ctx_aav_screen_kidney
+    taxon: NCBITaxon:10090
+    strain_or_population: C57BL/6
+    anatomy:
+      - {kind: anatomy, id: UBERON:0002113, label: kidney}
+    cell_type: []
+    model_system: animal_in_vivo
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: null
+  - context_id: ctx_ksp_cre_tumor
+    model_id: m_ksp_cre_aav
+    taxon: NCBITaxon:10090
+    strain_or_population: C57BL/6J
+    anatomy:
+      - {kind: anatomy, id: UBERON:0002113, label: kidney}
+    cell_type: []
+    model_system: animal_in_vivo
+    sex: not_reported
+    age_or_stage: not_reported
+  - context_id: ctx_creless_tumor
+    model_id: m_creless_aav
+    taxon: NCBITaxon:10090
+    strain_or_population: C57BL/6J
+    anatomy:
+      - {kind: anatomy, id: UBERON:0002113, label: kidney}
+    cell_type: []
+    model_system: animal_in_vivo
+    sex: not_reported
+    age_or_stage: not_reported
+  - context_id: ctx_tcga_kirc
+    taxon: NCBITaxon:9606
+    anatomy:
+      - {kind: anatomy, id: UBERON:0002113, label: kidney}
+    cell_type: []
+    model_system: human_in_vivo
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+experiments:
+  - experiment_id: P11474080.e01
+    locator: "Results and Discussion; SI Appendix, Table S1"
+    assay: "OBI:0002985"
+    design: controlled_laboratory_experiment
+    context_id: ctx_aav_screen_kidney
+    variable:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000003308, label: Keap1}
+      delivery:
+        mode: site_delivered
+        site:
+          - {kind: anatomy, id: UBERON:0002113, label: kidney}
+    reported_n: not_reported
+    reported_unit: animal
+    data_availability: {kind: supplementary_table, accession_or_file: "Appendix 01 (PDF): Table S1"}
+  - experiment_id: P11474080.e02
+    locator: "Table 1; Fig. 2A-E"
+    assay: "OBI:0002985"
+    design: controlled_laboratory_experiment
+    context_id: ctx_ksp_cre_tumor
+    reported_n: 24
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: P11474080.e03
+    locator: "Table 1; Fig. 2A-E"
+    assay: "OBI:0002985"
+    design: controlled_laboratory_experiment
+    context_id: ctx_creless_tumor
+    reported_n: 23
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: P11474080.e04
+    locator: "Fig. 2F-K"
+    assay: "OBI:0001986"
+    design: controlled_laboratory_experiment
+    context_id: ctx_creless_tumor
+    reported_n: not_reported
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: P11474080.e05
+    locator: "SI Appendix, Fig. S1"
+    assay: "OBI:0001986"
+    design: controlled_laboratory_experiment
+    context_id: ctx_ksp_cre_tumor
+    reported_n: not_reported
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: P11474080.e06
+    locator: "Results and Discussion; SI Appendix, Fig. S3 and Table S2"
+    assay: "EFO:0002693"
+    design: controlled_laboratory_experiment
+    context_id: ctx_creless_tumor
+    reported_n: 80
+    reported_unit: animal
+    data_availability: {kind: supplementary_table, accession_or_file: "Appendix 01 (PDF): Table S2"}
+  - experiment_id: P11474080.e07
+    locator: "Results and Discussion; SI Appendix, Table S3"
+    assay: "OBI:0002117"
+    design: controlled_laboratory_experiment
+    context_id: ctx_creless_tumor
+    reported_n: 10
+    reported_unit: animal
+    data_availability: {kind: supplementary_table, accession_or_file: "Appendix 01 (PDF): Table S3"}
+  - experiment_id: P11474080.e08
+    locator: "Fig. 3; SI Appendix, Figs. S4-S6"
+    assay: "OBI:0001177"
+    design: controlled_laboratory_experiment
+    context_id: ctx_creless_tumor
+    reported_n: 10
+    reported_unit: animal
+    data_availability: {kind: deposited_accession, accession_or_file: "GSE275231"}
+    datasets:
+      - dataset_id: GSE275231
+        repository: GEO
+        use: deposited
+        described_as: "10 Cre-less AAV mouse tumors and 10 normal mouse kidneys RNA sequencing data"
+        source_kind: repository
+        locatable: true
+  - experiment_id: P11474080.e09
+    locator: "Fig. 3; SI Appendix, Figs. S4-S6"
+    assay: "OBI:0001177"
+    design: in_silico_reanalysis
+    context_id: ctx_tcga_kirc
+    reported_n: 493
+    reported_unit: patient
+    data_availability: {kind: deposited_accession, accession_or_file: "TCGA-KIRC"}
+    datasets:
+      - dataset_id: TCGA-KIRC
+        repository: TCGA
+        use: reused
+        described_as: "the Cancer Genome Atlas (TCGA) KIRC dataset"
+        source_kind: repository
+        locatable: true
+  - experiment_id: P11474080.e10
+    locator: "Results and Discussion; SI Appendix, Fig. S7A"
+    assay: "OBI:0000911"
+    design: controlled_laboratory_experiment
+    context_id: ctx_creless_tumor
+    reported_n: 5
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: P11474080.e11
+    locator: "Results and Discussion"
+    assay: "OBI:0000616"
+    design: controlled_laboratory_experiment
+    context_id: ctx_creless_tumor
+    reported_n: not_reported
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: P11474080.e12
+    locator: "Fig. 4; SI Appendix, Figs. S8-S10"
+    assay: "EFO:0008913"
+    design: controlled_laboratory_experiment
+    context_id: ctx_creless_tumor
+    reported_n: 4
+    reported_unit: animal
+    data_availability: {kind: deposited_accession, accession_or_file: "GSE275339"}
+    datasets:
+      - dataset_id: GSE275339
+        repository: GEO
+        use: deposited
+        described_as: "4 Cre-less AAV mouse tumors and 4 normal mouse kidneys 10X 3' single-cell RNA sequencing"
+        source_kind: repository
+        locatable: true
+  - experiment_id: P11474080.e13
+    locator: "Fig. 5A-B"
+    assay: "OBI:0002985"
+    design: controlled_laboratory_experiment
+    context_id: ctx_creless_tumor
+    variable:
+      action: treatment
+      entity: {kind: chemical, id: CHEBI:66910, label: axitinib}
+      dose: {value: 100, unit: mg/kg}
+      time: {value: 7, unit: wk}
+      delivery: {mode: systemic}
+    reported_n: 10
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: P11474080.e14
+    locator: "Fig. 5C"
+    assay: "OBI:0001986"
+    design: controlled_laboratory_experiment
+    context_id: ctx_creless_tumor
+    variable:
+      action: treatment
+      entity: {kind: chemical, id: CHEBI:66910, label: axitinib}
+      dose: {value: 100, unit: mg/kg}
+      time: {value: 7, unit: wk}
+      delivery: {mode: systemic}
+    reported_n: 10
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: P11474080.e15
+    locator: "Results and Discussion; SI Appendix, Fig. S11"
+    assay: "OBI:0002985"
+    design: controlled_laboratory_experiment
+    context_id: ctx_creless_tumor
+    reported_n: 10
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: P11474080.e16
+    locator: "Results and Discussion; SI Appendix, Fig. S13"
+    assay: "OBI:0001986"
+    design: controlled_laboratory_experiment
+    context_id: ctx_creless_tumor
+    reported_n: 10
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: P11474080.e17
+    locator: "Results and Discussion; SI Appendix, Fig. S7B"
+    assay: "OBI:0000911"
+    design: controlled_laboratory_experiment
+    context_id: ctx_creless_tumor
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: PT2399}
+      dose: {value: 30, unit: mg/kg}
+      time: {value: 4, unit: d}
+      delivery: {mode: systemic}
+    reported_n: 5
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: P11474080.e18
+    locator: "Results and Discussion; SI Appendix, Fig. S14"
+    assay: "OBI:0002985"
+    design: controlled_laboratory_experiment
+    context_id: ctx_creless_tumor
+    variable:
+      action: treatment
+      entity: {kind: chemical, id: CHEBI:68478, label: everolimus}
+      dose: {value: 5, unit: mg/kg}
+      time: {value: 5, unit: wk}
+      delivery: {mode: systemic}
+    reported_n: 5
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}

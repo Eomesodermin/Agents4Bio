@@ -1,0 +1,1509 @@
+schema_version: "0.2"
+paper_id: "PMC9396789"
+claims:
+  - claim_id: PMC9396789.c01
+    subject: {kind: measured_outcome, label: age acceleration residual}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: increase
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e01]
+    reported_stats:
+      p_value: 0.031
+    rests_on: text
+    locator:
+      section: Results
+      quote: "A significant increase in age acceleration residual [26] was observed in FAP colon organoids (P = 0.031)."
+
+  - claim_id: PMC9396789.c02
+    subject: {kind: measured_outcome, label: average lifetime intrinsic rate of stem cell division}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: increase
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+      adjusted_for:
+        - {label: age at colonoscopy}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e01]
+    reported_stats:
+      p_value: 0.018
+    rests_on: text
+    locator:
+      section: Results
+      figure_or_table: "Additional file 1: Fig. S1"
+      quote: "While no differences in mitotic age, HypoClock or pcgtAge were observed, a significant increase in the average lifetime intrinsic rate of stem cell division was identified in FAP organoids (P = 0.018) when taking age at colonoscopy into account (Additional file 1: Fig. S1)."
+
+  - claim_id: PMC9396789.c03
+    subject:
+      kind: other
+      label: "mitotic age, HypoClock, and pcgtAge"
+      description: "epigenetic clock measures mitotic age, HypoClock, and pcgtAge"
+    predicate: not_associated_with
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: "null"
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e01]
+    rests_on: text
+    locator:
+      section: Results
+      quote: "While no differences in mitotic age, HypoClock or pcgtAge were observed, a significant increase in the average lifetime intrinsic rate of stem cell division was identified in FAP organoids (P = 0.018) when taking age at colonoscopy into account (Additional file 1: Fig. S1)."
+
+  - claim_id: PMC9396789.c04
+    subject: {kind: measured_outcome, label: cell viability}
+    predicate: not_associated_with
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: "null"
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e03]
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Despite this, we observed no significant differences in cell viability or proliferation between organoids of FAP and healthy subjects."
+
+  - claim_id: PMC9396789.c05
+    subject: {kind: measured_outcome, label: cell proliferation}
+    predicate: not_associated_with
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: "null"
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e03]
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Despite this, we observed no significant differences in cell viability or proliferation between organoids of FAP and healthy subjects."
+
+  - claim_id: PMC9396789.c06
+    subject: {kind: measured_outcome, label: gross morphology}
+    predicate: not_associated_with
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: "null"
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e04]
+    rests_on: text
+    locator:
+      section: Results
+      figure_or_table: "Additional file 3: Fig. S2"
+      quote: "We observed no gross morphological differences in colon organoids of FAP patients compared to those of healthy subjects (Additional file 3: Fig. S2)."
+
+  - claim_id: PMC9396789.c07
+    subject:
+      kind: measured_outcome
+      label: DNA methylation
+      measures: {kind: gene, id: ENSG00000176124, label: DLEU1}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: decrease
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+      adjusted_for:
+        - {label: age at colonoscopy}
+        - {label: biological sex}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e01]
+    reported_stats:
+      fdr: 3.08e-22
+    rests_on: text
+    locator:
+      section: Results
+      quote: "The most significant of these findings corresponded to the genomic region containing Deleted in lymphatic leukemia 1 (DLEU1, FDR = 3.08E−22), which was hypomethylated in FAP and has previously been described as a tumor suppressor gene in non-CRC cancers [29]."
+
+  - claim_id: PMC9396789.c08
+    subject:
+      kind: measured_outcome
+      label: DNA methylation
+      measures: {kind: gene, id: ENSG00000134982, label: APC}
+    predicate: not_associated_with
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: "null"
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+      adjusted_for:
+        - {label: age at colonoscopy}
+        - {label: biological sex}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e01]
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Notably, there was an absence of differential methylation at the APC gene locus."
+
+  - claim_id: PMC9396789.c09
+    subject:
+      kind: measured_outcome
+      label: DNA methylation
+      measures:
+        kind: gene_set
+        label: "TRIM31-AS1 and TRIM31"
+        defined_as: "DMR adjacent to TRIM31-AS1 and TRIM31 (chr6: 30079139-30079662)"
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: decrease
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+      adjusted_for:
+        - {label: age at colonoscopy}
+        - {label: biological sex}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e01]
+    reported_stats:
+      p_value: 0.000761
+      fdr: 0.00142
+      mean_beta_difference: -0.135
+    rests_on: both
+    locator:
+      section: Discussion
+      figure_or_table: "Table 1"
+      quote: "A DMR adjacent to TRIM31-AS1 and TRIM31 was found to be significantly hypomethylated in FAP versus healthy and in all three CRC tumor datasets."
+
+  - claim_id: PMC9396789.c10
+    subject:
+      kind: measured_outcome
+      label: DNA methylation
+      measures:
+        kind: gene_set
+        label: "C13orf38;CCDC169-SOHLH2;CCDC169"
+        defined_as: "DMR overlapping C13orf38 (SOHLH2), CCDC169-SOHLH2, and CCDC169 plotted in Figure 1"
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: increase
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+      adjusted_for:
+        - {label: age at colonoscopy}
+        - {label: biological sex}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e01]
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 1"
+    notes: "Figure 1 legend states all plotted facets are significant DMRs; hypermethylated direction (FAP above CTL) read from Figure 1."
+
+  - claim_id: PMC9396789.c11
+    subject:
+      kind: measured_outcome
+      label: DNA methylation
+      measures: {kind: gene, id: ENSG00000062038, label: CDH3}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: increase
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+      adjusted_for:
+        - {label: age at colonoscopy}
+        - {label: biological sex}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e01]
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 1"
+    notes: "Figure 1 legend states all plotted facets are significant DMRs; hypermethylated direction (FAP above CTL) read from Figure 1."
+
+  - claim_id: PMC9396789.c12
+    subject:
+      kind: measured_outcome
+      label: DNA methylation
+      measures: {kind: gene, id: ENSG00000187323, label: DCC}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: increase
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+      adjusted_for:
+        - {label: age at colonoscopy}
+        - {label: biological sex}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e01]
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 1"
+    notes: "Figure 1 legend states all plotted facets are significant DMRs; hypermethylated direction (FAP above CTL) read from Figure 1."
+
+  - claim_id: PMC9396789.c13
+    subject:
+      kind: measured_outcome
+      label: DNA methylation
+      measures:
+        kind: gene_set
+        label: "FBXL8;HSF4"
+        defined_as: "DMR overlapping FBXL8 and HSF4 plotted in Figure 1"
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: increase
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+      adjusted_for:
+        - {label: age at colonoscopy}
+        - {label: biological sex}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e01]
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 1"
+    notes: "Figure 1 legend states all plotted facets are significant DMRs; hypermethylated direction (FAP above CTL) read from Figure 1."
+
+  - claim_id: PMC9396789.c14
+    subject:
+      kind: measured_outcome
+      label: DNA methylation
+      measures: {kind: gene, id: ENSG00000183098, label: GPC6}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: increase
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+      adjusted_for:
+        - {label: age at colonoscopy}
+        - {label: biological sex}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e01]
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 1"
+    notes: "Figure 1 legend states all plotted facets are significant DMRs; hypermethylated direction (FAP above CTL) read from Figure 1."
+
+  - claim_id: PMC9396789.c15
+    subject:
+      kind: measured_outcome
+      label: DNA methylation
+      measures:
+        kind: gene_set
+        label: "HOXA5;HOXA-AS3;HOXA6"
+        defined_as: "DMR overlapping HOXA5, HOXA-AS3, and HOXA6 plotted in Figure 1"
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: increase
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+      adjusted_for:
+        - {label: age at colonoscopy}
+        - {label: biological sex}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e01]
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 1"
+    notes: "Figure 1 legend states all plotted facets are significant DMRs; hypermethylated direction (FAP above CTL) read from Figure 1."
+
+  - claim_id: PMC9396789.c16
+    subject:
+      kind: measured_outcome
+      label: DNA methylation
+      measures: {kind: gene, id: ENSG00000107821, label: KAZALD1}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: decrease
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+      adjusted_for:
+        - {label: age at colonoscopy}
+        - {label: biological sex}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e01]
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 1"
+    notes: "Figure 1 legend states all plotted facets are significant DMRs; hypomethylated direction (FAP below CTL) read from Figure 1."
+
+  - claim_id: PMC9396789.c17
+    subject:
+      kind: measured_outcome
+      label: DNA methylation
+      measures: {kind: gene, id: ENSG00000112232, label: KHDRBS2}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: increase
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+      adjusted_for:
+        - {label: age at colonoscopy}
+        - {label: biological sex}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e01]
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 1"
+    notes: "Figure 1 legend states all plotted facets are significant DMRs; hypermethylated direction (FAP above CTL) read from Figure 1."
+
+  - claim_id: PMC9396789.c18
+    subject:
+      kind: measured_outcome
+      label: DNA methylation
+      measures: {kind: gene, id: ENSG00000072041, label: SLC6A15}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: increase
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+      adjusted_for:
+        - {label: age at colonoscopy}
+        - {label: biological sex}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e01]
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 1"
+    notes: "Figure 1 legend states all plotted facets are significant DMRs; hypermethylated direction (FAP above CTL) read from Figure 1."
+
+  - claim_id: PMC9396789.c19
+    subject:
+      kind: measured_outcome
+      label: DNA methylation
+      measures: {kind: gene, id: ENSG00000173320, label: STOX2}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: increase
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+      adjusted_for:
+        - {label: age at colonoscopy}
+        - {label: biological sex}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e01]
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 1"
+    notes: "Figure 1 legend states all plotted facets are significant DMRs; hypermethylated direction (FAP above CTL) read from Figure 1."
+
+  - claim_id: PMC9396789.c20
+    subject:
+      kind: measured_outcome
+      label: DNA methylation
+      measures: {kind: gene, id: ENSG00000137801, label: THBS1}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: decrease
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+      adjusted_for:
+        - {label: age at colonoscopy}
+        - {label: biological sex}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e01]
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 1"
+    notes: "Figure 1 legend states all plotted facets are significant DMRs; hypomethylated direction (FAP below CTL) read from Figure 1."
+
+  - claim_id: PMC9396789.c21
+    subject:
+      kind: gene_set
+      label: FAP vs healthy DMR genes
+      defined_as: "439 unique genes overlapping 358 DMRs differentially methylated between FAP and healthy colon organoids"
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: homophilic cell adhesion via plasma membrane adhesion molecules}
+    direction: present
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: all genes measured}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e02]
+    reported_stats:
+      fdr: 0.011
+    rests_on: text
+    locator:
+      section: Results
+      quote: "These included differences such as “homophilic cell adhesion via plasma membrane adhesion molecules” (FDR = 0.011), “cell development” (FDR = 0.035) and “cell–cell adhesion via plasma-membrane adhesion molecules” (FDR = 0.035), while nominal enrichments for “negative regulation of cell differentiation\" (P = 2.36E−04), \"regulation of cell population proliferation” (P = 3.41E−03) and “digestive tract morphogenesis” (P = 4.09E−03) were also observed."
+
+  - claim_id: PMC9396789.c22
+    subject:
+      kind: gene_set
+      label: FAP vs healthy DMR genes
+      defined_as: "439 unique genes overlapping 358 DMRs differentially methylated between FAP and healthy colon organoids"
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: cell development}
+    direction: present
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: all genes measured}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e02]
+    reported_stats:
+      fdr: 0.035
+    rests_on: text
+    locator:
+      section: Results
+      quote: "These included differences such as “homophilic cell adhesion via plasma membrane adhesion molecules” (FDR = 0.011), “cell development” (FDR = 0.035) and “cell–cell adhesion via plasma-membrane adhesion molecules” (FDR = 0.035), while nominal enrichments for “negative regulation of cell differentiation\" (P = 2.36E−04), \"regulation of cell population proliferation” (P = 3.41E−03) and “digestive tract morphogenesis” (P = 4.09E−03) were also observed."
+
+  - claim_id: PMC9396789.c23
+    subject:
+      kind: gene_set
+      label: FAP vs healthy DMR genes
+      defined_as: "439 unique genes overlapping 358 DMRs differentially methylated between FAP and healthy colon organoids"
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: cell-cell adhesion via plasma-membrane adhesion molecules}
+    direction: present
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: all genes measured}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e02]
+    reported_stats:
+      fdr: 0.035
+    rests_on: text
+    locator:
+      section: Results
+      quote: "These included differences such as “homophilic cell adhesion via plasma membrane adhesion molecules” (FDR = 0.011), “cell development” (FDR = 0.035) and “cell–cell adhesion via plasma-membrane adhesion molecules” (FDR = 0.035), while nominal enrichments for “negative regulation of cell differentiation\" (P = 2.36E−04), \"regulation of cell population proliferation” (P = 3.41E−03) and “digestive tract morphogenesis” (P = 4.09E−03) were also observed."
+
+  - claim_id: PMC9396789.c24
+    subject:
+      kind: gene_set
+      label: FAP vs healthy DMR genes
+      defined_as: "439 unique genes overlapping 358 DMRs differentially methylated between FAP and healthy colon organoids"
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: negative regulation of cell differentiation}
+    direction: present
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: all genes measured}
+    significance: nominal
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e02]
+    reported_stats:
+      p_value: 0.000236
+    rests_on: text
+    locator:
+      section: Results
+      quote: "These included differences such as “homophilic cell adhesion via plasma membrane adhesion molecules” (FDR = 0.011), “cell development” (FDR = 0.035) and “cell–cell adhesion via plasma-membrane adhesion molecules” (FDR = 0.035), while nominal enrichments for “negative regulation of cell differentiation\" (P = 2.36E−04), \"regulation of cell population proliferation” (P = 3.41E−03) and “digestive tract morphogenesis” (P = 4.09E−03) were also observed."
+
+  - claim_id: PMC9396789.c25
+    subject:
+      kind: gene_set
+      label: FAP vs healthy DMR genes
+      defined_as: "439 unique genes overlapping 358 DMRs differentially methylated between FAP and healthy colon organoids"
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: regulation of cell population proliferation}
+    direction: present
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: all genes measured}
+    significance: nominal
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e02]
+    reported_stats:
+      p_value: 0.00341
+    rests_on: text
+    locator:
+      section: Results
+      quote: "These included differences such as “homophilic cell adhesion via plasma membrane adhesion molecules” (FDR = 0.011), “cell development” (FDR = 0.035) and “cell–cell adhesion via plasma-membrane adhesion molecules” (FDR = 0.035), while nominal enrichments for “negative regulation of cell differentiation\" (P = 2.36E−04), \"regulation of cell population proliferation” (P = 3.41E−03) and “digestive tract morphogenesis” (P = 4.09E−03) were also observed."
+
+  - claim_id: PMC9396789.c26
+    subject:
+      kind: gene_set
+      label: FAP vs healthy DMR genes
+      defined_as: "439 unique genes overlapping 358 DMRs differentially methylated between FAP and healthy colon organoids"
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: digestive tract morphogenesis}
+    direction: present
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: all genes measured}
+    significance: nominal
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e02]
+    reported_stats:
+      p_value: 0.00409
+    rests_on: text
+    locator:
+      section: Results
+      quote: "These included differences such as “homophilic cell adhesion via plasma membrane adhesion molecules” (FDR = 0.011), “cell development” (FDR = 0.035) and “cell–cell adhesion via plasma-membrane adhesion molecules” (FDR = 0.035), while nominal enrichments for “negative regulation of cell differentiation\" (P = 2.36E−04), \"regulation of cell population proliferation” (P = 3.41E−03) and “digestive tract morphogenesis” (P = 4.09E−03) were also observed."
+
+  - claim_id: PMC9396789.c27
+    subject:
+      kind: gene_set
+      label: FAP-associated CpGs
+      defined_as: "individual CpG sites significantly associated with FAP vs healthy colon organoids"
+    predicate: enriched_in
+    object:
+      kind: gene_set
+      label: CRC GWAS loci
+      defined_as: "1 Mb intervals centered on >140 CRC GWAS index SNPs"
+    direction: present
+    context_id: ctx_fap_organoids_epic
+    comparison:
+      type: two_group
+      comparator: {label: all CpG sites tested}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e02]
+    rests_on: text
+    locator:
+      section: Results
+      quote: "To approximate the relative significance of this overlap, we performed an analysis of individual CpG sites associated with FAP. Fisher’s test for enrichment revealed that this overlap was not significant."
+
+  - claim_id: PMC9396789.c28
+    subject:
+      kind: gene_set
+      label: FAP-associated CpGs
+      defined_as: "CpG sites significantly differentially methylated in FAP vs healthy colon organoids"
+    predicate: enriched_in
+    object:
+      kind: gene_set
+      label: TCGA-COAD CRC tumor-associated CpGs
+      defined_as: "CpG sites significantly differentially methylated in TCGA-COAD tumor vs NAT"
+    direction: present
+    context_id: ctx_tcga_coad
+    comparison:
+      type: two_group
+      comparator: {label: all CpG sites covered on both arrays}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e05]
+    reported_stats:
+      p_value: 1.19e-20
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Fisher’s test for enrichment revealed that a greater number of significant FAP related CpG sites were identified than expected by chance in our individual analyses of TCGA-COAD (P = 1.19E−20), GSE193535 (P = 1.22E−16) and ColoCare (P = 7.64E−21)."
+
+  - claim_id: PMC9396789.c29
+    subject:
+      kind: gene_set
+      label: FAP-associated CpGs
+      defined_as: "CpG sites significantly differentially methylated in FAP vs healthy colon organoids"
+    predicate: enriched_in
+    object:
+      kind: gene_set
+      label: GSE193535 CRC tumor-associated CpGs
+      defined_as: "CpG sites significantly differentially methylated in GSE193535 tumor vs NAT"
+    direction: present
+    context_id: ctx_gse193535
+    comparison:
+      type: two_group
+      comparator: {label: all CpG sites covered on both arrays}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e06]
+    reported_stats:
+      p_value: 1.22e-16
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Fisher’s test for enrichment revealed that a greater number of significant FAP related CpG sites were identified than expected by chance in our individual analyses of TCGA-COAD (P = 1.19E−20), GSE193535 (P = 1.22E−16) and ColoCare (P = 7.64E−21)."
+
+  - claim_id: PMC9396789.c30
+    subject:
+      kind: gene_set
+      label: FAP-associated CpGs
+      defined_as: "CpG sites significantly differentially methylated in FAP vs healthy colon organoids"
+    predicate: enriched_in
+    object:
+      kind: gene_set
+      label: ColoCare CRC tumor-associated CpGs
+      defined_as: "CpG sites significantly differentially methylated in ColoCare tumor vs NAT"
+    direction: present
+    context_id: ctx_colocare
+    comparison:
+      type: two_group
+      comparator: {label: all CpG sites covered on both arrays}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e07]
+    reported_stats:
+      p_value: 7.64e-21
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Fisher’s test for enrichment revealed that a greater number of significant FAP related CpG sites were identified than expected by chance in our individual analyses of TCGA-COAD (P = 1.19E−20), GSE193535 (P = 1.22E−16) and ColoCare (P = 7.64E−21)."
+
+  - claim_id: PMC9396789.c31
+    subject:
+      kind: measured_outcome
+      label: DNA methylation
+      measures: {kind: gene, id: ENSG00000176124, label: DLEU1}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005575, label: colorectal cancer}
+    direction: increase
+    context_id: ctx_tcga_coad
+    comparison:
+      type: two_group
+      comparator: {label: normal adjacent tissue}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e05]
+    rests_on: text
+    locator:
+      section: Results
+      figure_or_table: "Additional file 4: Table S2"
+      quote: "This included DLEU1, which was hypomethylated in FAP versus normal colon organoids, but significantly hypermethylated in all three tumor vs NAT analyses (Additional file 4: Table S2)."
+
+  - claim_id: PMC9396789.c32
+    subject:
+      kind: measured_outcome
+      label: DNA methylation
+      measures: {kind: gene, id: ENSG00000176124, label: DLEU1}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005575, label: colorectal cancer}
+    direction: increase
+    context_id: ctx_gse193535
+    comparison:
+      type: two_group
+      comparator: {label: normal adjacent tissue}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e06]
+    rests_on: text
+    locator:
+      section: Results
+      figure_or_table: "Additional file 4: Table S2"
+      quote: "This included DLEU1, which was hypomethylated in FAP versus normal colon organoids, but significantly hypermethylated in all three tumor vs NAT analyses (Additional file 4: Table S2)."
+
+  - claim_id: PMC9396789.c33
+    subject:
+      kind: measured_outcome
+      label: DNA methylation
+      measures: {kind: gene, id: ENSG00000176124, label: DLEU1}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005575, label: colorectal cancer}
+    direction: increase
+    context_id: ctx_colocare
+    comparison:
+      type: two_group
+      comparator: {label: normal adjacent tissue}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e07]
+    rests_on: text
+    locator:
+      section: Results
+      figure_or_table: "Additional file 4: Table S2"
+      quote: "This included DLEU1, which was hypomethylated in FAP versus normal colon organoids, but significantly hypermethylated in all three tumor vs NAT analyses (Additional file 4: Table S2)."
+
+  - claim_id: PMC9396789.c34
+    subject:
+      kind: measured_outcome
+      label: DNA methylation
+      measures:
+        kind: gene_set
+        label: "TRIM31-AS1 and TRIM31"
+        defined_as: "DMR adjacent to TRIM31-AS1 and TRIM31"
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005575, label: colorectal cancer}
+    direction: decrease
+    context_id: ctx_tcga_coad
+    comparison:
+      type: two_group
+      comparator: {label: normal adjacent tissue}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e05]
+    rests_on: text
+    locator:
+      section: Discussion
+      quote: "A DMR adjacent to TRIM31-AS1 and TRIM31 was found to be significantly hypomethylated in FAP versus healthy and in all three CRC tumor datasets."
+
+  - claim_id: PMC9396789.c35
+    subject:
+      kind: measured_outcome
+      label: DNA methylation
+      measures:
+        kind: gene_set
+        label: "TRIM31-AS1 and TRIM31"
+        defined_as: "DMR adjacent to TRIM31-AS1 and TRIM31"
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005575, label: colorectal cancer}
+    direction: decrease
+    context_id: ctx_gse193535
+    comparison:
+      type: two_group
+      comparator: {label: normal adjacent tissue}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e06]
+    rests_on: text
+    locator:
+      section: Discussion
+      quote: "A DMR adjacent to TRIM31-AS1 and TRIM31 was found to be significantly hypomethylated in FAP versus healthy and in all three CRC tumor datasets."
+
+  - claim_id: PMC9396789.c36
+    subject:
+      kind: measured_outcome
+      label: DNA methylation
+      measures:
+        kind: gene_set
+        label: "TRIM31-AS1 and TRIM31"
+        defined_as: "DMR adjacent to TRIM31-AS1 and TRIM31"
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005575, label: colorectal cancer}
+    direction: decrease
+    context_id: ctx_colocare
+    comparison:
+      type: two_group
+      comparator: {label: normal adjacent tissue}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e07]
+    rests_on: text
+    locator:
+      section: Discussion
+      quote: "A DMR adjacent to TRIM31-AS1 and TRIM31 was found to be significantly hypomethylated in FAP versus healthy and in all three CRC tumor datasets."
+
+  - claim_id: PMC9396789.c37
+    subject: {kind: rna, id: ENSG00000107821, label: KAZALD1}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: increase
+    context_id: ctx_fap_organoids_qpcr
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+      adjusted_for:
+        - {label: age}
+        - {label: gender}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e08]
+    reported_stats:
+      p_value: 0.032
+      t_value: 2.678
+    rests_on: both
+    locator:
+      section: Abstract
+      figure_or_table: "Additional file 6: Table S4"
+      quote: "For example, we identified significantly greater expression of five genes: Kazal-type serine peptidase inhibitor domain 1 (KAZALD1, P = 0.032), F-Box and leucine-rich repeat protein 8 (FBXL8, P = 0.036), TRIM31 antisense RNA 1 (TRIM31-AS1, P = 0.036), Fas apoptotic inhibitory molecule 2 (FAIM2, P = 0.049) and (Collagen beta (1–0)galactosyltransferase 2 (COLGALT2, P = 0.049)."
+
+  - claim_id: PMC9396789.c38
+    subject: {kind: rna, id: ENSG00000135722, label: FBXL8}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: increase
+    context_id: ctx_fap_organoids_qpcr
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+      adjusted_for:
+        - {label: age}
+        - {label: gender}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e08]
+    reported_stats:
+      p_value: 0.036
+      t_value: 2.595
+    rests_on: both
+    locator:
+      section: Abstract
+      figure_or_table: "Additional file 6: Table S4"
+      quote: "For example, we identified significantly greater expression of five genes: Kazal-type serine peptidase inhibitor domain 1 (KAZALD1, P = 0.032), F-Box and leucine-rich repeat protein 8 (FBXL8, P = 0.036), TRIM31 antisense RNA 1 (TRIM31-AS1, P = 0.036), Fas apoptotic inhibitory molecule 2 (FAIM2, P = 0.049) and (Collagen beta (1–0)galactosyltransferase 2 (COLGALT2, P = 0.049)."
+
+  - claim_id: PMC9396789.c39
+    subject: {kind: rna, id: ENSG00000231226, label: TRIM31-AS1}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: increase
+    context_id: ctx_fap_organoids_qpcr
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+      adjusted_for:
+        - {label: age}
+        - {label: gender}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e08]
+    reported_stats:
+      p_value: 0.036
+      t_value: 2.583
+    rests_on: both
+    locator:
+      section: Abstract
+      figure_or_table: "Additional file 6: Table S4"
+      quote: "For example, we identified significantly greater expression of five genes: Kazal-type serine peptidase inhibitor domain 1 (KAZALD1, P = 0.032), F-Box and leucine-rich repeat protein 8 (FBXL8, P = 0.036), TRIM31 antisense RNA 1 (TRIM31-AS1, P = 0.036), Fas apoptotic inhibitory molecule 2 (FAIM2, P = 0.049) and (Collagen beta (1–0)galactosyltransferase 2 (COLGALT2, P = 0.049)."
+
+  - claim_id: PMC9396789.c40
+    subject: {kind: rna, id: ENSG00000135472, label: FAIM2}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: increase
+    context_id: ctx_fap_organoids_qpcr
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+      adjusted_for:
+        - {label: age}
+        - {label: gender}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e08]
+    reported_stats:
+      p_value: 0.049
+      t_value: 2.372
+    rests_on: both
+    locator:
+      section: Abstract
+      figure_or_table: "Additional file 6: Table S4"
+      quote: "For example, we identified significantly greater expression of five genes: Kazal-type serine peptidase inhibitor domain 1 (KAZALD1, P = 0.032), F-Box and leucine-rich repeat protein 8 (FBXL8, P = 0.036), TRIM31 antisense RNA 1 (TRIM31-AS1, P = 0.036), Fas apoptotic inhibitory molecule 2 (FAIM2, P = 0.049) and (Collagen beta (1–0)galactosyltransferase 2 (COLGALT2, P = 0.049)."
+
+  - claim_id: PMC9396789.c41
+    subject: {kind: rna, id: ENSG00000198756, label: COLGALT2}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: increase
+    context_id: ctx_fap_organoids_qpcr
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+      adjusted_for:
+        - {label: age}
+        - {label: gender}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e08]
+    reported_stats:
+      p_value: 0.049
+      t_value: 2.366
+    rests_on: both
+    locator:
+      section: Abstract
+      figure_or_table: "Additional file 6: Table S4"
+      quote: "For example, we identified significantly greater expression of five genes: Kazal-type serine peptidase inhibitor domain 1 (KAZALD1, P = 0.032), F-Box and leucine-rich repeat protein 8 (FBXL8, P = 0.036), TRIM31 antisense RNA 1 (TRIM31-AS1, P = 0.036), Fas apoptotic inhibitory molecule 2 (FAIM2, P = 0.049) and (Collagen beta (1–0)galactosyltransferase 2 (COLGALT2, P = 0.049)."
+
+  - claim_id: PMC9396789.c42
+    subject: {kind: rna, id: ENSG00000120262, label: CCDC170}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: increase
+    context_id: ctx_fap_organoids_qpcr
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+      adjusted_for:
+        - {label: age}
+        - {label: gender}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: suggested
+    backed_by: [EXP.e08]
+    reported_stats:
+      p_value: 0.14
+      t_value: 1.646
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Additional file 6: Table S4"
+      quote: "RNA-sequencing data from TCGA-COAD revealed significant differences in the expression of CDH3 (P = 1.19E−176), Homeobox A5 ((HOXA5), P = 3.20E−03) and Coiled-coil domain containing 170 ((CCDC170), P = 0.024), but only expression of CCDC170 neared significance in our FAP qPCR analysis (P = 0.14)."
+    notes: "Direction (increase in FAP, t = 1.646, P = 0.1437) is from Additional file 6: Table S4."
+
+  - claim_id: PMC9396789.c43
+    subject:
+      kind: gene_set
+      label: "six non-significant qPCR genes of Table S4"
+      defined_as: "the six genes of Additional file 6: Table S4 with P >= 0.05 in FAP vs healthy colon organoid qPCR not individually reported in text: HOXA5, FBLIM1, CDH3, STOX2, VILL, and VWA7"
+    predicate: not_associated_with
+    object: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    direction: "null"
+    context_id: ctx_fap_organoids_qpcr
+    comparison:
+      type: two_group
+      comparator: {label: healthy subjects}
+      adjusted_for:
+        - {label: age}
+        - {label: gender}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e08]
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Additional file 6: Table S4"
+
+  - claim_id: PMC9396789.c44
+    subject: {kind: rna, id: ENSG00000135722, label: FBXL8}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005575, label: colorectal cancer}
+    direction: increase
+    context_id: ctx_tcga_coad
+    comparison:
+      type: two_group
+      comparator: {label: normal adjacent tissue}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e09]
+    reported_stats:
+      p_value: 0.00105
+      log2_fold_change: 0.6962
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Additional file 6: Table S4"
+      quote: "However, of these five, only TRIM31-AS1 (P = 0.036) and FBXL8 (P = 0.036) also showed higher expression in tumors versus NAT in the TCGA-COAD cohort (P = 1.80E−03 and P = 1.05E−03, respectively)."
+
+  - claim_id: PMC9396789.c45
+    subject: {kind: rna, id: ENSG00000231226, label: TRIM31-AS1}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005575, label: colorectal cancer}
+    direction: increase
+    context_id: ctx_tcga_coad
+    comparison:
+      type: two_group
+      comparator: {label: normal adjacent tissue}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e09]
+    reported_stats:
+      p_value: 0.0018
+      log2_fold_change: 0.8126
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Additional file 6: Table S4"
+      quote: "However, of these five, only TRIM31-AS1 (P = 0.036) and FBXL8 (P = 0.036) also showed higher expression in tumors versus NAT in the TCGA-COAD cohort (P = 1.80E−03 and P = 1.05E−03, respectively)."
+
+  - claim_id: PMC9396789.c46
+    subject: {kind: rna, id: ENSG00000062038, label: CDH3}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005575, label: colorectal cancer}
+    direction: increase
+    context_id: ctx_tcga_coad
+    comparison:
+      type: two_group
+      comparator: {label: normal adjacent tissue}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e09]
+    reported_stats:
+      p_value: 1.19e-176
+      log2_fold_change: 6.5655
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Additional file 6: Table S4"
+      quote: "RNA-sequencing data from TCGA-COAD revealed significant differences in the expression of CDH3 (P = 1.19E−176), Homeobox A5 ((HOXA5), P = 3.20E−03) and Coiled-coil domain containing 170 ((CCDC170), P = 0.024), but only expression of CCDC170 neared significance in our FAP qPCR analysis (P = 0.14)."
+    notes: "Direction (increased in CRC tumor, log2FoldChange = 6.5655) is from Additional file 6: Table S4."
+
+  - claim_id: PMC9396789.c47
+    subject: {kind: rna, id: ENSG00000106004, label: HOXA5}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005575, label: colorectal cancer}
+    direction: decrease
+    context_id: ctx_tcga_coad
+    comparison:
+      type: two_group
+      comparator: {label: normal adjacent tissue}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e09]
+    reported_stats:
+      p_value: 0.0032
+      log2_fold_change: -0.7289
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Additional file 6: Table S4"
+      quote: "RNA-sequencing data from TCGA-COAD revealed significant differences in the expression of CDH3 (P = 1.19E−176), Homeobox A5 ((HOXA5), P = 3.20E−03) and Coiled-coil domain containing 170 ((CCDC170), P = 0.024), but only expression of CCDC170 neared significance in our FAP qPCR analysis (P = 0.14)."
+    notes: "Direction (decreased in CRC tumor / Increased In NAT, log2FoldChange = -0.7289) is from Additional file 6: Table S4."
+
+  - claim_id: PMC9396789.c48
+    subject: {kind: rna, id: ENSG00000120262, label: CCDC170}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005575, label: colorectal cancer}
+    direction: increase
+    context_id: ctx_tcga_coad
+    comparison:
+      type: two_group
+      comparator: {label: normal adjacent tissue}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e09]
+    reported_stats:
+      p_value: 0.024
+      log2_fold_change: 0.8025
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Additional file 6: Table S4"
+      quote: "RNA-sequencing data from TCGA-COAD revealed significant differences in the expression of CDH3 (P = 1.19E−176), Homeobox A5 ((HOXA5), P = 3.20E−03) and Coiled-coil domain containing 170 ((CCDC170), P = 0.024), but only expression of CCDC170 neared significance in our FAP qPCR analysis (P = 0.14)."
+    notes: "Direction (increased in CRC tumor, log2FoldChange = 0.8025) is from Additional file 6: Table S4."
+
+  - claim_id: PMC9396789.c49
+    subject: {kind: rna, id: ENSG00000198756, label: COLGALT2}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005575, label: colorectal cancer}
+    direction: decrease
+    context_id: ctx_tcga_coad
+    comparison:
+      type: two_group
+      comparator: {label: normal adjacent tissue}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e09]
+    reported_stats:
+      p_value: 0.000105
+      log2_fold_change: -1.2682
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Additional file 6: Table S4"
+      quote: "Further, expression of Collagen beta (1–0)galactosyltransferase 2 (COLGALT2) was significantly increased in our FAP colon organoid dataset (P = 0.049), though the opposite was true in TCGA-COAD (P = 1.05E−04)."
+
+  - claim_id: PMC9396789.c50
+    subject: {kind: rna, id: ENSG00000162458, label: FBLIM1}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005575, label: colorectal cancer}
+    direction: decrease
+    context_id: ctx_tcga_coad
+    comparison:
+      type: two_group
+      comparator: {label: normal adjacent tissue}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e09]
+    reported_stats:
+      p_value: 6.91696563020372e-30
+      log2_fold_change: -1.2871
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Additional file 6: Table S4"
+
+  - claim_id: PMC9396789.c51
+    subject: {kind: rna, id: ENSG00000173320, label: STOX2}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005575, label: colorectal cancer}
+    direction: decrease
+    context_id: ctx_tcga_coad
+    comparison:
+      type: two_group
+      comparator: {label: normal adjacent tissue}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e09]
+    reported_stats:
+      p_value: 3.820571930337e-41
+      log2_fold_change: -2.6557
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Additional file 6: Table S4"
+
+  - claim_id: PMC9396789.c52
+    subject: {kind: rna, id: ENSG00000136059, label: VILL}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005575, label: colorectal cancer}
+    direction: decrease
+    context_id: ctx_tcga_coad
+    comparison:
+      type: two_group
+      comparator: {label: normal adjacent tissue}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e09]
+    reported_stats:
+      p_value: 1.67840381565653e-19
+      log2_fold_change: -1.5715
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Additional file 6: Table S4"
+
+  - claim_id: PMC9396789.c53
+    subject:
+      kind: gene_set
+      label: "three non-significant TCGA-COAD genes of Table S4"
+      defined_as: "the three genes of Additional file 6: Table S4 with P >= 0.05 in TCGA-COAD RNA-seq: VWA7, KAZALD1, and FAIM2"
+    predicate: not_associated_with
+    object: {kind: disease, id: MONDO:0005575, label: colorectal cancer}
+    direction: "null"
+    context_id: ctx_tcga_coad
+    comparison:
+      type: two_group
+      comparator: {label: normal adjacent tissue}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e09]
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Additional file 6: Table S4"
+
+  - claim_id: PMC9396789.c54
+    subject: {kind: rna, id: ENSG00000135722, label: FBXL8}
+    predicate: negatively_associated_with
+    object: {kind: measured_outcome, label: overall survival}
+    direction: decrease
+    context_id: ctx_tcga_coad_survival
+    comparison:
+      type: survival
+      comparator: {label: TCGA-COAD patients with low FBXL8 expression}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: suggested
+    backed_by: [EXP.e10]
+    reported_stats:
+      p_value: 0.054
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Survival analysis of FBXL8, performed in GEPIA2 [31], revealed that high FBXL8 expression trended with reduced overall survival (P = 0.054) and disease-free survival (P = 0.073) in TCGA-COAD."
+
+  - claim_id: PMC9396789.c55
+    subject: {kind: rna, id: ENSG00000135722, label: FBXL8}
+    predicate: negatively_associated_with
+    object: {kind: measured_outcome, label: disease-free survival}
+    direction: decrease
+    context_id: ctx_tcga_coad_survival
+    comparison:
+      type: survival
+      comparator: {label: TCGA-COAD patients with low FBXL8 expression}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: suggested
+    backed_by: [EXP.e10]
+    reported_stats:
+      p_value: 0.073
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Survival analysis of FBXL8, performed in GEPIA2 [31], revealed that high FBXL8 expression trended with reduced overall survival (P = 0.054) and disease-free survival (P = 0.073) in TCGA-COAD."
+
+  - claim_id: PMC9396789.c56
+    subject: {kind: rna, id: ENSG00000231226, label: TRIM31-AS1}
+    predicate: not_associated_with
+    object: {kind: measured_outcome, label: survival}
+    direction: "null"
+    context_id: ctx_tcga_coad_survival
+    comparison:
+      type: survival
+      comparator: {label: TCGA-COAD patients with low TRIM31-AS1 expression}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e10]
+    rests_on: text
+    locator:
+      section: Results
+      quote: "No significant differences in survival were seen for TRIM31-AS1 in the TCGA-COAD cohort."
+
+  - claim_id: PMC9396789.c57
+    subject: {kind: rna, id: ENSG00000134982, label: APC}
+    predicate: negatively_associated_with
+    object: {kind: rna, id: ENSG00000135722, label: FBXL8}
+    direction: decrease
+    context_id: ctx_gepia2_colon
+    comparison:
+      type: continuous
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e11]
+    reported_stats:
+      r: -0.27
+      p_value: 9.8e-07
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Further, a negative correlation (R = − 0.27, P = 9.80E−07) between expression of this gene and APC expression was observed in sigmoid and transverse colon locations [31, 32]."
+
+  - claim_id: PMC9396789.c58
+    subject: {kind: disease, id: MONDO:0021055, label: familial adenomatous polyposis}
+    predicate: positively_associated_with
+    object: {kind: disease, id: MONDO:0005575, label: colorectal cancer}
+    direction: increase
+    context_id: ctx_fap_organoids_epic
+    claim_type: interpretation
+    supported_by_claims:
+      - PMC9396789.c10
+      - PMC9396789.c11
+      - PMC9396789.c12
+      - PMC9396789.c13
+      - PMC9396789.c14
+      - PMC9396789.c15
+      - PMC9396789.c16
+      - PMC9396789.c17
+      - PMC9396789.c18
+      - PMC9396789.c19
+      - PMC9396789.c20
+      - PMC9396789.c28
+      - PMC9396789.c29
+      - PMC9396789.c30
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [EXP.e01]
+    rests_on: text
+    locator:
+      section: Abstract
+      quote: "Our results reveal that normal colon organoids from FAP patients exhibit extensive epigenetic differences compared to those of healthy subjects that appear similar to those exhibited in CRC tumor."
+
+  - claim_id: PMC9396789.c59
+    subject: {kind: gene, id: ENSG00000135722, label: FBXL8}
+    predicate: positively_associated_with
+    object: {kind: disease, id: MONDO:0005575, label: colorectal cancer}
+    direction: increase
+    context_id: ctx_tcga_coad
+    claim_type: interpretation
+    supported_by_claims:
+      - PMC9396789.c13
+      - PMC9396789.c38
+      - PMC9396789.c44
+      - PMC9396789.c54
+      - PMC9396789.c55
+      - PMC9396789.c57
+    asserted_strength: associational
+    author_certainty: suggested
+    backed_by: [EXP.e09]
+    rests_on: text
+    locator:
+      section: Abstract
+      quote: "Importantly, both FBXL8 and TRIM31-AS1 were also significantly differentially expressed in TCGA-COAD tumor versus matched NAT, supporting a role for these genes in CRC tumor development."
+
+  - claim_id: PMC9396789.c60
+    subject: {kind: rna, id: ENSG00000231226, label: TRIM31-AS1}
+    predicate: positively_associated_with
+    object: {kind: disease, id: MONDO:0005575, label: colorectal cancer}
+    direction: increase
+    context_id: ctx_tcga_coad
+    claim_type: interpretation
+    supported_by_claims:
+      - PMC9396789.c09
+      - PMC9396789.c34
+      - PMC9396789.c35
+      - PMC9396789.c36
+      - PMC9396789.c39
+      - PMC9396789.c45
+    asserted_strength: associational
+    author_certainty: suggested
+    backed_by: [EXP.e09]
+    rests_on: text
+    locator:
+      section: Abstract
+      quote: "Importantly, both FBXL8 and TRIM31-AS1 were also significantly differentially expressed in TCGA-COAD tumor versus matched NAT, supporting a role for these genes in CRC tumor development."
+
+citations: []
+discrepancies:
+  - discrepancy_id: PMC9396789.d01
+    kind: paper_vs_repository
+    statements:
+      - quote: "Any novel, raw and pre-processed data used in this study have been uploaded to GEO [61], accession number: GSE19646."
+        locator: {section: "Data Availability Statement"}
+      - quote: "SEA BREAM PATH_INTEST; 28 intestine samples - Twenty eight slides were hybridised using a reference design. Three groups (control, infected and non-infected) were compared using five individual fish"
+        repository: GEO
+        accession: GSE19646
+        field: "Series_title and Series_overall_design"
+    claim_ids:
+      - PMC9396789.c01
+      - PMC9396789.c02
+      - PMC9396789.c03
+      - PMC9396789.c07
+      - PMC9396789.c08
+  - discrepancy_id: PMC9396789.d02
+    kind: within_paper
+    statements:
+      - quote: "Pathway analysis of the DMRs revealed nominal enrichments for 307 gene ontology (GO) terms (P < 0.01), of which 16 survived FDR correction at 5%."
+        locator: {section: Results}
+      - quote: "Pathway analysis revealed that 152 of 305 GO pathways identified in our analysis of FAP versus healthy subjects were at least nominally enriched (P < 0.01) in all three cancer cohorts (Additional file 5: Table S3), indicating a strong concordance between pathway level events occurring in normal colon organoids of FAP patients and in CRC tumors."
+        locator: {section: Results}
+    claim_ids:
+      - PMC9396789.c21
+      - PMC9396789.c22
+      - PMC9396789.c23
+      - PMC9396789.c24
+      - PMC9396789.c25
+      - PMC9396789.c26
+  - discrepancy_id: PMC9396789.d03
+    kind: within_paper
+    statements:
+      - quote: "While no differences in mitotic age, HypoClock or pcgtAge were observed, a significant increase in the average lifetime intrinsic rate of stem cell division was identified in FAP organoids (P = 0.018) when taking age at colonoscopy into account (Additional file 1: Fig. S1)."
+        locator: {section: Results}
+      - quote: "Additional file 1: Figure S1. Representative image of colon organoid lines with scale. For each distinct phenotype (represented by columns), images of three individual lines were captured (represented by rows)."
+        locator: {section: "Supplementary Materials"}
+    claim_ids:
+      - PMC9396789.c02

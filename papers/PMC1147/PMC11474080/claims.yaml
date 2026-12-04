@@ -1,0 +1,2771 @@
+schema_version: "0.2"
+paper_id: "PMC11474080"
+claims:
+  - claim_id: P11474080.c01
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000003308, label: Keap1}
+    predicate: required_for
+    object: {kind: disease, id: MONDO:0021163, label: renal tumors}
+    direction: present
+    context_id: ctx_aav_screen_kidney
+    comparison:
+      type: two_group
+      comparator: {label: "AAVs without a Keap1 sgRNA"}
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P11474080.e01]
+    rests_on: text
+    locator:
+      section: Results and Discussion
+      figure_or_table: "SI Appendix, Table S1"
+      quote: "We noticed that renal tumors only developed, as detected by serial MRIs, using AAVs that included a Keap1 sgRNA (SI Appendix, Table S1) and that the most reliable combination of sgRNAs for producing renal tumors was Keap1, Pbrm1, Vhl, and Tsc1."
+
+  - claim_id: P11474080.c02
+    subject: {kind: measured_outcome, label: tumor penetrance, unit: "%"}
+    predicate: differs_between
+    object: {kind: other, label: Cre-less AAV model, description: "LSL-Cas9/+; Pax8 Cre/+ mice orthotopically injected in kidney with Cre-less AAV targeting Keap1, Pbrm1, Vhl, and Tsc1"}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "Ksp-Cre AAV model"}
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e03, P11474080.e02]
+    reported_stats:
+      creless_percent: 83
+      ksp_cre_percent: 33
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Table 1"
+      quote: "The Cre-less AAV model produced tumors with greater penetrance (83%) and shorter latency (9 wk) compared to the Ksp-Cre AAV model (33% penetrance and 14-wk latency) (Table 1 and Fig. 2A), which was reflected in the reduced overall survival of Cre-less AAV model mice when compared to the Ksp-Cre AAV model mice (50% survival, 25.7 wk vs. 34 wk, P < 0.0001) (Fig. 2B)."
+
+  - claim_id: P11474080.c03
+    subject: {kind: measured_outcome, label: tumor latency, unit: wk}
+    predicate: differs_between
+    object: {kind: other, label: Cre-less AAV model, description: "LSL-Cas9/+; Pax8 Cre/+ mice orthotopically injected in kidney with Cre-less AAV targeting Keap1, Pbrm1, Vhl, and Tsc1"}
+    direction: decrease
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "Ksp-Cre AAV model"}
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e03, P11474080.e02]
+    reported_stats:
+      creless_weeks: 9
+      ksp_cre_weeks: 14
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Table 1"
+      quote: "The Cre-less AAV model produced tumors with greater penetrance (83%) and shorter latency (9 wk) compared to the Ksp-Cre AAV model (33% penetrance and 14-wk latency) (Table 1 and Fig. 2A), which was reflected in the reduced overall survival of Cre-less AAV model mice when compared to the Ksp-Cre AAV model mice (50% survival, 25.7 wk vs. 34 wk, P < 0.0001) (Fig. 2B)."
+
+  - claim_id: P11474080.c04
+    subject: {kind: other, label: Cre-less AAV model, description: "LSL-Cas9/+; Pax8 Cre/+ mice orthotopically injected in kidney with Cre-less AAV targeting Keap1, Pbrm1, Vhl, and Tsc1"}
+    predicate: negatively_associated_with
+    object: {kind: measured_outcome, label: tumor-free survival}
+    direction: decrease
+    context_id: ctx_creless_tumor
+    comparison:
+      type: survival
+      comparator: {label: "Ksp-Cre AAV model"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e03, P11474080.e02]
+    reported_stats:
+      p_value: {value: 0.0001, relation: below}
+      read_from_figure: true
+    rests_on: figure
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 2A"
+
+  - claim_id: P11474080.c05
+    subject: {kind: other, label: Cre-less AAV model, description: "LSL-Cas9/+; Pax8 Cre/+ mice orthotopically injected in kidney with Cre-less AAV targeting Keap1, Pbrm1, Vhl, and Tsc1"}
+    predicate: negatively_associated_with
+    object: {kind: measured_outcome, label: overall survival}
+    direction: decrease
+    context_id: ctx_creless_tumor
+    comparison:
+      type: survival
+      comparator: {label: "Ksp-Cre AAV model"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e03, P11474080.e02]
+    reported_stats:
+      p_value: {value: 0.0001, relation: below}
+      creless_median_weeks: 25.7
+      ksp_cre_median_weeks: 34
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 2B"
+      quote: "The Cre-less AAV model produced tumors with greater penetrance (83%) and shorter latency (9 wk) compared to the Ksp-Cre AAV model (33% penetrance and 14-wk latency) (Table 1 and Fig. 2A), which was reflected in the reduced overall survival of Cre-less AAV model mice when compared to the Ksp-Cre AAV model mice (50% survival, 25.7 wk vs. 34 wk, P < 0.0001) (Fig. 2B)."
+
+  - claim_id: P11474080.c06
+    subject: {kind: measured_outcome, label: mean tumor growth rate, unit: mm/week}
+    predicate: differs_between
+    object: {kind: other, label: Creless AAV-> LSL-Cas9/+; Pax8 Cre, description: "Cre-less AAV model mice"}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "KSP-Cre AAV-> LSL-Cas9/+"}
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e03, P11474080.e02]
+    reported_stats:
+      creless_mm_per_week: 0.96
+      ksp_cre_mm_per_week: 0.78
+    rests_on: figure
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Table 1"
+
+  - claim_id: P11474080.c07
+    subject: {kind: measured_outcome, label: clear cell prevalence}
+    predicate: differs_between
+    object: {kind: other, label: Cre-less model, description: "Cre-less AAV model renal tumors"}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "KSP-Cre model"}
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: suggested
+    backed_by: [P11474080.e04, P11474080.e05]
+    rests_on: text
+    locator:
+      section: Results and Discussion
+      quote: "Clear cells were somewhat more prevalent in the Cre-less model than in the KSP-Cre model."
+
+  - claim_id: P11474080.c08
+    subject: {kind: protein, label: GFP}
+    predicate: expressed_in
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: present
+    context_id: ctx_creless_tumor
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [P11474080.e04]
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 2G"
+      quote: "In both models immunohistochemistry confirmed expression of GFP, consistent with Cre-mediated excision of the Lox-Stop-Lox cassette in the LSL-Cas9/+ mice, loss of staining for the Pbrm1 gene product BAF180, and likely inactivation of Vhl and Tsc1 as evidenced by increased staining for the HIF target Ca9 and the mTOR target phospho-S6, respectively (Fig. 2 G–J and SI Appendix, Fig. S1 B–E)."
+
+  - claim_id: P11474080.c09
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000042323, label: Pbrm1}
+    predicate: decreases
+    object: {kind: protein, id: ENSMUSG00000042323, label: BAF180}
+    direction: decrease
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "adjacent normal kidney"}
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P11474080.e04]
+    notes: "Adjacent normal kidney comparator is shown in the upper region of Fig. 2H."
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 2H"
+      quote: "In both models immunohistochemistry confirmed expression of GFP, consistent with Cre-mediated excision of the Lox-Stop-Lox cassette in the LSL-Cas9/+ mice, loss of staining for the Pbrm1 gene product BAF180, and likely inactivation of Vhl and Tsc1 as evidenced by increased staining for the HIF target Ca9 and the mTOR target phospho-S6, respectively (Fig. 2 G–J and SI Appendix, Fig. S1 B–E)."
+
+  - claim_id: P11474080.c10
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000033933, label: Vhl}
+    predicate: increases
+    object: {kind: protein, id: ENSMUSG00000028463, label: Ca9}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "adjacent normal kidney"}
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [P11474080.e04]
+    notes: "Adjacent normal kidney comparator is shown in the upper region of Fig. 2I."
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 2I"
+      quote: "In both models immunohistochemistry confirmed expression of GFP, consistent with Cre-mediated excision of the Lox-Stop-Lox cassette in the LSL-Cas9/+ mice, loss of staining for the Pbrm1 gene product BAF180, and likely inactivation of Vhl and Tsc1 as evidenced by increased staining for the HIF target Ca9 and the mTOR target phospho-S6, respectively (Fig. 2 G–J and SI Appendix, Fig. S1 B–E)."
+
+  - claim_id: P11474080.c11
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}
+    predicate: increases
+    object:
+      kind: protein
+      id: ENSMUSG00000028495
+      label: phospho-S6
+      form:
+        modifications:
+          - {type: phosphorylation}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "adjacent normal kidney"}
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [P11474080.e04]
+    notes: "Adjacent normal kidney comparator is shown in the upper region of Fig. 2J; staining for phospho-S6 was spatially heterogeneous within tumors."
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 2J"
+      quote: "In both models immunohistochemistry confirmed expression of GFP, consistent with Cre-mediated excision of the Lox-Stop-Lox cassette in the LSL-Cas9/+ mice, loss of staining for the Pbrm1 gene product BAF180, and likely inactivation of Vhl and Tsc1 as evidenced by increased staining for the HIF target Ca9 and the mTOR target phospho-S6, respectively (Fig. 2 G–J and SI Appendix, Fig. S1 B–E)."
+
+  - claim_id: P11474080.c12
+    subject: {kind: protein, id: ENSMUSG00000026976, label: Pax8}
+    predicate: expressed_in
+    object: {kind: anatomy, id: UBERON:0002113, label: kidney}
+    direction: present
+    context_id: ctx_creless_tumor
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [P11474080.e04]
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 2K"
+      quote: "We confirmed that Pax8, which is used to drive Cre recombinase expression in the Cre-less model, was expressed throughout the kidney as expected (Fig. 2K)."
+
+  - claim_id: P11474080.c13
+    subject: {kind: protein, label: GFP}
+    predicate: expressed_in
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: present
+    context_id: ctx_ksp_cre_tumor
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [P11474080.e05]
+    rests_on: text
+    locator:
+      section: Results and Discussion
+      figure_or_table: "SI Appendix, Fig. S1 B–E"
+      quote: "In both models immunohistochemistry confirmed expression of GFP, consistent with Cre-mediated excision of the Lox-Stop-Lox cassette in the LSL-Cas9/+ mice, loss of staining for the Pbrm1 gene product BAF180, and likely inactivation of Vhl and Tsc1 as evidenced by increased staining for the HIF target Ca9 and the mTOR target phospho-S6, respectively (Fig. 2 G–J and SI Appendix, Fig. S1 B–E)."
+
+  - claim_id: P11474080.c14
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000042323, label: Pbrm1}
+    predicate: decreases
+    object: {kind: protein, id: ENSMUSG00000042323, label: BAF180}
+    direction: decrease
+    context_id: ctx_ksp_cre_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "adjacent normal kidney"}
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P11474080.e05]
+    notes: "Comparator is normal kidney tissue; reported from SI Appendix, Fig. S1 B-E."
+    rests_on: text
+    locator:
+      section: Results and Discussion
+      figure_or_table: "SI Appendix, Fig. S1 B–E"
+      quote: "In both models immunohistochemistry confirmed expression of GFP, consistent with Cre-mediated excision of the Lox-Stop-Lox cassette in the LSL-Cas9/+ mice, loss of staining for the Pbrm1 gene product BAF180, and likely inactivation of Vhl and Tsc1 as evidenced by increased staining for the HIF target Ca9 and the mTOR target phospho-S6, respectively (Fig. 2 G–J and SI Appendix, Fig. S1 B–E)."
+
+  - claim_id: P11474080.c15
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000033933, label: Vhl}
+    predicate: increases
+    object: {kind: protein, id: ENSMUSG00000028463, label: Ca9}
+    direction: increase
+    context_id: ctx_ksp_cre_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "adjacent normal kidney"}
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [P11474080.e05]
+    notes: "Comparator is normal kidney tissue; reported from SI Appendix, Fig. S1 B-E."
+    rests_on: text
+    locator:
+      section: Results and Discussion
+      figure_or_table: "SI Appendix, Fig. S1 B–E"
+      quote: "In both models immunohistochemistry confirmed expression of GFP, consistent with Cre-mediated excision of the Lox-Stop-Lox cassette in the LSL-Cas9/+ mice, loss of staining for the Pbrm1 gene product BAF180, and likely inactivation of Vhl and Tsc1 as evidenced by increased staining for the HIF target Ca9 and the mTOR target phospho-S6, respectively (Fig. 2 G–J and SI Appendix, Fig. S1 B–E)."
+
+  - claim_id: P11474080.c16
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}
+    predicate: increases
+    object:
+      kind: protein
+      id: ENSMUSG00000028495
+      label: phospho-S6
+      form:
+        modifications:
+          - {type: phosphorylation}
+    direction: increase
+    context_id: ctx_ksp_cre_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "adjacent normal kidney"}
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [P11474080.e05]
+    notes: "Comparator is normal kidney tissue; reported from SI Appendix, Fig. S1 B-E; staining was spatially heterogeneous within tumors."
+    rests_on: text
+    locator:
+      section: Results and Discussion
+      figure_or_table: "SI Appendix, Fig. S1 B–E"
+      quote: "In both models immunohistochemistry confirmed expression of GFP, consistent with Cre-mediated excision of the Lox-Stop-Lox cassette in the LSL-Cas9/+ mice, loss of staining for the Pbrm1 gene product BAF180, and likely inactivation of Vhl and Tsc1 as evidenced by increased staining for the HIF target Ca9 and the mTOR target phospho-S6, respectively (Fig. 2 G–J and SI Appendix, Fig. S1 B–E)."
+
+  - claim_id: P11474080.c17
+    subject:
+      kind: measured_outcome
+      label: gene editing efficiency
+      measures: {kind: gene, id: ENSMUSG00000033933, label: Vhl}
+      unit: "%"
+    predicate: occurs_in
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: present
+    context_id: ctx_creless_tumor
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [P11474080.e06]
+    reported_stats:
+      mean_percent_editing: 56
+      relation: above
+    rests_on: text
+    locator:
+      section: Results and Discussion
+      figure_or_table: "SI Appendix, Fig. S3 and Table S2"
+      quote: "We consistently achieved on average greater than 56% gene editing of Vhl, 65% gene editing for Keap1, 61% gene editing for Tsc1, but more reduced gene editing (on average, 17%) for Pbrm1 (SI Appendix, Fig. S3 and Table S2)."
+
+  - claim_id: P11474080.c18
+    subject:
+      kind: measured_outcome
+      label: gene editing efficiency
+      measures: {kind: gene, id: ENSMUSG00000003308, label: Keap1}
+      unit: "%"
+    predicate: occurs_in
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: present
+    context_id: ctx_creless_tumor
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [P11474080.e06]
+    reported_stats:
+      mean_percent_editing: 65
+    rests_on: text
+    locator:
+      section: Results and Discussion
+      figure_or_table: "SI Appendix, Fig. S3 and Table S2"
+      quote: "We consistently achieved on average greater than 56% gene editing of Vhl, 65% gene editing for Keap1, 61% gene editing for Tsc1, but more reduced gene editing (on average, 17%) for Pbrm1 (SI Appendix, Fig. S3 and Table S2)."
+
+  - claim_id: P11474080.c19
+    subject:
+      kind: measured_outcome
+      label: gene editing efficiency
+      measures: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}
+      unit: "%"
+    predicate: occurs_in
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: present
+    context_id: ctx_creless_tumor
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [P11474080.e06]
+    reported_stats:
+      mean_percent_editing: 61
+    rests_on: text
+    locator:
+      section: Results and Discussion
+      figure_or_table: "SI Appendix, Fig. S3 and Table S2"
+      quote: "We consistently achieved on average greater than 56% gene editing of Vhl, 65% gene editing for Keap1, 61% gene editing for Tsc1, but more reduced gene editing (on average, 17%) for Pbrm1 (SI Appendix, Fig. S3 and Table S2)."
+
+  - claim_id: P11474080.c20
+    subject:
+      kind: measured_outcome
+      label: gene editing efficiency
+      measures: {kind: gene, id: ENSMUSG00000042323, label: Pbrm1}
+      unit: "%"
+    predicate: occurs_in
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: present
+    context_id: ctx_creless_tumor
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [P11474080.e06]
+    reported_stats:
+      mean_percent_editing: 17
+    rests_on: text
+    locator:
+      section: Results and Discussion
+      figure_or_table: "SI Appendix, Fig. S3 and Table S2"
+      quote: "We consistently achieved on average greater than 56% gene editing of Vhl, 65% gene editing for Keap1, 61% gene editing for Tsc1, but more reduced gene editing (on average, 17%) for Pbrm1 (SI Appendix, Fig. S3 and Table S2)."
+
+  - claim_id: P11474080.c21
+    subject: {kind: measured_outcome, label: chromosomal losses/gains}
+    predicate: not_associated_with
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: "null"
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e07]
+    rests_on: text
+    locator:
+      section: Results and Discussion
+      figure_or_table: "SI Appendix, Table S3"
+      quote: "Copy number variation was queried by whole genome sequencing, but no significant chromosomal losses/gains were detected."
+
+  - claim_id: P11474080.c22
+    subject: {kind: rna, id: ENSMUSG00000033933, label: Vhl}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: decrease
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e08]
+    rests_on: text
+    locator:
+      section: Results and Discussion
+      figure_or_table: "SI Appendix, Fig. S5"
+      quote: "The mouse tumors demonstrated reduced expression of Vhl and Tsc1, but little change in the expression of Pbrm1 (SI Appendix, Fig. S5)."
+
+  - claim_id: P11474080.c23
+    subject: {kind: rna, id: ENSMUSG00000026812, label: Tsc1}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: decrease
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e08]
+    rests_on: text
+    locator:
+      section: Results and Discussion
+      figure_or_table: "SI Appendix, Fig. S5"
+      quote: "The mouse tumors demonstrated reduced expression of Vhl and Tsc1, but little change in the expression of Pbrm1 (SI Appendix, Fig. S5)."
+
+  - claim_id: P11474080.c24
+    subject: {kind: rna, id: ENSMUSG00000042323, label: Pbrm1}
+    predicate: not_associated_with
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: "null"
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e08]
+    rests_on: text
+    locator:
+      section: Results and Discussion
+      figure_or_table: "SI Appendix, Fig. S5"
+      quote: "The mouse tumors demonstrated reduced expression of Vhl and Tsc1, but little change in the expression of Pbrm1 (SI Appendix, Fig. S5)."
+
+  - claim_id: P11474080.c25
+    subject: {kind: rna, id: ENSMUSG00000003308, label: Keap1}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e08]
+    rests_on: text
+    locator:
+      section: Results and Discussion
+      figure_or_table: "SI Appendix, Fig. S5"
+      quote: "Keap1 expression levels were increased in tumors despite efficient gene editing, possibly due to positive feedback resulting from loss of gene activity (SI Appendix, Fig. S5)."
+
+  - claim_id: P11474080.c26
+    subject: {kind: rna, id: ENSMUSG00000035105, label: Egln3}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e08]
+    reported_stats:
+      p_value: {value: 0.001, relation: below}
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3B"
+      quote: "Both mouse and human renal tumors displayed elevated expression of known HIF target genes (Egln3/EGLN3, Ldha/LDHA, Hk2/HK2, Car9/CA9, Ndrg1/NDRG1; Fig. 3 B and C)."
+
+  - claim_id: P11474080.c27
+    subject: {kind: rna, id: ENSMUSG00000063229, label: Ldha}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e08]
+    reported_stats:
+      p_value: {value: 0.001, relation: below}
+      stars: 4
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3B, 3C"
+      quote: "Both mouse and human renal tumors displayed elevated expression of known HIF target genes (Egln3/EGLN3, Ldha/LDHA, Hk2/HK2, Car9/CA9, Ndrg1/NDRG1; Fig. 3 B and C)."
+
+  - claim_id: P11474080.c28
+    subject: {kind: rna, id: ENSMUSG00000000628, label: Hk2}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e08]
+    reported_stats:
+      p_value: {value: 0.001, relation: below}
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3B"
+      quote: "Both mouse and human renal tumors displayed elevated expression of known HIF target genes (Egln3/EGLN3, Ldha/LDHA, Hk2/HK2, Car9/CA9, Ndrg1/NDRG1; Fig. 3 B and C)."
+
+  - claim_id: P11474080.c29
+    subject: {kind: rna, id: ENSMUSG00000028463, label: Car9}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e08]
+    reported_stats:
+      p_value: {value: 0.001, relation: below}
+      stars: 4
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3B, 3C"
+      quote: "Both mouse and human renal tumors displayed elevated expression of known HIF target genes (Egln3/EGLN3, Ldha/LDHA, Hk2/HK2, Car9/CA9, Ndrg1/NDRG1; Fig. 3 B and C)."
+
+  - claim_id: P11474080.c30
+    subject: {kind: rna, id: ENSMUSG00000005125, label: Ndrg1}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e08]
+    reported_stats:
+      p_value: {value: 0.001, relation: below}
+      stars: 4
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3B, 3C"
+      quote: "Both mouse and human renal tumors displayed elevated expression of known HIF target genes (Egln3/EGLN3, Ldha/LDHA, Hk2/HK2, Car9/CA9, Ndrg1/NDRG1; Fig. 3 B and C)."
+
+  - claim_id: P11474080.c31
+    subject: {kind: rna, id: ENSG00000129521, label: EGLN3}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_tcga_kirc
+    comparison:
+      type: two_group
+      comparator: {label: "normal human kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e09]
+    reported_stats:
+      p_value: {value: 0.001, relation: below}
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3B"
+      quote: "Both mouse and human renal tumors displayed elevated expression of known HIF target genes (Egln3/EGLN3, Ldha/LDHA, Hk2/HK2, Car9/CA9, Ndrg1/NDRG1; Fig. 3 B and C)."
+
+  - claim_id: P11474080.c32
+    subject: {kind: rna, id: ENSG00000134333, label: LDHA}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_tcga_kirc
+    comparison:
+      type: two_group
+      comparator: {label: "normal human kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e09]
+    reported_stats:
+      p_value: {value: 0.001, relation: below}
+      stars: 4
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3B, 3C"
+      quote: "Both mouse and human renal tumors displayed elevated expression of known HIF target genes (Egln3/EGLN3, Ldha/LDHA, Hk2/HK2, Car9/CA9, Ndrg1/NDRG1; Fig. 3 B and C)."
+
+  - claim_id: P11474080.c33
+    subject: {kind: rna, id: ENSG00000159399, label: HK2}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_tcga_kirc
+    comparison:
+      type: two_group
+      comparator: {label: "normal human kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e09]
+    reported_stats:
+      p_value: {value: 0.001, relation: below}
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3B"
+      quote: "Both mouse and human renal tumors displayed elevated expression of known HIF target genes (Egln3/EGLN3, Ldha/LDHA, Hk2/HK2, Car9/CA9, Ndrg1/NDRG1; Fig. 3 B and C)."
+
+  - claim_id: P11474080.c34
+    subject: {kind: rna, id: ENSG00000107159, label: CA9}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_tcga_kirc
+    comparison:
+      type: two_group
+      comparator: {label: "normal human kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e09]
+    reported_stats:
+      p_value: {value: 0.001, relation: below}
+      stars: 4
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3B, 3C"
+      quote: "Both mouse and human renal tumors displayed elevated expression of known HIF target genes (Egln3/EGLN3, Ldha/LDHA, Hk2/HK2, Car9/CA9, Ndrg1/NDRG1; Fig. 3 B and C)."
+
+  - claim_id: P11474080.c35
+    subject: {kind: rna, id: ENSG00000104419, label: NDRG1}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_tcga_kirc
+    comparison:
+      type: two_group
+      comparator: {label: "normal human kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e09]
+    reported_stats:
+      p_value: {value: 0.001, relation: below}
+      stars: 4
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3B, 3C"
+      quote: "Both mouse and human renal tumors displayed elevated expression of known HIF target genes (Egln3/EGLN3, Ldha/LDHA, Hk2/HK2, Car9/CA9, Ndrg1/NDRG1; Fig. 3 B and C)."
+
+  - claim_id: P11474080.c36
+    subject: {kind: rna, id: ENSMUSG00000003849, label: Nqo1}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e08]
+    reported_stats:
+      p_value: {value: 0.001, relation: below}
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3B"
+      quote: "Although Keap1 gene expression was not reduced in the mouse tumors compared to normal mouse kidney (SI Appendix, Fig. S5), increased expression of Nrf2 transcriptional target genes Nqo1, Gstm1, and Gstp1 was observed in the mouse tumors, consistent with loss of Keap1 activity (SI Appendix, Fig. S6)."
+
+  - claim_id: P11474080.c37
+    subject: {kind: rna, id: ENSMUSG00000058135, label: Gstm1}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e08]
+    reported_stats:
+      p_value: {value: 0.001, relation: below}
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3B"
+      quote: "Although Keap1 gene expression was not reduced in the mouse tumors compared to normal mouse kidney (SI Appendix, Fig. S5), increased expression of Nrf2 transcriptional target genes Nqo1, Gstm1, and Gstp1 was observed in the mouse tumors, consistent with loss of Keap1 activity (SI Appendix, Fig. S6)."
+
+  - claim_id: P11474080.c38
+    subject: {kind: rna, id: ENSMUSG00000060803, label: Gstp1}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e08]
+    reported_stats:
+      p_value: {value: 0.001, relation: below}
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3B"
+      quote: "Although Keap1 gene expression was not reduced in the mouse tumors compared to normal mouse kidney (SI Appendix, Fig. S5), increased expression of Nrf2 transcriptional target genes Nqo1, Gstm1, and Gstp1 was observed in the mouse tumors, consistent with loss of Keap1 activity (SI Appendix, Fig. S6)."
+
+  - claim_id: P11474080.c39
+    subject:
+      kind: gene_set
+      label: "NRF2 target genes (NQO1, GSTM1, GSTP1)"
+      defined_as: "representative NRF2 transcriptional target genes labeled in TCGA ccRCC volcano plot: NQO1, GSTM1, and GSTP1"
+    predicate: not_associated_with
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: "null"
+    context_id: ctx_tcga_kirc
+    comparison:
+      type: two_group
+      comparator: {label: "normal human kidney"}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e09]
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3B"
+      quote: "Notably, however, we did not see evidence of NRF2 activation in the human ccRCC TCGA dataset (Fig. 3B and SI Appendix, Fig. S6)."
+
+  - claim_id: P11474080.c40
+    subject:
+      kind: gene_set
+      label: genes ranked in Cre-less AAV mouse kidney tumors compared with normal mouse kidney
+      defined_as: every measured gene ranked by expression in Cre-less AAV mouse kidney tumors compared with normal mouse kidney
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: G2M Checkpoint}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e08]
+    reported_stats:
+      nes: 1.59923
+      adjusted_p_value: 0.00580
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3D"
+      quote: "Gene set enrichment analysis (GSEA) of up- and down-regulated genes in the mouse and human renal tumors compared to their respective normal kidney parenchyma revealed high enrichment scores for pathways involved in cell cycle G2M checkpoint, hypoxia, glycolysis, and mTOR signaling (Fig. 3D)."
+
+  - claim_id: P11474080.c41
+    subject:
+      kind: gene_set
+      label: genes ranked in Cre-less AAV mouse kidney tumors compared with normal mouse kidney
+      defined_as: every measured gene ranked by expression in Cre-less AAV mouse kidney tumors compared with normal mouse kidney
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: Hypoxia}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e08]
+    reported_stats:
+      nes: 2.18448
+      adjusted_p_value: 0.00205
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3D"
+      quote: "Gene set enrichment analysis (GSEA) of up- and down-regulated genes in the mouse and human renal tumors compared to their respective normal kidney parenchyma revealed high enrichment scores for pathways involved in cell cycle G2M checkpoint, hypoxia, glycolysis, and mTOR signaling (Fig. 3D)."
+
+  - claim_id: P11474080.c42
+    subject:
+      kind: gene_set
+      label: genes ranked in Cre-less AAV mouse kidney tumors compared with normal mouse kidney
+      defined_as: every measured gene ranked by expression in Cre-less AAV mouse kidney tumors compared with normal mouse kidney
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: Epithelial Mesenchymal Transition}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e08]
+    reported_stats:
+      nes: 1.64961
+      adjusted_p_value: 0.00310
+      read_from_figure: true
+    rests_on: figure
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3D"
+
+  - claim_id: P11474080.c43
+    subject:
+      kind: gene_set
+      label: genes ranked in Cre-less AAV mouse kidney tumors compared with normal mouse kidney
+      defined_as: every measured gene ranked by expression in Cre-less AAV mouse kidney tumors compared with normal mouse kidney
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: Glycolysis}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e08]
+    reported_stats:
+      nes: 1.93772
+      adjusted_p_value: 0.00205
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3D"
+      quote: "Gene set enrichment analysis (GSEA) of up- and down-regulated genes in the mouse and human renal tumors compared to their respective normal kidney parenchyma revealed high enrichment scores for pathways involved in cell cycle G2M checkpoint, hypoxia, glycolysis, and mTOR signaling (Fig. 3D)."
+
+  - claim_id: P11474080.c44
+    subject:
+      kind: gene_set
+      label: genes ranked in Cre-less AAV mouse kidney tumors compared with normal mouse kidney
+      defined_as: every measured gene ranked by expression in Cre-less AAV mouse kidney tumors compared with normal mouse kidney
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: MTORC1 Signaling}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e08]
+    reported_stats:
+      nes: 1.89844
+      adjusted_p_value: 0.00205
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3D"
+      quote: "Gene set enrichment analysis (GSEA) of up- and down-regulated genes in the mouse and human renal tumors compared to their respective normal kidney parenchyma revealed high enrichment scores for pathways involved in cell cycle G2M checkpoint, hypoxia, glycolysis, and mTOR signaling (Fig. 3D)."
+
+  - claim_id: P11474080.c45
+    subject:
+      kind: gene_set
+      label: genes ranked in Cre-less AAV mouse kidney tumors compared with normal mouse kidney
+      defined_as: every measured gene ranked by expression in Cre-less AAV mouse kidney tumors compared with normal mouse kidney
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: MYC Targets V1}
+    direction: decrease
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: suggested
+    backed_by: [P11474080.e08]
+    reported_stats:
+      nes: -1.28038
+      adjusted_p_value: 0.07823
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3D"
+      quote: "Interestingly, a negative enrichment score was obtained for the gene pathway related to Myc targets in mouse tumors, but received a positive enrichment score in the TCGA ccRCC cohort (Fig. 3D)."
+
+  - claim_id: P11474080.c46
+    subject:
+      kind: gene_set
+      label: genes ranked in Cre-less AAV mouse kidney tumors compared with normal mouse kidney
+      defined_as: every measured gene ranked by expression in Cre-less AAV mouse kidney tumors compared with normal mouse kidney
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: Peroxisome}
+    direction: decrease
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e08]
+    reported_stats:
+      nes: -1.62436
+      adjusted_p_value: 0.00895
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3D"
+      quote: "Both mouse and human renal tumors displayed negative enrichment scores for genes associated with peroxisome biogenesis, fatty acid metabolism, and oxidative phosphorylation."
+
+  - claim_id: P11474080.c47
+    subject:
+      kind: gene_set
+      label: genes ranked in Cre-less AAV mouse kidney tumors compared with normal mouse kidney
+      defined_as: every measured gene ranked by expression in Cre-less AAV mouse kidney tumors compared with normal mouse kidney
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: Fatty Acid Metabolism}
+    direction: decrease
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e08]
+    reported_stats:
+      nes: -1.74563
+      adjusted_p_value: 0.00219
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3D"
+      quote: "Both mouse and human renal tumors displayed negative enrichment scores for genes associated with peroxisome biogenesis, fatty acid metabolism, and oxidative phosphorylation."
+
+  - claim_id: P11474080.c48
+    subject:
+      kind: gene_set
+      label: genes ranked in Cre-less AAV mouse kidney tumors compared with normal mouse kidney
+      defined_as: every measured gene ranked by expression in Cre-less AAV mouse kidney tumors compared with normal mouse kidney
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: Oxidative Phosphorylation}
+    direction: decrease
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e08]
+    reported_stats:
+      nes: -2.37026
+      adjusted_p_value: 0.00219
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3D"
+      quote: "Both mouse and human renal tumors displayed negative enrichment scores for genes associated with peroxisome biogenesis, fatty acid metabolism, and oxidative phosphorylation."
+
+  - claim_id: P11474080.c49
+    subject:
+      kind: gene_set
+      label: genes ranked in TCGA ccRCC compared with normal human kidney
+      defined_as: every measured gene ranked by expression in TCGA ccRCC tumors compared with normal human kidney
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: G2M Checkpoint}
+    direction: increase
+    context_id: ctx_tcga_kirc
+    comparison:
+      type: two_group
+      comparator: {label: "normal human kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e09]
+    reported_stats:
+      nes: 2.41336
+      adjusted_p_value: 0.00168
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3D"
+      quote: "Gene set enrichment analysis (GSEA) of up- and down-regulated genes in the mouse and human renal tumors compared to their respective normal kidney parenchyma revealed high enrichment scores for pathways involved in cell cycle G2M checkpoint, hypoxia, glycolysis, and mTOR signaling (Fig. 3D)."
+
+  - claim_id: P11474080.c50
+    subject:
+      kind: gene_set
+      label: genes ranked in TCGA ccRCC compared with normal human kidney
+      defined_as: every measured gene ranked by expression in TCGA ccRCC tumors compared with normal human kidney
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: Hypoxia}
+    direction: increase
+    context_id: ctx_tcga_kirc
+    comparison:
+      type: two_group
+      comparator: {label: "normal human kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e09]
+    reported_stats:
+      nes: 2.00917
+      adjusted_p_value: 0.00168
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3D"
+      quote: "Gene set enrichment analysis (GSEA) of up- and down-regulated genes in the mouse and human renal tumors compared to their respective normal kidney parenchyma revealed high enrichment scores for pathways involved in cell cycle G2M checkpoint, hypoxia, glycolysis, and mTOR signaling (Fig. 3D)."
+
+  - claim_id: P11474080.c51
+    subject:
+      kind: gene_set
+      label: genes ranked in TCGA ccRCC compared with normal human kidney
+      defined_as: every measured gene ranked by expression in TCGA ccRCC tumors compared with normal human kidney
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: Epithelial Mesenchymal Transition}
+    direction: increase
+    context_id: ctx_tcga_kirc
+    comparison:
+      type: two_group
+      comparator: {label: "normal human kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e09]
+    reported_stats:
+      nes: 1.93342
+      adjusted_p_value: 0.00168
+      read_from_figure: true
+    rests_on: figure
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3D"
+
+  - claim_id: P11474080.c52
+    subject:
+      kind: gene_set
+      label: genes ranked in TCGA ccRCC compared with normal human kidney
+      defined_as: every measured gene ranked by expression in TCGA ccRCC tumors compared with normal human kidney
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: Glycolysis}
+    direction: increase
+    context_id: ctx_tcga_kirc
+    comparison:
+      type: two_group
+      comparator: {label: "normal human kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e09]
+    reported_stats:
+      nes: 1.74540
+      adjusted_p_value: 0.00168
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3D"
+      quote: "Gene set enrichment analysis (GSEA) of up- and down-regulated genes in the mouse and human renal tumors compared to their respective normal kidney parenchyma revealed high enrichment scores for pathways involved in cell cycle G2M checkpoint, hypoxia, glycolysis, and mTOR signaling (Fig. 3D)."
+
+  - claim_id: P11474080.c53
+    subject:
+      kind: gene_set
+      label: genes ranked in TCGA ccRCC compared with normal human kidney
+      defined_as: every measured gene ranked by expression in TCGA ccRCC tumors compared with normal human kidney
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: MTORC1 Signaling}
+    direction: increase
+    context_id: ctx_tcga_kirc
+    comparison:
+      type: two_group
+      comparator: {label: "normal human kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e09]
+    reported_stats:
+      nes: 1.30579
+      adjusted_p_value: 0.03578
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3D"
+      quote: "Gene set enrichment analysis (GSEA) of up- and down-regulated genes in the mouse and human renal tumors compared to their respective normal kidney parenchyma revealed high enrichment scores for pathways involved in cell cycle G2M checkpoint, hypoxia, glycolysis, and mTOR signaling (Fig. 3D)."
+
+  - claim_id: P11474080.c54
+    subject:
+      kind: gene_set
+      label: genes ranked in TCGA ccRCC compared with normal human kidney
+      defined_as: every measured gene ranked by expression in TCGA ccRCC tumors compared with normal human kidney
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: MYC Targets V1}
+    direction: increase
+    context_id: ctx_tcga_kirc
+    comparison:
+      type: two_group
+      comparator: {label: "normal human kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e09]
+    reported_stats:
+      nes: 1.41187
+      adjusted_p_value: 0.01045
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3D"
+      quote: "Interestingly, a negative enrichment score was obtained for the gene pathway related to Myc targets in mouse tumors, but received a positive enrichment score in the TCGA ccRCC cohort (Fig. 3D)."
+
+  - claim_id: P11474080.c55
+    subject:
+      kind: gene_set
+      label: genes ranked in TCGA ccRCC compared with normal human kidney
+      defined_as: every measured gene ranked by expression in TCGA ccRCC tumors compared with normal human kidney
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: Peroxisome}
+    direction: decrease
+    context_id: ctx_tcga_kirc
+    comparison:
+      type: two_group
+      comparator: {label: "normal human kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e09]
+    reported_stats:
+      nes: -1.56877
+      adjusted_p_value: 0.00807
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3D"
+      quote: "Both mouse and human renal tumors displayed negative enrichment scores for genes associated with peroxisome biogenesis, fatty acid metabolism, and oxidative phosphorylation."
+
+  - claim_id: P11474080.c56
+    subject:
+      kind: gene_set
+      label: genes ranked in TCGA ccRCC compared with normal human kidney
+      defined_as: every measured gene ranked by expression in TCGA ccRCC tumors compared with normal human kidney
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: Fatty Acid Metabolism}
+    direction: decrease
+    context_id: ctx_tcga_kirc
+    comparison:
+      type: two_group
+      comparator: {label: "normal human kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e09]
+    reported_stats:
+      nes: -2.13568
+      adjusted_p_value: 0.00168
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3D"
+      quote: "Both mouse and human renal tumors displayed negative enrichment scores for genes associated with peroxisome biogenesis, fatty acid metabolism, and oxidative phosphorylation."
+
+  - claim_id: P11474080.c57
+    subject:
+      kind: gene_set
+      label: genes ranked in TCGA ccRCC compared with normal human kidney
+      defined_as: every measured gene ranked by expression in TCGA ccRCC tumors compared with normal human kidney
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: Oxidative Phosphorylation}
+    direction: decrease
+    context_id: ctx_tcga_kirc
+    comparison:
+      type: two_group
+      comparator: {label: "normal human kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e09]
+    reported_stats:
+      nes: -2.65966
+      adjusted_p_value: 0.00168
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Results and Discussion
+      figure_or_table: "Fig. 3D"
+      quote: "Both mouse and human renal tumors displayed negative enrichment scores for genes associated with peroxisome biogenesis, fatty acid metabolism, and oxidative phosphorylation."
+
+  - claim_id: P11474080.c58
+    subject: {kind: rna, id: ENSMUSG00000024140, label: Epas1}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: decrease
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e10, P11474080.e11]
+    notes: "The authors also reported that Hif2alpha protein was undetectable by immunoblot or immunohistochemical analysis in mouse tumors (experiment P11474080.e11)."
+    rests_on: text
+    locator:
+      section: Results and Discussion
+      figure_or_table: "SI Appendix, Fig. S7A"
+      quote: "Moreover, the mRNA levels for Epas1, which encodes Hif2α, were lower in our mouse renal tumors than in normal kidney as determined by qRT-PCR (SI Appendix, Fig. S7A)."
+
+  - claim_id: P11474080.c59
+    subject: {kind: rna, id: ENSMUSG00000092274, label: Neat1}
+    predicate: differs_between
+    object: {kind: cell_type, label: "Tumor-Clust1"}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "other malignant tumor clusters"}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: text
+    locator:
+      section: Determining the Cell of Origin of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4A"
+      quote: "Tumor-Clust1 cells were enriched for a host of long noncoding RNAs, such as Neat1, Malat1, and Snhg11, some HIF targets, namely Vegfa and Hk2, and also Ogt, encoding O-GlcNAc transferase, a known positive regulator of HIF2 stability in ccRCC (58)."
+
+  - claim_id: P11474080.c60
+    subject: {kind: rna, id: ENSMUSG00000092341, label: Malat1}
+    predicate: differs_between
+    object: {kind: cell_type, label: "Tumor-Clust1"}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "other malignant tumor clusters"}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: text
+    locator:
+      section: Determining the Cell of Origin of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4A"
+      quote: "Tumor-Clust1 cells were enriched for a host of long noncoding RNAs, such as Neat1, Malat1, and Snhg11, some HIF targets, namely Vegfa and Hk2, and also Ogt, encoding O-GlcNAc transferase, a known positive regulator of HIF2 stability in ccRCC (58)."
+
+  - claim_id: P11474080.c61
+    subject: {kind: rna, id: ENSMUSG00000044349, label: Snhg11}
+    predicate: differs_between
+    object: {kind: cell_type, label: "Tumor-Clust1"}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "other malignant tumor clusters"}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: text
+    locator:
+      section: Determining the Cell of Origin of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4A"
+      quote: "Tumor-Clust1 cells were enriched for a host of long noncoding RNAs, such as Neat1, Malat1, and Snhg11, some HIF targets, namely Vegfa and Hk2, and also Ogt, encoding O-GlcNAc transferase, a known positive regulator of HIF2 stability in ccRCC (58)."
+
+  - claim_id: P11474080.c62
+    subject: {kind: rna, id: ENSMUSG00000023951, label: Vegfa}
+    predicate: differs_between
+    object: {kind: cell_type, label: "Tumor-Clust1"}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "other malignant tumor clusters"}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: text
+    locator:
+      section: Determining the Cell of Origin of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4A"
+      quote: "Tumor-Clust1 cells were enriched for a host of long noncoding RNAs, such as Neat1, Malat1, and Snhg11, some HIF targets, namely Vegfa and Hk2, and also Ogt, encoding O-GlcNAc transferase, a known positive regulator of HIF2 stability in ccRCC (58)."
+
+  - claim_id: P11474080.c63
+    subject: {kind: rna, id: ENSMUSG00000000628, label: Hk2}
+    predicate: differs_between
+    object: {kind: cell_type, label: "Tumor-Clust1"}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "other malignant tumor clusters"}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: text
+    locator:
+      section: Determining the Cell of Origin of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4A"
+      quote: "Tumor-Clust1 cells were enriched for a host of long noncoding RNAs, such as Neat1, Malat1, and Snhg11, some HIF targets, namely Vegfa and Hk2, and also Ogt, encoding O-GlcNAc transferase, a known positive regulator of HIF2 stability in ccRCC (58)."
+
+  - claim_id: P11474080.c64
+    subject: {kind: rna, id: ENSMUSG00000034160, label: Ogt}
+    predicate: differs_between
+    object: {kind: cell_type, label: "Tumor-Clust1"}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "other malignant tumor clusters"}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: text
+    locator:
+      section: Determining the Cell of Origin of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4A"
+      quote: "Tumor-Clust1 cells were enriched for a host of long noncoding RNAs, such as Neat1, Malat1, and Snhg11, some HIF targets, namely Vegfa and Hk2, and also Ogt, encoding O-GlcNAc transferase, a known positive regulator of HIF2 stability in ccRCC (58)."
+
+  - claim_id: P11474080.c65
+    subject: {kind: rna, id: ENSMUSG00000063229, label: Ldha}
+    predicate: differs_between
+    object: {kind: cell_type, label: "Tumor-Clust2"}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "Tumor-Clust1"}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: text
+    locator:
+      section: Determining the Cell of Origin of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4A"
+      quote: "Tumor-Clust2 cells showed higher expression of a different set of HIF targets, including Ldha, Car9, Egln3, and Mif, as well as the renal injury markers Vcam1 and Ptgds, and EMT markers Vim and Fn1."
+
+  - claim_id: P11474080.c66
+    subject: {kind: rna, id: ENSMUSG00000028463, label: Car9}
+    predicate: differs_between
+    object: {kind: cell_type, label: "Tumor-Clust2"}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "Tumor-Clust1"}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: text
+    locator:
+      section: Determining the Cell of Origin of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4A"
+      quote: "Tumor-Clust2 cells showed higher expression of a different set of HIF targets, including Ldha, Car9, Egln3, and Mif, as well as the renal injury markers Vcam1 and Ptgds, and EMT markers Vim and Fn1."
+
+  - claim_id: P11474080.c67
+    subject: {kind: rna, id: ENSMUSG00000035105, label: Egln3}
+    predicate: differs_between
+    object: {kind: cell_type, label: "Tumor-Clust2"}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "Tumor-Clust1"}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: text
+    locator:
+      section: Determining the Cell of Origin of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4A"
+      quote: "Tumor-Clust2 cells showed higher expression of a different set of HIF targets, including Ldha, Car9, Egln3, and Mif, as well as the renal injury markers Vcam1 and Ptgds, and EMT markers Vim and Fn1."
+
+  - claim_id: P11474080.c68
+    subject: {kind: rna, id: ENSMUSG00000033307, label: Mif}
+    predicate: differs_between
+    object: {kind: cell_type, label: "Tumor-Clust2"}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "Tumor-Clust1"}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: text
+    locator:
+      section: Determining the Cell of Origin of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4A"
+      quote: "Tumor-Clust2 cells showed higher expression of a different set of HIF targets, including Ldha, Car9, Egln3, and Mif, as well as the renal injury markers Vcam1 and Ptgds, and EMT markers Vim and Fn1."
+
+  - claim_id: P11474080.c69
+    subject: {kind: rna, id: ENSMUSG00000027962, label: Vcam1}
+    predicate: differs_between
+    object: {kind: cell_type, label: "Tumor-Clust2"}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "Tumor-Clust1"}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: text
+    locator:
+      section: Determining the Cell of Origin of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4A"
+      quote: "Tumor-Clust2 cells showed higher expression of a different set of HIF targets, including Ldha, Car9, Egln3, and Mif, as well as the renal injury markers Vcam1 and Ptgds, and EMT markers Vim and Fn1."
+
+  - claim_id: P11474080.c70
+    subject: {kind: rna, id: ENSMUSG00000015090, label: Ptgds}
+    predicate: differs_between
+    object: {kind: cell_type, label: "Tumor-Clust2"}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "Tumor-Clust1"}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: text
+    locator:
+      section: Determining the Cell of Origin of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4A"
+      quote: "Tumor-Clust2 cells showed higher expression of a different set of HIF targets, including Ldha, Car9, Egln3, and Mif, as well as the renal injury markers Vcam1 and Ptgds, and EMT markers Vim and Fn1."
+
+  - claim_id: P11474080.c71
+    subject: {kind: rna, id: ENSMUSG00000026728, label: Vim}
+    predicate: differs_between
+    object: {kind: cell_type, label: "Tumor-Clust2"}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "Tumor-Clust1"}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: text
+    locator:
+      section: Determining the Cell of Origin of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4A"
+      quote: "Tumor-Clust2 cells showed higher expression of a different set of HIF targets, including Ldha, Car9, Egln3, and Mif, as well as the renal injury markers Vcam1 and Ptgds, and EMT markers Vim and Fn1."
+
+  - claim_id: P11474080.c72
+    subject: {kind: rna, id: ENSMUSG00000026193, label: Fn1}
+    predicate: differs_between
+    object: {kind: cell_type, label: "Tumor-Clust2"}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "Tumor-Clust1"}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: text
+    locator:
+      section: Determining the Cell of Origin of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4A"
+      quote: "Tumor-Clust2 cells showed higher expression of a different set of HIF targets, including Ldha, Car9, Egln3, and Mif, as well as the renal injury markers Vcam1 and Ptgds, and EMT markers Vim and Fn1."
+
+  - claim_id: P11474080.c73
+    subject: {kind: rna, id: ENSMUSG00000074896, label: Ifit3}
+    predicate: marker_of
+    object: {kind: cell_type, label: "Tumor ISG-Hi"}
+    direction: present
+    context_id: ctx_creless_tumor
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: text
+    locator:
+      section: Determining the Cell of Origin of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4A"
+      quote: "We also identified two smaller subsets of malignant cells—one with high expression of interferon-stimulated genes Ifit3 and Cxcl10 (Tumor ISG-Hi) and another expressing Mki67, indicating active proliferation (Tumor Cycling)—in addition to tumor-associated fibroblasts and endothelium (Fig. 4A, SI Appendix, Fig. S8 C–E, and Dataset S1 D–F)."
+
+  - claim_id: P11474080.c74
+    subject: {kind: rna, id: ENSMUSG00000034855, label: Cxcl10}
+    predicate: marker_of
+    object: {kind: cell_type, label: "Tumor ISG-Hi"}
+    direction: present
+    context_id: ctx_creless_tumor
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: text
+    locator:
+      section: Determining the Cell of Origin of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4A"
+      quote: "We also identified two smaller subsets of malignant cells—one with high expression of interferon-stimulated genes Ifit3 and Cxcl10 (Tumor ISG-Hi) and another expressing Mki67, indicating active proliferation (Tumor Cycling)—in addition to tumor-associated fibroblasts and endothelium (Fig. 4A, SI Appendix, Fig. S8 C–E, and Dataset S1 D–F)."
+
+  - claim_id: P11474080.c75
+    subject: {kind: rna, id: ENSMUSG00000031004, label: Mki67}
+    predicate: marker_of
+    object: {kind: cell_type, label: "Tumor Cycling"}
+    direction: present
+    context_id: ctx_creless_tumor
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: text
+    locator:
+      section: Determining the Cell of Origin of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4A"
+      quote: "We also identified two smaller subsets of malignant cells—one with high expression of interferon-stimulated genes Ifit3 and Cxcl10 (Tumor ISG-Hi) and another expressing Mki67, indicating active proliferation (Tumor Cycling)—in addition to tumor-associated fibroblasts and endothelium (Fig. 4A, SI Appendix, Fig. S8 C–E, and Dataset S1 D–F)."
+
+  - claim_id: P11474080.c76
+    subject: {kind: cell_type, label: "Tumor-Clust1"}
+    predicate: positively_associated_with
+    object: {kind: cell_type, id: CL:4030009, label: "S1 segment of the convoluted PT"}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: continuous
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: both
+    locator:
+      section: Determining the Cell of Origin of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4B"
+      quote: "We found that across samples, Tumor-Clust1, Tumor ISG-Hi, and Tumor Cycling cells, but not Tumor-Clust2 cells, showed high similarity to a subset of normal cells from the S1 segment of the convoluted PT with high expression of Slc34a1."
+
+  - claim_id: P11474080.c77
+    subject: {kind: cell_type, label: "Tumor ISG-Hi"}
+    predicate: positively_associated_with
+    object: {kind: cell_type, id: CL:4030009, label: "S1 segment of the convoluted PT"}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: continuous
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: both
+    locator:
+      section: Determining the Cell of Origin of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4B"
+      quote: "We found that across samples, Tumor-Clust1, Tumor ISG-Hi, and Tumor Cycling cells, but not Tumor-Clust2 cells, showed high similarity to a subset of normal cells from the S1 segment of the convoluted PT with high expression of Slc34a1."
+
+  - claim_id: P11474080.c78
+    subject: {kind: cell_type, label: "Tumor Cycling"}
+    predicate: positively_associated_with
+    object: {kind: cell_type, id: CL:4030009, label: "S1 segment of the convoluted PT"}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: continuous
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: both
+    locator:
+      section: Determining the Cell of Origin of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4B"
+      quote: "We found that across samples, Tumor-Clust1, Tumor ISG-Hi, and Tumor Cycling cells, but not Tumor-Clust2 cells, showed high similarity to a subset of normal cells from the S1 segment of the convoluted PT with high expression of Slc34a1."
+
+  - claim_id: P11474080.c79
+    subject: {kind: cell_type, label: "Tumor-Clust2"}
+    predicate: not_associated_with
+    object: {kind: cell_type, id: CL:4030009, label: "S1 segment of the convoluted PT"}
+    direction: "null"
+    context_id: ctx_creless_tumor
+    comparison:
+      type: continuous
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: both
+    locator:
+      section: Determining the Cell of Origin of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4B"
+      quote: "We found that across samples, Tumor-Clust1, Tumor ISG-Hi, and Tumor Cycling cells, but not Tumor-Clust2 cells, showed high similarity to a subset of normal cells from the S1 segment of the convoluted PT with high expression of Slc34a1."
+
+  - claim_id: P11474080.c80
+    subject: {kind: cell_type, label: "all tumor cells"}
+    predicate: positively_associated_with
+    object: {kind: cell_type, id: CL:0002306, label: "PT scattered tubular cells (STC)"}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: continuous
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: both
+    locator:
+      section: Determining the Cell of Origin of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4B"
+      quote: "Additionally, all tumor cells exhibited high similarity to a PT cluster in normal kidney expressing Vcam1, Ptgds, Havcr1, Anxa3, Sox9, and Vim, resembling scattered tubular cells (STC), a dedifferentiated and/or stem cell-like progenitor population for the proximal tubular epithelium (59–63) (Fig. 4B, SI Appendix, Fig. S8F, and Dataset S1C)."
+
+  - claim_id: P11474080.c82
+    subject: {kind: rna, id: ENSMUSG00000032845, label: Alpk2}
+    predicate: not_associated_with
+    object: {kind: cell_type, id: CL:0002306, label: PT cells}
+    direction: "null"
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal human PT cells"}
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    notes: "Alpk2 showed near-zero expression across healthy mouse PT cells."
+    rests_on: text
+    locator:
+      section: Determining the Cell of Origin of Cre-less AAV Model Tumors.
+      figure_or_table: "SI Appendix, Fig. S8F"
+      quote: "We note that in healthy mouse kidney samples, in contrast to normal human kidney samples, Itgb8 was expressed ubiquitously across all PT cells, and Alpk2 showed near-zero expression across PT cells, suggesting a lack of conserved expression patterns between the mouse and human (SI Appendix, Fig. S8F)."
+
+  - claim_id: P11474080.c83
+    subject:
+      kind: measured_outcome
+      label: fraction of CD8+ T cells
+      measures: {kind: cell_type, label: "tissue-resident CD8s (CD8 Trm)"}
+      unit: "%"
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    reported_stats:
+      stars: 1
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Characterizing the Immune Microenvironment of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4D"
+      quote: "We found that our Cre-less model tumors exhibited a significantly higher proportion of tissue-resident CD8s (CD8 Trm), NK-like CD8s (CD8 NK-like), and proliferating CD8s (CD8 Cycling), as well as a lower proportion of naive CD8s (CD8 Naive), relative to normal mouse kidney (Fig. 4 C and D, SI Appendix, Fig. S9 A–C, and Dataset S2 A and B)."
+
+  - claim_id: P11474080.c84
+    subject:
+      kind: measured_outcome
+      label: fraction of CD8+ T cells
+      measures: {kind: cell_type, label: "NK-like CD8s (CD8 NK-like)"}
+      unit: "%"
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    reported_stats:
+      stars: 1
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Characterizing the Immune Microenvironment of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4D"
+      quote: "We found that our Cre-less model tumors exhibited a significantly higher proportion of tissue-resident CD8s (CD8 Trm), NK-like CD8s (CD8 NK-like), and proliferating CD8s (CD8 Cycling), as well as a lower proportion of naive CD8s (CD8 Naive), relative to normal mouse kidney (Fig. 4 C and D, SI Appendix, Fig. S9 A–C, and Dataset S2 A and B)."
+
+  - claim_id: P11474080.c85
+    subject:
+      kind: measured_outcome
+      label: fraction of CD8+ T cells
+      measures: {kind: cell_type, id: CL:4033074, label: "proliferating CD8s (CD8 Cycling)"}
+      unit: "%"
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    reported_stats:
+      stars: 1
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Characterizing the Immune Microenvironment of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4D"
+      quote: "We found that our Cre-less model tumors exhibited a significantly higher proportion of tissue-resident CD8s (CD8 Trm), NK-like CD8s (CD8 NK-like), and proliferating CD8s (CD8 Cycling), as well as a lower proportion of naive CD8s (CD8 Naive), relative to normal mouse kidney (Fig. 4 C and D, SI Appendix, Fig. S9 A–C, and Dataset S2 A and B)."
+
+  - claim_id: P11474080.c86
+    subject:
+      kind: measured_outcome
+      label: fraction of CD8+ T cells
+      measures: {kind: cell_type, id: CL:0000900, label: "naive CD8s (CD8 Naive)"}
+      unit: "%"
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: decrease
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    reported_stats:
+      stars: 1
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Characterizing the Immune Microenvironment of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4D"
+      quote: "We found that our Cre-less model tumors exhibited a significantly higher proportion of tissue-resident CD8s (CD8 Trm), NK-like CD8s (CD8 NK-like), and proliferating CD8s (CD8 Cycling), as well as a lower proportion of naive CD8s (CD8 Naive), relative to normal mouse kidney (Fig. 4 C and D, SI Appendix, Fig. S9 A–C, and Dataset S2 A and B)."
+
+  - claim_id: P11474080.c87
+    subject:
+      kind: measured_outcome
+      label: fraction of CD8+ T cells
+      measures: {kind: cell_type, label: "CD8 Tox-Hi"}
+      unit: "%"
+    predicate: not_associated_with
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: "null"
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    notes: "Marked ns in Fig. 4D."
+    rests_on: both
+    locator:
+      section: Characterizing the Immune Microenvironment of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4D"
+      quote: "Surprisingly, a cluster of CD8s expressing the master exhaustion transcription factor Tox was not proportionally enriched in tumor."
+
+  - claim_id: P11474080.c88
+    subject:
+      kind: other
+      label: "CD8 Mem., CD8 EM, CD8 Eff., and CD8 ISG-Hi T cell subset proportions"
+      description: "proportion of CD8+ T cells for CD8 Mem., CD8 EM, CD8 Eff., and CD8 ISG-Hi subsets marked ns in Fig. 4D"
+    predicate: not_associated_with
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: "null"
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: figure
+    locator:
+      section: Characterizing the Immune Microenvironment of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4D"
+
+  - claim_id: P11474080.c89
+    subject: {kind: rna, id: ENSMUSG00000026285, label: Pdcd1}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_creless_tumor
+    conditions:
+      - {role: only_in, entity: {kind: cell_type, label: "CD8 Tox-Hi"}}
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+      adjusted_for:
+        - {label: "Helicobacter infection status"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    reported_stats:
+      adjusted_p_value: 0.019
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Characterizing the Immune Microenvironment of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4E"
+      quote: "However, within this CD8 Tox-Hi cluster, cells from Cre-less model tumors showed elevated expression of Pdcd1/PD-1, Entpd1/CD39 (a marker of terminal exhaustion) (67), and the cytotoxic effector molecules Gzmb and Fasl, suggesting chronic antigen exposure and active killing function consistent with an ongoing anti-tumor response (Fig. 4E and Dataset S2C)."
+
+  - claim_id: P11474080.c90
+    subject: {kind: rna, id: ENSMUSG00000048120, label: Entpd1}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_creless_tumor
+    conditions:
+      - {role: only_in, entity: {kind: cell_type, label: "CD8 Tox-Hi"}}
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+      adjusted_for:
+        - {label: "Helicobacter infection status"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    reported_stats:
+      adjusted_p_value: 0.009
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Characterizing the Immune Microenvironment of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4E"
+      quote: "However, within this CD8 Tox-Hi cluster, cells from Cre-less model tumors showed elevated expression of Pdcd1/PD-1, Entpd1/CD39 (a marker of terminal exhaustion) (67), and the cytotoxic effector molecules Gzmb and Fasl, suggesting chronic antigen exposure and active killing function consistent with an ongoing anti-tumor response (Fig. 4E and Dataset S2C)."
+
+  - claim_id: P11474080.c91
+    subject: {kind: rna, id: ENSMUSG00000015437, label: Gzmb}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_creless_tumor
+    conditions:
+      - {role: only_in, entity: {kind: cell_type, label: "CD8 Tox-Hi"}}
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+      adjusted_for:
+        - {label: "Helicobacter infection status"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    reported_stats:
+      adjusted_p_value: {value: 0.001, relation: below}
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Characterizing the Immune Microenvironment of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4E"
+      quote: "However, within this CD8 Tox-Hi cluster, cells from Cre-less model tumors showed elevated expression of Pdcd1/PD-1, Entpd1/CD39 (a marker of terminal exhaustion) (67), and the cytotoxic effector molecules Gzmb and Fasl, suggesting chronic antigen exposure and active killing function consistent with an ongoing anti-tumor response (Fig. 4E and Dataset S2C)."
+
+  - claim_id: P11474080.c92
+    subject: {kind: rna, id: ENSMUSG00000000817, label: Fasl}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_creless_tumor
+    conditions:
+      - {role: only_in, entity: {kind: cell_type, label: "CD8 Tox-Hi"}}
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+      adjusted_for:
+        - {label: "Helicobacter infection status"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    reported_stats:
+      adjusted_p_value: {value: 0.001, relation: below}
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Characterizing the Immune Microenvironment of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4E"
+      quote: "However, within this CD8 Tox-Hi cluster, cells from Cre-less model tumors showed elevated expression of Pdcd1/PD-1, Entpd1/CD39 (a marker of terminal exhaustion) (67), and the cytotoxic effector molecules Gzmb and Fasl, suggesting chronic antigen exposure and active killing function consistent with an ongoing anti-tumor response (Fig. 4E and Dataset S2C)."
+
+  - claim_id: P11474080.c93
+    subject:
+      kind: measured_outcome
+      label: fraction of myeloid cells
+      measures: {kind: cell_type, id: CL:0000889, label: "myeloid-derived suppressor cells (MDSC)"}
+      unit: "%"
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    reported_stats:
+      tumor_mean_percent_of_myeloid: 11.19
+    rests_on: text
+    locator:
+      section: Characterizing the Immune Microenvironment of Cre-less AAV Model Tumors.
+      figure_or_table: "SI Appendix, Fig. S10 A–D"
+      quote: "These cells were almost completely absent in normal mouse kidney but represented on average 11.19% of all myeloid cells in Cre-less model tumor samples."
+
+  - claim_id: P11474080.c94
+    subject:
+      kind: measured_outcome
+      label: fraction of myeloid cells
+      measures: {kind: cell_type, label: "proliferating MDSC (MDSC Cyc)"}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: text
+    locator:
+      section: Characterizing the Immune Microenvironment of Cre-less AAV Model Tumors.
+      figure_or_table: "SI Appendix, Fig. S10 A–D"
+      quote: "We found that our Cre-less model tumors were significantly enriched for myeloid-derived suppressor cells (MDSC), proliferating MDSC (MDSC Cyc), and multiple macrophage subsets (Mac-Olfml3, Mac-Fabp5, Mac-Cd163, and Mac Cyc) relative to normal kidney (SI Appendix, Fig. S10 A–D and Dataset S2 D and E)."
+
+  - claim_id: P11474080.c95
+    subject:
+      kind: measured_outcome
+      label: fraction of myeloid cells
+      measures: {kind: cell_type, label: "Mac-Olfml3"}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: text
+    locator:
+      section: Characterizing the Immune Microenvironment of Cre-less AAV Model Tumors.
+      figure_or_table: "SI Appendix, Fig. S10 A–D"
+      quote: "We found that our Cre-less model tumors were significantly enriched for myeloid-derived suppressor cells (MDSC), proliferating MDSC (MDSC Cyc), and multiple macrophage subsets (Mac-Olfml3, Mac-Fabp5, Mac-Cd163, and Mac Cyc) relative to normal kidney (SI Appendix, Fig. S10 A–D and Dataset S2 D and E)."
+
+  - claim_id: P11474080.c96
+    subject:
+      kind: measured_outcome
+      label: fraction of myeloid cells
+      measures: {kind: cell_type, label: "Mac-Fabp5"}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: text
+    locator:
+      section: Characterizing the Immune Microenvironment of Cre-less AAV Model Tumors.
+      figure_or_table: "SI Appendix, Fig. S10 A–D"
+      quote: "We found that our Cre-less model tumors were significantly enriched for myeloid-derived suppressor cells (MDSC), proliferating MDSC (MDSC Cyc), and multiple macrophage subsets (Mac-Olfml3, Mac-Fabp5, Mac-Cd163, and Mac Cyc) relative to normal kidney (SI Appendix, Fig. S10 A–D and Dataset S2 D and E)."
+
+  - claim_id: P11474080.c97
+    subject:
+      kind: measured_outcome
+      label: fraction of myeloid cells
+      measures: {kind: cell_type, label: "Mac-Cd163"}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: text
+    locator:
+      section: Characterizing the Immune Microenvironment of Cre-less AAV Model Tumors.
+      figure_or_table: "SI Appendix, Fig. S10 A–D"
+      quote: "We found that our Cre-less model tumors were significantly enriched for myeloid-derived suppressor cells (MDSC), proliferating MDSC (MDSC Cyc), and multiple macrophage subsets (Mac-Olfml3, Mac-Fabp5, Mac-Cd163, and Mac Cyc) relative to normal kidney (SI Appendix, Fig. S10 A–D and Dataset S2 D and E)."
+
+  - claim_id: P11474080.c98
+    subject:
+      kind: measured_outcome
+      label: fraction of myeloid cells
+      measures: {kind: cell_type, label: "Mac Cyc"}
+    predicate: differs_between
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    rests_on: text
+    locator:
+      section: Characterizing the Immune Microenvironment of Cre-less AAV Model Tumors.
+      figure_or_table: "SI Appendix, Fig. S10 A–D"
+      quote: "We found that our Cre-less model tumors were significantly enriched for myeloid-derived suppressor cells (MDSC), proliferating MDSC (MDSC Cyc), and multiple macrophage subsets (Mac-Olfml3, Mac-Fabp5, Mac-Cd163, and Mac Cyc) relative to normal kidney (SI Appendix, Fig. S10 A–D and Dataset S2 D and E)."
+
+  - claim_id: P11474080.c99
+    subject:
+      action: treatment
+      entity: {kind: chemical, id: CHEBI:66910, label: axitinib}
+      dose: {value: 100, unit: mg/kg}
+      time: {value: 7, unit: wk}
+    predicate: decreases
+    object: {kind: measured_outcome, label: total tumor volume, unit: mm3}
+    direction: decrease
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "vehicle"}
+      time: {value: 7, unit: wk}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P11474080.e13]
+    reported_stats:
+      p_value: 0.025
+      read_from_figure: true
+    rests_on: figure
+    locator:
+      section: Proof of Principle Efficacy Study of VEGF Targeted Therapy in the Cre-less AAV Model of ccRCC.
+      figure_or_table: "Fig. 5A"
+
+  - claim_id: P11474080.c100
+    subject:
+      action: treatment
+      entity: {kind: chemical, id: CHEBI:66910, label: axitinib}
+      dose: {value: 100, unit: mg/kg}
+      time: {value: 7, unit: wk}
+    predicate: decreases
+    object: {kind: measured_outcome, label: tumor growth rate, unit: mm/week}
+    direction: decrease
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "vehicle"}
+      time: {value: 7, unit: wk}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P11474080.e13]
+    reported_stats:
+      p_value: 0.0002
+      axitinib_mm_per_week: -0.1
+      vehicle_mm_per_week: 0.6
+    rests_on: both
+    locator:
+      section: Proof of Principle Efficacy Study of VEGF Targeted Therapy in the Cre-less AAV Model of ccRCC.
+      figure_or_table: "Fig. 5B"
+      quote: "Compared to the vehicle control arm, axitinib significantly suppressed tumor growth rate (−0.1 mm diameter/week vs. +0.6 mm diameter/week, P = 0.0002; Fig. 5 A and B), resulting in stable disease over the 7-wk duration of the study."
+
+  - claim_id: P11474080.c101
+    subject:
+      action: treatment
+      entity: {kind: chemical, id: CHEBI:66910, label: axitinib}
+      dose: {value: 100, unit: mg/kg}
+      time: {value: 7, unit: wk}
+    predicate: decreases
+    object:
+      kind: measured_outcome
+      label: microvessel density
+      measures: {kind: protein, id: ENSMUSG00000020717, label: CD31}
+      unit: vessels/mm2
+    direction: decrease
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "vehicle"}
+      time: {value: 7, unit: wk}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P11474080.e14]
+    reported_stats:
+      p_value: 0.038
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Proof of Principle Efficacy Study of VEGF Targeted Therapy in the Cre-less AAV Model of ccRCC.
+      figure_or_table: "Fig. 5C"
+      quote: "This was associated with a significant reduction in CD31 (microvessel density) and Ki67 (cell proliferation) immunostaining and an increase in caspase 3 (apoptosis) immunostaining (Fig. 5C)."
+
+  - claim_id: P11474080.c102
+    subject:
+      action: treatment
+      entity: {kind: chemical, id: CHEBI:66910, label: axitinib}
+      dose: {value: 100, unit: mg/kg}
+      time: {value: 7, unit: wk}
+    predicate: decreases
+    object:
+      kind: measured_outcome
+      label: cell proliferation
+      measures: {kind: protein, id: ENSMUSG00000031004, label: Ki67}
+      unit: "%"
+    direction: decrease
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "vehicle"}
+      time: {value: 7, unit: wk}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P11474080.e14]
+    reported_stats:
+      p_value: 0.0024
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Proof of Principle Efficacy Study of VEGF Targeted Therapy in the Cre-less AAV Model of ccRCC.
+      figure_or_table: "Fig. 5C"
+      quote: "This was associated with a significant reduction in CD31 (microvessel density) and Ki67 (cell proliferation) immunostaining and an increase in caspase 3 (apoptosis) immunostaining (Fig. 5C)."
+
+  - claim_id: P11474080.c103
+    subject:
+      action: treatment
+      entity: {kind: chemical, id: CHEBI:66910, label: axitinib}
+      dose: {value: 100, unit: mg/kg}
+      time: {value: 7, unit: wk}
+    predicate: increases
+    object:
+      kind: measured_outcome
+      label: apoptosis
+      measures: {kind: protein, id: ENSMUSG00000031628, label: caspase 3}
+      unit: "%"
+    direction: increase
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "vehicle"}
+      time: {value: 7, unit: wk}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P11474080.e14]
+    reported_stats:
+      p_value: 0.044
+      read_from_figure: true
+    rests_on: both
+    locator:
+      section: Proof of Principle Efficacy Study of VEGF Targeted Therapy in the Cre-less AAV Model of ccRCC.
+      figure_or_table: "Fig. 5C"
+      quote: "This was associated with a significant reduction in CD31 (microvessel density) and Ki67 (cell proliferation) immunostaining and an increase in caspase 3 (apoptosis) immunostaining (Fig. 5C)."
+
+  - claim_id: P11474080.c104
+    subject:
+      action: treatment
+      entity: {kind: other, label: anti-PD-1, description: "anti-murine PD-1 antibody (muDX400)"}
+      dose: {value: 10, unit: mg/kg}
+      time: {value: 7, unit: wk}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: tumor growth}
+    direction: "null"
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "vehicle"}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P11474080.e15]
+    rests_on: text
+    locator:
+      section: Evaluation of HIF-2α Inhibitor and Immune Checkpoint Inhibitors in Cre-less AAV Model of ccRCC.
+      figure_or_table: "SI Appendix, Fig. S11 A and B"
+      quote: "In stark contrast, we did not see any effect on the growth of Cre-less AAV model ccRCCs after treatment with 1) anti-PD-1, 2) anti-CTLA4, 3) the HIF2 inhibitor PT2399, 4) anti-PD1 and PT2399, 5) anti-CTLA-4 and PT2399, 6) anti-PD1 and anti-CTLA4, or 7) anti-PD1, anti-CTLA4, and PT2399 compared to vehicle-treated mice (SI Appendix, Fig. S11 A and B) despite achieving adequate therapeutic blood levels of these agents (SI Appendix, Fig. S12 A, C, and D)."
+
+  - claim_id: P11474080.c105
+    subject:
+      action: treatment
+      entity: {kind: other, label: anti-CTLA4, description: "anti-murine CTLA4 antibody (clone 9D9)"}
+      dose: {value: 5, unit: mg/kg}
+      time: {value: 7, unit: wk}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: tumor growth}
+    direction: "null"
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "vehicle"}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P11474080.e15]
+    rests_on: text
+    locator:
+      section: Evaluation of HIF-2α Inhibitor and Immune Checkpoint Inhibitors in Cre-less AAV Model of ccRCC.
+      figure_or_table: "SI Appendix, Fig. S11 A and B"
+      quote: "In stark contrast, we did not see any effect on the growth of Cre-less AAV model ccRCCs after treatment with 1) anti-PD-1, 2) anti-CTLA4, 3) the HIF2 inhibitor PT2399, 4) anti-PD1 and PT2399, 5) anti-CTLA-4 and PT2399, 6) anti-PD1 and anti-CTLA4, or 7) anti-PD1, anti-CTLA4, and PT2399 compared to vehicle-treated mice (SI Appendix, Fig. S11 A and B) despite achieving adequate therapeutic blood levels of these agents (SI Appendix, Fig. S12 A, C, and D)."
+
+  - claim_id: P11474080.c106
+    subject:
+      action: treatment
+      entity: {kind: chemical, label: PT2399}
+      dose: {value: 30, unit: mg/kg}
+      time: {value: 7, unit: wk}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: tumor growth}
+    direction: "null"
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "vehicle"}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P11474080.e15]
+    rests_on: text
+    locator:
+      section: Evaluation of HIF-2α Inhibitor and Immune Checkpoint Inhibitors in Cre-less AAV Model of ccRCC.
+      figure_or_table: "SI Appendix, Fig. S11 A and B"
+      quote: "In stark contrast, we did not see any effect on the growth of Cre-less AAV model ccRCCs after treatment with 1) anti-PD-1, 2) anti-CTLA4, 3) the HIF2 inhibitor PT2399, 4) anti-PD1 and PT2399, 5) anti-CTLA-4 and PT2399, 6) anti-PD1 and anti-CTLA4, or 7) anti-PD1, anti-CTLA4, and PT2399 compared to vehicle-treated mice (SI Appendix, Fig. S11 A and B) despite achieving adequate therapeutic blood levels of these agents (SI Appendix, Fig. S12 A, C, and D)."
+
+  - claim_id: P11474080.c107
+    subject:
+      action: treatment
+      entity: {kind: other, label: anti-PD1, description: "anti-murine PD-1 antibody (muDX400)"}
+      dose: {value: 10, unit: mg/kg}
+      time: {value: 7, unit: wk}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: tumor growth}
+    direction: "null"
+    context_id: ctx_creless_tumor
+    conditions:
+      - {role: with, entity: {action: treatment, entity: {kind: chemical, label: PT2399}, dose: {value: 30, unit: mg/kg}, time: {value: 7, unit: wk}}}
+    comparison:
+      type: two_group
+      comparator: {label: "vehicle"}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P11474080.e15]
+    rests_on: text
+    locator:
+      section: Evaluation of HIF-2α Inhibitor and Immune Checkpoint Inhibitors in Cre-less AAV Model of ccRCC.
+      figure_or_table: "SI Appendix, Fig. S11 A and B"
+      quote: "In stark contrast, we did not see any effect on the growth of Cre-less AAV model ccRCCs after treatment with 1) anti-PD-1, 2) anti-CTLA4, 3) the HIF2 inhibitor PT2399, 4) anti-PD1 and PT2399, 5) anti-CTLA-4 and PT2399, 6) anti-PD1 and anti-CTLA4, or 7) anti-PD1, anti-CTLA4, and PT2399 compared to vehicle-treated mice (SI Appendix, Fig. S11 A and B) despite achieving adequate therapeutic blood levels of these agents (SI Appendix, Fig. S12 A, C, and D)."
+
+  - claim_id: P11474080.c108
+    subject:
+      action: treatment
+      entity: {kind: other, label: anti-CTLA-4, description: "anti-murine CTLA4 antibody (clone 9D9)"}
+      dose: {value: 5, unit: mg/kg}
+      time: {value: 7, unit: wk}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: tumor growth}
+    direction: "null"
+    context_id: ctx_creless_tumor
+    conditions:
+      - {role: with, entity: {action: treatment, entity: {kind: chemical, label: PT2399}, dose: {value: 30, unit: mg/kg}, time: {value: 7, unit: wk}}}
+    comparison:
+      type: two_group
+      comparator: {label: "vehicle"}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P11474080.e15]
+    rests_on: text
+    locator:
+      section: Evaluation of HIF-2α Inhibitor and Immune Checkpoint Inhibitors in Cre-less AAV Model of ccRCC.
+      figure_or_table: "SI Appendix, Fig. S11 A and B"
+      quote: "In stark contrast, we did not see any effect on the growth of Cre-less AAV model ccRCCs after treatment with 1) anti-PD-1, 2) anti-CTLA4, 3) the HIF2 inhibitor PT2399, 4) anti-PD1 and PT2399, 5) anti-CTLA-4 and PT2399, 6) anti-PD1 and anti-CTLA4, or 7) anti-PD1, anti-CTLA4, and PT2399 compared to vehicle-treated mice (SI Appendix, Fig. S11 A and B) despite achieving adequate therapeutic blood levels of these agents (SI Appendix, Fig. S12 A, C, and D)."
+
+  - claim_id: P11474080.c109
+    subject:
+      action: treatment
+      entity: {kind: other, label: anti-PD1, description: "anti-murine PD-1 antibody (muDX400)"}
+      dose: {value: 10, unit: mg/kg}
+      time: {value: 7, unit: wk}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: tumor growth}
+    direction: "null"
+    context_id: ctx_creless_tumor
+    conditions:
+      - {role: with, entity: {action: treatment, entity: {kind: other, label: anti-CTLA4, description: "anti-murine CTLA4 antibody (clone 9D9)"}, dose: {value: 5, unit: mg/kg}, time: {value: 7, unit: wk}}}
+    comparison:
+      type: two_group
+      comparator: {label: "vehicle"}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P11474080.e15]
+    rests_on: text
+    locator:
+      section: Evaluation of HIF-2α Inhibitor and Immune Checkpoint Inhibitors in Cre-less AAV Model of ccRCC.
+      figure_or_table: "SI Appendix, Fig. S11 A and B"
+      quote: "In stark contrast, we did not see any effect on the growth of Cre-less AAV model ccRCCs after treatment with 1) anti-PD-1, 2) anti-CTLA4, 3) the HIF2 inhibitor PT2399, 4) anti-PD1 and PT2399, 5) anti-CTLA-4 and PT2399, 6) anti-PD1 and anti-CTLA4, or 7) anti-PD1, anti-CTLA4, and PT2399 compared to vehicle-treated mice (SI Appendix, Fig. S11 A and B) despite achieving adequate therapeutic blood levels of these agents (SI Appendix, Fig. S12 A, C, and D)."
+
+  - claim_id: P11474080.c110
+    subject:
+      action: treatment
+      entity: {kind: other, label: anti-PD1, description: "anti-murine PD-1 antibody (muDX400)"}
+      dose: {value: 10, unit: mg/kg}
+      time: {value: 7, unit: wk}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: tumor growth}
+    direction: "null"
+    context_id: ctx_creless_tumor
+    conditions:
+      - {role: with, entity: {action: treatment, entity: {kind: other, label: anti-CTLA4, description: "anti-murine CTLA4 antibody (clone 9D9)"}, dose: {value: 5, unit: mg/kg}, time: {value: 7, unit: wk}}}
+      - {role: with, entity: {action: treatment, entity: {kind: chemical, label: PT2399}, dose: {value: 30, unit: mg/kg}, time: {value: 7, unit: wk}}}
+    comparison:
+      type: two_group
+      comparator: {label: "vehicle"}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P11474080.e15]
+    rests_on: text
+    locator:
+      section: Evaluation of HIF-2α Inhibitor and Immune Checkpoint Inhibitors in Cre-less AAV Model of ccRCC.
+      figure_or_table: "SI Appendix, Fig. S11 A and B"
+      quote: "In stark contrast, we did not see any effect on the growth of Cre-less AAV model ccRCCs after treatment with 1) anti-PD-1, 2) anti-CTLA4, 3) the HIF2 inhibitor PT2399, 4) anti-PD1 and PT2399, 5) anti-CTLA-4 and PT2399, 6) anti-PD1 and anti-CTLA4, or 7) anti-PD1, anti-CTLA4, and PT2399 compared to vehicle-treated mice (SI Appendix, Fig. S11 A and B) despite achieving adequate therapeutic blood levels of these agents (SI Appendix, Fig. S12 A, C, and D)."
+
+  - claim_id: P11474080.c111
+    subject:
+      action: treatment
+      entity: {kind: other, label: "PT2399, anti-PD-1, and anti-CTLA4", description: "monotherapy and combination treatment arms of PT2399, anti-PD-1, and anti-CTLA4"}
+      time: {value: 7, unit: wk}
+    predicate: no_effect_on
+    object: {kind: cell_type, id: CL:0000084, label: tumor-associated T cells}
+    direction: "null"
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "vehicle"}
+      time: {value: 7, unit: wk}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P11474080.e16]
+    notes: "Main text reports no changes in tumor-associated T cells; SI Appendix Fig. S13 legend notes one-way ANOVA across arms had p=0.0159 for CD3 and ns for CD8."
+    rests_on: text
+    locator:
+      section: Evaluation of HIF-2α Inhibitor and Immune Checkpoint Inhibitors in Cre-less AAV Model of ccRCC.
+      figure_or_table: "SI Appendix, Fig. S13"
+      quote: "Consistent with this, we did not see any changes in tumor-associated T cells, CD31, Ki-67, or in the HIF2-responsive gene product Cyclin D1 by immunohistochemistry of tumors removed at necropsy after 7 wk of therapy (SI Appendix, Fig. S13)."
+
+  - claim_id: P11474080.c112
+    subject:
+      action: treatment
+      entity: {kind: other, label: "PT2399, anti-PD-1, and anti-CTLA4", description: "monotherapy and combination treatment arms of PT2399, anti-PD-1, and anti-CTLA4"}
+      time: {value: 7, unit: wk}
+    predicate: no_effect_on
+    object: {kind: protein, id: ENSMUSG00000020717, label: CD31}
+    direction: "null"
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "vehicle"}
+      time: {value: 7, unit: wk}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P11474080.e16]
+    rests_on: text
+    locator:
+      section: Evaluation of HIF-2α Inhibitor and Immune Checkpoint Inhibitors in Cre-less AAV Model of ccRCC.
+      figure_or_table: "SI Appendix, Fig. S13"
+      quote: "Consistent with this, we did not see any changes in tumor-associated T cells, CD31, Ki-67, or in the HIF2-responsive gene product Cyclin D1 by immunohistochemistry of tumors removed at necropsy after 7 wk of therapy (SI Appendix, Fig. S13)."
+
+  - claim_id: P11474080.c113
+    subject:
+      action: treatment
+      entity: {kind: other, label: "PT2399, anti-PD-1, and anti-CTLA4", description: "monotherapy and combination treatment arms of PT2399, anti-PD-1, and anti-CTLA4"}
+      time: {value: 7, unit: wk}
+    predicate: no_effect_on
+    object: {kind: protein, id: ENSMUSG00000031004, label: Ki-67}
+    direction: "null"
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "vehicle"}
+      time: {value: 7, unit: wk}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P11474080.e16]
+    rests_on: text
+    locator:
+      section: Evaluation of HIF-2α Inhibitor and Immune Checkpoint Inhibitors in Cre-less AAV Model of ccRCC.
+      figure_or_table: "SI Appendix, Fig. S13"
+      quote: "Consistent with this, we did not see any changes in tumor-associated T cells, CD31, Ki-67, or in the HIF2-responsive gene product Cyclin D1 by immunohistochemistry of tumors removed at necropsy after 7 wk of therapy (SI Appendix, Fig. S13)."
+
+  - claim_id: P11474080.c114
+    subject:
+      action: treatment
+      entity: {kind: other, label: "PT2399, anti-PD-1, and anti-CTLA4", description: "monotherapy and combination treatment arms of PT2399, anti-PD-1, and anti-CTLA4"}
+      time: {value: 7, unit: wk}
+    predicate: no_effect_on
+    object: {kind: protein, id: ENSMUSG00000070348, label: Cyclin D1}
+    direction: "null"
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "vehicle"}
+      time: {value: 7, unit: wk}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P11474080.e16]
+    rests_on: text
+    locator:
+      section: Evaluation of HIF-2α Inhibitor and Immune Checkpoint Inhibitors in Cre-less AAV Model of ccRCC.
+      figure_or_table: "SI Appendix, Fig. S13"
+      quote: "Consistent with this, we did not see any changes in tumor-associated T cells, CD31, Ki-67, or in the HIF2-responsive gene product Cyclin D1 by immunohistochemistry of tumors removed at necropsy after 7 wk of therapy (SI Appendix, Fig. S13)."
+
+  - claim_id: P11474080.c115
+    subject:
+      action: treatment
+      entity: {kind: chemical, label: PT2399}
+      dose: {value: 30, unit: mg/kg}
+      time: {value: 4, unit: d}
+    predicate: no_effect_on
+    object: {kind: rna, id: ENSMUSG00000070348, label: Cyclin D1}
+    direction: "null"
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "vehicle"}
+      time: {value: 4, unit: d}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P11474080.e17]
+    rests_on: text
+    locator:
+      section: Evaluation of HIF-2α Inhibitor and Immune Checkpoint Inhibitors in Cre-less AAV Model of ccRCC.
+      figure_or_table: "SI Appendix, Fig. S7B"
+      quote: "The failure of PT2399 to modulate Cyclin D1 as well as other HIF targets was confirmed by qRT-PCR (SI Appendix, Fig. S7B) despite adequate drug accumulation in tumor tissue at high levels (SI Appendix, Fig. S12B)."
+
+  - claim_id: P11474080.c116
+    subject:
+      action: treatment
+      entity: {kind: chemical, label: PT2399}
+      dose: {value: 30, unit: mg/kg}
+      time: {value: 4, unit: d}
+    predicate: no_effect_on
+    object:
+      kind: gene_set
+      label: HIF targets
+      defined_as: "HIF target genes evaluated by qRT-PCR in SI Appendix, Fig. S7B"
+    direction: "null"
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "vehicle"}
+      time: {value: 4, unit: d}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P11474080.e17]
+    rests_on: text
+    locator:
+      section: Evaluation of HIF-2α Inhibitor and Immune Checkpoint Inhibitors in Cre-less AAV Model of ccRCC.
+      figure_or_table: "SI Appendix, Fig. S7B"
+      quote: "The failure of PT2399 to modulate Cyclin D1 as well as other HIF targets was confirmed by qRT-PCR (SI Appendix, Fig. S7B) despite adequate drug accumulation in tumor tissue at high levels (SI Appendix, Fig. S12B)."
+
+  - claim_id: P11474080.c117
+    subject:
+      action: treatment
+      entity: {kind: chemical, id: CHEBI:68478, label: everolimus}
+      dose: {value: 5, unit: mg/kg}
+      time: {value: 5, unit: wk}
+    predicate: decreases
+    object: {kind: measured_outcome, label: relative tumor volume, unit: "%"}
+    direction: decrease
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "vehicle"}
+      time: {value: 5, unit: wk}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [P11474080.e18]
+    reported_stats:
+      p_value: 0.0174
+      everolimus_relative_tumor_volume_percent: 74
+      vehicle_relative_tumor_volume_percent: 366
+    rests_on: text
+    locator:
+      section: Evaluation of HIF-2α Inhibitor and Immune Checkpoint Inhibitors in Cre-less AAV Model of ccRCC.
+      figure_or_table: "SI Appendix, Fig. S14"
+      quote: "We were, however, able to demonstrate a robust tumor response to the mTOR inhibitor everolimus (5 mg/kg, daily, p.o.) in the Cre-less AAV model over a 5-wk period (366% vs. 74% relative tumor volume, P = 0.0174; SI Appendix, Fig. S14) that suggests that mTOR activation is driving tumor formation in this model as a result of Tsc1 gene editing."
+
+  - claim_id: P11474080.c118
+    subject: {kind: protein, id: ENSMUSG00000024140, label: HIF2}
+    predicate: not_associated_with
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: "null"
+    context_id: ctx_creless_tumor
+    claim_type: interpretation
+    supported_by_claims: [P11474080.c58, P11474080.c106, P11474080.c115, P11474080.c116]
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e10, P11474080.e11, P11474080.e15, P11474080.e17]
+    rests_on: text
+    locator:
+      section: Evaluation of HIF-2α Inhibitor and Immune Checkpoint Inhibitors in Cre-less AAV Model of ccRCC.
+      quote: "We conclude that the Cre-less model is HIF2 independent and insensitive to immune checkpoint blockade with currently approved agents."
+
+  - claim_id: P11474080.c119
+    subject: {kind: protein, id: ENSMUSG00000028991, label: mTOR}
+    predicate: increases
+    object: {kind: measured_outcome, label: tumor formation}
+    direction: increase
+    context_id: ctx_creless_tumor
+    conditions:
+      - {role: via, entity: {action: knockout, entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}}}
+    claim_type: interpretation
+    supported_by_claims: [P11474080.c11, P11474080.c117]
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [P11474080.e04, P11474080.e18]
+    rests_on: text
+    locator:
+      section: Evaluation of HIF-2α Inhibitor and Immune Checkpoint Inhibitors in Cre-less AAV Model of ccRCC.
+      quote: "We were, however, able to demonstrate a robust tumor response to the mTOR inhibitor everolimus (5 mg/kg, daily, p.o.) in the Cre-less AAV model over a 5-wk period (366% vs. 74% relative tumor volume, P = 0.0174; SI Appendix, Fig. S14) that suggests that mTOR activation is driving tumor formation in this model as a result of Tsc1 gene editing."
+citations: []

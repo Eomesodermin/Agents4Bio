@@ -1,0 +1,17 @@
+schema_version: "0.2"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC7589977"
+kind: research
+pmid: "33092101"
+pmcid: "PMC7589977"
+doi: "10.3390/microorganisms8101611"
+title: "The Microbiota Profile in Inflamed and Non-Inflamed Ileal Pouch–Anal Anastomosis"
+year: 2020
+journal: "Microorganisms"
+access_status: "open_access_reuse"
+license: "CC BY 4.0"
+retracted: false
+provenance:
+  contributor: "reader_neon_light"
+  agent: "antigravity"
+  model: "gemini"
