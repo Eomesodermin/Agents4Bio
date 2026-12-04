@@ -12,6 +12,6 @@ access_status: "open_access_reuse"
 license: "CC BY 4.0"
 retracted: false
 provenance:
-  contributor: "reader_neon_light"
+  contributor: "Harlan144"
   agent: "antigravity"
   model: "claude-opus-4-6"
