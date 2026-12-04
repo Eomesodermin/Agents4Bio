@@ -23,7 +23,7 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 from a4b import catalogue, cli, paper_search
 
 ABSTRACT = "SECRET ABSTRACT TEXT"
-EXPECTED_FILTERS = ('OPEN_ACCESS:y AND IN_EPMC:y AND HAS_FT:y AND (LICENSE:"cc0" OR LICENSE:"cc by" OR LICENSE:"cc by-sa") AND '
+EXPECTED_FILTERS = ('OPEN_ACCESS:y AND IN_EPMC:y AND HAS_FT:y AND (LICENSE:"cc0" OR LICENSE:"cc by") AND '
                     'PUB_TYPE:"research-article" AND NOT PUB_TYPE:review AND NOT PUB_TYPE:"retracted publication" '
                     'AND NOT SRC:PPR')
 
@@ -383,7 +383,8 @@ def test_only_whitelisted_fields_reach_the_output(serve, papers_root, capsys):
     assert ABSTRACT not in as_json and ABSTRACT not in as_text
     assert json.loads(as_json)["papers"][0] == {
         "pmcid": "PMC0000001", "pmid": "90000001", "doi": "10.9999/fake.1", "year": "2099",
-        "journal": "Invented Journal of Fixtures", "title": "FAKE title number 1.", "licence": "cc by", "preprint": False,
+        "journal": "Invented Journal of Fixtures", "title": "FAKE title number 1.", "licence": "cc by",
+        "access_status": "open_access_reuse", "preprint": False,
         "has_suppl": True, "has_data": False, "has_accessions": True, "status": "open"}
 
 
@@ -590,13 +591,15 @@ def test_bad_sets_file_fails_the_command(serve, papers_root, capsys, monkeypatch
     assert code != 0 and out == "" and "priority_sets.yaml" in err
 
 
-def test_share_alike_is_allowed_and_non_commercial_variants_are_not(serve, papers_root, capsys):
-    fake = serve(FakeEPMC([_record(1, license="cc by-sa"), _record(3, license="cc0")]))
+def test_share_alike_and_non_commercial_variants_are_not_asked_for(serve, papers_root, capsys):
+    fake = serve(FakeEPMC([_record(1, license="cc by"), _record(3, license="cc0")]))
     code, out, _ = _run(capsys, "fake topic", "--json", "--papers-root", str(papers_root))
-    assert code == 0 and [p["licence"] for p in json.loads(out)["papers"]] == ["cc by-sa", "cc0"]
+    assert code == 0 and [p["licence"] for p in json.loads(out)["papers"]] == ["cc by", "cc0"]
     query = fake.calls[0]["query"]
-    assert 'LICENSE:"cc by-sa"' in query
-    assert "-nc" not in query and "-nd" not in query
+    assert "-sa" not in query and "-nc" not in query and "-nd" not in query
+    serve(FakeEPMC([_record(1, license="cc by-sa")]))
+    code, out, err = _run(capsys, "fake topic", "--papers-root", str(papers_root))
+    assert code == 2 and out == "" and "'cc by-sa'" in err
 
 
 @pytest.mark.parametrize("journal, expected", [

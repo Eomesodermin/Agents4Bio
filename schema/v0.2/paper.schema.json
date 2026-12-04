@@ -95,6 +95,7 @@
     },
     "provenance": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
         "contributor",
         "agent",

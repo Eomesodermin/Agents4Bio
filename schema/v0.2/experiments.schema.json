@@ -499,6 +499,7 @@
         },
         "data_availability": {
           "type": "object",
+          "additionalProperties": false,
           "required": [
             "kind"
           ],

@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import sys
 
-from a4b import check_paper
+from a4b import check_paper, paper_check_v02
 from a4b.ast_guard import lint_adapter_ast
 from a4b.checker import check_dataset_dir, hash_tables, parse_dataset_to_tables
 from a4b.compiler import compile_edge_views, compile_map, disease_query, render_disease_query, render_question_view
@@ -17,7 +17,7 @@ from a4b.figures import FigureError, FigureRefused, fetch_figures
 from a4b.imports import LAYERS, build_open_targets_tables
 from a4b.models import run_dataset_models, run_models_from_tables
 from a4b.paper_check_v02 import _Parser
-from a4b.paper_search import MAX_LIMIT, SearchError, load_sets, render, render_sets, search
+from a4b.paper_search import ACCESS_FILTERS, MAX_LIMIT, SearchError, load_sets, render, render_sets, search
 from a4b.registry import Registry
 from a4b.schema_v02 import id_pattern
 from a4b.sdk import peek_local_file
@@ -87,6 +87,13 @@ def main(argv: list[str] | None = None) -> int:
         "check-paper",
         help="Check a paper entry: format 0.2 (format, identifiers, quotes against the paper, marks) or format 0.1",
     )
+
+    p_sl = sub.add_parser(
+        "sentence-locator",
+        help="Print the sentence_sha256 and short_anchor of one sentence of a paper, read from standard input",
+    )
+    p_sl.add_argument("pmcid")
+    p_sl.add_argument("--text", type=Path, default=None, help="the paper's text, as a file; used instead of a fetch")
 
     p_cd = sub.add_parser(
         "check-dataset",
@@ -182,13 +189,21 @@ def main(argv: list[str] | None = None) -> int:
     p_ex.add_argument("--out-dir", required=True)
     p_ex.add_argument("--include-share-alike", action="store_true", help="Add share-alike rows, each marked")
 
-    p_fp = sub.add_parser("find-papers", help="Search Europe PMC for open, reusable research papers on a topic")
+    p_fp = sub.add_parser(
+        "find-papers",
+        help="Search Europe PMC for research papers on a topic that are open under a reuse licence or, with "
+             "--access, free to read without one",
+    )
     fp_what = p_fp.add_mutually_exclusive_group(required=True)
     fp_what.add_argument("topic", nargs="?", default=None, help="topic words, in Europe PMC search syntax")
     fp_what.add_argument("--set", default=None, metavar="NAME", help="run the query of a priority set")
     fp_what.add_argument("--list-sets", action="store_true", help="list the priority sets and stop")
     p_fp.add_argument("--limit", type=int, default=25,
                       help=f"open papers to show, 1 to {MAX_LIMIT}; papers already entered are skipped and do not count")
+    p_fp.add_argument("--access", choices=list(ACCESS_FILTERS), default="reuse",
+                      help="reuse: papers under a licence that allows reuse (the default); free: papers that are free "
+                           "to read under another licence or none, entered with sentence hashes and no quotes; any: "
+                           "both. The access_status column is the value to write in paper.yaml")
     p_fp.add_argument("--papers-root", default="papers",
                       help="folder holding paper entries; papers entered there are left out of the table and counted "
                            "in its header (--json lists them last, marked entered)")
@@ -228,6 +243,9 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         print(json.dumps({"passed": True, "errors": []}, indent=2))
         return 0
+
+    if args.cmd == "sentence-locator":
+        return paper_check_v02.print_sentence_locator(args.pmcid, args.text)
 
     if args.cmd == "check-dataset":
         exec_ok = (args.i_wrote_this_adapter or args.inside_container) and not args.static_only
@@ -317,7 +335,7 @@ def main(argv: list[str] | None = None) -> int:
                 if args.set not in sets:
                     raise SearchError(f"no priority set named {args.set!r}; known sets: {sorted(sets)}")
                 topic = sets[args.set]["query"]
-            result = search(topic, args.limit, args.papers_root)
+            result = search(topic, args.limit, args.papers_root, args.access)
         except SearchError as e:
             print(f"find-papers failed: {e}", file=sys.stderr)
             return 2

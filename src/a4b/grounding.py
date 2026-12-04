@@ -5,8 +5,14 @@ from __future__ import annotations
 import hashlib
 import math
 import re
+import unicodedata
 from collections.abc import Iterator
 from scipy import stats
+
+MAX_ANCHOR_WORDS = 8
+LOCATOR_ANCHOR_WORDS = 5
+_INVISIBLE = re.compile(r"[\u00ad\u200b-\u200f\u2060\ufeff]")
+_OUTER_PUNCT = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~“”‘’«»‹›—–‐‑"
 
 
 def normalize_text(text: str) -> str:
@@ -65,6 +71,56 @@ def check_closed_access_grounding(target_hash: str, anchor: str | None, local_pa
                 return False
             return True
     return False
+
+
+def _tokens(text: str) -> list[str]:
+    cleaned = normalize_text(_INVISIBLE.sub("", unicodedata.normalize("NFKC", text))).lower()
+    cleaned = re.sub(r"[;/]", " ", cleaned)
+    return [t for w in cleaned.split() if (t := w.strip(_OUTER_PUNCT))]
+
+
+def word_runs(text: str, n: int, paper: bool = False) -> set[tuple[str, ...]]:
+    """Every run of n consecutive words of the text, normalised before comparison. For a paper's text the runs
+    stay within one block, and the title and headings (lines that start with #) are left out."""
+    blocks = [block for block in _blocks(text) if not block.startswith("#")] if paper else [text]
+    return {
+        tuple(words[i:i + n])
+        for block in blocks
+        for words in [_tokens(block)]
+        for i in range(len(words) - n + 1)
+    }
+
+
+def covers_consecutive_words(paper_text: str, runs: set[tuple[str, ...]], min_run: int, target: int) -> bool:
+    """Whether `runs` of length `min_run` cover `target` or more consecutive tokens in one non-heading paper block."""
+    if not runs:
+        return False
+    for block in _blocks(paper_text):
+        if block.startswith("#"):
+            continue
+        words = _tokens(block)
+        if len(words) < target:
+            continue
+        covered = [False] * len(words)
+        for i in range(len(words) - min_run + 1):
+            if tuple(words[i:i + min_run]) in runs:
+                for j in range(i, i + min_run):
+                    covered[j] = True
+        streak = 0
+        for hit in covered:
+            streak = streak + 1 if hit else 0
+            if streak >= target:
+                return True
+    return False
+
+
+def sentence_locator(sentence: str, paper_text: str) -> dict[str, str] | None:
+    """The sentence_sha256 and short_anchor of `sentence` when it is one sentence of the text, else None."""
+    sha = sentence_sha256(sentence)
+    anchor = " ".join(normalize_text(sentence).split()[:LOCATOR_ANCHOR_WORDS])
+    if not anchor or not check_closed_access_grounding(sha, anchor, paper_text):
+        return None
+    return {"sentence_sha256": sha, "short_anchor": anchor}
 
 
 def recompute_p_value(reported_stats: dict) -> tuple[float | None, str | None]:

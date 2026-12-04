@@ -21,17 +21,23 @@ import re
 import stat
 import sys
 import traceback
+from collections.abc import Iterator
 from typing import Any, NoReturn
 
 import yaml
 
-from a4b.grounding import check_closed_access_grounding, check_quote_grounding, sentence_sha256
+from a4b.grounding import (
+    LOCATOR_ANCHOR_WORDS, MAX_ANCHOR_WORDS, check_closed_access_grounding, check_quote_grounding,
+    covers_consecutive_words, normalize_text, sentence_locator, sentence_sha256, word_runs,
+)
+from a4b.paper_search import REUSE_LICENCES, reuse_licence
 from a4b.paper_text import PaperTextError, default_cache_dir, fetch_open_access_article
 from a4b.schema_v02 import ENTRY_FILES, entry_marks, validate_entry_docs
 
 EXIT = {"passed": 0, "refused": 1, "not checked": 2, "error": 4}
 USAGE_EXIT = 3
 OPEN_ACCESS = "open_access_reuse"
+CLOSED_ACCESS = "closed_access"
 MAX_ENTRY_FILE_BYTES = 5_000_000
 EMPTY_SENTENCE_SHA256 = sentence_sha256("")
 
@@ -133,6 +139,16 @@ def _identifier_problems(paper: dict[str, Any]) -> list[str]:
     return []
 
 
+def _licence_problems(paper: dict[str, Any]) -> list[str]:
+    if paper["access_status"] != OPEN_ACCESS or reuse_licence(paper.get("license")):
+        return []
+    names = ", ".join(name.upper() for name in REUSE_LICENCES)
+    return [
+        f"paper.yaml: access_status is open_access_reuse but license {paper.get('license')!r} is not one of {names}; "
+        "write the licence as its short identifier (for example CC-BY-4.0), or use free_to_read_no_reuse"
+    ]
+
+
 def _normalized(value: str) -> str:
     return re.sub(r"[^0-9a-z]", "", value.lower())
 
@@ -184,6 +200,124 @@ def _structure_problems(claims: list[dict[str, Any]], access_status: str) -> tup
     return problems, counts
 
 
+def _no_reuse_problems(entry: dict[str, Any]) -> list[str]:
+    """The paper's own words held anywhere but a claim's locator.quote, in an entry whose paper does not permit
+    reuse: a short_anchor that is longer than MAX_ANCHOR_WORDS words, has no sentence_sha256 or is one of several for
+    one sentence_sha256, a models_disease quote, and a discrepancy statement quoted from the paper's text."""
+    status = entry["paper"]["access_status"]
+    why = f"the paper is {status}, which does not permit reuse, so"
+    problems: list[str] = []
+    anchors: dict[str, str] = {}
+    for claim in entry["claims"]["claims"]:
+        sha, anchor = claim["locator"].get("sentence_sha256"), claim["locator"].get("short_anchor")
+        words = normalize_text(anchor or "").lower()
+        if len((claim["locator"].get("short_anchor") or "").split()) > MAX_ANCHOR_WORDS:
+            problems.append(f"{claim['claim_id']}: {why} short_anchor holds at most {MAX_ANCHOR_WORDS} words")
+        if anchor is not None and not sha:
+            problems.append(f"{claim['claim_id']}: {why} a short_anchor is stored only beside a sentence_sha256")
+        elif sha and anchors.setdefault(sha, words) != words:
+            problems.append(
+                f"{claim['claim_id']}: {why} claims that share sentence_sha256 {sha[:12]}... share one short_anchor"
+            )
+    for disc in entry["claims"].get("discrepancies") or []:
+        if any("locator" in s and not s.get("read_from_figure") for s in disc["statements"]):
+            problems.append(
+                f"discrepancy {disc['discrepancy_id']}: {why} a statement quoted from its text cannot be stored"
+            )
+    if entry["claims"].get("citations"):
+        problems.append(f"citations: {why} citations, which may hold copied text, must be empty")
+    for model in entry["experiments"].get("models") or []:
+        if model["models_disease"]:
+            problems.append(f"model {model['model_id']}: {why} models_disease, which stores a quote, must be empty")
+    return problems
+
+
+_ANCHOR_PATH = re.compile(r"claims\.yaml: \$\.claims\[\d+\]\.locator\.short_anchor")
+
+
+def _joined_nested(items: list[Any]) -> Iterator[str]:
+    def walk(node: Any, want_keys: bool) -> Iterator[str]:
+        if isinstance(node, dict):
+            for key, val in node.items():
+                if want_keys and isinstance(key, str):
+                    yield key
+                yield from walk(val, want_keys)
+        elif isinstance(node, list):
+            for elem in node:
+                yield from walk(elem, want_keys)
+        elif not want_keys and isinstance(node, str):
+            yield node
+
+    for want_keys in (False, True):
+        parts = [s for item in items for s in walk(item, want_keys)]
+        if len(parts) > 1:
+            yield " ".join(parts)
+
+
+def _strings(value: Any, path: str) -> Iterator[tuple[str, str]]:
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if isinstance(key, str):
+                yield f"{path}.{key}", key
+            yield from _strings(item, f"{path}.{key}")
+    elif isinstance(value, list):
+        if ".qualifiers" in path or ".reported_stats" in path:
+            for joined in _joined_nested(value):
+                yield path, joined
+        elif sum(isinstance(s, str) for s in value) > 1:
+            yield path, " ".join(s for s in value if isinstance(s, str))
+        for index, item in enumerate(value):
+            yield from _strings(item, f"{path}[{index}]")
+    elif isinstance(value, str):
+        yield path, value
+
+
+def _copied_text_problems(entry: dict[str, Any], text: str) -> list[str]:
+    """Every string anywhere in an entry whose paper does not permit reuse that holds more consecutive words of the
+    paper's text than a short_anchor may. The paper's title is left out."""
+    n = MAX_ANCHOR_WORDS + 1
+    paper_runs = word_runs(text, n, paper=True)
+    problems = [
+        f"{path}: the paper is {entry['paper']['access_status']}, which does not permit reuse, so no field holds {n} "
+        "or more consecutive words of its text; write this in your own words"
+        for name, doc in entry.items()
+        for path, value in _strings(doc, f"{name}.yaml: $")
+        if path != "paper.yaml: $.title" and word_runs(value, n) & paper_runs
+    ]
+    if problems:
+        return list(dict.fromkeys(problems))
+    status = entry["paper"]["access_status"]
+    all_strings = [
+        (path, value)
+        for name, doc in entry.items()
+        for path, value in _strings(doc, f"{name}.yaml: $")
+        if path != "paper.yaml: $.title"
+    ]
+    anchor_runs = {
+        run
+        for path, value in all_strings
+        if _ANCHOR_PATH.fullmatch(path)
+        for run in word_runs(value, LOCATOR_ANCHOR_WORDS)
+    }
+    other_runs = {
+        run
+        for path, value in all_strings
+        if not _ANCHOR_PATH.fullmatch(path)
+        for run in word_runs(value, LOCATOR_ANCHOR_WORDS)
+    }
+    if covers_consecutive_words(text, anchor_runs, LOCATOR_ANCHOR_WORDS, n):
+        problems.append(
+            f"claims.yaml: the paper is {status}, which does not permit reuse, so combined short_anchor values "
+            f"cannot cover {n} or more consecutive words of its text; write this in your own words"
+        )
+    if covers_consecutive_words(text, other_runs, LOCATOR_ANCHOR_WORDS, n):
+        problems.append(
+            f"entry: the paper is {status}, which does not permit reuse, so combined fields cannot hold {n} "
+            "or more consecutive words of its text; write this in your own words"
+        )
+    return problems
+
+
 def _quote_problems(entry: dict[str, Any], text: str) -> list[str]:
     problems: list[str] = []
     for claim in entry["claims"]["claims"]:
@@ -225,7 +359,7 @@ def _get_text(entry: dict[str, Any], text: str | None, fetch: bool) -> tuple[str
     if text is not None:
         return text, "file", None, None
     paper = entry["paper"]
-    if paper["access_status"] != OPEN_ACCESS:
+    if paper["access_status"] == CLOSED_ACCESS:
         return None, "none", f"the paper is {paper['access_status']}, so its text is not fetched; pass --text FILE", None
     if not fetch:
         return None, "none", "--no-fetch was given and there is no --text FILE", None
@@ -246,7 +380,7 @@ def _format_problems(entry: dict[str, Any], file_problems: list[str]) -> list[st
     if file_problems:
         return file_problems
     try:
-        return validate_entry_docs(entry) or _identifier_problems(entry["paper"])
+        return validate_entry_docs(entry) or _identifier_problems(entry["paper"]) + _licence_problems(entry["paper"])
     except RecursionError:
         return ["entry: nested too deeply"]
 
@@ -269,6 +403,8 @@ def check_entry(entry_dir: Path, text_file: Path | None = None, fetch: bool = Tr
     if format_problems:
         return out
     problems, out["counts"] = _structure_problems(entry["claims"]["claims"], entry["paper"]["access_status"])
+    if entry["paper"]["access_status"] != OPEN_ACCESS:
+        problems += _no_reuse_problems(entry)
     for problem in problems:
         error("QUOTE", problem)
     out["statements_read_from_figure"] = sum(
@@ -291,6 +427,9 @@ def check_entry(entry_dir: Path, text_file: Path | None = None, fetch: bool = Tr
     if text is not None:
         for problem in _quote_problems(entry, text):
             error("QUOTE", problem)
+        if entry["paper"]["access_status"] != OPEN_ACCESS and not out["errors"]:
+            for problem in _copied_text_problems(entry, text):
+                error("QUOTE", problem)
     out["marks"] = [{"claim_id": c, "mark": m, "sentence": s} for c, m, s in entry_marks(entry)]
     if out["errors"]:
         pass
@@ -299,6 +438,37 @@ def check_entry(entry_dir: Path, text_file: Path | None = None, fetch: bool = Tr
     else:
         out["result"] = "passed"
     return out
+
+
+def print_sentence_locator(pmcid: str, text_file: Path | None) -> int:
+    """`a4b sentence-locator`: print the locator of the sentence on standard input, found in the text the check would
+    use. Exit codes: 0 printed, 1 the words are not one sentence of the text, 2 the text or the sentence could not be
+    read."""
+    try:
+        if not re.fullmatch(r"PMC[0-9]+", pmcid):
+            raise UsageError(f"{pmcid!r}: not a PMCID (PMC followed by ASCII digits)")
+        raw = sys.stdin.buffer.read(MAX_ENTRY_FILE_BYTES + 1)
+        if len(raw) > MAX_ENTRY_FILE_BYTES:
+            raise UsageError(f"standard input is larger than {MAX_ENTRY_FILE_BYTES} bytes")
+        sentence = raw.decode("utf-8")
+        text = _read_text_file(text_file) if text_file else fetch_open_access_article(pmcid, default_cache_dir())[0]
+    except (PaperTextError, UsageError, UnicodeDecodeError) as exc:
+        print(f"sentence-locator failed: {exc}", file=sys.stderr)
+        return 2
+    locator = sentence_locator(sentence, text)
+    if locator is None:
+        in_text = bool(normalize_text(sentence)) and normalize_text(sentence) in normalize_text(text)
+        found = "are in the text but are not one sentence of it" if in_text else "are not in the text"
+        print(
+            f"sentence-locator failed: the words given {found}. The check ends a sentence after each '.', '!' or '?' "
+            "that a space follows (so also after 'Fig.' or 'et al.'), and at the end of a paragraph, heading, figure or "
+            "table label and table row. Give exactly one such sentence, whole.",
+            file=sys.stderr,
+        )
+        return 1
+    for key, value in locator.items():
+        print(f"{key}: {json.dumps(value, ensure_ascii=False)}")
+    return 0
 
 
 def _say(line: str) -> None:

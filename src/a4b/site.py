@@ -32,6 +32,7 @@ from a4b.compiler import dataset_ids_seen, normal_claim_rows
 from a4b.disease_view import GENE_ORDER_BASIS, NO_GENE_OBSERVED, OBSERVED, disease_view, load_entries
 from a4b.imports import load_licence_table, normalise_curie
 from a4b.normaliser import check_unique_paper_ids, entry_version, read_entry
+from a4b.paper_search import reuse_licence
 from a4b.registry import Registry, find_repo_root
 from a4b.schema_v02 import REGISTRY_TYPE_BY_KIND, fixed_list
 
@@ -42,7 +43,6 @@ CAVEAT = ("Research material, not medical advice. Everything here is a preview: 
 PROJECT_LICENCE = "CC BY 4.0"
 CODE_LICENCE = "MIT"
 OPEN, SHARE_ALIKE = "open_core", "share_alike"
-QUOTE_LICENCES = frozenset({"cc-by-2.0", "cc-by-2.5", "cc-by-3.0", "cc-by-4.0", "cc-by", "cc0-1.0", "cc0"})
 ROBOTS_TXT = "User-agent: *\nDisallow: /\n"
 PMC_URL = "https://pmc.ncbi.nlm.nih.gov/articles/{}/"
 MAP_GENES = 40
@@ -152,13 +152,9 @@ def plain(table: dict[str, str], key: Any, what: str) -> str:
     return table[key]
 
 
-def quote_permitted(licence: Any) -> bool:
-    """Whether the licence lets the site quote the paper. A trailing note in brackets, as Europe PMC often adds
-    ("CC BY 4.0 (Creative Commons ...)"), is not part of the licence's name."""
-    if not isinstance(licence, str):
-        return False
-    name = re.sub(r"\s*\([^()]*\)\s*$", "", licence.strip())
-    return re.sub(r"[\s_]+", "-", name.lower()) in QUOTE_LICENCES
+def quote_permitted(licence: Any, access_status: Any = "open_access_reuse") -> bool:
+    """Whether the site may quote the paper: its entry is open_access_reuse and `reuse_licence` accepts its licence."""
+    return access_status == "open_access_reuse" and reuse_licence(licence) is not None
 
 
 def drug_name(name: Any) -> str:
@@ -312,7 +308,8 @@ def _paper_info(entries: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
         info[en["paper_id"]] = {
             "title": _clean_title(title) if isinstance(title, str) and title.strip() else "untitled paper",
             "year": doc.get("year") if isinstance(doc.get("year"), int) else None,
-            "licence": doc.get("license"), "retracted": doc.get("retracted") is True, "url": url,
+            "licence": doc.get("license"), "access_status": doc.get("access_status"),
+            "retracted": doc.get("retracted") is True, "url": url,
             "contexts": en["contexts"], "claims": {c["claim_id"]: c for c in en["claims"]}}
     return info
 
@@ -452,7 +449,7 @@ class _Export:
                "where": where or "not recorded", "paper_retracted": p["retracted"], "linked": linked,
                **self.layer(layer)}
         quote = loc.get("quote")
-        if isinstance(quote, str) and quote and quote_permitted(p["licence"]):
+        if isinstance(quote, str) and quote and quote_permitted(p["licence"], p["access_status"]):
             rec["quote"] = quote
         else:
             rec["quote_withheld"] = ("no quote was recorded" if not (isinstance(quote, str) and quote) else
@@ -706,7 +703,7 @@ def site_data(view: dict[str, Any], combined: dict[str, Any] | None, papers: dic
         "entry_problem_claims": sorted({p["claim_id"] for p in view["entry_problems"]}),
         "papers": [{"paper_id": pid, "title": p["title"], "year": p["year"], "url": _href(p["url"]),
                     "licence": p["licence"] if isinstance(p["licence"], str) else None,
-                    "quotes_permitted": quote_permitted(p["licence"]), "retracted": p["retracted"],
+                    "quotes_permitted": quote_permitted(p["licence"], p["access_status"]), "retracted": p["retracted"],
                     "claims_on_page": len(here & set(p["claims"])), "claims_in_paper": len(p["claims"])}
                    for pid, p in sorted(papers.items())],
         "sources": [{"source": "project", "source_name": "Claims, links and records written for this project",

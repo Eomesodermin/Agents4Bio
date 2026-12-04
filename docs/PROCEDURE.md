@@ -210,7 +210,7 @@ The first batch run under this procedure is six to eight papers with different k
 - Rule 13 and rule 32 both cover an experiment in which a second applied perturbation restores what the first changed. Which of the two writes it is not settled.
 - Rule 33 records how a line was derived on its context. The context has no field for that beyond the label of its cell line.
 - The marks are returned by `entry_marks`, not by the validator. The paper check does not read the new format yet, so no command prints them.
-- Which named licences count as permitting reuse is not written down.
+- Quotes are stored only for CC0 and CC BY papers. A CC BY-SA paper is entered as `free_to_read_no_reuse`, with hashes only.
 - The fixed triage record format and the command that cuts a paper into units of work from it are not built yet.
 - A paper with no open-access text has no route.
 - The cost per paper with no cap on claims has not been measured.

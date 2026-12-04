@@ -72,6 +72,8 @@ def make_entry(tmp_path: Path, edit: Callable[[dict[str, Any]], None] | None = N
 
 def make_no_reuse(docs: dict[str, Any], status: str = "closed_access") -> None:
     docs["paper"]["access_status"] = status
+    for model in docs["experiments"]["models"]:
+        model["models_disease"] = []
     for claim in docs["claims"]["claims"]:
         quote = claim["locator"].pop("quote", None)
         if quote:
@@ -818,12 +820,16 @@ def test_a_quote_on_a_paper_that_does_not_permit_reuse_is_refused(status: str, t
     assert main([str(make_entry(tmp_path, edit)), "--text", str(text_file)]) == 1
     lines = _lines(capsys)
     quoted = [line for line in lines if line.startswith("QUOTE")]
-    assert len(quoted) == 4
+    assert len(quoted) == 5
     assert quoted[0] == (
         f"QUOTE   K152.c01: the paper is {status}, which does not permit reuse, so the locator must not hold a quote; "
         "store sentence_sha256 and short_anchor instead"
     )
-    assert lines[-1] == "RESULT: refused (4 problem(s))"
+    assert quoted[4] == (
+        f"QUOTE   model m_fixture: the paper is {status}, which does not permit reuse, so models_disease, which stores "
+        "a quote, must be empty"
+    )
+    assert lines[-1] == "RESULT: refused (5 problem(s))"
 
 
 def test_a_quote_on_a_paper_that_does_not_permit_reuse_is_refused_with_no_text(tmp_path: Path) -> None:
@@ -845,10 +851,17 @@ def test_a_null_quote_on_a_paper_that_does_not_permit_reuse_is_fine(tmp_path: Pa
 def test_a_disease_model_quote_is_still_checked_for_a_paper_that_does_not_permit_reuse(tmp_path: Path, text_file: Path, capsys: pytest.CaptureFixture[str]) -> None:
     def edit(docs: dict[str, Any]) -> None:
         make_no_reuse(docs)
-        docs["experiments"]["models"][0]["models_disease"][0]["quote"] = "A model sentence that is not in the paper."
+        docs["experiments"]["models"][0]["models_disease"] = [
+            {"disease": {"kind": "disease", "label": "fixture disease A"}, "quote": "A model sentence that is not in the paper."}
+        ]
 
     assert main([str(make_entry(tmp_path, edit)), "--text", str(text_file)]) == 1
-    assert "models_disease quote not found" in _lines(capsys)[0]
+    lines = _lines(capsys)
+    assert lines[0] == (
+        "QUOTE   model m_fixture: the paper is closed_access, which does not permit reuse, so models_disease, which "
+        "stores a quote, must be empty"
+    )
+    assert "models_disease quote not found" in lines[1]
 
 
 # text that is empty

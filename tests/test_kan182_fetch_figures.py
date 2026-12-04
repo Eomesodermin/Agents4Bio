@@ -157,10 +157,10 @@ def test_a_paper_whose_metadata_has_no_licence_field_is_fetched_with_licence_unk
     assert (index["licence"], index["licence_permits_reuse"]) == ("unknown", False)
 
 
-@pytest.mark.parametrize("code", ["CC0", "CC BY", "CC BY-SA"])
-def test_a_reuse_licence_is_marked_as_permitting_reuse(code: str, tmp_path: Path, serve: Any) -> None:
+@pytest.mark.parametrize("code, permits", [("CC0", True), ("CC BY", True), ("CC BY-SA", False)])
+def test_a_reuse_licence_is_marked_as_permitting_reuse(code: str, permits: bool, tmp_path: Path, serve: Any) -> None:
     serve(_service(license_code=code))
-    assert figures.fetch_figures(PMCID, tmp_path / "figs")["licence_permits_reuse"] is True
+    assert figures.fetch_figures(PMCID, tmp_path / "figs")["licence_permits_reuse"] is permits
 
 
 def test_a_paper_the_service_does_not_list_is_refused(tmp_path: Path, serve: Any, capsys: pytest.CaptureFixture[str]) -> None:

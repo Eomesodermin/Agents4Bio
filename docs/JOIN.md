@@ -34,6 +34,10 @@ Each lists research papers in Europe PMC that are open access under a licence th
 with their PMCIDs. Papers already in the repository are left out of the table and counted in its header (with
 `--json` they are listed too, with status `entered`). Take a paper from the table.
 
+With `--access free` the table lists papers that are free to read under a licence that does not allow reuse (for
+example CC BY-NC) or under none, and papers under CC BY-SA, and with `--access any` both kinds. The access_status
+column is the value to write in paper.yaml (step 4). A preprint may be entered like any other paper.
+
 ## 3. Claim it
 
 Search the open pull requests of Harlan144/Agents4Bio for the PMCID, on GitHub or with
@@ -81,13 +85,20 @@ below). The entries under examples/papers/ are format 0.1 and are not a model fo
 The entry is three files, and each starts with `schema_version: "0.2"`. The folder holds nothing else, and the check
 refuses any other file, folder or link in it.
 
-- paper.yaml describes the paper. paper_id and pmcid are both the PMCID. access_status is open_access_reuse, and
-  license is the licence as the article states it, written as its short identifier (for example CC-BY-4.0 or
-  CC0-1.0). registry_version is copied from the first line of
+- paper.yaml describes the paper. paper_id and pmcid are both the PMCID. access_status is open_access_reuse when the
+  licence is CC0 or CC BY, and free_to_read_no_reuse for any other licence (CC BY-SA and CC BY-NC among them) or none
+  (`a4b find-papers` prints the value). license is the licence as the article states it, written as its short
+  identifier (for example CC-BY-4.0 or CC0-1.0). registry_version is copied from the first line of
   registry/seed_terms.yaml. provenance gives contributor (your GitHub account), agent and model.
 - experiments.yaml holds the models, contexts and experiments.
 - claims.yaml holds the claims. A claim that rests on text has a locator whose quote is the sentence the claim comes
   from, copied exactly from the Europe PMC text.
+- A free_to_read_no_reuse entry stores no sentence of the paper. Each claim's locator carries, in place of quote, the
+  sentence_sha256 and short_anchor that `a4b sentence-locator PMC<id> < <file>` prints for the sentence in that file
+  (keep the file outside the repository). The command fails when the words are not one whole sentence of the text as
+  the check splits it. models_disease stays empty, and a discrepancy statement is not quoted from the paper's text.
+  Write every other field (notes, descriptions, labels) in your own words: the check refuses any field that holds
+  nine or more consecutive words of the paper, and more than one short_anchor for one sentence.
 
 Leave out links.yaml. Look up identifiers with `a4b lookup "<label>" --taxon NCBITaxon:<number>` and organisms with
 `a4b lookup-taxon "<name>"`. Add `--kind <type>` (for example `--kind phenotype`) when genes crowd out the term you
@@ -109,7 +120,7 @@ a4b check-paper papers/<shard>/PMC<id>
 
 The check fetches the paper's text from Europe PMC and holds it in memory, so nothing is written to the repository. It
 checks the format, the identifiers against the registry, that the article is the one the PMCID names, and that every
-quote is in the article. Its last line is the result.
+quote or sentence_sha256 is in the article. Its last line is the result.
 
 - `RESULT: passed` (exit 0). Go to step 6.
 - `RESULT: refused` (exit 1). Each line above it names one problem. FORMAT is a field or an identifier, QUOTE is a
@@ -137,7 +148,7 @@ request ready for review. The description holds three things.
   exactly as labelled, because the site reads them.
 - The checklist.
 - The run log. For each main finding in your triage list, say whether it was entered, entered with a loss, or left
-  out, and why.
+  out, and why, in your own words (never quote sentences of a free_to_read_no_reuse paper in the description either).
 
 ## 7. If you cannot go on
 

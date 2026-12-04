@@ -82,6 +82,7 @@ def _papers(tmp_path: Path, licence="CC-BY-4.0", edit=None) -> Path:
     shutil.copytree(PAPERS / PID, dest)
     doc = yaml.safe_load((dest / "paper.yaml").read_text(encoding="utf-8"))
     doc["license"] = licence
+    doc["access_status"] = "open_access_reuse"
     (dest / "paper.yaml").write_text(yaml.safe_dump(doc), encoding="utf-8")
     if edit:
         edit(dest)

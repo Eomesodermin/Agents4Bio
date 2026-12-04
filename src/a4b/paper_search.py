@@ -24,16 +24,18 @@ from a4b import catalogue
 from a4b.imports import read_regular_file
 
 SETS_FILE = Path(str(resources.files("a4b").joinpath("priority_sets.yaml")))
-REUSE_LICENCES = ("cc0", "cc by", "cc by-sa")
+REUSE_LICENCES = ("cc0", "cc by")
 PAGE_SIZE = 100
 MAX_LIMIT = 1000
 MAX_PAGES = 30
 MAX_RESPONSE_BYTES = 32 * 1024 * 1024
+REUSE_FILTER = "(" + " OR ".join(f'LICENSE:"{name}"' for name in REUSE_LICENCES) + ")"
+ACCESS_FILTERS = {"reuse": [REUSE_FILTER], "free": [f"NOT {REUSE_FILTER}"], "any": []}
 FILTERS = [
     "OPEN_ACCESS:y",
     "IN_EPMC:y",
     "HAS_FT:y",
-    "(" + " OR ".join(f'LICENSE:"{name}"' for name in REUSE_LICENCES) + ")",
+    REUSE_FILTER,
     'PUB_TYPE:"research-article"',
     "NOT PUB_TYPE:review",
     'NOT PUB_TYPE:"retracted publication"',
@@ -45,8 +47,46 @@ PREPRINT_JOURNAL = re.compile(r"rxiv|preprint|^research square$", re.IGNORECASE)
 PMCID = re.compile(r"PMC\d+")
 IDENTIFIER = re.compile(r"[^\s\x00-\x1f\x7f-\x9f]+")
 CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f]")
-COLUMNS = ["pmcid", "pmid", "doi", "year", "journal", "licence", "preprint", "has_suppl", "has_data", "has_accessions",
-           "title"]
+COLUMNS = ["pmcid", "pmid", "doi", "year", "journal", "licence", "access_status", "preprint", "has_suppl", "has_data",
+           "has_accessions", "title"]
+
+
+_VERSION = r"[0-9]+(?:\.[0-9]+)?"
+CC_URL = re.compile(
+    rf"https?://creativecommons\.org/(?:licenses/(by(?:-(?:nc|nd|sa))*)|publicdomain/(zero))/{_VERSION}"
+    r"(?:/[a-z]{2,3})?(?:/(?:deed|legalcode)(?:\.[a-z-]+)?)?/?")
+CC_NAME = re.compile(rf"cc-?(?:(0)|(by(?:-(?:nc|nd|sa))*))(?:-{_VERSION})?(?:-igo)?")
+CC_TITLE = re.compile(
+    rf"creative-commons-(?:(zero|cc0)|attribution(-sharealike)?)(?:-{_VERSION})?"
+    r"(?:-(?:international|unported|generic|universal|igo))?(?:-public-domain-dedication)?(?:-licen[cs]e)?")
+
+
+def _cc_name(text: str) -> str | None:
+    """The Creative Commons licence one lower-case phrase names ("cc by", "cc by-nc", "cc0"), else None. The phrase is
+    a short identifier, the name as Europe PMC gives it, a creativecommons.org URL or the licence's full title."""
+    if m := CC_URL.fullmatch(text):
+        name = "cc0" if m[2] else f"cc {m[1]}"
+        return name
+    words = re.sub(r"[\s_-]+", "-", text)
+    if m := CC_NAME.fullmatch(words):
+        return "cc0" if m[1] else f"cc {m[2]}"
+    if m := CC_TITLE.fullmatch(words):
+        return "cc0" if m[1] else "cc by-sa" if m[2] else "cc by"
+    return None
+
+
+def reuse_licence(licence: object) -> str | None:
+    """The member of REUSE_LICENCES that `licence` names, else None. This is the one judge of whether a licence
+    permits reuse. A note in brackets after the name is accepted only when each of its parts, split at commas and
+    semicolons, names the same licence."""
+    if not isinstance(licence, str):
+        return None
+    text = re.sub(r"[‐-―]", "-", licence.strip().lower())
+    note = re.fullmatch(r"(.*?)\s*\(([^()]*)\)", text)
+    name = _cc_name(note[1] if note else text)
+    if note and any(_cc_name(part.strip()) != name for part in re.split(r"[,;]", note[2])):
+        return None
+    return name if name in REUSE_LICENCES else None
 
 
 class SearchError(RuntimeError):
@@ -73,14 +113,17 @@ def syntax_problem(query: str) -> str | None:
     return None
 
 
-def build_query(topic: str) -> str:
+def build_query(topic: str, access: str = "reuse") -> str:
     topic = topic.strip()
     if not topic:
         raise SearchError("the topic is empty")
     problem = syntax_problem(topic)
     if problem:
         raise SearchError(f"the topic {problem}: {topic!r}")
-    return " AND ".join([f"({topic})"] + FILTERS)
+    if access not in ACCESS_FILTERS:
+        raise SearchError(f"--access must be one of {list(ACCESS_FILTERS)}, not {access!r}")
+    filters = [g for f in FILTERS for g in (ACCESS_FILTERS[access] if f == REUSE_FILTER else [f])]
+    return " AND ".join([f"({topic})"] + filters)
 
 
 def load_sets(path: str | Path = SETS_FILE) -> dict[str, dict[str, str]]:
@@ -141,7 +184,7 @@ def entered_ids(papers_root: str | Path) -> set[tuple[str, str]]:
     return ids
 
 
-def _row(record: dict) -> dict:
+def _row(record: dict, access: str = "reuse") -> dict:
     if not isinstance(record, dict):
         raise SearchError("unexpected response: a result is not an object")
     pmcid, licence = record.get("pmcid"), record.get("license")
@@ -149,8 +192,14 @@ def _row(record: dict) -> dict:
         raise SearchError(f"unexpected response: result {record.get('id')!r} has no PMCID")
     if not isinstance(pmcid, str) or not PMCID.fullmatch(pmcid):
         raise SearchError(f"unexpected response: result {record.get('id')!r} has a malformed PMCID {pmcid!r}")
-    if licence not in REUSE_LICENCES:
+    if licence is not None and not isinstance(licence, str):
+        raise SearchError(f"unexpected response: {pmcid} has a licence that is not text: {licence!r}")
+    reuse = reuse_licence(licence) is not None
+    if access == "reuse" and not reuse:
         raise SearchError(f"unexpected response: {pmcid} has licence {licence!r}, outside {list(REUSE_LICENCES)}")
+    if access == "free" and reuse:
+        raise SearchError(f"unexpected response: {pmcid} has licence {licence!r}, which the search left out")
+    licence = CONTROL.sub("", catalogue.clean_text(licence)) or None
     info = record.get("journalInfo")
     if not isinstance(info, (dict, type(None))) or not isinstance((info or {}).get("journal"), (dict, type(None))):
         raise SearchError(f"unexpected response: {pmcid} has a malformed journalInfo")
@@ -168,6 +217,7 @@ def _row(record: dict) -> dict:
         "pmcid": pmcid, "pmid": ids["pmid"], "doi": ids["doi"], "year": ids["year"],
         "journal": journal, "preprint": bool(journal and PREPRINT_JOURNAL.search(journal)),
         "title": CONTROL.sub("", catalogue.clean_text(record.get("title") or "")), "licence": licence,
+        "access_status": "open_access_reuse" if reuse else "free_to_read_no_reuse",
         "has_suppl": record.get("hasSuppl") == "Y", "has_data": record.get("hasData") == "Y",
         "has_accessions": record.get("hasTMAccessionNumbers") == "Y",
     }
@@ -215,7 +265,7 @@ def _page(query: str, cursor: str, size: int) -> dict:
     return payload
 
 
-def search(topic: str, limit: int, papers_root: str | Path) -> dict:
+def search(topic: str, limit: int, papers_root: str | Path, access: str = "reuse") -> dict:
     """Up to `limit` papers not yet entered, most relevant first, then the entered papers met on the way, marked.
 
     Paging goes on until `limit` open papers are found, the hits run out, or MAX_PAGES pages have been read; the last
@@ -226,7 +276,7 @@ def search(topic: str, limit: int, papers_root: str | Path) -> dict:
         raise SearchError("--limit must be at least 1")
     if limit > MAX_LIMIT:
         raise SearchError(f"--limit must be at most {MAX_LIMIT}")
-    query = build_query(topic)
+    query = build_query(topic, access)
     entered = entered_ids(papers_root)
     rows: list[dict] = []
     cursor, hit_count, capped = "*", None, False
@@ -241,7 +291,7 @@ def search(topic: str, limit: int, papers_root: str | Path) -> dict:
         for record in results:
             if len(rows) >= limit:
                 break
-            row = _row(record)
+            row = _row(record, access)
             keys = {id_key(row[k]) for k in ("pmcid", "pmid", "doi") if row[k]}
             row["status"] = "entered" if keys & entered else "open"
             # An entered paper is listed but does not take one of the `limit` places.

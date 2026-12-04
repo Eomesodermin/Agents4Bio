@@ -21,7 +21,7 @@ import urllib.error
 import xml.etree.ElementTree as ET
 
 from a4b import paper_text
-from a4b.paper_search import REUSE_LICENCES
+from a4b.paper_search import reuse_licence
 
 BUCKET = "pmc-oa-opendata"
 BASE = f"https://{BUCKET}.s3.amazonaws.com"
@@ -188,6 +188,6 @@ def fetch_figures(pmcid: str, out_dir: str | Path) -> dict:
         raise FigureError(f"{out_dir}: the output folder cannot be used: {type(exc).__name__}: {exc}") from exc
     known = isinstance(licence, str) and bool(licence.strip())
     return {"pmcid": pmcid, "version": version, "licence": licence if known else "unknown",
-            "licence_permits_reuse": known and licence.lower() in REUSE_LICENCES,
+            "licence_permits_reuse": known and reuse_licence(licence) is not None,
             "source": SOURCE.format(date=datetime.now(timezone.utc).date().isoformat()),
             "selection": "images named by <graphic> inside <fig> elements of the article XML", "figures": figures}
