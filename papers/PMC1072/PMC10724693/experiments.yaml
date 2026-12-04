@@ -1,27 +1,63 @@
-schema_version: "0.1"
+schema_version: "0.2"
 paper_id: "PMC10724693"
+models:
+  - model_id: "m_tsc2_vsvz_electroporated"
+    taxon: "NCBITaxon:10090"
+    perturbations:
+      - action: "knockout"
+        entity: {kind: "gene", id: "ENSMUSG00000002496", label: "Tsc2"}
+    delivery:
+      mode: "site_delivered"
+      site:
+        - {kind: "anatomy", id: "UBERON:0004922", label: "V-SVZ"}
+    models_disease:
+      - disease: {kind: "disease", id: "MONDO:0001734", label: "TSC"}
+        quote: "Nevertheless, these results argue that rodents can generate hamartoma-like lesions and that deletion of TSC genes in neonatal V-SVZ NSCs can sufficiently model TSC."
+  - model_id: "m_tsc2_nestin_cre_ert2"
+    taxon: "NCBITaxon:10090"
+    perturbations:
+      - action: "knockout"
+        entity: {kind: "gene", id: "ENSMUSG00000002496", label: "Tsc2"}
+    delivery:
+      mode: "conditional"
+      driver:
+        label: "Nestin-CRE-ERT2"
+        cell_type:
+          - {kind: "cell_type", id: "CL:0000047", label: "neural stem cell"}
+    models_disease: []
+
 contexts:
   - context_id: "ctx_mouse_vsvz_electroporated"
+    model_id: "m_tsc2_vsvz_electroporated"
     taxon: "NCBITaxon:10090"
     strain_or_population: "Tsc2 conditional (Tsc2tm1.1Mjg/J) x CAG-RFP reporter, neonatal CRE electroporation"
-    anatomy: "UNRESOLVED:ventricular-subventricular zone and striatum"
+    anatomy:
+      - {kind: "anatomy", id: "UBERON:0004922", label: "ventricular-subventricular zone"}
+      - {kind: "anatomy", id: "UBERON:0002435", label: "striatum"}
+    cell_type: []
     model_system: "animal_in_vivo"
     sex: "mixed"
     age_or_stage: "P30"
-    disease_state: "MONDO:0001734"
+    disease_state: null
   - context_id: "ctx_mouse_nsc_culture"
+    model_id: "m_tsc2_nestin_cre_ert2"
     taxon: "NCBITaxon:10090"
     strain_or_population: "Tsc2 conditional x Nestin-CRE-ERT2 x CAG-RFP, tamoxifen-injected neonates"
-    anatomy: "UBERON:0004922"
-    cell_type: "CL:0000047"
+    anatomy:
+      - {kind: "anatomy", id: "UBERON:0004922", label: "ventricular-subventricular zone"}
+    cell_type:
+      - {kind: "cell_type", id: "CL:0000047", label: "neural stem cell"}
     model_system: "animal_primary_ex_vivo"
     sex: "not_reported"
     age_or_stage: "neonatal donors, passaged primary cultures"
     disease_state: null
   - context_id: "ctx_mouse_vsvz_snrna"
+    model_id: "m_tsc2_nestin_cre_ert2"
     taxon: "NCBITaxon:10090"
     strain_or_population: "Tsc2 conditional x Nestin-CRE-ERT2 x CAG-RFP"
-    anatomy: "UBERON:0004922"
+    anatomy:
+      - {kind: "anatomy", id: "UBERON:0004922", label: "ventricular-subventricular zone"}
+    cell_type: []
     model_system: "animal_in_vivo"
     sex: "not_reported"
     age_or_stage: "P90"
@@ -34,9 +70,8 @@ experiments:
     design: "controlled_laboratory_experiment"
     context_id: "ctx_mouse_vsvz_electroporated"
     variable:
-      kind: "knockout"
-      target: "ENSMUSG00000002496"
-      method: "neonatal CAG-CRE electroporation of floxed Tsc2"
+      action: "knockout"
+      entity: {kind: "gene", id: "ENSMUSG00000002496", label: "Tsc2"}
     reported_n: "6 Tsc2wt/wt vs 8 Tsc2mut/mut mice (Figure 1H)"
     reported_unit: "animal"
     data_availability:
@@ -48,51 +83,68 @@ experiments:
     design: "controlled_laboratory_experiment"
     context_id: "ctx_mouse_nsc_culture"
     variable:
-      kind: "knockout"
-      target: "ENSMUSG00000002496"
-      method: "Nestin-CRE-ERT2 tamoxifen recombination of floxed Tsc2"
+      action: "knockout"
+      entity: {kind: "gene", id: "ENSMUSG00000002496", label: "Tsc2"}
     reported_n: 6
     reported_unit: "independent_culture"
     data_availability:
       kind: "deposited_accession"
       accession_or_file: "GSE229552"
+    datasets:
+      - dataset_id: "GSE229552"
+        repository: "GEO"
+        use: "deposited"
+        described_as: "total transcriptome bulk RNA sequencing of cultured V-SVZ NSCs"
+        source_kind: "repository"
+        locatable: true
   - experiment_id: "PMC10724693.e03"
     locator: "Figure 3"
     assay: "UNRESOLVED:polyribosome profiling RNA-seq"
     design: "controlled_laboratory_experiment"
     context_id: "ctx_mouse_nsc_culture"
     variable:
-      kind: "knockout"
-      target: "ENSMUSG00000002496"
-      method: "Nestin-CRE-ERT2 tamoxifen recombination of floxed Tsc2"
+      action: "knockout"
+      entity: {kind: "gene", id: "ENSMUSG00000002496", label: "Tsc2"}
     reported_n: 8
     reported_unit: "independent_culture"
     data_availability:
       kind: "deposited_accession"
       accession_or_file: "GSE229276"
+    datasets:
+      - dataset_id: "GSE229276"
+        repository: "GEO"
+        use: "deposited"
+        described_as: "polyribosomal sequencing of cultured V-SVZ NSCs"
+        source_kind: "repository"
+        locatable: true
   - experiment_id: "PMC10724693.e04"
     locator: "Figure 4A-D; Table S1; Table S2"
     assay: "EFO:0008913"
     design: "controlled_laboratory_experiment"
     context_id: "ctx_mouse_vsvz_snrna"
     variable:
-      kind: "knockout"
-      target: "ENSMUSG00000002496"
-      method: "Nestin-CRE-ERT2 tamoxifen recombination of floxed Tsc2"
+      action: "knockout"
+      entity: {kind: "gene", id: "ENSMUSG00000002496", label: "Tsc2"}
     reported_n: 8
     reported_unit: "animal"
     data_availability:
       kind: "deposited_accession"
       accession_or_file: "GSE229549"
+    datasets:
+      - dataset_id: "GSE229549"
+        repository: "GEO"
+        use: "deposited"
+        described_as: "single nuclei RNA sequencing of microdissected V-SVZ cells"
+        source_kind: "repository"
+        locatable: true
   - experiment_id: "PMC10724693.e05"
     locator: "Figure 4E-K; Figures S8-S9"
     assay: "EFO:0022944"
     design: "controlled_laboratory_experiment"
     context_id: "ctx_mouse_vsvz_electroporated"
     variable:
-      kind: "knockout"
-      target: "ENSMUSG00000002496"
-      method: "neonatal CAG-CRE electroporation of floxed Tsc2"
+      action: "knockout"
+      entity: {kind: "gene", id: "ENSMUSG00000002496", label: "Tsc2"}
     reported_n: "4-11 mice per marker (Figure 4K)"
     reported_unit: "animal"
     data_availability:

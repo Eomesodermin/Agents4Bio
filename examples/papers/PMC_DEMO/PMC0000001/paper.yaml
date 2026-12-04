@@ -1,6 +1,7 @@
-schema_version: "0.1"
+schema_version: "0.2"
 registry_version: "2026.12.ensembl-verified-v0.2"
 paper_id: "PMC0000001"
+kind: "research"
 pmid: "00000001"
 pmcid: "PMC0000001"
 doi: "10.1000/a4b.demo.2026"

@@ -22,7 +22,7 @@ from a4b.schema_v02 import migration_marker, validate, validate_entry, validate_
 FIX = REPO_ROOT / "tests" / "fixtures" / "kan144"
 VALID = FIX / "valid_entry"
 MIGRATE = REPO_ROOT / "scripts" / "migrate_v0_1_to_v0_2.py"
-DEMO = REPO_ROOT / "examples" / "papers" / "PMC_DEMO" / "PMC0000001"
+DEMO = FIX / "v0_1_demo"
 TSC2 = FIX / "v0_1_tsc2"
 FILES = ("paper", "experiments", "claims", "links")
 

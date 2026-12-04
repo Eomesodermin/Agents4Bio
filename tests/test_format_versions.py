@@ -43,7 +43,7 @@ LATER = [v for v in VERSIONS if v != "0.1"]
 RULE = ("A change to how a released format version is read needs a version bump, or an upgrade step applied when an "
         "entry is read; see docs/FORMAT_VERSIONS.md.")
 # The entries under papers/ stored in a version older than the current one; every other entry is in the current one.
-STORED_IN_AN_OLDER_VERSION = {"papers/PMC1072/PMC10724693": "0.1"}
+STORED_IN_AN_OLDER_VERSION: dict[str, str] = {}
 
 
 def guarded(test: Callable[..., None]) -> Callable[..., None]:

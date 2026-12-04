@@ -26,7 +26,8 @@ from a4b.cli import main  # noqa: E402
 
 V02_ENTRY = REPO_ROOT / "tests" / "fixtures" / "kan152" / "valid_entry"
 PAPER_TEXT = REPO_ROOT / "tests" / "fixtures" / "kan155" / "paper.txt"
-V01_ENTRY = REPO_ROOT / "examples" / "papers" / "PMC_DEMO" / "PMC0000001"
+V01_ENTRY = REPO_ROOT / "tests" / "fixtures" / "format_versions" / "0.1" / "papers" / "PMC1072" / "PMC10724693"
+V01_CORPUS = REPO_ROOT / "tests" / "fixtures" / "format_versions" / "0.1" / "trusted_corpus"
 JOIN = REPO_ROOT / "docs" / "JOIN.md"
 TEMPLATE = REPO_ROOT / ".github" / "pull_request_template.md"
 # Subcommands JOIN.md names before they are on this branch. find-papers is on kan-168-find-papers and merges before
@@ -157,8 +158,8 @@ def test_dash_prefixed_folder_and_text_file_reach_the_v02_check(
 
 
 def test_v01_entry_behaves_as_before(capsys: pytest.CaptureFixture[str]) -> None:
-    expected = check_paper_dir(V01_ENTRY)
-    code, out = run(capsys, main, ["check-paper", str(V01_ENTRY), STORED_V01_FLAG])
+    expected = check_paper_dir(V01_ENTRY, trusted_text_dir=V01_CORPUS)
+    code, out = run(capsys, main, ["check-paper", str(V01_ENTRY), STORED_V01_FLAG, "--trusted-text-dir", str(V01_CORPUS)])
     assert out == json.dumps(expected.__dict__, indent=2) + "\n"
     assert code == (0 if expected.passed else 1)
 

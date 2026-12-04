@@ -21,6 +21,7 @@ from a4b.checker import check_dataset_dir, check_paper_dir
 from a4b.compiler import classify_model_comparison, compile_map, render_question_view
 from a4b.grounding import check_stat_consistency, sentence_sha256
 from a4b.models import _run_panel_model, run_dataset_models
+from a4b.paper_check_v02 import check_entry as check_v02_entry
 from a4b.verify import generate_verification_pack, score_verification_submission
 
 
@@ -74,7 +75,11 @@ def test_1_ast_probes_and_host_execution_gate() -> None:
 
 def test_2_self_gating_loopholes_closed() -> None:
     """Verify contributors cannot self-pass schemas, source_text, rubric_confirmed links, or public decoys."""
-    demo_paper = DEMO_ROOT / "papers" / "PMC_DEMO" / "PMC0000001"
+    v02_demo = DEMO_ROOT / "papers" / "PMC_DEMO" / "PMC0000001"
+    v02_res = check_v02_entry(v02_demo, text_file=DEMO_ROOT / "trusted_corpus" / "PMC0000001.txt")
+    assert v02_res["result"] == "passed" and v02_res["errors"] == [], v02_res
+
+    demo_paper = REPO_ROOT / "tests" / "fixtures" / "kan144" / "v0_1_demo"
     res = check_paper_dir(demo_paper, repo_root=DEMO_ROOT)
     assert res.passed, f"Clean demo paper failed: {res.hard_errors}"
 
@@ -137,7 +142,7 @@ def test_2_self_gating_loopholes_closed() -> None:
 
     # 2E: Generating verification pack directly from already-public papers/ is blocked by default
     try:
-        generate_verification_pack(demo_paper, repo_root=DEMO_ROOT, allow_public_demo=False)
+        generate_verification_pack(v02_demo, repo_root=DEMO_ROOT, allow_public_demo=False)
         raise AssertionError("Expected PermissionError on public papers/ dir without staging")
     except PermissionError:
         pass

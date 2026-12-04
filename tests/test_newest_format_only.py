@@ -44,7 +44,7 @@ def invented_v01_entry(tmp_path: Path, schema_version: Any = "0.1") -> Path:
             (root / linked.name).symlink_to(linked.resolve(strict=True), target_is_directory=True)
     shutil.copytree(EXAMPLES / "datasets", root / "datasets")
     for name in ("paper", "experiments", "claims"):
-        text = (EXAMPLES / "papers" / "PMC_DEMO" / DEMO_ID / f"{name}.yaml").read_text(encoding="utf-8")
+        text = (REPO_ROOT / "tests" / "fixtures" / "kan144" / "v0_1_demo" / f"{name}.yaml").read_text(encoding="utf-8")
         (folder / f"{name}.yaml").write_text(text.replace(DEMO_ID, FAKE_ID), encoding="utf-8")
     paper = yaml.safe_load((folder / "paper.yaml").read_text(encoding="utf-8"))
     paper.update(access_status="closed_access", title="FAKE_TITLE of an invented paper", schema_version=schema_version)
@@ -254,7 +254,14 @@ def test_the_opt_in_still_runs_the_format_0_1_check(
 
 
 def test_the_opt_in_runs_the_format_0_1_check_on_the_stored_example(capsys: pytest.CaptureFixture[str]) -> None:
-    code = main(["check-paper", str(EXAMPLES / "papers" / "PMC_DEMO" / DEMO_ID), STORED_V01_FLAG])
+    v01_fixture = REPO_ROOT / "tests" / "fixtures" / "format_versions" / "0.1"
+    code = main([
+        "check-paper",
+        str(v01_fixture / "papers" / "PMC1072" / "PMC10724693"),
+        STORED_V01_FLAG,
+        "--trusted-text-dir",
+        str(v01_fixture / "trusted_corpus"),
+    ])
     assert code == 0 and json.loads(capsys.readouterr().out)["passed"] is True
 
 

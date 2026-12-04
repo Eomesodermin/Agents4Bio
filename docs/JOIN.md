@@ -107,7 +107,8 @@ are not part of a submission yet. docs/SCHEMA_V0_2.md explains the fields, with 
 version 0.1 fields", the schema files in schema/v0.2/ list them, with every required field of each file. Complete
 entries in format 0.2, on invented papers, are in tests/fixtures/format_versions/0.2/papers/PMC0000/PMC0000001/ and
 tests/fixtures/kan163_walkthrough_entry/ (the second uses sentence_sha256 where an open-access entry writes quote,
-below). The entries under examples/papers/ are format 0.1 and are not a model for a new entry.
+below). The demo entry under examples/papers/ is also in format 0.2, but holds links.yaml and uses PMC_DEMO as its
+shard, so use the two fixtures above as a model for a new entry.
 
 The entry is three files, and each starts with `schema_version: "0.2"`. The folder holds nothing else, and the check
 refuses any other file, folder or link in it.

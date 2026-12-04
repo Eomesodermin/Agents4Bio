@@ -16,10 +16,7 @@ version into the new one, in memory and losing nothing, each time the entry is r
 - **0.2 in `a4b check-paper`:** `check_paper.py` hands the folder to `paper_check_v02.py`, which reads the files
   itself. Check-paper does not call the normaliser.
 - **0.2 in the compile, the disease view and the claims map:** read through `load_entry` in `normaliser.py`.
-- **0.1, not upgraded:** the migration leaves 106 markers in the one stored entry, `papers/PMC1072/PMC10724693`,
-  nearly all for facts 0.1 did not record. Check-paper refuses a 0.1 entry as a new entry, and sends it to
-  `check_paper_dir` in `checker.py` only when given `--stored-format-0.1`. The compile and the disease view read its
-  files as they are, and the claims map counts its claims as left out (`V01_LEFT_OUT`).
+- **0.1, not upgraded (kept for the frozen 0.1 test fixture and any legacy 0.1 folder):** Check-paper refuses a 0.1 entry as a new entry, and sends it to `check_paper_dir` in `checker.py` only when given `--stored-format-0.1`. The compile and the disease view read its files as they are, and the claims map counts its claims as left out (`V01_LEFT_OUT`). No stored entry under `papers/` uses version 0.1 any longer.
 
 Both 0.2 paths check the parsed files with `validate_entry_docs` in `schema_v02.py`. No upgrade step exists yet. The
 first one works on the parsed files and is called on both paths, before that check: in `check_entry` of

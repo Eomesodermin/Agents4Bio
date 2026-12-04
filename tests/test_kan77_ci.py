@@ -206,6 +206,8 @@ def test_paper_with_its_dataset_passes_only_when_both_are_copied(tmp_path: Path)
     shutil.rmtree(trusted / "papers")
     shutil.rmtree(trusted / "datasets")
     paper, dataset = "papers/PMC_DEMO/PMC0000001", "datasets/GSE_DEMO_01"
+    shutil.rmtree(pr / paper)
+    shutil.copytree(REPO_ROOT / "tests" / "fixtures" / "kan144" / "v0_1_demo", pr / paper)
     env = {**os.environ, "PYTHONPATH": str(REPO_ROOT / "src")}
 
     def check_paper() -> int:

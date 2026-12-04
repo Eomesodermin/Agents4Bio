@@ -16,7 +16,7 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEMO_ROOT = REPO_ROOT / "examples"
 DEMO_DS = DEMO_ROOT / "datasets" / "GSE_DEMO_01"
-DEMO_PAPER = DEMO_ROOT / "papers" / "PMC_DEMO" / "PMC0000001"
+DEMO_PAPER = REPO_ROOT / "tests" / "fixtures" / "kan144" / "v0_1_demo"
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from a4b.checker import _execute_adapter, _undeclared_reads, check_dataset_dir, check_dataset_tables, check_paper_dir, load_dataset_docs
@@ -446,8 +446,9 @@ def linked_root(tmp_path: Path) -> Path:
     root.mkdir()
     for name in ("registry", "schema", "concepts", "signatures"):
         (root / name).symlink_to((DEMO_ROOT / name).resolve())
-    for name in ("datasets", "papers", "trusted_corpus", "trusted_verifications"):
+    for name in ("datasets", "trusted_corpus", "trusted_verifications"):
         shutil.copytree(DEMO_ROOT / name, root / name)
+    shutil.copytree(DEMO_PAPER, root / "papers" / "PMC_DEMO" / "PMC0000001")
     return root
 
 

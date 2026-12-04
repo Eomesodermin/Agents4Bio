@@ -30,8 +30,9 @@ from a4b.disease_view import (  # noqa: E402
     render_disease_view,
 )
 from a4b.imports import LAYERS, build_open_targets_tables, strictest  # noqa: E402
+from a4b.paper_check_v02 import check_entry as check_v02_entry  # noqa: E402
 from a4b.registry import Registry  # noqa: E402
-from a4b.schema_validator import load_and_validate  # noqa: E402
+from a4b.schema_v02 import validate as validate_v02, validate_entry as validate_v02_entry  # noqa: E402
 
 import pyarrow as pa  # noqa: E402
 import pyarrow.parquet as pq  # noqa: E402
@@ -1476,10 +1477,11 @@ def test_checker_link_modality_cell_type_and_model_system_rules_isolated(tmp_pat
     assert "mismatches model_system" in r_ms_status.hard_errors[0]
 
 
-def test_pmc10724693_links_yaml_schema_and_cross_checks(tmp_path):
+def test_pmc10724693_links_yaml_schema_and_cross_checks(tmp_path, reg):
     pdir = REPO_ROOT / "papers" / "PMC1072" / "PMC10724693"
     links_doc = yaml.safe_load((pdir / "links.yaml").read_text(encoding="utf-8"))
-    assert load_and_validate(links_doc, "links.schema.json", REPO_ROOT) == []
+    assert validate_v02(links_doc, "links", REPO_ROOT) == []
+    assert validate_v02_entry(pdir, REPO_ROOT, reg=reg) == []
     by_claim = {lk["claim_id"]: lk for lk in links_doc["links"]}
     assert set(by_claim) == {"PMC10724693.c10", "PMC10724693.c11", "PMC10724693.c12"}
 
@@ -1500,12 +1502,18 @@ def test_pmc10724693_links_yaml_schema_and_cross_checks(tmp_path):
     assert all(lk["contrast_id"] == REAL_CONTRAST for lk in links_doc["links"])
 
     claims_doc = yaml.safe_load((pdir / "claims.yaml").read_text(encoding="utf-8"))
-    tdir = tmp_path / "trusted_corpus"
-    tdir.mkdir()
-    (tdir / "PMC10724693.txt").write_text(
-        "\n".join(c["locator"]["quote"] for c in claims_doc["claims"]), encoding="utf-8"
-    )
-    res = check_paper_dir(pdir, repo_root=REPO_ROOT, trusted_text_dir=tdir)
+    exp_doc = yaml.safe_load((pdir / "experiments.yaml").read_text(encoding="utf-8"))
+    quotes = [c["locator"]["quote"] for c in claims_doc["claims"] if c["locator"].get("quote")]
+    quotes.extend(d["quote"] for m in exp_doc.get("models", []) for d in m.get("models_disease", []))
+    tfile = tmp_path / "PMC10724693.txt"
+    tfile.write_text("\n".join(quotes), encoding="utf-8")
+    v02_res = check_v02_entry(pdir, text_file=tfile)
+    assert v02_res["result"] == "passed" and v02_res["errors"] == [], v02_res
+
+    v01_pdir = REPO_ROOT / "tests" / "fixtures" / "format_versions" / "0.1" / "papers" / "PMC1072" / "PMC10724693"
+    v01_tdir = REPO_ROOT / "tests" / "fixtures" / "format_versions" / "0.1" / "trusted_corpus"
+    v01_links = yaml.safe_load((v01_pdir / "links.yaml").read_text(encoding="utf-8"))
+    res = check_paper_dir(v01_pdir, repo_root=REPO_ROOT, trusted_text_dir=v01_tdir)
     assert res.passed, res.hard_errors
     assert res.hard_errors == []
 
@@ -1514,12 +1522,12 @@ def test_pmc10724693_links_yaml_schema_and_cross_checks(tmp_path):
         ("c10_proposed_same_exp", {"link_status": "proposed", "link_type": "same_experiment", "context_match": "exact"}),
     ):
         mut_dir = tmp_path / label
-        shutil.copytree(pdir, mut_dir)
-        mut_doc = copy.deepcopy(links_doc)
+        shutil.copytree(v01_pdir, mut_dir)
+        mut_doc = copy.deepcopy(v01_links)
         for lk in mut_doc["links"]:
             if lk["claim_id"] == "PMC10724693.c10":
                 lk.update(mutation)
         (mut_dir / "links.yaml").write_text(yaml.safe_dump(mut_doc, sort_keys=False), encoding="utf-8")
-        mut_res = check_paper_dir(mut_dir, repo_root=REPO_ROOT, trusted_text_dir=tdir)
+        mut_res = check_paper_dir(mut_dir, repo_root=REPO_ROOT, trusted_text_dir=v01_tdir)
         assert not mut_res.passed, f"check_paper_dir unexpectedly passed mutation {label}"
         assert any("PMC10724693.c10" in err for err in mut_res.hard_errors)

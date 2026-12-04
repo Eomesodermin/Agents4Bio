@@ -1,10 +1,13 @@
-schema_version: "0.1"
+schema_version: "0.2"
 paper_id: "PMC0000001"
+models: []
 contexts:
   - context_id: "ctx_mouse_whole_liver"
     taxon: "NCBITaxon:10090"
     strain_or_population: "C57BL/6J"
-    anatomy: "UBERON:0002107"
+    anatomy:
+      - {kind: "anatomy", id: "UBERON:0002107", label: "liver"}
+    cell_type: []
     model_system: "animal_in_vivo"
     sex: "mixed"
     age_or_stage: "16 weeks"
@@ -12,8 +15,10 @@ contexts:
   - context_id: "ctx_mouse_sorted_hepatocytes"
     taxon: "NCBITaxon:10090"
     strain_or_population: "C57BL/6J"
-    anatomy: "UBERON:0002107"
-    cell_type: "CL:0000182"
+    anatomy:
+      - {kind: "anatomy", id: "UBERON:0002107", label: "liver"}
+    cell_type:
+      - {kind: "cell_type", id: "CL:0000182", label: "hepatocyte"}
     model_system: "animal_primary_ex_vivo"
     sex: "mixed"
     age_or_stage: "16 weeks"
@@ -26,25 +31,34 @@ experiments:
     design: "controlled_laboratory_experiment"
     context_id: "ctx_mouse_whole_liver"
     variable:
-      kind: "drug"
-      target: "CHEBI:9168"
-      dose: "4 mg/kg"
-      duration: "7 days"
+      action: "treatment"
+      entity: {kind: "chemical", id: "CHEBI:9168", label: "rapamycin"}
+      dose: {value: 4, unit: "mg/kg"}
+      time: {value: 7, unit: "days"}
+      delivery: {mode: "systemic"}
     reported_n: 10
     reported_unit: "animal"
     data_availability:
       kind: "deposited_accession"
       accession_or_file: "GSE_DEMO_01"
+    datasets:
+      - dataset_id: "GSE_DEMO_01"
+        repository: "GEO"
+        use: "deposited"
+        described_as: "hepatic bulk RNA-seq of rapamycin-treated and vehicle-treated mice"
+        source_kind: "repository"
+        locatable: true
   - experiment_id: "PMC0000001.e02"
     locator: "Figure 2A-B"
     assay: "OBI:0000854"
     design: "controlled_laboratory_experiment"
     context_id: "ctx_mouse_sorted_hepatocytes"
     variable:
-      kind: "drug"
-      target: "CHEBI:9168"
-      dose: "4 mg/kg"
-      duration: "7 days"
+      action: "treatment"
+      entity: {kind: "chemical", id: "CHEBI:9168", label: "rapamycin"}
+      dose: {value: 4, unit: "mg/kg"}
+      time: {value: 7, unit: "days"}
+      delivery: {mode: "systemic"}
     reported_n: 8
     reported_unit: "animal"
     data_availability:
