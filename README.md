@@ -46,7 +46,7 @@ The registry's sources, releases and licences are listed in `registry/registry_v
 ## Main commands
 
 ```bash
-a4b check-paper papers/<shard>/<id>                  # check a paper entry, format 0.2 or 0.1
+a4b check-paper papers/<shard>/<id>                  # check a new paper entry (format 0.2)
 a4b lookup "Asns" --taxon NCBITaxon:10090            # look up a registry identifier
 a4b lookup-taxon "Mus musculus"                      # look up an organism
 a4b check-dataset examples/datasets/GSE_DEMO_01      # static checks of a dataset adapter

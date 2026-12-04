@@ -209,7 +209,7 @@ def test_paper_with_its_dataset_passes_only_when_both_are_copied(tmp_path: Path)
     env = {**os.environ, "PYTHONPATH": str(REPO_ROOT / "src")}
 
     def check_paper() -> int:
-        return subprocess.run([sys.executable, "-m", "a4b.cli", "check-paper", str(trusted / paper)], env=env, capture_output=True).returncode
+        return subprocess.run([sys.executable, "-m", "a4b.cli", "check-paper", "--stored-format-0.1", str(trusted / paper)], env=env, capture_output=True).returncode
 
     copy_all(pr, trusted, [paper])
     assert check_paper() == 1

@@ -20,6 +20,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from a4b import check_paper, paper_check_v02, paper_text  # noqa: E402
+from a4b.check_paper import STORED_V01_FLAG  # noqa: E402
 from a4b.checker import CheckResult, check_paper_dir  # noqa: E402
 from a4b.cli import main  # noqa: E402
 
@@ -157,7 +158,7 @@ def test_dash_prefixed_folder_and_text_file_reach_the_v02_check(
 
 def test_v01_entry_behaves_as_before(capsys: pytest.CaptureFixture[str]) -> None:
     expected = check_paper_dir(V01_ENTRY)
-    code, out = run(capsys, main, ["check-paper", str(V01_ENTRY)])
+    code, out = run(capsys, main, ["check-paper", str(V01_ENTRY), STORED_V01_FLAG])
     assert out == json.dumps(expected.__dict__, indent=2) + "\n"
     assert code == (0 if expected.passed else 1)
 
@@ -173,7 +174,7 @@ def test_v01_or_no_version_gets_the_v01_check(
         paper = folder / "paper.yaml"
         paper.write_text(paper.read_text(encoding="utf-8").replace('schema_version: "0.1"\n', ""), encoding="utf-8")
     expected = check_paper_dir(folder)
-    code, out = run(capsys, main, ["check-paper", str(folder)])
+    code, out = run(capsys, main, ["check-paper", str(folder), STORED_V01_FLAG])
     assert not expected.passed
     assert (code, out) == (1, json.dumps(expected.__dict__, indent=2) + "\n")
 
@@ -186,7 +187,7 @@ def test_trusted_text_dir_is_passed_to_the_v01_check(monkeypatch: pytest.MonkeyP
         return CheckResult(True)
 
     monkeypatch.setattr(check_paper, "check_paper_dir", spy)
-    main(["check-paper", str(V01_ENTRY), "--trusted-text-dir", "corpus"])
+    main(["check-paper", str(V01_ENTRY), STORED_V01_FLAG, "--trusted-text-dir", "corpus"])
     assert seen == [(str(V01_ENTRY), "corpus")]
 
 
@@ -251,7 +252,7 @@ def test_an_unreadable_entry_file_is_refused(tmp_path: Path, capsys: pytest.Capt
     shutil.copytree(entry, folder)
     (folder / name).chmod(0)
     try:
-        code, out = run(capsys, main, ["check-paper", str(folder)])
+        code, out = run(capsys, main, ["check-paper", str(folder), *([STORED_V01_FLAG] if entry == V01_ENTRY else [])])
     finally:
         (folder / name).chmod(0o600)
     assert code == 1
@@ -272,7 +273,7 @@ def test_a_v01_entry_file_that_is_a_link_or_a_fifo_is_refused(
     else:
         claims.symlink_to(V01_ENTRY / "claims.yaml")
         problem = "claims.yaml: is a symbolic link, not a regular file"
-    code, out = run(capsys, main, ["check-paper", str(folder)])
+    code, out = run(capsys, main, ["check-paper", str(folder), STORED_V01_FLAG])
     assert code == 1
     assert json.loads(out) == {"passed": False, "hard_errors": [problem], "soft_flags": [], "info": {}, "not_run": []}
 
@@ -365,8 +366,8 @@ def test_a_refusal_in_json_has_the_keys_of_the_v02_check(tmp_path: Path, capsys:
 @pytest.mark.parametrize(
     ("entry", "options", "message"),
     [
-        (V01_ENTRY, ["--text", "t.txt"], "--text: only for a format 0.2 entry"),
-        (V01_ENTRY, ["--no-fetch", "--json"], "--no-fetch, --json: only for a format 0.2 entry"),
+        (V01_ENTRY, [STORED_V01_FLAG, "--text", "t.txt"], "--text: only for a format 0.2 entry"),
+        (V01_ENTRY, [STORED_V01_FLAG, "--no-fetch", "--json"], "--no-fetch, --json: only for a format 0.2 entry"),
         (V02_ENTRY, ["--trusted-text-dir", "corpus"], "--trusted-text-dir is for a format 0.1 entry"),
         (V02_ENTRY, ["--unknown"], "unrecognized arguments: --unknown"),
     ],

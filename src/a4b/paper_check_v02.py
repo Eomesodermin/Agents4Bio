@@ -30,9 +30,12 @@ from a4b.grounding import (
     LOCATOR_ANCHOR_WORDS, MAX_ANCHOR_WORDS, check_closed_access_grounding, check_quote_grounding,
     covers_consecutive_words, normalize_text, sentence_locator, sentence_sha256, word_runs,
 )
+from a4b.normaliser import VERSIONS
 from a4b.paper_search import REUSE_LICENCES, reuse_licence
 from a4b.paper_text import PaperTextError, default_cache_dir, fetch_open_access_article
 from a4b.schema_v02 import ENTRY_FILES, entry_marks, validate_entry_docs
+
+NEWEST = VERSIONS[-1]
 
 EXIT = {"passed": 0, "refused": 1, "not checked": 2, "error": 4}
 USAGE_EXIT = 3
@@ -47,6 +50,10 @@ class UsageError(Exception):
 
 
 class _Parser(argparse.ArgumentParser):
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        kwargs.setdefault("allow_abbrev", False)
+        super().__init__(*args, **kwargs)
+
     def exit(self, status: int = 0, message: str | None = None) -> NoReturn:
         if message:
             sys.stderr.write(message)
@@ -116,12 +123,16 @@ def _load_entry(entry_dir: Path) -> tuple[dict[str, Any], list[str]]:
 
 
 def _old_format(paper: Any) -> str | None:
-    if not isinstance(paper, dict) or paper.get("schema_version") == "0.2":
+    if not isinstance(paper, dict) or paper.get("schema_version") == NEWEST:
         return None
     version = paper.get("schema_version")
     if isinstance(version, (int, float)) and not isinstance(version, bool) and version == 0.2:
-        return "schema_version is the number 0.2; write it in quotes: schema_version: \"0.2\""
-    return f"schema_version is {version!r}, not '0.2'; an entry in the older format is checked with `a4b check-paper`"
+        return f'schema_version is the number {NEWEST}; write it in quotes: schema_version: "{NEWEST}"'
+    if version is None:
+        return f'paper.yaml states no schema_version; a new entry states schema_version: "{NEWEST}"'
+    if isinstance(version, str) and version in VERSIONS[:-1]:
+        return f"schema_version is {version!r}, not {NEWEST!r}; an older format is no longer accepted for new entries"
+    return f'schema_version is {version!r}, not {NEWEST!r}; a new entry states schema_version: "{NEWEST}"'
 
 
 def _identifier_problems(paper: dict[str, Any]) -> list[str]:

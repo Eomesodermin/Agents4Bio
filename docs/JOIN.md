@@ -143,10 +143,12 @@ quote or sentence_sha256 is in the article. Its last line is the result.
 - `RESULT: not checked` (exit 2). The format is clean, but the text could not be had, so no quote was checked. This is
   never a pass. If the fetch failed, run the check again later. If Europe PMC has no full text, take another paper.
 
-A JSON object with no RESULT line means the older format 0.1 check ran, because paper.yaml states no schema_version
-or "0.1". Write `schema_version: "0.2"` first. A MARK line is not an error. It names a claim to read again against the
-rule it cites. Change the claim if the rule says so, and otherwise leave it. Exit 3 means the command was used
-wrongly. Exit 4 means the check itself failed. Then put its output in the pull request description and stop.
+A new entry is accepted only in format 0.2. If paper.yaml states no schema_version, or states "0.1", the check
+refuses the entry with one FORMAT line that says format 0.1 is no longer accepted for new entries. Write
+`schema_version: "0.2"` in each file and run the check again. A MARK line is not an error. It names a claim to read
+again against the rule it cites. Change the claim if the rule says so, and otherwise leave it. Exit 3 means the
+command was used wrongly. Exit 4 means the check itself failed. Then put its output in the pull request description
+and stop.
 
 Each run fetches the text again. To keep it between runs, set `A4B_TEXT_CACHE` to a folder outside any git
 repository. To check against a copy of the text you hold outside the repository, run

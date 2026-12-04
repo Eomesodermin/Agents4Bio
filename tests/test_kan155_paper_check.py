@@ -636,13 +636,13 @@ def test_a_fingerprint_whose_anchor_is_not_in_the_sentence_is_refused(tmp_path: 
 
 # older format
 
-def test_a_v0_1_entry_is_refused_with_the_pointer_to_the_other_command(tmp_path: Path, text_file: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_a_v0_1_entry_is_refused_as_no_longer_accepted(tmp_path: Path, text_file: Path, capsys: pytest.CaptureFixture[str]) -> None:
     def edit(docs: dict[str, Any]) -> None:
         docs["paper"]["schema_version"] = "0.1"
 
     assert main([str(make_entry(tmp_path, edit)), "--text", str(text_file)]) == 1
     lines = _lines(capsys)
-    assert lines[0].startswith("FORMAT ") and "a4b check-paper" in lines[0]
+    assert lines[0].startswith("FORMAT ") and "no longer accepted for new entries" in lines[0]
     assert lines[-1].startswith("RESULT: refused")
 
 

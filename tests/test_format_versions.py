@@ -27,6 +27,7 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from a4b import paper_text, site  # noqa: E402
 from a4b._sqlite import sqlite3  # noqa: E402
+from a4b.check_paper import STORED_V01_FLAG  # noqa: E402
 from a4b.checker import check_paper_dir  # noqa: E402
 from a4b.cli import main  # noqa: E402
 from a4b.compiler import compile_map, dataset_ids_seen, normal_claim_rows  # noqa: E402
@@ -134,7 +135,7 @@ def test_every_released_version_has_a_frozen_entry() -> None:
 
 @guarded
 def test_v01_check_paper_gives_the_result_it_gives_today(capsys: pytest.CaptureFixture[str]) -> None:
-    code, out = check_paper(capsys, str(V01_ENTRY), "--trusted-text-dir", str(V01 / "trusted_corpus"))
+    code, out = check_paper(capsys, str(V01_ENTRY), STORED_V01_FLAG, "--trusted-text-dir", str(V01 / "trusted_corpus"))
     expected = json.loads((V01 / "expected_check.json").read_text(encoding="utf-8"))
     assert expected["passed"] is True
     assert (code, json.loads(out)) == (0, expected)
@@ -262,7 +263,7 @@ def test_check_paper_sends_an_entry_with_no_version_to_the_v01_check(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     _, entry = with_version(tmp_path, UNKNOWN["missing"])
-    code, out = check_paper(capsys, str(entry))
+    code, out = check_paper(capsys, str(entry), STORED_V01_FLAG)
     result = json.loads(out)
     assert (code, result["passed"]) == (1, False)
     assert "SCHEMA[paper.yaml]: $: missing required property 'schema_version'" in result["hard_errors"]

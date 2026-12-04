@@ -1,13 +1,17 @@
-"""`a4b check-paper <folder>`: one command for a paper entry of either format.
+"""`a4b check-paper <folder>`: the check of a new paper entry, which is in format 0.2.
 
 The folder and its paper.yaml are read here first, following no link and opening no special file. A folder that is
 missing, a link or not a folder, a paper.yaml that does not read cleanly as a YAML mapping, and an entry file that
 cannot be read safely are refused here, never handed on. A paper.yaml that states schema_version "0.2" sends the folder
 to the version 0.2 check (`a4b.paper_check_v02`), whose output and exit codes these refusals share: 0 passed,
-1 refused, 2 not checked, 3 wrong usage or --help, 4 the check itself failed. One that states "0.1", or no
-schema_version, sends it to the version 0.1 check, which prints one JSON object and exits 0 when it passes and 1 when
-it does not. Any other schema_version is refused. So is a version 0.2 folder that holds any file, folder or link
-besides its entry files, or that sits under papers/ anywhere but papers/<first 7 characters of paper_id>/<paper_id>/.
+1 refused, 2 not checked, 3 wrong usage or --help, 4 the check itself failed. Any other schema_version is refused,
+and so is a paper.yaml that states none: format 0.1 is no longer accepted for new entries. So is a version 0.2 folder
+that holds any file, folder or link besides its entry files, or that sits under papers/ anywhere but
+papers/<first 7 characters of paper_id>/<paper_id>/.
+
+The version 0.1 check is kept for the entries the project already stores in that format, and for nothing else. It runs
+only with --stored-format-0.1, on a paper.yaml that states "0.1" or no schema_version, prints one JSON object and exits
+0 when it passes and 1 when it does not. No check of a pull request passes that option.
 """
 
 from __future__ import annotations
@@ -21,9 +25,12 @@ from typing import Any
 
 from a4b import paper_check_v02
 from a4b.checker import CheckResult, check_paper_dir
+from a4b.normaliser import VERSIONS
 from a4b.schema_v02 import ENTRY_FILES
 
 V02_ONLY = ("--text", "--no-fetch", "--json")
+NEWEST = VERSIONS[-1]
+STORED_V01_FLAG = "--stored-format-0.1"
 ENTRY_FILE_NAMES = tuple(f"{name}.yaml" for name in ENTRY_FILES)
 ENTRY_FILES_TEXT = ", ".join(ENTRY_FILE_NAMES[:-1]) + " and " + ENTRY_FILE_NAMES[-1]
 
@@ -170,6 +177,11 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--no-fetch", action="store_true", help="format 0.2: do not fetch the paper's text")
     parser.add_argument("--json", action="store_true", help="format 0.2: print one JSON object")
     parser.add_argument("--trusted-text-dir", default=None, help="format 0.1: folder of reference texts")
+    parser.add_argument(
+        STORED_V01_FLAG, dest="stored_format_v01", action="store_true",
+        help="run the format 0.1 check on an entry the project already stores in format 0.1; not for a new entry, "
+             "which is refused unless it is in format " + NEWEST + ", and never passed by the check of a pull request",
+    )
     args = parser.parse_args(argv)
     folder = Path(args.paper_dir)
     paper, problem = None, _folder_problem(folder)
@@ -177,7 +189,13 @@ def main(argv: list[str]) -> int:
         paper, problem = _read_paper(folder)
     if paper is not None and _version(paper) is None:
         problem = (
-            f"paper.yaml: schema_version is {paper['schema_version']!r}; a new entry states schema_version: \"0.2\""
+            f"paper.yaml: schema_version is {paper['schema_version']!r}; a new entry states schema_version: \"{NEWEST}\""
+        )
+    elif paper is not None and _version(paper) == "0.1" and not args.stored_format_v01:
+        stated = "format 0.1" if paper.get("schema_version") else "no schema_version, which is format 0.1"
+        problem = (
+            f"paper.yaml: states {stated}; format 0.1 is no longer accepted for new entries; "
+            f"write schema_version: \"{NEWEST}\""
         )
     if problem:
         return _refuse([problem], args.json)
