@@ -523,7 +523,13 @@ class Registry:
             return "keys_tri JOIN keys k ON k.rowid = keys_tri.rowid", "keys_tri MATCH ?", ['"' + q.replace('"', '""') + '"']
         return None
 
-    def _db_rank(self, rank: int, q: str, taxon: str | None, limit: int) -> list[tuple[str, int, str | None]]:
+    def term_types(self) -> list[str]:
+        """The term types lookup can be restricted to, sorted. Taxa are found with lookup_taxon."""
+        return sorted(({r[0] for r in self._db.execute("SELECT DISTINCT type FROM terms")}
+                       | {t["type"] for t in self._seed.values()}) - {"taxon"})
+
+    def _db_rank(self, rank: int, q: str, taxon: str | None, limit: int,
+                 kind: str | None = None) -> list[tuple[str, int, str | None]]:
         """The best `limit` terms of each taxon (ontology terms form one group) at one match level, as
         (id, length of the shortest matching name, taxon)."""
         clause = self._rank_clause(rank, q)
@@ -531,15 +537,19 @@ class Registry:
             return []
         src, where, args = clause
         taxon_sql = " AND (t.taxon IS NULL OR t.taxon = ?)" if taxon else ""
+        kind_sql = " AND t.type = ?" if kind else ""
         sql = (f"SELECT id, n, taxon FROM (SELECT id, n, taxon, row_number() OVER "
                f"(PARTITION BY taxon ORDER BY n, id) AS r FROM (SELECT t.id AS id, t.taxon AS taxon, "
                f"min(length(k.key)) AS n FROM {src} JOIN terms t ON t.seq = k.seq "
-               f"WHERE {where}{taxon_sql} GROUP BY t.id)) WHERE r <= ?")
-        return [(r[0], r[1], r[2]) for r in self._db.execute(sql, [*args, *([taxon] if taxon else []), limit])]
+               f"WHERE {where}{taxon_sql}{kind_sql} GROUP BY t.id)) WHERE r <= ?")
+        params = [*args, *([taxon] if taxon else []), *([kind] if kind else []), limit]
+        return [(r[0], r[1], r[2]) for r in self._db.execute(sql, params)]
 
-    def _has_other(self, rank: int, q: str, taxon: str | None, known: set[str]) -> bool:
-        """Is there a term at this match level that is not in known?"""
-        for term in self._seed.values():
+    def _has_other(self, rank: int, q: str, taxon: str | None, known: set[str], kind: str | None = None) -> bool:
+        """Is there a term at this match level (of this type, when kind is given) that is not in known?"""
+        for term in ((self.get(tid) for tid in self._seed) if kind else self._seed.values()):
+            if kind and term["type"] != kind:
+                continue
             if term["id"] not in known and not (taxon and term.get("taxon") and term["taxon"] != taxon):
                 sr = self._seed_rank(term, q)
                 if sr and sr[0] == rank:
@@ -549,12 +559,17 @@ class Registry:
             return False
         src, where, args = clause
         taxon_sql = " AND (t.taxon IS NULL OR t.taxon = ?)" if taxon else ""
-        marks = ",".join("?" * len(known))
-        sql = (f"SELECT 1 FROM {src} JOIN terms t ON t.seq = k.seq WHERE {where}{taxon_sql} "
+        kind_sql = " AND t.type = ?" if kind else ""
+        excluded = known
+        if kind:
+            excluded = known | self._label_conflicts | {tid for tid, t in self._seed.items() if t["type"] != kind}
+        marks = ",".join("?" * len(excluded))
+        sql = (f"SELECT 1 FROM {src} JOIN terms t ON t.seq = k.seq WHERE {where}{taxon_sql}{kind_sql} "
                f"AND t.id NOT IN ({marks}) LIMIT 1")
-        return self._db.execute(sql, [*args, *([taxon] if taxon else []), *known]).fetchone() is not None
+        params = [*args, *([taxon] if taxon else []), *([kind] if kind else []), *excluded]
+        return self._db.execute(sql, params).fetchone() is not None
 
-    def lookup(self, query: str, taxon: str | None = None, limit: int = 10) -> LookupResult:
+    def lookup(self, query: str, taxon: str | None = None, limit: int = 10, kind: str | None = None) -> LookupResult:
         """Exact ID or name, then exact synonym, then a synonym several genes share (or another gene's
         symbol), then prefix, then substring. Within a level the shortest matching name or synonym comes
         first, then the ID. Terms without a taxon (ontology terms) pass any taxon filter. The three exact levels are
@@ -568,8 +583,15 @@ class Registry:
         The result is a list that also carries .notices, the messages printed to stderr: the taxon has no gene
         table (whatever else matched), a taxon alias was read as its species, candidates were cut at limit or weaker
         match levels were not searched (naming the species with a candidate that is not shown), nothing matched, the
-        query is empty. A taxon that is not NCBITaxon:<digits> raises ValueError."""
+        query is empty. A taxon that is not NCBITaxon:<digits> raises ValueError.
+
+        With a kind only terms of that type are searched, so limit counts terms of that type alone. A kind that is
+        not one of term_types() raises ValueError."""
         notices: list[str] = []
+        if kind == "taxon":
+            raise ValueError("kind cannot be taxon; organisms are found with lookup-taxon")
+        if kind is not None and kind not in self.term_types():
+            raise ValueError(f"kind must be one of {', '.join(self.term_types())}, got {kind!r}")
         if taxon is not None:
             if not isinstance(taxon, str) or not TAXON_ID_RE.fullmatch(taxon):
                 raise ValueError(f"taxon must be an NCBI Taxonomy ID written NCBITaxon:<digits>, got {taxon!r}")
@@ -593,7 +615,7 @@ class Registry:
             for n in notices:
                 print(n, file=sys.stderr)
             return LookupResult([], notices)
-        pool = limit + 1 + len(self._label_conflicts)
+        pool = limit + 1 + len(self._seed)
         found: dict[str, tuple[int, int]] = {}
         group: dict[str, str | None] = {}
         overflow = False
@@ -601,11 +623,14 @@ class Registry:
         levels = (EXACT_ID_OR_NAME, EXACT_SYNONYM, EXACT_AMBIGUOUS_SYNONYM, PREFIX, SUBSTRING)
         for i, rank in enumerate(levels):
             hits: dict[str, tuple[int, str | None]] = {}
-            for tid, n, tx in self._db_rank(rank, q, taxon, pool):
-                if tid not in self._label_conflicts:
-                    hits[tid] = (n, tx)
-            for term in self._seed.values():
+            for tid, n, tx in self._db_rank(rank, q, taxon, pool, kind):
+                if tid in self._label_conflicts or (kind and self._seed.get(tid, {"type": kind})["type"] != kind):
+                    continue
+                hits[tid] = (n, tx)
+            for term in ((self.get(tid) for tid in self._seed) if kind else self._seed.values()):
                 if taxon and term.get("taxon") and term["taxon"] != taxon:
+                    continue
+                if kind and term["type"] != kind:
                     continue
                 sr = self._seed_rank(term, q)
                 if sr and sr[0] == rank:
@@ -617,7 +642,7 @@ class Registry:
                     found[tid] = (rank, n)
                     group[tid] = tx
             if len(found) >= limit and rank >= EXACT_AMBIGUOUS_SYNONYM:
-                unsearched = [r for r in levels[i + 1:] if self._has_other(r, q, taxon, set(found))]
+                unsearched = [r for r in levels[i + 1:] if self._has_other(r, q, taxon, set(found), kind)]
                 break
         ranked = sorted(found, key=lambda t: (*found[t], t))
         if taxon:
@@ -638,8 +663,11 @@ class Registry:
         out = LookupResult([self.get(tid) for tid in out_ids], notices)
         if not out:
             scope = f" with taxon {taxon} or no taxon" if taxon else ""
-            out.notices.append(f"No registry term matches '{query}'. Searched {len(self.terms)} terms{scope} by ID, "
-                               "name and synonym. Write it as UNRESOLVED:<text> if it is genuinely absent.")
+            of_kind = f" of type {kind}" if kind else ""
+            others = " Terms of other types were not searched." if kind else ""
+            out.notices.append(f"No registry term{of_kind} matches '{query}'. Searched {len(self.terms)} terms{scope} "
+                               f"by ID, name and synonym.{others} Write it as UNRESOLVED:<text> if it is genuinely "
+                               "absent.")
         for n in out.notices:
             print(n, file=sys.stderr)
         return out

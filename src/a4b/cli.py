@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import re
 import sys
 
 from a4b import check_paper
@@ -12,13 +13,19 @@ from a4b.ast_guard import lint_adapter_ast
 from a4b.checker import check_dataset_dir, hash_tables, parse_dataset_to_tables
 from a4b.compiler import compile_edge_views, compile_map, disease_query, render_disease_query, render_question_view
 from a4b.disease_view import disease_view, render_disease_view
+from a4b.figures import FigureError, FigureRefused, fetch_figures
 from a4b.imports import LAYERS, build_open_targets_tables
 from a4b.models import run_dataset_models, run_models_from_tables
+from a4b.paper_check_v02 import _Parser
 from a4b.paper_search import MAX_LIMIT, SearchError, load_sets, render, render_sets, search
 from a4b.registry import Registry
+from a4b.schema_v02 import id_pattern
 from a4b.sdk import peek_local_file
 from a4b.site import build_site, export_site_data
 from a4b.verify import generate_verification_pack
+
+FETCH_FIGURES_HELP = "Download the figure images of an open-access paper into a folder outside any repository"
+NOT_A_0_2_PHENOTYPE_ID = "not_a_format_0_2_phenotype_id"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -26,6 +33,30 @@ def main(argv: list[str] | None = None) -> int:
     # Parsed by a4b.check_paper itself: exit 0 means passed there, so wrong usage and --help exit 3, not argparse's 2 and 0.
     if argv[:1] == ["check-paper"]:
         return check_paper.main(argv[1:])
+    if argv[:1] == ["fetch-figures"]:
+        p_ff = _Parser(
+            prog="a4b fetch-figures", description=FETCH_FIGURES_HELP,
+            epilog="Exit codes: 0 fetched, 1 refused (not in the PMC Open Access Subset, or --out inside a git "
+                   "repository), 3 wrong usage or --help, 4 the fetch failed.")
+        p_ff.add_argument("pmcid", help="PMC followed by digits")
+        p_ff.add_argument("--out", required=True, help="folder for the image files; must be outside any git repository")
+        args = p_ff.parse_args(argv[1:])
+        try:
+            index = fetch_figures(args.pmcid, args.out)
+        except FigureRefused as e:
+            print(f"fetch-figures refused: {e}", file=sys.stderr)
+            return 1
+        except ValueError as e:
+            print(f"fetch-figures: {e}", file=sys.stderr)
+            return 3
+        except FigureError as e:
+            print(f"fetch-figures failed: {e}", file=sys.stderr)
+            return 4
+        if not index["licence_permits_reuse"]:
+            print(f"fetch-figures: the licence of {args.pmcid} ({index['licence']}) does not permit reuse; these files "
+                  "are for reading only and must not be copied into the repository or shared.", file=sys.stderr)
+        print(json.dumps(index, indent=2))
+        return 0
 
     parser = argparse.ArgumentParser(prog="a4b", description="Agents for Biology (a4b) verification toolkit")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -33,6 +64,11 @@ def main(argv: list[str] | None = None) -> int:
     p_lu = sub.add_parser("lookup", help="Fuzzy-search canonical Registry IDs")
     p_lu.add_argument("query")
     p_lu.add_argument("--taxon", default=None)
+    p_lu.add_argument("--kind", default=None,
+                      help="return only terms of this registry type (gene, chemical, disease, anatomy, cell_type, "
+                           "phenotype, assay, ...; an unknown one is refused with the full list); --limit then counts "
+                           "terms of that type alone. A gene, a transcript and a protein are all found with gene; "
+                           "organisms are found with lookup-taxon")
     p_lu.add_argument("--limit", type=int, default=10)
     p_lu.add_argument("--taxonomy-dir", default=None, help="folder holding registry_v1_taxonomy.jsonl.gz (or A4B_TAXONOMY_DIR)")
 
@@ -158,15 +194,21 @@ def main(argv: list[str] | None = None) -> int:
                            "in its header (--json lists them last, marked entered)")
     p_fp.add_argument("--json", action="store_true")
 
+    sub.add_parser("fetch-figures", help=FETCH_FIGURES_HELP)
+
     args = parser.parse_args(argv)
 
     if args.cmd == "lookup":
         reg = Registry.load(taxonomy_dir=args.taxonomy_dir)
         try:
-            hits = reg.lookup(args.query, taxon=args.taxon, limit=args.limit)
+            hits = reg.lookup(args.query, taxon=args.taxon, limit=args.limit, kind=args.kind)
         except ValueError as e:
             print(e, file=sys.stderr)
             return 2
+        pattern = id_pattern("phenotype")
+        hits = [{**h, NOT_A_0_2_PHENOTYPE_ID: f"format 0.2 takes only an id matching {pattern} for a phenotype; "
+                                              "take such a term or write the label with no id"}
+                if h["type"] == "phenotype" and not re.search(pattern, h["id"]) else h for h in hits]
         print(json.dumps(hits, indent=2))
         return 0
 

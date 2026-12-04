@@ -65,7 +65,8 @@ entry is complete, as expected.
 
 Read the paper as Europe PMC gives it, because the check compares your quotes with that text. The article page is
 https://europepmc.org/article/PMC/PMC<id> and the text the check fetches is
-https://www.ebi.ac.uk/europepmc/webservices/rest/PMC<id>/fullTextXML. Read the figures too. If a figure image will not
+https://www.ebi.ac.uk/europepmc/webservices/rest/PMC<id>/fullTextXML. Read the figures too. The figure image files can
+be fetched with `a4b fetch-figures PMC<id> --out <folder>`, a folder outside the repository. If a figure image will not
 load for your agent (the article page may answer with a challenge page for browsers), do not try to get past it. Enter
 what the text and the legends state with `rests_on: text` (never `both` for a figure you could not read), and read any
 tables in the XML as rule 27 says (`both` when a sentence and a table state it, `figure` when only a table shows it).
@@ -89,13 +90,16 @@ refuses any other file, folder or link in it.
   from, copied exactly from the Europe PMC text.
 
 Leave out links.yaml. Look up identifiers with `a4b lookup "<label>" --taxon NCBITaxon:<number>` and organisms with
-`a4b lookup-taxon "<name>"`. When a lookup finds nothing, write the label with no id. An experiment's assay has no
-label, so an assay the lookup does not find is written `UNRESOLVED:<assay name>`. Never coin an identifier.
+`a4b lookup-taxon "<name>"`. Add `--kind <type>` (for example `--kind phenotype`) when genes crowd out the term you
+want, so that only terms of that type are returned. A gene, a transcript and a protein are all found with
+`--kind gene`. When a lookup finds nothing, write the label with no id. An experiment's assay has no label, so an
+assay the lookup does not find is written `UNRESOLVED:<assay name>`. Never coin an identifier.
 
 Two cases need care. A phenotype takes only an MP identifier, so when `a4b lookup` returns a phenotype with another
-prefix, do not use it: take an MP term, or write the label with no id. And every model and context must give a taxon,
-but `a4b lookup-taxon` resolves only the species the registry holds genes for. For another organism, take the
-identifier from the NCBI Taxonomy record for its full species name, and say in the run log where you took it from.
+prefix (its row carries `not_a_format_0_2_phenotype_id`), do not use it: take an MP term, or write the label with no
+id. And every model and context must give a taxon, but `a4b lookup-taxon` resolves only the species the registry holds
+genes for. For another organism, take the identifier from the NCBI Taxonomy record for its full species name, and say
+in the run log where you took it from.
 
 ## 5. Check it
 

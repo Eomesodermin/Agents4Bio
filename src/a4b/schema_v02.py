@@ -169,6 +169,17 @@ def allowed_directions(predicate: str, repo_root: Path | None = None) -> set[str
     return None
 
 
+def id_pattern(kind: str, repo_root: Path | None = None) -> str:
+    """The pattern claims.schema.json requires of the id of a participant of this kind."""
+    for block in _claims_defs(repo_root)["entity"]["allOf"]:
+        cond = block.get("if", {}).get("properties", {}).get("kind", {})
+        kinds = [cond["const"]] if "const" in cond else cond.get("enum", [])
+        pattern = block.get("then", {}).get("properties", {}).get("id", {}).get("pattern")
+        if kind in kinds and pattern is not None:
+            return pattern
+    raise KeyError(f"claims.schema.json has no id pattern for kind {kind!r}")
+
+
 def _check_unique_ids(items: list[dict[str, Any]], list_name: str, id_key: str) -> list[str]:
     seen: set[str] = set()
     errors: list[str] = []
