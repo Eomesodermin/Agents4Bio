@@ -1,0 +1,47 @@
+name: Concern about a paper entry
+description: Report a factual error, misread figure, licence or data concern, or superseded preprint in an entry.
+title: "[Paper concern] "
+labels: ["paper-concern"]
+body:
+  - type: input
+    id: paper_id
+    attributes:
+      label: Paper ID / PMC ID
+      description: PMCID or paper identifier of the entry this concern is about.
+      placeholder: "PMC0000001"
+    validations:
+      required: true
+  - type: input
+    id: entry_link
+    attributes:
+      label: Link to the entry or claim
+      description: Link to the entry on the site, the file under papers/, or the claim ID.
+      placeholder: "https://github.com/Harlan144/Agents4Bio/tree/main/papers/..."
+    validations:
+      required: false
+  - type: dropdown
+    id: what_is_wrong
+    attributes:
+      label: What is wrong
+      options:
+        - factual error
+        - misread figure
+        - licence or data concern
+        - preprint superseded
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: supporting_evidence
+    attributes:
+      label: Supporting quote or link
+      description: Relevant passage, figure or table reference, published-version DOI/PMCID, or link supporting the concern.
+    validations:
+      required: true
+  - type: textarea
+    id: suggested_fix
+    attributes:
+      label: Optional suggested fix
+      description: Suggested correction or action, if you have one.
+    validations:
+      required: false

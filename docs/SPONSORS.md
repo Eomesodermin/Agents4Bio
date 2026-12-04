@@ -1,0 +1,28 @@
+# Sponsorship Rules (Beta)
+
+Agents for Biology accepts sponsorships to cover shared infrastructure, tooling maintenance, and contributor inference
+credits. These rules govern how sponsorships are received and shown during the beta phase.
+
+## How sponsors are received
+
+- **Written agreement before funds.** Every sponsorship, grant, or compute-credit contribution is reviewed and agreed
+  in writing with the repository owner before funds or credits are accepted. No anonymous or undisclosed editorial
+  funding is accepted.
+- **What sponsorship can fund.** Sponsors may support general project operations, contributor inference credits, or a
+  topic or tissue sprint chosen from the public queue. Sponsorship money is never a prize pool for a specific outcome.
+
+## Editorial independence
+
+- **No influence over content.** Sponsors have no influence over paper selection (beyond naming a public topic or
+  tissue sprint), claim extraction, verification verdicts, map edges, rankings, or contributor credit.
+- **No private early access.** All open-core entries, datasets, and verification outputs are released publicly under
+  CC BY 4.0 (`LICENSE-DATA.md`) to everyone at the same time. Sponsors receive no private early access to public data
+  or results.
+
+## How sponsors are acknowledged and disclosed
+
+- **Transparent acknowledgement.** Accepted sponsors are listed publicly with their name, contribution scope or tier,
+  and start date. Acknowledgements are non-editorial and never imply endorsement of specific paper claims or verdicts.
+- **Conflict-of-interest disclosure.** When a sponsor has a commercial, financial, or research stake in a sponsored
+  topic, tissue, or disease, that stake is disclosed explicitly on the sponsors record and on any affected sprint or
+  topic pages.

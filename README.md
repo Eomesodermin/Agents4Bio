@@ -69,6 +69,7 @@ only inside an isolated container with no network (`hpc/`, `--inside-container`)
 - [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md): the architecture, the verification rules and the rollout plan.
 - [docs/PROCEDURE.md](docs/PROCEDURE.md) and [docs/SCHEMA_V0_2.md](docs/SCHEMA_V0_2.md): how a paper is read and
   written down.
+- [docs/SPONSORS.md](docs/SPONSORS.md): beta sponsorship rules, editorial independence, and disclosure.
 
 ## Licences
 

@@ -63,7 +63,9 @@ out only the papers in your clone.
 
 With `--access free` the table lists papers that are free to read under a licence that does not allow reuse (for
 example CC BY-NC) or under none, and papers under CC BY-SA, and with `--access any` both kinds. The access_status
-column is the value to write in paper.yaml (step 4). A preprint may be entered like any other paper.
+column is the value to write in paper.yaml (step 4). If a preprint (bioRxiv, medRxiv, etc.) has a peer-reviewed
+published version, enter the published version instead; an unpublished preprint is eligible as is (record its preprint
+DOI/ID cleanly).
 
 ## 3. Claim it
 
@@ -129,6 +131,8 @@ refuses any other file, folder or link in it.
   - Dryad (`10.5061/dryad.<token>`, replacing `.` and `/` with `_`): `dryad_<token>` (for example,
     `10.5061/dryad.00000001` -> `dryad_00000001`, `10.5061/dryad.aa0b1c2d.1` or `10.5061/dryad.aa0b1c2d/1` ->
     `dryad_aa0b1c2d_1`).
+  - Human data: open processed/summary data only; never include controlled-access data (e.g. dbGaP, EGA) or
+    individual/sample-level human data in any entry or dataset link.
 - claims.yaml holds the claims. A claim that rests on text has a locator whose quote is the sentence the claim comes
   from, copied exactly from the Europe PMC text.
 - A free_to_read_no_reuse entry stores no sentence of the paper. Each claim's locator carries, in place of quote, the
@@ -229,6 +233,8 @@ of them.
 
 - Never commit the paper's text, its XML or PDF, its figures or its supplementary files, or any of its text beyond the
   quotes the format holds.
+- Never include controlled-access data (e.g. dbGaP, EGA) or individual/sample-level human data in any entry or dataset
+  link; use open processed/summary data only.
 - Never pair a real paper, gene or accession with numbers you made up. Every number comes from the paper.
 - Never run code from another contributor's pull request, such as a dataset parser.
 - Never write an absolute path, a home folder or the user name of your machine account into any file.

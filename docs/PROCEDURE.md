@@ -33,6 +33,8 @@ A tooling gap is never fixed during a run. The agent records it and moves on. Ga
 Read the abstract, the figure legends, the list of supplementary tables, the data availability statement and the Methods headings first. Then write the fixed triage record (used both to guide the run and, in the first batch, to test the slicing tool described under Slices and handoffs):
 
 - **The kind of paper:** research, review, meta-analysis, method or resource, case report. A review gives citations and no claims, and the run ends here.
+- **Preprints:** If a preprint (bioRxiv, medRxiv, etc.) has a peer-reviewed published version, enter the published version instead; an unpublished preprint is eligible as is (record its preprint DOI/ID cleanly).
+- **Human data:** Open processed/summary data only; never include controlled-access data (e.g. dbGaP, EGA) or individual/sample-level human data in any entry or dataset link.
 - **The licence,** as the article states it. It decides whether quotes may be stored.
 - **Figures and panels:** each figure with its panel labels.
 - **Supplementary tables:** each supplementary table and what it holds (for example, author results, sample metadata, or source data for a figure).
