@@ -1,0 +1,154 @@
+# Advisory only: on the pull_request event GitHub takes this workflow file from the pull request itself, so a
+# pull request that edits .github/workflows/ci.yml changes its own checks. CI stays advisory until branch
+# protection requires owner review for tooling paths (separate ticket). The privileged variant of the event is deliberately not used.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Check tracked files for local or cluster path leaks
+        run: python -I scripts/check_path_leaks.py --git --fail-on-unlisted-skips
+      - run: pip install -e ".[dev]"
+      - run: python -m pytest tests -q -p no:cacheprovider
+
+  leak-guard:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: pr
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+          path: trusted
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - id: select_leak_guard
+        name: Select trusted path-leak guard (base branch copy when present)
+        run: |
+          if [ -f trusted/scripts/check_path_leaks.py ]; then
+            echo "script=trusted/scripts/check_path_leaks.py" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::The base branch has no scripts/check_path_leaks.py yet; using the pull request's copy."
+            echo "script=pr/scripts/check_path_leaks.py" >> "$GITHUB_OUTPUT"
+          fi
+      - id: run_leak_guard
+        name: Run trusted path-leak guard against pull request tree
+        env:
+          LEAK_GUARD: ${{ steps.select_leak_guard.outputs.script }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python -I "$LEAK_GUARD" --git --repo-root pr --base-ref "$BASE_SHA" --fail-on-unlisted-skips
+
+  guard:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      kind: ${{ steps.guard.outputs.kind }}
+      papers: ${{ steps.guard.outputs.papers }}
+      datasets: ${{ steps.guard.outputs.datasets }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: pr
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+          path: trusted
+      - id: select
+        name: Select the guard (base branch copy when it exists)
+        run: |
+          if [ -f trusted/scripts/ci_path_guard.py ]; then
+            echo "guard=trusted/scripts/ci_path_guard.py" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::The base branch has no scripts/ci_path_guard.py yet; using the pull request's copy."
+            echo "guard=pr/scripts/ci_path_guard.py" >> "$GITHUB_OUTPUT"
+          fi
+      - id: guard
+        env:
+          GUARD: ${{ steps.select.outputs.guard }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -o pipefail
+          git -C pr diff -z --name-only --no-renames "$BASE_SHA...$HEAD_SHA" \
+            | python "$GUARD" --null --github-output "$GITHUB_OUTPUT"
+
+  stage1:
+    name: stage 1 (untrusted content checks)
+    needs: guard
+    if: needs.guard.outputs.kind == 'content'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -e .
+      - name: Refuse symlinks and removed folders
+        env:
+          PAPERS: ${{ needs.guard.outputs.papers }}
+          DATASETS: ${{ needs.guard.outputs.datasets }}
+        run: python scripts/ci_copy_folder.py --verify . $PAPERS $DATASETS
+      - name: Static checks (parse.py is never executed)
+        env:
+          PAPERS: ${{ needs.guard.outputs.papers }}
+          DATASETS: ${{ needs.guard.outputs.datasets }}
+        run: |
+          for d in $PAPERS; do a4b check-paper "$d"; done
+          for d in $DATASETS; do a4b check-dataset "$d" --static-only; done
+
+  stage2:
+    name: stage 2 (trusted re-run with checker from main)
+    needs: [guard, stage1]
+    if: needs.guard.outputs.kind == 'content'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+          path: trusted
+      - uses: actions/checkout@v4
+        with:
+          path: pr
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e trusted
+      - name: Re-run the path guard and static checks with code from main
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -o pipefail
+          git -C pr diff -z --name-only --no-renames "$BASE_SHA...$HEAD_SHA" \
+            | python trusted/scripts/ci_path_guard.py --null --github-output guard.out
+          test "$(sed -n 's/^kind=//p' guard.out)" = content
+          papers=$(sed -n 's/^papers=//p' guard.out)
+          datasets=$(sed -n 's/^datasets=//p' guard.out)
+          python trusted/scripts/ci_copy_folder.py pr trusted $papers $datasets
+          for d in $papers; do a4b check-paper "trusted/$d"; done
+          for d in $datasets; do a4b check-dataset "trusted/$d" --static-only; done

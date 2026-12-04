@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "a4b"
+version = "0.1.0"
+description = "Agents for Biology (Biology, Revisited): machine-checked empirical record of claims and data."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+    "PyYAML>=6.0",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "openpyxl>=3.1",
+    "pyarrow>=12.0",
+    "statsmodels>=0.14",
+    "jsonschema>=4.18",
+]
+
+[project.optional-dependencies]
+duckdb = ["duckdb>=0.10"]
+dev = ["pytest>=7.0", "setuptools>=68.0"]
+
+[project.scripts]
+a4b = "a4b.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+a4b = ["open_targets_sources.tsv", "site_export.schema.json", "priority_sets.yaml"]

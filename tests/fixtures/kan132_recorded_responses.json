@@ -1,0 +1,102 @@
+{
+ "annotations": [
+  {
+   "accessions": [],
+   "extId": "29449635",
+   "source": "MED"
+  },
+  {
+   "accessions": [
+    {
+     "id": "GSE30611",
+     "type": "GEO"
+    }
+   ],
+   "extId": "26703369",
+   "source": "MED"
+  },
+  {
+   "accessions": [
+    {
+     "id": "GSE264590",
+     "type": "GEO"
+    },
+    {
+     "id": "GSE269086",
+     "type": "GEO"
+    }
+   ],
+   "extId": "38895266",
+   "source": "MED"
+  }
+ ],
+ "esummary": {
+  "38895266": {
+   "articleids": [
+    {
+     "idtype": "pubmed",
+     "idtypen": 1,
+     "value": "38895266"
+    },
+    {
+     "idtype": "pmc",
+     "idtypen": 8,
+     "value": "PMC11185654"
+    },
+    {
+     "idtype": "pmcid",
+     "idtypen": 5,
+     "value": "pmc-id: PMC11185654;"
+    },
+    {
+     "idtype": "doi",
+     "idtypen": 3,
+     "value": "10.1101/2024.06.04.597443"
+    },
+    {
+     "idtype": "pii",
+     "idtypen": 4,
+     "value": "2024.06.04.597443"
+    }
+   ],
+   "pubdate": "2024 Jun 6",
+   "source": "bioRxiv",
+   "title": "Human TSC2 Mutant Cells Exhibit Aberrations in Early Neurodevelopment Accompanied by Changes in the DNA Methylome."
+  }
+ },
+ "search": [
+  {
+   "doi": "10.1002/humu.22951",
+   "id": "26703369",
+   "isOpenAccess": "Y",
+   "journal": "Human mutation",
+   "license": "cc by",
+   "pmcid": "PMC4843954",
+   "pmid": "26703369",
+   "pubYear": "2016",
+   "pub_types": [
+    "research-article",
+    "Journal Article"
+   ],
+   "relations": [],
+   "source": "MED",
+   "title": "Variants Within TSC2 Exons 25 and 31 Are Very Unlikely to Cause Clinically Diagnosable Tuberous Sclerosis."
+  },
+  {
+   "doi": "10.1038/s41380-018-0018-4",
+   "id": "29449635",
+   "isOpenAccess": "Y",
+   "journal": "Molecular psychiatry",
+   "pmcid": "PMC6093816",
+   "pmid": "29449635",
+   "pubYear": "2018",
+   "pub_types": [
+    "research-article",
+    "Journal Article"
+   ],
+   "relations": [],
+   "source": "MED",
+   "title": "Purkinje cells derived from TSC patients display hypoexcitability and synaptic deficits associated with reduced FMRP levels and reversed by rapamycin."
+  }
+ ]
+}

@@ -1,0 +1,692 @@
+"""Registry loader, fuzzy lookup, sex-marker defaults, and ortholog/ontology relation helpers.
+
+Terms come from the hand-kept registry/seed_terms.yaml (concepts, signatures, relations, sex markers, priors)
+and the generated v1 files, built by scripts/build_registry_v1.py and listed in registry_v1_sources.yaml: the
+snapshot registry_v1_terms.jsonl.gz (core ontologies and the genes of the core species), a gene file and an
+ortholog file per further species under species/, registry_v1_species_taxa.jsonl.gz (the organisms of the listed
+species and their aliases, which resolve without the taxonomy), and optionally registry_v1_taxonomy.jsonl.gz (NCBI
+Taxonomy, kept outside the repository and loaded when present in data_dir or via taxonomy_dir / A4B_TAXONOMY_DIR).
+They are read from registry/ or from the folder passed as data_dir. On first load they are indexed into
+<data_dir>/build/registry_v1.sqlite, and rebuilt whenever the sha256 of any of them changes. A seed term wins
+over a v1 term with the same ID. The v1 synonyms are added to it only when the two names agree; where they differ
+(registry/registry_v1_seed_check.tsv) the seed record is used alone and the v1 entry is not searched.
+Taxa are kept apart from the other terms: they resolve by ID (get, exists, terms[...]) and by name
+(lookup_taxon), but are not part of lookup, len(terms) or iteration over terms.
+
+lookup and lookup_taxon return a list that also carries the notices the registry printed to stderr (.notices);
+taxon_note(id) gives the reason an organism ID does not resolve, or the message of an alias.
+"""
+
+from __future__ import annotations
+
+import collections
+from collections.abc import Iterator, Mapping
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+from a4b._sqlite import sqlite3
+import re
+import sys
+import tempfile
+from typing import Any
+import yaml
+
+V1_SNAPSHOT = "registry_v1_terms.jsonl.gz"
+V1_ORTHOLOGS = "registry_v1_orthologs.tsv.gz"
+V1_MANIFEST = "registry_v1_sources.yaml"
+V1_INDEX = Path("build") / "registry_v1.sqlite"
+V1_INDEX_WITH_TAXONOMY = Path("build") / "registry_v1_with_taxonomy.sqlite"
+TAXONOMY_DIR_ENV = "A4B_TAXONOMY_DIR"
+TAXON_PREFIX = "NCBITaxon:"
+INDEX_FORMAT = "6"
+TAXON_ID_RE = re.compile(r"NCBITaxon:[0-9]+")
+EXACT_TAXON_POOL = 1000
+LISTED, SPECIES_RANK, OTHER_RANK = 0, 1, 2
+EXACT_ID_OR_NAME, EXACT_SYNONYM, EXACT_AMBIGUOUS_SYNONYM, PREFIX, SUBSTRING = 0, 1, 2, 3, 4
+
+
+def find_repo_root(start: Path | None = None) -> Path:
+    cur = (start or Path.cwd()).resolve()
+    pkg_dir = Path(__file__).resolve()
+    for candidate in [cur, *cur.parents, *pkg_dir.parents]:
+        if (candidate / "registry" / "seed_terms.yaml").exists():
+            return candidate
+    raise FileNotFoundError("Could not locate agents-for-biology repository root containing registry/seed_terms.yaml")
+
+
+def _words(text: str) -> str:
+    return " ".join(re.findall(r"\w+", text.lower()))
+
+
+def _sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def _require_plain_file(path: Path) -> None:
+    if not path.is_file():
+        raise FileNotFoundError(f"{path} is missing; it is committed with the repository")
+
+
+class LookupResult(list):
+    """The records a lookup found, plus the notices it also printed to stderr."""
+
+    def __init__(self, records=(), notices=()):
+        super().__init__(records)
+        self.notices: list[str] = list(notices)
+
+
+def _load_orthologs(conn: sqlite3.Connection, registry_dir: Path, blocks: list[dict]) -> None:
+    conn.executescript(
+        """
+        CREATE TABLE ortholog_files(id INTEGER PRIMARY KEY, file TEXT, taxon TEXT, source TEXT, release TEXT);
+        CREATE TABLE orthologs(gene TEXT, human_gene TEXT, relation_type TEXT, ensembl_homology_type TEXT,
+                               member_type TEXT, is_high_confidence INTEGER, goc_score REAL, wga_coverage REAL,
+                               file_id INTEGER);
+        """
+    )
+
+    def num(x: str) -> float | None:
+        return float(x) if x not in ("", "NULL") else None
+
+    for file_id, info in enumerate(blocks):
+        path = registry_dir / info["file"]
+        for field in ("taxon", "source", "release"):
+            if not info.get(field):
+                raise RuntimeError(f"the manifest block of {path.name} has no {field}")
+        conn.execute("INSERT INTO ortholog_files VALUES (?,?,?,?,?)",
+                     (file_id, info["file"], info["taxon"], info["source"], info["release"]))
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            header = f.readline().rstrip("\n").split("\t")
+            if len(header) != 8 or not header[0].endswith("_gene") or not header[1].endswith("_gene"):
+                raise RuntimeError(f"{path.name} has an unexpected header {header}")
+            rows = []
+            for line in f:
+                r = dict(zip(header, line.rstrip("\n").split("\t")))
+                rows.append((r[header[0]], r[header[1]], r["relation_type"], r["ensembl_homology_type"],
+                             r["member_type"], int(r["is_high_confidence"]), num(r["goc_score"]),
+                             num(r["wga_coverage"]), file_id))
+        if len(rows) != info["relations"]:
+            raise RuntimeError(f"{path.name} has {len(rows)} relations, the manifest says {info['relations']}")
+        conn.executemany("INSERT INTO orthologs VALUES (?,?,?,?,?,?,?,?,?)", rows)
+    conn.executescript(
+        "CREATE INDEX orth_gene ON orthologs(gene); CREATE INDEX orth_human ON orthologs(human_gene);"
+    )
+
+
+def _load_taxa(conn: sqlite3.Connection, path: Path, skip: set[str], listed: bool) -> dict[str, bool]:
+    """Insert the taxon records of a file, except the IDs in skip; for the listed species' file returns
+    ID -> is an alias, in file order (empty otherwise).
+    tier orders matches of equal kind: listed species (those with a gene table), other species-rank taxa,
+    other ranks."""
+    seen: dict[str, bool] = {}
+    taxa_rows: list[tuple[str, str]] = []
+    key_rows: list[tuple[str, str, int, int]] = []
+
+    def flush() -> None:
+        conn.executemany("INSERT INTO taxa VALUES (?,?)", taxa_rows)
+        conn.executemany("INSERT INTO taxon_keys VALUES (?,?,?,?)", key_rows)
+        taxa_rows.clear()
+        key_rows.clear()
+
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        for line in f:
+            t = json.loads(line)
+            if t["id"] in skip:
+                continue
+            if listed:
+                seen[t["id"]] = "alias_of" in t
+            tier = LISTED if listed else (SPECIES_RANK if t.get("rank") == "species" else OTHER_RANK)
+            keys = {t["id"].lower(): EXACT_ID_OR_NAME, t["name"].lower(): EXACT_ID_OR_NAME}
+            for syn in t["synonyms"]:
+                keys.setdefault(syn.lower(), EXACT_SYNONYM)
+            key_rows.extend((k, t["id"], r, tier) for k, r in keys.items())
+            taxa_rows.append((t["id"], line.rstrip("\n")))
+            if len(taxa_rows) >= 50_000:
+                flush()
+    flush()
+    return seen
+
+
+def _build_index(registry_dir: Path, files: dict[str, Any], index: Path, digest: str) -> None:
+    index.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=index.parent, suffix=".tmp")
+    os.close(fd)
+    try:
+        conn = sqlite3.connect(tmp)
+        conn.executescript(
+            """
+            PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF;
+            CREATE TABLE meta(k TEXT PRIMARY KEY, v TEXT);
+            CREATE TABLE terms(seq INTEGER PRIMARY KEY, id TEXT UNIQUE, type TEXT, taxon TEXT, record TEXT);
+            CREATE TABLE keys(key TEXT, seq INTEGER, rank INTEGER);
+            CREATE TABLE taxa(id TEXT PRIMARY KEY, record TEXT);
+            CREATE TABLE taxon_keys(key TEXT, id TEXT, rank INTEGER, tier INTEGER);
+            """
+        )
+
+        term_rows: list[tuple[int, str, str, str | None, str]] = []
+        key_rows: list[tuple[str, int, int]] = []
+        gene_taxa: set[str] = set()
+
+        def flush() -> None:
+            conn.executemany("INSERT INTO terms VALUES (?,?,?,?,?)", term_rows)
+            conn.executemany("INSERT INTO keys VALUES (?,?,?)", key_rows)
+            term_rows.clear()
+            key_rows.clear()
+
+        seq = 0
+        for name in files["terms"]:
+            with gzip.open(registry_dir / name, "rt", encoding="utf-8") as f:
+                for line in f:
+                    t = json.loads(line)
+                    amb = t.pop("ambiguous_synonyms", [])
+                    keys = {t["id"].lower(): EXACT_ID_OR_NAME, t["name"].lower(): EXACT_ID_OR_NAME}
+                    for s in t["synonyms"]:
+                        keys.setdefault(s.lower(), EXACT_SYNONYM)
+                    for s in amb:
+                        keys.setdefault(s.lower(), EXACT_AMBIGUOUS_SYNONYM)
+                    key_rows.extend((k, seq, r) for k, r in keys.items())
+                    term_rows.append((seq, t["id"], t["type"], t.get("taxon"), json.dumps(t, ensure_ascii=False)))
+                    if t["type"] == "gene":
+                        gene_taxa.add(t["taxon"])
+                    seq += 1
+                    if len(term_rows) >= 50_000:
+                        flush()
+        flush()
+        conn.executescript(
+            """
+            CREATE INDEX keys_key ON keys(key);
+            CREATE VIRTUAL TABLE keys_tri USING fts5(key, content='keys', tokenize='trigram');
+            INSERT INTO keys_tri(rowid, key) SELECT rowid, key FROM keys;
+            """
+        )
+        species_taxa = _load_taxa(conn, registry_dir / files["species_taxa"], set(), listed=True)
+        if files["taxonomy"]:
+            _load_taxa(conn, files["taxonomy"], species_taxa, listed=False)
+        conn.execute("CREATE INDEX taxon_keys_key ON taxon_keys(key)")
+        conn.execute("CREATE INDEX taxon_keys_tier ON taxon_keys(tier)")
+        order = [tid for tid, aliased in species_taxa.items() if not aliased]
+        unlisted = gene_taxa - set(order)
+        if unlisted:
+            raise RuntimeError(f"genes of {sorted(unlisted)} have no record in the species taxa file")
+        gene_taxa = [tid for tid in order if tid in gene_taxa]
+        _load_orthologs(conn, registry_dir, files["orthologs"])
+        conn.execute("INSERT INTO meta VALUES ('gene_taxa', ?)", (json.dumps(gene_taxa),))
+        conn.execute("INSERT INTO meta VALUES ('taxonomy_loaded', ?)", ("1" if files["taxonomy"] else "0",))
+        conn.execute("INSERT INTO meta VALUES ('snapshot_sha256_format', ?)", (digest,))
+        conn.commit()
+        conn.close()
+        os.chmod(tmp, 0o644)
+        os.replace(tmp, index)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+
+
+def _v1_files(manifest: dict[str, Any]) -> dict[str, Any]:
+    """Files named by the manifest: the snapshot, the species gene files, the ortholog files, the taxonomy."""
+    species = manifest.get("species_files", {}).values()
+    return {
+        "terms": [manifest["snapshot"]["file"], *(e["terms"]["file"] for e in species if e.get("terms"))],
+        "orthologs": [manifest["orthologs"], *(e["orthologs"] for e in species if e.get("orthologs"))],
+        "taxonomy": manifest["taxonomy"]["file"] if manifest.get("taxonomy") else None,
+        "species_taxa": manifest["species_taxa"]["file"],
+    }
+
+
+def _open_v1(registry_dir: Path, seed: Path, taxonomy_dir: Path | None = None) -> tuple[sqlite3.Connection, str]:
+    manifest_path = registry_dir / V1_MANIFEST
+    for p in (manifest_path, seed):
+        if p.is_symlink():
+            raise RuntimeError(f"{p} is a symlink; refusing to read it")
+    _require_plain_file(manifest_path)
+    manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+    if "species_taxa" not in manifest:
+        raise RuntimeError(f"{manifest_path.name} has no species_taxa block; it was built from a species list with no "
+                           "taxonomy source. Add the taxonomy source to the species list and rebuild")
+    files = _v1_files(manifest)
+    expected = {manifest["snapshot"]["file"]: manifest["snapshot"]["sha256"],
+                manifest["orthologs"]["file"]: manifest["orthologs"]["sha256"],
+                manifest["species_taxa"]["file"]: manifest["species_taxa"]["sha256"]}
+    for e in manifest.get("species_files", {}).values():
+        for block in (e.get("terms"), e.get("orthologs")):
+            if block:
+                expected[block["file"]] = block["sha256"]
+    shas = {}
+    for name, want in expected.items():
+        p = registry_dir / name
+        if p.is_symlink():
+            raise RuntimeError(f"{p} is a symlink; refusing to read it")
+        _require_plain_file(p)
+        shas[name] = _sha256(p)
+        if shas[name] != want:
+            raise RuntimeError(f"{name} does not match the sha256 in {manifest_path.name}")
+
+    tax_path: Path | None = None
+    external_taxonomy = False
+    tax_block = manifest.get("taxonomy")
+    if tax_block:
+        tax_name = tax_block["file"]
+        local_tax = registry_dir / tax_name
+        if taxonomy_dir is not None:
+            candidate = Path(taxonomy_dir) / tax_name
+            if candidate.is_symlink():
+                raise RuntimeError(f"{candidate} is a symlink; refusing to read it")
+            if not candidate.is_file():
+                raise FileNotFoundError(f"{candidate} is missing")
+            tax_path = candidate
+            external_taxonomy = candidate.parent.resolve() != registry_dir.resolve()
+        elif local_tax.is_symlink():
+            raise RuntimeError(f"{local_tax} is a symlink; refusing to read it")
+        elif local_tax.is_file():
+            tax_path = local_tax
+        elif (env_dir := os.environ.get(TAXONOMY_DIR_ENV)):
+            candidate = Path(env_dir) / tax_name
+            if candidate.is_symlink():
+                raise RuntimeError(f"{candidate} is a symlink; refusing to read it")
+            if not candidate.is_file():
+                raise FileNotFoundError(f"{candidate} is missing ({TAXONOMY_DIR_ENV}={env_dir})")
+            tax_path = candidate
+            external_taxonomy = candidate.parent.resolve() != registry_dir.resolve()
+        if tax_path is not None:
+            tax_sha = _sha256(tax_path)
+            if tax_sha != tax_block["sha256"]:
+                raise RuntimeError(f"{tax_name} does not match the sha256 in {manifest_path.name}")
+            shas[tax_name] = tax_sha
+
+    files["taxonomy"] = tax_path
+    files["orthologs"] = list(files["orthologs"])
+    sha = shas[manifest["snapshot"]["file"]]
+    digest = ":".join([*(shas[n] for n in sorted(shas)), f"format{INDEX_FORMAT}"])
+    index = registry_dir / (V1_INDEX_WITH_TAXONOMY if external_taxonomy else V1_INDEX)
+    if index.is_symlink():
+        raise RuntimeError(f"{index} is a symlink; refusing to read it")
+    for attempt in range(2):
+        if index.exists():
+            conn = sqlite3.connect(f"file:{index}?mode=ro", uri=True, check_same_thread=False)
+            row = conn.execute("SELECT v FROM meta WHERE k='snapshot_sha256_format'").fetchone()
+            if row and row[0] == digest:
+                return conn, sha
+            conn.close()
+        if attempt == 0:
+            print(f"Indexing {len(shas)} registry files into {index} (once per change)...", file=sys.stderr)
+            _build_index(registry_dir, files, index, digest)
+    raise RuntimeError(f"Index {index} does not match {registry_dir} after rebuilding")
+
+
+class _Terms(Mapping):
+    """All terms by ID, backed by the seed and the v1 index."""
+
+    def __init__(self, reg: "Registry"):
+        self._reg = reg
+
+    def __getitem__(self, term_id: str) -> dict[str, Any]:
+        term = self._reg.get(term_id)
+        if term is None:
+            raise KeyError(term_id)
+        return term
+
+    def __contains__(self, term_id: object) -> bool:
+        return isinstance(term_id, str) and self._reg.get(term_id) is not None
+
+    def __len__(self) -> int:
+        seed = self._reg._seed
+        n_v1 = self._reg._db.execute("SELECT count(*) FROM terms").fetchone()[0]
+        in_both = sum(1 for tid in seed if self._reg._db_get(tid, taxa=False) is not None)
+        return len(seed) + n_v1 - in_both
+
+    def __iter__(self) -> Iterator[str]:
+        return (tid for tid, _ in self.items())
+
+    def items(self) -> Iterator[tuple[str, dict[str, Any]]]:  # type: ignore[override]
+        """Seed-only terms first, then v1 terms in snapshot order, so genes come after ontology terms
+        (sdk.map_features lets later terms win a shared key)."""
+        reg = self._reg
+        in_v1 = {tid for tid in reg._seed if reg._db_get(tid, taxa=False) is not None}
+        for tid, term in reg._seed.items():
+            if tid not in in_v1:
+                yield tid, term
+        for tid, rec in reg._db.execute("SELECT id, record FROM terms ORDER BY seq"):
+            yield tid, (reg.get(tid) if tid in in_v1 else json.loads(rec))
+
+    def values(self) -> Iterator[dict[str, Any]]:  # type: ignore[override]
+        return (t for _, t in self.items())
+
+
+class Registry:
+    def __init__(self, data: dict[str, Any], v1: sqlite3.Connection, v1_sha256: str):
+        self.version: str = data["registry_version"]
+        self._seed: dict[str, dict[str, Any]] = {t["id"]: t for t in data.get("terms", [])}
+        self._db = v1
+        self.v1_snapshot_sha256 = v1_sha256
+        self._label_conflicts = {
+            tid for tid, t in self._seed.items()
+            if (v1 := self._db_get(tid)) is not None and v1["name"].lower() != t["name"].lower()
+        }
+        self.terms: Mapping[str, dict[str, Any]] = _Terms(self)
+        self.relations: list[dict[str, Any]] = data.get("relations", [])
+        self.sex_marker_defaults: dict[str, dict[str, str]] = data.get("sex_marker_defaults", {})
+        self.specificity_priors: dict[str, float] = data.get("specificity_priors", {})
+
+    @classmethod
+    def load(
+        cls,
+        repo_root: Path | None = None,
+        data_dir: Path | None = None,
+        taxonomy_dir: Path | None = None,
+    ) -> "Registry":
+        """data_dir is the folder holding the v1 files and their manifest; default registry/ of the repository.
+        taxonomy_dir (or A4B_TAXONOMY_DIR) optionally points to an external folder holding
+        registry_v1_taxonomy.jsonl.gz."""
+        root = find_repo_root(repo_root)
+        seed = root / "registry" / "seed_terms.yaml"
+        with open(seed, "r", encoding="utf-8") as f:
+            data = yaml.safe_load(f)
+        conn, digest = _open_v1(Path(data_dir) if data_dir else root / "registry", seed, taxonomy_dir=taxonomy_dir)
+        return cls(data, conn, digest)
+
+    def _db_get(self, term_id: str, taxa: bool = True) -> dict[str, Any] | None:
+        row = self._db.execute("SELECT record FROM terms WHERE id=?", (term_id,)).fetchone()
+        if row is None and taxa and term_id.startswith(TAXON_PREFIX):
+            row = self._db.execute("SELECT record FROM taxa WHERE id=?", (term_id,)).fetchone()
+        return json.loads(row[0]) if row else None
+
+    def gene_table_taxa(self) -> list[str]:
+        """Taxon IDs that have genes in this registry."""
+        return json.loads(self._db.execute("SELECT v FROM meta WHERE k='gene_taxa'").fetchone()[0])
+
+    def taxonomy_loaded(self) -> bool:
+        return self._db.execute("SELECT v FROM meta WHERE k='taxonomy_loaded'").fetchone()[0] == "1"
+
+    def has_gene_table(self, taxon: str) -> bool:
+        return taxon in self.gene_table_taxa()
+
+    def _species_text(self) -> str:
+        return ", ".join(f"{self.get(t)['name']} ({t})" for t in self.gene_table_taxa())
+
+    def taxon_note(self, term_id: str) -> str | None:
+        """Why an organism ID needs attention, or None. For an NCBITaxon ID that does not resolve: whether the
+        NCBI Taxonomy file is not loaded (then only the listed species resolve, and they are named) or the ID is
+        not in NCBI Taxonomy. For an alias, the message that says which species it is read as. For an ID that
+        starts with NCBITaxon: and is not NCBITaxon:<digits>, that it is malformed. None for any other ID and
+        for an organism that resolves as itself."""
+        if not isinstance(term_id, str) or not term_id.startswith(TAXON_PREFIX):
+            return None
+        if not TAXON_ID_RE.fullmatch(term_id):
+            return f"{term_id!r} is not written NCBITaxon:<digits>, so it cannot be an NCBI Taxonomy ID."
+        term = self.get(term_id)
+        if term is None:
+            if self.taxonomy_loaded():
+                return f"{term_id} is not an NCBI Taxonomy ID."
+            return (f"{term_id} does not resolve because NCBI Taxonomy is not loaded in this registry. Without it "
+                    f"only these species resolve: {self._species_text()}. Load the taxonomy file "
+                    f"(taxonomy_dir or {TAXONOMY_DIR_ENV}) to resolve any organism.")
+        return term.get("note")
+
+    def lookup_taxon(self, query: str, limit: int = 10) -> LookupResult:
+        """Organisms by NCBITaxon ID (a bare number is read as one), scientific name or synonym. Stages, in order:
+        exact (case-insensitive); only when nothing matched exactly, for the species with a gene table, a whole
+        word of one of their names (so "yeast" finds baker's yeast); name prefix. Within the exact stage: species
+        with a gene table, then other species-rank taxa, then other ranks; then a scientific name before a
+        synonym; then the scientific name alphabetically (the ID only if those are identical). Within the prefix
+        stage: the same tiers, then the shorter matched name, then the matched name alphabetically, then the ID.
+        The seed record of a taxon wins over the NCBI one as in get(). A query that finds nothing explains why in
+        .notices when it is an NCBITaxon ID. An empty query returns nothing and says so."""
+        q = query.strip().lower()
+        if not q:
+            out = LookupResult([], ["The query is empty, so no organism was looked up."])
+            for n in out.notices:
+                print(n, file=sys.stderr)
+            return out
+        if q.isdigit():
+            q = f"{TAXON_PREFIX.lower()}{q}"
+        ids: list[str] = []
+
+        def add(rows) -> None:
+            for tid in rows:
+                if tid not in ids:
+                    ids.append(tid)
+
+        exact = self._db.execute(
+            "SELECT k.id, k.tier, k.rank, json_extract(t.record, '$.name') FROM taxon_keys k "
+            "JOIN taxa t ON t.id = k.id WHERE k.key = ? LIMIT ?", (q, EXACT_TAXON_POOL)).fetchall()
+        add(r[0] for r in sorted(exact, key=lambda r: (r[1], r[2], r[3].lower(), r[0])))
+        if not ids:
+            words = f" {_words(q)} "
+            add(tid for key, tid in self._db.execute("SELECT key, id FROM taxon_keys WHERE tier = ? ORDER BY key, id",
+                                                     (LISTED,)) if words in f" {_words(key)} ")
+        if len(ids) < limit:
+            add(r[0] for r in self._db.execute(
+                "SELECT id FROM (SELECT id, tier, length(key) AS n, key, row_number() OVER "
+                "(PARTITION BY id ORDER BY tier, length(key), key) AS best FROM taxon_keys WHERE key >= ? AND key < ?) "
+                "WHERE best = 1 ORDER BY tier, n, key, id LIMIT ?", (q, q + "\U0010ffff", limit)))
+        for tid, term in self._seed.items():
+            if term["type"] == "taxon" and tid not in ids and q in {term["name"].lower(), tid.lower(),
+                                                                    *(x.lower() for x in term.get("synonyms", []))}:
+                ids.append(tid)
+        out = LookupResult([self.get(tid) for tid in ids[:limit]])
+        as_id = re.fullmatch(r"ncbitaxon:([0-9]+)", q)
+        if not out and as_id:
+            out.notices.append(self.taxon_note(TAXON_PREFIX + as_id[1]))
+        elif not out and not self.taxonomy_loaded():
+            out.notices.append(f"No organism matches '{query}'. NCBI Taxonomy is not loaded in this registry, so only "
+                               f"these species resolve: {self._species_text()}.")
+        for n in out.notices:
+            print(n, file=sys.stderr)
+        return out
+
+    def get(self, term_id: str) -> dict[str, Any] | None:
+        seed = self._seed.get(term_id)
+        v1 = self._db_get(term_id)
+        if seed is None:
+            return v1
+        if v1 is None or term_id in self._label_conflicts:
+            return seed
+        syns = list(seed.get("synonyms", []))
+        syns += [s for s in v1.get("synonyms", []) if s not in syns]
+        return {**seed, "synonyms": syns}
+
+    def exists(self, term_id: str, expected_types: set[str] | None = None) -> bool:
+        term = self.get(term_id)
+        if term is None:
+            return False
+        if expected_types and term["type"] not in expected_types:
+            return False
+        return True
+
+    def _seed_rank(self, term: dict[str, Any], q: str) -> tuple[int, int] | None:
+        tid, name = term["id"].lower(), term["name"].lower()
+        keys = [tid, name, *(s.lower() for s in term.get("synonyms", []))]
+        if q in (tid, name):
+            return EXACT_ID_OR_NAME, len(q)
+        if q in keys:
+            return EXACT_SYNONYM, len(q)
+        for rank, hit in ((PREFIX, lambda k: k.startswith(q)), (SUBSTRING, lambda k: q in k)):
+            lens = [len(k) for k in keys if hit(k)]
+            if lens:
+                return rank, min(lens)
+        return None
+
+    @staticmethod
+    def _rank_clause(rank: int, q: str) -> tuple[str, str, list[Any]] | None:
+        if rank in (EXACT_ID_OR_NAME, EXACT_SYNONYM, EXACT_AMBIGUOUS_SYNONYM):
+            return "keys k", "k.key = ? AND k.rank = ?", [q, rank]
+        if rank == PREFIX:
+            return "keys k", "k.key >= ? AND k.key < ?", [q, q + "\U0010ffff"]
+        if len(q) >= 3:
+            return "keys_tri JOIN keys k ON k.rowid = keys_tri.rowid", "keys_tri MATCH ?", ['"' + q.replace('"', '""') + '"']
+        return None
+
+    def _db_rank(self, rank: int, q: str, taxon: str | None, limit: int) -> list[tuple[str, int, str | None]]:
+        """The best `limit` terms of each taxon (ontology terms form one group) at one match level, as
+        (id, length of the shortest matching name, taxon)."""
+        clause = self._rank_clause(rank, q)
+        if clause is None:
+            return []
+        src, where, args = clause
+        taxon_sql = " AND (t.taxon IS NULL OR t.taxon = ?)" if taxon else ""
+        sql = (f"SELECT id, n, taxon FROM (SELECT id, n, taxon, row_number() OVER "
+               f"(PARTITION BY taxon ORDER BY n, id) AS r FROM (SELECT t.id AS id, t.taxon AS taxon, "
+               f"min(length(k.key)) AS n FROM {src} JOIN terms t ON t.seq = k.seq "
+               f"WHERE {where}{taxon_sql} GROUP BY t.id)) WHERE r <= ?")
+        return [(r[0], r[1], r[2]) for r in self._db.execute(sql, [*args, *([taxon] if taxon else []), limit])]
+
+    def _has_other(self, rank: int, q: str, taxon: str | None, known: set[str]) -> bool:
+        """Is there a term at this match level that is not in known?"""
+        for term in self._seed.values():
+            if term["id"] not in known and not (taxon and term.get("taxon") and term["taxon"] != taxon):
+                sr = self._seed_rank(term, q)
+                if sr and sr[0] == rank:
+                    return True
+        clause = self._rank_clause(rank, q)
+        if clause is None:
+            return False
+        src, where, args = clause
+        taxon_sql = " AND (t.taxon IS NULL OR t.taxon = ?)" if taxon else ""
+        marks = ",".join("?" * len(known))
+        sql = (f"SELECT 1 FROM {src} JOIN terms t ON t.seq = k.seq WHERE {where}{taxon_sql} "
+               f"AND t.id NOT IN ({marks}) LIMIT 1")
+        return self._db.execute(sql, [*args, *([taxon] if taxon else []), *known]).fetchone() is not None
+
+    def lookup(self, query: str, taxon: str | None = None, limit: int = 10) -> LookupResult:
+        """Exact ID or name, then exact synonym, then a synonym several genes share (or another gene's
+        symbol), then prefix, then substring. Within a level the shortest matching name or synonym comes
+        first, then the ID. Terms without a taxon (ontology terms) pass any taxon filter. The three exact levels are
+        always searched; prefix and substring only while fewer than limit candidates were found, and the notice
+        says when they hold further candidates.
+
+        With a taxon the best limit candidates are returned in that order. Without one they are taken in
+        rounds: each species' best candidate (species in the order of the species list, human and mouse first),
+        then each species' second best, and so on; ontology terms form a last group in every round.
+
+        The result is a list that also carries .notices, the messages printed to stderr: the taxon has no gene
+        table (whatever else matched), a taxon alias was read as its species, candidates were cut at limit or weaker
+        match levels were not searched (naming the species with a candidate that is not shown), nothing matched, the
+        query is empty. A taxon that is not NCBITaxon:<digits> raises ValueError."""
+        notices: list[str] = []
+        if taxon is not None:
+            if not isinstance(taxon, str) or not TAXON_ID_RE.fullmatch(taxon):
+                raise ValueError(f"taxon must be an NCBI Taxonomy ID written NCBITaxon:<digits>, got {taxon!r}")
+            alias = self.get(taxon)
+            if alias and alias.get("alias_of"):
+                notices.append(alias["note"])
+                taxon = alias["alias_of"]
+            if not self.has_gene_table(taxon):
+                known = self.get(taxon)
+                label = f"{taxon} ({known['name']})" if known else taxon
+                msg = (f"{label} has no gene table, so no gene of that species can be resolved; any result is "
+                       "a term with no species.")
+                if known or self.taxonomy_loaded():
+                    msg += f" Species with gene tables: {self._species_text()}."
+                if not known:
+                    msg += f" {self.taxon_note(taxon)}"
+                notices.append(msg)
+        q = query.strip().lower()
+        if not q:
+            notices.append("The query is empty, so no term was looked up.")
+            for n in notices:
+                print(n, file=sys.stderr)
+            return LookupResult([], notices)
+        pool = limit + 1 + len(self._label_conflicts)
+        found: dict[str, tuple[int, int]] = {}
+        group: dict[str, str | None] = {}
+        overflow = False
+        unsearched: list[int] = []
+        levels = (EXACT_ID_OR_NAME, EXACT_SYNONYM, EXACT_AMBIGUOUS_SYNONYM, PREFIX, SUBSTRING)
+        for i, rank in enumerate(levels):
+            hits: dict[str, tuple[int, str | None]] = {}
+            for tid, n, tx in self._db_rank(rank, q, taxon, pool):
+                if tid not in self._label_conflicts:
+                    hits[tid] = (n, tx)
+            for term in self._seed.values():
+                if taxon and term.get("taxon") and term["taxon"] != taxon:
+                    continue
+                sr = self._seed_rank(term, q)
+                if sr and sr[0] == rank:
+                    hits[term["id"]] = (min(sr[1], hits.get(term["id"], (sr[1], None))[0]), term.get("taxon"))
+            per_group = collections.Counter(tx for _, tx in hits.values())
+            overflow = overflow or any(c > limit for c in per_group.values())
+            for tid, (n, tx) in hits.items():
+                if tid not in found:
+                    found[tid] = (rank, n)
+                    group[tid] = tx
+            if len(found) >= limit and rank >= EXACT_AMBIGUOUS_SYNONYM:
+                unsearched = [r for r in levels[i + 1:] if self._has_other(r, q, taxon, set(found))]
+                break
+        ranked = sorted(found, key=lambda t: (*found[t], t))
+        if taxon:
+            out_ids = ranked[:limit]
+        else:
+            out_ids = self._one_per_species_first(ranked, group, limit)
+        if len(out_ids) < len(found) or overflow or unsearched:
+            shown = {group[t] for t in out_ids}
+            missed = [self.get(t)["name"] for t in self.gene_table_taxa()
+                      if any(group[c] == t for c in found) and t not in shown]
+            more = f" Found but not shown for: {', '.join(missed)}." if missed else ""
+            weaker = " Weaker matches (prefix, substring) exist and were not searched." if unsearched else ""
+            how = ("best match level first" if taxon else "each species' best candidate first, species in the "
+                   "order of the species list, then each species' second best, and so on")
+            notices.append(f"'{query}' has more than {limit} candidates"
+                           f"{f' with taxon {taxon} or no taxon' if taxon else ''}; showing {len(out_ids)}, {how}."
+                           f"{more}{weaker} Raise limit{'' if taxon else ' or pass a taxon'} to see the rest.")
+        out = LookupResult([self.get(tid) for tid in out_ids], notices)
+        if not out:
+            scope = f" with taxon {taxon} or no taxon" if taxon else ""
+            out.notices.append(f"No registry term matches '{query}'. Searched {len(self.terms)} terms{scope} by ID, "
+                               "name and synonym. Write it as UNRESOLVED:<text> if it is genuinely absent.")
+        for n in out.notices:
+            print(n, file=sys.stderr)
+        return out
+
+    def _one_per_species_first(self, ranked: list[str], group: dict[str, str | None], limit: int) -> list[str]:
+        order = {t: i for i, t in enumerate(self.gene_table_taxa())}
+        by_group: dict[str | None, list[str]] = {}
+        for tid in ranked:
+            by_group.setdefault(group[tid], []).append(tid)
+        keys = sorted(by_group, key=lambda g: (g is None, order.get(g, len(order)), g or ""))
+        picked: list[str] = []
+        for i in range(max(map(len, by_group.values()), default=0)):
+            picked += [by_group[g][i] for g in keys if i < len(by_group[g])]
+        return picked[:limit]
+
+    def orthologs_of(self, term_id: str) -> list[dict[str, Any]]:
+        """Relations of the seed (ortholog_of and encodes), then the Ensembl Compara orthologs between a species
+        of the gene tables and human, in either direction. A Compara record has the seed keys (target, subject, predicate, object,
+        cardinality, source) plus release (source and release are those recorded for the ortholog file the pair is
+        in, e.g. Ensembl Genomes Pan Compara for Arabidopsis), relation_type, ensembl_homology_type, member_type,
+        is_high_confidence, goc_score and wga_coverage. subject is the non-human gene and object the human gene;
+        relation_type and cardinality are seen from term_id (one2many, 1:n: term_id has several targets), so a
+        one2many or many2many record is a weaker link than one2one. An unknown ID or a gene with no ortholog
+        gives an empty list."""
+        out = self._seed_relations_of(term_id)
+        cols = "gene, human_gene, relation_type, ensembl_homology_type, member_type, is_high_confidence, " \
+               "goc_score, wga_coverage, f.source, f.release"
+        for side, other in (("gene", "human_gene"), ("human_gene", "gene")):
+            for m, h, rel, label, member, hc, goc, wga, source, release in self._db.execute(
+                    f"SELECT {cols} FROM orthologs JOIN ortholog_files f ON f.id = file_id "
+                    f"WHERE {side} = ? ORDER BY {other}", (term_id,)):
+                if side == "human_gene":
+                    rel = {"one2many": "many2one", "many2one": "one2many"}.get(rel, rel)
+                one, many = rel.split("2")
+                out.append({"target": h if side == "gene" else m, "subject": m, "predicate": "ortholog_of",
+                            "object": h, "cardinality": f"{'1' if one == 'one' else 'n'}:{'1' if many == 'one' else 'n'}",
+                            "source": source, "release": release,
+                            "relation_type": rel, "ensembl_homology_type": label, "member_type": member,
+                            "is_high_confidence": bool(hc), "goc_score": goc, "wga_coverage": wga})
+        return out
+
+    def _seed_relations_of(self, term_id: str) -> list[dict[str, Any]]:
+        out: list[dict[str, Any]] = []
+        for rel in self.relations:
+            if rel["predicate"] in {"ortholog_of", "encodes"}:
+                if rel["subject"] == term_id:
+                    out.append({"target": rel["object"], **rel})
+                elif rel["object"] == term_id:
+                    out.append({"target": rel["subject"], **rel})
+        return out

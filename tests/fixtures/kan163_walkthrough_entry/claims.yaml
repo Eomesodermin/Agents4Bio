@@ -1,0 +1,109 @@
+schema_version: "0.2"
+paper_id: "PMC_ILLUSTRATION_01"
+claims:
+  - claim_id: ILL.c01
+    subject:
+      action: knockout
+      entity: {kind: gene, label: Kestrelin-1}
+    predicate: increases
+    object: {kind: rna, label: Orbulin-B}
+    direction: increase
+    context_id: ctx_cultures
+    comparison:
+      type: two_group
+      comparator: {label: control cultures}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [ILL.e01]
+    reported_stats:
+      fold_change: 3.4
+      p_value: {value: 0.0008, relation: equal}
+      stars: 3
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2A"
+      sentence_sha256: "b8bcc7e37d37c8e5fb49aac15a167558d80699b448550fb16105e6804f01150a"
+      short_anchor: "Loss of Kestrelin-1 raised Orbulin-B"
+  - claim_id: ILL.c02
+    subject:
+      action: knockout
+      entity: {kind: gene, label: Kestrelin-1}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: cell viability, unit: "%"}
+    direction: "null"
+    context_id: ctx_cultures
+    comparison:
+      type: two_group
+      comparator: {label: control cultures}
+      time: {value: 48, unit: h}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [ILL.e01]
+    reported_stats:
+      p_value: {value: 0.64, relation: equal}
+    rests_on: text
+    locator:
+      section: Results
+      sentence_sha256: "3bf208f757eef29f85a23be771c63f68a80bccf0138bee9feeb105f80d4e4fac"
+      short_anchor: "did not change cell viability"
+  - claim_id: ILL.c03
+    subject:
+      action: knockout
+      entity: {kind: gene, label: Kestrelin-1}
+    predicate: increases
+    object: {kind: rna, label: Palmin-2}
+    direction: increase
+    context_id: ctx_cultures
+    comparison:
+      type: two_group
+      comparator: {label: control cultures}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [ILL.e01]
+    reported_stats:
+      fold_change: 2.6
+      stars: 2
+      p_value: {value: 0.01, relation: below}
+      read_from_figure: true
+      approximate: true
+    rests_on: figure
+    notes: "Palmin-2 is plotted with two asterisks in Figure 2B and is not mentioned in the Results text."
+    locator:
+      section: Results
+      figure_or_table: "Figure 2B"
+  - claim_id: ILL.c04
+    subject:
+      action: treatment
+      entity: {kind: chemical, label: compound ZV-04}
+      dose: {value: 5, unit: uM}
+      time: {value: 24, unit: h}
+    predicate: decreases
+    object: {kind: measured_outcome, label: swollen vesicle area, unit: "um^2"}
+    direction: decrease
+    context_id: ctx_ko_model
+    comparison:
+      type: two_group
+      comparator: {label: vehicle-treated knockout cultures}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [ILL.e02]
+    reported_stats:
+      percent_change: -41
+      p_value: {value: 0.0021, relation: equal}
+      stars: 2
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2C"
+      sentence_sha256: "c471686a41beca74a7e9b972aaa75041dd20898b17a51e1c4634cdd42e60abd1"
+      short_anchor: "compound ZV-04 (5 uM for 24 h)"
+citations: []

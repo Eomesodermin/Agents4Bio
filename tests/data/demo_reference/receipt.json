@@ -1,0 +1,17 @@
+{
+  "dataset_id": "GSE_DEMO_01",
+  "registry_version": "2026.12.ensembl-verified-v0.2",
+  "soft_flags": [
+    "not_run: replicate_clone_check[GSE_DEMO_01.rapa_vs_veh_liver]: some samples share a replicate_unit_id; the dispersion test runs only when every sample is its own unit"
+  ],
+  "info": {
+    "mode": "executed",
+    "n_samples": 20,
+    "n_replicate_units": 10,
+    "n_features": 43,
+    "n_contrasts": 1
+  },
+  "vector_files": [
+    "GSE_DEMO_01.rapa_vs_veh_liver.parquet"
+  ]
+}

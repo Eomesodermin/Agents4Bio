@@ -1,0 +1,1351 @@
+# Changes to valid_entry/ for the additions made after the first pilot. Each names the file, the path to change, the
+# new value, and any further changes under `also`. A case under `refuse` also names the one error it must give: where
+# it is reported and words of the reason. The test fails if that error is absent or any other error is reported.
+# Claims: 0 a difference between groups, 1 a positive association of two measured things, 2 survival,
+# 3 a descriptive claim (marker_of), 4 predicts. Experiments: 0 and 1, both cross-sectional, in contexts 0 and 1.
+accept:
+  # significance
+  - rule: significance nominal
+    file: claims
+    path: [claims, 0, significance]
+    set: nominal
+  - rule: significance asserted_without_test
+    file: claims
+    path: [claims, 0, significance]
+    set: asserted_without_test
+
+  # precedes and occurs_in
+  - rule: precedes takes direction present
+    file: claims
+    path: [claims, 3, predicate]
+    set: precedes
+  - rule: occurs_in takes direction present
+    file: claims
+    path: [claims, 3, predicate]
+    set: occurs_in
+
+  # direction not_stated
+  - rule: not_stated with differs_between
+    file: claims
+    path: [claims, 0, direction]
+    set: not_stated
+  - rule: associated_with takes direction not_stated
+    file: claims
+    path: [claims, 1, predicate]
+    set: associated_with
+    also: {file: claims, path: [claims, 1, direction], set: not_stated}
+  - rule: an absent difference between groups uses not_associated_with
+    file: claims
+    path: [claims, 0, predicate]
+    set: not_associated_with
+    also: {file: claims, path: [claims, 0, direction], set: "null"}
+
+  # adjusted_for
+  - rule: an adjusted model lists a labelled covariate and a participant
+    file: claims
+    path: [claims, 2, comparison, adjusted_for]
+    set: [{label: age}, {kind: phenotype, label: fixture covariate}]
+
+  # notes
+  - rule: a note on a claim
+    file: claims
+    path: [claims, 0, notes]
+    set: fixture note saying the value was read from a partly hidden label
+
+  # reported_stats
+  - rule: every defined statistics key, beside a free one
+    file: claims
+    path: [claims, 0, reported_stats]
+    set:
+      p_value: {value: 0.05, relation: below}
+      stars: 2
+      ci: {low: 1.1, high: 2.3, level: 95}
+      numerator: 3
+      denominator: 10
+      read_from_figure: true
+      approximate: true
+      test: fixture test
+  - rule: a bare number for the p value
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {p_value: 0.03}
+  - rule: a confidence interval with no stated level
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {ci: {low: 0.5, high: 0.5}}
+  - rule: a numerator equal to its denominator, and a zero count
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {numerator: 0, denominator: 0}
+  - rule: a numerator with no denominator
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {numerator: 7}
+  - rule: a p value of 0 and of 1 as bare numbers
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {p_value: 0, other_p_value: 1}
+    also: {file: claims, path: [claims, 1, reported_stats], set: {p_value: 1}}
+  - rule: a p value equal to a printed value
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {p_value: {value: 0.03, relation: equal}}
+  - rule: a p value above a printed value
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {p_value: {value: 0.05, relation: above}}
+  - rule: a p value below 1, above 0 and equal to 0 or 1 at the ends
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {p_value: {value: 1, relation: below}}
+    also: {file: claims, path: [claims, 1, reported_stats], set: {p_value: {value: 0, relation: above}}}
+  - rule: a p value equal to 0 as printed
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {p_value: {value: 0, relation: equal}}
+  - rule: four stars
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {stars: 4}
+  - rule: a confidence level of 99
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {ci: {low: 1.1, high: 2.3, level: 99}}
+  - rule: a confidence level of 90
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {ci: {low: 1.1, high: 2.3, level: 90}}
+  - rule: a confidence level of 99.9
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {ci: {low: 1.1, high: 2.3, level: 99.9}}
+
+  # designs and units
+  - rule: design mendelian_randomisation
+    file: experiments
+    path: [experiments, 0, design]
+    set: mendelian_randomisation
+  - rule: design in_silico_reanalysis
+    file: experiments
+    path: [experiments, 0, design]
+    set: in_silico_reanalysis
+  - rule: design case_series
+    file: experiments
+    path: [experiments, 0, design]
+    set: case_series
+  - rule: reported unit patient
+    file: experiments
+    path: [experiments, 0, reported_unit]
+    set: patient
+  - rule: reported unit event
+    file: experiments
+    path: [experiments, 0, reported_unit]
+    set: event
+
+  # discrepancies
+  - rule: a discrepancy within the paper
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: within_paper
+        statements:
+          - {quote: fixture sentence saying the level was higher, locator: {section: Results}}
+          - {quote: fixture legend saying the level was lower, locator: {section: Results, figure_or_table: "Figure 1"}}
+        claim_ids: [K152.c01]
+  - rule: a discrepancy between the paper and a repository
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: paper_vs_repository
+        statements:
+          - {quote: fixture sentence naming the tissue, locator: {section: Methods}}
+          - {quote: fixture record naming another tissue, repository: GEO, accession: GSE000000, field: fixture field}
+        claim_ids: []
+  - rule: a discrepancy between the paper and a repository, the repository statement first
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: paper_vs_repository
+        statements:
+          - {quote: fixture record naming one tissue, repository: GEO, accession: GSE000000, field: fixture field}
+          - {quote: fixture sentence saying the level was higher, locator: {section: Results}}
+        claim_ids: []
+  - rule: a discrepancy within the paper whose two quotes match and whose places differ
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: within_paper
+        statements:
+          - {quote: fixture sentence saying the level was higher, locator: {section: Results}}
+          - {quote: fixture sentence saying the level was higher, locator: {section: Discussion}}
+        claim_ids: [K152.c01]
+  - rule: an empty list of discrepancies
+    file: claims
+    path: [discrepancies]
+    set: []
+
+  # the object of an enrichment
+  - rule: an enrichment in a pathway or process
+    file: claims
+    path: [claims, 3]
+    set:
+      claim_id: K152.c04
+      subject: {kind: gene_set, label: fixture gene set, defined_as: genes higher in fixture disease A}
+      predicate: enriched_in
+      object: {kind: pathway_or_process, label: fixture process}
+      direction: present
+      context_id: ctx_cohort
+      comparison: {type: two_group, comparator: {label: all genes measured}}
+      significance: significant
+      claim_type: qualitative_result
+      asserted_strength: associational
+      author_certainty: demonstrated
+      backed_by: [K152.e01]
+      rests_on: text
+      locator: {section: Results}
+  - rule: an enrichment in a cellular component
+    file: claims
+    path: [claims, 3]
+    set:
+      claim_id: K152.c04
+      subject: {kind: gene_set, label: fixture gene set, defined_as: genes higher in fixture disease A}
+      predicate: enriched_in
+      object: {kind: cellular_component, label: fixture compartment}
+      direction: present
+      context_id: ctx_cohort
+      comparison: {type: two_group, comparator: {label: all genes measured}}
+      significance: significant
+      claim_type: qualitative_result
+      asserted_strength: associational
+      author_certainty: demonstrated
+      backed_by: [K152.e01]
+      rests_on: text
+      locator: {section: Results}
+  - rule: an enrichment in a gene set
+    file: claims
+    path: [claims, 3]
+    set:
+      claim_id: K152.c04
+      subject: {kind: gene_set, label: fixture gene set, defined_as: genes higher in fixture disease A}
+      predicate: enriched_in
+      object: {kind: gene_set, label: fixture signature, defined_as: genes of a fixture signature}
+      direction: present
+      context_id: ctx_cohort
+      comparison: {type: two_group, comparator: {label: all genes measured}}
+      significance: significant
+      claim_type: qualitative_result
+      asserted_strength: associational
+      author_certainty: demonstrated
+      backed_by: [K152.e01]
+      rests_on: text
+      locator: {section: Results}
+  - rule: a ranked enrichment between two groups, toward the group of interest
+    file: claims
+    path: [claims, 3]
+    set:
+      claim_id: K152.c04
+      subject:
+        kind: gene_set
+        label: genes ranked in fixture disease A compared with fixture healthy donors
+        defined_as: every measured gene ranked by expression in fixture disease A compared with fixture healthy donors
+      predicate: enriched_in
+      object: {kind: pathway_or_process, label: fixture process}
+      direction: increase
+      context_id: ctx_cohort
+      comparison: {type: two_group, comparator: {label: fixture healthy donors}}
+      significance: significant
+      claim_type: qualitative_result
+      asserted_strength: associational
+      author_certainty: demonstrated
+      backed_by: [K152.e01]
+      rests_on: text
+      locator: {section: Results}
+  - rule: a ranked enrichment between two groups, toward the comparator
+    file: claims
+    path: [claims, 3]
+    set:
+      claim_id: K152.c04
+      subject:
+        kind: gene_set
+        label: genes ranked in fixture disease A compared with fixture healthy donors
+        defined_as: every measured gene ranked by expression in fixture disease A compared with fixture healthy donors
+      predicate: enriched_in
+      object: {kind: pathway_or_process, label: fixture process}
+      direction: decrease
+      context_id: ctx_cohort
+      comparison: {type: two_group, comparator: {label: fixture healthy donors}}
+      significance: significant
+      claim_type: qualitative_result
+      asserted_strength: associational
+      author_certainty: demonstrated
+      backed_by: [K152.e01]
+      rests_on: text
+      locator: {section: Results}
+
+  # datasets an experiment used
+  - rule: a dataset the paper deposited
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: GSE000000, repository: GEO, use: deposited, described_as: fixture expression dataset, source_kind: repository, locatable: true}]
+  - rule: two datasets on one experiment
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: GSE000000, repository: GEO, use: deposited, described_as: fixture expression dataset, source_kind: repository, locatable: true}, {dataset_id: PXD000000, repository: PRIDE, use: reused, described_as: fixture proteome dataset, source_kind: repository, locatable: true}]
+  - rule: the same dataset on two experiments
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: GSE000000, repository: GEO, use: deposited, described_as: fixture expression dataset, source_kind: repository, locatable: true}]
+    also: {file: experiments, path: [experiments, 1, datasets], set: [{dataset_id: GSE000000, repository: GEO, use: deposited, described_as: fixture expression dataset, source_kind: repository, locatable: true}]}
+  - rule: a consortium dataset with no accession, not locatable and with no repository
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: FIXTURE_COHORT_A, use: reused, described_as: fixture consortium cohort, source_kind: consortium, locatable: false}]
+  - rule: a dataset that is not locatable may still name a repository
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: FIXTURE-COHORT-B, repository: fixture consortium portal, use: reused, described_as: fixture consortium cohort, source_kind: consortium, locatable: false}]
+  - rule: a result taken from a web tool
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: FIXTURE_COHORT_A, repository: fixture web tool, use: reused, described_as: fixture cohort queried through a web tool, source_kind: web_tool, locatable: true}]
+  - rule: a result taken from an atlas
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: FIXTURE_ATLAS_1, repository: fixture atlas, use: reused, described_as: fixture image atlas, source_kind: atlas, locatable: true}]
+  - rule: a consortium dataset with no accession has no dataset_id
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{use: reused, described_as: fixture consortium cohort A, source_kind: consortium, locatable: false}]
+  - rule: a web tool that is locatable need not name a repository
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: FIXTURE_TOOL_COHORT, use: reused, described_as: fixture cohort queried through a web tool, source_kind: web_tool, locatable: true}]
+  - rule: an atlas that is locatable need not name a repository
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: FIXTURE_ATLAS_1, use: reused, described_as: fixture image atlas, source_kind: atlas, locatable: true}]
+  - rule: a dataset_id may hold a hyphen and an underscore after its first character
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: FIXTURE-COHORT_C, repository: fixture portal, use: reused, described_as: fixture expression dataset, source_kind: repository, locatable: true}]
+  - rule: an empty list of datasets
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: []
+
+refuse:
+  # significance
+  - rule: significance is one of six values
+    file: claims
+    path: [claims, 0, significance]
+    set: nominally_significant
+    error: ["claims.yaml: $.claims[0].significance", "is not one of ['significant', 'not_significant', 'nominal', 'asserted_without_test', 'not_tested', 'not_reported']"]
+
+  # precedes and occurs_in
+  - rule: precedes does not take direction increase
+    file: claims
+    path: [claims, 3, predicate]
+    set: precedes
+    also: {file: claims, path: [claims, 3, direction], set: increase}
+    error: ["claims.yaml: $.claims[3].direction", "'present' was expected"]
+  - rule: occurs_in does not take direction null
+    file: claims
+    path: [claims, 3, predicate]
+    set: occurs_in
+    also: {file: claims, path: [claims, 3, direction], set: "null"}
+    error: ["claims.yaml: $.claims[3].direction", "'present' was expected"]
+
+  # direction not_stated
+  - rule: direction is one of six values
+    file: claims
+    path: [claims, 0, direction]
+    set: unclear
+    error: ["claims.yaml: $.claims[0].direction", "is not one of ['increase', 'decrease', 'null', 'bidirectional', 'present', 'not_stated']"]
+  - rule: not_stated is not written with predicts
+    file: claims
+    path: [claims, 4, direction]
+    set: not_stated
+    error: ["claims.yaml: $.claims[4].direction", "not_stated is written only with associated_with or differs_between, not with predicts"]
+  - rule: not_stated is not written with a descriptive predicate left open
+    file: claims
+    path: [claims, 3, predicate]
+    set: modifies
+    also: {file: claims, path: [claims, 3, direction], set: not_stated}
+    error: ["claims.yaml: $.claims[3].direction", "not_stated is written only with associated_with or differs_between, not with modifies"]
+  - rule: not_stated is not written with not_associated_with
+    file: claims
+    path: [claims, 1, predicate]
+    set: not_associated_with
+    also: {file: claims, path: [claims, 1, direction], set: not_stated}
+    error: ["claims.yaml: $.claims[1].direction", "no_effect_on and not_associated_with take direction \"null\""]
+  - rule: not_stated is not written with marker_of
+    file: claims
+    path: [claims, 3, direction]
+    set: not_stated
+    error: ["claims.yaml: $.claims[3].direction", "binds, component_of, marker_of and expressed_in take direction present"]
+  - rule: not_stated is not written with positively_associated_with
+    file: claims
+    path: [claims, 1, direction]
+    set: not_stated
+    error: ["claims.yaml: $.claims[1].direction", "increases and positively_associated_with take direction increase"]
+  - rule: not_stated is not written with negatively_associated_with
+    file: claims
+    path: [claims, 2, direction]
+    set: not_stated
+    error: ["claims.yaml: $.claims[2].direction", "decreases and negatively_associated_with take direction decrease"]
+  - rule: associated_with does not take direction increase
+    file: claims
+    path: [claims, 1, predicate]
+    set: associated_with
+    error: ["claims.yaml: $.claims[1].direction", "'not_stated' was expected"]
+  - rule: associated_with does not take direction null
+    file: claims
+    path: [claims, 1, predicate]
+    set: associated_with
+    also: {file: claims, path: [claims, 1, direction], set: "null"}
+    error: ["claims.yaml: $.claims[1].direction", "'not_stated' was expected"]
+  - rule: a result claim with associated_with states its comparison
+    file: claims
+    path: [claims, 1]
+    set:
+      claim_id: K152.c02
+      subject: {kind: rna, label: FAKE_GENE_1}
+      predicate: associated_with
+      object: {kind: rna, label: FAKE_GENE_2}
+      direction: not_stated
+      context_id: ctx_cohort
+      significance: significant
+      claim_type: quantitative_result
+      asserted_strength: associational
+      author_certainty: demonstrated
+      backed_by: [K152.e01]
+      rests_on: both
+      locator: {section: Results, figure_or_table: "Figure 1"}
+    error: ["claims.yaml: $.claims[1]", "a result claim whose predicate states an effect or an association states its comparison"]
+
+  # adjusted_for
+  - rule: adjusted_for is not empty
+    file: claims
+    path: [claims, 2, comparison, adjusted_for]
+    set: []
+    error: ["claims.yaml: $.claims[2].comparison.adjusted_for", "should be non-empty"]
+  - rule: a covariate is not a bare string
+    file: claims
+    path: [claims, 2, comparison, adjusted_for]
+    set: [age]
+    error: ["claims.yaml: $.claims[2].comparison.adjusted_for[0]", "is not of type 'object'"]
+  - rule: a covariate that is a participant carries its label
+    file: claims
+    path: [claims, 2, comparison, adjusted_for]
+    set: [{kind: phenotype}]
+    error: ["claims.yaml: $.claims[2].comparison.adjusted_for[0]", "a participant carries its label as the paper wrote it"]
+  - rule: a labelled covariate has no other field
+    file: claims
+    path: [claims, 2, comparison, adjusted_for]
+    set: [{label: age, unit: years}]
+    error: ["claims.yaml: $.claims[2].comparison.adjusted_for[0]", "Additional properties are not allowed ('unit' was unexpected)"]
+  - rule: a covariate's identifier is checked against the registry
+    file: claims
+    path: [claims, 2, comparison, adjusted_for]
+    set: [{kind: chemical, id: "CHEBI:99999999", label: fixture drug A}]
+    error: ["claims.yaml: $.claims[2].comparison.adjusted_for[0].id", "'CHEBI:99999999' is not in the registry"]
+
+  # notes
+  - rule: a note is not empty
+    file: claims
+    path: [claims, 0, notes]
+    set: ""
+    error: ["claims.yaml: $.claims[0].notes", "should be non-empty"]
+  - rule: a note is a string
+    file: claims
+    path: [claims, 0, notes]
+    set: [fixture note]
+    error: ["claims.yaml: $.claims[0].notes", "is not of type 'string'"]
+
+  # reported_stats
+  - rule: a p value is not a string, and the refusal says how to write it
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {p_value: "<0.001"}
+    error: ["claims.yaml: $.claims[0].reported_stats.p_value", "write \"p < 0.001\" as {value: 0.001, relation: below}"]
+  - rule: a p value's relation comes from the list
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {p_value: {value: 0.05, relation: under}}
+    error: ["claims.yaml: $.claims[0].reported_stats.p_value", "a p value is a number, or {value, relation}"]
+  - rule: a structured p value states its relation
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {p_value: {value: 0.05}}
+    error: ["claims.yaml: $.claims[0].reported_stats.p_value", "a p value is a number, or {value, relation}"]
+  - rule: a structured p value's value is a number
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {p_value: {value: "0.05", relation: below}}
+    error: ["claims.yaml: $.claims[0].reported_stats.p_value", "a p value is a number, or {value, relation}"]
+  - rule: a p value is not true or false
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {p_value: true}
+    error: ["claims.yaml: $.claims[0].reported_stats.p_value", "a p value is a number, or {value, relation}"]
+  - rule: stars are at most 4
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {stars: 5}
+    error: ["claims.yaml: $.claims[0].reported_stats.stars", "stars is a whole number from 1 to 4"]
+  - rule: stars are at least 1
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {stars: 0}
+    error: ["claims.yaml: $.claims[0].reported_stats.stars", "stars is a whole number from 1 to 4"]
+  - rule: stars are not written as asterisks, and the refusal says how to write them
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {stars: "***"}
+    error: ["claims.yaml: $.claims[0].reported_stats.stars", "three asterisks are written 3"]
+  - rule: a confidence interval is not a list
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {ci: [1.1, 2.3]}
+    error: ["claims.yaml: $.claims[0].reported_stats.ci", "a confidence interval is {low, high} with an optional level"]
+  - rule: a confidence interval has both ends
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {ci: {low: 1.1, level: 95}}
+    error: ["claims.yaml: $.claims[0].reported_stats.ci", "a confidence interval is {low, high} with an optional level"]
+  - rule: a confidence interval has no other key
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {ci: {low: 1.1, high: 2.3, lower: 1.1}}
+    error: ["claims.yaml: $.claims[0].reported_stats.ci", "a confidence interval is {low, high} with an optional level"]
+  - rule: a confidence interval's level is a number
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {ci: {low: 1.1, high: 2.3, level: "95%"}}
+    error: ["claims.yaml: $.claims[0].reported_stats.ci", "a confidence interval is {low, high} with an optional level"]
+  - rule: a confidence interval's low is not above its high
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {ci: {low: 2.3, high: 1.1, level: 95}}
+    error: ["claims.yaml: $.claims[0].reported_stats.ci", "low (2.3) must be less than or equal to high (1.1)"]
+  - rule: a numerator is not negative
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {numerator: -1, denominator: 10}
+    error: ["claims.yaml: $.claims[0].reported_stats.numerator", "numerator is a whole number, zero or more"]
+  - rule: a denominator is a whole number
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {numerator: 1, denominator: 2.5}
+    error: ["claims.yaml: $.claims[0].reported_stats.denominator", "denominator is a whole number, zero or more"]
+  - rule: a numerator is not above its denominator
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {numerator: 11, denominator: 10}
+    error: ["claims.yaml: $.claims[0].reported_stats.numerator", "numerator (11) must be less than or equal to denominator (10)"]
+  - rule: a p value is not below 0
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {p_value: -0.05}
+    error: ["claims.yaml: $.claims[0].reported_stats.p_value", "a p value is a number from 0 to 1"]
+  - rule: a p value is not above 1
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {p_value: 1.5}
+    error: ["claims.yaml: $.claims[0].reported_stats.p_value", "a p value is a number from 0 to 1, and 1.5 is not; a -log10 p value or a percentage goes under another key"]
+  - rule: a structured p value's value is not below 0
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {p_value: {value: -0.01, relation: below}}
+    error: ["claims.yaml: $.claims[0].reported_stats.p_value", "a p value is a number from 0 to 1"]
+  - rule: a structured p value's value is not above 1
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {p_value: {value: 2, relation: equal}}
+    error: ["claims.yaml: $.claims[0].reported_stats.p_value", "a p value is a number from 0 to 1"]
+  - rule: no p value is below 0
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {p_value: {value: 0, relation: below}}
+    error: ["claims.yaml: $.claims[0].reported_stats.p_value", "no p value is below 0"]
+  - rule: no p value is above 1
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {p_value: {value: 1, relation: above}}
+    error: ["claims.yaml: $.claims[0].reported_stats.p_value", "no p value is above 1"]
+  - rule: a confidence level is a percentage, not a fraction
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {ci: {low: 1.1, high: 2.3, level: 0.95}}
+    error: ["claims.yaml: $.claims[0].reported_stats.ci.level", "a 95% interval has level 95, not 0.95"]
+  - rule: a confidence level is below 100
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {ci: {low: 1.1, high: 2.3, level: 100}}
+    error: ["claims.yaml: $.claims[0].reported_stats.ci.level", "a confidence level is a percentage above 0 and below 100, such as 95"]
+  - rule: a confidence level is above 0
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {ci: {low: 1.1, high: 2.3, level: -95}}
+    error: ["claims.yaml: $.claims[0].reported_stats.ci.level", "a confidence level is a percentage above 0 and below 100, such as 95"]
+  - rule: a confidence level is not a percentage written tenfold
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {ci: {low: 1.1, high: 2.3, level: 950}}
+    error: ["claims.yaml: $.claims[0].reported_stats.ci.level", "a confidence level is a percentage above 0 and below 100, such as 95"]
+  - rule: a numerator that is not a whole number is not also compared with its denominator
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {numerator: 2.5, denominator: 2}
+    error: ["claims.yaml: $.claims[0].reported_stats.numerator", "numerator is a whole number, zero or more"]
+  - rule: read_from_figure is true or false
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {read_from_figure: "yes"}
+    error: ["claims.yaml: $.claims[0].reported_stats.read_from_figure", "read_from_figure is true or false"]
+  - rule: approximate is true or false
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {approximate: 1}
+    error: ["claims.yaml: $.claims[0].reported_stats.approximate", "approximate is true or false"]
+
+  # designs and units
+  - rule: a design comes from the list
+    file: experiments
+    path: [experiments, 0, design]
+    set: mendelian_randomization
+    error: ["experiments.yaml: $.experiments[0].design", "'mendelian_randomisation', 'in_silico_reanalysis']"]
+  - rule: a reported unit comes from the list
+    file: experiments
+    path: [experiments, 0, reported_unit]
+    set: patients
+    error: ["experiments.yaml: $.experiments[0].reported_unit", "'patient', 'event', 'not_reported']"]
+
+  # discrepancies
+  - rule: a discrepancy holds no verdict
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: within_paper
+        statements:
+          - {quote: fixture sentence saying the level was higher, locator: {section: Results}}
+          - {quote: fixture legend saying the level was lower, locator: {section: Results, figure_or_table: "Figure 1"}}
+        claim_ids: [K152.c01]
+        verdict: the legend is right
+    error: ["claims.yaml: $.discrepancies[0]", "Additional properties are not allowed ('verdict' was unexpected)"]
+  - rule: a statement holds no verdict
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: within_paper
+        statements:
+          - {quote: fixture sentence saying the level was higher, locator: {section: Results}, verdict: wrong}
+          - {quote: fixture legend saying the level was lower, locator: {section: Results}}
+        claim_ids: [K152.c01]
+    error: ["claims.yaml: $.discrepancies[0].statements[0]", "Additional properties are not allowed ('verdict' was unexpected)"]
+  - rule: a discrepancy has two statements, not one
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: within_paper
+        statements:
+          - {quote: fixture sentence saying the level was higher, locator: {section: Results}}
+        claim_ids: [K152.c01]
+    error: ["claims.yaml: $.discrepancies[0].statements", "is too short"]
+  - rule: a discrepancy has two statements, not three
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: within_paper
+        statements:
+          - {quote: fixture sentence one, locator: {section: Results}}
+          - {quote: fixture sentence two, locator: {section: Results}}
+          - {quote: fixture sentence three, locator: {section: Results}}
+        claim_ids: [K152.c01]
+    error: ["claims.yaml: $.discrepancies[0].statements", "is too long"]
+  - rule: a statement gives its words
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: within_paper
+        statements:
+          - {locator: {section: Results}}
+          - {quote: fixture legend saying the level was lower, locator: {section: Results}}
+        claim_ids: [K152.c01]
+    error: ["claims.yaml: $.discrepancies[0].statements[0]", "'quote' is a required property"]
+  - rule: a statement says where it came from
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: within_paper
+        statements:
+          - {quote: fixture sentence saying the level was higher}
+          - {quote: fixture legend saying the level was lower, locator: {section: Results}}
+        claim_ids: [K152.c01]
+    error: ["claims.yaml: $.discrepancies[0].statements[0]", "'locator' is a required property"]
+  - rule: a repository statement names the field
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: paper_vs_repository
+        statements:
+          - {quote: fixture sentence naming the tissue, locator: {section: Methods}}
+          - {quote: fixture record naming another tissue, repository: GEO, accession: GSE000000}
+        claim_ids: []
+    error: ["claims.yaml: $.discrepancies[0].statements[1]", "'field' is a required property"]
+  - rule: a discrepancy's kind comes from the list
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: error_in_paper
+        statements:
+          - {quote: fixture sentence saying the level was higher, locator: {section: Results}}
+          - {quote: fixture legend saying the level was lower, locator: {section: Results}}
+        claim_ids: [K152.c01]
+    error: ["claims.yaml: $.discrepancies[0].kind", "is not one of ['within_paper', 'paper_vs_repository']"]
+  - rule: a discrepancy has an id
+    file: claims
+    path: [discrepancies]
+    set:
+      - kind: within_paper
+        statements:
+          - {quote: fixture sentence saying the level was higher, locator: {section: Results}}
+          - {quote: fixture legend saying the level was lower, locator: {section: Results}}
+        claim_ids: [K152.c01]
+    error: ["claims.yaml: $.discrepancies[0]", "'discrepancy_id' is a required property"]
+  - rule: a discrepancy lists the claims it touches
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: within_paper
+        statements:
+          - {quote: fixture sentence saying the level was higher, locator: {section: Results}}
+          - {quote: fixture legend saying the level was lower, locator: {section: Results}}
+    error: ["claims.yaml: $.discrepancies[0]", "'claim_ids' is a required property"]
+  - rule: a claim a discrepancy lists is in the entry
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: within_paper
+        statements:
+          - {quote: fixture sentence saying the level was higher, locator: {section: Results}}
+          - {quote: fixture legend saying the level was lower, locator: {section: Results}}
+        claim_ids: [K152.c01, K152.c99]
+    error: ["claims.yaml: $.discrepancies[0].claim_ids[1]", "'K152.c99' is not the claim_id of a claim in this file"]
+  - rule: discrepancy ids are unique
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: within_paper
+        statements:
+          - {quote: fixture sentence saying the level was higher, locator: {section: Results}}
+          - {quote: fixture legend saying the level was lower, locator: {section: Results}}
+        claim_ids: [K152.c01]
+      - discrepancy_id: K152.d01
+        kind: within_paper
+        statements:
+          - {quote: fixture sentence three, locator: {section: Results}}
+          - {quote: fixture sentence four, locator: {section: Discussion}}
+        claim_ids: []
+    error: ["claims.yaml: $.discrepancies[1].discrepancy_id", "duplicate discrepancy_id 'K152.d01'"]
+  - rule: a structured p value has no other key
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {p_value: {value: 0.05, relation: below, test: fixture test}}
+    error: ["claims.yaml: $.claims[0].reported_stats.p_value", "a p value is a number, or {value, relation}"]
+  - rule: stars are not true or false
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {stars: true}
+    error: ["claims.yaml: $.claims[0].reported_stats.stars", "stars is a whole number from 1 to 4"]
+  - rule: a numerator is not true or false
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {numerator: true}
+    error: ["claims.yaml: $.claims[0].reported_stats.numerator", "numerator is a whole number, zero or more"]
+  - rule: a repository statement holds no verdict
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: paper_vs_repository
+        statements:
+          - {quote: fixture sentence naming the tissue, locator: {section: Methods}}
+          - {quote: fixture record naming another tissue, repository: GEO, accession: GSE000000, field: fixture field, verdict: wrong}
+        claim_ids: []
+    error: ["claims.yaml: $.discrepancies[0].statements[1]", "Additional properties are not allowed ('verdict' was unexpected)"]
+  - rule: a statement's locator has no other key
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: within_paper
+        statements:
+          - {quote: fixture sentence saying the level was higher, locator: {section: Results, verdict: wrong}}
+          - {quote: fixture legend saying the level was lower, locator: {section: Results}}
+        claim_ids: [K152.c01]
+    error: ["claims.yaml: $.discrepancies[0].statements[0].locator", "Additional properties are not allowed ('verdict' was unexpected)"]
+  - rule: a statement's locator names its section
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: within_paper
+        statements:
+          - {quote: fixture sentence saying the level was higher, locator: {figure_or_table: "Figure 1"}}
+          - {quote: fixture legend saying the level was lower, locator: {section: Results}}
+        claim_ids: [K152.c01]
+    error: ["claims.yaml: $.discrepancies[0].statements[0].locator", "'section' is a required property"]
+  - rule: a statement's words are not empty
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: within_paper
+        statements:
+          - {quote: "", locator: {section: Results}}
+          - {quote: fixture legend saying the level was lower, locator: {section: Results}}
+        claim_ids: [K152.c01]
+    error: ["claims.yaml: $.discrepancies[0].statements[0].quote", "should be non-empty"]
+  - rule: a repository statement's accession is not empty
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: paper_vs_repository
+        statements:
+          - {quote: fixture sentence naming the tissue, locator: {section: Methods}}
+          - {quote: fixture record naming another tissue, repository: GEO, accession: "", field: fixture field}
+        claim_ids: []
+    error: ["claims.yaml: $.discrepancies[0].statements[1].accession", "should be non-empty"]
+  - rule: a discrepancy id is not empty
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: ""
+        kind: within_paper
+        statements:
+          - {quote: fixture sentence saying the level was higher, locator: {section: Results}}
+          - {quote: fixture legend saying the level was lower, locator: {section: Results}}
+        claim_ids: [K152.c01]
+    error: ["claims.yaml: $.discrepancies[0].discrepancy_id", "should be non-empty"]
+  - rule: a discrepancy lists each claim once
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: within_paper
+        statements:
+          - {quote: fixture sentence saying the level was higher, locator: {section: Results}}
+          - {quote: fixture legend saying the level was lower, locator: {section: Results}}
+        claim_ids: [K152.c01, K152.c01]
+    error: ["claims.yaml: $.discrepancies[0].claim_ids", "has non-unique elements"]
+  - rule: a repository statement's words are not empty
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: paper_vs_repository
+        statements:
+          - {quote: fixture sentence naming the tissue, locator: {section: Methods}}
+          - {quote: "", repository: GEO, accession: GSE000000, field: fixture field}
+        claim_ids: []
+    error: ["claims.yaml: $.discrepancies[0].statements[1].quote", "should be non-empty"]
+  - rule: a repository statement's repository is not empty
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: paper_vs_repository
+        statements:
+          - {quote: fixture sentence naming the tissue, locator: {section: Methods}}
+          - {quote: fixture record naming another tissue, repository: "", accession: GSE000000, field: fixture field}
+        claim_ids: []
+    error: ["claims.yaml: $.discrepancies[0].statements[1].repository", "should be non-empty"]
+  - rule: a repository statement's field is not empty
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: paper_vs_repository
+        statements:
+          - {quote: fixture sentence naming the tissue, locator: {section: Methods}}
+          - {quote: fixture record naming another tissue, repository: GEO, accession: GSE000000, field: ""}
+        claim_ids: []
+    error: ["claims.yaml: $.discrepancies[0].statements[1].field", "should be non-empty"]
+  - rule: a statement's section is not empty
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: within_paper
+        statements:
+          - {quote: fixture sentence saying the level was higher, locator: {section: ""}}
+          - {quote: fixture legend saying the level was lower, locator: {section: Results}}
+        claim_ids: [K152.c01]
+    error: ["claims.yaml: $.discrepancies[0].statements[0].locator.section", "should be non-empty"]
+  - rule: a within_paper discrepancy does not hold two repository statements
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: within_paper
+        statements:
+          - {quote: fixture record naming one tissue, repository: GEO, accession: GSE000000, field: fixture field}
+          - {quote: fixture record naming another tissue, repository: GEO, accession: GSE000000, field: fixture field}
+        claim_ids: [K152.c01]
+    error: ["claims.yaml: $.discrepancies[0].kind", "a within_paper discrepancy has two statements from the paper, each with a locator"]
+  - rule: a within_paper discrepancy does not hold a repository statement
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: within_paper
+        statements:
+          - {quote: fixture sentence saying the level was higher, locator: {section: Results}}
+          - {quote: fixture record naming another tissue, repository: GEO, accession: GSE000000, field: fixture field}
+        claim_ids: [K152.c01]
+    error: ["claims.yaml: $.discrepancies[0].kind", "a within_paper discrepancy has two statements from the paper, each with a locator"]
+  - rule: a paper_vs_repository discrepancy does not hold two paper statements
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: paper_vs_repository
+        statements:
+          - {quote: fixture sentence saying the level was higher, locator: {section: Results}}
+          - {quote: fixture legend saying the level was lower, locator: {section: Results, figure_or_table: "Figure 1"}}
+        claim_ids: [K152.c01]
+    error: ["claims.yaml: $.discrepancies[0].kind", "a paper_vs_repository discrepancy has one statement from the paper, with a locator, and one from a repository"]
+  - rule: a paper_vs_repository discrepancy does not hold two repository statements
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: paper_vs_repository
+        statements:
+          - {quote: fixture record naming one tissue, repository: GEO, accession: GSE000000, field: fixture field}
+          - {quote: fixture record naming another tissue, repository: GEO, accession: GSE000000, field: fixture field}
+        claim_ids: [K152.c01]
+    error: ["claims.yaml: $.discrepancies[0].kind", "a paper_vs_repository discrepancy has one statement from the paper, with a locator, and one from a repository"]
+  - rule: a discrepancy does not give the same paper statement twice
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: within_paper
+        statements:
+          - {quote: fixture sentence saying the level was higher, locator: {section: Results}}
+          - {quote: fixture sentence saying the level was higher, locator: {section: Results}}
+        claim_ids: [K152.c01]
+    error: ["claims.yaml: $.discrepancies[0].statements[1]", "the second statement repeats the first"]
+  - rule: a note is not only spaces
+    file: claims
+    path: [claims, 0, notes]
+    set: "   "
+    error: ["claims.yaml: $.claims[0].notes", "this field holds words, not only spaces or line breaks"]
+  - rule: a note is not only a line break
+    file: claims
+    path: [claims, 0, notes]
+    set: "\n"
+    error: ["claims.yaml: $.claims[0].notes", "this field holds words, not only spaces or line breaks"]
+  - rule: a labelled covariate's label is not only spaces
+    file: claims
+    path: [claims, 2, comparison, adjusted_for]
+    set: [{label: " "}]
+    error: ["claims.yaml: $.claims[2].comparison.adjusted_for[0].label", "this field holds words, not only spaces or line breaks"]
+  - rule: a discrepancy id is not only spaces
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: " "
+        kind: within_paper
+        statements:
+          - {quote: fixture sentence saying the level was higher, locator: {section: Results}}
+          - {quote: fixture legend saying the level was lower, locator: {section: Results, figure_or_table: "Figure 1"}}
+        claim_ids: [K152.c01]
+    error: ["claims.yaml: $.discrepancies[0].discrepancy_id", "this field holds words, not only spaces or line breaks"]
+  - rule: a paper statement's words are not only spaces
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: within_paper
+        statements:
+          - {quote: "  ", locator: {section: Results}}
+          - {quote: fixture legend saying the level was lower, locator: {section: Results, figure_or_table: "Figure 1"}}
+        claim_ids: [K152.c01]
+    error: ["claims.yaml: $.discrepancies[0].statements[0].quote", "this field holds words, not only spaces or line breaks"]
+  - rule: a repository statement's words are not only a line break
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: paper_vs_repository
+        statements:
+          - {quote: fixture sentence saying the level was higher, locator: {section: Results}}
+          - {quote: "\n", repository: GEO, accession: GSE000000, field: fixture field}
+        claim_ids: []
+    error: ["claims.yaml: $.discrepancies[0].statements[1].quote", "this field holds words, not only spaces or line breaks"]
+  - rule: a dataset's repository is not only spaces
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: GSE000000, repository: " ", use: deposited, described_as: fixture expression dataset, source_kind: repository, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0].repository", "this field holds words, not only spaces or line breaks"]
+  - rule: a dataset's description is not only spaces
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: GSE000000, repository: GEO, use: deposited, described_as: "\t ", source_kind: repository, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0].described_as", "this field holds words, not only spaces or line breaks"]
+  - rule: a labelled covariate's label is not empty
+    file: claims
+    path: [claims, 2, comparison, adjusted_for]
+    set: [{label: ""}]
+    error: ["claims.yaml: $.claims[2].comparison.adjusted_for[0].label", "should be non-empty"]
+
+  # the object of an enrichment
+  - rule: an enrichment does not take a chemical as object
+    file: claims
+    path: [claims, 3]
+    set:
+      claim_id: K152.c04
+      subject: {kind: gene_set, label: fixture gene set, defined_as: genes higher in fixture disease A}
+      predicate: enriched_in
+      object: {kind: chemical, label: fixture drug A}
+      direction: present
+      context_id: ctx_cohort
+      comparison: {type: two_group, comparator: {label: all genes measured}}
+      significance: significant
+      claim_type: qualitative_result
+      asserted_strength: associational
+      author_certainty: demonstrated
+      backed_by: [K152.e01]
+      rests_on: text
+      locator: {section: Results}
+    error: ["claims.yaml: $.claims[3].object.kind", "enriched_in takes a pathway or process, a cellular component or a gene set as object"]
+  - rule: an enrichment does not take direction not_stated
+    file: claims
+    path: [claims, 3]
+    set:
+      claim_id: K152.c04
+      subject:
+        kind: gene_set
+        label: genes ranked in fixture disease A compared with fixture healthy donors
+        defined_as: every measured gene ranked by expression in fixture disease A compared with fixture healthy donors
+      predicate: enriched_in
+      object: {kind: pathway_or_process, label: fixture process}
+      direction: not_stated
+      context_id: ctx_cohort
+      comparison: {type: two_group, comparator: {label: fixture healthy donors}}
+      significance: significant
+      claim_type: qualitative_result
+      asserted_strength: associational
+      author_certainty: demonstrated
+      backed_by: [K152.e01]
+      rests_on: text
+      locator: {section: Results}
+    error: ["claims.yaml: $.claims[3].direction", "enriched_in has direction increase, decrease or present"]
+
+  # datasets an experiment used
+  - rule: a dataset_id is not a versioned accession
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: phs000000.v1.p1, repository: dbGaP, use: deposited, described_as: fixture expression dataset, source_kind: repository, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0].dataset_id", "a versioned accession such as phs000000.v1.p1 is written by its base accession, phs000000"]
+  - rule: a dataset_id has no repository prefix
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: "GEO:GSE000000", repository: GEO, use: deposited, described_as: fixture expression dataset, source_kind: repository, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0].dataset_id", "a dataset_id holds only letters, digits, _ and -, and starts with a letter or a digit"]
+  - rule: a dataset_id has no slash
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: GEO/GSE000000, repository: GEO, use: deposited, described_as: fixture expression dataset, source_kind: repository, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0].dataset_id", "a dataset_id holds only letters, digits, _ and -, and starts with a letter or a digit"]
+  - rule: a dataset_id has no backslash
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: 'GEO\GSE000000', repository: GEO, use: deposited, described_as: fixture expression dataset, source_kind: repository, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0].dataset_id", "a dataset_id holds only letters, digits, _ and -, and starts with a letter or a digit"]
+  - rule: a dataset_id has no space
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: GSE 000000, repository: GEO, use: deposited, described_as: fixture expression dataset, source_kind: repository, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0].dataset_id", "a dataset_id holds only letters, digits, _ and -, and starts with a letter or a digit"]
+  - rule: a dataset_id does not end in a line break
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: "GSE000000\n", repository: GEO, use: deposited, described_as: fixture expression dataset, source_kind: repository, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0].dataset_id", "a dataset_id holds only letters, digits, _ and -, and starts with a letter or a digit"]
+  - rule: a dataset_id starts with a letter or a digit
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: _GSE000000, repository: GEO, use: deposited, described_as: fixture expression dataset, source_kind: repository, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0].dataset_id", "a dataset_id holds only letters, digits, _ and -, and starts with a letter or a digit"]
+  - rule: a dataset_id is not empty
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: "", repository: GEO, use: deposited, described_as: fixture expression dataset, source_kind: repository, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0].dataset_id", "a dataset_id holds only letters, digits, _ and -, and starts with a letter or a digit"]
+  - rule: a dataset_id is a string
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: 123456, repository: GEO, use: deposited, described_as: fixture expression dataset, source_kind: repository, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0].dataset_id", "is not of type 'string'"]
+  - rule: a dataset that is locatable has an id
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{repository: GEO, use: deposited, described_as: fixture expression dataset, source_kind: repository, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0]", "'dataset_id' is a required property [a dataset that is locatable has a dataset_id"]
+  - rule: a locatable dataset names its repository
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: GSE000000, use: deposited, described_as: fixture expression dataset, source_kind: repository, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0]", "a dataset that is locatable in a repository names the repository"]
+  - rule: a repository is not empty
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: GSE000000, repository: "", use: deposited, described_as: fixture expression dataset, source_kind: repository, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0].repository", "should be non-empty"]
+  - rule: a dataset says whether it was deposited or reused
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: GSE000000, repository: GEO, described_as: fixture expression dataset, source_kind: repository, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0]", "'use' is a required property"]
+  - rule: use comes from the list
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: GSE000000, repository: GEO, use: generated, described_as: fixture expression dataset, source_kind: repository, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0].use", "is not one of ['deposited', 'reused']"]
+  - rule: a dataset carries the paper's description
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: GSE000000, repository: GEO, use: deposited, source_kind: repository, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0]", "'described_as' is a required property"]
+  - rule: a description is not empty
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: GSE000000, repository: GEO, use: deposited, described_as: "", source_kind: repository, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0].described_as", "should be non-empty"]
+  - rule: a dataset says what kind of source it is
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: GSE000000, repository: GEO, use: deposited, described_as: fixture expression dataset, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0]", "'source_kind' is a required property"]
+  - rule: source_kind comes from the list
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: GSE000000, repository: GEO, use: deposited, described_as: fixture expression dataset, source_kind: database, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0].source_kind", "is not one of ['repository', 'web_tool', 'atlas', 'consortium']"]
+  - rule: a dataset says whether it is locatable
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: GSE000000, repository: GEO, use: deposited, described_as: fixture expression dataset, source_kind: repository}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0]", "'locatable' is a required property"]
+  - rule: locatable is true or false
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: GSE000000, repository: GEO, use: deposited, described_as: fixture expression dataset, source_kind: repository, locatable: "yes"}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0].locatable", "is not of type 'boolean'"]
+  - rule: a dataset has no other field
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: GSE000000, repository: GEO, use: deposited, described_as: fixture expression dataset, source_kind: repository, locatable: true, samples: 12}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0]", "Additional properties are not allowed ('samples' was unexpected)"]
+  - rule: datasets is a list
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: {dataset_id: GSE000000, repository: GEO, use: deposited, described_as: fixture expression dataset, source_kind: repository, locatable: true}
+    error: ["experiments.yaml: $.experiments[0].datasets", "is not of type 'array'"]
+  - rule: a dataset is named once on an experiment
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: GSE000000, repository: GEO, use: deposited, described_as: fixture expression dataset, source_kind: repository, locatable: true}, {dataset_id: PXD000000, repository: PRIDE, use: reused, described_as: fixture proteome dataset, source_kind: repository, locatable: true}, {dataset_id: GSE000000, repository: GEO, use: reused, described_as: fixture expression dataset, source_kind: repository, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[2].dataset_id", "duplicate dataset_id 'GSE000000'"]
+  - rule: a dataset_id does not start with a hyphen
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: "-GSE000000", repository: GEO, use: reused, described_as: fixture expression dataset, source_kind: repository, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0].dataset_id", "a dataset_id holds only letters, digits, _ and -, and starts with a letter or a digit"]
+  - rule: a dataset_id that ends in a version number is written by its base accession
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: GSE000000.2, repository: GEO, use: reused, described_as: fixture expression dataset, source_kind: repository, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0].dataset_id", "a versioned accession such as phs000000.v1.p1 is written by its base accession, phs000000"]
+  - rule: a dataset that is not locatable and gives a dataset_id still fits the pattern
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: fixture cohort A, use: reused, described_as: fixture consortium cohort, source_kind: consortium, locatable: false}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0].dataset_id", "a dataset_id holds only letters, digits, _ and -, and starts with a letter or a digit"]
+  - rule: a dataset is named once on an experiment, whatever the letter case
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: GSE000000, repository: GEO, use: reused, described_as: fixture expression dataset, source_kind: repository, locatable: true}, {dataset_id: gse000000, repository: GEO, use: reused, described_as: fixture expression dataset, source_kind: repository, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[1].dataset_id", "duplicate dataset_id 'gse000000', the same as 'GSE000000' without regard to letter case"]
+
+  # a line break after an identifier
+  - rule: a paper_id does not end in a line break
+    file: paper
+    path: [paper_id]
+    set: "PMC_FIXTURE_KAN152\n"
+    error: ["paper.yaml: $.paper_id", "this value does not end in a line break; write it on one line"]
+  - rule: a context's taxon does not end in a line break
+    file: experiments
+    path: [contexts, 0, taxon]
+    set: "NCBITaxon:9606\n"
+    error: ["experiments.yaml: $.contexts[0].taxon", "this value does not end in a line break; write it on one line"]
+  - rule: a participant's id does not end in a line break
+    file: claims
+    path: [claims, 0, object]
+    set: {kind: disease, id: "MONDO:0000000\n", label: fixture disease A}
+    error: ["claims.yaml: $.claims[0].object.id", "this value does not end in a line break; write it on one line"]
+  - rule: an organism's id does not end in a line break
+    file: claims
+    path: [claims, 3, object]
+    set: {kind: organism, id: "NCBITaxon:9606\n", label: fixture organism}
+    error: ["claims.yaml: $.claims[3].object.id", "this value does not end in a line break; write it on one line"]
+  - rule: a participant's taxon does not end in a line break
+    file: claims
+    path: [claims, 0, subject, taxon]
+    set: "NCBITaxon:9606\n"
+    error: ["claims.yaml: $.claims[0].subject.taxon", "this value does not end in a line break; write it on one line"]
+  - rule: a modified residue does not end in a line break
+    file: claims
+    path: [claims, 0, subject]
+    set: {kind: protein, label: FAKE_GENE_1, form: {modifications: [{type: phosphorylation, residue: "S\n", position: 10}]}}
+    error: ["claims.yaml: $.claims[0].subject.form.modifications[0].residue", "this value does not end in a line break; write it on one line"]
+
+  # the cases no other test reaches
+  - rule: adjusted_for is a list
+    file: claims
+    path: [claims, 2, comparison, adjusted_for]
+    set: {label: age}
+    error: ["claims.yaml: $.claims[2].comparison.adjusted_for", "is not of type 'array'"]
+  - rule: a covariate is not an empty mapping
+    file: claims
+    path: [claims, 2, comparison, adjusted_for]
+    set: [{}]
+    error: ["claims.yaml: $.claims[2].comparison.adjusted_for[0]", "'label' is a required property"]
+  - rule: an enrichment does not take a cell type as object
+    file: claims
+    path: [claims, 3]
+    set:
+      claim_id: K152.c04
+      subject: {kind: gene_set, label: fixture gene set, defined_as: genes higher in fixture disease A}
+      predicate: enriched_in
+      object: {kind: cell_type, label: fixture cell type}
+      direction: present
+      context_id: ctx_cohort
+      comparison: {type: two_group, comparator: {label: all genes measured}}
+      significance: significant
+      claim_type: qualitative_result
+      asserted_strength: associational
+      author_certainty: demonstrated
+      backed_by: [K152.e01]
+      rests_on: text
+      locator: {section: Results}
+    error: ["claims.yaml: $.claims[3].object.kind", "enriched_in takes a pathway or process, a cellular component or a gene set as object"]
+  - rule: a discrepancy has a kind
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        statements:
+          - {quote: fixture sentence saying the level was higher, locator: {section: Results}}
+          - {quote: fixture legend saying the level was lower, locator: {section: Results}}
+        claim_ids: [K152.c01]
+    error: ["claims.yaml: $.discrepancies[0]", "'kind' is a required property"]
+  - rule: a discrepancy has statements
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: within_paper
+        claim_ids: [K152.c01]
+    error: ["claims.yaml: $.discrepancies[0]", "'statements' is a required property"]
+  - rule: a claim a discrepancy lists is named by its claim_id as text
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: within_paper
+        statements:
+          - {quote: fixture sentence saying the level was higher, locator: {section: Results}}
+          - {quote: fixture legend saying the level was lower, locator: {section: Results}}
+        claim_ids: [1]
+    error: ["claims.yaml: $.discrepancies[0].claim_ids[0]", "1 is not of type 'string'"]
+  - rule: a repository statement gives its words
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: paper_vs_repository
+        statements:
+          - {quote: fixture sentence saying the level was higher, locator: {section: Results}}
+          - {repository: GEO, accession: GSE000000, field: fixture field}
+        claim_ids: []
+    error: ["claims.yaml: $.discrepancies[0].statements[1]", "'quote' is a required property"]
+  - rule: a repository statement gives its accession
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: paper_vs_repository
+        statements:
+          - {quote: fixture sentence saying the level was higher, locator: {section: Results}}
+          - {quote: fixture record naming another tissue, repository: GEO, field: fixture field}
+        claim_ids: []
+    error: ["claims.yaml: $.discrepancies[0].statements[1]", "'accession' is a required property"]
+  - rule: a statement's figure or table is not empty
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: within_paper
+        statements:
+          - {quote: fixture sentence saying the level was higher, locator: {section: Results, figure_or_table: ""}}
+          - {quote: fixture legend saying the level was lower, locator: {section: Results}}
+        claim_ids: [K152.c01]
+    error: ["claims.yaml: $.discrepancies[0].statements[0].locator.figure_or_table", "should be non-empty"]
+  - rule: a statement's figure or table is text
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: within_paper
+        statements:
+          - {quote: fixture sentence saying the level was higher, locator: {section: Results, figure_or_table: 1}}
+          - {quote: fixture legend saying the level was lower, locator: {section: Results}}
+        claim_ids: [K152.c01]
+    error: ["claims.yaml: $.discrepancies[0].statements[0].locator.figure_or_table", "1 is not of type 'string'"]
+  - rule: discrepancies is a list
+    file: claims
+    path: [discrepancies]
+    set: {discrepancy_id: K152.d01}
+    error: ["claims.yaml: $.discrepancies", "is not of type 'array'"]
+  - rule: a statement is a mapping, not bare text
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: K152.d01
+        kind: within_paper
+        statements:
+          - fixture sentence saying the level was higher
+          - {quote: fixture legend saying the level was lower, locator: {section: Results}}
+        claim_ids: [K152.c01]
+    error: ["claims.yaml: $.discrepancies[0].statements[0]", "is not of type 'object'"]

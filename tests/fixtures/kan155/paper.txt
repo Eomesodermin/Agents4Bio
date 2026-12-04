@@ -1,0 +1,8 @@
+# Fixture entry paper
+
+## Results
+FAKE_GENE_1 RNA was higher in fixture disease A donors than in fixture healthy donors.
+FAKE_GENE_1 and FAKE_GENE_2 levels rose together across fixture donors.
+Fixture sign A marked fixture disease A in every cohort.
+Higher FAKE_GENE_3 predicted fixture outcome B.
+Fixture cells serve as a model of fixture disease A.

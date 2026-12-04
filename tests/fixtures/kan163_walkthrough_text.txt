@@ -1,0 +1,5 @@
+Illustration Paper (Not a Real Study) - Vellamo and Okafor (2026)
+
+Results
+
+We disrupted Kestrelin-1 in six independent placeholder-L1 dish cultures per group. We used Kestrelin-1-knockout placeholder-L1 cultures as an in-dish model of Veloren syndrome. Loss of Kestrelin-1 raised Orbulin-B mRNA 3.4-fold compared with control cultures (two-sided Welch t-test, p = 0.0008; Figure 2A). Loss of Kestrelin-1 did not change cell viability at 48 hours compared with control cultures (p = 0.64). Adding compound ZV-04 (5 uM for 24 h) reduced swollen vesicle area by 41% in Kestrelin-1-knockout cultures relative to vehicle-treated knockout cultures (two-sided Welch t-test, p = 0.0021; Figure 2C). Differential expression across all 840 synthetic genes appears in Supplementary Table S1 and under invented accession SYN000000.

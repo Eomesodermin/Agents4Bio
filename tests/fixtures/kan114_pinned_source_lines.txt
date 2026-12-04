@@ -1,0 +1,387 @@
+# Lines copied verbatim from the pinned source files named in registry/registry_v1_sources.yaml.
+# Extracted on 2026-12-01 with zcat, awk and grep: whole GTF gene lines, whole gene_info rows, one Ensembl uniprot row,
+# and OBO stanzas (ChEBI stanzas without their property_value lines).
+## file: Mus_musculus.GRCm39.116.gtf.gz
+1	ensembl_havana	gene	153775690	153785469	.	+	.	gene_id "ENSMUSG00000026473"; gene_version "18"; gene_name "Glul"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+2	ensembl_havana	gene	28531061	28581179	.	+	.	gene_id "ENSMUSG00000026812"; gene_version "18"; gene_name "Tsc1"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+X	ensembl_havana	gene	37488520	37545340	.	-	.	gene_id "ENSMUSG00000016534"; gene_version "17"; gene_name "Lamp2"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+3	ensembl_havana	gene	52175757	52260642	.	+	.	gene_id "ENSMUSG00000044167"; gene_version "8"; gene_name "Foxo1"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+4	ensembl_havana	gene	148533015	148642141	.	+	.	gene_id "ENSMUSG00000028991"; gene_version "17"; gene_name "Mtor"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+5	ensembl_havana	gene	30218112	30224979	.	+	.	gene_id "ENSMUSG00000025746"; gene_version "12"; gene_name "Il6"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+5	ensembl_havana	gene	104226288	104262065	.	-	.	gene_id "ENSMUSG00000029309"; gene_version "9"; gene_name "Sparcl1"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+6	ensembl_havana	gene	114620044	114837576	.	+	.	gene_id "ENSMUSG00000030314"; gene_version "18"; gene_name "Atg7"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+7	ensembl_havana	gene	27284378	27340262	.	+	.	gene_id "ENSMUSG00000004056"; gene_version "18"; gene_name "Akt2"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+10	havana	gene	127126698	127129622	.	+	.	gene_id "ENSMUSG00000116429"; gene_version "2"; gene_name "Ddit3"; gene_source "havana"; gene_biotype "protein_coding";
+10	ensembl_havana	gene	115286216	115423685	.	-	.	gene_id "ENSMUSG00000020140"; gene_version "16"; gene_name "Lgr5"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+10	ensembl_havana	gene	127124268	127132163	.	+	.	gene_id "ENSMUSG00000025408"; gene_version "17"; gene_name "Ddit3"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+11	ensembl_havana	gene	119493731	119790402	.	+	.	gene_id "ENSMUSG00000025583"; gene_version "17"; gene_name "Rptor"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+11	ensembl_havana	gene	101176769	101193122	.	-	.	gene_id "ENSMUSG00000035086"; gene_version "15"; gene_name "Becn1"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+11	ensembl_havana	gene	78213619	78218889	.	+	.	gene_id "ENSMUSG00000017390"; gene_version "17"; gene_name "Aldoc"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+12	ensembl_havana	gene	111635789	111639008	.	-	.	gene_id "ENSMUSG00000001270"; gene_version "11"; gene_name "Ckb"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+12	ensembl_havana	gene	103819554	103832088	.	-	.	gene_id "ENSMUSG00000066366"; gene_version "16"; gene_name "Serpina1a"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+12	ensembl_havana	gene	112620248	112645654	.	-	.	gene_id "ENSMUSG00000001729"; gene_version "16"; gene_name "Akt1"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+15	ensembl_havana	gene	6737860	6829882	.	+	.	gene_id "ENSMUSG00000050310"; gene_version "11"; gene_name "Rictor"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+17	ensembl_havana	gene	24814783	24852192	.	-	.	gene_id "ENSMUSG00000002496"; gene_version "12"; gene_name "Tsc2"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+## file: Homo_sapiens.GRCh38.116.gtf.gz
+7	ensembl_havana	gene	97850162	97893143	.	-	.	gene_id "ENSG00000070669"; gene_version "19"; gene_name "ASNS"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+X	ensembl_havana	gene	154428618	154436517	.	+	.	gene_id "ENSG00000071553"; gene_version "20"; gene_name "ATP6AP1"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+X	ensembl_havana	gene	40579372	40607713	.	+	.	gene_id "ENSG00000182220"; gene_version "17"; gene_name "ATP6AP2"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+8	ensembl_havana	gene	103021050	103073683	.	+	.	gene_id "ENSG00000155097"; gene_version "14"; gene_name "ATP6V1C1"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+14	ensembl_havana	gene	94376745	94391024	.	-	.	gene_id "ENSG00000197249"; gene_version "16"; gene_name "SERPINA1"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+14	ensembl_havana	gene	104769348	104799934	.	-	.	gene_id "ENSG00000142208"; gene_version "21"; gene_name "AKT1"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+16	ensembl_havana	gene	67437523	67481227	.	-	.	gene_id "ENSG00000159720"; gene_version "15"; gene_name "ATP6V0D1"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+22	ensembl_havana	gene	39519695	39522690	.	+	.	gene_id "ENSG00000128272"; gene_version "21"; gene_name "ATF4"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+## file: Mus_musculus.gene_info.gz
+10090	11651	Akt1	-	Akt|LTR-akt|PKB|PKB/Akt|PKBalpha|Rac	MGI:MGI:87986|Ensembl:ENSMUSG00000001729|AllianceGenome:MGI:87986	12	12 F1|12 61.2 cM	Akt serine/threonine kinase 1	protein-coding	Akt1	Akt serine/threonine kinase 1	O	RAC-alpha serine/threonine-protein kinase|AKT1 kinase|Akt1m protein|PKB alpha|RAC-PK-alpha|protein kinase B-alpha|proto-oncogene c-AKT|related to A and C kinases|thymoma viral proto-oncogene 1|tumor rejection antigen peptide pRLib	20261123	-
+10090	74370	Rptor	-	4932417H02Rik|Rap|Raptor|mKIAA1303	MGI:MGI:1921620|Ensembl:ENSMUSG00000025583|AllianceGenome:MGI:1921620	11	11 E2|11 83.96 cM	regulatory associated protein of MTOR, complex 1	protein-coding	Rptor	regulatory associated protein of MTOR, complex 1	O	regulatory-associated protein of mTOR|p150 target of rapamycin (TOR)-scaffold protein	20261019	-
+10090	13198	Ddit3	-	AltDDIT3|CHOP-10|CHOP10|chop|gadd153	MGI:MGI:109247|Ensembl:ENSMUSG00000025408|AllianceGenome:MGI:109247	10	10 D3|10 74.5 cM	DNA-damage inducible transcript 3	protein-coding	Ddit3	DNA-damage inducible transcript 3	O	DNA damage-inducible transcript 3 protein|C/EBP homoologous protein 10|C/EBP zeta|CCAAT/enhancer-binding protein homologous protein|DDIT-3|alternative DDIT3 proteins|c/EBP-homologous protein 10|growth arrest and DNA-damage-inducible protein GADD153	20261123	-
+## file: Homo_sapiens.GRCh38.116.uniprot.tsv.gz
+ENSG00000142208	ENST00000554581	ENSP00000451828	P31749	Uniprot/SWISSPROT	DIRECT	100	100	-
+## file: uberon-basic.obo
+id: UBERON:0002108
+name: small intestine
+def: "Subdivision of digestive tract that connects the stomach to the large intestine and is where much of the digestion and absorption of food takes place (with the exception of ruminants). The mammalian small intestine is long and coiled and can be differentiated histologically into: duodenum, jejunem, ileum[WP,cjm,Kardong]." [ISBN:0073040584, Wikipedia:Small_intestine]
+subset: efo_slim
+subset: human_reference_atlas
+subset: major_organ
+subset: organ_slim
+subset: pheno_slim
+subset: uberon_slim
+subset: vertebrate_core
+synonym: "anterior intestine" RELATED []
+synonym: "intestinum tenue" RELATED OMO:0003011 [BTO:0000651, Wikipedia:Small_intestine]
+synonym: "mid intestine" RELATED []
+synonym: "small bowel" EXACT []
+synonym: "small intestine" EXACT []
+xref: AAO:0010397
+xref: BTO:0000651
+xref: CALOHA:TS-0942
+xref: EFO:0000841
+xref: EMAPA:32834
+xref: EV:0100072
+xref: FMA:7200
+xref: GAID:313
+xref: galen:SmallIntestine
+xref: MA:0000337
+xref: MAT:0000047
+xref: MESH:D007421
+xref: MIAA:0000047
+xref: NCIT:C12386
+xref: SCTID:181250005
+xref: TAO:0001323
+xref: UMLS:C0021852 {source="ncithesaurus:Small_Intestine"}
+xref: VHOG:0000055
+xref: Wikipedia:Small_intestine
+xref: XAO:0000130
+xref: ZFA:0001323
+is_a: UBERON:0004921 {order="2", source="cjm"} ! subdivision of digestive tract
+is_a: UBERON:0013765 ! digestive system element
+relationship: part_of UBERON:0000160 ! intestine
+property_value: depiction "http://upload.wikimedia.org/wikipedia/commons/8/82/Stomach_colon_rectum_diagram.svg" xsd:anyURI
+property_value: depiction "https://cdn.humanatlas.io/digital-objects/ref-organ/small-intestine-female/v1.2/assets/3d-vh-f-small-intestine.glb" xsd:anyURI
+property_value: depiction "https://cdn.humanatlas.io/digital-objects/ref-organ/small-intestine-male/v1.2/assets/3d-vh-m-small-intestine.glb" xsd:anyURI
+property_value: external_definition "The terminal region of the mid intestine is comprised of specialized enterocytes that appear to play a role in mucosal immunity. Wallace et al, 2005.[TAO]" xsd:string {date_retrieved="2012-08-14", external_class="TAO:0001323", ontology="TAO", source="ZFIN:curator"}
+property_value: homology_notes "Intestinal surface area also is increased in amphibians and reptiles by internal folds and occasionally by a few villi. The intestine can be divided into a small intestine and a slightly wider large intestine.[well established][VHOG]" xsd:string {date_retrieved="2012-09-17", external_class="VHOG:0000055", ontology="VHOG", source="ISBN:978-0030223693 Liem KF, Bemis WE, Walker WF, Grande L, Functional Anatomy of the Vertebrates: An Evolutionary Perspective (2001) p.566", source="http://bgee.unil.ch/"}
+id: UBERON:0002113
+name: kidney
+def: "A paired organ of the urinary tract that produces urine and maintains bodily fluid homeostasis, blood pressure, pH levels, red blood cell production and skeleton mineralization." [http://anatomy.uams.edu/anatomyhtml/kidney.html, https://www.kidney.org/kidneydisease/top-5-jobs-kidneys-do, PMID:25140012, PMID:35003210, Wikipedia:Kidney]
+subset: efo_slim
+subset: human_reference_atlas
+subset: major_organ
+subset: organ_slim
+subset: pheno_slim
+subset: uberon_slim
+subset: vertebrate_core
+synonym: "reniculate kidney" NARROW SENSU [Wikipedia:Reniculate_kidney]
+xref: AAO:0000250
+xref: BTO:0000671
+xref: CALOHA:TS-0510
+xref: GAID:423
+xref: galen:Kidney
+xref: MAT:0000119
+xref: MESH:D007668
+xref: MIAA:0000119
+xref: UMLS:C0022646 {source="ncithesaurus:Kidney"}
+xref: Wikipedia:Kidney
+xref: XAO:0003267
+is_a: UBERON:0000489 ! cavitated compound organ
+is_a: UBERON:0005172 ! abdomen element
+is_a: UBERON:0015212 ! lateral structure
+relationship: dc-contributor https://orcid.org/0000-0001-7655-4833
+relationship: dc-contributor https://orcid.org/0000-0003-2804-127X
+relationship: develops_from UBERON:0003918 {evidence="definitional"} ! kidney mesenchyme
+relationship: develops_from UBERON:0005095 ! kidney rudiment
+relationship: fma_set_term FMA:264815
+relationship: mutually_spatially_disjoint_with UBERON:0000160 ! intestine
+relationship: part_of UBERON:0011143 {source="FMA"} ! upper urinary tract
+property_value: external_definition "One of either of a pair of structures lying on either side of the dorsal aorta in which fluid balance is regulated and waste is excreted out in the form of urine.[AAO]" xsd:string {date_retrieved="2012-06-20", external_class="AAO:0000250", ontology="AAO", source="AAO:BJB"}
+property_value: has_relational_adjective "renal" xsd:string
+id: UBERON:0002107
+name: liver
+def: "An exocrine gland which secretes bile and functions in metabolism of protein and carbohydrate and fat, synthesizes substances involved in the clotting of the blood, synthesizes vitamin A, detoxifies poisonous substances, stores glycogen, and breaks down worn-out erythrocytes[GO]." [BTO:0000759, Wikipedia:Liver]
+subset: efo_slim
+subset: human_reference_atlas
+subset: major_organ
+subset: organ_slim
+subset: pheno_slim
+subset: uberon_slim
+subset: vertebrate_core
+synonym: "iecur" RELATED OMO:0003011 [Wikipedia:Liver]
+synonym: "jecur" RELATED OMO:0003011 [Wikipedia:Liver]
+xref: AAO:0010111
+xref: BTO:0000759
+xref: CALOHA:TS-0564
+xref: EFO:0000887
+xref: EHDAA2:0000997
+xref: EHDAA:2197
+xref: EMAPA:16846
+xref: EV:0100089
+xref: FMA:7197
+xref: GAID:288
+xref: galen:Liver
+xref: MA:0000358
+xref: MAT:0000097
+xref: MESH:D008099
+xref: MIAA:0000097
+xref: NCIT:C12392
+xref: SCTID:181268008
+xref: TAO:0000123
+xref: UMLS:C0023884 {source="ncithesaurus:Liver"}
+xref: VHOG:0000257
+xref: Wikipedia:Liver
+xref: XAO:0000133
+xref: ZFA:0000123
+is_a: UBERON:0002365 {source="BTO", source="EHDAA2", source="GO-def"} ! exocrine gland
+is_a: UBERON:0004119 ! endoderm-derived structure
+is_a: UBERON:0005172 ! abdomen element
+is_a: UBERON:0006925 ! digestive system gland
+relationship: develops_from UBERON:0004161 {source="EHDAA2"} ! septum transversum
+relationship: develops_from UBERON:0008836 {source="http://www.stembook.org/node/512"} ! liver bud
+relationship: part_of UBERON:0002423 {source="ZFA"} ! hepatobiliary system
+property_value: axiom_lost_from_external_ontology "relationship type change: differentiates_from endoderm (AAO:0000139) CHANGED TO: develops_from endoderm (UBERON:0000925)[AAO]" xsd:string {date_retrieved="2012-06-20", external_class="AAO:0010111", ontology="AAO"}
+property_value: depiction "https://cdn.humanatlas.io/digital-objects/ref-organ/liver-female/v1.2/assets/3d-vh-f-liver.glb" xsd:anyURI
+property_value: depiction "https://cdn.humanatlas.io/digital-objects/ref-organ/liver-male/v1.2/assets/3d-vh-m-liver.glb" xsd:anyURI
+property_value: depiction "https://upload.wikimedia.org/wikipedia/commons/6/64/Leber_Schaf.jpg" xsd:anyURI
+property_value: external_definition "Organ which secretes bile and participates in formation of certain blood proteins.[AAO]" xsd:string {date_retrieved="2012-06-20", external_class="AAO:0010111", ontology="AAO", source="AAO:BJB"}
+property_value: external_ontology_notes "Only ZFA considers this part_of immune system - we weaken this to an overlaps relation, as in general it's only a subset of cells that have clear immune function." xsd:string {external_ontology="ZFA"}
+property_value: function_notes "secretes bile and functions in metabolism of protein and carbohydrate and fat, synthesizes substances involved in the clotting of the blood, synthesizes vitamin A, detoxifies poisonous substances, stores glycogen, and breaks down worn-out erythrocytes[GO]." xsd:string
+property_value: has_relational_adjective "hepatic" xsd:string
+property_value: homology_notes "All vertebrates possess a liver (reference 1); Later in craniate evolution, an anterior gill arch was transformed into jaws, and many new types of feeding subsequently evolved.(...) A liver evolved that, among its many functions, stores considerable energy as glycogen or lipid (reference 2).[well established][VHOG]" xsd:string {date_retrieved="2012-09-17", external_class="VHOG:0000257", ontology="VHOG", source="ISBN:978-0072528305 Kardong KV, Vertebrates: Comparative Anatomy, Function, Evolution (2006) p.526, ISBN:978-0030223693 Liem KF, Bemis WE, Walker WF, Grande L, Functional Anatomy of the Vertebrates: An Evolutionary Perspective (2001) p.43", source="http://bgee.unil.ch/"}
+property_value: taxon_notes "An organ sometimes referred to as a liver is found associated with the digestive tract of the primitive chordate Amphioxus. However, this is an enzyme secreting gland, not a metabolic organ, and it is unclear how truly homologous it is to the vertebrate liver. The zebrafish liver differs from the mammalian liver in that the hepatocytes are not clearly organized in cords or lobules and the typical portal triads are not apparent. In addition, the zebrafish liver does not have Kuppfer cells. Furthermore, a clear distinction can be made between the male and female liver in the adult zebrafish. The female hepatocytes are very basophilic (Figure 15c) as a result of the production of vitellogenin (Van der Ven et al. 2003)." xsd:string
+property_value: taxon_notes "The liver is found in all vertebrates, and is typically the largest visceral organ. Its form varies considerably in different species, and is largely determined by the shape and arrangement of the surrounding organs. Nonetheless, in most species it is divided into right and left lobes; exceptions to this general rule include snakes, where the shape of the body necessitates a simple cigar-like form. The internal structure of the liver is broadly similar in all vertebrates." xsd:string
+## file: cl-basic.obo
+id: CL:0000510
+name: paneth cell
+def: "An epithelial cell found in the basal part of the intestinal glands (crypts of Lieberkuhn) including the appendix. Paneth cells synthesize and secrete lysozyme and cryptdins. Numerous in the deeper parts of the intestinal crypts, particularly in the duodenum, rich in zinc, contain large acidophilic granules, with irregular apical microvilli and prominent membrane-bound vacuoles containing matrix." [GOC:tfm, ISBN:0517223651, MESH:D019879, PMID:29184701, PMID:32308658, PMID:33484640]
+subset: cellxgene_subset
+xref: BTO:0000993
+xref: FMA:62897
+is_a: CL:0000150 ! glandular secretory epithelial cell
+is_a: CL:0000323 ! lysozyme secreting cell
+is_a: CL:0002563 ! intestinal epithelial cell
+property_value: seeAlso "https://cellxgene.cziscience.com/cellguide/CL_0000510" xsd:string {name="paneth cell on CELLxGENE CellGuide"}
+property_value: terms:description "Paneth cells are specialized epithelial cells that are primarily located at the bottom of the crypts of Lieberkühn in the small intestine, where they play a pivotal role in maintaining gut homeostasis. They have also been found in smaller numbers in the colonic crypts and other parts of the gastrointestinal tract. Paneth cells are characterized by large acidophilic granules, which take up most of the cytoplasmic volume, causing the nucleus to be pushed toward the base of the cell.\nPaneth cells function as a part of the innate immune system. The large granules inside the cells are filled with antimicrobial peptides, such as defensins and lysozymes. Upon bacterial intrusion or cellular signaling indicating a potential infection, Paneth cells release the granules containing the antimicrobial substances into the crypt lumen, effectively serving as the first line of defense against bacterial invasion within the gastrointestinal tract. In essence, Paneth cells serve as guardians, protecting the intestinal stem cells from harmful pathogens that may disturb the gut ecosystem.\nIn addition to their primary role in immunity, Paneth cells are also crucial for supporting the stem cell niche in the intestinal crypts. They are located adjacent to Lgr5+ stem cells and secrete various growth factors such as EGF, TGF-alpha, Wnt3, and Notch ligand Dll4. These factors regulate the self-renewal and differentiation of these stem cells, which continuously replenish the intestinal epithelium. Consequently, any abnormality or dysfunction in Paneth cells could lead to a disturbance in gut homeostasis, possibly resulting in various illnesses such as inflammatory bowel disease.\n\n(This extended description was generated by ChatGPT and reviewed by the CellGuide team, who added references, and by the CL editors, who approved it for inclusion in CL. It may contain information that applies only to some subtypes and species, and so should not be considered definitional.)" xsd:string {xref="DOI:10.1007/s00018-002-8412-z", xref="DOI:10.1038/nature09637", xref="DOI:10.1038/nrmicro2546", xref="DOI:10.1146/annurev-physiol-030212-183744", xref="DOI:10.3389/fimmu.2020.00587"}
+id: CL:0000182
+name: hepatocyte
+def: "The main structural component of the liver. They are specialized epithelial cells that are organized into interconnected plates called lobules. Majority of cell population of liver, polygonal in shape, arranged in plates or trabeculae between sinusoids; may have single nucleus or binucleated." [GOC:tfm, http://en.wikipedia.org/wiki/Hepatocyte, ISBN:0412046911, MESH:D022781, PMID:19717280]
+comment: Hepatocytes are reportedly MHC Class I-positive and MHC Class II-positive.
+subset: cellxgene_subset
+subset: human_reference_atlas
+xref: BTO:0000575
+xref: CALOHA:TS-0454
+xref: FMA:14515
+xref: ZFA:0009111 {sssom:mapping_justification="https://w3id.org/semapv/vocab/UnspecifiedMatching"}
+is_a: CL:0000066 ! epithelial cell
+is_a: CL:0000417 ! endopolyploid cell
+relationship: RO:0002202 CL:0005026 ! develops from hepatoblast
+property_value: foaf:depiction "https://cdn.humanatlas.io/digital-objects/2d-ftu/liver-liver-lobule/v1.3/assets/2d-ftu-liver-liver-lobule.png" xsd:string {terms:licence="http://creativecommons.org/licenses/by/4.0/", xref="doi:10.48539/HBM889.CJPK.447"}
+property_value: seeAlso "https://cellxgene.cziscience.com/cellguide/CL_0000182" xsd:string {name="hepatocyte on CELLxGENE CellGuide"}
+property_value: terms:description "Hepatocytes are the major cell type constituting 70-80% of the liver's cytoplasmic mass, playing crucial roles in maintaining the body's metabolic homeostasis. Dimensions of mature hepatocytes typically range from 20 to 30 μm in humans, but size may vary depending on their location within the liver lobule. Hepatocytes are characterized by high biosynthetic, enzymatic, and endocytic activity. They contain abundant mitochondria, smooth and rough endoplasmic reticulum, peroxisomes, lysosomes, and a large nucleus that is often binucleate. \nThe liver consists of three zones - the periportal Zone 1, midzone 2, and pericentral Zone 3 - which have differential nutrient and oxygen status, and damage susceptibility; hepatocytes in the different zones show signifcant functional heterogeneity ('hepatocyte functional zonation'). Hepatocytes are involved in a multitude of critical functions including the metabolism of lipids, carbohydrates, and proteins, the synthesis of serum proteins (e.g., albumin, transferrin, and lipoproteins), the detoxification and excretion of endogenous and exogenous substances, the storage of vitamins and minerals, and the production and secretion of bile. \nHeterocytes demonstrate a remarkable regenerative capacity, which enables the liver to recover from injury and loss of tissue mass. Notably, hepatocytes perform biotransformation with both phase I and phase II enzymes, which modify drugs, xenobiotics, and various substances for elimination from the body. Phase I enzymes, such as cytochrome P450, catalyze both oxidative and reductive reactions of many xenobiotics; many of the products of phase I enzymes are substrates for the phase II enzymes, which catalyze conjugation reactions. \nAlterations in hepatocyte function have significant implications for overall human health and disease. Certain conditions, such as hepatitis, cirrhosis, and liver cancer, can profoundly affect hepatocyte structure and function, thereby disrupting the liver's ability to perform its vital roles within the body. As the primary site for drug metabolism, changes in hepatocyte function can also impact the effectiveness and toxicity of pharmaceuticals. The regenerative ability of hepatocytes makes them valuable cells for liver regenerative medicine and bioartificial liver support systems, and their study has provided significant insights into liver biology and disease.\n\n(This extended description was generated by ChatGPT and reviewed by the CellGuide team, who added references, and by the CL editors, who approved it for inclusion in CL. It may contain information that applies only to some subtypes and species, and so should not be considered definitional.)" xsd:string {xref="DOI:10.1016/j.biocel.2011.11.011", xref="DOI:10.1055/s-2007-1007096", xref="DOI:10.1083/jcb.201903090", xref="DOI:10.1111/j.1439-0396.2007.00752.x"}
+id: CL:0000047
+name: neural stem cell
+def: "An undifferentiated neural cell that originates from the neuroectoderm and has the capacity both to perpetually self-renew without differentiating and to generate multiple central nervous system neuronal and glial cell types." [PMID:30639325]
+subset: cellxgene_subset
+synonym: "neuronal stem cell" EXACT [PMID:16305818]
+synonym: "NSC" EXACT []
+xref: BTO:0002881
+xref: CALOHA:TS-2360
+xref: FMA:86684
+xref: ZFA:0009019 {sssom:mapping_justification="https://w3id.org/semapv/vocab/UnspecifiedMatching"}
+is_a: CL:0002319 ! neural cell
+relationship: RO:0002202 CL:0000133 ! develops from neuroectodermal cell
+## file: efo.obo
+id: efo:EFO_0022944
+name: immunofluorescence assay
+def: "A method using fluorescently labelled antibodies to detect the presence and/or localization of a protein or other molecule within cells or tissues." [] {efo:definition_citation="PMID:36624481"}
+is_a: efo:EFO_0022943 ! immunohistochemistry
+is_a: OBI:0000070 ! assay
+property_value: dc-creator "Zoe May Pendlington" xsd:string
+property_value: dc:date "2025-06-03T10:23:46Z" xsd:dateTime
+## file: chebi.obo.gz
+id: CHEBI:41774
+name: tamoxifen
+alt_id: CHEBI:41767
+alt_id: CHEBI:9396
+subset: 3:STAR
+synonym: "(Z)-2-(4-(1,2-Diphenyl-1-butenyl)phenoxy)-N,N-dimethylethanamine" RELATED [chemidplus]
+synonym: "(Z)-2-(para-(1,2-Diphenyl-1-butenyl)phenoxy)-N,N-dimethylamine" RELATED [chemidplus]
+synonym: "1-p-beta-Dimethylaminoethoxyphenyl-trans-1,2-diphenylbut-1-ene" RELATED [chemidplus]
+synonym: "1-para-beta-Dimethylaminoethoxyphenyl-trans-1,2-diphenylbut-1-ene" RELATED [chemidplus]
+synonym: "2-{4-[(1Z)-1,2-diphenylbut-1-en-1-yl]phenoxy}-N,N-dimethylethanamine" EXACT IUPAC:NAME [IUPAC]
+synonym: "2-{4-[(1Z)-1,2-diphenylbut-1-en-1-yl]phenoxy}-N,N-dimethylethanamine" RELATED IUPAC:NAME [iupac]
+synonym: "Apo-Tamox" RELATED BRAND:NAME [drugbank]
+synonym: "Citofen" RELATED BRAND:NAME [drugbank] {is_obsolete="true"}
+synonym: "Crisafeno" RELATED BRAND:NAME [drugbank]
+synonym: "Diemon" RELATED BRAND:NAME [drugbank]
+synonym: "Gen-Tamoxifen" RELATED BRAND:NAME [drugbank] {is_obsolete="true"}
+synonym: "ICI-47699" RELATED [chembl]
+synonym: "Istubol" RELATED BRAND:NAME [drugbank] {is_obsolete="true"}
+synonym: "Mammaton" RELATED [chembl]
+synonym: "Noltam" RELATED BRAND:NAME [drugbank] {is_obsolete="true"}
+synonym: "Nourytam" RELATED BRAND:NAME [drugbank] {is_obsolete="true"}
+synonym: "Novaldex" RELATED [chembl]
+synonym: "NSC-727681" RELATED [chembl]
+synonym: "Oncomox" RELATED BRAND:NAME [drugbank] {is_obsolete="true"}
+synonym: "Retaxim" RELATED BRAND:NAME [drugbank] {is_obsolete="true"}
+synonym: "Tamofen" RELATED BRAND:NAME [drugbank] {is_obsolete="true"}
+synonym: "Tamone" RELATED BRAND:NAME [drugbank] {is_obsolete="true"}
+synonym: "Tamoplex" RELATED [chembl]
+synonym: "Tamoxasta" RELATED BRAND:NAME [drugbank] {is_obsolete="true"}
+synonym: "Tamoxifen" RELATED [kegg.compound]
+synonym: "tamoxifen" RELATED http://purl.obolibrary.org/obo/chebi/INN [chemidplus]
+synonym: "tamoxifene" RELATED http://purl.obolibrary.org/obo/chebi/INN [chemidplus]
+synonym: "tamoxifeno" RELATED http://purl.obolibrary.org/obo/chebi/INN [chemidplus]
+synonym: "tamoxifenum" RELATED http://purl.obolibrary.org/obo/chebi/INN [chemidplus]
+synonym: "trans-Tamoxifen" RELATED [chemidplus]
+synonym: "Valodex" RELATED BRAND:NAME [drugbank] {is_obsolete="true"}
+synonym: "Zemide" RELATED BRAND:NAME [drugbank] {is_obsolete="true"}
+xref: beilstein:2062020 {source="beilstein"}
+xref: cas:10540-29-1 {source="cas"}
+xref: drugbank:DB00675 {source="drugbank"}
+xref: drugcentral:2561 {source="drugcentral"}
+xref: hmdb:HMDB0014813 {source="hmdb"}
+xref: kegg.compound:C07108 {source="kegg.compound"}
+xref: kegg.drug:D08559 {source="kegg.drug"}
+xref: patent:BE637389 {source="patent"}
+xref: patent:BE678807 {source="patent"}
+xref: patent:US4536516 {source="patent"}
+xref: pubmed:10213372 {source="pubmed"}
+xref: pubmed:10328300 {source="pubmed"}
+xref: pubmed:10447957 {source="pubmed"}
+xref: pubmed:10617675 {source="pubmed"}
+xref: pubmed:10825468 {source="pubmed"}
+xref: pubmed:11141112 {source="pubmed"}
+xref: pubmed:11297454 {source="pubmed"}
+xref: pubmed:11720540 {source="pubmed"}
+xref: pubmed:1322985 {source="pubmed"}
+xref: pubmed:1404234 {source="pubmed"}
+xref: pubmed:14681337 {source="pubmed"}
+xref: pubmed:14709804 {source="pubmed"}
+xref: pubmed:1548683 {source="pubmed"}
+xref: pubmed:1573630 {source="pubmed"}
+xref: pubmed:1738150 {source="pubmed"}
+xref: pubmed:18348622 {source="pubmed"}
+xref: pubmed:1995907 {source="pubmed"}
+xref: pubmed:2033587 {source="pubmed"}
+xref: pubmed:2066987 {source="pubmed"}
+xref: pubmed:2258908 {source="pubmed"}
+xref: pubmed:2296015 {source="pubmed"}
+xref: pubmed:2362268 {source="pubmed"}
+xref: pubmed:2585441 {source="pubmed"}
+xref: pubmed:2769681 {source="pubmed"}
+xref: pubmed:2909731 {source="pubmed"}
+xref: pubmed:2995668 {source="pubmed"}
+xref: pubmed:3016262 {source="pubmed"}
+xref: pubmed:3033242 {source="pubmed"}
+xref: pubmed:3336035 {source="pubmed"}
+xref: pubmed:3411596 {source="pubmed"}
+xref: pubmed:3656352 {source="pubmed"}
+xref: pubmed:3735317 {source="pubmed"}
+xref: pubmed:3761324 {source="pubmed"}
+xref: pubmed:3806590 {source="pubmed"}
+xref: pubmed:3950918 {source="pubmed"}
+xref: pubmed:4045924 {source="pubmed"}
+xref: pubmed:6094812 {source="pubmed"}
+xref: pubmed:6276542 {source="pubmed"}
+xref: pubmed:6431104 {source="pubmed"}
+xref: pubmed:6809943 {source="pubmed"}
+xref: pubmed:6876081 {source="pubmed"}
+xref: pubmed:7057423 {source="pubmed"}
+xref: pubmed:7688593 {source="pubmed"}
+xref: pubmed:7830266 {source="pubmed"}
+xref: pubmed:8201587 {source="pubmed"}
+xref: pubmed:8201601 {source="pubmed"}
+xref: pubmed:8784443 {source="pubmed"}
+xref: pubmed:9003514 {source="pubmed"}
+xref: pubmed:9089332 {source="pubmed"}
+xref: pubmed:9154963 {source="pubmed"}
+xref: pubmed:9216828 {source="pubmed"}
+xref: pubmed:9357519 {source="pubmed"}
+xref: pubmed:9548817 {source="pubmed"}
+xref: pubmed:9784163 {source="pubmed"}
+xref: wikipedia.en:Tamoxifen {source="wikipedia.en"}
+is_a: CHEBI:26776 ! stilbenoid
+is_a: CHEBI:50996 ! tertiary amino compound
+relationship: RO:0000087 CHEBI:22587 ! has role antiviral agent
+relationship: RO:0000087 CHEBI:233423 ! has role antifibrotic agent
+relationship: RO:0000087 CHEBI:35476 ! has role antipsychotic agent
+relationship: RO:0000087 CHEBI:35480 ! has role analgesic
+relationship: RO:0000087 CHEBI:35554 ! has role cardiovascular drug
+relationship: RO:0000087 CHEBI:35610 ! has role antineoplastic agent
+relationship: RO:0000087 CHEBI:35674 ! has role antihypertensive agent
+relationship: RO:0000087 CHEBI:37700 ! has role EC 2.7.11.13 (protein kinase C) inhibitor
+relationship: RO:0000087 CHEBI:48422 ! has role angiogenesis inhibitor
+relationship: RO:0000087 CHEBI:50646 ! has role bone density conservation agent
+relationship: RO:0000087 CHEBI:50739 ! has role estrogen receptor modulator
+relationship: RO:0000087 CHEBI:50792 ! has role estrogen receptor antagonist
+relationship: RO:0000087 CHEBI:50837 ! has role estrogen antagonist
+relationship: RO:0000087 CHEBI:62872 ! has role EC 1.2.3.1 (aldehyde oxidase) inhibitor
+relationship: RO:0000087 CHEBI:64946 ! has role anti-HIV agent
+relationship: RO:0018040 CHEBI:26775 ! has parent hydride stilbene
+id: CHEBI:9168
+name: sirolimus
+alt_id: CHEBI:45276
+alt_id: CHEBI:67812
+def: "A macrolide lactam isolated from <em>Streptomyces hygroscopicus</em> consisting of a 29-membered ring containing 4 <i>trans</i> double bonds, three of which are conjugated. It is an antibiotic, immunosupressive and antineoplastic agent." []
+subset: 3:STAR
+synonym: "(-)-Rapamycin" RELATED [chemidplus]
+synonym: "(1R,9S,12S,15R,16E,18R,19R,21R,23S,24E,26E,28E,30S,32S,35R)-1,18-dihydroxy-12-{(2S)-1-[(1S,3R,4R)-4-hydroxy-3-methoxycyclohexyl]propan-2-yl}-19,30-dimethoxy-15,17,21,23,29,35-hexamethyl-11,36-dioxa-4-azatricyclo[30.3.1.0(4,9)]hexatriaconta-16,24,26,28-tetraene-2,3,10,14,20-pentone" RELATED [iupac]
+synonym: "(3S,6R,7E,9R,10R,12R,14S,15E,17E,19E,21S,23S,26R,27R,34aS)-9,27-dihydroxy-3-{(2R)-1-[(1S,3R,4R)-4-hydroxy-3-methoxycyclohexyl]propan-2-yl}-10,21-dimethoxy-6,8,12,14,20,26-hexamethyl-9,10,12,13,14,21,22,23,24,25,26,27,32,33,34,34a-hexadecahydro-3H-23,27-epoxypyrido[2,1-c][1,4]oxazacyclohentriacontine-1,5,11,28,29(4H,6H,31H)-pentone" EXACT IUPAC:NAME [IUPAC]
+synonym: "(3S,6R,7E,9R,10R,12R,14S,15E,17E,19E,21S,23S,26R,27R,34aS)-9,27-dihydroxy-3-{(2R)-1-[(1S,3R,4R)-4-hydroxy-3-methoxycyclohexyl]propan-2-yl}-10,21-dimethoxy-6,8,12,14,20,26-hexamethyl-9,10,12,13,14,21,22,23,24,25,26,27,32,33,34,34a-hexadecahydro-3H-23,27-epoxypyrido[2,1-c][1,4]oxazacyclohentriacontine-1,5,11,28,29(4H,6H,31H)-pentone" RELATED IUPAC:NAME [iupac]
+synonym: "Antibiotic AY 22989" RELATED [drugbank]
+synonym: "Rapamune" RELATED BRAND:NAME [drugbank]
+synonym: "rapamycin" RELATED [chebi]
+synonym: "Sirolimus" RELATED [kegg.compound]
+synonym: "sirolimus" RELATED http://purl.obolibrary.org/obo/chebi/INN [who_mednet]
+synonym: "sirolimusum" RELATED http://purl.obolibrary.org/obo/chebi/INN [who_mednet]
+xref: cas:53123-88-9 {source="cas"}
+xref: drugbank:DB00877 {source="drugbank"}
+xref: drugcentral:2446 {source="drugcentral"}
+xref: hmdb:HMDB0015015 {source="hmdb"}
+xref: kegg.compound:C07909 {source="kegg.compound"}
+xref: kegg.drug:D00753 {source="kegg.drug"}
+xref: knapsack:C00018055 {source="knapsack"}
+xref: lipidmaps:LMPK06000003 {source="lipidmaps"}
+xref: pdb-ccd:RAP {source="pdb-ccd"}
+xref: pubmed:19587680 {source="pubmed"}
+xref: pubmed:22960739 {source="pubmed"}
+xref: pubmed:22981852 {source="pubmed"}
+xref: pubmed:22984623 {source="pubmed"}
+xref: pubmed:24341993 {source="pubmed"}
+xref: pubmed:24409289 {source="pubmed"}
+xref: reaxys:5848501 {source="reaxys"}
+xref: wikipedia.en:Rapamycin {source="wikipedia.en"}
+is_a: CHEBI:145565 ! macrolide lactam
+is_a: CHEBI:25698 ! ether
+is_a: CHEBI:26979 ! organic heterotricyclic compound
+is_a: CHEBI:35681 ! secondary alcohol
+is_a: CHEBI:3992 ! cyclic ketone
+is_a: CHEBI:59770 ! cyclic acetal
+is_a: CHEBI:87113 ! antibiotic antifungal drug
+relationship: RO:0000087 CHEBI:149553 ! has role anticoronaviral agent
+relationship: RO:0000087 CHEBI:176497 ! has role geroprotector
+relationship: RO:0000087 CHEBI:35610 ! has role antineoplastic agent
+relationship: RO:0000087 CHEBI:35705 ! has role immunosuppressive agent
+relationship: RO:0000087 CHEBI:36047 ! has role antibacterial drug
+relationship: RO:0000087 CHEBI:68481 ! has role mTOR inhibitor
+relationship: RO:0000087 CHEBI:76969 ! has role bacterial metabolite

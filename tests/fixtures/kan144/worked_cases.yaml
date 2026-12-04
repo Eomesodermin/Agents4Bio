@@ -1,0 +1,109 @@
+# The worked cases A to J of the design note (docs/schema_design_claims.md, "Lost findings written in the proposed
+# form"), copied as the note writes them with one change: case A's quote is a placeholder (the project stores no
+# paper text beyond quotes already in an entry). Case C is written to Writing Rule 13, not as the note writes it: the
+# knockout background is a lasting cell line, so it is the model of the claim's context (rule 10), the rescuing
+# overexpression is the subject (rule 8), and rescued_by is not used. Case D sits in that model's context, which the
+# note does not show. Case F keeps the phase on comparison.time, which Writing Rule 7 reads as the time of
+# measurement. Each case names the record in valid_entry/ that writes it out in full as version 0.2.
+A:
+  file: experiments
+  list: models
+  key: model_id
+  as_written:
+    - model_id: m_electroporation
+      taxon: NCBITaxon:10090
+      perturbations: [{action: knockout, entity: {kind: gene, id: ENSMUSG00000002496, label: Tsc2}}]
+      delivery: {mode: site_delivered, site: [{kind: anatomy, id: UBERON:0004922, label: postnatal subventricular zone}]}
+      models_disease: [{disease: {kind: disease, id: MONDO:0001734, label: tuberous sclerosis}, quote: "PLACEHOLDER: the authors' sentence presenting this system as a model of the disease"}]
+    - model_id: m_nestin_cre
+      taxon: NCBITaxon:10090
+      perturbations: [{action: knockout, entity: {kind: gene, id: ENSMUSG00000002496, label: Tsc2}}]
+      delivery: {mode: conditional, driver: {label: "Nestin-CreERT2, tamoxifen", cell_type: [{kind: cell_type, id: CL:0000047, label: neural stem cell}]}}
+      models_disease: []
+B:
+  file: experiments
+  list: contexts
+  key: context_id
+  as_written:
+    - context_id: ctx_vsvz_striatum
+      taxon: NCBITaxon:10090
+      model_id: m_electroporation
+      anatomy: [{kind: anatomy, id: UBERON:0004922, label: ventricular-subventricular zone}, {kind: anatomy, id: UBERON:0002435, label: striatum}]
+      cell_type: []
+C:
+  file: claims
+  list: claims
+  claim_id: FIX.cC
+  as_written:
+    - subject: {action: overexpression, entity: {kind: gene, id: ENSG00000143367, label: TUFT1}}
+      predicate: increases
+      object: {kind: measured_outcome, label: tumour sphere formation}
+D:
+  file: claims
+  list: claims
+  claim_id: FIX.cD
+  as_written:
+    - subject: {action: knockout, entity: {kind: rna, id: ENSG00000278768, label: BACE1-AS}}
+      predicate: decreases
+      object: {kind: gene, id: ENSG00000143367, label: TUFT1}
+      conditions:
+        - {role: via, entity: {kind: rna, label: miR-214-3p}}
+E:
+  file: claims
+  list: claims
+  claim_id: FIX.cE
+  as_written:
+    - subject: {action: treatment, entity: {kind: chemical, label: soticlestat}}
+      predicate: decreases
+      object: {kind: measured_outcome, label: extracellular glutamate}
+      conditions:
+        - {role: under, entity: {action: treatment, entity: {kind: chemical, label: potassium chloride}, dose: {value: 100, unit: mM}}}
+        - {role: abolished_by, entity: {action: treatment, entity: {kind: chemical, label: TBOA}, dose: {value: 10, unit: µM}}}
+F:
+  file: claims
+  list: claims
+  claim_id: FIX.cF
+  as_written:
+    - subject: {action: treatment, entity: {kind: chemical, id: CHEBI:44616, label: 4-hydroxytamoxifen}}
+      predicate: decreases
+      object: {kind: measured_outcome, label: IC50, measures: {kind: chemical, label: napabucasin}}
+      comparison: {type: two_group, comparator: {label: cells never given tamoxifen}, time: {label: growth-impeded phase}}
+      significance: significant
+G:
+  file: claims
+  list: claims
+  claim_id: FIX.cG
+  as_written:
+    - subject: {action: treatment, entity: {kind: other, label: Gansui Banxia decoction, description: a herbal decoction of several plants}}
+      predicate: increases
+      object: {kind: measured_outcome, label: urine volume}
+      comparison: {type: two_group, comparator: {label: the same decoction without kansui}}
+H:
+  file: claims
+  list: claims
+  claim_id: FIX.cH
+  as_written:
+    - subject: {action: treatment, entity: {kind: chemical, label: soticlestat}}
+      predicate: increases
+      direction: increase
+      object: {kind: measured_outcome, label: Y-maze alternation}
+      significance: not_significant
+I:
+  file: claims
+  list: claims
+  claim_id: FIX.cI
+  as_written:
+    - subject: {action: treatment, entity: {kind: exposure, label: hypoxia}}
+      predicate: increases
+      object:
+        kind: protein
+        label: AKT
+        form: {modifications: [{type: phosphorylation, residue: S, position: 473}]}
+J:
+  file: claims
+  list: claims
+  claim_id: FIX.cJ
+  as_written:
+    - subject: {kind: gene_set, label: genes differing between the species, defined_as: genes differing between the two species in both environments}
+      predicate: enriched_in
+      object: {kind: pathway_or_process, label: photosynthetic electron transport}

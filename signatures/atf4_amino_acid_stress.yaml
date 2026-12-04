@@ -1,0 +1,10 @@
+signature_id: "SIG:ATF4_TARGETS_V1"
+name: "Canonical ATF4 target gene set v1"
+taxon: "NCBITaxon:10090"
+license: "CC0-1.0"
+source: "Curated pilot seed (Asns, Gdf15, Fgf21, Slc7a5 — Ensembl GRCm39 verified)"
+members:
+  - {feature_id: "ENSMUSG00000029752", weight: 1.0}
+  - {feature_id: "ENSMUSG00000038508", weight: 1.0}
+  - {feature_id: "ENSMUSG00000030827", weight: 1.0}
+  - {feature_id: "ENSMUSG00000040010", weight: 1.0}

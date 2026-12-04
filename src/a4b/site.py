@@ -1,0 +1,2097 @@
+"""Static preview site: one self-contained HTML page per disease, built around an interactive map.
+
+The page is built in three layers, kept apart so the look can change without touching the rules:
+1. Rules (`_check_view`, `_Sources`, `_refuse_demo`, `quote_permitted`, the plain-language tables): every row of every
+   part of a disease view is checked against the layers the build may show, and every source is looked up in the
+   licence table, before anything is written. A value with no plain-language text stops the build.
+2. The page model (`page_model`): one JSON-ready structure of plain-text strings, map nodes and edges with their
+   evidence panels, and the rows of the detail tables. The map layout (`layout`) is computed here, deterministically.
+3. Rendering (`render_disease_page` and the CSS and SCRIPT constants): HTML from the model. Every data string is
+   escaped for where it lands; the inline JSON is escaped for a script block; the script places text with textContent.
+
+The default build shows the open layer only. With share-alike, the open view gives every count and row, and the
+combined view adds only its share-alike rows, each marked.
+"""
+
+from __future__ import annotations
+
+import collections
+import csv
+import html
+import json
+import math
+import re
+import shutil
+import tempfile
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from a4b.compiler import dataset_ids_seen, normal_claim_rows
+from a4b.disease_view import GENE_ORDER_BASIS, NO_GENE_OBSERVED, OBSERVED, disease_view, load_entries
+from a4b.imports import load_licence_table, normalise_curie
+from a4b.normaliser import check_unique_paper_ids, entry_version, read_entry
+from a4b.registry import Registry, find_repo_root
+from a4b.schema_v02 import REGISTRY_TYPE_BY_KIND, fixed_list
+
+SITE_NAME = "Agents for Biology"
+PREVIEW_MARK = "Preview · unverified"
+CAVEAT = ("Research material, not medical advice. Everything here is a preview: claims from papers have not been "
+          "checked by anyone, and the page may be wrong.")
+PROJECT_LICENCE = "CC BY 4.0"
+CODE_LICENCE = "MIT"
+OPEN, SHARE_ALIKE = "open_core", "share_alike"
+QUOTE_LICENCES = frozenset({"cc-by-2.0", "cc-by-2.5", "cc-by-3.0", "cc-by-4.0", "cc-by", "cc0-1.0", "cc0"})
+ROBOTS_TXT = "User-agent: *\nDisallow: /\n"
+PMC_URL = "https://pmc.ncbi.nlm.nih.gov/articles/{}/"
+MAP_GENES = 40
+DMIN = 24.0
+
+# Plain-language tables: every internal value shown to a reader goes through one of these, and a missing key fails.
+LAYER_LABELS = {OPEN: "Open", SHARE_ALIKE: "Share-alike"}
+SOURCE_NAMES = {
+    "eva": "ClinVar, germline (via EVA)", "eva_somatic": "ClinVar, somatic (via EVA)",
+    "uniprot_variants": "UniProt, variants", "uniprot_literature": "UniProt, literature",
+    "aact": "AACT (ClinicalTrials.gov)", "ema": "European Medicines Agency", "pmda": "PMDA (Japan)",
+    "impc": "IMPC (mouse phenotypes)", "DICE": "DICE", "clinical_precedence": "Open Targets clinical precedence",
+    "tabula_sapiens": "Tabula Sapiens", "PRIDE": "PRIDE", "ttd": "Therapeutic Target Database",
+    "open_targets": "Open Targets overall association score",
+}
+EXTRA_SOURCES = {
+    "open_targets": {"name_on_licence_page": "Open Targets", "licence_as_read": "CC0 1.0", "licence_layer": OPEN,
+                     "url": "https://platform-docs.opentargets.org/licence",
+                     "note": "Combines the scores of the other sources; it is shown only where every source it "
+                             "combines may be shown"},
+}
+ORTHOLOG_KINDS = {"one2one": "one-to-one ortholog", "one2many": "one-to-many ortholog",
+                  "many2one": "many-to-one ortholog", "many2many": "many-to-many ortholog",
+                  "type_not_given": "ortholog (type not given)"}
+LINK_TYPES = {"subject_perturbation": "the claim perturbs this gene",
+              "object_gene_associated": "this gene is the outcome in the claim",
+              OBSERVED: "measured in patients, samples or models with this disease, not an experiment on this gene"}
+PREDICATES = {
+    "increases": "increases", "decreases": "decreases", "required_for": "is required for",
+    "sufficient_for": "is sufficient for", "no_effect_on": "has no effect on",
+    "positively_associated_with": "is positively associated with",
+    "negatively_associated_with": "is negatively associated with", "differs_between": "changes",
+    "not_associated_with": "is not associated with", "binds": "binds", "modifies": "modifies",
+    "localizes_to": "localizes to", "marker_of": "is a marker of", "expressed_in": "is expressed in",
+    "component_of": "is a component of", "predicts": "predicts", "mediates": "mediates", "moderates": "moderates",
+    "under_selection_in": "is under selection in", "conserved_across": "is conserved across",
+    "gained_in": "is gained in", "lost_in": "is lost in", "associated_with": "is associated with",
+    "enriched_in": "is enriched in", "precedes": "precedes", "occurs_in": "occurs in",
+}
+DESCRIPTIVE = frozenset({"expressed_in", "marker_of", "component_of", "localizes_to", "under_selection_in",
+                         "conserved_across", "gained_in", "lost_in"})
+DIRECTIONS = {"increase": "an increase", "decrease": "a decrease", "bidirectional": "in both directions",
+              "null": "no change", "present": "present", "not_stated": "direction not stated"}
+CONSISTENT = {"increases": {"increase"}, "decreases": {"decrease"}, "no_effect_on": {"null"}}
+DIRECTION_GLYPHS = {"increase": "+", "decrease": "−", "null": "0", "bidirectional": "±", "present": "•"}
+NOT_RECORDED = "not_recorded"
+SIGNIFICANCE = {"significant": "significant, as the authors report it",
+                "not_significant": "not significant, as the authors report it",
+                "nominal": "significant before the authors' correction for multiple tests, not after it",
+                "asserted_without_test": "called significant by the authors, with no test named",
+                "not_tested": "not tested", "not_reported": "tested, with the result not given",
+                NOT_RECORDED: "no significance recorded"}
+CLAIM_TYPES = {"quantitative_result": "result, with numbers", "qualitative_result": "result, without numbers",
+               "interpretation": "the authors' interpretation, not a direct result",
+               "hypothesis": "a hypothesis, not a result", "method": "a statement about method"}
+CLAIM_PREFIX = {"interpretation": "The authors interpret: ", "hypothesis": "The authors propose, as a hypothesis: "}
+STRENGTHS = {"causal": "stated as cause and effect", "associational": "stated as an association",
+             "descriptive": "stated as a description"}
+CERTAINTIES = {"demonstrated": "the authors say it is shown", "suggested": "the authors say it is suggested",
+               "speculated": "the authors speculate"}
+QUALIFIERS = {"assay_level": "measured as", "cell_population": "in", "percent_marker_positive":
+              "percent of cells positive for the marker", "increased": "number increased", "threshold": "threshold",
+              "cultures_per_genotype": "cultures per genotype", "clusters": "clusters"}
+STAGES = {"UNKNOWN": "stage not known", "PRECLINICAL": "preclinical", "PHASE_1": "phase 1", "PHASE_1_2": "phase 1/2",
+          "PHASE_2": "phase 2", "PHASE_2_3": "phase 2/3", "PHASE_3": "phase 3", "PHASE_4": "phase 4",
+          "APPROVAL": "approved", "WITHDRAWN": "withdrawn"}
+ACTIONS = {"INHIBITOR": "inhibitor", "ANTAGONIST": "antagonist", "AGONIST": "agonist", "MODULATOR": "modulator",
+           "NEGATIVE ALLOSTERIC MODULATOR": "negative allosteric modulator",
+           "POSITIVE ALLOSTERIC MODULATOR": "positive allosteric modulator", "BLOCKER": "blocker",
+           "ACTIVATOR": "activator", "PARTIAL AGONIST": "partial agonist", "INVERSE AGONIST": "inverse agonist",
+           "OPENER": "opener", "BINDING AGENT": "binding agent", "DEGRADER": "degrader", "STABILISER": "stabiliser",
+           "RELEASING AGENT": "releasing agent", "CROSS-LINKING AGENT": "cross-linking agent",
+           "ANTISENSE INHIBITOR": "antisense inhibitor", "RNAI INHIBITOR": "RNA interference inhibitor",
+           "DISRUPTING AGENT": "disrupting agent", "HYDROLYTIC ENZYME": "hydrolytic enzyme",
+           "MODULATOR ": "modulator", "OTHER": "other action"}
+MODEL_SYSTEMS = {
+    "human_in_vivo": "human, in vivo", "human_primary_ex_vivo": "human primary cells, ex vivo",
+    "human_organoid_or_stem": "human organoid or stem cells", "human_cell_line": "human cell line",
+    "animal_in_vivo": "animal, in vivo", "animal_primary_ex_vivo": "animal primary cells, ex vivo",
+    "animal_cell_line": "animal cell line", "cell_free": "cell-free system", "in_silico": "computational model",
+}
+NOT_LINKED_REASONS = (
+    (r"subject type is .* not a perturbation", "The claim's subject is not a perturbation."),
+    (r"perturbation subject has no target", "The claim names no perturbed gene."),
+    (r".* is not a gene in the registry", "The perturbed target is not a gene the registry knows."),
+    (r".* has no human ortholog in the registry and is not itself associated with .*",
+     "The perturbed gene has no human ortholog in the registry and is not itself associated with this disease."),
+    (r"none of .* is associated with .*",
+     "Neither the perturbed gene nor its human orthologs are associated with this disease in the databases used here."),
+    (re.escape(NO_GENE_OBSERVED),
+     "The claim is an observation, and neither of its two ends is a gene, RNA or protein the registry knows."),
+    (r"an observation on .*: neither these genes nor their human orthologs are associated with .*",
+     "The claim is an observation in this disease, on genes the databases used here do not associate with it."),
+)
+NODE_TYPES = {"disease": "the disease", "gene": "a gene", "drug": "a drug", "tissue": "a tissue",
+              "cell_type": "a cell type", "readout": "what a perturbed gene changes", "paper": "a paper read here"}
+EDGE_KINDS = {"association": "gene associated with the disease in databases (thicker: higher score)",
+              "claim": "claim from a paper, not yet verified (+ increases, − decreases, 0 no effect found, "
+                       "± both directions, • present)",
+              "drug_target": "drug acts on gene", "drug_disease": "drug linked to the disease by trials or approvals"}
+UNRESOLVED = "UNRESOLVED:"
+
+
+def plain(table: dict[str, str], key: Any, what: str) -> str:
+    if not isinstance(key, str) or key not in table:
+        raise ValueError(f"no plain-language text for {what} {key!r}; add it to the tables in site.py")
+    return table[key]
+
+
+def quote_permitted(licence: Any) -> bool:
+    """Whether the licence lets the site quote the paper. A trailing note in brackets, as Europe PMC often adds
+    ("CC BY 4.0 (Creative Commons ...)"), is not part of the licence's name."""
+    if not isinstance(licence, str):
+        return False
+    name = re.sub(r"\s*\([^()]*\)\s*$", "", licence.strip())
+    return re.sub(r"[\s_]+", "-", name.lower()) in QUOTE_LICENCES
+
+
+def drug_name(name: Any) -> str:
+    if not isinstance(name, str) or not name:
+        return "no name given"
+    return name.capitalize() if re.fullmatch(r"[A-Z]+( [A-Z]+)*", name) else name
+
+
+def grade_phrase(grade: str, symbol: str) -> str:
+    if grade == "same_gene":
+        return f"human {symbol} itself"
+    m = re.fullmatch(r"ortholog_(.+?)(_low_confidence)?", grade)
+    if not m:
+        raise ValueError(f"no plain-language text for link grade {grade!r}; add it to the tables in site.py")
+    return f"{plain(ORTHOLOG_KINDS, m.group(1), 'ortholog type')} of human {symbol}" + (
+        " (low confidence)" if m.group(2) else "")
+
+
+def not_linked_reason(reason: str) -> str:
+    for pattern, text in NOT_LINKED_REASONS:
+        if re.fullmatch(pattern, reason):
+            return text
+    raise ValueError(f"no plain-language text for the reason {reason!r}; add it to NOT_LINKED_REASONS in site.py")
+
+
+def _n(n: int, word: str, plural: str | None = None) -> str:
+    return f"{n} {word if n == 1 else (plural or word + 's')}"
+
+
+# ---------------------------------------------------------------- rules
+
+
+def _demo_root() -> Path:
+    return (find_repo_root(Path(__file__).resolve().parent) / "examples").resolve()
+
+
+def _refuse_demo(papers_root: Path) -> None:
+    """Refuse any entry under examples/, any copy of a demo entry (same paper ID) and any entry marked as demo."""
+    demo_root = _demo_root()
+    demo_ids = {str(yaml.safe_load(p.read_text(encoding="utf-8")).get("paper_id"))
+                for p in demo_root.rglob("paper.yaml")}
+    for p in sorted(papers_root.resolve().rglob("paper.yaml")):
+        doc = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        contributor = (doc.get("provenance") or {}).get("contributor") if isinstance(doc, dict) else None
+        if (demo_root == p.resolve().parent or demo_root in p.resolve().parents or contributor == "demo_seed"
+                or str(doc.get("paper_id")) in demo_ids):
+            raise ValueError(f"{p.parent} is a demo entry; the site never renders demo entries")
+
+
+def _stage_views(views_dir: Path, names: list[str], staging: Path) -> Path:
+    for name in names:
+        src = views_dir / f"edges_{name}.sqlite"
+        if not src.is_file():
+            raise FileNotFoundError(f"{src} is missing")
+        shutil.copyfile(src, staging / src.name)
+    return staging
+
+
+def _walk_rows(obj: Any, path: str = ""):
+    """Every dict in a view with the path to it, skipping a source's free-form detail."""
+    if isinstance(obj, dict):
+        yield path, obj
+        for k, v in obj.items():
+            if k not in ("detail", "other_views"):
+                yield from _walk_rows(v, f"{path}.{k}")
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            yield from _walk_rows(v, f"{path}[{i}]")
+
+
+def _non_finite(obj: Any, path: str = "view"):
+    """Yield the path of every NaN or infinite number anywhere in obj."""
+    if isinstance(obj, float) and not math.isfinite(obj):
+        yield path
+    elif isinstance(obj, dict):
+        for k, v in obj.items():
+            yield from _non_finite(v, f"{path}.{k}")
+    elif isinstance(obj, (list, tuple)):
+        for i, v in enumerate(obj):
+            yield from _non_finite(v, f"{path}[{i}]")
+
+
+def _check_view(view: dict[str, Any], allowed: tuple[str, ...], table: dict[str, dict[str, str]]) -> None:
+    """Every layer named anywhere in the view is one the build may show, every source is in the licence table
+    under a layer the build may show, and every number is finite."""
+    bad = [x for x in view["layers"] if x not in allowed]
+    if bad:
+        raise ValueError(f"view {view['view']!r} declares layers {bad}; only {list(allowed)} may be rendered")
+    for path in _non_finite(view):
+        raise ValueError(f"{path} of view {view['view']!r} is not a finite number; a page cannot show it")
+    for path, d in _walk_rows(view):
+        layers = ([d["licence_layer"]] if "licence_layer" in d else []) + list(d.get("licence_layers") or [])
+        for layer in layers:
+            if layer not in allowed:
+                raise ValueError(f"row {path} of view {view['view']!r} is in layer {layer!r}; only {list(allowed)} "
+                                 "may be rendered")
+        sources = ([d["source"]] if "source" in d else []) + list(d.get("sources") or [])
+        for s in sources:
+            if s not in table:
+                raise ValueError(f"source {s!r} at {path} is not in open_targets_sources.tsv; add it before building")
+            if table[s]["licence_layer"] not in allowed:
+                raise ValueError(f"source {s!r} at {path} of view {view['view']!r} is listed under layer "
+                                 f"{table[s]['licence_layer']!r} in the licence table; only {list(allowed)} may be "
+                                 "rendered")
+
+
+class _Sources:
+    """The licence table, and the sources a page has used."""
+
+    def __init__(self, table: dict[str, dict[str, str]]):
+        self.table, self.used = table, {}
+
+    def use(self, source_id: str, layer: str) -> str:
+        if source_id not in self.table:
+            raise ValueError(f"source {source_id!r} is not in open_targets_sources.tsv; add it before building")
+        self.used.setdefault(source_id, set()).add(layer)
+        return self.name(source_id)
+
+    def name(self, source_id: str) -> str:
+        row = self.table[source_id]
+        if source_id in SOURCE_NAMES:
+            return SOURCE_NAMES[source_id]
+        if row["name_on_licence_page"] in ("", "(not listed)"):
+            raise ValueError(f"source {source_id!r} has no display name; add it to SOURCE_NAMES in site.py")
+        return row["name_on_licence_page"]
+
+    def terms(self, source_id: str) -> str:
+        return self.table[source_id]["licence_as_read"]
+
+
+def _source_table() -> dict[str, dict[str, str]]:
+    return load_licence_table() | EXTRA_SOURCES
+
+
+# ---------------------------------------------------------------- claims as sentences
+
+
+def _paper_info(entries: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    info = {}
+    for en in entries:
+        doc = yaml.safe_load((Path(en["dir"]) / "paper.yaml").read_text(encoding="utf-8"))
+        pmcid = doc.get("pmcid")
+        doi = doc.get("doi")
+        if isinstance(pmcid, str) and re.fullmatch(r"PMC\d+", pmcid):
+            url = PMC_URL.format(pmcid)
+        elif isinstance(doi, str) and re.fullmatch(r"10\.\d{4,9}/[A-Za-z0-9._;()/:-]+", doi):
+            url = "https://doi.org/" + doi
+        else:
+            url = None
+        title = doc.get("title")
+        info[en["paper_id"]] = {
+            "title": _clean_title(title) if isinstance(title, str) and title.strip() else "untitled paper",
+            "year": doc.get("year") if isinstance(doc.get("year"), int) else None,
+            "licence": doc.get("license"), "retracted": doc.get("retracted") is True, "url": url,
+            "contexts": en["contexts"], "claims": {c["claim_id"]: c for c in en["claims"]}}
+    return info
+
+
+def _clean_title(title: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]*>", "", html.unescape(title))).strip()
+
+
+def _term(reg: Registry, term_id: Any) -> tuple[str, bool]:
+    """A term's readable name and whether it has a registry ID."""
+    if not isinstance(term_id, str) or not term_id:
+        return "an outcome that is not specified", False
+    if term_id.startswith(UNRESOLVED):
+        return term_id[len(UNRESOLVED):], False
+    term = reg.get(term_id)
+    return (term["name"], True) if term else (term_id, False)
+
+
+def _as_recorded(c: dict[str, Any]) -> dict[str, Any]:
+    """A claim's direction and significance as normalised, each with its plain-language label."""
+    sig = c["significance"]
+    return {"direction": c["direction"], "direction_label": plain(DIRECTIONS, c["direction"], "direction"),
+            "significance": sig,
+            "significance_label": plain(SIGNIFICANCE, NOT_RECORDED if sig is None else sig, "significance")}
+
+
+def _qualifier_text(qualifiers: Any) -> str:
+    if not isinstance(qualifiers, dict) or not qualifiers:
+        return ""
+    return " [" + "; ".join(f"{plain(QUALIFIERS, k, 'qualifier')}: {v}" for k, v in qualifiers.items()) + "]"
+
+
+def _perturbation(reg: Registry, end: dict[str, Any]) -> tuple[str, str, bool]:
+    """A perturbation as text (<action> of <target>), its target's name, and whether the target has a registry ID."""
+    target_text, has_id = _term(reg, end.get("target"))
+    kind = end.get("kind") if isinstance(end.get("kind"), str) and end.get("kind") else "perturbation"
+    return f"{kind} of {target_text}", target_text, has_id
+
+
+def claim_sentence(reg: Registry, claim: dict[str, Any]) -> tuple[str, list[str]]:
+    """One claim as a sentence that says no more than the claim, and the marks that go with it."""
+    subj, obj, pred, direction = claim["subject"], claim["object"], claim["predicate"], claim["direction"]
+    phrase = plain(PREDICATES, pred, "predicate")
+    dir_text = plain(DIRECTIONS, direction, "direction")
+    if obj.get("type") == "perturbation":
+        obj_text, obj_name, obj_has_id = _perturbation(reg, obj)
+    else:
+        obj_text, obj_has_id = _term(reg, obj.get("id"))
+        obj_name = obj_text
+    marks = ["not yet verified"]
+    no_id = [] if obj_has_id else [obj_name]
+    if subj.get("type") == "perturbation":
+        pert, target_text, has_id = _perturbation(reg, subj)
+        if not has_id:
+            no_id.append(target_text)
+        if pred in DESCRIPTIVE:
+            text = (f"With {pert}, the paper records {obj_text} as present" if pred == "expressed_in"
+                    and direction == "present" else
+                    f"With {pert}, the paper records the relation “{phrase}” for {obj_text} ({dir_text})")
+        else:
+            text = f"{pert[0].upper()}{pert[1:]} {phrase} {obj_text}"
+    else:
+        subj_text, has_id = _term(reg, subj.get("id"))
+        if not has_id:
+            no_id.append(subj_text)
+        text = f"{subj_text} {phrase} {obj_text}"
+    if pred in CONSISTENT and direction not in CONSISTENT[pred]:
+        text += f" (recorded direction: {dir_text})"
+        marks.append("predicate and recorded direction disagree")
+    elif pred not in CONSISTENT and pred not in DESCRIPTIVE and direction in ("bidirectional", "increase", "decrease"):
+        text += f" ({dir_text})"
+    text += _qualifier_text(claim.get("qualifiers"))
+    prefix = CLAIM_PREFIX.get(claim["claim_type"], "")
+    if not prefix and claim["author_certainty"] == "speculated":
+        prefix = "The authors speculate: "
+    text = prefix + text + "."
+    marks += [plain(CLAIM_TYPES, claim["claim_type"], "claim type"),
+              plain(STRENGTHS, claim["asserted_strength"], "asserted strength"),
+              plain(CERTAINTIES, claim["author_certainty"], "author certainty")]
+    marks += [f"“{t}” has no registry ID yet" for t in dict.fromkeys(no_id)]
+    return text, marks
+
+
+# ---------------------------------------------------------------- the export: checked, structured page data
+
+SCHEMA_VERSION = "0.1"
+SCHEMA_FILE = Path(__file__).with_name("site_export.schema.json")
+NO_ID_SUFFIX = " has no registry ID yet"
+DISAGREE = "predicate and recorded direction disagree"
+MODELLED_IN_NOTE = "The disease view does not yet record where a disease is modelled; this list is always empty."
+
+
+def _scalar(v: Any) -> Any:
+    if isinstance(v, float) and not math.isfinite(v):
+        raise ValueError(f"{v!r} is not a finite number; a page cannot show it")
+    return v if isinstance(v, (str, int, float, bool)) or v is None else str(v)
+
+
+class _Export:
+    """Builds the structured export for one disease; every source and layer goes through one place."""
+
+    def __init__(self, reg: Registry, papers: dict[str, dict[str, Any]], sources: _Sources):
+        self.reg, self.papers, self.src = reg, papers, sources
+        self.claims = {cid: (pid, c) for pid, p in papers.items() for cid, c in p["claims"].items()}
+
+    def layer(self, layer: str) -> dict[str, str]:
+        return {"layer": layer, "layer_label": plain(LAYER_LABELS, layer, "layer")}
+
+    def source(self, source_id: str, layer: str) -> dict[str, Any]:
+        name = self.src.use(source_id, layer)
+        return {"source": source_id, "source_name": name, **self.layer(layer), "licence": self.src.terms(source_id)}
+
+    def qualifiers(self, q: Any) -> list[dict[str, Any]]:
+        if not isinstance(q, dict):
+            return []
+        return [{"key": k, "label": plain(QUALIFIERS, k, "qualifier"), "value": _scalar(v)} for k, v in q.items()]
+
+    def claim(self, claim_id: str, layer: str, linked: bool, reason: str | None = None) -> dict[str, Any]:
+        pid, c = self.claims[claim_id]
+        p = self.papers[pid]
+        sentence, marks = claim_sentence(self.reg, c)
+        loc = c["locator"]
+        where = ", ".join(x for x in (loc.get("section"), loc.get("figure_or_table")) if isinstance(x, str) and x)
+        rec = {"claim_id": claim_id, "paper_id": pid, "sentence": sentence,
+               "status": CLAIM_VERIFICATION_CODE, "status_label": "not yet verified",
+               "claim_type": c["claim_type"], "claim_type_label": plain(CLAIM_TYPES, c["claim_type"], "claim type"),
+               "asserted_strength": c["asserted_strength"],
+               "asserted_strength_label": plain(STRENGTHS, c["asserted_strength"], "asserted strength"),
+               "author_certainty": c["author_certainty"],
+               "author_certainty_label": plain(CERTAINTIES, c["author_certainty"], "author certainty"),
+               "predicate": c["predicate"], "predicate_label": plain(PREDICATES, c["predicate"], "predicate"),
+               "direction": c["direction"], "direction_label": plain(DIRECTIONS, c["direction"], "direction"),
+               "direction_disagrees": DISAGREE in marks,
+               "terms_without_id": [m[1:-len(NO_ID_SUFFIX) - 1] for m in marks if m.endswith(NO_ID_SUFFIX)],
+               "qualifiers": self.qualifiers(c.get("qualifiers")),
+               "locator": {"section": _scalar(loc.get("section")), "figure_or_table": _scalar(loc.get("figure_or_table"))},
+               "where": where or "not recorded", "paper_retracted": p["retracted"], "linked": linked,
+               **self.layer(layer)}
+        quote = loc.get("quote")
+        if isinstance(quote, str) and quote and quote_permitted(p["licence"]):
+            rec["quote"] = quote
+        else:
+            rec["quote_withheld"] = ("no quote was recorded" if not (isinstance(quote, str) and quote) else
+                                     "the paper's licence ("
+                                     + (p["licence"] if isinstance(p["licence"], str) else "not recorded")
+                                     + ") does not permit reuse of its text")
+        if reason is not None:
+            rec["not_linked_reason"] = reason
+        return rec
+
+
+CLAIM_VERIFICATION_CODE = "unverified"
+
+
+def _sa_extras(combined: dict[str, Any] | None) -> dict[str, Any]:
+    """The share-alike rows of the combined view, by part."""
+    out = {"gene_edges": {}, "drugs": {}, "links": [], "regulation": [], "tissue": [], "cell_type": []}
+    if combined is None:
+        return out
+    for g in combined["parts"]["genes_associated"]["rows"]:
+        rows = [x for x in g["edges"] if x["licence_layer"] == SHARE_ALIKE]
+        if rows:
+            out["gene_edges"][g["gene_id"]] = {"gene": g, "edges": rows}
+    for d in combined["parts"]["drugs"]["rows"] + combined["drugs_linked_without_target"]:
+        targets = [t for t in d.get("targets", []) if t["licence_layer"] == SHARE_ALIKE]
+        links = [x for x in d["disease_links"] if x["licence_layer"] == SHARE_ALIKE]
+        if targets or links:
+            out["drugs"][d["drug_id"]] = {"drug_id": d["drug_id"], "name": d["name"], "targets": targets,
+                                          "disease_links": links}
+    out["links"] = [lk for lk in combined["links"] if lk["licence_layer"] == SHARE_ALIKE]
+    out["regulation"] = [r for r in combined["parts"]["genes_regulating"]["rows"] if r["licence_layer"] == SHARE_ALIKE]
+    for kind, key in (("tissue", "tissues_affected"), ("cell_type", "cell_types_affected")):
+        part = combined["parts"][key]
+        out[kind] = [r for r in part["rows"] + part["studied_no_effect"] if r["licence_layer"] == SHARE_ALIKE]
+    return out
+
+
+def site_data(view: dict[str, Any], combined: dict[str, Any] | None, papers: dict[str, dict[str, Any]],
+              reg: Registry, sources: _Sources) -> dict[str, Any]:
+    """The checked, structured content of one disease page, ready for JSON (see site_export.schema.json).
+
+    Both views are checked with `_check_view` first. Every row carries its layer; raw codes travel with a
+    plain-language label. With share-alike, counts and rows come from the open view and the combined view adds only
+    its share-alike rows. Nothing here is HTML."""
+    _check_view(view, (OPEN,), sources.table)
+    if combined is not None:
+        _check_view(combined, (OPEN, SHARE_ALIKE), sources.table)
+    x = _Export(reg, papers, sources)
+    sa = _sa_extras(combined)
+
+    genes, by_id = [], {}
+    for i, g in enumerate(view["parts"]["genes_associated"]["rows"]):
+        rec = {"gene_id": g["gene_id"], "symbol": g["symbol"] or "no symbol given", "rank": i + 1,
+               "in_open_sources": True, "rows": list(g["edges"]), "linked_claims": g["linked_claims"],
+               "order_score": g["order_score"], "order_source": g["order_source"]}
+        genes.append(rec)
+        by_id[g["gene_id"]] = rec
+    for gid, extra in sa["gene_edges"].items():
+        if gid not in by_id:
+            by_id[gid] = {"gene_id": gid, "symbol": extra["gene"]["symbol"] or "no symbol given", "rank": None,
+                          "in_open_sources": False, "rows": [], "linked_claims": [], "order_score": None,
+                          "order_source": None}
+            genes.append(by_id[gid])
+        by_id[gid]["rows"] += extra["edges"]
+
+    links = view["links"] + sa["links"]
+    claim_layer: dict[str, str] = {}
+    claim_genes: dict[str, set[str]] = {}
+    for lk in links:
+        claim_genes.setdefault(lk["claim_id"], set()).add(lk["human_gene_id"])
+        claim_layer[lk["claim_id"]] = OPEN if claim_layer.get(lk["claim_id"]) == OPEN else lk["licence_layer"]
+    claims = [x.claim(cid, claim_layer[cid], True) for cid in sorted(claim_genes)]
+    claims += [x.claim(c["claim_id"], OPEN, False, not_linked_reason(c["reason"])) for c in view["claims_not_linked"]
+               if c["claim_id"] not in claim_genes]
+
+    drugs: dict[str, dict[str, Any]] = {}
+    for d in view["parts"]["drugs"]["rows"] + view["drugs_linked_without_target"]:
+        drugs[d["drug_id"]] = {"drug_id": d["drug_id"], "name": drug_name(d["name"]), "name_as_given": d["name"],
+                               "in_open_sources": True, "targets": list(d.get("targets", [])),
+                               "disease_links": list(d["disease_links"])}
+    for did, d in sa["drugs"].items():
+        drugs.setdefault(did, {"drug_id": did, "name": drug_name(d["name"]), "name_as_given": d["name"],
+                               "in_open_sources": False, "targets": [], "disease_links": []})
+        drugs[did]["targets"] += d["targets"]
+        drugs[did]["disease_links"] += d["disease_links"]
+    drug_list = sorted(drugs.values(), key=lambda d: (d["name"].lower(), d["drug_id"]))
+
+    # the map
+    nodes: dict[str, dict[str, Any]] = {}
+    edges: list[dict[str, Any]] = []
+
+    def node(key: str, ntype: str, label: str, ref: dict[str, Any], **extra) -> str:
+        nodes.setdefault(key, {"key": key, "type": ntype, "label": label, "ref": ref, "associated": True, **extra})
+        return key
+
+    def edge(a: str, b: str, kind: str, layer: str, **extra) -> dict[str, Any]:
+        rec = {"source": a, "target": b, "kind": kind, **x.layer(layer), "share_alike": layer == SHARE_ALIKE, **extra}
+        edges.append(rec)
+        return rec
+
+    disease = node("disease", "disease", view["disease_name"], {"disease_id": view["disease_id"]})
+    target_ids = {t["gene_id"] for d in drug_list for t in d["targets"]}
+    with_claims = {g["gene_id"] for g in genes if g["linked_claims"]} | {gid for s in claim_genes.values() for gid in s}
+    must = [g for g in genes if g["in_open_sources"] and (g["gene_id"] in with_claims or g["gene_id"] in target_ids)]
+    must += [g for g in genes if not g["in_open_sources"]]
+    fill = [g for g in genes if g["in_open_sources"] and g not in must][:max(0, MAP_GENES - len(must))]
+    drawn = sorted(must + fill, key=lambda g: (g["rank"] is None, g["rank"] or 0, g["gene_id"]))
+    n_open = sum(g["in_open_sources"] for g in genes)
+    n_rest = n_open - sum(g["in_open_sources"] for g in drawn)
+    for g in drawn:
+        k = node(f"g:{g['gene_id']}", "gene", g["symbol"], {"gene_id": g["gene_id"]})
+        for layer in (OPEN, SHARE_ALIKE):
+            if any(r["licence_layer"] == layer for r in g["rows"]):
+                edge(disease, k, "association", layer, gene_id=g["gene_id"], weight=round(float(g["order_score"] or 0), 4))
+    if n_rest:
+        node("more", "more", f"{n_rest} more genes", {"table": "genes"}, n=n_rest)
+    observed = {lk["claim_id"] for lk in links if lk["link_type"] == OBSERVED}
+    for cid in sorted(claim_genes):
+        pid = x.claims[cid][0]
+        pk = node(f"p:{pid}", "paper", papers[pid]["title"], {"paper_id": pid})
+        for gid in sorted(claim_genes[cid]):
+            if f"g:{gid}" in nodes:
+                same = [e for e in edges if e["source"] == pk and e["target"] == f"g:{gid}"
+                        and e.get("observed", False) == (cid in observed)]
+                if same:
+                    same[0]["claim_ids"].append(cid)
+                else:
+                    edge(pk, f"g:{gid}", "claim", claim_layer[cid], claim_ids=[cid],
+                         **({"observed": True} if cid in observed else {}))
+    regulation = []
+    for r in view["parts"]["genes_regulating"]["rows"] + sa["regulation"]:
+        name, has_id = (r["object_name"], True) if r["object_name"] else _term(reg, r["object_id"])
+        rk = node(f"r:{r['object_id']}", "readout", name, {"readout_id": _scalar(r["object_id"])}, has_id=has_id)
+        regulation.append({
+            "readout": {"id": _scalar(r["object_id"]), "name": name, "has_registry_id": has_id, "type": r["object_type"]},
+            "perturbed_gene": {"id": r["perturbed_gene_id"], "name": r["perturbed_gene_name"]},
+            "perturbation_kind": r["perturbation_kind"], "disease_genes": list(r["disease_genes"]),
+            "gene_grades": [{"grade": gr, "label": grade_phrase(gr, ", ".join(r["disease_genes"]))}
+                            for gr in r["gene_grades"]],
+            "predicate": r["predicate"], "predicate_label": plain(PREDICATES, r["predicate"], "predicate"),
+            "direction": r["direction"], "direction_label": plain(DIRECTIONS, r["direction"], "direction"),
+            "studied_no_effect": r["studied_no_effect"], "qualifiers": x.qualifiers(r["qualifiers"]),
+            "claim_ids": list(r["claim_ids"]), **x.layer(r["licence_layer"]), "_node": rk})
+        for sym in r["disease_genes"]:
+            g = next((g for g in drawn if g["symbol"] == sym), None)
+            if g is not None:
+                edge(f"g:{g['gene_id']}", rk, "claim", r["licence_layer"], claim_ids=list(r["claim_ids"]),
+                     direction=r["direction"])
+    tissues = {}
+    for kind, key, label in (("tissue", "tissues_affected", "tissue"), ("cell_type", "cell_types_affected", "cell type")):
+        part = view["parts"][key]
+        groups = {"affected": [], "studied_no_effect": []}
+        for r in part["rows"] + part["studied_no_effect"] + sa[kind]:
+            tk = node(f"t:{r['term_id']}", kind, r["term_name"], {"term_id": r["term_id"]})
+            no = r["relation"] != "affects"
+            groups["studied_no_effect" if no else "affected"].append(
+                {"term_id": r["term_id"], "name": r["term_name"], "claim_ids": list(r["claim_ids"]),
+                 **x.layer(r["licence_layer"]), "_node": tk})
+            edge(disease, tk, "claim", r["licence_layer"], claim_ids=list(r["claim_ids"]),
+                 **({"direction": "null"} if no else {}))
+        tissues[kind] = {**groups, "modelled_in": [], "modelled_in_note": MODELLED_IN_NOTE}
+        if not groups["affected"]:
+            tissues[kind]["empty_reason"] = _why_no_row(view, kind, label)
+    for d in drug_list:
+        dk = node(f"d:{d['drug_id']}", "drug", d["name"], {"drug_id": d["drug_id"]})
+        for layer in (OPEN, SHARE_ALIKE):
+            if any(r["licence_layer"] == layer for r in d["disease_links"]):
+                edge(dk, disease, "drug_disease", layer, drug_id=d["drug_id"])
+        for t in d["targets"]:
+            gk = f"g:{t['gene_id']}"
+            if gk not in nodes:
+                node(gk, "gene", t["symbol"] or t["gene_id"], {"gene_id": t["gene_id"]}, associated=False)
+            edge(dk, gk, "drug_target", t["licence_layer"], drug_id=d["drug_id"], gene_id=t["gene_id"])
+
+    order = {"disease": 0, "gene": 1, "more": 2, "readout": 3, "paper": 4, "tissue": 5, "cell_type": 6, "drug": 7}
+    rank = {f"g:{g['gene_id']}": (g["rank"] or 10 ** 6) for g in genes}
+    keys = sorted(nodes, key=lambda k: (order[nodes[k]["type"]], not nodes[k]["associated"], rank.get(k, 0),
+                                        nodes[k]["label"].lower(), k))
+    ids = {k: f"n{i}" for i, k in enumerate(keys)}
+    pos = layout(nodes, [{**e, "sa": e["share_alike"]} for e in edges], keys)
+    sa_drugs = {e["source"] for e in edges if e["share_alike"] and e["source"].startswith("d:")}
+    map_nodes = []
+    for k in keys:
+        n = nodes[k]
+        px, py, angle = pos[k]
+        rec = {"id": ids[k], "type": n["type"], "type_label": TYPE_LABELS[n["type"]], "label": n["label"],
+               "x": round(px, 1), "y": round(py, 1), "associated": n["associated"], "share_alike": k in sa_drugs,
+               "ref": n["ref"]}
+        if angle is not None:
+            rec["angle"] = round(angle, 4)
+        map_nodes.append(rec)
+    map_edges = [{"id": f"e{i}", **{kk: v for kk, v in e.items() if kk not in ("source", "target")},
+                  "kind_label": EDGE_KINDS[e["kind"]].split(" (")[0], "source": ids[e["source"]],
+                  "target": ids[e["target"]]} for i, e in enumerate(edges)]
+
+    def gene_out(g: dict[str, Any]) -> dict[str, Any]:
+        out = {"gene_id": g["gene_id"], "symbol": g["symbol"], "rank": g["rank"], "in_open_sources": g["in_open_sources"],
+               "sources": [{**x.source(r["source"], r["licence_layer"]), "score": r["score"],
+                            "relationship_type": r["relationship_type"], "release": r["release"]} for r in g["rows"]],
+               "linked_claims": [{"claim_id": c["claim_id"], "link_type": c["link_type"],
+                                  "link_type_label": plain(LINK_TYPES, c["link_type"], "link type"),
+                                  "grade": c["grade"], "grade_label": grade_phrase(c["grade"], g["symbol"]),
+                                  "status": c["status"], "status_label": "proposed link",
+                                  **(_as_recorded(c) if c["link_type"] == OBSERVED else {})}
+                                 for c in g["linked_claims"]],
+               "node": ids.get(f"g:{g['gene_id']}")}
+        if g["order_source"] is not None:
+            out["order"] = {"score": g["order_score"], "source": g["order_source"],
+                            "source_name": sources.name(g["order_source"])}
+        return out
+
+    def drug_out(d: dict[str, Any]) -> dict[str, Any]:
+        return {"drug_id": d["drug_id"], "name": d["name"], "name_as_given": d["name_as_given"],
+                "in_open_sources": d["in_open_sources"], "node": ids[f"d:{d['drug_id']}"],
+                "targets": [{"gene_id": t["gene_id"], "symbol": t["symbol"], "action": t["action"],
+                             "action_label": plain(ACTIONS, t["action"], "drug action"),
+                             "associated_with_disease": bool(t["target_associated_in_view"] or t["gene_id"] in by_id),
+                             **x.source(t["source"], t["licence_layer"])} for t in d["targets"]],
+                "disease_links": [{**x.source(r["source"], r["licence_layer"]), "stages": list(r["clinical_stages"] or []),
+                                   "stage_labels": [plain(STAGES, s, "trial stage") for s in r["clinical_stages"] or []]}
+                                  for r in d["disease_links"]]}
+
+    genes_out = [gene_out(g) for g in genes]
+    drugs_out = [drug_out(d) for d in drug_list]
+    for c in claims:
+        for lk in links:
+            if lk["claim_id"] == c["claim_id"]:
+                sources.use(lk["assertion"]["source"], lk["licence_layer"])
+    sa_sources = sorted({s for s, layers in sources.used.items() if SHARE_ALIKE in layers})
+    for r in regulation:
+        r["node"] = ids[r.pop("_node")]
+    for t in tissues.values():
+        for group in ("affected", "studied_no_effect"):
+            for r in t[group]:
+                r["node"] = ids[r.pop("_node")]
+    here = {c["claim_id"] for c in claims}
+    data = {
+        "schema_version": SCHEMA_VERSION,
+        "disease": {"id": view["disease_id"], "name": view["disease_name"]},
+        "build": {"layers": [OPEN] + ([SHARE_ALIKE] if combined is not None else []),
+                  "share_alike": combined is not None},
+        "stats": {"genes_associated": n_open, "claims_from_papers": view["n_claims_linked"],
+                  "papers_read": view["n_papers"], "drugs": sum(d["in_open_sources"] for d in drug_list),
+                  "tissues_and_cell_types": len(tissues["tissue"]["affected"]) + len(tissues["cell_type"]["affected"])},
+        "share_alike_additions": {"genes": len(genes) - n_open, "drugs": sum(not d["in_open_sources"] for d in drug_list)},
+        "coverage": {"genes_with_claims": sum(1 for g in genes if g["in_open_sources"] and g["gene_id"] in with_claims),
+                     "genes_associated": n_open},
+        "gene_order": {"basis": GENE_ORDER_BASIS, "genes_without_score": sum(g["order_source"] is None for g in genes)},
+        "genes": genes_out, "regulation": regulation,
+        **({} if regulation else {"regulation_empty_reason": _why_no_row(view, "tissue", "effect")}), "tissues": tissues, "drugs": drugs_out, "claims": claims,
+        "entry_problem_claims": sorted({p["claim_id"] for p in view["entry_problems"]}),
+        "papers": [{"paper_id": pid, "title": p["title"], "year": p["year"], "url": _href(p["url"]),
+                    "licence": p["licence"] if isinstance(p["licence"], str) else None,
+                    "quotes_permitted": quote_permitted(p["licence"]), "retracted": p["retracted"],
+                    "claims_on_page": len(here & set(p["claims"])), "claims_in_paper": len(p["claims"])}
+                   for pid, p in sorted(papers.items())],
+        "sources": [{"source": "project", "source_name": "Claims, links and records written for this project",
+                     "licence": PROJECT_LICENCE, "layers": [OPEN], "layer_labels": [LAYER_LABELS[OPEN]], "url": None,
+                     "note": "The project's own contributions"}]
+                   + [{"source": s, "source_name": sources.name(s), "licence": sources.terms(s),
+                       "layers": sorted(sources.used[s], key=(OPEN, SHARE_ALIKE).index),
+                       "layer_labels": [LAYER_LABELS[l] for l in sorted(sources.used[s], key=(OPEN, SHARE_ALIKE).index)],
+                       "url": _href(sources.table[s]["url"]), "note": sources.table[s].get("note") or ""}
+                      for s in sorted(sources.used, key=lambda s: sources.name(s).lower())],
+        "share_alike_sources": [{"source": s, "source_name": sources.name(s), "licence": sources.terms(s)}
+                                for s in sa_sources],
+        "map": {"layout": LAYOUT, "max_associated_genes": MAP_GENES, "genes_not_drawn": n_rest,
+                "selection": _selection_text(drawn, [g for g in genes if g["gene_id"] in with_claims], target_ids,
+                                             n_rest, genes),
+                "nodes": map_nodes, "edges": map_edges},
+    }
+    data["map"]["frame"] = _frame(map_nodes, data["share_alike_sources"])
+    return data
+
+
+def _selection_text(drawn, with_claims, target_ids, n_rest, genes) -> str:
+    n_claim = sum(1 for g in drawn if g in with_claims)
+    n_target = sum(1 for g in drawn if g["gene_id"] in target_ids and g["in_open_sources"])
+    n_fill = sum(1 for g in drawn if g["in_open_sources"]) - len({g["gene_id"] for g in drawn if g["in_open_sources"] and (
+        g in with_claims or g["gene_id"] in target_ids)})
+    return (f"The map draws every gene with a claim from a paper read here ({n_claim}), every associated gene a listed "
+            f"drug acts on ({n_target}), and then the next strongest genes ({n_fill}), up to {MAP_GENES} associated "
+            f"genes, ranked by the {GENE_ORDER_BASIS}. "
+            + (f"The other {n_rest} associated genes are in the gene table. " if n_rest else "")
+            + "Genes a drug acts on that the databases do not associate with the disease are drawn hollow.")
+
+
+# ---------------------------------------------------------------- layout
+
+
+def _spread(desired: list[float], gap: float) -> list[float]:
+    """Positions on a line, in the order given, at least gap apart and as close to the desired values as possible."""
+    blocks: list[list[float]] = []  # [start, count, sum of (desired - offset)]
+    for i, d in enumerate(desired):
+        blocks.append([i, 1, d])
+        while len(blocks) > 1:
+            s1, c1, t1 = blocks[-2]
+            s2, c2, t2 = blocks[-1]
+            if t1 / c1 + c1 * gap <= t2 / c2:
+                break
+            blocks[-2] = [s1, c1 + c2, t1 + t2 - c2 * c1 * gap]
+            blocks.pop()
+    out = []
+    for s, c, t in blocks:
+        out += [t / c + j * gap for j in range(int(c))]
+    return out
+
+
+def _ring(items: list[tuple[str, float]], radius: float, lo: float | None = None,
+          hi: float | None = None) -> tuple[dict[str, float], float]:
+    """Angles for items on a ring, near their desired angles, at least DMIN apart; grows the radius when needed.
+    With lo and hi, items are spread evenly over that arc instead."""
+    if not items:
+        return {}, radius
+    while True:
+        gap = DMIN / radius * 1.05
+        if lo is not None:
+            span = hi - lo
+            step = span / len(items)
+            if step >= gap:
+                return {k: lo + step * (i + 0.5) for i, (k, _) in enumerate(items)}, radius
+        else:
+            srt = sorted(items, key=lambda kv: (kv[1] % (2 * math.pi), kv[0]))
+            angles = [a % (2 * math.pi) for _, a in srt]
+            if len(srt) * gap <= 2 * math.pi:
+                gaps = [angles[i + 1] - angles[i] for i in range(len(angles) - 1)]
+                gaps.append(angles[0] + 2 * math.pi - angles[-1])
+                cut = (max(range(len(gaps)), key=lambda i: (gaps[i], -i)) + 1) % len(angles)
+                order = srt[cut:] + srt[:cut]
+                line = [order[0][1] % (2 * math.pi)]
+                for _, a in order[1:]:
+                    a = a % (2 * math.pi)
+                    while a < line[-1]:
+                        a += 2 * math.pi
+                    line.append(a)
+                placed = _spread(line, gap)
+                if placed[-1] - placed[0] <= 2 * math.pi - gap:
+                    return {k: p for (k, _), p in zip(order, placed)}, radius
+        radius *= 1.15
+
+
+LAYOUT = "columns"
+COLUMNS = {"disease": 0, "tissue": 1, "cell_type": 1, "gene": 2, "more": 2, "drug": 3, "readout": 4, "paper": 4}
+COLUMN_LABELS = ("Disease", "Tissues and cell types", "Genes", "Drugs", "What perturbing a gene changes; papers")
+COLUMN_GAP, ROW_GAP = 270.0, 24.0
+
+
+def layout(nodes: dict[str, dict[str, Any]], edges: list[dict[str, Any]],
+           keys: list[str]) -> dict[str, tuple[float, float, float | None]]:
+    """Positions for every node from the layout named by LAYOUT ("columns", the default, or "radial")."""
+    return (layout_columns if LAYOUT == "columns" else layout_radial)(nodes, edges, keys)
+
+
+def _check_apart(pos: dict[str, tuple], keys: list[str]) -> None:
+    missing = set(keys) - set(pos)
+    if missing:
+        raise ValueError(f"layout has no place for nodes {sorted(missing)}")
+    pts = [(k, pos[k][0], pos[k][1]) for k in keys]
+    for i, (a, xa, ya) in enumerate(pts):
+        for b, xb, yb in pts[i + 1:]:
+            if math.hypot(xa - xb, ya - yb) < DMIN:
+                raise ValueError(f"layout put {a} and {b} closer than {DMIN}")
+
+
+def layout_columns(nodes: dict[str, dict[str, Any]], edges: list[dict[str, Any]],
+                   keys: list[str]) -> dict[str, tuple[float, float, None]]:
+    """Positions (x, y, None) in five columns, left to right: the disease; tissues and cell types; genes; drugs;
+    readouts and papers. Genes keep the order of keys (associated genes by rank, then the "more genes" node, then genes
+    not associated with the disease). Every other node sits as near as it can to the mean height of the nodes it links
+    to, at least ROW_GAP from its column neighbours. Drugs with a share-alike row sit together below the other drugs.
+    The same input gives the same positions."""
+    by_type: dict[str, list[str]] = {}
+    for k in keys:
+        by_type.setdefault(nodes[k]["type"], []).append(k)
+    neighbours: dict[str, list[str]] = {k: [] for k in keys}
+    sa_nodes = set()
+    for ed in edges:
+        neighbours[ed["source"]].append(ed["target"])
+        neighbours[ed["target"]].append(ed["source"])
+        if ed.get("sa"):
+            sa_nodes |= {ed["source"], ed["target"]}
+    pos: dict[str, tuple[float, float, None]] = {}
+    genes = ([k for k in by_type.get("gene", []) if nodes[k].get("associated", True)] + by_type.get("more", []))
+    others = [k for k in by_type.get("gene", []) if not nodes[k].get("associated", True)]
+    y = 0.0
+    for i, k in enumerate(genes + others):
+        if others and k == others[0]:
+            y += ROW_GAP
+        pos[k] = (COLUMNS["gene"] * COLUMN_GAP, y, None)
+        y += ROW_GAP
+    centre = (y - ROW_GAP) / 2 if genes or others else 0.0
+    for k in by_type.get("disease", []):
+        pos[k] = (0.0, centre, None)
+
+    def want(k: str) -> float:
+        ys = [pos[n][1] for n in neighbours[k] if n in pos and nodes[n]["type"] != "disease"]
+        return sum(ys) / len(ys) if ys else centre
+
+    def column(ks: list[str], col: int, floor: float | None = None) -> None:
+        if not ks:
+            return
+        ordered = sorted(ks, key=lambda k: (want(k), keys.index(k)))
+        placed = _spread([want(k) for k in ordered], ROW_GAP)
+        shift = max(0.0, floor - placed[0]) if floor is not None else 0.0
+        for k, yy in zip(ordered, placed):
+            pos[k] = (col * COLUMN_GAP, yy + shift, None)
+
+    column(by_type.get("tissue", []) + by_type.get("cell_type", []), 1)
+    column(by_type.get("readout", []) + by_type.get("paper", []), 4)
+    drugs = by_type.get("drug", [])
+    plain_drugs = [k for k in drugs if k not in sa_nodes]
+    sa_drugs = [k for k in drugs if k in sa_nodes]
+    column(plain_drugs, 3)
+    floor = max((pos[k][1] for k in plain_drugs), default=None)
+    column(sa_drugs, 3, None if floor is None else floor + 3 * ROW_GAP)
+    _check_apart(pos, keys)
+    return pos
+
+
+def layout_radial(nodes: dict[str, dict[str, Any]], edges: list[dict[str, Any]],
+                  keys: list[str]) -> dict[str, tuple[float, float, float]]:
+    """Positions (x, y, angle) for every node on rings, the same for the same input.
+
+    The disease sits at the centre. Drugs with no target, tissues and cell types sit on an inner ring. Associated genes
+    sit on the main ring in rank order, clockwise from the top, skipping a gap at the bottom that holds
+    drugs whose targets are not associated with the disease. Genes not associated with the disease sit on a ring
+    outside the main one, and readouts, papers and drugs with targets on the outermost ring, each near the genes it
+    links to. Every ring keeps its nodes at least DMIN apart, and rings are further apart than that."""
+    by_type: dict[str, list[str]] = {}
+    for k in keys:
+        by_type.setdefault(nodes[k]["type"], []).append(k)
+    neighbours: dict[str, list[str]] = {k: [] for k in keys}
+    for e in edges:
+        neighbours[e["source"]].append(e["target"])
+        neighbours[e["target"]].append(e["source"])
+    targeted = {e["source"] for e in edges if e["kind"] == "drug_target"}
+
+    pos: dict[str, tuple[float, float, float]] = {k: (0.0, 0.0, 0.0) for k in by_type.get("disease", [])}
+    main = [k for k in by_type.get("gene", []) if nodes[k].get("associated")] + by_type.get("more", [])
+    main_arc = (0.0, 1.6 * math.pi)
+    inner = ([k for k in by_type.get("drug", []) if k not in targeted] + by_type.get("tissue", [])
+             + by_type.get("cell_type", []))
+    r_inner = 150.0
+    inner_angles, r_inner = _ring([(k, 0.0) for k in inner], r_inner, -math.pi, math.pi)
+    r_main = max(320.0, r_inner + 190.0)
+    main_angles, r_main = _ring([(k, 0.0) for k in main], r_main, *main_arc)
+    main_angles = {k: a if a < 0.8 * math.pi else a + 0.4 * math.pi for k, a in main_angles.items()}
+
+    def mean_angle(angles: list[float], default: float) -> float:
+        if not angles:
+            return default
+        return math.atan2(sum(math.sin(a) for a in angles), sum(math.cos(a) for a in angles))
+
+    drugs_t = [k for k in by_type.get("drug", []) if k in targeted]
+    unassoc_drugs = [k for k in drugs_t if not any(n in main_angles for n in neighbours[k])]
+    bottom = (0.8 * math.pi, 1.2 * math.pi)
+    slot = {k: bottom[0] + (bottom[1] - bottom[0]) * (i + 0.5) / len(unassoc_drugs)
+            for i, k in enumerate(unassoc_drugs)}
+    drug_want = {k: slot.get(k, mean_angle([main_angles[n] for n in neighbours[k] if n in main_angles], math.pi))
+                 for k in drugs_t}
+    second = [k for k in by_type.get("gene", []) if not nodes[k].get("associated")]
+    second_want = [(k, mean_angle([drug_want[n] for n in neighbours[k] if n in drug_want], math.pi)) for k in second]
+    r_second = r_main + 170.0
+    second_angles, r_second = _ring(second_want, r_second)
+    outer_want = []
+    for k in by_type.get("readout", []) + by_type.get("paper", []):
+        outer_want.append((k, mean_angle([main_angles[n] for n in neighbours[k] if n in main_angles], 0.0)))
+    for k in drugs_t:
+        near = [main_angles.get(n, second_angles.get(n)) for n in neighbours[k]]
+        outer_want.append((k, mean_angle([a for a in near if a is not None], drug_want[k])))
+    r_outer = (r_second if second_angles else r_main) + 170.0
+    outer_angles, r_outer = _ring(outer_want, r_outer)
+
+    for angles, r in ((inner_angles, r_inner), (main_angles, r_main), (second_angles, r_second),
+                      (outer_angles, r_outer)):
+        for k, a in angles.items():
+            pos[k] = (r * math.sin(a), -r * math.cos(a), a)
+    _check_apart(pos, keys)
+    return pos
+
+
+# ---------------------------------------------------------------- rendering
+
+
+def e(value: Any) -> str:
+    return html.escape("" if value is None else str(value), quote=True)
+
+
+def _href(url: Any) -> str | None:
+    """A URL safe for an href: https only, or an anchor on the page."""
+    if isinstance(url, str) and (re.fullmatch(r"https://[A-Za-z0-9.-]+(/[A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]*)?", url)
+                                 or re.fullmatch(r"#[A-Za-z0-9_-]+", url)):
+        return url
+    return None
+
+
+def _link(url: Any, text: str) -> str:
+    h = _href(url)
+    return f'<a href="{e(h)}">{e(text)}</a>' if h else e(text)
+
+
+def json_for_script(obj: Any) -> str:
+    """JSON text that is safe inside a script element."""
+    text = json.dumps(obj, ensure_ascii=False, sort_keys=False, separators=(",", ":"), allow_nan=False)
+    return (text.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
+            .replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"))
+
+
+TOKENS = """
+:root{color-scheme:light dark;
+--bg:#FAF9F5;--inset:#F2F0E8;--line:#DDD9CE;--fg:#1A1916;--mute:#636058;--accent:#1E4D3B;
+--down:#1D5B8C;--up:#B54526;--ok-fg:#1E6B45;--ok-bg:#EAF4EE;--prop-fg:#8A5A00;--prop-bg:#FDF6E3;
+--bad-fg:#A3262A;--bad-bg:#FBEAEA;--focus:#1D5B8C;--edge:#A8A397;
+--c-disease:#1A1916;--c-gene:#1E4D3B;--c-drug:#8A5A00;--c-tissue:#7A4E8C;--c-cell_type:#7A4E8C;
+--c-readout:#1D5B8C;--c-paper:#636058;--c-claim:#8A5A00;--c-sa:#C9B88A;
+--serif:"Source Serif 4","Newsreader",Georgia,"Times New Roman",serif;
+--sans:"IBM Plex Sans","Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+--mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+--fs-body:15px;--fs-small:13px;--fs-tiny:12px;--fs-h1:2.1rem;--fs-h2:1.4rem;--fs-num:2.2rem;--fs-map:12px;
+--gap:1rem;--gap-l:2.2rem;--radius:2px;--max:82rem;--map-h:76vh;--map-min:440px}
+@media (prefers-color-scheme:dark){:root{
+--bg:#111211;--inset:#191B19;--line:#2A2D2A;--fg:#E8E6DF;--mute:#8E8D86;--accent:#5BA37A;
+--down:#6BA3D6;--up:#D96B4F;--ok-fg:#5BA37A;--ok-bg:#16251C;--prop-fg:#D99B38;--prop-bg:#2A2214;
+--bad-fg:#D96B4F;--bad-bg:#2C1814;--focus:#6BA3D6;--edge:#55584F;
+--c-disease:#E8E6DF;--c-gene:#5BA37A;--c-drug:#D99B38;--c-tissue:#B58FC4;--c-cell_type:#B58FC4;
+--c-readout:#6BA3D6;--c-paper:#8E8D86;--c-claim:#D99B38;--c-sa:#5C5338}}
+"""
+
+CSS = """
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs-body)/1.55 var(--sans);overflow-wrap:anywhere}
+h1,h2,h3{font-family:var(--serif);font-weight:600}
+.mono,code{font-family:var(--mono);font-variant-numeric:tabular-nums}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center;
+padding:.5rem var(--gap);background:var(--bg);border-bottom:1px solid var(--line)}
+.top .name{font-family:var(--serif);font-weight:700;color:var(--fg);text-decoration:none}
+.top .mark-preview{background:var(--prop-bg);color:var(--prop-fg);border:1px solid var(--prop-fg);font-size:var(--fs-small);padding:0 .45rem;border-radius:var(--radius)}
+.top nav{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:var(--fs-small)}
+main{max-width:var(--max);margin:0 auto;padding:0 var(--gap) 3rem}
+h1{font-size:var(--fs-h1);line-height:1.2;margin:var(--gap-l) 0 .2rem}
+h2{font-size:var(--fs-h2);margin:var(--gap-l) 0 .3rem}
+.lead{font-size:1.1rem;max-width:70ch;margin:.4rem 0}
+.caveat,.meta,.note,.empty{color:var(--mute);font-size:var(--fs-small);max-width:80ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:var(--gap);margin:var(--gap) 0;padding:0}
+.tiles div{border:1px solid var(--line);border-radius:var(--radius);padding:.6rem .9rem}
+.tiles dd{margin:0;font-size:var(--fs-num);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.tiles dt{font-size:var(--fs-small);color:var(--mute)}
+.bar{height:6px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;max-width:40rem}
+.bar span{display:block;height:100%;min-width:3px;background:var(--accent)}
+.map-wrap{display:grid;grid-template-columns:minmax(0,1fr) 22rem;gap:var(--gap);align-items:start}
+@media (max-width:900px){.map-wrap{grid-template-columns:1fr}}
+.map-box{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg)}
+#map-svg{display:block;width:100%;height:var(--map-h);min-height:var(--map-min);touch-action:none;font-family:var(--sans)}
+.controls{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.5rem 0}
+.controls button,.chips button{font:inherit;font-size:var(--fs-small);padding:.25rem .6rem;border:1px solid var(--line);
+border-radius:var(--radius);background:var(--bg);color:var(--fg);cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.3rem 0}
+.chips button[aria-pressed=false]{opacity:.55;text-decoration:line-through}
+.search{position:relative}
+.search input{font:inherit;padding:.3rem .5rem;width:16rem;max-width:100%;border:1px solid var(--line);border-radius:var(--radius);
+background:var(--bg);color:var(--fg)}
+.search ul{position:absolute;z-index:4;list-style:none;margin:0;padding:0;background:var(--bg);border:1px solid var(--line);
+width:100%;max-height:16rem;overflow:auto}
+.search li button{display:block;width:100%;text-align:left;font:inherit;padding:.3rem .5rem;border:0;background:none;color:var(--fg)}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-size:var(--fs-small);margin:.4rem 0;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:.35rem}
+.panel{border:1px solid var(--line);border-radius:var(--radius);padding:.8rem;max-height:var(--map-h);overflow:auto}
+.panel h3{margin:.1rem 0 .3rem}.panel h4{margin:.8rem 0 .2rem;font-size:var(--fs-small)}
+.panel ul{padding-left:1.1rem;margin:.2rem 0}.panel li{margin:.3rem 0}
+.panel li button{font:inherit;color:var(--accent);background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline}
+.mark{display:inline-block;font-size:var(--fs-tiny);background:var(--inset);border:1px solid var(--line);padding:0 .35rem;
+margin:.1rem .2rem 0 0;border-radius:var(--radius);color:var(--mute)}
+.mark.sa{border-color:var(--c-sa);background:var(--inset)}
+.mark.proposed{color:var(--prop-fg);background:var(--prop-bg);border-color:var(--prop-fg)}
+blockquote{margin:.3rem 0;padding-left:.7rem;border-left:3px solid var(--line)}
+.wrap{overflow:auto;max-width:100%;max-height:70vh;border:1px solid var(--line);border-radius:var(--radius)}
+table{border-collapse:collapse;width:100%;font-size:var(--fs-small);line-height:1.4}
+th,td{border-bottom:1px solid var(--line);padding:.35rem .55rem;text-align:left;vertical-align:top}
+th{background:var(--inset);position:sticky;top:0}
+th button{font:inherit;font-weight:700;background:none;border:0;padding:0;color:var(--fg);cursor:pointer}
+th[aria-sort=ascending] button::after{content:" \\2191"}th[aria-sort=descending] button::after{content:" \\2193"}
+.claim{padding:.6rem 0;border-bottom:1px solid var(--line);max-width:90ch}.claim p{margin:.2rem 0}
+.sentence{font-weight:600}
+footer{margin-top:3rem;color:var(--mute);font-size:var(--fs-small)}
+svg .edge .line{fill:none;stroke:var(--edge)}
+svg .edge .hit{fill:none;stroke:transparent;stroke-width:10;cursor:pointer}
+svg .edge .halo{fill:none;stroke:var(--c-sa);stroke-opacity:.45;stroke-width:7}
+svg .k-claim .line{stroke:var(--c-claim);stroke-dasharray:6 3}
+svg .k-claim.et-tissue .line,svg .k-claim.et-cell_type .line{stroke-dasharray:none}
+svg .k-claim.et-tissue.dir-null .line,svg .k-claim.et-cell_type.dir-null .line{stroke-dasharray:2 3}
+svg .dir-increase .line{stroke:var(--up)}svg .dir-decrease .line{stroke:var(--down)}
+svg .dir-increase .dir{fill:var(--up)}svg .dir-decrease .dir{fill:var(--down)}
+svg .inset rect{fill:var(--inset);stroke:var(--line)}svg .inset-label{font-size:var(--fs-tiny);fill:var(--mute)}
+svg .col-empty{font-size:var(--fs-tiny);fill:var(--mute)}
+svg .col-head{font-family:var(--serif);font-size:14px;font-weight:600;fill:var(--fg)}
+svg .k-drug_target .line{stroke:var(--c-drug);stroke-dasharray:2 3}
+svg .k-drug_disease .line{stroke:var(--c-drug);stroke-dasharray:10 3 2 3}
+svg .dir{font-size:13px;font-weight:700;fill:var(--c-claim);text-anchor:middle;dominant-baseline:central}
+svg .node{cursor:pointer}
+svg .shape{stroke:var(--bg);stroke-width:1.5}
+.t-disease .shape{fill:var(--c-disease)}.t-gene .shape{fill:var(--c-gene)}.t-drug .shape{fill:var(--c-drug)}
+.t-tissue .shape{fill:var(--c-tissue)}.t-cell_type .shape{fill:var(--c-cell_type)}.t-readout .shape{fill:var(--c-readout)}
+.t-paper .shape{fill:var(--c-paper)}.t-more .shape{fill:var(--bg);stroke:var(--c-gene);stroke-dasharray:3 2}
+svg .hollow .shape{fill:var(--bg);stroke:var(--c-gene);stroke-width:2}
+svg .lbl{font-size:var(--fs-map);fill:var(--fg);paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+svg .t-disease .lbl{font-size:14px;font-weight:700}
+svg.dim .node:not(.hl),svg.dim .edge:not(.hl){opacity:.18}
+svg .node.sel .shape{stroke:var(--fg);stroke-width:3}
+svg .edge.sel .line{stroke-width:4!important}
+svg .node:focus{outline:none}svg .node:focus-visible .shape{stroke:var(--focus);stroke-width:4}
+@media (max-width:600px){:root{--fs-h1:1.5rem;--fs-num:1.8rem;--map-h:60vh}}
+"""
+
+SCRIPT = r"""
+(function(){
+'use strict';
+var dataEl=document.getElementById('map-data'),svg=document.getElementById('map-svg');
+var panel=document.getElementById('map-panel'),body=document.getElementById('map-panel-body');
+if(!dataEl||!svg||!panel||!body||!svg.createSVGPoint)return;
+var data;try{data=JSON.parse(dataEl.textContent);}catch(err){return;}
+if(!data||!data.nodes||!data.edges||!data.viewBox)return;
+var nodes={},edges={},adj={},i;
+for(i=0;i<data.nodes.length;i++){nodes[data.nodes[i].id]=data.nodes[i];adj[data.nodes[i].id]=[];}
+for(i=0;i<data.edges.length;i++){var ed=data.edges[i];edges[ed.id]=ed;
+if(adj[ed.source])adj[ed.source].push(ed.id);if(adj[ed.target])adj[ed.target].push(ed.id);}
+var shown=document.querySelectorAll('[data-needs-script]');
+for(i=0;i<shown.length;i++)shown[i].hidden=false;
+var home=data.viewBox.slice(),vb=home.slice();
+function setVB(){svg.setAttribute('viewBox',vb.join(' '));}
+function zoomBy(f,cx,cy){if(cx===undefined){cx=vb[0]+vb[2]/2;cy=vb[1]+vb[3]/2;}
+var w=vb[2]/f;if(w<home[2]/16||w>home[2]*3)return;
+vb=[cx-(cx-vb[0])/f,cy-(cy-vb[1])/f,w,vb[3]/f];setVB();}
+function panBy(dx,dy){vb[0]+=dx;vb[1]+=dy;setVB();}
+function scale(){var m=svg.getScreenCTM();return m&&m.a?1/m.a:1;}
+function toSvg(x,y){var m=svg.getScreenCTM();if(!m)return[vb[0]+vb[2]/2,vb[1]+vb[3]/2];
+var p=svg.createSVGPoint();p.x=x;p.y=y;p=p.matrixTransform(m.inverse());return[p.x,p.y];}
+function centreOn(id){var n=nodes[id];if(!n)return;var w=Math.min(vb[2],home[2]/2),h=Math.min(vb[3],home[3]/2);
+vb=[n.x-w/2,n.y-h/2,w,h];setVB();}
+function nodeEl(id){return svg.querySelector('[data-node="'+id+'"]');}
+function edgeEl(id){return svg.querySelector('[data-edge="'+id+'"]');}
+var lit=[];
+function light(el){if(el){el.classList.add('hl');lit.push(el);}}
+function clearLight(){for(var j=0;j<lit.length;j++)lit[j].classList.remove('hl');lit=[];svg.classList.remove('dim');}
+function highlightNode(id){clearLight();if(!nodes[id])return;svg.classList.add('dim');
+var seen={},front=[id],depth=nodes[id].type==='disease'?1:2;seen[id]=true;light(nodeEl(id));
+for(var d=0;d<depth;d++){var next=[];
+for(var f=0;f<front.length;f++){var n=front[f];if(d>0&&nodes[n].type==='disease')continue;
+var list=adj[n]||[];for(var j=0;j<list.length;j++){var x=edges[list[j]];light(edgeEl(x.id));
+var o=x.source===n?x.target:x.source;if(!seen[o]){seen[o]=true;light(nodeEl(o));next.push(o);}}}
+front=next;}}
+function highlightEdge(id){clearLight();var x=edges[id];if(!x)return;svg.classList.add('dim');light(edgeEl(id));
+light(nodeEl(x.source));light(nodeEl(x.target));}
+var selected=null;
+function okHref(h){return typeof h==='string'&&(/^https:\/\/[^\s"'<>]+$/.test(h)||/^#[A-Za-z0-9_-]+$/.test(h));}
+function add(parent,tag,text,cls){var el=document.createElement(tag);if(text!==undefined&&text!==null)el.textContent=String(text);
+if(cls)el.className=cls;parent.appendChild(el);return el;}
+function renderItem(ul,it){var li=add(ul,'li');
+if(it.edge||it.node){var b=add(li,'button',it.text);b.type='button';
+b.addEventListener('click',function(){if(it.edge){selectEdge(it.edge,true);var c=document.getElementById('map-panel-close');
+if(c)c.focus();}else selectNode(it.node,true);});}
+else{add(li,'span',it.text);}
+if(it.quote){add(li,'blockquote',it.quote);}
+if(it.note){add(li,'div',it.note,'note');}
+if(it.paper){var pp=add(li,'div','','note');if(okHref(it.href)){var a=add(pp,'a',it.paper);a.href=it.href;}else{pp.textContent=it.paper;}}
+if(it.where){add(li,'div',it.where,'note');}
+if(it.status){add(li,'span',it.status,'mark proposed');}
+if(it.marks){for(var j=0;j<it.marks.length;j++)add(li,'span',it.marks[j],'mark');}
+if(it.anchor&&okHref(it.anchor)){var d=add(li,'div','','note');var a2=add(d,'a','In the claims list');a2.href=it.anchor;}}
+function render(p){body.textContent='';if(!p)return;add(body,'h3',p.title);
+var j,k;for(j=0;j<(p.lines||[]).length;j++)add(body,'p',p.lines[j]);
+if(p.href&&okHref(p.href)){var a=add(add(body,'p'),'a',p.link_text||p.href);a.href=p.href;}
+for(j=0;j<(p.sections||[]).length;j++){var s=p.sections[j];add(body,'h4',s.heading);var ul=add(body,'ul');
+for(k=0;k<(s.items||[]).length;k++)renderItem(ul,s.items[k]);}
+panel.hidden=false;}
+function unselect(){var olds=svg.querySelectorAll('.sel');for(var j=0;j<olds.length;j++)olds[j].classList.remove('sel');}
+function selectNode(id,fromPanel){var n=nodes[id];if(!n)return;unselect();var el=nodeEl(id);if(el)el.classList.add('sel');
+selected={node:id};render(n.panel);highlightNode(id);if(fromPanel){centreOn(id);if(el)el.focus();}}
+function selectEdge(id,fromPanel){var x=edges[id];if(!x)return;unselect();var el=edgeEl(id);if(el)el.classList.add('sel');
+selected={edge:id};render(x.panel);highlightEdge(id);}
+function closePanel(){var back=selected&&selected.node?nodeEl(selected.node):null;selected=null;unselect();clearLight();
+body.textContent='';var p=add(body,'p','Select a node or a link to see its evidence.','note');panel.hidden=false;if(back)back.focus();}
+var moved=false,pointers={},count=0;
+svg.addEventListener('pointerdown',function(ev){if(ev.pointerType==='mouse'&&ev.button!==0)return;
+pointers[ev.pointerId]={x:ev.clientX,y:ev.clientY};count=Object.keys(pointers).length;moved=false;});
+window.addEventListener('pointermove',function(ev){var p=pointers[ev.pointerId];if(!p)return;var ids=Object.keys(pointers);
+if(ids.length===1){var dx=ev.clientX-p.x,dy=ev.clientY-p.y;if(!moved&&Math.abs(dx)+Math.abs(dy)<4)return;moved=true;
+var s=scale();panBy(-dx*s,-dy*s);p.x=ev.clientX;p.y=ev.clientY;}
+else if(ids.length===2){var a=pointers[ids[0]],b=pointers[ids[1]];var d0=Math.sqrt(Math.pow(a.x-b.x,2)+Math.pow(a.y-b.y,2));
+p.x=ev.clientX;p.y=ev.clientY;var d1=Math.sqrt(Math.pow(a.x-b.x,2)+Math.pow(a.y-b.y,2));
+if(d0>0&&d1>0){moved=true;var c=toSvg((a.x+b.x)/2,(a.y+b.y)/2);zoomBy(d1/d0,c[0],c[1]);}}});
+function up(ev){delete pointers[ev.pointerId];}
+window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+svg.addEventListener('wheel',function(ev){if(!(ev.ctrlKey||ev.metaKey||svg.contains(document.activeElement)))return;
+ev.preventDefault();var c=toSvg(ev.clientX,ev.clientY);zoomBy(ev.deltaY<0?1.2:1/1.2,c[0],c[1]);},{passive:false});
+svg.addEventListener('click',function(ev){if(moved){moved=false;return;}
+var t=ev.target&&ev.target.closest?ev.target.closest('[data-node],[data-edge]'):null;if(!t)return;
+if(t.getAttribute('data-node')){if(t.tagName.toLowerCase()==='a')return;selectNode(t.getAttribute('data-node'));}
+else selectEdge(t.getAttribute('data-edge'));});
+svg.addEventListener('mouseover',function(ev){if(selected)return;var t=ev.target&&ev.target.closest?ev.target.closest('[data-node]'):null;
+if(t)highlightNode(t.getAttribute('data-node'));});
+svg.addEventListener('mouseout',function(ev){if(!selected)clearLight();});
+svg.addEventListener('focusout',function(ev){if(!selected&&!(ev.relatedTarget&&svg.contains(ev.relatedTarget)))clearLight();});
+svg.addEventListener('focusin',function(ev){var t=ev.target&&ev.target.closest?ev.target.closest('[data-node]'):null;
+if(t&&!selected)highlightNode(t.getAttribute('data-node'));});
+svg.addEventListener('keydown',function(ev){var t=ev.target&&ev.target.closest?ev.target.closest('[data-node]'):null;
+var s=vb[2]/10;
+if((ev.key==='Enter'||ev.key===' ')&&t&&t.tagName.toLowerCase()!=='a'){ev.preventDefault();selectNode(t.getAttribute('data-node'));}
+else if(ev.key==='ArrowLeft'){ev.preventDefault();panBy(-s,0);}else if(ev.key==='ArrowRight'){ev.preventDefault();panBy(s,0);}
+else if(ev.key==='ArrowUp'){ev.preventDefault();panBy(0,-s);}else if(ev.key==='ArrowDown'){ev.preventDefault();panBy(0,s);}
+else if(ev.key==='+'||ev.key==='='){ev.preventDefault();zoomBy(1.25);}else if(ev.key==='-'||ev.key==='_'){ev.preventDefault();zoomBy(1/1.25);}});
+document.addEventListener('keydown',function(ev){var tag=(ev.target&&ev.target.tagName||'').toLowerCase();
+if(ev.key==='Escape'){if(results)results.hidden=true;if(selected)closePanel();return;}
+if(ev.key==='/'&&tag!=='input'&&tag!=='textarea'&&!ev.ctrlKey&&!ev.metaKey&&search){ev.preventDefault();search.focus();}});
+function on(id,fn){var el=document.getElementById(id);if(el)el.addEventListener('click',fn);}
+on('map-zoom-in',function(){zoomBy(1.25);});on('map-zoom-out',function(){zoomBy(1/1.25);});
+on('map-reset',function(){vb=home.slice();setVB();if(!selected)clearLight();});
+on('map-panel-close',closePanel);
+var chips=document.querySelectorAll('[data-chip]');
+for(i=0;i<chips.length;i++){chips[i].addEventListener('click',function(){var on=this.getAttribute('aria-pressed')!=='false';
+this.setAttribute('aria-pressed',on?'false':'true');svg.classList.toggle('hide-'+this.getAttribute('data-chip'),on);});}
+var search=document.getElementById('map-search'),results=document.getElementById('map-search-results');
+function pick(id){if(results)results.hidden=true;centreOn(id);selectNode(id);var el=nodeEl(id);if(el)el.focus();}
+if(search&&results){search.addEventListener('input',function(){var q=search.value.toLowerCase().trim();results.textContent='';
+if(!q){results.hidden=true;return;}var n=0;
+for(var j=0;j<data.nodes.length&&n<10;j++){var nd=data.nodes[j];if(nd.type==='more')continue;
+if(String(nd.label).toLowerCase().indexOf(q)<0)continue;n++;
+var b=add(add(results,'li'),'button',nd.label+' ('+nd.type_label+')');b.type='button';
+b.setAttribute('data-pick',nd.id);b.addEventListener('click',function(){pick(this.getAttribute('data-pick'));});}
+if(!n)add(results,'li','No match','note');results.hidden=false;});
+search.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();
+var first=results.querySelector('[data-pick]');if(first)pick(first.getAttribute('data-pick'));}});}
+var focusLinks=document.querySelectorAll('[data-focus]');
+for(i=0;i<focusLinks.length;i++){focusLinks[i].addEventListener('click',function(){var id=this.getAttribute('data-focus');
+if(nodes[id]){centreOn(id);selectNode(id);}});}
+closePanel();
+})();
+(function(){
+'use strict';
+var t=document.getElementById('genes'),f=document.getElementById('gene-filter');if(!t||!f||!t.tBodies[0])return;
+var tb=t.tBodies[0],rows=Array.prototype.slice.call(tb.rows),orig=rows.slice();
+f.addEventListener('input',function(){var q=f.value.toLowerCase().trim();
+for(var i=0;i<rows.length;i++)rows[i].hidden=q!==''&&(rows[i].getAttribute('data-filter')||'').indexOf(q)<0;});
+var heads=t.tHead.rows[0].cells;
+Array.prototype.forEach.call(heads,function(th,col){var b=th.querySelector('button');if(!b)return;
+b.addEventListener('click',function(){var num=th.getAttribute('data-type')==='num',cur=th.getAttribute('aria-sort')||'none';
+var next=cur==='none'?(num?'descending':'ascending'):(cur===(num?'descending':'ascending')?(num?'ascending':'descending'):'none');
+Array.prototype.forEach.call(heads,function(h){if(h.querySelector('button'))h.setAttribute('aria-sort','none');});
+th.setAttribute('aria-sort',next);
+if(next==='none'){rows=orig.slice();}else{var dir=next==='ascending'?1:-1;
+rows.sort(function(a,b){var x=a.cells[col].getAttribute('data-v')||'',y=b.cells[col].getAttribute('data-v')||'';
+if(num){x=x===''?null:parseFloat(x);y=y===''?null:parseFloat(y);if(x===null)return y===null?0:1;if(y===null)return -1;}
+return(x<y?-1:x>y?1:0)*dir;});}
+for(var i=0;i<rows.length;i++)tb.appendChild(rows[i]);});});
+})();
+"""
+
+# ---------------------------------------------------------------- the reference page, rendered from the export
+
+SHAPES = {
+    "disease": '<circle class="shape" r="13"/>',
+    "gene": '<circle class="shape" r="6"/>',
+    "drug": '<rect class="shape" x="-6" y="-6" width="12" height="12" transform="rotate(45)"/>',
+    "tissue": '<path class="shape" d="M0,-8 L7,6 L-7,6 Z"/>',
+    "cell_type": '<path class="shape" d="M0,8 L7,-6 L-7,-6 Z"/>',
+    "readout": '<rect class="shape" x="-5.5" y="-5.5" width="11" height="11"/>',
+    "paper": '<rect class="shape" x="-5" y="-7" width="10" height="14"/>',
+    "more": '<circle class="shape" r="8"/>',
+}
+TYPE_LABELS = {"disease": "disease", "gene": "gene", "drug": "drug", "tissue": "tissue", "cell_type": "cell type",
+               "readout": "readout", "paper": "paper", "more": "more genes"}
+LABEL_MAX = 26
+
+
+def _short(label: str, n: int = LABEL_MAX) -> str:
+    return label if len(label) <= n else label[:n - 1].rstrip() + "…"
+
+
+def _frame(nodes: list[dict[str, Any]], sa_sources: list[dict[str, str]]) -> dict[str, Any]:
+    """The drawing frame: view box, column headings and the share-alike inset."""
+    xs = [n["x"] for n in nodes] or [0.0]
+    ys = [n["y"] for n in nodes] or [0.0]
+    if LAYOUT != "columns":
+        pad = 190.0
+        return {"view_box": [round(min(xs) - pad, 1), round(min(ys) - pad, 1), round(max(xs) - min(xs) + 2 * pad, 1),
+                             round(max(ys) - min(ys) + 2 * pad, 1)], "columns": [], "inset": None}
+    top = min(ys) - 70.0
+    present = {COLUMNS[n["type"]] for n in nodes}
+    columns = [{"label": label, "x": c * COLUMN_GAP, "y": top + 20.0,
+                "empty": None if c in present else "none for this disease; see the tables"}
+               for c, label in enumerate(COLUMN_LABELS)]
+    sa = [n for n in nodes if n["share_alike"]]
+    inset = None
+    if sa:
+        y0, y1 = min(n["y"] for n in sa) - 46.0, max(n["y"] for n in sa) + 16.0
+        inset = {"x": COLUMNS["drug"] * COLUMN_GAP - 22.0, "y": round(y0, 1), "w": COLUMN_GAP - 40.0,
+                 "h": round(y1 - y0, 1), "label": "Drugs with share-alike target rows: "
+                 + "; ".join(f"{x['source_name']}, {x['licence']}" for x in sa_sources)}
+    x0, x1 = -230.0, max(xs) + 240.0
+    y1 = max(ys + ([inset["y"] + inset["h"]] if inset else [])) + 40.0
+    return {"view_box": [x0, round(top, 1), round(x1 - x0, 1), round(y1 - top, 1)], "columns": columns, "inset": inset}
+
+
+def _src_item(r: dict[str, Any], detail: str) -> dict[str, Any]:
+    return {"text": f"{r['source_name']}: {detail}", "marks": [r["layer_label"], r["licence"]],
+            "sa": r["layer"] == SHARE_ALIKE}
+
+
+def _score(r: dict[str, Any]) -> str:
+    return "no score" if r["score"] is None else f"score {r['score']:.3f}"
+
+
+def _stage_text(r: dict[str, Any]) -> str:
+    return ", ".join(dict.fromkeys(r["stage_labels"])) or "no stage given"
+
+
+def _target_text(t: dict[str, Any]) -> str:
+    return (f"{t['action_label']} of {t['symbol'] or t['gene_id']}"
+            + ("" if t["associated_with_disease"] else
+               " (a gene not associated with this disease in the databases used here)"))
+
+
+def _claim_item(c: dict[str, Any], papers: dict[str, dict[str, Any]], anchor: str) -> dict[str, Any]:
+    p = papers[c["paper_id"]]
+    marks = [c["claim_type_label"], c["asserted_strength_label"], c["author_certainty_label"]]
+    marks += [DISAGREE] if c["direction_disagrees"] else []
+    marks += [f"“{t}”{NO_ID_SUFFIX}" for t in c["terms_without_id"]]
+    marks += ["the paper has been retracted"] if c["paper_retracted"] else []
+    marks += ["linked through a share-alike source"] if c["layer"] == SHARE_ALIKE else []
+    item = {"text": c["sentence"], "status": c["status_label"], "marks": marks,
+            "where": f"Where in the paper: {c['where']}.", "paper": p["title"] + (f" ({p['year']})" if p["year"] else ""),
+            "href": p["url"], "anchor": anchor, "ref": f"Claim {c['claim_id']}"}
+    if "quote" in c:
+        item["quote"] = c["quote"]
+    elif c["quote_withheld"] != "no quote was recorded":
+        item["note"] = f"No quote shown: {c['quote_withheld']}."
+    return item
+
+
+def _panels(data: dict[str, Any]) -> tuple[dict[str, dict], dict[str, dict], dict[str, dict]]:
+    """Evidence panels for every node and edge, and the claim items, all built from the export."""
+    papers = {p["paper_id"]: p for p in data["papers"]}
+    items = {c["claim_id"]: _claim_item(c, papers, f"#claim-{i}") for i, c in enumerate(data["claims"])}
+    genes = {g["gene_id"]: g for g in data["genes"]}
+    drugs = {d["drug_id"]: d for d in data["drugs"]}
+    nodes = {n["id"]: n for n in data["map"]["nodes"]}
+
+    def claims_sec(ids: list[str]) -> dict[str, Any]:
+        return {"heading": "Claims from papers", "items": [items[c] for c in dict.fromkeys(ids) if c in items]}
+
+    edge_panels = {}
+    for ed in data["map"]["edges"]:
+        a, b = nodes[ed["source"]], nodes[ed["target"]]
+        k = ed["kind"]
+        if k == "association":
+            g = genes[ed["gene_id"]]
+            p = {"title": f"{b['label']} associated with {a['label']}", "lines": ["Association from public databases."],
+                 "sections": [{"heading": "Database evidence", "items": [
+                     _src_item(r, _score(r)) for r in g["sources"] if r["layer"] == ed["layer"]]}]}
+        elif k == "claim":
+            title = (f"{a['label']} to {b['label']}" if a["type"] == "gene" else
+                     f"{b['label']}: studied, no effect found" if ed.get("direction") == "null" else
+                     f"{a['label']} affects {b['label']}" if a["type"] == "disease" else
+                     f"Claims about {b['label']} in this paper")
+            p = {"title": title, "lines": ["From claims in papers, not yet verified."]
+                 + ([LINK_TYPES[OBSERVED][0].upper() + LINK_TYPES[OBSERVED][1:] + "."] if ed.get("observed") else []),
+                 "sections": [claims_sec(ed["claim_ids"])]}
+        elif k == "drug_target":
+            rows = [t for t in drugs[ed["drug_id"]]["targets"] if t["gene_id"] == ed["gene_id"] and t["layer"] == ed["layer"]]
+            p = {"title": f"{a['label']} acts on {b['label']}", "lines": [],
+                 "sections": [{"heading": "Source", "items": [_src_item(t, _target_text(t)) for t in rows]}]}
+        else:
+            rows = [r for r in drugs[ed["drug_id"]]["disease_links"] if r["layer"] == ed["layer"]]
+            p = {"title": f"{a['label']} linked to {b['label']}", "lines": ["Trial stages, each from its own source."],
+                 "sections": [{"heading": "Sources", "items": [_src_item(r, _stage_text(r)) for r in rows]}]}
+        edge_panels[ed["id"]] = p
+
+    node_panels = {}
+    for n in data["map"]["nodes"]:
+        t, ref = n["type"], n["ref"]
+        if t == "disease":
+            p = {"title": n["label"], "lines": [f"Disease {ref['disease_id']}."], "sections": []}
+        elif t == "more":
+            p = {"title": n["label"], "lines": ["Listed in the gene table below the map."], "sections": []}
+        elif t == "gene" and ref["gene_id"] in genes:
+            g = genes[ref["gene_id"]]
+            lines = [f"Gene {g['gene_id']}."]
+            if "order" in g:
+                lines.append(f"Ranked {g['rank']} by the strongest score from a single source: "
+                             f"{g['order']['score']:.3f} ({g['order']['source_name']}).")
+            secs = [{"heading": "Database evidence", "items": [_src_item(r, _score(r)) for r in g["sources"]]}]
+            if g["linked_claims"]:
+                secs.append(claims_sec([c["claim_id"] for c in g["linked_claims"]]))
+            p = {"title": n["label"], "lines": lines, "sections": secs}
+        elif t == "gene":
+            rows = [_src_item(tg, f"{d['name']}, {_target_text(tg)}") for d in data["drugs"] for tg in d["targets"]
+                    if tg["gene_id"] == ref["gene_id"]]
+            p = {"title": n["label"], "lines": [
+                "A gene a listed drug acts on. The databases used here do not associate it with this disease."],
+                "sections": [{"heading": "Drug target rows that put it on the map", "items": rows}]}
+        elif t == "drug":
+            d = drugs[ref["drug_id"]]
+            p = {"title": n["label"], "lines": [f"Drug {d['drug_id']}."], "sections": [
+                {"heading": "Target genes", "items": [_src_item(tg, _target_text(tg)) for tg in d["targets"]] or [
+                    {"text": _no_target(data), "marks": []}]},
+                {"heading": "Linked to the disease by", "items": [_src_item(r, _stage_text(r)) for r in d["disease_links"]]
+                 or [{"text": "No source in this build links it to the disease directly.", "marks": []}]}]}
+        elif t == "paper":
+            pp = papers[ref["paper_id"]]
+            here = [c["claim_id"] for c in data["claims"] if c["paper_id"] == ref["paper_id"]]
+            p = {"title": "Paper", "lines": [
+                pp["title"] + (f" ({pp['year']})." if pp["year"] else "."),
+                f"Licence: {pp['licence'] or 'not recorded'}; quotes are "
+                + ("shown." if pp["quotes_permitted"] else "not shown."),
+                f"{_n(pp['claims_on_page'], 'claim')} on this page; "
+                f"{_n(pp['claims_in_paper'] - pp['claims_on_page'], 'other claim')} in the paper are not about this "
+                "disease."], "sections": [claims_sec(here)]}
+            if pp["url"]:
+                p["href"], p["link_text"] = pp["url"], "Open the paper"
+        elif t == "readout":
+            rows = [r for r in data["regulation"] if r["node"] == n["id"]]
+            lines = ["What a perturbed disease gene changes, from claims in papers."]
+            if rows and not rows[0]["readout"]["has_registry_id"]:
+                lines.append("This outcome has no registry ID yet.")
+            p = {"title": n["label"], "lines": lines, "sections": [claims_sec([c for r in rows for c in r["claim_ids"]])]}
+        else:
+            p = {"title": n["label"], "lines": [f"{TYPE_LABELS[t].capitalize()} {ref['term_id']}."], "sections": []}
+        refs = [{"text": edge_panels[ed["id"]]["title"], "edge": ed["id"]} for ed in data["map"]["edges"]
+                if n["id"] in (ed["source"], ed["target"])]
+        if refs:
+            p["sections"].append({"heading": "Links on the map", "items": refs})
+        node_panels[n["id"]] = p
+    return node_panels, edge_panels, items
+
+
+def _no_target(data: dict[str, Any]) -> str:
+    return ("no target gene in the sources shown here" if data["build"]["share_alike"]
+            else "no target gene in the open sources; drug targets come from a share-alike source")
+
+
+def _edge_path(a: dict[str, Any], b: dict[str, Any], k: int) -> tuple[str, float, float]:
+    """An SVG path between two nodes and the point for its direction mark; k separates parallel links."""
+    off = 12.0 * ((k + 1) // 2) * (1 if k % 2 else -1) if k else 0.0
+    if LAYOUT == "columns":
+        xm = (a["x"] + b["x"]) / 2
+        d = (f"M{a['x']} {a['y']} C{xm:.1f} {a['y'] + off:.1f} {xm:.1f} {b['y'] + off:.1f} {b['x']} {b['y']}")
+        return d, xm, (a["y"] + b["y"]) / 2 + off
+    mx, my = (a["x"] + b["x"]) / 2, (a["y"] + b["y"]) / 2
+    if not k:
+        return f"M{a['x']} {a['y']} L{b['x']} {b['y']}", mx, my
+    dx, dy = b["x"] - a["x"], b["y"] - a["y"]
+    norm = math.hypot(dx, dy) or 1.0
+    cx, cy = mx - dy / norm * off * 2, my + dx / norm * off * 2
+    return f"M{a['x']} {a['y']} Q{cx:.1f} {cy:.1f} {b['x']} {b['y']}", (mx + cx) / 2, (my + cy) / 2
+
+
+def _svg(data: dict[str, Any], edge_panels: dict[str, dict[str, Any]]) -> str:
+    mp = data["map"]
+    nodes, edges, frame = mp["nodes"], mp["edges"], mp["frame"]
+    byid = {n["id"]: n for n in nodes}
+    seen: dict[tuple[str, str], int] = {}
+    parts = []
+    inset = frame["inset"]
+    if inset:
+        parts.append(f'<g class="inset"><rect x="{inset["x"]}" y="{inset["y"]:.1f}" width="{inset["w"]}" '
+                     f'height="{inset["h"]:.1f}"/><text class="inset-label" x="{inset["x"] + 8}" '
+                     f'y="{inset["y"] + 16:.1f}">{e(_short(inset["label"], 60))}</text></g>')
+    for c in frame["columns"]:
+        parts.append(f'<text class="col-head" x="{c["x"]}" y="{c["y"]:.1f}" text-anchor="middle">{e(c["label"])}</text>')
+        if c["empty"]:
+            parts.append(f'<text class="col-empty" x="{c["x"]}" y="{c["y"] + 18:.1f}" text-anchor="middle">'
+                         f'{e(c["empty"])}</text>')
+    for ed in edges:
+        a, b = byid[ed["source"]], byid[ed["target"]]
+        pair = tuple(sorted((ed["source"], ed["target"])))
+        k = seen.get(pair, 0)
+        seen[pair] = k + 1
+        d, mx, my = _edge_path(a, b, k)
+        width = 0.7 + 3.0 * ed.get("weight", 0.0) if ed["kind"] == "association" else 1.3
+        cls = f"edge k-{ed['kind']} et-{a['type']} et-{b['type']}" + (" sa" if ed["share_alike"] else "")
+        direction = ed.get("direction")
+        if direction in DIRECTION_GLYPHS:
+            cls += f" dir-{direction}"
+        glyph = (f'<text class="dir" x="{mx:.1f}" y="{my:.1f}">{e(DIRECTION_GLYPHS[direction])}</text>'
+                 if direction in DIRECTION_GLYPHS else "")
+        halo = f'<path class="halo" d="{d}"/>' if ed["share_alike"] else ""
+        parts.append(f'<g class="{e(cls)}" data-edge="{e(ed["id"])}"><title>{e(edge_panels[ed["id"]]["title"])}</title>{halo}'
+                     f'<path class="line" d="{d}" stroke-width="{width:.2f}"/><path class="hit" d="{d}"/>{glyph}</g>')
+    node_parts = []
+    for n in nodes:
+        t = n["type"]
+        if n.get("angle") is None:
+            left = t == "disease"
+            lbl = (f'<text class="lbl" x="{-19 if left else 11}" y="4" text-anchor="{"end" if left else "start"}">'
+                   f'{e(_short(n["label"]))}</text>')
+        elif t == "disease":
+            lbl = f'<text class="lbl" x="0" y="30" text-anchor="middle">{e(_short(n["label"]))}</text>'
+        else:
+            deg = math.degrees(n["angle"]) - 90.0
+            left = math.sin(n["angle"]) < -1e-9
+            deg += 180.0 if left else 0.0
+            lbl = (f'<text class="lbl" transform="rotate({deg:.1f})" x="{-13 if left else 13}" y="4" '
+                   f'text-anchor="{"end" if left else "start"}">{e(_short(n["label"]))}</text>')
+        cls = f"node t-{t}" + ("" if n["associated"] else " hollow")
+        aria = f"{TYPE_LABELS[t]}: {n['label']}"
+        inner = f"<title>{e(aria)}</title>{SHAPES[t]}{lbl}"
+        tr = f'transform="translate({n["x"]} {n["y"]})"'
+        if t == "more":
+            node_parts.append(f'<a class="{cls}" data-node="{n["id"]}" href="#genes" aria-label="{e(aria)}" {tr}>'
+                              f"{inner}</a>")
+        else:
+            node_parts.append(f'<g class="{cls}" data-node="{n["id"]}" tabindex="0" role="button" '
+                              f'aria-label="{e(aria)}" {tr}>{inner}</g>')
+    hide = "".join(f".hide-t-{t} .t-{t},.hide-t-{t} .et-{t}{{display:none}}" for t in TYPE_LABELS)
+    hide += "".join(f".hide-k-{k} .k-{k}{{display:none}}" for k in EDGE_KINDS)
+    hide += ".hide-k-sa .edge.sa,.hide-k-sa .inset{display:none}"
+    return (f'<svg id="map-svg" viewBox="{" ".join(str(v) for v in frame["view_box"])}" role="group" '
+            f'aria-label="Map of {e(data["disease"]["name"])}" tabindex="0" xmlns="http://www.w3.org/2000/svg">'
+            f'<style>{hide}</style><g class="edges">{"".join(parts)}</g><g class="nodes">{"".join(node_parts)}</g>'
+            "</svg>")
+
+
+def _legend(data: dict[str, Any]) -> str:
+    nodes, edges = data["map"]["nodes"], data["map"]["edges"]
+    items = []
+    for t in NODE_TYPES:
+        count = sum(1 for n in nodes if n["type"] == t)
+        sample = (f'<svg width="20" height="20" viewBox="-10 -10 20 20" aria-hidden="true"><g class="t-{t}">'
+                  f"{SHAPES[t]}</g></svg>")
+        items.append(f"<li>{sample}{e(NODE_TYPES[t])} ({count})</li>")
+    if any(n["type"] == "gene" and not n["associated"] for n in nodes):
+        names = "; ".join(sorted({f"{t['source_name']}, {t['layer_label']}, {t['licence']}"
+                                  for d in data["drugs"] for t in d["targets"]}))
+        items.append('<li><svg width="20" height="20" viewBox="-10 -10 20 20" aria-hidden="true">'
+                     '<g class="t-gene hollow"><circle class="shape" r="6"/></g></svg>'
+                     f"a gene a drug acts on, not associated with the disease (drawn from drug target rows: {e(names)})"
+                     "</li>")
+    edge_items = []
+    for k in EDGE_KINDS:
+        sample = (f'<svg width="34" height="12" aria-hidden="true"><g class="edge k-{k}"><path class="line" '
+                  'd="M1 6 L33 6" stroke-width="2"/></g></svg>')
+        count = sum(1 for ed in edges if ed["kind"] == k)
+        why = ("; none in this build, as drug targets come from a share-alike source"
+               if k == "drug_target" and not count and not data["build"]["share_alike"] else "")
+        edge_items.append(f"<li>{sample}{e(EDGE_KINDS[k])} ({count}{e(why)})</li>")
+    if any(n["type"] in ("tissue", "cell_type") for n in nodes):
+        edge_items.append("<li>links from the disease to a tissue or cell type: solid where claims say the disease "
+                          "affects it, dotted where they found no effect; the data hold no \u201cmodelled in\u201d "
+                          "links yet</li>")
+    if any(ed["share_alike"] for ed in edges):
+        names = "; ".join(f"{x['source_name']}, {x['licence']}" for x in data["share_alike_sources"])
+        edge_items.append('<li><svg width="34" height="12" aria-hidden="true"><g class="edge sa"><path class="halo" '
+                          'd="M1 6 L33 6"/><path class="line" d="M1 6 L33 6" stroke-width="2"/></g></svg>'
+                          f"from a share-alike source ({e(names)})</li>")
+    return (f'<ul class="legend" aria-label="Kinds of node">{"".join(items)}</ul>'
+            f'<ul class="legend" aria-label="Kinds of link">{"".join(edge_items)}</ul>')
+
+
+def _chips(data: dict[str, Any]) -> str:
+    nodes, edges = data["map"]["nodes"], data["map"]["edges"]
+    out = []
+    for t in NODE_TYPES:
+        if t != "disease" and any(n["type"] == t for n in nodes):
+            out.append(f'<button type="button" data-chip="t-{t}" aria-pressed="true">{e(TYPE_LABELS[t])}s</button>')
+    for k in EDGE_KINDS:
+        if any(ed["kind"] == k for ed in edges):
+            out.append(f'<button type="button" data-chip="k-{k}" aria-pressed="true">'
+                       f'{e(EDGE_KINDS[k].split(" (")[0])}</button>')
+    if any(ed["share_alike"] for ed in edges):
+        out.append('<button type="button" data-chip="k-sa" aria-pressed="true">share-alike links</button>')
+    return "".join(out)
+
+
+def _table(head: list[tuple[str, str | None]], rows: list[str], table_id: str | None = None) -> str:
+    ths = "".join((f'<th aria-sort="none" data-type="{t}"><button type="button">{e(h)}</button></th>' if t
+                   else f"<th>{e(h)}</th>") for h, t in head)
+    tid = f' id="{table_id}"' if table_id else ""
+    return (f'<div class="wrap" tabindex="0"><table{tid}><thead><tr>{ths}</tr></thead><tbody>'
+            + "".join(rows) + "</tbody></table></div>")
+
+
+def _line_html(line: dict[str, Any]) -> str:
+    return f"{e(line['text'])} " + "".join(
+        f'<span class="mark{" sa" if line.get("sa") else ""}">{e(x)}</span>' for x in line["marks"])
+
+
+def _focus_link(node_id: str | None) -> str:
+    return f'<a href="#map" data-focus="{e(node_id)}">on the map</a>' if node_id else ""
+
+
+def _why_no_row(v: dict[str, Any], kind: str, label: str) -> str:
+    n_rec, n_link = v["n_claims_recording_disease"], v["n_claims_linked"]
+    if not n_rec:
+        return f"No paper read so far records this disease, so no {label} can be linked to it."
+    if not n_link:
+        return (f"{_n(n_rec, 'claim')} in the papers read so far record this disease, but none perturbs a gene that "
+                f"the databases associate with it, so no {label} could be assigned.")
+    items = v["unresolved"][kind]
+    texts = sorted({u["value"][len(UNRESOLVED):] if u["value"].startswith(UNRESOLVED) else u["value"]
+                    for u in items if isinstance(u["value"], str) and u["value"]})
+    said = []
+    if texts:
+        said.append("record the place studied as " + "; ".join(f"“{t}”" for t in texts)
+                    + ", which the registry has no single term for")
+    delivered = sorted({u["model_delivery"] for u in items if u.get("model_delivery")})
+    if delivered:
+        said.append(f"record the disease on a model delivered {' or '.join(delivered)}, and a {label} is assigned "
+                    f"only when the model was delivered in the germline or systemically")
+    if any(not u["value"] and not u.get("model_delivery") for u in items):
+        said.append(f"do not record a {label}")
+    if not said:
+        return f"No {label} is recorded as affected by the claims linked to this disease."
+    return f"No {label} could be assigned. The {_n(n_link, 'claim')} linked to this disease " + " and ".join(said) + "."
+
+
+def render_disease_page(data: dict[str, Any]) -> str:
+    """The self-contained reference HTML page for one disease, from the export alone."""
+    node_panels, edge_panels, items = _panels(data)
+    st, cov = data["stats"], data["coverage"]
+    pct = 100.0 * cov["genes_with_claims"] / cov["genes_associated"] if cov["genes_associated"] else 0.0
+    name = data["disease"]["name"]
+    title = name[:1].upper() + name[1:]
+    sections = [("map", "Map"), ("genes", "Genes"), ("regulation", "Perturbation effects"),
+                ("tissues", "Tissues and cell types"), ("drugs", "Drugs"), ("claims", "Claims"),
+                ("papers", "Papers"), ("sources", "Sources and licences")]
+    top = ('<header class="top"><a class="name" href="index.html">' + e(SITE_NAME) + '</a><span class="mark-preview">'
+           + e(PREVIEW_MARK) + '</span><nav aria-label="On this page">'
+           + "".join(f'<a href="#{a}">{e(t)}</a>' for a, t in sections) + "</nav></header>")
+    tiles = [("genes associated", st["genes_associated"]), ("claims from papers", st["claims_from_papers"]),
+             ("papers read", st["papers_read"]), ("drugs", st["drugs"]),
+             ("tissues and cell types", st["tissues_and_cell_types"])]
+    extra = data["share_alike_additions"]
+    sa_note = ""
+    if data["build"]["share_alike"] and (extra["genes"] or extra["drugs"]):
+        sa_note = (f'<p class="note">The counts above are from the open sources. Share-alike sources add '
+                   f'{_n(extra["genes"], "gene")} and {_n(extra["drugs"], "drug")}.</p>')
+    n_cov, n_all = cov["genes_with_claims"], cov["genes_associated"]
+    hero = (f'<h1 id="top">{e(title)}</h1><p class="meta mono">{e(data["disease"]["id"])}</p>'
+            f'<p class="lead">What public databases and the papers read for this project say about {e(name)}: the genes '
+            "associated with it, what perturbing them does, the tissues and cell types involved, and the drugs that "
+            "act on them, with the evidence under every link.</p>"
+            f'<p class="caveat">{e(CAVEAT)}</p>'
+            '<dl class="tiles">' + "".join(f'<div><dd class="mono">{int(v)}</dd><dt>{e(t)}</dt></div>' for t, v in tiles)
+            + "</dl>" + sa_note
+            + f'<p class="cov"><span class="mono">{n_cov} of {n_all}</span> associated genes '
+            f'{"has" if n_cov == 1 else "have"} at least one claim from a paper read for this project.</p>'
+            f'<div class="bar" role="img" aria-label="{n_cov} of {n_all} genes"><span style="width:{pct:.2f}%"></span></div>')
+    script_data = {"viewBox": data["map"]["frame"]["view_box"],
+                   "nodes": [{"id": n["id"], "type": n["type"], "type_label": n["type_label"], "label": n["label"],
+                              "x": n["x"], "y": n["y"], "panel": node_panels[n["id"]]} for n in data["map"]["nodes"]],
+                   "edges": [{"id": x["id"], "source": x["source"], "target": x["target"], "kind": x["kind"],
+                              "panel": edge_panels[x["id"]]} for x in data["map"]["edges"]]}
+    controls = ('<div class="controls" data-needs-script hidden>'
+                '<div class="search"><label for="map-search">Search the map</label> '
+                '<input id="map-search" type="search" autocomplete="off" placeholder="Gene, drug or paper (press /)">'
+                '<ul id="map-search-results" hidden></ul></div>'
+                '<button type="button" id="map-zoom-in" aria-label="Zoom in">+</button>'
+                '<button type="button" id="map-zoom-out" aria-label="Zoom out">−</button>'
+                '<button type="button" id="map-reset">Reset view</button></div>'
+                f'<div class="chips" data-needs-script hidden aria-label="Show or hide">{_chips(data)}</div>')
+    mapsec = ('<section aria-labelledby="map"><h2 id="map">Map</h2>'
+              "<p>Columns run from the disease to the tissues and cell types, the genes, and the drugs; the last column "
+              "holds what perturbing a gene changes and the papers it was read from. Select a node or a link to see its "
+              "evidence. Drag to pan; zoom with the buttons, a pinch, or the mouse wheel once the map is selected. Keys: "
+              "Tab moves from node to node, Enter opens, Esc closes, arrow keys pan, + and − zoom, / searches.</p>"
+              f'<p class="note">{e(data["map"]["selection"])}</p>{controls}{_legend(data)}'
+              f'<div class="map-wrap"><div class="map-box">{_svg(data, edge_panels)}</div>'
+              '<aside class="panel" id="map-panel" aria-live="polite" data-needs-script hidden>'
+              '<button type="button" id="map-panel-close">Close</button><div id="map-panel-body"></div></aside></div>'
+              f'<script type="application/json" id="map-data">{json_for_script(script_data)}</script></section>')
+
+    def claim_links(ids: list[str], sep: str = "<br>") -> str:
+        return sep.join(_link(items[c]["anchor"], items[c]["text"]) for c in ids if c in items)
+
+    grows = []
+    for g in data["genes"]:
+        lines = [_src_item(r, _score(r)) for r in g["sources"]]
+        filt = " ".join([g["symbol"], g["gene_id"]] + [x["text"] for x in lines]).lower()
+        cids = list(dict.fromkeys(c["claim_id"] for c in g["linked_claims"]))
+        order = g.get("order")
+        order_text = f"{order['score']:.3f} ({order['source_name']})" if order else "no single-source score"
+        grows.append(
+            f'<tr data-filter="{e(filt)}"><td data-v="{e(g["symbol"].lower())}">{e(g["symbol"])}<br>'
+            f'<span class="note mono">{e(g["gene_id"])}</span> {_focus_link(g["node"])}</td>'
+            f'<td class="mono" data-v="{order["score"] if order else ""}">'
+            f'{e(order_text)}</td>'
+            f'<td>{"<br>".join(_line_html(x) for x in lines)}</td>'
+            f'<td data-v="{len(cids)}"><span class="mono">{len(cids)}</span>'
+            + (f"<ul>{''.join('<li>' + claim_links([c]) + '</li>' for c in cids)}</ul>" if cids else "") + "</td></tr>")
+    genes_html = (f'<section><h2 id="genes">Genes associated with the disease ({st["genes_associated"]})</h2>'
+                  f"<p>Genes the public databases associate with {e(name)}, via Open Targets, in the order of the "
+                  f"{e(data['gene_order']['basis'])}.</p>"
+                  '<p><label for="gene-filter">Filter by symbol, ID or source</label><br>'
+                  '<input type="search" id="gene-filter"></p>'
+                  + _table([("Gene", "text"), ("Strongest single-source score", "num"), ("Sources", None),
+                            ("Claims from papers", "num")], grows, "genes") + "</section>")
+
+    if data["regulation"]:
+        rrows = [f"<tr><td>{e(r['readout']['name'])} {_focus_link(r['node'])}</td><td>{claim_links(r['claim_ids'])}</td>"
+                 f"<td>{e(', '.join(r['disease_genes']))}</td><td>"
+                 + e("studied, no effect found" if r["studied_no_effect"] else r["direction_label"])
+                 + (' <span class="mark sa">Share-alike</span>' if r["layer"] == SHARE_ALIKE else "")
+                 + '</td><td class="effect"><span class="note">not yet recomputed</span></td></tr>'
+                 for r in data["regulation"]]
+        reg_body = _table([("What changes", None), ("Claims", None), ("Disease gene", None), ("Direction", None),
+                           ("Effect size", None)], rrows)
+    else:
+        reg_body = f'<p class="empty">{e(data["regulation_empty_reason"])}</p>'
+    reg_html = ('<section><h2 id="regulation">What perturbing the disease genes does</h2>'
+                "<p>Outcomes that change when a disease gene is perturbed, from claims in papers read for this project. "
+                "Claims with different conditions are kept in separate rows. Effect sizes recomputed from deposited "
+                "data will appear in the last column; none has been recomputed for this disease yet.</p>"
+                + reg_body + "</section>")
+
+    tparts = []
+    for kind, label in (("tissue", "tissue"), ("cell_type", "cell type")):
+        tv = data["tissues"][kind]
+        body = f"<h3>{e(label.capitalize())}s affected</h3>"
+        if tv["affected"]:
+            body += "<ul>" + "".join(f"<li>{e(r['name'])} <span class=\"mono note\">{e(r['term_id'])}</span>: "
+                                     f"{claim_links(r['claim_ids'], ', ')}</li>" for r in tv["affected"]) + "</ul>"
+        else:
+            body += f'<p class="empty">{e(tv["empty_reason"])}</p>'
+        body += f'<h3>Modelled in</h3><p class="empty">{e(tv["modelled_in_note"])}</p>'
+        if tv["studied_no_effect"]:
+            body += (f"<h3>{e(label.capitalize())}s studied, no effect found</h3><ul>" + "".join(
+                f"<li>{e(r['name'])}: {claim_links(r['claim_ids'], ', ')}</li>" for r in tv["studied_no_effect"])
+                + "</ul>")
+        tparts.append(body)
+    tissues_html = ('<section><h2 id="tissues">Tissues and cell types</h2><p>Where perturbing a disease gene had an '
+                    "effect, from claims in papers read for this project. Claims that found no effect are kept apart."
+                    "</p>" + "".join(tparts) + "</section>")
+
+    drows = [f'<tr><td>{e(d["name"])}<br><span class="note mono">{e(d["drug_id"])}</span> {_focus_link(d["node"])}</td>'
+             f'<td>{"<br>".join(_line_html(_src_item(t, _target_text(t))) for t in d["targets"]) or e(_no_target(data))}'
+             f'</td><td>{"<br>".join(_line_html(_src_item(r, _stage_text(r))) for r in d["disease_links"])}</td></tr>'
+             for d in data["drugs"]]
+    drugs_html = (f'<section><h2 id="drugs">Drugs ({len(data["drugs"])})</h2><p>Drugs linked to the disease by '
+                  "trials or approvals, or acting on its genes. Each trial stage is given with the source that reports it."
+                  "</p>" + (_table([("Drug", None), ("Target genes", None), ("Linked to the disease by", None)], drows)
+                            if drows else '<p class="empty">No drug is linked to this disease in the sources shown here.'
+                                          "</p>") + "</section>")
+
+    blocks, not_linked = [], []
+    for c in data["claims"]:
+        it = items[c["claim_id"]]
+        quote = (f"<blockquote>{e(it['quote'])}</blockquote>" if "quote" in it
+                 else (f'<p class="note">{e(it["note"])}</p>' if "note" in it else ""))
+        blocks.append(f'<div class="claim" id="{e(it["anchor"][1:])}"><p class="sentence">{e(it["text"])}</p>'
+                      f'<p><span class="mark proposed">{e(it["status"])}</span>'
+                      + "".join(f'<span class="mark">{e(x)}</span>' for x in it["marks"]) + f"</p>{quote}"
+                      f"<p class=\"note\">From {_link(it['href'], it['paper'])}. {e(it['where'])} "
+                      f"<span class=\"mono\">{e(it['ref'])}</span>.</p></div>")
+        if not c["linked"]:
+            not_linked.append(f"<li>{claim_links([c['claim_id']])}: {e(c['not_linked_reason'])}</li>")
+    problems = ""
+    if data["entry_problem_claims"]:
+        problems = ('<p class="note">Some values in the paper entries could not be used, in claims '
+                    + e(", ".join(data["entry_problem_claims"])) + ".</p>")
+    claims_html = (f'<section><h2 id="claims">Claims from papers ({len(data["claims"])})</h2>'
+                   "<p>Each claim was read from a paper by an agent and has not been checked. A quote is shown only "
+                   "when the paper's licence permits reuse of its text.</p>"
+                   + ("".join(blocks) or '<p class="empty">No claim from the papers read so far reaches this disease.</p>')
+                   + ("<h3>Claims that record this disease but do not link to it</h3><ul>" + "".join(not_linked)
+                      + "</ul>" if not_linked else "") + problems + "</section>")
+
+    prow = [f"<tr><td>{_link(p['url'], p['title'])}</td><td class=\"mono\">{e(p['year'] or 'not given')}</td>"
+            f"<td>{e(p['licence'] or 'not recorded')}; quotes {'shown' if p['quotes_permitted'] else 'not shown'}</td>"
+            f"<td class=\"mono\">{p['claims_on_page']} of {p['claims_in_paper']}</td></tr>" for p in data["papers"]]
+    papers_html = (f'<section><h2 id="papers">Papers read ({len(data["papers"])})</h2><p>Papers read for this project; '
+                   "the last column counts the claims that reach this disease.</p>"
+                   + _table([("Paper", None), ("Year", None), ("Licence", None), ("Claims on this page", None)], prow)
+                   + "</section>")
+
+    srows = [f"<tr><td>{e(r['source_name'])}</td><td>{e(r['licence'])}</td><td>{e(', '.join(r['layer_labels']))}</td>"
+             f"<td>{_link(r['url'], 'terms') if r['url'] else ''}</td><td>{e(r['note'])}</td></tr>"
+             for r in data["sources"]]
+    sa_names = [x["source_name"] for x in data["share_alike_sources"]]
+    sa_text = (" Share-alike rows, from " + e(", ".join(sa_names))
+               + ", are marked wherever they appear; reusing them requires the same licence." if sa_names else
+               " This build shows the open sources only.")
+    sources_html = ('<section><h2 id="sources">Sources and licences</h2>'
+                    f"<p>The project's own contributions in the open layer are licensed {e(PROJECT_LICENCE)}. Each "
+                    "imported source keeps its own terms, listed with it below. Every source that contributed to this "
+                    f"page is listed.{sa_text} The code is licensed {e(CODE_LICENCE)}.</p>"
+                    + _table([("Source", None), ("Terms as read", None), ("Group", None), ("Reference", None),
+                              ("Note", None)], srows) + "</section>")
+
+    body = (top + "<main>" + hero + mapsec + genes_html + reg_html + tissues_html + drugs_html + claims_html
+            + papers_html + sources_html + f"<footer>{e(SITE_NAME)}. {e(PREVIEW_MARK)}.</footer></main>")
+    return _page(f"{title} - {SITE_NAME}", body)
+
+
+def _page(title: str, body: str) -> str:
+    return ("<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
+            '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            '<meta name="robots" content="noindex, nofollow">'
+            '<meta name="color-scheme" content="light dark">'
+            f"<title>{e(title)} ({e(PREVIEW_MARK)})</title><style>{TOKENS}{CSS}</style></head><body>"
+            f"{body}<script>{SCRIPT}</script></body></html>\n")
+
+
+# ---------------------------------------------------------------- papers page and index
+
+
+def read_catalogue(path: str | Path) -> tuple[list[str], list[dict[str, Any]]]:
+    """Rows of a paper catalogue (CSV or parquet) with a paper ID column and a title column."""
+    path = Path(path)
+    if not path.is_file():
+        raise FileNotFoundError(f"catalogue {path} not found")
+    if path.suffix == ".parquet":
+        import pyarrow.parquet as pq
+        table = pq.read_table(path)
+        columns, rows = table.column_names, table.to_pylist()
+    elif path.suffix == ".csv":
+        with open(path, newline="", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            columns, rows = list(reader.fieldnames or []), list(reader)
+    else:
+        raise ValueError(f"catalogue must be .csv or .parquet, got {path.suffix!r}")
+    if "paper_id" not in columns or "title" not in columns:
+        raise ValueError(f"catalogue {path} needs paper_id and title columns; found {columns}")
+    return columns, rows
+
+
+def _papers_page(path: str | Path) -> str:
+    columns, rows = read_catalogue(path)
+    has_year = "year" in columns
+    body_rows = [f"<tr><td>{e(r['paper_id'])}</td><td>{e(_clean_title(str(r['title'] or '')))}</td>"
+                 + (f"<td>{e(r['year'] if r['year'] not in (None, '') else 'not given')}</td>" if has_year else "")
+                 + "</tr>" for r in rows]
+    top = ('<header class="top"><span class="name">' + e(SITE_NAME) + '</span><span class="mark-preview">'
+           + e(PREVIEW_MARK) + '</span><nav><a href="index.html">All diseases</a></nav></header>')
+    body = (top + "<main><h1>Papers</h1><p>Papers in the catalogue for this build.</p>"
+            + _table([("Paper", None), ("Title", None)] + ([("Year", None)] if has_year else []), body_rows)
+            + f'<p class="note">{_n(len(rows), "paper")}.</p></main>')
+    return _page(f"Papers - {SITE_NAME}", body)
+
+
+def _index_page(diseases: list[dict[str, Any]], include_sa: bool, has_papers: bool) -> str:
+    rows = [f'<tr><td><a href="{e(d["file"])}">{e(d["name"])}</a></td><td>{e(d["id"])}</td><td>{d["genes"]}</td>'
+            f'<td>{d["claims"]}</td></tr>' for d in diseases]
+    top = ('<header class="top"><span class="name">' + e(SITE_NAME) + '</span><span class="mark-preview">'
+           + e(PREVIEW_MARK) + "</span></header>")
+    body = (top + f"<main><h1>{e(SITE_NAME)}</h1><p class=\"lead\">For each disease, a map of the tissues and cell "
+            "types it affects, the genes associated with it and what perturbing them does, and the drugs that act on "
+            "them, with the evidence under every link.</p>"
+            f'<p class="caveat">{e(CAVEAT)}</p><h2>Diseases</h2>'
+            + _table([("Disease", None), ("ID", None), ("Genes associated", None), ("Claims from papers", None)], rows)
+            + ('<h2>Papers</h2><p><a href="papers.html">Paper list</a></p>' if has_papers else "")
+            + f"<h2>Licences</h2><p>The project's own contributions in the open layer are licensed {e(PROJECT_LICENCE)}; "
+            "each imported source keeps its own terms, listed on each disease page. "
+            + ("Rows from share-alike sources are marked where they appear. " if include_sa
+               else "This build shows the open sources only. ")
+            + f"The code is licensed {e(CODE_LICENCE)}.</p></main>")
+    return _page(SITE_NAME, body)
+
+
+# ---------------------------------------------------------------- the claims map
+
+CLAIMS_MAP_FILE = "claims_map.json"
+NODE_KINDS = {"gene": "gene", "rna": "gene", "protein": "gene", "disease": "disease", "cell_type": "cell_type",
+              "anatomy": "tissue", "measured_outcome": "measured_outcome", "gene_set": "gene_set",
+              "chemical": "drug_or_perturbation"}
+ID_KINDS = (*REGISTRY_TYPE_BY_KIND, "gene_set")
+NODE_KIND_LABELS = {"gene": "gene", "disease": "disease", "cell_type": "cell type", "tissue": "tissue",
+                    "measured_outcome": "measured outcome", "gene_set": "gene set",
+                    "drug_or_perturbation": "drug or perturbation", "other": "other"}
+FAMILIES = {"differs_between": "differs between groups", "associated_with": "is associated with",
+            "effect_on": "has an effect on"}
+INDEPENDENCE = {
+    "different_datasets": ("two claims of different papers count as two when every experiment behind both names its "
+                           "datasets by ID and no ID is shared; when the data behind one of them are not all named, "
+                           "when no dataset ID named behind either is shared or appears anywhere in the other "
+                           "paper's entry"),
+    "different_paper_ids": "two claims of different papers count as two when neither names a dataset ID behind it",
+}
+AUTHORS_NOT_RECORDED = "Entries record no author list, so shared authors are not shown and do not decide independence."
+V01_LEFT_OUT = "a version 0.1 entry: the claims map reads the normal form of version 0.2 claims only"
+
+
+def _fold(text: str) -> str:
+    return " ".join(text.split()).casefold()
+
+
+def _thing(reg: Registry, participant: dict[str, Any]) -> tuple[str, str, str, bool, bool]:
+    """(kind, key, label, has_registry_id, scoped to its paper) of the thing a participant names; see `_node`."""
+    if "action" in participant:
+        kind, key, label, has_id, per_paper = _thing(reg, participant["entity"])
+        action = participant["action"]
+        return "perturbation", f"{action} {kind}:{key}", f"{action} of {label}", has_id, per_paper
+    kind = participant["kind"]
+    term = reg.get(participant["id"]) if participant.get("id") else None
+    if term is not None:
+        return kind, participant["id"], term["name"], True, False
+    label = participant["label"]
+    if kind == "gene_set" and participant.get("source") and participant.get("id"):
+        return kind, f"{participant['source']}:{participant['id']}", label, False, False
+    key = participant.get("id") or _fold(label)
+    if participant.get("defined_as"):
+        key = f"{key} defined as {_fold(participant['defined_as'])}"
+    per_paper = kind in ID_KINDS or kind == "other"
+    if participant.get("measures"):
+        _, measured_key, measured_label, _, measured_per_paper = _thing(reg, participant["measures"])
+        key, label = f"{key} of {measured_key}", f"{label} of {measured_label}"
+        per_paper = per_paper or measured_per_paper
+    return kind, key, label, False, per_paper
+
+
+def _node(reg: Registry, participant: dict[str, Any], paper_id: str) -> dict[str, Any]:
+    """The thing a participant names, as a node of the claims map. Its id is <kind>:<key>, the kind as the entry
+    wrote it, so two kinds never share a node.
+
+    - An ID the registry resolves is the key, and the node joins every paper that names it (has_registry_id).
+    - A gene set with a source and an ID is keyed by both and joins papers, though the registry holds no gene sets.
+    - A kind with an identifier source (ID_KINDS) whose ID is missing or not in the registry, and the kind `other`,
+      are keyed by the ID as written or else the label, and scoped to their paper: <paper_id>:<kind>:<key>.
+    - A kind with no identifier source yet (a measured outcome, a pathway or process, a cellular component, ...) is
+      keyed by its label in lower case with single spaces, and joins papers.
+    A measured outcome adds what it measures to its key, and a perturbation is its action and its target; either is
+    scoped to its paper when the thing inside is."""
+    kind, key, label, has_id, per_paper = _thing(reg, participant)
+    node_kind = "drug_or_perturbation" if kind == "perturbation" else NODE_KINDS.get(kind, "other")
+    return {"id": (f"{paper_id}:" if per_paper else "") + f"{kind}:{key}", "kind": node_kind,
+            "kind_label": NODE_KIND_LABELS[node_kind] if node_kind != "other" else kind.replace("_", " "),
+            "key": key, "label": label, "has_registry_id": has_id}
+
+
+def _end(participant: dict[str, Any], node_id: str) -> str:
+    """One end of a claim as a link compares it: its node, and what else the claim_key compares there (a form, a
+    unit, a dose)."""
+    of_the_thing = ("kind", "label", "id", "measures", "source", "defined_as")
+    if "action" in participant:
+        rest = {k: v for k, v in participant.items() if k != "entity"}
+        rest["entity"] = {k: v for k, v in participant["entity"].items() if k not in of_the_thing}
+    else:
+        rest = {k: v for k, v in participant.items() if k not in of_the_thing}
+    return json.dumps({**rest, "node": node_id}, sort_keys=True)
+
+
+def claims_map(rows: list[dict[str, Any]], years: dict[str, Any], left_out: list[dict[str, Any]],
+               reg: Registry) -> dict[str, Any]:
+    """The claims map, from rows of `claims_normalised` (a4b.compiler.normal_claim_rows) and the year of each paper.
+
+    A node is a thing a claim names (`_node`), with the number of claims and papers that name it. A link holds the
+    claims that state one relation between two nodes: its key is the claim_key with each end replaced by its node
+    (`_end`), so a link whose end is scoped to a paper is scoped to that paper too. It lists every paper that holds a
+    claim on it. Its status is `edge` when two of its claims, of different papers, are independent (`rule_of`, the
+    rules of INDEPENDENCE) and agree in direction, and `claim` otherwise; directions_agree says whether all its
+    claims agree. independence_rule is the rule of such a pair, preferring different_datasets; on a link that is a
+    `claim`, different_datasets when a claim on it names a dataset ID and different_paper_ids otherwise."""
+    association = set(fixed_list("association_predicates"))
+    by_link: dict[str, list[tuple[dict[str, Any], list[str]]]] = collections.defaultdict(list)
+    nodes: dict[str, dict[str, Any]] = {}
+    for r in rows:
+        # A claim_key is a4b.schema_v02.association_key: [predicate family, ends, context, comparison, conditions].
+        family, _, signature, comparison, conditions = json.loads(r["claim_key"])
+        ends = []
+        for end in ("subject", "object"):
+            participant = json.loads(r[f"{end}_json"])
+            thing = _node(reg, participant, r["paper_id"])
+            n = nodes.setdefault(thing["id"], {**thing, "claims": set(), "papers": set()})
+            n["claims"].add(r["claim_id"])
+            n["papers"].add(r["paper_id"])
+            ends.append((thing["id"], _end(participant, thing["id"])))
+        if family in association:
+            ends.sort()
+        key = json.dumps([family, [e for _, e in ends], signature, comparison, conditions], sort_keys=True)
+        by_link[key].append((r, [nid for nid, _ in ends]))
+    links = []
+    for key in sorted(by_link):
+        claims = sorted((r for r, _ in by_link[key]), key=lambda r: r["claim_id"])
+        source, target = by_link[key][0][1]
+        family, _, signature, _, _ = json.loads(key)
+        by_paper: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+        for r in claims:
+            by_paper[r["paper_id"]].append(r)
+        per_paper = {pid: None if any(r["dataset_ids"] is None for r in rs) else
+                     sorted({d for r in rs for d in json.loads(r["dataset_ids"])}) for pid, rs in by_paper.items()}
+        pids = sorted(by_paper)
+        row = {r["claim_id"]: r for r in claims}
+        data = {c: json.loads(r["named_dataset_ids"]) for c, r in row.items()}
+        seen = {c: {d.casefold() for d in json.loads(r["entry_dataset_ids"])} for c, r in row.items()}
+
+        def rule_of(p: str, q: str) -> str | None:
+            """The rule under which claims p and q, of two papers, count as independent; None when they may rest on
+            the same data."""
+            no_overlap = (not data[p] or not data[q]
+                          or not {d.casefold() for d in data[p]} & {d.casefold() for d in data[q]})
+            if not no_overlap:
+                return None
+            if row[p]["dataset_ids"] is not None and row[q]["dataset_ids"] is not None:
+                return "different_datasets"
+            if seen[q] & {d.casefold() for d in data[p]} or seen[p] & {d.casefold() for d in data[q]}:
+                return None
+            return "different_datasets" if data[p] or data[q] else "different_paper_ids"
+
+        cids = sorted(row)
+        deciding = sorted({rule_of(p, q) for i, p in enumerate(cids) for q in cids[i + 1:]
+                           if row[p]["paper_id"] != row[q]["paper_id"]
+                           and row[p]["direction"] == row[q]["direction"]} - {None})
+        rule = deciding[0] if deciding else (
+            "different_datasets" if any(data.values()) else "different_paper_ids")
+        directions = sorted({r["direction"] for r in claims})
+        links.append({
+            "key": key, "source": source, "target": target, "directed": family not in association,
+            "predicate_family": family,
+            "predicate_family_label": plain({**PREDICATES, **FAMILIES}, family, "predicate family"),
+            "context": json.loads(signature), "n_claims": len(claims), "n_papers": len(pids),
+            "papers": [{"paper_id": pid, "year": years[pid], "dataset_ids": per_paper[pid],
+                        "claims": [{"claim_id": r["claim_id"], "predicate": r["predicate"],
+                                    "predicate_label": plain(PREDICATES, r["predicate"], "predicate"),
+                                    **_as_recorded(r)} for r in by_paper[pid]]} for pid in pids],
+            "directions": directions, "directions_agree": len(directions) == 1,
+            "independence_rule": rule, "status": "edge" if deciding else "claim",
+        })
+    rules = collections.Counter(lk["independence_rule"] for lk in links)
+    return {
+        "schema_version": SCHEMA_VERSION, "independence_rules": INDEPENDENCE, "authors": AUTHORS_NOT_RECORDED,
+        "counts": {"claims": len(rows), "nodes": len(nodes), "links": len(links),
+                   "edge": sum(lk["status"] == "edge" for lk in links),
+                   "claim": sum(lk["status"] == "claim" for lk in links),
+                   "links_by_independence_rule": {r: rules[r] for r in INDEPENDENCE}, "left_out": len(left_out)},
+        "nodes": [{**{k: v for k, v in n.items() if k not in ("claims", "papers")}, "n_claims": len(n["claims"]),
+                   "n_papers": len(n["papers"])} for _, n in sorted(nodes.items())],
+        "links": links, "left_out": left_out,
+    }
+
+
+def claims_map_input(papers_root: Path, reg: Registry) -> tuple[list[dict[str, Any]], dict[str, Any], list[dict]]:
+    """For the entries under papers_root: the rows of `claims_normalised`, the year of each version 0.2 paper, and
+    each claim of a version 0.1 entry, which the claims map leaves out, with the reason. Raises on a paper_id carried
+    by two entry folders."""
+    entries, years, left_out, v01_ids = [], {}, [], []
+    repo = find_repo_root()
+    for p in sorted(papers_root.rglob("paper.yaml")):
+        if entry_version(p.parent) == "0.2":
+            entry = read_entry(p.parent, reg, repo)
+            entries.append(entry)
+            years[entry["paper_id"]] = entry["paper"].get("year")
+        else:
+            doc = yaml.safe_load((p.parent / "claims.yaml").read_text(encoding="utf-8"))
+            left_out += [{"paper_id": doc["paper_id"], "claim_id": c["claim_id"], "reason": V01_LEFT_OUT}
+                         for c in doc["claims"]]
+            v01_ids.append(doc["paper_id"])
+    check_unique_paper_ids([e["paper_id"] for e in entries] + v01_ids, papers_root)
+    seen = dataset_ids_seen(entries)
+    return [r for entry in entries for r in normal_claim_rows(entry, seen[entry["paper_id"]])], years, left_out
+
+
+# ---------------------------------------------------------------- build
+
+
+def disease_data(disease_ids: list[str], papers_root: str | Path, views_dir: str | Path,
+                 include_share_alike: bool = False, reg: Registry | None = None):
+    """Yield (disease ID, site_data) for each disease, after the demo guard and the layer and source checks."""
+    if not disease_ids:
+        raise ValueError("give at least one disease ID")
+    papers_root, views_dir = Path(papers_root), Path(views_dir)
+    if not papers_root.is_dir():
+        raise FileNotFoundError(f"papers root {papers_root} not found")
+    _refuse_demo(papers_root)
+    reg = reg or Registry.load()
+    table = _source_table()
+    papers = _paper_info(load_entries(papers_root, reg))
+    with tempfile.TemporaryDirectory(prefix="a4b_site_") as tmp:
+        staged = _stage_views(views_dir, [OPEN] + (["combined"] if include_share_alike else []), Path(tmp))
+        for raw in disease_ids:
+            disease = normalise_curie(raw)
+            view = disease_view(disease, papers_root, staged, OPEN, reg)
+            _check_view(view, (OPEN,), table)
+            combined = None
+            if include_share_alike:
+                combined = disease_view(disease, papers_root, staged, "combined", reg)
+                _check_view(combined, (OPEN, SHARE_ALIKE), table)
+            yield disease, site_data(view, combined, papers, reg, _Sources(table))
+
+
+def _summary(disease: str, data: dict[str, Any], fname: str) -> dict[str, Any]:
+    mp = data["map"]
+    return {"id": disease, "name": data["disease"]["name"], "file": fname,
+            "genes": data["stats"]["genes_associated"], "claims": data["stats"]["claims_from_papers"],
+            "nodes": _count(mp["nodes"], "type"), "edges": _count(mp["edges"], "kind"),
+            "share_alike_edges": sum(x["share_alike"] for x in mp["edges"])}
+
+
+def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir: str | Path, out_dir: str | Path,
+                     include_share_alike: bool = False, reg: Registry | None = None) -> dict[str, Any]:
+    """Write one JSON file of site_data per disease, the claims map (claims_map.json) and index.json listing them,
+    into out_dir. Nothing is written unless every disease passes the checks."""
+    reg = reg or Registry.load()
+    pages = list(disease_data(disease_ids, papers_root, views_dir, include_share_alike, reg))
+    claims = claims_map(*claims_map_input(Path(papers_root), reg), reg)
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    written = []
+    for disease, data in pages:
+        fname = disease.replace(":", "_") + ".json"
+        (out_dir / fname).write_text(json.dumps(data, ensure_ascii=False, indent=1, allow_nan=False), encoding="utf-8")
+        written.append(_summary(disease, data, fname))
+    (out_dir / CLAIMS_MAP_FILE).write_text(json.dumps(claims, ensure_ascii=False, indent=1, allow_nan=False),
+                                           encoding="utf-8")
+    index = {"schema_version": SCHEMA_VERSION, "build": {"layers": [OPEN] + ([SHARE_ALIKE] if include_share_alike else []),
+             "share_alike": include_share_alike},
+             "diseases": [{k: w[k] for k in ("id", "name", "file", "genes", "claims")} for w in written],
+             "claims_map": CLAIMS_MAP_FILE}
+    (out_dir / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1, allow_nan=False), encoding="utf-8")
+    return {"out_dir": str(out_dir), "diseases": written, "layers": index["build"]["layers"],
+            "claims_map": {"file": CLAIMS_MAP_FILE, **claims["counts"]}}
+
+
+def build_site(disease_ids: list[str], papers_root: str | Path, views_dir: str | Path, out_dir: str | Path,
+               include_share_alike: bool = False, catalogue: str | Path | None = None,
+               reg: Registry | None = None) -> dict[str, Any]:
+    """Write index.html, one page per disease, robots.txt and, with a catalogue, papers.html into out_dir."""
+    papers_html = _papers_page(catalogue) if catalogue is not None else None
+    pages = [(d, data) for d, data in disease_data(disease_ids, papers_root, views_dir, include_share_alike, reg)]
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    built = []
+    for disease, data in pages:
+        fname = disease.replace(":", "_") + ".html"
+        (out_dir / fname).write_text(render_disease_page(data), encoding="utf-8")
+        built.append(_summary(disease, data, fname))
+    (out_dir / "index.html").write_text(_index_page(built, include_share_alike, papers_html is not None),
+                                        encoding="utf-8")
+    (out_dir / "robots.txt").write_text(ROBOTS_TXT, encoding="utf-8")
+    if papers_html is not None:
+        (out_dir / "papers.html").write_text(papers_html, encoding="utf-8")
+    return {"out_dir": str(out_dir), "diseases": built,
+            "layers": [OPEN] + ([SHARE_ALIKE] if include_share_alike else []), "papers_page": papers_html is not None}
+
+
+def _count(items: list[dict[str, Any]], key: str) -> dict[str, int]:
+    out: dict[str, int] = {}
+    for x in items:
+        out[x[key]] = out.get(x[key], 0) + 1
+    return out

@@ -1,0 +1,28 @@
+# Three cultures per genotype (GEO GSM7165393-95 wild type, GSM7165396-98 mutant).
+# The authors tested with DESeq2, which author_model_spec cannot name, so the field is omitted.
+# sex is "not_reported" because neither GEO nor the paper gives it; sex-chromosome genes in the table
+# suggest wild-type cultures are male and mutant cultures female (see manifest.yaml).
+schema_version: "0.1"
+contrast_id: "GSE229552.tsc2_mut_vs_wt_nsc"
+dataset_id: "GSE229552"
+question_title: "How does Tsc2 loss change gene expression in cultured V-SVZ neural stem cells?"
+variable:
+  kind: "knockout"
+  target: "ENSMUSG00000002496"
+  method: "Nestin-CreERT2 recombination of a floxed Tsc2 allele after tamoxifen injection of neonatal pups"
+variable_type: "two_group"
+group_column: "genotype"
+case_value: "Tsc2_mut_mut"
+reference_value: "Tsc2_wt_wt"
+covariates: []
+composition_marker_column: null
+donor_pool_id: null
+shared_control_group_id: null
+unit_of_replication: "independent_culture"
+context:
+  taxon: "NCBITaxon:10090"
+  anatomy: "UBERON:0004922"
+  cell_type: "CL:0000047"
+  model_system: "animal_primary_ex_vivo"
+  sex: "not_reported"
+  age_or_stage: "V-SVZ dissected 7 days after tamoxifen injection of neonatal pups; cells subcultured under self-renewing conditions"

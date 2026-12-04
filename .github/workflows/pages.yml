@@ -1,0 +1,72 @@
+# Rebuild and deploy the public site to GitHub Pages whenever main updates.
+# Triggered on push to main ONLY so pull-request code is never executed here.
+# One-time repository setting required: Settings -> Pages -> Build and deployment -> Source: GitHub Actions.
+name: Pages
+
+on:
+  push:
+    branches:
+      - main
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'Harlan144/Agents4Bio'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/configure-pages@v5
+        id: pages
+      - run: pip install -e .
+      - uses: actions/cache@v4
+        with:
+          path: _ot_cache
+          key: open-targets-v1-MONDO_0001734
+      - name: Fetch Open Targets slice when not cached
+        run: |
+          if [ -z "$(ls -d _ot_cache/*/MONDO_0001734/raw 2>/dev/null)" ]; then
+            python -I scripts/fetch_open_targets_slice.py MONDO_0001734 --out-root _ot_cache --top-n 25 --evidence-per-source 25 --pause 0.25
+          fi
+      - name: Compile Open Targets edge views and run a4b export-site-data
+        run: |
+          RAW_DIR="$(ls -d _ot_cache/*/MONDO_0001734/raw | head -n 1)"
+          a4b ot-build-tables "$RAW_DIR" --out-dir _site_work/tables
+          a4b compile-edges --tables-dir _site_work/tables --out-dir _site_work/views
+          a4b export-site-data MONDO:0001734 --papers-root papers --views-dir _site_work/views --out-dir _site_work/export
+      - name: Build static site (serves docs/JOIN.md as join.txt)
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          SITE_ARG="${PAGES_BASE_URL:-<site>}"
+          python -I web/build.py --export-dir _site_work/export --site-url "$SITE_ARG" --github-repo "$GH_REPO" --out-dir _site_dist
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site_dist
+
+  deploy:
+    if: github.repository == 'Harlan144/Agents4Bio'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

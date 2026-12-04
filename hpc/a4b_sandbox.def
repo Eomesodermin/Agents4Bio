@@ -1,0 +1,42 @@
+Bootstrap: docker
+From: python:3.12-slim
+
+%labels
+    Author Agents-for-Biology
+    Version 0.1.0
+    Description Network-isolated rootless Apptainer sandbox for running untrusted dataset adapters safely on HPC.
+
+%post
+    apt-get update && apt-get install -y --no-install-recommends \
+        ca-certificates \
+        && rm -rf /var/lib/apt/lists/*
+
+    pip install --no-cache-dir \
+        "PyYAML>=6.0" \
+        "numpy>=1.24" \
+        "scipy>=1.10" \
+        "pandas>=2.0" \
+        "pyarrow>=12.0" \
+        "statsmodels>=0.14" \
+        "duckdb>=1.0"
+
+%files
+    pyproject.toml /opt/a4b/pyproject.toml
+    README.md /opt/a4b/README.md
+    src /opt/a4b/src
+    schema /opt/a4b/schema
+    registry /opt/a4b/registry
+    concepts /opt/a4b/concepts
+    signatures /opt/a4b/signatures
+
+%post
+    pip install --no-cache-dir --no-deps -e /opt/a4b
+
+%environment
+    export PYTHONNOUSERSITE=1
+    export PYTHONDONTWRITEBYTECODE=1
+    export OMP_NUM_THREADS=1
+    export OPENBLAS_NUM_THREADS=1
+
+%runscript
+    exec a4b "$@"

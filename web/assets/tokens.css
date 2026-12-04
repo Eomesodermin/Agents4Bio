@@ -1,0 +1,82 @@
+/* Agents for Biology (Biology, Revisited)
+ * Canonical 5-colour palette ("Striking and Simple" on Smoky Electric base):
+ *   1. Near-black      #0B0C10  (page ground, button ink on bright aqua)
+ *   2. Dark blue-gray  #1F2833  (surfaces, cards, lines)
+ *   3. Light gray      #C5C6C7  (primary text: 11.43:1 on #0B0C10, 8.71:1 on #1F2833)
+ *   4. Bright aqua     #66FCF1  (primary accent: links, join line, live marks; 15.60:1 / 11.89:1)
+ *   5. Muted teal      #45A29E  (secondary accent, hover, chart lines; 6.44:1 / 4.91:1)
+ * Every extra tint/shade below is a strict linear interpolation of these five colours (zero new hues).
+ */
+:root {
+  color-scheme: dark;
+
+  --palette-black: #0B0C10;
+  --palette-slate: #1F2833;
+  --palette-gray: #C5C6C7;
+  --palette-aqua: #66FCF1;
+  --palette-teal: #45A29E;
+
+  --bg-page: #0B0C10;
+  --bg-surface: #1F2833;
+  --bg-stage: #151B22;        /* 52% #1F2833 + 48% #0B0C10 */
+  --bg-inset: #192029;        /* 72% #1F2833 + 28% #0B0C10 */
+  --bg-hover: #253C44;        /* 84% #1F2833 + 16% #45A29E */
+  --bg-share-alike: #1B222C;  /* 80% #1F2833 + 20% #0B0C10 */
+
+  --line-hair: #363E48;       /* 86% #1F2833 + 14% #C5C6C7 */
+  --line-strong: #45A29E;     /* Muted teal secondary accent / chart & focus lines */
+
+  --ink-primary: #C5C6C7;     /* 11.43:1 on #0B0C10, 8.71:1 on #1F2833 */
+  --ink-secondary: #A0A3A6;   /* 78% #C5C6C7 + 22% #1F2833 (7.71:1 on #0B0C10, 5.88:1 on #1F2833) */
+
+  --accent: #66FCF1;          /* Bright aqua: links, join line, live marks */
+  --accent-secondary: #45A29E;/* Muted teal: secondary accent, hover, chart lines */
+  --accent-hover: #45A29E;
+  --accent-soft: #1B3638;     /* 72% #0B0C10 + 28% #45A29E (10.27:1 behind #66FCF1) */
+  --accent-ink: #0B0C10;      /* 15.60:1 on #66FCF1, 6.44:1 on #45A29E */
+
+  /* Colour-blind distinguishable semantic states (derived strictly within the 5-colour hull,
+   * paired with solid vs dashed vs dotted borders and explicit symbols):
+   * - Up / Passed: high-chroma aqua #66FCF1 on #182D2F (11.52:1) + solid border
+   * - Down / Refused: zero-chroma light gray #C5C6C7 on #101319 (10.87:1) + dashed border
+   * - Figure catch: 50/50 aqua-teal #56CFC8 on #15272A (8.23:1) + #45A29E spotlight
+   * - Null / Pending: muted gray #A0A3A6 on #151B22 (6.84:1) + dotted border
+   */
+  --pos-fg: #66FCF1;
+  --pos-bg: #182D2F;
+  --neg-fg: #C5C6C7;
+  --neg-bg: #101319;
+  --fig-fg: #56CFC8;
+  --fig-bg: #15272A;
+  --null-fg: #A0A3A6;
+  --null-bg: #151B22;
+  --warn-fg: #C5C6C7;
+  --warn-bg: #151B22;
+
+  --surface-elevation: 0 2px 10px rgba(11, 12, 16, 0.42);
+  --surface-hover-elevation: 0 12px 28px rgba(11, 12, 16, 0.62);
+
+  /* Typography (Newsreader headings, Inter body + tabular figures, JetBrains Mono for IDs/CLI only) */
+  --font-display: "Newsreader", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Strict 3-size body scale below hero (hero h1 & brand wordmark exempt; nothing < 13px) */
+  --text-h2: clamp(1.4375rem, 2.4vw, 1.8125rem);
+  --text-body: 0.96875rem;   /* 15.5px */
+  --text-sm: 0.8125rem;      /* 13px */
+
+  /* Single spacing scale: 8, 16, 24, 32, 48, 64 */
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-5: 48px;
+  --s-6: 64px;
+
+  /* Grid & soft corners */
+  --max-width: 1200px;
+  --r-card: 10px;
+  --r-control: 8px;
+  --r-pill: 999px;
+}

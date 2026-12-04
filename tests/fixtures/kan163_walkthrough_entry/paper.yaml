@@ -1,0 +1,14 @@
+schema_version: "0.2"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC_ILLUSTRATION_01"
+kind: research
+title: "Illustration paper (not a real study): Kestrelin-1 loss raises Orbulin-B and Palmin-2 transcripts and enlarges vesicle area in cultured dish cells"
+year: 2026
+journal: "Journal of Synthetic Examples"
+access_status: "open_access_reuse"
+license: "CC0-1.0"
+retracted: false
+provenance:
+  contributor: "illustration_walkthrough"
+  agent: "a4b"
+  model: "illustration"

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Harlan144/agents_for_biology/main/schema/v0.1/contrast.schema.json",
+  "title": "Contrast",
+  "type": "object",
+  "required": [
+    "schema_version", "contrast_id", "dataset_id", "question_title",
+    "variable", "variable_type", "group_column", "case_value", "reference_value",
+    "context", "unit_of_replication"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "contrast_id": { "type": "string" },
+    "dataset_id": { "type": "string" },
+    "question_title": { "type": "string" },
+    "variable": { "type": "object" },
+    "variable_type": { "enum": ["two_group", "multi_level", "continuous", "time_course", "dose_response", "survival"] },
+    "group_column": { "type": "string" },
+    "case_value": { "type": "string" },
+    "reference_value": { "type": "string" },
+    "covariates": { "type": "array", "items": { "type": "string" } },
+    "composition_marker_column": { "type": ["string", "null"] },
+    "donor_pool_id": { "type": ["string", "null"] },
+    "shared_control_group_id": { "type": ["string", "null"] },
+    "unit_of_replication": {
+      "enum": ["donor", "animal", "independent_culture", "litter", "cage", "well", "cell", "population"]
+    },
+    "author_model_spec": {
+      "type": "object",
+      "properties": {
+        "unit": { "type": "string" },
+        "test": { "enum": ["welch_t", "ols_log1p", "hurdle_proteomics"] }
+      }
+    },
+    "context": { "type": "object" }
+  }
+}

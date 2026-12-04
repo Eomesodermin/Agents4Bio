@@ -1,0 +1,5 @@
+Results
+
+To test how mTORC1 inhibition remodels hepatic amino acid stress signaling in vivo, adult C57BL/6J mice (n = 5 rapamycin-treated and n = 5 vehicle-treated animals across two balanced processing batches, with two technical RNA libraries sequenced per animal) were profiled by hepatic bulk RNA-seq (GSE_DEMO_01; Figure 1A). Rapamycin treatment markedly reduced hepatic Asns mRNA expression compared with vehicle controls (log2FC = -1.35, t(8) = -6.82, p = 0.00013; Figure 1B). Consistently, hepatic Gdf15 transcript abundance decreased following rapamycin administration (log2FC = -1.10, t(8) = -5.40, p = 0.00065; Figure 1C).
+
+To examine protein abundance directly in parenchymal cells, we isolated primary hepatocytes from a separate cohort of mice (n = 4 per group) and performed immunoblotting (Figure 2A). Immunoblotting of sorted primary hepatocytes demonstrated reduced ASNS protein levels upon rapamycin treatment (p = 0.008; Figure 2B).

@@ -1,0 +1,190 @@
+"""`a4b check-paper <folder>`: one command for a paper entry of either format.
+
+The folder and its paper.yaml are read here first, following no link and opening no special file. A folder that is
+missing, a link or not a folder, a paper.yaml that does not read cleanly as a YAML mapping, and an entry file that
+cannot be read safely are refused here, never handed on. A paper.yaml that states schema_version "0.2" sends the folder
+to the version 0.2 check (`a4b.paper_check_v02`), whose output and exit codes these refusals share: 0 passed,
+1 refused, 2 not checked, 3 wrong usage or --help, 4 the check itself failed. One that states "0.1", or no
+schema_version, sends it to the version 0.1 check, which prints one JSON object and exits 0 when it passes and 1 when
+it does not. Any other schema_version is refused. So is a version 0.2 folder that holds any file, folder or link
+besides its entry files, or that sits under papers/ anywhere but papers/<first 7 characters of paper_id>/<paper_id>/.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+import stat
+import sys
+from typing import Any
+
+from a4b import paper_check_v02
+from a4b.checker import CheckResult, check_paper_dir
+from a4b.schema_v02 import ENTRY_FILES
+
+V02_ONLY = ("--text", "--no-fetch", "--json")
+ENTRY_FILE_NAMES = tuple(f"{name}.yaml" for name in ENTRY_FILES)
+ENTRY_FILES_TEXT = ", ".join(ENTRY_FILE_NAMES[:-1]) + " and " + ENTRY_FILE_NAMES[-1]
+
+
+def _folder_problem(folder: Path) -> str | None:
+    try:
+        mode = os.lstat(folder).st_mode
+    except (FileNotFoundError, NotADirectoryError):
+        return f"{folder}: no such folder"
+    except OSError as exc:
+        return f"{folder}: cannot be read ({exc.strerror})"
+    if stat.S_ISLNK(mode):
+        return f"{folder}: is a symbolic link, not a folder"
+    if not stat.S_ISDIR(mode):
+        return f"{folder}: is not a folder"
+    try:
+        os.listdir(folder)
+    except OSError as exc:
+        return f"{folder}: cannot be read ({exc.strerror})"
+    return None
+
+
+def _file_problem(path: Path) -> str | None:
+    """Why an entry file cannot be read safely, or None when it is a readable regular file or absent."""
+    try:
+        mode = os.lstat(path).st_mode
+    except FileNotFoundError:
+        return None
+    except OSError as exc:
+        return f"{path.name}: cannot be read ({exc.strerror})"
+    if stat.S_ISLNK(mode):
+        return f"{path.name}: is a symbolic link, not a regular file"
+    if stat.S_ISDIR(mode):
+        return f"{path.name}: is a folder, not a file"
+    if not stat.S_ISREG(mode):
+        return f"{path.name}: is not a regular file"
+    try:
+        with open(path, "rb"):
+            pass
+    except OSError as exc:
+        return f"{path.name}: cannot be read ({exc.strerror})"
+    return None
+
+
+def _extra_entries(folder: Path) -> list[str]:
+    """One refusal for each file, folder or link in a version 0.2 entry folder that is not an entry file."""
+    problems = []
+    for name in sorted(os.listdir(folder)):
+        if name in ENTRY_FILE_NAMES:
+            continue
+        mode = os.lstat(folder / name).st_mode
+        kind = "a symbolic link" if stat.S_ISLNK(mode) else "a folder" if stat.S_ISDIR(mode) else "a file"
+        problems.append(f"{name}: {kind} that is not an entry file; an entry folder holds only {ENTRY_FILES_TEXT}")
+    return problems
+
+
+def _layout_problem(folder: Path, paper: dict[str, Any]) -> str | None:
+    """For a folder under papers/, whether it is papers/<first seven characters of paper_id>/<paper_id>/."""
+    parts = Path(os.path.abspath(folder)).parts
+    paper_id = paper.get("paper_id")
+    if len(parts) < 3 or parts[-3] != "papers" or not isinstance(paper_id, str) or not paper_id:
+        return None
+    if parts[-2:] == (paper_id[:7], paper_id):
+        return None
+    return (
+        f"papers/{parts[-2]}/{parts[-1]}: the entry for paper_id {paper_id!r} goes in papers/{paper_id[:7]}/{paper_id}/"
+    )
+
+
+def _read_paper(folder: Path) -> tuple[dict[str, Any] | None, str | None]:
+    path = folder / "paper.yaml"
+    problem = _file_problem(path)
+    if problem:
+        return None, problem
+    doc, problem = paper_check_v02._read_entry_file("paper", path)
+    if problem:
+        return None, problem
+    if not isinstance(doc, dict):
+        return None, "paper.yaml: does not hold a YAML mapping of fields"
+    return doc, None
+
+
+def _version(paper: dict[str, Any]) -> str | None:
+    """"0.2", "0.1", or None for a schema_version this command does not check. The bare number 0.2 counts as 0.2, so
+    that the version 0.2 check can say to write it in quotes."""
+    version = paper.get("schema_version")
+    if version == "0.2" or (isinstance(version, float) and version == 0.2):
+        return "0.2"
+    if version is None or version == "0.1":
+        return "0.1"
+    return None
+
+
+def _refuse(problems: list[str], as_json: bool) -> int:
+    out = {
+        "result": "refused", "errors": [{"kind": "FORMAT", "message": p} for p in problems], "marks": [],
+        "reason": None, "counts": {"text": 0, "figure": 0, "both": 0}, "text_source": "none",
+        "identity": "not checked: no text", "statements_read_from_figure": 0,
+    }
+    paper_check_v02._print_result(out, as_json)
+    return paper_check_v02.EXIT["refused"]
+
+
+def _check_v02(parser: paper_check_v02._Parser, args: Any, folder: Path, paper: dict[str, Any]) -> int:
+    if args.trusted_text_dir is not None:
+        parser.error("--trusted-text-dir is for a format 0.1 entry; give a format 0.2 entry's text with --text FILE")
+    problems = _extra_entries(folder) + [p for name in ENTRY_FILE_NAMES if (p := _file_problem(folder / name))]
+    if layout := _layout_problem(folder, paper):
+        problems.append(layout)
+    if problems:
+        return _refuse(problems, args.json)
+    forward = [] if args.text is None else [f"--text={args.text}"]
+    if args.no_fetch:
+        forward.append("--no-fetch")
+    if args.json:
+        forward.append("--json")
+    return paper_check_v02.main([*forward, "--", args.paper_dir])
+
+
+def _check_v01(parser: paper_check_v02._Parser, args: Any, folder: Path) -> int:
+    used = [opt for opt, value in zip(V02_ONLY, (args.text is not None, args.no_fetch, args.json)) if value]
+    if used:
+        parser.error(
+            f"{', '.join(used)}: only for a format 0.2 entry, and the paper.yaml of {args.paper_dir} does not state "
+            "schema_version \"0.2\""
+        )
+    problems = [p for name in ENTRY_FILE_NAMES if (p := _file_problem(folder / name))]
+    if problems:
+        print(json.dumps(CheckResult(False, problems).__dict__, indent=2))
+        return 1
+    res = check_paper_dir(args.paper_dir, trusted_text_dir=args.trusted_text_dir)
+    print(json.dumps(res.__dict__, indent=2))
+    return 0 if res.passed else 1
+
+
+def main(argv: list[str]) -> int:
+    parser = paper_check_v02._Parser(
+        prog="a4b check-paper", description=__doc__.split("\n\n")[0],
+        epilog="Format 0.2 exit codes: 0 passed, 1 refused, 2 not checked, 3 wrong usage or --help, 4 unexpected "
+               "failure.",
+    )
+    parser.add_argument("paper_dir")
+    parser.add_argument("--text", default=None, help="format 0.2: the paper's text, as a file; used instead of a fetch")
+    parser.add_argument("--no-fetch", action="store_true", help="format 0.2: do not fetch the paper's text")
+    parser.add_argument("--json", action="store_true", help="format 0.2: print one JSON object")
+    parser.add_argument("--trusted-text-dir", default=None, help="format 0.1: folder of reference texts")
+    args = parser.parse_args(argv)
+    folder = Path(args.paper_dir)
+    paper, problem = None, _folder_problem(folder)
+    if problem is None:
+        paper, problem = _read_paper(folder)
+    if paper is not None and _version(paper) is None:
+        problem = (
+            f"paper.yaml: schema_version is {paper['schema_version']!r}; a new entry states schema_version: \"0.2\""
+        )
+    if problem:
+        return _refuse([problem], args.json)
+    if _version(paper) == "0.2":
+        return _check_v02(parser, args, folder, paper)
+    return _check_v01(parser, args, folder)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

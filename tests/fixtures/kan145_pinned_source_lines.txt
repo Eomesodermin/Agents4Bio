@@ -1,0 +1,160 @@
+# Lines copied verbatim from the pinned source files (Ensembl 116 and Genomes 63, NCBI Gene, NCBI Taxonomy 2026-12-01), for the genes and taxa the KAN-145 tests use.
+# Each section is written to the file of that name by the test and built with scripts/build_registry_v1.py.
+## file: Homo_sapiens.GRCh38.116.gtf.gz
+16	ensembl_havana	gene	2047345	2089491	.	+	.	gene_id "ENSG00000103197"; gene_version "22"; gene_name "TSC2"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+16	ensembl_havana	gene	66934433	66945096	.	+	.	gene_id "ENSG00000172831"; gene_version "16"; gene_name "CES2"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+## file: Homo_sapiens.gene_info.gz
+#tax_id	GeneID	Symbol	LocusTag	Synonyms	dbXrefs	chromosome	map_location	description	type_of_gene	Symbol_from_nomenclature_authority	Full_name_from_nomenclature_authority	Nomenclature_status	Other_designations	Modification_date	Feature_type
+9606	7249	TSC2	-	LAM|PPP1R160|TSC4	MIM:191092|HGNC:HGNC:12363|Ensembl:ENSG00000103197|AllianceGenome:HGNC:12363	16	16p13.3	TSC complex subunit 2	protein-coding	TSC2	TSC complex subunit 2	O	tuberin|protein phosphatase 1, regulatory subunit 160|tuberous sclerosis 2 protein	20261126	-
+9606	8824	CES2	-	CE-2|CES2A1|PCE-2|iCE	MIM:605278|HGNC:HGNC:1864|Ensembl:ENSG00000172831|AllianceGenome:HGNC:1864	16	16q22.1	carboxylesterase 2	protein-coding	CES2	carboxylesterase 2	O	cocaine esterase|carboxylesterase 2 (intestine, liver)|intestinal carboxylesterase; liver carboxylesterase-2|methylumbelliferyl-acetate deacetylase 2	20261126	-
+## file: Homo_sapiens.GRCh38.116.uniprot.tsv.gz
+gene_stable_id	transcript_stable_id	protein_stable_id	xref	db_name	info_type	source_identity	xref_identity	linkage_type
+ENSG00000103197	ENST00000382538	ENSP00000371978	P49815	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000103197	ENST00000219476	ENSP00000219476	P49815	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000103197	ENST00000642936	ENSP00000494514	P49815	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000103197	ENST00000401874	ENSP00000384468	P49815	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000103197	ENST00000439673	ENSP00000399232	P49815	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000103197	ENST00000350773	ENSP00000344383	P49815	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000103197	ENST00000644043	ENSP00000496262	P49815	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000172831	ENST00000417689	ENSP00000394452	O00748	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000172831	ENST00000317091	ENSP00000317842	O00748	Uniprot/SWISSPROT	DIRECT	100	100	-
+## file: Mus_musculus.GRCm39.116.gtf.gz
+17	ensembl_havana	gene	24814783	24852192	.	-	.	gene_id "ENSMUSG00000002496"; gene_version "12"; gene_name "Tsc2"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+## file: Mus_musculus.gene_info.gz
+#tax_id	GeneID	Symbol	LocusTag	Synonyms	dbXrefs	chromosome	map_location	description	type_of_gene	Symbol_from_nomenclature_authority	Full_name_from_nomenclature_authority	Nomenclature_status	Other_designations	Modification_date	Feature_type
+10090	22084	Tsc2	-	Nafld|Tcs2	MGI:MGI:102548|Ensembl:ENSMUSG00000002496|AllianceGenome:MGI:102548	17	17 A3.3|17 12.41 cM	TSC complex subunit 2	protein-coding	Tsc2	TSC complex subunit 2	O	tuberin|tuberous sclerosis 2 protein homolog	20261123	-
+## file: Mus_musculus.GRCm39.116.uniprot.tsv.gz
+gene_stable_id	transcript_stable_id	protein_stable_id	xref	db_name	info_type	source_identity	xref_identity	linkage_type
+## file: Rattus_norvegicus.GRCr8.116.gtf.gz
+1	ensembl	gene	270374913	270384801	.	+	.	gene_id "ENSRNOG00000036571"; gene_version "6"; gene_name "Ces2c"; gene_source "ensembl"; gene_biotype "protein_coding";
+10	ensembl	gene	14125680	14160600	.	-	.	gene_id "ENSRNOG00000011375"; gene_version "10"; gene_name "Tsc2"; gene_source "ensembl"; gene_biotype "protein_coding";
+19	ensembl	gene	66451	80793	.	-	.	gene_id "ENSRNOG00000048039"; gene_version "3"; gene_name "Ces2b"; gene_source "ensembl"; gene_biotype "protein_coding";
+19	ensembl	gene	135885	142935	.	-	.	gene_id "ENSRNOG00000011330"; gene_version "9"; gene_name "Ces2a"; gene_source "ensembl"; gene_biotype "protein_coding";
+## file: Rattus_norvegicus.gene_info.gz
+#tax_id	GeneID	Symbol	LocusTag	Synonyms	dbXrefs	chromosome	map_location	description	type_of_gene	Symbol_from_nomenclature_authority	Full_name_from_nomenclature_authority	Nomenclature_status	Other_designations	Modification_date	Feature_type
+10116	24855	Tsc2	-	Rc	RGD:3908|Ensembl:ENSRNOG00000011375|AllianceGenome:RGD:3908	10	10q12	TSC complex subunit 2	protein-coding	Tsc2	TSC complex subunit 2	O	tuberin|renal carcinoma|tuberous sclerosis 2 homolog protein|tuberous sclerosis 2 protein homolog	20261123	-
+10116	171118	Ces2c	-	ACH M1|CESRL4|Ces2|Ces2l	RGD:621510|Ensembl:ENSRNOG00000036571|AllianceGenome:RGD:621510	1	1q55	carboxylesterase 2C	protein-coding	Ces2c	carboxylesterase 2C	I	acylcarnitine hydrolase|acylcarnitine hydrolase-like|carboxylesterase 2 (intestine, liver)|carboxylic ester hydrolase	20260910	-
+10116	246252	Ces2a	-	Ces6	RGD:708353|Ensembl:ENSRNOG00000011330|AllianceGenome:RGD:708353	19	19p14	carboxylesterase 2A	protein-coding	Ces2a	carboxylesterase 2A	O	pyrethroid hydrolase Ces2a|carboxylesterase 6|carboxylesterase isoenzyme|carboxylic ester hydrolase	20261123	-
+10116	679149	Ces2b	-	-	RGD:1591847|Ensembl:ENSRNOG00000048039|AllianceGenome:RGD:1591847	19	19p14	carboxyesterase 2B	protein-coding	Ces2b	carboxyesterase 2B	O	carboxyesterase 2B|carboxylesterase 2-like	20261123	-
+## file: Rattus_norvegicus.GRCr8.116.uniprot.tsv.gz
+gene_stable_id	transcript_stable_id	protein_stable_id	xref	db_name	info_type	source_identity	xref_identity	linkage_type
+ENSRNOG00000036571	ENSRNOT00000074303	ENSRNOP00000064884	O70631	Uniprot/SWISSPROT	SEQUENCE_MATCH	100	100	-
+ENSRNOG00000011330	ENSRNOT00000015451	ENSRNOP00000015451	Q8K3R0	Uniprot/SWISSPROT	SEQUENCE_MATCH	100	100	-
+## file: Saccharomyces_cerevisiae.R64-1-1.63.gtf.gz
+IV	sgd	gene	8683	9756	.	-	.	gene_id "YDL246C"; gene_name "SOR2"; gene_source "sgd"; gene_biotype "protein_coding";
+IV	sgd	gene	17577	18566	.	-	.	gene_id "YDL243C"; gene_name "AAD4"; gene_source "sgd"; gene_biotype "protein_coding";
+## file: Arabidopsis_thaliana.TAIR10.63.gtf.gz
+5	araport11	gene	3173382	3179448	.	-	.	gene_id "AT5G10140"; gene_name "FLC"; gene_source "araport11"; gene_biotype "protein_coding";
+## file: Arabidopsis_thaliana.gene_info.gz
+#tax_id	GeneID	Symbol	LocusTag	Synonyms	dbXrefs	chromosome	map_location	description	type_of_gene	Symbol_from_nomenclature_authority	Full_name_from_nomenclature_authority	Nomenclature_status	Other_designations	Modification_date	Feature_type
+3702	830878	FLC	AT5G10140	AGAMOUS-like 25|AGL25|FLF|FLOWERING LOCUS C|FLOWERING LOCUS F|MADS BOX PROTEIN FLOWERING LOCUS F|REDUCED STEM BRANCHING 6|RSB6|T31P16.130|T31P16_130	Araport:AT5G10140|TAIR:AT5G10140	5	-	K-box region and MADS-box transcription factor family protein	protein-coding	FLC	K-box region and MADS-box transcription factor family protein	O	K-box region and MADS-box transcription factor family protein	20260723	-
+## file: compara/homo_sapiens/Compara.116.protein_default.homologies.tsv.gz
+gene_stable_id	protein_stable_id	species	identity	homology_type	homology_gene_stable_id	homology_protein_stable_id	homology_species	homology_identity	dn	ds	goc_score	wga_coverage	is_high_confidence	homology_id
+ENSG00000172831	ENSP00000317842	homo_sapiens	69.4097	ortholog_one2many	ENSRNOG00000036571	ENSRNOP00000064884	rattus_norvegicus	69.1622	NULL	NULL	0	0.00	0	90078290
+ENSG00000172831	ENSP00000317842	homo_sapiens	66.9052	ortholog_one2many	ENSRNOG00000011330	ENSRNOP00000015451	rattus_norvegicus	67.0251	NULL	NULL	50	0.00	0	90078291
+ENSG00000172831	ENSP00000317842	homo_sapiens	70.6619	ortholog_one2many	ENSRNOG00000048039	ENSRNOP00000066299	rattus_norvegicus	70.41	NULL	NULL	50	0.00	0	90078292
+ENSG00000103197	ENSP00000219476	homo_sapiens	91.2009	ortholog_one2one	ENSRNOG00000011375	ENSRNOP00000016221	rattus_norvegicus	87.2881	NULL	NULL	100	0.00	1	90081171
+ENSG00000106346	ENSP00000301962	homo_sapiens	70.3647	ortholog_one2one	ENSRNOG00000001059	ENSRNOP00000001404	rattus_norvegicus	69.8868	NULL	NULL	100	0.00	1	90078278
+## file: compara/mus_musculus/Compara.116.protein_default.homologies.tsv.gz
+gene_stable_id	protein_stable_id	species	identity	homology_type	homology_gene_stable_id	homology_protein_stable_id	homology_species	homology_identity	dn	ds	goc_score	wga_coverage	is_high_confidence	homology_id
+ENSMUSG00000002496	ENSMUSP00000153869	mus_musculus	91.4286	ortholog_one2one	ENSG00000103197	ENSP00000219476	homo_sapiens	90.3154	NULL	NULL	100	100.00	1	90204050
+## file: compara/rattus_norvegicus/Compara.116.protein_default.homologies.tsv.gz
+gene_stable_id	protein_stable_id	species	identity	homology_type	homology_gene_stable_id	homology_protein_stable_id	homology_species	homology_identity	dn	ds	goc_score	wga_coverage	is_high_confidence	homology_id
+ENSRNOG00000048039	ENSRNOP00000066299	rattus_norvegicus	81.9964	within_species_paralog	ENSRNOG00000036571	ENSRNOP00000064884	rattus_norvegicus	81.9964	NULL	NULL	NULL	NULL	NULL	58669994
+ENSRNOG00000011330	ENSRNOP00000015451	rattus_norvegicus	74.552	within_species_paralog	ENSRNOG00000036571	ENSRNOP00000064884	rattus_norvegicus	74.1533	NULL	NULL	NULL	NULL	NULL	58670003
+ENSRNOG00000011330	ENSRNOP00000015451	rattus_norvegicus	73.2975	within_species_paralog	ENSRNOG00000048039	ENSRNOP00000066299	rattus_norvegicus	72.9055	NULL	NULL	NULL	NULL	NULL	58670008
+## file: taxdmp nodes.dmp
+562	|	561	|	species	|	EC	|	0	|	1	|	11	|	1	|	0	|	1	|	1	|	0	|	code compliant; specified	|
+3702	|	3701	|	species	|	AT	|	4	|	1	|	1	|	1	|	1	|	1	|	1	|	0	|	code compliant; specified	|
+6239	|	6237	|	species	|	CE	|	1	|	1	|	1	|	1	|	5	|	1	|	1	|	0	|	code compliant; specified	|
+7955	|	7954	|	species	|	DR	|	10	|	1	|	1	|	1	|	2	|	1	|	1	|	0	|	code compliant; specified	|
+9606	|	9605	|	species	|	HS	|	5	|	1	|	1	|	1	|	2	|	1	|	1	|	0	|	code compliant; specified	|
+10090	|	862507	|	species	|	MM	|	6	|	1	|	1	|	1	|	2	|	1	|	1	|	0	|	code compliant; specified	|
+10116	|	10114	|	species	|	RN	|	6	|	1	|	1	|	1	|	2	|	1	|	1	|	0	|	code compliant; specified	|
+83333	|	562	|	strain	|		|	0	|	1	|	11	|	1	|	0	|	1	|	1	|	0	|		|
+4932	|	4930	|	species	|	SC	|	4	|	1	|	1	|	1	|	3	|	1	|	1	|	0	|	code compliant; specified	|
+10114	|	39107	|	genus	|		|	6	|	1	|	1	|	1	|	2	|	1	|	0	|	0	|	code compliant	|
+12477	|	12429	|	species	|	KV	|	9	|	1	|	1	|	1	|	0	|	1	|	0	|	0	|		|
+32655	|	36549	|	species	|	PP	|	0	|	1	|	11	|	1	|	0	|	1	|	1	|	0	|		|
+559292	|	4932	|	strain	|		|	4	|	1	|	1	|	1	|	3	|	1	|	1	|	0	|		|
+## file: taxdmp names.dmp
+562	|	Achromobacter sp. ATCC 35328	|		|	includes	|
+562	|	"Bacillus coli" Migula 1895	|		|	authority	|
+562	|	Bacillus coli	|		|	synonym	|
+562	|	bacterium 10a	|		|	includes	|
+562	|	"Bacterium coli commune" Escherich 1885	|		|	authority	|
+562	|	Bacterium coli commune	|		|	synonym	|
+562	|	"Bacterium coli" (Migula 1895) Lehmann and Neumann 1896	|		|	authority	|
+562	|	Bacterium coli	|		|	synonym	|
+562	|	bacterium E3	|		|	includes	|
+562	|	E. coli	|		|	common name	|
+562	|	Enterococcus coli	|		|	synonym	|
+562	|	Escherichia coli (Migula 1895) Castellani and Chalmers 1919 (Approved Lists 1980)	|		|	authority	|
+562	|	Escherichia coli	|		|	scientific name	|
+562	|	Escherichia/Shigella coli	|		|	equivalent name	|
+562	|	Escherichia sp. 3_2_53FAA	|		|	includes	|
+562	|	Escherichia sp. MAR	|		|	includes	|
+3702	|	Arabidopsis thaliana (L.) Heynh., 1842	|		|	authority	|
+3702	|	Arabidopsis thaliana	|		|	scientific name	|
+3702	|	Arabis thaliana L., 1753	|		|	authority	|
+3702	|	Arabis thaliana	|		|	synonym	|
+3702	|	mouse-ear cress	|		|	common name	|
+3702	|	thale-cress	|		|	common name	|
+3702	|	thale cress	|		|	genbank common name	|
+6239	|	Caenorhabditis elegans (Maupas, 1900)	|		|	authority	|
+6239	|	Caenorhabditis elegans	|		|	scientific name	|
+6239	|	Rhabditis elegans Maupas, 1899	|		|	authority	|
+6239	|	Rhabditis elegans	|		|	synonym	|
+7955	|	Brachydanio rerio frankei	|		|	synonym	|
+7955	|	Brachydanio rerio	|		|	synonym	|
+7955	|	Cyprinus rerio Hamilton, 1822	|		|	authority	|
+7955	|	Cyprinus rerio	|		|	synonym	|
+7955	|	Danio frankei	|		|	synonym	|
+7955	|	Danio rerio frankei	|		|	synonym	|
+7955	|	Danio rerio (Hamilton, 1822)	|		|	authority	|
+7955	|	Danio rerio	|		|	scientific name	|
+7955	|	leopard danio	|		|	common name	|
+7955	|	zebra danio	|		|	common name	|
+7955	|	zebrafish	|		|	genbank common name	|
+7955	|	zebra fish	|	zebra fish <Danio rerio>	|	common name	|
+9606	|	Homo sapiens Linnaeus, 1758	|		|	authority	|
+9606	|	Homo sapiens	|		|	scientific name	|
+9606	|	human	|		|	genbank common name	|
+10090	|	Balb/c mouse	|		|	includes	|
+10090	|	house mouse	|		|	genbank common name	|
+10090	|	LK3 transgenic mice	|		|	includes	|
+10090	|	mouse	|	mouse <Mus musculus>	|	common name	|
+10090	|	Mus musculus Linnaeus, 1758	|		|	authority	|
+10090	|	Mus musculus	|		|	scientific name	|
+10090	|	Mus sp. 129SV	|		|	includes	|
+10090	|	nude mice	|		|	includes	|
+10090	|	transgenic mice	|		|	includes	|
+10116	|	brown rat	|		|	common name	|
+10116	|	Buffalo rat	|		|	includes	|
+10116	|	laboratory rat	|		|	includes	|
+10116	|	Mus norvegicus Berkenhout, 1769	|		|	authority	|
+10116	|	Mus norvegicus	|		|	synonym	|
+10116	|	Norway rat	|		|	genbank common name	|
+10116	|	rat	|	rat <Rattus norvegicus>	|	common name	|
+10116	|	rats	|	rats <Rattus norvegicus>	|	common name	|
+10116	|	Rattus norvegicus	|		|	scientific name	|
+10116	|	Rattus PC12 clone IS	|		|	includes	|
+10116	|	Rattus sp. strain Wistar	|		|	includes	|
+10116	|	Sprague-Dawley rat	|		|	includes	|
+10116	|	Wistar rats	|		|	includes	|
+10116	|	zitter rats	|		|	includes	|
+83333	|	Escherichia coli K12	|		|	equivalent name	|
+83333	|	Escherichia coli K-12	|		|	scientific name	|
+4932	|	baker's yeast	|		|	common name	|
+4932	|	brewer's yeast	|		|	genbank common name	|
+4932	|	Saccharomyces cerevisiae	|		|	scientific name	|
+4932	|	Saccharomyces cerevisiae (Desm.) Meyen ex E.C. Hansen, 1883	|		|	synonym	|
+10114	|	rat	|	rat <Rattus>	|	common name	|
+10114	|	rats	|	rats <Rattus>	|	genbank common name	|
+10114	|	Rattus	|		|	scientific name	|
+12477	|	Killer virus of S.cerevisiae	|		|	scientific name	|
+12477	|	yeast killer virus	|		|	equivalent name	|
+32655	|	Plasmid pGK12	|		|	scientific name	|
+32655	|	yeast plasmid pGK12	|		|	synonym	|
+32655	|	yeast plaxmid pGK12	|		|	synonym	|
+559292	|	Saccharomyces cerevisiae S288C	|		|	scientific name	|

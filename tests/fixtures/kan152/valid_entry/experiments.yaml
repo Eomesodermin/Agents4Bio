@@ -1,0 +1,37 @@
+schema_version: "0.2"
+paper_id: "PMC_FIXTURE_KAN152"
+models: []
+contexts:
+  - context_id: ctx_cohort
+    taxon: NCBITaxon:9606
+    anatomy: [{kind: anatomy, label: fixture tissue}]
+    cell_type: []
+    model_system: human_in_vivo
+    sex: mixed
+    age_or_stage: not_reported
+    disease_state: {kind: disease, label: fixture disease A}
+  - context_id: ctx_second_cohort
+    taxon: NCBITaxon:9606
+    anatomy: [{kind: anatomy, label: fixture tissue}]
+    cell_type: []
+    model_system: human_in_vivo
+    sex: mixed
+    age_or_stage: not_reported
+    disease_state: {kind: disease, label: fixture disease A}
+experiments:
+  - experiment_id: K152.e01
+    locator: "Figure 1"
+    assay: "UNRESOLVED:fixture assay"
+    design: cross_sectional
+    context_id: ctx_cohort
+    reported_n: 40
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: K152.e02
+    locator: "Figure 2"
+    assay: "UNRESOLVED:fixture assay"
+    design: cross_sectional
+    context_id: ctx_second_cohort
+    reported_n: 25
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}

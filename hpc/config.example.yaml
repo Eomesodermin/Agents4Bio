@@ -1,0 +1,12 @@
+# Copy to hpc/config.yaml on your HPC cluster (gitignored)
+hpc_paths:
+  raw_cache_dir: "/scratch/YOUR_USER/a4b/raw_cache"
+  pmc_oa_xml_mirror: "/scratch/YOUR_USER/a4b/pmc_oa_xml"
+  vectors_dir: "/scratch/YOUR_USER/a4b/vectors"
+  compiled_dir: "/scratch/YOUR_USER/a4b/compiled"
+  apptainer_sif: "/scratch/YOUR_USER/a4b/a4b_sandbox.sif"
+
+limits:
+  max_download_mb: 200
+  max_memory_gb: 6
+  max_walltime_minutes: 20

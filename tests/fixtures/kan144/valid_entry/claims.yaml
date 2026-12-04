@@ -1,0 +1,223 @@
+schema_version: "0.2"
+paper_id: "PMC_FIXTURE_KAN144"
+claims:
+  - claim_id: FIX.cC
+    subject: {action: overexpression, entity: {kind: gene, id: ENSG00000143367, label: TUFT1}}
+    predicate: increases
+    object: {kind: measured_outcome, label: tumour sphere formation}
+    direction: increase
+    context_id: ctx_ko_line
+    comparison: {type: two_group, comparator: {label: knockout cells with an empty vector}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [FIX.e05]
+    rests_on: figure
+    locator: {section: Results, figure_or_table: "Figure 5"}
+  - claim_id: FIX.cD
+    subject: {action: knockout, entity: {kind: rna, id: ENSG00000278768, label: BACE1-AS}}
+    predicate: decreases
+    object: {kind: gene, id: ENSG00000143367, label: TUFT1}
+    direction: decrease
+    context_id: ctx_ko_line
+    conditions:
+      - {role: via, entity: {kind: rna, label: miR-214-3p}}
+    comparison: {type: two_group, comparator: {label: control cells}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [FIX.e06]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 2"}
+  - claim_id: FIX.cE
+    subject: {action: treatment, entity: {kind: chemical, label: soticlestat}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: extracellular glutamate}
+    direction: decrease
+    context_id: ctx_culture
+    conditions:
+      - {role: under, entity: {action: treatment, entity: {kind: chemical, label: potassium chloride}, dose: {value: 100, unit: mM}}}
+      - {role: abolished_by, entity: {action: treatment, entity: {kind: chemical, label: TBOA}, dose: {value: 10, unit: µM}}}
+    comparison: {type: two_group, comparator: {label: vehicle}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [FIX.e02]
+    rests_on: text
+    locator: {section: Results, figure_or_table: "Figure 2"}
+  - claim_id: FIX.cF
+    subject: {action: treatment, entity: {kind: chemical, id: CHEBI:44616, label: 4-hydroxytamoxifen}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: IC50, measures: {kind: chemical, label: napabucasin}}
+    comparison: {type: two_group, comparator: {label: cells never given tamoxifen}, time: {label: growth-impeded phase}}
+    significance: significant
+    direction: decrease
+    context_id: ctx_culture
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [FIX.e02]
+    rests_on: figure
+    locator: {section: Results, figure_or_table: "Figure 2"}
+  - claim_id: FIX.cG
+    subject: {action: treatment, entity: {kind: other, label: Gansui Banxia decoction, description: a herbal decoction of several plants}}
+    predicate: increases
+    object: {kind: measured_outcome, label: urine volume}
+    comparison: {type: two_group, comparator: {label: the same decoction without kansui}}
+    direction: increase
+    significance: significant
+    context_id: ctx_culture
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [FIX.e02]
+    rests_on: text
+    locator: {section: Results, figure_or_table: "Figure 2"}
+  - claim_id: FIX.cH
+    subject: {action: treatment, entity: {kind: chemical, label: soticlestat}}
+    predicate: increases
+    direction: increase
+    object: {kind: measured_outcome, label: Y-maze alternation}
+    significance: not_significant
+    comparison: {type: two_group, comparator: {label: vehicle}}
+    context_id: ctx_culture
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [FIX.e02]
+    rests_on: text
+    locator: {section: Results, figure_or_table: "Figure 2"}
+  - claim_id: FIX.cI
+    subject: {action: treatment, entity: {kind: exposure, label: hypoxia}}
+    predicate: increases
+    object:
+      kind: protein
+      label: AKT
+      form: {modifications: [{type: phosphorylation, residue: S, position: 473}]}
+    direction: increase
+    comparison: {type: two_group, comparator: {label: cells kept in normal oxygen}}
+    significance: significant
+    context_id: ctx_culture
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [FIX.e02]
+    rests_on: figure
+    locator: {section: Results, figure_or_table: "Figure 2"}
+  - claim_id: FIX.cJ
+    subject: {kind: gene_set, label: genes differing between the species, defined_as: genes differing between the two species in both environments}
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: photosynthetic electron transport}
+    direction: present
+    comparison: {type: two_group, comparator: {label: all genes measured}}
+    significance: significant
+    context_id: ctx_culture
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [FIX.e02]
+    rests_on: text
+    locator: {section: Results, figure_or_table: "Figure 2"}
+  - claim_id: FIX.cK
+    subject: {action: knockout, entity: {kind: rna, id: ENSG00000278768, label: BACE1-AS}}
+    predicate: decreases
+    object: {kind: pathway_or_process, label: fixture concept named by the conclusion}
+    direction: decrease
+    context_id: ctx_culture
+    claim_type: interpretation
+    supported_by_claims: [FIX.cC, FIX.cD]
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [FIX.e02]
+    rests_on: text
+    locator: {section: Discussion}
+  - claim_id: FIX.cO
+    subject: {action: treatment, entity: {kind: chemical, label: soticlestat}}
+    predicate: decreases
+    object: {kind: pathway_or_process, label: fixture second concept}
+    direction: decrease
+    context_id: ctx_culture
+    claim_type: interpretation
+    supported_by_claims: [FIX.cE]
+    asserted_strength: causal
+    author_certainty: speculated
+    backed_by: [FIX.e02]
+    rests_on: text
+    locator: {section: Discussion}
+  - claim_id: FIX.cL
+    subject: {kind: protein, label: fixture protein, form: {modifications: [{type: phosphorylation}]}}
+    predicate: localizes_to
+    object: {kind: cellular_component, label: nucleus}
+    direction: present
+    conditions:
+      - {role: under, entity: {action: treatment, entity: {kind: exposure, label: hypoxia}}}
+    significance: not_reported
+    context_id: ctx_culture
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [FIX.e02]
+    rests_on: figure
+    verification_status: unverified
+    locator: {section: Results, figure_or_table: "Figure 2"}
+  - claim_id: FIX.cM
+    subject: {kind: disease, id: MONDO:0001734, label: fixture disease}
+    predicate: positively_associated_with
+    object: {kind: phenotype, id: MP:0001262, label: fixture phenotype}
+    direction: increase
+    comparison: {type: survival, comparator: {label: patients without the disease}}
+    significance: significant
+    context_id: ctx_vsvz_striatum
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [FIX.e01]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 1"}
+  - claim_id: FIX.cN
+    subject: {action: treatment, entity: {kind: chemical, label: fixture drug}}
+    predicate: decreases
+    object: {kind: protein, id: ENSG00000141510, label: p53, taxon: "NCBITaxon:9606", form: {isoform: fixture isoform}}
+    direction: decrease
+    comparison: {type: dose_response, dose: {min: 1, max: 30, unit: mg/kg}}
+    significance: significant
+    context_id: ctx_graft
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [FIX.e03]
+    rests_on: figure
+    locator: {section: Results, figure_or_table: "Figure 3"}
+  - claim_id: FIX.cQ
+    subject: {kind: protein, label: fixture protein, form: {modifications: [{type: acetylation}]}}
+    predicate: localizes_to
+    object: {kind: cellular_component, label: nucleus}
+    direction: "null"
+    conditions:
+      - {role: under, entity: {action: treatment, entity: {kind: exposure, label: hypoxia}}}
+    significance: not_reported
+    context_id: ctx_culture
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [FIX.e02]
+    rests_on: figure
+    locator: {section: Results, figure_or_table: "Figure 2"}
+  - claim_id: FIX.cP
+    subject: {action: treatment, entity: {kind: exposure, label: fixture stress}}
+    predicate: increases
+    object: {kind: rna, label: fixture plant gene}
+    direction: increase
+    comparison: {type: two_group, comparator: {label: unstressed plants}}
+    significance: significant
+    context_id: ctx_plant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [FIX.e04]
+    rests_on: figure
+    locator: {section: Results, figure_or_table: "Figure 4"}
+citations: []

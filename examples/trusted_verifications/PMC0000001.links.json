@@ -1,0 +1,8 @@
+{
+  "paper_id": "PMC0000001",
+  "verified_by": ["independent_agent_2"],
+  "confirmed_links": [
+    {"claim_id": "PMC0000001.c01", "contrast_id": "GSE_DEMO_01.rapa_vs_veh_liver"},
+    {"claim_id": "PMC0000001.c02", "contrast_id": "GSE_DEMO_01.rapa_vs_veh_liver"}
+  ]
+}

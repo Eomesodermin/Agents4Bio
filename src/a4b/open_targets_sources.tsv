@@ -1,0 +1,22 @@
+source_id	name_on_licence_page	licence_as_read	licence_layer	url	read_on	note
+uniprot_variants	UniProt	CC-BY 4.0	open_core	https://platform-docs.opentargets.org/licence	2026-12-01
+uniprot_literature	UniProt	CC-BY 4.0	open_core	https://platform-docs.opentargets.org/licence	2026-12-01
+orphanet	Orphanet	CC-BY 4.0	open_core	https://platform-docs.opentargets.org/licence	2026-12-01
+expression_atlas	Expression Atlas	CC-BY 4.0	open_core	https://platform-docs.opentargets.org/licence	2026-12-01
+gtex	GTEx	CC-BY 4.0	open_core	https://platform-docs.opentargets.org/licence	2026-12-01
+chembl	ChEMBL	CC BY-SA 3.0	share_alike	https://platform-docs.opentargets.org/licence	2026-12-01	Drug mechanisms of action, and clinical reports whose provider is ChEMBL
+eva	ClinVar (via EVA)	NCBI places no restrictions on use or distribution	open_core	https://www.ncbi.nlm.nih.gov/home/about/policies/	2026-12-01	Submitters may claim rights in part of the data; NCBI cannot give unrestricted permission
+eva_somatic	ClinVar (via EVA)	NCBI places no restrictions on use or distribution	open_core	https://www.ncbi.nlm.nih.gov/home/about/policies/	2026-12-01	Submitters may claim rights in part of the data; NCBI cannot give unrestricted permission
+gene2phenotype	Gene2Phenotype	EMBL-EBI terms of use	unreviewed	https://platform-docs.opentargets.org/licence	2026-12-01	Terms of use, not a named licence
+genomics_england	Genomics England PanelApp	PanelApp Terms of Use, December 2019: no commercial use, extracts only, rights reserved	restricted	https://panelapp.genomicsengland.co.uk/media/files/GEL_-_PanelApp_Terms_of_Use_December_2019.pdf	2026-12-01
+cancer_gene_census	Cancer Gene Census	COSMIC licence terms: no distribution on a free-to-access platform	restricted	https://cancer.sanger.ac.uk/cosmic/license	2026-12-01
+europepmc	Europe PMC	CC-BY, CC-BY-NC or CC0 license or open access (depending on publication licenses)	unreviewed	https://platform-docs.opentargets.org/licence	2026-12-01	Mixed; includes non-commercial terms
+impc	(not listed)	CC BY 4.0 (site-wide statement)	open_core	https://www.mousephenotype.org/help/faq/	2026-12-01	Footer says "Content on this site is licensed under a Creative Commons Attribution 4.0 International license"; a separate data-release licence was not read
+clinical_precedence	(not listed)	not on the licence page	unreviewed	https://platform-docs.opentargets.org/licence	2026-12-01	Joins clinical reports from several providers with ChEMBL mechanisms (https://platform-docs.opentargets.org/evidence)
+tabula_sapiens	(not listed)	not on the licence page	unreviewed	https://platform-docs.opentargets.org/licence	2026-12-01	Baseline expression source
+PRIDE	(not listed)	not on the licence page	unreviewed	https://platform-docs.opentargets.org/licence	2026-12-01	Baseline expression source
+DICE	(not listed)	CC BY 4.0	open_core	https://dice-database.org/downloads	2026-12-01	Expression files; raw data are protected and need dbGaP access
+aact	(not listed)	NLM terms and conditions, no licence agreement needed	open_core	https://www.nlm.nih.gov/databases/download.html	2026-12-01	Acknowledge NLM as the source; say when redistributed data are not the current version
+ema	(not listed)	EMA legal notice: reuse for non-commercial and commercial purposes with acknowledgement	open_core	https://www.ema.europa.eu/en/about-us/legal-notice	2026-12-01	Acknowledge EMA as the source; does not cover third-party content
+pmda	(not listed)	Public Data License 1.0 (PDL 1.0)	open_core	https://www.pmda.go.jp/english/0013.html	2026-12-01	Cite the source; state when the content has been edited
+ttd	(not listed)	not on the licence page	unreviewed	https://platform-docs.opentargets.org/licence	2026-12-01	Clinical report provider

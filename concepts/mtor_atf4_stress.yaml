@@ -1,0 +1,12 @@
+concept_id: "CONCEPT:ATF4_STRESS_AXIS"
+name: "ATF4 Amino-Acid Stress Transcriptional Program"
+summary: "Coordinated transcriptional activation of amino-acid biosynthesis and transport targets downstream of ATF4 / eIF2a-mTORC1 signaling."
+applicable_modalities: ["OBI:0001271", "EFO:0008913", "OBI:0000615"]
+definitions:
+  - definition_id: "DEF:ATF4_MEAN_Z_V1"
+    version: "1.0"
+    signature_ref: "SIG:ATF4_TARGETS_V1"
+    method: "weighted_stouffer_z"
+    required_controls:
+      - "read_depth_invariance"
+      - "minimum_50pct_signature_coverage"

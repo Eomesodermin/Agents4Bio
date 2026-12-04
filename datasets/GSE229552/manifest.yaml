@@ -1,0 +1,57 @@
+# GSE229552: whole-transcriptome bulk RNA-seq of V-SVZ neural stem cells cultured from neonatal
+# Tsc2 wild-type and Tsc2 mutant (Nestin-CreERT2, tamoxifen) mice; paper PMC10724693.
+# The schema has no free-text field, so the evidence for each field is recorded in these comments.
+#
+# declared_scale: normalized_counts (DESeq2 median-of-ratios normalised counts).
+#   - The sheet is named "genes.deseq.counts". GEO's processing lines and the paper's Methods say reads
+#     were aligned with STAR on BaseSpace and analysed with the BaseSpace RNA-Seq Differential
+#     Expression app (DESeq2). Neither says what the deposited numbers are.
+#   - No nonzero cell is an integer, so these are not raw counts. Column sums are 29.0-55.7 million,
+#     so they are not CPM or TPM.
+#   - DESeq2 median-of-ratios size factors computed on the table itself are identical (1.0107) in all
+#     six columns, which is what counts already divided by DESeq2 size factors look like. No single
+#     per-column scale turns the low values into integers, so the counts before normalisation were
+#     not integers either.
+#   - Inferred: DESeq2 median-of-ratios normalised counts (count scale, library-size normalised),
+#     transformed with log2(x + 1) as supplied without re-normalisation.
+#
+# taxon: GEO aligned to mouse mm10; the paper uses mouse strains throughout.
+# modality: GEO library strategy RNA-Seq, "Total RNA bulkRNA"; the paper calls it whole transcriptome
+#   bulk RNA sequencing (poly(A) selected).
+# unit_of_replication / replicate_unit_evidence: the paper's statistics section counts the bulk RNA-seq
+#   replicates as three cultures per genotype (paper_text). Whether each culture came from a different
+#   animal is not stated by GEO or the paper.
+# expected_sample_count: six GEO samples, GSM7165393-GSM7165398, three per genotype; six data columns.
+# sex_evidence: inferred_from_expression. Sex is reported by neither GEO nor the paper. In the table,
+#   Ddx3y, Eif2s3y, Kdm5d and Uty are 360-1185 in all three wild-type columns (inferred male) and
+#   0-54 in all three mutant columns (inferred female), so sex appears confounded with genotype
+#   (sex inferred from Y-linked genes only; thresholds chosen after inspecting values; Xist not
+#   consulted and column B, wild type GSM7165393, also has high Xist = 1106.7).
+# feature mapping: 24,972 data rows (A2:G24973) -> 24,477 uniquely mapped (98.02%) and 495 dropped
+#   (1.98%: 26 gene_cell_not_text, 311 unmapped_symbol, 158 shared_feature_id). parse.py checks these
+#   exact counts on every run (it is AST-barred from writing files); the named per-row feature-mapping
+#   exclusion record is docs/trial_tuberous_sclerosis/gse229552_dropped_features.tsv. manifest.yaml
+#   `exclusions` below is schema-typed for sample-level (`sample_id`) exclusions only (0 samples excluded).
+# url: GEO's standard supplementary-file path for the series; not fetched or verified by the adapter.
+schema_version: '0.1'
+registry_version: 2026.12.ensembl-verified-v0.2
+dataset_id: GSE229552
+taxon: NCBITaxon:10090
+modality: OBI:0001271
+declared_scale: normalized_counts
+unit_of_replication: independent_culture
+replicate_unit_evidence: paper_text
+sex_evidence: inferred_from_expression
+expected_sample_count: 6
+sources:
+- url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE229nnn/GSE229552/suppl/GSE229552_NSC_bulk_transcriptome.xlsx
+  local_name: GSE229552_NSC_bulk_transcriptome.xlsx
+  sha256: 3462a5b47f5dd8a158d14360cabc07cb69d72eff94f5bc81f9618b1fd5336c76
+  bytes: 1986886
+  sheets:
+  - sheet: WTWT_vs_FLFL.genes.deseq.counts
+    cell_range: A1:G24973
+exclusions: []
+positive_controls: []
+parser:
+  entrypoint: parse.py:load_dataset

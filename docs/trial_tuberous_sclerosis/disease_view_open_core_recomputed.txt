@@ -1,0 +1,61 @@
+=== tuberous sclerosis (MONDO:0001734) in view 'open_core' (open_core: CC BY 4.0; CC BY 4.0 (site-wide statement); CC-BY 4.0; EMA legal notice: reuse for non-commercial and commercial purposes with acknowledgement; NCBI places no restrictions on use or distribution; NLM terms and conditions, no licence agreement needed; Open Targets score (CC0 1.0), layer of its most restrictive input source; Public Data License 1.0 (PDL 1.0)) ===
+Claims: 14 in 1 papers; 6 record this disease, 6 link to it through a perturbed gene. Gene-only weaker-grade claims (gene_only_weaker) attached under curated-genetic disease genes: 3 (no disease recorded on context). Disease values seen: {'MONDO:0001734': 6, 'none recorded': 8}.
+Every link is proposed and every claim unverified. Disease matching: exact disease ID only: registry v1 stores no term parents, so a context recording a more specific disease does not match.
+
+1. TISSUES AFFECTED: 0 (answered by layers: none)
+  Empty in this view: 6 linked claims reporting an effect, none with a resolved anatomy (see unresolved.tissue)
+  No row for 6 linked claims: PMC10724693.c01 (UNRESOLVED:ventricular-subventricular zone and striatum: not a registry anatomy ID), PMC10724693.c02 (UNRESOLVED:ventricular-subventricular zone and striatum: not a registry anatomy ID), PMC10724693.c03 (UNRESOLVED:ventricular-subventricular zone and striatum: not a registry anatomy ID), PMC10724693.c04 (UNRESOLVED:ventricular-subventricular zone and striatum: not a registry anatomy ID), PMC10724693.c13 (UNRESOLVED:ventricular-subventricular zone and striatum: not a registry anatomy ID), PMC10724693.c14 (UNRESOLVED:ventricular-subventricular zone and striatum: not a registry anatomy ID)
+
+2. CELL TYPES AFFECTED: 0 (answered by layers: none)
+  Empty in this view: 6 linked claims reporting an effect, none with a resolved cell type (see unresolved.cell_type)
+  No row for 6 linked claims: PMC10724693.c01 (none: none recorded), PMC10724693.c02 (none: none recorded), PMC10724693.c03 (none: none recorded), PMC10724693.c04 (none: none recorded), PMC10724693.c13 (none: none recorded), PMC10724693.c14 (none: none recorded)
+
+3. GENES ASSOCIATED WITH THE DISEASE (backbone): 422 (answered by layers: open_core)
+  Ordered by highest score from a single data source in this view (the Open Targets overall score, an aggregate, is not used for the order)
+  (top 10 and every gene with linked claims; 412 more in --json)
+  - TSC2 (ENSG00000103197, 0.990 from uniprot_variants): uniprot_variants (open_core), eva (open_core), eva_somatic (open_core), orphanet (open_core), uniprot_literature (open_core) [claims: 6 exact, 3 gene_only_weaker]
+      claim PMC10724693.c01 [subject_perturbation, proposed, ortholog_one2one, unverified, via ENSMUSG00000002496, layer open_core; quantitative_result, causal, demonstrated]
+      claim PMC10724693.c02 [subject_perturbation, proposed, ortholog_one2one, unverified, via ENSMUSG00000002496, layer open_core; quantitative_result, causal, demonstrated]
+      claim PMC10724693.c03 [subject_perturbation, proposed, ortholog_one2one, unverified, via ENSMUSG00000002496, layer open_core; qualitative_result, causal, demonstrated]
+      claim PMC10724693.c04 [subject_perturbation, proposed, ortholog_one2one, unverified, via ENSMUSG00000002496, layer open_core; quantitative_result, causal, demonstrated]
+      claim PMC10724693.c13 [subject_perturbation, proposed, ortholog_one2one, unverified, via ENSMUSG00000002496, layer open_core; qualitative_result, associational, demonstrated]
+      claim PMC10724693.c14 [subject_perturbation, proposed, ortholog_one2one, unverified, via ENSMUSG00000002496, layer open_core; interpretation, causal, demonstrated]
+      claim PMC10724693.c10 [subject_perturbation, gene_only_weaker (no disease recorded on context), proposed, ortholog_one2one, unverified, via ENSMUSG00000002496, layer open_core; qualitative_result, causal, demonstrated]
+        recomputed [GSE229552.tsc2_mut_vs_wt_nsc] Aldoc (ENSMUSG00000017390) (claimed decrease, link proxy_only/same_paper_other_assay):
+          claim context: single-cell RNA sequencing (EFO:0008913), animal_in_vivo, P90, NSC clusters, snRNA-seq [proxy: context_match=sibling, modality_match=different]
+          verdict: proxy: no support | low-powered (n=3 vs 3) | pre-registered alpha=0.01667 (0.05/3, two-sided pooled-variance t) | sex caveat: appears confounded with genotype (sex inferred from expression)
+          models (log2FC): m0=+0.898 (SE=0.359, p=0.06668, two-sided pooled-variance t, df 4, n 3 vs 3); m1=+0.898 (SE=0.359, p=0.06668, two-sided pooled-variance t, df 4, n 3 vs 3); m2=not_estimable_no_marker
+          flags: not_run: species_check: 2 of 24477 features have no taxon in the registry (first 2: EFO:0008816, CL:4042021); biological_anomaly_review: weak female marker separation on ENSMUSG00000086503; biological_anomaly_review: target ENSMUSG00000002496 did not decrease in Tsc2_mut_mut (6207.17 vs 2986.17); not_run: replicate_clone_check[GSE229552.tsc2_mut_vs_wt_nsc]: declared_scale is 'normalized_counts'; the dispersion test runs only on raw_counts; design_flag[GSE229552.tsc2_mut_vs_wt_nsc]: confounded_with_contrast (sex appears confounded with genotype; the genotype effect cannot be separated from a sex effect; effects are reported unadjusted) (sex was inferred from expression); GSE229552.tsc2_mut_vs_wt_nsc: totals_differ_between_arms, log2(mean column total case / reference) +0.722
+      claim PMC10724693.c11 [subject_perturbation, gene_only_weaker (no disease recorded on context), proposed, ortholog_one2one, unverified, via ENSMUSG00000002496, layer open_core; qualitative_result, causal, demonstrated]
+        recomputed [GSE229552.tsc2_mut_vs_wt_nsc] Ckb (ENSMUSG00000001270) (claimed decrease, link proxy_only/same_paper_other_assay):
+          claim context: single-cell RNA sequencing (EFO:0008913), animal_in_vivo, P90, NSC clusters, snRNA-seq [proxy: context_match=sibling, modality_match=different]
+          verdict: proxy: opposite direction | low-powered (n=3 vs 3) | pre-registered alpha=0.01667 (0.05/3, two-sided pooled-variance t) | sex caveat: appears confounded with genotype (sex inferred from expression)
+          models (log2FC): m0=+2.147 (SE=0.258, p=0.001141, two-sided pooled-variance t, df 4, n 3 vs 3); m1=+2.147 (SE=0.258, p=0.001141, two-sided pooled-variance t, df 4, n 3 vs 3); m2=not_estimable_no_marker
+          flags: not_run: species_check: 2 of 24477 features have no taxon in the registry (first 2: EFO:0008816, CL:4042021); biological_anomaly_review: weak female marker separation on ENSMUSG00000086503; biological_anomaly_review: target ENSMUSG00000002496 did not decrease in Tsc2_mut_mut (6207.17 vs 2986.17); not_run: replicate_clone_check[GSE229552.tsc2_mut_vs_wt_nsc]: declared_scale is 'normalized_counts'; the dispersion test runs only on raw_counts; design_flag[GSE229552.tsc2_mut_vs_wt_nsc]: confounded_with_contrast (sex appears confounded with genotype; the genotype effect cannot be separated from a sex effect; effects are reported unadjusted) (sex was inferred from expression); GSE229552.tsc2_mut_vs_wt_nsc: totals_differ_between_arms, log2(mean column total case / reference) +0.722
+      claim PMC10724693.c12 [subject_perturbation, gene_only_weaker (no disease recorded on context), proposed, ortholog_one2one, unverified, via ENSMUSG00000002496, layer open_core; qualitative_result, causal, demonstrated]
+        recomputed [GSE229552.tsc2_mut_vs_wt_nsc] Sparcl1 (ENSMUSG00000029309) (claimed decrease, link proposed/same_experiment):
+          claim context: RNA-seq assay (OBI:0001271), single-cell RNA sequencing (EFO:0008913), animal_primary_ex_vivo, neonatal donors, passaged primary cultures, bulk RNA-seq of cultured NSCs [context_match=exact, modality_match=same]
+          verdict: not recovered (direction matches, p 0.0039, two-sided pooled-variance t, df 4, n 3 vs 3) | low-powered (n=3 vs 3) | pre-registered alpha=0.01667 (0.05/3, two-sided pooled-variance t) | rank check: not recovered (most negative 7.27%, rank 1780/24477) | sex caveat: appears confounded with genotype (sex inferred from expression)
+          models (log2FC): m0=-2.641 (SE=0.441, p=0.003912, two-sided pooled-variance t, df 4, n 3 vs 3); m1=-2.641 (SE=0.441, p=0.003912, two-sided pooled-variance t, df 4, n 3 vs 3); m2=not_estimable_no_marker
+          flags: not_run: species_check: 2 of 24477 features have no taxon in the registry (first 2: EFO:0008816, CL:4042021); biological_anomaly_review: weak female marker separation on ENSMUSG00000086503; biological_anomaly_review: target ENSMUSG00000002496 did not decrease in Tsc2_mut_mut (6207.17 vs 2986.17); not_run: replicate_clone_check[GSE229552.tsc2_mut_vs_wt_nsc]: declared_scale is 'normalized_counts'; the dispersion test runs only on raw_counts; design_flag[GSE229552.tsc2_mut_vs_wt_nsc]: confounded_with_contrast (sex appears confounded with genotype; the genotype effect cannot be separated from a sex effect; effects are reported unadjusted) (sex was inferred from expression); GSE229552.tsc2_mut_vs_wt_nsc: totals_differ_between_arms, log2(mean column total case / reference) +0.722
+  - TSC1 (ENSG00000165699, 0.983 from uniprot_variants): uniprot_variants (open_core), eva (open_core), uniprot_literature (open_core), orphanet (open_core), eva_somatic (open_core)
+  - MKS1 (ENSG00000011143, 0.641 from impc): impc (open_core), open_targets (open_core)
+  - PCNT (ENSG00000160299, 0.613 from impc): impc (open_core), open_targets (open_core)
+  - BMP4 (ENSG00000125378, 0.608 from impc): impc (open_core)
+  - IFNG (ENSG00000111537, 0.608 from orphanet): orphanet (open_core), eva (open_core)
+  - FOXC1 (ENSG00000054598, 0.599 from impc): impc (open_core), open_targets (open_core)
+  - APAF1 (ENSG00000120868, 0.577 from impc): impc (open_core), open_targets (open_core)
+  - VHL (ENSG00000134086, 0.562 from eva): eva (open_core)
+  - LPO (ENSG00000167419, 0.560 from impc): impc (open_core), open_targets (open_core)
+
+4. GENES REGULATING (what the disease gene's perturbation does, from claims): 6 (answered by layers: open_core)
+  - knockout of Tsc2 (ENSMUSG00000002496; disease gene TSC2, ortholog_one2one) increases UNRESOLVED:Eif4ebp1 (gene), direction increase, qualifiers {'assay_level': 'phospho-protein, V-SVZ'}: ['PMC10724693.c01'], unverified
+  - knockout of Tsc2 (ENSMUSG00000002496; disease gene TSC2, ortholog_one2one) increases UNRESOLVED:Eif4ebp1 (gene), direction increase, qualifiers {'assay_level': 'phospho-protein, striatum'}: ['PMC10724693.c02'], unverified
+  - knockout of Tsc2 (ENSMUSG00000002496; disease gene TSC2, ortholog_one2one) increases UNRESOLVED:striatal hamartoma (phenotype), direction increase: ['PMC10724693.c03'], unverified
+  - knockout of Tsc2 (ENSMUSG00000002496; disease gene TSC2, ortholog_one2one) increases UNRESOLVED:primary dendrite number of striatal neurons (phenotype), direction increase: ['PMC10724693.c04'], unverified
+  - knockout of Tsc2 (ENSMUSG00000002496; disease gene TSC2, ortholog_one2one) expressed_in UNRESOLVED:Sox2-positive cells in hamartomas (phenotype), direction present, qualifiers {'percent_marker_positive': 93.79}: ['PMC10724693.c13'], unverified
+  - knockout of Tsc2 (ENSMUSG00000002496; disease gene TSC2, ortholog_one2one) decreases UNRESOLVED:completion of neuroprogenitor differentiation (phenotype), direction decrease: ['PMC10724693.c14'], unverified
+
+5. DRUGS ACTING ON THESE GENES OR LINKED TO THE DISEASE, WITH TARGETS (backbone): 0 (answered by layers: none)
+  Empty in this view: no drug-to-gene target row for a drug linked to MONDO:0001734 or one of its genes in view 'open_core'; the same query finds some in other views in this folder: share_alike 1, combined 20
+  Linked to the disease with no target row in this view: SIMVASTATIN (CHEMBL1064; disease links aact), RADIPRODIL (CHEMBL182066; disease links aact), CANNABIDIOL (CHEMBL190461; disease links aact), EVEROLIMUS (CHEMBL1908360; disease links aact, ema, pmda), ASPIRIN (CHEMBL25; disease links aact), PROPRANOLOL (CHEMBL27; disease links aact), BASIMGLURANT (CHEMBL3301626; disease links aact), PAXALISIB (CHEMBL3813842; disease links aact), NABIXIMOLS (CHEMBL3833333; disease links aact), SIROLIMUS (CHEMBL413; disease links aact, ema, pmda), CALCITRIOL (CHEMBL846; disease links aact)

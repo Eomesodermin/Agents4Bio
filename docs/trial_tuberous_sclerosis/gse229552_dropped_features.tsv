@@ -1,0 +1,496 @@
+excel_row	cell_text	reason	detail	registry_id	registry_name	mean_value_6_samples
+12624	2023-03-01 00:00:00	gene_cell_not_text	Excel date in place of a gene symbol			0.598
+12625	2023-03-02 00:00:00	gene_cell_not_text	Excel date in place of a gene symbol			4182.886
+12626	2023-03-01 00:00:00	gene_cell_not_text	Excel date in place of a gene symbol			49.032
+12627	2023-03-10 00:00:00	gene_cell_not_text	Excel date in place of a gene symbol			1.693
+12628	2023-03-11 00:00:00	gene_cell_not_text	Excel date in place of a gene symbol			12.701
+12629	2023-03-02 00:00:00	gene_cell_not_text	Excel date in place of a gene symbol			1578.901
+12630	2023-03-03 00:00:00	gene_cell_not_text	Excel date in place of a gene symbol			80.318
+12631	2023-03-04 00:00:00	gene_cell_not_text	Excel date in place of a gene symbol			162.685
+12632	2023-03-05 00:00:00	gene_cell_not_text	Excel date in place of a gene symbol			3517.674
+12633	2023-03-06 00:00:00	gene_cell_not_text	Excel date in place of a gene symbol			3295.761
+12634	2023-03-07 00:00:00	gene_cell_not_text	Excel date in place of a gene symbol			620.006
+12635	2023-03-08 00:00:00	gene_cell_not_text	Excel date in place of a gene symbol			2686.005
+12636	2023-03-09 00:00:00	gene_cell_not_text	Excel date in place of a gene symbol			662.183
+19909	2023-09-01 00:00:00	gene_cell_not_text	Excel date in place of a gene symbol			63.788
+19910	2023-09-10 00:00:00	gene_cell_not_text	Excel date in place of a gene symbol			688.223
+19911	2023-09-11 00:00:00	gene_cell_not_text	Excel date in place of a gene symbol			6702.520
+19912	2023-09-12 00:00:00	gene_cell_not_text	Excel date in place of a gene symbol			0.224
+19913	2023-09-14 00:00:00	gene_cell_not_text	Excel date in place of a gene symbol			0.000
+19914	2023-09-02 00:00:00	gene_cell_not_text	Excel date in place of a gene symbol			6580.267
+19915	2023-09-03 00:00:00	gene_cell_not_text	Excel date in place of a gene symbol			1930.483
+19916	2023-09-04 00:00:00	gene_cell_not_text	Excel date in place of a gene symbol			1059.308
+19917	2023-09-05 00:00:00	gene_cell_not_text	Excel date in place of a gene symbol			3581.434
+19918	2023-09-06 00:00:00	gene_cell_not_text	Excel date in place of a gene symbol			1257.934
+19919	2023-09-07 00:00:00	gene_cell_not_text	Excel date in place of a gene symbol			4219.946
+19920	2023-09-08 00:00:00	gene_cell_not_text	Excel date in place of a gene symbol			7818.983
+19921	2023-09-09 00:00:00	gene_cell_not_text	Excel date in place of a gene symbol			58344.178
+55	1500011B03Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000072694 (Gm57857) with 2610524H06Rik	ENSMUSG00000072694	Gm57857	1317.203
+74	1600029I14Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000046242 (Nme9) with Nme9	ENSMUSG00000046242	Nme9	0.000
+134	1700012D01Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000040195 (Nemp1) with Nemp1	ENSMUSG00000040195	Nemp1	26.691
+153	1700016L04Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000019865 (Nmbr) with Nmbr	ENSMUSG00000019865	Nmbr	0.340
+169	1700019C18Rik	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000113770 (1700019C18Rik) with 4930529N20Rik	ENSMUSG00000113770	1700019C18Rik	0.000
+201	1700024F13Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000097709 (2810429I04Rik) with 2810429I04Rik	ENSMUSG00000097709	2810429I04Rik	11.531
+226	1700028E10Rik	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000097321 (1700028E10Rik) with Gm3704	ENSMUSG00000097321	1700028E10Rik	6.421
+266	1700037C18Rik	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000005983 (1700037C18Rik) with Gm41410	ENSMUSG00000005983	1700037C18Rik	171.261
+331	1700066O22Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000086607 (4930511M06Rik) with 4930511M06Rik	ENSMUSG00000086607	4930511M06Rik	0.000
+393	1700110C19Rik	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000099384 (1700110C19Rik) with Cahm	ENSMUSG00000099384	1700110C19Rik	2.601
+440	1810013A23Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000002250 (Ppard) with Ppard	ENSMUSG00000002250	Ppard	0.000
+498	2210416O15Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000018378 (Cuedc1) with Cuedc1	ENSMUSG00000018378	Cuedc1	64.252
+571	2510003B16Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000028700 (Pomgnt1) with Pomgnt1	ENSMUSG00000028700	Pomgnt1	11.566
+586	2610037D02Rik	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000097536 (2610037D02Rik) with 4833422M21Rik	ENSMUSG00000097536	2610037D02Rik	1.104
+599	2610524H06Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000072694 (Gm57857) with 1500011B03Rik	ENSMUSG00000072694	Gm57857	1055.419
+625	2810049E08Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000050334 (Mir9-2hg) with C130071C03Rik	ENSMUSG00000050334	Mir9-2hg	9.021
+633	2810429I04Rik	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000097709 (2810429I04Rik) with 1700024F13Rik	ENSMUSG00000097709	2810429I04Rik	20.217
+648	2900055J20Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000051401 (Kctd16) with Kctd16	ENSMUSG00000051401	Kctd16	0.278
+707	4833422M21Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000097536 (2610037D02Rik) with 2610037D02Rik	ENSMUSG00000097536	2610037D02Rik	0.473
+816	4930440I19Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000054510 (Gm14461) with Gm14461	ENSMUSG00000054510	Gm14461	0.092
+847	4930452G13Rik	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000115422 (4930452G13Rik) with Gm9748	ENSMUSG00000115422	4930452G13Rik	0.382
+881	4930474G06Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000117473 (Gm33948) with Gm33948	ENSMUSG00000117473	Gm33948	0.000
+898	4930483K19Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000085468 (Gm15343) with Gm15343	ENSMUSG00000085468	Gm15343	2.213
+907	4930488L21Rik	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000097520 (4930488L21Rik) with Gm30606	ENSMUSG00000097520	4930488L21Rik	2.482
+937	4930511A08Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000045095 (Magi1) with Magi1	ENSMUSG00000045095	Magi1	0.343
+939	4930511M06Rik	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000086607 (4930511M06Rik) with 1700066O22Rik	ENSMUSG00000086607	4930511M06Rik	0.908
+994	4930529N20Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000113770 (1700019C18Rik) with 1700019C18Rik	ENSMUSG00000113770	1700019C18Rik	0.000
+1023	4930548H24Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000029138 (Ccdc121) with Ccdc121	ENSMUSG00000029138	Ccdc121	0.361
+1031	4930552N02Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000089717 (Or13f5) with Olfr275	ENSMUSG00000089717	Or13f5	0.000
+1154	4931428L18Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000086727 (Alyreffm1) with Gm29669	ENSMUSG00000086727	Alyreffm1	0.000
+1191	4933403O08Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000079460 (Tex16) with Tex16	ENSMUSG00000079460	Tex16	4.801
+1223	4933412E12Rik	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000112627 (4933412E12Rik) with D630029K05Rik	ENSMUSG00000112627	4933412E12Rik	84.213
+1332	5730480H06Rik	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000029089 (5730480H06Rik) with Pacrgl	ENSMUSG00000029089	5730480H06Rik	22.550
+1369	6430411K18Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000085925 (Rtl1) with Rtl1	ENSMUSG00000085925	Rtl1	0.183
+1370	6430503K07Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000086509 (Nkx2-2os) with Nkx2-2os	ENSMUSG00000086509	Nkx2-2os	49.104
+1379	6430706D22Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000044783 (Hjurp) with A730008H23Rik,Hjurp	ENSMUSG00000044783	Hjurp	4228.767
+1534	A230056J06Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000021557 (Agtpbp1) with Agtpbp1	ENSMUSG00000021557	Agtpbp1	16.458
+1572	A430078G23Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000004568 (Arhgef18) with Arhgef18	ENSMUSG00000004568	Arhgef18	0.000
+1613	A730008H23Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000044783 (Hjurp) with 6430706D22Rik,Hjurp	ENSMUSG00000044783	Hjurp	1979.452
+1632	A830010M20Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000111375 (Btbd8) with Btbd8	ENSMUSG00000111375	Btbd8	475.585
+1655	A930011G23Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000089809 (Rasgef1b) with Rasgef1b	ENSMUSG00000089809	Rasgef1b	1.259
+1728	AU022793	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000115230 (AU022793) with Gm33251,Gm33301	ENSMUSG00000115230	AU022793	0.362
+1811	Abcc2	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000025194 (Abcc2) with Gm10768	ENSMUSG00000025194	Abcc2	0.907
+2214	Agtpbp1	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000021557 (Agtpbp1) with A230056J06Rik	ENSMUSG00000021557	Agtpbp1	550.233
+2311	Aldh1a1	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000053279 (Aldh1a1) with E030003E18Rik	ENSMUSG00000053279	Aldh1a1	76.652
+2748	Arhgef18	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000004568 (Arhgef18) with A430078G23Rik	ENSMUSG00000004568	Arhgef18	1416.749
+3078	Atrip	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000025646 (Atrip) with Atrip-trex1	ENSMUSG00000025646	Atrip	473.994
+3079	Atrip-trex1	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000025646 (Atrip) with Atrip	ENSMUSG00000025646	Atrip	550.094
+3236	BC039771	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000001768 (Rin2) with Rin2	ENSMUSG00000001768	Rin2	0.000
+3601	Btbd8	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000111375 (Btbd8) with A830010M20Rik	ENSMUSG00000111375	Btbd8	17.543
+3656	C130071C03Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000050334 (Mir9-2hg) with 2810049E08Rik	ENSMUSG00000050334	Mir9-2hg	1055.834
+3808	Cahm	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000099384 (1700110C19Rik) with 1700110C19Rik	ENSMUSG00000099384	1700110C19Rik	45.194
+4014	Ccdc121	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000029138 (Ccdc121) with 4930548H24Rik	ENSMUSG00000029138	Ccdc121	0.000
+4154	Ccl21a	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000094686 (Ccl21a) with Gm1987	ENSMUSG00000094686	Ccl21a	0.183
+5200	Cphx1	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000095975 (Cphx1) with Cphx2,Cphx3	ENSMUSG00000095975	Cphx1	0.460
+5201	Cphx2	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000095975 (Cphx1) with Cphx1,Cphx3	ENSMUSG00000095975	Cphx1	0.000
+5202	Cphx3	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000095975 (Cphx1) with Cphx1,Cphx2	ENSMUSG00000095975	Cphx1	0.000
+5470	Cuedc1	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000018378 (Cuedc1) with 2210416O15Rik	ENSMUSG00000018378	Cuedc1	2571.562
+5728	D630013N20Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000037747 (Phyhipl) with Phyhipl	ENSMUSG00000037747	Phyhipl	0.682
+5731	D630029K05Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000112627 (4933412E12Rik) with 4933412E12Rik	ENSMUSG00000112627	4933412E12Rik	1.304
+5752	D830031N03Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000028649 (Macf1) with Macf1	ENSMUSG00000028649	Macf1	529.122
+5880	Ddi2	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000078515 (Ddi2) with Rsc1a1	ENSMUSG00000078515	Ddi2	1168.048
+6261	Dnase2a	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000003812 (Dnase2a) with Gm38426	ENSMUSG00000003812	Dnase2a	392.183
+6443	Duxbl1	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000048502 (Duxbl1) with Duxbl2,Duxbl3	ENSMUSG00000048502	Duxbl1	42.308
+6444	Duxbl2	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000048502 (Duxbl1) with Duxbl1,Duxbl3	ENSMUSG00000048502	Duxbl1	67.131
+6445	Duxbl3	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000048502 (Duxbl1) with Duxbl1,Duxbl2	ENSMUSG00000048502	Duxbl1	32.114
+6482	E030003E18Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000053279 (Aldh1a1) with Aldh1a1	ENSMUSG00000053279	Aldh1a1	1.681
+6496	E130112N10Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000030337 (Vamp1) with Vamp1	ENSMUSG00000030337	Vamp1	13.037
+6536	E430016F16Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000059146 (Ntrk3) with Ntrk3	ENSMUSG00000059146	Ntrk3	0.740
+6652	Egfbp2	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000053719 (Klk1b26) with Klk1b26	ENSMUSG00000053719	Klk1b26	0.000
+7104	F630111L10Rik	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000036381 (P2ry14) with P2ry14	ENSMUSG00000036381	P2ry14	0.819
+8326	Gm10768	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000025194 (Abcc2) with Abcc2	ENSMUSG00000025194	Abcc2	0.000
+8341	Gm10865	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000115867 (Gm17753) with Gm17753	ENSMUSG00000115867	Gm17753	1.344
+8508	Gm1322	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000027022 (Xirp2) with Xirp2	ENSMUSG00000027022	Xirp2	0.000
+8527	Gm13305	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000073876 (Il11ra3) with Gm2002	ENSMUSG00000073876	Il11ra3	3.284
+8528	Gm13306	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000073877 (Ccl27al) with Gm2506	ENSMUSG00000073877	Ccl27al	1.054
+8594	Gm14461	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000054510 (Gm14461) with 4930440I19Rik	ENSMUSG00000054510	Gm14461	0.000
+8646	Gm15343	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000085468 (Gm15343) with 4930483K19Rik	ENSMUSG00000085468	Gm15343	0.000
+8706	Gm1604b	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000023809 (Rps6ka2) with Rps6ka2	ENSMUSG00000023809	Rps6ka2	1.620
+8791	Gm17745	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000111531 (Gm32688) with Gm32688	ENSMUSG00000111531	Gm32688	0.201
+8795	Gm17753	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000115867 (Gm17753) with Gm10865	ENSMUSG00000115867	Gm17753	3.700
+8811	Gm19395	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000112376 (Gm40649) with Gm36173	ENSMUSG00000112376	Gm40649	0.000
+8841	Gm1987	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000094686 (Ccl21a) with Ccl21a	ENSMUSG00000094686	Ccl21a	0.000
+8847	Gm2002	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000073876 (Il11ra3) with Gm13305	ENSMUSG00000073876	Il11ra3	0.270
+8860	Gm20187	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000094002 (Silc1) with Gm9866	ENSMUSG00000094002	Silc1	0.000
+8920	Gm2083	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000089873 (Mup13) with Mup13	ENSMUSG00000089873	Mup13	0.000
+8984	Gm2506	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000073877 (Ccl27al) with Gm13306	ENSMUSG00000073877	Ccl27al	0.139
+9040	Gm29669	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000086727 (Alyreffm1) with 4931428L18Rik	ENSMUSG00000086727	Alyreffm1	0.000
+9070	Gm30606	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000097520 (4930488L21Rik) with 4930488L21Rik	ENSMUSG00000097520	4930488L21Rik	0.000
+9109	Gm32688	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000111531 (Gm32688) with Gm17745	ENSMUSG00000111531	Gm32688	0.183
+9126	Gm33251	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000115230 (AU022793) with AU022793,Gm33301	ENSMUSG00000115230	AU022793	0.000
+9127	Gm33301	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000115230 (AU022793) with AU022793,Gm33251	ENSMUSG00000115230	AU022793	0.000
+9139	Gm33948	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000117473 (Gm33948) with 4930474G06Rik	ENSMUSG00000117473	Gm33948	0.000
+9144	Gm3414	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000015882 (Lcorl) with Lcorl	ENSMUSG00000015882	Lcorl	59.999
+9175	Gm36173	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000112376 (Gm40649) with Gm19395	ENSMUSG00000112376	Gm40649	0.000
+9197	Gm3704	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000097321 (1700028E10Rik) with 1700028E10Rik	ENSMUSG00000097321	1700028E10Rik	16.369
+9205	Gm38402	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000121866 (Zfp133-ps) with Zfp133-ps	ENSMUSG00000121866	Zfp133-ps	0.695
+9217	Gm38426	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000003812 (Dnase2a) with Dnase2a	ENSMUSG00000003812	Dnase2a	4.524
+9248	Gm41410	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000005983 (1700037C18Rik) with 1700037C18Rik	ENSMUSG00000005983	1700037C18Rik	8.215
+9283	Gm44504	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000015290 (Ubl4a) with Ubl4a	ENSMUSG00000015290	Ubl4a	896.849
+9304	Gm45929	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000079033 (Mef2b) with Mef2b	ENSMUSG00000079033	Mef2b	1.048
+9469	Gm5897	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000003271 (Sult2b1) with Sult2b1	ENSMUSG00000003271	Sult2b1	6.108
+9557	Gm7030	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000092243 (H2-T9) with H2-T9	ENSMUSG00000092243	H2-T9	0.467
+9567	Gm7173	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000073077 (Cfap47) with Gm8787	ENSMUSG00000073077	Cfap47	2.214
+9640	Gm8787	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000073077 (Cfap47) with Gm7173	ENSMUSG00000073077	Cfap47	0.679
+9672	Gm9748	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000115422 (4930452G13Rik) with 4930452G13Rik	ENSMUSG00000115422	4930452G13Rik	0.000
+9682	Gm9866	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000094002 (Silc1) with Gm20187	ENSMUSG00000094002	Silc1	0.201
+10184	H2-T9	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000092243 (H2-T9) with Gm7030	ENSMUSG00000092243	H2-T9	173.074
+10489	Hjurp	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000044783 (Hjurp) with 6430706D22Rik,A730008H23Rik	ENSMUSG00000044783	Hjurp	3149.286
+11015	Il4i1	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000074141 (Il4i1) with Il4i1b	ENSMUSG00000074141	Il4i1	16.827
+11016	Il4i1b	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000074141 (Il4i1) with Il4i1	ENSMUSG00000074141	Il4i1	14.865
+11130	Ipw	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000100826 (Snhg14) with Snhg14	ENSMUSG00000100826	Snhg14	7.816
+11465	Kctd16	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000051401 (Kctd16) with 2900055J20Rik	ENSMUSG00000051401	Kctd16	1.271
+11661	Klk1b26	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000053719 (Klk1b26) with Egfbp2	ENSMUSG00000053719	Klk1b26	0.000
+11676	Klra1	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000079853 (Klra1) with Klra22	ENSMUSG00000079853	Klra1	0.000
+11687	Klra22	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000079853 (Klra1) with Klra1	ENSMUSG00000079853	Klra1	0.000
+12006	Lcorl	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000015882 (Lcorl) with Gm3414	ENSMUSG00000015882	Lcorl	350.451
+12462	Macf1	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000028649 (Macf1) with D830031N03Rik	ENSMUSG00000028649	Macf1	4082.273
+12505	Magi1	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000045095 (Magi1) with 4930511A08Rik	ENSMUSG00000045095	Magi1	2949.439
+12807	Mef2b	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000079033 (Mef2b) with Gm45929	ENSMUSG00000079033	Mef2b	103.677
+12949	Mical2	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000038244 (Mical2) with Micalcl	ENSMUSG00000038244	Mical2	2092.612
+12951	Micalcl	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000038244 (Mical2) with Mical2	ENSMUSG00000038244	Mical2	43.925
+14616	Mup13	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000089873 (Mup13) with Gm2083	ENSMUSG00000089873	Mup13	0.000
+15011	Nemp1	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000040195 (Nemp1) with 1700012D01Rik	ENSMUSG00000040195	Nemp1	865.128
+15138	Nkx2-2os	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000086509 (Nkx2-2os) with 6430503K07Rik	ENSMUSG00000086509	Nkx2-2os	25.845
+15180	Nmbr	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000019865 (Nmbr) with 1700016L04Rik	ENSMUSG00000019865	Nmbr	2.769
+15190	Nme9	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000046242 (Nme9) with 1600029I14Rik	ENSMUSG00000046242	Nme9	0.000
+15427	Ntrk3	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000059146 (Ntrk3) with E430016F16Rik	ENSMUSG00000059146	Ntrk3	818.903
+16069	Olfr176	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000063137 (Or5k14) with Olfr177	ENSMUSG00000063137	Or5k14	0.000
+16070	Olfr177	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000063137 (Or5k14) with Olfr176	ENSMUSG00000063137	Or5k14	0.000
+16097	Olfr207	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000095706 (Or5ac25) with Olfr208,Olfr209	ENSMUSG00000095706	Or5ac25	0.000
+16098	Olfr208	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000095706 (Or5ac25) with Olfr207,Olfr209	ENSMUSG00000095706	Or5ac25	0.000
+16099	Olfr209	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000095706 (Or5ac25) with Olfr207,Olfr208	ENSMUSG00000095706	Or5ac25	0.000
+16138	Olfr275	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000089717 (Or13f5) with 4930552N02Rik	ENSMUSG00000089717	Or13f5	0.000
+16876	P2ry14	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000036381 (P2ry14) with F630111L10Rik	ENSMUSG00000036381	P2ry14	3.497
+16900	Pacrgl	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000029089 (5730480H06Rik) with 5730480H06Rik	ENSMUSG00000029089	5730480H06Rik	191.086
+17426	Phyhipl	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000037747 (Phyhipl) with D630013N20Rik	ENSMUSG00000037747	Phyhipl	1852.275
+17599	Plac9a	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000095304 (Plac9) with Plac9b	ENSMUSG00000095304	Plac9	11.063
+17600	Plac9b	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000095304 (Plac9) with Plac9a	ENSMUSG00000095304	Plac9	23.338
+17857	Pomgnt1	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000028700 (Pomgnt1) with 2510003B16Rik	ENSMUSG00000028700	Pomgnt1	5368.513
+17904	Ppard	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000002250 (Ppard) with 1810013A23Rik	ENSMUSG00000002250	Ppard	2040.355
+18149	Prl2c3	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000056457 (Prl2c3) with Prl2c4	ENSMUSG00000056457	Prl2c3	0.000
+18150	Prl2c4	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000056457 (Prl2c3) with Prl2c3	ENSMUSG00000056457	Prl2c3	0.000
+18762	Rasgef1b	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000089809 (Rasgef1b) with A930011G23Rik	ENSMUSG00000089809	Rasgef1b	79.634
+19117	Rin2	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000001768 (Rin2) with BC039771	ENSMUSG00000001768	Rin2	561.472
+19427	Rps6ka2	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000023809 (Rps6ka2) with Gm1604b	ENSMUSG00000023809	Rps6ka2	2182.775
+19476	Rsc1a1	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000078515 (Ddi2) with Ddi2	ENSMUSG00000078515	Ddi2	33.146
+19509	Rtl1	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000085925 (Rtl1) with 6430411K18Rik	ENSMUSG00000085925	Rtl1	0.595
+20813	Snhg14	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000100826 (Snhg14) with Ipw	ENSMUSG00000100826	Snhg14	98.804
+21569	Sult2b1	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000003271 (Sult2b1) with Gm5897	ENSMUSG00000003271	Sult2b1	5.070
+22061	Tex16	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000079460 (Tex16) with 4933403O08Rik	ENSMUSG00000079460	Tex16	4.419
+22491	Tmem254a	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000072676 (Tmem254) with Tmem254b,Tmem254c	ENSMUSG00000072676	Tmem254	67.056
+22492	Tmem254b	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000072676 (Tmem254) with Tmem254a,Tmem254c	ENSMUSG00000072676	Tmem254	1488.019
+22493	Tmem254c	shared_feature_id	row symbol is a registry synonym; shares ENSMUSG00000072676 (Tmem254) with Tmem254a,Tmem254b	ENSMUSG00000072676	Tmem254	252.224
+23309	Ubl4a	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000015290 (Ubl4a) with Gm44504	ENSMUSG00000015290	Ubl4a	2416.717
+23560	Vamp1	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000030337 (Vamp1) with E130112N10Rik	ENSMUSG00000030337	Vamp1	113.453
+24222	Xirp2	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000027022 (Xirp2) with Gm1322	ENSMUSG00000027022	Xirp2	0.000
+24470	Zfp133-ps	shared_feature_id	row symbol is the registry name; shares ENSMUSG00000121866 (Zfp133-ps) with Gm38402	ENSMUSG00000121866	Zfp133-ps	17.309
+37	1110036E04Rik	unmapped_symbol	RIKEN clone name			0.000
+173	1700019M22Rik	unmapped_symbol	RIKEN clone name			0.000
+301	1700055D16Rik	unmapped_symbol	RIKEN clone name			1.453
+551	2400006E01Rik	unmapped_symbol	RIKEN clone name			0.000
+610	2700070H01Rik	unmapped_symbol	RIKEN clone name			4.324
+654	2900092D14Rik	unmapped_symbol	RIKEN clone name			153.532
+656	2900097C17Rik	unmapped_symbol	RIKEN clone name			5230.458
+664	3110021A11Rik	unmapped_symbol	RIKEN clone name			8.206
+698	4831440E17Rik	unmapped_symbol	RIKEN clone name			34.936
+769	4930412O13Rik	unmapped_symbol	RIKEN clone name			0.000
+773	4930413M19Rik	unmapped_symbol	RIKEN clone name			0.000
+791	4930429B21Rik	unmapped_symbol	RIKEN clone name			158.029
+891	4930480G23Rik	unmapped_symbol	RIKEN clone name			0.000
+969	4930522P08Rik	unmapped_symbol	RIKEN clone name			1.872
+982	4930526I15Rik	unmapped_symbol	RIKEN clone name			471.411
+1005	4930539N22Rik	unmapped_symbol	RIKEN clone name			0.000
+1097	4930578L24Rik	unmapped_symbol	RIKEN clone name			10.805
+1116	4930590A17Rik	unmapped_symbol	RIKEN clone name			0.459
+1142	4931406H21Rik	unmapped_symbol	RIKEN clone name			0.418
+1157	4931430N09Rik	unmapped_symbol	RIKEN clone name			0.000
+1161	4931440J10Rik	unmapped_symbol	RIKEN clone name			0.788
+1210	4933407G14Rik	unmapped_symbol	RIKEN clone name			0.000
+1286	5031426D15Rik	unmapped_symbol	RIKEN clone name			0.338
+1313	5430428K19Rik	unmapped_symbol	RIKEN clone name			0.000
+1323	5730408K05Rik	unmapped_symbol	RIKEN clone name			80.056
+1346	5930403L14Rik	unmapped_symbol	RIKEN clone name			513.981
+1362	6330407A03Rik	unmapped_symbol	RIKEN clone name			0.143
+1409	8430431K14Rik	unmapped_symbol	RIKEN clone name			0.000
+1443	9230110F15Rik	unmapped_symbol	RIKEN clone name			0.000
+1476	9430019J16Rik	unmapped_symbol	RIKEN clone name			0.000
+1485	9430083A17Rik	unmapped_symbol	RIKEN clone name			12.056
+1496	9530052C20Rik	unmapped_symbol	RIKEN clone name			7.250
+1505	9530091C08Rik	unmapped_symbol	RIKEN clone name			0.873
+1512	9830107B12Rik	unmapped_symbol	RIKEN clone name			0.000
+1591	A530064D06Rik	unmapped_symbol	RIKEN clone name			0.270
+1605	A630075F10Rik	unmapped_symbol	RIKEN clone name			0.000
+1607	A630077J23Rik	unmapped_symbol	RIKEN clone name			0.000
+1657	A930013F10Rik	unmapped_symbol	RIKEN clone name			30.354
+1661	A930017M01Rik	unmapped_symbol	RIKEN clone name			7.383
+1683	AF067061	unmapped_symbol	GenBank accession name			0.000
+1684	AF067063	unmapped_symbol	GenBank accession name			0.092
+1685	AF357355	unmapped_symbol	GenBank accession name			0.000
+1686	AF357359	unmapped_symbol	GenBank accession name			0.000
+1689	AF357426	unmapped_symbol	GenBank accession name			0.000
+1690	AF366264	unmapped_symbol	GenBank accession name			0.000
+1691	AF529169	unmapped_symbol	GenBank accession name			4.282
+1696	AI413582	unmapped_symbol	GenBank accession name			711.695
+1697	AI427809	unmapped_symbol	GenBank accession name			2.845
+1699	AI450353	unmapped_symbol	GenBank accession name			15.043
+1701	AI464131	unmapped_symbol	GenBank accession name			1028.787
+1714	AI847159	unmapped_symbol	GenBank accession name			0.000
+1726	AU022751	unmapped_symbol	GenBank accession name			0.949
+1733	AV026068	unmapped_symbol	GenBank accession name			0.000
+1746	AW549877	unmapped_symbol	GenBank accession name			914.663
+1756	AY761184	unmapped_symbol	GenBank accession name			0.000
+2160	Adss	unmapped_symbol	other symbol (retired or absent from registry)			1343.676
+2267	Akap2	unmapped_symbol	other symbol (retired or absent from registry)			1835.346
+2436	Ang3	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+3127	B130006D01Rik	unmapped_symbol	RIKEN clone name			0.683
+3149	B230344G16Rik	unmapped_symbol	RIKEN clone name			2.517
+3190	B830017H08Rik	unmapped_symbol	RIKEN clone name			1.038
+3195	B930095G15Rik	unmapped_symbol	RIKEN clone name			175.539
+3203	BB283400	unmapped_symbol	GenBank accession name			0.143
+3204	BB287469	unmapped_symbol	GenBank accession name			0.000
+3206	BC002163	unmapped_symbol	GenBank accession name			1772.888
+3207	BC003965	unmapped_symbol	GenBank accession name			1211.281
+3210	BC005561	unmapped_symbol	GenBank accession name			152.851
+3215	BC017158	unmapped_symbol	GenBank accession name			1756.186
+3217	BC020402	unmapped_symbol	GenBank accession name			48.385
+3221	BC024978	unmapped_symbol	GenBank accession name			274.610
+3224	BC029722	unmapped_symbol	GenBank accession name			1230.910
+3225	BC030499	unmapped_symbol	GenBank accession name			7.662
+3227	BC030867	unmapped_symbol	GenBank accession name			1217.107
+3228	BC030870	unmapped_symbol	GenBank accession name			0.000
+3230	BC031361	unmapped_symbol	GenBank accession name			22.698
+3232	BC037032	unmapped_symbol	GenBank accession name			24.672
+3233	BC037034	unmapped_symbol	GenBank accession name			845.389
+3234	BC037156	unmapped_symbol	GenBank accession name			0.000
+3240	BC048403	unmapped_symbol	GenBank accession name			174.762
+3248	BC049352	unmapped_symbol	GenBank accession name			0.000
+3250	BC049730	unmapped_symbol	GenBank accession name			0.000
+3251	BC049762	unmapped_symbol	GenBank accession name			6.238
+3253	BC051142	unmapped_symbol	GenBank accession name			4.534
+3257	BC052040	unmapped_symbol	GenBank accession name			447.611
+3258	BC052688	unmapped_symbol	GenBank accession name			1.391
+3259	BC053393	unmapped_symbol	GenBank accession name			0.000
+3260	BC055324	unmapped_symbol	GenBank accession name			549.049
+3263	BC061212	unmapped_symbol	GenBank accession name			0.000
+3268	BC080695	unmapped_symbol	GenBank accession name			0.000
+3269	BC100530	unmapped_symbol	GenBank accession name			0.000
+3272	BC117090	unmapped_symbol	GenBank accession name			0.000
+3273	BC147527	unmapped_symbol	GenBank accession name			0.000
+3609	Btg1-ps2	unmapped_symbol	pseudogene			0.000
+3641	C030016D13Rik	unmapped_symbol	RIKEN clone name			3.860
+3643	C030023E24Rik	unmapped_symbol	RIKEN clone name			1.050
+3720	C430049B03Rik	unmapped_symbol	RIKEN clone name			107.251
+3724	C4bp-ps1	unmapped_symbol	pseudogene			0.498
+3742	C87414	unmapped_symbol	GenBank accession name			0.000
+3744	C87499	unmapped_symbol	GenBank accession name			0.000
+3745	C87977	unmapped_symbol	GenBank accession name			0.000
+4156	Ccl21c	unmapped_symbol	other symbol (retired or absent from registry)			4.584
+5541	Cyhr1	unmapped_symbol	other symbol (retired or absent from registry)			6132.608
+5652	Cypt10	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+5659	Cypt7	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+5660	Cypt8	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+5661	Cypt9	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+5697	D17Ertd648e	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+5703	D230017M19Rik	unmapped_symbol	RIKEN clone name			11.795
+5720	D4Ertd617e	unmapped_symbol	other symbol (retired or absent from registry)			2.487
+5734	D630041G03Rik	unmapped_symbol	RIKEN clone name			4.695
+5740	D730001G18Rik	unmapped_symbol	RIKEN clone name			0.355
+5744	D730048I06Rik	unmapped_symbol	RIKEN clone name			0.000
+5746	D7Ertd143e	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+5960	Defa4	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+5962	Defa6	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+6421	Dusp13	unmapped_symbol	other symbol (retired or absent from registry)			0.683
+6442	Dux	unmapped_symbol	other symbol (retired or absent from registry)			0.584
+6483	E030011O05Rik	unmapped_symbol	RIKEN clone name			3.530
+6486	E030024N20Rik	unmapped_symbol	RIKEN clone name			17.585
+6534	E330033B04Rik	unmapped_symbol	RIKEN clone name			8.789
+6547	Ear12	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+6550	Ear3	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+6551	Ear4	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+6553	Ear7	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+6608	Eef1akmt4-ece2	unmapped_symbol	other symbol (retired or absent from registry)			1.570
+6936	Erdr1	unmapped_symbol	other symbol (retired or absent from registry)			8032.786
+7116	F930015N05Rik	unmapped_symbol	RIKEN clone name			61.823
+7823	Fut10	unmapped_symbol	other symbol (retired or absent from registry)			1391.740
+7865	G630025P09Rik	unmapped_symbol	RIKEN clone name			17.321
+7870	G6bos	unmapped_symbol	other symbol (retired or absent from registry)			0.702
+8037	Gdap10	unmapped_symbol	other symbol (retired or absent from registry)			21.261
+8095	Ggnbp2os	unmapped_symbol	other symbol (retired or absent from registry)			33.056
+8112	Gif	unmapped_symbol	other symbol (retired or absent from registry)			0.143
+8219	Gm10007	unmapped_symbol	Gm model gene			0.000
+8220	Gm10012	unmapped_symbol	Gm model gene			2.234
+8250	Gm10336	unmapped_symbol	Gm model gene			142.615
+8274	Gm10451	unmapped_symbol	Gm model gene			0.620
+8286	Gm10536	unmapped_symbol	Gm model gene			0.287
+8312	Gm10677	unmapped_symbol	Gm model gene			4.586
+8331	Gm10789	unmapped_symbol	Gm model gene			6.169
+8355	Gm11236	unmapped_symbol	Gm model gene			0.000
+8356	Gm11237	unmapped_symbol	Gm model gene			0.000
+8460	Gm12657	unmapped_symbol	Gm model gene			26.014
+8559	Gm13985	unmapped_symbol	Gm model gene			0.143
+8584	Gm14327	unmapped_symbol	Gm model gene			1.384
+8590	Gm14430	unmapped_symbol	Gm model gene			1.570
+8606	Gm14664	unmapped_symbol	Gm model gene			0.815
+8613	Gm14762	unmapped_symbol	Gm model gene			0.473
+8715	Gm16157	unmapped_symbol	Gm model gene			0.000
+8751	Gm16702	unmapped_symbol	Gm model gene			5.352
+8797	Gm17762	unmapped_symbol	Gm model gene			81.713
+8799	Gm17769	unmapped_symbol	Gm model gene			9.410
+8800	Gm17801	unmapped_symbol	Gm model gene			5.823
+8802	Gm1821	unmapped_symbol	Gm model gene			19975.341
+8813	Gm19424	unmapped_symbol	Gm model gene			0.690
+8829	Gm1966	unmapped_symbol	Gm model gene			0.000
+8861	Gm20199	unmapped_symbol	Gm model gene			0.270
+8910	Gm20759	unmapped_symbol	Gm model gene			0.000
+8948	Gm21293	unmapped_symbol	Gm model gene			0.000
+8968	Gm21944	unmapped_symbol	Gm model gene			0.000
+8990	Gm2560	unmapped_symbol	Gm model gene			0.000
+9042	Gm29679	unmapped_symbol	Gm model gene			188.447
+9083	Gm31465	unmapped_symbol	Gm model gene			0.143
+9095	Gm32168	unmapped_symbol	Gm model gene			0.092
+9099	Gm32229	unmapped_symbol	Gm model gene			0.369
+9101	Gm3230	unmapped_symbol	Gm model gene			20.225
+9113	Gm32810	unmapped_symbol	Gm model gene			0.287
+9132	Gm33517	unmapped_symbol	Gm model gene			0.432
+9156	Gm34746	unmapped_symbol	Gm model gene			0.000
+9160	Gm35073	unmapped_symbol	Gm model gene			0.000
+9171	Gm35978	unmapped_symbol	Gm model gene			0.135
+9174	Gm36117	unmapped_symbol	Gm model gene			33.739
+9216	Gm38425	unmapped_symbol	Gm model gene			0.833
+9219	Gm38436	unmapped_symbol	Gm model gene			0.092
+9221	Gm38438	unmapped_symbol	Gm model gene			29.156
+9226	Gm38667	unmapped_symbol	Gm model gene			7.633
+9233	Gm39773	unmapped_symbol	Gm model gene			0.000
+9257	Gm42274	unmapped_symbol	Gm model gene			10.665
+9259	Gm4262	unmapped_symbol	Gm model gene			1.822
+9271	Gm4311	unmapped_symbol	Gm model gene			0.000
+9297	Gm45914	unmapped_symbol	Gm model gene			43.828
+9298	Gm45915	unmapped_symbol	Gm model gene			0.684
+9299	Gm45916	unmapped_symbol	Gm model gene			26.928
+9300	Gm45923	unmapped_symbol	Gm model gene			0.000
+9302	Gm45927	unmapped_symbol	Gm model gene			903.700
+9305	Gm45935	unmapped_symbol	Gm model gene			7.298
+9318	Gm4759	unmapped_symbol	Gm model gene			0.000
+9340	Gm48908	unmapped_symbol	Gm model gene			0.740
+9355	Gm5039	unmapped_symbol	Gm model gene			0.000
+9360	Gm5079	unmapped_symbol	Gm model gene			0.000
+9365	Gm5088	unmapped_symbol	Gm model gene			132.733
+9379	Gm5126	unmapped_symbol	Gm model gene			26.468
+9484	Gm6042	unmapped_symbol	Gm model gene			0.000
+9494	Gm6194	unmapped_symbol	Gm model gene			0.234
+9499	Gm6268	unmapped_symbol	Gm model gene			0.000
+9506	Gm6367	unmapped_symbol	Gm model gene			0.000
+9533	Gm6642	unmapped_symbol	Gm model gene			0.000
+9550	Gm6904	unmapped_symbol	Gm model gene			0.092
+9558	Gm7056	unmapped_symbol	Gm model gene			0.000
+9590	Gm7759	unmapped_symbol	Gm model gene			0.000
+9593	Gm7827	unmapped_symbol	Gm model gene			0.317
+9609	Gm8179	unmapped_symbol	Gm model gene			0.000
+9646	Gm8884	unmapped_symbol	Gm model gene			0.000
+9649	Gm8979	unmapped_symbol	Gm model gene			0.000
+9650	Gm8989	unmapped_symbol	Gm model gene			0.000
+9656	Gm9079	unmapped_symbol	Gm model gene			16.164
+9660	Gm9199	unmapped_symbol	Gm model gene			0.143
+9670	Gm9731	unmapped_symbol	Gm model gene			0.143
+9681	Gm9855	unmapped_symbol	Gm model gene			2468.046
+10154	H2-L	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+10176	H2-Q8	unmapped_symbol	other symbol (retired or absent from registry)			28.241
+10177	H2-Q9	unmapped_symbol	other symbol (retired or absent from registry)			66.849
+10178	H2-T-ps	unmapped_symbol	pseudogene			62.096
+10185	H2afb1	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+10193	H2afy3	unmapped_symbol	other symbol (retired or absent from registry)			0.813
+10270	Hbb-b1	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+10271	Hbb-b2	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+10433	Hist1h2al	unmapped_symbol	other symbol (retired or absent from registry)			32.774
+10436	Hist1h2ap	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+10572	Hotairm2	unmapped_symbol	other symbol (retired or absent from registry)			1.472
+10764	Hymai	unmapped_symbol	other symbol (retired or absent from registry)			0.238
+10981	Il1f9	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+11573	Kiss1	unmapped_symbol	other symbol (retired or absent from registry)			0.393
+11678	Klra12	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+11681	Klra15	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+11683	Klra18	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+11684	Klra19	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+11686	Klra21	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+11688	Klra23	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+11875	LOC100038947	unmapped_symbol	LOC/OTT accession			0.000
+11878	LOC100504039	unmapped_symbol	LOC/OTT accession			0.363
+11879	LOC100861615	unmapped_symbol	LOC/OTT accession			5.625
+11880	LOC100861978	unmapped_symbol	LOC/OTT accession			0.322
+11881	LOC100862268	unmapped_symbol	LOC/OTT accession			24.062
+11882	LOC101055749	unmapped_symbol	LOC/OTT accession			0.000
+11883	LOC101055864	unmapped_symbol	LOC/OTT accession			0.000
+11884	LOC102631757	unmapped_symbol	LOC/OTT accession			0.000
+11885	LOC102631993	unmapped_symbol	LOC/OTT accession			20.899
+11886	LOC102632231	unmapped_symbol	LOC/OTT accession			1.115
+11887	LOC102632463	unmapped_symbol	LOC/OTT accession			14.196
+11888	LOC102634389	unmapped_symbol	LOC/OTT accession			0.000
+11889	LOC102634401	unmapped_symbol	LOC/OTT accession			0.000
+11890	LOC102634812	unmapped_symbol	LOC/OTT accession			204.747
+11891	LOC102638913	unmapped_symbol	LOC/OTT accession			0.000
+11892	LOC102640328	unmapped_symbol	LOC/OTT accession			0.000
+11893	LOC102640673	unmapped_symbol	LOC/OTT accession			21.786
+11894	LOC105243090	unmapped_symbol	LOC/OTT accession			0.000
+11895	LOC105245869	unmapped_symbol	LOC/OTT accession			124.024
+11897	LOC105246506	unmapped_symbol	LOC/OTT accession			18.463
+11898	LOC106557447	unmapped_symbol	LOC/OTT accession			0.366
+11899	LOC108167416	unmapped_symbol	LOC/OTT accession			13.395
+11900	LOC108168459	unmapped_symbol	LOC/OTT accession			0.000
+11901	LOC110008574	unmapped_symbol	LOC/OTT accession			0.557
+11902	LOC215458	unmapped_symbol	LOC/OTT accession			0.000
+11903	LOC432842	unmapped_symbol	LOC/OTT accession			1.383
+11950	Lars	unmapped_symbol	other symbol (retired or absent from registry)			3290.676
+12057	Lgals6	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+12073	Lhfp	unmapped_symbol	other symbol (retired or absent from registry)			1738.290
+12193	Lor	unmapped_symbol	other symbol (retired or absent from registry)			1290.741
+12652	Mascrna	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+14286	Morf4l1b	unmapped_symbol	other symbol (retired or absent from registry)			1196.779
+14520	Msx1os	unmapped_symbol	other symbol (retired or absent from registry)			5.735
+14806	Naip7	unmapped_symbol	other symbol (retired or absent from registry)			0.600
+14836	Nat6	unmapped_symbol	other symbol (retired or absent from registry)			866.483
+15252	Nov	unmapped_symbol	other symbol (retired or absent from registry)			15.191
+15528	OTTMUSG00000016609	unmapped_symbol	LOC/OTT accession			80.466
+15610	Olfr100	unmapped_symbol	old olfactory receptor name			0.000
+15641	Olfr1038-ps	unmapped_symbol	old olfactory receptor name			0.000
+15666	Olfr1077-ps1	unmapped_symbol	old olfactory receptor name			0.000
+15837	Olfr1273-ps	unmapped_symbol	old olfactory receptor name			0.000
+15861	Olfr13	unmapped_symbol	old olfactory receptor name			0.000
+15929	Olfr1372-ps1	unmapped_symbol	old olfactory receptor name			6.340
+16086	Olfr197	unmapped_symbol	old olfactory receptor name			0.000
+16111	Olfr225	unmapped_symbol	old olfactory receptor name			0.000
+16120	Olfr242	unmapped_symbol	old olfactory receptor name			0.000
+16127	Olfr257	unmapped_symbol	old olfactory receptor name			0.000
+16160	Olfr301	unmapped_symbol	old olfactory receptor name			0.000
+16242	Olfr403	unmapped_symbol	old olfactory receptor name			0.000
+16254	Olfr426	unmapped_symbol	old olfactory receptor name			0.000
+16257	Olfr43	unmapped_symbol	old olfactory receptor name			0.000
+16436	Olfr64	unmapped_symbol	old olfactory receptor name			0.000
+16538	Olfr75-ps1	unmapped_symbol	old olfactory receptor name			0.000
+16619	Olfr856-ps1	unmapped_symbol	old olfactory receptor name			2.045
+16650	Olfr899	unmapped_symbol	old olfactory receptor name			0.000
+16653	Olfr900	unmapped_symbol	old olfactory receptor name			0.000
+16935	Palm2	unmapped_symbol	other symbol (retired or absent from registry)			20.632
+17274	Peg3os	unmapped_symbol	other symbol (retired or absent from registry)			7.724
+17472	Pih1d3	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+17518	Pira11	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+17520	Pira4	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+17521	Pira6	unmapped_symbol	other symbol (retired or absent from registry)			0.183
+17522	Pira7	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+17877	Poteg	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+17891	Pou5f1-rs1	unmapped_symbol	pseudogene			0.135
+18061	Prb1	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+18689	Raet1a	unmapped_symbol	other symbol (retired or absent from registry)			15.256
+18690	Raet1b	unmapped_symbol	other symbol (retired or absent from registry)			181.172
+18691	Raet1c	unmapped_symbol	other symbol (retired or absent from registry)			4.091
+18939	Ren2	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+19156	Rn4.5s	unmapped_symbol	ribosomal RNA			0.000
+19157	Rn45s	unmapped_symbol	ribosomal RNA			857.139
+21157	Speer8-ps1	unmapped_symbol	pseudogene			0.000
+21837	Taz	unmapped_symbol	other symbol (retired or absent from registry)			1121.586
+21889	Tbrg3	unmapped_symbol	other symbol (retired or absent from registry)			0.275
+21968	Tcte3	unmapped_symbol	other symbol (retired or absent from registry)			21.998
+22139	Tgoln2	unmapped_symbol	other symbol (retired or absent from registry)			752.442
+22510	Tmem28	unmapped_symbol	other symbol (retired or absent from registry)			227.510
+23557	V1rd18	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+23864	Vmn2r123	unmapped_symbol	other symbol (retired or absent from registry)			0.000
+23965	Vpreb1	unmapped_symbol	other symbol (retired or absent from registry)			8.613
+24933	Zrsr1	unmapped_symbol	other symbol (retired or absent from registry)			329.747

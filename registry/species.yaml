@@ -1,0 +1,224 @@
+# Species whose genes go into registry_v1_terms.jsonl.gz. One entry per species; add an entry and rebuild.
+# Fields:
+#   key             short name, used in source keys and as the ortholog column prefix (<key>_gene)
+#   taxon           NCBI Taxonomy ID of the gene table
+#   scientific_name checked against NCBI Taxonomy when a taxonomy source is configured
+#   ensembl_name    Ensembl species name (Compara species field and directory)
+#   core            true: genes are written to the core terms file; false: to species/<key>.terms.jsonl.gz
+#   assembly, release, provider, gtf, uniprot (optional)
+#   ncbi_gene_info  URL of the NCBI Gene file used for synonyms (optional)
+#   ncbi_id_from    how an NCBI Gene row names its Ensembl gene: a list of dbXrefs prefixes whose value is the
+#                   Ensembl gene ID, or "locus_tag" when the LocusTag column is the Ensembl gene ID
+#   licence_note    free text kept with every source of the species in the manifest (for imported annotation)
+#   ncbi_nomenclature_xrefs  databases (MGI, RGD, ...) whose NCBI Gene xref IDs are kept as synonyms
+#   orthologs       Compara dumps with this species' pairs against the reference (absent: no ortholog table). The reference species lists its own
+#                   dumps, which hold its pairs with the others. file: where the pairs are written, default
+#                   species/<key>.orthologs.tsv.gz. source and release: recorded for the file and returned with
+#                   each pair, default Ensembl Compara, Ensembl 116
+# taxon_aliases   NCBI Taxonomy IDs that stand for a listed species (species: its key). The alias is kept in the
+#                 committed species taxa file; note is shown whenever it is used.
+# Species without ncbi_gene_info: NCBI Gene has no file for rhesus macaque. For zebrafish, pig, dog and cow, 19-30k NCBI
+# rows carry Ensembl xrefs, but none is a gene ID of the Ensembl 116 set (they name another assembly's annotation, e.g.
+# ENSSSCG00220..., ENSBTAG00070..., ENSCAFG00000..., ENSDARG00180...), so no row links and the file would add nothing.
+ortholog_reference: human
+taxonomy: {url: 'https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump_archive/taxdmp_2026-12-01.zip'}
+taxon_aliases:
+- taxon: NCBITaxon:559292
+  species: budding_yeast
+  note: NCBITaxon:559292 is the strain Saccharomyces cerevisiae S288C; the yeast gene table sits under the species NCBITaxon:4932, so it is read as that species.
+species:
+- key: human
+  taxon: NCBITaxon:9606
+  scientific_name: Homo sapiens
+  ensembl_name: homo_sapiens
+  core: true
+  assembly: GRCh38
+  release: Ensembl 116
+  provider: ensembl
+  gtf: https://ftp.ensembl.org/pub/release-116/gtf/homo_sapiens/Homo_sapiens.GRCh38.116.gtf.gz
+  uniprot: https://ftp.ensembl.org/pub/release-116/tsv/homo_sapiens/Homo_sapiens.GRCh38.116.uniprot.tsv.gz
+  ncbi_gene_info: https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Mammalia/Homo_sapiens.gene_info.gz
+  ncbi_id_from: [Ensembl]
+  ncbi_nomenclature_xrefs: [HGNC]
+  orthologs:
+    urls: ['https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/homo_sapiens/Compara.116.protein_default.homologies.tsv.gz', 'https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/homo_sapiens/Compara.116.ncrna_default.homologies.tsv.gz']
+- key: mouse
+  taxon: NCBITaxon:10090
+  scientific_name: Mus musculus
+  ensembl_name: mus_musculus
+  core: true
+  assembly: GRCm39
+  release: Ensembl 116
+  provider: ensembl
+  gtf: https://ftp.ensembl.org/pub/release-116/gtf/mus_musculus/Mus_musculus.GRCm39.116.gtf.gz
+  uniprot: https://ftp.ensembl.org/pub/release-116/tsv/mus_musculus/Mus_musculus.GRCm39.116.uniprot.tsv.gz
+  ncbi_gene_info: https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Mammalia/Mus_musculus.gene_info.gz
+  ncbi_id_from: [Ensembl]
+  ncbi_nomenclature_xrefs: [MGI]
+  orthologs:
+    file: registry_v1_orthologs.tsv.gz
+    urls: ['https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/mus_musculus/Compara.116.protein_default.homologies.tsv.gz', 'https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/mus_musculus/Compara.116.ncrna_default.homologies.tsv.gz']
+- key: rat
+  taxon: NCBITaxon:10116
+  scientific_name: Rattus norvegicus
+  ensembl_name: rattus_norvegicus
+  core: false
+  assembly: GRCr8
+  release: Ensembl 116
+  provider: ensembl
+  gtf: https://ftp.ensembl.org/pub/release-116/gtf/rattus_norvegicus/Rattus_norvegicus.GRCr8.116.gtf.gz
+  uniprot: https://ftp.ensembl.org/pub/release-116/tsv/rattus_norvegicus/Rattus_norvegicus.GRCr8.116.uniprot.tsv.gz
+  ncbi_gene_info: https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Mammalia/Rattus_norvegicus.gene_info.gz
+  ncbi_id_from: [Ensembl]
+  ncbi_nomenclature_xrefs: [RGD]
+  orthologs:
+    urls: ['https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/rattus_norvegicus/Compara.116.protein_default.homologies.tsv.gz', 'https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/rattus_norvegicus/Compara.116.ncrna_default.homologies.tsv.gz']
+- key: zebrafish
+  taxon: NCBITaxon:7955
+  scientific_name: Danio rerio
+  ensembl_name: danio_rerio
+  core: false
+  assembly: GRCz11
+  release: Ensembl 116
+  provider: ensembl
+  gtf: https://ftp.ensembl.org/pub/release-116/gtf/danio_rerio/Danio_rerio.GRCz11.116.gtf.gz
+  uniprot: https://ftp.ensembl.org/pub/release-116/tsv/danio_rerio/Danio_rerio.GRCz11.116.uniprot.tsv.gz
+  orthologs:
+    urls: ['https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/danio_rerio/Compara.116.protein_default.homologies.tsv.gz', 'https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/danio_rerio/Compara.116.ncrna_default.homologies.tsv.gz']
+- key: arabidopsis
+  taxon: NCBITaxon:3702
+  scientific_name: Arabidopsis thaliana
+  ensembl_name: arabidopsis_thaliana
+  core: false
+  assembly: TAIR10
+  release: Ensembl Genomes 63
+  provider: ensembl_plants
+  gtf: https://ftp.ebi.ac.uk/ensemblgenomes/pub/release-63/plants/gtf/arabidopsis_thaliana/Arabidopsis_thaliana.TAIR10.63.gtf.gz
+  ncbi_gene_info: https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Plants/Arabidopsis_thaliana.gene_info.gz
+  ncbi_id_from: locus_tag
+  licence_note: Gene set imported by Ensembl Plants from Araport11 (TAIR); the TAIR terms page returned HTTP 403 and was not read.
+  orthologs:
+    source: Ensembl Genomes Pan Compara
+    release: Ensembl Genomes 63
+    urls: ['https://ftp.ebi.ac.uk/ensemblgenomes/pub/release-63/pan_ensembl/tsv/ensembl-compara/homologies/homo_sapiens/Compara.116.protein_default.homologies.tsv.gz']
+- key: fruit_fly
+  taxon: NCBITaxon:7227
+  scientific_name: Drosophila melanogaster
+  ensembl_name: drosophila_melanogaster
+  core: false
+  assembly: BDGP6.54
+  release: Ensembl Genomes 63
+  provider: ensembl
+  gtf: https://ftp.ensembl.org/pub/release-116/gtf/drosophila_melanogaster/Drosophila_melanogaster.BDGP6.54.63.gtf.gz
+  uniprot: https://ftp.ensembl.org/pub/release-116/tsv/drosophila_melanogaster/Drosophila_melanogaster.BDGP6.54.63.uniprot.tsv.gz
+  ncbi_gene_info: https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Invertebrates/Drosophila_melanogaster.gene_info.gz
+  ncbi_id_from: [FLYBASE]
+  orthologs:
+    urls: ['https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/drosophila_melanogaster/Compara.116.protein_default.homologies.tsv.gz', 'https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/drosophila_melanogaster/Compara.116.ncrna_default.homologies.tsv.gz']
+  licence_note: Gene set imported by Ensembl from FlyBase; the data owner's own terms were not read.
+- key: c_elegans
+  taxon: NCBITaxon:6239
+  scientific_name: Caenorhabditis elegans
+  ensembl_name: caenorhabditis_elegans
+  core: false
+  assembly: WBcel235
+  release: Ensembl Genomes 63
+  provider: ensembl
+  gtf: https://ftp.ensembl.org/pub/release-116/gtf/caenorhabditis_elegans/Caenorhabditis_elegans.WBcel235.63.gtf.gz
+  uniprot: https://ftp.ensembl.org/pub/release-116/tsv/caenorhabditis_elegans/Caenorhabditis_elegans.WBcel235.63.uniprot.tsv.gz
+  ncbi_gene_info: https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Invertebrates/Caenorhabditis_elegans.gene_info.gz
+  ncbi_id_from: [WormBase]
+  orthologs:
+    urls: ['https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/caenorhabditis_elegans/Compara.116.protein_default.homologies.tsv.gz', 'https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/caenorhabditis_elegans/Compara.116.ncrna_default.homologies.tsv.gz']
+  licence_note: Gene set imported by Ensembl from WormBase; the data owner's own terms were not read.
+- key: budding_yeast
+  taxon: NCBITaxon:4932
+  scientific_name: Saccharomyces cerevisiae
+  ensembl_name: saccharomyces_cerevisiae
+  core: false
+  assembly: R64-1-1
+  release: Ensembl Genomes 63
+  provider: ensembl
+  gtf: https://ftp.ensembl.org/pub/release-116/gtf/saccharomyces_cerevisiae/Saccharomyces_cerevisiae.R64-1-1.63.gtf.gz
+  uniprot: https://ftp.ensembl.org/pub/release-116/tsv/saccharomyces_cerevisiae/Saccharomyces_cerevisiae.R64-1-1.63.uniprot.tsv.gz
+  ncbi_gene_info: https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Fungi/Saccharomyces_cerevisiae.gene_info.gz
+  ncbi_id_from: locus_tag
+  orthologs:
+    urls: ['https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/saccharomyces_cerevisiae/Compara.116.protein_default.homologies.tsv.gz', 'https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/saccharomyces_cerevisiae/Compara.116.ncrna_default.homologies.tsv.gz']
+  licence_note: Gene set imported by Ensembl from SGD; the data owner's own terms were not read.
+- key: pig
+  taxon: NCBITaxon:9823
+  scientific_name: Sus scrofa
+  ensembl_name: sus_scrofa
+  core: false
+  assembly: Sscrofa11.1
+  release: Ensembl 116
+  provider: ensembl
+  gtf: https://ftp.ensembl.org/pub/release-116/gtf/sus_scrofa/Sus_scrofa.Sscrofa11.1.116.gtf.gz
+  uniprot: https://ftp.ensembl.org/pub/release-116/tsv/sus_scrofa/Sus_scrofa.Sscrofa11.1.116.uniprot.tsv.gz
+  orthologs:
+    urls: ['https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/sus_scrofa/Compara.116.protein_default.homologies.tsv.gz', 'https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/sus_scrofa/Compara.116.ncrna_default.homologies.tsv.gz']
+- key: rhesus_macaque
+  taxon: NCBITaxon:9544
+  scientific_name: Macaca mulatta
+  ensembl_name: macaca_mulatta
+  core: false
+  assembly: Mmul_10
+  release: Ensembl 116
+  provider: ensembl
+  gtf: https://ftp.ensembl.org/pub/release-116/gtf/macaca_mulatta/Macaca_mulatta.Mmul_10.116.gtf.gz
+  uniprot: https://ftp.ensembl.org/pub/release-116/tsv/macaca_mulatta/Macaca_mulatta.Mmul_10.116.uniprot.tsv.gz
+  orthologs:
+    urls: ['https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/macaca_mulatta/Compara.116.protein_default.homologies.tsv.gz', 'https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/macaca_mulatta/Compara.116.ncrna_default.homologies.tsv.gz']
+- key: chicken
+  taxon: NCBITaxon:9031
+  scientific_name: Gallus gallus
+  ensembl_name: gallus_gallus
+  core: false
+  assembly: GRCg7b
+  release: Ensembl 116
+  provider: ensembl
+  gtf: https://ftp.ensembl.org/pub/release-116/gtf/gallus_gallus/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.116.gtf.gz
+  uniprot: https://ftp.ensembl.org/pub/release-116/tsv/gallus_gallus/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.116.uniprot.tsv.gz
+  ncbi_gene_info: https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Non-mammalian_vertebrates/Gallus_gallus.gene_info.gz
+  ncbi_id_from: [Ensembl]
+  orthologs:
+    urls: ['https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/gallus_gallus/Compara.116.protein_default.homologies.tsv.gz', 'https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/gallus_gallus/Compara.116.ncrna_default.homologies.tsv.gz']
+- key: xenopus_tropicalis
+  taxon: NCBITaxon:8364
+  scientific_name: Xenopus tropicalis
+  ensembl_name: xenopus_tropicalis
+  core: false
+  assembly: UCB_Xtro_10.0
+  release: Ensembl 116
+  provider: ensembl
+  gtf: https://ftp.ensembl.org/pub/release-116/gtf/xenopus_tropicalis/Xenopus_tropicalis.UCB_Xtro_10.0.116.gtf.gz
+  uniprot: https://ftp.ensembl.org/pub/release-116/tsv/xenopus_tropicalis/Xenopus_tropicalis.UCB_Xtro_10.0.116.uniprot.tsv.gz
+  ncbi_gene_info: https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Non-mammalian_vertebrates/Xenopus_tropicalis.gene_info.gz
+  ncbi_id_from: [Ensembl]
+  orthologs:
+    urls: ['https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/xenopus_tropicalis/Compara.116.protein_default.homologies.tsv.gz', 'https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/xenopus_tropicalis/Compara.116.ncrna_default.homologies.tsv.gz']
+- key: dog
+  taxon: NCBITaxon:9615
+  scientific_name: Canis lupus familiaris
+  ensembl_name: canis_lupus_familiaris
+  core: false
+  assembly: ROS_Cfam_1.0
+  release: Ensembl 116
+  provider: ensembl
+  gtf: https://ftp.ensembl.org/pub/release-116/gtf/canis_lupus_familiaris/Canis_lupus_familiaris.ROS_Cfam_1.0.116.gtf.gz
+  uniprot: https://ftp.ensembl.org/pub/release-116/tsv/canis_lupus_familiaris/Canis_lupus_familiaris.ROS_Cfam_1.0.116.uniprot.tsv.gz
+  orthologs:
+    urls: ['https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/canis_lupus_familiaris/Compara.116.protein_default.homologies.tsv.gz', 'https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/canis_lupus_familiaris/Compara.116.ncrna_default.homologies.tsv.gz']
+- key: cow
+  taxon: NCBITaxon:9913
+  scientific_name: Bos taurus
+  ensembl_name: bos_taurus
+  core: false
+  assembly: ARS-UCD2.0
+  release: Ensembl 116
+  provider: ensembl
+  gtf: https://ftp.ensembl.org/pub/release-116/gtf/bos_taurus/Bos_taurus.ARS-UCD2.0.116.gtf.gz
+  uniprot: https://ftp.ensembl.org/pub/release-116/tsv/bos_taurus/Bos_taurus.ARS-UCD2.0.116.uniprot.tsv.gz
+  orthologs:
+    urls: ['https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/bos_taurus/Compara.116.protein_default.homologies.tsv.gz', 'https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/bos_taurus/Compara.116.ncrna_default.homologies.tsv.gz']

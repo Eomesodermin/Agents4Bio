@@ -1,0 +1,6 @@
+# Priority sets for `a4b find-papers --set NAME`: a set name, the topic query sent to Europe PMC, one line on why.
+# The query takes Europe PMC search syntax (AND, OR, quoted phrases). The open-access filters are added by the command.
+sets:
+  ageing:
+    query: "ageing OR aging OR senescence OR lifespan OR longevity"
+    description: "Ageing in any organism or tissue, both spellings, with senescence, lifespan and longevity."

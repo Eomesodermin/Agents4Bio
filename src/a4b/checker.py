@@ -1,0 +1,1199 @@
+"""Layers 0-6 deterministic checker for Paper entries, Links, and Dataset adapters."""
+
+from __future__ import annotations
+
+import ast
+from dataclasses import dataclass, field
+import hashlib
+import importlib.util
+import json
+import math
+import os
+from pathlib import Path
+import re
+import stat
+from typing import Any
+import numpy as np
+import pandas as pd
+import pyarrow as pa
+import pyarrow.parquet as pq
+import yaml
+
+from a4b.ast_guard import lint_adapter_ast
+from a4b.grounding import (
+    check_closed_access_grounding,
+    check_quote_grounding,
+    check_stat_consistency,
+    recompute_p_value,
+)
+from a4b.registry import Registry, find_repo_root
+from a4b.schema_validator import load_and_validate
+
+
+CAUSAL_PREDICATES = {"increases", "decreases", "required_for", "sufficient_for", "no_effect_on"}
+INTERVENTIONAL_DESIGNS = {
+    "randomised_controlled_trial",
+    "non_randomised_intervention",
+    "controlled_laboratory_experiment",
+}
+ALLOWED_PAPER_FILES = {"paper.yaml", "experiments.yaml", "claims.yaml", "links.yaml", "scout.yaml", "relay.jsonl"}
+TECH_SUFFIX_RE = re.compile(r"([_.-](?:l|lane|rep|tech|run|lib)[0-9]+)$", re.IGNORECASE)
+PERTURBATION_DIRECTIONS = {"knockout": "decrease", "knockdown": "decrease", "crispri": "decrease", "overexpression": "increase"}
+SDK_READER_PARAMS = {
+    "read_tsv": ("input_dir", "filename", "encoding"),
+    "read_csv": ("input_dir", "filename", "encoding"),
+    "read_excel": ("input_dir", "filename", "sheet", "cell_range", "header"),
+}
+
+
+@dataclass
+class CheckResult:
+    """A check passed (no entry), failed (an entry in hard_errors or soft_flags) or was not run (an entry in
+    not_run, copied to hard_errors when it blocks and to soft_flags when it is a flag)."""
+
+    passed: bool
+    hard_errors: list[str] = field(default_factory=list)
+    soft_flags: list[str] = field(default_factory=list)
+    info: dict[str, Any] = field(default_factory=dict)
+    not_run: list[str] = field(default_factory=list)
+
+
+SEX_VALUES = ("female", "male", "ambiguous", "unknown")
+SEX_KNOWN = ("female", "male", "ambiguous")
+
+
+def _not_run(not_run: list[str], sink: list[str], check: str, reason: str) -> None:
+    """Record a check that did not run; `sink` is the errors list (blocks) or the flags list (flag only)."""
+    entry = f"not_run: {check}: {reason}"
+    not_run.append(entry)
+    sink.append(entry)
+
+
+def _read_yaml(path: Path, label: str) -> tuple[Any, str | None]:
+    """(document, None), or (None, error) when the file is not UTF-8 text holding exactly one YAML document."""
+    try:
+        return yaml.safe_load(path.read_text(encoding="utf-8")), None
+    except (yaml.YAMLError, UnicodeDecodeError) as exc:
+        return None, f"{label} is not readable YAML: {exc}"
+
+
+def _stat_recomputation_gap(rs: dict[str, Any]) -> str | None:
+    """Why neither the p-value recomputation nor the GRIM check can run on `rs`, or None when at least one can. Raises
+    on values the checks cannot read, including a mean_decimals outside 0 to 12."""
+    p_why = None
+    p_calc, why = recompute_p_value(rs)
+    if rs.get("statistic") is None:
+        p_why = "no statistic is reported"
+    elif why == "missing_df":
+        p_why = f"test {rs['test']!r} has no degrees of freedom"
+    elif p_calc is None:
+        p_why = f"test {rs['test']!r} is not one the p-value can be recomputed for" if rs.get("test") else "no test is named"
+    elif math.isnan(p_calc):
+        p_why = "the recomputed p-value is not a number"
+    elif rs.get("p") is None:
+        p_why = "no reported p to compare with"
+    grim_why = None
+    if not rs.get("integer_scale"):
+        grim_why = "integer_scale is not set"
+    elif "mean" not in rs or "n" not in rs:
+        grim_why = "integer_scale needs both mean and n"
+    else:
+        n, decimals = int(rs["n"]), int(rs.get("mean_decimals", 2))
+        if not 0 <= decimals <= 12:
+            raise ValueError(f"mean_decimals {decimals} is outside 0 to 12")
+        if n > 10 ** decimals:
+            grim_why = f"n={n} exceeds 10**{decimals}, so every mean is possible"
+    if p_why is not None and grim_why is not None:
+        return f"nothing was recomputed (p-value: {p_why}; GRIM: {grim_why})"
+    return None
+
+
+def _report_unresolved(unresolved: list[str], not_run: list[str], flags: list[str]) -> None:
+    if unresolved:
+        _not_run(
+            not_run, flags, "registry_id_check",
+            f"{len(unresolved)} UNRESOLVED terms were not checked against the registry: {', '.join(unresolved)}",
+        )
+
+
+def _check_id_or_unresolved(
+    reg: Registry,
+    val: Any,
+    field_label: str,
+    errors: list[str],
+    unresolved: list[str],
+    expected_types: set[str] | None = None,
+) -> None:
+    if not isinstance(val, str):
+        errors.append(f"{field_label} must be a registry ID string, got {val!r}")
+        return
+    if val.startswith("UNRESOLVED:"):
+        unresolved.append(f"{field_label}={val}")
+        return
+    if not reg.exists(val, expected_types=expected_types):
+        errors.append(f"Unknown or wrong-type Registry ID '{val}' in {field_label}")
+
+
+def check_paper_dir(
+    paper_dir: str | Path,
+    repo_root: Path | None = None,
+    trusted_text_dir: str | Path | None = None,
+) -> CheckResult:
+    """Validate paper.yaml, experiments.yaml, claims.yaml, and links.yaml (Layers 0-2 + Link Rubric)."""
+    pdir = Path(paper_dir).resolve()
+    root = find_repo_root(repo_root or pdir)
+    reg = Registry.load(root)
+    t_corpus = Path(trusted_text_dir).resolve() if trusted_text_dir else (root / "trusted_corpus")
+    t_verif = root / "trusted_verifications"
+
+    errors: list[str] = []
+    flags: list[str] = []
+    not_run: list[str] = []
+    unresolved: list[str] = []
+    ungrounded: list[str] = []
+
+    # Anti-self-gating: forbid contributors from placing source_text.txt or extra files inside paper_dir
+    for child in pdir.iterdir():
+        if child.is_file() and child.name not in ALLOWED_PAPER_FILES:
+            errors.append(
+                f"Disallowed file '{child.name}' in paper directory "
+                "(reference text must live in read-only trusted_corpus/, never inside papers/)"
+            )
+
+    for req in ("paper.yaml", "experiments.yaml", "claims.yaml"):
+        if not (pdir / req).exists():
+            errors.append(f"Missing required file: {req}")
+    if errors:
+        return CheckResult(False, errors, flags)
+
+    docs: dict[str, Any] = {}
+    for fname in ("paper.yaml", "experiments.yaml", "claims.yaml"):
+        docs[fname], yaml_error = _read_yaml(pdir / fname, fname)
+        if yaml_error:
+            errors.append(yaml_error)
+    if errors:
+        return CheckResult(False, errors, flags)
+    paper, exp_doc, claims_doc = docs["paper.yaml"], docs["experiments.yaml"], docs["claims.yaml"]
+
+    # Layer 0: Enforce JSON Schemas strictly
+    for doc, schema_name, label in [
+        (paper, "paper.schema.json", "paper.yaml"),
+        (exp_doc, "experiments.schema.json", "experiments.yaml"),
+        (claims_doc, "claims.schema.json", "claims.yaml"),
+    ]:
+        for serr in load_and_validate(doc, schema_name, root):
+            errors.append(f"SCHEMA[{label}]: {serr}")
+    if errors:
+        return CheckResult(False, errors, flags)
+
+    paper_id = paper["paper_id"]
+    if exp_doc.get("paper_id") != paper_id or claims_doc.get("paper_id") != paper_id:
+        errors.append("paper_id mismatch across paper.yaml, experiments.yaml, and claims.yaml")
+
+    # Trusted source text lookup (never from contributor directory!)
+    trusted_txt_file = t_corpus / f"{paper_id}.txt"
+    source_text = trusted_txt_file.read_text(encoding="utf-8") if trusted_txt_file.exists() else None
+    access_status = paper["access_status"]
+    if access_status == "open_access_reuse" and source_text is None:
+        errors.append(
+            f"Missing trusted reference text '{trusted_txt_file}' required to ground open_access_reuse paper '{paper_id}'"
+        )
+
+    contexts: dict[str, dict[str, Any]] = {}
+    for ctx in exp_doc.get("contexts", []):
+        cid = ctx["context_id"]
+        contexts[cid] = ctx
+        _check_id_or_unresolved(reg, ctx["taxon"], f"context[{cid}].taxon", errors, unresolved, {"taxon"})
+        _check_id_or_unresolved(reg, ctx["anatomy"], f"context[{cid}].anatomy", errors, unresolved, {"anatomy"})
+        if ctx.get("cell_type"):
+            _check_id_or_unresolved(reg, ctx["cell_type"], f"context[{cid}].cell_type", errors, unresolved, {"cell_type"})
+        if ctx.get("disease_state") and ctx["disease_state"] != "healthy":
+            _check_id_or_unresolved(reg, ctx["disease_state"], f"context[{cid}].disease_state", errors, unresolved, {"disease"})
+
+    experiments: dict[str, dict[str, Any]] = {}
+    for exp in exp_doc.get("experiments", []):
+        eid = exp["experiment_id"]
+        experiments[eid] = exp
+        if exp["context_id"] not in contexts:
+            errors.append(f"Experiment '{eid}' references undefined context_id '{exp['context_id']}'")
+        _check_id_or_unresolved(reg, exp["assay"], f"experiment[{eid}].assay", errors, unresolved, {"assay"})
+
+    claims_by_id: dict[str, dict[str, Any]] = {}
+    for claim in claims_doc.get("claims", []):
+        clid = claim["claim_id"]
+        claims_by_id[clid] = claim
+        if claim["context_id"] not in contexts:
+            errors.append(f"Claim '{clid}' references undefined context_id '{claim['context_id']}'")
+
+        subj = claim["subject"]
+        if subj["type"] == "perturbation":
+            if "target" not in subj:
+                errors.append(f"Claim '{clid}' perturbation subject missing 'target'")
+            else:
+                _check_id_or_unresolved(reg, subj["target"], f"claim[{clid}].subject.target", errors, unresolved)
+        elif "id" in subj:
+            _check_id_or_unresolved(reg, subj["id"], f"claim[{clid}].subject.id", errors, unresolved)
+        else:
+            errors.append(f"Claim '{clid}' subject must include 'id' or perturbation 'target'")
+
+        obj = claim["object"]
+        _check_id_or_unresolved(reg, obj["id"], f"claim[{clid}].object.id", errors, unresolved)
+
+        for eid in claim.get("backed_by", []):
+            if eid not in experiments:
+                errors.append(f"Claim '{clid}' cites unknown experiment_id '{eid}'")
+            else:
+                design = experiments[eid]["design"]
+                if claim["predicate"] in CAUSAL_PREDICATES and design not in INTERVENTIONAL_DESIGNS:
+                    flags.append(
+                        f"claim[{clid}]: causal predicate '{claim['predicate']}' asserted on non-interventional design '{design}'"
+                    )
+
+        # Layer 1: Grounding against trusted corpus
+        loc = claim["locator"]
+        if access_status == "open_access_reuse":
+            quote = loc.get("quote")
+            if not quote:
+                errors.append(f"Claim '{clid}' on open_access_reuse paper requires locator.quote")
+            elif source_text is not None and not check_quote_grounding(quote, source_text):
+                errors.append(f"Claim '{clid}' failed quote grounding against trusted_corpus/{paper_id}.txt")
+        else:
+            if loc.get("quote") and len(loc["quote"].split()) > 15:
+                errors.append(f"Claim '{clid}' on {access_status} paper must not store quotes >15 words; use sentence_sha256")
+            shash = loc.get("sentence_sha256")
+            if not shash:
+                errors.append(f"Claim '{clid}' on {access_status} paper requires locator.sentence_sha256")
+            elif source_text is None:
+                ungrounded.append(clid)
+            elif not check_closed_access_grounding(shash, loc.get("short_anchor"), source_text):
+                errors.append(f"Claim '{clid}' failed sentence_sha256 grounding against trusted local text")
+
+        # Layer 2: Paper-internal statistical consistency (statcheck + GRIM)
+        if claim.get("reported_stats"):
+            try:
+                gap = _stat_recomputation_gap(claim["reported_stats"])
+                issues = check_stat_consistency(claim["reported_stats"])
+            except (TypeError, ValueError, ZeroDivisionError, OverflowError) as exc:
+                _not_run(not_run, errors, f"stat_consistency[{clid}]", f"reported_stats could not be read: {exc!r}")
+                gap, issues = None, []
+            if gap:
+                _not_run(not_run, flags, f"stat_consistency[{clid}]", gap)
+            for issue in issues:
+                flags.append(f"claim[{clid}]: {issue}")
+
+    # Validate links.yaml (Schema + Self-Confirmation Block + Modality/Context Rubric!)
+    links_path = pdir / "links.yaml"
+    links_doc, links_yaml_error = _read_yaml(links_path, "links.yaml") if links_path.exists() else (None, None)
+    if links_yaml_error:
+        errors.append(links_yaml_error)
+    link_schema_errors = load_and_validate(links_doc, "links.schema.json", root) if links_path.exists() and not links_yaml_error else []
+    errors.extend(f"SCHEMA[links.yaml]: {serr}" for serr in link_schema_errors)
+    if links_path.exists() and not links_yaml_error and not link_schema_errors:
+        if links_doc.get("paper_id") != paper_id:
+            errors.append("paper_id mismatch in links.yaml")
+
+        # Load trusted link confirmations if any exist outside contributor's directory
+        confirmed_pairs: set[tuple[str, str]] = set()
+        verif_file = t_verif / f"{paper_id}.links.json"
+        if verif_file.exists():
+            vdata = json.loads(verif_file.read_text(encoding="utf-8"))
+            confirmed_pairs = {(x["claim_id"], x["contrast_id"]) for x in vdata.get("confirmed_links", [])}
+
+        for lk in links_doc.get("links", []):
+            clid = lk.get("claim_id")
+            ctid = lk.get("contrast_id")
+            status = lk.get("link_status")
+            if clid not in claims_by_id:
+                errors.append(f"Link references unknown claim_id '{clid}'")
+                continue
+            _check_id_or_unresolved(reg, lk.get("feature_id", ""), f"link[{clid}].feature_id", errors, unresolved)
+
+            # Contributors cannot mark links rubric_confirmed themselves!
+            if status == "rubric_confirmed" and (clid, ctid) not in confirmed_pairs:
+                errors.append(
+                    f"Link '{clid} <-> {ctid}' has link_status='rubric_confirmed' without a signed receipt in "
+                    f"trusted_verifications/{paper_id}.links.json (submit 'proposed' or 'proxy_only')"
+                )
+
+            # Cross-check against dataset manifest & contrast context
+            ds_id = str(ctid).split(".")[0]
+            c_name = str(ctid).split(".", 1)[1] if "." in str(ctid) else str(ctid)
+            if not all(part and "/" not in part and "\\" not in part and ".." not in part and part != "." for part in (ds_id, c_name)):
+                errors.append(
+                    f"Link '{clid}' has contrast_id {ctid!r}, which must be '<dataset_id>.<contrast name>' with each part "
+                    "a plain name (no '/', '\\' or '..')"
+                )
+                continue
+            ds_man_path = root / "datasets" / ds_id / "manifest.yaml"
+            c_yaml_path = root / "datasets" / ds_id / "contrasts" / f"{c_name}.yaml"
+            if not ds_man_path.exists() or not c_yaml_path.exists():
+                errors.append(f"Link '{clid}' references missing dataset contrast '{ctid}'")
+                continue
+
+            linked: list[Any] = []
+            linked_errors: list[str] = []
+            for path, schema_name in ((ds_man_path, "dataset_manifest.schema.json"), (c_yaml_path, "contrast.schema.json")):
+                rel = path.relative_to(root)
+                try:
+                    doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+                except (yaml.YAMLError, UnicodeDecodeError) as exc:
+                    linked_errors.append(f"Link '{clid} <-> {ctid}': {rel} is not readable YAML: {exc}")
+                    continue
+                linked.append(doc)
+                for serr in load_and_validate(doc, schema_name, root):
+                    linked_errors.append(f"Link '{clid} <-> {ctid}': SCHEMA[{rel}]: {serr}")
+            if linked_errors:
+                errors.extend(linked_errors)
+                continue
+            ds_man, c_doc = linked
+
+            cl_obj = claims_by_id[clid]
+            cl_ctx = contexts.get(cl_obj["context_id"], {})
+            c_ctx = c_doc.get("context", {})
+            backed_assays = {experiments[eid]["assay"] for eid in cl_obj["backed_by"] if eid in experiments}
+
+            # Modality consistency check
+            same_mod = ds_man.get("modality") in backed_assays
+            if lk.get("modality_match") == "same" and not same_mod:
+                errors.append(
+                    f"Link '{clid} <-> {ctid}' claims modality_match='same', but claim assay {sorted(backed_assays)} "
+                    f"!= dataset modality '{ds_man.get('modality')}'"
+                )
+            if not same_mod:
+                if lk.get("link_type") == "same_experiment":
+                    errors.append(
+                        f"Link '{clid} <-> {ctid}' claims link_type='same_experiment', but claim assay "
+                        f"{sorted(backed_assays)} != dataset modality '{ds_man.get('modality')}'"
+                    )
+                if status not in {"proxy_only", "disputed"}:
+                    errors.append(
+                        f"Cross-modality link '{clid} <-> {ctid}' must use link_status='proxy_only' or 'disputed', "
+                        f"not '{status}'"
+                    )
+
+            # Cell-type and model-system context consistency checks
+            claim_cell = cl_ctx.get("cell_type")
+            contrast_cell = c_ctx.get("cell_type")
+            if (claim_cell or contrast_cell) and claim_cell != contrast_cell:
+                if lk.get("context_match") == "exact":
+                    errors.append(
+                        f"Link '{clid} <-> {ctid}' claims context_match='exact', but claim cell_type='{claim_cell}' "
+                        f"!= contrast cell_type='{contrast_cell}'"
+                    )
+                if status not in {"proxy_only", "disputed"}:
+                    errors.append(
+                        f"Link '{clid} <-> {ctid}' mismatches cell_type ('{claim_cell}' vs '{contrast_cell}') "
+                        "and must use link_status='proxy_only'"
+                    )
+
+            claim_ms = cl_ctx.get("model_system")
+            contrast_ms = c_ctx.get("model_system")
+            if claim_ms and contrast_ms and claim_ms != contrast_ms:
+                if lk.get("context_match") == "exact":
+                    errors.append(
+                        f"Link '{clid} <-> {ctid}' claims context_match='exact', but claim model_system='{claim_ms}' "
+                        f"!= contrast model_system='{contrast_ms}'"
+                    )
+                if lk.get("link_type") == "same_experiment":
+                    errors.append(
+                        f"Link '{clid} <-> {ctid}' claims link_type='same_experiment', but claim model_system='{claim_ms}' "
+                        f"!= contrast model_system='{contrast_ms}'"
+                    )
+                if status not in {"proxy_only", "disputed"}:
+                    errors.append(
+                        f"Link '{clid} <-> {ctid}' mismatches model_system ('{claim_ms}' vs '{contrast_ms}') "
+                        "and must use link_status='proxy_only'"
+                    )
+
+    if ungrounded:
+        _not_run(
+            not_run, flags, "sentence_sha256_grounding",
+            f"no trusted text at {trusted_txt_file}; {len(ungrounded)} claims not grounded: {', '.join(ungrounded)}",
+        )
+    _report_unresolved(unresolved, not_run, flags)
+    return CheckResult(len(errors) == 0, errors, flags, {"n_claims": len(claims_doc.get("claims", []))}, not_run)
+
+
+def _execute_adapter(parse_py: Path, input_dir: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
+    spec = importlib.util.spec_from_file_location("a4b_user_adapter", parse_py)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Could not load adapter module from {parse_py}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    samples_df, matrix_df = mod.load_dataset(str(input_dir))
+    return samples_df, matrix_df
+
+
+def _detect_undeclared_technical_replicates(
+    samples_df: pd.DataFrame,
+    matrix_df: pd.DataFrame,
+    declared_scale: str,
+    group_col: str,
+) -> tuple[list[str], str | None]:
+    """Catch technical sub-libraries falsely declared as independent biological replicates (e.g. N=20 instead of 10).
+    Returns (errors, reason the dispersion clone detector did not run, or None when it ran)."""
+    errs: list[str] = []
+
+    # 1. Sample-ID stem check (e.g. M01_L1 and M01_L2 given distinct replicate_unit_id values)
+    stems = samples_df["sample_id"].astype(str).map(lambda s: TECH_SUFFIX_RE.sub("", s))
+    if (stems != samples_df["sample_id"].astype(str)).any():
+        tmp = samples_df.assign(_stem=stems)
+        for stem, grp in tmp.groupby("_stem"):
+            if len(grp) > 1 and grp["replicate_unit_id"].nunique() > 1:
+                errs.append(
+                    f"Undeclared technical replicates: samples {list(grp['sample_id'])} share technical stem '{stem}' "
+                    f"but claim distinct replicate_unit_ids {list(grp['replicate_unit_id'])}"
+                )
+                return errs, None
+
+    # 2. Expression dispersion clone detector (catches disguised/renamed technical duplicates on count data)
+    if declared_scale != "raw_counts":
+        return errs, f"declared_scale is '{declared_scale}'; the dispersion test runs only on raw_counts"
+    if samples_df["replicate_unit_id"].nunique() != len(samples_df):
+        return errs, "some samples share a replicate_unit_id; the dispersion test runs only when every sample is its own unit"
+    if len(samples_df) < 6:
+        return errs, f"{len(samples_df)} samples; the dispersion test needs at least 6"
+    s_ids = list(samples_df["sample_id"])
+    mat = matrix_df[s_ids].to_numpy(dtype=float)
+    # Normalize by column totals to compare Poisson vs biological dispersion
+    totals = mat.sum(axis=0)
+    mean_tot = np.mean(totals)
+    if not (mean_tot > 0 and (totals > 0).all()):
+        return errs, "a sample has a zero or missing total count"
+    norm_mat = mat * (mean_tot / totals[None, :])
+    well_expr = norm_mat.mean(axis=1) >= 25.0
+    if well_expr.sum() < 15:
+        return errs, f"{int(well_expr.sum())} features with mean normalised count >= 25; the dispersion test needs at least 15"
+    sub_mat = norm_mat[well_expr]
+    rep_map = dict(zip(samples_df["sample_id"], samples_df["replicate_unit_id"]))
+    grp_map = dict(zip(samples_df["sample_id"], samples_df[group_col])) if group_col in samples_df.columns else {}
+
+    within_group_fano: list[tuple[float, str, str]] = []
+    for i in range(len(s_ids)):
+        for j in range(i + 1, len(s_ids)):
+            si, sj = s_ids[i], s_ids[j]
+            if rep_map[si] == rep_map[sj]:
+                continue
+            if grp_map and grp_map[si] != grp_map[sj]:
+                continue
+            denom = sub_mat[:, i] + sub_mat[:, j]
+            valid = denom > 10.0
+            if valid.sum() >= 10:
+                # Under Poisson technical re-sequencing of one sample, (x_i - x_j)^2 / (x_i + x_j) ~ chi2_1 (median ~ 0.45)
+                fano_ij = float(np.median(((sub_mat[valid, i] - sub_mat[valid, j]) ** 2) / denom[valid]))
+                within_group_fano.append((fano_ij, si, sj))
+
+    if len(within_group_fano) < 6:
+        return errs, f"{len(within_group_fano)} within-group sample pairs with at least 10 usable features; the dispersion test needs at least 6"
+    all_fanos = [x[0] for x in within_group_fano]
+    median_bio_fano = float(np.median(all_fanos))
+    if median_bio_fano <= 2.5:
+        return errs, f"cohort median pairwise dispersion is {median_bio_fano:.2f}; clones are called only when it exceeds 2.5"
+    clone_pairs = [(si, sj, f) for f, si, sj in within_group_fano if f < 1.15]
+    if clone_pairs:
+        ex_i, ex_j, ex_f = clone_pairs[0]
+        errs.append(
+            f"Suspected undeclared technical replicates / duplicate libraries: {len(clone_pairs)} sample pairs "
+            f"(e.g., {ex_i} & {ex_j}, pairwise Poisson dispersion={ex_f:.2f} vs cohort median={median_bio_fano:.2f}) "
+            "are declared as independent biological replicates"
+        )
+    return errs, None
+
+
+def _is_rebound(fn: ast.FunctionDef, name: str) -> bool:
+    """True when `name` is assigned, deleted, imported, defined or taken as another parameter anywhere in `fn`."""
+    first = (fn.args.posonlyargs + fn.args.args)[0]
+    for n in ast.walk(fn):
+        if (
+            (isinstance(n, ast.Name) and n.id == name and isinstance(n.ctx, (ast.Store, ast.Del)))
+            or (isinstance(n, ast.arg) and n.arg == name and n is not first)
+            or (isinstance(n, (ast.ExceptHandler, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and n.name == name)
+            or (isinstance(n, ast.alias) and (n.asname or n.name.split(".")[0]) == name)
+            or (isinstance(n, (ast.MatchAs, ast.MatchStar)) and n.name == name)
+            or (isinstance(n, ast.MatchMapping) and n.rest == name)
+        ):
+            return True
+    return False
+
+
+def _undeclared_reads(parse_py: Path, manifest: dict[str, Any]) -> list[str]:
+    """Every sdk reader (read_tsv, read_csv, read_excel) call in parse.py is direct, without * or **, passes load_dataset's
+    own first parameter unchanged as the folder, and names as a string literal a file listed in manifest sources, so each
+    file the adapter reads through the sdk is pinned by sha256 and checked to exist without running parse.py. A read_excel
+    call also gives its sheet and cell range literally, matching a `sheets` entry of that source, and `header`, when
+    given, as the literal True or False. Other ways of reading a file are the AST lint's job, not this check's."""
+    sources = {src["local_name"]: src for src in manifest.get("sources", [])}
+    tree = ast.parse(parse_py.read_text(encoding="utf-8"))
+    aliases = {
+        a.asname: a.name
+        for n in ast.walk(tree)
+        if isinstance(n, ast.ImportFrom)
+        for a in n.names
+        if a.name in SDK_READER_PARAMS and a.asname
+    }
+    calls = {id(n.func): n for n in ast.walk(tree) if isinstance(n, ast.Call)}
+    errors: list[str] = []
+    load_fn = next((n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "load_dataset"), None)
+    folder = None
+    in_load_fn: set[int] = set()
+    if load_fn is None or not (load_fn.args.posonlyargs + load_fn.args.args):
+        errors.append("parse.py must define a module-level load_dataset(input_dir), whose folder parameter the reads must use")
+    else:
+        folder = (load_fn.args.posonlyargs + load_fn.args.args)[0].arg
+        in_load_fn = {id(n) for n in ast.walk(load_fn)}
+        if load_fn.decorator_list or any(isinstance(n, ast.Name) and n.id == "load_dataset" for n in ast.walk(tree)):
+            errors.append("parse.py must not decorate, call, reference or reassign load_dataset, so its folder argument stays the one given")
+        if _is_rebound(load_fn, folder):
+            errors.append(f"load_dataset's parameter '{folder}' must not be reassigned, so the reads cannot leave the input folder")
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Attribute) and node.attr in SDK_READER_PARAMS:
+            reader = node.attr
+        elif isinstance(node, ast.Name) and (node.id in SDK_READER_PARAMS or node.id in aliases):
+            reader = aliases.get(node.id, node.id)
+        else:
+            continue
+        call = calls.get(id(node))
+        if call is None:
+            errors.append(f"Line {node.lineno}: {reader} may only be called directly, not assigned or passed")
+            continue
+        params = SDK_READER_PARAMS[reader]
+        if len(call.args) > len(params) or any(isinstance(a, ast.Starred) for a in call.args) or any(kw.arg is None for kw in call.keywords):
+            errors.append(f"Line {node.lineno}: {reader} takes ({', '.join(params)}) without * or **")
+            continue
+        args: dict[str, ast.expr] = dict(zip(params, call.args))
+        args.update({kw.arg: kw.value for kw in call.keywords})
+        folder_arg = args.get("input_dir")
+        if folder is not None and not (isinstance(folder_arg, ast.Name) and folder_arg.id == folder and id(call) in in_load_fn):
+            errors.append(
+                f"Line {node.lineno}: {reader} input_dir must be load_dataset's own first parameter '{folder}', passed "
+                "unchanged, so the file read is the one pinned in manifest.yaml"
+            )
+        literal: dict[str, str | None] = {}
+        for key in ("filename", "sheet", "cell_range") if reader == "read_excel" else ("filename",):
+            val = args.get(key)
+            if key == "cell_range" and (val is None or (isinstance(val, ast.Constant) and val.value is None)):
+                literal[key] = None
+            elif isinstance(val, ast.Constant) and isinstance(val.value, str):
+                literal[key] = val.value
+            else:
+                errors.append(f"Line {node.lineno}: {reader} {key} must be a string literal so it can be checked against manifest.yaml")
+        if "header" in args and not (isinstance(args["header"], ast.Constant) and isinstance(args["header"].value, bool)):
+            errors.append(f"Line {node.lineno}: {reader} header must be the literal True or False")
+        if "filename" not in literal:
+            continue
+        src = sources.get(literal["filename"])
+        if src is None:
+            errors.append(
+                f"Line {node.lineno}: parse.py reads '{literal['filename']}', which is not listed in manifest.yaml sources, "
+                "so it is neither pinned by sha256 nor checked to exist"
+            )
+        elif reader == "read_excel" and len(literal) == 3:
+            declared = {(s["sheet"], s.get("cell_range")) for s in src.get("sheets", [])}
+            if (literal["sheet"], literal["cell_range"]) not in declared:
+                errors.append(
+                    f"Line {node.lineno}: read_excel of file {literal['filename']!r}, sheet {literal['sheet']!r}, "
+                    f"cell_range {literal['cell_range']!r} is not declared under that source's 'sheets' in manifest.yaml"
+                )
+    return errors
+
+
+def load_dataset_docs(ddir: Path, root: Path) -> tuple[dict[str, Any], list[dict[str, Any]], list[str]]:
+    """Load and schema-validate manifest.yaml and contrasts/*.yaml, and check that each contrast's dataset_id is the
+    manifest's and its contrast_id is '<dataset_id>.<file name>' (the paper link check finds a contrast by splitting
+    its ID on the first dot). Returns (manifest, contrasts, errors)."""
+    errors: list[str] = []
+    manifest, yaml_error = _read_yaml(ddir / "manifest.yaml", "manifest.yaml")
+    if yaml_error:
+        errors.append(yaml_error)
+    else:
+        for serr in load_and_validate(manifest, "dataset_manifest.schema.json", root):
+            errors.append(f"SCHEMA[manifest.yaml]: {serr}")
+    manifest_ok = not errors
+
+    contrasts_dir = ddir / "contrasts"
+    contrast_files = sorted(contrasts_dir.glob("*.yaml")) if contrasts_dir.exists() else []
+    if not contrast_files:
+        errors.append("Dataset must define at least one named comparison in contrasts/*.yaml")
+
+    contrast_docs: list[dict[str, Any]] = []
+    for cf in contrast_files:
+        cdoc, yaml_error = _read_yaml(cf, cf.name)
+        if yaml_error:
+            errors.append(yaml_error)
+            continue
+        contrast_errors = [f"SCHEMA[{cf.name}]: {serr}" for serr in load_and_validate(cdoc, "contrast.schema.json", root)]
+        if manifest_ok and not contrast_errors:
+            ds_id = manifest["dataset_id"]
+            if cdoc["dataset_id"] != ds_id:
+                contrast_errors.append(f"{cf.name}: dataset_id '{cdoc['dataset_id']}' differs from manifest.yaml dataset_id '{ds_id}'")
+            if cdoc["contrast_id"] != f"{ds_id}.{cf.stem}":
+                contrast_errors.append(f"{cf.name}: contrast_id '{cdoc['contrast_id']}' must be '{ds_id}.{cf.stem}' (dataset_id, a dot, the file name)")
+        errors.extend(contrast_errors)
+        contrast_docs.append(cdoc)
+    return manifest, contrast_docs, errors
+
+
+def check_dataset_dir(
+    dataset_dir: str | Path,
+    input_dir: str | Path | None = None,
+    repo_root: Path | None = None,
+    execute_untrusted: bool = False,
+    static_only: bool = False,
+) -> tuple[CheckResult, tuple[pd.DataFrame, pd.DataFrame] | None]:
+    """Run Layer-0 Schema + AST lint + Layer-3 SHA256 checks, and (only when `execute_untrusted=True`
+    inside a container or explicit author opt-in) execute `parse.py` for Layers 4-6 checks.
+    """
+    ddir = Path(dataset_dir).resolve()
+    in_dir = Path(input_dir).resolve() if input_dir else (ddir / "fixtures")
+    root = find_repo_root(repo_root or ddir)
+    reg = Registry.load(root)
+
+    flags: list[str] = []
+    not_run: list[str] = []
+    unresolved: list[str] = []
+
+    manifest_path = ddir / "manifest.yaml"
+    parse_py = ddir / "parse.py"
+    if not manifest_path.exists() or not parse_py.exists():
+        return CheckResult(False, ["Missing manifest.yaml or parse.py"]), None
+
+    manifest, contrast_docs, errors = load_dataset_docs(ddir, root)
+    # Inside a repository's datasets/ folder the folder name is the ID that links use to find the dataset
+    if ddir.parent.name != "datasets":
+        _not_run(
+            not_run, flags, "dataset_id_folder_check",
+            f"manifest.yaml dataset_id was not compared with the folder name because '{ddir.name}' is not inside a folder named 'datasets'",
+        )
+    elif not errors and manifest["dataset_id"] != ddir.name:
+        errors.append(f"manifest.yaml dataset_id '{manifest['dataset_id']}' differs from its folder name '{ddir.name}'")
+
+    # Stage 1: AST hygiene check
+    try:
+        parse_py.read_text(encoding="utf-8")
+    except UnicodeDecodeError as exc:
+        errors.append(f"ADAPTER_INPUT: parse.py is not UTF-8 text: {exc}")
+    else:
+        for ae in lint_adapter_ast(parse_py):
+            errors.append(f"AST_HYGIENE: {ae}")
+        if not errors:
+            for re_err in _undeclared_reads(parse_py, manifest):
+                errors.append(f"ADAPTER_INPUT: {re_err}")
+
+    if errors:
+        return CheckResult(False, errors, flags, not_run=not_run), None
+
+    _check_id_or_unresolved(reg, manifest["taxon"], "manifest.taxon", errors, unresolved, {"taxon"})
+    _check_id_or_unresolved(reg, manifest["modality"], "manifest.modality", errors, unresolved, {"assay"})
+
+    # Layer 3: Pinned file SHA-256 checksums
+    for src in manifest.get("sources", []):
+        fpath = in_dir / src["local_name"]
+        if not fpath.exists():
+            if static_only and not execute_untrusted and input_dir is None:
+                _not_run(
+                    not_run, flags, f"source_sha256[{src['local_name']}]",
+                    "file not present or not readable, checksum not verified",
+                )
+            else:
+                errors.append(f"Missing source input file: {fpath.name}")
+            continue
+        actual_bytes = fpath.read_bytes()
+        actual_sha = hashlib.sha256(actual_bytes).hexdigest()
+        if actual_sha != src["sha256"]:
+            errors.append(f"SHA256 mismatch on {src['local_name']}: expected {src['sha256']}, got {actual_sha}")
+
+    if errors or not execute_untrusted:
+        mode = "static_only" if not execute_untrusted else "failed_pre_exec"
+        _report_unresolved(unresolved, not_run, flags)
+        if not execute_untrusted:
+            _not_run(
+                not_run, flags, "adapter_execution",
+                "parse.py was not executed (static check only), so the Layer 4-6 checks did not run: scale, species, "
+                "sex markers, perturbation targets, positive controls, technical replicates and design",
+            )
+        return CheckResult(len(errors) == 0, errors, flags, {"mode": mode}, not_run), None
+
+    # Stage 2: Sandboxed / explicitly authorized execution of parse.py
+    try:
+        samples_df, matrix_df = _execute_adapter(parse_py, in_dir)
+    except Exception as exc:
+        return CheckResult(False, [f"Adapter execution failed: {exc}"]), None
+    if not isinstance(samples_df, pd.DataFrame) or not isinstance(matrix_df, pd.DataFrame):
+        return CheckResult(False, ["Adapter must return (samples_df, matrix_df) as two pandas DataFrames"]), None
+
+    res, tables = check_dataset_tables(manifest, contrast_docs, samples_df, matrix_df, reg)
+    res.not_run[:0] = not_run
+    res.soft_flags[:0] = flags
+    return res, tables
+
+
+def _group_means(matrix_df: pd.DataFrame, feature: str, groups: list[list[str]]) -> list[float] | None:
+    """Mean of `feature` in each group of samples, ignoring NaN; None when any group has no values."""
+    rows = [matrix_df.loc[feature, ids].to_numpy(dtype=float) for ids in groups]
+    if any(np.isnan(row).all() for row in rows):
+        return None
+    return [float(np.nanmean(row)) for row in rows]
+
+
+def check_dataset_tables(
+    manifest: dict[str, Any],
+    contrast_docs: list[dict[str, Any]],
+    samples_df: pd.DataFrame,
+    matrix_df: pd.DataFrame,
+    reg: Registry,
+) -> tuple[CheckResult, tuple[pd.DataFrame, pd.DataFrame] | None]:
+    """Layers 4-6 on already-loaded tables. Imports and executes no contributor code. `manifest` and `contrast_docs`
+    must be the schema-valid documents returned by load_dataset_docs."""
+    errors: list[str] = []
+    flags: list[str] = []
+    not_run: list[str] = []
+    unresolved: list[str] = []
+
+    _check_id_or_unresolved(reg, manifest["taxon"], "manifest.taxon", errors, unresolved, {"taxon"})
+    _check_id_or_unresolved(reg, manifest["modality"], "manifest.modality", errors, unresolved, {"assay"})
+    _report_unresolved(unresolved, not_run, flags)
+    if errors:
+        return CheckResult(False, errors, flags, not_run=not_run), None
+
+    # Layer 4: Structural & Scale Integrity
+    for req_col in ("sample_id", "replicate_unit_id"):
+        if req_col not in samples_df.columns:
+            errors.append(f"samples_df missing mandatory column '{req_col}'")
+    if errors:
+        return CheckResult(False, errors, flags, not_run=not_run), None
+
+    if samples_df["sample_id"].duplicated().any():
+        errors.append("Duplicate sample_id values in samples_df")
+    if matrix_df.index.duplicated().any():
+        errors.append("Duplicate feature_id index entries in matrix_df")
+
+    expected_n = manifest.get("expected_sample_count")
+    excluded_n = len(manifest.get("exclusions", []))
+    if expected_n is None:
+        _not_run(not_run, flags, "sample_count_check", "manifest.yaml has no expected_sample_count")
+    elif len(samples_df) + excluded_n != expected_n:
+        errors.append(
+            f"Sample count mismatch: len(samples_df)={len(samples_df)} + exclusions={excluded_n} != expected_sample_count={expected_n}"
+        )
+
+    missing_cols = set(samples_df["sample_id"]) - set(matrix_df.columns)
+    if missing_cols:
+        errors.append(f"matrix_df missing sample columns: {sorted(missing_cols)}")
+        return CheckResult(False, errors, flags, not_run=not_run), None
+
+    if matrix_df.columns.duplicated().any():
+        errors.append(f"matrix_df has duplicate sample columns: {sorted(set(matrix_df.columns[matrix_df.columns.duplicated()].astype(str)))}")
+        return CheckResult(False, errors, flags, not_run=not_run), None
+    sample_block = matrix_df[list(samples_df["sample_id"])]
+    try:
+        mat_vals = sample_block.to_numpy(dtype=float)
+    except (TypeError, ValueError) as exc:
+        text_cells = sample_block.apply(pd.to_numeric, errors="coerce").isna().to_numpy() & sample_block.notna().to_numpy()
+        if not text_cells.any():
+            errors.append(f"matrix_df cannot be read as numbers: {exc}")
+        else:
+            i, j = np.argwhere(text_cells)[0]
+            errors.append(
+                f"matrix_df holds text, not numbers, in {int(text_cells.sum())} cells (first: feature '{sample_block.index[i]}', "
+                f"sample '{sample_block.columns[j]}', value {sample_block.iat[i, j]!r})"
+            )
+        return CheckResult(False, errors, flags, not_run=not_run), None
+    scale = manifest["declared_scale"]
+    if scale == "raw_counts":
+        finite_vals = mat_vals[np.isfinite(mat_vals)]
+        if (finite_vals < 0).any():
+            errors.append("Scale check failed: raw_counts contains negative values")
+        if not np.allclose(finite_vals, np.round(finite_vals), atol=1e-6):
+            errors.append("Scale check failed: declared raw_counts contains non-integer floats (likely log/TPM mix-up)")
+        if len(matrix_df) < 25:
+            flags.append(
+                f"small_feature_panel: only {len(matrix_df)} features in raw_counts; median-of-ratios assumes most features are invariant"
+            )
+    elif scale == "normalized_counts":
+        finite_vals = mat_vals[np.isfinite(mat_vals)]
+        if np.isinf(mat_vals).any():
+            errors.append("Scale check failed: normalized_counts contains infinite values")
+        if (finite_vals < 0).any():
+            errors.append("Scale check failed: normalized_counts contains negative values")
+        empty_samples = [sid for sid, col in zip(samples_df["sample_id"], mat_vals.T) if not np.isfinite(col).any()]
+        if empty_samples:
+            errors.append(f"Scale check failed: normalized_counts samples with no finite values: {empty_samples}")
+        zero_samples = [
+            sid
+            for sid, col in zip(samples_df["sample_id"], mat_vals.T)
+            if np.isfinite(col).any() and (col[np.isfinite(col)] == 0).all()
+        ]
+        if zero_samples:
+            errors.append(f"Scale check failed: normalized_counts samples with all values zero: {zero_samples}")
+        nonzero = finite_vals[finite_vals != 0]
+        if nonzero.size and np.allclose(nonzero, np.round(nonzero), rtol=0.0, atol=1e-6):
+            errors.append(
+                "Scale check failed: every non-zero value is an integer, so this looks like raw counts; declare raw_counts. "
+                "If the depositor rounded a normalised table, say so in the manifest comment and ask the maintainers, "
+                "because this check cannot tell that case from raw counts"
+            )
+    else:
+        _not_run(
+            not_run,
+            flags,
+            "scale_check",
+            f"declared_scale is '{scale}'; values are checked only for raw_counts and normalized_counts",
+        )
+
+    no_taxon: list[str] = []
+    for fid in matrix_df.index:
+        term = reg.get(str(fid))
+        if term is None or not term.get("taxon"):
+            no_taxon.append(str(fid))
+        elif term["taxon"] != manifest["taxon"]:
+            errors.append(f"Species mismatch: feature '{fid}' belongs to {term['taxon']}, manifest taxon is {manifest['taxon']}")
+    if no_taxon:
+        _not_run(
+            not_run, flags, "species_check",
+            f"{len(no_taxon)} of {len(matrix_df)} features have no taxon in the registry (first {min(len(no_taxon), 10)}: "
+            f"{', '.join(no_taxon[:10])})",
+        )
+
+    # Layer 5: HARNESS-MANDATORY Biological Positive Controls (cannot be bypassed by omitting from manifest!)
+    taxon = manifest["taxon"]
+    sex_defaults = reg.sex_marker_defaults.get(taxon)
+    if "sex" not in samples_df.columns:
+        _not_run(not_run, flags, "sex_marker_check", "samples_df has no 'sex' column")
+    elif not sex_defaults:
+        _not_run(not_run, flags, "sex_marker_check", f"the registry has no sex markers for taxon {taxon}")
+    else:
+        fem_ids = list(samples_df.loc[samples_df["sex"] == "female", "sample_id"])
+        male_ids = list(samples_df.loc[samples_df["sex"] == "male", "sample_id"])
+        f_gene = sex_defaults["female_marker"]
+        m_gene = sex_defaults["male_marker"]
+        absent = [g for g in (f_gene, m_gene) if g not in matrix_df.index]
+        if not fem_ids or not male_ids:
+            labels = sorted(samples_df["sex"].astype(str).unique())
+            _not_run(
+                not_run, flags, "sex_marker_check",
+                f"needs samples with sex 'female' and with sex 'male'; the sex column holds {labels}",
+            )
+        elif absent:
+            _not_run(not_run, flags, "sex_marker_check", f"sex marker(s) {absent} not in matrix_df")
+        elif (f_means := _group_means(matrix_df, f_gene, [fem_ids, male_ids])) is None or (
+            m_means := _group_means(matrix_df, m_gene, [fem_ids, male_ids])
+        ) is None:
+            _not_run(not_run, flags, "sex_marker_check", f"sex markers {f_gene}, {m_gene} have no values in one sex")
+        else:
+            (f_in_fem, f_in_male), (m_in_fem, m_in_male) = f_means, m_means
+            if f_in_fem < f_in_male and m_in_fem > m_in_male:
+                errors.append(
+                    f"Mandatory sex-label check failed (swapped labels): female marker {f_gene} higher in males "
+                    f"({f_in_male:.1f} vs {f_in_fem:.1f}) AND male marker {m_gene} higher in females ({m_in_fem:.1f} vs {m_in_male:.1f})"
+                )
+            elif f_in_fem <= f_in_male * 1.2:
+                flags.append(f"biological_anomaly_review: weak female marker separation on {f_gene}")
+
+    # Target checks: every manifest positive control (a control that cannot run blocks) and an automatic check for each
+    # genetic-perturbation contrast (one that cannot run is flagged)
+    target_checks: list[tuple[str, list[str], dict[str, Any]]] = [
+        (f"positive_control[{i}]", errors, ctrl) for i, ctrl in enumerate(manifest.get("positive_controls", []))
+    ]
+    for cdoc in contrast_docs:
+        var = cdoc["variable"]
+        vkind = var.get("kind") if isinstance(var.get("kind"), str) else None
+        direction = PERTURBATION_DIRECTIONS.get(vkind)
+        if direction is None:
+            if isinstance(var.get("target"), str) and var["target"] in matrix_df.index:
+                found = f"variable.kind is {var['kind']!r}" if "kind" in var else "variable has no kind"
+                _not_run(
+                    not_run, flags, f"perturbation_target[{cdoc['contrast_id']}]",
+                    f"{found}, not one of {', '.join(PERTURBATION_DIRECTIONS)}, so target {var['target']} was not checked for a change in direction",
+                )
+            continue
+        target_checks.append(
+            (
+                f"perturbation_target[{cdoc['contrast_id']}]",
+                flags,
+                {
+                    "target_feature": var.get("target"),
+                    "group_column": cdoc["group_column"],
+                    "case_value": cdoc["case_value"],
+                    "reference_value": cdoc["reference_value"],
+                    "expected_direction": direction,
+                },
+            )
+        )
+
+    for check, sink, ctrl in target_checks:
+        target_fid = ctrl["target_feature"]
+        grp_col = ctrl["group_column"]
+        case_val = ctrl["case_value"]
+        ref_val = ctrl["reference_value"]
+        expected_dir = ctrl["expected_direction"]
+        if not isinstance(target_fid, str):
+            _not_run(not_run, sink, check, "target is missing or not a string")
+            continue
+        if target_fid.startswith("UNRESOLVED:"):
+            _not_run(not_run, sink, check, f"target {target_fid} is unresolved, so it cannot be found in matrix_df")
+            continue
+        if target_fid not in matrix_df.index:
+            _not_run(not_run, sink, check, f"target {target_fid} is not in matrix_df")
+            continue
+        if grp_col not in samples_df.columns:
+            _not_run(not_run, sink, check, f"group_column '{grp_col}' is not in samples_df")
+            continue
+        c_ids = list(samples_df.loc[samples_df[grp_col].astype(str) == str(case_val), "sample_id"])
+        r_ids = list(samples_df.loc[samples_df[grp_col].astype(str) == str(ref_val), "sample_id"])
+        if not c_ids or not r_ids:
+            _not_run(not_run, sink, check, f"no samples with {grp_col} == {case_val!r} or no samples with {grp_col} == {ref_val!r}")
+            continue
+        means = _group_means(matrix_df, target_fid, [c_ids, r_ids])
+        if means is None:
+            _not_run(not_run, sink, check, f"target {target_fid} has no values in {case_val!r} or {ref_val!r}")
+            continue
+        c_mean, r_mean = means
+        anomaly = f"biological_anomaly_review: target {target_fid} did not {expected_dir} in {case_val} ({c_mean:.2f} vs {r_mean:.2f})"
+        if ((expected_dir == "decrease" and c_mean >= r_mean) or (expected_dir == "increase" and c_mean <= r_mean)) and anomaly not in flags:
+            flags.append(anomaly)
+
+    for col in samples_df.columns:
+        if col != "sex" and str(col).strip().lower() == "sex":
+            errors.append(f"samples_df column '{col}' must be named exactly 'sex'")
+    if "sex" in samples_df.columns:
+        if "sex_evidence" not in manifest:
+            errors.append("samples_df has a 'sex' column but manifest.yaml has no sex_evidence")
+        sex_col = samples_df["sex"]
+        bad = samples_df[sex_col.notna() & (sex_col != "") & ~sex_col.isin(SEX_VALUES)]
+        for value, grp in bad.groupby("sex"):
+            ids = [str(i) for i in grp["sample_id"]]
+            shown = ", ".join(ids[:5]) + (f" and {len(ids) - 5} more" if len(ids) > 5 else "")
+            errors.append(f"sex value {value!r} is not one of {', '.join(SEX_VALUES)} (or missing); samples: {shown}")
+
+    # Layer 6: Experimental Design, Pseudoreplication, Undeclared Technical Replicates, & Batch Collinearity
+    for cdoc in contrast_docs:
+        cid = cdoc["contrast_id"]
+        gcol = cdoc["group_column"]
+        if gcol not in samples_df.columns:
+            errors.append(f"Contrast '{cid}' references missing group_column '{gcol}'")
+            continue
+        for arm in ("case_value", "reference_value"):
+            if not (samples_df[gcol].astype(str) == str(cdoc[arm])).any():
+                errors.append(f"Contrast '{cid}': {arm} '{cdoc[arm]}' matches no sample in column '{gcol}'")
+        marker = cdoc.get("composition_marker_column")
+        if marker is not None and marker not in samples_df.columns and marker not in matrix_df.index:
+            errors.append(f"Contrast '{cid}': composition_marker_column '{marker}' is neither a samples_df column nor a matrix_df feature")
+
+        case_str, ref_str = str(cdoc["case_value"]), str(cdoc["reference_value"])
+        sub = samples_df[samples_df[gcol].astype(str).isin([case_str, ref_str])]
+        if len(sub) > sub["replicate_unit_id"].nunique() and cdoc["unit_of_replication"] in {"cell", "well"}:
+            errors.append(
+                f"Pseudoreplication error in '{cid}': multiple rows share replicate_unit_id, "
+                f"so unit_of_replication cannot be '{cdoc['unit_of_replication']}'"
+            )
+
+        errs_dup, clone_skip = _detect_undeclared_technical_replicates(sub, matrix_df, scale, gcol)
+        errors.extend(errs_dup)
+        if clone_skip:
+            _not_run(not_run, flags, f"replicate_clone_check[{cid}]", clone_skip)
+
+        sub_g = sub[gcol].astype(str)
+        rep_counts = sub.groupby(sub_g)["replicate_unit_id"].nunique()
+        n_case = int(rep_counts.get(case_str, 0))
+        n_ref = int(rep_counts.get(ref_str, 0))
+        if n_case < 3 or n_ref < 3:
+            flags.append(f"design_flag[{cid}]: low_n (n_case={n_case}, n_ref={n_ref} replicate units)")
+
+        for cov in cdoc.get("covariates", []):
+            if cov not in samples_df.columns:
+                errors.append(f"Contrast '{cid}' covariate '{cov}' missing from samples_df")
+                continue
+            ct = pd.crosstab(sub_g, sub[cov])
+            if ct.shape[1] >= 2 and (ct > 0).sum(axis=0).max() == 1:
+                flags.append(f"design_flag[{cid}]: batch_collinear ({cov} is 100% confounded with {gcol}; m1/m2 covariates not_estimable)")
+
+        if "sex" in samples_df.columns:
+            sex_known = sub["sex"].isin(SEX_KNOWN)
+            n_no_sex = int((~sex_known).sum())
+            no_sex = f"{n_no_sex} of {len(sub)} case and reference samples have no known sex and were left out"
+            sex_ct = pd.crosstab(sub_g.loc[sex_known], sub.loc[sex_known, "sex"])
+            if sex_ct.shape[0] == 2 and sex_ct.shape[1] >= 2 and (sex_ct > 0).sum(axis=0).max() == 1:
+                inferred = " (sex was inferred from expression)" if manifest.get("sex_evidence") == "inferred_from_expression" else ""
+                missing = f"; {no_sex}" if n_no_sex else ""
+                flags.append(
+                    f"design_flag[{cid}]: confounded_with_contrast (sex is 100% confounded with {gcol}; the {gcol} effect "
+                    f"cannot be separated from a sex effect; effects are reported unadjusted{missing}){inferred}"
+                )
+            elif n_no_sex:
+                flags.append(f"design_note[{cid}]: sex_incomplete ({no_sex}; the sex comparison needs a known sex in both arms)")
+
+    info = {
+        "mode": "executed",
+        "n_samples": len(samples_df),
+        "n_replicate_units": int(samples_df["replicate_unit_id"].nunique()),
+        "n_features": len(matrix_df),
+        "n_contrasts": len(contrast_docs),
+    }
+    return CheckResult(len(errors) == 0, errors, flags, info, not_run), (samples_df, matrix_df)
+
+
+TABLES_RECORD_NAME = "tables_record.json"
+SAMPLES_TABLE_NAME = "samples.parquet"
+MATRIX_TABLE_NAME = "matrix.parquet"
+MATRIX_INDEX_COLUMN = "feature_id"
+TABLES_RECORD_VERSION = 1
+
+
+def _sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def parse_dataset_to_tables(
+    dataset_dir: str | Path,
+    tables_dir: str | Path,
+    input_dir: str | Path | None = None,
+    repo_root: Path | None = None,
+    execute_untrusted: bool = False,
+) -> dict[str, Any]:
+    """Step 1 (untrusted): the only function that imports contributor code. Runs static checks, executes
+    parse.py, and writes samples.parquet, matrix.parquet and tables_record.json to `tables_dir`."""
+    if not execute_untrusted:
+        raise PermissionError(
+            "Refusing to execute contributor parse.py directly on host. "
+            "Run inside Apptainer (--inside-container / hpc/slurm_worker.sh) or pass execute_untrusted=True (--i-wrote-this-adapter)."
+        )
+    ddir = Path(dataset_dir).resolve()
+    in_dir = Path(input_dir).resolve() if input_dir else (ddir / "fixtures")
+    root = find_repo_root(repo_root or ddir)
+
+    static_res, _ = check_dataset_dir(ddir, input_dir=input_dir, repo_root=root, execute_untrusted=False)
+    if not static_res.passed:
+        raise ValueError(f"Dataset failed static checks: {static_res.hard_errors}")
+
+    try:
+        samples_df, matrix_df = _execute_adapter(ddir / "parse.py", in_dir)
+    except Exception as exc:
+        raise ValueError(f"Adapter execution failed: {exc}") from exc
+    if not isinstance(samples_df, pd.DataFrame) or not isinstance(matrix_df, pd.DataFrame):
+        raise ValueError("Adapter must return (samples_df, matrix_df) as two pandas DataFrames")
+    if not all(isinstance(c, str) for c in [*samples_df.columns, *matrix_df.columns]):
+        raise ValueError("Adapter tables must have string column names")
+    if MATRIX_INDEX_COLUMN in matrix_df.columns:
+        raise ValueError(f"matrix_df must not have a sample column named '{MATRIX_INDEX_COLUMN}'")
+
+    out = Path(tables_dir).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    pq.write_table(pa.Table.from_pandas(samples_df, preserve_index=False), out / SAMPLES_TABLE_NAME, compression="zstd")
+    matrix_out = matrix_df.rename_axis(MATRIX_INDEX_COLUMN).reset_index()
+    pq.write_table(pa.Table.from_pandas(matrix_out, preserve_index=False), out / MATRIX_TABLE_NAME, compression="zstd")
+
+    manifest = yaml.safe_load((ddir / "manifest.yaml").read_text(encoding="utf-8"))
+    record = {
+        "record_version": TABLES_RECORD_VERSION,
+        "dataset_id": manifest["dataset_id"],
+        "manifest_sha256": _sha256_file(ddir / "manifest.yaml"),
+        "files": {
+            SAMPLES_TABLE_NAME: {
+                "sha256": _sha256_file(out / SAMPLES_TABLE_NAME),
+                "n_rows": len(samples_df),
+                "n_columns": len(samples_df.columns),
+            },
+            MATRIX_TABLE_NAME: {
+                "sha256": _sha256_file(out / MATRIX_TABLE_NAME),
+                "n_rows": len(matrix_df),
+                "n_columns": len(matrix_df.columns),
+            },
+        },
+    }
+    (out / TABLES_RECORD_NAME).write_text(json.dumps(record, indent=2), encoding="utf-8")
+    return record
+
+
+def _read_untrusted_file(path: Path, what: str) -> bytes:
+    """Read a regular file that step 1 may have tampered with. Symlinks (including dangling ones) are refused, not followed."""
+    try:
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    except FileNotFoundError as exc:
+        raise ValueError(f"Missing {what}: {path}") from exc
+    except OSError as exc:
+        if path.is_symlink():
+            raise ValueError(f"Refusing {what} that is a symlink: {path}") from exc
+        raise ValueError(f"Cannot open {what} {path}: {exc}") from exc
+    with os.fdopen(fd, "rb") as fh:
+        if not stat.S_ISREG(os.fstat(fh.fileno()).st_mode):
+            raise ValueError(f"Refusing {what} that is not a regular file: {path}")
+        return fh.read()
+
+
+def _require_real_dir(tables_dir: Path) -> None:
+    if tables_dir.is_symlink():
+        raise ValueError(f"Refusing tables directory that is a symlink: {tables_dir}")
+    if not tables_dir.is_dir():
+        raise ValueError(f"Missing tables directory: {tables_dir}")
+
+
+def hash_tables(tables_dir: str | Path) -> dict[str, str]:
+    """sha256 of each step-1 table. Call from trusted code after step 1 returns; step 2 checks against these."""
+    tdir = Path(tables_dir)
+    _require_real_dir(tdir)
+    return {
+        name: hashlib.sha256(_read_untrusted_file(tdir / name, f"table {name}")).hexdigest()
+        for name in (SAMPLES_TABLE_NAME, MATRIX_TABLE_NAME)
+    }
+
+
+def load_dataset_tables(
+    tables_dir: str | Path, dataset_dir: str | Path, trusted_sha256: dict[str, str]
+) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
+    """Read the step-1 tables as untrusted data. Integrity comes only from `trusted_sha256` (computed by trusted
+    code); each file is read once and parsed from the same bytes it was hashed on. tables_record.json is a
+    description of step 1's output and is checked for consistency, never for integrity."""
+    tdir = Path(tables_dir)
+    ddir = Path(dataset_dir)
+    if set(trusted_sha256) != {SAMPLES_TABLE_NAME, MATRIX_TABLE_NAME}:
+        raise ValueError(f"trusted_sha256 must have exactly {SAMPLES_TABLE_NAME} and {MATRIX_TABLE_NAME}")
+    _require_real_dir(tdir)
+    record_bytes = _read_untrusted_file(tdir / TABLES_RECORD_NAME, f"{TABLES_RECORD_NAME} (run step 1, parse-dataset, first)")
+    try:
+        record = json.loads(record_bytes.decode("utf-8"))
+        version = record["record_version"]
+        dataset_id = record["dataset_id"]
+        files = record["files"]
+        manifest_sha = record["manifest_sha256"]
+    except (json.JSONDecodeError, UnicodeDecodeError, KeyError, TypeError) as exc:
+        raise ValueError(f"Malformed {TABLES_RECORD_NAME}: {exc!r}") from exc
+    if version != TABLES_RECORD_VERSION:
+        raise ValueError(f"Unsupported {TABLES_RECORD_NAME} record_version {version!r}")
+    if not isinstance(dataset_id, str) or not dataset_id:
+        raise ValueError(f"Malformed {TABLES_RECORD_NAME}: dataset_id must be a non-empty string, got {dataset_id!r}")
+    if not isinstance(files, dict) or set(files) != {SAMPLES_TABLE_NAME, MATRIX_TABLE_NAME}:
+        raise ValueError(f"{TABLES_RECORD_NAME} must list exactly {SAMPLES_TABLE_NAME} and {MATRIX_TABLE_NAME}")
+
+    manifest_path = ddir / "manifest.yaml"
+    if not manifest_path.is_file():
+        raise ValueError(f"Missing manifest.yaml in {ddir}")
+    if _sha256_file(manifest_path) != manifest_sha:
+        raise ValueError("manifest.yaml has changed since step 1 wrote the tables (manifest_sha256 mismatch)")
+
+    frames: dict[str, pd.DataFrame] = {}
+    for name in (SAMPLES_TABLE_NAME, MATRIX_TABLE_NAME):
+        try:
+            n_rows, n_cols = files[name]["n_rows"], files[name]["n_columns"]
+        except (KeyError, TypeError) as exc:
+            raise ValueError(f"Malformed {TABLES_RECORD_NAME} entry for {name}: {exc!r}") from exc
+        data = _read_untrusted_file(tdir / name, f"table {name}")
+        actual_sha = hashlib.sha256(data).hexdigest()
+        if actual_sha != trusted_sha256[name]:
+            raise ValueError(f"Table {name} changed since it was hashed by the trusted caller: sha256 {actual_sha} != {trusted_sha256[name]}")
+        try:
+            df = pq.read_table(pa.BufferReader(data)).to_pandas(ignore_metadata=True)
+        except (pa.ArrowException, OSError) as exc:
+            raise ValueError(f"Table {name} is not readable Parquet: {exc}") from exc
+        if name == MATRIX_TABLE_NAME:
+            if MATRIX_INDEX_COLUMN not in df.columns:
+                raise ValueError(f"Table {name} has no '{MATRIX_INDEX_COLUMN}' column")
+            df = df.set_index(MATRIX_INDEX_COLUMN)
+        if (len(df), len(df.columns)) != (n_rows, n_cols):
+            raise ValueError(f"Table {name} shape {(len(df), len(df.columns))} != recorded {(n_rows, n_cols)}")
+        frames[name] = df
+
+    return frames[SAMPLES_TABLE_NAME], frames[MATRIX_TABLE_NAME], record

@@ -1,0 +1,933 @@
+# Changes to valid_entry/ that version 0.2 must refuse. Each names the file, the path to change, the new value
+# (or delete: true), any further changes under `also`, and the one error it must give: the path and the reason.
+# The test fails if that error is absent or if any other error is reported. Where the reason is a schema x-reason
+# it is quoted in full, so a test can check that every x-reason has a fixture.
+# `mode: migration` validates as the migration does (allow_migration_markers=True); otherwise as a contributor's entry.
+# Claims: 0 C (rescue written to rule 13), 1 D, 2 E, 3 F, 4 G, 5 H, 6 I, 7 J, 8 interpretation K, 9 interpretation O, 10 compartment L,
+# 11 disease M, 12 graft N, 13 compartment Q (a form that did not move), 14 plant P.
+# Models: 0 electroporation, 1 Nestin-Cre, 2 knockout cell line. Contexts: 0 modelled, 1 culture, 2 graft with
+# host_taxon, 3 plant, 4 knockout cell line. Experiments: 0 modelled, 1 culture, 2 graft, 3 plant, 4 overexpression in
+# the knockout line, 5 the knockout the model covers.
+refuse:
+  - rule: every file states version 0.2
+    file: claims
+    path: [schema_version]
+    set: "0.1"
+    error: ["claims.yaml: $.schema_version", "'0.2' was expected"]
+
+  # model record and disease placement
+  - rule: a model names how it was delivered
+    file: experiments
+    path: [models, 0, delivery]
+    delete: true
+    error: ["experiments.yaml: $.models[0]", "'delivery' is a required property"]
+  - rule: a model lists its perturbations
+    file: experiments
+    path: [models, 0, perturbations]
+    delete: true
+    error: ["experiments.yaml: $.models[0]", "'perturbations' is a required property"]
+  - rule: a disease a model stands for carries the authors' sentence
+    file: experiments
+    path: [models, 0, models_disease, 0, quote]
+    delete: true
+    error: ["experiments.yaml: $.models[0].models_disease[0]", "'quote' is a required property"]
+  - rule: the disease a model stands for is a disease participant
+    file: experiments
+    path: [models, 0, models_disease, 0, disease]
+    set: "MONDO:0001734"
+    error: ["experiments.yaml: $.models[0].models_disease[0].disease", "is not of type 'object'"]
+  - rule: the disease a model stands for has kind disease
+    file: experiments
+    path: [models, 0, models_disease, 0, disease]
+    set: {kind: phenotype, label: tuberous sclerosis}
+    error: ["experiments.yaml: $.models[0].models_disease[0].disease.kind", "this holds a disease participant"]
+  - rule: a disease takes a MONDO identifier
+    file: experiments
+    path: [models, 0, models_disease, 0, disease, id]
+    set: "UBERON:0004922"
+    error: ["experiments.yaml: $.models[0].models_disease[0].disease.id", "a disease takes a MONDO identifier"]
+  - rule: a context always has a taxon
+    file: experiments
+    path: [contexts, 0, taxon]
+    delete: true
+    error: ["experiments.yaml: $.contexts[0]", "'taxon' is a required property"]
+  - rule: disease_state is not free text
+    file: experiments
+    path: [contexts, 1, disease_state]
+    set: "tuberous sclerosis"
+    error: ["experiments.yaml: $.contexts[1].disease_state", "disease_state is a disease participant ({kind: disease, label, id when resolved}), healthy, or null"]
+  - rule: disease_state is a participant, not a bare identifier
+    file: experiments
+    path: [contexts, 1, disease_state]
+    set: "MONDO:0001734"
+    error: ["experiments.yaml: $.contexts[1].disease_state", "disease_state is a disease participant ({kind: disease, label, id when resolved}), healthy, or null"]
+  - rule: disease_state holds a disease participant
+    file: experiments
+    path: [contexts, 2, disease_state, kind]
+    set: phenotype
+    error: ["experiments.yaml: $.contexts[2].disease_state.kind", "this holds a disease participant"]
+
+  # lists, cell line and host taxon
+  - rule: anatomy is a list
+    file: experiments
+    path: [contexts, 0, anatomy]
+    set: {kind: anatomy, id: "UBERON:0004922", label: striatum}
+    error: ["experiments.yaml: $.contexts[0].anatomy", "is not of type 'array'"]
+  - rule: an absent tissue is an empty list, not an empty string
+    file: experiments
+    path: [contexts, 1, anatomy]
+    set: ""
+    error: ["experiments.yaml: $.contexts[1].anatomy", "is not of type 'array'"]
+  - rule: an anatomy item is an anatomy participant
+    file: experiments
+    path: [contexts, 0, anatomy, 1]
+    set: {kind: cell_type, label: striatum}
+    error: ["experiments.yaml: $.contexts[0].anatomy[1].kind", "this list holds anatomy participants"]
+  - rule: an anatomy item takes an UBERON identifier
+    file: experiments
+    path: [contexts, 0, anatomy, 1, id]
+    set: "CL:0000047"
+    error: ["experiments.yaml: $.contexts[0].anatomy[1].id", "an anatomy participant takes an UBERON identifier"]
+  - rule: cell_type is a list
+    file: experiments
+    path: [contexts, 0, cell_type]
+    set: "CL:0000047"
+    error: ["experiments.yaml: $.contexts[0].cell_type", "is not of type 'array'"]
+  - rule: a cell_type item is a cell type participant
+    file: experiments
+    path: [contexts, 0, cell_type]
+    set: [{kind: anatomy, label: neural stem cell}]
+    error: ["experiments.yaml: $.contexts[0].cell_type[0].kind", "this list holds cell type participants"]
+  - rule: a cell type takes a CL identifier
+    file: experiments
+    path: [models, 1, delivery, driver, cell_type, 0, id]
+    set: "UBERON:0004922"
+    error: ["experiments.yaml: $.models[1].delivery.driver.cell_type[0].id", "a cell type takes a CL identifier"]
+  - rule: a cell line is a cell line participant
+    file: experiments
+    path: [contexts, 1, cell_line]
+    set: {kind: cell_type, label: fixture cell line}
+    error: ["experiments.yaml: $.contexts[1].cell_line.kind", "cell_line holds a cell line participant"]
+  - rule: host_taxon is a taxonomy identifier
+    file: experiments
+    path: [contexts, 0, host_taxon]
+    set: mouse
+    error: ["experiments.yaml: $.contexts[0].host_taxon", "does not match"]
+  - rule: an assay identifier is one the registry holds
+    file: experiments
+    path: [experiments, 0, assay]
+    set: "OBI:9999999"
+    error: ["experiments.yaml: $.experiments[0].assay", "is not an assay in the registry"]
+
+  # delivery
+  - rule: delivery mode comes from the list, with one error
+    file: experiments
+    path: [models, 0, delivery, mode]
+    set: delivered_to_site
+    error: ["experiments.yaml: $.models[0].delivery.mode", "is not one of"]
+  - rule: a conditional delivery names its driver
+    file: experiments
+    path: [models, 1, delivery, driver]
+    delete: true
+    error: ["experiments.yaml: $.models[1].delivery", "a conditional delivery names its driver"]
+  - rule: only a conditional delivery has a driver
+    file: experiments
+    path: [models, 0, delivery, driver]
+    set: {label: fixture driver}
+    error: ["experiments.yaml: $.models[0].delivery.driver", "only a conditional delivery has a driver"]
+  - rule: a driver has a label
+    file: experiments
+    path: [models, 1, delivery, driver, label]
+    delete: true
+    error: ["experiments.yaml: $.models[1].delivery.driver", "'label' is a required property"]
+  - rule: a site delivery names the site
+    file: experiments
+    path: [models, 0, delivery, site]
+    delete: true
+    error: ["experiments.yaml: $.models[0].delivery", "a site delivery names the site"]
+  - rule: a site delivery names at least one site
+    file: experiments
+    path: [models, 0, delivery, site]
+    set: []
+    error: ["experiments.yaml: $.models[0].delivery.site", "a site delivery names the site"]
+  - rule: only a site_delivered delivery has a site
+    file: experiments
+    path: [models, 1, delivery, site]
+    set: [{kind: anatomy, label: brain}]
+    error: ["experiments.yaml: $.models[1].delivery.site", "only a site_delivered delivery has a site"]
+  - rule: a variable carries a delivery when no model covers it
+    file: experiments
+    path: [experiments, 1, variable, delivery]
+    delete: true
+    error: ["experiments.yaml: $.experiments[1].variable", "'delivery' is required, because no model covers this perturbation"]
+  - rule: a variable a model covers leaves the delivery to the model
+    file: experiments
+    path: [experiments, 0, variable, delivery]
+    set: {mode: systemic}
+    error: ["experiments.yaml: $.experiments[0].variable", "covers this perturbation, so its delivery is the model's"]
+  - rule: a drug given in a modelled context still carries its delivery
+    file: experiments
+    path: [experiments, 0, variable]
+    set: {action: treatment, entity: {kind: chemical, label: fixture drug}}
+    error: ["experiments.yaml: $.experiments[0].variable", "'delivery' is required, because no model covers this perturbation"]
+
+  # participants
+  - rule: a participant declares a kind
+    file: claims
+    path: [claims, 6, subject, entity, kind]
+    delete: true
+    error: ["claims.yaml: $.claims[6].subject.entity", "'kind' is a required property"]
+  - rule: the kind comes from the fixed list
+    file: claims
+    path: [claims, 6, subject, entity, kind]
+    set: compartment
+    error: ["claims.yaml: $.claims[6].subject.entity.kind", "is not one of"]
+  - rule: a participant carries its label
+    file: claims
+    path: [claims, 6, object, label]
+    delete: true
+    error: ["claims.yaml: $.claims[6].object", "a participant carries its label as the paper wrote it (a gene set a short label)"]
+  - rule: an unresolved participant has no id, not an UNRESOLVED string
+    file: claims
+    path: [claims, 6, object, id]
+    set: "UNRESOLVED:AKT"
+    error: ["claims.yaml: $.claims[6].object.id", "an unresolved participant has no id; leave it out and give the label"]
+  - rule: a pending term is computed, not written as an id
+    file: claims
+    path: [claims, 6, object, id]
+    set: "PENDING:0123456789ab"
+    error: ["claims.yaml: $.claims[6].object.id", "an unresolved participant has no id; leave it out and give the label"]
+  - rule: a chemical takes a ChEBI identifier
+    file: claims
+    path: [claims, 3, subject, entity, id]
+    set: "ENSG00000141510"
+    error: ["claims.yaml: $.claims[3].subject.entity.id", "a chemical takes a ChEBI identifier"]
+  - rule: a gene does not take another kind's identifier
+    file: claims
+    path: [claims, 1, object, id]
+    set: "CHEBI:9168"
+    error: ["claims.yaml: $.claims[1].object.id", "gene, rna and protein take a registry gene identifier (the kind says which was read)"]
+  - rule: a disease takes a MONDO identifier (claims)
+    file: claims
+    path: [claims, 11, subject, id]
+    set: "MP:0001262"
+    error: ["claims.yaml: $.claims[11].subject.id", "a disease takes a MONDO identifier"]
+  - rule: a phenotype takes an MP identifier
+    file: claims
+    path: [claims, 11, object, id]
+    set: "MONDO:0001734"
+    error: ["claims.yaml: $.claims[11].object.id", "a phenotype takes an MP identifier"]
+  - rule: an organism takes an NCBI Taxonomy identifier
+    file: claims
+    path: [claims, 6, subject, entity]
+    set: {kind: organism, id: "TAXON:0000", label: fixture organism}
+    error: ["claims.yaml: $.claims[6].subject.entity.id", "an organism takes an NCBI Taxonomy identifier"]
+  - rule: kinds with no identifier source have no id
+    file: claims
+    path: [claims, 0, object, id]
+    set: "EFO:0000001"
+    error: ["claims.yaml: $.claims[0].object.id", "no identifier source exists for this kind yet; it is entered unresolved, without an id"]
+  - rule: an unresolved gene set has its definition
+    file: claims
+    path: [claims, 7, subject, defined_as]
+    delete: true
+    error: ["claims.yaml: $.claims[7].subject", "a gene set has its source and id, or how the paper defines it (defined_as)"]
+  - rule: a gene set's id comes with its source
+    file: claims
+    path: [claims, 7, subject, id]
+    set: M5890
+    error: ["claims.yaml: $.claims[7].subject", "a gene set's id and source go together"]
+  - rule: only a gene set has defined_as and source
+    file: claims
+    path: [claims, 7, object, defined_as]
+    set: fixture definition
+    error: ["claims.yaml: $.claims[7].object.kind", "only a gene set has defined_as and source"]
+  - rule: only a gene, RNA or protein has a form
+    file: claims
+    path: [claims, 2, subject, entity, form]
+    set: {modifications: [{type: phosphorylation}]}
+    error: ["claims.yaml: $.claims[2].subject.entity.kind", "only a gene, RNA or protein has a form"]
+  - rule: a modification type comes from the list
+    file: claims
+    path: [claims, 6, object, form, modifications, 0, type]
+    set: palmitoylation
+    error: ["claims.yaml: $.claims[6].object.form.modifications[0].type", "is not one of"]
+  - rule: a residue is a one-letter code
+    file: claims
+    path: [claims, 6, object, form, modifications, 0, residue]
+    set: Ser
+    error: ["claims.yaml: $.claims[6].object.form.modifications[0].residue", "does not match"]
+  - rule: a position is a positive whole number
+    file: claims
+    path: [claims, 6, object, form, modifications, 0, position]
+    set: 0
+    error: ["claims.yaml: $.claims[6].object.form.modifications[0].position", "less than the minimum"]
+  - rule: relative_to_total is true or absent
+    file: claims
+    path: [claims, 6, object, form, relative_to_total]
+    set: false
+    error: ["claims.yaml: $.claims[6].object.form.relative_to_total", "relative_to_total is written as true or left out"]
+  - rule: a ratio to the total names the modification
+    file: claims
+    path: [claims, 12, object, form, relative_to_total]
+    set: true
+    error: ["claims.yaml: $.claims[12].object.form", "relative_to_total marks a ratio of a modified form to the total, so the form names its modifications"]
+  - rule: only a measured outcome says what it measures
+    file: claims
+    path: [claims, 1, object, measures]
+    set: {kind: chemical, label: napabucasin}
+    error: ["claims.yaml: $.claims[1].object.kind", "only a measured outcome has measures and unit"]
+  - rule: only a measured outcome has a unit, not a phospho ratio
+    file: claims
+    path: [claims, 6, object, unit]
+    set: relative to total
+    error: ["claims.yaml: $.claims[6].object.kind", "only a measured outcome has measures and unit"]
+  - rule: kind other needs a description
+    file: claims
+    path: [claims, 4, subject, entity, description]
+    delete: true
+    error: ["claims.yaml: $.claims[4].subject.entity", "a participant of kind other needs a short description"]
+  - rule: a cellular component has no identifier source yet
+    file: claims
+    path: [claims, 10, object, id]
+    set: "GO:0005634"
+    error: ["claims.yaml: $.claims[10].object.id", "no identifier source exists for this kind yet; it is entered unresolved, without an id"]
+  - rule: a gene set always has a short label
+    file: claims
+    path: [claims, 7, subject, label]
+    delete: true
+    error: ["claims.yaml: $.claims[7].subject", "a participant carries its label as the paper wrote it (a gene set a short label)"]
+  - rule: a gene participant carries its taxon where the context has a host_taxon
+    file: claims
+    path: [claims, 12, object, taxon]
+    delete: true
+    error: ["claims.yaml: $.claims[12].object", "needs its own taxon, because context 'ctx_graft' has a host_taxon"]
+  - rule: only a gene, RNA or protein carries its own taxon
+    file: claims
+    path: [claims, 12, subject, entity, taxon]
+    set: "NCBITaxon:9606"
+    error: ["claims.yaml: $.claims[12].subject.entity.kind", "only a gene, RNA or protein carries its own taxon"]
+  - rule: a form is not empty
+    file: claims
+    path: [claims, 12, object, form]
+    set: {}
+    error: ["claims.yaml: $.claims[12].object.form", "should be non-empty"]
+  - rule: only kind other has a description
+    file: claims
+    path: [claims, 2, object, description]
+    set: a note
+    error: ["claims.yaml: $.claims[2].object.description", "only a participant of kind other has a description"]
+
+  # identifiers against the registry, on by default
+  - rule: a gene identifier is one the registry holds
+    file: claims
+    path: [claims, 1, object, id]
+    set: TUFT1
+    error: ["claims.yaml: $.claims[1].object.id", "'TUFT1' is not in the registry"]
+  - rule: a gene identifier belongs to the context's species
+    file: claims
+    path: [claims, 1, object, id]
+    set: ENSMUSG00000002496
+    error: ["claims.yaml: $.claims[1].object.id", "belongs to taxon 'NCBITaxon:10090', which does not match expected taxon 'NCBITaxon:9606'"]
+  - rule: a participant's own taxon does not override a context without a host
+    file: claims
+    path: [claims, 1, object]
+    set: {kind: gene, id: ENSMUSG00000002496, label: Tsc2, taxon: "NCBITaxon:10090"}
+    error: ["claims.yaml: $.claims[1].object.id", "belongs to taxon 'NCBITaxon:10090', which does not match expected taxon 'NCBITaxon:9606'"]
+  - rule: a gene of a species with no gene table has no id
+    file: claims
+    path: [claims, 14, object, id]
+    set: AT0G00000
+    error: ["claims.yaml: $.claims[14].object.id", "the registry has no gene table for NCBITaxon:4081; write this rna by its label with no id"]
+  - rule: a gene of a species with no gene table has no id, wherever its taxon comes from
+    file: claims
+    path: [claims, 12, object]
+    set: {kind: protein, id: ENSCGRG00000000000, label: fixture hamster protein, taxon: "NCBITaxon:10029"}
+    error: ["claims.yaml: $.claims[12].object.id", "the registry has no gene table for NCBITaxon:10029"]
+  - rule: a chemical identifier is one the registry holds
+    file: claims
+    path: [claims, 3, subject, entity, id]
+    set: "CHEBI:999999999"
+    error: ["claims.yaml: $.claims[3].subject.entity.id", "'CHEBI:999999999' is not in the registry"]
+
+  # perturbations and conditions
+  - rule: an action comes from the list
+    file: claims
+    path: [claims, 0, subject, action]
+    set: deletion
+    error: ["claims.yaml: $.claims[0].subject.action", "is not one of"]
+  - rule: applying an inhibitor is a treatment, not inhibition
+    file: claims
+    path: [claims, 2, subject, action]
+    set: inhibition
+    error: ["claims.yaml: $.claims[2].subject.action", "is not one of"]
+  - rule: a genetic perturbation acts on a gene, or an RNA for a non-coding RNA
+    file: claims
+    path: [claims, 0, subject, entity, kind]
+    set: protein
+    error: ["claims.yaml: $.claims[0].subject.entity.kind", "a genetic perturbation (knockout, knockdown, overexpression, mutation) acts on a gene, or on an RNA for a non-coding RNA"]
+  - rule: a treatment applies an agent or exposure
+    file: claims
+    path: [claims, 2, subject, entity]
+    set: {kind: gene, label: fixture gene}
+    error: ["claims.yaml: $.claims[2].subject.entity.kind", "a treatment applies an agent or exposure, not a gene, disease, phenotype or outcome"]
+  - rule: a mutation the experimenter made carries a detail
+    file: claims
+    path: [claims, 0, subject, action]
+    set: mutation
+    error: ["claims.yaml: $.claims[0].subject", "a mutation the experimenter made says what was changed (detail)"]
+  - rule: a mutation in an experiment's variable carries a detail
+    file: experiments
+    path: [experiments, 1, variable]
+    set: {action: mutation, entity: {kind: gene, label: fixture gene}, delivery: {mode: in_culture}}
+    error: ["experiments.yaml: $.experiments[1].variable", "a mutation the experimenter made says what was changed (detail)"]
+  - rule: a condition role is one of the seven
+    file: claims
+    path: [claims, 2, conditions, 0, role]
+    set: inhibited_by
+    error: ["claims.yaml: $.claims[2].conditions[0].role", "is not one of"]
+  - rule: a condition names its entity
+    file: claims
+    path: [claims, 2, conditions, 0, entity]
+    delete: true
+    error: ["claims.yaml: $.claims[2].conditions[0]", "'entity' is a required property"]
+  - rule: conditions are a set
+    file: claims
+    path: [claims, 2, conditions, 1]
+    set: {role: under, entity: {action: treatment, entity: {kind: chemical, label: potassium chloride}, dose: {value: 100, unit: mM}}}
+    error: ["claims.yaml: $.claims[2].conditions", "non-unique elements"]
+  - rule: a condition has no dose of its own
+    file: claims
+    path: [claims, 2, conditions, 0, dose]
+    set: {value: 100, unit: mM}
+    error: ["claims.yaml: $.claims[2].conditions[0].dose", "a condition has no dose or time of its own; a dose goes on its perturbation and the time of measurement on comparison.time"]
+  - rule: a condition has no time of its own
+    file: claims
+    path: [claims, 2, conditions, 1, time]
+    set: {value: 2, unit: h}
+    error: ["claims.yaml: $.claims[2].conditions[1].time", "a condition has no dose or time of its own; a dose goes on its perturbation and the time of measurement on comparison.time"]
+  - rule: a stimulus in an under condition is a perturbation, not a bare chemical
+    file: claims
+    path: [claims, 2, conditions, 0]
+    set: {role: under, entity: {kind: chemical, label: potassium chloride}}
+    error: ["claims.yaml: $.claims[2].conditions[0].entity.kind", "something applied in an under, with, abolished_by or rescued_by condition is a perturbation (action and entity), not a bare chemical or exposure"]
+  - rule: a co-treatment in a with condition is a perturbation, not a bare exposure
+    file: claims
+    path: [claims, 10, conditions, 0]
+    set: {role: with, entity: {kind: exposure, label: hypoxia}}
+    error: ["claims.yaml: $.claims[10].conditions[0].entity.kind", "something applied in an under, with, abolished_by or rescued_by condition is a perturbation (action and entity), not a bare chemical or exposure"]
+  - rule: a drug that has an effect is applied, not a bare chemical subject
+    file: claims
+    path: [claims, 5, subject]
+    set: {kind: chemical, label: soticlestat}
+    error: ["claims.yaml: $.claims[5].subject.kind", "something applied is a perturbation: the subject of increases, decreases, required_for, sufficient_for or no_effect_on is not a bare chemical or exposure"]
+
+  # one object per claim
+  - rule: a claim has one object, not a list
+    file: claims
+    path: [claims, 1, object]
+    set: [{kind: gene, label: TUFT1}, {kind: gene, label: second readout}]
+    error: ["claims.yaml: $.claims[1].object", "is not of type 'object'"]
+
+  # qualifiers
+  - rule: qualifiers never hold a dose, whatever its case
+    file: claims
+    path: [claims, 0, qualifiers]
+    set: {Dose: 10 mg/kg}
+    error: ["claims.yaml: $.claims[0].qualifiers.Dose", "qualifiers never hold 'Dose'; it has its own field"]
+  - rule: qualifiers never hold a comparison
+    file: claims
+    path: [claims, 4, qualifiers]
+    set: {comparison: versus the decoction without kansui}
+    error: ["claims.yaml: $.claims[4].qualifiers.comparison", "qualifiers never hold 'comparison'; it has its own field"]
+  - rule: qualifiers never hold a condition
+    file: claims
+    path: [claims, 4, qualifiers]
+    set: {condition: under hypoxia}
+    error: ["claims.yaml: $.claims[4].qualifiers.condition", "qualifiers never hold 'condition'; it has its own field"]
+
+  # numbers
+  - rule: numbers inside reported_stats are finite
+    file: claims
+    path: [claims, 0, reported_stats]
+    set: {p_value: .nan}
+    error: ["claims.yaml: $.claims[0].reported_stats.p_value", "nan is not a finite number"]
+
+  # predicates and directions
+  - rule: the predicate comes from the list
+    file: claims
+    path: [claims, 0, predicate]
+    set: inhibits
+    error: ["claims.yaml: $.claims[0].predicate", "the predicate is one of the effect predicates or the descriptive predicates"]
+  - rule: the field is predicate, not relationship
+    file: claims
+    path: [claims, 0, relationship]
+    set: decreases
+    error: ["claims.yaml: $.claims[0]", "'relationship' was unexpected"]
+  - rule: enriched_in takes a gene set as subject
+    file: claims
+    path: [claims, 7, subject]
+    set: {kind: pathway_or_process, label: fixture process}
+    error: ["claims.yaml: $.claims[7].subject.kind", "enriched_in takes a gene set as subject"]
+  - rule: enriched_in takes a pathway or process, a cellular component or a gene set as object
+    file: claims
+    path: [claims, 7, object, kind]
+    set: phenotype
+    error: ["claims.yaml: $.claims[7].object.kind", "enriched_in takes a pathway or process, a cellular component or a gene set as object"]
+  - rule: enriched_in does not take a chemical as object
+    file: claims
+    path: [claims, 7, object, kind]
+    set: chemical
+    error: ["claims.yaml: $.claims[7].object.kind", "enriched_in takes a pathway or process, a cellular component or a gene set as object"]
+  - rule: enriched_in has direction increase, decrease or present
+    file: claims
+    path: [claims, 7, direction]
+    set: bidirectional
+    error: ["claims.yaml: $.claims[7].direction", "enriched_in has direction increase, decrease or present"]
+  - rule: increases takes direction increase
+    file: claims
+    path: [claims, 4, direction]
+    set: decrease
+    error: ["claims.yaml: $.claims[4].direction", "increases and positively_associated_with take direction increase"]
+  - rule: decreases takes direction decrease
+    file: claims
+    path: [claims, 1, direction]
+    set: "null"
+    error: ["claims.yaml: $.claims[1].direction", "decreases and negatively_associated_with take direction decrease"]
+  - rule: no_effect_on takes direction null
+    file: claims
+    path: [claims, 5, predicate]
+    set: no_effect_on
+    error: ["claims.yaml: $.claims[5].direction", "no_effect_on and not_associated_with take direction \"null\""]
+  - rule: binds takes direction present
+    file: claims
+    path: [claims, 10, predicate]
+    set: binds
+    also: {file: claims, path: [claims, 10, direction], set: increase}
+    error: ["claims.yaml: $.claims[10].direction", "binds, component_of, marker_of and expressed_in take direction present"]
+  - rule: localizes_to has no bidirectional direction
+    file: claims
+    path: [claims, 10, direction]
+    set: bidirectional
+    error: ["claims.yaml: $.claims[10].direction", "localizes_to takes direction present (found there), increase or decrease (a change), or \"null\" (a form that did not move)"]
+  - rule: an unquoted null direction is refused with a message to quote it
+    file: claims
+    path: [claims, 13, direction]
+    set: null
+    error: ["claims.yaml: $.claims[13].direction", "YAML reads an unquoted null as empty; write direction: \"null\" in quotes"]
+
+  # comparison
+  - rule: a result claim with an effect predicate states its comparison
+    file: claims
+    path: [claims, 0, comparison]
+    delete: true
+    error: ["claims.yaml: $.claims[0]", "a result claim whose predicate states an effect or an association states its comparison"]
+  - rule: a descriptive claim turned into an effect claim needs a comparison
+    file: claims
+    path: [claims, 10, predicate]
+    set: increases
+    also: {file: claims, path: [claims, 10, direction], set: increase}
+    error: ["claims.yaml: $.claims[10]", "a result claim whose predicate states an effect or an association states its comparison"]
+  - rule: comparison type is one of the six
+    file: claims
+    path: [claims, 4, comparison, type]
+    set: four_arm
+    error: ["claims.yaml: $.claims[4].comparison.type", "is not one of"]
+  - rule: a two_group comparison names its comparator
+    file: claims
+    path: [claims, 4, comparison, comparator]
+    delete: true
+    error: ["claims.yaml: $.claims[4].comparison", "a two_group comparison names its comparator"]
+  - rule: a comparator is a participant, a perturbation or a label, not a bare string
+    file: claims
+    path: [claims, 4, comparison, comparator]
+    set: the same decoction without kansui
+    error: ["claims.yaml: $.claims[4].comparison.comparator", "is not of type 'object'"]
+  - rule: a time is value and unit, a range, or a label
+    file: claims
+    path: [claims, 3, comparison, time]
+    set: {value: 3}
+    error: ["claims.yaml: $.claims[3].comparison.time", "'unit' is a required property"]
+  - rule: a range has both ends
+    file: claims
+    path: [claims, 12, comparison, dose, max]
+    delete: true
+    error: ["claims.yaml: $.claims[12].comparison.dose", "'max' is a required property"]
+  - rule: a dose_response comparison carries its dose range
+    file: claims
+    path: [claims, 12, comparison, dose]
+    delete: true
+    error: ["claims.yaml: $.claims[12].comparison", "a dose_response comparison carries its dose range"]
+  - rule: a dose_response range is a range, not one dose
+    file: claims
+    path: [claims, 12, comparison, dose]
+    set: {value: 3, unit: mg/kg}
+    error: ["claims.yaml: $.claims[12].comparison.dose", "a dose_response or time_course comparison carries a range ({min, max, unit} or {label}), not a single value"]
+  - rule: a time_course comparison carries its time range
+    file: claims
+    path: [claims, 4, comparison]
+    set: {type: time_course}
+    error: ["claims.yaml: $.claims[4].comparison", "a time_course comparison carries its time range"]
+  - rule: a comparison carries a dose only for a dose trend
+    file: claims
+    path: [claims, 4, comparison, dose]
+    set: {value: 10, unit: mg/kg}
+    error: ["claims.yaml: $.claims[4].comparison.dose", "comparison carries a dose only for a dose_response trend; a single dose goes on the perturbation"]
+  - rule: a dose range on a perturbation only in a dose trend
+    file: claims
+    path: [claims, 3, subject, dose]
+    set: {min: 1, max: 10, unit: uM}
+    error: ["claims.yaml: $.claims[3].subject.dose", "a dose range on a perturbation belongs only to a dose_response claim"]
+
+  # significance
+  - rule: a result claim states its significance
+    file: claims
+    path: [claims, 5, significance]
+    delete: true
+    error: ["claims.yaml: $.claims[5]", "a result claim states its significance"]
+  - rule: significance is one of four values
+    file: claims
+    path: [claims, 5, significance]
+    set: trend
+    error: ["claims.yaml: $.claims[5].significance", "is not one of"]
+
+  # rests_on and verification
+  - rule: every claim states what it rests on
+    file: claims
+    path: [claims, 8, rests_on]
+    delete: true
+    error: ["claims.yaml: $.claims[8]", "'rests_on' is a required property"]
+  - rule: what a claim rests on is text, figure or both
+    file: claims
+    path: [claims, 0, rests_on]
+    set: supplement
+    error: ["claims.yaml: $.claims[0].rests_on", "is not one of"]
+  - rule: a contributor cannot set the verification status
+    file: claims
+    path: [claims, 10, verification_status]
+    set: reader_verified
+    error: ["claims.yaml: $.claims[10].verification_status", "the system sets verification_status; a contributor's file holds only unverified"]
+
+  # backing
+  - rule: a claim is backed by an experiment in its own context
+    file: claims
+    path: [claims, 11, backed_by]
+    set: [FIX.e02]
+    error: ["claims.yaml: $.claims[11].backed_by", "a claim is backed by at least one experiment in its own context"]
+
+  # kind of paper
+  - rule: a paper states its kind
+    file: paper
+    path: [kind]
+    delete: true
+    error: ["paper.yaml: $", "'kind' is a required property"]
+  - rule: paper kind comes from the list
+    file: paper
+    path: [kind]
+    set: preprint
+    error: ["paper.yaml: $.kind", "is not one of"]
+  - rule: a research entry has at least one claim
+    file: claims
+    path: [claims]
+    set: []
+    error: ["claims.yaml: $.claims", "a research entry has at least one claim"]
+  - rule: a review has no claims
+    file: paper
+    path: [kind]
+    set: review
+    error: ["claims.yaml: $.claims", "a review yields citations and no claims"]
+
+  # conclusions backed by data
+  - rule: an interpretation claim lists the claims that support it
+    file: claims
+    path: [claims, 8, supported_by_claims]
+    delete: true
+    error: ["claims.yaml: $.claims[8]", "an interpretation claim lists the result claims that back it (supported_by_claims)"]
+  - rule: the supporting list is not empty
+    file: claims
+    path: [claims, 8, supported_by_claims]
+    set: []
+    error: ["claims.yaml: $.claims[8].supported_by_claims", "should be non-empty"]
+  - rule: a supporting claim exists in the file
+    file: claims
+    path: [claims, 8, supported_by_claims, 1]
+    set: FIX.cX
+    error: ["claims.yaml: $.claims[8].supported_by_claims[1]", "is not the claim_id of a claim in this file"]
+  - rule: a supporting claim is a result claim, not another interpretation
+    file: claims
+    path: [claims, 8, supported_by_claims, 1]
+    set: FIX.cO
+    error: ["claims.yaml: $.claims[8].supported_by_claims[1]", "has claim_type interpretation; it must be a result claim"]
+  - rule: an interpretation does not cite itself
+    file: claims
+    path: [claims, 8, supported_by_claims, 1]
+    set: FIX.cK
+    error: ["claims.yaml: $.claims[8].supported_by_claims[1]", "a claim cannot cite itself"]
+  - rule: only an interpretation claim lists supporting claims
+    file: claims
+    path: [claims, 0, supported_by_claims]
+    set: [FIX.cD]
+    error: ["claims.yaml: $.claims[0].supported_by_claims", "only an interpretation claim has supported_by_claims"]
+
+  # the migration marker
+  - rule: a contributor's entry holds no migration marker
+    file: claims
+    path: [claims, 0, significance]
+    set: unknown_from_v0_1
+    error: ["claims.yaml: $.claims[0].significance", "'unknown_from_v0_1' is written only by the migration; a contributor's entry never holds it"]
+  - rule: a contributor's entry holds no migration marker, even as a kind
+    file: claims
+    path: [claims, 1, object, kind]
+    set: unknown_from_v0_1
+    error: ["claims.yaml: $.claims[1].object.kind", "'unknown_from_v0_1' is written only by the migration; a contributor's entry never holds it"]
+  - rule: a contributor cannot mark an entry as migrated
+    file: paper
+    path: [migrated_from]
+    set: "0.1"
+    error: ["paper.yaml: $.migrated_from", "only the migration sets migrated_from; a contributor's entry never holds it"]
+  - rule: with markers allowed, the marker still needs migrated_from
+    mode: migration
+    file: claims
+    path: [claims, 0, significance]
+    set: unknown_from_v0_1
+    error: ["claims.yaml: $.claims[0].significance", "is written only by the migration (paper.yaml has no migrated_from)"]
+  - rule: with markers allowed, an unknown kind does not skip the check of its id
+    mode: migration
+    file: claims
+    path: [claims, 1, object]
+    set: {kind: unknown_from_v0_1, label: unknown_from_v0_1, id: "CHEBI:0"}
+    also: {file: paper, path: [migrated_from], set: "0.1"}
+    error: ["claims.yaml: $.claims[1].object.id", "'CHEBI:0' is not in the registry"]
+  - rule: with markers allowed, an unknown kind does not skip the rules on its other fields
+    mode: migration
+    file: claims
+    path: [claims, 6, object, kind]
+    set: unknown_from_v0_1
+    also: {file: paper, path: [migrated_from], set: "0.1"}
+    error: ["claims.yaml: $.claims[6].object.kind", "only a gene, RNA or protein has a form"]
+  - rule: with markers allowed, a rule with no unknown value still applies
+    mode: migration
+    file: claims
+    path: [claims, 0, significance]
+    set: unknown_from_v0_1
+    also:
+      - {file: paper, path: [migrated_from], set: "0.1"}
+      - {file: claims, path: [claims, 0, subject, action], set: mutation}
+    error: ["claims.yaml: $.claims[0].subject", "a mutation the experimenter made says what was changed (detail)"]
+
+# Changes that must still validate.
+
+  # datasets an experiment used
+  - rule: a dataset_id is a bare accession, not a versioned one
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: phs000000.v1.p1, repository: dbGaP, use: reused, described_as: fixture cohort, source_kind: repository, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0].dataset_id", "a dataset_id is the bare accession or a registered cohort name, with no dot, slash or space; a versioned accession such as phs000000.v1.p1 is written by its base accession, phs000000"]
+  - rule: a dataset that is locatable names its repository
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: GSE000000, use: deposited, described_as: fixture dataset, source_kind: repository, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0]", "a dataset that is locatable in a repository names the repository, such as GEO"]
+  - rule: a dataset_id holds no repository prefix
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{dataset_id: "GEO:GSE000000", repository: GEO, use: reused, described_as: fixture dataset, source_kind: repository, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0].dataset_id", "a dataset_id holds only letters, digits, _ and -, and starts with a letter or a digit: the bare accession with no repository prefix, such as GSE000000, or a registered cohort name"]
+  - rule: a dataset that is locatable has a dataset_id
+    file: experiments
+    path: [experiments, 0, datasets]
+    set: [{repository: GEO, use: reused, described_as: fixture dataset, source_kind: repository, locatable: true}]
+    error: ["experiments.yaml: $.experiments[0].datasets[0]", "a dataset that is locatable has a dataset_id; a dataset with no accession is written with locatable: false and no dataset_id, and described_as holds the paper's name for it"]
+  - rule: a note is not only spaces or line breaks
+    file: claims
+    path: [claims, 0, notes]
+    set: " \n"
+    error: ["claims.yaml: $.claims[0].notes", "this field holds words, not only spaces or line breaks"]
+  - rule: a taxon does not end in a line break
+    file: experiments
+    path: [contexts, 0, taxon]
+    set: "NCBITaxon:10090\n"
+    error: ["experiments.yaml: $.contexts[0].taxon", "this value does not end in a line break; write it on one line"]
+
+  - rule: a discrepancy statement read from a figure names the panel
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: FIX.d01
+        kind: within_paper
+        statements:
+          - {quote: fixture sentence giving one value, locator: {section: Results}}
+          - {quote: the fixture bar is drawn at another value, locator: {section: Results}, read_from_figure: true}
+        claim_ids: []
+    error: ["claims.yaml: $.discrepancies[0].statements[1].locator", "a statement read from a figure names the figure or table panel in locator.figure_or_table"]
+  - rule: the panel a discrepancy statement names is not only spaces
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: FIX.d01
+        kind: within_paper
+        statements:
+          - {quote: fixture sentence giving one value, locator: {section: Results}}
+          - {quote: the fixture bar is drawn at another value, locator: {section: Results, figure_or_table: "   "}, read_from_figure: true}
+        claim_ids: []
+    error: ["claims.yaml: $.discrepancies[0].statements[1].locator.figure_or_table", "this field holds words, not only spaces or line breaks"]
+  - rule: the section a discrepancy statement names is not only spaces
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: FIX.d01
+        kind: within_paper
+        statements:
+          - {quote: fixture sentence giving one value, locator: {section: " \n"}}
+          - {quote: fixture sentence giving another value, locator: {section: Results}}
+        claim_ids: []
+    error: ["claims.yaml: $.discrepancies[0].statements[0].locator.section", "this field holds words, not only spaces or line breaks"]
+
+accept:
+  - rule: any NCBI Taxonomy identifier is a context's taxon (a rat)
+    file: experiments
+    path: [contexts, 3, taxon]
+    set: "NCBITaxon:10116"
+  - rule: any NCBI Taxonomy identifier is a context's taxon (another plant)
+    file: experiments
+    path: [contexts, 3, taxon]
+    set: "NCBITaxon:4530"
+  - rule: any NCBI Taxonomy identifier is a model's taxon, its genes written by label
+    file: experiments
+    path: [models, 1]
+    set:
+      model_id: m_nestin_cre
+      taxon: "NCBITaxon:10116"
+      perturbations: [{action: knockout, entity: {kind: gene, label: fixture rat gene}}]
+      delivery: {mode: germline}
+      models_disease: []
+  - rule: any NCBI Taxonomy identifier is a host's taxon
+    file: experiments
+    path: [contexts, 2, host_taxon]
+    set: "NCBITaxon:10116"
+  - rule: a graft names its host species
+    file: experiments
+    path: [contexts, 0, host_taxon]
+    set: "NCBITaxon:10090"
+  - rule: an organism participant from any species
+    file: claims
+    path: [claims, 6, subject, entity]
+    set: {kind: organism, id: "NCBITaxon:3702", label: thale cress}
+  - rule: a gene participant's own taxon from any species, by label
+    file: claims
+    path: [claims, 12, object]
+    set: {kind: protein, label: fixture rat protein, taxon: "NCBITaxon:10116"}
+  - rule: a plant cell or tissue culture
+    file: experiments
+    path: [contexts, 3, model_system]
+    set: plant_cell_or_tissue_culture
+  - rule: a microbial culture
+    file: experiments
+    path: [contexts, 3, model_system]
+    set: microbial_culture
+  - rule: a model with no perturbations (a graft of patient cells)
+    file: experiments
+    path: [models, 1, perturbations]
+    set: []
+  - rule: a drug given to a modelled animal, with its own delivery
+    file: experiments
+    path: [experiments, 0, variable]
+    set: {action: treatment, entity: {kind: chemical, label: fixture drug}, delivery: {mode: systemic}}
+  - rule: a delivery the paper does not state
+    file: experiments
+    path: [experiments, 1, variable, delivery]
+    set: {mode: not_stated}
+  - rule: a patient sample's disease with an identifier
+    file: experiments
+    path: [contexts, 1, disease_state]
+    set: {kind: disease, id: "MONDO:0001734", label: tuberous sclerosis}
+  - rule: a healthy sample
+    file: experiments
+    path: [contexts, 1, disease_state]
+    set: healthy
+  - rule: a gene set with its source and identifier
+    file: claims
+    path: [claims, 7, subject]
+    set: {kind: gene_set, id: M5890, source: MSigDB, label: fixture gene set}
+  - rule: a perturbation with detail
+    file: claims
+    path: [claims, 0, subject, detail]
+    set: exon 2 deleted
+  - rule: a mutation with its detail
+    file: claims
+    path: [claims, 0, subject]
+    set: {action: mutation, entity: {kind: gene, label: fixture gene}, detail: fixture change}
+  - rule: a co-treatment condition carries its dose and duration on its perturbation
+    file: claims
+    path: [claims, 2, conditions, 0]
+    set: {role: with, entity: {action: treatment, entity: {kind: chemical, label: fixture co-treatment}, dose: {label: high dose}, time: {value: 2, unit: h}}}
+  - rule: a rescue applied within the same experiment, with no model, uses rescued_by
+    file: claims
+    path: [claims, 5, conditions]
+    set: [{role: rescued_by, entity: {action: treatment, entity: {kind: chemical, label: fixture rescuing drug}}}]
+  - rule: a bare participant as a mediator
+    file: claims
+    path: [claims, 1, conditions, 0]
+    set: {role: via, entity: {kind: chemical, label: fixture metabolite}}
+  - rule: a bare chemical as the subject of an association
+    file: claims
+    path: [claims, 11, subject]
+    set: {kind: chemical, label: fixture metabolite}
+  - rule: a form with modifications and an isoform
+    file: claims
+    path: [claims, 6, object, form, isoform]
+    set: fixture isoform
+  - rule: a ratio of phospho to total protein is the modified protein marked relative to total
+    file: claims
+    path: [claims, 6, object, form, relative_to_total]
+    set: true
+  - rule: localizes_to with a change in amount
+    file: claims
+    path: [claims, 10, direction]
+    set: increase
+  - rule: a comparator that is a perturbation
+    file: claims
+    path: [claims, 4, comparison, comparator]
+    set: {action: treatment, entity: {kind: chemical, label: vehicle}}
+  - rule: a dose as value and unit on a perturbation, a time as a range on time_course
+    file: claims
+    path: [claims, 3, subject, dose]
+    set: {value: 10, unit: uM}
+    also: {file: claims, path: [claims, 3, comparison], set: {type: time_course, time: {min: 24, max: 48, unit: h}}}
+  - rule: the time of measurement on a two_group comparison
+    file: claims
+    path: [claims, 4, comparison, time]
+    set: {value: 2, unit: week}
+  - rule: the time of measurement on a dose_response comparison
+    file: claims
+    path: [claims, 12, comparison, time]
+    set: {value: 3, unit: day}
+  - rule: a dose range on the perturbation of a dose trend
+    file: claims
+    path: [claims, 12, subject, dose]
+    set: {min: 1, max: 30, unit: mg/kg}
+  - rule: qualifiers that hold a note
+    file: claims
+    path: [claims, 0, qualifiers]
+    set: {assay_level: fixture note}
+  - rule: a migrated entry may hold the migration marker
+    mode: migration
+    file: paper
+    path: [migrated_from]
+    set: "0.1"
+    also: {file: claims, path: [claims, 0, significance], set: unknown_from_v0_1}
+  - rule: a review with no claims
+    file: paper
+    path: [kind]
+    set: review
+    also: {file: claims, path: [claims], set: []}
+  - rule: a discrepancy statement read from a figure, with its panel
+    file: claims
+    path: [discrepancies]
+    set:
+      - discrepancy_id: FIX.d01
+        kind: within_paper
+        statements:
+          - {quote: fixture sentence giving one value, locator: {section: Results}}
+          - {quote: the fixture bar is drawn at another value, locator: {section: Results, figure_or_table: Figure 1B}, read_from_figure: true}
+        claim_ids: []

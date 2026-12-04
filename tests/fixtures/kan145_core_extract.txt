@@ -1,0 +1,252 @@
+## file: Homo_sapiens.GRCh38.116.gtf.gz
+1	ensembl_havana	gene	38043829	38046793	.	-	.	gene_id "ENSG00000185668"; gene_version "8"; gene_name "POU3F1"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+1	ensembl_havana	gene	60865259	61462788	.	+	.	gene_id "ENSG00000162599"; gene_version "20"; gene_name "NFIA"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+1	ensembl_havana	gene	157827034	157898256	.	-	.	gene_id "ENSG00000073754"; gene_version "7"; gene_name "CD5L"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+2	ensembl_havana	gene	130342403	130348550	.	+	.	gene_id "ENSG00000136718"; gene_version "12"; gene_name "IMP4"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+2	ensembl_havana	gene	37201570	37231612	.	-	.	gene_id "ENSG00000115816"; gene_version "17"; gene_name "CEBPZ"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+4	ensembl_havana	gene	11393150	11429564	.	-	.	gene_id "ENSG00000002587"; gene_version "12"; gene_name "HS3ST1"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+6	ensembl_havana	gene	110424687	110476681	.	-	.	gene_id "ENSG00000004809"; gene_version "16"; gene_name "SLC22A16"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+X	ensembl_havana	gene	154585133	154586816	.	+	.	gene_id "ENSG00000268651"; gene_version "4"; gene_name "CTAG1A"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+X	ensembl_havana	gene	154617609	154619282	.	-	.	gene_id "ENSG00000184033"; gene_version "14"; gene_name "CTAG1B"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+X	ensembl_havana	gene	154651972	154653579	.	-	.	gene_id "ENSG00000126890"; gene_version "14"; gene_name "CTAG2"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+X	ensembl_havana	gene	100584929	100601108	.	+	.	gene_id "ENSG00000000005"; gene_version "7"; gene_name "TNMD"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+8	ensembl_havana	gene	103398635	103415189	.	-	.	gene_id "ENSG00000164933"; gene_version "13"; gene_name "SLC25A32"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+8	ensembl_havana	gene	27311456	27459392	.	+	.	gene_id "ENSG00000120899"; gene_version "20"; gene_name "PTK2B"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+9	ensembl_havana	gene	14081843	14398983	.	-	.	gene_id "ENSG00000147862"; gene_version "20"; gene_name "NFIB"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+9	ensembl_havana	gene	132891348	132946874	.	-	.	gene_id "ENSG00000165699"; gene_version "18"; gene_name "TSC1"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+11	ensembl_havana	gene	65213873	65242086	.	+	.	gene_id "ENSG00000197847"; gene_version "13"; gene_name "SLC22A20P"; gene_source "ensembl_havana"; gene_biotype "transcribed_unitary_pseudogene";
+11	ensembl_havana	gene	65213840	65243104	.	+	.	gene_id "ENSG00000293475"; gene_version "2"; gene_source "ensembl_havana"; gene_biotype "lncRNA";
+12	ensembl_havana	gene	9752486	9760901	.	-	.	gene_id "ENSG00000110848"; gene_version "8"; gene_name "CD69"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+12	ensembl_havana	gene	4909905	4918256	.	+	.	gene_id "ENSG00000111262"; gene_version "6"; gene_name "KCNA1"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+12	ensembl_havana	gene	57516584	57523630	.	-	.	gene_id "ENSG00000175197"; gene_version "14"; gene_name "DDIT3"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+12	ensembl_havana	gene	117038923	117099479	.	-	.	gene_id "ENSG00000088992"; gene_version "20"; gene_name "TESC"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+14	ensembl_havana	gene	24180043	24188990	.	-	.	gene_id "ENSG00000196497"; gene_version "19"; gene_name "IPO4"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+14	ensembl_havana	gene	104769348	104799934	.	-	.	gene_id "ENSG00000142208"; gene_version "21"; gene_name "AKT1"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+16	havana	gene	32878706	32885501	.	-	.	gene_id "ENSG00000214617"; gene_version "10"; gene_name "SLC6A10P"; gene_source "havana"; gene_biotype "transcribed_unprocessed_pseudogene";
+16	havana	gene	32877469	32885142	.	-	.	gene_id "ENSG00000290985"; gene_version "1"; gene_name "SLC6A10P"; gene_source "havana"; gene_biotype "lncRNA";
+16	ensembl_havana	gene	50742032	50801935	.	+	.	gene_id "ENSG00000083799"; gene_version "20"; gene_name "CYLD"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+16	ensembl_havana	gene	22814162	23012184	.	+	.	gene_id "ENSG00000122254"; gene_version "8"; gene_name "HS3ST2"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+16	ensembl_havana	gene	56865203	56915850	.	+	.	gene_id "ENSG00000070915"; gene_version "12"; gene_name "SLC12A3"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+16	ensembl_havana	gene	2047345	2089491	.	+	.	gene_id "ENSG00000103197"; gene_version "22"; gene_name "TSC2"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+17	ensembl_havana	gene	7661779	7687546	.	-	.	gene_id "ENSG00000141510"; gene_version "21"; gene_name "TP53"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+17	ensembl_havana	gene	13493168	13601956	.	-	.	gene_id "ENSG00000153976"; gene_version "4"; gene_name "HS3ST3A1"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+18	ensembl_havana	gene	21529041	21600966	.	-	.	gene_id "ENSG00000141446"; gene_version "14"; gene_name "ESCO1"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+19	havana	gene	3482110	3483441	.	-	.	gene_id "ENSG00000284638"; gene_version "2"; gene_name "SMIM44"; gene_source "havana"; gene_biotype "protein_coding";
+19	ensembl_havana	gene	3314403	3469217	.	+	.	gene_id "ENSG00000141905"; gene_version "21"; gene_name "NFIC"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+19	ensembl_havana	gene	12995401	13098796	.	+	.	gene_id "ENSG00000008441"; gene_version "20"; gene_name "NFIX"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+19	ensembl_havana	gene	2328346	2355100	.	+	.	gene_id "ENSG00000005206"; gene_version "19"; gene_name "SPPL2B"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+19	ensembl_havana	gene	10133342	10231286	.	-	.	gene_id "ENSG00000130816"; gene_version "19"; gene_name "DNMT1"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+## file: Mus_musculus.GRCm39.116.gtf.gz
+2	ensembl_havana	gene	152468819	152487694	.	+	.	gene_id "ENSMUSG00000000359"; gene_version "5"; gene_name "Rem1"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+X	havana	gene	160597686	160615172	.	-	.	gene_id "ENSMUSG00000121874"; gene_version "1"; gene_name "Gm61311"; gene_source "havana"; gene_biotype "lncRNA";
+X	havana	gene	160598170	160608319	.	-	.	gene_id "ENSMUSG00000086540"; gene_version "4"; gene_name "Scml1"; gene_source "havana"; gene_biotype "transcribed_unitary_pseudogene";
+3	ensembl_havana	gene	151436559	151455625	.	-	.	gene_id "ENSMUSG00000028037"; gene_version "15"; gene_name "Ifi44"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+4	ensembl_havana	gene	115696372	115736456	.	+	.	gene_id "ENSMUSG00000028708"; gene_version "18"; gene_name "Mknk1"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+4	ensembl_havana	gene	120262412	120387384	.	+	.	gene_id "ENSMUSG00000000085"; gene_version "18"; gene_name "Scmh1"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+6	ensembl_havana	gene	145162263	145197202	.	-	.	gene_id "ENSMUSG00000030265"; gene_version "16"; gene_name "Kras"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+7	ensembl_havana	gene	140768592	140773962	.	-	.	gene_id "ENSMUSG00000025499"; gene_version "20"; gene_name "Hras"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+7	ensembl_havana	gene	126358723	126364991	.	+	.	gene_id "ENSMUSG00000063065"; gene_version "15"; gene_name "Mapk3"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+7	ensembl_havana	gene	27284378	27340262	.	+	.	gene_id "ENSMUSG00000004056"; gene_version "18"; gene_name "Akt2"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+10	havana	gene	127126698	127129622	.	+	.	gene_id "ENSMUSG00000116429"; gene_version "2"; gene_name "Ddit3"; gene_source "havana"; gene_biotype "protein_coding";
+10	ensembl_havana	gene	127124268	127132163	.	+	.	gene_id "ENSMUSG00000025408"; gene_version "17"; gene_name "Ddit3"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+14	ensembl_havana	gene	70674292	70680911	.	-	.	gene_id "ENSMUSG00000000776"; gene_version "15"; gene_name "Polr3d"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+9	ensembl_havana	gene	20805645	20809927	.	-	.	gene_id "ENSMUSG00000070319"; gene_version "8"; gene_name "Eif3g"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+11	ensembl_havana	gene	69469669	69482701	.	+	.	gene_id "ENSMUSG00000059552"; gene_version "15"; gene_name "Trp53"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+13	ensembl_havana	gene	100596290	100629168	.	-	.	gene_id "ENSMUSG00000021639"; gene_version "19"; gene_name "Gtf2h2"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+12	ensembl_havana	gene	112620248	112645654	.	-	.	gene_id "ENSMUSG00000001729"; gene_version "16"; gene_name "Akt1"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+17	ensembl_havana	gene	24814783	24852192	.	-	.	gene_id "ENSMUSG00000002496"; gene_version "12"; gene_name "Tsc2"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+17	ensembl_havana	gene	29579740	29599130	.	+	.	gene_id "ENSMUSG00000024013"; gene_version "17"; gene_name "Fgd2"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+19	havana	gene	4050626	4055816	.	+	.	gene_id "ENSMUSG00000024869"; gene_version "11"; gene_name "Gm49405"; gene_source "havana"; gene_biotype "protein_coding";
+19	ensembl_havana	gene	4050367	4052113	.	+	.	gene_id "ENSMUSG00000110949"; gene_version "3"; gene_name "Nudt8"; gene_source "ensembl_havana"; gene_biotype "protein_coding";
+## file: Homo_sapiens.GRCh38.116.uniprot.tsv.gz
+gene_stable_id	transcript_stable_id	protein_stable_id	xref	db_name	info_type	source_identity	xref_identity	linkage_type
+ENSG00000185668	ENST00000373012	ENSP00000362103	Q03052	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000162599	ENST00000407417	ENSP00000384680	Q12857	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000162599	ENST00000371189	ENSP00000360231	Q12857	Uniprot/SWISSPROT	DIRECT	91	100	-
+ENSG00000162599	ENST00000403491	ENSP00000384523	Q12857	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000162599	ENST00000371187	ENSP00000360229	Q12857	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000073754	ENST00000368174	ENSP00000357156	O43866	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000136718	ENST00000259239	ENSP00000259239	Q96G21	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000115816	ENST00000234170	ENSP00000234170	Q03701	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000002587	ENST00000002596	ENSP00000002596	O14792	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000004809	ENST00000368919	ENSP00000357915	Q86VW1	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000004809	ENST00000330550	ENSP00000328583	Q86VW1	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000268651	ENST00000593606	ENSP00000472220	P78358	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000268651	ENST00000599837	ENSP00000469441	P78358	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000184033	ENST00000328435	ENSP00000332602	P78358	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000184033	ENST00000359887	ENSP00000352953	P78358	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000126890	ENST00000247306	ENSP00000247306	O75638	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000126890	ENST00000369585	ENSP00000358598	O75638	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000000005	ENST00000373031	ENSP00000362122	Q9H2S6	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000164933	ENST00000297578	ENSP00000297578	Q9H2D1	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000120899	ENST00000397501	ENSP00000380638	Q14289	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000120899	ENST00000346049	ENSP00000332816	Q14289	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000120899	ENST00000517339	ENSP00000427931	Q14289	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000120899	ENST00000420218	ENSP00000391995	Q14289	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000147862	ENST00000543693	ENSP00000442888	O00712	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000147862	ENST00000380959	ENSP00000370346	O00712	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000147862	ENST00000380953	ENSP00000370340	O00712	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000165699	ENST00000490179	ENSP00000495533	Q92574	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000165699	ENST00000298552	ENSP00000298552	Q92574	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000165699	ENST00000646440	ENSP00000495830	Q92574	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000165699	ENST00000646625	ENSP00000496263	Q92574	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000165699	ENST00000643875	ENSP00000495158	Q92574	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000165699	ENST00000643072	ENSP00000496691	Q92574	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000110848	ENST00000228434	ENSP00000228434	Q07108	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000111262	ENST00000382545	ENSP00000371985	Q09470	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000175197	ENST00000547303	ENSP00000447188	P35638	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000175197	ENST00000623876	ENSP00000494844	P35638	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000175197	ENST00000551116	ENSP00000448665	P35638	Uniprot/SWISSPROT	DIRECT	88	100	-
+ENSG00000175197	ENST00000346473	ENSP00000340671	P35638	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000175197	ENST00000552740	ENSP00000447803	P35638	Uniprot/SWISSPROT	DIRECT	88	100	-
+ENSG00000088992	ENST00000335209	ENSP00000334785	Q96BS2	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000088992	ENST00000470612	ENSP00000432716	Q96BS2	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000088992	ENST00000541210	ENSP00000445689	Q96BS2	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000196497	ENST00000354464	ENSP00000346453	Q8TEX9	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000142208	ENST00000554581	ENSP00000451828	P31749	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000142208	ENST00000407796	ENSP00000384293	P31749	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000142208	ENST00000649815	ENSP00000497822	P31749	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000142208	ENST00000349310	ENSP00000270202	P31749	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000142208	ENST00000402615	ENSP00000385326	P31749	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000142208	ENST00000555528	ENSP00000450688	P31749	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000142208	ENST00000683722	ENSP00000507879	P31749	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000142208	ENST00000554848	ENSP00000451166	P31749	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000083799	ENST00000569418	ENSP00000457576	Q9NQC7	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000083799	ENST00000311559	ENSP00000308928	Q9NQC7	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000083799	ENST00000564326	ENSP00000454515	Q9NQC7	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000083799	ENST00000427738	ENSP00000392025	Q9NQC7	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000083799	ENST00000398568	ENSP00000381574	Q9NQC7	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000122254	ENST00000261374	ENSP00000261374	Q9Y278	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000070915	ENST00000566786	ENSP00000457552	P55017	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000070915	ENST00000438926	ENSP00000402152	P55017	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000070915	ENST00000563236	ENSP00000456149	P55017	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000103197	ENST00000382538	ENSP00000371978	P49815	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000103197	ENST00000219476	ENSP00000219476	P49815	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000103197	ENST00000642936	ENSP00000494514	P49815	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000103197	ENST00000401874	ENSP00000384468	P49815	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000103197	ENST00000439673	ENSP00000399232	P49815	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000103197	ENST00000350773	ENSP00000344383	P49815	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000103197	ENST00000644043	ENSP00000496262	P49815	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000141510	ENST00000504290	ENSP00000484409	P04637	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000141510	ENST00000504937	ENSP00000481179	P04637	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000141510	ENST00000510385	ENSP00000478499	P04637	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000141510	ENST00000610292	ENSP00000478219	P04637	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000141510	ENST00000620739	ENSP00000481638	P04637	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000141510	ENST00000420246	ENSP00000391127	P04637	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000141510	ENST00000455263	ENSP00000398846	P04637	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000141510	ENST00000610538	ENSP00000480868	P04637	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000141510	ENST00000622645	ENSP00000482222	P04637	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000141510	ENST00000714357	ENSP00000519624	P04637	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000141510	ENST00000508793	ENSP00000424104	P04637	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000141510	ENST00000503591	ENSP00000426252	P04637	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000141510	ENST00000445888	ENSP00000391478	P04637	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000141510	ENST00000509690	ENSP00000425104	P04637	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000141510	ENST00000619485	ENSP00000482537	P04637	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000141510	ENST00000269305	ENSP00000269305	P04637	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000141510	ENST00000714359	ENSP00000519626	P04637	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000153976	ENST00000284110	ENSP00000284110	Q9Y663	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000141446	ENST00000383276	ENSP00000372763	Q5FWF5	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000141446	ENST00000269214	ENSP00000269214	Q5FWF5	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000284638	ENST00000641816	ENSP00000493273	A0A286YF18	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000141905	ENST00000589123	ENSP00000465655	P08651	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000141905	ENST00000395111	ENSP00000378543	P08651	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000141905	ENST00000586919	ENSP00000465177	P08651	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000141905	ENST00000341919	ENSP00000342194	P08651	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000141905	ENST00000590282	ENSP00000466647	P08651	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000141905	ENST00000443272	ENSP00000396843	P08651	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000008441	ENST00000592199	ENSP00000467512	Q14938	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000008441	ENST00000397661	ENSP00000380781	Q14938	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000008441	ENST00000587760	ENSP00000466389	Q14938	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000008441	ENST00000585575	ENSP00000468794	Q14938	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000008441	ENST00000587260	ENSP00000467785	Q14938	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000005206	ENST00000613503	ENSP00000478298	Q8TCT7	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSG00000005206	ENST00000610743	ENSP00000478510	Q8TCT7	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000005206	ENST00000618220	ENSP00000480813	Q8TCT7	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000130816	ENST00000359526	ENSP00000352516	P26358	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSG00000130816	ENST00000340748	ENSP00000345739	P26358	Uniprot/SWISSPROT	DIRECT	100	100	-
+## file: Mus_musculus.GRCm39.116.uniprot.tsv.gz
+gene_stable_id	transcript_stable_id	protein_stable_id	xref	db_name	info_type	source_identity	xref_identity	linkage_type
+ENSMUSG00000000359	ENSMUST00000000369	ENSMUSP00000000369	O35929	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSMUSG00000028037	ENSMUST00000029671	ENSMUSP00000029671	Q8BV66	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSMUSG00000000085	ENSMUST00000000087	ENSMUSP00000000087	Q8K214	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSMUSG00000000085	ENSMUST00000106301	ENSMUSP00000101908	Q8K214	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSMUSG00000000085	ENSMUST00000106298	ENSMUSP00000101905	Q8K214	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSMUSG00000000085	ENSMUST00000064991	ENSMUSP00000069813	Q8K214	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSMUSG00000030265	ENSMUST00000032399	ENSMUSP00000032399	P32883	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSMUSG00000030265	ENSMUST00000111710	ENSMUSP00000107339	P32883	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSMUSG00000025499	ENSMUST00000026572	ENSMUSP00000026572	Q61411	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSMUSG00000025499	ENSMUST00000168550	ENSMUSP00000132110	Q61411	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSMUSG00000025499	ENSMUST00000097957	ENSMUSP00000095570	Q61411	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSMUSG00000025499	ENSMUST00000124314	ENSMUSP00000147731	Q61411	Uniprot/SWISSPROT	DIRECT	-	-	-
+ENSMUSG00000063065	ENSMUST00000057669	ENSMUSP00000051619	Q63844	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSMUSG00000004056	ENSMUST00000108344	ENSMUSP00000103981	Q60823	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSMUSG00000004056	ENSMUST00000108343	ENSMUSP00000103980	Q60823	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSMUSG00000004056	ENSMUST00000051356	ENSMUSP00000052103	Q60823	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSMUSG00000116429	ENSMUST00000230446	ENSMUSP00000155363	A0A2R8VHR8	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSMUSG00000025408	ENSMUST00000026475	ENSMUSP00000026475	P35639	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSMUSG00000000776	ENSMUST00000000793	ENSMUSP00000000793	Q91WD1	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSMUSG00000000776	ENSMUST00000180358	ENSMUSP00000137614	Q91WD1	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSMUSG00000070319	ENSMUST00000004206	ENSMUSP00000004206	Q9Z1D1	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSMUSG00000059552	ENSMUST00000108658	ENSMUSP00000104298	P02340	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSMUSG00000021639	ENSMUST00000066984	ENSMUSP00000065228	Q9JIB4	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSMUSG00000001729	ENSMUST00000001780	ENSMUSP00000001780	P31750	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSMUSG00000024013	ENSMUST00000024810	ENSMUSP00000024810	Q8BY35	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSMUSG00000024869	ENSMUST00000155405	ENSMUSP00000119218	Q9CR24	Uniprot/SWISSPROT	DIRECT	100	100	-
+ENSMUSG00000110949	ENSMUST00000025802	ENSMUSP00000025802	Q9CR24	Uniprot/SWISSPROT	DIRECT	100	100	-
+## file: Homo_sapiens.gene_info.gz
+#tax_id	GeneID	Symbol	LocusTag	Synonyms	dbXrefs	chromosome	map_location	description	type_of_gene	Symbol_from_nomenclature_authority	Full_name_from_nomenclature_authority	Nomenclature_status	Other_designations	Modification_date	Feature_type
+9606	207	AKT1	-	AKT|PKB|PKB-ALPHA|PRKBA|RAC|RAC-ALPHA	MIM:164730|HGNC:HGNC:391|Ensembl:ENSG00000142208|AllianceGenome:HGNC:391	14	14q32.33	AKT serine/threonine kinase 1	protein-coding	AKT1	AKT serine/threonine kinase 1	O	RAC-alpha serine/threonine-protein kinase|AKT1m|PKB alpha|RAC-PK-alpha|protein kinase B alpha|proto-oncogene c-Akt|rac protein kinase alpha|serine-threonine protein kinase|v-akt murine thymoma viral oncogene homolog 1|v-akt murine thymoma viral oncogene-like protein 1	20261126	-
+9606	922	CD5L	-	AIM|API6|CT-2|PRO229|SP-ALPHA|Spalpha|hAIM	MIM:602592|HGNC:HGNC:1690|Ensembl:ENSG00000073754|AllianceGenome:HGNC:1690	1	1q23.1	CD5 molecule like	protein-coding	CD5L	CD5 molecule like	O	CD5 antigen-like|CD5 antigen-like (scavenger receptor cysteine rich family)|apoptosis inhibitor 6|apoptosis inhibitor expressed by macrophages|apoptosis inhibitor of macrophage|igM-associated peptide	20261126	-
+9606	969	CD69	-	AIM|BL-AC/P26|CLEC2C|EA1|GP32/28|MLR-3	MIM:107273|HGNC:HGNC:1694|Ensembl:ENSG00000110848|AllianceGenome:HGNC:1694	12	12p13.31	CD69 molecule	protein-coding	CD69	CD69 molecule	O	early activation antigen CD69|C-type lectin domain family 2, member C|CD69 antigen (p60, early T-cell activation antigen)|activation inducer molecule (AIM/CD69)|early T-cell activation antigen p60|early lymphocyte activation antigen|leukocyte surface antigen Leu-23	20261126	-
+9606	1485	CTAG1B	-	CT6.1|CTAG|CTAG1|ESO1|LAGE-2|LAGE2B|NY-ESO-1	MIM:300156|HGNC:HGNC:2491|Ensembl:ENSG00000184033|AllianceGenome:HGNC:2491	X	Xq28	cancer/testis antigen 1B	protein-coding	CTAG1B	cancer/testis antigen 1B	O	cancer/testis antigen 1|New York esophageal squamous cell carcinoma 1|autoimmunogenic cancer/testis antigen NY-ESO-1|cancer antigen 3|cancer/testis antigen 6.1|l antigen family member 2	20261126	-
+9606	1540	CYLD	-	BRSS|CDMT|CYLD1|CYLDI|EAC|FTDALS8|MFT|MFT1|SBS|TEM|USPL2	MIM:605018|HGNC:HGNC:2584|Ensembl:ENSG00000083799|AllianceGenome:HGNC:2584	16	16q12.1	CYLD lysine 63 deubiquitinase	protein-coding	CYLD	CYLD lysine 63 deubiquitinase	O	ubiquitin carboxyl-terminal hydrolase CYLD|cylindromatosis (turban tumor syndrome)|deubiquitinating enzyme CYLD|probable ubiquitin carboxyl-terminal hydrolase CYLD|ubiquitin specific peptidase like 2|ubiquitin thioesterase CYLD|ubiquitin thiolesterase CYLD|ubiquitin-specific-processing protease CYLD	20261126	-
+9606	1649	DDIT3	-	AltDDIT3|C/EBPzeta|CEBPZ|CHOP|CHOP-10|CHOP10|GADD153	MIM:126337|HGNC:HGNC:2726|Ensembl:ENSG00000175197|AllianceGenome:HGNC:2726	12	12q13.3	DNA damage inducible transcript 3	protein-coding	DDIT3	DNA damage inducible transcript 3	O	DNA damage-inducible transcript 3 protein|C/EBP zeta|CCAAT/enhancer-binding protein homologous protein|alternative DDIT3 protein|c/EBP-homologous protein 10|growth arrest and DNA damage-inducible protein GADD153	20261126	-
+9606	1786	DNMT1	-	ADCADN|AIM|CXXC9|DNMT|HSN1E|MCMT|m.HsaI	MIM:126375|HGNC:HGNC:2976|Ensembl:ENSG00000130816|AllianceGenome:HGNC:2976	19	19p13.2	DNA methyltransferase 1	protein-coding	DNMT1	DNA methyltransferase 1	O	DNA (cytosine-5)-methyltransferase 1|CXXC-type zinc finger protein 9|DNA (cytosine-5-)-methyltransferase 1|DNA MTase HsaI|DNA methyltransferase HsaI	20261126	-
+9606	2185	PTK2B	-	CADTK|CAKB|FADK2|FAK2|PKB|PTK|PYK2|RAFTK	MIM:601212|HGNC:HGNC:9612|Ensembl:ENSG00000120899|AllianceGenome:HGNC:9612	8	8p21.2	protein tyrosine kinase 2 beta	protein-coding	PTK2B	protein tyrosine kinase 2 beta	O	protein-tyrosine kinase 2-beta|CAK-beta|FADK 2|PTK2B protein tyrosine kinase 2 beta|calcium-dependent tyrosine kinase|calcium-regulated non-receptor proline-rich tyrosine kinase|cell adhesion kinase beta|focal adhesion kinase 2|proline-rich tyrosine kinase 2|protein kinase B|related adhesion focal tyrosine kinase	20261126	-
+9606	3736	KCNA1	-	AEMK|EA1|HBK1|HUK1|KV1.1|MBK1|MK1|RBK1	MIM:176260|HGNC:HGNC:6218|Ensembl:ENSG00000111262|AllianceGenome:HGNC:6218	12	12p13.32	potassium voltage-gated channel subfamily A member 1	protein-coding	KCNA1	potassium voltage-gated channel subfamily A member 1	O	potassium voltage-gated channel subfamily A member 1|potassium channel, voltage gated shaker related subfamily A, member 1|potassium voltage-gated channel, shaker-related subfamily, member 1 (episodic ataxia with myokymia)|voltage-gated K(+) channel HuKI|voltage-gated potassium channel HBK1|voltage-gated potassium channel subunit Kv1.1	20261126	-
+9606	4774	NFIA	-	BRMUTD|C1DELp32p31|CTF|DEL1P32P31|NF-I/A|NF1-A|NFI-A|NFI-L	MIM:600727|HGNC:HGNC:7784|Ensembl:ENSG00000162599|AllianceGenome:HGNC:7784	1	1p31.3	nuclear factor I A	protein-coding	NFIA	nuclear factor I A	O	nuclear factor 1 A-type|CCAAT-box-binding transcription factor|TGGCA-binding protein	20261126	-
+9606	4781	NFIB	-	CTF|HMGIC/NFIB|MACID|NF-I/B|NF1-B|NFI-B|NFI-RED|NFIB2|NFIB3	MIM:600728|HGNC:HGNC:7785|Ensembl:ENSG00000147862|AllianceGenome:HGNC:7785	9	9p23-p22.3	nuclear factor I B	protein-coding	NFIB	nuclear factor I B	O	nuclear factor 1 B-type|CCAAT-box-binding transcription factor|TGGCA-binding protein|nuclear factor 1/B	20261126	-
+9606	4782	NFIC	-	CTF|CTF5|NF-I|NF-I/C|NF1-C|NFI	MIM:600729|HGNC:HGNC:7786|Ensembl:ENSG00000141905|AllianceGenome:HGNC:7786	19	19p13.3	nuclear factor I C	protein-coding	NFIC	nuclear factor I C	O	nuclear factor 1 C-type|CCAAT-box-binding transcription factor|TGGCA-binding protein|nuclear factor I/C (CCAAT-binding transcription factor)	20261126	-
+9606	4784	NFIX	-	CTF|MALNS|MRSHSS|NF-I/X|NF1-X|NF1A|SOTOS2	MIM:164005|HGNC:HGNC:7788|Ensembl:ENSG00000008441|AllianceGenome:HGNC:7788	19	19p13.13	nuclear factor I X	protein-coding	NFIX	nuclear factor I X	O	nuclear factor 1 X-type|CCAAT-box-binding transcription factor|TGGCA-binding protein|nuclear factor 1/X	20261126	-
+9606	5453	POU3F1	-	OCT6|OTF6|SCIP	MIM:602479|HGNC:HGNC:9214|Ensembl:ENSG00000185668|AllianceGenome:HGNC:9214	1	1p34.3	POU class 3 homeobox 1	protein-coding	POU3F1	POU class 3 homeobox 1	O	POU domain, class 3, transcription factor 1|OTF-6|POU domain transcription factor SCIP|octamer-binding protein 6|octamer-binding transcription factor 6	20261126	-
+9606	6559	SLC12A3	-	NCC|NCCT|TSC	MIM:600968|HGNC:HGNC:10912|Ensembl:ENSG00000070915|AllianceGenome:HGNC:10912	16	16q13	solute carrier family 12 member 3	protein-coding	SLC12A3	solute carrier family 12 member 3	O	solute carrier family 12 member 3|Na-Cl cotransporter|Na-Cl symporter|NaCl electroneutral thiazide-sensitive cotransporter|sodium-chloride co-transporter|solute carrier family 12 (sodium/chloride transporter), member 3|thiazide-sensitive Na-Cl cotransporter|thiazide-sensitive sodium-chloride cotransporter	20261126	-
+9606	7157	TP53	-	BCC7|BMFS5|LFS1|P53|TRP53	MIM:191170|HGNC:HGNC:11998|Ensembl:ENSG00000141510|AllianceGenome:HGNC:11998	17	17p13.1	tumor protein p53	protein-coding	TP53	tumor protein p53	O	cellular tumor antigen p53|antigen NY-CO-13|mutant tumor protein 53|phosphoprotein p53|transformation-related protein 53|tumor protein 53|tumor supressor p53	20261126	-
+9606	7248	TSC1	-	LAM|TSC	MIM:605284|HGNC:HGNC:12362|Ensembl:ENSG00000165699|AllianceGenome:HGNC:12362	9	9q34.13	TSC complex subunit 1	protein-coding	TSC1	TSC complex subunit 1	O	hamartin|tuberous sclerosis 1 protein	20261126	-
+9606	7249	TSC2	-	LAM|PPP1R160|TSC4	MIM:191092|HGNC:HGNC:12363|Ensembl:ENSG00000103197|AllianceGenome:HGNC:12363	16	16p13.3	TSC complex subunit 2	protein-coding	TSC2	TSC complex subunit 2	O	tuberin|protein phosphatase 1, regulatory subunit 160|tuberous sclerosis 2 protein	20261126	-
+9606	9955	HS3ST3A1	-	3-OST-3A|3OST3A1	MIM:604057|HGNC:HGNC:5196|Ensembl:ENSG00000153976|AllianceGenome:HGNC:5196	17	17p12	heparan sulfate-glucosamine 3-sulfotransferase 3A1	protein-coding	HS3ST3A1	heparan sulfate-glucosamine 3-sulfotransferase 3A1	O	heparan sulfate glucosamine 3-O-sulfotransferase 3A1|heparan sulfate (glucosamine) 3-O-sulfotransferase 3A1|heparan sulfate 3-O-sulfotransferase 3A1|heparan sulfate D-glucosaminyl 3-O-sulfotransferase 3A1|heparin-glucosamine 3-O-sulfotransferase	20261126	-
+9606	9956	HS3ST2	-	30ST2|3OST2	MIM:604056|HGNC:HGNC:5195|Ensembl:ENSG00000122254|AllianceGenome:HGNC:5195	16	16p12.2	heparan sulfate-glucosamine 3-sulfotransferase 2	protein-coding	HS3ST2	heparan sulfate-glucosamine 3-sulfotransferase 2	O	heparan sulfate glucosamine 3-O-sulfotransferase 2|3-OST-2|h3-OST-2|heparan sulfate (glucosamine) 3-O-sulfotransferase 2|heparan sulfate 3-O-sulfotransferase 2|heparan sulfate D-glucosaminyl 3-O-sulfotransferase 2|heparin-glucosamine 3-O-sulfotransferase	20261126	-
+9606	9957	HS3ST1	-	3OST|3OST1	MIM:603244|HGNC:HGNC:5194|Ensembl:ENSG00000002587|AllianceGenome:HGNC:5194	4	4p15.33	heparan sulfate-glucosamine 3-sulfotransferase 1	protein-coding	HS3ST1	heparan sulfate-glucosamine 3-sulfotransferase 1	O	heparan sulfate glucosamine 3-O-sulfotransferase 1|3-OST-1|h3-OST-1|heparan sulfate (glucosamine) 3-O-sulfotransferase 1|heparan sulfate 3-O-sulfotransferase 1|heparan sulfate D-glucosaminyl 3-O-sulfotransferase 1|heparin-glucosamine 3-O-sulfotransferase	20261126	-
+9606	10153	CEBPZ	-	CBF|CBF2|HSP-CBF|NOC1	MIM:612828|HGNC:HGNC:24218|Ensembl:ENSG00000115816|AllianceGenome:HGNC:24218	2	2p22.2	CCAAT enhancer binding protein zeta	protein-coding	CEBPZ	CCAAT enhancer binding protein zeta	O	CCAAT/enhancer-binding protein zeta|CCAAT-binding transcription factor 2|CCAAT-box-binding transcription factor|CCAAT/enhancer binding protein (C/EBP), zeta|CCAAT/enhancer binding protein cebp family zeta	20261126	-
+9606	30848	CTAG2	-	CAMEL|CT2|CT6.2|CT6.2a|CT6.2b|ESO2|LAGE-1|LAGE2B	MIM:300396|HGNC:HGNC:2492|Ensembl:ENSG00000126890|AllianceGenome:HGNC:2492	X	Xq28	cancer/testis antigen 2	protein-coding	CTAG2	cancer/testis antigen 2	O	cancer/testis antigen 2|CTL-recognized antigen on melanoma|LAGE-1a protein|autoimmunogenic cancer/testis antigen NY-ESO-2|cancer/testis antigen 6.2|cancer/testis antigen family 6, member 2a|cancer/testis antigen family 6, member 2b|l antigen family member 1	20261126	-
+9606	54997	TESC	-	CHP3|TSC	MIM:611585|HGNC:HGNC:26065|Ensembl:ENSG00000088992|AllianceGenome:HGNC:26065	12	12q24.22	tescalcin	protein-coding	TESC	tescalcin	O	calcineurin B homologous protein 3|calcineurin-like EF hand protein 3	20261126	-
+9606	56928	SPPL2B	-	IMP-4|IMP4|PSH4|PSL1	MIM:608239|HGNC:HGNC:30627|Ensembl:ENSG00000005206|AllianceGenome:HGNC:30627	19	19p13.3	signal peptide peptidase like 2B	protein-coding	SPPL2B	signal peptide peptidase like 2B	O	signal peptide peptidase-like 2B|SPP-like 2B|intramembrane protease 4|presenilin homologous protein 4|presenilin-like protein 1	20261126	-
+9606	64102	TNMD	-	BRICD4|CHM1L|TEM	MIM:300459|HGNC:HGNC:17757|Ensembl:ENSG00000000005|AllianceGenome:HGNC:17757	X	Xq22.1	tenomodulin	protein-coding	TNMD	tenomodulin	O	tenomodulin|BRICHOS domain containing 4|chondromodulin-1-like protein|chondromodulin-I-like protein|chondromodulin-IB|hChM1L|hTeM|myodulin|tendin	20261126	-
+9606	79711	IPO4	-	Imp4	HGNC:HGNC:19426|Ensembl:ENSG00000196497|AllianceGenome:HGNC:19426	14	14q12	importin 4	protein-coding	IPO4	importin 4	O	importin-4|imp4b|importin-4b|ran-binding protein 4|ranBP4	20261126	-
+9606	81034	SLC25A32	-	GLYB|MFT|MFTC|RREI	MIM:138480|HGNC:HGNC:29683|Ensembl:ENSG00000164933|AllianceGenome:HGNC:29683	8	8q22.3	solute carrier family 25 member 32	protein-coding	SLC25A32	solute carrier family 25 member 32	O	solute carrier family 25 member 32|Glycine auxotroph B, complementation of hamster|glycine B complementing|mitochondrial FAD transporter|mitochondrial folate transporter/carrier|solute carrier family 25 (mitochondrial folate carrier), member 32	20261126	-
+9606	85413	SLC22A16	-	CT2|FLIPT2|HEL-S-18|OAT6|OCT6|OKB1|dJ261K5.1	MIM:608276|HGNC:HGNC:20302|Ensembl:ENSG00000004809|AllianceGenome:HGNC:20302	6	6q21|6q21-q22.1	solute carrier family 22 member 16	protein-coding	SLC22A16	solute carrier family 22 member 16	O	solute carrier family 22 member 16|WUGSC:RG331P03.1|carnitine transporter 2|epididymis secretory protein Li 18|flipt 2|fly-like putative organic ion transporter 2|fly-like putative transporter 2|organic cation transporter 6|organic cation transporter OKB1|organic cation/carnitine transporter 6|solute carrier family 22 (organic cation transporter), member 16|solute carrier family 22 (organic cation/carnitine transporter), member 16	20261126	-
+9606	92856	IMP4	-	BXDC4	MIM:612981|HGNC:HGNC:30856|Ensembl:ENSG00000136718|AllianceGenome:HGNC:30856	2	2q21.1	IMP U3 small nucleolar ribonucleoprotein 4	protein-coding	IMP4	IMP U3 small nucleolar ribonucleoprotein 4	O	U3 small nucleolar ribonucleoprotein IMP4|IMP4 homolog, U3 small nucleolar ribonucleoprotein|IMP4, U3 small nucleolar ribonucleoprotein, homolog|U3 small nucleolar ribonucleoprotein protein IMP4|U3 snoRNP protein 4 homolog|U3 snoRNP protein IMP4|brix domain-containing protein 4	20261126	-
+9606	114799	ESCO1	-	A930014I12Rik|CTF|ECO1|EFO1|ESO1	MIM:609674|HGNC:HGNC:24645|Ensembl:ENSG00000141446|AllianceGenome:HGNC:24645	18	18q11.2	establishment of sister chromatid cohesion N-acetyltransferase 1	protein-coding	ESCO1	establishment of sister chromatid cohesion N-acetyltransferase 1	O	N-acetyltransferase ESCO1|CTF7 homolog 1|ECO1 homolog 1|EFO1p|ESO1 homolog 1|establishment factor-like protein 1|establishment of cohesion 1 homolog 1|hEFO1	20261126	-
+9606	246100	CTAG1A	-	CT6.1|ESO1|LAGE-2|LAGE2A|NY-ESO-1	MIM:300657|HGNC:HGNC:24198|Ensembl:ENSG00000268651|AllianceGenome:HGNC:24198	X	Xq28	cancer/testis antigen 1A	protein-coding	CTAG1A	cancer/testis antigen 1A	O	cancer/testis antigen 1|New York Esophageal Squamous Cell Carcinoma 1|autoimmunogenic cancer/testis antigen NY-ESO-1|cancer/testis antigen 1-A|cancer/testis antigen 6.1|l antigen family member 2	20261126	-
+9606	386757	SLC6A10P	-	CT-2|CT2|SLC6A10|SLC6A10pA	HGNC:HGNC:11043|Ensembl:ENSG00000290985|AllianceGenome:HGNC:11043	16	16p11.2	solute carrier family 6 member 10, pseudogene	pseudo	SLC6A10P	solute carrier family 6 member 10, pseudogene	O	similar to sodium- and chloride-dependent creatine transporter|creatine transporter-2|solute carrier family 6 (neurotransmitter transporter), member 10, pseudogene|solute carrier family 6 (neurotransmitter transporter, creatine), member 10, pseudogene	20261126	-
+9606	440044	SLC22A20P	-	Oat6|SLC22A20	MIM:611696|HGNC:HGNC:29867|Ensembl:ENSG00000293475|AllianceGenome:HGNC:29867	11	11q13.1	solute carrier family 22 member 20, pseudogene	pseudo	SLC22A20P	solute carrier family 22 member 20, pseudogene	O	organic anion transporter 6|solute carrier family 22, member 20	20261126	-
+9606	122405565	SMIM44	-	CTF5|NFI1_HUMAN|NFI2_HUMAN	HGNC:HGNC:55815|Ensembl:ENSG00000284638|AllianceGenome:HGNC:55815	19	19p13.3	small integral membrane protein 44	protein-coding	SMIM44	small integral membrane protein 44	O	small integral membrane protein 44	20261126	-
+## file: Mus_musculus.gene_info.gz
+#tax_id	GeneID	Symbol	LocusTag	Synonyms	dbXrefs	chromosome	map_location	description	type_of_gene	Symbol_from_nomenclature_authority	Full_name_from_nomenclature_authority	Nomenclature_status	Other_designations	Modification_date	Feature_type
+10090	11651	Akt1	-	Akt|LTR-akt|PKB|PKB/Akt|PKBalpha|Rac	MGI:MGI:87986|Ensembl:ENSMUSG00000001729|AllianceGenome:MGI:87986	12	12 F1|12 61.2 cM	Akt serine/threonine kinase 1	protein-coding	Akt1	Akt serine/threonine kinase 1	O	RAC-alpha serine/threonine-protein kinase|AKT1 kinase|Akt1m protein|PKB alpha|RAC-PK-alpha|protein kinase B-alpha|proto-oncogene c-AKT|related to A and C kinases|thymoma viral proto-oncogene 1|tumor rejection antigen peptide pRLib	20261123	-
+10090	11652	Akt2	-	2410016A19Rik|PKB|PKBbeta	MGI:MGI:104874|Ensembl:ENSMUSG00000004056|AllianceGenome:MGI:104874	7	7 A3|7 15.94 cM	Akt serine/threonine kinase 2	protein-coding	Akt2	Akt serine/threonine kinase 2	O	RAC-beta serine/threonine-protein kinase|PKB beta|RAC-PK-beta|protein kinase Akt-2|protein kinase B, beta|thymoma viral proto-oncogene 2	20261123	-
+10090	13198	Ddit3	-	AltDDIT3|CHOP-10|CHOP10|chop|gadd153	MGI:MGI:109247|Ensembl:ENSMUSG00000025408|AllianceGenome:MGI:109247	10	10 D3|10 74.5 cM	DNA-damage inducible transcript 3	protein-coding	Ddit3	DNA-damage inducible transcript 3	O	DNA damage-inducible transcript 3 protein|C/EBP homoologous protein 10|C/EBP zeta|CCAAT/enhancer-binding protein homologous protein|DDIT-3|alternative DDIT3 proteins|c/EBP-homologous protein 10|growth arrest and DNA-damage-inducible protein GADD153	20261123	-
+10090	15461	Hras	-	H-ras|Ha-ras|Harvey-ras|Hras-1|Hras1|Kras2|c-H-ras|c-Ha-ras|c-rasHa|ras	MGI:MGI:96224|Ensembl:ENSMUSG00000025499|AllianceGenome:MGI:96224	7	7 F5|7 86.48 cM	Hras proto-oncogene, GTPase	protein-coding	Hras	Hras proto-oncogene, GTPase	O	GTPase HRas|H-Ras-1|H-ras 1 protein|Harvey rat sarcoma virus oncogene 1|c-Ha-ras p21 protein|c-Ha-ras transgene|p21ras|transforming protein P21	20261123	-
+10090	16653	Kras	-	K-Ras|K-Ras 2|K-ras|Ki-ras|Kras-2|Kras2|c-K-ras|c-Ki-ras|p21B|ras	MGI:MGI:96680|Ensembl:ENSMUSG00000030265|AllianceGenome:MGI:96680	6	6 G3|6 77.37 cM	Kras proto-oncogene, GTPase	protein-coding	Kras	Kras proto-oncogene, GTPase	O	GTPase KRas|Kirsten rat sarcoma oncogene 2, expressed|Kirsten rat sarcoma viral oncogene homolog|p21 protein|v-Ki-ras2 Kirsten rat sarcoma viral oncogene homolog	20261123	-
+10090	17346	Mknk1	-	2410048M24Rik|Mnk1	MGI:MGI:894316|Ensembl:ENSMUSG00000028708|AllianceGenome:MGI:894316	4	4 D1|4 53.06 cM	MAP kinase-interacting serine/threonine kinase 1	protein-coding	Mknk1	MAP kinase-interacting serine/threonine kinase 1	O	MAP kinase-interacting serine/threonine-protein kinase 1|MAPK signal-integrating kinase 1	20261123	-
+10090	19700	Rem1	-	E030011C07Rik|Ras|Rem	MGI:MGI:1097696|Ensembl:ENSMUSG00000000359|AllianceGenome:MGI:1097696	2	2 H1|2 75.41 cM	rad and gem related GTP binding protein 1	protein-coding	Rem1	rad and gem related GTP binding protein 1	O	GTP-binding protein REM 1|RAS-like GTP binding protein Rem|rad and Gem-like GTP-binding protein 1	20260818	-
+10090	22059	Trp53	-	Tp53|bbl|bfy|bhy|p44|p53	MGI:MGI:98834|Ensembl:ENSMUSG00000059552|AllianceGenome:MGI:98834	11	11 B3|11 42.83 cM	transformation related protein 53	protein-coding	Trp53	transformation related protein 53	O	cellular tumor antigen p53|ME-delta123p53|mutant p53|p53 cellular tumor antigen|tumor suppressor p53|tumor supressor p53	20261123	-
+10090	22084	Tsc2	-	Nafld|Tcs2	MGI:MGI:102548|Ensembl:ENSMUSG00000002496|AllianceGenome:MGI:102548	17	17 A3.3|17 12.41 cM	TSC complex subunit 2	protein-coding	Tsc2	TSC complex subunit 2	O	tuberin|tuberous sclerosis 2 protein homolog	20261123	-
+10090	23894	Gtf2h2	-	44kDa|BTF2 p44|BTF2-p44|Btf2p44|p44	MGI:MGI:1345669|Ensembl:ENSMUSG00000021639|AllianceGenome:MGI:1345669	13	13 D1|13 53.21 cM	general transcription factor II H, polypeptide 2	protein-coding	Gtf2h2	general transcription factor II H, polypeptide 2	O	general transcription factor IIH subunit 2|TFIIH basal transcription factor complex p44 subunit|basal transcription factor 2, p44 subunit|basic transcription factor 2 44 kDa subunit|general transcription factor II H, polypeptide 2 (44 kDa subunit)|general transcription factor IIH, polypeptide 2 (44 kDa subunit)	20261123	-
+10090	26382	Fgd2	-	Tcd-2|Tcd2|ZFYVE4|tcs-2|tcs2	MGI:MGI:1347084|Ensembl:ENSMUSG00000024013|AllianceGenome:MGI:1347084	17	17 15.26 cM|17 A3.3	FYVE, RhoGEF and PH domain containing 2	protein-coding	Fgd2	FYVE, RhoGEF and PH domain containing 2	O	FYVE, RhoGEF and PH domain-containing protein 2|Fgd1 family, member 2|Fgd2-like protein|faciogenital dysplasia homolog 2|faciogenital dysplasia protein 2|t-complex distorter 2	20261110	-
+10090	26417	Mapk3	-	Erk-1|Erk1|Ert2|Esrk1|Mnk1|Mtap2k|Prkm3|p44|p44erk1|p44mapk	MGI:MGI:1346859|Ensembl:ENSMUSG00000063065|AllianceGenome:MGI:1346859	7	7 F3|7 69.25 cM	mitogen-activated protein kinase 3	protein-coding	Mapk3	mitogen-activated protein kinase 3	O	mitogen-activated protein kinase 3|MAP kinase 3|extracellular signal-regulated kinase 1|insulin-stimulated MAP2 kinase|microtubule-associated protein 2 kinase|p44 MAP kinase|pp42/MAP kinase	20261123	-
+10090	29871	Scmh1	-	Scml1|Scml3	MGI:MGI:1352762|Ensembl:ENSMUSG00000000085|AllianceGenome:MGI:1352762	4	4 D2.1|4 56.52 cM	Scm polycomb group homolog 1	protein-coding	Scmh1	Scm polycomb group homolog 1	O	polycomb protein SCMH1|sex comb on midleg 1|sex comb on midleg homolog 1|sex comb on midleg-like 1|sex comb on midleg-like 3	20260910	-
+10090	53356	Eif3g	-	44kDa|D0Jmb4|Eif3s4|TU-189B2|eIF3-p44|p44	MGI:MGI:1858258|Ensembl:ENSMUSG00000070319|AllianceGenome:MGI:1858258	9	9 A3|9 7.66 cM	eukaryotic translation initiation factor 3, subunit G	protein-coding	Eif3g	eukaryotic translation initiation factor 3, subunit G	O	eukaryotic translation initiation factor 3 subunit G|eIF-3 RNA-binding subunit|eIF-3-delta|eIF3 p42|eIF3 p44|eiF3 delta|eukaryotic translation initiation factor 3 RNA-binding subunit|eukaryotic translation initiation factor 3 subunit 4|eukaryotic translation initiation factor 3, subunit 4 (delta)|eukaryotic translation initiation factor 3, subunit 4 (delta, 44 kDa)|eukaryotic translation initiation factor 3, subunit 4 (delta, 44kD); eukaryotic translation initiation factor 3 subunit p42|translation initiation factor eIF3-p44	20261110	-
+10090	66387	Nudt8	-	2310039H17Rik	MGI:MGI:1913637|Ensembl:ENSMUSG00000110949|AllianceGenome:MGI:1913637	19	19|19 A	nudix hydrolase 8	protein-coding	Nudt8	nudix hydrolase 8	O	mitochondrial coenzyme A diphosphatase NUDT8|nucleoside diphosphate-linked moiety X motif 8, mitochondrial|nudix (nucleoside diphosphate linked moiety X)-type motif 8|nudix motif 8|nudix-type motif 8	20261110	-
+10090	67065	Polr3d	-	2810426M17Rik|44kDa|BN51T|RPC4|TSBN51	MGI:MGI:1914315|Ensembl:ENSMUSG00000000776|AllianceGenome:MGI:1914315	14	14 D2|14 36.32 cM	polymerase (RNA) III (DNA directed) polypeptide D	protein-coding	Polr3d	polymerase (RNA) III (DNA directed) polypeptide D	O	DNA-directed RNA polymerase III subunit RPC4|BN51 (BHK21) temperature sensitivity complementing|DNA-directed RNA polymerase III subunit C4|DNA-directed RNA polymerase III subunit D|RNA polymerase III subunit C4	20261110	-
+10090	99899	Ifi44	-	A430056A10Rik|MTAP44|p44	MGI:MGI:2443016|Ensembl:ENSMUSG00000028037|AllianceGenome:MGI:2443016	3	3 H3|3 76.91 cM	interferon-induced protein 44	protein-coding	Ifi44	interferon-induced protein 44	O	interferon-induced protein 44|microtubule-associated protein 44	20261110	-
+10090	195726	Scml1	-	Gm1792|Gm47	MGI:MGI:2684893|Ensembl:ENSMUSG00000121874|AllianceGenome:MGI:2684893	X	X F4|X 74.15 cM	Scm polycomb group protein like 1	protein-coding	Scml1	Scm polycomb group protein like 1	O	sex comb on midleg-like protein 1|Vsex comb on midleg-like 1	20260910	-

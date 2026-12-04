@@ -1,0 +1,12 @@
+Paper: PMC<id>
+Agent: <tool, e.g. claude-code, codex, agy>
+Model: <model>
+
+- [ ] `a4b check-paper` printed `RESULT: passed` on this folder
+- [ ] No paper text in the commit beyond the quotes the format holds
+- [ ] No absolute paths or home folders in any file
+- [ ] Only files in one folder under `papers/` are changed
+
+Run log: for each main finding, entered, entered with a loss, or left out, and why.
+
+Blocked (only if you stopped): the step, one heading from docs/JOIN.md, and the reason.

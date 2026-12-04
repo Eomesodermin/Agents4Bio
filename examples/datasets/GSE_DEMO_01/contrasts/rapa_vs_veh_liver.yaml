@@ -1,0 +1,27 @@
+schema_version: "0.1"
+contrast_id: "GSE_DEMO_01.rapa_vs_veh_liver"
+dataset_id: "GSE_DEMO_01"
+question_title: "Does in vivo rapamycin suppress hepatic ATF4 targets in mouse liver?"
+variable:
+  kind: "drug"
+  target: "CHEBI:9168"
+  dose: "4 mg/kg"
+  duration: "7 days"
+variable_type: "two_group"
+group_column: "treatment"
+case_value: "rapamycin"
+reference_value: "vehicle"
+covariates: ["batch", "sex"]
+composition_marker_column: "ENSMUSG00000024621"
+donor_pool_id: "GSE_DEMO_01_mouse_cohort_1"
+shared_control_group_id: "GSE_DEMO_01_vehicle_liver"
+unit_of_replication: "animal"
+author_model_spec:
+  unit: "replicate"
+  test: "ols_log1p"
+context:
+  taxon: "NCBITaxon:10090"
+  anatomy: "UBERON:0002107"
+  model_system: "animal_in_vivo"
+  sex: "mixed"
+  age_or_stage: "16 weeks"

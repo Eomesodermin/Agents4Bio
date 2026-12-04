@@ -1,0 +1,41 @@
+=== tuberous sclerosis (MONDO:0001734) in view 'open_core' (open_core: CC BY 4.0; CC BY 4.0 (site-wide statement); CC-BY 4.0; EMA legal notice: reuse for non-commercial and commercial purposes with acknowledgement; NCBI places no restrictions on use or distribution; NLM terms and conditions, no licence agreement needed; Open Targets score (CC0 1.0), layer of its most restrictive input source; Public Data License 1.0 (PDL 1.0)) ===
+Claims: 14 in 1 papers; 6 record this disease, 6 link to it through a perturbed gene. Disease values seen: {'MONDO:0001734': 6, 'none recorded': 8}.
+Every link is proposed and every claim unverified. Disease matching: exact disease ID only: registry v1 stores no term parents, so a context recording a more specific disease does not match.
+
+1. TISSUES AFFECTED: 0 (answered by layers: none)
+  Empty in this view: 6 linked claims, none with a resolved anatomy (see unresolved.tissue)
+  No row for 6 linked claims: PMC10724693.c01 (UNRESOLVED:ventricular-subventricular zone and striatum: not a registry anatomy ID), PMC10724693.c02 (UNRESOLVED:ventricular-subventricular zone and striatum: not a registry anatomy ID), PMC10724693.c03 (UNRESOLVED:ventricular-subventricular zone and striatum: not a registry anatomy ID), PMC10724693.c04 (UNRESOLVED:ventricular-subventricular zone and striatum: not a registry anatomy ID), PMC10724693.c13 (UNRESOLVED:ventricular-subventricular zone and striatum: not a registry anatomy ID), PMC10724693.c14 (UNRESOLVED:ventricular-subventricular zone and striatum: not a registry anatomy ID)
+
+2. CELL TYPES AFFECTED: 0 (answered by layers: none)
+  Empty in this view: 6 linked claims, none with a resolved cell type (see unresolved.cell_type)
+  No row for 6 linked claims: PMC10724693.c01 (none: none recorded), PMC10724693.c02 (none: none recorded), PMC10724693.c03 (none: none recorded), PMC10724693.c04 (none: none recorded), PMC10724693.c13 (none: none recorded), PMC10724693.c14 (none: none recorded)
+
+3. GENES ASSOCIATED WITH THE DISEASE (backbone): 422 (answered by layers: open_core)
+  (top 10 and every gene with linked claims; 412 more in --json)
+  - TSC2 (ENSG00000103197): uniprot_variants (open_core), eva (open_core), eva_somatic (open_core), orphanet (open_core), uniprot_literature (open_core)
+      claim PMC10724693.c01 [subject_perturbation, proposed, ortholog_one2one, unverified, via ENSMUSG00000002496, layer open_core]
+      claim PMC10724693.c02 [subject_perturbation, proposed, ortholog_one2one, unverified, via ENSMUSG00000002496, layer open_core]
+      claim PMC10724693.c03 [subject_perturbation, proposed, ortholog_one2one, unverified, via ENSMUSG00000002496, layer open_core]
+      claim PMC10724693.c04 [subject_perturbation, proposed, ortholog_one2one, unverified, via ENSMUSG00000002496, layer open_core]
+      claim PMC10724693.c13 [subject_perturbation, proposed, ortholog_one2one, unverified, via ENSMUSG00000002496, layer open_core]
+      claim PMC10724693.c14 [subject_perturbation, proposed, ortholog_one2one, unverified, via ENSMUSG00000002496, layer open_core]
+  - TSC1 (ENSG00000165699): uniprot_variants (open_core), eva (open_core), uniprot_literature (open_core), orphanet (open_core), eva_somatic (open_core)
+  - BMP4 (ENSG00000125378): impc (open_core)
+  - IFNG (ENSG00000111537): orphanet (open_core), eva (open_core)
+  - VHL (ENSG00000134086): eva (open_core)
+  - VEGFA (ENSG00000112715): impc (open_core)
+  - NKX2-1 (ENSG00000136352): impc (open_core)
+  - FGFR2 (ENSG00000066468): impc (open_core)
+  - BCL2 (ENSG00000171791): impc (open_core)
+  - CTNNB1 (ENSG00000168036): impc (open_core)
+
+4. GENES REGULATING (what the disease gene's perturbation does, from claims): 5 (answered by layers: open_core)
+  - knockout of Tsc2 (ENSMUSG00000002496; disease gene TSC2, ortholog_one2one) increases UNRESOLVED:Eif4ebp1 (gene), direction increase: ['PMC10724693.c01', 'PMC10724693.c02'], unverified
+  - knockout of Tsc2 (ENSMUSG00000002496; disease gene TSC2, ortholog_one2one) increases UNRESOLVED:striatal hamartoma (phenotype), direction increase: ['PMC10724693.c03'], unverified
+  - knockout of Tsc2 (ENSMUSG00000002496; disease gene TSC2, ortholog_one2one) increases UNRESOLVED:primary dendrite number of striatal neurons (phenotype), direction increase: ['PMC10724693.c04'], unverified
+  - knockout of Tsc2 (ENSMUSG00000002496; disease gene TSC2, ortholog_one2one) expressed_in UNRESOLVED:Sox2-positive cells in hamartomas (phenotype), direction present: ['PMC10724693.c13'], unverified
+  - knockout of Tsc2 (ENSMUSG00000002496; disease gene TSC2, ortholog_one2one) decreases UNRESOLVED:completion of neuroprogenitor differentiation (phenotype), direction decrease: ['PMC10724693.c14'], unverified
+
+5. DRUGS ACTING ON THESE GENES OR LINKED TO THE DISEASE, WITH TARGETS (backbone): 0 (answered by layers: none)
+  Empty in this view: no drug-to-gene target row for a drug linked to MONDO:0001734 or one of its genes in view 'open_core'; the same query finds some in other views in this folder: share_alike 1, combined 20
+  Linked to the disease with no target row in this view: SIMVASTATIN (CHEMBL1064), RADIPRODIL (CHEMBL182066), CANNABIDIOL (CHEMBL190461), EVEROLIMUS (CHEMBL1908360), ASPIRIN (CHEMBL25), PROPRANOLOL (CHEMBL27), BASIMGLURANT (CHEMBL3301626), PAXALISIB (CHEMBL3813842), NABIXIMOLS (CHEMBL3833333), SIROLIMUS (CHEMBL413), CALCITRIOL (CHEMBL846)

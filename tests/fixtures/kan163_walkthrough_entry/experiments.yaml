@@ -1,0 +1,66 @@
+schema_version: "0.2"
+paper_id: "PMC_ILLUSTRATION_01"
+models:
+  - model_id: mdl_kestrelin_ko
+    taxon: NCBITaxon:10090
+    perturbations:
+      - action: knockout
+        entity: {kind: gene, label: Kestrelin-1}
+    delivery: {mode: in_culture}
+    models_disease:
+      - disease: {kind: disease, label: Veloren syndrome}
+        quote: "We used Kestrelin-1-knockout placeholder-L1 cultures as an in-dish model of Veloren syndrome."
+contexts:
+  - context_id: ctx_cultures
+    taxon: NCBITaxon:10090
+    anatomy: []
+    cell_type: []
+    cell_line: {kind: cell_line, label: placeholder-L1 cells}
+    model_system: animal_cell_line
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: null
+  - context_id: ctx_ko_model
+    taxon: NCBITaxon:10090
+    model_id: mdl_kestrelin_ko
+    anatomy: []
+    cell_type: []
+    cell_line: {kind: cell_line, label: placeholder-L1 cells}
+    model_system: animal_cell_line
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: null
+experiments:
+  - experiment_id: ILL.e01
+    locator: "Results, Figure 2A-B and Table S1"
+    assay: "UNRESOLVED:invented RNA profiling and qPCR"
+    design: controlled_laboratory_experiment
+    context_id: ctx_cultures
+    variable:
+      action: knockout
+      entity: {kind: gene, label: Kestrelin-1}
+      delivery: {mode: in_culture}
+    reported_n: 6
+    reported_unit: independent_culture
+    data_availability: {kind: deposited_accession, accession_or_file: "SYN000000"}
+    datasets:
+      - dataset_id: SYN000000
+        repository: GEO
+        use: deposited
+        described_as: "invented count matrix and Table S1 differential expression summary (6 independent cultures per group)"
+        source_kind: repository
+        locatable: true
+  - experiment_id: ILL.e02
+    locator: "Results, Figure 2C"
+    assay: "UNRESOLVED:invented fluorescence microscopy"
+    design: controlled_laboratory_experiment
+    context_id: ctx_ko_model
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: compound ZV-04}
+      dose: {value: 5, unit: uM}
+      time: {value: 24, unit: h}
+      delivery: {mode: in_culture}
+    reported_n: 6
+    reported_unit: independent_culture
+    data_availability: {kind: supplementary_table, accession_or_file: "Table_S1_vesicle_summary.tsv"}

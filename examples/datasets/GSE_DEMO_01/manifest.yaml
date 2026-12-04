@@ -1,0 +1,29 @@
+schema_version: '0.1'
+registry_version: 2026.12.ensembl-verified-v0.2
+dataset_id: GSE_DEMO_01
+taxon: NCBITaxon:10090
+modality: OBI:0001271
+declared_scale: raw_counts
+unit_of_replication: animal
+replicate_unit_evidence: repository_metadata
+sex_evidence: repository_metadata
+expected_sample_count: 20
+sources:
+- url: https://example.org/GSE_DEMO_01/sample_sheet.tsv
+  local_name: sample_sheet.tsv
+  sha256: a3f050eb2a7287a77882d1f2b90ba4b6a05dd1127ecb4cd2bb48e3153743b5dc
+  bytes: 628
+- url: https://example.org/GSE_DEMO_01/raw_counts.tsv
+  local_name: raw_counts.tsv
+  sha256: 7d112f9afb9ec582a6495a5b83d6b7330ffc36be0d0f21e487ad6375a7b9da0c
+  bytes: 3810
+exclusions: []
+positive_controls:
+- kind: perturbation_target
+  target_feature: ENSMUSG00000042406
+  group_column: treatment
+  case_value: rapamycin
+  reference_value: vehicle
+  expected_direction: decrease
+parser:
+  entrypoint: parse.py:load_dataset

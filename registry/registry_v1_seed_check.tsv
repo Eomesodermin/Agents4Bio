@@ -1,0 +1,77 @@
+id	seed_name	source_name	status
+NCBITaxon:9606	Homo sapiens		prefix_not_loaded
+NCBITaxon:10090	Mus musculus		prefix_not_loaded
+NCBITaxon:6239	Caenorhabditis elegans		prefix_not_loaded
+UBERON:0000468	multicellular organism	multicellular organism	match
+UBERON:0000178	blood	blood	match
+UBERON:0001969	blood plasma	blood plasma	match
+UBERON:0002107	liver	liver	match
+UBERON:0001134	skeletal muscle tissue	skeletal muscle tissue	match
+CL:0000182	hepatocyte	hepatocyte	match
+CL:0000091	Kupffer cell	Kupffer cell	match
+OBI:0001271	RNA-seq assay	transcription profiling by RNA sequencing assay	label_differs
+EFO:0008913	single-cell RNA sequencing	single-cell RNA sequencing	match
+OBI:0000615	mass spectrometry proteomics	protein expression profiling assay	label_differs
+OBI:0000616	western blot assay		absent_from_sources
+EFO:0009026	CRISPR knockout screen		absent_from_sources
+OBI:0002186	survival assay	electroencephalography	label_differs
+CHEBI:9168	sirolimus	sirolimus	match
+CHEBI:6801	metformin	metformin	match
+MONDO:0005359	non-alcoholic steatohepatitis	drug-induced liver injury	label_differs
+UPHENO:0001001	lifespan		prefix_not_loaded
+WBPhenotype:0000039	extended life span		prefix_not_loaded
+UniProt:P08243	ASNS_HUMAN		prefix_not_loaded
+CONCEPT:ATF4_STRESS_AXIS	ATF4 Amino-Acid Stress Transcriptional Program		prefix_not_loaded
+DEF:ATF4_MEAN_Z_V1	Replicate-level mean z-scored ATF4 target expression		prefix_not_loaded
+SIG:ATF4_TARGETS_V1	Canonical ATF4 target gene set v1		prefix_not_loaded
+ENSMUSG00000042406	Atf4	Atf4	match
+ENSMUSG00000029752	Asns	Asns	match
+ENSMUSG00000038508	Gdf15	Gdf15	match
+ENSMUSG00000030827	Fgf21	Fgf21	match
+ENSMUSG00000025583	Rptor	Rptor	match
+ENSMUSG00000029368	Alb	Alb	match
+ENSMUSG00000024621	Csf1r	Csf1r	match
+ENSMUSG00000086503	Xist	Xist	match
+ENSMUSG00000069045	Ddx3y	Ddx3y	match
+ENSMUSG00000025902	Sox17	Sox17	match
+ENSMUSG00000021250	Fos	Fos	match
+ENSMUSG00000040010	Slc7a5	Slc7a5	match
+ENSMUSG00000029580	Actb	Actb	match
+ENSMUSG00000057666	Gapdh	Gapdh	match
+ENSMUSG00000060802	B2m	B2m	match
+ENSMUSG00000074129	Rpl13a	Rpl13a	match
+ENSMUSG00000025630	Hprt1	Hprt1	match
+ENSMUSG00000014767	Tbp	Tbp	match
+ENSMUSG00000071866	Ppia	Ppia	match
+ENSMUSG00000062070	Pgk1	Pgk1	match
+ENSMUSG00000021577	Sdha	Sdha	match
+ENSMUSG00000022285	Ywhaz	Ywhaz	match
+ENSMUSG00000008348	Ubc	Ubc	match
+ENSMUSG00000032126	Hmbs	Hmbs	match
+ENSMUSG00000022797	Tfrc	Tfrc	match
+ENSMUSG00000025534	Gusb	Gusb	match
+ENSMUSG00000005198	Polr2a	Polr2a	match
+ENSMUSG00000037742	Eef1a1	Eef1a1	match
+ENSMUSG00000028307	Aldob	Aldob	match
+ENSMUSG00000025991	Cps1	Cps1	match
+ENSMUSG00000032081	Apoc3	Apoc3	match
+ENSMUSG00000061808	Ttr	Ttr	match
+ENSMUSG00000033831	Fgb	Fgb	match
+ENSMUSG00000066366	Serpina1a	Serpina1a	match
+ENSMUSG00000025479	Cyp2e1	Cyp2e1	match
+ENSMUSG00000026473	Glul	Glul	match
+ENSMUSG00000027513	Pck1	Pck1	match
+ENSMUSG00000025153	Fasn	Fasn	match
+ENSMUSG00000020532	Acaca	Acaca	match
+ENSMUSG00000037071	Scd1	Scd1	match
+ENSMUSG00000022383	Ppara	Ppara	match
+ENSMUSG00000017950	Hnf4a	Hnf4a	match
+ENSMUSG00000034957	Cebpa	Cebpa	match
+ENSG00000128272	ATF4	ATF4	match
+ENSG00000070669	ASNS	ASNS	match
+ENSG00000103257	SLC7A5	SLC7A5	match
+ENSG00000229807	XIST	XIST	match
+ENSG00000129824	RPS4Y1	RPS4Y1	match
+WBGene00000898	daf-2		prefix_not_loaded
+WBGene00000912	daf-16		prefix_not_loaded
+WBGene00000221	atf-4		prefix_not_loaded

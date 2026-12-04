@@ -1,0 +1,482 @@
+registry_version: 2026.12.ensembl-verified-v0.2
+generated_by: scripts/build_seed_registry.py
+sex_marker_defaults:
+  NCBITaxon:10090:
+    female_marker: ENSMUSG00000086503
+    male_marker: ENSMUSG00000069045
+  NCBITaxon:9606:
+    female_marker: ENSG00000229807
+    male_marker: ENSG00000129824
+terms:
+- id: NCBITaxon:9606
+  type: taxon
+  name: Homo sapiens
+  synonyms:
+  - human
+- id: NCBITaxon:10090
+  type: taxon
+  name: Mus musculus
+  synonyms:
+  - mouse
+  - C57BL/6J
+- id: NCBITaxon:6239
+  type: taxon
+  name: Caenorhabditis elegans
+  synonyms:
+  - worm
+  - C. elegans
+  - N2
+- id: UBERON:0000468
+  type: anatomy
+  name: multicellular organism
+  synonyms:
+  - whole organism
+  - whole body
+- id: UBERON:0000178
+  type: anatomy
+  name: blood
+  synonyms:
+  - whole blood
+- id: UBERON:0001969
+  type: anatomy
+  name: blood plasma
+  synonyms:
+  - plasma
+- id: UBERON:0002107
+  type: anatomy
+  name: liver
+  synonyms:
+  - hepatic tissue
+- id: UBERON:0001134
+  type: anatomy
+  name: skeletal muscle tissue
+  synonyms:
+  - skeletal muscle
+- id: CL:0000182
+  type: cell_type
+  name: hepatocyte
+  synonyms:
+  - parenchymal liver cell
+- id: CL:0000091
+  type: cell_type
+  name: Kupffer cell
+  synonyms:
+  - hepatic macrophage
+- id: OBI:0001271
+  type: assay
+  name: RNA-seq assay
+  synonyms:
+  - bulk RNA-seq
+- id: EFO:0008913
+  type: assay
+  name: single-cell RNA sequencing
+  synonyms:
+  - scRNA-seq
+- id: OBI:0000615
+  type: assay
+  name: mass spectrometry proteomics
+  synonyms:
+  - LC-MS/MS proteomics
+  - DIA proteomics
+- id: OBI:0000616
+  type: assay
+  name: western blot assay
+  synonyms:
+  - immunoblot
+  - Western blot
+- id: EFO:0009026
+  type: assay
+  name: CRISPR knockout screen
+  synonyms:
+  - CRISPR screen
+- id: OBI:0002186
+  type: assay
+  name: survival assay
+  synonyms:
+  - lifespan assay
+- id: CHEBI:9168
+  type: chemical
+  name: sirolimus
+  synonyms:
+  - rapamycin
+- id: CHEBI:6801
+  type: chemical
+  name: metformin
+  synonyms: []
+- id: MONDO:0005359
+  type: disease
+  name: non-alcoholic steatohepatitis
+  synonyms:
+  - MASH
+  - NASH
+- id: UPHENO:0001001
+  type: phenotype
+  name: lifespan
+  synonyms:
+  - longevity
+  - median survival
+- id: WBPhenotype:0000039
+  type: phenotype
+  name: extended life span
+  synonyms:
+  - worm lifespan extension
+- id: UniProt:P08243
+  type: protein
+  taxon: NCBITaxon:9606
+  name: ASNS_HUMAN
+  synonyms:
+  - human ASNS protein
+- id: CONCEPT:ATF4_STRESS_AXIS
+  type: concept
+  name: ATF4 Amino-Acid Stress Transcriptional Program
+  synonyms: []
+- id: DEF:ATF4_MEAN_Z_V1
+  type: operational_definition
+  name: Replicate-level mean z-scored ATF4 target expression
+  synonyms: []
+- id: SIG:ATF4_TARGETS_V1
+  type: signature
+  name: Canonical ATF4 target gene set v1
+  synonyms: []
+- id: ENSMUSG00000042406
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Atf4
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000029752
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Asns
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000038508
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Gdf15
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000030827
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Fgf21
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000025583
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Rptor
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000029368
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Alb
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000024621
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Csf1r
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000086503
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Xist
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000069045
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Ddx3y
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000025902
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Sox17
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000021250
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Fos
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000040010
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Slc7a5
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000029580
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Actb
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000057666
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Gapdh
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000060802
+  type: gene
+  taxon: NCBITaxon:10090
+  name: B2m
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000074129
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Rpl13a
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000025630
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Hprt1
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000014767
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Tbp
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000071866
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Ppia
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000062070
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Pgk1
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000021577
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Sdha
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000022285
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Ywhaz
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000008348
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Ubc
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000032126
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Hmbs
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000022797
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Tfrc
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000025534
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Gusb
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000005198
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Polr2a
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000037742
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Eef1a1
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000028307
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Aldob
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000025991
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Cps1
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000032081
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Apoc3
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000061808
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Ttr
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000033831
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Fgb
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000066366
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Serpina1a
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000025479
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Cyp2e1
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000026473
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Glul
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000027513
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Pck1
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000025153
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Fasn
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000020532
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Acaca
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000037071
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Scd1
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000022383
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Ppara
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000017950
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Hnf4a
+  assembly: GRCm39
+  synonyms: []
+- id: ENSMUSG00000034957
+  type: gene
+  taxon: NCBITaxon:10090
+  name: Cebpa
+  assembly: GRCm39
+  synonyms: []
+- id: ENSG00000128272
+  type: gene
+  taxon: NCBITaxon:9606
+  name: ATF4
+  assembly: GRCh38
+  synonyms: []
+- id: ENSG00000070669
+  type: gene
+  taxon: NCBITaxon:9606
+  name: ASNS
+  assembly: GRCh38
+  synonyms: []
+- id: ENSG00000103257
+  type: gene
+  taxon: NCBITaxon:9606
+  name: SLC7A5
+  assembly: GRCh38
+  synonyms: []
+- id: ENSG00000229807
+  type: gene
+  taxon: NCBITaxon:9606
+  name: XIST
+  assembly: GRCh38
+  synonyms: []
+- id: ENSG00000129824
+  type: gene
+  taxon: NCBITaxon:9606
+  name: RPS4Y1
+  assembly: GRCh38
+  synonyms: []
+- id: WBGene00000898
+  type: gene
+  taxon: NCBITaxon:6239
+  name: daf-2
+  assembly: WBcel235
+  synonyms: []
+- id: WBGene00000912
+  type: gene
+  taxon: NCBITaxon:6239
+  name: daf-16
+  assembly: WBcel235
+  synonyms: []
+- id: WBGene00000221
+  type: gene
+  taxon: NCBITaxon:6239
+  name: atf-4
+  assembly: WBcel235
+  synonyms:
+  - atf-5
+  - T04C10.4
+relations:
+- subject: ENSMUSG00000029752
+  predicate: ortholog_of
+  object: ENSG00000070669
+  cardinality: '1:1'
+  source: Ensembl/DIOPT
+- subject: ENSMUSG00000042406
+  predicate: ortholog_of
+  object: ENSG00000128272
+  cardinality: '1:1'
+  source: Ensembl/DIOPT
+- subject: WBGene00000221
+  predicate: ortholog_of
+  object: ENSMUSG00000042406
+  cardinality: '1:1'
+  source: Ensembl/DIOPT
+- subject: ENSG00000070669
+  predicate: encodes
+  object: UniProt:P08243
+  cardinality: '1:1'
+  source: UniProt
+- subject: CL:0000182
+  predicate: part_of
+  object: UBERON:0002107
+  source: UBERON
+- subject: WBPhenotype:0000039
+  predicate: phenotype_equivalent
+  object: UPHENO:0001001
+  source: uPheno
+- subject: DEF:ATF4_MEAN_Z_V1
+  predicate: operationalizes
+  object: CONCEPT:ATF4_STRESS_AXIS
+  source: a4b
+specificity_priors: {}

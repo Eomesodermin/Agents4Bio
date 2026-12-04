@@ -1,0 +1,9 @@
+## file: Compara.116.protein_default.homologies.tsv.gz (mus_musculus directory; header line, then the lines for the genes the tests use)
+gene_stable_id	protein_stable_id	species	identity	homology_type	homology_gene_stable_id	homology_protein_stable_id	homology_species	homology_identity	dn	ds	goc_score	wga_coverage	is_high_confidence	homology_id
+ENSMUSG00000001729	ENSMUSP00000001780	mus_musculus	98.3333	ortholog_one2one	ENSG00000142208	ENSP00000497822	homo_sapiens	98.3333	NULL	NULL	100	100.00	1	90202813
+ENSMUSG00000002496	ENSMUSP00000153869	mus_musculus	91.4286	ortholog_one2one	ENSG00000103197	ENSP00000219476	homo_sapiens	90.3154	NULL	NULL	100	100.00	1	90204050
+ENSMUSG00000028991	ENSMUSP00000099510	mus_musculus	98.9408	ortholog_one2one	ENSG00000198793	ENSP00000354558	homo_sapiens	98.9408	NULL	NULL	100	100.00	1	90204288
+ENSMUSG00000025583	ENSMUSP00000026671	mus_musculus	96.6292	ortholog_one2one	ENSG00000141564	ENSP00000307272	homo_sapiens	96.6292	NULL	NULL	100	100.00	1	90206871
+ENSMUSG00000000308	ENSMUSP00000000317	mus_musculus	96.6507	ortholog_one2many	ENSG00000237289	ENSP00000413255	homo_sapiens	96.8825	NULL	NULL	100	100.00	1	90210471
+ENSMUSG00000000308	ENSMUSP00000000317	mus_musculus	96.6507	ortholog_one2many	ENSG00000223572	ENSP00000406577	homo_sapiens	96.8825	NULL	NULL	75	92.20	1	90210472
+ENSMUSG00000026812	ENSMUSP00000188709	mus_musculus	87.4138	ortholog_one2one	ENSG00000165699	ENSP00000298552	homo_sapiens	87.1134	NULL	NULL	100	100.00	1	90214233

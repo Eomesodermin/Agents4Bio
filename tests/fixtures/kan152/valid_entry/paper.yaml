@@ -1,0 +1,14 @@
+schema_version: "0.2"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC_FIXTURE_KAN152"
+kind: research
+title: "Fixture entry for the additions made after the first pilot"
+year: 2026
+journal: null
+access_status: "closed_access"
+license: null
+retracted: false
+provenance:
+  contributor: "kan152_fixture"
+  agent: "a4b"
+  model: "none"

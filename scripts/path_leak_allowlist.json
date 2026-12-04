@@ -1,0 +1,66 @@
+{
+  "version": 2,
+  "allowed_lines": [
+    {
+      "path": "docs/prior_art_indra_emmaa.md",
+      "sha256": "9e8f0e5d0235a6b38a6523037be945716d3eefc8a9a5aed294378000b5654e4e",
+      "reason": "verbatim third-party BSD license quote"
+    }
+  ],
+  "expected_skips": [
+    {
+      "path": "examples/concepts",
+      "sha256": "fb811e3c82686c03be98c61a603f85a1db1d76e7b0fb81c6101a4219ea075858",
+      "symlink": true,
+      "reason": "demo symlink to repository concepts directory"
+    },
+    {
+      "path": "examples/registry",
+      "sha256": "a9147d91c7a26ed64a70bf13339b6df95b694eecb64bb6e0cf78e7ac497252f8",
+      "symlink": true,
+      "reason": "demo symlink to repository registry directory"
+    },
+    {
+      "path": "examples/schema",
+      "sha256": "188c834ae53b8f7225fb91d465c6ca075940294d9d16974609af742d6f47e139",
+      "symlink": true,
+      "reason": "demo symlink to repository schema directory"
+    },
+    {
+      "path": "examples/signatures",
+      "sha256": "7c9255e7ef387d75837bb89fbc860a78a3cc58dad440dac470bf3eee2cfb7e65",
+      "symlink": true,
+      "reason": "demo symlink to repository signatures directory"
+    },
+    {
+      "path": "tests/data/demo_reference/GSE_DEMO_01.rapa_vs_veh_liver.parquet",
+      "sha256": "d073e49e7e187c2caba45cee83cc4b87fe6ace055c3c516ed615fb37d086a553",
+      "symlink": false,
+      "reason": "synthetic demo expression reference parquet fixture"
+    },
+    {
+      "path": "tests/fixtures/kan109_gene_summary.txt.gz",
+      "sha256": "2000e70e69b7182e09991048144d52d6f44a49968e2545c96595b5f8fca79514",
+      "symlink": false,
+      "reason": "synthetic non-UTF-8 Latin-1 Excel-corrupted gene summary test fixture"
+    },
+    {
+      "path": "web/assets/fonts/Inter-latin.woff2",
+      "sha256": "f052ee44c3728dfd23aba8a4567150bc314d23903026fbb6ad089422c2df56af",
+      "symlink": false,
+      "reason": "SIL Open Font License variable Latin subset WOFF2 font"
+    },
+    {
+      "path": "web/assets/fonts/JetBrainsMono-latin.woff2",
+      "sha256": "d8188600846f4100acc72730c0576d8abca97ae837c2dbf188362df2fa785d82",
+      "symlink": false,
+      "reason": "SIL Open Font License variable Latin subset WOFF2 font"
+    },
+    {
+      "path": "web/assets/fonts/Newsreader-latin.woff2",
+      "sha256": "1d90689c09f33ebf0b19f294047d9a21767bb3d505012eb75d88e303ac94c8ef",
+      "symlink": false,
+      "reason": "SIL Open Font License variable Latin subset WOFF2 font"
+    }
+  ]
+}

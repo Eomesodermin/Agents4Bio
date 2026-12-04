@@ -1,0 +1,277 @@
+{
+ "disease_id": "MONDO_0001734",
+ "api_url": "https://api.platform.opentargets.org/api/v4/graphql",
+ "api_version": "26.9.0",
+ "release": "26.09",
+ "fetched_at": "2026-12-02T01:58:26+00:00",
+ "enable_indirect": true,
+ "top_n": 3,
+ "evidence_per_source": 2,
+ "max_rows": 3000,
+ "paging": "one page per list: paging over tied scores returned overlapping pages on 2026-12-01",
+ "pause_s": 1.0,
+ "user_agent": "Python-urllib/3",
+ "n_requests": 24,
+ "top_genes": [
+  "ENSG00000103197",
+  "ENSG00000165699",
+  "ENSG00000088832"
+ ],
+ "requests": [
+  {
+   "kind": "meta",
+   "file": "meta.json",
+   "variables": {}
+  },
+  {
+   "kind": "associations",
+   "file": "associations.json",
+   "variables": {
+    "id": "MONDO_0001734",
+    "index": 0,
+    "size": 3000
+   }
+  },
+  {
+   "kind": "drugs",
+   "file": "drugs.json",
+   "variables": {
+    "id": "MONDO_0001734"
+   }
+  },
+  {
+   "kind": "evidence",
+   "file": "evidence_ENSG00000103197_europepmc.json",
+   "variables": {
+    "id": "MONDO_0001734",
+    "gene": "ENSG00000103197",
+    "ds": "europepmc",
+    "size": 2
+   }
+  },
+  {
+   "kind": "evidence",
+   "file": "evidence_ENSG00000103197_eva.json",
+   "variables": {
+    "id": "MONDO_0001734",
+    "gene": "ENSG00000103197",
+    "ds": "eva",
+    "size": 2
+   }
+  },
+  {
+   "kind": "evidence",
+   "file": "evidence_ENSG00000103197_eva_somatic.json",
+   "variables": {
+    "id": "MONDO_0001734",
+    "gene": "ENSG00000103197",
+    "ds": "eva_somatic",
+    "size": 2
+   }
+  },
+  {
+   "kind": "evidence",
+   "file": "evidence_ENSG00000103197_gene2phenotype.json",
+   "variables": {
+    "id": "MONDO_0001734",
+    "gene": "ENSG00000103197",
+    "ds": "gene2phenotype",
+    "size": 2
+   }
+  },
+  {
+   "kind": "evidence",
+   "file": "evidence_ENSG00000103197_genomics_england.json",
+   "variables": {
+    "id": "MONDO_0001734",
+    "gene": "ENSG00000103197",
+    "ds": "genomics_england",
+    "size": 2
+   }
+  },
+  {
+   "kind": "evidence",
+   "file": "evidence_ENSG00000103197_orphanet.json",
+   "variables": {
+    "id": "MONDO_0001734",
+    "gene": "ENSG00000103197",
+    "ds": "orphanet",
+    "size": 2
+   }
+  },
+  {
+   "kind": "evidence",
+   "file": "evidence_ENSG00000103197_uniprot_literature.json",
+   "variables": {
+    "id": "MONDO_0001734",
+    "gene": "ENSG00000103197",
+    "ds": "uniprot_literature",
+    "size": 2
+   }
+  },
+  {
+   "kind": "evidence",
+   "file": "evidence_ENSG00000103197_uniprot_variants.json",
+   "variables": {
+    "id": "MONDO_0001734",
+    "gene": "ENSG00000103197",
+    "ds": "uniprot_variants",
+    "size": 2
+   }
+  },
+  {
+   "kind": "expression",
+   "file": "expression_ENSG00000103197.json",
+   "variables": {
+    "gene": "ENSG00000103197",
+    "index": 0,
+    "size": 3000
+   }
+  },
+  {
+   "kind": "evidence",
+   "file": "evidence_ENSG00000165699_europepmc.json",
+   "variables": {
+    "id": "MONDO_0001734",
+    "gene": "ENSG00000165699",
+    "ds": "europepmc",
+    "size": 2
+   }
+  },
+  {
+   "kind": "evidence",
+   "file": "evidence_ENSG00000165699_eva.json",
+   "variables": {
+    "id": "MONDO_0001734",
+    "gene": "ENSG00000165699",
+    "ds": "eva",
+    "size": 2
+   }
+  },
+  {
+   "kind": "evidence",
+   "file": "evidence_ENSG00000165699_eva_somatic.json",
+   "variables": {
+    "id": "MONDO_0001734",
+    "gene": "ENSG00000165699",
+    "ds": "eva_somatic",
+    "size": 2
+   }
+  },
+  {
+   "kind": "evidence",
+   "file": "evidence_ENSG00000165699_gene2phenotype.json",
+   "variables": {
+    "id": "MONDO_0001734",
+    "gene": "ENSG00000165699",
+    "ds": "gene2phenotype",
+    "size": 2
+   }
+  },
+  {
+   "kind": "evidence",
+   "file": "evidence_ENSG00000165699_genomics_england.json",
+   "variables": {
+    "id": "MONDO_0001734",
+    "gene": "ENSG00000165699",
+    "ds": "genomics_england",
+    "size": 2
+   }
+  },
+  {
+   "kind": "evidence",
+   "file": "evidence_ENSG00000165699_orphanet.json",
+   "variables": {
+    "id": "MONDO_0001734",
+    "gene": "ENSG00000165699",
+    "ds": "orphanet",
+    "size": 2
+   }
+  },
+  {
+   "kind": "evidence",
+   "file": "evidence_ENSG00000165699_uniprot_literature.json",
+   "variables": {
+    "id": "MONDO_0001734",
+    "gene": "ENSG00000165699",
+    "ds": "uniprot_literature",
+    "size": 2
+   }
+  },
+  {
+   "kind": "evidence",
+   "file": "evidence_ENSG00000165699_uniprot_variants.json",
+   "variables": {
+    "id": "MONDO_0001734",
+    "gene": "ENSG00000165699",
+    "ds": "uniprot_variants",
+    "size": 2
+   }
+  },
+  {
+   "kind": "expression",
+   "file": "expression_ENSG00000165699.json",
+   "variables": {
+    "gene": "ENSG00000165699",
+    "index": 0,
+    "size": 3000
+   }
+  },
+  {
+   "kind": "evidence",
+   "file": "evidence_ENSG00000088832_clinical_precedence.json",
+   "variables": {
+    "id": "MONDO_0001734",
+    "gene": "ENSG00000088832",
+    "ds": "clinical_precedence",
+    "size": 2
+   }
+  },
+  {
+   "kind": "evidence",
+   "file": "evidence_ENSG00000088832_europepmc.json",
+   "variables": {
+    "id": "MONDO_0001734",
+    "gene": "ENSG00000088832",
+    "ds": "europepmc",
+    "size": 2
+   }
+  },
+  {
+   "kind": "expression",
+   "file": "expression_ENSG00000088832.json",
+   "variables": {
+    "gene": "ENSG00000088832",
+    "index": 0,
+    "size": 3000
+   }
+  }
+ ],
+ "sha256": {
+  "meta.json": "57da9a3127b816f8dddfd61d8b584f0c43b8110178d39a4a265d79086831071f",
+  "associations.json": "55a65a1643a22c25dc011a68edfb7f31394b4c9cbb9b3c756136878a67a3ec28",
+  "drugs.json": "e3ccda355e2ecb3ef46dcf1a1738cf2575b8716f16cca2cb06ece6da34cab918",
+  "evidence_ENSG00000103197_europepmc.json": "9d8db8372635f49bafe18ab988483f468de603cda9acc53423b51746802a1888",
+  "evidence_ENSG00000103197_eva.json": "ef28e3c9157c1253a1184dc29b8df5b7cee2e0f4d6db3d5dc107bea23eda4caf",
+  "evidence_ENSG00000103197_eva_somatic.json": "bd2ae53f59d32a53205f69d94fbecf2773607fbd9c99b10bcb89ca5d40bdb6c4",
+  "evidence_ENSG00000103197_gene2phenotype.json": "eca3ecf4f41b7e98dad749f5a1d4144f7a787605ba16afbfab65688c155e2aa8",
+  "evidence_ENSG00000103197_genomics_england.json": "617485eeef55f679c729d6d216ed0ee82916691c8f8198bf5b0838fb55b4a96e",
+  "evidence_ENSG00000103197_orphanet.json": "4cec0c953e511c403dd80880bd9f3e4af01f518acb1cbfbda4e55220799339f2",
+  "evidence_ENSG00000103197_uniprot_literature.json": "636fedab7737de84bbcec945ddf803b3a028e4ae14d4b9768214b62112e2a3bc",
+  "evidence_ENSG00000103197_uniprot_variants.json": "54b6558b9396921db478d57ea46e7faf0bf33bb37c8f5e54189ff344ceea368c",
+  "expression_ENSG00000103197.json": "2509c9a6e696b93c20c192ad4d6a33a5636e9151c20cecad33e4e9ebb1e6548a",
+  "evidence_ENSG00000165699_europepmc.json": "5ef121f2466e0098a625f4b3cbae98d0fc9871930e1e8f3f4870cdf294f2449a",
+  "evidence_ENSG00000165699_eva.json": "c9a65fd8e7b450d00e5e64795719ff7207f942daf72d83b14d3d1995f2faeed6",
+  "evidence_ENSG00000165699_eva_somatic.json": "e281290c78d0d03fd1162f8d58d1f650ccb3054fe9032ba7ccc0756e66907a72",
+  "evidence_ENSG00000165699_gene2phenotype.json": "7bfa31301e1c2f96071d0be728d4736f074ebf1e09653444a7615e961534a065",
+  "evidence_ENSG00000165699_genomics_england.json": "b42c3c4deebd001eaeaf1be5d2c5c1e0b6f763217a3a163551a9e9406556230c",
+  "evidence_ENSG00000165699_orphanet.json": "39c125567717973fcc400f2552c9f6eb98958e689cd1f3b829cea275f26c7f95",
+  "evidence_ENSG00000165699_uniprot_literature.json": "441b719c363c50473b1789202b32aaab23dcf80712821b48bd2cce738e276458",
+  "evidence_ENSG00000165699_uniprot_variants.json": "31710e5a5bb6d4a7a371095a3489683ce0daa96cfce411ce3c609be22edc6327",
+  "expression_ENSG00000165699.json": "c6360590c891ee719a35854cfaa6a5325de1813eadbcce8d0e2528783e8bdf30",
+  "evidence_ENSG00000088832_clinical_precedence.json": "68980f03ef779f0867ea51e94bd7e39fdd3cbbc75030bf120fc20a2bea54ff54",
+  "evidence_ENSG00000088832_europepmc.json": "fc8ec77200932073864c09c4e8c656a74333aed8eb380b84b2e4ef9a79121ac9",
+  "expression_ENSG00000088832.json": "ff176c62e6db1839c3795e19226610acf1e884478e55be35eecb43531f4fcd8f"
+ },
+ "fixture_note": "Trimmed from a real fetch on 2026-12-01 for tests: top 20 associations, first report per provider per drug, up to 6 expression rows per source and cell-type flag plus one row without a median; counts set to the rows kept."
+}

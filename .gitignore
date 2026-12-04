@@ -1,0 +1,32 @@
+# Python bytecode & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Compiled databases, HPC caches & local vector outputs
+compiled/
+raw_cache/
+vectors/
+*.duckdb
+*.duckdb.wal
+*.sqlite
+*.sqlite3
+
+# HPC / Slurm logs
+slurm-*.out
+slurm-*.err
+hpc/config.yaml
+
+# OS / Editor
+.DS_Store
+.pytest_cache/
+
+# Registry v1 index, external taxonomy dump, and build logs
+registry/build/
+registry/registry_v1_taxonomy.jsonl.gz
+logs/

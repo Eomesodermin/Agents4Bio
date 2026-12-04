@@ -1,0 +1,1887 @@
+built: '2026-12-02'
+builder: scripts/build_registry_v1.py
+sources:
+- key: ensembl_gtf_human
+  url: https://ftp.ensembl.org/pub/release-116/gtf/homo_sapiens/Homo_sapiens.GRCh38.116.gtf.gz
+  file: Homo_sapiens.GRCh38.116.gtf.gz
+  bytes: 141121632
+  sha256: ed992f0eac7197d9627bda618f8f831ba355c95bd5d0796af785387d462828b6
+  retrieved: '2026-12-01'
+  release: Ensembl 116 (GRCh38)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: sum
+    value: '49151'
+    listing: https://ftp.ensembl.org/pub/release-116/gtf/homo_sapiens/CHECKSUMS
+  counts:
+    genes: 78941
+    genes_without_symbol_named_by_id: 35483
+- key: ensembl_uniprot_human
+  url: https://ftp.ensembl.org/pub/release-116/tsv/homo_sapiens/Homo_sapiens.GRCh38.116.uniprot.tsv.gz
+  file: Homo_sapiens.GRCh38.116.uniprot.tsv.gz
+  bytes: 2124003
+  sha256: f1e26db23b0771f7a5778067af20683de63d863b1c0834aa564d5d036ec85864
+  retrieved: '2026-12-01'
+  release: Ensembl 116
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: sum
+    value: '362'
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/homo_sapiens/CHECKSUMS
+  counts:
+    swissprot_links: 19442
+- key: ncbi_gene_info_human
+  url: https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Mammalia/Homo_sapiens.gene_info.gz
+  file: Homo_sapiens.gene_info.gz
+  bytes: 5177467
+  sha256: ce92d44555947c177c93f90daa22f4fd5b13d48292bd84252d42c74ed410a81b
+  retrieved: '2026-12-01'
+  release: unversioned daily file; see retrieved and sha256
+  licence: NCBI places no restrictions on use or distribution (submitters may hold
+    rights)
+  licence_source: https://www.ncbi.nlm.nih.gov/home/about/policies/
+  licence_checked: '2026-12-02'
+  counts:
+    records: 194135
+    ensembl_links: 38548
+    records_without_ensembl_xref: 155620
+- key: compara_protein_human
+  url: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/homo_sapiens/Compara.116.protein_default.homologies.tsv.gz
+  file: Compara.116.protein_default.homologies.tsv.gz
+  bytes: 109478724
+  sha256: fc101ab6e90966091064e5f2e695e46da50d9bc50f4543340ded7d0ccd6e7933
+  retrieved: '2026-12-01'
+  release: Ensembl 116 (Compara)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: md5
+    value: 59857f48bbbdf6812999d58d7a24ccc4
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/homo_sapiens/MD5SUM
+  counts:
+    rows: 3878214
+    budding_yeast_human_rows: 6808
+    budding_yeast_pairs_kept: 6808
+    c_elegans_human_rows: 23982
+    c_elegans_pairs_kept: 23982
+    pig_human_rows: 20324
+    pig_pairs_kept: 20324
+    zebrafish_human_rows: 20375
+    zebrafish_pairs_kept: 20375
+    rhesus_macaque_human_rows: 18705
+    rhesus_macaque_pairs_kept: 18705
+    dog_human_rows: 20279
+    dog_pairs_kept: 20279
+    chicken_human_rows: 16858
+    chicken_pairs_kept: 16858
+    xenopus_tropicalis_human_rows: 16556
+    xenopus_tropicalis_pairs_kept: 16556
+    fruit_fly_human_rows: 20409
+    fruit_fly_pairs_kept: 20409
+    cow_human_rows: 20450
+    cow_pairs_kept: 20450
+    rat_human_rows: 22105
+    rat_pairs_kept: 22105
+- key: compara_ncrna_human
+  url: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/homo_sapiens/Compara.116.ncrna_default.homologies.tsv.gz
+  file: Compara.116.ncrna_default.homologies.tsv.gz
+  bytes: 32631578
+  sha256: 1b25f3e4d94d21b37122d5f894b689129231c36eac2d573ff9b92c361a3e20c0
+  retrieved: '2026-12-01'
+  release: Ensembl 116 (Compara)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: md5
+    value: 8826429ff04d2b174a589b57073c0a1f
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/homo_sapiens/MD5SUM
+  counts:
+    rows: 1894014
+    budding_yeast_human_rows: 11
+    budding_yeast_pairs_kept: 11
+    c_elegans_human_rows: 7
+    c_elegans_pairs_kept: 7
+    pig_human_rows: 1441
+    pig_pairs_kept: 1441
+    zebrafish_human_rows: 527
+    zebrafish_pairs_kept: 527
+    rhesus_macaque_human_rows: 4494
+    rhesus_macaque_pairs_kept: 4494
+    dog_human_rows: 1915
+    dog_pairs_kept: 1915
+    chicken_human_rows: 651
+    chicken_pairs_kept: 651
+    xenopus_tropicalis_human_rows: 1186
+    xenopus_tropicalis_pairs_kept: 1186
+    fruit_fly_human_rows: 26
+    fruit_fly_pairs_kept: 26
+    cow_human_rows: 1846
+    cow_pairs_kept: 1846
+    rat_human_rows: 1896
+    rat_pairs_kept: 1896
+- key: ensembl_gtf_mouse
+  url: https://ftp.ensembl.org/pub/release-116/gtf/mus_musculus/Mus_musculus.GRCm39.116.gtf.gz
+  file: Mus_musculus.GRCm39.116.gtf.gz
+  bytes: 107856522
+  sha256: 5c29fd9e3157cf40fdbbf76ab25bfe7f79aa61313e0b672664ddb0cb251c02e1
+  retrieved: '2026-12-01'
+  release: Ensembl 116 (GRCm39)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: sum
+    value: '42607'
+    listing: https://ftp.ensembl.org/pub/release-116/gtf/mus_musculus/CHECKSUMS
+  counts:
+    genes: 78348
+    genes_without_symbol_named_by_id: 551
+- key: ensembl_uniprot_mouse
+  url: https://ftp.ensembl.org/pub/release-116/tsv/mus_musculus/Mus_musculus.GRCm39.116.uniprot.tsv.gz
+  file: Mus_musculus.GRCm39.116.uniprot.tsv.gz
+  bytes: 1164777
+  sha256: 19b91eefd8cc3946a47c092a69ec065f1f2304a08927d91efd1f61c7840c6f91
+  retrieved: '2026-12-01'
+  release: Ensembl 116
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: sum
+    value: '4997'
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/mus_musculus/CHECKSUMS
+  counts:
+    swissprot_links: 15817
+- key: ncbi_gene_info_mouse
+  url: https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Mammalia/Mus_musculus.gene_info.gz
+  file: Mus_musculus.gene_info.gz
+  bytes: 3937732
+  sha256: 84461dd88f5d270c503f44d80e6fd2039a8026548c8ced0b5875e14354eb7238
+  retrieved: '2026-12-01'
+  release: unversioned daily file; see retrieved and sha256
+  licence: NCBI places no restrictions on use or distribution (submitters may hold
+    rights)
+  licence_source: https://www.ncbi.nlm.nih.gov/home/about/policies/
+  licence_checked: '2026-12-02'
+  counts:
+    records: 112313
+    ensembl_links: 34958
+    records_without_ensembl_xref: 77392
+- key: compara_protein_mouse
+  url: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/mus_musculus/Compara.116.protein_default.homologies.tsv.gz
+  file: Compara.116.protein_default.homologies.tsv.gz
+  bytes: 111917367
+  sha256: 5ebd0a7bd141840da13d3d4275ae7050d82e894674cb418f30d5570321bf1e0d
+  retrieved: '2026-12-01'
+  release: Ensembl 116 (Compara)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: md5
+    value: 8f9870f0f12ece5032f8e62117de9924
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/mus_musculus/MD5SUM
+  counts:
+    rows: 4522853
+    mouse_human_rows: 23764
+    mouse_pairs_kept: 23764
+- key: compara_ncrna_mouse
+  url: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/mus_musculus/Compara.116.ncrna_default.homologies.tsv.gz
+  file: Compara.116.ncrna_default.homologies.tsv.gz
+  bytes: 15521976
+  sha256: 09fd883a57883a04b94bf1196bdef5ac220bf0fd2c187edecfd624dd57d7fe96
+  retrieved: '2026-12-01'
+  release: Ensembl 116 (Compara)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: md5
+    value: 3bb66cb6886194e5e68cad8e4b1a094a
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/mus_musculus/MD5SUM
+  counts:
+    rows: 1018187
+    mouse_human_rows: 2024
+    mouse_pairs_kept: 2024
+- key: ensembl_gtf_rat
+  url: https://ftp.ensembl.org/pub/release-116/gtf/rattus_norvegicus/Rattus_norvegicus.GRCr8.116.gtf.gz
+  file: Rattus_norvegicus.GRCr8.116.gtf.gz
+  bytes: 23181146
+  sha256: e025aa7eeefa74e896fdfdf760d01166d8e3ba9d99ba1de2f1b004925f41d338
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (GRCr8)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: sum
+    value: '48460'
+    listing: https://ftp.ensembl.org/pub/release-116/gtf/rattus_norvegicus/CHECKSUMS
+  counts:
+    genes: 43360
+    genes_without_symbol_named_by_id: 16193
+- key: ensembl_uniprot_rat
+  url: https://ftp.ensembl.org/pub/release-116/tsv/rattus_norvegicus/Rattus_norvegicus.GRCr8.116.uniprot.tsv.gz
+  file: Rattus_norvegicus.GRCr8.116.uniprot.tsv.gz
+  bytes: 778837
+  sha256: 8b1c91f3d88bfafe2d4bb67a43f2a79d1f494bb56d48690a0cbd736a44030eda
+  retrieved: '2026-12-02'
+  release: Ensembl 116
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: sum
+    value: '57512'
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/rattus_norvegicus/CHECKSUMS
+  counts:
+    swissprot_links: 4955
+- key: ncbi_gene_info_rat
+  url: https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Mammalia/Rattus_norvegicus.gene_info.gz
+  file: Rattus_norvegicus.gene_info.gz
+  bytes: 2657050
+  sha256: ff9dee782b8442d55d14789bf86a680249195d57c192dcf6282593b10ca2b46a
+  retrieved: '2026-12-02'
+  release: unversioned daily file; see retrieved and sha256
+  licence: NCBI places no restrictions on use or distribution (submitters may hold
+    rights)
+  licence_source: https://www.ncbi.nlm.nih.gov/home/about/policies/
+  licence_checked: '2026-12-02'
+  counts:
+    records: 62192
+    records_without_ensembl_xref: 37025
+    ensembl_links: 25179
+- key: compara_protein_rat
+  url: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/rattus_norvegicus/Compara.116.protein_default.homologies.tsv.gz
+  file: Compara.116.protein_default.homologies.tsv.gz
+  bytes: 111039932
+  sha256: 46e82b641aa9f8c1122209e8f6e5768472160edfd33683ee88c960a095916287
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (Compara)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: md5
+    value: fcf26dfca645aba1d2e272c9df6629db
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/rattus_norvegicus/MD5SUM
+  counts:
+    rows: 4503375
+- key: compara_ncrna_rat
+  url: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/rattus_norvegicus/Compara.116.ncrna_default.homologies.tsv.gz
+  file: Compara.116.ncrna_default.homologies.tsv.gz
+  bytes: 12276220
+  sha256: 88148d1928639083ca2619a45f9f3a6c300f76b78d29c3940c9757e04b7a1473
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (Compara)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: md5
+    value: f3d0b19a1c518d707e519daa528fc0a2
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/rattus_norvegicus/MD5SUM
+  counts:
+    rows: 804472
+- key: ensembl_gtf_zebrafish
+  url: https://ftp.ensembl.org/pub/release-116/gtf/danio_rerio/Danio_rerio.GRCz11.116.gtf.gz
+  file: Danio_rerio.GRCz11.116.gtf.gz
+  bytes: 18261797
+  sha256: 9f77278a5f6d495d3838b3746fd3ba56b9d75e49972d5334eb4fdf5f8b54aaf3
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (GRCz11)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: sum
+    value: '11167'
+    listing: https://ftp.ensembl.org/pub/release-116/gtf/danio_rerio/CHECKSUMS
+  counts:
+    genes: 32520
+    genes_without_symbol_named_by_id: 2833
+- key: ensembl_uniprot_zebrafish
+  url: https://ftp.ensembl.org/pub/release-116/tsv/danio_rerio/Danio_rerio.GRCz11.116.uniprot.tsv.gz
+  file: Danio_rerio.GRCz11.116.uniprot.tsv.gz
+  bytes: 392677
+  sha256: de24eaab2a24bd992cbb1addef372f97796c36e2d2a410491b27075626e064bd
+  retrieved: '2026-12-02'
+  release: Ensembl 116
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: sum
+    value: '21552'
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/danio_rerio/CHECKSUMS
+  counts:
+    swissprot_links: 2045
+- key: compara_protein_zebrafish
+  url: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/danio_rerio/Compara.116.protein_default.homologies.tsv.gz
+  file: Compara.116.protein_default.homologies.tsv.gz
+  bytes: 115363249
+  sha256: a4bcbaf8766d1a85cb661cb7bc9cc88fa01ba7275fcd9b4ad9c9ae8e9e018057
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (Compara)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: md5
+    value: 23ce37c67862e1f06934c28a01c97384
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/danio_rerio/MD5SUM
+  counts:
+    rows: 4571674
+- key: compara_ncrna_zebrafish
+  url: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/danio_rerio/Compara.116.ncrna_default.homologies.tsv.gz
+  file: Compara.116.ncrna_default.homologies.tsv.gz
+  bytes: 33128916
+  sha256: 2b90b3c58cb5ae85d726f7ea4eecc3efeab582a59fbca090fa6aafcf40ec3b4c
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (Compara)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: md5
+    value: 767185e6dac7d4fad78874ca63c447c0
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/danio_rerio/MD5SUM
+  counts:
+    rows: 2109981
+- key: ensembl_gtf_arabidopsis
+  url: https://ftp.ebi.ac.uk/ensemblgenomes/pub/release-63/plants/gtf/arabidopsis_thaliana/Arabidopsis_thaliana.TAIR10.63.gtf.gz
+  file: Arabidopsis_thaliana.TAIR10.63.gtf.gz
+  bytes: 11240897
+  sha256: 865e4129d57814ce2746d42d08b154899e3ae0b0bf603d7ba16a2dde35b67e48
+  retrieved: '2026-12-02'
+  release: Ensembl Genomes 63 (TAIR10)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://plants.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  licence_note: Gene set imported by Ensembl Plants from Araport11 (TAIR); the TAIR
+    terms page returned HTTP 403 and was not read.
+  provider_checksum:
+    kind: sum
+    value: '50651'
+    listing: https://ftp.ebi.ac.uk/ensemblgenomes/pub/release-63/plants/gtf/arabidopsis_thaliana/CHECKSUMS
+  counts:
+    genes: 32833
+    genes_without_symbol_named_by_id: 829
+- key: ncbi_gene_info_arabidopsis
+  url: https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Plants/Arabidopsis_thaliana.gene_info.gz
+  file: Arabidopsis_thaliana.gene_info.gz
+  bytes: 1495713
+  sha256: 2523dbddc5e4c28d027754a8bd053f1e4beb5982d4275d0dfd97d0d06825af07
+  retrieved: '2026-12-02'
+  release: unversioned daily file; see retrieved and sha256
+  licence: NCBI places no restrictions on use or distribution (submitters may hold
+    rights)
+  licence_source: https://www.ncbi.nlm.nih.gov/home/about/policies/
+  licence_checked: '2026-12-02'
+  licence_note: Gene set imported by Ensembl Plants from Araport11 (TAIR); the TAIR
+    terms page returned HTTP 403 and was not read.
+  counts:
+    records: 38313
+    ensembl_links: 32548
+    records_without_ensembl_xref: 219
+- key: compara_protein_arabidopsis
+  url: https://ftp.ebi.ac.uk/ensemblgenomes/pub/release-63/pan_ensembl/tsv/ensembl-compara/homologies/homo_sapiens/Compara.116.protein_default.homologies.tsv.gz
+  file: Compara.116.protein_default.homologies.tsv.gz
+  bytes: 46148235
+  sha256: 288ff552c41d9bfcdf1820727727e0aab72f0f83429f08859bddf412dd61f2e3
+  retrieved: '2026-12-02'
+  release: Ensembl Genomes 63
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  licence_note: Gene set imported by Ensembl Plants from Araport11 (TAIR); the TAIR
+    terms page returned HTTP 403 and was not read.
+  provider_checksum:
+    kind: md5
+    value: ad1c34b8e7ec80cc6489985c88f31560
+    listing: https://ftp.ebi.ac.uk/ensemblgenomes/pub/release-63/pan_ensembl/tsv/ensembl-compara/homologies/homo_sapiens/MD5SUM
+  counts:
+    rows: 2606412
+    arabidopsis_human_rows: 70614
+    arabidopsis_pairs_kept: 70614
+- key: ensembl_gtf_fruit_fly
+  url: https://ftp.ensembl.org/pub/release-116/gtf/drosophila_melanogaster/Drosophila_melanogaster.BDGP6.54.63.gtf.gz
+  file: Drosophila_melanogaster.BDGP6.54.63.gtf.gz
+  bytes: 7128823
+  sha256: a2e52d7672380dcf8acbd6dc6383ce57e65da006f39e1ae5d60c39b5444a332e
+  retrieved: '2026-12-02'
+  release: Ensembl Genomes 63 (BDGP6.54)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  licence_note: Gene set imported by Ensembl from FlyBase; the data owner's own terms
+    were not read.
+  provider_checksum:
+    kind: sum
+    value: '10582'
+    listing: https://ftp.ensembl.org/pub/release-116/gtf/drosophila_melanogaster/CHECKSUMS
+  counts:
+    genes: 24254
+    genes_without_symbol_named_by_id: 485
+- key: ensembl_uniprot_fruit_fly
+  url: https://ftp.ensembl.org/pub/release-116/tsv/drosophila_melanogaster/Drosophila_melanogaster.BDGP6.54.63.uniprot.tsv.gz
+  file: Drosophila_melanogaster.BDGP6.54.63.uniprot.tsv.gz
+  bytes: 770873
+  sha256: a776c491ec96eebdd91477810f789024372783b19540199db8a06ee4ba75d65b
+  retrieved: '2026-12-02'
+  release: Ensembl Genomes 63
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  licence_note: Gene set imported by Ensembl from FlyBase; the data owner's own terms
+    were not read.
+  provider_checksum:
+    kind: sum
+    value: '63311'
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/drosophila_melanogaster/CHECKSUMS
+  counts:
+    swissprot_links: 3912
+- key: ncbi_gene_info_fruit_fly
+  url: https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Invertebrates/Drosophila_melanogaster.gene_info.gz
+  file: Drosophila_melanogaster.gene_info.gz
+  bytes: 1403922
+  sha256: d29f1e4817887657a92b62aa9f361ae687b5edca1a25771367f9046a522d9c98
+  retrieved: '2026-12-02'
+  release: unversioned daily file; see retrieved and sha256
+  licence: NCBI places no restrictions on use or distribution (submitters may hold
+    rights)
+  licence_source: https://www.ncbi.nlm.nih.gov/home/about/policies/
+  licence_checked: '2026-12-02'
+  licence_note: Gene set imported by Ensembl from FlyBase; the data owner's own terms
+    were not read.
+  counts:
+    records: 25079
+    ensembl_links: 17872
+    records_without_ensembl_xref: 1
+- key: compara_protein_fruit_fly
+  url: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/drosophila_melanogaster/Compara.116.protein_default.homologies.tsv.gz
+  file: Compara.116.protein_default.homologies.tsv.gz
+  bytes: 81323640
+  sha256: a6724c28aa38a8e7e8c9dbd391ed530863c4d48b857451c8d90ec5e5369829de
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (Compara)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  licence_note: Gene set imported by Ensembl from FlyBase; the data owner's own terms
+    were not read.
+  provider_checksum:
+    kind: md5
+    value: a56689e97c38275a5a6a12450b0c8ad7
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/drosophila_melanogaster/MD5SUM
+  counts:
+    rows: 4028226
+- key: compara_ncrna_fruit_fly
+  url: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/drosophila_melanogaster/Compara.116.ncrna_default.homologies.tsv.gz
+  file: Compara.116.ncrna_default.homologies.tsv.gz
+  bytes: 88900
+  sha256: a44f39fd983234c968875eaaf1fa0f0f92c9871073ced069ffccd148a9ccb476
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (Compara)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  licence_note: Gene set imported by Ensembl from FlyBase; the data owner's own terms
+    were not read.
+  provider_checksum:
+    kind: md5
+    value: 2d7b2c1c648f381004e085d266faf7e2
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/drosophila_melanogaster/MD5SUM
+  counts:
+    rows: 5672
+- key: ensembl_gtf_c_elegans
+  url: https://ftp.ensembl.org/pub/release-116/gtf/caenorhabditis_elegans/Caenorhabditis_elegans.WBcel235.63.gtf.gz
+  file: Caenorhabditis_elegans.WBcel235.63.gtf.gz
+  bytes: 8730028
+  sha256: c6c537beead1f451cdb510ce6853b05f741e493136dbb0298ef5e001fce49bb6
+  retrieved: '2026-12-02'
+  release: Ensembl Genomes 63 (WBcel235)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  licence_note: Gene set imported by Ensembl from WormBase; the data owner's own terms
+    were not read.
+  provider_checksum:
+    kind: sum
+    value: '37532'
+    listing: https://ftp.ensembl.org/pub/release-116/gtf/caenorhabditis_elegans/CHECKSUMS
+  counts:
+    genes: 46926
+    genes_without_symbol_named_by_id: 2766
+- key: ensembl_uniprot_c_elegans
+  url: https://ftp.ensembl.org/pub/release-116/tsv/caenorhabditis_elegans/Caenorhabditis_elegans.WBcel235.63.uniprot.tsv.gz
+  file: Caenorhabditis_elegans.WBcel235.63.uniprot.tsv.gz
+  bytes: 452964
+  sha256: 9cbe74a0e9a7b62821d04dec86bd727f11902e5fd8d641a02e46f246f71f96c5
+  retrieved: '2026-12-02'
+  release: Ensembl Genomes 63
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  licence_note: Gene set imported by Ensembl from WormBase; the data owner's own terms
+    were not read.
+  provider_checksum:
+    kind: sum
+    value: '8481'
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/caenorhabditis_elegans/CHECKSUMS
+  counts:
+    swissprot_links: 4391
+- key: ncbi_gene_info_c_elegans
+  url: https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Invertebrates/Caenorhabditis_elegans.gene_info.gz
+  file: Caenorhabditis_elegans.gene_info.gz
+  bytes: 1307465
+  sha256: 5fcf4a193aed9d03362c2e0bbbe69d99ab09c8312d8bb3012a3978dc0ba04fe1
+  retrieved: '2026-12-02'
+  release: unversioned daily file; see retrieved and sha256
+  licence: NCBI places no restrictions on use or distribution (submitters may hold
+    rights)
+  licence_source: https://www.ncbi.nlm.nih.gov/home/about/policies/
+  licence_checked: '2026-12-02'
+  licence_note: Gene set imported by Ensembl from WormBase; the data owner's own terms
+    were not read.
+  counts:
+    records: 46927
+    ensembl_links: 46881
+    records_without_ensembl_xref: 37
+- key: compara_protein_c_elegans
+  url: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/caenorhabditis_elegans/Compara.116.protein_default.homologies.tsv.gz
+  file: Compara.116.protein_default.homologies.tsv.gz
+  bytes: 85130626
+  sha256: 0f7da5edbd89d241de1bbd6a2d0bcc3a35394e0cf0d1f6613bcca71d176a8776
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (Compara)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  licence_note: Gene set imported by Ensembl from WormBase; the data owner's own terms
+    were not read.
+  provider_checksum:
+    kind: md5
+    value: 2d2b4ef12d7cb8acd84bd560f055daa0
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/caenorhabditis_elegans/MD5SUM
+  counts:
+    rows: 4517796
+- key: compara_ncrna_c_elegans
+  url: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/caenorhabditis_elegans/Compara.116.ncrna_default.homologies.tsv.gz
+  file: Compara.116.ncrna_default.homologies.tsv.gz
+  bytes: 48646
+  sha256: 394fbfef03fa074c8fed682265f4db3494481e52865fb4103b668d83e8d78946
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (Compara)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  licence_note: Gene set imported by Ensembl from WormBase; the data owner's own terms
+    were not read.
+  provider_checksum:
+    kind: md5
+    value: 33e12409757d5ca339c9769b70e18213
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/caenorhabditis_elegans/MD5SUM
+  counts:
+    rows: 4337
+- key: ensembl_gtf_budding_yeast
+  url: https://ftp.ensembl.org/pub/release-116/gtf/saccharomyces_cerevisiae/Saccharomyces_cerevisiae.R64-1-1.63.gtf.gz
+  file: Saccharomyces_cerevisiae.R64-1-1.63.gtf.gz
+  bytes: 595453
+  sha256: 253bd4013785b3c85a6a488bd541c12d8264aa4989046c3530d0d9ea2ecc931e
+  retrieved: '2026-12-02'
+  release: Ensembl Genomes 63 (R64-1-1)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  licence_note: Gene set imported by Ensembl from SGD; the data owner's own terms
+    were not read.
+  provider_checksum:
+    kind: sum
+    value: '20171'
+    listing: https://ftp.ensembl.org/pub/release-116/gtf/saccharomyces_cerevisiae/CHECKSUMS
+  counts:
+    genes: 7127
+    genes_without_symbol_named_by_id: 1967
+- key: ensembl_uniprot_budding_yeast
+  url: https://ftp.ensembl.org/pub/release-116/tsv/saccharomyces_cerevisiae/Saccharomyces_cerevisiae.R64-1-1.63.uniprot.tsv.gz
+  file: Saccharomyces_cerevisiae.R64-1-1.63.uniprot.tsv.gz
+  bytes: 113279
+  sha256: 1ab58a976b892c3fba9d9d2f2746bbbbb7ad0e4e69caa6926f38f73b84257694
+  retrieved: '2026-12-02'
+  release: Ensembl Genomes 63
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  licence_note: Gene set imported by Ensembl from SGD; the data owner's own terms
+    were not read.
+  provider_checksum:
+    kind: sum
+    value: '44595'
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/saccharomyces_cerevisiae/CHECKSUMS
+  counts:
+    swissprot_links: 6748
+- key: ncbi_gene_info_budding_yeast
+  url: https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Fungi/Saccharomyces_cerevisiae.gene_info.gz
+  file: Saccharomyces_cerevisiae.gene_info.gz
+  bytes: 277146
+  sha256: 77ad9c715a011efbeaefc656a433378f73310c87edffe7ac94782049b84143d6
+  retrieved: '2026-12-02'
+  release: unversioned daily file; see retrieved and sha256
+  licence: NCBI places no restrictions on use or distribution (submitters may hold
+    rights)
+  licence_source: https://www.ncbi.nlm.nih.gov/home/about/policies/
+  licence_checked: '2026-12-02'
+  licence_note: Gene set imported by Ensembl from SGD; the data owner's own terms
+    were not read.
+  counts:
+    records: 6514
+    records_without_ensembl_xref: 2
+    ensembl_links: 6047
+- key: compara_protein_budding_yeast
+  url: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/saccharomyces_cerevisiae/Compara.116.protein_default.homologies.tsv.gz
+  file: Compara.116.protein_default.homologies.tsv.gz
+  bytes: 4945578
+  sha256: a91a12a184d9c11b918bbd29a643c00d270bc407711558bc34d74e82c7ed3343
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (Compara)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  licence_note: Gene set imported by Ensembl from SGD; the data owner's own terms
+    were not read.
+  provider_checksum:
+    kind: md5
+    value: 158cc464cfebe6e11816a12d057c8858
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/saccharomyces_cerevisiae/MD5SUM
+  counts:
+    rows: 236199
+- key: compara_ncrna_budding_yeast
+  url: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/saccharomyces_cerevisiae/Compara.116.ncrna_default.homologies.tsv.gz
+  file: Compara.116.ncrna_default.homologies.tsv.gz
+  bytes: 15490
+  sha256: f08f274ae02cee0a04cc5b3c1eaaf43ef769633914b3e02f9c71f215b8979de7
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (Compara)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  licence_note: Gene set imported by Ensembl from SGD; the data owner's own terms
+    were not read.
+  provider_checksum:
+    kind: md5
+    value: 633765bf6e86e6622b123749dbe908a6
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/saccharomyces_cerevisiae/MD5SUM
+  counts:
+    rows: 1543
+- key: ensembl_gtf_pig
+  url: https://ftp.ensembl.org/pub/release-116/gtf/sus_scrofa/Sus_scrofa.Sscrofa11.1.116.gtf.gz
+  file: Sus_scrofa.Sscrofa11.1.116.gtf.gz
+  bytes: 18776340
+  sha256: 66a07369d6d7e1e53b4d75cf3f62572ad4a462f042915049105b874032e88b9a
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (Sscrofa11.1)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: sum
+    value: '3274'
+    listing: https://ftp.ensembl.org/pub/release-116/gtf/sus_scrofa/CHECKSUMS
+  counts:
+    genes: 35682
+    genes_without_symbol_named_by_id: 17698
+- key: ensembl_uniprot_pig
+  url: https://ftp.ensembl.org/pub/release-116/tsv/sus_scrofa/Sus_scrofa.Sscrofa11.1.116.uniprot.tsv.gz
+  file: Sus_scrofa.Sscrofa11.1.116.uniprot.tsv.gz
+  bytes: 958581
+  sha256: c16cde37ab18e8e910219addb478e806d0824f071cedb1701943f468872092f6
+  retrieved: '2026-12-02'
+  release: Ensembl 116
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: sum
+    value: '20365'
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/sus_scrofa/CHECKSUMS
+  counts:
+    swissprot_links: 532
+- key: compara_protein_pig
+  url: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/sus_scrofa/Compara.116.protein_default.homologies.tsv.gz
+  file: Compara.116.protein_default.homologies.tsv.gz
+  bytes: 107543897
+  sha256: f4a6f35b9cbb3bb51d55425b820753968790736d646cc261e9edf66701b6365d
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (Compara)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: md5
+    value: d1746d02bd5c7630336bff0b05e95753
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/sus_scrofa/MD5SUM
+  counts:
+    rows: 4360924
+- key: compara_ncrna_pig
+  url: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/sus_scrofa/Compara.116.ncrna_default.homologies.tsv.gz
+  file: Compara.116.ncrna_default.homologies.tsv.gz
+  bytes: 8745828
+  sha256: cc8ec6b1ca530677186fbb21ff838d218bd215f33e2972a4fe0b16607aec9a98
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (Compara)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: md5
+    value: 8e062bb8b80cae2a906865cc54c7c5ce
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/sus_scrofa/MD5SUM
+  counts:
+    rows: 528817
+- key: ensembl_gtf_rhesus_macaque
+  url: https://ftp.ensembl.org/pub/release-116/gtf/macaca_mulatta/Macaca_mulatta.Mmul_10.116.gtf.gz
+  file: Macaca_mulatta.Mmul_10.116.gtf.gz
+  bytes: 19817393
+  sha256: 96678d8c283d92d889b4dda4149f039f0a4ae47f0ccaaa7148eb86ad373304d1
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (Mmul_10)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: sum
+    value: '7540'
+    listing: https://ftp.ensembl.org/pub/release-116/gtf/macaca_mulatta/CHECKSUMS
+  counts:
+    genes: 35432
+    genes_without_symbol_named_by_id: 10219
+- key: ensembl_uniprot_rhesus_macaque
+  url: https://ftp.ensembl.org/pub/release-116/tsv/macaca_mulatta/Macaca_mulatta.Mmul_10.116.uniprot.tsv.gz
+  file: Macaca_mulatta.Mmul_10.116.uniprot.tsv.gz
+  bytes: 825721
+  sha256: d17b984a1b7ee2ab9cddcd0bd84f04ece6f4f2d70c3d9c25ce106d227fd084c0
+  retrieved: '2026-12-02'
+  release: Ensembl 116
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: sum
+    value: '23268'
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/macaca_mulatta/CHECKSUMS
+  counts:
+    swissprot_links: 130
+- key: compara_protein_rhesus_macaque
+  url: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/macaca_mulatta/Compara.116.protein_default.homologies.tsv.gz
+  file: Compara.116.protein_default.homologies.tsv.gz
+  bytes: 80965648
+  sha256: 8303e0da12ec3a40f75d8759f016ecf5f162634682c41edbeb40f7732aea1ea2
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (Compara)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: md5
+    value: ddcec772a9fdbbf013a240b95f01c552
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/macaca_mulatta/MD5SUM
+  counts:
+    rows: 3303892
+- key: compara_ncrna_rhesus_macaque
+  url: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/macaca_mulatta/Compara.116.ncrna_default.homologies.tsv.gz
+  file: Compara.116.ncrna_default.homologies.tsv.gz
+  bytes: 112503853
+  sha256: 91bd62a7df50086a1a25ef245db6ea90e226677d388acf05bbc0fba21bbff322
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (Compara)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: md5
+    value: d31a584a6496b65f5f77f647570adc62
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/macaca_mulatta/MD5SUM
+  counts:
+    rows: 7129851
+- key: ensembl_gtf_chicken
+  url: https://ftp.ensembl.org/pub/release-116/gtf/gallus_gallus/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.116.gtf.gz
+  file: Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.116.gtf.gz
+  bytes: 18494869
+  sha256: 407e3e270da9668eecc205b685493d157abbd8fa80bc698a65bfd3ed3a5f8009
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (GRCg7b)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: sum
+    value: '25912'
+    listing: https://ftp.ensembl.org/pub/release-116/gtf/gallus_gallus/CHECKSUMS
+  counts:
+    genes: 30108
+    genes_without_symbol_named_by_id: 14886
+- key: ensembl_uniprot_chicken
+  url: https://ftp.ensembl.org/pub/release-116/tsv/gallus_gallus/Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.116.uniprot.tsv.gz
+  file: Gallus_gallus.bGalGal1.mat.broiler.GRCg7b.116.uniprot.tsv.gz
+  bytes: 717757
+  sha256: 46ace9b736b3b1ade3e68438d9234175fc39b6fb15e5decbb1d1c2d199ee13f5
+  retrieved: '2026-12-02'
+  release: Ensembl 116
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: sum
+    value: '20993'
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/gallus_gallus/CHECKSUMS
+  counts:
+    swissprot_links: 713
+- key: ncbi_gene_info_chicken
+  url: https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Non-mammalian_vertebrates/Gallus_gallus.gene_info.gz
+  file: Gallus_gallus.gene_info.gz
+  bytes: 1200172
+  sha256: 0d7602ab15068fc2ef7751e1a2be3880882a95e8bca0d1525d0067fddaacdff0
+  retrieved: '2026-12-02'
+  release: unversioned daily file; see retrieved and sha256
+  licence: NCBI places no restrictions on use or distribution (submitters may hold
+    rights)
+  licence_source: https://www.ncbi.nlm.nih.gov/home/about/policies/
+  licence_checked: '2026-12-02'
+  counts:
+    records: 32279
+    ensembl_links: 15541
+    records_without_ensembl_xref: 16767
+- key: compara_protein_chicken
+  url: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/gallus_gallus/Compara.116.protein_default.homologies.tsv.gz
+  file: Compara.116.protein_default.homologies.tsv.gz
+  bytes: 77791035
+  sha256: 8be3801da0428d7363c2fd47f77a5158018100cb4e6b5ee359650c76430189d9
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (Compara)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: md5
+    value: 4a2a302b53e143b475c628b221186778
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/gallus_gallus/MD5SUM
+  counts:
+    rows: 3032302
+- key: compara_ncrna_chicken
+  url: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/gallus_gallus/Compara.116.ncrna_default.homologies.tsv.gz
+  file: Compara.116.ncrna_default.homologies.tsv.gz
+  bytes: 1450024
+  sha256: a4d99860d418b099ef92191597f92124a887fe98536ceb8571fd3954c85cc6d3
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (Compara)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: md5
+    value: b90fd25311ef458eaa137dd53ade39a7
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/gallus_gallus/MD5SUM
+  counts:
+    rows: 68330
+- key: ensembl_gtf_xenopus_tropicalis
+  url: https://ftp.ensembl.org/pub/release-116/gtf/xenopus_tropicalis/Xenopus_tropicalis.UCB_Xtro_10.0.116.gtf.gz
+  file: Xenopus_tropicalis.UCB_Xtro_10.0.116.gtf.gz
+  bytes: 19065154
+  sha256: 20e404b05895e6caa6c5a3e9a958302a89968104b402ff9a1af1e4ffdb817261
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (UCB_Xtro_10.0)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: sum
+    value: '8270'
+    listing: https://ftp.ensembl.org/pub/release-116/gtf/xenopus_tropicalis/CHECKSUMS
+  counts:
+    genes: 24614
+    genes_without_symbol_named_by_id: 7332
+- key: ensembl_uniprot_xenopus_tropicalis
+  url: https://ftp.ensembl.org/pub/release-116/tsv/xenopus_tropicalis/Xenopus_tropicalis.UCB_Xtro_10.0.116.uniprot.tsv.gz
+  file: Xenopus_tropicalis.UCB_Xtro_10.0.116.uniprot.tsv.gz
+  bytes: 828983
+  sha256: df7e451e97aa9918e7444a798348fec0ec88a0c4f231d54cdd2e2f890d966de6
+  retrieved: '2026-12-02'
+  release: Ensembl 116
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: sum
+    value: '29505'
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/xenopus_tropicalis/CHECKSUMS
+  counts:
+    swissprot_links: 958
+- key: ncbi_gene_info_xenopus_tropicalis
+  url: https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Non-mammalian_vertebrates/Xenopus_tropicalis.gene_info.gz
+  file: Xenopus_tropicalis.gene_info.gz
+  bytes: 1324037
+  sha256: e2307a774a0f6b8fe1b4c5ec27471a574b70c0fd897fbadbf3b6aab5d459479d
+  retrieved: '2026-12-02'
+  release: unversioned daily file; see retrieved and sha256
+  licence: NCBI places no restrictions on use or distribution (submitters may hold
+    rights)
+  licence_source: https://www.ncbi.nlm.nih.gov/home/about/policies/
+  licence_checked: '2026-12-02'
+  counts:
+    records: 29187
+    ensembl_links: 18433
+    records_without_ensembl_xref: 10767
+- key: compara_protein_xenopus_tropicalis
+  url: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/xenopus_tropicalis/Compara.116.protein_default.homologies.tsv.gz
+  file: Compara.116.protein_default.homologies.tsv.gz
+  bytes: 96555655
+  sha256: dd332994643dff1fcfd0e61fd9ba6511558b6a84ead865e4b77ba22c0f7bc2bc
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (Compara)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: md5
+    value: ea3c8ef42549d3e258add91ecf638887
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/xenopus_tropicalis/MD5SUM
+  counts:
+    rows: 4066261
+- key: compara_ncrna_xenopus_tropicalis
+  url: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/xenopus_tropicalis/Compara.116.ncrna_default.homologies.tsv.gz
+  file: Compara.116.ncrna_default.homologies.tsv.gz
+  bytes: 4813222
+  sha256: a9a8491709c4f7cb9fdec6f14ff069ea74dbbd5b860baaec6d7f34f0cf854899
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (Compara)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: md5
+    value: 2602c4dbb4477d6f4448c044091f57bd
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/xenopus_tropicalis/MD5SUM
+  counts:
+    rows: 329407
+- key: ensembl_gtf_dog
+  url: https://ftp.ensembl.org/pub/release-116/gtf/canis_lupus_familiaris/Canis_lupus_familiaris.ROS_Cfam_1.0.116.gtf.gz
+  file: Canis_lupus_familiaris.ROS_Cfam_1.0.116.gtf.gz
+  bytes: 16823418
+  sha256: 6a9ac4becf4202c8d74abf99a10d39e3714a61da4a9e256131fe026239bb8ac5
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (ROS_Cfam_1.0)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: sum
+    value: '24692'
+    listing: https://ftp.ensembl.org/pub/release-116/gtf/canis_lupus_familiaris/CHECKSUMS
+  counts:
+    genes: 31121
+    genes_without_symbol_named_by_id: 11717
+- key: ensembl_uniprot_dog
+  url: https://ftp.ensembl.org/pub/release-116/tsv/canis_lupus_familiaris/Canis_lupus_familiaris.ROS_Cfam_1.0.116.uniprot.tsv.gz
+  file: Canis_lupus_familiaris.ROS_Cfam_1.0.116.uniprot.tsv.gz
+  bytes: 1117243
+  sha256: d4cd3fb2b299abf056abf61ffa748e31eaa22eb2045b199d4fea96f8f5d22436
+  retrieved: '2026-12-02'
+  release: Ensembl 116
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: sum
+    value: '51057'
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/canis_lupus_familiaris/CHECKSUMS
+  counts:
+    swissprot_links: 326
+- key: compara_protein_dog
+  url: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/canis_lupus_familiaris/Compara.116.protein_default.homologies.tsv.gz
+  file: Compara.116.protein_default.homologies.tsv.gz
+  bytes: 82851369
+  sha256: bf18572959c598496b4f0ff00f006a5f85183e52034c09e1c20560dc6705c823
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (Compara)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: md5
+    value: 0fc7f5c4871724e120fe259a0c15ff28
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/canis_lupus_familiaris/MD5SUM
+  counts:
+    rows: 3185877
+- key: compara_ncrna_dog
+  url: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/canis_lupus_familiaris/Compara.116.ncrna_default.homologies.tsv.gz
+  file: Compara.116.ncrna_default.homologies.tsv.gz
+  bytes: 14622029
+  sha256: b037f1e82fba1f7dba5bd301c09843258f2a59c7b1a5afb56e346c868595ebaf
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (Compara)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: md5
+    value: d6e9b712159697a4e76f4f1ab07c723d
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/canis_lupus_familiaris/MD5SUM
+  counts:
+    rows: 895123
+- key: ensembl_gtf_cow
+  url: https://ftp.ensembl.org/pub/release-116/gtf/bos_taurus/Bos_taurus.ARS-UCD2.0.116.gtf.gz
+  file: Bos_taurus.ARS-UCD2.0.116.gtf.gz
+  bytes: 21448373
+  sha256: 6b4efd5ac643f4b904401f76bda169c196f1834b14bd5e2b5313cf6c750101c6
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (ARS-UCD2.0)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: sum
+    value: '42899'
+    listing: https://ftp.ensembl.org/pub/release-116/gtf/bos_taurus/CHECKSUMS
+  counts:
+    genes: 38001
+    genes_without_symbol_named_by_id: 17031
+- key: ensembl_uniprot_cow
+  url: https://ftp.ensembl.org/pub/release-116/tsv/bos_taurus/Bos_taurus.ARS-UCD2.0.116.uniprot.tsv.gz
+  file: Bos_taurus.ARS-UCD2.0.116.uniprot.tsv.gz
+  bytes: 788327
+  sha256: d049c97bb764f19d508bc8a57c027135f279dd8027f7f775b3a246f33488c6fc
+  retrieved: '2026-12-02'
+  release: Ensembl 116
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: sum
+    value: '16666'
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/bos_taurus/CHECKSUMS
+  counts:
+    swissprot_links: 3023
+- key: compara_protein_cow
+  url: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/bos_taurus/Compara.116.protein_default.homologies.tsv.gz
+  file: Compara.116.protein_default.homologies.tsv.gz
+  bytes: 101894288
+  sha256: 7d7c0d5f1120f0942a524dae951f95d62af325322e49ce6fb32be3fe76919362
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (Compara)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: md5
+    value: 35c52d54672ad3039222fb02b13f1df2
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/bos_taurus/MD5SUM
+  counts:
+    rows: 3970754
+- key: compara_ncrna_cow
+  url: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/bos_taurus/Compara.116.ncrna_default.homologies.tsv.gz
+  file: Compara.116.ncrna_default.homologies.tsv.gz
+  bytes: 9456249
+  sha256: e959315d4ac4e10e46d822d728872ef5674fe5dbb464146db5e260cb381cedc2
+  retrieved: '2026-12-02'
+  release: Ensembl 116 (Compara)
+  licence: No restrictions on use by Ensembl; some data may be subject to third-party
+    constraints (Ensembl disclaimer)
+  licence_source: https://www.ensembl.org/info/about/legal/disclaimer.html
+  licence_checked: '2026-12-02'
+  provider_checksum:
+    kind: md5
+    value: a6884f7744a85048d7b410214d36512c
+    listing: https://ftp.ensembl.org/pub/release-116/tsv/ensembl-compara/homologies/bos_taurus/MD5SUM
+  counts:
+    rows: 613747
+- key: uberon
+  url: https://github.com/obophenotype/uberon/releases/download/v2026-11-05/uberon-basic.obo
+  file: uberon-basic.obo
+  bytes: 12161460
+  sha256: 1f119822dc2dfd7acf973fa1534e692d971064caecae6b7701d3221f1810a397
+  retrieved: '2026-12-01'
+  release: uberon/releases/2026-11-05/uberon-basic.owl
+  licence: CC BY 3.0
+  licence_source: obo header dcterms-license
+  licence_checked: '2026-12-01'
+  header_licence:
+  - dcterms-license http://creativecommons.org/licenses/by/3.0/
+  subset_rule: all UBERON terms; native prefix only; obsolete terms dropped; EXACT
+    and RELATED synonyms only, IUPAC systematic names dropped
+  counts:
+    obsolete: 1094
+    synonyms_dropped_scope_BROAD: 1343
+    synonyms_dropped_scope_NARROW: 820
+    terms: 15049
+- key: cl
+  url: https://github.com/obophenotype/cell-ontology/releases/download/v2026-11-13/cl-basic.obo
+  file: cl-basic.obo
+  bytes: 4342430
+  sha256: 983f2beffbca7c4a9e8b0f385752010aeec8f020dd6447656d7bd216de211aef
+  retrieved: '2026-12-01'
+  release: cl/releases/2026-11-13/cl-basic.owl
+  licence: CC BY 4.0
+  licence_source: obo header terms:license
+  licence_checked: '2026-12-01'
+  header_licence:
+  - terms:license http://creativecommons.org/licenses/by/4.0/
+  subset_rule: all CL terms; native prefix only; obsolete terms dropped; EXACT and
+    RELATED synonyms only, IUPAC systematic names dropped
+  counts:
+    obsolete: 201
+    synonyms_dropped_scope_NARROW: 67
+    synonyms_dropped_scope_BROAD: 293
+    terms_with_other_prefix: 9
+    terms: 3689
+- key: mondo
+  url: https://github.com/monarch-initiative/mondo/releases/download/v2026-12-01/mondo.obo
+  file: mondo.obo
+  bytes: 53435198
+  sha256: 925a531c463303ea2c00e00ba9c9b36a9651ffcea288134f0bc5c40ee50d65b9
+  retrieved: '2026-12-01'
+  release: releases/2026-12-01
+  licence: CC BY 4.0
+  licence_source: obo header terms:license
+  licence_checked: '2026-12-01'
+  header_licence:
+  - terms:license http://creativecommons.org/licenses/by/4.0/
+  subset_rule: all MONDO terms; native prefix only; obsolete terms dropped; EXACT
+    and RELATED synonyms only, IUPAC systematic names dropped
+  counts:
+    terms_with_other_prefix: 27323
+    obsolete: 4274
+    synonyms_dropped_scope_BROAD: 1459
+    synonyms_dropped_scope_NARROW: 2516
+    terms: 31828
+- key: obi
+  url: https://raw.githubusercontent.com/obi-ontology/obi/v2026-11-03/views/obi.obo
+  file: obi.obo
+  bytes: 1651964
+  sha256: d2bc5f8176c8bdc09debc77e4a10f9c19e1f08d6cec2599cb690b11615a6c2f6
+  retrieved: '2026-12-01'
+  release: '2026-11-03'
+  licence: CC BY 4.0
+  licence_source: obo header terms:license
+  licence_checked: '2026-12-01'
+  header_licence:
+  - http://purl.org/dc/terms/license "http://creativecommons.org/licenses/by/4.0/"
+    xsd:string
+  subset_rule: OBI terms with is_a ancestor OBI:0000070 (assay); native prefix only;
+    obsolete terms dropped; EXACT and RELATED synonyms only, IUPAC systematic names
+    dropped
+  counts:
+    terms_with_other_prefix: 971
+    obsolete: 77
+    not_under_OBI:0000070: 2411
+    terms: 1885
+- key: efo
+  url: https://github.com/EBISPOT/efo/releases/download/v3.96.0/efo.obo
+  file: efo.obo
+  bytes: 93033845
+  sha256: 54d18da62781891804c9fb68cbbfe1a48da2f1e964a16bcb428f665b5aca0df3
+  retrieved: '2026-12-01'
+  release: http://www.ebi.ac.uk/efo/releases/v3.96.0/efo.owl
+  licence: Apache 2.0
+  licence_source: obo header terms:license
+  licence_checked: '2026-12-01'
+  header_licence:
+  - dc:rights "Copyright [2014] EMBL - European Bioinformatics Institute\nLicensed
+    under the Apache License, Version 2.0 (the \"License\"); you may not use this
+    file except in compliance with the License. You may obtain a copy of the License
+    at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law
+    or agreed to in writing, software distributed under the License is distributed
+    on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express
+    or implied. See the License for the specific language governing permissions and
+    limitations under the\nLicense. " xsd:string
+  - terms:license "www.apache.org/licenses/LICENSE-2.0" xsd:string
+  subset_rule: EFO terms with is_a ancestor OBI:0000070 (assay); native prefix only;
+    obsolete terms dropped; EXACT and RELATED synonyms only, IUPAC systematic names
+    dropped
+  counts:
+    terms_with_other_prefix: 76214
+    obsolete: 4935
+    synonyms_dropped_scope_BROAD: 33
+    synonyms_dropped_scope_NARROW: 23
+    not_under_OBI:0000070: 12876
+    terms: 662
+- key: chebi
+  url: https://ftp.ebi.ac.uk/pub/databases/chebi/ontology/chebi.obo.gz
+  file: chebi.obo.gz
+  bytes: 47744176
+  sha256: fdc1d2d5c4d3e8227891a2eb955aa4d9433449a8f8830a6b68bc567f770bd216
+  retrieved: '2026-12-01'
+  release: '257'
+  licence: CC BY 4.0
+  licence_source: https://www.ebi.ac.uk/chebi/aboutChebiForward.do
+  licence_checked: '2026-12-01'
+  header_licence:
+  - terms:license https://creativecommons.org/licenses/by/4.0/
+  subset_rule: ChEBI 3-star (manually curated) entities; native prefix only; obsolete
+    terms dropped; EXACT and RELATED synonyms only, IUPAC systematic names dropped
+  counts:
+    not_in_subset_3:STAR: 156697
+    synonyms_dropped_iupac_name: 112092
+    obsolete: 1
+    terms: 62135
+- key: mp
+  url: https://github.com/mgijax/mammalian-phenotype-ontology/releases/download/v2026-11-18/mp.obo
+  file: mp.obo
+  bytes: 7749219
+  sha256: 0ddebb807d9a030de7dea8f366c977faf1e92148aae59f318b51262368e67740
+  retrieved: '2026-12-01'
+  release: releases/2026-11-18/mp.obo
+  licence: CC BY 4.0
+  licence_source: https://www.informatics.jax.org/mgihome/other/copyright.shtml
+  licence_checked: '2026-12-01'
+  header_licence:
+  - terms:license https://creativecommons.org/licenses/by/4.0/
+  subset_rule: all MP terms; native prefix only; obsolete terms dropped; EXACT and
+    RELATED synonyms only, IUPAC systematic names dropped
+  counts:
+    obsolete: 458
+    synonyms_dropped_scope_BROAD: 1004
+    synonyms_dropped_scope_NARROW: 1558
+    terms: 14972
+- key: ncbi_taxonomy
+  url: https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump_archive/taxdmp_2026-12-01.zip
+  file: taxdmp_2026-12-01.zip
+  bytes: 80559289
+  sha256: 1efbd2880906ec84aa120f803b381be4dbd310ffffaa6935c63f9d4e80df5d53
+  retrieved: '2026-12-02'
+  release: NCBI Taxonomy dump 2026-12-01
+  licence: NCBI places no restrictions on use or distribution (submitters may hold
+    rights)
+  licence_source: https://www.ncbi.nlm.nih.gov/home/about/policies/
+  licence_checked: '2026-12-02'
+  counts:
+    names_dropped_class_blast_name: 233
+    names_dropped_class_authority: 1164648
+    names_dropped_class_in-part: 672
+    names_dropped_class_type_material: 432545
+    names_dropped_class_includes: 104486
+    rank_no_rank: 267133
+    rank_domain: 3
+    rank_genus: 134267
+    rank_species: 2516225
+    rank_order: 2175
+    rank_family: 11656
+    rank_subspecies: 36113
+    rank_subfamily: 3504
+    rank_strain: 49322
+    rank_serogroup: 164
+    rank_biotype: 18
+    rank_tribe: 2588
+    rank_phylum: 343
+    rank_class: 644
+    rank_species_group: 385
+    rank_clade: 937
+    rank_forma: 784
+    rank_suborder: 383
+    rank_subclass: 173
+    rank_varietas: 11111
+    rank_kingdom: 22
+    rank_subphylum: 36
+    rank_forma_specialis: 863
+    rank_isolate: 1322
+    rank_superfamily: 950
+    rank_infraorder: 144
+    rank_infraclass: 17
+    rank_superorder: 57
+    rank_subgenus: 2172
+    rank_superclass: 6
+    rank_parvorder: 33
+    rank_acellular_root: 1
+    rank_serotype: 573
+    rank_species_subgroup: 134
+    rank_subcohort: 3
+    rank_cohort: 5
+    rank_genotype: 24
+    rank_subtribe: 591
+    rank_section: 564
+    rank_series: 10
+    rank_cellular_root: 1
+    rank_morph: 11
+    rank_subkingdom: 1
+    rank_superphylum: 1
+    rank_subsection: 41
+    rank_pathogroup: 6
+    rank_realm: 10
+    rank_subvariety: 1
+    terms: 3045527
+gene_synonym_ambiguity:
+  NCBITaxon:9606_duplicate_symbols: 2114
+  NCBITaxon:9606_ambiguous_synonyms: 13952
+  NCBITaxon:10090_duplicate_symbols: 602
+  NCBITaxon:10090_ambiguous_synonyms: 12579
+  NCBITaxon:10116_duplicate_symbols: 746
+  NCBITaxon:10116_ambiguous_synonyms: 9925
+  NCBITaxon:7955_duplicate_symbols: 3026
+  NCBITaxon:7955_ambiguous_synonyms: 90
+  NCBITaxon:3702_duplicate_symbols: 525
+  NCBITaxon:3702_ambiguous_synonyms: 26010
+  NCBITaxon:7227_duplicate_symbols: 0
+  NCBITaxon:7227_ambiguous_synonyms: 17068
+  NCBITaxon:6239_duplicate_symbols: 0
+  NCBITaxon:6239_ambiguous_synonyms: 39725
+  NCBITaxon:4932_duplicate_symbols: 0
+  NCBITaxon:4932_ambiguous_synonyms: 1827
+  NCBITaxon:9823_duplicate_symbols: 1687
+  NCBITaxon:9823_ambiguous_synonyms: 34
+  NCBITaxon:9544_duplicate_symbols: 7546
+  NCBITaxon:9031_duplicate_symbols: 478
+  NCBITaxon:9031_ambiguous_synonyms: 3111
+  NCBITaxon:8364_duplicate_symbols: 2149
+  NCBITaxon:8364_ambiguous_synonyms: 7200
+  NCBITaxon:9615_duplicate_symbols: 2743
+  NCBITaxon:9615_ambiguous_synonyms: 20
+  NCBITaxon:9913_duplicate_symbols: 2464
+  NCBITaxon:9913_ambiguous_synonyms: 112
+taxonomy:
+  file: registry_v1_taxonomy.jsonl.gz
+  sha256: 8ddee8e9524dce82f3f865467e597f5aa1f3d0be06d3417dd90eb5dc55c55401
+  bytes: 36666773
+  terms: 3045527
+  source: NCBI Taxonomy dump 2026-12-01
+species_taxa:
+  file: registry_v1_species_taxa.jsonl.gz
+  sha256: 18cd57fb39cdf647361c88f7114603a79f05d1459f566cc457994e1f44f78f5f
+  bytes: 971
+  terms: 15
+  source: NCBI Taxonomy dump 2026-12-01
+snapshot:
+  file: registry_v1_terms.jsonl.gz
+  sha256: 3465c0284e06afd54b98cafebdae8f1a83218033b814fcb93431ee0b1631375e
+  bytes: 9214531
+  terms: 287509
+  terms_by_type:
+    anatomy: 15049
+    assay: 2547
+    cell_type: 3689
+    chemical: 62135
+    disease: 31828
+    gene: 157289
+    phenotype: 14972
+  genes_by_taxon:
+    NCBITaxon:10090: 78348
+    NCBITaxon:9606: 78941
+orthologs:
+  file: registry_v1_orthologs.tsv.gz
+  sha256: 9939909ee616bf13148feed687f4451c2875167e42732899c5b76d811f04b25c
+  bytes: 183780
+  source: Ensembl Compara
+  release: Ensembl 116
+  taxon: NCBITaxon:10090
+  relations: 25788
+  by_relation_type:
+    many2many: 5717
+    many2one: 1919
+    one2many: 1006
+    one2one: 17146
+  by_ensembl_homology_type:
+    ortholog_many2many: 5729
+    ortholog_one2many: 2913
+    ortholog_one2one: 17146
+  by_member_type:
+    ncrna: 2024
+    protein: 23764
+  genes_with_orthologs:
+    mouse: 20291
+    human: 19267
+  genes_without_ortholog:
+    mouse: 58057
+    human: 59674
+    mouse_protein_coding: 3172
+    human_protein_coding: 2440
+species_files:
+  rat:
+    taxon: NCBITaxon:10116
+    terms:
+      file: species/rat.terms.jsonl.gz
+      sha256: 6f68dded048206732d42ec009d430c6348577103d36f3b34906d9a2fc7398680
+      bytes: 1546141
+      genes: 43360
+    orthologs:
+      file: species/rat.orthologs.tsv.gz
+      sha256: 62d1f9997dc5cf214a30d15b72d0258f0429a2bd16a9567eb08134c600262ac0
+      bytes: 165213
+      source: Ensembl Compara
+      release: Ensembl 116
+      taxon: NCBITaxon:10116
+      relations: 24001
+      by_relation_type:
+        many2many: 4201
+        many2one: 2476
+        one2many: 875
+        one2one: 16449
+      by_ensembl_homology_type:
+        ortholog_many2many: 4213
+        ortholog_one2many: 3339
+        ortholog_one2one: 16449
+      by_member_type:
+        ncrna: 1896
+        protein: 22105
+      genes_with_orthologs:
+        rat: 20037
+        human: 18606
+      genes_without_ortholog:
+        rat: 23323
+        human: 60335
+        rat_protein_coding: 3463
+        human_protein_coding: 2741
+  zebrafish:
+    taxon: NCBITaxon:7955
+    terms:
+      file: species/zebrafish.terms.jsonl.gz
+      sha256: 38a4d328e952df93b57499d82419ed0ae06fc71c9e3a1cb81238d6926fbf377c
+      bytes: 297770
+      genes: 32520
+    orthologs:
+      file: species/zebrafish.orthologs.tsv.gz
+      sha256: 743e6d616d5cd75c5e6989abc6ab8d5476fb7d70070303b78ae0b2ba4e11de61
+      bytes: 211867
+      source: Ensembl Compara
+      release: Ensembl 116
+      taxon: NCBITaxon:7955
+      relations: 20902
+      by_relation_type:
+        many2many: 3766
+        many2one: 6511
+        one2many: 841
+        one2one: 9784
+      by_ensembl_homology_type:
+        ortholog_many2many: 3902
+        ortholog_one2many: 7216
+        ortholog_one2one: 9784
+      by_member_type:
+        ncrna: 527
+        protein: 20375
+      genes_with_orthologs:
+        zebrafish: 17386
+        human: 14359
+      genes_without_ortholog:
+        zebrafish: 15134
+        human: 64582
+        zebrafish_protein_coding: 8394
+        human_protein_coding: 6093
+  arabidopsis:
+    taxon: NCBITaxon:3702
+    terms:
+      file: species/arabidopsis.terms.jsonl.gz
+      sha256: 314fd5fe3808d106866374a1a75878a1336b866fb768ca8ab3477c220cda1e9d
+      bytes: 1010514
+      genes: 32833
+    orthologs:
+      file: species/arabidopsis.orthologs.tsv.gz
+      sha256: 68e0dc2285d289d5bc16dbc69743c8819514c96f93a02ce22a76e8d559905796
+      bytes: 358524
+      source: Ensembl Genomes Pan Compara
+      release: Ensembl Genomes 63
+      taxon: NCBITaxon:3702
+      relations: 70614
+      by_relation_type:
+        many2many: 65643
+        many2one: 2827
+        one2many: 753
+        one2one: 1391
+      by_ensembl_homology_type:
+        ortholog_many2many: 65872
+        ortholog_one2many: 3351
+        ortholog_one2one: 1391
+      by_member_type:
+        protein: 70614
+      genes_with_orthologs:
+        arabidopsis: 11249
+        human: 7142
+      genes_without_ortholog:
+        arabidopsis: 21584
+        human: 71799
+        arabidopsis_protein_coding: 16379
+        human_protein_coding: 12989
+  fruit_fly:
+    taxon: NCBITaxon:7227
+    terms:
+      file: species/fruit_fly.terms.jsonl.gz
+      sha256: ee909a804cc20582de760cc536c5d1b58dab64a587c9586eb3401b0224f5d7b4
+      bytes: 955780
+      genes: 24254
+    orthologs:
+      file: species/fruit_fly.orthologs.tsv.gz
+      sha256: 34b9ee0a7a77423455ebf76dd2b1be8b2e19a1ad4113cda38b9169bd965c3e37
+      bytes: 115443
+      source: Ensembl Compara
+      release: Ensembl 116
+      taxon: NCBITaxon:7227
+      relations: 20435
+      by_relation_type:
+        many2many: 13004
+        many2one: 1086
+        one2many: 3077
+        one2one: 3268
+      by_ensembl_homology_type:
+        ortholog_many2many: 13319
+        ortholog_one2many: 3848
+        ortholog_one2one: 3268
+      by_member_type:
+        ncrna: 26
+        protein: 20409
+      genes_with_orthologs:
+        fruit_fly: 7031
+        human: 8999
+      genes_without_ortholog:
+        fruit_fly: 17223
+        human: 69942
+        fruit_fly_protein_coding: 6970
+        human_protein_coding: 11158
+  c_elegans:
+    taxon: NCBITaxon:6239
+    terms:
+      file: species/c_elegans.terms.jsonl.gz
+      sha256: fb99042d4786d0b6ea6d1fd327afc239b9ca348054b35ca553d27f43013a42a7
+      bytes: 780353
+      genes: 46926
+    orthologs:
+      file: species/c_elegans.orthologs.tsv.gz
+      sha256: 1f3c3158140bb5023f8fc5584b0cd55a575d7242788875949b36909c6dcda662
+      bytes: 124026
+      source: Ensembl Compara
+      release: Ensembl 116
+      taxon: NCBITaxon:6239
+      relations: 23989
+      by_relation_type:
+        many2many: 17903
+        many2one: 851
+        one2many: 2470
+        one2one: 2765
+      by_ensembl_homology_type:
+        ortholog_many2many: 18145
+        ortholog_one2many: 3079
+        ortholog_one2one: 2765
+      by_member_type:
+        ncrna: 7
+        protein: 23982
+      genes_with_orthologs:
+        c_elegans: 6666
+        human: 8063
+      genes_without_ortholog:
+        c_elegans: 40260
+        human: 70878
+        c_elegans_protein_coding: 13322
+        human_protein_coding: 12075
+  budding_yeast:
+    taxon: NCBITaxon:4932
+    terms:
+      file: species/budding_yeast.terms.jsonl.gz
+      sha256: 99c01e4fc0669daf5a84f0c623710a038e09f8516c36c8f4cd89ef172d9c0c70
+      bytes: 196448
+      genes: 7127
+    orthologs:
+      file: species/budding_yeast.orthologs.tsv.gz
+      sha256: 9b431777e49bbbc6fe0e06abaa7191858e41df0bf1c151acd3393a357c015c8b
+      bytes: 41627
+      source: Ensembl Compara
+      release: Ensembl 116
+      taxon: NCBITaxon:4932
+      relations: 6819
+      by_relation_type:
+        many2many: 3875
+        many2one: 350
+        one2many: 1240
+        one2one: 1354
+      by_ensembl_homology_type:
+        ortholog_many2many: 3941
+        ortholog_one2many: 1524
+        ortholog_one2one: 1354
+      by_member_type:
+        ncrna: 11
+        protein: 6808
+      genes_with_orthologs:
+        budding_yeast: 2670
+        human: 3806
+      genes_without_ortholog:
+        budding_yeast: 4457
+        human: 75135
+        budding_yeast_protein_coding: 3934
+        human_protein_coding: 16336
+  pig:
+    taxon: NCBITaxon:9823
+    terms:
+      file: species/pig.terms.jsonl.gz
+      sha256: 3168027cd67a06718466483b1a334fdf291872688bea7531544c2537bf584de5
+      bytes: 266988
+      genes: 35682
+    orthologs:
+      file: species/pig.orthologs.tsv.gz
+      sha256: 70f110bbf70136ae14fdbd16b436bdb5570feafd3a9a91914569c6f135e59bcc
+      bytes: 164701
+      source: Ensembl Compara
+      release: Ensembl 116
+      taxon: NCBITaxon:9823
+      relations: 21765
+      by_relation_type:
+        many2many: 2448
+        many2one: 1382
+        one2many: 947
+        one2one: 16988
+      by_ensembl_homology_type:
+        ortholog_many2many: 2453
+        ortholog_one2many: 2324
+        ortholog_one2one: 16988
+      by_member_type:
+        ncrna: 1441
+        protein: 20324
+      genes_with_orthologs:
+        pig: 19289
+        human: 18942
+      genes_without_ortholog:
+        pig: 16393
+        human: 59999
+        pig_protein_coding: 3814
+        human_protein_coding: 2526
+  rhesus_macaque:
+    taxon: NCBITaxon:9544
+    terms:
+      file: species/rhesus_macaque.terms.jsonl.gz
+      sha256: 2a443c684a8caa79dce2ade66b554f8418a9e7d05e14cd19098faa440a2f55b3
+      bytes: 250286
+      genes: 35432
+    orthologs:
+      file: species/rhesus_macaque.orthologs.tsv.gz
+      sha256: 517ad89b346a2adfd2f5c70ef8abb8b75288d2392f988e94a840675c8b0dbb66
+      bytes: 166855
+      source: Ensembl Compara
+      release: Ensembl 116
+      taxon: NCBITaxon:9544
+      relations: 23199
+      by_relation_type:
+        many2many: 1619
+        many2one: 965
+        one2many: 674
+        one2one: 19941
+      by_ensembl_homology_type:
+        ortholog_many2many: 1619
+        ortholog_one2many: 1639
+        ortholog_one2one: 19941
+      by_member_type:
+        ncrna: 4494
+        protein: 18705
+      genes_with_orthologs:
+        rhesus_macaque: 21535
+        human: 21527
+      genes_without_ortholog:
+        rhesus_macaque: 13897
+        human: 57414
+        rhesus_macaque_protein_coding: 4062
+        human_protein_coding: 2618
+  chicken:
+    taxon: NCBITaxon:9031
+    terms:
+      file: species/chicken.terms.jsonl.gz
+      sha256: 816da10a73fc61fd2ae08be4d5d75efe6dc423b6e2389fec5bd81334d3c2bd56
+      bytes: 811478
+      genes: 30108
+    orthologs:
+      file: species/chicken.orthologs.tsv.gz
+      sha256: e8fa51e9ef894bae5df564a003438d8398c667e96dddfac3e4c93b2c520db2c2
+      bytes: 162456
+      source: Ensembl Compara
+      release: Ensembl 116
+      taxon: NCBITaxon:9031
+      relations: 17509
+      by_relation_type:
+        many2many: 2729
+        many2one: 879
+        one2many: 1034
+        one2one: 12867
+      by_ensembl_homology_type:
+        ortholog_many2many: 2750
+        ortholog_one2many: 1892
+        ortholog_one2one: 12867
+      by_member_type:
+        ncrna: 651
+        protein: 16858
+      genes_with_orthologs:
+        chicken: 14518
+        human: 14429
+      genes_without_ortholog:
+        chicken: 15590
+        human: 64512
+        chicken_protein_coding: 2834
+        human_protein_coding: 6192
+  xenopus_tropicalis:
+    taxon: NCBITaxon:8364
+    terms:
+      file: species/xenopus_tropicalis.terms.jsonl.gz
+      sha256: fe56b5e5821b785a112dbbbbabfff4e1294494ad93c6b5ef8bcd512c9e90a0f3
+      bytes: 895408
+      genes: 24614
+    orthologs:
+      file: species/xenopus_tropicalis.orthologs.tsv.gz
+      sha256: 7488986c3a668af8ac31a5afac0f812344478808b31df6fa032b5f452685d117
+      bytes: 125546
+      source: Ensembl Compara
+      release: Ensembl 116
+      taxon: NCBITaxon:8364
+      relations: 17742
+      by_relation_type:
+        many2many: 2056
+        many2one: 1554
+        one2many: 1091
+        one2one: 13041
+      by_ensembl_homology_type:
+        ortholog_many2many: 2101
+        ortholog_one2many: 2600
+        ortholog_one2one: 13041
+      by_member_type:
+        ncrna: 1186
+        protein: 16556
+      genes_with_orthologs:
+        xenopus_tropicalis: 15422
+        human: 14947
+      genes_without_ortholog:
+        xenopus_tropicalis: 9192
+        human: 63994
+        xenopus_tropicalis_protein_coding: 7368
+        human_protein_coding: 5672
+  dog:
+    taxon: NCBITaxon:9615
+    terms:
+      file: species/dog.terms.jsonl.gz
+      sha256: 2551b96f8f485a6af5f1b9872b3e8dcfb04937ed3a41535c706214ffd435b126
+      bytes: 241608
+      genes: 31121
+    orthologs:
+      file: species/dog.orthologs.tsv.gz
+      sha256: c6057d6171dd46a9b56a3be2c9ce5bbe127fa8cffa76e7fdb1a718f20a2db8d9
+      bytes: 153372
+      source: Ensembl Compara
+      release: Ensembl 116
+      taxon: NCBITaxon:9615
+      relations: 22194
+      by_relation_type:
+        many2many: 2767
+        many2one: 1715
+        one2many: 1071
+        one2one: 16641
+      by_ensembl_homology_type:
+        ortholog_many2many: 2779
+        ortholog_one2many: 2774
+        ortholog_one2one: 16641
+      by_member_type:
+        ncrna: 1915
+        protein: 20279
+      genes_with_orthologs:
+        dog: 19156
+        human: 18846
+      genes_without_ortholog:
+        dog: 11965
+        human: 60095
+        dog_protein_coding: 2796
+        human_protein_coding: 2935
+  cow:
+    taxon: NCBITaxon:9913
+    terms:
+      file: species/cow.terms.jsonl.gz
+      sha256: 69e0fed3614bc24ae05f876b6ff9bc85bc7e49567c21e43b132a921dabba9559
+      bytes: 314418
+      genes: 38001
+    orthologs:
+      file: species/cow.orthologs.tsv.gz
+      sha256: e3ae3ac7b9c853edd2e77fa20d3de15c42e71e59e1605bb80692ef07e8a4d3bc
+      bytes: 155660
+      source: Ensembl Compara
+      release: Ensembl 116
+      taxon: NCBITaxon:9913
+      relations: 22296
+      by_relation_type:
+        many2many: 2404
+        many2one: 1990
+        one2many: 1075
+        one2one: 16827
+      by_ensembl_homology_type:
+        ortholog_many2many: 2413
+        ortholog_one2many: 3056
+        ortholog_one2one: 16827
+      by_member_type:
+        ncrna: 1846
+        protein: 20450
+      genes_with_orthologs:
+        cow: 19753
+        human: 19088
+      genes_without_ortholog:
+        cow: 18248
+        human: 59853
+        cow_protein_coding: 2234
+        human_protein_coding: 2608
+exclusions:
+  'chebi: term has no name': 288
+  'ensembl_uniprot_human: gene not in Ensembl 116 GTF': 4677
+  'ensembl_uniprot_zebrafish: gene not in Ensembl 116 GTF': 261
+  'ncbi_gene_info_arabidopsis: LocusTag gene ID not in Ensembl Genomes 63 gene set': 5546
+  'ncbi_gene_info_budding_yeast: LocusTag gene ID not in Ensembl Genomes 63 gene set': 465
+  'ncbi_gene_info_c_elegans: WormBase gene ID not in Ensembl Genomes 63 gene set': 9
+  'ncbi_gene_info_fruit_fly: FLYBASE gene ID not in Ensembl Genomes 63 gene set': 7206
+seed_check:
+  prefix_not_loaded: 12
+  match: 58
+  label_differs: 4
+  absent_from_sources: 2

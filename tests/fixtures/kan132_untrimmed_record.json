@@ -1,0 +1,24 @@
+{
+  "id": "1", "source": "MED", "pmid": "1", "pmcid": "PMC1", "doi": "10.1/a",
+  "fullTextIdList": {"fullTextId": ["PMC1"]},
+  "title": "TITLE",
+  "authorString": "PLACEHOLDER-FREE-TEXT",
+  "authorList": {"author": [{"fullName": "PLACEHOLDER-FREE-TEXT", "authorAffiliationDetailsList": {"authorAffiliation": [{"affiliation": "PLACEHOLDER-FREE-TEXT"}]}}]},
+  "authorIdList": {"authorId": [{"type": "ORCID", "value": "PLACEHOLDER-FREE-TEXT"}]},
+  "dataLinksTagsList": {"dataLinkstag": ["supporting_data"]},
+  "journalInfo": {"issue": "1", "volume": "2", "yearOfPublication": 2020, "journal": {"title": "JOURNAL", "medlineAbbreviation": "J"}},
+  "pubYear": "2020", "pageInfo": "1-2",
+  "abstractText": "PLACEHOLDER-FREE-TEXT",
+  "affiliation": "PLACEHOLDER-FREE-TEXT",
+  "pubTypeList": {"pubType": ["research-article", "Preprint"]},
+  "grantsList": {"grant": [{"agency": "PLACEHOLDER-FREE-TEXT", "grantId": "PLACEHOLDER-FREE-TEXT"}]},
+  "meshHeadingList": {"meshHeading": [{"descriptorName": "PLACEHOLDER-FREE-TEXT"}]},
+  "keywordList": {"keyword": ["PLACEHOLDER-FREE-TEXT"]},
+  "chemicalList": {"chemical": [{"name": "PLACEHOLDER-FREE-TEXT"}]},
+  "fullTextUrlList": {"fullTextUrl": [{"availability": "Free", "url": "https://example.org/placeholder"}]},
+  "commentCorrectionList": {"commentCorrection": [
+    {"source": "MED", "id": "2", "reference": "PLACEHOLDER-FREE-TEXT", "type": "Update in", "orderIn": 1},
+    {"source": "MED", "id": "3", "reference": "PLACEHOLDER-FREE-TEXT", "type": "Erratum in", "orderIn": 2}]},
+  "isOpenAccess": "Y", "inEPMC": "Y", "inPMC": "Y", "license": "cc by", "citedByCount": 5,
+  "hasData": "Y", "hasDbCrossReferences": "N", "hasTMAccessionNumbers": "Y"
+}

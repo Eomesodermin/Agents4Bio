@@ -1,0 +1,289 @@
+"""Command-line interface (`a4b`) for contributor agents and containerized HPC runners."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import sys
+
+from a4b import check_paper
+from a4b.ast_guard import lint_adapter_ast
+from a4b.checker import check_dataset_dir, hash_tables, parse_dataset_to_tables
+from a4b.compiler import compile_edge_views, compile_map, disease_query, render_disease_query, render_question_view
+from a4b.disease_view import disease_view, render_disease_view
+from a4b.imports import LAYERS, build_open_targets_tables
+from a4b.models import run_dataset_models, run_models_from_tables
+from a4b.paper_search import MAX_LIMIT, SearchError, load_sets, render, render_sets, search
+from a4b.registry import Registry
+from a4b.sdk import peek_local_file
+from a4b.site import build_site, export_site_data
+from a4b.verify import generate_verification_pack
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else list(argv)
+    # Parsed by a4b.check_paper itself: exit 0 means passed there, so wrong usage and --help exit 3, not argparse's 2 and 0.
+    if argv[:1] == ["check-paper"]:
+        return check_paper.main(argv[1:])
+
+    parser = argparse.ArgumentParser(prog="a4b", description="Agents for Biology (a4b) verification toolkit")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    p_lu = sub.add_parser("lookup", help="Fuzzy-search canonical Registry IDs")
+    p_lu.add_argument("query")
+    p_lu.add_argument("--taxon", default=None)
+    p_lu.add_argument("--limit", type=int, default=10)
+    p_lu.add_argument("--taxonomy-dir", default=None, help="folder holding registry_v1_taxonomy.jsonl.gz (or A4B_TAXONOMY_DIR)")
+
+    p_lt = sub.add_parser("lookup-taxon", help="Find an organism by NCBI Taxonomy ID, name or synonym")
+    p_lt.add_argument("query")
+    p_lt.add_argument("--limit", type=int, default=10)
+    p_lt.add_argument("--taxonomy-dir", default=None, help="folder holding registry_v1_taxonomy.jsonl.gz (or A4B_TAXONOMY_DIR)")
+
+    p_pk = sub.add_parser("peek-file", help="Inspect a staged local file's headers, SHA256, and 10-row sample preview")
+    p_pk.add_argument("filepath")
+
+    p_ast = sub.add_parser("lint-ast", help="Run Stage-1 Python AST hygiene guard on parse.py")
+    p_ast.add_argument("parse_py")
+
+    sub.add_parser(
+        "check-paper",
+        help="Check a paper entry: format 0.2 (format, identifiers, quotes against the paper, marks) or format 0.1",
+    )
+
+    p_cd = sub.add_parser(
+        "check-dataset",
+        help="Validate dataset schemas, AST, and SHA256 (static by default; pass --i-wrote-this-adapter or --inside-container to execute parse.py)",
+    )
+    p_cd.add_argument("dataset_dir")
+    p_cd.add_argument("--input-dir", default=None)
+    p_cd.add_argument("--static-only", action="store_true", help="Run only static schema, AST, and SHA256 checks (default)")
+    p_cd.add_argument("--i-wrote-this-adapter", action="store_true", help="Execute your own local parse.py outside a container")
+    p_cd.add_argument("--inside-container", action="store_true", help="Set by isolated Apptainer/Docker worker")
+
+    p_pd = sub.add_parser(
+        "parse-dataset",
+        help="Step 1 (untrusted): run parse.py and write samples/matrix Parquet plus tables_record.json",
+    )
+    p_pd.add_argument("dataset_dir")
+    p_pd.add_argument("--input-dir", default=None)
+    p_pd.add_argument("--tables-dir", required=True)
+    p_pd.add_argument("--i-wrote-this-adapter", action="store_true", help="Execute your own local parse.py outside a container")
+    p_pd.add_argument("--inside-container", action="store_true", help="Set by isolated Apptainer/Docker worker")
+
+    p_md = sub.add_parser(
+        "model-dataset",
+        help="Step 2 (trusted): validate step-1 tables, run checks and m0/m1/m2 models; never imports parse.py",
+    )
+    p_md.add_argument("dataset_dir")
+    p_md.add_argument("--tables-dir", required=True)
+    p_md.add_argument("--out-dir", required=True)
+
+    p_rd = sub.add_parser("run-dataset", help="Run step 1 then step 2: m0/m1/m2 house models and float32 Parquet vectors")
+    p_rd.add_argument("dataset_dir")
+    p_rd.add_argument("--input-dir", default=None)
+    p_rd.add_argument("--out-dir", required=True)
+    p_rd.add_argument("--i-wrote-this-adapter", action="store_true", help="Execute your own local parse.py outside a container")
+    p_rd.add_argument("--inside-container", action="store_true", help="Set by isolated Apptainer/Docker worker")
+
+    p_mv = sub.add_parser("make-verify", help="Generate asymmetric decoy-seeded verification bundle from a staging directory")
+    p_mv.add_argument("staging_paper_dir")
+    p_mv.add_argument("--allow-public-demo", action="store_true")
+
+    p_cm = sub.add_parser("compile", help="Compile Git YAML + Parquet vectors into SQLite database")
+    p_cm.add_argument("--vectors-dir", required=True)
+    p_cm.add_argument("--out-db", default="compiled/a4b.sqlite")
+    p_cm.add_argument("--include-examples", action="store_true", help="Also compile the synthetic demo under examples/")
+
+    p_qv = sub.add_parser("question-view", help="Render compiled Question & Sensitivity View")
+    p_qv.add_argument("--db", default="compiled/a4b.sqlite")
+    p_qv.add_argument("--gene", default=None)
+
+    p_ot = sub.add_parser("ot-build-tables", help="Build assertions/evidence/levels Parquet tables from a fetched Open Targets slice")
+    p_ot.add_argument("raw_dir")
+    p_ot.add_argument("--out-dir", required=True)
+
+    p_ce = sub.add_parser("compile-edges", help="Write one edges view per licence layer from the imported tables")
+    p_ce.add_argument("--tables-dir", required=True)
+    p_ce.add_argument("--out-dir", required=True)
+    p_ce.add_argument("--contributed", nargs="*", default=[], help="Parquet files of the project's own rows, assertions layout")
+    p_ce.add_argument("--combine", nargs="+", choices=LAYERS, default=None,
+                      help="Also write edges_combined.sqlite from these layers, labelled with the most restrictive")
+
+    p_dq = sub.add_parser("disease-query", help="Genes, drugs and expression for one disease from one edges view")
+    p_dq.add_argument("disease_id")
+    p_dq.add_argument("--views-dir", required=True)
+    p_dq.add_argument("--layer", default="open_core", choices=LAYERS + ("combined",))
+    p_dq.add_argument("--top", type=int, default=10, help="genes to print")
+    p_dq.add_argument("--json", action="store_true")
+
+    p_dv = sub.add_parser("disease-view", help="Five-part disease view: paper claims linked by rule to one edges view")
+    p_dv.add_argument("disease_id")
+    p_dv.add_argument("--papers-root", required=True, help="folder holding paper entries (paper.yaml and its files)")
+    p_dv.add_argument("--views-dir", required=True, help="folder written by compile-edges")
+    p_dv.add_argument("--vectors-dir", default=None, help="optional folder of recomputed contrast Parquet vectors and receipt.json")
+    p_dv.add_argument(
+        "--preregistered-n-tests", type=int, default=None,
+        help="optional caller-specified Bonferroni test count for unpinned contrasts (cannot override a pinned contrast)",
+    )
+    p_dv.add_argument("--layer", default="open_core", choices=LAYERS + ("combined",))
+    p_dv.add_argument("--top", type=int, default=10, help="associated genes to print besides those with linked claims")
+    p_dv.add_argument("--json", action="store_true")
+
+    p_bs = sub.add_parser("build-site", help="Write the static preview site (one page per disease) to a local folder")
+    p_bs.add_argument("disease_ids", nargs="+")
+    p_bs.add_argument("--papers-root", required=True, help="folder holding paper entries (paper.yaml and its files)")
+    p_bs.add_argument("--views-dir", required=True, help="folder written by compile-edges")
+    p_bs.add_argument("--out-dir", required=True)
+    p_bs.add_argument("--include-share-alike", action="store_true", help="Add a labelled block of share-alike rows")
+    p_bs.add_argument("--catalogue", default=None, help="CSV or parquet of papers; builds the Papers page")
+
+    p_ex = sub.add_parser("export-site-data", help="Write the checked page data for each disease as JSON")
+    p_ex.add_argument("disease_ids", nargs="+")
+    p_ex.add_argument("--papers-root", required=True, help="folder holding paper entries (paper.yaml and its files)")
+    p_ex.add_argument("--views-dir", required=True, help="folder written by compile-edges")
+    p_ex.add_argument("--out-dir", required=True)
+    p_ex.add_argument("--include-share-alike", action="store_true", help="Add share-alike rows, each marked")
+
+    p_fp = sub.add_parser("find-papers", help="Search Europe PMC for open, reusable research papers on a topic")
+    fp_what = p_fp.add_mutually_exclusive_group(required=True)
+    fp_what.add_argument("topic", nargs="?", default=None, help="topic words, in Europe PMC search syntax")
+    fp_what.add_argument("--set", default=None, metavar="NAME", help="run the query of a priority set")
+    fp_what.add_argument("--list-sets", action="store_true", help="list the priority sets and stop")
+    p_fp.add_argument("--limit", type=int, default=25,
+                      help=f"open papers to show, 1 to {MAX_LIMIT}; papers already entered are skipped and do not count")
+    p_fp.add_argument("--papers-root", default="papers",
+                      help="folder holding paper entries; papers entered there are left out of the table and counted "
+                           "in its header (--json lists them last, marked entered)")
+    p_fp.add_argument("--json", action="store_true")
+
+    args = parser.parse_args(argv)
+
+    if args.cmd == "lookup":
+        reg = Registry.load(taxonomy_dir=args.taxonomy_dir)
+        try:
+            hits = reg.lookup(args.query, taxon=args.taxon, limit=args.limit)
+        except ValueError as e:
+            print(e, file=sys.stderr)
+            return 2
+        print(json.dumps(hits, indent=2))
+        return 0
+
+    if args.cmd == "lookup-taxon":
+        reg = Registry.load(taxonomy_dir=args.taxonomy_dir)
+        print(json.dumps(reg.lookup_taxon(args.query, limit=args.limit), indent=2))
+        return 0
+
+    if args.cmd == "peek-file":
+        print(json.dumps(peek_local_file(args.filepath), indent=2))
+        return 0
+
+    if args.cmd == "lint-ast":
+        errs = lint_adapter_ast(Path(args.parse_py))
+        if errs:
+            print(json.dumps({"passed": False, "errors": errs}, indent=2))
+            return 1
+        print(json.dumps({"passed": True, "errors": []}, indent=2))
+        return 0
+
+    if args.cmd == "check-dataset":
+        exec_ok = (args.i_wrote_this_adapter or args.inside_container) and not args.static_only
+        res, _ = check_dataset_dir(
+            args.dataset_dir, input_dir=args.input_dir, execute_untrusted=exec_ok, static_only=args.static_only
+        )
+        print(json.dumps(res.__dict__, indent=2))
+        return 0 if res.passed else 1
+
+    if args.cmd == "parse-dataset":
+        exec_ok = args.i_wrote_this_adapter or args.inside_container
+        record = parse_dataset_to_tables(
+            args.dataset_dir, args.tables_dir, input_dir=args.input_dir, execute_untrusted=exec_ok
+        )
+        print(json.dumps(record, indent=2))
+        return 0
+
+    if args.cmd == "model-dataset":
+        receipt = run_models_from_tables(args.dataset_dir, args.tables_dir, args.out_dir, hash_tables(args.tables_dir))
+        print(json.dumps(receipt, indent=2))
+        return 0
+
+    if args.cmd == "run-dataset":
+        exec_ok = args.i_wrote_this_adapter or args.inside_container
+        receipt = run_dataset_models(
+            args.dataset_dir, out_dir=args.out_dir, input_dir=args.input_dir, execute_untrusted=exec_ok
+        )
+        print(json.dumps(receipt, indent=2))
+        return 0
+
+    if args.cmd == "make-verify":
+        bundle, _ = generate_verification_pack(args.staging_paper_dir, allow_public_demo=args.allow_public_demo)
+        print(json.dumps(bundle, indent=2))
+        return 0
+
+    if args.cmd == "compile":
+        summary = compile_map(args.vectors_dir, args.out_db, include_examples=args.include_examples)
+        print(json.dumps(summary, indent=2))
+        return 0
+
+    if args.cmd == "question-view":
+        print(render_question_view(args.db, target_feature_id=args.gene))
+        return 0
+
+    if args.cmd == "ot-build-tables":
+        print(json.dumps(build_open_targets_tables(args.raw_dir, args.out_dir), indent=2))
+        return 0
+
+    if args.cmd == "compile-edges":
+        print(json.dumps(compile_edge_views(args.tables_dir, args.out_dir, args.contributed, args.combine), indent=2))
+        return 0
+
+    if args.cmd == "disease-query":
+        result = disease_query(args.views_dir, args.disease_id, layer=args.layer)
+        print(json.dumps(result, indent=2) if args.json else render_disease_query(result, n_genes=args.top))
+        return 0
+
+    if args.cmd == "disease-view":
+        result = disease_view(
+            args.disease_id, args.papers_root, args.views_dir, layer=args.layer,
+            vectors_dir=args.vectors_dir, preregistered_n_tests=args.preregistered_n_tests,
+        )
+        print(json.dumps(result, indent=2, default=str) if args.json else render_disease_view(result, n_genes=args.top))
+        return 0
+
+    if args.cmd == "export-site-data":
+        summary = export_site_data(args.disease_ids, args.papers_root, args.views_dir, args.out_dir,
+                                   include_share_alike=args.include_share_alike)
+        print(json.dumps(summary, indent=2))
+        return 0
+
+    if args.cmd == "build-site":
+        summary = build_site(args.disease_ids, args.papers_root, args.views_dir, args.out_dir,
+                             include_share_alike=args.include_share_alike, catalogue=args.catalogue)
+        print(json.dumps(summary, indent=2))
+        return 0
+
+    if args.cmd == "find-papers":
+        try:
+            if args.list_sets:
+                sets = load_sets()
+                print(json.dumps(sets, indent=2) if args.json else render_sets(sets))
+                return 0
+            topic = args.topic
+            if args.set is not None:
+                sets = load_sets()
+                if args.set not in sets:
+                    raise SearchError(f"no priority set named {args.set!r}; known sets: {sorted(sets)}")
+                topic = sets[args.set]["query"]
+            result = search(topic, args.limit, args.papers_root)
+        except SearchError as e:
+            print(f"find-papers failed: {e}", file=sys.stderr)
+            return 2
+        print(json.dumps(result, indent=2) if args.json else render(result))
+        return 0
+
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
