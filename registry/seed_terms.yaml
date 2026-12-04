@@ -64,8 +64,9 @@ terms:
   - hepatic macrophage
 - id: OBI:0001271
   type: assay
-  name: RNA-seq assay
+  name: transcription profiling by RNA sequencing assay
   synonyms:
+  - RNA-seq assay
   - bulk RNA-seq
 - id: EFO:0008913
   type: assay
@@ -74,25 +75,28 @@ terms:
   - scRNA-seq
 - id: OBI:0000615
   type: assay
-  name: mass spectrometry proteomics
+  name: protein expression profiling assay
   synonyms:
+  - mass spectrometry proteomics
   - LC-MS/MS proteomics
   - DIA proteomics
-- id: OBI:0000616
+- id: OBI:0000854
   type: assay
   name: western blot assay
   synonyms:
   - immunoblot
   - Western blot
-- id: EFO:0009026
+- id: OBI:0003659
   type: assay
-  name: CRISPR knockout screen
+  name: in vitro CRISPR screen assay
   synonyms:
+  - CRISPR knockout screen
   - CRISPR screen
-- id: OBI:0002186
+- id: OBI:0000699
   type: assay
-  name: survival assay
+  name: survival assessment assay
   synonyms:
+  - survival assay
   - lifespan assay
 - id: CHEBI:9168
   type: chemical
@@ -103,19 +107,21 @@ terms:
   type: chemical
   name: metformin
   synonyms: []
-- id: MONDO:0005359
+- id: MONDO:0007027
   type: disease
-  name: non-alcoholic steatohepatitis
+  name: metabolic dysfunction-associated steatohepatitis
   synonyms:
+  - non-alcoholic steatohepatitis
   - MASH
   - NASH
-- id: UPHENO:0001001
+- id: MP:0010768
   type: phenotype
-  name: lifespan
+  name: mortality/aging
   synonyms:
+  - lifespan
   - longevity
   - median survival
-- id: WBPhenotype:0000039
+- id: WBPhenotype:0000061
   type: phenotype
   name: extended life span
   synonyms:
@@ -471,9 +477,9 @@ relations:
   predicate: part_of
   object: UBERON:0002107
   source: UBERON
-- subject: WBPhenotype:0000039
+- subject: WBPhenotype:0000061
   predicate: phenotype_equivalent
-  object: UPHENO:0001001
+  object: MP:0010768
   source: uPheno
 - subject: DEF:ATF4_MEAN_Z_V1
   predicate: operationalizes

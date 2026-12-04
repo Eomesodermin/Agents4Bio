@@ -74,19 +74,19 @@ def main() -> None:
         {"id": "CL:0000091", "type": "cell_type", "name": "Kupffer cell", "synonyms": ["hepatic macrophage"]},
 
         # Assays (OBI / EFO)
-        {"id": "OBI:0001271", "type": "assay", "name": "RNA-seq assay", "synonyms": ["bulk RNA-seq"]},
+        {"id": "OBI:0001271", "type": "assay", "name": "transcription profiling by RNA sequencing assay", "synonyms": ["RNA-seq assay", "bulk RNA-seq"]},
         {"id": "EFO:0008913", "type": "assay", "name": "single-cell RNA sequencing", "synonyms": ["scRNA-seq"]},
-        {"id": "OBI:0000615", "type": "assay", "name": "mass spectrometry proteomics", "synonyms": ["LC-MS/MS proteomics", "DIA proteomics"]},
-        {"id": "OBI:0000616", "type": "assay", "name": "western blot assay", "synonyms": ["immunoblot", "Western blot"]},
-        {"id": "EFO:0009026", "type": "assay", "name": "CRISPR knockout screen", "synonyms": ["CRISPR screen"]},
-        {"id": "OBI:0002186", "type": "assay", "name": "survival assay", "synonyms": ["lifespan assay"]},
+        {"id": "OBI:0000615", "type": "assay", "name": "protein expression profiling assay", "synonyms": ["mass spectrometry proteomics", "LC-MS/MS proteomics", "DIA proteomics"]},
+        {"id": "OBI:0000854", "type": "assay", "name": "western blot assay", "synonyms": ["immunoblot", "Western blot"]},
+        {"id": "OBI:0003659", "type": "assay", "name": "in vitro CRISPR screen assay", "synonyms": ["CRISPR knockout screen", "CRISPR screen"]},
+        {"id": "OBI:0000699", "type": "assay", "name": "survival assessment assay", "synonyms": ["survival assay", "lifespan assay"]},
 
         # Chemicals & Traits
         {"id": "CHEBI:9168", "type": "chemical", "name": "sirolimus", "synonyms": ["rapamycin"]},
         {"id": "CHEBI:6801", "type": "chemical", "name": "metformin", "synonyms": []},
-        {"id": "MONDO:0005359", "type": "disease", "name": "non-alcoholic steatohepatitis", "synonyms": ["MASH", "NASH"]},
-        {"id": "UPHENO:0001001", "type": "phenotype", "name": "lifespan", "synonyms": ["longevity", "median survival"]},
-        {"id": "WBPhenotype:0000039", "type": "phenotype", "name": "extended life span", "synonyms": ["worm lifespan extension"]},
+        {"id": "MONDO:0007027", "type": "disease", "name": "metabolic dysfunction-associated steatohepatitis", "synonyms": ["non-alcoholic steatohepatitis", "MASH", "NASH"]},
+        {"id": "MP:0010768", "type": "phenotype", "name": "mortality/aging", "synonyms": ["lifespan", "longevity", "median survival"]},
+        {"id": "WBPhenotype:0000061", "type": "phenotype", "name": "extended life span", "synonyms": ["worm lifespan extension"]},
         {"id": "UniProt:P08243", "type": "protein", "taxon": "NCBITaxon:9606", "name": "ASNS_HUMAN", "synonyms": ["human ASNS protein"]},
 
         # Concepts & Signatures
@@ -158,7 +158,7 @@ def main() -> None:
         {"subject": resolved_ids[("worm", "atf-4")], "predicate": "ortholog_of", "object": resolved_ids[("mouse", "Atf4")], "cardinality": "1:1", "source": "Ensembl/DIOPT"},
         {"subject": resolved_ids[("human", "ASNS")], "predicate": "encodes", "object": "UniProt:P08243", "cardinality": "1:1", "source": "UniProt"},
         {"subject": "CL:0000182", "predicate": "part_of", "object": "UBERON:0002107", "source": "UBERON"},
-        {"subject": "WBPhenotype:0000039", "predicate": "phenotype_equivalent", "object": "UPHENO:0001001", "source": "uPheno"},
+        {"subject": "WBPhenotype:0000061", "predicate": "phenotype_equivalent", "object": "MP:0010768", "source": "uPheno"},
         {"subject": "DEF:ATF4_MEAN_Z_V1", "predicate": "operationalizes", "object": "CONCEPT:ATF4_STRESS_AXIS", "source": "a4b"},
     ]
 

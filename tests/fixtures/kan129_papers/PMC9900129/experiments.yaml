@@ -14,7 +14,7 @@ contexts:
 experiments:
   - experiment_id: "PMC9900129.e01"
     locator: "Figure 2A-D"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: "controlled_laboratory_experiment"
     context_id: "ctx_kidney_tsc1_ko"
     variable:

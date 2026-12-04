@@ -74,7 +74,7 @@ experiments:
     data_availability: {kind: not_deposited, accession_or_file: null}
   - experiment_id: PMC7303179.e04
     locator: "Figure 2; Table 3"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_3h9_1b1
     variable:
@@ -87,7 +87,7 @@ experiments:
     data_availability: {kind: not_deposited, accession_or_file: null}
   - experiment_id: PMC7303179.e05
     locator: "Figure 2; Table 3"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_3h9_1b1
     variable:
@@ -100,7 +100,7 @@ experiments:
     data_availability: {kind: not_deposited, accession_or_file: null}
   - experiment_id: PMC7303179.e06
     locator: "Figure 2; Table 3"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_3h9_1b1
     variable:
@@ -113,7 +113,7 @@ experiments:
     data_availability: {kind: not_deposited, accession_or_file: null}
   - experiment_id: PMC7303179.e07
     locator: "Figure 2; Table 3"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_3h9_1b1
     variable:
@@ -126,7 +126,7 @@ experiments:
     data_availability: {kind: not_deposited, accession_or_file: null}
   - experiment_id: PMC7303179.e08
     locator: "Figure 2; Table 3"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_3h9_1b1
     variable:
@@ -139,7 +139,7 @@ experiments:
     data_availability: {kind: not_deposited, accession_or_file: null}
   - experiment_id: PMC7303179.e09
     locator: "Figure 2; Table 3"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_3h9_1b1
     variable:
@@ -152,7 +152,7 @@ experiments:
     data_availability: {kind: not_deposited, accession_or_file: null}
   - experiment_id: PMC7303179.e10
     locator: "Figure 2; Table 3"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_3h9_1b1
     variable:
@@ -165,7 +165,7 @@ experiments:
     data_availability: {kind: not_deposited, accession_or_file: null}
   - experiment_id: PMC7303179.e11
     locator: "Figure 2; Table 3"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_3h9_1b1
     variable:
@@ -178,7 +178,7 @@ experiments:
     data_availability: {kind: not_deposited, accession_or_file: null}
   - experiment_id: PMC7303179.e12
     locator: "Figure 2; Table 3"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_3h9_1b1
     variable:
@@ -191,7 +191,7 @@ experiments:
     data_availability: {kind: not_deposited, accession_or_file: null}
   - experiment_id: PMC7303179.e13
     locator: "Figure 2; Table 3"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_3h9_1b1
     variable:
@@ -204,7 +204,7 @@ experiments:
     data_availability: {kind: not_deposited, accession_or_file: null}
   - experiment_id: PMC7303179.e14
     locator: "Figure 2; Table 3"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_3h9_1b1
     variable:
@@ -217,7 +217,7 @@ experiments:
     data_availability: {kind: not_deposited, accession_or_file: null}
   - experiment_id: PMC7303179.e15
     locator: "Figure 2; Table 3"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_3h9_1b1
     variable:
@@ -230,7 +230,7 @@ experiments:
     data_availability: {kind: not_deposited, accession_or_file: null}
   - experiment_id: PMC7303179.e16
     locator: "Figure 2"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_3h9_1b1
     variable:
@@ -243,7 +243,7 @@ experiments:
     data_availability: {kind: not_deposited, accession_or_file: null}
   - experiment_id: PMC7303179.e17
     locator: "Figure 2"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_3h9_1b1
     variable:
@@ -256,7 +256,7 @@ experiments:
     data_availability: {kind: not_deposited, accession_or_file: null}
   - experiment_id: PMC7303179.e18
     locator: "Figure 2"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_3h9_1b1
     variable:

@@ -58,7 +58,7 @@ contexts:
 experiments:
   - experiment_id: P4041451.e01
     locator: "Figure 1A"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_kb_tsc2_oe
     variable:
@@ -170,7 +170,7 @@ experiments:
       accession_or_file: null
   - experiment_id: P4041451.e07
     locator: "Figure 4B"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_scc131
     variable:
@@ -195,7 +195,7 @@ experiments:
       accession_or_file: null
   - experiment_id: P4041451.e08
     locator: "Figure 5A"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_kb_tsc2_oe
     variable:
@@ -370,7 +370,7 @@ experiments:
       accession_or_file: null
   - experiment_id: P4041451.e19
     locator: "Figure 9 (wild-type TSC2)"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_scc131
     variable:
@@ -388,7 +388,7 @@ experiments:
       accession_or_file: null
   - experiment_id: P4041451.e20
     locator: "Figure 9 (TSC2-NLSdel)"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_scc131
     variable:
@@ -407,7 +407,7 @@ experiments:
       accession_or_file: null
   - experiment_id: P4041451.e21
     locator: "Figure 10A (vector clone V)"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_kb
     variable:
@@ -431,7 +431,7 @@ experiments:
       accession_or_file: null
   - experiment_id: P4041451.e22
     locator: "Figure 10A (clones P and G)"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_kb_tsc2_oe
     variable:
@@ -503,7 +503,7 @@ experiments:
       accession_or_file: null
   - experiment_id: P4041451.e25
     locator: "Figure 10C (and basal Figure 10A)"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_kb_tsc2_oe
     variable:
@@ -519,7 +519,7 @@ experiments:
       accession_or_file: null
   - experiment_id: P4041451.e26
     locator: "Figure 11 (vector clone V)"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_kb
     variable:
@@ -543,7 +543,7 @@ experiments:
       accession_or_file: null
   - experiment_id: P4041451.e27
     locator: "Figure 11 (clones P and G)"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_kb_tsc2_oe
     variable:

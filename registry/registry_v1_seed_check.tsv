@@ -9,17 +9,17 @@ UBERON:0002107	liver	liver	match
 UBERON:0001134	skeletal muscle tissue	skeletal muscle tissue	match
 CL:0000182	hepatocyte	hepatocyte	match
 CL:0000091	Kupffer cell	Kupffer cell	match
-OBI:0001271	RNA-seq assay	transcription profiling by RNA sequencing assay	label_differs
+OBI:0001271	transcription profiling by RNA sequencing assay	transcription profiling by RNA sequencing assay	match
 EFO:0008913	single-cell RNA sequencing	single-cell RNA sequencing	match
-OBI:0000615	mass spectrometry proteomics	protein expression profiling assay	label_differs
-OBI:0000616	western blot assay		absent_from_sources
-EFO:0009026	CRISPR knockout screen		absent_from_sources
-OBI:0002186	survival assay	electroencephalography	label_differs
+OBI:0000615	protein expression profiling assay	protein expression profiling assay	match
+OBI:0000854	western blot assay	western blot assay	match
+OBI:0003659	in vitro CRISPR screen assay	in vitro CRISPR screen assay	match
+OBI:0000699	survival assessment assay	survival assessment assay	match
 CHEBI:9168	sirolimus	sirolimus	match
 CHEBI:6801	metformin	metformin	match
-MONDO:0005359	non-alcoholic steatohepatitis	drug-induced liver injury	label_differs
-UPHENO:0001001	lifespan		prefix_not_loaded
-WBPhenotype:0000039	extended life span		prefix_not_loaded
+MONDO:0007027	metabolic dysfunction-associated steatohepatitis	metabolic dysfunction-associated steatohepatitis	match
+MP:0010768	mortality/aging	mortality/aging	match
+WBPhenotype:0000061	extended life span		prefix_not_loaded
 UniProt:P08243	ASNS_HUMAN		prefix_not_loaded
 CONCEPT:ATF4_STRESS_AXIS	ATF4 Amino-Acid Stress Transcriptional Program		prefix_not_loaded
 DEF:ATF4_MEAN_Z_V1	Replicate-level mean z-scored ATF4 target expression		prefix_not_loaded

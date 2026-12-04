@@ -1110,7 +1110,7 @@ experiments:
       mode: in_culture
 - experiment_id: E41
   locator: Figure 4—figure supplement 2G,H
-  assay: OBI:0000616
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_spombe
   reported_n: '>2'
@@ -1127,7 +1127,7 @@ experiments:
       mode: in_culture
 - experiment_id: E42
   locator: Figure 4—figure supplement 2G,H
-  assay: OBI:0000616
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_spombe
   reported_n: '>2'
@@ -1144,7 +1144,7 @@ experiments:
       mode: in_culture
 - experiment_id: E43
   locator: Figure 4—figure supplement 2G,H
-  assay: OBI:0000616
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_spombe
   reported_n: '>2'
@@ -2543,7 +2543,7 @@ experiments:
       mode: in_culture
 - experiment_id: E99
   locator: Figure 6A
-  assay: OBI:0000616
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_spombe
   reported_n: '>2'
@@ -2560,7 +2560,7 @@ experiments:
       mode: in_culture
 - experiment_id: E100
   locator: Figure 6A
-  assay: OBI:0000616
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_spombe
   reported_n: '>2'
@@ -2577,7 +2577,7 @@ experiments:
       mode: in_culture
 - experiment_id: E101
   locator: Figure 6A
-  assay: OBI:0000616
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_spombe
   reported_n: '>2'
@@ -2594,7 +2594,7 @@ experiments:
       mode: in_culture
 - experiment_id: E102
   locator: Figure 6B
-  assay: OBI:0000616
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_spombe
   reported_n: '>2'
@@ -2612,7 +2612,7 @@ experiments:
       mode: in_culture
 - experiment_id: E103
   locator: Figure 6B
-  assay: OBI:0000616
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_spombe
   reported_n: '>2'
@@ -2630,7 +2630,7 @@ experiments:
       mode: in_culture
 - experiment_id: E104
   locator: Figure 6C,E
-  assay: OBI:0000616
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_spombe
   reported_n: '>2'
@@ -2647,7 +2647,7 @@ experiments:
       mode: in_culture
 - experiment_id: E105
   locator: Figure 6C
-  assay: OBI:0000616
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_spombe
   reported_n: '>2'
@@ -2664,7 +2664,7 @@ experiments:
       mode: in_culture
 - experiment_id: E106
   locator: Figure 6D
-  assay: OBI:0000616
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_spombe
   reported_n: '>2'
@@ -2682,7 +2682,7 @@ experiments:
       mode: in_culture
 - experiment_id: E107
   locator: Figure 6D
-  assay: OBI:0000616
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_spombe
   reported_n: '>2'
@@ -2700,7 +2700,7 @@ experiments:
       mode: in_culture
 - experiment_id: E108
   locator: Figure 6E
-  assay: OBI:0000616
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_spombe
   reported_n: '>2'
@@ -2717,7 +2717,7 @@ experiments:
       mode: in_culture
 - experiment_id: E109
   locator: Figure 6F
-  assay: OBI:0000616
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_iml1_del
   reported_n: '>2'
@@ -2735,7 +2735,7 @@ experiments:
       mode: in_culture
 - experiment_id: E110
   locator: Figure 6G
-  assay: OBI:0000616
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_tsc2_del
   reported_n: '>2'
@@ -2752,7 +2752,7 @@ experiments:
       mode: in_culture
 - experiment_id: E111
   locator: Figure 6H
-  assay: OBI:0000616
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_tsc2_del
   reported_n: '>2'
@@ -2769,7 +2769,7 @@ experiments:
       mode: in_culture
 - experiment_id: E112
   locator: Figure 6I
-  assay: OBI:0000616
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_tor2_e2221k
   reported_n: '>2'
@@ -2786,7 +2786,7 @@ experiments:
       mode: in_culture
 - experiment_id: E113
   locator: Figure 6I
-  assay: OBI:0000616
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_tor2_e2221k
   reported_n: '>2'
@@ -2803,7 +2803,7 @@ experiments:
       mode: in_culture
 - experiment_id: E114
   locator: Figure 6J
-  assay: OBI:0000616
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_rhb1_del_tor2_ek
   reported_n: '>2'
@@ -2820,7 +2820,7 @@ experiments:
       mode: in_culture
 - experiment_id: E115
   locator: Figure 6J
-  assay: OBI:0000616
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_rhb1_del_tor2_ek
   reported_n: '>2'
@@ -2837,7 +2837,7 @@ experiments:
       mode: in_culture
 - experiment_id: E116
   locator: Figure 6K
-  assay: OBI:0000616
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_spombe
   reported_n: 4
@@ -2857,7 +2857,7 @@ experiments:
       mode: in_culture
 - experiment_id: E117
   locator: Figure 6K
-  assay: OBI:0000616
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_spombe
   reported_n: 4
@@ -2874,7 +2874,7 @@ experiments:
       mode: in_culture
 - experiment_id: E118
   locator: Figure 6K
-  assay: OBI:0000616
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_spombe
   reported_n: 4
@@ -2891,7 +2891,7 @@ experiments:
       mode: in_culture
 - experiment_id: E119
   locator: Figure 6K
-  assay: OBI:0000616
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_spombe
   reported_n: 4
@@ -2908,7 +2908,7 @@ experiments:
       mode: in_culture
 - experiment_id: E120
   locator: Figure 6K
-  assay: OBI:0000616
+  assay: OBI:0000854
   design: controlled_laboratory_experiment
   context_id: ctx_spombe
   reported_n: 4

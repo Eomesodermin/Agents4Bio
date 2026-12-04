@@ -37,7 +37,7 @@ experiments:
       accession_or_file: "GSE_DEMO_01"
   - experiment_id: "PMC0000001.e02"
     locator: "Figure 2A-B"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: "controlled_laboratory_experiment"
     context_id: "ctx_mouse_sorted_hepatocytes"
     variable:

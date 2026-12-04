@@ -133,7 +133,7 @@ experiments:
     data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 1"}
   - experiment_id: PMC5730846.e02
     locator: "Figure 1B"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_hek293
     variable:
@@ -146,7 +146,7 @@ experiments:
     data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 1"}
   - experiment_id: PMC5730846.e03
     locator: "Figure 1C"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_hek293
     variable:
@@ -159,7 +159,7 @@ experiments:
     data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 1"}
   - experiment_id: PMC5730846.e04
     locator: "Figure 1D"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_hek293
     variable:
@@ -172,7 +172,7 @@ experiments:
     data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 1"}
   - experiment_id: PMC5730846.e05
     locator: "Figure 1E"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_hek293
     variable:
@@ -186,7 +186,7 @@ experiments:
     data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 1"}
   - experiment_id: PMC5730846.e06
     locator: "Figure 1F"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_hek293
     variable:
@@ -285,7 +285,7 @@ experiments:
     data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 2"}
   - experiment_id: PMC5730846.e16
     locator: "Figure 2I"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_mouse_brain_tsc1_cko
     variable:
@@ -296,7 +296,7 @@ experiments:
     data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 2"}
   - experiment_id: PMC5730846.e17
     locator: "Figure 3A"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_tsc1_ko_mef
     variable:
@@ -307,7 +307,7 @@ experiments:
     data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 3"}
   - experiment_id: PMC5730846.e18
     locator: "Figure 3B-C"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_hek293
     variable:
@@ -327,7 +327,7 @@ experiments:
     data_availability: {kind: source_data_file, accession_or_file: "Source Data for Figure 3"}
   - experiment_id: PMC5730846.e20
     locator: "Figure EV3A-C"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_tsc1_ko_mef
     reported_n: 3

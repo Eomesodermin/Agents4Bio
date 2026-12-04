@@ -181,7 +181,7 @@ experiments:
     data_availability: {kind: not_deposited, accession_or_file: null}
   - experiment_id: P11474080.e11
     locator: "Results and Discussion"
-    assay: "OBI:0000616"
+    assay: "OBI:0000854"
     design: controlled_laboratory_experiment
     context_id: ctx_creless_tumor
     reported_n: not_reported
