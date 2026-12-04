@@ -1136,6 +1136,7 @@ def test_guard_script_allowlist_and_test_file_contain_zero_forbidden_prefixes_an
         "web/assets/fonts/Inter-latin.woff2",
         "web/assets/fonts/JetBrainsMono-latin.woff2",
         "web/assets/fonts/Newsreader-latin.woff2",
+        "web/assets/og-card.png",
     }
 
 
@@ -1271,7 +1272,7 @@ def test_clean_repo_passes_and_reports_allowlisted_skipped_and_not_run() -> None
     data = json.loads(res.stdout)
     assert data["status"] == "OK"
     assert data["scanned_count"] > 150
-    assert data["skipped_count"] == len(data["skipped"]) == 9
+    assert data["skipped_count"] == len(data["skipped"]) == 10
     assert data["unlisted_skipped_count"] == 0
     assert data["unlisted_skipped"] == []
     assert data["allowlisted_line_count"] == 1
@@ -1282,6 +1283,7 @@ def test_clean_repo_passes_and_reports_allowlisted_skipped_and_not_run() -> None
     assert "tests/data/demo_reference/GSE_DEMO_01.rapa_vs_veh_liver.parquet" in skipped_paths
     assert "tests/fixtures/kan109_gene_summary.txt.gz" in skipped_paths
     assert skipped_paths["web/assets/fonts/Newsreader-latin.woff2"] == "binary content (WOFF2 font)"
+    assert skipped_paths["web/assets/og-card.png"] == "binary content (PNG)"
     assert skipped_paths["examples/concepts"] == "symlink"
     assert "not_run: blocked_name_check" in data["blocked_name_check"]
 

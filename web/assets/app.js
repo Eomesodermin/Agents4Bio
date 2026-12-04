@@ -164,8 +164,9 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).catch(function () {});
       }
-      var orig = btn.textContent;
-      btn.textContent = 'Copied';
+      var orig = btn.getAttribute('data-orig-label') || btn.textContent;
+      btn.setAttribute('data-orig-label', orig);
+      btn.textContent = btn.getAttribute('data-copied-label') || 'Copied';
       btn.classList.add('is-copied');
       setTimeout(function () {
         btn.textContent = orig;

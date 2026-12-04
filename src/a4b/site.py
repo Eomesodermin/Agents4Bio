@@ -292,24 +292,26 @@ def _source_table() -> dict[str, dict[str, str]]:
 # ---------------------------------------------------------------- claims as sentences
 
 
+def _paper_url(doc: dict[str, Any]) -> str | None:
+    pmcid = doc.get("pmcid")
+    doi = doc.get("doi")
+    if isinstance(pmcid, str) and re.fullmatch(r"PMC\d+", pmcid):
+        return PMC_URL.format(pmcid)
+    if isinstance(doi, str) and re.fullmatch(r"10\.\d{4,9}/[A-Za-z0-9._;()/:-]+", doi):
+        return "https://doi.org/" + doi
+    return None
+
+
 def _paper_info(entries: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
     info = {}
     for en in entries:
         doc = yaml.safe_load((Path(en["dir"]) / "paper.yaml").read_text(encoding="utf-8"))
-        pmcid = doc.get("pmcid")
-        doi = doc.get("doi")
-        if isinstance(pmcid, str) and re.fullmatch(r"PMC\d+", pmcid):
-            url = PMC_URL.format(pmcid)
-        elif isinstance(doi, str) and re.fullmatch(r"10\.\d{4,9}/[A-Za-z0-9._;()/:-]+", doi):
-            url = "https://doi.org/" + doi
-        else:
-            url = None
         title = doc.get("title")
         info[en["paper_id"]] = {
             "title": _clean_title(title) if isinstance(title, str) and title.strip() else "untitled paper",
             "year": doc.get("year") if isinstance(doc.get("year"), int) else None,
             "licence": doc.get("license"), "access_status": doc.get("access_status"),
-            "retracted": doc.get("retracted") is True, "url": url,
+            "retracted": doc.get("retracted") is True, "url": _paper_url(doc),
             "contexts": en["contexts"], "claims": {c["claim_id"]: c for c in en["claims"]}}
     return info
 
@@ -2017,9 +2019,33 @@ def claims_map_input(papers_root: Path, reg: Registry) -> tuple[list[dict[str, A
 # ---------------------------------------------------------------- contributor points
 
 POINTS_FILE = "points.json"
+CONTRIBUTORS_FILE = "contributors.json"
 POINT_WEIGHTS = {"paper": 10, "claim": 1}
 MAX_CLAIM_POINTS_PER_PAPER = 100
 NO_CONTRIBUTOR_LABEL = "No contributor recorded"
+
+
+def _entry_contributor_key(entry: dict[str, Any]) -> str | None:
+    where = entry.get("dir") or entry.get("paper_id") or entry["paper"].get("paper_id") or "<entry>"
+    prov = entry["paper"].get("provenance")
+    raw = prov.get("contributor") if isinstance(prov, dict) else None
+    if raw is not None and not isinstance(raw, str):
+        raise ValueError(f"{where}: provenance.contributor must be a string, got {type(raw).__name__}")
+    key = raw.strip() if isinstance(raw, str) and raw.strip() else None
+    if key is not None:
+        if not key.isprintable():
+            raise ValueError(f"{where}: provenance.contributor {key!r} contains non-printable characters")
+        if key.casefold() == NO_CONTRIBUTOR_LABEL.casefold():
+            raise ValueError(
+                f"{where}: provenance.contributor {key!r} matches reserved label {NO_CONTRIBUTOR_LABEL!r}"
+            )
+    return key
+
+
+def _entry_points(n_claims: int) -> int:
+    if n_claims <= 0:
+        return 0
+    return POINT_WEIGHTS["paper"] + min(n_claims * POINT_WEIGHTS["claim"], MAX_CLAIM_POINTS_PER_PAPER)
 
 
 def contributor_points(entries: list[dict[str, Any]], entries_left_out: int = 0) -> dict[str, Any]:
@@ -2039,31 +2065,17 @@ def contributor_points(entries: list[dict[str, Any]], entries_left_out: int = 0)
         key=lambda e: (e.get("paper_id") or e["paper"].get("paper_id") or "", e.get("dir") or ""),
     )
     w_paper, w_claim = POINT_WEIGHTS["paper"], POINT_WEIGHTS["claim"]
-    cap = MAX_CLAIM_POINTS_PER_PAPER
     tallies: dict[str | None, list[int]] = {}
     display_names: dict[str | None, str | None] = {}
     for entry in ordered:
-        where = entry.get("dir") or entry.get("paper_id") or entry["paper"].get("paper_id") or "<entry>"
-        prov = entry["paper"].get("provenance")
-        raw = prov.get("contributor") if isinstance(prov, dict) else None
-        if raw is not None and not isinstance(raw, str):
-            raise ValueError(f"{where}: provenance.contributor must be a string, got {type(raw).__name__}")
-        key = raw.strip() if isinstance(raw, str) and raw.strip() else None
-        if key is not None:
-            if not key.isprintable():
-                raise ValueError(f"{where}: provenance.contributor {key!r} contains non-printable characters")
-            if key.casefold() == NO_CONTRIBUTOR_LABEL.casefold():
-                raise ValueError(
-                    f"{where}: provenance.contributor {key!r} matches reserved label {NO_CONTRIBUTOR_LABEL!r}"
-                )
+        key = _entry_contributor_key(entry)
         group = key.casefold() if key is not None else None
         display_names.setdefault(group, key)
         n_claims = len(entry["claims"])
         cur = tallies.setdefault(group, [0, 0, 0])
         cur[0] += 1
         cur[1] += n_claims
-        if n_claims > 0:
-            cur[2] += w_paper + min(n_claims * w_claim, cap)
+        cur[2] += _entry_points(n_claims)
     rows = [
         {
             "contributor": display_names[group],
@@ -2087,6 +2099,57 @@ def contributor_points(entries: list[dict[str, Any]], entries_left_out: int = 0)
         },
         "rows": rows,
     }
+
+
+def contributor_profiles(entries: list[dict[str, Any]], papers_root: Path | None = None) -> dict[str, Any]:
+    """Per-contributor totals and submitted version 0.2 entries for permanent contributor pages."""
+    ordered = sorted(
+        entries,
+        key=lambda e: (e.get("paper_id") or e["paper"].get("paper_id") or "", e.get("dir") or ""),
+    )
+    resolved_root = papers_root.resolve() if papers_root is not None else None
+    groups: dict[str, dict[str, Any]] = {}
+    for entry in ordered:
+        key = _entry_contributor_key(entry)
+        if key is None:
+            continue
+        group = key.casefold()
+        paper_doc = entry["paper"]
+        pid = entry.get("paper_id") or paper_doc.get("paper_id") or ""
+        raw_title = paper_doc.get("title")
+        title = _clean_title(raw_title) if isinstance(raw_title, str) and raw_title.strip() else "untitled paper"
+        year = paper_doc.get("year") if isinstance(paper_doc.get("year"), int) else None
+        n_claims = len(entry["claims"])
+        pts = _entry_points(n_claims)
+        entry_rel: str | None = None
+        if resolved_root is not None and entry.get("dir"):
+            try:
+                rel = Path(entry["dir"]).resolve().relative_to(resolved_root).as_posix()
+                if rel and rel != "." and ".." not in rel.split("/") and re.fullmatch(r"[A-Za-z0-9._/-]+", rel):
+                    entry_rel = f"papers/{rel}"
+            except ValueError:
+                entry_rel = None
+        prof = groups.setdefault(
+            group,
+            {"contributor": key, "papers": 0, "claims": 0, "points": 0, "entries": []},
+        )
+        prof["papers"] += 1
+        prof["claims"] += n_claims
+        prof["points"] += pts
+        prof["entries"].append(
+            {
+                "paper_id": pid,
+                "title": title,
+                "year": year,
+                "url": _paper_url(paper_doc),
+                "entry_rel": entry_rel,
+                "claims": n_claims,
+                "points": pts,
+                "retracted": paper_doc.get("retracted") is True,
+            }
+        )
+    contributors = sorted(groups.values(), key=lambda r: (-r["points"], r["contributor"].casefold()))
+    return {"schema_version": SCHEMA_VERSION, "contributors": contributors}
 
 
 # ---------------------------------------------------------------- build
@@ -2136,6 +2199,7 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
     normal_rows, years, left_out = _claims_map_rows_and_years(v02_entries, left_out)
     claims = claims_map(normal_rows, years, left_out, reg)
     points = contributor_points(v02_entries, entries_left_out=n_entries_left_out)
+    profiles = contributor_profiles(v02_entries, papers_root=papers_path)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     written = []
@@ -2147,15 +2211,19 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
                                            encoding="utf-8")
     (out_dir / POINTS_FILE).write_text(json.dumps(points, ensure_ascii=False, indent=1, allow_nan=False),
                                        encoding="utf-8")
+    (out_dir / CONTRIBUTORS_FILE).write_text(json.dumps(profiles, ensure_ascii=False, indent=1, allow_nan=False),
+                                             encoding="utf-8")
     index = {"schema_version": SCHEMA_VERSION, "build": {"layers": [OPEN] + ([SHARE_ALIKE] if include_share_alike else []),
              "share_alike": include_share_alike},
              "diseases": [{k: w[k] for k in ("id", "name", "file", "genes", "claims")} for w in written],
              "claims_map": CLAIMS_MAP_FILE,
-             "points": POINTS_FILE}
+             "points": POINTS_FILE,
+             "contributors": CONTRIBUTORS_FILE}
     (out_dir / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1, allow_nan=False), encoding="utf-8")
     return {"out_dir": str(out_dir), "diseases": written, "layers": index["build"]["layers"],
             "claims_map": {"file": CLAIMS_MAP_FILE, **claims["counts"]},
-            "points": {"file": POINTS_FILE, **points["counts"]}}
+            "points": {"file": POINTS_FILE, **points["counts"]},
+            "contributors": {"file": CONTRIBUTORS_FILE, "count": len(profiles["contributors"])}}
 
 
 def build_site(disease_ids: list[str], papers_root: str | Path, views_dir: str | Path, out_dir: str | Path,

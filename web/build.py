@@ -15,6 +15,7 @@ import argparse
 import base64
 import copy
 from datetime import datetime, timezone
+import hashlib
 import html
 import json
 import math
@@ -24,6 +25,7 @@ import shutil
 import sys
 import tempfile
 from typing import Any
+from urllib.parse import quote as url_quote
 
 from jsonschema import Draft202012Validator
 import yaml
@@ -31,11 +33,17 @@ import yaml
 
 SITE_NAME = "Agents for Biology"
 DEFAULT_SITE_URL = "<site>"
+PUBLIC_SITE_URL = "https://agents4bio.com"
 DEFAULT_GITHUB_REPO = ""
+META_DESCRIPTION = "Point your coding agent at a biology paper and add its claims to a shared, checked map."
+OG_IMAGE_REL = "assets/og-card.png"
 CHECK_COMMAND = "a4b check-paper papers/<shard>/PMC<id>"
 ROBOTS_TXT = "User-agent: *\nDisallow: /\n"
 SITE_BUILD_MARKER = ".a4b_site_build"
 PLAIN_JSON_FILE_RE = re.compile(r"^[A-Za-z0-9_-]+\.json$")
+GITHUB_REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+SAFE_ENTRY_REL_RE = re.compile(r"^papers/[A-Za-z0-9._/-]+$")
+SAFE_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,79}$")
 DEMO_PAPER_IDS = {"PMC0000001"}
 OBSERVED_IN_DISEASE_LABEL = (
     "Measured in patients, samples or models with this disease, not an experiment on this gene."
@@ -548,6 +556,69 @@ def _safe_https_url(url: Any) -> str | None:
     return u
 
 
+def _public_site_url(site_url: str = DEFAULT_SITE_URL) -> str:
+    safe = _safe_https_url(site_url)
+    return safe.rstrip("/") if safe else PUBLIC_SITE_URL
+
+
+def _safe_entry_rel(val: Any) -> str | None:
+    if not isinstance(val, str):
+        return None
+    s = val.strip()
+    if not SAFE_ENTRY_REL_RE.fullmatch(s):
+        return None
+    parts = s.split("/")
+    if any(p in ("", ".", "..") for p in parts):
+        return None
+    return s
+
+
+def _twitter_intent_url(text: str, url: str) -> str:
+    return f"https://twitter.com/intent/tweet?text={url_quote(text, safe='')}&url={url_quote(url, safe='')}"
+
+
+def _render_share_bar(share_url: str, tweet_text: str, label: str = "Share") -> str:
+    tweet_href = _twitter_intent_url(tweet_text, share_url)
+    return (
+        f'<div class="share-bar" data-share-bar>\n'
+        f'        <span class="share-label">{e(label)}</span>\n'
+        f'        <div class="share-actions">\n'
+        f'          <button type="button" class="btn-secondary-sm" data-copy-text="{e(share_url)}" data-copied-label="Copied!">Copy link</button>\n'
+        f'          <a class="btn-secondary-sm" href="{e(tweet_href)}" target="_blank" rel="noopener noreferrer">Post on X</a>\n'
+        f'        </div>\n'
+        f'      </div>'
+    )
+
+
+def _contributor_slug_map(contributors: list[str]) -> dict[str, str]:
+    raw_bases: dict[str, str] = {}
+    base_counts: dict[str, int] = {}
+    for name in contributors:
+        cleaned = re.sub(r"[^a-z0-9_-]+", "-", name.lower()).strip("-_")
+        if not cleaned or not re.match(r"^[a-z0-9]", cleaned):
+            cleaned = "contributor"
+        base = cleaned[:64].rstrip("-_") or "contributor"
+        raw_bases[name] = base
+        base_counts[base] = base_counts.get(base, 0) + 1
+
+    slug_map: dict[str, str] = {}
+    used: set[str] = set()
+    for name in contributors:
+        base = raw_bases[name]
+        needs_hash = base_counts[base] > 1 or base != name.lower()
+        if needs_hash:
+            digest = hashlib.sha256(name.casefold().encode("utf-8")).hexdigest()[:8]
+            slug = f"{base[:55].rstrip('-_') or 'contributor'}-{digest}"
+        else:
+            slug = base
+        if not SAFE_SLUG_RE.fullmatch(slug) or slug in used:
+            digest = hashlib.sha256(name.encode("utf-8")).hexdigest()[:10]
+            slug = f"contributor-{digest}"
+        used.add(slug)
+        slug_map[name] = slug
+    return slug_map
+
+
 def _font_face_css(fonts_dir: Path, inline_data_uri: bool) -> str:
     blocks = []
     for family, filename, weight_range in FONT_SPECS:
@@ -689,16 +760,50 @@ def _validate_claims_map_doc(cm_doc: Any, label: str = "claims_map.json") -> dic
     return cm_doc
 
 
-def _points_validator(repo_root: Path) -> Any:
+def _sub_schema_validator(repo_root: Path, def_name: str) -> Any:
     schema_path = repo_root / "src" / "a4b" / "site_export.schema.json"
     raw = json.loads(schema_path.read_text(encoding="utf-8"))
     sub_schema = {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "$defs": raw["$defs"],
-        "$ref": "#/$defs/contributorPoints",
+        "$ref": f"#/$defs/{def_name}",
     }
     Draft202012Validator.check_schema(sub_schema)
     return Draft202012Validator(sub_schema)
+
+
+def _points_validator(repo_root: Path) -> Any:
+    return _sub_schema_validator(repo_root, "contributorPoints")
+
+
+def _validate_contributors_doc(doc: Any, repo_root: Path, label: str = "contributors.json") -> dict[str, Any]:
+    validator = _sub_schema_validator(repo_root, "contributorProfiles")
+    errs = sorted(validator.iter_errors(doc), key=lambda err: list(err.absolute_path))
+    if errs:
+        first_err = errs[0]
+        loc = ".".join(str(p) for p in first_err.absolute_path) or "<root>"
+        raise ValueError(f"{label} failed contributorProfiles schema at {loc}: {first_err.message}")
+
+    seen: set[str] = set()
+    for idx, prof in enumerate(doc["contributors"]):
+        contrib = prof["contributor"]
+        if contrib == "demo_seed":
+            raise ValueError(f"{label} contains demo contributor 'demo_seed', which must never reach the site")
+        if not contrib.isprintable() or contrib.strip() != contrib:
+            raise ValueError(f"{label} contributors[{idx}].contributor must be printable and trimmed")
+        cf = contrib.casefold()
+        if cf == "no contributor recorded":
+            raise ValueError(f"{label} contributors[{idx}].contributor matches reserved label")
+        if cf in seen:
+            raise ValueError(f"{label} contains duplicate contributor {contrib!r}")
+        seen.add(cf)
+        for entry in prof["entries"]:
+            pid = str(entry["paper_id"])
+            if pid in DEMO_PAPER_IDS or pid.startswith("PMC_DEMO"):
+                raise ValueError(f"{label} contains demo paper {pid!r}, which must never reach the site")
+            if entry["entry_rel"] is not None and _safe_entry_rel(entry["entry_rel"]) is None:
+                raise ValueError(f"{label} contains unsafe entry_rel {entry['entry_rel']!r}")
+    return doc
 
 
 def _validate_points_doc(pts_doc: Any, repo_root: Path, label: str = "points.json") -> dict[str, Any]:
@@ -987,6 +1092,17 @@ def load_checked_export(
         expected_files.add(pts_fname)
         points_doc = _validate_points_doc(_load_json_strict(pts_path), repo_root, pts_fname)
 
+    contributors_doc: dict[str, Any] | None = None
+    if "contributors" in index_doc and index_doc["contributors"] is not None:
+        contrib_fname = index_doc["contributors"]
+        if not isinstance(contrib_fname, str) or not PLAIN_JSON_FILE_RE.fullmatch(contrib_fname) or contrib_fname == "index.json":
+            raise ValueError(f"index.json contributors {contrib_fname!r} is not a safe plain .json filename")
+        contrib_path = (export_dir / contrib_fname).resolve()
+        if contrib_path.parent != export_dir.resolve() or (export_dir / contrib_fname).is_symlink():
+            raise ValueError(f"index.json contributors {contrib_fname!r} must stay inside export_dir without symlinks")
+        expected_files.add(contrib_fname)
+        contributors_doc = _validate_contributors_doc(_load_json_strict(contrib_path), repo_root, contrib_fname)
+
     actual_json_files = {p.name for p in export_dir.glob("*.json")}
     unlisted = sorted(actual_json_files - expected_files)
     if unlisted:
@@ -1044,6 +1160,7 @@ def load_checked_export(
         "share_alike_sources": sorted(sa_sources_by_id.values(), key=lambda s: s["source_name"].lower()),
         "claims_map": claims_map_doc,
         "points": points_doc,
+        "contributors": contributors_doc,
         "observed_disease_edges": observed_edges,
         "counts": {
             "diseases_exported": len(diseases),
@@ -1749,6 +1866,11 @@ def _render_shell(
     enable_alpha_service: bool = False,
     brand_icon_svg: str = "",
     favicon_data_uri: str | None = None,
+    site_url: str = DEFAULT_SITE_URL,
+    page_rel_path: str = "",
+    description: str = META_DESCRIPTION,
+    og_title: str | None = None,
+    og_image_rel: str = OG_IMAGE_REL,
 ) -> str:
     if single_file_css is not None:
         if single_file_nav_mode == "walkthrough":
@@ -1834,12 +1956,29 @@ def _render_shell(
         top_stage = header_block
         main_inner = hero_html + body_html
 
+    public_base = _public_site_url(site_url)
+    clean_rel = page_rel_path.lstrip("/")
+    page_url = f"{public_base}/{clean_rel}" if clean_rel else f"{public_base}/"
+    og_image_url = f"{public_base}/{og_image_rel.lstrip('/')}"
+    resolved_og_title = og_title if og_title is not None else f"{title} | {SITE_NAME}"
+
     return f"""<!DOCTYPE html>
 <html lang="en" id="top">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="{e(description)}" />
+  <meta property="og:site_name" content="{e(SITE_NAME)}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{e(resolved_og_title)}" />
+  <meta property="og:description" content="{e(description)}" />
+  <meta property="og:url" content="{e(page_url)}" />
+  <meta property="og:image" content="{e(og_image_url)}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{e(resolved_og_title)}" />
+  <meta name="twitter:description" content="{e(description)}" />
+  <meta name="twitter:image" content="{e(og_image_url)}" />
   <title>{e(title)} | {e(SITE_NAME)}</title>
   {head_icon}
   {head_styles}
@@ -1939,6 +2078,11 @@ def _render_home_hero(
     n_p = c["papers_in_export"]
     n_c = c["claims_in_exported_papers"]
     live_note = _render_in_progress_note(in_progress)
+    home_share_url = f"{_public_site_url(site_url)}/"
+    home_tweet_text = (
+        "Agents4Bio: An open map of biology, built by agents. "
+        "Point your coding agent at a biology paper and add its claims to a shared, checked map."
+    )
     return f"""
     <section class="hero-opening">
       <h1>An open map of biology, built by agents.</h1>
@@ -1946,13 +2090,19 @@ def _render_home_hero(
         Point your coding agent at a paper and its public data to add its claims, figure results, and datasets (<span class="hero-count">{n_p:,}</span> {_plural(n_p, "paper")}, <span class="hero-count">{n_c:,}</span> {_plural(n_c, "claim")} so far; <a href="{e(join_href)}">how to join</a>).
       </p>{live_note}
       {_render_join_box(site_url, include_controls=True)}
+      {_render_share_bar(home_share_url, home_tweet_text, label="Share")}
       {_render_agent_strip(sample_preview_rows=sample_preview_rows, github_repo=github_repo)}
       {_render_worked_example(join_href=join_href, full_schema=False)}
     </section>
     """
 
 
-def _render_points_table_block(points_doc: dict[str, Any] | None) -> str:
+def _render_points_table_block(
+    points_doc: dict[str, Any] | None,
+    *,
+    prefix: str = "",
+    contributor_slugs: dict[str, str] | None = None,
+) -> str:
     """Render the one-sentence points rule, unverified caveat, and contributor table (or empty notice with no table)."""
     if points_doc is None:
         return """
@@ -2003,6 +2153,12 @@ def _render_points_table_block(points_doc: dict[str, Any] | None) -> str:
     for r in rows:
         if r["contributor"] is None:
             who_html = f'<span class="muted">{e(r["contributor_label"])}</span>'
+        elif contributor_slugs and r["contributor"] in contributor_slugs:
+            slug = contributor_slugs[r["contributor"]]
+            who_html = (
+                f'<a class="code-id contributor-link" href="{e(prefix)}contributors/{e(slug)}/index.html">'
+                f'{e(r["contributor"])}</a>'
+            )
         else:
             who_html = f'<span class="code-id">{e(r["contributor"])}</span>'
         body_rows.append(
@@ -2055,14 +2211,152 @@ def _render_points_hero(export: dict[str, Any], site_url: str) -> str:
     """
 
 
-def _render_points_body(export: dict[str, Any], built_at: str) -> str:
+def _render_points_body(
+    export: dict[str, Any],
+    built_at: str,
+    contributor_slugs: dict[str, str] | None = None,
+) -> str:
     return f"""
     <section id="points" class="page-section" style="border-top:none;padding-top:var(--s-2);">
       <div class="section-head">
         <h2>Points per contributor</h2>
         <span class="muted" style="font-size:var(--text-sm);">Last updated {e(built_at)}</span>
       </div>
-      {_render_points_table_block(export['points'])}
+      {_render_points_table_block(export['points'], prefix="../", contributor_slugs=contributor_slugs)}
+    </section>
+    """
+
+
+def _render_contributor_hero(
+    contributor: str,
+    n_papers: int,
+    n_claims: int,
+    n_points: int,
+    page_url: str,
+) -> str:
+    tweet_text = (
+        f"I added {n_papers} {_plural(n_papers, 'paper')} and "
+        f"{n_claims} {_plural(n_claims, 'claim')} to Agents4Bio - an open map of biology built by agents."
+    )
+    sub = (
+        f"{n_papers:,} {_plural(n_papers, 'paper')}, "
+        f"{n_claims:,} {_plural(n_claims, 'claim')}, "
+        f"{n_points:,} {_plural(n_points, 'point')} on {SITE_NAME}."
+    )
+    return f"""
+    <section class="hero-opening" style="padding-bottom:var(--s-3);">
+      <h1>{e(contributor)}</h1>
+      <p class="hero-sub">{e(sub)}</p>
+      {_render_share_bar(page_url, tweet_text, label="Share contributor page")}
+    </section>
+    """
+
+
+def _render_contributor_body(
+    contributor: str,
+    n_papers: int,
+    n_claims: int,
+    n_points: int,
+    entries: list[dict[str, Any]] | None,
+    built_at: str,
+    github_repo: str = DEFAULT_GITHUB_REPO,
+) -> str:
+    clean_repo = github_repo.strip() if GITHUB_REPO_RE.fullmatch((github_repo or "").strip()) else ""
+    if entries is None:
+        papers_html = """
+        <div class="progress-surface">
+          <strong>Submitted papers not available</strong> in this export (<span class="code-id">contributors.json</span> was not included).
+        </div>
+        """
+    elif not entries:
+        papers_html = """
+        <div class="progress-surface">
+          No submitted papers recorded for this contributor in this export.
+        </div>
+        """
+    else:
+        rows_html = []
+        for entry in entries:
+            pid = entry["paper_id"]
+            paper_url = _safe_https_url(entry.get("url"))
+            pid_html = (
+                f'<a href="{e(paper_url)}" target="_blank" rel="noopener noreferrer">{e(pid)}</a>'
+                if paper_url
+                else e(pid)
+            )
+            title_html = (
+                f'<a href="{e(paper_url)}" target="_blank" rel="noopener noreferrer">{e(entry["title"])}</a>'
+                if paper_url
+                else e(entry["title"])
+            )
+            retracted_html = ' <span class="status-pill status-refused">x Retracted</span>' if entry.get("retracted") else ""
+            year_txt = str(entry["year"]) if entry.get("year") is not None else "Not stated"
+            entry_rel = _safe_entry_rel(entry.get("entry_rel"))
+            if clean_repo and entry_rel:
+                entry_href = f"https://github.com/{clean_repo}/tree/main/{entry_rel}"
+                entry_cell = f'<a href="{e(entry_href)}" target="_blank" rel="noopener noreferrer">GitHub entry</a>'
+            elif entry_rel:
+                entry_cell = f'<a href="../../desk/index.html">{e(entry_rel)}</a>'
+            else:
+                entry_cell = '<a href="../../desk/index.html">Diseases view</a>'
+            rows_html.append(
+                f"""<tr>
+                  <td class="code-id"><strong>{pid_html}</strong>{retracted_html}</td>
+                  <td>{title_html}</td>
+                  <td>{e(year_txt)}</td>
+                  <td>{int(entry['claims']):,}</td>
+                  <td><strong>{int(entry['points']):,}</strong></td>
+                  <td class="code-id">{entry_cell}</td>
+                </tr>"""
+            )
+        papers_html = f"""
+        <div class="table-surface">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Paper</th>
+                <th>Title</th>
+                <th>Year</th>
+                <th>Claims</th>
+                <th>Points</th>
+                <th>Entry</th>
+              </tr>
+            </thead>
+            <tbody>
+              {''.join(rows_html)}
+            </tbody>
+          </table>
+        </div>
+        """
+
+    return f"""
+    <section class="page-section" style="border-top:none;padding-top:var(--s-2);">
+      <div class="metrics-row metrics-row-3">
+        <div class="metric-item">
+          <div class="metric-value">{n_papers:,}</div>
+          <div class="metric-label">{_plural(n_papers, 'Paper').capitalize()} entered</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">{n_claims:,}</div>
+          <div class="metric-label">{_plural(n_claims, 'Claim').capitalize()} entered</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">{n_points:,}</div>
+          <div class="metric-label">Contributor {_plural(n_points, 'point')}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="section-head">
+        <h2>Submitted papers ({n_papers:,})</h2>
+        <span class="muted" style="font-size:var(--text-sm);">Updated {e(built_at)} &middot; unverified entries for {e(contributor)}</span>
+      </div>
+      {papers_html}
+      <div class="contributor-back-row">
+        <a href="../../points/index.html">&larr; All contributor points</a>
+        <a href="../../map/index.html">Browse Claims map &rarr;</a>
+      </div>
     </section>
     """
 
@@ -2074,6 +2368,7 @@ def _render_home_body(
     include_inline_join_summary: bool = False,
     desk_href: str = "desk/index.html",
     map_href: str = "map/index.html",
+    contributor_slugs: dict[str, str] | None = None,
 ) -> str:
     c = export["counts"]
     n_p = c["papers_in_export"]
@@ -2137,7 +2432,7 @@ def _render_home_body(
         <h2>Contributor points</h2>
         <a href="points/index.html" style="font-size:var(--text-sm);">Open Points page &rarr;</a>
       </div>
-      {_render_points_table_block(export['points'])}
+      {_render_points_table_block(export['points'], prefix="", contributor_slugs=contributor_slugs)}
     </section>
         """
 
@@ -2670,6 +2965,8 @@ def build_first_slice(
     join_txt_content = _read_join_txt_from_docs(root)
 
     assets_src = root / "web" / "assets"
+    if not (assets_src / "og-card.png").is_file():
+        raise FileNotFoundError(f"required social preview image not found: {assets_src / 'og-card.png'}")
     fonts_src = assets_src / "fonts"
     font_css = _font_face_css(fonts_src, inline_data_uri=False)
     _, brand_icon_svg = _load_favicon_assets(assets_src)
@@ -2684,6 +2981,15 @@ def build_first_slice(
         encoding="utf-8",
     )
 
+    points_doc = export["points"]
+    named_rows = [r for r in points_doc["rows"] if r["contributor"] is not None] if points_doc is not None else []
+    contributor_slugs = _contributor_slug_map([r["contributor"] for r in named_rows])
+    profiles_by_cf: dict[str, dict[str, Any]] = {}
+    if export.get("contributors") is not None:
+        profiles_by_cf = {
+            prof["contributor"].casefold(): prof for prof in export["contributors"]["contributors"]
+        }
+
     pages = {
         "index.html": _render_shell(
             "Home",
@@ -2697,11 +3003,19 @@ def build_first_slice(
                 join_href="join/index.html",
                 in_progress=in_progress,
             ),
-            _render_home_body(export, stamp, sample_preview_rows=False),
+            _render_home_body(
+                export,
+                stamp,
+                sample_preview_rows=False,
+                contributor_slugs=contributor_slugs,
+            ),
             stamp,
             with_hero_graph=True,
             enable_alpha_service=enable_alpha_service,
             brand_icon_svg=brand_icon_svg,
+            site_url=site_url,
+            page_rel_path="",
+            og_title=f"{SITE_NAME}: An open map of biology, built by agents.",
         ),
         "map/index.html": _render_shell(
             "Claims map",
@@ -2713,6 +3027,8 @@ def build_first_slice(
             with_hero_graph=False,
             enable_alpha_service=enable_alpha_service,
             brand_icon_svg=brand_icon_svg,
+            site_url=site_url,
+            page_rel_path="map/",
         ),
         "walkthrough/index.html": _render_shell(
             "Walkthrough",
@@ -2724,6 +3040,8 @@ def build_first_slice(
             with_hero_graph=False,
             enable_alpha_service=enable_alpha_service,
             brand_icon_svg=brand_icon_svg,
+            site_url=site_url,
+            page_rel_path="walkthrough/",
         ),
         "desk/index.html": _render_shell(
             "Diseases",
@@ -2735,17 +3053,21 @@ def build_first_slice(
             with_hero_graph=False,
             enable_alpha_service=enable_alpha_service,
             brand_icon_svg=brand_icon_svg,
+            site_url=site_url,
+            page_rel_path="desk/",
         ),
         "points/index.html": _render_shell(
             "Points",
             "points",
             1,
             _render_points_hero(export, site_url=site_url),
-            _render_points_body(export, stamp),
+            _render_points_body(export, stamp, contributor_slugs=contributor_slugs),
             stamp,
             with_hero_graph=False,
             enable_alpha_service=enable_alpha_service,
             brand_icon_svg=brand_icon_svg,
+            site_url=site_url,
+            page_rel_path="points/",
         ),
         "join/index.html": _render_shell(
             "Join",
@@ -2757,11 +3079,55 @@ def build_first_slice(
             with_hero_graph=False,
             enable_alpha_service=enable_alpha_service,
             brand_icon_svg=brand_icon_svg,
+            site_url=site_url,
+            page_rel_path="join/",
         ),
         "join.txt": join_txt_content,
         "robots.txt": ROBOTS_TXT,
         SITE_BUILD_MARKER: "a4b-web-build\n",
     }
+
+    public_base = _public_site_url(site_url)
+    contrib_root = (out_path / "contributors").resolve()
+    contributor_pages_count = 0
+    for r in named_rows:
+        handle = r["contributor"]
+        slug = contributor_slugs[handle]
+        rel = f"contributors/{slug}/index.html"
+        target_dir = (out_path / "contributors" / slug).resolve()
+        if target_dir.parent != contrib_root or not SAFE_SLUG_RE.fullmatch(slug):
+            raise ValueError(f"unsafe contributor slug {slug!r} for {handle!r}")
+        prof = profiles_by_cf.get(handle.casefold())
+        entries = prof["entries"] if prof is not None else (None if export.get("contributors") is None else [])
+        n_papers = int(r["papers"])
+        n_claims = int(r["claims"])
+        n_points = int(r["points"])
+        contrib_rel_dir = f"contributors/{slug}/"
+        contrib_page_url = f"{public_base}/{contrib_rel_dir}"
+        pages[rel] = _render_shell(
+            handle,
+            "points",
+            2,
+            _render_contributor_hero(handle, n_papers, n_claims, n_points, contrib_page_url),
+            _render_contributor_body(
+                handle,
+                n_papers,
+                n_claims,
+                n_points,
+                entries,
+                stamp,
+                github_repo=github_repo,
+            ),
+            stamp,
+            with_hero_graph=False,
+            enable_alpha_service=enable_alpha_service,
+            brand_icon_svg=brand_icon_svg,
+            site_url=site_url,
+            page_rel_path=contrib_rel_dir,
+            og_title=f"{handle} - {n_papers} {_plural(n_papers, 'paper')}, {n_claims} {_plural(n_claims, 'claim')} | {SITE_NAME}",
+        )
+        contributor_pages_count += 1
+
     for rel, content in pages.items():
         dest = out_path / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -2772,6 +3138,7 @@ def build_first_slice(
         "theme": theme,
         "counts": export["counts"],
         "layers": export["layers"],
+        "contributor_pages": contributor_pages_count,
     }
 
 
@@ -2816,6 +3183,8 @@ def build_single_file_specimens(
         enable_alpha_service=False,
         brand_icon_svg=brand_icon_svg,
         favicon_data_uri=favicon_data_uri,
+        site_url=site_url,
+        page_rel_path="map/",
     )
 
     home_doc = _render_shell(
@@ -2845,6 +3214,9 @@ def build_single_file_specimens(
         enable_alpha_service=False,
         brand_icon_svg=brand_icon_svg,
         favicon_data_uri=favicon_data_uri,
+        site_url=site_url,
+        page_rel_path="",
+        og_title=f"{SITE_NAME}: An open map of biology, built by agents.",
     )
 
     wt_doc = _render_shell(
@@ -2861,6 +3233,8 @@ def build_single_file_specimens(
         enable_alpha_service=False,
         brand_icon_svg=brand_icon_svg,
         favicon_data_uri=favicon_data_uri,
+        site_url=site_url,
+        page_rel_path="walkthrough/",
     )
 
     written_files = []

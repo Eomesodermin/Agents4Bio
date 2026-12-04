@@ -61,6 +61,12 @@
       "sha256": "1d90689c09f33ebf0b19f294047d9a21767bb3d505012eb75d88e303ac94c8ef",
       "symlink": false,
       "reason": "SIL Open Font License variable Latin subset WOFF2 font"
+    },
+    {
+      "path": "web/assets/og-card.png",
+      "sha256": "c350eebefc7744e190d8921e6f3dc78323c43e833da0786910133b7f3bcb36d1",
+      "symlink": false,
+      "reason": "Open Graph and Twitter Card social preview image"
     }
   ]
 }

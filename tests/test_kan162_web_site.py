@@ -549,7 +549,7 @@ def test_real_paper_quotes_never_reach_any_output_file(
     web_build.build_first_slice(exp_dir, site_dir, repo_root=REPO_ROOT)
 
     for p in site_dir.rglob("*"):
-        if p.is_file() and p.suffix != ".woff2":
+        if p.is_file() and p.suffix not in {".woff2", ".png"}:
             assert sentinel not in p.read_text(encoding="utf-8")
 
 

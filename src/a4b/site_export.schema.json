@@ -238,6 +238,34 @@
                          "claims": {"$ref": "#/$defs/count"},
                          "points": {"$ref": "#/$defs/count"}}}}
       }
+    },
+    "contributorProfiles": {
+      "description": "contributors.json, written by `a4b export-site-data` beside the disease files (site.contributor_profiles): per-contributor totals and submitted version 0.2 entries for permanent contributor pages.",
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "contributors"],
+      "properties": {
+        "schema_version": {"const": "0.1"},
+        "contributors": {"type": "array", "items": {"type": "object", "additionalProperties": false,
+          "required": ["contributor", "papers", "claims", "points", "entries"],
+          "properties": {
+            "contributor": {"type": "string", "minLength": 1},
+            "papers": {"type": "integer", "minimum": 1},
+            "claims": {"$ref": "#/$defs/count"},
+            "points": {"$ref": "#/$defs/count"},
+            "entries": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false,
+              "required": ["paper_id", "title", "year", "url", "entry_rel", "claims", "points", "retracted"],
+              "properties": {
+                "paper_id": {"type": "string", "minLength": 1},
+                "title": {"type": "string", "minLength": 1},
+                "year": {"type": ["integer", "null"]},
+                "url": {"$ref": "#/$defs/url"},
+                "entry_rel": {"type": ["string", "null"], "pattern": "^papers/[A-Za-z0-9._/-]+$"},
+                "claims": {"$ref": "#/$defs/count"},
+                "points": {"$ref": "#/$defs/count"},
+                "retracted": {"type": "boolean"}
+              }}}
+          }}}
+      }
     }
   }
 }
