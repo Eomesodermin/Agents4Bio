@@ -49,6 +49,7 @@ Without gh, run `git checkout main`, `git pull --ff-only https://github.com/Harl
 a4b find-papers --set starter
 a4b find-papers --set ageing
 a4b find-papers "<topic words>"
+a4b find-papers --include-preprints "<topic words>"
 ```
 
 If this is your first entry, run `a4b find-papers --set starter` for the curated first-timer queue: unclaimed
@@ -65,9 +66,11 @@ GitHub cannot be asked, the command says so and leaves out only the papers in yo
 
 With `--access free` the table lists papers that are free to read under a licence that does not allow reuse (for
 example CC BY-NC) or under none, and papers under CC BY-SA, and with `--access any` both kinds. The access_status
-column is the value to write in paper.yaml (step 4). If a preprint (bioRxiv, medRxiv, etc.) has a peer-reviewed
-published version, enter the published version instead; an unpublished preprint is eligible as is (record its preprint
-DOI/ID cleanly).
+column is the value to write in paper.yaml (step 4). With `--include-preprints` the search also lists unpublished
+preprint-server records (bioRxiv, medRxiv, and other servers in Europe PMC `SRC:PPR`), marked with `[preprint]` and
+their `PPR` identifier; preprints that already have a peer-reviewed published version in Europe PMC are skipped and
+counted. If a preprint (bioRxiv, medRxiv, etc.) has a peer-reviewed published version, enter the published version
+instead; an unpublished preprint is eligible as is (record its preprint DOI/ID cleanly).
 
 ## 3. Claim it
 

@@ -40,12 +40,14 @@ MAX_PAGES = 30
 MAX_RESPONSE_BYTES = 32 * 1024 * 1024
 REUSE_FILTER = "(" + " OR ".join(f'LICENSE:"{name}"' for name in REUSE_LICENCES) + ")"
 ACCESS_FILTERS = {"reuse": [REUSE_FILTER], "free": [f"NOT {REUSE_FILTER}"], "any": []}
+RESEARCH_FILTER = 'PUB_TYPE:"research-article"'
+PREPRINT_OR_RESEARCH_FILTER = '(PUB_TYPE:"research-article" OR SRC:PPR)'
 FILTERS = [
     "OPEN_ACCESS:y",
     "IN_EPMC:y",
     "HAS_FT:y",
     REUSE_FILTER,
-    'PUB_TYPE:"research-article"',
+    RESEARCH_FILTER,
     "NOT PUB_TYPE:review",
     'NOT PUB_TYPE:"retracted publication"',
     "NOT SRC:PPR",
@@ -54,6 +56,9 @@ SORT = "SCORE desc"
 SET_NAME = re.compile(r"[A-Za-z0-9_-]+")
 PREPRINT_JOURNAL = re.compile(r"rxiv|preprint|^research square$", re.IGNORECASE)
 PMCID = re.compile(r"PMC\d+")
+PPRID = re.compile(r"PPR\d+")
+PMID_DIGITS = re.compile(r"\d+")
+SOURCE_NAME = re.compile(r"[A-Za-z0-9_]{1,16}")
 IDENTIFIER = re.compile(r"[^\s\x00-\x1f\x7f-\x9f]+")
 CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f]")
 COLUMNS = ["pmcid", "pmid", "doi", "year", "journal", "licence", "access_status", "preprint", "has_suppl", "has_data",
@@ -64,9 +69,9 @@ GITHUB_API = "https://api.github.com"
 UPSTREAM_REQUESTS = 3
 UPSTREAM_PULLS = 100
 DEFAULT_STALE_DRAFT_HOURS = 6.0
-UPSTREAM_PMCID = re.compile(r"PMC[0-9]{1,12}")
-UPSTREAM_SHARD = re.compile(r"PMC[0-9]{1,4}")
-PULL_TITLE = re.compile(r"(PMC[0-9]{1,12}):")
+UPSTREAM_PMCID = re.compile(r"(?:PMC|PPR)[0-9]{1,12}")
+UPSTREAM_SHARD = re.compile(r"(?:PMC|PPR)[0-9]{1,4}")
+PULL_TITLE = re.compile(r"((?:PMC|PPR)[0-9]{1,12}):")
 TOKEN = re.compile(r"[\x21-\x7e]+")
 ORDERS = ("shuffled", "relevance")
 SHUFFLE_BLOCK = 25
@@ -157,7 +162,9 @@ def syntax_problem(query: str) -> str | None:
     return None
 
 
-def build_query(topic: str, access: str = "reuse") -> str:
+def build_query(topic: str, access: str = "reuse", include_preprints: bool = False) -> str:
+    if not isinstance(include_preprints, bool):
+        raise SearchError(f"--include-preprints must be a boolean, not {include_preprints!r}")
     topic = topic.strip()
     if not topic:
         raise SearchError("the topic is empty")
@@ -166,7 +173,16 @@ def build_query(topic: str, access: str = "reuse") -> str:
         raise SearchError(f"the topic {problem}: {topic!r}")
     if access not in ACCESS_FILTERS:
         raise SearchError(f"--access must be one of {list(ACCESS_FILTERS)}, not {access!r}")
-    filters = [g for f in FILTERS for g in (ACCESS_FILTERS[access] if f == REUSE_FILTER else [f])]
+    filters = []
+    for f in FILTERS:
+        if f == REUSE_FILTER:
+            filters.extend(ACCESS_FILTERS[access])
+        elif include_preprints and f == RESEARCH_FILTER:
+            filters.append(PREPRINT_OR_RESEARCH_FILTER)
+        elif include_preprints and f == "NOT SRC:PPR":
+            continue
+        else:
+            filters.append(f)
     return " AND ".join([f"({topic})"] + filters)
 
 
@@ -198,10 +214,12 @@ def load_sets(path: str | Path = SETS_FILE) -> dict[str, dict[str, str]]:
 
 
 def id_key(value: object) -> tuple[str, str] | None:
-    """("pmcid" | "pmid" | "doi", normalised value) for an identifier in any usual spelling, else None."""
+    """("pmcid" | "ppr" | "pmid" | "doi", normalised value) for an identifier in any usual spelling, else None."""
     text = str(value).strip()
     if PMCID.fullmatch(text.upper()):
         return "pmcid", text.upper()
+    if PPRID.fullmatch(text.upper()):
+        return "ppr", text.upper()
     if m := re.fullmatch(r"(?:PMID:?\s*)?(\d+)", text, re.IGNORECASE):
         return "pmid", m.group(1)
     text = re.sub(r"^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)", "", text, flags=re.IGNORECASE)
@@ -209,8 +227,9 @@ def id_key(value: object) -> tuple[str, str] | None:
 
 
 def entered_ids(papers_root: str | Path) -> set[tuple[str, str]]:
-    """The identifiers of every paper under papers_root: its folder name and the paper_id, pmcid, pmid and doi of its
-    paper.yaml. A paper.yaml that is a symlink, not a regular file or not a YAML mapping stops the search."""
+    """The identifiers of every paper under papers_root: its folder name and the paper_id, pmcid, pmid, doi and
+    preprint_of of its paper.yaml. A paper.yaml that is a symlink, not a regular file or not a YAML mapping stops
+    the search."""
     root = Path(papers_root)
     if not root.is_dir():
         raise SearchError(f"papers root not found: {root}")
@@ -222,49 +241,130 @@ def entered_ids(papers_root: str | Path) -> set[tuple[str, str]]:
             raise SearchError(f"cannot read the entered paper {path}: {e}") from e
         if not isinstance(doc, dict):
             raise SearchError(f"the entered paper {path} is not a YAML mapping")
-        values = [path.parent.name] + [doc.get(k) for k in ("paper_id", "pmcid", "pmid", "doi")]
+        values = [path.parent.name] + [doc.get(k) for k in ("paper_id", "pmcid", "pmid", "doi", "preprint_of")]
         ids.update(id_key(v) for v in values if v is not None)
     ids.discard(None)
     return ids
 
 
-def _row(record: dict, access: str = "reuse") -> dict:
+def _clean_published_ref(source: object, ref_id: object) -> str | None:
+    if not isinstance(ref_id, str):
+        return None
+    rid = ref_id.strip()
+    src = source.strip().upper() if isinstance(source, str) else ""
+    if (src == "PMC" or rid.upper().startswith("PMC")) and PMCID.fullmatch(rid.upper()):
+        return rid.upper()
+    if src == "MED" and PMID_DIGITS.fullmatch(rid):
+        return f"PMID:{rid}"
+    return None
+
+
+def _published_version(record: dict) -> str | None:
+    """Published identifier (PMCID, PMID:..., or 'published') if Europe PMC metadata shows a peer-reviewed published
+    version exists for this preprint record, else None."""
+    label = record.get("id")
+    pmcid = record.get("pmcid")
+    if pmcid:
+        if not isinstance(pmcid, str) or not PMCID.fullmatch(pmcid):
+            raise SearchError(f"unexpected response: preprint {label!r} has a malformed PMCID {pmcid!r}")
+        return pmcid
+    pmid = record.get("pmid")
+    if pmid:
+        if not isinstance(pmid, str) or not IDENTIFIER.fullmatch(pmid.strip()):
+            raise SearchError(f"unexpected response: preprint {label!r} has a pmid with spaces or control characters: {pmid!r}")
+        p = pmid.strip()
+        return f"PMID:{p}" if PMID_DIGITS.fullmatch(p) else "published"
+    pv = record.get("publishedVersion")
+    if pv:
+        if isinstance(pv, dict):
+            return _clean_published_ref(pv.get("source"), pv.get("pmcid") or pv.get("id") or pv.get("pmid")) or "published"
+        if isinstance(pv, str) and pv.strip():
+            return _clean_published_ref(None, pv) or "published"
+        return "published"
+    ccl = record.get("commentCorrectionList")
+    if ccl is not None:
+        if not isinstance(ccl, dict) or not isinstance(ccl.get("commentCorrection"), (list, type(None))):
+            raise SearchError(f"unexpected response: {label!r} has a malformed commentCorrectionList")
+        for item in ccl.get("commentCorrection") or []:
+            if not isinstance(item, dict):
+                raise SearchError(f"unexpected response: {label!r} has a malformed commentCorrectionList")
+            rel_type = (item.get("type") or "").strip().lower() if isinstance(item.get("type"), str) else ""
+            src = (item.get("source") or "").strip().upper() if isinstance(item.get("source"), str) else ""
+            if rel_type == "preprint of" or (rel_type in ("update in", "published in") and src in ("MED", "PMC")):
+                return _clean_published_ref(src, item.get("id")) or "published"
+    vl = record.get("versionList")
+    if vl is not None:
+        if not isinstance(vl, dict) or not isinstance(vl.get("version"), (list, type(None))):
+            raise SearchError(f"unexpected response: {label!r} has a malformed versionList")
+        for ver in vl.get("version") or []:
+            if not isinstance(ver, dict):
+                raise SearchError(f"unexpected response: {label!r} has a malformed versionList")
+            src = (ver.get("source") or "").strip().upper() if isinstance(ver.get("source"), str) else ""
+            if src and src != "PPR":
+                return _clean_published_ref(src, ver.get("id")) or "published"
+    if record.get("hasPublishedVersion") in ("Y", "y", True) or record.get("isPublished") in ("Y", "y", True):
+        return "published"
+    return None
+
+
+def _row(record: dict, access: str = "reuse", include_preprints: bool = False) -> dict:
     if not isinstance(record, dict):
         raise SearchError("unexpected response: a result is not an object")
-    pmcid, licence = record.get("pmcid"), record.get("license")
-    if not pmcid:
-        raise SearchError(f"unexpected response: result {record.get('id')!r} has no PMCID")
-    if not isinstance(pmcid, str) or not PMCID.fullmatch(pmcid):
-        raise SearchError(f"unexpected response: result {record.get('id')!r} has a malformed PMCID {pmcid!r}")
+    is_ppr = include_preprints and record.get("source") == "PPR"
+    licence = record.get("license")
+    if is_ppr:
+        ppr_id = record.get("id")
+        if not ppr_id or not isinstance(ppr_id, str) or not PPRID.fullmatch(ppr_id):
+            raise SearchError(f"unexpected response: preprint result {ppr_id!r} has no valid PPR ID")
+        pmcid = None
+        label = ppr_id
+    else:
+        pmcid = record.get("pmcid")
+        if not pmcid:
+            raise SearchError(f"unexpected response: result {record.get('id')!r} has no PMCID")
+        if not isinstance(pmcid, str) or not PMCID.fullmatch(pmcid):
+            raise SearchError(f"unexpected response: result {record.get('id')!r} has a malformed PMCID {pmcid!r}")
+        ppr_id = None
+        label = pmcid
     if licence is not None and not isinstance(licence, str):
-        raise SearchError(f"unexpected response: {pmcid} has a licence that is not text: {licence!r}")
+        raise SearchError(f"unexpected response: {label} has a licence that is not text: {licence!r}")
     reuse = reuse_licence(licence) is not None
     if access == "reuse" and not reuse:
-        raise SearchError(f"unexpected response: {pmcid} has licence {licence!r}, outside {list(REUSE_LICENCES)}")
+        raise SearchError(f"unexpected response: {label} has licence {licence!r}, outside {list(REUSE_LICENCES)}")
     if access == "free" and reuse:
-        raise SearchError(f"unexpected response: {pmcid} has licence {licence!r}, which the search left out")
+        raise SearchError(f"unexpected response: {label} has licence {licence!r}, which the search left out")
     licence = CONTROL.sub("", catalogue.clean_text(licence)) or None
     info = record.get("journalInfo")
     if not isinstance(info, (dict, type(None))) or not isinstance((info or {}).get("journal"), (dict, type(None))):
-        raise SearchError(f"unexpected response: {pmcid} has a malformed journalInfo")
-    journal = ((record.get("journalInfo") or {}).get("journal") or {}).get("title")
+        raise SearchError(f"unexpected response: {label} has a malformed journalInfo")
+    book = record.get("bookOrReportDetails")
+    if not isinstance(book, (dict, type(None))):
+        raise SearchError(f"unexpected response: {label} has a malformed bookOrReportDetails")
+    journal = ((info or {}).get("journal") or {}).get("title") or (book or {}).get("publisher")
     text = {"pmid": record.get("pmid"), "doi": record.get("doi"), "year": record.get("pubYear"), "journal": journal,
             "title": record.get("title")}
     for key, value in text.items():
         if value is not None and not isinstance(value, str):
-            raise SearchError(f"unexpected response: {pmcid} has a {key} that is not text: {value!r}")
+            raise SearchError(f"unexpected response: {label} has a {key} that is not text: {value!r}")
         if key in ("pmid", "doi", "year") and value and not IDENTIFIER.fullmatch(value.strip()):
-            raise SearchError(f"unexpected response: {pmcid} has a {key} with spaces or control characters: {value!r}")
+            raise SearchError(f"unexpected response: {label} has a {key} with spaces or control characters: {value!r}")
     ids = {key: (text[key] or "").strip() or None for key in ("pmid", "doi", "year")}
     journal = CONTROL.sub("", catalogue.clean_text(journal)) or None
-    return {
+    row = {
         "pmcid": pmcid, "pmid": ids["pmid"], "doi": ids["doi"], "year": ids["year"],
-        "journal": journal, "preprint": bool(journal and PREPRINT_JOURNAL.search(journal)),
+        "journal": journal, "preprint": True if is_ppr else bool(journal and PREPRINT_JOURNAL.search(journal)),
         "title": CONTROL.sub("", catalogue.clean_text(record.get("title") or "")), "licence": licence,
         "access_status": "open_access_reuse" if reuse else "free_to_read_no_reuse",
         "has_suppl": record.get("hasSuppl") == "Y", "has_data": record.get("hasData") == "Y",
         "has_accessions": record.get("hasTMAccessionNumbers") == "Y",
     }
+    if include_preprints:
+        raw_src = record.get("source")
+        src = raw_src if isinstance(raw_src, str) and SOURCE_NAME.fullmatch(raw_src) else ("PPR" if is_ppr else "PMC")
+        row["paper_id"] = ppr_id or pmcid
+        row["ppr_id"] = ppr_id
+        row["source"] = src
+    return row
 
 
 class _RefuseRedirect(urllib.request.HTTPRedirectHandler):
@@ -462,14 +562,16 @@ class _Upstream:
 
 def search(topic: str, limit: int, papers_root: str | Path, access: str = "reuse", *, order: str = "relevance",
            seed: int | None = None, upstream: bool = False,
-           stale_draft_hours: float = DEFAULT_STALE_DRAFT_HOURS) -> dict:
+           stale_draft_hours: float = DEFAULT_STALE_DRAFT_HOURS,
+           include_preprints: bool = False) -> dict:
     """Up to `limit` papers not yet entered or claimed, then the entered and claimed papers met on the way, marked.
 
     Paging goes on until `limit` open papers are found, the hits run out, or MAX_PAGES pages have been read; the last
     case sets `page_cap_reached`. `shown` counts the open papers, `entered` the entered ones and `claimed` those an
     active open pull request on UPSTREAM_REPO claims. With `upstream`, GitHub is asked what UPSTREAM_REPO holds;
     draft pull requests inactive for more than `stale_draft_hours` expire and no longer block papers; without `upstream`
-    only papers under papers_root count as entered.
+    only papers under papers_root count as entered. With `include_preprints`, Europe PMC SRC:PPR preprint-server
+    records are included unless metadata shows a peer-reviewed published version already exists (counted and reported).
 
     Order "relevance" lists the open papers most relevant first. Order "shuffled" shuffles each run of SHUFFLE_BLOCK
     of them, with `seed` when it is given, so that agents reading the same table spread over its rows."""
@@ -482,14 +584,15 @@ def search(topic: str, limit: int, papers_root: str | Path, access: str = "reuse
         raise SearchError("--limit must be at least 1")
     if limit > MAX_LIMIT:
         raise SearchError(f"--limit must be at most {MAX_LIMIT}")
-    query = build_query(topic, access)
+    query = build_query(topic, access, include_preprints=include_preprints)
     entered = entered_ids(papers_root)
     remote = _Upstream(stale_draft_hours=stale_draft_hours) if upstream else None
     rows: list[dict] = []
-    cursor, hit_count, capped = "*", None, False
+    published_preprints: list[dict] = []
+    cursor, hit_count, seen, capped = "*", None, 0, False
     for _ in range(MAX_PAGES):
-        any_entered = any(r["status"] != "open" for r in rows)
-        payload = _page(query, cursor, PAGE_SIZE if any_entered else min(PAGE_SIZE, limit - len(rows)))
+        any_skipped = any(r["status"] != "open" for r in rows) or bool(published_preprints)
+        payload = _page(query, cursor, PAGE_SIZE if any_skipped else min(PAGE_SIZE, limit - len(rows)))
         results = payload["resultList"]["result"]
         if hit_count is None:
             hit_count = payload["hitCount"]
@@ -498,17 +601,22 @@ def search(topic: str, limit: int, papers_root: str | Path, access: str = "reuse
         for record in results:
             if len(rows) >= limit:
                 break
-            row = _row(record, access)
-            keys = {id_key(row[k]) for k in ("pmcid", "pmid", "doi") if row[k]}
+            seen += 1
+            row = _row(record, access, include_preprints=include_preprints)
+            if include_preprints and record.get("source") == "PPR":
+                if (pub := _published_version(record)) is not None:
+                    published_preprints.append({"ppr_id": row["ppr_id"], "doi": row["doi"], "published_id": pub})
+                    continue
+            keys = {id_key(row[k]) for k in ("pmcid", "ppr_id", "pmid", "doi") if row.get(k)}
             if keys & entered:
                 row["status"] = "entered"
             else:
-                row["status"] = remote.status(row["pmcid"]) if remote else "open"
+                row["status"] = remote.status(row.get("ppr_id") or row["pmcid"]) if remote else "open"
             # An entered or claimed paper is listed but does not take one of the `limit` places.
             limit += row["status"] != "open"
             rows.append(row)
         following = payload.get("nextCursorMark")
-        if len(rows) >= min(limit, hit_count) or not results or not following or following == cursor:
+        if len(rows) >= limit or seen >= hit_count or not results or not following or following == cursor:
             break
         cursor = following
         time.sleep(catalogue.EPMC_PAUSE)
@@ -523,9 +631,14 @@ def search(topic: str, limit: int, papers_root: str | Path, access: str = "reuse
             open_rows[start:start + SHUFFLE_BLOCK] = block
     n_entered = sum(r["status"] == "entered" for r in rows)
     state = remote.state if remote else {"repo": UPSTREAM_REPO, "status": "offline"}
-    return {"query": query, "hit_count": hit_count, "shown": len(open_rows), "entered": n_entered,
-            "claimed": len(rows) - len(open_rows) - n_entered, "page_cap_reached": capped, "order": order,
-            "seed": seed, "upstream": state, "papers": open_rows + [r for r in rows if r["status"] != "open"]}
+    result = {"query": query, "hit_count": hit_count, "shown": len(open_rows), "entered": n_entered,
+              "claimed": len(rows) - len(open_rows) - n_entered, "page_cap_reached": capped, "order": order,
+              "seed": seed, "upstream": state, "papers": open_rows + [r for r in rows if r["status"] != "open"]}
+    if include_preprints:
+        result["include_preprints"] = True
+        result["published_preprints_skipped"] = len(published_preprints)
+        result["published_preprints"] = published_preprints
+    return result
 
 
 def upstream_notes(state: dict) -> list[str]:
@@ -554,10 +667,25 @@ def upstream_notes(state: dict) -> list[str]:
     return notes
 
 
+def published_preprints_note(result: dict) -> str | None:
+    """One summary line when preprints were skipped because Europe PMC lists a peer-reviewed published version."""
+    n_pub = result.get("published_preprints_skipped", 0)
+    if not n_pub:
+        return None
+    noun = "preprint" if n_pub == 1 else "preprints"
+    refs = [f"{p['ppr_id']} -> {p['published_id']}" for p in result.get("published_preprints") or []
+            if p.get("ppr_id") and p.get("published_id") and p["published_id"] != "published"]
+    detail = f" ({', '.join(refs[:5])}{', ...' if len(refs) > 5 else ''})" if refs else ""
+    return (f"{n_pub} {noun} skipped because Europe PMC lists a peer-reviewed published version "
+            f"(enter the published version instead){detail}.")
+
+
 def render(result: dict) -> str:
     lines = [f"query: {result['query']}",
              f"Europe PMC reports {result['hit_count']} hits; {result['shown']} open papers shown, "
              f"{result['entered']} already entered skipped and not listed."]
+    if note := published_preprints_note(result):
+        lines.append(note)
     if result["page_cap_reached"]:
         lines.append(f"Stopped at the cap of {MAX_PAGES} pages with fewer open papers than asked for; "
                      "later hits were not read.")
@@ -573,9 +701,22 @@ def render(result: dict) -> str:
     open_rows = [r for r in result["papers"] if r["status"] == "open"]
     if not open_rows:
         return "\n".join(lines)
-    cells = [[{True: "yes", False: "no", None: "-"}.get(r[c], r[c]) for c in COLUMNS] for r in open_rows]
-    widths = [max(len(str(x)) for x in col) for col in zip(COLUMNS, *cells)]
-    for line in [COLUMNS] + cells:
+    show_preprints = bool(result.get("include_preprints")
+                          or any(r.get("ppr_id") or r.get("pmcid") is None for r in open_rows))
+    columns = ["paper_id", *COLUMNS[1:]] if show_preprints else COLUMNS
+    cells = []
+    for r in open_rows:
+        row_cells = []
+        for c in columns:
+            if c == "paper_id":
+                row_cells.append(r.get("paper_id") or r.get("ppr_id") or r.get("pmcid") or "-")
+            elif c == "title":
+                row_cells.append(f"[preprint] {r['title']}" if show_preprints and r.get("preprint") else r["title"])
+            else:
+                row_cells.append({True: "yes", False: "no", None: "-"}.get(r[c], r[c]))
+        cells.append(row_cells)
+    widths = [max(len(str(x)) for x in col) for col in zip(columns, *cells)]
+    for line in [columns] + cells:
         lines.append("  ".join(str(x).ljust(w) for x, w in zip(line, widths)).rstrip())
     return "\n".join(lines)
 

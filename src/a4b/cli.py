@@ -14,7 +14,7 @@ from a4b.ast_guard import lint_adapter_ast
 from a4b.figures import FigureError, FigureRefused, fetch_figures
 from a4b.paper_check_v02 import _Parser
 from a4b.paper_search import (ACCESS_FILTERS, DEFAULT_STALE_DRAFT_HOURS, MAX_LIMIT, ORDERS, UPSTREAM_REPO, SearchError,
-                              load_sets, render, render_sets, search, upstream_notes)
+                              load_sets, published_preprints_note, render, render_sets, search, upstream_notes)
 from a4b.registry import Registry
 from a4b.schema_v02 import id_pattern
 from a4b.verify import generate_verification_pack
@@ -212,6 +212,10 @@ def main(argv: list[str] | None = None) -> int:
     p_fp.add_argument("--stale-draft-hours", type=float, default=DEFAULT_STALE_DRAFT_HOURS,
                       help="expire draft pull requests inactive for more than this many hours "
                            f"(default {DEFAULT_STALE_DRAFT_HOURS:g}; must be > 0)")
+    p_fp.add_argument("--include-preprints", action="store_true",
+                      help="also list unpublished preprint-server records (bioRxiv, medRxiv, etc. via Europe PMC "
+                           "SRC:PPR); preprints that already have a peer-reviewed published version are skipped and "
+                           "counted instead of listed")
     p_fp.add_argument("--json", action="store_true")
 
     sub.add_parser("fetch-figures", help=FETCH_FIGURES_HELP)
@@ -366,12 +370,15 @@ def _dispatch(args: argparse.Namespace) -> int:
                     raise SearchError(f"no priority set named {args.set!r}; known sets: {sorted(sets)}")
                 topic = sets[args.set]["query"]
             result = search(topic, args.limit, args.papers_root, args.access, order=args.order, seed=args.seed,
-                            upstream=not args.offline, stale_draft_hours=args.stale_draft_hours)
+                            upstream=not args.offline, stale_draft_hours=args.stale_draft_hours,
+                            include_preprints=args.include_preprints)
         except SearchError as e:
             print(f"find-papers failed: {e}", file=sys.stderr)
             return 2
         for note in upstream_notes(result["upstream"]):
             print(f"find-papers: {note}", file=sys.stderr)
+        if pub_note := published_preprints_note(result):
+            print(f"find-papers: {pub_note}", file=sys.stderr)
         print(json.dumps(result, indent=2) if args.json else render(result))
         return 0
 
