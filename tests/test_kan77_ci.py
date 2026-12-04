@@ -221,7 +221,7 @@ def test_paper_with_its_dataset_passes_only_when_both_are_copied(tmp_path: Path)
 
 def test_stage1_has_all_folders_in_one_tree(workflow: dict) -> None:
     steps = workflow["jobs"]["stage1"]["steps"]
-    assert any(s.get("uses") == "actions/checkout@v4" and "with" not in s for s in steps)
+    assert any(s.get("uses", "").startswith("actions/checkout@") and "with" not in s for s in steps)
 
 
 def test_symlink_inside_content_folder_is_refused_naming_the_path(tmp_path: Path) -> None:

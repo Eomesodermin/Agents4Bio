@@ -1,0 +1,6 @@
+# Tooling, schema, registry, and CI workflow paths require repository owner review.
+/src/ @Harlan144
+/scripts/ @Harlan144
+/schema/ @Harlan144
+/registry/ @Harlan144
+/.github/ @Harlan144

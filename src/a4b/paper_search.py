@@ -31,6 +31,7 @@ from a4b._common import read_regular_file
 
 SETS_FILE = Path(str(resources.files("a4b").joinpath("priority_sets.yaml")))
 REUSE_LICENCES = ("cc0", "cc by")
+QUOTE_STORE_LICENCES = REUSE_LICENCES
 PAGE_SIZE = 100
 MAX_LIMIT = 1000
 MAX_PAGES = 30
@@ -92,6 +93,14 @@ def _cc_name(text: str) -> str | None:
     return None
 
 
+def cc_licence_name(licence: object) -> str | None:
+    """Normalised Creative Commons family name ("cc0", "cc by", "cc by-sa", "cc by-nc", ...), else None."""
+    if not isinstance(licence, str):
+        return None
+    text = re.sub(r"[‐-―]", "-", licence.strip().lower())
+    return _cc_name(text)
+
+
 def reuse_licence(licence: object) -> str | None:
     """The member of REUSE_LICENCES that `licence` names, else None. This is the one judge of whether a licence
     permits reuse. A note in brackets after the name is accepted only when each of its parts, split at commas and
@@ -103,7 +112,22 @@ def reuse_licence(licence: object) -> str | None:
     name = _cc_name(note[1] if note else text)
     if note and any(_cc_name(part.strip()) != name for part in re.split(r"[,;]", note[2])):
         return None
-    return name if name in REUSE_LICENCES else None
+    return name if name in QUOTE_STORE_LICENCES else None
+
+
+def fetch_epmc_licence(pmcid: str) -> str | None:
+    """Fetch the ``license`` field from Europe PMC's own search record for ``pmcid``."""
+    if not isinstance(pmcid, str) or not PMCID.fullmatch(pmcid):
+        raise SearchError(f"{pmcid!r}: not a PMCID (PMC followed by ASCII digits)")
+    payload = _page(f"PMCID:{pmcid}", "*", 5)
+    results = payload["resultList"]["result"]
+    for record in results:
+        if isinstance(record, dict) and record.get("pmcid") == pmcid:
+            licence = record.get("license")
+            if licence is not None and not isinstance(licence, str):
+                raise SearchError(f"unexpected response: {pmcid} has a licence that is not text: {licence!r}")
+            return licence
+    raise SearchError(f"{pmcid}: Europe PMC search returned no record matching this PMCID")
 
 
 class SearchError(RuntimeError):

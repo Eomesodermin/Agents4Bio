@@ -17,6 +17,8 @@ import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 
+from a4b.paper_search import CC_URL
+
 REST = "https://www.ebi.ac.uk/europepmc/webservices/rest"
 USER_AGENT = "python-urllib"
 TIMEOUT_SECONDS = 60
@@ -57,6 +59,28 @@ def article_ids(xml_bytes: bytes) -> dict[str, str]:
         elif kind in {"pmid", "doi"} and value:
             ids[kind] = value
     return ids
+
+
+def article_cc_urls(xml_bytes: bytes) -> list[str]:
+    """Creative Commons URLs found in the article's ``<permissions>`` metadata (text and attributes)."""
+    root = ET.fromstring(xml_bytes)
+    found: list[str] = []
+    seen: set[str] = set()
+    for perm in root.findall("./front/article-meta/permissions"):
+        chunks: list[str] = []
+        for elem in perm.iter():
+            chunks.extend(str(v) for v in elem.attrib.values())
+            if elem.text:
+                chunks.append(elem.text)
+            if elem.tail:
+                chunks.append(elem.tail)
+        for chunk in chunks:
+            for match in CC_URL.finditer(chunk.lower()):
+                url = match.group(0)
+                if url not in seen:
+                    seen.add(url)
+                    found.append(url)
+    return found
 
 
 def _text_of(elem: ET.Element) -> str:
@@ -118,7 +142,7 @@ def default_cache_dir() -> Path | None:
     return Path(value) if value else None
 
 
-def _fetch_text(pmcid: str) -> tuple[str, dict[str, str]]:
+def _fetch_bundle(pmcid: str) -> tuple[str, dict[str, str], list[str]]:
     url = f"{REST}/{pmcid}/fullTextXML"
     last: Exception | None = None
     for attempt in range(TRIES):
@@ -126,7 +150,7 @@ def _fetch_text(pmcid: str) -> tuple[str, dict[str, str]]:
             time.sleep(PAUSE_SECONDS)
         try:
             xml = _http_get(url)
-            text, ids = jats_to_text(xml), article_ids(xml)
+            text, ids, cc_urls = jats_to_text(xml), article_ids(xml), article_cc_urls(xml)
             break
         except urllib.error.HTTPError as exc:
             if exc.code == 404:
@@ -138,7 +162,20 @@ def _fetch_text(pmcid: str) -> tuple[str, dict[str, str]]:
         raise PaperTextError(f"{pmcid}: fetch failed after {TRIES} tries; last failure: {type(last).__name__}: {last}") from last
     if not text.strip():
         raise NoFullText(f"{pmcid}: Europe PMC returned an article with no text")
+    return text, ids, cc_urls
+
+
+def _fetch_text(pmcid: str) -> tuple[str, dict[str, str]]:
+    text, ids, _ = _fetch_bundle(pmcid)
     return text, ids
+
+
+def fetch_open_access_bundle(pmcid: str) -> tuple[str, str, dict[str, str], list[str]]:
+    """Fetch ``(text, "fetched", ids, cc_urls)`` directly from Europe PMC in memory (no cache)."""
+    if not re.fullmatch(r"PMC[0-9]+", str(pmcid)):
+        raise PaperTextError(f"{pmcid!r}: not a PMCID (PMC followed by ASCII digits)")
+    text, ids, cc_urls = _fetch_bundle(pmcid)
+    return text, "fetched", ids, cc_urls
 
 
 def fetch_open_access_text(pmcid: str, cache_dir: str | Path | None) -> tuple[str, str]:

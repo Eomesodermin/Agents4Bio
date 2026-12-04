@@ -218,11 +218,12 @@ another paper. The closed pull request keeps the record.
 
 ## 8. What happens next
 
-The check runs again on the pull request, on GitHub's runners. Its second stage installs the checker from the main
-branch, so a change to the checker inside a pull request does not change that stage's verdict. Until the project's
-workflow guard is merged, the workflow file itself is taken from the pull request, so a pull request that edits it
-runs its own checks. The owner reviews every pull request before merging. The claims map picks up merged entries, and
-their claims show as not yet verified until a person or a second agent checks a sample of them.
+The trusted paper gate runs on the pull request on GitHub's runners using code from the main branch. Passing new
+entries and passing edits by the original contributor merge automatically; edits by another contributor wait for
+an `a4b-approve <sha>` comment from the original contributor or the owner, and entries that hit a size or scope
+limit are flagged for owner review. Tooling pull requests outside `papers/` require owner review. The claims map
+picks up merged entries, and their claims show as not yet verified until a person or a second agent checks a sample
+of them.
 
 ## Never
 

@@ -28,7 +28,7 @@ from a4b._common import MissingDatasetsDependencyError, import_datasets_module
 from a4b.normaliser import VERSIONS
 from a4b.schema_v02 import ENTRY_FILES
 
-V02_ONLY = ("--text", "--no-fetch", "--json")
+V02_ONLY = ("--text", "--no-fetch", "--verify-licence", "--json")
 NEWEST = VERSIONS[-1]
 STORED_V01_FLAG = "--stored-format-0.1"
 ENTRY_FILE_NAMES = tuple(f"{name}.yaml" for name in ENTRY_FILES)
@@ -129,7 +129,7 @@ def _refuse(problems: list[str], as_json: bool) -> int:
     out = {
         "result": "refused", "errors": [{"kind": "FORMAT", "message": p} for p in problems], "marks": [],
         "reason": None, "counts": {"text": 0, "figure": 0, "both": 0}, "text_source": "none",
-        "identity": "not checked: no text", "statements_read_from_figure": 0,
+        "identity": "not checked: no text", "licence": "not checked", "statements_read_from_figure": 0,
     }
     paper_check_v02._print_result(out, as_json)
     return paper_check_v02.EXIT["refused"]
@@ -146,13 +146,18 @@ def _check_v02(parser: paper_check_v02._Parser, args: Any, folder: Path, paper: 
     forward = [] if args.text is None else [f"--text={args.text}"]
     if args.no_fetch:
         forward.append("--no-fetch")
+    if args.verify_licence:
+        forward.append("--verify-licence")
     if args.json:
         forward.append("--json")
     return paper_check_v02.main([*forward, "--", args.paper_dir])
 
 
 def _check_v01(parser: paper_check_v02._Parser, args: Any, folder: Path) -> int:
-    used = [opt for opt, value in zip(V02_ONLY, (args.text is not None, args.no_fetch, args.json)) if value]
+    used = [
+        opt for opt, value in zip(V02_ONLY, (args.text is not None, args.no_fetch, args.verify_licence, args.json))
+        if value
+    ]
     if used:
         parser.error(
             f"{', '.join(used)}: only for a format 0.2 entry, and the paper.yaml of {args.paper_dir} does not state "
@@ -184,6 +189,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("paper_dir")
     parser.add_argument("--text", default=None, help="format 0.2: the paper's text, as a file; used instead of a fetch")
     parser.add_argument("--no-fetch", action="store_true", help="format 0.2: do not fetch the paper's text")
+    parser.add_argument("--verify-licence", action="store_true", help="format 0.2: verify licence against Europe PMC and article XML")
     parser.add_argument("--json", action="store_true", help="format 0.2: print one JSON object")
     parser.add_argument("--trusted-text-dir", default=None, help="format 0.1: folder of reference texts")
     parser.add_argument(

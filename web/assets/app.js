@@ -271,7 +271,8 @@
     if (!rawVal) return '';
     var v = String(rawVal).replace(/<!--[\s\S]*?-->/g, '').trim();
     if (!v || /^<[^>]+>$/.test(v)) return '';
-    return v.slice(0, 42);
+    if (!/^[A-Za-z0-9._+-]{1,28}$/.test(v)) return '';
+    return v;
   }
 
   function parsePrTemplateFields(pr) {

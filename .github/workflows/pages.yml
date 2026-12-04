@@ -1,5 +1,5 @@
-# Rebuild and deploy the public site to GitHub Pages whenever main updates.
-# Triggered on push to main ONLY so pull-request code is never executed here.
+# Rebuild and deploy the public site to GitHub Pages whenever main updates, on manual/gate dispatch, or daily.
+# Never triggered by pull-request events; both jobs require refs/heads/main on Harlan144/Agents4Bio.
 # One-time repository setting required: Settings -> Pages -> Build and deployment -> Source: GitHub Actions.
 name: Pages
 
@@ -7,6 +7,9 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * *"
 
 permissions: {}
 
@@ -16,28 +19,41 @@ concurrency:
 
 jobs:
   build:
-    if: github.repository == 'Harlan144/Agents4Bio'
+    if: github.repository == 'Harlan144/Agents4Bio' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read
       pages: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.13"
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565f72eb8b6393b # v5.0.0
         id: pages
       - run: pip install -e ".[datasets]"
-      - uses: actions/cache@v4
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: registry/build/registry_v1.sqlite
+          key: a4b-registry-${{ hashFiles('registry/registry_v1_*.gz', 'registry/species/*.tsv.gz', 'registry/seed_terms.yaml', 'src/a4b/registry.py') }}
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
           path: _ot_cache
           key: open-targets-v1-MONDO_0001734
-      - name: Fetch Open Targets slice when not cached
+      - name: Fetch Open Targets slice when not cached (3 tries)
         run: |
           if [ -z "$(ls -d _ot_cache/*/MONDO_0001734/raw 2>/dev/null)" ]; then
-            python -I scripts/fetch_open_targets_slice.py MONDO_0001734 --out-root _ot_cache --top-n 25 --evidence-per-source 25 --pause 0.25
+            for attempt in 1 2 3; do
+              if python -I scripts/fetch_open_targets_slice.py MONDO_0001734 --out-root _ot_cache --top-n 25 --evidence-per-source 25 --pause 0.25; then
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "Open Targets fetch failed after 3 tries" >&2
+                exit 1
+              fi
+              sleep 10
+            done
           fi
       - name: Compile Open Targets edge views and run a4b export-site-data
         run: |
@@ -50,12 +66,12 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           python -I web/build.py --export-dir _site_work/export --site-url "https://agents4bio.com" --github-repo "$GH_REPO" --out-dir _site_dist
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: _site_dist
 
   deploy:
-    if: github.repository == 'Harlan144/Agents4Bio'
+    if: github.repository == 'Harlan144/Agents4Bio' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -67,4 +83,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

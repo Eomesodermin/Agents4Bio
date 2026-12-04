@@ -19,7 +19,9 @@ _OUTER_PUNCT = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~“”‘’«»‹›—–�
 def normalize_text(text: str) -> str:
     """Collapse whitespace and normalize unicode dashes/quotes for grounding."""
     replaced = (
-        text.replace("\u2013", "-")
+        text.replace("\u00ad", "")
+        .replace("\u200b", "")
+        .replace("\u2013", "-")
         .replace("\u2014", "-")
         .replace("\u2018", "'")
         .replace("\u2019", "'")

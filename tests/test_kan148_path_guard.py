@@ -1191,7 +1191,7 @@ def test_ci_and_blocked_names_workflows(tmp_path: Path) -> None:
     assert "secrets." not in ci_text
     ci_triggers = ci[True]
     assert set(ci_triggers) == {"push", "pull_request"}
-    assert ci_triggers["push"] is None, "ci.yml push trigger must not restrict branches or paths"
+    assert ci_triggers["push"] == {"branches": ["main"]}, "ci.yml push trigger must target main only without path filters"
     assert ci_triggers["pull_request"] is None, "ci.yml pull_request trigger must not restrict branches or paths"
 
     # 1. Verify tests job in ci.yml
@@ -1199,10 +1199,10 @@ def test_ci_and_blocked_names_workflows(tmp_path: Path) -> None:
     assert "if" not in tests_job, "tests job must run unconditionally on push and PR"
     _assert_clean_job_and_steps(tests_job, "tests")
     tests_steps = tests_job["steps"]
-    assert tests_steps[0] == {"uses": "actions/checkout@v4"}, (
+    assert tests_steps[0]["uses"].startswith("actions/checkout@") and "with" not in tests_steps[0], (
         "tests job must check out default PR/push ref with full tree (no ref or sparse-checkout override)"
     )
-    assert tests_steps[1]["uses"] == "actions/setup-python@v5"
+    assert tests_steps[1]["uses"].startswith("actions/setup-python@")
 
     leak_indices = [
         i for i, step in enumerate(tests_steps) if "scripts/check_path_leaks.py" in step.get("run", "")
@@ -1225,12 +1225,12 @@ def test_ci_and_blocked_names_workflows(tmp_path: Path) -> None:
     _assert_clean_job_and_steps(leak_guard_job, "leak-guard")
     lg_steps = leak_guard_job["steps"]
     assert len(lg_steps) == 5
-    assert lg_steps[0] == {"uses": "actions/checkout@v4", "with": {"path": "pr", "fetch-depth": 0}}
-    assert lg_steps[1] == {
-        "uses": "actions/checkout@v4",
-        "with": {"ref": "${{ github.event.pull_request.base.ref }}", "path": "trusted"},
+    assert lg_steps[0]["uses"].startswith("actions/checkout@") and lg_steps[0].get("with") == {"path": "pr", "fetch-depth": 0}
+    assert lg_steps[1]["uses"].startswith("actions/checkout@") and lg_steps[1].get("with") == {
+        "ref": "${{ github.event.pull_request.base.ref }}",
+        "path": "trusted",
     }
-    assert lg_steps[2]["uses"] == "actions/setup-python@v5"
+    assert lg_steps[2]["uses"].startswith("actions/setup-python@")
     select_step = lg_steps[3]
     assert select_step["id"] == "select_leak_guard"
     for has_base, expected_out in (

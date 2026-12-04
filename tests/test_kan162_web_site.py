@@ -1093,13 +1093,13 @@ def test_claims_map_page_observed_disease_edges_and_pages_workflow(
     assert "<img src=x" not in map_xss_html
     assert "&lt;script&gt;alert(2)&lt;/script&gt;" in map_xss_html
 
-    # Verify .github/workflows/pages.yml push-to-main-only + build/deploy job split invariants
+    # Verify .github/workflows/pages.yml main-only + build/deploy job split invariants
     pages_yml_path = REPO_ROOT / ".github" / "workflows" / "pages.yml"
     assert pages_yml_path.is_file()
     pages_raw = pages_yml_path.read_text(encoding="utf-8")
     pages_doc = yaml.safe_load(pages_raw)
     triggers = pages_doc.get("on") or pages_doc.get(True)
-    assert set(triggers.keys()) == {"push"}
+    assert set(triggers.keys()) == {"push", "workflow_dispatch", "schedule"}
     assert triggers["push"]["branches"] == ["main"]
     assert "pull_request" not in pages_raw
     assert pages_doc["permissions"] == {}
@@ -1107,8 +1107,8 @@ def test_claims_map_page_observed_disease_edges_and_pages_workflow(
     build_job = pages_doc["jobs"]["build"]
     deploy_job = pages_doc["jobs"]["deploy"]
     assert build_job["permissions"] == {"contents": "read", "pages": "read"}
-    assert build_job["if"] == "github.repository == 'Harlan144/Agents4Bio'"
-    assert deploy_job["if"] == "github.repository == 'Harlan144/Agents4Bio'"
+    assert build_job["if"] == "github.repository == 'Harlan144/Agents4Bio' && github.ref == 'refs/heads/main'"
+    assert deploy_job["if"] == "github.repository == 'Harlan144/Agents4Bio' && github.ref == 'refs/heads/main'"
     assert deploy_job["needs"] == "build"
     assert deploy_job["permissions"] == {"pages": "write", "id-token": "write"}
     assert "a4b export-site-data" in pages_raw
