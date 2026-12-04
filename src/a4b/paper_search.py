@@ -27,7 +27,7 @@ import urllib.request
 import yaml
 
 from a4b import catalogue
-from a4b.imports import read_regular_file
+from a4b._common import read_regular_file
 
 SETS_FILE = Path(str(resources.files("a4b").joinpath("priority_sets.yaml")))
 REUSE_LICENCES = ("cc0", "cc by")

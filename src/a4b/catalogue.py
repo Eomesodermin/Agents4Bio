@@ -26,7 +26,7 @@ import time
 import urllib.parse
 import urllib.request
 
-from a4b.imports import LAYERS, prepare_out_dir, read_regular_file, read_table, strictest, write_bytes_new
+from a4b._common import LAYERS, prepare_out_dir, read_regular_file, strictest, write_bytes_new
 
 EPMC_SEARCH = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
 EPMC_ANNOTATIONS = "https://www.ebi.ac.uk/europepmc/annotations_api/annotationsByArticleIds"
@@ -550,6 +550,8 @@ def build_catalogue(tables_dir: str | Path, out_dir: str | Path, added_ids: list
         if not (tables_dir / name).is_file():
             raise FileNotFoundError(f"required input missing: {tables_dir / name}")
     build = json.loads(read_regular_file(summary_path))
+    from a4b.imports import read_table
+
     assertions = read_table(tables_dir / "assertions.parquet", "assertions")
     evidence = read_table(tables_dir / "evidence.parquet", "evidence")
     seeds = seed_from_tables(assertions, evidence)

@@ -21,15 +21,19 @@ import stat
 import tempfile
 from typing import Any
 
+from a4b._common import (  # noqa: F401
+    LAYERS,
+    STRICTNESS,
+    prepare_out_dir,
+    read_regular_file,
+    strictest,
+    write_bytes_new,
+)
 from a4b._sqlite import sqlite3  # noqa: F401  (must precede pyarrow)
 
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-# LAYERS is the display order (view files, CLI choices). STRICTNESS orders layers from least to most restrictive:
-# a known-restricted input makes a row restricted, and unreviewed is never open_core or share_alike.
-LAYERS = ("open_core", "share_alike", "restricted", "unreviewed")
-STRICTNESS = ("open_core", "share_alike", "unreviewed", "restricted")
 SOURCE_TIERS = ("T0", "T1", "T2", "T3", "T4")
 LICENCE_TABLE = Path(str(resources.files("a4b").joinpath("open_targets_sources.tsv")))
 AGGREGATOR = "open_targets"
@@ -113,48 +117,10 @@ def _json_or_none(text: str) -> Any:
         return None
 
 
-def read_regular_file(path: str | Path) -> bytes:
-    """Read a file, refusing a symlink or anything that is not a regular file."""
-    path = Path(path)
-    if path.is_symlink():
-        raise ValueError(f"{path} is a symlink; refused")
-    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
-    try:
-        if not stat.S_ISREG(os.fstat(fd).st_mode):
-            raise ValueError(f"{path} is not a regular file; refused")
-        with os.fdopen(fd, "rb", closefd=False) as f:
-            return f.read()
-    finally:
-        os.close(fd)
-
-
 def read_table(path: str | Path, name: str) -> pa.Table:
     table = pq.read_table(io.BytesIO(read_regular_file(path)))
     validate_table(table, name)
     return table
-
-
-def prepare_out_dir(out_dir: str | Path, names: list[str]) -> Path:
-    """Create out_dir if needed; refuse a symlinked folder or any existing output file."""
-    out = Path(out_dir)
-    if out.is_symlink():
-        raise ValueError(f"{out} is a symlink; refused")
-    out.mkdir(parents=True, exist_ok=True)
-    existing = [n for n in names if (out / n).exists() or (out / n).is_symlink()]
-    if existing:
-        raise FileExistsError(f"{out} already holds {existing}; remove them first, results are never overwritten")
-    return out
-
-
-def write_bytes_new(path: Path, data: bytes) -> None:
-    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.")
-    try:
-        with os.fdopen(fd, "wb") as f:
-            f.write(data)
-        os.chmod(tmp, 0o644)
-        os.link(tmp, path)
-    finally:
-        os.unlink(tmp)
 
 
 def write_table(table: pa.Table, path: Path, name: str) -> None:
@@ -188,10 +154,6 @@ def normalise_curie(raw: str | None) -> str | None:
 
 def _id(prefix: str, *parts: Any) -> str:
     return prefix + hashlib.sha1("|".join("" if p is None else str(p) for p in parts).encode()).hexdigest()[:20]
-
-
-def strictest(layers) -> str:
-    return max(layers, key=STRICTNESS.index)
 
 
 class _Licences:

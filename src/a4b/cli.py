@@ -9,20 +9,14 @@ import re
 import sys
 
 from a4b import check_paper, paper_check_v02
+from a4b._common import LAYERS, MissingDatasetsDependencyError, import_datasets_module
 from a4b.ast_guard import lint_adapter_ast
-from a4b.checker import check_dataset_dir, hash_tables, parse_dataset_to_tables
-from a4b.compiler import compile_edge_views, compile_map, disease_query, render_disease_query, render_question_view
-from a4b.disease_view import disease_view, render_disease_view
 from a4b.figures import FigureError, FigureRefused, fetch_figures
-from a4b.imports import LAYERS, build_open_targets_tables
-from a4b.models import run_dataset_models, run_models_from_tables
 from a4b.paper_check_v02 import _Parser
 from a4b.paper_search import (ACCESS_FILTERS, MAX_LIMIT, ORDERS, UPSTREAM_REPO, SearchError, load_sets, render,
                               render_sets, search, upstream_notes)
 from a4b.registry import Registry
 from a4b.schema_v02 import id_pattern
-from a4b.sdk import peek_local_file
-from a4b.site import build_site, export_site_data
 from a4b.verify import generate_verification_pack
 
 FETCH_FIGURES_HELP = "Download the figure images of an open-access paper into a folder outside any repository"
@@ -221,6 +215,14 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
 
+    try:
+        return _dispatch(args)
+    except MissingDatasetsDependencyError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+
+
+def _dispatch(args: argparse.Namespace) -> int:
     if args.cmd == "lookup":
         reg = Registry.load(taxonomy_dir=args.taxonomy_dir)
         try:
@@ -241,7 +243,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "peek-file":
-        print(json.dumps(peek_local_file(args.filepath), indent=2))
+        sdk = import_datasets_module("a4b.sdk", "a4b peek-file")
+        print(json.dumps(sdk.peek_local_file(args.filepath), indent=2))
         return 0
 
     if args.cmd == "lint-ast":
@@ -256,29 +259,36 @@ def main(argv: list[str] | None = None) -> int:
         return paper_check_v02.print_sentence_locator(args.pmcid, args.text)
 
     if args.cmd == "check-dataset":
+        checker = import_datasets_module("a4b.checker", "a4b check-dataset")
         exec_ok = (args.i_wrote_this_adapter or args.inside_container) and not args.static_only
-        res, _ = check_dataset_dir(
+        res, _ = checker.check_dataset_dir(
             args.dataset_dir, input_dir=args.input_dir, execute_untrusted=exec_ok, static_only=args.static_only
         )
         print(json.dumps(res.__dict__, indent=2))
         return 0 if res.passed else 1
 
     if args.cmd == "parse-dataset":
+        checker = import_datasets_module("a4b.checker", "a4b parse-dataset")
         exec_ok = args.i_wrote_this_adapter or args.inside_container
-        record = parse_dataset_to_tables(
+        record = checker.parse_dataset_to_tables(
             args.dataset_dir, args.tables_dir, input_dir=args.input_dir, execute_untrusted=exec_ok
         )
         print(json.dumps(record, indent=2))
         return 0
 
     if args.cmd == "model-dataset":
-        receipt = run_models_from_tables(args.dataset_dir, args.tables_dir, args.out_dir, hash_tables(args.tables_dir))
+        checker = import_datasets_module("a4b.checker", "a4b model-dataset")
+        models = import_datasets_module("a4b.models", "a4b model-dataset")
+        receipt = models.run_models_from_tables(
+            args.dataset_dir, args.tables_dir, args.out_dir, checker.hash_tables(args.tables_dir)
+        )
         print(json.dumps(receipt, indent=2))
         return 0
 
     if args.cmd == "run-dataset":
+        models = import_datasets_module("a4b.models", "a4b run-dataset")
         exec_ok = args.i_wrote_this_adapter or args.inside_container
-        receipt = run_dataset_models(
+        receipt = models.run_dataset_models(
             args.dataset_dir, out_dir=args.out_dir, input_dir=args.input_dir, execute_untrusted=exec_ok
         )
         print(json.dumps(receipt, indent=2))
@@ -290,44 +300,53 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "compile":
-        summary = compile_map(args.vectors_dir, args.out_db, include_examples=args.include_examples)
+        compiler = import_datasets_module("a4b.compiler", "a4b compile")
+        summary = compiler.compile_map(args.vectors_dir, args.out_db, include_examples=args.include_examples)
         print(json.dumps(summary, indent=2))
         return 0
 
     if args.cmd == "question-view":
-        print(render_question_view(args.db, target_feature_id=args.gene))
+        compiler = import_datasets_module("a4b.compiler", "a4b question-view")
+        print(compiler.render_question_view(args.db, target_feature_id=args.gene))
         return 0
 
     if args.cmd == "ot-build-tables":
-        print(json.dumps(build_open_targets_tables(args.raw_dir, args.out_dir), indent=2))
+        imports = import_datasets_module("a4b.imports", "a4b ot-build-tables")
+        print(json.dumps(imports.build_open_targets_tables(args.raw_dir, args.out_dir), indent=2))
         return 0
 
     if args.cmd == "compile-edges":
-        print(json.dumps(compile_edge_views(args.tables_dir, args.out_dir, args.contributed, args.combine), indent=2))
+        compiler = import_datasets_module("a4b.compiler", "a4b compile-edges")
+        print(json.dumps(compiler.compile_edge_views(args.tables_dir, args.out_dir, args.contributed, args.combine),
+                         indent=2))
         return 0
 
     if args.cmd == "disease-query":
-        result = disease_query(args.views_dir, args.disease_id, layer=args.layer)
-        print(json.dumps(result, indent=2) if args.json else render_disease_query(result, n_genes=args.top))
+        compiler = import_datasets_module("a4b.compiler", "a4b disease-query")
+        result = compiler.disease_query(args.views_dir, args.disease_id, layer=args.layer)
+        print(json.dumps(result, indent=2) if args.json else compiler.render_disease_query(result, n_genes=args.top))
         return 0
 
     if args.cmd == "disease-view":
-        result = disease_view(
+        dv = import_datasets_module("a4b.disease_view", "a4b disease-view")
+        result = dv.disease_view(
             args.disease_id, args.papers_root, args.views_dir, layer=args.layer,
             vectors_dir=args.vectors_dir, preregistered_n_tests=args.preregistered_n_tests,
         )
-        print(json.dumps(result, indent=2, default=str) if args.json else render_disease_view(result, n_genes=args.top))
+        print(json.dumps(result, indent=2, default=str) if args.json else dv.render_disease_view(result, n_genes=args.top))
         return 0
 
     if args.cmd == "export-site-data":
-        summary = export_site_data(args.disease_ids, args.papers_root, args.views_dir, args.out_dir,
-                                   include_share_alike=args.include_share_alike)
+        site = import_datasets_module("a4b.site", "a4b export-site-data")
+        summary = site.export_site_data(args.disease_ids, args.papers_root, args.views_dir, args.out_dir,
+                                         include_share_alike=args.include_share_alike)
         print(json.dumps(summary, indent=2))
         return 0
 
     if args.cmd == "build-site":
-        summary = build_site(args.disease_ids, args.papers_root, args.views_dir, args.out_dir,
-                             include_share_alike=args.include_share_alike, catalogue=args.catalogue)
+        site = import_datasets_module("a4b.site", "a4b build-site")
+        summary = site.build_site(args.disease_ids, args.papers_root, args.views_dir, args.out_dir,
+                                  include_share_alike=args.include_share_alike, catalogue=args.catalogue)
         print(json.dumps(summary, indent=2))
         return 0
 

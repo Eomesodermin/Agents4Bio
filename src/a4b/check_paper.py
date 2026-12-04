@@ -24,7 +24,7 @@ import sys
 from typing import Any
 
 from a4b import paper_check_v02
-from a4b.checker import CheckResult, check_paper_dir
+from a4b._common import MissingDatasetsDependencyError, import_datasets_module
 from a4b.normaliser import VERSIONS
 from a4b.schema_v02 import ENTRY_FILES
 
@@ -33,6 +33,7 @@ NEWEST = VERSIONS[-1]
 STORED_V01_FLAG = "--stored-format-0.1"
 ENTRY_FILE_NAMES = tuple(f"{name}.yaml" for name in ENTRY_FILES)
 ENTRY_FILES_TEXT = ", ".join(ENTRY_FILE_NAMES[:-1]) + " and " + ENTRY_FILE_NAMES[-1]
+check_paper_dir: Any = None
 
 
 def _folder_problem(folder: Path) -> str | None:
@@ -157,11 +158,19 @@ def _check_v01(parser: paper_check_v02._Parser, args: Any, folder: Path) -> int:
             f"{', '.join(used)}: only for a format 0.2 entry, and the paper.yaml of {args.paper_dir} does not state "
             "schema_version \"0.2\""
         )
-    problems = [p for name in ENTRY_FILE_NAMES if (p := _file_problem(folder / name))]
-    if problems:
-        print(json.dumps(CheckResult(False, problems).__dict__, indent=2))
+    try:
+        problems = [p for name in ENTRY_FILE_NAMES if (p := _file_problem(folder / name))]
+        if problems:
+            checker = import_datasets_module("a4b.checker", "a4b check-paper --stored-format-0.1")
+            print(json.dumps(checker.CheckResult(False, problems).__dict__, indent=2))
+            return 1
+        fn = check_paper_dir
+        if fn is None:
+            fn = import_datasets_module("a4b.checker", "a4b check-paper --stored-format-0.1").check_paper_dir
+        res = fn(args.paper_dir, trusted_text_dir=args.trusted_text_dir)
+    except MissingDatasetsDependencyError as exc:
+        print(str(exc), file=sys.stderr)
         return 1
-    res = check_paper_dir(args.paper_dir, trusted_text_dir=args.trusted_text_dir)
     print(json.dumps(res.__dict__, indent=2))
     return 0 if res.passed else 1
 

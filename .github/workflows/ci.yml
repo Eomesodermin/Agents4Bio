@@ -105,7 +105,15 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-      - run: pip install -e .
+      - name: Install a4b (plus datasets extras when datasets changed)
+        env:
+          DATASETS: ${{ needs.guard.outputs.datasets }}
+        run: |
+          if [ -n "$DATASETS" ]; then
+            pip install -e ".[datasets]"
+          else
+            pip install -e .
+          fi
       - name: Refuse symlinks and removed folders
         env:
           PAPERS: ${{ needs.guard.outputs.papers }}
@@ -137,7 +145,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: pip install -e trusted
+      - name: Install trusted checker (plus datasets extras when datasets changed)
+        env:
+          DATASETS: ${{ needs.guard.outputs.datasets }}
+        run: |
+          if [ -n "$DATASETS" ]; then
+            pip install -e "trusted[datasets]"
+          else
+            pip install -e trusted
+          fi
       - name: Re-run the path guard and static checks with code from main
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}

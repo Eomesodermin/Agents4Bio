@@ -7,7 +7,7 @@ ortholog file per further species under species/, registry_v1_species_taxa.jsonl
 species and their aliases, which resolve without the taxonomy), and optionally registry_v1_taxonomy.jsonl.gz (NCBI
 Taxonomy, kept outside the repository and loaded when present in data_dir or via taxonomy_dir / A4B_TAXONOMY_DIR).
 They are read from registry/ or from the folder passed as data_dir. On first load they are indexed into
-<data_dir>/build/registry_v1.sqlite, and rebuilt whenever the sha256 of any of them changes. A seed term wins
+<data_dir>/build/registry_v1.sqlite (or A4B_REGISTRY_INDEX when set), and rebuilt whenever the sha256 of any of them changes. A seed term wins
 over a v1 term with the same ID. The v1 synonyms are added to it only when the two names agree; where they differ
 (registry/registry_v1_seed_check.tsv) the seed record is used alone and the v1 entry is not searched.
 Taxa are kept apart from the other terms: they resolve by ID (get, exists, terms[...]) and by name
@@ -38,7 +38,9 @@ V1_ORTHOLOGS = "registry_v1_orthologs.tsv.gz"
 V1_MANIFEST = "registry_v1_sources.yaml"
 V1_INDEX = Path("build") / "registry_v1.sqlite"
 V1_INDEX_WITH_TAXONOMY = Path("build") / "registry_v1_with_taxonomy.sqlite"
+INDEX_ENV = "A4B_REGISTRY_INDEX"
 TAXONOMY_DIR_ENV = "A4B_TAXONOMY_DIR"
+_SQLITE_SUFFIXES = {".sqlite", ".sqlite3", ".db"}
 TAXON_PREFIX = "NCBITaxon:"
 INDEX_FORMAT = "6"
 TAXON_ID_RE = re.compile(r"NCBITaxon:[0-9]+")
@@ -240,6 +242,46 @@ def _v1_files(manifest: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _inside_git_tree(path: Path) -> Path | None:
+    for parent in (path, *path.parents):
+        if (parent / ".git").exists():
+            return parent
+    return None
+
+
+def _resolve_index_path(registry_dir: Path, external_taxonomy: bool) -> Path:
+    default_rel = V1_INDEX_WITH_TAXONOMY if external_taxonomy else V1_INDEX
+    env_val = os.environ.get(INDEX_ENV, "").strip()
+    if not env_val:
+        return registry_dir / default_rel
+    raw = Path(env_val).expanduser()
+    if raw.is_symlink():
+        raise RuntimeError(f"{INDEX_ENV} ({raw}) is a symlink; refusing to read it")
+    if raw.exists():
+        if raw.is_dir():
+            index = raw / default_rel.name
+        elif raw.is_file():
+            if raw.suffix.lower() not in _SQLITE_SUFFIXES:
+                raise RuntimeError(f"{INDEX_ENV} ({raw}) must be a folder or a .sqlite/.db file")
+            index = raw
+        else:
+            raise RuntimeError(f"{INDEX_ENV} ({raw}) is neither a folder nor a regular file")
+    elif raw.suffix.lower() in _SQLITE_SUFFIXES:
+        index = raw
+    else:
+        index = raw / default_rel.name
+    resolved = index.resolve()
+    tree = _inside_git_tree(resolved.parent)
+    if tree is not None:
+        build_dir = (tree / "registry" / "build").resolve()
+        if build_dir not in resolved.parents or resolved.suffix.lower() not in _SQLITE_SUFFIXES:
+            raise RuntimeError(
+                f"{INDEX_ENV} ({raw}) points inside a git working tree ({tree}); "
+                "use a folder outside any repository or registry/build/"
+            )
+    return index
+
+
 def _open_v1(registry_dir: Path, seed: Path, taxonomy_dir: Path | None = None) -> tuple[sqlite3.Connection, str]:
     manifest_path = registry_dir / V1_MANIFEST
     for p in (manifest_path, seed):
@@ -304,9 +346,11 @@ def _open_v1(registry_dir: Path, seed: Path, taxonomy_dir: Path | None = None) -
     files["orthologs"] = list(files["orthologs"])
     sha = shas[manifest["snapshot"]["file"]]
     digest = ":".join([*(shas[n] for n in sorted(shas)), f"format{INDEX_FORMAT}"])
-    index = registry_dir / (V1_INDEX_WITH_TAXONOMY if external_taxonomy else V1_INDEX)
+    index = _resolve_index_path(registry_dir, external_taxonomy)
     if index.is_symlink():
         raise RuntimeError(f"{index} is a symlink; refusing to read it")
+    if index.is_dir():
+        raise RuntimeError(f"{index} is a directory; expected a SQLite index file")
     for attempt in range(2):
         if index.exists():
             conn = sqlite3.connect(f"file:{index}?mode=ro", uri=True, check_same_thread=False)

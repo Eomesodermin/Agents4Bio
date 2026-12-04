@@ -12,8 +12,9 @@ merged entries make up a claims map.
 
 ## Install
 
-Python 3.10 or newer. pip installs the dependencies, mainly PyYAML, jsonschema, numpy, scipy, pandas, pyarrow,
-statsmodels and openpyxl.
+Python 3.10 or newer. `pip install -e .` installs the lightweight core dependencies (`PyYAML`, `jsonschema`)
+needed for format `0.2` paper entry. Dataset adapters, statistical models, and site export install separately with
+`pip install -e ".[datasets]"` (`numpy`, `scipy`, `pandas`, `pyarrow`, `statsmodels`, `openpyxl`).
 
 ```bash
 git clone https://github.com/Harlan144/Agents4Bio.git
@@ -22,7 +23,8 @@ pip install -e .
 ```
 
 Run `a4b` from the repository root. The first command that reads the registry builds a local index in
-`registry/build/`, which git ignores. To run the tests, `pip install -e ".[dev]"` and then `python -m pytest tests -q`.
+`registry/build/` (git ignores it); set `A4B_REGISTRY_INDEX` to a folder outside any repository (e.g. `<shared-cache>`)
+to share one index across clones or worktrees. To run the tests, `pip install -e ".[dev]"` and then `python -m pytest tests -q`.
 
 ## Layout
 

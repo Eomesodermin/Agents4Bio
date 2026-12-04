@@ -7,7 +7,8 @@ import math
 import re
 import unicodedata
 from collections.abc import Iterator
-from scipy import stats
+
+from a4b._common import import_datasets_module
 
 MAX_ANCHOR_WORDS = 8
 LOCATOR_ANCHOR_WORDS = 5
@@ -130,6 +131,9 @@ def recompute_p_value(reported_stats: dict) -> tuple[float | None, str | None]:
     if stat_val is None:
         return None, None
     stat_val = float(stat_val)
+    if test not in {"t", "t-test", "welch_t", "student_t", "z", "wald_z", "f", "anova", "chi2", "chisq"}:
+        return None, None
+    stats = import_datasets_module("scipy.stats", "recompute_p_value")
 
     if test in {"t", "t-test", "welch_t", "student_t"}:
         df = reported_stats.get("df")
