@@ -85,7 +85,7 @@ The version 0.1 fields, with one change. `variable`, when present, is the pertur
 
 `datasets` is an optional list on an experiment. It names each dataset the experiment used, so that two papers that used one dataset can be seen to have done so. Each item has:
 
-- `dataset_id`: the bare accession, written exactly as a folder for the dataset would be named, or the registered project name of a cohort. It holds only letters, digits, `_` and `-`, and starts with a letter or a digit. It has no dot, slash, backslash or space, and no repository prefix: `GSE000000`, not `GEO:GSE000000`. A versioned accession such as `phs000000.v1.p1` is written by its base accession, `phs000000`. The validator checks the form of the name, not that a cohort name is registered. `dataset_id` is required unless `locatable` is `false`.
+- `dataset_id`: the bare accession, written exactly as a folder for the dataset would be named, or the registered project name of a cohort. It holds only letters, digits, `_` and `-`, and starts with a letter or a digit (`^[A-Za-z0-9][A-Za-z0-9_-]*$`). It has no dot, slash, backslash or space, and no repository prefix for self-identifying accessions: `GSE000000`, not `GEO:GSE000000`. A versioned accession such as `phs000000.v1.p1` is written by its base accession, `phs000000`. Deposits identified by a DOI (`figshare`, `Zenodo`, `Dryad`) follow the canonical prefix encoding below so two papers citing the same deposit write the same `dataset_id`. The validator checks the form of the name, not that a cohort name is registered. `dataset_id` is required unless `locatable` is `false`.
 - `repository`: where the dataset is held, such as GEO. Required when `source_kind` is `repository` and `locatable` is `true`.
 - `use`: `deposited` when the paper deposited the dataset, `reused` when it used one that already existed.
 - `described_as`: the paper's own words for the dataset (in your own words when the paper does not permit reuse).
@@ -106,6 +106,46 @@ datasets:
     described_as: fixture consortium cohort of 300 donors
     source_kind: consortium
     locatable: false
+```
+
+#### Canonical `dataset_id` for DOI-based repositories (`figshare`, `Zenodo`, `Dryad`)
+
+Unlike accessions such as `GSE000000`, DOI-based deposits use bare numeric or short tokens after the DOI prefix and contain `/` and `.`, which `dataset_id` (`^[A-Za-z0-9][A-Za-z0-9_-]*$`) forbids. Strip any URL prefix (`https://doi.org/`, `http://dx.doi.org/`) and any `#...` fragment, never include `doi:` or `:`, and encode the DOI as follows:
+
+- **figshare** (`10.6084/m9.figshare.<numeric_id>` or versioned `10.6084/m9.figshare.<numeric_id>.v<n>`): drop `10.6084/m9.figshare.` and any `.v<n>` version suffix, and write `figshare_<numeric_id>` (`repository: figshare`).
+- **Zenodo** (`10.5281/zenodo.<numeric_id>`): drop `10.5281/zenodo.`, and write `zenodo_<numeric_id>` (`repository: Zenodo`).
+- **Dryad** (`10.5061/dryad.<token>`): drop `10.5061/dryad.`, replace every `.` and `/` in `<token>` with `_`, and write `dryad_<token>` (`repository: Dryad`).
+
+Worked examples (using invented identifiers):
+
+| Repository | Paper DOI | `dataset_id` | `repository` |
+| --- | --- | --- | --- |
+| figshare | `10.6084/m9.figshare.00000001` | `figshare_00000001` | `figshare` |
+| figshare (versioned) | `10.6084/m9.figshare.00000001.v2` | `figshare_00000001` | `figshare` |
+| Zenodo | `10.5281/zenodo.00000001` | `zenodo_00000001` | `Zenodo` |
+| Dryad | `10.5061/dryad.00000001` | `dryad_00000001` | `Dryad` |
+| Dryad (with `.` or `/`) | `10.5061/dryad.aa0b1c2d.1` or `10.5061/dryad.aa0b1c2d/1` | `dryad_aa0b1c2d_1` | `Dryad` |
+
+```yaml
+datasets:
+  - dataset_id: figshare_00000001
+    repository: figshare
+    use: deposited
+    described_as: fixture supplementary table deposited on figshare (10.6084/m9.figshare.00000001)
+    source_kind: repository
+    locatable: true
+  - dataset_id: zenodo_00000001
+    repository: Zenodo
+    use: reused
+    described_as: fixture expression matrix deposited on Zenodo (10.5281/zenodo.00000001)
+    source_kind: repository
+    locatable: true
+  - dataset_id: dryad_aa0b1c2d_1
+    repository: Dryad
+    use: reused
+    described_as: fixture sample metadata deposited on Dryad (10.5061/dryad.aa0b1c2d.1)
+    source_kind: repository
+    locatable: true
 ```
 
 ## claims.yaml

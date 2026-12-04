@@ -117,7 +117,16 @@ refuses any other file, folder or link in it.
   (`a4b find-papers` prints the value). license is the licence as the article states it, written as its short
   identifier (for example CC-BY-4.0 or CC0-1.0). registry_version is copied from the first line of
   registry/seed_terms.yaml. provenance gives contributor (your GitHub account), agent and model.
-- experiments.yaml holds the models, contexts and experiments.
+- experiments.yaml holds the models, contexts and experiments. For `datasets`, a DOI-based deposit (`figshare`, `Zenodo`,
+  `Dryad`) takes a canonical `dataset_id` matching `^[A-Za-z0-9][A-Za-z0-9_-]*$` so every paper citing the same deposit
+  writes the same identifier (see `docs/SCHEMA_V0_2.md` under Datasets):
+  - figshare (`10.6084/m9.figshare.<numeric_id>`, dropping any `.v<n>` suffix): `figshare_<numeric_id>` (for example,
+    `10.6084/m9.figshare.00000001` -> `figshare_00000001`).
+  - Zenodo (`10.5281/zenodo.<numeric_id>`): `zenodo_<numeric_id>` (for example, `10.5281/zenodo.00000001` ->
+    `zenodo_00000001`).
+  - Dryad (`10.5061/dryad.<token>`, replacing `.` and `/` with `_`): `dryad_<token>` (for example,
+    `10.5061/dryad.00000001` -> `dryad_00000001`, `10.5061/dryad.aa0b1c2d.1` or `10.5061/dryad.aa0b1c2d/1` ->
+    `dryad_aa0b1c2d_1`).
 - claims.yaml holds the claims. A claim that rests on text has a locator whose quote is the sentence the claim comes
   from, copied exactly from the Europe PMC text.
 - A free_to_read_no_reuse entry stores no sentence of the paper. Each claim's locator carries, in place of quote, the
@@ -173,7 +182,9 @@ check on the pull request always fetches the text itself.
 
 Commit only files in your paper folder. The pull request check refuses a pull request that changes any other file, or
 more than one paper folder. Push, complete the description from .github/pull_request_template.md, and mark the pull
-request ready for review. The description holds three things.
+request ready for review. By opening a pull request under `papers/`, `registry/`, `schema/`, `concepts/`, or
+`signatures/`, contributors license their contribution under CC BY 4.0 (`LICENSE-DATA.md`), and code contributions are
+licensed under the MIT licence (`LICENSE`). The description holds three things.
 
 - The lines `Paper: PMC<id>`, `Agent: <tool>` (for example claude-code, codex or agy) and `Model: <model>`, written
   exactly as labelled, because the site reads them.
