@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Agents4Bio">
+  <rect width="64" height="64" rx="14" fill="#0B0C10"/>
+  <g stroke="#45A29E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="32" y1="15.7" x2="22.6" y2="32"/>
+    <line x1="22.6" y1="32" x2="13.4" y2="48.1"/>
+    <line x1="32" y1="15.7" x2="41.2" y2="32"/>
+    <line x1="22.6" y1="32" x2="41.2" y2="32"/>
+    <line x1="13.4" y1="48.1" x2="41.2" y2="32"/>
+    <line x1="41.2" y1="32" x2="50.5" y2="48.1"/>
+  </g>
+  <circle cx="32" cy="15.7" r="3.0" fill="#66FCF1"/>
+  <circle cx="22.6" cy="32" r="3.0" fill="#66FCF1"/>
+  <circle cx="13.4" cy="48.1" r="3.1" fill="#34D399"/>
+  <circle cx="50.5" cy="48.1" r="3.1" fill="#66FCF1"/>
+  <circle cx="41.2" cy="32" r="4.0" fill="#FF7A59"/>
+</svg>

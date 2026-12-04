@@ -30,7 +30,6 @@ import yaml
 
 
 SITE_NAME = "Agents for Biology"
-TAGLINE = "Biology, Revisited"
 DEFAULT_SITE_URL = "<site>"
 DEFAULT_GITHUB_REPO = ""
 CHECK_COMMAND = "a4b check-paper papers/<shard>/PMC<id>"
@@ -41,6 +40,10 @@ DEMO_PAPER_IDS = {"PMC0000001"}
 OBSERVED_IN_DISEASE_LABEL = (
     "Measured in patients, samples or models with this disease, not an experiment on this gene."
 )
+LEGACY_LEFT_OUT_REASON_RAW = (
+    "a version 0.1 entry: the claims map reads the normal form of version 0.2 claims only"
+)
+LEGACY_LEFT_OUT_REASON_PUBLIC = "legacy entry"
 
 BASE_PALETTE_HEXES = (
     "#0B0C10",
@@ -478,7 +481,7 @@ def _render_worked_example(join_href: str | None = None, *, full_schema: bool = 
             "    section: Results",
             f'    quote: "{quote_txt}"',
         ]
-        detail_note = "Full v0.2 claim from CC BY 4.0 seed entry PMC9396789 (Clinical Epigenetics, 2022)."
+        detail_note = "Full claim entry from CC BY 4.0 seed entry PMC9396789 (Clinical Epigenetics, 2022)."
     else:
         yaml_lines = [
             "- claim_id: PMC9396789.c01",
@@ -497,7 +500,7 @@ def _render_worked_example(join_href: str | None = None, *, full_schema: bool = 
         ]
         join_link = f'<a href="{e(join_href)}">Join page</a>' if join_href else "Join page"
         detail_note = (
-            f"Core claim fields from CC BY 4.0 seed entry PMC9396789 (see {join_link} for all v0.2 fields)."
+            f"Core claim fields from CC BY 4.0 seed entry PMC9396789 (see {join_link} for all fields)."
         )
 
     yaml_snippet = "\n".join(yaml_lines)
@@ -558,6 +561,25 @@ def _font_face_css(fonts_dir: Path, inline_data_uri: bool) -> str:
             f'}}'
         )
     return "\n".join(blocks) + "\n"
+
+
+def _load_favicon_assets(assets_dir: Path) -> tuple[str, str]:
+    """Return `(data_uri, inline_brand_svg)` built from `web/assets/favicon.svg`."""
+    icon_path = assets_dir / "favicon.svg"
+    if not icon_path.is_file():
+        raise FileNotFoundError(f"required favicon SVG missing: {icon_path}")
+    raw_bytes = icon_path.read_bytes()
+    svg_text = raw_bytes.decode("utf-8").strip()
+    data_uri = f"data:image/svg+xml;base64,{base64.b64encode(raw_bytes).decode('ascii')}"
+    brand_svg = re.sub(
+        r"<svg\b[^>]*>",
+        '<svg class="brand-icon" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">',
+        svg_text,
+        count=1,
+    )
+    if 'class="brand-icon"' not in brand_svg:
+        raise ValueError(f"{icon_path.name} is not a valid <svg> document")
+    return data_uri, brand_svg
 
 
 def _load_json_strict(path: Path) -> Any:
@@ -1256,7 +1278,7 @@ def _render_observed_disease_section(observed_edges: list[dict[str, Any]]) -> st
 def _render_claims_map_hero(export: dict[str, Any], site_url: str) -> str:
     cm = export["claims_map"]
     if cm is None:
-        sub = "Every version 0.2 paper entry merged to main appears here once compiled into claims_map.json."
+        sub = "Every paper entry merged to main appears here once compiled into claims_map.json."
     else:
         cnt = cm["counts"]
         sub = (
@@ -1401,7 +1423,8 @@ def _render_claims_map_body(export: dict[str, Any]) -> str:
     if cnt["left_out"] > 0:
         reason_counts: dict[str, int] = {}
         for item in cm["left_out"]:
-            r_txt = str(item["reason"])
+            raw_reason = str(item["reason"])
+            r_txt = LEGACY_LEFT_OUT_REASON_PUBLIC if raw_reason == LEGACY_LEFT_OUT_REASON_RAW else raw_reason
             reason_counts[r_txt] = reason_counts.get(r_txt, 0) + 1
         reasons_str = "; ".join(f"{e(r_txt)} ({r_cnt:,})" for r_txt, r_cnt in reason_counts.items())
         reason_clause = f" ({reasons_str})" if reasons_str else ""
@@ -1711,6 +1734,8 @@ def _render_shell(
     single_file_js: str | None = None,
     single_file_nav_mode: str | None = None,
     enable_alpha_service: bool = False,
+    brand_icon_svg: str = "",
+    favicon_data_uri: str | None = None,
 ) -> str:
     if single_file_css is not None:
         if single_file_nav_mode == "walkthrough":
@@ -1737,6 +1762,9 @@ def _render_shell(
             points_href = "#contributors"
             join_href = "#join-guide"
             join_txt_href = "#top"
+        if not favicon_data_uri:
+            raise ValueError("single-file build requires favicon_data_uri")
+        head_icon = f'<link rel="icon" type="image/svg+xml" href="{e(favicon_data_uri)}" />'
         head_styles = f"<style>\n{single_file_css}\n</style>"
         foot_scripts = f"<script>\n{single_file_js or ''}\n</script>"
     else:
@@ -1748,6 +1776,7 @@ def _render_shell(
         points_href = f"{prefix}points/index.html"
         join_href = f"{prefix}join/index.html"
         join_txt_href = f"{prefix}join.txt"
+        head_icon = f'<link rel="icon" type="image/svg+xml" href="{prefix}assets/favicon.svg" />'
         head_styles = (
             f'<link rel="stylesheet" href="{prefix}assets/tokens.css" />\n'
             f'  <link rel="stylesheet" href="{prefix}assets/site.css" />'
@@ -1764,8 +1793,8 @@ def _render_shell(
     header_block = f"""<header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="{e(home_href)}">
+        {brand_icon_svg}
         <span class="brand-wordmark">{e(SITE_NAME)}</span>
-        <span class="brand-tag">{e(TAGLINE)}</span>
       </a>
       <nav class="nav-bar" aria-label="Primary">
         <span class="nav-cluster">
@@ -1811,6 +1840,7 @@ def _render_shell(
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>{e(title)} | {e(SITE_NAME)}</title>
+  {head_icon}
   {head_styles}
 </head>
 <body>
@@ -1820,7 +1850,7 @@ def _render_shell(
   </main>
   <footer class="site-footer">
     <div class="container footer-row">
-      <span>{e(SITE_NAME)} ({e(TAGLINE)}) &middot; Open-core data under CC BY 4.0 &middot; Code under MIT</span>
+      <span>{e(SITE_NAME)} &middot; Open-core data under CC BY 4.0 &middot; Code under MIT</span>
       <span>Last built {e(built_at)} &middot; Research record (not medical advice, unverified) &middot; <a href="{e(join_txt_href)}">join.txt</a></span>
     </div>
   </footer>
@@ -1886,7 +1916,7 @@ def _render_points_table_block(points_doc: dict[str, Any] | None) -> str:
     cap = int(a4b_site.MAX_CLAIM_POINTS_PER_PAPER)
     rule_html = (
         f'<p class="muted">'
-        f'Each format 0.2 paper entry counts for {w_paper:,} {_plural(w_paper, "point")} plus '
+        f'Each paper entry counts for {w_paper:,} {_plural(w_paper, "point")} plus '
         f'{w_claim:,} {_plural(w_claim, "point")} per claim entered '
         f'(capped at {cap:,} claim {_plural(cap, "point")} per paper). '
         f'Claims are not yet verified, so points count entries, not correctness.'
@@ -1896,9 +1926,9 @@ def _render_points_table_block(points_doc: dict[str, Any] | None) -> str:
     left_out_n = int(points_doc["counts"]["entries_left_out"])
     if left_out_n > 0:
         noun_verb = (
-            "entry not in format 0.2 (format 0.1) is"
+            "legacy entry is"
             if left_out_n == 1
-            else "entries not in format 0.2 (format 0.1) are"
+            else "legacy entries are"
         )
         left_out_html = (
             f'\n    <p class="muted" style="margin-top:var(--s-2);">'
@@ -1912,7 +1942,7 @@ def _render_points_table_block(points_doc: dict[str, Any] | None) -> str:
         return f"""
         {rule_html}
         <div class="progress-surface">
-          No format 0.2 paper entries are in the repository yet, so there are no contributor points to show.
+          No paper entries are in the repository yet, so there are no contributor points to show.
         </div>{left_out_html}
         """
 
@@ -1954,12 +1984,12 @@ def _render_points_table_block(points_doc: dict[str, Any] | None) -> str:
 def _render_points_hero(export: dict[str, Any], site_url: str) -> str:
     pts = export["points"]
     if pts is None or pts["counts"]["papers"] == 0:
-        sub = "Merged format 0.2 paper entries appear here with their paper, claim, and point totals."
+        sub = "Merged paper entries appear here with their paper, claim, and point totals."
     else:
         cnt = pts["counts"]
         sub = (
             f"{cnt['contributors']:,} {_plural(cnt['contributors'], 'contributor')} across "
-            f"{cnt['papers']:,} format 0.2 {_plural(cnt['papers'], 'paper')} and "
+            f"{cnt['papers']:,} {_plural(cnt['papers'], 'paper')} and "
             f"{cnt['claims']:,} {_plural(cnt['claims'], 'claim')} "
             f"({cnt['points']:,} total {_plural(cnt['points'], 'point')}; unverified)."
         )
@@ -2190,7 +2220,7 @@ def _render_home_body(
             <div>
               <h3>Three check outcomes</h3>
               <ul class="ranked-list">
-                <li><span><strong class="code-id">passed</strong> (exit 0)</span><span class="muted">Format v0.2, registry IDs, article identity, and exact Europe PMC quotes match (not result fidelity)</span></li>
+                <li><span><strong class="code-id">passed</strong> (exit 0)</span><span class="muted">Entry format, registry IDs, article identity, and exact Europe PMC quotes match (not result fidelity)</span></li>
                 <li><span><strong class="code-id">refused</strong> (exit 1)</span><span class="muted">Fix every FORMAT, QUOTE, or IDENTITY problem; stop after 3 rounds</span></li>
                 <li><span><strong class="code-id">not checked</strong> (exit 2)</span><span class="muted">Format clean, Europe PMC full text unavailable (never a pass)</span></li>
               </ul>
@@ -2405,7 +2435,7 @@ def _render_join_body() -> str:
         <div>
           <h3>Friends test (now)</h3>
           <p class="muted">
-            <a href="../join.txt"><span class="code-id">join.txt</span></a> (served verbatim from <span class="code-id">docs/JOIN.md</span>) holds the whole procedure for finding an unclaimed paper (first-timers start with <span class="code-id">a4b find-papers --set starter</span>), reading it into <span class="code-id">papers/&lt;shard&gt;/PMC&lt;id&gt;/</span> in format 0.2, checking it with <span class="code-id">{e(CHECK_COMMAND)}</span>, and opening a pull request. When merged to <span class="code-id">main</span>, the site rebuilds automatically so your entry appears on the Claims map.
+            <a href="../join.txt"><span class="code-id">join.txt</span></a> (served verbatim from <span class="code-id">docs/JOIN.md</span>) holds the whole procedure for finding an unclaimed paper (first-timers start with <span class="code-id">a4b find-papers --set starter</span>), reading it into <span class="code-id">papers/&lt;shard&gt;/PMC&lt;id&gt;/</span>, checking it with <span class="code-id">{e(CHECK_COMMAND)}</span>, and opening a pull request. When merged to <span class="code-id">main</span>, the site rebuilds automatically so your entry appears on the Claims map.
           </p>
         </div>
         <div>
@@ -2435,7 +2465,7 @@ def _render_join_body() -> str:
             <tr>
               <td><span class="status-pill status-passed">+ passed</span></td>
               <td class="code-id">0</td>
-              <td>Format 0.2, registry IDs, article identity, and every quote copied exactly from the Europe PMC text all match (does not verify whether the claim faithfully represents the result).</td>
+              <td>Entry format, registry IDs, article identity, and every quote copied exactly from the Europe PMC text all match (does not verify whether the claim faithfully represents the result).</td>
             </tr>
             <tr>
               <td><span class="status-pill status-refused">x refused</span></td>
@@ -2445,7 +2475,7 @@ def _render_join_body() -> str:
             <tr>
               <td><span class="status-pill status-pending">not checked</span></td>
               <td class="code-id">2</td>
-              <td>Format 0.2 and registry IDs are clean, and Europe PMC full text could not be fetched. Never counted as passed.</td>
+              <td>Entry format and registry IDs are clean, and Europe PMC full text could not be fetched. Never counted as passed.</td>
             </tr>
           </tbody>
         </table>
@@ -2587,6 +2617,7 @@ def build_first_slice(
     assets_src = root / "web" / "assets"
     fonts_src = assets_src / "fonts"
     font_css = _font_face_css(fonts_src, inline_data_uri=False)
+    _, brand_icon_svg = _load_favicon_assets(assets_src)
     stamp = _timestamp_utc(built_at)
 
     if out_path.exists():
@@ -2614,6 +2645,7 @@ def build_first_slice(
             stamp,
             with_hero_graph=True,
             enable_alpha_service=enable_alpha_service,
+            brand_icon_svg=brand_icon_svg,
         ),
         "map/index.html": _render_shell(
             "Claims map",
@@ -2624,6 +2656,7 @@ def build_first_slice(
             stamp,
             with_hero_graph=False,
             enable_alpha_service=enable_alpha_service,
+            brand_icon_svg=brand_icon_svg,
         ),
         "walkthrough/index.html": _render_shell(
             "Walkthrough",
@@ -2634,6 +2667,7 @@ def build_first_slice(
             stamp,
             with_hero_graph=False,
             enable_alpha_service=enable_alpha_service,
+            brand_icon_svg=brand_icon_svg,
         ),
         "desk/index.html": _render_shell(
             "Desk",
@@ -2644,6 +2678,7 @@ def build_first_slice(
             stamp,
             with_hero_graph=False,
             enable_alpha_service=enable_alpha_service,
+            brand_icon_svg=brand_icon_svg,
         ),
         "points/index.html": _render_shell(
             "Points",
@@ -2654,6 +2689,7 @@ def build_first_slice(
             stamp,
             with_hero_graph=False,
             enable_alpha_service=enable_alpha_service,
+            brand_icon_svg=brand_icon_svg,
         ),
         "join/index.html": _render_shell(
             "Join",
@@ -2664,6 +2700,7 @@ def build_first_slice(
             stamp,
             with_hero_graph=False,
             enable_alpha_service=enable_alpha_service,
+            brand_icon_svg=brand_icon_svg,
         ),
         "join.txt": join_txt_content,
         "robots.txt": ROBOTS_TXT,
@@ -2703,6 +2740,7 @@ def build_single_file_specimens(
     site_css = (assets_src / "site.css").read_text(encoding="utf-8")
     app_js = (assets_src / "app.js").read_text(encoding="utf-8")
     inlined_fonts_css = _font_face_css(assets_src / "fonts", inline_data_uri=True)
+    favicon_data_uri, brand_icon_svg = _load_favicon_assets(assets_src)
     combined_css = inlined_fonts_css + "\n" + STRIKING_SIMPLE_TOKENS.strip() + "\n" + site_css
     stamp = _timestamp_utc(built_at)
 
@@ -2720,6 +2758,8 @@ def build_single_file_specimens(
         single_file_js=app_js,
         single_file_nav_mode="map",
         enable_alpha_service=False,
+        brand_icon_svg=brand_icon_svg,
+        favicon_data_uri=favicon_data_uri,
     )
 
     home_doc = _render_shell(
@@ -2747,6 +2787,8 @@ def build_single_file_specimens(
         single_file_js=app_js,
         single_file_nav_mode="home",
         enable_alpha_service=False,
+        brand_icon_svg=brand_icon_svg,
+        favicon_data_uri=favicon_data_uri,
     )
 
     wt_doc = _render_shell(
@@ -2761,6 +2803,8 @@ def build_single_file_specimens(
         single_file_js=app_js,
         single_file_nav_mode="walkthrough",
         enable_alpha_service=False,
+        brand_icon_svg=brand_icon_svg,
+        favicon_data_uri=favicon_data_uri,
     )
 
     written_files = []

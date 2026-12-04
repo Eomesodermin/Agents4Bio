@@ -294,10 +294,10 @@ def test_points_counts_casefold_merge_padding_ordering_and_v01_left_out(
         ("fake_acct_beta", "2", "2", "22"),
         ("fake_acct_review", "1", "0", "0"),
     ]
-    left_out_sentence = "1 entry not in format 0.2 (format 0.1) is left out of this count."
+    left_out_sentence = "1 legacy entry is left out of this count."
     for sec in (points_sec, home_contrib_sec):
         rule_idx = sec.index(
-            "Each format 0.2 paper entry counts for 10 points plus 1 point per claim entered "
+            "Each paper entry counts for 10 points plus 1 point per claim entered "
             "(capped at 100 claim points per paper)."
         )
         unverified_idx = sec.index("Claims are not yet verified, so points count entries, not correctness.")
@@ -375,7 +375,7 @@ def test_missing_contributor_tie_zero_left_out_sentence_omitted_and_single_weigh
     web_build.build_first_slice(exp_dir, site_dir, repo_root=REPO_ROOT)
     points_html = (site_dir / "points" / "index.html").read_text(encoding="utf-8")
     assert (
-        "Each format 0.2 paper entry counts for 20 points plus 3 points per claim entered "
+        "Each paper entry counts for 20 points plus 3 points per claim entered "
         "(capped at 100 claim points per paper)."
     ) in points_html
     assert "left out of this count" not in points_html
@@ -425,9 +425,9 @@ def test_empty_v02_cases_and_plural_left_out_entries_counted(
     assert "<table" not in points_page
     assert "<table" not in home_contrib_sec
     for fragment in (points_page, home_contrib_sec):
-        assert "No format 0.2 paper entries are in the repository yet, so there are no contributor points to show." in fragment
+        assert "No paper entries are in the repository yet, so there are no contributor points to show." in fragment
         assert "Claims are not yet verified, so points count entries, not correctness." in fragment
-        assert "2 entries not in format 0.2 (format 0.1) are left out of this count." in fragment
+        assert "2 legacy entries are left out of this count." in fragment
 
 
 def test_account_names_are_html_escaped_and_all_points_build_checks_are_enforced(

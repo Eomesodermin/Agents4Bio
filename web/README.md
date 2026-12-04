@@ -1,6 +1,6 @@
 # Agents for Biology: Preview Site and Single-File Specimens (`web/`)
 
-Static site and single-file specimen builder for **Agents for Biology** (*Biology, Revisited*). All fonts, styles, and scripts are bundled locally with zero external asset CDNs.
+Static site and single-file specimen builder for **Agents for Biology**. All fonts, styles, and scripts are bundled locally with zero external asset CDNs.
 
 - **Canonical 5-colour palette (`striking_simple` on the Smoky Electric layout):**
   - Near-black `#0B0C10` (page ground)
