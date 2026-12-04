@@ -18,6 +18,7 @@ from functools import lru_cache
 import itertools
 import json
 import math
+import os
 from pathlib import Path
 from typing import Any, Iterator
 import weakref
@@ -876,10 +877,18 @@ def has_gene_table(reg: Any, taxon: str) -> bool:
 
 
 @lru_cache(maxsize=None)
-def _default_registry(repo_root: str) -> Any:
+def _default_registry_cached(repo_root: str, index_env: str, taxonomy_env: str) -> Any:
     from a4b.registry import Registry
 
     return Registry.load(Path(repo_root))
+
+
+def _default_registry(repo_root: str) -> Any:
+    return _default_registry_cached(
+        repo_root,
+        os.environ.get("A4B_REGISTRY_INDEX", "").strip(),
+        os.environ.get("A4B_TAXONOMY_DIR", "").strip(),
+    )
 
 
 def _check_entity_in_registry(

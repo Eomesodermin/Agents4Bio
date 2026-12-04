@@ -28,6 +28,7 @@ import os
 from pathlib import Path
 from a4b._sqlite import sqlite3
 import re
+import stat
 import sys
 import tempfile
 from typing import Any
@@ -156,7 +157,9 @@ def _load_taxa(conn: sqlite3.Connection, path: Path, skip: set[str], listed: boo
 
 
 def _build_index(registry_dir: Path, files: dict[str, Any], index: Path, digest: str) -> None:
-    index.parent.mkdir(parents=True, exist_ok=True)
+    if not index.parent.exists():
+        index.parent.mkdir(parents=True, exist_ok=True)
+        os.chmod(index.parent, 0o755)
     fd, tmp = tempfile.mkstemp(dir=index.parent, suffix=".tmp")
     os.close(fd)
     try:
@@ -282,6 +285,27 @@ def _resolve_index_path(registry_dir: Path, external_taxonomy: bool) -> Path:
     return index
 
 
+def _check_path_trust(path: Path, *, follow_symlinks: bool) -> None:
+    st = os.stat(path) if follow_symlinks else os.lstat(path)
+    if hasattr(os, "geteuid") and st.st_uid != os.geteuid():
+        raise RuntimeError(
+            f"{INDEX_ENV} ({path}) is not owned by the current user "
+            f"(uid {st.st_uid} != {os.geteuid()}); refusing to trust it"
+        )
+    mode = stat.S_IMODE(st.st_mode)
+    if mode & 0o022 != 0:
+        raise RuntimeError(
+            f"{INDEX_ENV} ({path}) is group- or world-writable (mode {oct(mode)}); refusing to trust it"
+        )
+
+
+def _check_index_trust(index: Path) -> None:
+    if index.parent.exists():
+        _check_path_trust(index.parent, follow_symlinks=True)
+    if index.exists() or index.is_symlink():
+        _check_path_trust(index, follow_symlinks=False)
+
+
 def _open_v1(registry_dir: Path, seed: Path, taxonomy_dir: Path | None = None) -> tuple[sqlite3.Connection, str]:
     manifest_path = registry_dir / V1_MANIFEST
     for p in (manifest_path, seed):
@@ -351,11 +375,18 @@ def _open_v1(registry_dir: Path, seed: Path, taxonomy_dir: Path | None = None) -
         raise RuntimeError(f"{index} is a symlink; refusing to read it")
     if index.is_dir():
         raise RuntimeError(f"{index} is a directory; expected a SQLite index file")
+    env_set = bool(os.environ.get(INDEX_ENV, "").strip())
+    if env_set:
+        _check_index_trust(index)
     for attempt in range(2):
         if index.exists():
+            if env_set:
+                _check_index_trust(index)
             conn = sqlite3.connect(f"file:{index}?mode=ro", uri=True, check_same_thread=False)
             row = conn.execute("SELECT v FROM meta WHERE k='snapshot_sha256_format'").fetchone()
             if row and row[0] == digest:
+                if env_set:
+                    print(f"registry index: {index} ({INDEX_ENV})", file=sys.stderr)
                 return conn, sha
             conn.close()
         if attempt == 0:

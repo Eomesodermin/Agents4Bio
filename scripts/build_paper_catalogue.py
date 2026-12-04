@@ -19,6 +19,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from a4b._common import MissingDatasetsDependencyError
 from a4b.catalogue import build_catalogue, read_id_list, read_statuses
 
 
@@ -32,12 +33,16 @@ def main() -> int:
     parser.add_argument("--previous-dir")
     parser.add_argument("--refetch", nargs="*", default=[])
     args = parser.parse_args()
-    summary = build_catalogue(
-        args.tables_dir, args.out_dir,
-        added_ids=read_id_list(args.add_ids) if args.add_ids else None,
-        statuses=read_statuses(args.statuses) if args.statuses else None,
-        cache_dir=args.cache_dir, previous_dir=args.previous_dir, refetch=args.refetch,
-    )
+    try:
+        summary = build_catalogue(
+            args.tables_dir, args.out_dir,
+            added_ids=read_id_list(args.add_ids) if args.add_ids else None,
+            statuses=read_statuses(args.statuses) if args.statuses else None,
+            cache_dir=args.cache_dir, previous_dir=args.previous_dir, refetch=args.refetch,
+        )
+    except MissingDatasetsDependencyError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
     print(f"{summary['papers_in_catalogue']} papers, {summary['ids_unresolved']} unresolved; wrote {args.out_dir}")
     return 0
 

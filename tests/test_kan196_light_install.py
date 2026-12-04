@@ -164,15 +164,10 @@ def test_lightweight_modules_import_without_dataset_deps() -> None:
     assert res.stdout.strip() == "OK"
 
 
-def test_v02_cli_commands_run_without_dataset_deps(tmp_path: Path) -> None:
-    repo = tmp_path / "mini_repo"
-    _make_mini_repo(repo)
-    index_dir = tmp_path / "shared_index"
-
-    # Copy valid v0.2 fixture into papers/<shard>/<id>/ and provide matching paper text
+def _make_v02_entry_and_text(repo: Path, text_file: Path) -> tuple[Path, list[str]]:
+    """Copy the v0.2 fixture into repo/papers and write a matching paper text file."""
     entry_dir = repo / "papers" / "PMC0000" / "PMC0000001"
     shutil.copytree(REPO_ROOT / "tests" / "fixtures" / "format_versions" / "0.2" / "papers" / "PMC0000" / "PMC0000001", entry_dir)
-    # Build text containing all quotes in claims.yaml + models_disease quotes so check-paper passes offline with --text
     claims_doc = yaml.safe_load((entry_dir / "claims.yaml").read_text(encoding="utf-8"))
     quotes = [c["locator"]["quote"] for c in claims_doc["claims"] if "quote" in c.get("locator", {})]
     for c in claims_doc["claims"]:
@@ -183,8 +178,16 @@ def test_v02_cli_commands_run_without_dataset_deps(tmp_path: Path) -> None:
         for md in m.get("models_disease", []):
             if "quote" in md:
                 quotes.append(md["quote"])
-    text_file = tmp_path / "paper_text.txt"
     text_file.write_text("# Fixture Title\n\n" + "\n\n".join(quotes) + "\n", encoding="utf-8")
+    return entry_dir, quotes
+
+
+def test_v02_cli_commands_run_without_dataset_deps(tmp_path: Path) -> None:
+    repo = tmp_path / "mini_repo"
+    _make_mini_repo(repo)
+    index_dir = tmp_path / "shared_index"
+    text_file = tmp_path / "paper_text.txt"
+    entry_dir, quotes = _make_v02_entry_and_text(repo, text_file)
 
     # Also copy one sentence for sentence-locator
     sent_file = tmp_path / "sentence.txt"
@@ -251,9 +254,40 @@ print('V02_OK')
 def test_dataset_commands_fail_loudly_when_datasets_extra_missing(argv: list[str]) -> None:
     code = f"from a4b.cli import main; raise SystemExit(main({argv!r}))\n"
     res = _run_blocked_python(code)
-    assert res.returncode != 0
+    assert res.returncode == 2, res.stderr
+    assert "Traceback" not in res.stderr, res.stderr
     assert INSTALL_DATASETS_HINT in res.stderr, res.stderr
     assert "optional dataset dependency" in res.stderr, res.stderr
+
+
+def test_build_catalogue_fails_loudly_when_datasets_extra_missing(tmp_path: Path) -> None:
+    code = (
+        f"from a4b.catalogue import build_catalogue\n"
+        f"build_catalogue({str(tmp_path / 'tables')!r}, {str(tmp_path / 'out')!r})\n"
+    )
+    res_py = _run_blocked_python(code)
+    assert res_py.returncode != 0
+    assert "MissingDatasetsDependencyError" in res_py.stderr, res_py.stderr
+    assert INSTALL_DATASETS_HINT in res_py.stderr, res_py.stderr
+
+    script = REPO_ROOT / "scripts" / "build_paper_catalogue.py"
+    env = os.environ.copy()
+    env["PYTHONPATH"] = str(SRC_DIR)
+    res_cli = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            BLOCKER_PREAMBLE + f"import runpy, sys; sys.argv = [{str(script)!r}, '--tables-dir', {str(tmp_path / 'tables')!r}, '--out-dir', {str(tmp_path / 'out')!r}]; raise SystemExit(runpy.run_path({str(script)!r}, run_name='__main__'))",
+        ],
+        cwd=str(REPO_ROOT),
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    assert res_cli.returncode == 2, res_cli.stderr
+    assert "Traceback" not in res_cli.stderr, res_cli.stderr
+    assert INSTALL_DATASETS_HINT in res_cli.stderr, res_cli.stderr
 
 
 def test_recompute_p_value_without_scipy_raises_clear_error(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -265,6 +299,32 @@ def test_recompute_p_value_without_scipy_raises_clear_error(monkeypatch: pytest.
     monkeypatch.setattr("a4b.grounding.import_datasets_module", fake_import)
     with pytest.raises(MissingDatasetsDependencyError, match=r"\.\[datasets\]"):
         recompute_p_value({"test": "t-test", "statistic": 2.1, "df": 10})
+
+
+def test_recompute_p_value_returns_none_without_importing_scipy_for_unsupported_test(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def fail_import(name: str, command: str):
+        raise AssertionError(f"unexpected optional import {name} for {command}")
+
+    monkeypatch.setattr("a4b.grounding.import_datasets_module", fail_import)
+    assert recompute_p_value({"test": "mann_whitney", "statistic": 2.1}) == (None, None)
+
+
+def test_workflows_install_required_extras() -> None:
+    ci = yaml.safe_load((REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8"))
+    tests_runs = "\n".join(s.get("run", "") for s in ci["jobs"]["tests"]["steps"])
+    assert 'pip install -e ".[dev]"' in tests_runs
+    stage1_runs = "\n".join(s.get("run", "") for s in ci["jobs"]["stage1"]["steps"])
+    assert 'pip install -e ".[datasets]"' in stage1_runs
+    assert "pip install -e ." in stage1_runs
+    stage2_runs = "\n".join(s.get("run", "") for s in ci["jobs"]["stage2"]["steps"])
+    assert 'pip install -e "trusted[datasets]"' in stage2_runs
+    assert "pip install -e trusted" in stage2_runs
+
+    pages = yaml.safe_load((REPO_ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8"))
+    pages_runs = "\n".join(s.get("run", "") for s in pages["jobs"]["build"]["steps"])
+    assert 'pip install -e ".[datasets]"' in pages_runs
 
 
 def test_import_datasets_module_does_not_swallow_unrelated_module_not_found() -> None:
@@ -296,17 +356,26 @@ def test_shared_registry_index_env_var(tmp_path: Path, monkeypatch: pytest.Monke
     assert "Indexing" in err1
     inode_before = shared_sqlite.stat().st_ino
 
-    # Second checkout with identical manifest reuses existing shared_sqlite without rebuilding
+    # Second checkout with identical manifest reuses existing shared_sqlite without rebuilding, and names the index
     reg2 = Registry.load(repo_root=repo_a, data_dir=reg_a)
     err2 = capsys.readouterr().err
     assert "Indexing" not in err2
+    assert str(shared_sqlite) in err2 and INDEX_ENV in err2
     assert shared_sqlite.stat().st_ino == inode_before
     assert reg2.lookup("TSC1")[0]["id"] == "ENSG00000165699"
 
-    # 3. External taxonomy gets separate registry_v1_with_taxonomy.sqlite inside the shared dir
+    # 3. External taxonomy gets separate registry_v1_with_taxonomy.sqlite inside both existing and fresh dirs
     reg_tax = Registry.load(repo_root=repo_a, data_dir=reg_a, taxonomy_dir=ext_tax)
     assert (shared_dir / "registry_v1_with_taxonomy.sqlite").is_file()
     assert reg_tax.lookup_taxon("Drosophila melanogaster")[0]["id"] == "NCBITaxon:7227"
+    capsys.readouterr()
+
+    fresh_tax_dir = tmp_path / "fresh_tax_cache"
+    monkeypatch.setenv(INDEX_ENV, str(fresh_tax_dir))
+    reg_tax_fresh = Registry.load(repo_root=repo_a, data_dir=reg_a, taxonomy_dir=ext_tax)
+    assert (fresh_tax_dir / "registry_v1_with_taxonomy.sqlite").is_file()
+    assert not (fresh_tax_dir / "registry_v1.sqlite").exists()
+    assert reg_tax_fresh.lookup_taxon("Drosophila melanogaster")[0]["id"] == "NCBITaxon:7227"
     capsys.readouterr()
 
     # 4. Explicit .sqlite file path outside git repo works
@@ -356,3 +425,81 @@ def test_shared_registry_index_refuses_symlinks_and_tracked_repo_paths(
     reg = Registry.load(repo_root=repo, data_dir=reg_dir)
     assert (reg_dir / "build" / "registry_v1.sqlite").is_file()
     assert reg.get("ENSG00000165699")["name"] == "TSC1"
+
+    # Target index file itself is a directory -> refused
+    dir_as_sqlite = tmp_path / "dir_as_sqlite"
+    (dir_as_sqlite / "registry_v1.sqlite").mkdir(parents=True)
+    monkeypatch.setenv(INDEX_ENV, str(dir_as_sqlite))
+    with pytest.raises(RuntimeError, match="directory"):
+        Registry.load(repo_root=repo, data_dir=reg_dir)
+
+    # Target index file itself is a symlink -> refused
+    sym_dir = tmp_path / "sym_dir"
+    sym_dir.mkdir()
+    (sym_dir / "registry_v1.sqlite").symlink_to(reg_dir / "build" / "registry_v1.sqlite")
+    monkeypatch.setenv(INDEX_ENV, str(sym_dir))
+    with pytest.raises(RuntimeError, match="symlink"):
+        Registry.load(repo_root=repo, data_dir=reg_dir)
+
+    # Symlink outside git repo resolving into a git working tree -> refused
+    outside_link = tmp_path / "outside_link"
+    outside_link.symlink_to(repo / "papers")
+    monkeypatch.setenv(INDEX_ENV, str(outside_link / "sub"))
+    with pytest.raises(RuntimeError, match="git working tree"):
+        Registry.load(repo_root=repo, data_dir=reg_dir)
+
+
+def test_shared_registry_index_refuses_untrusted_owner_or_permissions(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo = tmp_path / "repo"
+    reg_dir, _ = _make_mini_repo(repo)
+    shared_dir = tmp_path / "shared_cache"
+    monkeypatch.setenv(INDEX_ENV, str(shared_dir))
+    Registry.load(repo_root=repo, data_dir=reg_dir)
+    sqlite_path = shared_dir / "registry_v1.sqlite"
+
+    # Group-writable or world-writable index file refused
+    for bad_file_mode in (0o664, 0o666):
+        sqlite_path.chmod(bad_file_mode)
+        with pytest.raises(RuntimeError, match="group- or world-writable"):
+            Registry.load(repo_root=repo, data_dir=reg_dir)
+    sqlite_path.chmod(0o644)
+
+    # Group-writable or world-writable parent directory refused
+    for bad_dir_mode in (0o775, 0o777):
+        shared_dir.chmod(bad_dir_mode)
+        with pytest.raises(RuntimeError, match="group- or world-writable"):
+            Registry.load(repo_root=repo, data_dir=reg_dir)
+    shared_dir.chmod(0o755)
+
+    # Non-owner uid refused (simulated via geteuid)
+    real_euid = os.geteuid()
+    monkeypatch.setattr("a4b.registry.os.geteuid", lambda: real_euid + 1)
+    with pytest.raises(RuntimeError, match="not owned by the current user"):
+        Registry.load(repo_root=repo, data_dir=reg_dir)
+
+
+def test_check_paper_prints_registry_index_when_env_set(tmp_path: Path) -> None:
+    repo = tmp_path / "mini_repo"
+    _make_mini_repo(repo)
+    index_dir = tmp_path / "shared_index"
+    text_file = tmp_path / "paper_text.txt"
+    entry_dir, _ = _make_v02_entry_and_text(repo, text_file)
+
+    code = f"""
+import pathlib
+import a4b.schema_v02 as _sv02
+_sv02.find_repo_root = lambda *a, **kw: pathlib.Path({str(repo)!r})
+from a4b.cli import main
+raise SystemExit(main(['check-paper', {str(entry_dir)!r}, '--text', {str(text_file)!r}]))
+"""
+    # Run twice: first builds, second reuses; both name the registry index on stderr
+    res1 = _run_blocked_python(code, cwd=repo, env_extra={INDEX_ENV: str(index_dir)})
+    assert res1.returncode == 0, res1.stderr + res1.stdout
+    expected_sqlite = str(index_dir / "registry_v1.sqlite")
+    assert expected_sqlite in res1.stderr, res1.stderr
+
+    res2 = _run_blocked_python(code, cwd=repo, env_extra={INDEX_ENV: str(index_dir)})
+    assert res2.returncode == 0, res2.stderr + res2.stdout
+    assert expected_sqlite in res2.stderr and INDEX_ENV in res2.stderr, res2.stderr

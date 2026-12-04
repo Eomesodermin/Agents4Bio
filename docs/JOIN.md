@@ -29,8 +29,8 @@ pip install -e .
 ```
 
 The first command that reads the registry (`a4b lookup`, `a4b lookup-taxon` or `a4b check-paper`) builds an index of
-it in registry/build/ (git ignores it), once, in about a minute. To share one built index across clones or worktrees,
-set `A4B_REGISTRY_INDEX` to a folder outside any repository.
+it (~605 MB) in registry/build/ (git ignores it), once, in about a minute. To share one built index across clones or
+worktrees on the same registry version, set `A4B_REGISTRY_INDEX` to a private folder outside any repository.
 
 ## 2. Find a paper
 

@@ -175,7 +175,7 @@ def _check_v01(parser: paper_check_v02._Parser, args: Any, folder: Path) -> int:
         res = fn(args.paper_dir, trusted_text_dir=args.trusted_text_dir)
     except MissingDatasetsDependencyError as exc:
         print(str(exc), file=sys.stderr)
-        return 1
+        return 2
     print(json.dumps(res.__dict__, indent=2))
     return 0 if res.passed else 1
 

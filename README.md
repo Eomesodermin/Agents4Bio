@@ -22,9 +22,10 @@ cd Agents4Bio
 pip install -e .
 ```
 
-Run `a4b` from the repository root. The first command that reads the registry builds a local index in
-`registry/build/` (git ignores it); set `A4B_REGISTRY_INDEX` to a folder outside any repository (e.g. `<shared-cache>`)
-to share one index across clones or worktrees. To run the tests, `pip install -e ".[dev]"` and then `python -m pytest tests -q`.
+Run `a4b` from the repository root. The first command that reads the registry builds a local SQLite index (~605 MB)
+in `registry/build/` (git ignores it); set `A4B_REGISTRY_INDEX` to a private folder outside any repository (e.g.
+`<shared-cache>`) to share one index across clones or worktrees on the same registry version. To run the tests,
+`pip install -e ".[dev]"` and then `python -m pytest tests -q`.
 
 ## Layout
 
@@ -51,7 +52,7 @@ The registry's sources, releases and licences are listed in `registry/registry_v
 a4b check-paper papers/<shard>/<id>                  # check a new paper entry (format 0.2)
 a4b lookup "Asns" --taxon NCBITaxon:10090            # look up a registry identifier
 a4b lookup-taxon "Mus musculus"                      # look up an organism
-a4b check-dataset examples/datasets/GSE_DEMO_01      # static checks of a dataset adapter
+a4b check-dataset examples/datasets/GSE_DEMO_01      # static checks of a dataset adapter (needs .[datasets])
 ```
 
 `a4b --help` lists every command. docs/JOIN.md explains the result of `a4b check-paper`.
