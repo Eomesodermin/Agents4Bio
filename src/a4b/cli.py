@@ -80,7 +80,7 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser(
         "check-paper",
-        help="Check a paper entry in format 0.2: format, identifiers, quotes against the paper, marks",
+        help=f"Check a paper entry in format {check_paper.NEWEST}: format, identifiers, quotes against the paper, marks",
     )
 
     p_sl = sub.add_parser(

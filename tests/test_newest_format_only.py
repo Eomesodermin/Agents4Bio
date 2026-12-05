@@ -26,7 +26,8 @@ from a4b.normaliser import VERSIONS  # noqa: E402
 DEMO_ID, FAKE_ID = "PMC0000001", "PMC0000999"
 EXAMPLES = REPO_ROOT / "examples"
 V02_ENTRY = REPO_ROOT / "tests" / "fixtures" / "kan152" / "valid_entry"
-REFUSAL = 'format 0.1 is no longer accepted for new entries; write schema_version: "0.2"'
+V03_ENTRY = REPO_ROOT / "tests" / "fixtures" / "format_versions" / "0.3" / "papers" / "PMC0000" / "PMC0000003"
+REFUSAL = 'format 0.1 is no longer accepted for new entries; write schema_version: "0.3"'
 STATED = f"FORMAT  paper.yaml: states format 0.1; {REFUSAL}"
 NOT_STATED = f"FORMAT  paper.yaml: states no schema_version, which is format 0.1; {REFUSAL}"
 ONE_PROBLEM = "RESULT: refused (1 problem(s))"
@@ -74,7 +75,7 @@ def old_check_must_not_run(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_the_newest_version_is_the_one_the_refusal_names() -> None:
-    assert check_paper.NEWEST == VERSIONS[-1] == "0.2"
+    assert check_paper.NEWEST == VERSIONS[-1] == "0.3"
 
 
 def test_the_invented_closed_access_entry_still_passes_the_format_0_1_check_itself(tmp_path: Path) -> None:
@@ -108,18 +109,18 @@ def test_an_entry_with_no_schema_version_is_refused(
 @pytest.mark.parametrize(
     ("line", "message"),
     [
-        ("schema_version: 0.1", 'FORMAT  paper.yaml: schema_version is 0.1; a new entry states schema_version: "0.2"'),
-        ("schema_version: 1", 'FORMAT  paper.yaml: schema_version is 1; a new entry states schema_version: "0.2"'),
-        ("schema_version: true", 'FORMAT  paper.yaml: schema_version is True; a new entry states schema_version: "0.2"'),
-        ("schema_version: false", 'FORMAT  paper.yaml: schema_version is False; a new entry states schema_version: "0.2"'),
-        ("schema_version: 0", 'FORMAT  paper.yaml: schema_version is 0; a new entry states schema_version: "0.2"'),
-        ('schema_version: ""', "FORMAT  paper.yaml: schema_version is ''; a new entry states schema_version: \"0.2\""),
-        ("schema_version: []", 'FORMAT  paper.yaml: schema_version is []; a new entry states schema_version: "0.2"'),
-        ('schema_version: ["0.1"]', "FORMAT  paper.yaml: schema_version is ['0.1']; a new entry states schema_version: \"0.2\""),
-        ('schema_version: {v: "0.1"}', "FORMAT  paper.yaml: schema_version is {'v': '0.1'}; a new entry states schema_version: \"0.2\""),
-        ('schema_version: "0.1 "', "FORMAT  paper.yaml: schema_version is '0.1 '; a new entry states schema_version: \"0.2\""),
-        ('schema_version: "0.10"', "FORMAT  paper.yaml: schema_version is '0.10'; a new entry states schema_version: \"0.2\""),
-        ('schema_version: "0.3"', "FORMAT  paper.yaml: schema_version is '0.3'; a new entry states schema_version: \"0.2\""),
+        ("schema_version: 0.1", 'FORMAT  paper.yaml: schema_version is 0.1; a new entry states schema_version: "0.3"'),
+        ("schema_version: 1", 'FORMAT  paper.yaml: schema_version is 1; a new entry states schema_version: "0.3"'),
+        ("schema_version: true", 'FORMAT  paper.yaml: schema_version is True; a new entry states schema_version: "0.3"'),
+        ("schema_version: false", 'FORMAT  paper.yaml: schema_version is False; a new entry states schema_version: "0.3"'),
+        ("schema_version: 0", 'FORMAT  paper.yaml: schema_version is 0; a new entry states schema_version: "0.3"'),
+        ('schema_version: ""', "FORMAT  paper.yaml: schema_version is ''; a new entry states schema_version: \"0.3\""),
+        ("schema_version: []", 'FORMAT  paper.yaml: schema_version is []; a new entry states schema_version: "0.3"'),
+        ('schema_version: ["0.1"]', "FORMAT  paper.yaml: schema_version is ['0.1']; a new entry states schema_version: \"0.3\""),
+        ('schema_version: {v: "0.1"}', "FORMAT  paper.yaml: schema_version is {'v': '0.1'}; a new entry states schema_version: \"0.3\""),
+        ('schema_version: "0.1 "', "FORMAT  paper.yaml: schema_version is '0.1 '; a new entry states schema_version: \"0.3\""),
+        ('schema_version: "0.10"', "FORMAT  paper.yaml: schema_version is '0.10'; a new entry states schema_version: \"0.3\""),
+        ('schema_version: "0.4"', "FORMAT  paper.yaml: schema_version is '0.4'; a new entry states schema_version: \"0.3\""),
     ],
 )
 @pytest.mark.parametrize("opt_in", [[], [STORED_V01_FLAG]], ids=["default", "opt_in"])
@@ -168,7 +169,7 @@ def test_the_version_0_2_check_run_alone_refuses_the_invented_entry(tmp_path: Pa
     code = paper_check_v02.main([str(invented_v01_entry(tmp_path)), "--no-fetch"])
     lines = capsys.readouterr().out.splitlines()
     assert code == 1
-    assert lines[0] == "FORMAT  schema_version is '0.1', not '0.2'; an older format is no longer accepted for new entries"
+    assert lines[0] == "FORMAT  schema_version is '0.1', not '0.3'; an older format is no longer accepted for new entries"
     assert lines[-1].startswith("RESULT: refused")
 
 
@@ -183,7 +184,7 @@ def test_the_version_0_2_check_refuses_missing_schema_version_truthfully(
     code = paper_check_v02.main([str(folder), "--no-fetch"])
     lines = capsys.readouterr().out.splitlines()
     assert code == 1
-    assert lines[0] == 'FORMAT  paper.yaml states no schema_version; a new entry states schema_version: "0.2"'
+    assert lines[0] == 'FORMAT  paper.yaml states no schema_version; a new entry states schema_version: "0.3"'
     assert "an older format" not in lines[0]
 
 
@@ -192,7 +193,7 @@ def test_the_version_0_2_check_refuses_missing_schema_version_truthfully(
     [
         ("schema_version: 0.1", "0.1"),
         ("schema_version: true", "True"),
-        ('schema_version: "0.3"', "'0.3'"),
+        ('schema_version: "0.4"', "'0.4'"),
         ("schema_version: []", "[]"),
     ],
 )
@@ -205,7 +206,7 @@ def test_the_version_0_2_check_refuses_other_versions_truthfully(
     code = paper_check_v02.main([str(folder), "--no-fetch"])
     lines = capsys.readouterr().out.splitlines()
     assert code == 1
-    assert lines[0] == f'FORMAT  schema_version is {repr_val}, not \'0.2\'; a new entry states schema_version: "0.2"'
+    assert lines[0] == f'FORMAT  schema_version is {repr_val}, not \'0.3\'; a new entry states schema_version: "0.3"'
     assert "an older format" not in lines[0]
     assert "write it in quotes" not in lines[0]
 

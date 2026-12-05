@@ -75,7 +75,7 @@ def _sample_yaml_blobs(
     contributor: str = "alice-bio",
     access_status: str = "open_access_reuse",
     licence: str = "CC-BY-4.0",
-    schema_version: str = "0.2",
+    schema_version: str = "0.3",
     pmid: str = "12345678",
     doi: str = "10.1234/example.2026",
     n_claims: int = 1,
@@ -97,7 +97,7 @@ def _sample_yaml_blobs(
         f'  agent: "test-agent"\n'
         f'  model: "test-model"\n'
     ).encode("utf-8")
-    experiments = b'schema_version: "0.2"\nmodels: []\n'
+    experiments = f'schema_version: "{schema_version}"\nmodels: []\n'.encode("utf-8")
     claims_items = [
         {
             "claim_id": f"{pmcid}.c{i:03d}",
@@ -108,7 +108,7 @@ def _sample_yaml_blobs(
         }
         for i in range(1, n_claims + 1)
     ]
-    claims = yaml.safe_dump({"schema_version": "0.2", "claims": claims_items, "citations": []}, sort_keys=False).encode(
+    claims = yaml.safe_dump({"schema_version": schema_version, "claims": claims_items, "citations": []}, sort_keys=False).encode(
         "utf-8"
     )
     return {"paper.yaml": paper, "experiments.yaml": experiments, "claims.yaml": claims}
@@ -700,7 +700,7 @@ def test_three_way_merge_bypass_on_same_file_is_refused_in_gate_and_merge(tmp_pa
     """Blocking #1: PR A and PR B edit different hunks of claims.yaml from the same base; after A merges, B must fail."""
     repo = _init_repo_with_main(tmp_path / "repo")
     base_blobs = _sample_yaml_blobs(contributor="alice-bio")
-    base_claims = b'schema_version: "0.2"\n# hunk-top\nclaims:\n  - claim_id: "PMC9876543.c001"\n    rests_on: "text"\n# hunk-bottom\ncitations: []\n'
+    base_claims = b'schema_version: "0.3"\n# hunk-top\nclaims:\n  - claim_id: "PMC9876543.c001"\n    rests_on: "text"\n# hunk-bottom\ncitations: []\n'
     base_blobs["claims.yaml"] = base_claims
     (repo / FOLDER).mkdir(parents=True)
     for k, v in base_blobs.items():
@@ -839,7 +839,7 @@ def test_extended_raw_byte_filter_and_parsed_duplicate_check(tmp_path: Path) -> 
     # Flow-style / quoted key YAML that bypasses simple line regex is caught by parsed paper_doc in gate
     blobs = _sample_yaml_blobs(pmcid=PMCID, contributor="alice-bio", pmid="99999999", doi="10.1000/other")
     blobs["paper.yaml"] = (
-        f'schema_version: "0.2"\npaper_id: "{PMCID}"\nkind: research\npmcid: "{PMCID}"\n'
+        f'schema_version: "0.3"\npaper_id: "{PMCID}"\nkind: research\npmcid: "{PMCID}"\n'
         f'"pmid": !!str 55555555\ndoi: "10.1000/other"\ntitle: "Dup"\nyear: 2026\n'
         f'access_status: "open_access_reuse"\nlicense: "CC-BY-4.0"\n'
         f'provenance:\n  contributor: "alice-bio"\n'

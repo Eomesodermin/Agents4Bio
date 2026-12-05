@@ -47,9 +47,13 @@ from typing import Any
 
 import yaml
 
-from a4b.schema_v02 import ENTRY_FILES, association_key, fixed_list, qualified_id, validate_entry_docs
+from a4b.schema_v02 import (
+    ENTRY_FILES, association_key, check_uniform_schema_version, fixed_list,
+    is_method_performance_claim, qualified_id, upgrade_v02_to_v03, validate_entry_docs,
+)
 
-VERSIONS = ("0.1", "0.2")
+VERSIONS = ("0.1", "0.2", "0.3")
+CURRENT_VERSIONS = ("0.2", "0.3")
 ALPHA = 0.05
 STAT_KEY_ALIASES = {
     "p": "p_value", "nominal_p_value": "p_value",
@@ -91,8 +95,10 @@ def check_unique_paper_ids(paper_ids: list[str], root: str | Path) -> None:
 
 
 def load_entry(paper_dir: str | Path, reg: Any = None, repo_root: Path | None = None) -> dict[str, Any]:
-    """The files of one version 0.2 entry, after the full check of a4b.schema_v02. Raises on a missing file, on a
-    path that is not a regular file (a folder, a broken link), links.yaml included, or on any error of the check."""
+    """The files of one version 0.2 or 0.3 entry, upgraded in memory to 0.3 when stored as 0.2,
+    after the full check of a4b.schema_v02. Raises on a missing file, on mixed schema_version across
+    files, on a path that is not a regular file (a folder, a broken link), links.yaml included,
+    or on any error of the check."""
     pdir = Path(paper_dir)
     docs = {}
     for name in ENTRY_FILES:
@@ -103,9 +109,15 @@ def load_entry(paper_dir: str | Path, reg: Any = None, repo_root: Path | None = 
             raise ValueError(f"{path} is not a regular file")
         elif name != "links":
             raise FileNotFoundError(f"{path} is missing")
+    mixed = check_uniform_schema_version(docs)
+    if mixed:
+        raise ValueError(f"{pdir}: " + "; ".join(mixed))
+    orig_version = docs["paper"].get("schema_version") if isinstance(docs.get("paper"), dict) else None
+    if orig_version == "0.2":
+        docs = upgrade_v02_to_v03(docs)
     errors = validate_entry_docs(docs, repo_root, reg=reg)
     if errors:
-        raise ValueError(f"{pdir} is not a valid version 0.2 entry ({len(errors)} errors): " + "; ".join(errors[:5]))
+        raise ValueError(f"{pdir} is not a valid version {orig_version} entry ({len(errors)} errors): " + "; ".join(errors[:5]))
     return docs
 
 
@@ -311,13 +323,21 @@ def read_entry(paper_dir: str | Path, reg: Any = None, repo_root: Path | None = 
     contexts = {c["context_id"]: c for c in docs["experiments"]["contexts"]}
     signatures = {cid: context_signature(c, models.get(c.get("model_id"))) for cid, c in contexts.items()}
     claims = []
+    method_performance_claims = []
     for stored in docs["claims"]["claims"]:
+        if is_method_performance_claim(stored):
+            method_performance_claims.append({
+                "claim_id": qualified_id(paper_id, stored["claim_id"]),
+                "stored": stored,
+            })
+            continue
         normal, changes = normalise_claim(stored)
         claims.append({"claim_id": qualified_id(paper_id, stored["claim_id"]), "stored": stored, "normal": normal,
                        "key": claim_key(normal, signatures[normal["context_id"]]), "changes": changes})
     links = [{**lk, "claim_id": qualified_id(paper_id, lk["claim_id"])} for lk in docs.get("links", {}).get("links", [])]
     return {"paper_id": paper_id, "dir": str(paper_dir), "paper": docs["paper"], "models": models,
-            "contexts": contexts, "experiments": docs["experiments"]["experiments"], "claims": claims, "links": links}
+            "contexts": contexts, "experiments": docs["experiments"]["experiments"], "claims": claims,
+            "method_performance_claims": method_performance_claims, "links": links}
 
 
 def _label_of(participant: dict[str, Any]) -> str:
@@ -376,7 +396,7 @@ def view_from_entry(entry: dict[str, Any]) -> dict[str, Any]:
             **{k: normal[k] for k in ("claim_type", "asserted_strength", "author_certainty")},
         })
     return {"paper_id": entry["paper_id"], "dir": entry["dir"], "contexts": contexts, "experiments": experiments,
-            "claims": claims, "links": entry["links"],
+            "claims": claims, "method_performance_claims": entry["method_performance_claims"], "links": entry["links"],
             "changes": [(entry["paper_id"], item["claim_id"], item["changes"]) for item in entry["claims"]]}
 
 

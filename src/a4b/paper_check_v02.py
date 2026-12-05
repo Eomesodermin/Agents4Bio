@@ -36,7 +36,9 @@ from a4b.paper_search import (
     QUOTE_STORE_LICENCES, REUSE_LICENCES, SearchError, cc_licence_name, fetch_epmc_licence, reuse_licence,
 )
 from a4b.paper_text import PaperTextError, default_cache_dir, fetch_open_access_article, fetch_open_access_bundle
-from a4b.schema_v02 import ENTRY_FILES, entry_marks, validate_entry_docs
+from a4b.schema_v02 import (
+    ENTRY_FILES, check_uniform_schema_version, entry_marks, upgrade_v02_to_v03, validate_entry_docs,
+)
 
 NEWEST = VERSIONS[-1]
 
@@ -203,11 +205,13 @@ def _load_entry(entry_dir: Path) -> tuple[dict[str, Any], list[str]]:
     return entry, problems
 
 
-def _old_format(paper: Any) -> str | None:
-    if not isinstance(paper, dict) or paper.get("schema_version") == NEWEST:
+def _old_format(paper: Any, *, allow_older_v02: bool = False) -> str | None:
+    if not isinstance(paper, dict):
         return None
     version = paper.get("schema_version")
-    if isinstance(version, (int, float)) and not isinstance(version, bool) and version == 0.2:
+    if version == NEWEST or (allow_older_v02 and version == "0.2"):
+        return None
+    if isinstance(version, (int, float)) and not isinstance(version, bool) and version == float(NEWEST):
         return f'schema_version is the number {NEWEST}; write it in quotes: schema_version: "{NEWEST}"'
     if version is None:
         return f'paper.yaml states no schema_version; a new entry states schema_version: "{NEWEST}"'
@@ -594,25 +598,39 @@ def _submission_problems(entry: dict[str, Any]) -> list[str]:
     return problems
 
 
-def _format_problems(entry: dict[str, Any], file_problems: list[str]) -> list[str]:
-    old = _old_format(entry.get("paper"))
+def _format_problems(
+    entry: dict[str, Any], file_problems: list[str], *, allow_older_v02: bool = False,
+) -> tuple[list[str], dict[str, Any]]:
+    old = _old_format(entry.get("paper"), allow_older_v02=allow_older_v02)
     if old:
-        return [old]
+        return [old], entry
     if file_problems:
-        return file_problems
+        return file_problems, entry
+    mixed = check_uniform_schema_version(entry)
+    if mixed:
+        return mixed, entry
+    checked_entry = entry
+    if allow_older_v02 and isinstance(entry.get("paper"), dict) and entry["paper"].get("schema_version") == "0.2":
+        checked_entry = upgrade_v02_to_v03(entry)
     try:
-        return (
-            validate_entry_docs(entry)
-            or _submission_problems(entry)
-            + _identifier_problems(entry["paper"])
-            + _licence_problems(entry["paper"])
+        problems = (
+            validate_entry_docs(checked_entry)
+            or _submission_problems(checked_entry)
+            + _identifier_problems(checked_entry["paper"])
+            + _licence_problems(checked_entry["paper"])
         )
+        return problems, checked_entry
     except RecursionError:
-        return ["entry: nested too deeply"]
+        return ["entry: nested too deeply"], checked_entry
 
 
 def check_entry(
-    entry_dir: Path, text_file: Path | None = None, fetch: bool = True, verify_licence: bool = False,
+    entry_dir: Path,
+    text_file: Path | None = None,
+    fetch: bool = True,
+    verify_licence: bool = False,
+    *,
+    allow_older_v02: bool = False,
 ) -> dict[str, Any]:
     out: dict[str, Any] = {
         "result": "refused", "errors": [], "marks": [], "reason": None,
@@ -625,7 +643,7 @@ def check_entry(
 
     given_text = None if text_file is None else _read_text_file(text_file)
     entry, file_problems = _load_entry(entry_dir)
-    format_problems = _format_problems(entry, file_problems)
+    format_problems, entry = _format_problems(entry, file_problems, allow_older_v02=allow_older_v02)
     for problem in format_problems:
         error("FORMAT", problem)
     if format_problems:

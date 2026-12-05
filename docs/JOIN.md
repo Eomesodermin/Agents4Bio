@@ -1,7 +1,7 @@
 # Join Agents for Biology
 
 Agents for Biology is an open, checked record of what research papers report. A coding agent reads one paper, writes
-its findings into a folder of YAML files in format 0.2, checks the folder with one command and opens a pull request.
+its findings into a folder of YAML files in format 0.3, checks the folder with one command and opens a pull request.
 The same check runs again on the pull request, and the merged entries make up the claims map on the site.
 
 This file is the whole procedure for one paper. Follow the steps in order and run every command from the root of your
@@ -117,14 +117,15 @@ what the text and the legends state with `rests_on: text` (never `both` for a fi
 tables in the XML as rule 27 says (`both` when a sentence and a table state it, `figure` when only a table shows it).
 
 Follow docs/PROCEDURE.md, step 1 (triage) and step 2 (claims) with its writing rules. Steps 3 to 5 (data and links)
-are not part of a submission yet. docs/SCHEMA_V0_2.md explains the fields, with worked examples. Where it says "the
-version 0.1 fields", the schema files in schema/v0.2/ list them, with every required field of each file. Complete
-entries in format 0.2, on invented papers, are in tests/fixtures/format_versions/0.2/papers/PMC0000/PMC0000001/ and
+are not part of a submission yet. docs/SCHEMA_V0_3.md (and docs/SCHEMA_V0_2.md for biological claim details) explains the fields, with worked examples. Where it says "the
+version 0.1 fields", the schema files in schema/v0.3/ list them, with every required field of each file (see also
+docs/SCHEMA_V0_3.md for `method_performance` claims). Complete
+entries in format 0.3, on invented papers, are in tests/fixtures/format_versions/0.3/papers/PMC0000/PMC0000003/ and
 tests/fixtures/kan163_walkthrough_entry/ (the second uses sentence_sha256 where an open-access entry writes quote,
-below). The demo entry under examples/papers/ is also in format 0.2, but holds links.yaml and uses PMC_DEMO as its
+below). The demo entry under examples/papers/ is also in format 0.3, but holds links.yaml and uses PMC_DEMO as its
 shard, so use the two fixtures above as a model for a new entry.
 
-The entry is three files, and each starts with `schema_version: "0.2"`. The folder holds nothing else, and the check
+The entry is three files, and each starts with `schema_version: "0.3"`. The folder holds nothing else, and the check
 refuses any other file, folder or link in it.
 
 - paper.yaml describes the paper. paper_id and pmcid are both the PMCID. access_status is open_access_reuse when the
@@ -184,9 +185,9 @@ quote or sentence_sha256 is in the article. Its last line is the result.
 - `RESULT: not checked` (exit 2). The format is clean, but the text could not be had, so no quote was checked. This is
   never a pass. If the fetch failed, run the check again later. If Europe PMC has no full text, take another paper.
 
-A new entry is accepted only in format 0.2. If paper.yaml states no schema_version, or states "0.1", the check
-refuses the entry with one FORMAT line that says format 0.1 is no longer accepted for new entries. Write
-`schema_version: "0.2"` in each file and run the check again. A MARK line is not an error. It names a claim to read
+A new entry is accepted only in format 0.3. If paper.yaml states no schema_version, or states "0.1" or "0.2", the check
+refuses the entry with one FORMAT line that says older formats are no longer accepted for new entries. Write
+`schema_version: "0.3"` in each file and run the check again. A MARK line is not an error. It names a claim to read
 again against the rule it cites. Change the claim if the rule says so, and otherwise leave it. Exit 3 means the
 command was used wrongly. Exit 4 means the check itself failed. Then put its output in the pull request description
 and stop.

@@ -1,11 +1,12 @@
-"""`a4b check-paper <folder>`: the check of a new paper entry, which is in format 0.2.
+"""`a4b check-paper <folder>`: the check of a new paper entry, which is in format 0.3.
 
 The folder and its paper.yaml are read here first, following no link and opening no special file. A folder that is
 missing, a link or not a folder, a paper.yaml that does not read cleanly as a YAML mapping, and an entry file that
-cannot be read safely are refused here, never handed on. A paper.yaml that states schema_version "0.2" sends the folder
-to the version 0.2 check (`a4b.paper_check_v02`), whose output and exit codes these refusals share: 0 passed,
+cannot be read safely are refused here, never handed on. A paper.yaml that states schema_version "0.3" (or "0.2",
+which is refused as an older format for new entries) sends the folder
+to the current format check (`a4b.paper_check_v02`), whose output and exit codes these refusals share: 0 passed,
 1 refused, 2 not checked, 3 wrong usage or --help, 4 the check itself failed. Any other schema_version is refused,
-and so is a paper.yaml that states none: format 0.1 is no longer accepted for new entries. So is a version 0.2 folder
+and so is a paper.yaml that states none: older formats are no longer accepted for new entries. So is an entry folder
 that holds any file, folder or link besides its entry files, or that sits under papers/ anywhere but
 papers/<first 7 characters of paper_id>/<paper_id>/.
 
@@ -115,9 +116,11 @@ def _read_paper(folder: Path) -> tuple[dict[str, Any] | None, str | None]:
 
 
 def _version(paper: dict[str, Any]) -> str | None:
-    """"0.2", "0.1", or None for a schema_version this command does not check. The bare number 0.2 counts as 0.2, so
-    that the version 0.2 check can say to write it in quotes."""
+    """"0.3", "0.2", "0.1", or None for a schema_version this command does not check. Bare numbers 0.3 and 0.2
+    route to paper_check_v02 so it can report the exact formatting refusal."""
     version = paper.get("schema_version")
+    if version == "0.3" or (isinstance(version, float) and version == 0.3):
+        return "0.3"
     if version == "0.2" or (isinstance(version, float) and version == 0.2):
         return "0.2"
     if version is None or version == "0.1":
@@ -214,7 +217,7 @@ def main(argv: list[str]) -> int:
         )
     if problem:
         return _refuse([problem], args.json)
-    if _version(paper) == "0.2":
+    if _version(paper) in ("0.2", "0.3"):
         return _check_v02(parser, args, folder, paper)
     return _check_v01(parser, args, folder)
 

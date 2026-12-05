@@ -48,6 +48,8 @@ def _load_valid() -> dict[str, Any]:
         name: yaml.safe_load((VALID / f"{name}.yaml").read_text(encoding="utf-8"))
         for name in ("paper", "experiments", "claims")
     }
+    for doc in docs.values():
+        doc["schema_version"] = "0.3"
     docs["paper"]["paper_id"] = PMCID
     docs["paper"]["pmcid"] = PMCID
     docs["experiments"]["paper_id"] = PMCID
@@ -359,22 +361,22 @@ def test_text_file_without_figure_labels_passes_without_marks(tmp_path: Path) ->
 def test_all_stored_v02_papers_and_frozen_fixture_pass_format_bounds_and_char_checks(
     tmp_path: Path,
 ) -> None:
-    stored_v02 = [
+    stored = [
         p.parent
         for p in sorted((REPO_ROOT / "papers").rglob("paper.yaml"))
-        if entry_version(p.parent) == "0.2"
+        if entry_version(p.parent) == "0.3"
     ]
-    assert len(stored_v02) >= 13
-    for entry_dir in stored_v02:
+    assert len(stored) >= 15
+    for entry_dir in stored:
         out = check_entry(entry_dir, fetch=False)
         assert out["result"] == "not checked", f"{entry_dir}: {out['errors']}"
         assert out["errors"] == [], f"{entry_dir}: {out['errors']}"
 
-    # Frozen 0.2 fixture passes full check with its paper.txt
+    # Frozen 0.2 fixture passes full check with its paper.txt via allow_older_v02
     [frozen_dir] = [p.parent for p in (V02_FIXTURE / "papers").rglob("paper.yaml")]
     copied = tmp_path / "frozen_v02"
     shutil.copytree(frozen_dir, copied)
-    out_frozen = check_entry(copied, V02_FIXTURE / "paper.txt")
+    out_frozen = check_entry(copied, V02_FIXTURE / "paper.txt", allow_older_v02=True)
     assert out_frozen["result"] == "passed"
     assert out_frozen["errors"] == []
     assert out_frozen["marks"] == []

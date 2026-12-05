@@ -17,7 +17,7 @@ from a4b.imports import (
     AGGREGATOR, LAYERS, STRICTNESS, load_licence_table, normalise_curie, prepare_out_dir, read_table, strictest,
 )
 from a4b.models import LARGE_SHIFT_STATUS
-from a4b.normaliser import check_unique_paper_ids, entry_version, read_entry, report, term_of
+from a4b.normaliser import CURRENT_VERSIONS, check_unique_paper_ids, entry_version, read_entry, report, term_of
 from a4b.registry import Registry, find_repo_root
 
 PAPER_COLUMNS = ["paper_id", "title", "year", "access_status"]
@@ -37,6 +37,94 @@ NORMAL_CLAIM_COLUMNS = [
     "claim_id", "paper_id", "claim_key", "subject_json", "predicate", "object_json", "direction", "significance",
     "claim_type", "normalised", "dataset_ids", "named_dataset_ids", "entry_dataset_ids",
 ]
+METHOD_CLAIM_COLUMNS = [
+    "claim_id", "paper_id", "method_label", "method_version", "comparator_label", "comparator_version",
+    "comparison_outcome", "task_label", "target_entity_id", "target_entity_label", "assay_ref",
+    "significance", "evaluation_split", "split_notes", "is_authors_own_method", "context_id",
+    "backed_by", "dataset_count", "quote_or_anchor",
+]
+METHOD_METRIC_COLUMNS = [
+    "claim_id", "paper_id", "metric_index", "name", "higher_is_better", "method_value",
+    "comparator_value", "delta", "unit", "uncertainty_json", "p_value_json", "p_adjust_json",
+    "read_from_figure", "approximate",
+]
+HOUSE_MODEL_EVIDENCE_COLUMNS = [
+    "claim_id", "paper_id", "setting", "relation", "note",
+]
+
+
+def method_performance_rows(entry: dict[str, Any]) -> list[dict[str, Any]]:
+    """Rows of `method_performance_claims` for one entry read by a4b.normaliser.read_entry."""
+    rows = []
+    for item in entry.get("method_performance_claims", []):
+        cl = item["stored"]
+        method = cl["method"]
+        comp = cl.get("comparator") or {}
+        task = cl["task"]
+        target = task.get("target_entity") or {}
+        rows.append({
+            "claim_id": item["claim_id"],
+            "paper_id": entry["paper_id"],
+            "method_label": method["label"],
+            "method_version": method.get("version"),
+            "comparator_label": comp.get("label"),
+            "comparator_version": comp.get("version"),
+            "comparison_outcome": cl["comparison_outcome"],
+            "task_label": task["label"],
+            "target_entity_id": target.get("id"),
+            "target_entity_label": target.get("label"),
+            "assay_ref": task.get("assay_ref"),
+            "significance": cl["significance"],
+            "evaluation_split": cl["evaluation_split"],
+            "split_notes": cl.get("split_notes"),
+            "is_authors_own_method": cl.get("is_authors_own_method"),
+            "context_id": cl["context_id"],
+            "backed_by": ",".join(cl["backed_by"]),
+            "dataset_count": cl.get("dataset_count"),
+            "quote_or_anchor": cl["locator"].get("quote") or cl["locator"].get("short_anchor") or "",
+        })
+    return rows
+
+
+def method_metric_rows(entry: dict[str, Any]) -> list[dict[str, Any]]:
+    """Rows of `method_performance_metrics` for one entry read by a4b.normaliser.read_entry."""
+    rows = []
+    for item in entry.get("method_performance_claims", []):
+        cl = item["stored"]
+        for idx, m in enumerate(cl["metrics"]):
+            rows.append({
+                "claim_id": item["claim_id"],
+                "paper_id": entry["paper_id"],
+                "metric_index": idx,
+                "name": m["name"],
+                "higher_is_better": m["higher_is_better"],
+                "method_value": m.get("method_value"),
+                "comparator_value": m.get("comparator_value"),
+                "delta": m.get("delta"),
+                "unit": m.get("unit"),
+                "uncertainty_json": json.dumps(m["uncertainty"], sort_keys=True) if m.get("uncertainty") is not None else None,
+                "p_value_json": json.dumps(m["p_value"], sort_keys=True) if m.get("p_value") is not None else None,
+                "p_adjust_json": json.dumps(m["p_adjust"], sort_keys=True) if m.get("p_adjust") is not None else None,
+                "read_from_figure": m.get("read_from_figure"),
+                "approximate": m.get("approximate"),
+            })
+    return rows
+
+
+def house_model_evidence_rows(entry: dict[str, Any]) -> list[dict[str, Any]]:
+    """Rows of `house_model_evidence` for one entry read by a4b.normaliser.read_entry."""
+    rows = []
+    for item in entry.get("method_performance_claims", []):
+        cl = item["stored"]
+        for ref in cl.get("house_model_setting_ref") or []:
+            rows.append({
+                "claim_id": item["claim_id"],
+                "paper_id": entry["paper_id"],
+                "setting": ref["setting"],
+                "relation": ref["relation"],
+                "note": ref.get("note"),
+            })
+    return rows
 
 
 def dataset_ids_seen(entries: list[dict[str, Any]]) -> dict[str, list[str]]:
@@ -127,9 +215,10 @@ def compile_map(
 
     papers, claims, links, contrasts = [], [], [], []
     normal_claims, changes, entries_v02 = [], [], []
+    method_claims, method_metrics, house_model_ev = [], [], []
     for p_yaml in sorted(p for r in content_roots for p in (r / "papers").rglob("paper.yaml")):
         pdir = p_yaml.parent
-        if entry_version(pdir) == "0.2":
+        if entry_version(pdir) in CURRENT_VERSIONS:
             entry = read_entry(pdir, reg, root)
             papers.append({k: entry["paper"][k] for k in PAPER_COLUMNS})
             for item in entry["claims"]:
@@ -146,6 +235,9 @@ def compile_map(
                     "quote_or_anchor": cl["locator"].get("quote") or cl["locator"].get("short_anchor") or "",
                 })
                 changes.append((entry["paper_id"], item["claim_id"], item["changes"]))
+            method_claims += method_performance_rows(entry)
+            method_metrics += method_metric_rows(entry)
+            house_model_ev += house_model_evidence_rows(entry)
             entries_v02.append(entry)
             links += [{"paper_id": entry["paper_id"], **lk} for lk in entry["links"]]
             continue
@@ -234,6 +326,9 @@ def compile_map(
         pd.DataFrame(papers, columns=PAPER_COLUMNS).to_sql("papers", conn, index=False)
         pd.DataFrame(claims, columns=CLAIM_COLUMNS).to_sql("claims", conn, index=False)
         pd.DataFrame(normal_claims, columns=NORMAL_CLAIM_COLUMNS).to_sql("claims_normalised", conn, index=False)
+        pd.DataFrame(method_claims, columns=METHOD_CLAIM_COLUMNS).to_sql("method_performance_claims", conn, index=False)
+        pd.DataFrame(method_metrics, columns=METHOD_METRIC_COLUMNS).to_sql("method_performance_metrics", conn, index=False)
+        pd.DataFrame(house_model_ev, columns=HOUSE_MODEL_EVIDENCE_COLUMNS).to_sql("house_model_evidence", conn, index=False)
         pd.DataFrame(contrasts, columns=CONTRAST_COLUMNS).to_sql("contrasts", conn, index=False)
         pd.DataFrame(links, columns=LINK_COLUMNS).to_sql("links", conn, index=False)
         if not obs_df.empty:
@@ -248,6 +343,7 @@ def compile_map(
         "db_path": str(db_path),
         "n_papers": len(papers),
         "n_claims": len(claims),
+        "n_method_performance_claims": len(method_claims),
         "n_contrasts": len(contrasts),
         "n_observations": len(obs_df),
         "n_m1_rows_excluded_normalization_uncertain": n_uncertain_excluded,

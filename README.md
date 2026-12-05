@@ -13,7 +13,7 @@ merged entries make up a claims map.
 ## Install
 
 Python 3.10 or newer. `pip install -e .` installs the lightweight core dependencies (`PyYAML`, `jsonschema`)
-needed for format `0.2` paper entry. Dataset adapters, statistical models, and site export install separately with
+needed for format `0.3` paper entry. Dataset adapters, statistical models, and site export install separately with
 `pip install -e ".[datasets]"` (`numpy`, `scipy`, `pandas`, `pyarrow`, `statsmodels`, `openpyxl`).
 
 ```bash
@@ -30,10 +30,10 @@ in `registry/build/` (git ignores it); set `A4B_REGISTRY_INDEX` to a private fol
 ## Layout
 
 ```text
-docs/                   JOIN.md (start here), PROCEDURE.md, SCHEMA_V0_2.md, SITE.md, PROJECT_PLAN.md
+docs/                   JOIN.md (start here), PROCEDURE.md, SCHEMA_V0_3.md, SCHEMA_V0_2.md, SITE.md, PROJECT_PLAN.md
 papers/<shard>/<id>/    one folder per paper entry
 datasets/<id>/          dataset adapters, manifests and contrasts
-schema/v0.1/, v0.2/     JSON Schemas; new paper entries use v0.2
+schema/v0.1/, v0.2/, v0.3/  JSON Schemas; new paper entries use v0.3
 registry/               identifier registry v1, built from 71 sources with the genes of 14 species
 concepts/, signatures/  concept cards and gene sets
 src/a4b/                the a4b command: checks, models, map and site builder
@@ -49,7 +49,7 @@ The registry's sources, releases and licences are listed in `registry/registry_v
 ## Main commands
 
 ```bash
-a4b check-paper papers/<shard>/<id>                  # check a new paper entry (format 0.2)
+a4b check-paper papers/<shard>/<id>                  # check a new paper entry (format 0.3)
 a4b lookup "Asns" --taxon NCBITaxon:10090            # look up a registry identifier
 a4b lookup-taxon "Mus musculus"                      # look up an organism
 a4b check-dataset examples/datasets/GSE_DEMO_01      # static checks of a dataset adapter (needs .[datasets])
@@ -68,7 +68,7 @@ only inside an isolated container with no network (`hpc/`, `--inside-container`)
 
 - [docs/SITE.md](docs/SITE.md): the preview site that `a4b build-site` writes.
 - [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md): the architecture, the verification rules and the rollout plan.
-- [docs/PROCEDURE.md](docs/PROCEDURE.md) and [docs/SCHEMA_V0_2.md](docs/SCHEMA_V0_2.md): how a paper is read and
+- [docs/PROCEDURE.md](docs/PROCEDURE.md), [docs/SCHEMA_V0_3.md](docs/SCHEMA_V0_3.md), and [docs/SCHEMA_V0_2.md](docs/SCHEMA_V0_2.md): how a paper is read and
   written down.
 - [docs/SPONSORS.md](docs/SPONSORS.md): beta sponsorship rules, editorial independence, and disclosure.
 

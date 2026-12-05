@@ -53,7 +53,7 @@ from typing import Any
 
 from a4b.compiler import disease_query  # must precede pyarrow
 from a4b.imports import LAYERS, STRICTNESS, normalise_curie, strictest
-from a4b.normaliser import MODEL_WIDE_DELIVERY, check_unique_paper_ids, entry_version, report, view_entry
+from a4b.normaliser import CURRENT_VERSIONS, MODEL_WIDE_DELIVERY, check_unique_paper_ids, entry_version, report, view_entry
 from a4b.registry import Registry, find_repo_root
 from a4b.schema_v02 import GENE_KINDS, MIGRATION_MARKER, fixed_list
 from a4b.schema_validator import load_and_validate
@@ -181,7 +181,7 @@ def load_entries(papers_root: str | Path, reg: Registry | None = None) -> list[d
     repo = find_repo_root()
     entries = []
     for p in paper_files:
-        if entry_version(p.parent) == "0.2":
+        if entry_version(p.parent) in CURRENT_VERSIONS:
             entries.append(view_entry(p.parent, reg, repo))
             continue
         view_doc, _ = load_v01_entry(p.parent, repo)

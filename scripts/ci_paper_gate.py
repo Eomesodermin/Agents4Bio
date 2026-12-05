@@ -1243,10 +1243,17 @@ def run_check(
         if parsed_dups:
             return result("fail", cls.pmcid, parsed_dups, mode=cls.kind)
 
-    # Format 0.2, identifiers, provenance, contributor, access_status rules
+    # Format 0.3, identifiers, provenance, contributor, access_status rules
     meta_problems: list[str] = []
-    if paper_doc.get("schema_version") != "0.2":
-        meta_problems.append(f"schema_version must be '0.2', got {paper_doc.get('schema_version')!r}")
+    if paper_doc.get("schema_version") != "0.3":
+        meta_problems.append(f"schema_version must be '0.3', got {paper_doc.get('schema_version')!r}")
+    for doc_key in ("experiments", "claims"):
+        sub_doc = docs.get(doc_key)
+        if isinstance(sub_doc, dict) and sub_doc.get("schema_version") != "0.3":
+            meta_problems.append(
+                f"{doc_key}.yaml schema_version must be '0.3', got {sub_doc.get('schema_version')!r} "
+                "(mixed 0.2/0.3 folders are refused; rewrite the whole folder as '0.3')"
+            )
     if paper_doc.get("paper_id") != cls.pmcid or paper_doc.get("pmcid") != cls.pmcid:
         meta_problems.append(f"paper_id and pmcid must both equal {cls.pmcid!r}")
     if paper_doc.get("access_status") not in ALLOWED_ACCESS_STATUSES:

@@ -25,12 +25,12 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from a4b import paper_text, site  # noqa: E402
+from a4b import paper_check_v02, paper_text, site  # noqa: E402
 from a4b._sqlite import sqlite3  # noqa: E402
 from a4b.check_paper import STORED_V01_FLAG  # noqa: E402
 from a4b.checker import check_paper_dir  # noqa: E402
 from a4b.cli import main  # noqa: E402
-from a4b.compiler import compile_map, dataset_ids_seen, normal_claim_rows  # noqa: E402
+from a4b.compiler import compile_map, dataset_ids_seen, method_performance_rows, normal_claim_rows  # noqa: E402
 from a4b.disease_view import load_entries  # noqa: E402
 from a4b.normaliser import NORMALISED, NOT_NORMALISED, VERSIONS, entry_version, read_entry  # noqa: E402
 from a4b.registry import Registry  # noqa: E402
@@ -39,7 +39,9 @@ FIX = REPO_ROOT / "tests" / "fixtures" / "format_versions"
 V01 = FIX / "0.1"
 V01_ENTRY = V01 / "papers" / "PMC1072" / "PMC10724693"
 V02_ENTRY = FIX / "0.2" / "papers" / "PMC0000" / "PMC0000001"
+V03_ENTRY = FIX / "0.3" / "papers" / "PMC0000" / "PMC0000003"
 LATER = [v for v in VERSIONS if v != "0.1"]
+NEWEST = VERSIONS[-1]
 RULE = ("A change to how a released format version is read needs a version bump, or an upgrade step applied when an "
         "entry is read; see docs/FORMAT_VERSIONS.md.")
 # The entries under papers/ stored in a version older than the current one; every other entry is in the current one.
@@ -180,9 +182,25 @@ def test_v01_claims_are_left_out_of_the_claims_map_and_counted(reg: Registry) ->
 @pytest.mark.parametrize("version", LATER)
 @guarded
 def test_check_paper_passes_with_the_fixture_text(capsys: pytest.CaptureFixture[str], version: str) -> None:
-    code, out = check_paper(capsys, str(frozen_entry(version)), "--text", str(FIX / version / "paper.txt"), "--json")
-    result = json.loads(out)
-    assert (code, result["result"], result["errors"], result["marks"]) == (0, "passed", [], [])
+    if version == NEWEST:
+        code, out = check_paper(capsys, str(frozen_entry(version)), "--text", str(FIX / version / "paper.txt"), "--json")
+        result = json.loads(out)
+        assert (code, result["result"], result["errors"], result["marks"]) == (0, "passed", [], [])
+    else:
+        code, out = check_paper(capsys, str(frozen_entry(version)), "--text", str(FIX / version / "paper.txt"), "--json")
+        refused = json.loads(out)
+        assert code == 1 and refused["result"] == "refused"
+        result = paper_check_v02.check_entry(
+            frozen_entry(version), text_file=FIX / version / "paper.txt", fetch=False, allow_older_v02=True
+        )
+        assert (result["result"], result["errors"], result["marks"]) == ("passed", [], [])
+
+
+@guarded
+def test_v03_method_rows_are_the_frozen_ones(reg: Registry) -> None:
+    entry = read_entry(V03_ENTRY, reg, REPO_ROOT)
+    expected = json.loads((FIX / "0.3" / "expected_method_rows.json").read_text(encoding="utf-8"))
+    assert method_performance_rows(entry) == expected
 
 
 @pytest.mark.parametrize("version", LATER)
@@ -215,17 +233,17 @@ def test_claims_are_on_the_claims_map(reg: Registry, version: str) -> None:
 # Unknown versions
 
 NEXT = f"0.{int(VERSIONS[-1].split('.')[1]) + 1}"
-UNKNOWN = {"next_version": f'schema_version: "{NEXT}"\n', "number_0.2": "schema_version: 0.2\n", "missing": ""}
+UNKNOWN = {"next_version": f'schema_version: "{NEXT}"\n', "number_newest": f"schema_version: {NEWEST}\n", "missing": ""}
 
 
 def with_version(tmp_path: Path, line: str) -> tuple[Path, Path]:
     root = tmp_path / "papers"
-    entry = root / "PMC0000" / "PMC0000001"
-    shutil.copytree(V02_ENTRY, entry)
+    entry = root / "PMC0000" / "PMC0000003"
+    shutil.copytree(V03_ENTRY, entry)
     paper = entry / "paper.yaml"
     text = paper.read_text(encoding="utf-8")
-    assert text.count('schema_version: "0.2"\n') == 1
-    paper.write_text(text.replace('schema_version: "0.2"\n', line), encoding="utf-8")
+    assert text.count(f'schema_version: "{NEWEST}"\n') == 1
+    paper.write_text(text.replace(f'schema_version: "{NEWEST}"\n', line), encoding="utf-8")
     return root, entry
 
 
@@ -241,11 +259,11 @@ def test_an_unknown_version_fails_loudly_where_the_map_reads(reg: Registry, tmp_
 
 
 @guarded
-def test_check_paper_refuses_the_number_0_2_in_the_v02_check(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    _, entry = with_version(tmp_path, UNKNOWN["number_0.2"])
+def test_check_paper_refuses_the_number_0_3_in_the_current_check(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    _, entry = with_version(tmp_path, UNKNOWN["number_newest"])
     code, out = check_paper(capsys, str(entry))
     assert code == 1
-    assert out.splitlines() == ['FORMAT  schema_version is the number 0.2; write it in quotes: schema_version: "0.2"',
+    assert out.splitlines() == [f'FORMAT  schema_version is the number {NEWEST}; write it in quotes: schema_version: "{NEWEST}"',
                                 "RESULT: refused (1 problem(s))"]
 
 
@@ -254,7 +272,7 @@ def test_check_paper_refuses_the_next_version(tmp_path: Path, capsys: pytest.Cap
     _, entry = with_version(tmp_path, UNKNOWN["next_version"])
     code, out = check_paper(capsys, str(entry))
     assert code == 1
-    refusal = f"paper.yaml: schema_version is '{NEXT}'; a new entry states schema_version: \"0.2\""
+    refusal = f"paper.yaml: schema_version is '{NEXT}'; a new entry states schema_version: \"{NEWEST}\""
     assert out.splitlines() == [f"FORMAT  {refusal}", "RESULT: refused (1 problem(s))"]
 
 

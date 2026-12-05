@@ -14,6 +14,7 @@ them; every rule that does not involve an unknown value still applies to it.
 
 from __future__ import annotations
 
+import copy
 from functools import lru_cache
 import itertools
 import json
@@ -87,7 +88,46 @@ def _validators(schema_dir: str) -> dict[str, Any]:
 
 def _schema_dir(repo_root: Path | None) -> str:
     root = repo_root if repo_root is not None else find_repo_root(Path(__file__).resolve())
-    return str((root / "schema" / "v0.2").resolve())
+    return str((root / "schema" / "v0.3").resolve())
+
+
+def is_method_performance_claim(claim: Any) -> bool:
+    """Whether a claim dict is a format 0.3 method_performance claim."""
+    return isinstance(claim, dict) and claim.get("claim_kind") == "method_performance"
+
+
+def check_uniform_schema_version(entry: dict[str, Any]) -> list[str]:
+    """Refuse an entry whose files do not all state the same schema_version (e.g. mixed 0.2/0.3)."""
+    versions = {
+        name: doc.get("schema_version")
+        for name, doc in entry.items()
+        if isinstance(doc, dict) and "schema_version" in doc
+    }
+    unique = {repr(v) for v in versions.values()}
+    if len(unique) <= 1:
+        return []
+    detail = ", ".join(f"{name}.yaml={versions[name]!r}" for name in ENTRY_FILES if name in versions)
+    return [f"entry: mixed schema_version across files ({detail}); all files in a paper folder must use the same schema_version"]
+
+
+def upgrade_v02_to_v03(docs: dict[str, Any]) -> dict[str, Any]:
+    """Lossless in-memory upgrade from a uniform format 0.2 entry dict to format 0.3.
+
+    Never mutates the caller's dict or files on disk. If files have mixed schema_version values,
+    returns a deep copy unchanged so validation refuses the mixed folder loudly.
+    """
+    out = copy.deepcopy(docs)
+    present_dicts = [doc for doc in out.values() if isinstance(doc, dict)]
+    if not present_dicts or not all(doc.get("schema_version") == "0.2" for doc in present_dicts):
+        return out
+    for doc in present_dicts:
+        doc["schema_version"] = "0.3"
+    claims_doc = out.get("claims")
+    if isinstance(claims_doc, dict) and isinstance(claims_doc.get("claims"), list):
+        for claim in claims_doc["claims"]:
+            if isinstance(claim, dict) and "claim_kind" not in claim:
+                claim["claim_kind"] = "biological"
+    return out
 
 
 def _path(parts: Any) -> str:
@@ -344,6 +384,12 @@ def _iter_entity_tree(node: Any, path: list[Any]) -> Iterator[tuple[list[Any], d
 def _iter_claim_entities(claim: dict[str, Any], idx: int) -> Iterator[tuple[list[Any], dict[str, Any]]]:
     """Yield participant entities strictly from participant-bearing fields of a claim."""
     base = ["claims", idx]
+    if is_method_performance_claim(claim):
+        task = claim.get("task")
+        if isinstance(task, dict):
+            for key in ("outcome_ref", "target_entity"):
+                yield from _iter_entity_tree(task.get(key), [*base, "task", key])
+        return
     for key in ("subject", "object"):
         yield from _iter_entity_tree(claim.get(key), [*base, key])
     for j, cond in enumerate(claim.get("conditions", [])):
@@ -652,6 +698,108 @@ def check_discrepancies(claims_doc: dict[str, Any]) -> list[str]:
     return errors
 
 
+def _check_p_value_field(p: Any, field_name: str, path_prefix: str) -> list[str]:
+    if p is None:
+        return []
+    relations = ("below", "equal", "above")
+    structured = (
+        isinstance(p, dict)
+        and set(p) == {"value", "relation"}
+        and _is_number(p["value"])
+        and p["relation"] in relations
+    )
+    value = p["value"] if structured else p
+    if not (_is_number(p) or structured):
+        return [
+            f"{path_prefix}.{field_name}: a p value is a number, or {{value, relation}} with relation "
+            f"{', '.join(relations)}"
+        ]
+    if not _is_finite(value):
+        return [f"{path_prefix}.{field_name}: {value!r} is not a finite number"]
+    if not 0 <= value <= 1:
+        return [f"{path_prefix}.{field_name}: a p value must be between 0 and 1, got {value}"]
+    if structured and (value, p["relation"]) in ((0, "below"), (1, "above")):
+        return [
+            f"{path_prefix}.{field_name}: no p value is {p['relation']} {value}; write the value the paper prints "
+            "with its relation, such as {value: 0.001, relation: below}"
+        ]
+    return []
+
+
+def check_method_performance_claims(claims_doc: dict[str, Any]) -> list[str]:
+    """Cross-field checks on format 0.3 method_performance claims: finite metrics, p_value/p_adjust bounds,
+    confidence intervals, and consistency between metrics and comparison_outcome given higher_is_better."""
+    errors: list[str] = []
+    for i, claim in enumerate(claims_doc.get("claims", [])):
+        if not is_method_performance_claim(claim):
+            continue
+        metrics = claim.get("metrics") or []
+        dirs: list[str] = []
+        for j, metric in enumerate(metrics):
+            if not isinstance(metric, dict):
+                continue
+            mpath = f"$.claims[{i}].metrics[{j}]"
+            for num_key in ("method_value", "comparator_value", "delta"):
+                val = metric.get(num_key)
+                if isinstance(val, float) and not math.isfinite(val):
+                    errors.append(f"{mpath}.{num_key}: {val!r} is not a finite number")
+            for p_key in ("p_value", "p_adjust"):
+                if p_key in metric:
+                    errors += _check_p_value_field(metric[p_key], p_key, mpath)
+            unc = metric.get("uncertainty")
+            if isinstance(unc, dict):
+                for s_key in ("sd", "se"):
+                    val = unc.get(s_key)
+                    if isinstance(val, float) and not math.isfinite(val):
+                        errors.append(f"{mpath}.uncertainty.{s_key}: {val!r} is not a finite number")
+                ci = unc.get("ci")
+                if isinstance(ci, dict):
+                    if all(_is_number(v) and _is_finite(v) for v in ci.values()):
+                        if ci["low"] > ci["high"]:
+                            errors.append(
+                                f"{mpath}.uncertainty.ci: low ({ci['low']}) must be less than or equal to high ({ci['high']})"
+                            )
+                        level = ci.get("level")
+                        if level is not None:
+                            if not 0 < level < 100:
+                                errors.append(
+                                    f"{mpath}.uncertainty.ci.level: a confidence level is a percentage above 0 and below 100, such as 95"
+                                )
+                            elif level <= 1:
+                                errors.append(
+                                    f"{mpath}.uncertainty.ci.level: a confidence level is a percentage: a 95% interval has level 95, not 0.95"
+                                )
+            mv = metric.get("method_value")
+            cv = metric.get("comparator_value")
+            hib = metric.get("higher_is_better")
+            if _is_number(mv) and _is_number(cv) and _is_finite(mv) and _is_finite(cv) and isinstance(hib, bool):
+                if mv == cv:
+                    dirs.append("equal")
+                elif (mv > cv) == hib:
+                    dirs.append("better")
+                else:
+                    dirs.append("worse")
+        outcome = claim.get("comparison_outcome")
+        if dirs:
+            non_eq = {d for d in dirs if d != "equal"}
+            if non_eq == {"better", "worse"} and outcome != "mixed":
+                errors.append(
+                    f"$.claims[{i}].comparison_outcome: metrics disagree in direction (some favor method, some favor "
+                    f"comparator), so comparison_outcome must be 'mixed', not {outcome!r}"
+                )
+            elif outcome == "outperforms" and "better" not in dirs:
+                errors.append(
+                    f"$.claims[{i}].comparison_outcome: comparison_outcome is 'outperforms' but no comparative metric "
+                    "favors method given higher_is_better"
+                )
+            elif outcome == "underperforms" and "worse" not in dirs:
+                errors.append(
+                    f"$.claims[{i}].comparison_outcome: comparison_outcome is 'underperforms' but no comparative metric "
+                    "favors comparator given higher_is_better"
+                )
+    return errors
+
+
 def _claims_post_checks(claims_doc: dict[str, Any], repo_root: Path | None) -> list[str]:
     return (
         check_unique_claim_ids(claims_doc)
@@ -662,6 +810,7 @@ def _claims_post_checks(claims_doc: dict[str, Any], repo_root: Path | None) -> l
         + check_reported_stats_finite(claims_doc)
         + check_reported_stats_keys(claims_doc)
         + check_direction_not_stated(claims_doc)
+        + check_method_performance_claims(claims_doc)
         + check_discrepancies(claims_doc)
     )
 
@@ -698,10 +847,14 @@ def entry_marks(entry: dict[str, Any], repo_root: Path | None = None) -> list[tu
     claims = entry["claims"]["claims"]
     by_key: dict[str, list[dict[str, Any]]] = {}
     for claim in claims:
+        if is_method_performance_claim(claim):
+            continue
         if claim["predicate"] in association:
             by_key.setdefault(association_key(claim, repo_root), []).append(claim)
     marks = []
     for claim in claims:
+        if is_method_performance_claim(claim):
+            continue
         cid, predicate = claim["claim_id"], claim["predicate"]
         comparison = claim.get("comparison")
         if claim["asserted_strength"] == "causal" and predicate not in effect:
@@ -900,6 +1053,8 @@ def _check_entity_in_registry(
     a host, or else the participant's own taxon."""
     tid = entity.get("id")
     kind = entity.get("kind")
+    if kind == "method":
+        return [f"{path_str}.kind: 'method' is allowed only on method_performance claim method/comparator fields"]
     if tid is None or kind in ("gene_set", "organism"):
         return []
     taxon = default_taxon or entity.get("taxon")
@@ -945,6 +1100,11 @@ def _check_claims_registry(
             ctx = contexts.get(claim.get("context_id", ""))
             if ctx is not None and "host_taxon" not in ctx:
                 default_taxon = ctx.get("taxon")
+        if is_method_performance_claim(claim):
+            assay_ref = (claim.get("task") or {}).get("assay_ref")
+            if isinstance(assay_ref, str) and not assay_ref.startswith("UNRESOLVED:") and assay_ref != MIGRATION_MARKER:
+                if not reg.exists(assay_ref, {"assay"}):
+                    errors.append(f"{prefix}$.claims[{i}].task.assay_ref: {assay_ref!r} is not an assay in the registry")
         for path, ent in _iter_claim_entities(claim, i):
             errors += _check_entity_in_registry(ent, f"{prefix}{_path(path)}", reg, default_taxon)
     return errors
@@ -1041,6 +1201,9 @@ def validate_entry_docs(
     is None; only ``skip_registry=True`` leaves them unchecked. migrated_from and the migration marker are refused
     unless allow_migration_markers is True.
     """
+    mixed = check_uniform_schema_version(entry)
+    if mixed:
+        return mixed
     errors = []
     found = [] if allow_migration_markers else contributor_marker_errors(entry, "entry", repo_root)
     found += _schema_errors(entry, "entry", repo_root)
@@ -1080,6 +1243,13 @@ def validate_entry(
                 problems.append(f"{name}.yaml: invalid YAML: {exc}")
         elif name != "links":
             problems.append(f"{name}.yaml: missing")
-    return problems or validate_entry_docs(
+    if problems:
+        return problems
+    mixed = check_uniform_schema_version(entry)
+    if mixed:
+        return mixed
+    if isinstance(entry.get("paper"), dict) and entry["paper"].get("schema_version") == "0.2":
+        entry = upgrade_v02_to_v03(entry)
+    return validate_entry_docs(
         entry, repo_root, reg=reg, skip_registry=skip_registry, allow_migration_markers=allow_migration_markers
     )

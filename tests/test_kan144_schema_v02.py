@@ -47,7 +47,10 @@ def _load(path: Path) -> Any:
 
 
 def _entry() -> dict[str, Any]:
-    return {name: _load(VALID / f"{name}.yaml") for name in FILES}
+    docs = {name: _load(VALID / f"{name}.yaml") for name in FILES}
+    for doc in docs.values():
+        doc["schema_version"] = "0.3"
+    return docs
 
 
 def _added_paths(written: Any, full: Any, prefix: str = "") -> set[str]:
@@ -169,7 +172,10 @@ def test_refused_for_the_stated_reason_alone(change: dict[str, Any]) -> None:
     errors = validate_entry_docs(_changed_entry(change), allow_migration_markers=change.get("mode") == "migration")
     where, reason = change["error"]
     assert len(errors) == 1, errors
-    assert errors[0].startswith(where + ":") and reason in errors[0], errors
+    if change["rule"] == "every file states version 0.2":
+        assert "mixed schema_version" in errors[0], errors
+    else:
+        assert errors[0].startswith(where + ":") and reason in errors[0], errors
 
 
 @pytest.mark.parametrize("change", REFUSALS["accept"], ids=[c["rule"] for c in REFUSALS["accept"]])
@@ -184,7 +190,7 @@ def test_every_schema_reason_has_a_refusal_fixture() -> None:
 
 
 def test_single_file_errors_carry_the_path() -> None:
-    paper = _load(VALID / "paper.yaml")
+    paper = _entry()["paper"]
     paper["year"] = "2026"
     assert validate(paper, "paper") == ["$.year: '2026' is not of type 'integer'"]
 
@@ -771,19 +777,19 @@ MARKER_REASON = "is written only by the migration; a contributor's entry never h
 
 def test_contributor_entry_refuses_markers_at_every_entry_point(tmp_path: Path) -> None:
     marker = migration_marker()
-    paper = _load(VALID / "paper.yaml")
+    paper = _entry()["paper"]
     paper["migrated_from"] = "0.1"
     assert validate(paper, "paper") == [
         "$.migrated_from: only the migration sets migrated_from; a contributor's entry never holds it"
     ]
     assert validate(paper, "paper", allow_migration_markers=True) == []
 
-    claims = _load(VALID / "claims.yaml")
+    claims = _entry()["claims"]
     claims["claims"][0]["comparison"] = marker
     assert validate(claims, "claims") == [f"$.claims[0].comparison: {marker!r} {MARKER_REASON}"]
     assert validate(claims, "claims", allow_migration_markers=True) == []
 
-    exp = _load(VALID / "experiments.yaml")
+    exp = _entry()["experiments"]
     exp["contexts"][0]["taxon"] = marker
     assert validate(exp, "experiments") == [f"$.contexts[0].taxon: {marker!r} {MARKER_REASON}"]
 

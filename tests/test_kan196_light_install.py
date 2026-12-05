@@ -103,6 +103,7 @@ def _make_mini_repo(root: Path, *, with_taxonomy_file: bool = False) -> tuple[Pa
         manifest["taxonomy"] = {"file": "registry_v1_taxonomy.jsonl.gz", "sha256": ext_tax_sha}
     (reg_dir / "registry_v1_sources.yaml").write_text(yaml.safe_dump(manifest), encoding="utf-8")
     shutil.copytree(REPO_ROOT / "schema" / "v0.2", root / "schema" / "v0.2")
+    shutil.copytree(REPO_ROOT / "schema" / "v0.3", root / "schema" / "v0.3")
     return reg_dir, ext_tax_dir
 
 
@@ -165,9 +166,12 @@ def test_lightweight_modules_import_without_dataset_deps() -> None:
 
 
 def _make_v02_entry_and_text(repo: Path, text_file: Path) -> tuple[Path, list[str]]:
-    """Copy the v0.2 fixture into repo/papers and write a matching paper text file."""
+    """Copy the v0.2 fixture into repo/papers upgraded to 0.3 and write a matching paper text file."""
     entry_dir = repo / "papers" / "PMC0000" / "PMC0000001"
     shutil.copytree(REPO_ROOT / "tests" / "fixtures" / "format_versions" / "0.2" / "papers" / "PMC0000" / "PMC0000001", entry_dir)
+    for fname in ("paper.yaml", "experiments.yaml", "claims.yaml"):
+        p = entry_dir / fname
+        p.write_text(p.read_text(encoding="utf-8").replace('schema_version: "0.2"', 'schema_version: "0.3"'), encoding="utf-8")
     claims_doc = yaml.safe_load((entry_dir / "claims.yaml").read_text(encoding="utf-8"))
     quotes = [c["locator"]["quote"] for c in claims_doc["claims"] if "quote" in c.get("locator", {})]
     for c in claims_doc["claims"]:

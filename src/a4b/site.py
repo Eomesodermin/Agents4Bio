@@ -35,7 +35,7 @@ from a4b.disease_view import GENE_ORDER_BASIS, NO_GENE_OBSERVED, OBSERVED, disea
 
 _REAL_DISEASE_VIEW = disease_view
 from a4b.imports import load_licence_table, normalise_curie
-from a4b.normaliser import check_unique_paper_ids, entry_version, read_entry, view_from_entry
+from a4b.normaliser import CURRENT_VERSIONS, check_unique_paper_ids, entry_version, read_entry, view_from_entry
 from a4b.paper_search import reuse_licence
 from a4b.registry import Registry, find_repo_root
 from a4b.schema_v02 import ENTRY_FILES as V02_ENTRY_FILES, REGISTRY_TYPE_BY_KIND, fixed_list
@@ -2026,7 +2026,7 @@ def _read_v02_and_v01(papers_root: Path, reg: Registry) -> tuple[list[dict[str, 
     entries, left_out, v01_ids = [], [], []
     repo = find_repo_root()
     for p in sorted(papers_root.rglob("paper.yaml")):
-        if entry_version(p.parent) == "0.2":
+        if entry_version(p.parent) in CURRENT_VERSIONS:
             entries.append(read_entry(p.parent, reg, repo))
         else:
             doc = yaml.safe_load((p.parent / "claims.yaml").read_text(encoding="utf-8"))
@@ -2107,7 +2107,7 @@ def contributor_points(entries: list[dict[str, Any]], entries_left_out: int = 0)
         key = _entry_contributor_key(entry)
         group = key.casefold() if key is not None else None
         display_names.setdefault(group, key)
-        n_claims = len(entry["claims"])
+        n_claims = len(entry["claims"]) + len(entry.get("method_performance_claims", []))
         cur = tallies.setdefault(group, [0, 0, 0])
         cur[0] += 1
         cur[1] += n_claims
@@ -2155,7 +2155,7 @@ def contributor_profiles(entries: list[dict[str, Any]], papers_root: Path | None
         raw_title = paper_doc.get("title")
         title = _clean_title(raw_title) if isinstance(raw_title, str) and raw_title.strip() else "untitled paper"
         year = paper_doc.get("year") if isinstance(paper_doc.get("year"), int) else None
-        n_claims = len(entry["claims"])
+        n_claims = len(entry["claims"]) + len(entry.get("method_performance_claims", []))
         pts = _entry_points(n_claims)
         entry_rel = _entry_rel_path(entry.get("dir"), resolved_root)
         prof = groups.setdefault(
@@ -2240,7 +2240,7 @@ def _load_site_entries(papers_root: Path, reg: Registry) -> dict[str, Any]:
                 fpath = entry_dir / f"{name}.yaml"
                 if fpath.is_symlink():
                     raise ValueError(f"{fpath} is a symbolic link, not a regular file")
-            if version == "0.2":
+            if version in CURRENT_VERSIONS:
                 read_doc = read_entry(entry_dir, reg, repo)
                 _entry_contributor_key({"dir": str(entry_dir), "paper_id": read_doc["paper_id"], "paper": read_doc["paper"]})
                 view_doc = view_from_entry(read_doc)
