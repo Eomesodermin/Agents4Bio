@@ -303,7 +303,8 @@ def test_pages_workflow_pinned_and_guarded() -> None:
         for step in job["steps"]:
             if "uses" in step:
                 assert sha_pin_re.fullmatch(step["uses"]), f"pages.yml unpinned action {step['uses']!r}"
-    assert "for attempt in 1 2 3" in raw
+    assert "fetch_open_targets_slice.py" not in raw
+    assert "scripts/verify_ot_slice.py" in raw
 
 
 def test_codeowners_covers_tooling_paths() -> None:
