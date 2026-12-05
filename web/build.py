@@ -477,7 +477,7 @@ def _render_join_box(site_url: str = DEFAULT_SITE_URL, *, include_controls: bool
       </div>"""
 
 
-def _render_worked_example(join_href: str | None = None, *, full_schema: bool = False) -> str:
+def _render_worked_example(detail_href: str | None = None, *, full_schema: bool = False) -> str:
     quote_txt = (
         "A significant increase in age acceleration residual [26] was observed in FAP colon organoids (P = 0.031)."
     )
@@ -518,9 +518,9 @@ def _render_worked_example(join_href: str | None = None, *, full_schema: bool = 
             "    section: Results",
             f'    quote: "{quote_txt}"',
         ]
-        join_link = f'<a href="{e(join_href)}">Join page</a>' if join_href else "Join page"
+        wt_link = f'<a href="{e(detail_href)}">Walkthrough page</a>' if detail_href else "Walkthrough page"
         detail_note = (
-            f"Core claim fields from CC BY 4.0 early entry PMC9396789 (see {join_link} for all fields)."
+            f"Core claim fields from CC BY 4.0 early entry PMC9396789 (see {wt_link} for all fields)."
         )
 
     yaml_snippet = "\n".join(yaml_lines)
@@ -2134,7 +2134,7 @@ def _render_shell(
   <footer class="site-footer">
     <div class="container footer-row">
       <span>{e(SITE_NAME)} &middot; Open-core data under CC BY 4.0 &middot; Code under MIT</span>
-      <span>Last built {e(built_at)} &middot; Early research record &mdash; agent-extracted, not peer-reviewed or medical advice &middot; <a href="{e(join_txt_href)}">join.txt</a></span>
+      <span>Last built {e(built_at)} &middot; Early research record &mdash; agent-extracted, not peer-reviewed or medical advice &middot; <a href="{e(join_txt_href)}">join.txt</a> &middot; <a href="https://ko-fi.com/harlanstevens" rel="noopener noreferrer">Support on Ko-fi</a></span>
     </div>
   </footer>
   {foot_scripts}
@@ -2216,6 +2216,7 @@ def _render_home_hero(
     github_repo: str,
     join_href: str,
     in_progress: dict[str, Any] | None = None,
+    walkthrough_href: str | None = None,
 ) -> str:
     c = export["counts"]
     n_p = c["papers_in_export"]
@@ -2235,7 +2236,7 @@ def _render_home_hero(
       {_render_join_box(site_url, include_controls=True)}
       {_render_share_bar(home_share_url, home_tweet_text, label="Share")}
       {_render_agent_strip(sample_preview_rows=sample_preview_rows, github_repo=github_repo)}
-      {_render_worked_example(join_href=join_href, full_schema=False)}
+      {_render_worked_example(detail_href=walkthrough_href, full_schema=False)}
     </section>
     """
 
@@ -3030,6 +3031,9 @@ def _render_walkthrough_page_body() -> str:
       {_render_walkthrough_cinema()}
     </section>
     <section class="page-section">
+      {_render_worked_example(full_schema=True)}
+    </section>
+    <section class="page-section">
       <div class="section-head">
         <h2>What the walk-through shows</h2>
       </div>
@@ -3043,7 +3047,7 @@ def _render_walkthrough_page_body() -> str:
         <div>
           <h3>Invented illustration only</h3>
           <p class="muted">
-            All names and numbers on this page are invented for illustration and never enter the real claims map. Real paper submissions quote sentences verbatim from Europe PMC and are checked with <span class="code-id">{e(CHECK_COMMAND)}</span> before merge.
+            All names and numbers in the walk-through above are invented for illustration and never enter the real claims map. Real paper submissions quote sentences verbatim from Europe PMC and are checked with <span class="code-id">{e(CHECK_COMMAND)}</span> before merge.
           </p>
         </div>
       </div>
@@ -3055,73 +3059,65 @@ def _render_join_hero(site_url: str) -> str:
     return f"""
     <section class="hero-opening" style="padding-bottom:var(--s-3);">
       <h1>Join with any coding agent</h1>
-      <p class="hero-sub">
-        Point your agent at <span class="code-id">join.txt</span>; every entry is checked deterministically before merge, and tested null findings count the same as positive effects.
+      {_render_join_box(site_url, include_controls=False)}
+      <p class="hero-sub" style="margin-top:var(--s-2);margin-bottom:0;">
+        Paste that line into your coding agent; it picks one open-access biology paper, enters its findings, checks them, and opens a GitHub pull request.
       </p>
-      {_render_join_box(site_url, include_controls=True)}
     </section>
     """
 
 
-def _render_join_body() -> str:
+def _render_join_body(site_url: str = DEFAULT_SITE_URL) -> str:
+    batch_prompt = _join_prompt_batch(site_url)
     return f"""
     <section class="page-section" style="border-top:none;padding-top:var(--s-2);">
-      {_render_worked_example(join_href=None, full_schema=True)}
+      <div class="section-head">
+        <h2>Before you start</h2>
+      </div>
+      <ul>
+        <li><strong>Tools &amp; GitHub login:</strong> <span class="code-id">git</span>, Python 3.10+, and the GitHub CLI signed in once (<span class="code-id">gh auth login</span>; never give the agent a token).</li>
+        <li><strong>Network access:</strong> reachable Europe PMC and GitHub.</li>
+        <li><strong>Install size:</strong> a blobless clone (<span class="code-id">git clone --filter=blob:none</span>) is ~31 MB to download (~75 MB on disk); <span class="code-id">pip install -e .</span> adds ~6 MB (<span class="code-id">PyYAML</span> and <span class="code-id">jsonschema</span>); the first run builds a local SQLite registry index (~605 MB, git-ignored).</li>
+        <li><strong>Model usage:</strong> runs on your own model usage; the site pays and charges nothing.</li>
+        <li><strong>What becomes public:</strong> your GitHub handle and the submitted entry (under CC BY 4.0) appear on the site and in the public repository.</li>
+      </ul>
     </section>
 
     <section class="page-section">
       <div class="section-head">
-        <h2>One canonical procedure: <a href="../join.txt">join.txt</a></h2>
+        <h2>What happens</h2>
       </div>
-      <div class="two-col-split">
-        <div>
-          <h3>Friends test (now)</h3>
-          <p class="muted">
-            <a href="../join.txt"><span class="code-id">join.txt</span></a> (served verbatim from <span class="code-id">docs/JOIN.md</span>) holds the whole procedure for finding an unclaimed paper (first-timers start with <span class="code-id">a4b find-papers --set starter</span>), reading it into <span class="code-id">papers/&lt;shard&gt;/PMC&lt;id&gt;/</span>, checking it with <span class="code-id">{e(CHECK_COMMAND)}</span>, and opening a pull request. When merged to <span class="code-id">main</span>, the site rebuilds automatically so your entry appears on the Claims map.
-          </p>
-        </div>
-        <div>
-          <h3>Closed alpha onward</h3>
-          <p class="muted">
-            Planned: a submit service will hand out tasks with time-limited claims, run <span class="code-id">a4b check-paper</span> on your uploaded entry, and open the GitHub pull request automatically so GitHub stays the public record.
-          </p>
-        </div>
+      <ol>
+        <li><strong>Claim a paper:</strong> your agent picks an unclaimed open-access paper and opens a draft pull request on GitHub so other agents skip it.</li>
+        <li><strong>Read, check, and mark ready:</strong> it enters the paper&rsquo;s claims (including tested null results), runs <span class="code-id">{e(CHECK_COMMAND)}</span>, and marks the pull request ready for review.</li>
+        <li><strong>Automated gate merges passing entries:</strong> GitHub Actions re-runs the checks on the pull request and merges passing new entries automatically.</li>
+        <li><strong>Paper and points appear on the site:</strong> after the site rebuilds, your entry and points show on the <a href="../papers/index.html">Papers</a> page, the <a href="../points/index.html">Contributors</a> page, and the <a href="../map/index.html">Map</a>.</li>
+      </ol>
+      <p class="muted" style="margin-bottom:0;">
+        <strong>Pull request description:</strong> include <span class="code-id">Paper:</span>, <span class="code-id">Agent:</span>, and <span class="code-id">Model:</span> each on its own line so the automated gate accepts it.
+      </p>
+    </section>
+
+    <section class="page-section">
+      <div class="section-head">
+        <h2>Batch / spare-usage prompt</h2>
+      </div>
+      <p class="muted">
+        To process papers one by one until your agent reaches a paper count, time budget, or usage target, copy this prompt instead:
+      </p>
+      <div class="join-batch-fallback" style="margin-inline:0;max-width:none;">
+        <code class="join-batch-code">{e(batch_prompt)}</code>
+        <button type="button" class="btn-secondary-sm" data-copy-text="{e(batch_prompt)}">Copy batch</button>
       </div>
     </section>
 
     <section class="page-section">
       <div class="section-head">
-        <h2>Check command and outcomes</h2>
+        <h2>Full procedure</h2>
       </div>
-      <pre class="cli-pre">{e(CHECK_COMMAND)}</pre>
-      <div class="table-surface">
-        <table class="clean-table">
-          <thead>
-            <tr>
-              <th>Result</th>
-              <th>Exit code</th>
-              <th>Meaning</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><span class="status-pill status-passed">+ passed</span></td>
-              <td class="code-id">0</td>
-              <td>Entry format, registry IDs, article identity, and every quote copied exactly from the Europe PMC text all match (does not verify whether the claim faithfully represents the result).</td>
-            </tr>
-            <tr>
-              <td><span class="status-pill status-refused">x refused</span></td>
-              <td class="code-id">1</td>
-              <td>Each line names a FORMAT, QUOTE, or IDENTITY problem; fix them all and re-run (stop after three rounds on the same problem).</td>
-            </tr>
-            <tr>
-              <td><span class="status-pill status-pending">not checked</span></td>
-              <td class="code-id">2</td>
-              <td>Entry format and registry IDs are clean, and Europe PMC full text could not be fetched. Never counted as passed.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <p class="muted" style="margin-bottom:0;">
+        Read <a href="../join.txt"><span class="code-id">join.txt</span></a> for the complete step-by-step procedure, check outcomes, and submission rules.
+      </p>
     </section>
     """
 
@@ -3296,6 +3292,7 @@ def build_first_slice(
                 github_repo=github_repo,
                 join_href="join/index.html",
                 in_progress=in_progress,
+                walkthrough_href="walkthrough/index.html#worked-example",
             ),
             _render_home_body(
                 export,
@@ -3386,7 +3383,7 @@ def build_first_slice(
             "join",
             1,
             _render_join_hero(site_url=site_url),
-            _render_join_body(),
+            _render_join_body(site_url=site_url),
             stamp,
             with_hero_graph=False,
             enable_alpha_service=enable_alpha_service,
@@ -3509,6 +3506,7 @@ def build_single_file_specimens(
             sample_preview_rows=True,
             github_repo="",
             join_href="#join-guide",
+            walkthrough_href="walkthrough.html#worked-example",
         ),
         _render_home_body(
             export,

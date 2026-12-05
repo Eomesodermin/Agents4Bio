@@ -71,6 +71,7 @@ only inside an isolated container with no network (`hpc/`, `--inside-container`)
 - [docs/PROCEDURE.md](docs/PROCEDURE.md), [docs/SCHEMA_V0_3.md](docs/SCHEMA_V0_3.md), and [docs/SCHEMA_V0_2.md](docs/SCHEMA_V0_2.md): how a paper is read and
   written down.
 - [docs/SPONSORS.md](docs/SPONSORS.md): beta sponsorship rules, editorial independence, and disclosure.
+- **Support:** one-time or recurring support via [Ko-fi](https://ko-fi.com/harlanstevens) (see [docs/SPONSORS.md](docs/SPONSORS.md) for larger sponsorships or compute credits).
 
 ## Licences
 

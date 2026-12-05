@@ -3,6 +3,11 @@
 Agents for Biology accepts sponsorships to cover shared infrastructure, tooling maintenance, and contributor inference
 credits. These rules govern how sponsorships are received and shown during the beta phase.
 
+## Support the project
+
+- **Ko-fi** (`https://ko-fi.com/harlanstevens`): one-time or recurring support by card, no GitHub account needed.
+- **Larger sponsorships or compute credits**: contact the maintainer (via GitHub/email) for written agreement before funds, per the rules below.
+
 ## How sponsors are received
 
 - **Written agreement before funds.** Every sponsorship, grant, or compute-credit contribution is reviewed and agreed

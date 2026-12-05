@@ -1,0 +1,165 @@
+"""KAN-219 (Join page rewrite + worked example on Walkthrough) and KAN-204 (Ko-fi funding wiring)."""
+
+from __future__ import annotations
+
+from pathlib import Path
+import re
+import shutil
+import socket
+import sys
+
+import pytest
+import yaml
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / "src"))
+sys.path.insert(0, str(REPO_ROOT))
+
+from a4b.compiler import compile_edge_views  # noqa: E402
+from a4b.imports import build_open_targets_tables  # noqa: E402
+from a4b.registry import Registry  # noqa: E402
+from a4b.site import export_site_data  # noqa: E402
+import web.build as web_build  # noqa: E402
+
+OT_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan123_open_targets_raw"
+PAPERS_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan129_papers"
+DISEASE = "MONDO:0001734"
+PID = "PMC9900129"
+KOFI_URL = "https://ko-fi.com/harlanstevens"
+
+
+@pytest.fixture(autouse=True)
+def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
+    def refuse(*args: object, **kwargs: object) -> None:
+        raise RuntimeError("tests must not touch the network")
+
+    monkeypatch.setattr(socket.socket, "connect", refuse)
+
+
+@pytest.fixture(scope="module")
+def built_site(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path]:
+    base = tmp_path_factory.mktemp("kan219_site")
+    tables_dir = base / "tables"
+    views_dir = base / "views"
+    papers_root = base / "papers"
+    exp_dir = base / "export"
+    site_dir = base / "dist"
+    spec_dir = base / "specimens"
+
+    build_open_targets_tables(OT_FIXTURE, tables_dir)
+    compile_edge_views(tables_dir, views_dir, combine=["open_core", "share_alike"])
+
+    dest = papers_root / PID
+    shutil.copytree(PAPERS_FIXTURE / PID, dest)
+    doc = yaml.safe_load((dest / "paper.yaml").read_text(encoding="utf-8"))
+    doc["license"] = "CC-BY-4.0"
+    (dest / "paper.yaml").write_text(yaml.safe_dump(doc), encoding="utf-8")
+
+    reg = Registry.load(REPO_ROOT)
+    export_site_data([DISEASE], papers_root, views_dir, exp_dir, include_share_alike=False, reg=reg)
+    web_build.build_first_slice(exp_dir, site_dir, repo_root=REPO_ROOT, site_url="https://agents4bio.com")
+    web_build.build_single_file_specimens(exp_dir, spec_dir, repo_root=REPO_ROOT, site_url="https://agents4bio.com")
+    return site_dir, spec_dir
+
+
+def test_join_page_structure_and_removed_items(built_site: tuple[Path, Path]) -> None:
+    site_dir, _ = built_site
+    join_html = (site_dir / "join" / "index.html").read_text(encoding="utf-8")
+
+    # Unchanged one-line prompt and copy attributes
+    assert 'data-copy-text="Read https://agents4bio.com/join.txt and follow it."' in join_html
+    assert (
+        'data-copy-prompt="Read https://agents4bio.com/join.txt '
+        '(or docs/JOIN.md if that URL cannot be fetched) and follow it."'
+    ) in join_html
+
+    # Required section order: prompt bar -> Before you start -> What happens -> Batch / spare-usage prompt -> Full procedure
+    ordered = [
+        'class="join-command-bar"',
+        "<h2>Before you start</h2>",
+        "<h2>What happens</h2>",
+        "<h2>Batch / spare-usage prompt</h2>",
+        "<h2>Full procedure</h2>",
+    ]
+    positions = [join_html.index(marker) for marker in ordered]
+    assert positions == sorted(positions), f"Join page sections out of order: {positions}"
+
+    # Required checklist & workflow details
+    assert "Python 3.10+" in join_html
+    assert "gh auth login" in join_html
+    assert "Europe PMC and GitHub" in join_html
+    assert "git clone --filter=blob:none" in join_html
+    assert "pip install -e ." in join_html
+    assert "charges nothing" in join_html
+    assert "GitHub handle" in join_html
+    assert "Paper:" in join_html
+    assert "Agent:" in join_html
+    assert "Model:" in join_html
+    assert 'href="../papers/index.html"' in join_html
+    assert 'href="../points/index.html"' in join_html
+    assert 'href="../map/index.html"' in join_html
+    assert 'href="../join.txt"' in join_html
+    assert "data-copy-text=\"Read https://agents4bio.com/join.txt" in join_html
+
+    # Removed items must not appear on the Join page
+    lower = join_html.lower()
+    assert "friends test" not in lower
+    assert "closed alpha onward" not in lower
+    assert "submit service" not in lower
+    assert "exit code" not in lower
+    assert "<table" not in lower
+    assert "copied prompt names" not in lower
+    assert "served verbatim from" not in lower
+    assert "checked deterministically" not in lower
+    assert 'id="worked-example"' not in join_html
+    assert "worked-example-yaml" not in join_html
+
+
+def test_walkthrough_retains_worked_example(built_site: tuple[Path, Path]) -> None:
+    site_dir, spec_dir = built_site
+    for wt_path in (site_dir / "walkthrough" / "index.html", spec_dir / "walkthrough.html"):
+        wt_html = wt_path.read_text(encoding="utf-8")
+        assert 'id="worked-example"' in wt_html
+        assert "worked-example-yaml" in wt_html
+        assert "PMC9396789.c01" in wt_html
+        assert "claim_type: quantitative_result" in wt_html
+        assert "rests_on: text" in wt_html
+
+
+def test_site_footer_includes_kofi_link_across_pages(built_site: tuple[Path, Path]) -> None:
+    site_dir, spec_dir = built_site
+    pages = [
+        site_dir / "index.html",
+        site_dir / "papers" / "index.html",
+        site_dir / "map" / "index.html",
+        site_dir / "walkthrough" / "index.html",
+        site_dir / "desk" / "index.html",
+        site_dir / "points" / "index.html",
+        site_dir / "join" / "index.html",
+        spec_dir / "home.html",
+        spec_dir / "claims_map.html",
+        spec_dir / "walkthrough.html",
+    ]
+    expected_anchor = f'<a href="{KOFI_URL}" rel="noopener noreferrer">Support on Ko-fi</a>'
+    for page in pages:
+        raw = page.read_text(encoding="utf-8")
+        footer_match = re.search(r'<footer class="site-footer">(.*?)</footer>', raw, re.S)
+        assert footer_match is not None, f"missing footer in {page}"
+        assert expected_anchor in footer_match.group(1), f"missing Ko-fi footer link in {page}"
+
+
+def test_funding_yml_and_sponsors_kofi_wiring() -> None:
+    funding_path = REPO_ROOT / ".github" / "FUNDING.yml"
+    assert funding_path.is_file()
+    funding = yaml.safe_load(funding_path.read_text(encoding="utf-8"))
+    assert funding == {"ko_fi": "harlanstevens"}
+    assert "github" not in funding
+
+    sponsors_text = (REPO_ROOT / "docs" / "SPONSORS.md").read_text(encoding="utf-8")
+    assert "## Support the project" in sponsors_text
+    assert KOFI_URL in sponsors_text
+    assert "written agreement before funds" in sponsors_text.lower()
+    assert "github.com/sponsors" not in sponsors_text.lower()
+
+    readme_text = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    assert KOFI_URL in readme_text

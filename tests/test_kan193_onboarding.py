@@ -71,14 +71,19 @@ def test_environment_requirement_and_join_md_fallback(built_site: tuple[Path, Pa
     join_md = (REPO_ROOT / "docs" / "JOIN.md").read_text(encoding="utf-8")
 
     env_line = "Requires a coding agent with terminal access, signed-in GitHub access, and network access to Europe PMC."
-    for html_txt in (home, join_html, home_spec):
+    for html_txt in (home, home_spec):
         assert env_line in html_txt
+        assert "Copied prompt names" in html_txt
+
+    for html_txt in (home, join_html, home_spec):
         assert 'data-copy-text="Read https://example.org/join.txt and follow it."' in html_txt
         assert (
             'data-copy-prompt="Read https://example.org/join.txt '
             '(or docs/JOIN.md if that URL cannot be fetched) and follow it."'
         ) in html_txt
 
+    # KAN-219: Join page removes the visible docs/JOIN.md fallback note while keeping the copied prompt unchanged
+    assert "Copied prompt names" not in join_html
     assert (site_dir / "join.txt").read_text(encoding="utf-8") == join_md
     assert "coding agent with terminal access, signed-in GitHub access, and network access to Europe PMC" in join_md
 
@@ -91,13 +96,15 @@ def test_batch_spare_quota_toggle_and_no_js_fallback(built_site: tuple[Path, Pat
     app_js = (site_dir / "assets" / "app.js").read_text(encoding="utf-8")
     join_md = (REPO_ROOT / "docs" / "JOIN.md").read_text(encoding="utf-8")
 
-    for html_txt in (home, join_html, home_spec):
+    for html_txt in (home, home_spec):
         assert 'role="tablist" aria-label="Agent prompt mode"' in html_txt
         assert 'data-join-mode="single"' in html_txt
         assert 'data-join-mode="batch"' in html_txt
         assert "1 paper" in html_txt
         assert "Batch / spare quota" in html_txt
-        # Visible secondary batch prompt works cleanly even without JS
+
+    for html_txt in (home, join_html, home_spec):
+        # Visible batch prompt works cleanly even without JS
         assert 'class="join-batch-fallback"' in html_txt
         assert "N papers" in html_txt
         assert "time budget" in html_txt
@@ -142,8 +149,10 @@ def test_starter_priority_set_and_first_timer_queue_guidance(
 def test_worked_example_from_cc_by_seed_and_check_caveat(built_site: tuple[Path, Path]) -> None:
     site_dir, spec_dir = built_site
     home = (site_dir / "index.html").read_text(encoding="utf-8")
+    wt_html = (site_dir / "walkthrough" / "index.html").read_text(encoding="utf-8")
     join_html = (site_dir / "join" / "index.html").read_text(encoding="utf-8")
     home_spec = (spec_dir / "home.html").read_text(encoding="utf-8")
+    wt_spec = (spec_dir / "walkthrough.html").read_text(encoding="utf-8")
     join_md = (REPO_ROOT / "docs" / "JOIN.md").read_text(encoding="utf-8")
 
     seed_doc = yaml.safe_load(SEED_CLAIM_FILE.read_text(encoding="utf-8"))
@@ -151,7 +160,7 @@ def test_worked_example_from_cc_by_seed_and_check_caveat(built_site: tuple[Path,
     assert c01["claim_id"] == "PMC9396789.c01"
     quote = c01["locator"]["quote"]
 
-    for html_txt in (home, join_html, home_spec):
+    for html_txt in (home, wt_html, home_spec, wt_spec):
         assert 'id="worked-example"' in html_txt
         assert "PMC9396789.c01" in html_txt
         assert "MONDO:0021055" in html_txt
@@ -161,8 +170,10 @@ def test_worked_example_from_cc_by_seed_and_check_caveat(built_site: tuple[Path,
         assert "verifies format, identifiers, article identity, and quoted text" in html_txt
         assert "whether the claim faithfully represents the result" in html_txt
 
-    # Full v0.2 claim fields are present on the Join page while Home stays compliant with KAN-163 invariants
-    assert "claim_type: quantitative_result" in join_html
-    assert "rests_on: text" in join_html
+    # Full claim fields are present on Walkthrough while Home stays compliant with KAN-163 invariants and Join omits YAML
+    assert "claim_type: quantitative_result" in wt_html
+    assert "rests_on: text" in wt_html
+    assert 'id="worked-example"' not in join_html
+    assert "worked-example-yaml" not in join_html
     assert "verifies format, identifiers, article identity, and" in join_md
     assert "whether the claim faithfully represents the result" in join_md

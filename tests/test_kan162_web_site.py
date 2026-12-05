@@ -379,8 +379,10 @@ def test_home_join_line_agent_strip_hero_graph_and_alpha_gate(
     alpha_home = (alpha_dir / "index.html").read_text(encoding="utf-8")
     assert "Sign in with GitHub" in alpha_home
 
-    # Walkthrough is plain words + bespoke drawn SVG graph map, ZERO YAML / schema keys
-    for page_txt in (home, wt_page):
+    # Walkthrough cinema is plain words + bespoke drawn SVG graph map, ZERO YAML / schema keys
+    assert 'id="worked-example"' in wt_page
+    wt_without_worked_example = wt_page[: wt_page.index('id="worked-example"')]
+    for page_txt in (home, wt_without_worked_example):
         assert 'viewBox="0 0 600 356"' in page_txt
         assert "Kestrelin-1" in page_txt
         assert "Orbulin-B" in page_txt
@@ -407,11 +409,15 @@ def test_home_join_line_agent_strip_hero_graph_and_alpha_gate(
     for text in (join_html,):
         assert "a4b check-paper papers/&lt;shard&gt;/PMC&lt;id&gt;" in text
         assert "../join.txt" in text
-        assert "friends test" in text.lower()
-        assert "submit service" in text.lower()
-        assert "passed" in text
-        assert "refused" in text
-        assert "not checked" in text
+        assert "Before you start" in text
+        assert "What happens" in text
+        assert "Paper:" in text
+        assert "Agent:" in text
+        assert "Model:" in text
+        assert "friends test" not in text.lower()
+        assert "closed alpha onward" not in text.lower()
+        assert "submit service" not in text.lower()
+        assert 'id="worked-example"' not in text
 
     assert "Not available yet" in desk
     assert PID in desk

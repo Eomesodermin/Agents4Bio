@@ -261,6 +261,7 @@ def test_five_wording_cleanups_on_built_pages(built_option_a: tuple[Path, Path, 
     map_html = (site_dir / "map" / "index.html").read_text(encoding="utf-8")
     points_html = (site_dir / "points" / "index.html").read_text(encoding="utf-8")
     desk_html = (site_dir / "desk" / "index.html").read_text(encoding="utf-8")
+    wt_html = (site_dir / "walkthrough" / "index.html").read_text(encoding="utf-8")
     join_html = (site_dir / "join" / "index.html").read_text(encoding="utf-8")
 
     # Cleanup 1: "so far" and "Last updated ..."
@@ -283,7 +284,8 @@ def test_five_wording_cleanups_on_built_pages(built_option_a: tuple[Path, Path, 
 
     # Cleanup 4: Structured claim (YAML) + What the agent submits
     assert "Structured claim (YAML)" in home_html
-    assert "Structured claim (YAML)" in join_html
+    assert "Structured claim (YAML)" in wt_html
+    assert "Structured claim (YAML)" not in join_html
     assert "What the agent submits (4 claims across 2 experiments)" in home_html
 
     # Cleanup 5: desk/index.html href preserved on multipage build
