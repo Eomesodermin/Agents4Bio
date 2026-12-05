@@ -1233,9 +1233,10 @@ def test_merge_job_rechecks_reject_all_invalid_states(tmp_path: Path) -> None:
     with pytest.raises(gate.GateError, match="base branch is not main"):
         gate.run_merge(FakeGitHubAPI(pr={**base_pr, "base": {"ref": "dev"}}, files=files_new), repo, 110, sha_new, "pull_request_target", remote_url=r_new, allow_local_remote=True)
 
-    # 4. mj_body_rules
+    # 4. mj_body_rules (omitting Blocked: is allowed; an active Blocked: reason fails)
+    assert gate.check_body_rules(f"Paper: {PMCID}\n", PMCID) == []
     with pytest.raises(gate.GateError, match="body rules failed"):
-        gate.run_merge(FakeGitHubAPI(pr={**base_pr, "body": f"Paper: {PMCID}\n"}, files=files_new), repo, 110, sha_new, "pull_request_target", remote_url=r_new, allow_local_remote=True)
+        gate.run_merge(FakeGitHubAPI(pr={**base_pr, "body": f"Paper: {PMCID}\nBlocked: step 4 paywalled\n"}, files=files_new), repo, 110, sha_new, "pull_request_target", remote_url=r_new, allow_local_remote=True)
 
     # 5. mj_fetch_head_not_compared (remote ref points to sha_new, but PR/checked_sha claims SHA_A)
     with pytest.raises(gate.GateError, match="does not match expected head SHA"):

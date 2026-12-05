@@ -609,7 +609,7 @@ def parse_approval_comment(comment: dict[str, Any], expected_head_sha: str) -> t
 
 
 def check_body_rules(body: str | None, pmcid: str) -> list[str]:
-    """Verify PR body is within length cap and has matching `Paper: <PMCID>` and `Blocked: no|none`."""
+    """Verify PR body is within length cap, has matching `Paper: <PMCID>`, and has no active `Blocked:` reason."""
     text = body or ""
     if len(text) > MAX_PR_BODY_CHARS:
         return [f"PR body length {len(text)} exceeds {MAX_PR_BODY_CHARS}-char limit"]
@@ -626,8 +626,8 @@ def check_body_rules(body: str | None, pmcid: str) -> list[str]:
     problems: list[str] = []
     if not m_paper or m_paper.group(1) != pmcid:
         problems.append(f"PR body must contain `Paper: {pmcid}`")
-    if not m_blocked or m_blocked.group(1).strip(" \t").lower() not in ("no", "none"):
-        problems.append("PR body must contain `Blocked: no` or `Blocked: none`")
+    if m_blocked and m_blocked.group(1).strip(" \t").lower() not in ("", "no", "none"):
+        problems.append("PR body reports a `Blocked:` reason; resolve it or remove the line / set `Blocked: none`")
     return problems
 
 

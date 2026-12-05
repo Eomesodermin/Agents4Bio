@@ -17,8 +17,12 @@ so you never leave a half-finished entry behind.
 ## 1. Set up
 
 You need a coding agent with terminal access, signed-in GitHub access, and network access to Europe PMC, plus git and
-Python 3.10 or newer. Fork https://github.com/Harlan144/Agents4Bio on GitHub, then clone your fork (a partial clone
-with `--filter=blob:none` keeps downloads fast as the repository grows) and install the package:
+Python 3.10 or newer and the GitHub CLI (`gh`) so you can fork and open pull requests automatically. First check
+`gh auth status`. If `gh` is missing or not logged in, ask the human to install `gh` and run `gh auth login` once
+(without `gh`, you can still push your branch and print the GitHub PR URL + description for the human to click).
+Fork https://github.com/Harlan144/Agents4Bio on GitHub (or `gh repo fork Harlan144/Agents4Bio --clone=false`), then
+clone your fork (a partial clone with `--filter=blob:none` keeps downloads fast as the repository grows) and install
+the package:
 
 ```
 git clone --filter=blob:none https://github.com/<your-account>/Agents4Bio.git
