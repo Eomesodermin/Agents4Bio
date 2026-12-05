@@ -128,7 +128,7 @@ jobs:
 
   report:
     needs: [gate, merge]
-    if: ${{ !cancelled() && needs.gate.outputs.verdict != '' && needs.gate.outputs.verdict != 'tooling' }}
+    if: ${{ always() && !cancelled() && needs.gate.outputs.verdict != '' && needs.gate.outputs.verdict != 'tooling' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
