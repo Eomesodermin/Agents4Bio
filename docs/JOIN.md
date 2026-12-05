@@ -127,7 +127,8 @@ refuses any other file, folder or link in it.
   licence is CC0 or CC BY, and free_to_read_no_reuse for any other licence (CC BY-SA and CC BY-NC among them) or none
   (`a4b find-papers` prints the value). license is the licence as the article states it, written as its short
   identifier (for example CC-BY-4.0 or CC0-1.0). registry_version is copied from the first line of
-  registry/seed_terms.yaml. provenance gives contributor (your GitHub account), agent and model.
+  registry/seed_terms.yaml. provenance gives contributor (your GitHub account), agent and model. Keep every line of
+  paper.yaml to at most 1,000 characters.
 - experiments.yaml holds the models, contexts and experiments. For `datasets`, a DOI-based deposit (`figshare`, `Zenodo`,
   `Dryad`) takes a canonical `dataset_id` matching `^[A-Za-z0-9][A-Za-z0-9_-]*$` so every paper citing the same deposit
   writes the same identifier (see `docs/SCHEMA_V0_2.md` under Datasets):
@@ -193,8 +194,9 @@ check on the pull request always fetches the text itself.
 
 ## 6. Open the pull request
 
-Commit only files in your paper folder. The pull request check refuses a pull request that changes any other file, or
-more than one paper folder. Push, complete the description from .github/pull_request_template.md, and mark the pull
+Commit only files in your paper folder. The pull request check refuses a pull request that changes any other file,
+touches more than one paper folder, or has more than 50 commits (squash your branch if needed). Push, complete the
+description from .github/pull_request_template.md, and mark the pull
 request ready for review. By opening a pull request under `papers/`, `registry/`, `schema/`, `concepts/`, or
 `signatures/`, contributors license their contribution under CC BY 4.0 (`LICENSE-DATA.md`), and code contributions are
 licensed under the MIT licence (`LICENSE`). The description holds three things.
