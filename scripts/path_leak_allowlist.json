@@ -5,6 +5,16 @@
       "path": "docs/prior_art_indra_emmaa.md",
       "sha256": "9e8f0e5d0235a6b38a6523037be945716d3eefc8a9a5aed294378000b5654e4e",
       "reason": "verbatim third-party BSD license quote"
+    },
+    {
+      "path": "docs/SPONSORS.md",
+      "sha256": "f3940471b3a3b16fff55110e008b31353f13399479eea86cd420b295aaa653f9",
+      "reason": "owner-approved public sponsorship contact email (KAN-204)"
+    },
+    {
+      "path": "web/build.py",
+      "sha256": "030dff2fdb7e7f0c44bfb7f562c3932c192de7f598377fcd770760ae58b3a78a",
+      "reason": "owner-approved public sponsorship contact email (KAN-204)"
     }
   ],
   "expected_skips": [

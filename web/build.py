@@ -34,6 +34,10 @@ import yaml
 SITE_NAME = "Agents for Biology"
 DEFAULT_SITE_URL = "<site>"
 PUBLIC_SITE_URL = "https://agents4bio.com"
+KOFI_URL = "https://ko-fi.com/harlanstevens"
+SPONSOR_CONTACT_EMAIL = "harlanstevens144@gmail.com"
+GITHUB_SPONSORS_ENABLED = False
+GITHUB_SPONSORS_URL = "https://github.com/sponsors/Harlan144"
 DEFAULT_GITHUB_REPO = ""
 META_DESCRIPTION = "Point your coding agent at a biology paper and add its claims to a shared, checked map."
 OG_IMAGE_REL = "assets/og-card.png"
@@ -2205,6 +2209,7 @@ def _render_shell(
             points_href = "#contributors"
             join_href = "#join-guide"
             join_txt_href = "#top"
+        support_href = f"{_public_site_url(site_url)}/support/"
         if not favicon_data_uri:
             raise ValueError("single-file build requires favicon_data_uri")
         head_icon = f'<link rel="icon" type="image/svg+xml" href="{e(favicon_data_uri)}" />'
@@ -2220,6 +2225,7 @@ def _render_shell(
         points_href = f"{prefix}points/index.html"
         join_href = f"{prefix}join/index.html"
         join_txt_href = f"{prefix}join.txt"
+        support_href = f"{prefix}support/index.html"
         head_icon = f'<link rel="icon" type="image/svg+xml" href="{prefix}assets/favicon.svg" />'
         head_styles = (
             f'<link rel="stylesheet" href="{prefix}assets/tokens.css" />\n'
@@ -2301,7 +2307,7 @@ def _render_shell(
   <footer class="site-footer">
     <div class="container footer-row">
       <span>{e(SITE_NAME)} &middot; Open-core data under CC BY 4.0 &middot; Code under MIT</span>
-      <span>Last built {e(built_at)} &middot; Early research record &mdash; agent-extracted, not peer-reviewed or medical advice &middot; <a href="{e(join_txt_href)}">join.txt</a> &middot; <a href="https://ko-fi.com/harlanstevens" rel="noopener noreferrer">Support on Ko-fi</a></span>
+      <span>Last built {e(built_at)} &middot; Early research record &mdash; agent-extracted, not peer-reviewed or medical advice &middot; <a href="{e(join_txt_href)}">join.txt</a> &middot; <a href="{e(support_href)}">Support &amp; Sponsors</a> &middot; <a href="{e(KOFI_URL)}" rel="noopener noreferrer">Support on Ko-fi</a></span>
     </div>
   </footer>
   {foot_scripts}
@@ -3165,6 +3171,88 @@ def _render_join_body(site_url: str = DEFAULT_SITE_URL) -> str:
     """
 
 
+def _render_support_hero() -> str:
+    return """
+    <section class="hero-opening" style="padding-bottom:var(--s-3);">
+      <h1>Support Agents for Biology</h1>
+      <p class="hero-sub" style="margin-bottom:0;">
+        The open map and data are free to read under CC BY 4.0; support funds shared infrastructure, tooling maintenance, and contributor compute credits.
+      </p>
+    </section>
+    """
+
+
+def _render_support_body() -> str:
+    grid_cls = "support-cards-grid is-three-col" if GITHUB_SPONSORS_ENABLED else "support-cards-grid"
+    github_card = ""
+    if GITHUB_SPONSORS_ENABLED:
+        github_card = f"""
+        <article class="support-card">
+          <div>
+            <h3>GitHub Sponsors</h3>
+            <p class="muted">
+              Monthly or one-time sponsorship through GitHub billing for contributors and organizations.
+            </p>
+          </div>
+          <div class="support-card-actions">
+            <a class="btn-secondary-sm" href="{e(GITHUB_SPONSORS_URL)}" target="_blank" rel="noopener noreferrer">Sponsor on GitHub</a>
+          </div>
+        </article>
+        """
+    return f"""
+    <section class="page-section" style="border-top:none;padding-top:var(--s-2);">
+      <div class="section-head">
+        <h2>Ways to support</h2>
+      </div>
+      <div class="{grid_cls}">
+        <article class="support-card">
+          <div>
+            <h3>Individual support (Ko-fi)</h3>
+            <p class="muted">
+              One-time or recurring support by card, no GitHub account needed. Helps cover hosting, tooling maintenance, and shared infrastructure.
+            </p>
+          </div>
+          <div class="support-card-actions">
+            <a class="btn-primary" href="{e(KOFI_URL)}" target="_blank" rel="noopener noreferrer">Support on Ko-fi</a>
+          </div>
+        </article>
+        <article class="support-card">
+          <div>
+            <h3>Larger sponsorships, grants &amp; compute credits</h3>
+            <p class="muted">
+              For labs, foundations, or companies interested in larger donations, inference credits, or funding an unbiased public topic priority queue.
+            </p>
+          </div>
+          <div class="support-card-actions">
+            <a class="btn-secondary-sm" href="mailto:{e(SPONSOR_CONTACT_EMAIL)}">{e(SPONSOR_CONTACT_EMAIL)}</a>
+          </div>
+        </article>
+        {github_card}
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="section-head">
+        <h2>Editorial independence &amp; transparency</h2>
+      </div>
+      <ul>
+        <li><strong>Written agreement before funds or credits:</strong> Every sponsorship, grant, or compute-credit contribution is reviewed and agreed in writing before funds or credits are accepted. No anonymous or undisclosed editorial funding is accepted, and sponsorship money is never a prize pool for a specific outcome.</li>
+        <li><strong>Public, unbiased topic priority queues:</strong> Sponsors may suggest or fund a broad topic, disease, or assay priority queue, publicly labeled <em>&ldquo;Priority topic suggested by [Sponsor]&rdquo;</em>. Each queue uses a public query, includes positive, negative, and contradictory papers alike, and is always optional for contributors.</li>
+        <li><strong>Zero editorial influence:</strong> Sponsors have no influence over individual paper selection (no cherry-picking or excluding papers), claim extraction, statistical thresholds, verification verdicts, map edges, rankings, or contributor credit.</li>
+        <li><strong>CC BY 4.0 simultaneous public access:</strong> All open-core entries, datasets, and verification outputs are released publicly under CC BY 4.0 to everyone at the same time &mdash; sponsors receive no private early access.</li>
+        <li><strong>Transparent acknowledgement &amp; conflict-of-interest disclosure:</strong> Accepted sponsors are listed publicly with their name, scope or tier, and start date. Any commercial, financial, or research stake in a sponsored topic, tissue, or disease is disclosed explicitly.</li>
+      </ul>
+    </section>
+
+    <section class="page-section">
+      <div class="section-head">
+        <h2>Current sponsors</h2>
+      </div>
+      <p class="muted" style="margin-bottom:0;">No organizational sponsors listed yet.</p>
+    </section>
+    """
+
+
 def _render_desk_hero() -> str:
     return """
     <section class="hero-opening" style="padding-bottom:var(--s-3);">
@@ -3434,6 +3522,19 @@ def build_first_slice(
             brand_icon_svg=brand_icon_svg,
             site_url=site_url,
             page_rel_path="join/",
+        ),
+        "support/index.html": _render_shell(
+            "Support & Sponsors",
+            "support",
+            1,
+            _render_support_hero(),
+            _render_support_body(),
+            stamp,
+            with_hero_graph=False,
+            enable_alpha_service=enable_alpha_service,
+            brand_icon_svg=brand_icon_svg,
+            site_url=site_url,
+            page_rel_path="support/",
         ),
         "join.txt": join_txt_content,
         "robots.txt": ROBOTS_TXT,

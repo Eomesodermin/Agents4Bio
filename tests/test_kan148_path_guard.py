@@ -1124,7 +1124,11 @@ def test_guard_script_allowlist_and_test_file_contain_zero_forbidden_prefixes_an
 
     # Pin exact committed allowlist entries so no PR can silently append self-allowlist entries without failing tests.
     al_data = json.loads(ALLOWLIST_FILE.read_text(encoding="utf-8"))
-    assert [e["path"] for e in al_data["allowed_lines"]] == ["docs/prior_art_indra_emmaa.md"]
+    assert [e["path"] for e in al_data["allowed_lines"]] == [
+        "docs/prior_art_indra_emmaa.md",
+        "docs/SPONSORS.md",
+        "web/build.py",
+    ]
     expected_skip_paths = {e["path"] for e in al_data["expected_skips"]}
     assert expected_skip_paths == {
         "examples/concepts",
@@ -1276,8 +1280,12 @@ def test_clean_repo_passes_and_reports_allowlisted_skipped_and_not_run() -> None
     assert data["skipped_count"] == len(data["skipped"]) == 11
     assert data["unlisted_skipped_count"] == 0
     assert data["unlisted_skipped"] == []
-    assert data["allowlisted_line_count"] == 1
-    assert data["allowlisted_lines"][0]["path"] == "docs/prior_art_indra_emmaa.md"
+    assert data["allowlisted_line_count"] == 3
+    assert [item["path"] for item in data["allowlisted_lines"]] == [
+        "docs/SPONSORS.md",
+        "docs/prior_art_indra_emmaa.md",
+        "web/build.py",
+    ]
     assert data["stale_allowlist_entries"] == []
     assert data["errors"] == []
     skipped_paths = {item["path"]: item["reason"] for item in data["skipped"]}
@@ -1291,8 +1299,10 @@ def test_clean_repo_passes_and_reports_allowlisted_skipped_and_not_run() -> None
 
     res_text = _run_guard("--git")
     assert res_text.returncode == 0, res_text.stdout + res_text.stderr
+    assert "ALLOWLISTED: docs/SPONSORS.md:" in res_text.stdout
     assert "ALLOWLISTED: docs/prior_art_indra_emmaa.md:" in res_text.stdout
-    assert "allowlisted_lines=1" in res_text.stdout
+    assert "ALLOWLISTED: web/build.py:" in res_text.stdout
+    assert "allowlisted_lines=3" in res_text.stdout
     assert "skipped: examples/concepts (symlink)" in res_text.stdout
     assert "skipped: tests/data/demo_reference/GSE_DEMO_01.rapa_vs_veh_liver.parquet" in res_text.stdout
     assert "not_run: blocked_name_check" in res_text.stdout
