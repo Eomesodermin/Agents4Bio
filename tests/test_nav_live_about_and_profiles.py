@@ -1,0 +1,364 @@
+"""KAN-228: Grouped top navigation, /live/, /about/, /points/#rules, and gamified contributor profiles."""
+
+from __future__ import annotations
+
+from pathlib import Path
+import re
+import socket
+import sys
+
+import pytest
+import yaml
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / "src"))
+sys.path.insert(0, str(REPO_ROOT))
+
+from a4b.compiler import compile_edge_views  # noqa: E402
+from a4b.imports import build_open_targets_tables  # noqa: E402
+from a4b.registry import Registry  # noqa: E402
+from a4b.schema_v02 import validate_entry  # noqa: E402
+from a4b.site import export_site_data  # noqa: E402
+import web.build as web_build  # noqa: E402
+from ot_synth_fixture import SYNTH_DISEASE, with_synth_ot_registry  # noqa: E402
+
+OT_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan123_open_targets_raw"
+DISEASE = SYNTH_DISEASE
+HUMAN = "NCBITaxon:9606"
+
+
+@pytest.fixture(autouse=True)
+def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
+    def refuse(*args: object, **kwargs: object) -> None:
+        raise RuntimeError("tests must not touch the network")
+
+    monkeypatch.setattr(socket.socket, "connect", refuse)
+
+
+@pytest.fixture(scope="module")
+def reg() -> Registry:
+    return with_synth_ot_registry(Registry.load(REPO_ROOT))
+
+
+@pytest.fixture(scope="module")
+def views(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    out = tmp_path_factory.mktemp("kan228_views")
+    build_open_targets_tables(OT_FIXTURE, out / "tables")
+    compile_edge_views(out / "tables", out / "views", combine=["open_core", "share_alike"])
+    return out / "views"
+
+
+def _write_v02_entry(
+    papers_root: Path,
+    paper_id: str,
+    n_claims: int,
+    *,
+    contributor: str,
+    title: str | None = None,
+    year: int = 2025,
+) -> Path:
+    shard = paper_id[:7]
+    dest = papers_root / shard / paper_id
+    dest.mkdir(parents=True, exist_ok=True)
+    head = {"schema_version": "0.2", "paper_id": paper_id}
+    paper_doc: dict = {
+        **head,
+        "registry_version": "2026.12.ensembl-verified-v0.2",
+        "kind": "research",
+        "pmcid": paper_id,
+        "title": title or f"FAKE study on {paper_id}",
+        "year": year,
+        "journal": "FAKE Journal",
+        "access_status": "open_access_reuse",
+        "license": "CC-BY-4.0",
+        "retracted": False,
+        "provenance": {
+            "contributor": contributor,
+            "agent": "fake-agent",
+            "model": "fake-model-1",
+        },
+    }
+    contexts = [
+        {
+            "context_id": "ctx1",
+            "taxon": HUMAN,
+            "anatomy": [{"kind": "anatomy", "label": "FAKE_TISSUE"}],
+            "cell_type": [],
+            "model_system": "human_in_vivo",
+            "sex": "not_reported",
+            "age_or_stage": "not_reported",
+        }
+    ]
+    experiments = (
+        [
+            {
+                "experiment_id": "exp1",
+                "locator": "Figure 1",
+                "assay": "UNRESOLVED:FAKE_ASSAY",
+                "design": "cross_sectional",
+                "context_id": "ctx1",
+                "reported_n": "not_reported",
+                "reported_unit": "not_reported",
+                "data_availability": {"kind": "not_deposited", "accession_or_file": None},
+            }
+        ]
+        if n_claims > 0
+        else []
+    )
+    claims = [
+        {
+            "claim_id": f"c{i + 1:03d}",
+            "subject": {"kind": "rna", "label": f"FAKE_GENE_{i + 1}"},
+            "predicate": "differs_between",
+            "object": {"kind": "disease", "label": "FAKE_DISEASE_A"},
+            "direction": "increase",
+            "comparison": {"type": "two_group", "comparator": {"label": "FAKE_HEALTHY_GROUP"}},
+            "context_id": "ctx1",
+            "significance": "not_reported",
+            "claim_type": "qualitative_result",
+            "asserted_strength": "associational",
+            "author_certainty": "demonstrated",
+            "backed_by": ["exp1"],
+            "rests_on": "text",
+            "locator": {"section": "Results"},
+        }
+        for i in range(n_claims)
+    ]
+
+    (dest / "paper.yaml").write_text(yaml.safe_dump(paper_doc, sort_keys=False), encoding="utf-8")
+    (dest / "experiments.yaml").write_text(
+        yaml.safe_dump({**head, "models": [], "contexts": contexts if n_claims > 0 else [], "experiments": experiments}, sort_keys=False),
+        encoding="utf-8",
+    )
+    (dest / "claims.yaml").write_text(
+        yaml.safe_dump({**head, "claims": claims, "citations": []}, sort_keys=False),
+        encoding="utf-8",
+    )
+    return dest
+
+
+@pytest.fixture(scope="module")
+def built_kan228_site(tmp_path_factory: pytest.TempPathFactory, views: Path, reg: Registry) -> tuple[Path, Path, Path]:
+    base = tmp_path_factory.mktemp("kan228_site")
+    papers_root = base / "papers"
+    # Rank 1: FakeMulti5 (5 papers, 120 claims -> earns First Entry, Field Mapper, Century Claims, Top 3)
+    entries = [
+        _write_v02_entry(papers_root, "PMC0000101", 40, contributor="FakeMulti5", title="FAKE older 2021 study", year=2021),
+        _write_v02_entry(papers_root, "PMC0000102", 20, contributor="FakeMulti5", title="FAKE mid 2023 study", year=2023),
+        _write_v02_entry(papers_root, "PMC0000103", 20, contributor="FakeMulti5", title="FAKE newer 2026 study", year=2026),
+        _write_v02_entry(papers_root, "PMC0000104", 20, contributor="FakeMulti5", title="FAKE 2024 study", year=2024),
+        _write_v02_entry(papers_root, "PMC0000105", 20, contributor="FakeMulti5", title="FAKE 2025 study", year=2025),
+        # Rank 2: dryrun_bot (1 paper, 50 claims -> GitHub link suppressed)
+        _write_v02_entry(papers_root, "PMC0000106", 50, contributor="dryrun_bot", title="FAKE dryrun study", year=2025),
+        # Rank 3: fake-three (1 paper, 10 claims -> Top 3)
+        _write_v02_entry(papers_root, "PMC0000107", 10, contributor="fake-three", title="FAKE third rank study", year=2024),
+        # Rank 4: FakeOnePaper (1 paper, 3 claims -> earns First Entry ONLY, NOT Field Mapper, NOT Top 3)
+        _write_v02_entry(papers_root, "PMC0000108", 3, contributor="FakeOnePaper", title="FAKE single paper study", year=2026),
+    ]
+    for d in entries:
+        assert validate_entry(d, reg=reg) == []
+
+    exp_dir = base / "export"
+    site_dir = base / "dist"
+    spec_dir = base / "specimens"
+    export_site_data([DISEASE], papers_root, views, exp_dir, reg=reg)
+    web_build.build_first_slice(
+        exp_dir,
+        site_dir,
+        repo_root=REPO_ROOT,
+        built_at="2026-12-05 18:00 UTC",
+        site_url="https://agents4bio.com",
+        github_repo="Harlan144/Agents4Bio",
+    )
+    web_build.build_single_file_specimens(
+        exp_dir,
+        spec_dir,
+        repo_root=REPO_ROOT,
+        built_at="2026-12-05 18:00 UTC",
+        site_url="https://agents4bio.com",
+    )
+    return exp_dir, site_dir, spec_dir
+
+
+def test_grouped_nav_active_states_and_app_js_safety(built_kan228_site: tuple[Path, Path, Path]) -> None:
+    _, site_dir, spec_dir = built_kan228_site
+    app_js = (site_dir / "assets" / "app.js").read_text(encoding="utf-8")
+    for forbidden in ("innerHTML", "outerHTML", "insertAdjacentHTML"):
+        assert forbidden not in app_js
+    assert "Escape" in app_js
+    assert ".nav-drop" in app_js
+
+    page_expectations = (
+        ("index.html", None, None),
+        ("map/index.html", "Map", 'href="../map/index.html" class="is-active"'),
+        ("papers/index.html", "Map", 'href="../papers/index.html" class="is-active"'),
+        ("desk/index.html", "Map", 'href="../desk/index.html" class="is-active"'),
+        ("live/index.html", None, 'class="nav-live-link is-active"'),
+        ("points/index.html", "People", 'href="../points/index.html" class="is-active"'),
+        ("contributors/fakeonepaper/index.html", "People", None),
+        ("walkthrough/index.html", "About", 'href="../walkthrough/index.html" class="is-active"'),
+        ("about/index.html", "About", 'href="../about/index.html" class="is-active"'),
+        ("support/index.html", None, 'class="nav-cta nav-cta-support is-active"'),
+        ("join/index.html", None, 'class="nav-cta nav-cta-join is-active"'),
+    )
+    for rel, active_summary, active_link in page_expectations:
+        html_txt = (site_dir / rel).read_text(encoding="utf-8")
+        assert "nav-group-name" not in html_txt
+        nav_m = re.search(r'<nav class="nav-bar" aria-label="Primary">(.*?)</nav>', html_txt, re.S)
+        assert nav_m is not None
+        nav_html = nav_m.group(1)
+        assert nav_html.count('<details class="nav-drop" name="nav-menu">') == 3
+        assert re.findall(r'<summary class="nav-drop-summary[^"]*">([^<]+)</summary>', nav_html) == [
+            "Map",
+            "People",
+            "About",
+        ]
+        assert 'class="nav-live-dot"' in nav_html
+        assert 'class="nav-cta nav-cta-support' in nav_html
+        assert 'class="nav-cta nav-cta-join' in nav_html
+        assert "https://github.com/Harlan144/Agents4Bio/releases/download/map-latest/a4b_map.sqlite" in nav_html
+        assert "points/index.html#rules" in nav_html
+        if active_summary:
+            assert f'<summary class="nav-drop-summary is-active">{active_summary}</summary>' in nav_html
+        if active_link:
+            assert active_link in nav_html
+
+        for attr_val in re.findall(r'(?:src|href)="([^"]+)"', html_txt):
+            if not attr_val.startswith(("https://", "mailto:")):
+                clean_rel = attr_val.split("#", 1)[0]
+                if clean_rel:
+                    assert ((site_dir / rel).parent / clean_rel).resolve().is_file(), f"broken {attr_val!r} in {rel}"
+
+    for spec_name in ("home.html", "claims_map.html", "walkthrough.html"):
+        spec_html = (spec_dir / spec_name).read_text(encoding="utf-8")
+        assert '<details class="nav-drop" name="nav-menu">' in spec_html
+        assert "nav-cta-support" in spec_html and "nav-cta-join" in spec_html
+
+
+def test_live_and_about_pages_and_points_rules_anchor(
+    tmp_path: Path, built_kan228_site: tuple[Path, Path, Path]
+) -> None:
+    exp_dir, site_dir, _ = built_kan228_site
+
+    live_html = (site_dir / "live" / "index.html").read_text(encoding="utf-8")
+    assert '<meta name="robots" content="noindex, nofollow" />' in live_html
+    assert '<meta property="og:url" content="https://agents4bio.com/live/" />' in live_html
+    assert "<h1>Live activity</h1>" in live_html
+    assert 'data-live-feed data-github-repo="Harlan144/Agents4Bio"' in live_html
+    assert "data-live-open-count" in live_html
+    assert "2026-12-05 18:00 UTC" in live_html
+    assert "Recently entered papers (8)" in live_html
+    assert "PMC0000108" in live_html and "FakeOnePaper" in live_html
+
+    # Unconfigured github_repo falls back cleanly on /live/
+    unconf_dir = tmp_path / "dist_unconf"
+    web_build.build_first_slice(exp_dir, unconf_dir, repo_root=REPO_ROOT, github_repo="")
+    unconf_live = (unconf_dir / "live" / "index.html").read_text(encoding="utf-8")
+    assert "Public GitHub repository not configured yet; live open pull requests cannot be checked." in unconf_live
+
+    about_html = (site_dir / "about" / "index.html").read_text(encoding="utf-8")
+    assert '<meta name="robots" content="noindex, nofollow" />' in about_html
+    assert '<meta property="og:url" content="https://agents4bio.com/about/" />' in about_html
+    assert "<h1>About Agents for Biology</h1>" in about_html
+    assert "What Agents for Biology is" in about_html
+    assert "What is checked today vs what comes next" in about_html
+    assert "Open data &amp; licences" in about_html
+    assert "Get involved &amp; report a concern" in about_html
+    assert "CC BY 4.0" in about_html
+    assert "LICENSE-DATA.md" in about_html
+    assert "format" in about_html and "0.3" in about_html
+    assert "a4b_map.sqlite" in about_html
+    assert "https://github.com/Harlan144/Agents4Bio/issues/new?template=paper-concern.yml" in about_html
+    assert "../walkthrough/index.html" in about_html
+    assert "../join.txt" in about_html
+
+    points_html = (site_dir / "points" / "index.html").read_text(encoding="utf-8")
+    assert 'id="rules"' in points_html
+    assert '<span class="rank-pill is-top3">#1</span>' in points_html
+    assert '<span class="rank-pill is-top3">#3</span>' in points_html
+    assert '<span class="rank-pill">#4</span>' in points_html
+    assert 'class="contrib-avatar-svg"' in points_html
+    assert "4 awards" in points_html
+    assert "1 award" in points_html
+
+
+def test_contributor_profiles_avatars_awards_milestones_and_timeline(
+    built_kan228_site: tuple[Path, Path, Path],
+) -> None:
+    _, site_dir, _ = built_kan228_site
+
+    # Deterministic SVG avatar across repeated calls and distinct across handles
+    svg_a1 = web_build._contributor_avatar_svg("FakeMulti5")
+    svg_a2 = web_build._contributor_avatar_svg("fakemulti5")
+    svg_b = web_build._contributor_avatar_svg("fake-three")
+    assert svg_a1 == svg_a2
+    assert svg_a1 != svg_b
+    assert "<svg " in svg_a1 and ">FA</text>" in svg_a1
+    assert "<svg " in svg_b and ">FT</text>" in svg_b
+
+    # Rank 1: FakeMulti5 (5 papers, 120 claims, 170 points)
+    multi_html = (site_dir / "contributors" / "fakemulti5" / "index.html").read_text(encoding="utf-8")
+    assert 'class="contrib-avatar-svg"' in multi_html
+    assert "Rank #1 of 4" in multi_html
+    assert 'href="https://github.com/FakeMulti5"' in multi_html
+    assert "5 / 10 papers to unlock Corpus Builder" in multi_html
+    assert "5 more papers" in multi_html
+    assert "Earned awards (4 of 7)" in multi_html
+    assert "Century Claims" not in multi_html
+    assert "Deep Extractor" not in multi_html
+    assert "Point Century" in multi_html
+    assert "Pathway Pioneer" in multi_html
+    assert "High Scorer" in multi_html
+    assert "Activity &amp; papers timeline" in multi_html
+
+    # Timeline sorted newest publication year first (2026 -> 2025 -> 2024 -> 2023 -> 2021)
+    timeline_sec = multi_html.split("Activity &amp; papers timeline", 1)[1].split("Submitted papers (", 1)[0]
+    years = re.findall(r'class="code-id contrib-timeline-year">(\d{4})</span>', timeline_sec)
+    assert years == ["2026", "2025", "2024", "2023", "2021"]
+    assert "width:100.0%;" in timeline_sec
+    assert "width:50.0%;" in timeline_sec
+    assert "+50 pts" in timeline_sec
+
+    # dryrun_bot must NOT get a GitHub profile link
+    dryrun_html = (site_dir / "contributors" / "dryrun_bot" / "index.html").read_text(encoding="utf-8")
+    assert "https://github.com/dryrun_bot" not in dryrun_html
+
+    # Rank 4: FakeOnePaper (1 paper, 3 claims, 13 points -> First Entry ONLY)
+    one_html = (site_dir / "contributors" / "fakeonepaper" / "index.html").read_text(encoding="utf-8")
+    assert "Rank #4 of 4" in one_html
+    assert "1 / 5 papers to unlock Field Mapper" in one_html
+    assert "4 more papers" in one_html
+    assert "Earned awards (1 of 7)" in one_html
+    first_entry_card = re.search(r'<article class="award-card is-earned">.*?First Entry.*?</article>', one_html, re.S)
+    assert first_entry_card is not None
+    for locked_title in ("Field Mapper", "Corpus Builder", "Pathway Pioneer", "Point Century", "High Scorer", "Top 3"):
+        locked_m = re.search(
+            rf'<article class="award-card is-locked">.*?{re.escape(locked_title)}.*?</article>',
+            one_html,
+            re.S,
+        )
+        assert locked_m is not None, f"expected {locked_title} to be locked for 1-paper rank-4 contributor"
+
+    # Direct award helper check: paper-count and capped-points only (zero raw-claim awards)
+    titles = [aw["title"] for aw in web_build._contributor_awards(25, 500, 1)]
+    assert titles == [
+        "First Entry",
+        "Field Mapper",
+        "Corpus Builder",
+        "Pathway Pioneer",
+        "Point Century",
+        "High Scorer",
+        "Top 3",
+    ]
+    assert all(aw["earned"] for aw in web_build._contributor_awards(25, 500, 1))
+    # 1 paper with 90 points earns First Entry only (not Point Century)
+    one_90 = {aw["title"]: aw["earned"] for aw in web_build._contributor_awards(1, 90, 4)}
+    assert one_90 == {
+        "First Entry": True,
+        "Field Mapper": False,
+        "Corpus Builder": False,
+        "Pathway Pioneer": False,
+        "Point Century": False,
+        "High Scorer": False,
+        "Top 3": False,
+    }

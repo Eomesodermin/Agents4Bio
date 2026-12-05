@@ -64,10 +64,13 @@ def test_viewport_meta_and_tables_wrapped_on_all_pages(built_mobile_site: tuple[
         site_dir / "index.html",
         site_dir / "papers" / "index.html",
         site_dir / "map" / "index.html",
+        site_dir / "live" / "index.html",
         site_dir / "walkthrough" / "index.html",
+        site_dir / "about" / "index.html",
         site_dir / "desk" / "index.html",
         site_dir / "points" / "index.html",
         site_dir / "join" / "index.html",
+        site_dir / "support" / "index.html",
         spec_dir / "home.html",
         spec_dir / "claims_map.html",
         spec_dir / "walkthrough.html",
@@ -122,15 +125,18 @@ def test_site_css_hidden_rules_breakpoints_overflow_and_palette() -> None:
 
 def test_clean_top_nav_links_and_worked_example_grid_min_width(built_mobile_site: tuple[Path, Path]) -> None:
     site_dir, spec_dir = built_mobile_site
-    expected_labels = ["Home", "Papers", "Map", "Diseases", "Walkthrough", "Points", "Join"]
+    expected_summaries = ["Map", "People", "About"]
     for page in (
         site_dir / "index.html",
         site_dir / "papers" / "index.html",
         site_dir / "map" / "index.html",
+        site_dir / "live" / "index.html",
         site_dir / "walkthrough" / "index.html",
+        site_dir / "about" / "index.html",
         site_dir / "desk" / "index.html",
         site_dir / "points" / "index.html",
         site_dir / "join" / "index.html",
+        site_dir / "support" / "index.html",
         spec_dir / "home.html",
         spec_dir / "claims_map.html",
         spec_dir / "walkthrough.html",
@@ -139,7 +145,10 @@ def test_clean_top_nav_links_and_worked_example_grid_min_width(built_mobile_site
         nav_match = re.search(r'<nav class="nav-bar"[^>]*>(.*?)</nav>', html_txt, re.S)
         assert nav_match is not None, f"missing nav-bar in {page}"
         nav_html = nav_match.group(1)
-        assert re.findall(r"<a\b[^>]*>([^<]+)</a>", nav_html) == expected_labels
+        assert re.findall(r"<summary\b[^>]*>([^<]+)</summary>", nav_html) == expected_summaries
+        assert 'class="nav-live-dot"' in nav_html
+        assert "nav-cta-support" in nav_html
+        assert "nav-cta-join" in nav_html
         assert "nav-group-name" not in html_txt
         assert "#progress" not in nav_html
         assert "#updates" not in nav_html

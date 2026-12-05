@@ -238,18 +238,15 @@ def test_five_wording_cleanups_on_built_pages(built_option_a: tuple[Path, Path, 
         footer_txt = html.unescape(footer_match.group(1))
         assert "Early research record — agent-extracted, not peer-reviewed or medical advice" in footer_txt
 
-        # Cleanup 5: "Diseases" nav label while preserving desk.html link in multipage build
+        # Cleanup 5: "Diseases" nav label inside Map dropdown while preserving desk/index.html link in multipage build
         nav_match = re.search(r'<nav class="nav-bar"[^>]*>(.*?)</nav>', raw, re.S)
         assert nav_match is not None
-        assert re.findall(r"<a\b[^>]*>([^<]+)</a>", nav_match.group(1)) == [
-            "Home",
-            "Papers",
-            "Map",
-            "Diseases",
-            "Walkthrough",
-            "Points",
-            "Join",
-        ]
+        nav_html = nav_match.group(1)
+        assert re.findall(r"<summary\b[^>]*>([^<]+)</summary>", nav_html) == ["Map", "People", "About"]
+        assert '<span class="nav-drop-title">Diseases</span>' in nav_html
+        assert '<span class="nav-drop-title">Claims map</span>' in nav_html
+        assert '<span class="nav-drop-title">Papers</span>' in nav_html
+        assert '<span class="nav-drop-title">Walkthrough</span>' in nav_html
 
     assert "Entered record" not in app_js
     assert "step5_table2_endpoints.tsv" in app_js

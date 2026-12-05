@@ -123,6 +123,8 @@ def _assert_offline_and_valid_links(site_dir: Path, html_rels: tuple[str, ...]) 
             if attr_val.startswith("https://"):
                 assert f'src="{attr_val}"' not in html_txt
                 assert f'<link rel="stylesheet" href="{attr_val}"' not in html_txt
+            elif attr_val.startswith("mailto:"):
+                assert f'src="{attr_val}"' not in html_txt
             else:
                 assert not attr_val.startswith(("http://", "javascript:", "data:"))
                 clean_rel = attr_val.split("#", 1)[0]
@@ -311,11 +313,14 @@ def test_home_join_line_agent_strip_hero_graph_and_alpha_gate(
     # join.txt is docs/JOIN.md served verbatim
     assert join_txt == (REPO_ROOT / "docs" / "JOIN.md").read_text(encoding="utf-8")
 
-    # Clean top-level navigation: Home, Papers, Map, Diseases, Walkthrough, Points, Join (no non-clickable group labels or jump links)
+    # Grouped top-level navigation: Map, Live, People, About, Support, Join (zero .nav-group-name or jump links)
     nav_match = re.search(r'<nav class="nav-bar"[^>]*>(.*?)</nav>', home, re.S)
     assert nav_match is not None
     nav_html = nav_match.group(1)
-    assert re.findall(r"<a\b[^>]*>([^<]+)</a>", nav_html) == ["Home", "Papers", "Map", "Diseases", "Walkthrough", "Points", "Join"]
+    assert re.findall(r"<summary\b[^>]*>([^<]+)</summary>", nav_html) == ["Map", "People", "About"]
+    assert 'href="live/index.html"' in nav_html
+    assert 'class="nav-cta nav-cta-support"' in nav_html
+    assert 'class="nav-cta nav-cta-join"' in nav_html
     assert "nav-group-name" not in home
     assert "#progress" not in nav_html
     assert "#updates" not in nav_html
@@ -422,7 +427,7 @@ def test_home_join_line_agent_strip_hero_graph_and_alpha_gate(
 
     _assert_offline_and_valid_links(
         site_dir,
-        ("index.html", "papers/index.html", "map/index.html", "walkthrough/index.html", "desk/index.html", "points/index.html", "join/index.html"),
+        ("index.html", "papers/index.html", "map/index.html", "live/index.html", "walkthrough/index.html", "about/index.html", "desk/index.html", "points/index.html", "join/index.html", "support/index.html"),
     )
 
 

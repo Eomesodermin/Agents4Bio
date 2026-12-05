@@ -204,7 +204,7 @@ def test_web_build_renders_in_progress_counts_omitted_and_validation(
     web_build.build_first_slice(export_fixture, out1, repo_root=REPO_ROOT, in_progress_json=p1)
     assert "1 paper in progress right now" in (out1 / "index.html").read_text(encoding="utf-8")
 
-    # N == 0
+    # N == 0 -> hidden cleanly (KAN-220)
     p0 = tmp_path / "ip0.json"
     p0.write_text(
         json.dumps({"status": "ok", "in_progress_drafts": 0, "open_prs": 0, "checked_at": "2026-12-04T21:55:00Z"}),
@@ -213,9 +213,10 @@ def test_web_build_renders_in_progress_counts_omitted_and_validation(
     out0 = tmp_path / "dist_0"
     web_build.build_first_slice(export_fixture, out0, repo_root=REPO_ROOT, in_progress_json=p0)
     home0 = (out0 / "index.html").read_text(encoding="utf-8")
-    assert "0 papers in progress right now &middot; updated 2026-12-04 21:55 UTC" in home0
+    assert "data-in-progress-note" not in home0
+    assert "0 papers in progress right now" not in home0
 
-    # status == unavailable + XSS escaping on checked_at
+    # status == unavailable -> hidden cleanly; XSS escaping tested on positive count with hostile checked_at
     pu = tmp_path / "ipu.json"
     pu.write_text(
         json.dumps({"status": "unavailable", "in_progress_drafts": None, "checked_at": HOSTILE}),
@@ -224,9 +225,21 @@ def test_web_build_renders_in_progress_counts_omitted_and_validation(
     outu = tmp_path / "dist_u"
     web_build.build_first_slice(export_fixture, outu, repo_root=REPO_ROOT, in_progress_json=pu)
     homeu = (outu / "index.html").read_text(encoding="utf-8")
-    assert "In-progress count unavailable right now" in homeu
+    assert "data-in-progress-note" not in homeu
+    assert "In-progress count unavailable right now" not in homeu
     assert "<script>alert(2)</script>" not in homeu
-    assert "&lt;script&gt;alert(2)&lt;/script&gt;" in homeu
+
+    p_xss = tmp_path / "ip_xss.json"
+    p_xss.write_text(
+        json.dumps({"status": "ok", "in_progress_drafts": 2, "open_prs": 2, "checked_at": HOSTILE}),
+        encoding="utf-8",
+    )
+    out_xss = tmp_path / "dist_xss"
+    web_build.build_first_slice(export_fixture, out_xss, repo_root=REPO_ROOT, in_progress_json=p_xss)
+    home_xss = (out_xss / "index.html").read_text(encoding="utf-8")
+    assert "2 papers in progress right now" in home_xss
+    assert "<script>alert(2)</script>" not in home_xss
+    assert "&lt;script&gt;alert(2)&lt;/script&gt;" in home_xss
 
     # Invalid / missing in-progress JSON fails loudly
     with pytest.raises(FileNotFoundError):

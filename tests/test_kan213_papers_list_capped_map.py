@@ -215,20 +215,13 @@ def test_papers_list_page_rows_links_search_table_surface_and_noindex(
     assert '<meta property="og:url" content="https://agents4bio.com/papers/" />' in papers_html
     assert '<meta name="viewport" content="width=device-width, initial-scale=1.0" />' in papers_html
 
-    # Top nav includes Papers and marks it active on papers/index.html
+    # Top nav includes Map dropdown with Papers active on papers/index.html
     nav_match = re.search(r'<nav class="nav-bar"[^>]*>(.*?)</nav>', papers_html, re.S)
     assert nav_match is not None
     nav_html = nav_match.group(1)
-    assert re.findall(r"<a\b[^>]*>([^<]+)</a>", nav_html) == [
-        "Home",
-        "Papers",
-        "Map",
-        "Diseases",
-        "Walkthrough",
-        "Points",
-        "Join",
-    ]
-    assert '<a href="../papers/index.html" class="is-active">Papers</a>' in nav_html
+    assert re.findall(r"<summary\b[^>]*>([^<]+)</summary>", nav_html) == ["Map", "People", "About"]
+    assert '<summary class="nav-drop-summary is-active">Map</summary>' in nav_html
+    assert '<a href="../papers/index.html" class="is-active">' in nav_html
 
     # Table wrapped in .table-surface + search controls wired in app.js
     assert '<div class="table-surface">\n          <table id="papers-list-table" class="clean-table">' in papers_html
@@ -274,7 +267,8 @@ def test_papers_list_page_rows_links_search_table_surface_and_noindex(
     web_build.build_first_slice(exp_dir, site_no_repo, repo_root=REPO_ROOT, github_repo="")
     papers_no_repo = (site_no_repo / "papers" / "index.html").read_text(encoding="utf-8")
     assert '<span class="muted">papers/PMC0000/PMC0000951</span>' in papers_no_repo
-    assert "https://github.com/" not in papers_no_repo
+    papers_no_repo_table = papers_no_repo.split('<table id="papers-list-table"', 1)[1].split("</table>", 1)[0]
+    assert "https://github.com/" not in papers_no_repo_table
 
 
 def _make_synthetic_claims_map(n_edges: int, n_single: int) -> dict:

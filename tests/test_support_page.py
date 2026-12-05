@@ -111,12 +111,14 @@ def test_support_page_content_noindex_and_github_toggle(
 
 
 def test_footer_links_to_support_and_preserves_kofi_and_clean_top_nav(built_site: Path) -> None:
-    expected_nav = ["Home", "Papers", "Map", "Diseases", "Walkthrough", "Points", "Join"]
+    expected_summaries = ["Map", "People", "About"]
     pages_and_hrefs = (
         (built_site / "index.html", "support/index.html"),
         (built_site / "papers" / "index.html", "../support/index.html"),
         (built_site / "map" / "index.html", "../support/index.html"),
+        (built_site / "live" / "index.html", "../support/index.html"),
         (built_site / "walkthrough" / "index.html", "../support/index.html"),
+        (built_site / "about" / "index.html", "../support/index.html"),
         (built_site / "desk" / "index.html", "../support/index.html"),
         (built_site / "points" / "index.html", "../support/index.html"),
         (built_site / "join" / "index.html", "../support/index.html"),
@@ -128,7 +130,7 @@ def test_footer_links_to_support_and_preserves_kofi_and_clean_top_nav(built_site
         raw = page.read_text(encoding="utf-8")
         nav_match = re.search(r'<nav class="nav-bar"[^>]*>(.*?)</nav>', raw, re.S)
         assert nav_match is not None
-        assert re.findall(r"<a\b[^>]*>([^<]+)</a>", nav_match.group(1)) == expected_nav
+        assert re.findall(r"<summary\b[^>]*>([^<]+)</summary>", nav_match.group(1)) == expected_summaries
 
         footer_match = re.search(r'<footer class="site-footer">(.*?)</footer>', raw, re.S)
         assert footer_match is not None

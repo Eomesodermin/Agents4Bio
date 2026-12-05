@@ -221,10 +221,13 @@ def test_kan210_link_previews_and_kan212_sharing_and_contributor_pages(
     expected_pages = {
         "index.html": "https://agents4bio.com/",
         "map/index.html": "https://agents4bio.com/map/",
+        "live/index.html": "https://agents4bio.com/live/",
         "walkthrough/index.html": "https://agents4bio.com/walkthrough/",
+        "about/index.html": "https://agents4bio.com/about/",
         "desk/index.html": "https://agents4bio.com/desk/",
         "points/index.html": "https://agents4bio.com/points/",
         "join/index.html": "https://agents4bio.com/join/",
+        "support/index.html": "https://agents4bio.com/support/",
         "contributors/fake_alice/index.html": "https://agents4bio.com/contributors/fake_alice/",
         "contributors/fake_bob/index.html": "https://agents4bio.com/contributors/fake_bob/",
     }
@@ -237,7 +240,7 @@ def test_kan210_link_previews_and_kan212_sharing_and_contributor_pages(
         )
         # All relative href/src links on every page must resolve cleanly
         for attr_val in re.findall(r'(?:src|href)="([^"]+)"', html_txt):
-            if not attr_val.startswith("https://"):
+            if not attr_val.startswith(("https://", "mailto:")):
                 clean_rel = attr_val.split("#", 1)[0]
                 if clean_rel:
                     assert ((site_dir / rel).parent / clean_rel).resolve().is_file(), f"broken {attr_val!r} in {rel}"

@@ -573,6 +573,27 @@
     syncHeader();
   }
 
+  // 2b. Close open primary navigation dropdowns on outside click or Escape
+  (function () {
+    var navDrops = Array.prototype.slice.call(document.querySelectorAll('.nav-drop'));
+    if (!navDrops.length) return;
+    function closeAllNavDrops() {
+      navDrops.forEach(function (drop) {
+        drop.removeAttribute('open');
+      });
+    }
+    document.addEventListener('click', function (ev) {
+      if (!ev.target || !ev.target.closest || !ev.target.closest('.nav-drop')) {
+        closeAllNavDrops();
+      }
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') {
+        closeAllNavDrops();
+      }
+    });
+  })();
+
   // 3. Copy buttons with tactile feedback + optional 1-paper / batch prompt mode toggle
   document.querySelectorAll('[data-copy-text]').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -728,7 +749,13 @@
       ? (agentVal + ' / ' + modelVal)
       : (agentVal || modelVal || 'pull request');
 
-    return { paper: paperId, agentModel: agentModel, hasChecked: hasChecked };
+    return {
+      paper: paperId,
+      agent: agentVal,
+      model: modelVal,
+      agentModel: agentModel,
+      hasChecked: hasChecked
+    };
   }
 
   function mapGithubPulls(rawList) {
@@ -805,6 +832,149 @@
       });
   });
 
+  // 4b. Dedicated /live/ open pull-requests feed (DOM-only, 60s sessionStorage cache)
+  function isSafeGithubHttpsUrl(rawUrl) {
+    return typeof rawUrl === 'string' && /^https:\/\/github\.com\/[^\s<>"']+$/i.test(rawUrl);
+  }
+
+  function renderLiveFeedNotice(noticeEl, tableWrap, msg) {
+    if (tableWrap) tableWrap.hidden = true;
+    if (noticeEl) {
+      noticeEl.textContent = msg;
+      noticeEl.hidden = false;
+    }
+  }
+
+  function buildLivePrRow(pr) {
+    var tr = document.createElement('tr');
+    var parsed = parsePrTemplateFields(pr);
+
+    var tdStatus = document.createElement('td');
+    var pill = document.createElement('span');
+    if (pr.draft) {
+      pill.className = 'status-pill status-pending';
+      pill.textContent = 'Draft';
+    } else {
+      pill.className = 'status-pill status-passed';
+      pill.textContent = 'Gate-ready';
+    }
+    tdStatus.appendChild(pill);
+    tr.appendChild(tdStatus);
+
+    var tdPaper = document.createElement('td');
+    tdPaper.className = 'code-id';
+    tdPaper.textContent = parsed.paper;
+    tr.appendChild(tdPaper);
+
+    var tdAgent = document.createElement('td');
+    tdAgent.className = 'code-id';
+    tdAgent.textContent = parsed.agent || '\u2014';
+    tr.appendChild(tdAgent);
+
+    var tdModel = document.createElement('td');
+    tdModel.className = 'code-id muted';
+    tdModel.textContent = parsed.model || '\u2014';
+    tr.appendChild(tdModel);
+
+    var tdAuthor = document.createElement('td');
+    var login = (pr.user && typeof pr.user.login === 'string') ? pr.user.login.trim() : '';
+    var userUrl = (pr.user && typeof pr.user.html_url === 'string') ? pr.user.html_url : '';
+    if (login && isSafeGithubHttpsUrl(userUrl)) {
+      var authorLink = document.createElement('a');
+      authorLink.href = userUrl;
+      authorLink.target = '_blank';
+      authorLink.rel = 'noopener noreferrer';
+      authorLink.textContent = '@' + login;
+      tdAuthor.appendChild(authorLink);
+    } else {
+      tdAuthor.textContent = login ? ('@' + login) : '@contributor';
+    }
+    tr.appendChild(tdAuthor);
+
+    var tdPr = document.createElement('td');
+    var prNum = pr.number ? ('#' + String(pr.number)) : 'PR';
+    if (isSafeGithubHttpsUrl(pr.html_url)) {
+      var prLink = document.createElement('a');
+      prLink.href = pr.html_url;
+      prLink.target = '_blank';
+      prLink.rel = 'noopener noreferrer';
+      prLink.textContent = prNum + (pr.title ? (' \u00b7 ' + String(pr.title).slice(0, 72)) : '');
+      tdPr.appendChild(prLink);
+    } else {
+      tdPr.textContent = prNum;
+    }
+    tr.appendChild(tdPr);
+
+    return tr;
+  }
+
+  function renderLiveFeedOpenPrs(feedRoot, repo, openPrs) {
+    var noticeEl = feedRoot.querySelector('[data-live-notice]');
+    var tableWrap = feedRoot.querySelector('[data-live-table-wrap]');
+    var tbody = feedRoot.querySelector('[data-live-tbody]');
+    var openCountEl = document.querySelector('[data-live-open-count]');
+    var statusEl = document.querySelector('[data-live-feed-status]');
+    var list = Array.isArray(openPrs)
+      ? openPrs.filter(function (pr) { return pr && typeof pr === 'object' && (!pr.state || pr.state === 'open'); })
+      : [];
+
+    if (openCountEl) openCountEl.textContent = String(list.length);
+    if (statusEl) statusEl.textContent = list.length + (list.length === 1 ? ' open PR' : ' open PRs') + ' on ' + repo;
+
+    if (!tbody || list.length === 0) {
+      renderLiveFeedNotice(noticeEl, tableWrap, 'No open pull requests on ' + repo + ' right now.');
+      return;
+    }
+    while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
+    list.forEach(function (pr) {
+      tbody.appendChild(buildLivePrRow(pr));
+    });
+    if (noticeEl) noticeEl.hidden = true;
+    if (tableWrap) tableWrap.hidden = false;
+  }
+
+  document.querySelectorAll('[data-live-feed]').forEach(function (feedRoot) {
+    var repo = (feedRoot.getAttribute('data-github-repo') || '').trim();
+    var noticeEl = feedRoot.querySelector('[data-live-notice]');
+    var tableWrap = feedRoot.querySelector('[data-live-table-wrap]');
+    if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) {
+      renderLiveFeedNotice(noticeEl, tableWrap, 'Public GitHub repository not configured yet; live open pull requests cannot be checked.');
+      return;
+    }
+
+    var cacheKey = 'a4b_gh_live_open_v1:' + repo;
+    var cacheTtlMs = 60000;
+    try {
+      var cachedRaw = window.sessionStorage && window.sessionStorage.getItem(cacheKey);
+      if (cachedRaw) {
+        var cachedObj = JSON.parse(cachedRaw);
+        if (cachedObj && typeof cachedObj.ts === 'number' && (Date.now() - cachedObj.ts) < cacheTtlMs && Array.isArray(cachedObj.prs)) {
+          renderLiveFeedOpenPrs(feedRoot, repo, cachedObj.prs);
+          return;
+        }
+      }
+    } catch (err) {}
+
+    var liveApiUrl = 'https://api.github.com/repos/' + repo + '/pulls?state=open&per_page=30';
+    window.fetch(liveApiUrl, { headers: { 'Accept': 'application/vnd.github+json' } })
+      .then(function (resp) {
+        if (!resp.ok) throw new Error('GitHub HTTP ' + resp.status);
+        return resp.json();
+      })
+      .then(function (data) {
+        var prs = Array.isArray(data) ? data : [];
+        try {
+          if (window.sessionStorage) {
+            window.sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), prs: prs }));
+          }
+        } catch (err) {}
+        renderLiveFeedOpenPrs(feedRoot, repo, prs);
+      })
+      .catch(function () {
+        renderLiveFeedNotice(noticeEl, tableWrap, 'Live GitHub pull-request feed unavailable right now.');
+      });
+  });
+
   // 5. Searchable directory cards filter (guarded when absent)
   (function () {
     var input = document.getElementById('home-card-filter');
@@ -854,9 +1024,50 @@
   if (cmapRoot) {
     var cmapFilterInput = document.getElementById('claims-map-filter');
     var cmapCountEl = document.getElementById('claims-map-count');
+    var cmapEmptyEl = cmapRoot.querySelector('[data-cmap-empty]');
     var cmapRows = Array.prototype.slice.call(cmapRoot.querySelectorAll('[data-cmap-link]'));
     var cmapTabs = Array.prototype.slice.call(cmapRoot.querySelectorAll('[data-cmap-tab]'));
     var activeKind = 'all';
+
+    function renderCmapEmptyNotice(shown) {
+      if (!cmapEmptyEl) return;
+      if (shown > 0 || cmapRows.length === 0) {
+        cmapEmptyEl.hidden = true;
+        return;
+      }
+      var totalLinks = Number(cmapEmptyEl.getAttribute('data-total-links')) || cmapRows.length;
+      var previewCap = Number(cmapEmptyEl.getAttribute('data-preview-cap')) || cmapRows.length;
+      var papersHref = cmapEmptyEl.getAttribute('data-papers-href') || '../papers/index.html';
+      var downloadHref = cmapEmptyEl.getAttribute('data-download-href') || '#map-download';
+
+      while (cmapEmptyEl.firstChild) cmapEmptyEl.removeChild(cmapEmptyEl.firstChild);
+      if (totalLinks > previewCap) {
+        cmapEmptyEl.appendChild(
+          document.createTextNode(
+            'No match in the ' + previewCap + '-link preview (' + totalLinks.toLocaleString() + ' total links). '
+          )
+        );
+        var papersLink = document.createElement('a');
+        papersLink.href = papersHref;
+        papersLink.textContent = 'Browse all papers \u2192';
+        cmapEmptyEl.appendChild(papersLink);
+
+        cmapEmptyEl.appendChild(document.createTextNode(' or download '));
+
+        var dlLink = document.createElement('a');
+        dlLink.href = downloadHref;
+        dlLink.className = 'code-id';
+        dlLink.textContent = 'a4b_map.sqlite';
+        cmapEmptyEl.appendChild(dlLink);
+
+        cmapEmptyEl.appendChild(document.createTextNode(' above.'));
+      } else {
+        cmapEmptyEl.appendChild(
+          document.createTextNode('No matching links in the ' + previewCap + ' shown links.')
+        );
+      }
+      cmapEmptyEl.hidden = false;
+    }
 
     function syncClaimsMap() {
       var q = cmapFilterInput ? (cmapFilterInput.value || '').trim().toLowerCase() : '';
@@ -876,6 +1087,7 @@
       if (cmapCountEl) {
         cmapCountEl.textContent = shown + ' of ' + cmapRows.length + ' links shown';
       }
+      renderCmapEmptyNotice(shown);
     }
 
     cmapTabs.forEach(function (btn) {

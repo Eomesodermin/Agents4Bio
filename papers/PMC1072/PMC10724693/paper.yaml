@@ -12,6 +12,6 @@ access_status: "open_access_reuse"
 license: "CC-BY-4.0"
 retracted: false
 provenance:
-  contributor: "dryrun_tsc2"
+  contributor: "Harlan144"
   agent: "claude-code"
   model: "claude-sonnet-5-5"

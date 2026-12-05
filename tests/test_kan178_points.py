@@ -198,8 +198,13 @@ def _extract_table_rows(section_html: str) -> list[tuple[str, str, str, str]]:
     assert tbody_m, "expected <tbody> in points section"
     rows = []
     for tr_html in re.findall(r"<tr>(.*?)</tr>", tbody_m.group(1), re.S):
-        cells = [re.sub(r"<[^>]+>", "", td).strip() for td in re.findall(r"<td[^>]*>(.*?)</td>", tr_html, re.S)]
-        rows.append(tuple(cells))
+        tds = re.findall(r"<td[^>]*>(.*?)</td>", tr_html, re.S)
+        name_m = re.search(r'class="code-id contributor-link"[^>]*>([^<]+)</a>', tds[0])
+        if name_m is None:
+            name_m = re.search(r'<span class="muted">([^<]+)</span>', tds[0])
+        who = name_m.group(1).strip() if name_m else re.sub(r"<[^>]+>", "", tds[0]).strip()
+        rest = [re.sub(r"<[^>]+>", "", td).strip() for td in tds[1:]]
+        rows.append((who, *rest))
     return rows
 
 
@@ -296,9 +301,10 @@ def test_points_counts_casefold_merge_padding_ordering_and_v01_left_out(
     home_contrib_sec = home_html.split('<section id="contributors"', 1)[1].split("</section>", 1)[0]
     points_sec = points_html.split('<section id="points"', 1)[1].split("</section>", 1)[0]
 
-    assert '<a href="points/index.html">Points</a>' in home_html
+    assert 'href="points/index.html"' in home_html
     assert '<a href="points/index.html" style="font-size:var(--text-sm);">Full leaderboard &rarr;</a>' in home_contrib_sec
-    assert '<a href="../points/index.html" class="is-active">Points</a>' in points_html
+    assert '<summary class="nav-drop-summary is-active">People</summary>' in points_html
+    assert '<a href="../points/index.html" class="is-active">' in points_html
 
     expected_table_cells = [
         ("Fake_Acct_Top", "2", "5", "25"),
