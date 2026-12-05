@@ -379,20 +379,21 @@ def test_home_join_line_agent_strip_hero_graph_and_alpha_gate(
     alpha_home = (alpha_dir / "index.html").read_text(encoding="utf-8")
     assert "Sign in with GitHub" in alpha_home
 
-    # Walkthrough cinema is plain words + bespoke drawn SVG graph map, ZERO YAML / schema keys
+    # Walkthrough cinema uses real CC BY 4.0 STEP 5 paper (PMC9556320) + bespoke drawn SVG graph map, ZERO raw internal schema keys
     assert 'id="worked-example"' in wt_page
     wt_without_worked_example = wt_page[: wt_page.index('id="worked-example"')]
     for page_txt in (home, wt_without_worked_example):
         assert 'viewBox="0 0 600 356"' in page_txt
-        assert "Kestrelin-1" in page_txt
-        assert "Orbulin-B" in page_txt
-        assert "Palmin-2" in page_txt
-        assert "Driftin-1" in page_txt
-        assert "Compound ZV-04" in page_txt
-        assert "SYN000000" in page_txt
-        assert "Synth-14" not in page_txt
-        assert "840-row" not in page_txt
-        assert 'stroke-dasharray="7,4"' in page_txt
+        assert "Semaglutide" in page_txt
+        assert "Body weight" in page_txt
+        assert "Systolic blood pressure" in page_txt
+        assert "step5_table2_endpoints.tsv" in page_txt
+        assert "C-reactive protein" in page_txt
+        assert "HDL cholesterol" in page_txt
+        assert "Kestrelin-1" not in page_txt
+        assert "Orbulin-B" not in page_txt
+        assert "Vellamo" not in page_txt
+        assert 'stroke-dasharray="6,4"' in page_txt
         for raw_schema_term in (
             "schema_version:",
             "rests_on",

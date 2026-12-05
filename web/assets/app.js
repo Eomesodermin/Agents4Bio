@@ -486,185 +486,211 @@
     });
   }
 
-  // 8. KAN-163 Short-Video Walkthrough Choreography (with reduced-motion end-state fallback)
+  // 8. KAN-221 Real-Paper Walkthrough Choreography (scroll-driven + tap/click, DOM-only)
   document.querySelectorAll('[data-walkthrough]').forEach(function (stage) {
-    var scenes = Array.prototype.slice.call(stage.querySelectorAll('[data-wt-scene]'));
-    var tabs = Array.prototype.slice.call(stage.querySelectorAll('[data-wt-tab]'));
+    var stepTabs = Array.prototype.slice.call(stage.querySelectorAll('[data-wt-step]'));
+    var beats = Array.prototype.slice.call(stage.querySelectorAll('[data-wt-beat]'));
+    var triggers = Array.prototype.slice.call(stage.querySelectorAll('[data-wt-trigger]'));
+    var nodes = Array.prototype.slice.call(stage.querySelectorAll('[data-wt-node]'));
+    var edges = Array.prototype.slice.call(stage.querySelectorAll('[data-wt-edge]'));
+    var anatomyPanes = Array.prototype.slice.call(stage.querySelectorAll('[data-wt-anatomy]'));
     var caption = stage.querySelector('[data-wt-caption]');
-    var flyer = stage.querySelector('[data-wt-flyer]');
+    var nextBtn = stage.querySelector('[data-wt-next]');
     var replayBtn = stage.querySelector('[data-wt-replay]');
-    var timerIds = [];
-    var playing = false;
+    var fileCard = stage.querySelector('[data-wt-file-card]');
+    var tsvToggle = stage.querySelector('[data-wt-tsv-toggle]');
+    var tsvDrawer = stage.querySelector('[data-wt-tsv-drawer]');
 
-    var BEATS = [
-      {
-        scene: 'prose',
-        tab: 'prose',
-        phrase: 'b1',
-        litClass: 'is-lit-pos',
-        flyText: 'Kestrelin-1 loss  ->  raises Orbulin-B (+3.4x)',
-        reveal: ['m-root', 'm-kestrelin', 'm-orbulin'],
-        caption: 'Reading text: Kestrelin-1 loss raises Orbulin-B 3.4-fold (p = 0.0008).'
-      },
-      {
-        scene: 'prose',
-        tab: 'prose',
-        phrase: 'b2',
-        litClass: 'is-lit-null',
-        flyText: 'Kestrelin-1 loss  ->  no change in viability (p = 0.64)',
-        reveal: ['m-root', 'm-kestrelin', 'm-orbulin', 'm-viability'],
-        caption: 'Reading text: tested null result on cell viability is kept alongside positive effects.'
-      },
-      {
-        scene: 'prose',
-        tab: 'prose',
-        phrase: 'b3',
-        litClass: 'is-lit-neg',
-        flyText: 'Compound ZV-04  ->  reduces vesicle area (-41%)',
-        reveal: ['m-root', 'm-kestrelin', 'm-orbulin', 'm-viability', 'm-zv04', 'm-vesicle'],
-        caption: 'Reading text: compound ZV-04 reduces swollen vesicle area by 41% (p = 0.0021).'
-      },
-      {
-        scene: 'figure',
-        tab: 'figure',
-        phrase: null,
-        litClass: '',
-        flyText: 'Figure 2B only  ->  Palmin-2 raised ~2.6x (**)',
-        reveal: ['m-root', 'm-kestrelin', 'm-orbulin', 'm-viability', 'm-zv04', 'm-vesicle', 'm-palmin'],
-        caption: 'Reading Figure 2B: Palmin-2 carries two stars in the chart even though the prose never mentions it.'
-      },
-      {
-        scene: 'table',
-        tab: 'table',
-        phrase: null,
-        litClass: '',
-        flyText: '2 experiments  ->  SYN000000 + Table_S1_vesicle_summary.tsv',
-        reveal: ['m-root', 'm-kestrelin', 'm-orbulin', 'm-viability', 'm-zv04', 'm-vesicle', 'm-palmin', 'm-table'],
-        caption: 'What the agent submits: four claims (including one null and one figure catch) backed by two experiments.'
-      }
-    ];
+    var CAPTIONS = {
+      1: 'Step 1 of 5: Reading Results prose for body weight (ETD \u201312.6 percentage points, P < 0.0001).',
+      2: 'Step 2 of 5: Reading Results prose for systolic blood pressure (ETD \u20134.2 mmHg, P = 0.01).',
+      3: 'Step 3 of 5: Reading Figure 2b responder proportions (\u226515% weight loss: 52.1% vs 7.0%, OR 9.4).',
+      4: 'Step 4 of 5: Opening step5_table2_endpoints.tsv for C-reactive protein (\u201353.1% vs placebo).',
+      5: 'Step 5 of 5: Keeping honest null results from Table 2 (HDL cholesterol +1.3%, 95% CI crosses 0).'
+    };
+
+    var activeStep = 1;
+    var maxRevealed = prefersReduced ? 5 : 1;
+    var tsvOpen = prefersReduced;
+    var playing = false;
+    var timerIds = [];
+    var manualLockUntil = 0;
 
     function clearTimers() {
       timerIds.forEach(function (id) { clearTimeout(id); });
       timerIds = [];
       playing = false;
+      if (replayBtn) replayBtn.textContent = 'Replay';
     }
 
-    function setScene(sceneKey, tabKey) {
-      scenes.forEach(function (sc) {
-        sc.classList.toggle('is-visible', sc.getAttribute('data-wt-scene') === sceneKey);
-      });
-      tabs.forEach(function (tb) {
-        var active = tb.getAttribute('data-wt-tab') === tabKey;
-        tb.setAttribute('aria-selected', active ? 'true' : 'false');
-      });
-    }
-
-    function setMapRevealed(keys) {
-      var lookup = {};
-      keys.forEach(function (k) { lookup[k] = true; });
-      stage.querySelectorAll('[data-map-part]').forEach(function (el) {
-        var part = el.getAttribute('data-map-part');
-        el.classList.toggle('is-drawn', !!lookup[part]);
-      });
-    }
-
-    function clearPhraseHighlights() {
-      stage.querySelectorAll('[data-wt-phrase]').forEach(function (ph) {
-        ph.classList.remove('is-lit-pos', 'is-lit-null', 'is-lit-neg');
-      });
-    }
-
-    function showEndState(activeScene) {
-      clearPhraseHighlights();
-      stage.querySelectorAll('[data-wt-phrase="b1"]').forEach(function (p) { p.classList.add('is-lit-pos'); });
-      stage.querySelectorAll('[data-wt-phrase="b2"]').forEach(function (p) { p.classList.add('is-lit-null'); });
-      stage.querySelectorAll('[data-wt-phrase="b3"]').forEach(function (p) { p.classList.add('is-lit-neg'); });
-      setScene(activeScene || 'prose', activeScene ? activeScene : 'all');
-      setMapRevealed(['m-root', 'm-kestrelin', 'm-orbulin', 'm-viability', 'm-zv04', 'm-vesicle', 'm-palmin', 'm-table']);
-      if (flyer) flyer.classList.remove('is-flying');
-      if (caption) {
-        caption.textContent = 'Complete map from one invented paper: three text claims and one figure-only catch across two experiments.';
+    function setTsvOpen(open) {
+      tsvOpen = !!open;
+      if (tsvDrawer) tsvDrawer.classList.toggle('is-open', tsvOpen);
+      if (fileCard) fileCard.classList.toggle('is-open', tsvOpen);
+      if (tsvToggle) {
+        tsvToggle.setAttribute('aria-expanded', tsvOpen ? 'true' : 'false');
+        tsvToggle.textContent = tsvOpen ? 'Hide TSV' : 'Open as TSV';
       }
-      if (replayBtn) replayBtn.textContent = 'Replay animation';
     }
 
-    function runBeat(b) {
-      setScene(b.scene, b.tab);
-      clearPhraseHighlights();
-      if (b.phrase) {
-        stage.querySelectorAll('[data-wt-phrase="' + b.phrase + '"]').forEach(function (ph) {
-          ph.classList.add(b.litClass);
-        });
+    function syncStage(stepNum, scrollIntoFocus) {
+      var step = Math.max(1, Math.min(5, Number(stepNum) || 1));
+      activeStep = step;
+      if (step > maxRevealed) maxRevealed = step;
+      if (step >= 4 && !tsvOpen) setTsvOpen(true);
+
+      stepTabs.forEach(function (tb) {
+        var s = Number(tb.getAttribute('data-wt-step'));
+        tb.setAttribute('aria-selected', s === step ? 'true' : 'false');
+      });
+
+      beats.forEach(function (el) {
+        var s = Number(el.getAttribute('data-wt-beat'));
+        el.classList.toggle('is-active', s === step);
+      });
+
+      nodes.forEach(function (nd) {
+        var s = Number(nd.getAttribute('data-wt-node'));
+        nd.classList.toggle('is-drawn', prefersReduced || s <= maxRevealed);
+        nd.classList.toggle('is-active-node', s === step);
+      });
+
+      edges.forEach(function (ed) {
+        var s = Number(ed.getAttribute('data-wt-edge'));
+        ed.classList.toggle('is-drawn', prefersReduced || s <= maxRevealed);
+        ed.classList.toggle('is-active-edge', s === step);
+      });
+
+      anatomyPanes.forEach(function (pane) {
+        var s = Number(pane.getAttribute('data-wt-anatomy'));
+        pane.hidden = (s !== step);
+      });
+
+      if (caption && CAPTIONS[step]) {
+        caption.textContent = CAPTIONS[step];
       }
-      if (caption) caption.textContent = b.caption;
-      if (flyer && !prefersReduced) {
-        flyer.textContent = b.flyText;
-        flyer.classList.add('is-flying');
-        timerIds.push(setTimeout(function () {
-          flyer.classList.remove('is-flying');
-        }, 1500));
+
+      if (scrollIntoFocus && !prefersReduced) {
+        var target = stage.querySelector('[data-wt-beat="' + step + '"]');
+        if (target && typeof target.scrollIntoView === 'function') {
+          var rect = target.getBoundingClientRect();
+          if (rect.top < 72 || rect.bottom > window.innerHeight - 40) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }
       }
-      timerIds.push(setTimeout(function () {
-        setMapRevealed(b.reveal);
-      }, prefersReduced ? 0 : 420));
     }
 
-    function playSequence() {
+    function selectStepManually(stepNum, scrollIntoFocus) {
       clearTimers();
-      if (prefersReduced) {
-        showEndState('prose');
-        return;
-      }
-      playing = true;
-      if (replayBtn) replayBtn.textContent = 'Pause';
-      setMapRevealed(['m-root']);
-      BEATS.forEach(function (beat, idx) {
-        timerIds.push(setTimeout(function () {
-          runBeat(beat);
-        }, idx * 2600));
-      });
-      timerIds.push(setTimeout(function () {
-        playing = false;
-        showEndState('prose');
-      }, BEATS.length * 2600 + 400));
+      manualLockUntil = Date.now() + 850;
+      syncStage(stepNum, scrollIntoFocus);
     }
 
-    tabs.forEach(function (tb) {
+    stepTabs.forEach(function (tb) {
       tb.addEventListener('click', function () {
-        var key = tb.getAttribute('data-wt-tab');
-        clearTimers();
-        if (key === 'prose') {
-          showEndState('prose');
-          tb.setAttribute('aria-selected', 'true');
-        } else if (key === 'figure') {
-          runBeat(BEATS[3]);
-          setMapRevealed(BEATS[4].reveal);
-          if (replayBtn) replayBtn.textContent = 'Replay animation';
-        } else if (key === 'table') {
-          runBeat(BEATS[4]);
-          if (replayBtn) replayBtn.textContent = 'Replay animation';
-        } else {
-          showEndState('prose');
+        selectStepManually(tb.getAttribute('data-wt-step'), true);
+      });
+    });
+
+    triggers.forEach(function (el) {
+      el.addEventListener('click', function (ev) {
+        if (ev.target && ev.target.closest && ev.target.closest('a, summary')) return;
+        selectStepManually(el.getAttribute('data-wt-trigger'), false);
+      });
+      el.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          selectStepManually(el.getAttribute('data-wt-trigger'), false);
         }
       });
     });
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        var nextStep = activeStep >= 5 ? 1 : activeStep + 1;
+        selectStepManually(nextStep, true);
+      });
+    }
+
+    function toggleTsvFromCard() {
+      clearTimers();
+      manualLockUntil = Date.now() + 850;
+      if (!tsvOpen) {
+        setTsvOpen(true);
+        if (activeStep < 4) syncStage(4, false);
+      } else {
+        setTsvOpen(false);
+        if (activeStep >= 4) syncStage(3, false);
+      }
+    }
+
+    if (tsvToggle) {
+      tsvToggle.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        toggleTsvFromCard();
+      });
+    }
+    if (fileCard) {
+      fileCard.addEventListener('click', function () {
+        toggleTsvFromCard();
+      });
+    }
 
     if (replayBtn) {
       replayBtn.addEventListener('click', function () {
         if (playing) {
           clearTimers();
-          showEndState('prose');
-        } else {
-          playSequence();
+          return;
         }
+        clearTimers();
+        if (prefersReduced) {
+          maxRevealed = 5;
+          setTsvOpen(true);
+          syncStage(1, false);
+          return;
+        }
+        playing = true;
+        replayBtn.textContent = 'Pause';
+        maxRevealed = 1;
+        setTsvOpen(false);
+        syncStage(1, false);
+        [2, 3, 4, 5].forEach(function (stepNum, idx) {
+          timerIds.push(setTimeout(function () {
+            syncStage(stepNum, false);
+            if (stepNum === 5) {
+              playing = false;
+              if (replayBtn) replayBtn.textContent = 'Replay';
+            }
+          }, (idx + 1) * 2400));
+        });
       });
     }
 
-    if (prefersReduced) {
-      showEndState('prose');
-    } else {
-      playSequence();
+    if ('IntersectionObserver' in window && !prefersReduced) {
+      var beatObserver = new IntersectionObserver(function (entries) {
+        if (playing || Date.now() < manualLockUntil) return;
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          if (entry.target === fileCard) {
+            if (!tsvOpen) {
+              setTsvOpen(true);
+              if (activeStep < 4) syncStage(4, false);
+            }
+            return;
+          }
+          var stepAttr = entry.target.getAttribute('data-wt-beat');
+          if (stepAttr) {
+            syncStage(Number(stepAttr), false);
+          }
+        });
+      }, { rootMargin: '-25% 0px -42% 0px', threshold: 0.25 });
+
+      beats.forEach(function (el) { beatObserver.observe(el); });
+      if (fileCard) beatObserver.observe(fileCard);
     }
+
+    setTsvOpen(prefersReduced);
+    syncStage(1, false);
   });
 })();

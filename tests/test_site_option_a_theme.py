@@ -255,7 +255,7 @@ def test_five_wording_cleanups_on_built_pages(built_option_a: tuple[Path, Path, 
         ]
 
     assert "Entered record" not in app_js
-    assert "What the agent submits" in app_js
+    assert "step5_table2_endpoints.tsv" in app_js
 
     home_html = (site_dir / "index.html").read_text(encoding="utf-8")
     map_html = (site_dir / "map" / "index.html").read_text(encoding="utf-8")
@@ -282,11 +282,11 @@ def test_five_wording_cleanups_on_built_pages(built_option_a: tuple[Path, Path, 
     obs_map_html = (site_with_obs / "map" / "index.html").read_text(encoding="utf-8")
     assert "<h2>Claims beside public data (" in obs_map_html
 
-    # Cleanup 4: Structured claim (YAML) + What the agent submits
+    # Cleanup 4: Structured claim (YAML) + Growing biological map (PMC9556320)
     assert "Structured claim (YAML)" in home_html
     assert "Structured claim (YAML)" in wt_html
     assert "Structured claim (YAML)" not in join_html
-    assert "What the agent submits (4 claims across 2 experiments)" in home_html
+    assert "Growing biological map (PMC9556320)" in home_html
 
     # Cleanup 5: desk/index.html href preserved on multipage build
     assert 'href="desk/index.html"' in home_html

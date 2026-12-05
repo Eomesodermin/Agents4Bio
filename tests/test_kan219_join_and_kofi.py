@@ -121,7 +121,7 @@ def test_walkthrough_retains_worked_example(built_site: tuple[Path, Path]) -> No
         wt_html = wt_path.read_text(encoding="utf-8")
         assert 'id="worked-example"' in wt_html
         assert "worked-example-yaml" in wt_html
-        assert "PMC9396789.c01" in wt_html
+        assert "PMC9556320.c01" in wt_html
         assert "claim_type: quantitative_result" in wt_html
         assert "rests_on: text" in wt_html
 

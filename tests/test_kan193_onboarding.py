@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import json
 from pathlib import Path
 import shutil
@@ -24,7 +25,6 @@ import web.build as web_build  # noqa: E402
 
 OT_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan123_open_targets_raw"
 PAPERS_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan129_papers"
-SEED_CLAIM_FILE = REPO_ROOT / "papers" / "PMC9396" / "PMC9396789" / "claims.yaml"
 DISEASE = "MONDO:0001734"
 PID = "PMC9900129"
 
@@ -155,17 +155,21 @@ def test_worked_example_from_cc_by_seed_and_check_caveat(built_site: tuple[Path,
     wt_spec = (spec_dir / "walkthrough.html").read_text(encoding="utf-8")
     join_md = (REPO_ROOT / "docs" / "JOIN.md").read_text(encoding="utf-8")
 
-    seed_doc = yaml.safe_load(SEED_CLAIM_FILE.read_text(encoding="utf-8"))
-    c01 = seed_doc["claims"][0]
-    assert c01["claim_id"] == "PMC9396789.c01"
-    quote = c01["locator"]["quote"]
+    quote = (
+        "Based on the treatment policy estimand, the estimated mean (s.e.) change in body weight from "
+        "baseline to week 104 was \u201315.2% (0.9) with semaglutide and \u20132.6% (1.1) with placebo "
+        "(co-primary endpoint; estimated treatment difference (ETD) \u201312.6 percentage points, "
+        "95% confidence interval (CI) \u201315.3 to \u20139.8, P < 0.0001)."
+    )
 
     for html_txt in (home, wt_html, home_spec, wt_spec):
+        plain_txt = html.unescape(html_txt)
         assert 'id="worked-example"' in html_txt
-        assert "PMC9396789.c01" in html_txt
-        assert "MONDO:0021055" in html_txt
-        assert "0.031" in html_txt
-        assert quote in html_txt
+        assert "PMC9556320.c01" in html_txt
+        assert "CHEBI:190448" in html_txt
+        assert "EFO:0004338" in html_txt
+        assert "0.0001" in html_txt
+        assert quote in plain_txt
         assert "RESULT: passed" in html_txt
         assert "verifies format, identifiers, article identity, and quoted text" in html_txt
         assert "whether the claim faithfully represents the result" in html_txt
