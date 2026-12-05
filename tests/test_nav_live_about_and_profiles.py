@@ -303,7 +303,7 @@ def test_contributor_profiles_avatars_awards_milestones_and_timeline(
     assert 'href="https://github.com/FakeMulti5"' in multi_html
     assert "5 / 10 papers to unlock Corpus Builder" in multi_html
     assert "5 more papers" in multi_html
-    assert "Earned awards (4 of 7)" in multi_html
+    assert "Earned awards (4 of 8)" in multi_html
     assert "Century Claims" not in multi_html
     assert "Deep Extractor" not in multi_html
     assert "Point Century" in multi_html
@@ -328,10 +328,10 @@ def test_contributor_profiles_avatars_awards_milestones_and_timeline(
     assert "Rank #4 of 4" in one_html
     assert "1 / 5 papers to unlock Field Mapper" in one_html
     assert "4 more papers" in one_html
-    assert "Earned awards (1 of 7)" in one_html
+    assert "Earned awards (1 of 8)" in one_html
     first_entry_card = re.search(r'<article class="award-card is-earned">.*?First Entry.*?</article>', one_html, re.S)
     assert first_entry_card is not None
-    for locked_title in ("Field Mapper", "Corpus Builder", "Pathway Pioneer", "Point Century", "High Scorer", "Top 3"):
+    for locked_title in ("Field Mapper", "Corpus Builder", "Pathway Pioneer", "Figure Reader", "Point Century", "High Scorer", "Top 3"):
         locked_m = re.search(
             rf'<article class="award-card is-locked">.*?{re.escape(locked_title)}.*?</article>',
             one_html,
@@ -340,17 +340,18 @@ def test_contributor_profiles_avatars_awards_milestones_and_timeline(
         assert locked_m is not None, f"expected {locked_title} to be locked for 1-paper rank-4 contributor"
 
     # Direct award helper check: paper-count and capped-points only (zero raw-claim awards)
-    titles = [aw["title"] for aw in web_build._contributor_awards(25, 500, 1)]
+    titles = [aw["title"] for aw in web_build._contributor_awards(25, 500, 1, n_figure_papers=1)]
     assert titles == [
         "First Entry",
         "Field Mapper",
         "Corpus Builder",
         "Pathway Pioneer",
+        "Figure Reader",
         "Point Century",
         "High Scorer",
         "Top 3",
     ]
-    assert all(aw["earned"] for aw in web_build._contributor_awards(25, 500, 1))
+    assert all(aw["earned"] for aw in web_build._contributor_awards(25, 500, 1, n_figure_papers=1))
     # 1 paper with 90 points earns First Entry only (not Point Century)
     one_90 = {aw["title"]: aw["earned"] for aw in web_build._contributor_awards(1, 90, 4)}
     assert one_90 == {
@@ -358,6 +359,7 @@ def test_contributor_profiles_avatars_awards_milestones_and_timeline(
         "Field Mapper": False,
         "Corpus Builder": False,
         "Pathway Pioneer": False,
+        "Figure Reader": False,
         "Point Century": False,
         "High Scorer": False,
         "Top 3": False,

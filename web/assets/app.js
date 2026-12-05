@@ -589,17 +589,48 @@
     });
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape') {
+        var focusedDrop = null;
+        var firstOpenDrop = null;
+        var activeEl = document.activeElement;
+        navDrops.forEach(function (drop) {
+          if (drop.hasAttribute('open')) {
+            if (!firstOpenDrop) firstOpenDrop = drop;
+            var summaryEl = drop.querySelector('summary');
+            if (activeEl && (drop.contains(activeEl) || summaryEl === activeEl)) {
+              focusedDrop = drop;
+            }
+          }
+        });
+        var activeDrop = focusedDrop || firstOpenDrop;
         closeAllNavDrops();
+        if (activeDrop) {
+          var summary = activeDrop.querySelector('summary');
+          if (summary && typeof summary.focus === 'function') {
+            summary.focus();
+          }
+        }
       }
     });
   })();
 
   // 3. Copy buttons with tactile feedback + optional 1-paper / batch prompt mode toggle
-  document.querySelectorAll('[data-copy-text]').forEach(function (btn) {
+  document.querySelectorAll('[data-copy-text], [data-copy-badge]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var text = btn.getAttribute('data-copy-prompt') || btn.getAttribute('data-copy-text') || '';
+      var badgeWrap = btn.hasAttribute('data-copy-badge') && btn.closest ? btn.closest('[data-badge-share]') : null;
+      var badgeInput = badgeWrap ? badgeWrap.querySelector('[data-badge-input]') : null;
+      var text = btn.getAttribute('data-copy-prompt') || btn.getAttribute('data-copy-text') || (badgeInput ? badgeInput.value : '') || '';
+      if (badgeInput && typeof badgeInput.select === 'function') {
+        badgeInput.focus();
+        badgeInput.select();
+      }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).catch(function () {});
+      } else if (badgeInput && document.execCommand) {
+        try {
+          document.execCommand('copy');
+        } catch (err) {
+          // ignore unsupported execCommand failures
+        }
       }
       var orig = btn.getAttribute('data-orig-label') || btn.textContent;
       btn.setAttribute('data-orig-label', orig);

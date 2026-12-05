@@ -22,6 +22,7 @@ import math
 from pathlib import Path
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 from typing import Any
@@ -62,6 +63,15 @@ LEGACY_LEFT_OUT_REASON_RAW = (
     "a version 0.1 entry: the claims map reads the normal form of version 0.2 claims only"
 )
 LEGACY_LEFT_OUT_REASON_PUBLIC = "legacy entry"
+MODEL_FAMILIES = ("Claude", "Gemini", "GPT", "Other")
+AGENT_TOOLS = ("Claude Code", "Antigravity (agy)", "Codex CLI", "Other")
+MILESTONE_LADDER = (
+    (100, "100"),
+    (1_000, "1k"),
+    (10_000, "10k"),
+    (100_000, "100k"),
+    (1_000_000, "1M"),
+)
 
 BASE_PALETTE_HEXES = (
     "#0B0C10",
@@ -1486,6 +1496,697 @@ def _render_observed_disease_section(observed_edges: list[dict[str, Any]]) -> st
     """
 
 
+def _classify_model_family(raw_model: Any) -> str:
+    """Group arbitrary self-reported model strings into 4 canonical families (`Claude`, `Gemini`, `GPT`, `Other`)."""
+    if not isinstance(raw_model, str) or not raw_model.strip():
+        return "Other"
+    low = raw_model.strip().lower()
+    if any(tok in low for tok in ("claude", "opus", "sonnet", "haiku")):
+        return "Claude"
+    if "gemini" in low:
+        return "Gemini"
+    if "gpt" in low or "codex" in low or re.search(r"(?:^|[^a-z0-9])o[134](?:$|[^a-z0-9])", low):
+        return "GPT"
+    return "Other"
+
+
+def _classify_agent_tool(raw_agent: Any) -> str:
+    """Group self-reported agent tool names into clean canonical labels."""
+    if not isinstance(raw_agent, str) or not raw_agent.strip():
+        return "Other"
+    low = raw_agent.strip().lower()
+    if "claude" in low:
+        return "Claude Code"
+    if "antigravity" in low or re.search(r"(?:^|[^a-z0-9])agy(?:$|[^a-z0-9])", low):
+        return "Antigravity (agy)"
+    if "codex" in low:
+        return "Codex CLI"
+    return "Other"
+
+
+def _resolve_papers_root(
+    exp_path: Path,
+    repo_root: Path,
+    papers_root: str | Path | None = None,
+) -> Path | None:
+    """Resolve `papers_root` safely without failing when absent in synthetic export-only builds."""
+    if papers_root is not None:
+        cand = Path(papers_root)
+        return None if (cand.is_symlink() or not cand.is_dir()) else cand
+    sibling = exp_path.parent / "papers"
+    if sibling.is_dir() and not sibling.is_symlink():
+        return sibling
+    default_dir = repo_root / "papers"
+    if default_dir.is_dir() and not default_dir.is_symlink():
+        return default_dir
+    return None
+
+
+def _safe_entry_dir(papers_root: Path, resolved_root: Path, entry_rel: str | None) -> Path | None:
+    """Resolve a validated `papers/<shard>/<paper_id>` directory safely inside `resolved_root` without symlinks."""
+    clean_rel = _safe_entry_rel(entry_rel)
+    if clean_rel is None:
+        return None
+    sub = clean_rel[len("papers/"):]
+    parts = sub.split("/")
+    if any(part in ("", ".", "..") for part in parts):
+        return None
+    cur = papers_root
+    for part in parts:
+        cur = cur / part
+        if cur.is_symlink() or not cur.exists():
+            return None
+    if not cur.is_dir():
+        return None
+    resolved_cur = cur.resolve()
+    if not resolved_cur.is_relative_to(resolved_root) or resolved_cur == resolved_root:
+        return None
+    return cur
+
+
+def _load_papers_metadata(
+    export: dict[str, Any],
+    papers_root: Path | None,
+    repo_root: Path,
+) -> dict[str, Any]:
+    """Safely inspect `claims.yaml` (`rests_on`) and `paper.yaml` (`provenance`) for validated exported papers."""
+    _ensure_src_on_path(repo_root)
+    from a4b.schema_v02 import safe_yaml_load
+
+    paper_refs: dict[str, dict[str, Any]] = {}
+    for p in export.get("papers", []):
+        pid = str(p["paper_id"])
+        paper_refs[pid] = {
+            "paper_id": pid,
+            "entry_rel": _safe_entry_rel(p.get("entry_rel")),
+            "contributor": p.get("contributor"),
+            "in_export_papers": True,
+        }
+    if export.get("contributors") is not None:
+        for prof in export["contributors"].get("contributors", []):
+            cname = prof.get("contributor")
+            for entry in prof.get("entries", []):
+                pid = str(entry["paper_id"])
+                erel = _safe_entry_rel(entry.get("entry_rel"))
+                if pid not in paper_refs:
+                    paper_refs[pid] = {
+                        "paper_id": pid,
+                        "entry_rel": erel,
+                        "contributor": cname,
+                        "in_export_papers": False,
+                    }
+                else:
+                    if paper_refs[pid]["entry_rel"] is None and erel is not None:
+                        paper_refs[pid]["entry_rel"] = erel
+                    if paper_refs[pid]["contributor"] is None and cname is not None:
+                        paper_refs[pid]["contributor"] = cname
+
+    resolved_root = papers_root.resolve() if papers_root is not None and papers_root.is_dir() and not papers_root.is_symlink() else None
+    by_paper: dict[str, dict[str, Any]] = {}
+    unreadable_entries: list[dict[str, str]] = []
+    overall = {
+        "depth_counts": {"Text + Figures": 0, "Text": 0},
+        "provenance_papers": 0,
+        "model_counts": {m: 0 for m in MODEL_FAMILIES},
+        "agent_counts": {a: 0 for a in AGENT_TOOLS},
+        "unreadable_entries": unreadable_entries,
+    }
+    by_contributor_cf: dict[str, dict[str, Any]] = {}
+
+    def _contrib_bucket(name: str) -> dict[str, Any]:
+        return by_contributor_cf.setdefault(
+            name.casefold(),
+            {
+                "depth_counts": {"Text + Figures": 0, "Text": 0},
+                "provenance_papers": 0,
+                "model_counts": {m: 0 for m in MODEL_FAMILIES},
+                "agent_counts": {a: 0 for a in AGENT_TOOLS},
+                "unreadable_entries": [],
+            },
+        )
+
+    for pid, ref in paper_refs.items():
+        depth = "Text"
+        has_provenance = False
+        model_family: str | None = None
+        agent_tool: str | None = None
+        entry_errors: list[dict[str, str]] = []
+
+        if papers_root is not None and resolved_root is not None and ref["entry_rel"]:
+            entry_dir = _safe_entry_dir(papers_root, resolved_root, ref["entry_rel"])
+            if entry_dir is not None:
+                claims_path = entry_dir / "claims.yaml"
+                if claims_path.is_file() and not claims_path.is_symlink():
+                    try:
+                        c_doc = safe_yaml_load(claims_path.read_text(encoding="utf-8"))
+                    except (OSError, UnicodeDecodeError, yaml.YAMLError, ValueError):
+                        c_doc = None
+                        entry_errors.append({"paper_id": pid, "file": "claims.yaml", "reason": "unreadable_yaml"})
+                    else:
+                        if not isinstance(c_doc, dict):
+                            entry_errors.append({"paper_id": pid, "file": "claims.yaml", "reason": "invalid_structure"})
+                        else:
+                            raw_claims = c_doc.get("claims")
+                            if raw_claims is None:
+                                pass
+                            elif isinstance(raw_claims, list):
+                                if any(
+                                    isinstance(cl, dict) and cl.get("rests_on") in ("figure", "both")
+                                    for cl in raw_claims
+                                ):
+                                    depth = "Text + Figures"
+                            else:
+                                entry_errors.append({"paper_id": pid, "file": "claims.yaml", "reason": "invalid_structure"})
+
+                paper_path = entry_dir / "paper.yaml"
+                if paper_path.is_file() and not paper_path.is_symlink():
+                    try:
+                        p_doc = safe_yaml_load(paper_path.read_text(encoding="utf-8"))
+                    except (OSError, UnicodeDecodeError, yaml.YAMLError, ValueError):
+                        p_doc = None
+                        entry_errors.append({"paper_id": pid, "file": "paper.yaml", "reason": "unreadable_yaml"})
+                    else:
+                        if not isinstance(p_doc, dict):
+                            entry_errors.append({"paper_id": pid, "file": "paper.yaml", "reason": "invalid_structure"})
+                        else:
+                            raw_prov = p_doc.get("provenance")
+                            if raw_prov is None:
+                                pass
+                            elif isinstance(raw_prov, dict):
+                                has_provenance = True
+                                model_family = _classify_model_family(raw_prov.get("model"))
+                                agent_tool = _classify_agent_tool(raw_prov.get("agent"))
+                            else:
+                                entry_errors.append({"paper_id": pid, "file": "paper.yaml", "reason": "invalid_structure"})
+
+        by_paper[pid] = {
+            "depth": depth,
+            "has_provenance": has_provenance,
+            "model_family": model_family,
+            "agent_tool": agent_tool,
+        }
+
+        if ref["in_export_papers"]:
+            overall["depth_counts"][depth] += 1
+            if has_provenance and model_family is not None and agent_tool is not None:
+                overall["provenance_papers"] += 1
+                overall["model_counts"][model_family] += 1
+                overall["agent_counts"][agent_tool] += 1
+            unreadable_entries.extend(entry_errors)
+
+        cname = ref.get("contributor")
+        if isinstance(cname, str) and cname.strip():
+            cb = _contrib_bucket(cname)
+            cb["depth_counts"][depth] += 1
+            if has_provenance and model_family is not None and agent_tool is not None:
+                cb["provenance_papers"] += 1
+                cb["model_counts"][model_family] += 1
+                cb["agent_counts"][agent_tool] += 1
+            cb["unreadable_entries"].extend(entry_errors)
+
+    return {
+        "by_paper": by_paper,
+        "overall": overall,
+        "by_contributor_cf": by_contributor_cf,
+        "unreadable_entries": unreadable_entries,
+    }
+
+
+def _render_unreadable_metadata_notice(unreadable_entries: list[dict[str, str]] | None) -> str:
+    """Render an explicit warning notice when any paper's `claims.yaml` or `paper.yaml` failed to parse."""
+    if not unreadable_entries:
+        return ""
+    labels = [f"{item['paper_id']} ({item['file']})" for item in unreadable_entries[:6]]
+    extra = f" (+{len(unreadable_entries) - 6} more)" if len(unreadable_entries) > 6 else ""
+    return (
+        f'<p class="muted" style="font-size:var(--text-sm);margin-top:var(--s-1);" data-unreadable-metadata-notice>'
+        f'<strong>Warning:</strong> {len(unreadable_entries):,} paper metadata '
+        f'{_plural(len(unreadable_entries), "file")} could not be parsed '
+        f'({e(", ".join(labels))}{e(extra)}) and defaulted to Text / omitted provenance.'
+        f"</p>"
+    )
+
+
+def _render_depth_badge(depth: str) -> str:
+    """Render subtle extraction depth badge (`Text` or `Text + Figures` only)."""
+    if depth == "Text + Figures":
+        return '<span class="depth-badge is-figures">Text + Figures</span>'
+    return '<span class="depth-badge is-text">Text</span>'
+
+
+def _depth_summary_text(depth_counts: dict[str, int]) -> str:
+    n_fig = int(depth_counts.get("Text + Figures", 0))
+    n_txt = int(depth_counts.get("Text", 0))
+    return f"{n_fig:,} Text + Figures &middot; {n_txt:,} Text"
+
+
+def _staged_milestone_state(n_papers: int) -> dict[str, Any]:
+    """Compute auto-advancing progress toward the 1,000,000-paper goal across (100 -> 1k -> 10k -> 100k -> 1M)."""
+    count = max(0, int(n_papers))
+    active_idx = len(MILESTONE_LADDER) - 1
+    reached_final = count >= MILESTONE_LADDER[-1][0]
+    for idx, (target, _) in enumerate(MILESTONE_LADDER):
+        if count < target:
+            active_idx = idx
+            break
+
+    target, target_label = MILESTONE_LADDER[active_idx]
+    pct = min(100.0, 100.0 * count / target) if target > 0 else 100.0
+    pct_str = f"{pct:.0f}" if abs(pct - round(pct)) < 0.05 else f"{pct:.1f}"
+    rungs = []
+    for idx, (r_target, r_label) in enumerate(MILESTONE_LADDER):
+        if reached_final or idx < active_idx:
+            state = "is-done"
+        elif idx == active_idx:
+            state = "is-current"
+        else:
+            state = "is-upcoming"
+        rungs.append({"target": r_target, "label": r_label, "state": state})
+
+    if reached_final:
+        headline = f"{count:,} / {target:,} papers (100%) toward 1M goal &middot; Milestone 5 reached"
+    else:
+        headline = f"{count:,} / {target:,} papers ({pct_str}%) toward Milestone {active_idx + 1}"
+
+    return {
+        "n_papers": count,
+        "milestone_num": active_idx + 1,
+        "target": target,
+        "target_label": target_label,
+        "pct": pct,
+        "bar_pct": 100.0 if reached_final else (max(1.2, pct) if count > 0 else 0.0),
+        "reached_final": reached_final,
+        "rungs": rungs,
+        "headline": headline,
+    }
+
+
+def _render_staged_milestone_card(n_papers: int, *, compact: bool = False) -> str:
+    ms = _staged_milestone_state(n_papers)
+    cls = "milestone-card milestone-card-compact" if compact else "milestone-card"
+    rung_parts: list[str] = []
+    for idx, r in enumerate(ms["rungs"]):
+        if idx > 0:
+            rung_parts.append('<span class="milestone-rung-sep" aria-hidden="true">&rarr;</span>')
+        rung_parts.append(f'<span class="milestone-rung {r["state"]}">{e(r["label"])}</span>')
+    aria_txt = f"{ms['n_papers']:,} of {ms['target']:,} papers toward Milestone {ms['milestone_num']} (long-term goal: 1M papers)"
+    return f"""
+    <div class="{cls}" data-milestone-card data-milestone-target="{ms['target']}">
+      <div class="milestone-head">
+        <span class="milestone-title">Roadmap to 1,000,000 papers</span>
+        <span class="milestone-stat">{ms['headline']}</span>
+      </div>
+      <div class="progress-bar-track" role="img" aria-label="{e(aria_txt)}">
+        <div class="progress-seg-done" style="width:{ms['bar_pct']:.1f}%;"></div>
+      </div>
+      <div class="milestone-ladder" aria-label="Milestone ladder">
+        {''.join(rung_parts)}
+      </div>
+    </div>
+    """
+
+
+def _render_provenance_card(
+    stats: dict[str, Any] | None,
+    *,
+    title: str = "Agents & models (self-reported)",
+) -> str:
+    """Render grouped `Claude`/`Gemini`/`GPT`/`Other` and agent tool breakdown; `title` is plain text and escaped via `e()`."""
+    unreadable_html = _render_unreadable_metadata_notice(stats.get("unreadable_entries") if stats else None)
+    if not stats or int(stats.get("provenance_papers", 0)) == 0:
+        return f"""
+        <div class="provenance-card" data-provenance-card>
+          <div class="section-head" style="margin-bottom:var(--s-1);">
+            <h3 style="margin:0;">{e(title)}</h3>
+          </div>
+          <p class="muted" style="margin:0;">Provenance metadata not available in this export-only build.</p>
+          {unreadable_html}
+          <p class="provenance-caveat">Self-reported per paper provenance.</p>
+        </div>
+        """
+
+    total = max(1, int(stats["provenance_papers"]))
+    model_rows = []
+    for fam in MODEL_FAMILIES:
+        cnt = int(stats["model_counts"].get(fam, 0))
+        pct = 100.0 * cnt / total
+        model_rows.append(
+            f"""<div class="provenance-row">
+              <span class="provenance-label">{e(fam)}</span>
+              <div class="provenance-bar-track" aria-hidden="true">
+                <div class="provenance-bar-fill" style="width:{pct:.1f}%;"></div>
+              </div>
+              <span class="provenance-count">{cnt:,} ({pct:.0f}%)</span>
+            </div>"""
+        )
+
+    agent_rows = []
+    for tool in AGENT_TOOLS:
+        cnt = int(stats["agent_counts"].get(tool, 0))
+        pct = 100.0 * cnt / total
+        agent_rows.append(
+            f"""<div class="provenance-row">
+              <span class="provenance-label">{e(tool)}</span>
+              <div class="provenance-bar-track" aria-hidden="true">
+                <div class="provenance-bar-fill is-agent" style="width:{pct:.1f}%;"></div>
+              </div>
+              <span class="provenance-count">{cnt:,} ({pct:.0f}%)</span>
+            </div>"""
+        )
+
+    return f"""
+    <div class="provenance-card" data-provenance-card>
+      <div class="section-head" style="margin-bottom:var(--s-2);">
+        <h3 style="margin:0;">{e(title)}</h3>
+        <span class="muted" style="font-size:var(--text-sm);">{total:,} {_plural(total, 'paper')} with provenance</span>
+      </div>
+      <div class="provenance-grid">
+        <div class="provenance-col">
+          <h3>Model families</h3>
+          <div class="provenance-list">{''.join(model_rows)}</div>
+        </div>
+        <div class="provenance-col">
+          <h3>Agent tools</h3>
+          <div class="provenance-list">{''.join(agent_rows)}</div>
+        </div>
+      </div>
+      {unreadable_html}
+      <p class="provenance-caveat">Self-reported per paper provenance.</p>
+    </div>
+    """
+
+
+def _collect_cumulative_timeline(
+    export: dict[str, Any],
+    papers_root: Path | None,
+) -> dict[str, Any]:
+    """Compute cumulative papers & claims over time using one batched `git log` call (with deterministic fallback)."""
+    papers = list(export.get("papers", []))
+    if not papers:
+        return {"points": [], "history_mode": "empty", "note": "No papers entered yet."}
+
+    git_dates_by_rel: dict[str, str] = {}
+    is_shallow = False
+    git_available = False
+
+    if papers_root is not None and papers_root.is_dir() and not papers_root.is_symlink():
+        try:
+            rev = subprocess.run(
+                ["git", "-C", str(papers_root), "rev-parse", "--show-toplevel", "--is-shallow-repository"],
+                capture_output=True,
+                text=True,
+                timeout=5,
+                check=False,
+            )
+        except (OSError, subprocess.SubprocessError):
+            rev = None
+
+        if rev is not None and rev.returncode == 0:
+            rev_lines = [ln.strip() for ln in rev.stdout.splitlines() if ln.strip()]
+            if len(rev_lines) >= 2:
+                toplevel = Path(rev_lines[0]).resolve()
+                is_shallow = rev_lines[1].lower() == "true"
+                resolved_pr = papers_root.resolve()
+                if not is_shallow and resolved_pr.is_relative_to(toplevel):
+                    rel_pr = resolved_pr.relative_to(toplevel).as_posix()
+                    pathspec = "." if rel_pr in ("", ".") else rel_pr
+                    try:
+                        log_res = subprocess.run(
+                            [
+                                "git",
+                                "-C",
+                                str(toplevel),
+                                "log",
+                                "--diff-filter=A",
+                                "--format=%cs",
+                                "--name-only",
+                                "--",
+                                pathspec,
+                            ],
+                            capture_output=True,
+                            text=True,
+                            timeout=10,
+                            check=False,
+                        )
+                    except (OSError, subprocess.SubprocessError):
+                        log_res = None
+
+                    if log_res is not None and log_res.returncode == 0:
+                        git_available = True
+                        date_re = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+                        current_date: str | None = None
+                        prefix = "" if pathspec == "." else f"{pathspec}/"
+                        for raw_line in log_res.stdout.splitlines():
+                            line = raw_line.strip()
+                            if not line:
+                                continue
+                            if date_re.fullmatch(line):
+                                current_date = line
+                                continue
+                            if current_date is None:
+                                continue
+                            if prefix and line.startswith(prefix):
+                                sub = line[len(prefix):]
+                            elif not prefix:
+                                sub = line
+                            else:
+                                continue
+                            parts = sub.split("/")
+                            if len(parts) >= 3:
+                                erel = f"papers/{parts[0]}/{parts[1]}"
+                            elif len(parts) >= 2:
+                                erel = f"papers/{parts[0]}"
+                            else:
+                                continue
+                            prev = git_dates_by_rel.get(erel)
+                            if prev is None or current_date < prev:
+                                git_dates_by_rel[erel] = current_date
+
+    matched_papers: list[tuple[str, int]] = []
+    unmatched_papers: list[int] = []
+    if git_available and git_dates_by_rel:
+        for p in papers:
+            erel = _safe_entry_rel(p.get("entry_rel"))
+            cl_cnt = int(p["claims_in_paper"])
+            if erel and erel in git_dates_by_rel:
+                matched_papers.append((git_dates_by_rel[erel], cl_cnt))
+            else:
+                unmatched_papers.append(cl_cnt)
+
+    if matched_papers:
+        buckets: dict[str, list[int]] = {}
+        for dt, cl_cnt in matched_papers:
+            buckets.setdefault(dt, [0, 0])
+            buckets[dt][0] += 1
+            buckets[dt][1] += cl_cnt
+        latest_git_date = max(buckets)
+        if unmatched_papers:
+            buckets[latest_git_date][0] += len(unmatched_papers)
+            buckets[latest_git_date][1] += sum(unmatched_papers)
+            note = (
+                f"Dates come from the first git commit adding {len(matched_papers):,} of {len(papers):,} papers "
+                f"({len(unmatched_papers):,} untracked {_plural(len(unmatched_papers), 'paper')} placed at {latest_git_date})."
+            )
+        else:
+            note = "Dates come from the first git commit adding each validated paper folder."
+        points = []
+        cum_p = 0
+        cum_c = 0
+        for dt in sorted(buckets):
+            cum_p += buckets[dt][0]
+            cum_c += buckets[dt][1]
+            points.append({"label": dt, "cum_papers": cum_p, "cum_claims": cum_c})
+        return {
+            "points": points,
+            "history_mode": "git",
+            "matched_count": len(matched_papers),
+            "unmatched_count": len(unmatched_papers),
+            "note": note,
+        }
+
+    # Deterministic fallback when git history is unavailable, shallow, or papers are untracked
+    dated_fallback = [(p.get("year"), int(p["claims_in_paper"])) for p in papers if p.get("year") is not None]
+    if dated_fallback:
+        year_buckets: dict[int, list[int]] = {}
+        undated_p = 0
+        undated_c = 0
+        for p in papers:
+            yr = p.get("year")
+            cl = int(p["claims_in_paper"])
+            if isinstance(yr, int):
+                year_buckets.setdefault(yr, [0, 0])
+                year_buckets[yr][0] += 1
+                year_buckets[yr][1] += cl
+            else:
+                undated_p += 1
+                undated_c += cl
+        points = []
+        cum_p = 0
+        cum_c = 0
+        for yr in sorted(year_buckets):
+            cum_p += year_buckets[yr][0]
+            cum_c += year_buckets[yr][1]
+            points.append({"label": str(yr), "cum_papers": cum_p, "cum_claims": cum_c})
+        if undated_p > 0:
+            cum_p += undated_p
+            cum_c += undated_c
+            points.append({"label": "Undated", "cum_papers": cum_p, "cum_claims": cum_c})
+        reason = (
+            "Git commit history is shallow; showing cumulative totals by publication year."
+            if is_shallow
+            else "Git commit history unavailable in this build; showing cumulative totals by publication year."
+        )
+        return {"points": points, "history_mode": "year_fallback", "note": reason}
+
+    total_p = len(papers)
+    total_c = sum(int(p["claims_in_paper"]) for p in papers)
+    return {
+        "points": [{"label": "Current", "cum_papers": total_p, "cum_claims": total_c}],
+        "history_mode": "single_bucket",
+        "note": "Git commit history unavailable in this build; showing current totals.",
+    }
+
+
+def _render_cumulative_timeline_card(timeline: dict[str, Any]) -> str:
+    """Render inline `<svg>` chart of cumulative papers & claims over time."""
+    points = timeline.get("points") or []
+    note = str(timeline.get("note") or "")
+    if not points:
+        return f"""
+        <div class="timeline-chart-card" data-timeline-chart>
+          <p class="muted" style="margin:0;">{e(note or "No papers entered yet.")}</p>
+        </div>
+        """
+
+    w, h = 760.0, 250.0
+    left, right, top, bottom = 52.0, 56.0, 20.0, 38.0
+    plot_w = w - left - right
+    plot_h = h - top - bottom
+
+    max_p = max(1, max(int(pt["cum_papers"]) for pt in points))
+    max_c = max(1, max(int(pt["cum_claims"]) for pt in points))
+
+    # Include a synthetic zero baseline if only 1 point so polyline/area renders cleanly
+    plot_pts = points
+    if len(points) == 1:
+        plot_pts = [
+            {"label": "Start", "cum_papers": 0, "cum_claims": 0},
+            points[0],
+        ]
+
+    n_pts = len(plot_pts)
+    p_coords: list[tuple[float, float]] = []
+    c_coords: list[tuple[float, float]] = []
+    for idx, pt in enumerate(plot_pts):
+        x = left + (plot_w * idx / max(1, n_pts - 1))
+        yp = top + plot_h - (plot_h * int(pt["cum_papers"]) / max_p)
+        yc = top + plot_h - (plot_h * int(pt["cum_claims"]) / max_c)
+        p_coords.append((x, yp))
+        c_coords.append((x, yc))
+
+    p_line = " ".join(f"{x:.1f},{y:.1f}" for x, y in p_coords)
+    c_line = " ".join(f"{x:.1f},{y:.1f}" for x, y in c_coords)
+    area_pts = f"{p_coords[0][0]:.1f},{top + plot_h:.1f} {p_line} {p_coords[-1][0]:.1f},{top + plot_h:.1f}"
+
+    grid_svg = []
+    for frac in (0.0, 0.5, 1.0):
+        gy = top + plot_h - plot_h * frac
+        p_val = int(round(max_p * frac))
+        c_val = int(round(max_c * frac))
+        grid_svg.append(f'<line class="timeline-grid-line" x1="{left:.1f}" y1="{gy:.1f}" x2="{w - right:.1f}" y2="{gy:.1f}" />')
+        grid_svg.append(f'<text class="timeline-axis-label" font-size="11" x="{left - 8:.1f}" y="{gy + 4:.1f}" text-anchor="end">{p_val:,}</text>')
+        grid_svg.append(f'<text class="timeline-axis-label" font-size="11" x="{w - right + 8:.1f}" y="{gy + 4:.1f}" text-anchor="start">{c_val:,}</text>')
+
+    tick_indices = [0]
+    if n_pts >= 3:
+        tick_indices.append(n_pts // 2)
+    if n_pts >= 2:
+        tick_indices.append(n_pts - 1)
+    x_ticks_svg = []
+    for idx in sorted(set(tick_indices)):
+        tx = p_coords[idx][0]
+        anchor = "start" if idx == 0 else ("end" if idx == n_pts - 1 else "middle")
+        x_ticks_svg.append(
+            f'<text class="timeline-axis-label" font-size="11" x="{tx:.1f}" y="{h - 12:.1f}" text-anchor="{anchor}">{e(str(plot_pts[idx]["label"]))}</text>'
+        )
+
+    dots_svg = []
+    for (px, py), (cx_pt, cy_pt), pt in zip(p_coords, c_coords, plot_pts):
+        dots_svg.append(f'<circle class="timeline-dot-papers" cx="{px:.1f}" cy="{py:.1f}" r="3.6"><title>{e(str(pt["label"]))}: {int(pt["cum_papers"]):,} papers</title></circle>')
+        dots_svg.append(f'<circle class="timeline-dot-claims" cx="{cx_pt:.1f}" cy="{cy_pt:.1f}" r="3.3"><title>{e(str(pt["label"]))}: {int(pt["cum_claims"]):,} claims</title></circle>')
+
+    latest = points[-1]
+    return f"""
+    <div class="timeline-chart-card" data-timeline-chart data-history-mode="{e(str(timeline.get('history_mode', '')))}">
+      <div class="section-head" style="margin-bottom:var(--s-1);">
+        <h3 style="margin:0;">Cumulative papers &amp; claims over time</h3>
+        <span class="muted" style="font-size:var(--text-sm);">{int(latest['cum_papers']):,} papers &middot; {int(latest['cum_claims']):,} claims</span>
+      </div>
+      <svg class="timeline-chart-svg" viewBox="0 0 {int(w)} {int(h)}" role="img" aria-label="Cumulative papers and claims over time">
+        {''.join(grid_svg)}
+        <line class="timeline-axis-line" x1="{left:.1f}" y1="{top + plot_h:.1f}" x2="{w - right:.1f}" y2="{top + plot_h:.1f}" />
+        <polygon class="timeline-area-papers" points="{area_pts}" />
+        <polyline class="timeline-line-papers" points="{p_line}" />
+        <polyline class="timeline-line-claims" points="{c_line}" />
+        {''.join(dots_svg)}
+        {''.join(x_ticks_svg)}
+        <text class="timeline-axis-label" font-size="11" x="{left:.1f}" y="12" text-anchor="start">Papers</text>
+        <text class="timeline-axis-label" font-size="11" x="{w - right:.1f}" y="12" text-anchor="end">Claims</text>
+      </svg>
+      <div class="timeline-chart-legend">
+        <span class="timeline-legend-item"><span class="timeline-legend-swatch is-papers"></span>Cumulative papers</span>
+        <span class="timeline-legend-item"><span class="timeline-legend-swatch is-claims"></span>Cumulative claims</span>
+        <span class="muted" style="margin-left:auto;">{e(note)}</span>
+      </div>
+    </div>
+    """
+
+
+def _render_what_you_can_ask_section() -> str:
+    """Render 4-card concrete biologist-friendly examples of what the map answers (shown on /map/ and /about/)."""
+    cards = (
+        (
+            "Supplementary signals buried across papers",
+            "Which genes, metabolites, or phenotypes appear repeatedly across supplementary tables even when authors never highlighted them in the abstract?",
+            "Aggregate recurring entities across independent papers and data tables to surface quiet, reproducible signals rather than only headline conclusions.",
+        ),
+        (
+            "Contradictions & honest null results",
+            "Where do independent studies disagree on direction, or explicitly report that a perturbation had no measurable effect?",
+            "Inspect opposing findings and explicit no-change (null) results side by side, each linked to its exact sentence locator and assay context.",
+        ),
+        (
+            "Effect sizes across conditions, models & meta-analyses",
+            "How does a drug, knockdown, or pathway perturbation perform across cell lines, mouse models, patient cohorts, or doses?",
+            "Compare reported magnitudes, units, comparators, and biological contexts (species, tissue, cell type, model system) before synthesizing across studies.",
+        ),
+        (
+            "Methods, benchmarks & broader biological concepts",
+            "Which experimental methods, assay benchmarks, or biological concepts perform best or explain a mechanism across studies?",
+            "Beyond gene-drug-disease triples, the map models experimental methods, assay performance benchmarks, and broader biological concepts tied to source evidence.",
+        ),
+    )
+    cards_html = "\n".join(
+        f"""<article class="ask-map-card">
+          <h3>{e(title)}</h3>
+          <p class="ask-map-q">&ldquo;{e(question)}&rdquo;</p>
+          <p class="muted">{e(desc)}</p>
+        </article>"""
+        for title, question, desc in cards
+    )
+    return f"""
+    <section id="what-you-can-ask" class="page-section">
+      <div class="section-head">
+        <h2>What you can ask the map</h2>
+        <span class="muted" style="font-size:var(--text-sm);">Four kinds of biological questions the structured graph and SQLite snapshot support</span>
+      </div>
+      <div class="ask-map-grid">
+        {cards_html}
+      </div>
+    </section>
+    """
+
+
 def _render_claims_map_hero(export: dict[str, Any], site_url: str) -> str:
     cm = export["claims_map"]
     if cm is None:
@@ -1678,6 +2379,7 @@ def _render_claims_map_body(
             <strong>Not available yet</strong> in this export folder (<span class="code-id">claims_map.json</span> was not included in this export).
           </div>
         </section>
+        {_render_what_you_can_ask_section()}
         {observed_disease_html}
         """
 
@@ -1865,6 +2567,7 @@ def _render_claims_map_body(
       <div id="claims-map-empty" class="progress-surface map-empty-notice" data-cmap-empty data-total-links="{total_links}" data-preview-cap="{len(preview_links)}" data-papers-href="{e(papers_href)}" data-download-href="#map-download" hidden></div>
       {left_out_html}
     </section>
+    {_render_what_you_can_ask_section()}
     {observed_disease_html}
     """
 
@@ -2654,7 +3357,13 @@ def _github_profile_url(handle: str) -> str | None:
     return f"https://github.com/{handle}"
 
 
-def _contributor_awards(n_papers: int, n_points: int, rank: int | None = None) -> list[dict[str, Any]]:
+def _contributor_awards(
+    n_papers: int,
+    n_points: int,
+    rank: int | None = None,
+    *,
+    n_figure_papers: int = 0,
+) -> list[dict[str, Any]]:
     top3_earned = rank is not None and rank <= 3
     return [
         {
@@ -2686,6 +3395,13 @@ def _contributor_awards(n_papers: int, n_points: int, rank: int | None = None) -
             "status": "Unlocked" if n_papers >= 25 else f"{25 - n_papers} more {_plural(25 - n_papers, 'paper')}",
         },
         {
+            "key": "figure_reader",
+            "title": "Figure Reader",
+            "threshold": "1+ Text + Figures paper",
+            "earned": n_figure_papers >= 1,
+            "status": "Unlocked" if n_figure_papers >= 1 else "Add a paper with figure claims",
+        },
+        {
             "key": "point_century",
             "title": "Point Century",
             "threshold": "100+ points",
@@ -2715,6 +3431,7 @@ def _award_icon_svg(key: str) -> str:
         "field_mapper": '<circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="7" r="2.5" /><circle cx="18" cy="17" r="2.5" /><path d="M8.3 11L15.7 8M8.3 13l7.4 3" />',
         "corpus_builder": '<rect x="5" y="4" width="14" height="16" rx="2" /><path d="M9 9h6M9 13h6M9 17h4" />',
         "pathway_pioneer": '<circle cx="5" cy="18" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="6" r="2" /><path d="M6.5 16.5l4-3M13.5 10.5l4-3" />',
+        "figure_reader": '<rect x="4" y="5" width="16" height="14" rx="2" /><path d="M7 15l3-3 3 2.5 4-4.5" /><circle cx="9" cy="9.5" r="1.2" />',
         "point_century": '<path d="M12 3l2.6 5.3L20.5 9l-4.2 4.1 1 5.9L12 16.2 6.7 19l1-5.9L3.5 9l5.9-.7z" />',
         "high_scorer": '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" /><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />',
         "top_3": '<path d="M7 4h10v5a5 5 0 0 1-10 0V4z" /><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v5M8 19h8" />',
@@ -2732,8 +3449,7 @@ def _contributor_next_milestone(n_papers: int) -> dict[str, Any]:
         (1, "First Entry"),
         (5, "Field Mapper"),
         (10, "Corpus Builder"),
-        (25, "Trailblazer"),
-        (50, "Atlas Architect"),
+        (25, "Pathway Pioneer"),
     )
     for target, label in milestones:
         if n_papers < target:
@@ -2749,8 +3465,8 @@ def _contributor_next_milestone(n_papers: int) -> dict[str, Any]:
                 ),
             }
     return {
-        "target": 50,
-        "label": "Atlas Architect",
+        "target": 25,
+        "label": "Pathway Pioneer",
         "pct": 100.0,
         "caption": f"{n_papers:,} {_plural(n_papers, 'paper')} entered &middot; All paper milestones unlocked",
     }
@@ -2763,6 +3479,7 @@ def _render_points_table_block(
     contributor_slugs: dict[str, str] | None = None,
     max_rows: int | None = None,
     rules_id: str | None = None,
+    figure_counts_by_cf: dict[str, int] | None = None,
 ) -> str:
     """Render the one-sentence points rule, unverified caveat, and contributor table (or empty notice with no table)."""
     id_attr = f' id="{e(rules_id)}"' if rules_id else ""
@@ -2833,8 +3550,16 @@ def _render_points_table_block(
             handle = r["contributor"]
             avatar_svg = _contributor_avatar_svg(handle, size=24)
             link_html = _contributor_link_html(handle, contributor_slugs, prefix=prefix)
+            n_fig_papers = int((figure_counts_by_cf or {}).get(handle.casefold(), 0))
             n_earned = sum(
-                1 for aw in _contributor_awards(int(r["papers"]), int(r["points"]), rank_idx) if aw["earned"]
+                1
+                for aw in _contributor_awards(
+                    int(r["papers"]),
+                    int(r["points"]),
+                    rank_idx,
+                    n_figure_papers=n_fig_papers,
+                )
+                if aw["earned"]
             )
             award_badge = f'<span class="award-count-pill">{n_earned:,} {_plural(n_earned, "award")}</span>'
             who_html = f'<span class="contributor-cell">{rank_html}{avatar_svg}{link_html}{award_badge}</span>'
@@ -2892,14 +3617,32 @@ def _render_points_body(
     export: dict[str, Any],
     built_at: str,
     contributor_slugs: dict[str, str] | None = None,
+    *,
+    papers_meta: dict[str, Any] | None = None,
 ) -> str:
+    n_p = int(export["counts"]["papers_in_export"])
+    overall_meta = papers_meta.get("overall") if papers_meta else None
+    by_cf = papers_meta.get("by_contributor_cf", {}) if papers_meta else {}
+    figure_counts_by_cf = {
+        cf: int(cb["depth_counts"].get("Text + Figures", 0))
+        for cf, cb in by_cf.items()
+    }
     return f"""
     <section id="points" class="page-section" style="border-top:none;padding-top:var(--s-2);">
       <div class="section-head">
         <h2>Points per contributor</h2>
         <span class="muted" style="font-size:var(--text-sm);">Last updated {e(built_at)}</span>
       </div>
-      {_render_points_table_block(export['points'], prefix="../", contributor_slugs=contributor_slugs, rules_id="rules")}
+      {_render_points_table_block(export['points'], prefix="../", contributor_slugs=contributor_slugs, rules_id="rules", figure_counts_by_cf=figure_counts_by_cf)}
+    </section>
+    <section class="page-section">
+      <div class="section-head">
+        <h2>Corpus milestone &amp; self-reported provenance</h2>
+      </div>
+      {_render_staged_milestone_card(n_p)}
+      <div style="margin-top:var(--s-3);">
+        {_render_provenance_card(overall_meta)}
+      </div>
     </section>
     """
 
@@ -2941,6 +3684,10 @@ def _render_contributor_hero(
     )
     rank_kpi = f"#{rank:,}" if rank is not None else "&mdash;"
     milestone = _contributor_next_milestone(n_papers)
+    rank_part = f"Rank #{rank:,} &middot; " if rank is not None else ""
+    rank_md_part = f"Rank #{rank:,} · " if rank is not None else ""
+    md_contributor = contributor.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
+    badge_md = f"[{SITE_NAME} contributor: {md_contributor} ({rank_md_part}{n_papers:,} {_plural(n_papers, 'paper')})]({page_url})"
     return f"""
     <section class="hero-opening contrib-hero-card" style="padding-bottom:var(--s-3);">
       <div class="contrib-hero-top">
@@ -2978,6 +3725,16 @@ def _render_contributor_hero(
           <div class="progress-seg-done" style="width:{milestone['pct']:.1f}%;"></div>
         </div>
       </div>
+      <div class="contrib-badge-share" data-badge-share>
+        <div class="contrib-badge-share-head">
+          <span class="contrib-badge-share-title">Share your badge</span>
+          <span class="contrib-badge-preview">{e(contributor)} &middot; {rank_part}{n_papers:,} {_plural(n_papers, 'paper')}</span>
+        </div>
+        <div class="contrib-badge-share-row">
+          <input class="contrib-badge-input" type="text" readonly value="{e(badge_md)}" aria-label="Copyable contributor Markdown badge" data-badge-input />
+          <button type="button" class="btn-secondary-sm" data-copy-badge data-copy-text="{e(badge_md)}" data-copied-label="Copied!">Copy Markdown</button>
+        </div>
+      </div>
       {_render_share_bar(page_url, tweet_text, label="Share contributor page")}
     </section>
     """
@@ -2993,9 +3750,12 @@ def _render_contributor_body(
     github_repo: str = DEFAULT_GITHUB_REPO,
     *,
     rank: int | None = None,
+    contrib_meta: dict[str, Any] | None = None,
+    papers_meta_by_id: dict[str, dict[str, Any]] | None = None,
 ) -> str:
     clean_repo = github_repo.strip() if GITHUB_REPO_RE.fullmatch((github_repo or "").strip()) else ""
-    awards = _contributor_awards(n_papers, n_points, rank)
+    n_fig_papers = int(contrib_meta["depth_counts"].get("Text + Figures", 0)) if contrib_meta else 0
+    awards = _contributor_awards(n_papers, n_points, rank, n_figure_papers=n_fig_papers)
     n_earned = sum(1 for a in awards if a["earned"])
     awards_cards = []
     for aw in awards:
@@ -3113,11 +3873,13 @@ def _render_contributor_body(
                 entry_cell = f'<a href="../../desk/index.html">{e(entry_rel)}</a>'
             else:
                 entry_cell = '<a href="../../desk/index.html">Diseases view</a>'
+            depth = (papers_meta_by_id or {}).get(pid, {}).get("depth", "Text")
             rows_html.append(
                 f"""<tr>
                   <td class="code-id"><strong>{pid_html}</strong>{retracted_html}</td>
                   <td>{title_html}</td>
                   <td>{e(year_txt)}</td>
+                  <td>{_render_depth_badge(depth)}</td>
                   <td>{int(entry['claims']):,}</td>
                   <td><strong>{int(entry['points']):,}</strong></td>
                   <td class="code-id">{entry_cell}</td>
@@ -3131,6 +3893,7 @@ def _render_contributor_body(
                 <th>Paper</th>
                 <th>Title</th>
                 <th>Year</th>
+                <th>Depth</th>
                 <th>Claims</th>
                 <th>Points</th>
                 <th>Entry</th>
@@ -3143,8 +3906,24 @@ def _render_contributor_body(
         </div>
         """
 
+    depth_summary_html = (
+        f'<span class="depth-summary-row" data-contrib-depth-summary>Extraction depth: {_depth_summary_text(contrib_meta["depth_counts"])}</span>'
+        if contrib_meta
+        else ""
+    )
+    provenance_section_html = f"""
+    <section class="page-section">
+      <div class="section-head">
+        <h2>Agents &amp; models (self-reported)</h2>
+        {depth_summary_html}
+      </div>
+      {_render_provenance_card(contrib_meta, title=f"Recorded across {contributor}'s papers")}
+    </section>
+    """
+
     return f"""
     {awards_html}
+    {provenance_section_html}
     {timeline_section_html}
     <section class="page-section">
       <div class="section-head">
@@ -3187,12 +3966,20 @@ def _render_papers_body(
     github_repo: str = DEFAULT_GITHUB_REPO,
     contributor_slugs: dict[str, str] | None = None,
     map_release_meta: dict[str, Any] | None = None,
+    papers_meta: dict[str, Any] | None = None,
 ) -> str:
     papers = sorted(
         export["papers"],
         key=lambda p: (-int(p["claims_in_paper"]), -(p["year"] or 0), p["paper_id"]),
     )
     clean_repo = github_repo.strip() if GITHUB_REPO_RE.fullmatch((github_repo or "").strip()) else ""
+    by_paper = papers_meta.get("by_paper", {}) if papers_meta else {}
+    overall_depth = papers_meta.get("overall", {}).get("depth_counts") if papers_meta else None
+    depth_summary_html = (
+        f" &middot; {_depth_summary_text(overall_depth)}"
+        if overall_depth and papers
+        else ""
+    )
 
     if not papers:
         table_html = """
@@ -3244,11 +4031,13 @@ def _render_papers_body(
             else:
                 entry_html = '<span class="muted">Not stated</span>'
 
+            depth = by_paper.get(pid, {}).get("depth", "Text")
             rows_html.append(
                 f"""<tr>
                   <td class="code-id"><strong>{pid_html}</strong>{retracted_html}</td>
                   <td>{title_html}</td>
                   <td>{journal_year_html}</td>
+                  <td>{_render_depth_badge(depth)}</td>
                   <td>{int(p['claims_in_paper']):,}</td>
                   <td>{contrib_html}</td>
                   <td class="code-id">{entry_html}</td>
@@ -3257,7 +4046,7 @@ def _render_papers_body(
 
         table_html = f"""
         <div class="search-toolbar">
-          <span id="papers-list-count" class="muted" style="font-size:var(--text-sm);">{len(papers):,} of {len(papers):,} {_plural(len(papers), 'paper')}</span>
+          <span id="papers-list-count" class="muted" style="font-size:var(--text-sm);">{len(papers):,} of {len(papers):,} {_plural(len(papers), 'paper')}{depth_summary_html}</span>
           <input id="papers-list-filter" class="search-field" type="search" placeholder="Filter by title, PMCID, journal, or contributor..." />
         </div>
         <div class="table-surface">
@@ -3267,6 +4056,7 @@ def _render_papers_body(
                 <th>Paper</th>
                 <th>Title</th>
                 <th>Journal &amp; year</th>
+                <th>Depth</th>
                 <th>Claims</th>
                 <th>Contributor</th>
                 <th>Entry</th>
@@ -3279,6 +4069,9 @@ def _render_papers_body(
         </div>
         """
 
+    unreadable_notice_html = _render_unreadable_metadata_notice(
+        papers_meta.get("unreadable_entries") if papers_meta else None
+    )
     excluded_notice_html = _render_excluded_entries_notice(export.get("excluded_entries") or [])
     download_card_html = _render_map_download_card(
         export,
@@ -3294,6 +4087,7 @@ def _render_papers_body(
       </div>
       {excluded_notice_html}
       {download_card_html}
+      {unreadable_notice_html}
       {table_html}
     </section>
     """
@@ -3310,6 +4104,7 @@ def _render_home_body(
     points_href: str = "points/index.html",
     contributor_slugs: dict[str, str] | None = None,
     fig2_src: str = "assets/pmc9556320_fig2.png",
+    figure_counts_by_cf: dict[str, int] | None = None,
 ) -> str:
     c = export["counts"]
     n_p = c["papers_in_export"]
@@ -3373,7 +4168,7 @@ def _render_home_body(
           <h2>Top contributors</h2>
           <a href="{e(points_href)}" style="font-size:var(--text-sm);">Full leaderboard &rarr;</a>
         </div>
-        {_render_points_table_block(export['points'], prefix="", contributor_slugs=contributor_slugs, max_rows=5)}
+        {_render_points_table_block(export['points'], prefix="", contributor_slugs=contributor_slugs, max_rows=5, figure_counts_by_cf=figure_counts_by_cf)}
         """
 
     sa_html = ""
@@ -3491,6 +4286,7 @@ def _render_home_body(
         </div>
         {fourth_metric}
       </div>
+      {_render_staged_milestone_card(n_p, compact=True)}
     </section>
 
     <!-- 2. Interactive Real-Paper Walkthrough -->
@@ -3680,12 +4476,22 @@ def _render_live_body(
     *,
     github_repo: str = DEFAULT_GITHUB_REPO,
     contributor_slugs: dict[str, str] | None = None,
+    papers_meta: dict[str, Any] | None = None,
+    timeline: dict[str, Any] | None = None,
 ) -> str:
     clean_repo = github_repo.strip() if GITHUB_REPO_RE.fullmatch((github_repo or "").strip()) else ""
     initial_notice = (
         f"Checking open pull requests on {clean_repo}..."
         if clean_repo
         else "Public GitHub repository not configured yet; live open pull requests cannot be checked."
+    )
+    n_p = int(export["counts"]["papers_in_export"])
+    by_paper = papers_meta.get("by_paper", {}) if papers_meta else {}
+    overall_meta = papers_meta.get("overall") if papers_meta else None
+    depth_summary_html = (
+        f" &middot; {_depth_summary_text(overall_meta['depth_counts'])}"
+        if overall_meta and export["papers"]
+        else ""
     )
 
     papers = sorted(
@@ -3719,10 +4525,12 @@ def _render_live_body(
                 prefix="../",
                 missing_label="Not recorded",
             )
+            depth = by_paper.get(pid, {}).get("depth", "Text")
             rows_html.append(
                 f"""<tr>
                   <td class="code-id"><strong>{pid_html}</strong></td>
                   <td>{title_html}</td>
+                  <td>{_render_depth_badge(depth)}</td>
                   <td>{int(p['claims_in_paper']):,}</td>
                   <td>{contrib_html}</td>
                 </tr>"""
@@ -3734,6 +4542,7 @@ def _render_live_body(
               <tr>
                 <th>Paper</th>
                 <th>Title</th>
+                <th>Depth</th>
                 <th>Claims</th>
                 <th>Contributor</th>
               </tr>
@@ -3745,6 +4554,7 @@ def _render_live_body(
         </div>
         """
 
+    timeline_html = _render_cumulative_timeline_card(timeline) if timeline is not None else ""
     return f"""
     <section class="page-section" style="border-top:none;padding-top:var(--s-2);">
       <div class="section-head">
@@ -3773,8 +4583,21 @@ def _render_live_body(
 
     <section class="page-section">
       <div class="section-head">
+        <h2>Corpus growth &amp; models</h2>
+      </div>
+      {_render_staged_milestone_card(n_p)}
+      <div style="margin-top:var(--s-3);">
+        {timeline_html}
+      </div>
+      <div style="margin-top:var(--s-3);">
+        {_render_provenance_card(overall_meta)}
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="section-head">
         <h2>Recently entered papers ({len(papers):,})</h2>
-        <span class="muted" style="font-size:var(--text-sm);">Updated {e(built_at)} &middot; <a href="../papers/index.html">Full papers table &rarr;</a></span>
+        <span class="muted" style="font-size:var(--text-sm);">Updated {e(built_at)}{depth_summary_html} &middot; <a href="../papers/index.html">Full papers table &rarr;</a></span>
       </div>
       {recent_papers_html}
     </section>
@@ -3809,6 +4632,8 @@ def _render_about_body(*, github_repo: str = DEFAULT_GITHUB_REPO) -> str:
         locations, and submit pull requests that merge into a shared graph and downloadable snapshot under CC BY 4.0.
       </p>
     </section>
+
+    {_render_what_you_can_ask_section()}
 
     <section class="page-section">
       <div class="section-head">
@@ -4088,6 +4913,7 @@ def build_first_slice(
     claims_map_override: Path | None = None,
     in_progress_json: str | Path | None = None,
     map_release_meta: str | Path | None = None,
+    papers_root: str | Path | None = None,
 ) -> dict[str, Any]:
     """Validate `export_dir` + KAN-163 fixture and write the multi-page static site into `out_dir`."""
     if theme not in CANDIDATE_THEMES:
@@ -4138,6 +4964,13 @@ def build_first_slice(
         profiles_by_cf = {
             prof["contributor"].casefold(): prof for prof in export["contributors"]["contributors"]
         }
+    resolved_papers_dir = _resolve_papers_root(exp_path, root, papers_root)
+    papers_meta = _load_papers_metadata(export, resolved_papers_dir, root)
+    timeline = _collect_cumulative_timeline(export, resolved_papers_dir)
+    figure_counts_by_cf = {
+        cf: int(cb["depth_counts"].get("Text + Figures", 0))
+        for cf, cb in papers_meta["by_contributor_cf"].items()
+    }
 
     pages = {
         "index.html": _render_shell(
@@ -4157,6 +4990,7 @@ def build_first_slice(
                 stamp,
                 sample_preview_rows=False,
                 contributor_slugs=contributor_slugs,
+                figure_counts_by_cf=figure_counts_by_cf,
             ),
             stamp,
             with_hero_graph=True,
@@ -4178,6 +5012,7 @@ def build_first_slice(
                 github_repo=github_repo,
                 contributor_slugs=contributor_slugs,
                 map_release_meta=release_meta,
+                papers_meta=papers_meta,
             ),
             stamp,
             with_hero_graph=False,
@@ -4217,6 +5052,8 @@ def build_first_slice(
                 stamp,
                 github_repo=github_repo,
                 contributor_slugs=contributor_slugs,
+                papers_meta=papers_meta,
+                timeline=timeline,
             ),
             stamp,
             with_hero_graph=False,
@@ -4273,7 +5110,12 @@ def build_first_slice(
             "points",
             1,
             _render_points_hero(export, site_url=site_url),
-            _render_points_body(export, stamp, contributor_slugs=contributor_slugs),
+            _render_points_body(
+                export,
+                stamp,
+                contributor_slugs=contributor_slugs,
+                papers_meta=papers_meta,
+            ),
             stamp,
             with_hero_graph=False,
             enable_alpha_service=enable_alpha_service,
@@ -4362,6 +5204,8 @@ def build_first_slice(
                 stamp,
                 github_repo=github_repo,
                 rank=rank,
+                contrib_meta=papers_meta["by_contributor_cf"].get(handle.casefold()),
+                papers_meta_by_id=papers_meta["by_paper"],
             ),
             stamp,
             with_hero_graph=False,
@@ -4557,7 +5401,7 @@ def main(argv: list[str] | None = None) -> int:
     in_progress_path = Path(args.in_progress_json) if args.in_progress_json else None
     map_release_meta_path = Path(args.map_release_meta) if args.map_release_meta else None
 
-    def _run(exp_dir: Path) -> dict[str, Any]:
+    def _run(exp_dir: Path, p_root: Path | None = None) -> dict[str, Any]:
         if args.build_specimens:
             return build_single_file_specimens(
                 exp_dir,
@@ -4578,10 +5422,12 @@ def main(argv: list[str] | None = None) -> int:
             claims_map_override=cm_override,
             in_progress_json=in_progress_path,
             map_release_meta=map_release_meta_path,
+            papers_root=p_root,
         )
 
     if args.export_dir:
-        summary = _run(Path(args.export_dir))
+        explicit_pr = Path(args.papers_root) if args.papers_root else None
+        summary = _run(Path(args.export_dir), explicit_pr)
     else:
         _ensure_src_on_path(root)
         from a4b.site import export_site_data
@@ -4595,7 +5441,7 @@ def main(argv: list[str] | None = None) -> int:
                 out_dir=Path(tmp_exp),
                 include_share_alike=bool(args.include_share_alike),
             )
-            summary = _run(Path(tmp_exp))
+            summary = _run(Path(tmp_exp), papers_root)
 
     print(json.dumps(summary, indent=2))
     return 0
