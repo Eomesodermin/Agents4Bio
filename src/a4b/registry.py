@@ -21,6 +21,8 @@ from __future__ import annotations
 
 import collections
 from collections.abc import Iterator, Mapping
+import copy
+import functools
 import gzip
 import hashlib
 import json
@@ -50,13 +52,19 @@ LISTED, SPECIES_RANK, OTHER_RANK = 0, 1, 2
 EXACT_ID_OR_NAME, EXACT_SYNONYM, EXACT_AMBIGUOUS_SYNONYM, PREFIX, SUBSTRING = 0, 1, 2, 3, 4
 
 
-def find_repo_root(start: Path | None = None) -> Path:
-    cur = (start or Path.cwd()).resolve()
-    pkg_dir = Path(__file__).resolve()
-    for candidate in [cur, *cur.parents, *pkg_dir.parents]:
+_PKG_FILE = Path(__file__).resolve()
+
+
+@functools.lru_cache(maxsize=64)
+def _find_repo_root_from(cur: Path) -> Path:
+    for candidate in [cur, *cur.parents, *_PKG_FILE.parents]:
         if (candidate / "registry" / "seed_terms.yaml").exists():
             return candidate
     raise FileNotFoundError("Could not locate agents-for-biology repository root containing registry/seed_terms.yaml")
+
+
+def find_repo_root(start: Path | None = None) -> Path:
+    return _find_repo_root_from((start or Path.cwd()).resolve())
 
 
 def _words(text: str) -> str:
@@ -435,10 +443,17 @@ class _Terms(Mapping):
 
 
 class Registry:
+    _LOOKUP_CACHE_MAXSIZE = 50_000
+
     def __init__(self, data: dict[str, Any], v1: sqlite3.Connection, v1_sha256: str):
         self.version: str = data["registry_version"]
         self._seed: dict[str, dict[str, Any]] = {t["id"]: t for t in data.get("terms", [])}
         self._db = v1
+        self._db_get_cache: collections.OrderedDict[tuple[str, bool], str | None] = collections.OrderedDict()
+        self._get_cache: collections.OrderedDict[str, dict[str, Any]] = collections.OrderedDict()
+        self._gene_table_taxa_cache: tuple[str, ...] | None = None
+        self._gene_table_taxa_set_cache: frozenset[str] | None = None
+        self._taxonomy_loaded_cache: bool | None = None
         self.v1_snapshot_sha256 = v1_sha256
         self._label_conflicts = {
             tid for tid, t in self._seed.items()
@@ -448,6 +463,15 @@ class Registry:
         self.relations: list[dict[str, Any]] = data.get("relations", [])
         self.sex_marker_defaults: dict[str, dict[str, str]] = data.get("sex_marker_defaults", {})
         self.specificity_priors: dict[str, float] = data.get("specificity_priors", {})
+
+    def close(self) -> None:
+        """Clear per-instance lookup caches and close the SQLite index connection."""
+        self._db_get_cache.clear()
+        self._get_cache.clear()
+        self._gene_table_taxa_cache = None
+        self._gene_table_taxa_set_cache = None
+        self._taxonomy_loaded_cache = None
+        self._db.close()
 
     @classmethod
     def load(
@@ -467,20 +491,42 @@ class Registry:
         return cls(data, conn, digest)
 
     def _db_get(self, term_id: str, taxa: bool = True) -> dict[str, Any] | None:
+        key = (term_id, taxa)
+        cache = self._db_get_cache
+        if key in cache:
+            cache.move_to_end(key)
+            raw = cache[key]
+            return json.loads(raw) if raw is not None else None
         row = self._db.execute("SELECT record FROM terms WHERE id=?", (term_id,)).fetchone()
         if row is None and taxa and term_id.startswith(TAXON_PREFIX):
             row = self._db.execute("SELECT record FROM taxa WHERE id=?", (term_id,)).fetchone()
-        return json.loads(row[0]) if row else None
+        raw = row[0] if row else None
+        cache[key] = raw
+        if len(cache) > self._LOOKUP_CACHE_MAXSIZE:
+            cache.popitem(last=False)
+        return json.loads(raw) if raw is not None else None
 
     def gene_table_taxa(self) -> list[str]:
         """Taxon IDs that have genes in this registry."""
-        return json.loads(self._db.execute("SELECT v FROM meta WHERE k='gene_taxa'").fetchone()[0])
+        if self._gene_table_taxa_cache is None:
+            self._gene_table_taxa_cache = tuple(
+                json.loads(self._db.execute("SELECT v FROM meta WHERE k='gene_taxa'").fetchone()[0])
+            )
+            self._gene_table_taxa_set_cache = frozenset(self._gene_table_taxa_cache)
+        return list(self._gene_table_taxa_cache)
 
     def taxonomy_loaded(self) -> bool:
-        return self._db.execute("SELECT v FROM meta WHERE k='taxonomy_loaded'").fetchone()[0] == "1"
+        if self._taxonomy_loaded_cache is None:
+            self._taxonomy_loaded_cache = (
+                self._db.execute("SELECT v FROM meta WHERE k='taxonomy_loaded'").fetchone()[0] == "1"
+            )
+        return self._taxonomy_loaded_cache
 
     def has_gene_table(self, taxon: str) -> bool:
-        return taxon in self.gene_table_taxa()
+        if self._gene_table_taxa_set_cache is None:
+            self.gene_table_taxa()
+        assert self._gene_table_taxa_set_cache is not None
+        return taxon in self._gene_table_taxa_set_cache
 
     def _species_text(self) -> str:
         return ", ".join(f"{self.get(t)['name']} ({t})" for t in self.gene_table_taxa())
@@ -558,14 +604,23 @@ class Registry:
 
     def get(self, term_id: str) -> dict[str, Any] | None:
         seed = self._seed.get(term_id)
-        v1 = self._db_get(term_id)
         if seed is None:
-            return v1
+            return self._db_get(term_id)
+        cache = self._get_cache
+        if term_id in cache:
+            cache.move_to_end(term_id)
+            return copy.deepcopy(cache[term_id])
+        v1 = self._db_get(term_id)
         if v1 is None or term_id in self._label_conflicts:
-            return seed
-        syns = list(seed.get("synonyms", []))
-        syns += [s for s in v1.get("synonyms", []) if s not in syns]
-        return {**seed, "synonyms": syns}
+            result = seed
+        else:
+            syns = list(seed.get("synonyms", []))
+            syns += [s for s in v1.get("synonyms", []) if s not in syns]
+            result = {**seed, "synonyms": syns}
+        cache[term_id] = copy.deepcopy(result)
+        if len(cache) > self._LOOKUP_CACHE_MAXSIZE:
+            cache.popitem(last=False)
+        return copy.deepcopy(result)
 
     def exists(self, term_id: str, expected_types: set[str] | None = None) -> bool:
         term = self.get(term_id)

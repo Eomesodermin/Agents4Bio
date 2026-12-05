@@ -22,6 +22,7 @@ import math
 import os
 from pathlib import Path
 from typing import Any, Iterator
+import warnings
 import weakref
 
 from jsonschema import Draft202012Validator, validators
@@ -31,6 +32,26 @@ from referencing.jsonschema import DRAFT202012
 import yaml
 
 from a4b.registry import find_repo_root
+
+_YAML_LOADER = getattr(yaml, "CSafeLoader", None)
+if _YAML_LOADER is None:
+    warnings.warn(
+        "PyYAML CSafeLoader (libyaml) is unavailable; falling back to pure-Python yaml.SafeLoader",
+        RuntimeWarning,
+        stacklevel=2,
+    )
+    _YAML_LOADER = yaml.SafeLoader
+
+
+def safe_yaml_load(text: str) -> Any:
+    """Parse YAML via CSafeLoader when libyaml is available, else SafeLoader (with import-time warning)."""
+    try:
+        return yaml.load(text, Loader=_YAML_LOADER)
+    except yaml.YAMLError:
+        if _YAML_LOADER is not yaml.SafeLoader:
+            # Re-parse with SafeLoader so YAMLError formatting matches _NoAliasLoader on invalid YAML.
+            return yaml.load(text, Loader=yaml.SafeLoader)
+        raise
 
 SCHEMA_FILES = ("paper", "experiments", "claims", "links", "entry")
 ENTRY_FILES = ("paper", "experiments", "claims", "links")
@@ -86,9 +107,14 @@ def _validators(schema_dir: str) -> dict[str, Any]:
     return {name: _VALIDATOR_CLS(schema, registry=registry) for name, schema in schemas.items()}
 
 
-def _schema_dir(repo_root: Path | None) -> str:
-    root = repo_root if repo_root is not None else find_repo_root(Path(__file__).resolve())
+@lru_cache(maxsize=32)
+def _schema_dir_cached(repo_root: Path | None, finder: Any) -> str:
+    root = repo_root if repo_root is not None else finder(Path(__file__).resolve())
     return str((root / "schema" / "v0.3").resolve())
+
+
+def _schema_dir(repo_root: Path | None) -> str:
+    return _schema_dir_cached(repo_root, find_repo_root)
 
 
 def is_method_performance_claim(claim: Any) -> bool:
@@ -184,8 +210,13 @@ def _schema_errors(doc: Any, name: str, repo_root: Path | None) -> list[tuple[li
     return ordered[:MAX_SCHEMA_ERRORS] + [([], more)]
 
 
+@lru_cache(maxsize=None)
+def _claims_defs_for_dir(schema_dir: str) -> dict[str, Any]:
+    return _validators(schema_dir)["claims"].schema["$defs"]
+
+
 def _claims_defs(repo_root: Path | None) -> dict[str, Any]:
-    return _validators(_schema_dir(repo_root))["claims"].schema["$defs"]
+    return _claims_defs_for_dir(_schema_dir(repo_root))
 
 
 def migration_marker(repo_root: Path | None = None) -> str:
@@ -193,32 +224,48 @@ def migration_marker(repo_root: Path | None = None) -> str:
     return _claims_defs(repo_root)["migration_unknown"]["const"]
 
 
+@lru_cache(maxsize=None)
+def _fixed_tuple(name: str, schema_dir: str) -> tuple[str, ...]:
+    return tuple(_claims_defs_for_dir(schema_dir)[name]["enum"])
+
+
 def fixed_list(name: str, repo_root: Path | None = None) -> list[str]:
     """One of the fixed lists in claims.schema.json $defs, such as "kind" or "action"."""
-    return list(_claims_defs(repo_root)[name]["enum"])
+    return list(_fixed_tuple(name, _schema_dir(repo_root)))
 
 
-def allowed_directions(predicate: str, repo_root: Path | None = None) -> set[str] | None:
-    """The directions claims.schema.json allows with a predicate, or None when the schema leaves it open."""
-    for block in _claims_defs(repo_root)["claim"]["allOf"]:
+@lru_cache(maxsize=None)
+def _allowed_directions_for_dir(predicate: str, schema_dir: str) -> frozenset[str] | None:
+    for block in _claims_defs_for_dir(schema_dir)["claim"]["allOf"]:
         cond = block.get("if", {}).get("properties", {}).get("predicate", {})
         preds = [cond["const"]] if "const" in cond else cond.get("enum", [])
         direction = block.get("then", {}).get("properties", {}).get("direction")
         if predicate in preds and direction is not None:
             allowed = direction["anyOf"][0]
-            return {allowed["const"]} if "const" in allowed else set(allowed["enum"])
+            return frozenset({allowed["const"]} if "const" in allowed else allowed["enum"])
     return None
 
 
-def id_pattern(kind: str, repo_root: Path | None = None) -> str:
-    """The pattern claims.schema.json requires of the id of a participant of this kind."""
-    for block in _claims_defs(repo_root)["entity"]["allOf"]:
+def allowed_directions(predicate: str, repo_root: Path | None = None) -> set[str] | None:
+    """The directions claims.schema.json allows with a predicate, or None when the schema leaves it open."""
+    res = _allowed_directions_for_dir(predicate, _schema_dir(repo_root))
+    return set(res) if res is not None else None
+
+
+@lru_cache(maxsize=None)
+def _id_pattern_for_dir(kind: str, schema_dir: str) -> str:
+    for block in _claims_defs_for_dir(schema_dir)["entity"]["allOf"]:
         cond = block.get("if", {}).get("properties", {}).get("kind", {})
         kinds = [cond["const"]] if "const" in cond else cond.get("enum", [])
         pattern = block.get("then", {}).get("properties", {}).get("id", {}).get("pattern")
         if kind in kinds and pattern is not None:
             return pattern
     raise KeyError(f"claims.schema.json has no id pattern for kind {kind!r}")
+
+
+def id_pattern(kind: str, repo_root: Path | None = None) -> str:
+    """The pattern claims.schema.json requires of the id of a participant of this kind."""
+    return _id_pattern_for_dir(kind, _schema_dir(repo_root))
 
 
 def _check_unique_ids(items: list[dict[str, Any]], list_name: str, id_key: str) -> list[str]:
@@ -1236,7 +1283,7 @@ def validate_entry(
             problems.append(f"{name}.yaml: is a folder, not a file")
         elif path.exists():
             try:
-                entry[name] = yaml.safe_load(path.read_text(encoding="utf-8"))
+                entry[name] = safe_yaml_load(path.read_text(encoding="utf-8"))
             except UnicodeDecodeError as exc:
                 problems.append(f"{name}.yaml: not UTF-8 text (byte {exc.start}: {exc.reason})")
             except yaml.YAMLError as exc:

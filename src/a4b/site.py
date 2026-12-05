@@ -35,10 +35,12 @@ from a4b.disease_view import GENE_ORDER_BASIS, NO_GENE_OBSERVED, OBSERVED, disea
 
 _REAL_DISEASE_VIEW = disease_view
 from a4b.imports import load_licence_table, normalise_curie
-from a4b.normaliser import CURRENT_VERSIONS, check_unique_paper_ids, entry_version, read_entry, view_from_entry
+from a4b.normaliser import (
+    CURRENT_VERSIONS, _UNSET, check_unique_paper_ids, entry_version, read_entry, view_from_entry,
+)
 from a4b.paper_search import reuse_licence
 from a4b.registry import Registry, find_repo_root
-from a4b.schema_v02 import ENTRY_FILES as V02_ENTRY_FILES, REGISTRY_TYPE_BY_KIND, fixed_list
+from a4b.schema_v02 import ENTRY_FILES as V02_ENTRY_FILES, REGISTRY_TYPE_BY_KIND, fixed_list, safe_yaml_load
 
 SITE_NAME = "Agents for Biology"
 PREVIEW_MARK = "Preview · unverified"
@@ -195,25 +197,32 @@ def _demo_root() -> Path:
     return (find_repo_root(Path(__file__).resolve().parent) / "examples").resolve()
 
 
-def _refuse_demo(papers_root: Path) -> None:
-    """Refuse any entry under examples/, any copy of a demo entry (same paper ID) and any entry marked as demo."""
+def _refuse_demo(papers_root: Path) -> dict[Path, Any]:
+    """Refuse any entry under examples/, any copy of a demo entry (same paper ID) and any entry marked as demo.
+
+    Returns parsed ``paper.yaml`` dicts keyed by resolved file path for regular files that parsed cleanly.
+    """
     demo_root = _demo_root()
-    demo_ids = {str(yaml.safe_load(p.read_text(encoding="utf-8")).get("paper_id"))
+    demo_ids = {str(safe_yaml_load(p.read_text(encoding="utf-8")).get("paper_id"))
                 for p in demo_root.rglob("paper.yaml")}
+    parsed: dict[Path, Any] = {}
     for p in sorted(papers_root.resolve().rglob("paper.yaml")):
         resolved_parent = p.resolve().parent
         if demo_root == resolved_parent or demo_root in resolved_parent.parents:
             raise ValueError(f"{p.parent} is a demo entry; the site never renders demo entries")
         try:
-            doc = yaml.safe_load(p.read_text(encoding="utf-8"))
+            doc = safe_yaml_load(p.read_text(encoding="utf-8"))
         except (OSError, UnicodeDecodeError, yaml.YAMLError):
             # Unreadable or malformed YAML under papers_root is caught and excluded per entry later.
             continue
+        if not p.is_symlink():
+            parsed[p.resolve()] = doc
         if not isinstance(doc, dict):
             continue
         contributor = (doc.get("provenance") or {}).get("contributor")
         if contributor == "demo_seed" or str(doc.get("paper_id")) in demo_ids:
             raise ValueError(f"{p.parent} is a demo entry; the site never renders demo entries")
+    return parsed
 
 
 def _stage_views(views_dir: Path, names: list[str], staging: Path) -> Path:
@@ -333,7 +342,7 @@ def _paper_info(entries: list[dict[str, Any]], papers_root: Path | None = None,
     for en in entries:
         doc = (paper_docs or {}).get(en["paper_id"])
         if doc is None:
-            doc = yaml.safe_load((Path(en["dir"]) / "paper.yaml").read_text(encoding="utf-8"))
+            doc = safe_yaml_load((Path(en["dir"]) / "paper.yaml").read_text(encoding="utf-8"))
         title = doc.get("title")
         raw_journal = doc.get("journal")
         journal = _clean_title(raw_journal) if isinstance(raw_journal, str) and raw_journal.strip() else None
@@ -1974,26 +1983,44 @@ def claims_map(rows: list[dict[str, Any]], years: dict[str, Any], left_out: list
         pids = sorted(by_paper)
         row = {r["claim_id"]: r for r in claims}
         data = {c: json.loads(r["named_dataset_ids"]) for c, r in row.items()}
+        data_cf = {c: {d.casefold() for d in ds} for c, ds in data.items()}
         seen = {c: {d.casefold() for d in json.loads(r["entry_dataset_ids"])} for c, r in row.items()}
 
         def rule_of(p: str, q: str) -> str | None:
             """The rule under which claims p and q, of two papers, count as independent; None when they may rest on
             the same data."""
-            no_overlap = (not data[p] or not data[q]
-                          or not {d.casefold() for d in data[p]} & {d.casefold() for d in data[q]})
-            if not no_overlap:
+            if data_cf[p] and data_cf[q] and (data_cf[p] & data_cf[q]):
                 return None
             if row[p]["dataset_ids"] is not None and row[q]["dataset_ids"] is not None:
                 return "different_datasets"
-            if seen[q] & {d.casefold() for d in data[p]} or seen[p] & {d.casefold() for d in data[q]}:
+            if (seen[q] & data_cf[p]) or (seen[p] & data_cf[q]):
                 return None
             return "different_datasets" if data[p] or data[q] else "different_paper_ids"
 
-        cids = sorted(row)
-        deciding = sorted({rule_of(p, q) for i, p in enumerate(cids) for q in cids[i + 1:]
-                           if row[p]["paper_id"] != row[q]["paper_id"]
-                           and row[p]["direction"] == row[q]["direction"]} - {None})
-        rule = deciding[0] if deciding else (
+        best_rule: str | None = None
+        if len(by_paper) >= 2:
+            by_dir: dict[str, list[str]] = collections.defaultdict(list)
+            for c in sorted(row):
+                by_dir[row[c]["direction"]].append(c)
+            for dir_cids in by_dir.values():
+                if len(dir_cids) < 2:
+                    continue
+                for i, p in enumerate(dir_cids):
+                    pid_p = row[p]["paper_id"]
+                    for q in dir_cids[i + 1:]:
+                        if pid_p == row[q]["paper_id"]:
+                            continue
+                        r_pq = rule_of(p, q)
+                        if r_pq == "different_datasets":
+                            best_rule = "different_datasets"
+                            break
+                        if r_pq is not None:
+                            best_rule = r_pq
+                    if best_rule == "different_datasets":
+                        break
+                if best_rule == "different_datasets":
+                    break
+        rule = best_rule if best_rule is not None else (
             "different_datasets" if any(data.values()) else "different_paper_ids")
         directions = sorted({r["direction"] for r in claims})
         links.append({
@@ -2006,7 +2033,7 @@ def claims_map(rows: list[dict[str, Any]], years: dict[str, Any], left_out: list
                                     "predicate_label": plain(PREDICATES, r["predicate"], "predicate"),
                                     **_as_recorded(r)} for r in by_paper[pid]]} for pid in pids],
             "directions": directions, "directions_agree": len(directions) == 1,
-            "independence_rule": rule, "status": "edge" if deciding else "claim",
+            "independence_rule": rule, "status": "edge" if best_rule is not None else "claim",
         })
     rules = collections.Counter(lk["independence_rule"] for lk in links)
     return {
@@ -2026,10 +2053,11 @@ def _read_v02_and_v01(papers_root: Path, reg: Registry) -> tuple[list[dict[str, 
     entries, left_out, v01_ids = [], [], []
     repo = find_repo_root()
     for p in sorted(papers_root.rglob("paper.yaml")):
-        if entry_version(p.parent) in CURRENT_VERSIONS:
-            entries.append(read_entry(p.parent, reg, repo))
+        paper_doc = safe_yaml_load(p.read_text(encoding="utf-8"))
+        if entry_version(p.parent, paper_doc=paper_doc) in CURRENT_VERSIONS:
+            entries.append(read_entry(p.parent, reg, repo, paper_doc=paper_doc))
         else:
-            doc = yaml.safe_load((p.parent / "claims.yaml").read_text(encoding="utf-8"))
+            doc = safe_yaml_load((p.parent / "claims.yaml").read_text(encoding="utf-8"))
             left_out += [{"paper_id": doc["paper_id"], "claim_id": c["claim_id"], "reason": V01_LEFT_OUT}
                          for c in doc["claims"]]
             v01_ids.append(doc["paper_id"])
@@ -2189,19 +2217,27 @@ EXCLUSIONS_CSV_COLUMNS = ("paper_id", "folder", "stage", "reason")
 _ENTRY_LOAD_ERRORS = (OSError, UnicodeDecodeError, yaml.YAMLError, ValueError, TypeError, KeyError)
 
 
+def _paper_id_from_doc(doc: Any, fallback: str) -> str:
+    if isinstance(doc, dict) and isinstance(doc.get("paper_id"), str) and doc["paper_id"].strip():
+        return doc["paper_id"].strip()
+    return fallback
+
+
 def _best_effort_paper_id(entry_dir: Path) -> str:
     try:
         path = entry_dir / "paper.yaml"
         if not path.is_symlink() and path.is_file():
-            doc = yaml.safe_load(path.read_text(encoding="utf-8"))
-            if isinstance(doc, dict) and isinstance(doc.get("paper_id"), str) and doc["paper_id"].strip():
-                return doc["paper_id"].strip()
+            return _paper_id_from_doc(safe_yaml_load(path.read_text(encoding="utf-8")), entry_dir.name)
     except (OSError, UnicodeDecodeError, yaml.YAMLError):
         pass
     return entry_dir.name
 
 
-def _load_site_entries(papers_root: Path, reg: Registry) -> dict[str, Any]:
+def _load_site_entries(
+    papers_root: Path,
+    reg: Registry,
+    preloaded_papers: dict[Path, Any] | None = None,
+) -> dict[str, Any]:
     """Load stored entries under ``papers_root`` with per-entry validation isolation.
 
     Any entry that fails loading or validation is excluded, named (paper_id, folder, stage, reason),
@@ -2226,22 +2262,32 @@ def _load_site_entries(papers_root: Path, reg: Registry) -> dict[str, Any]:
 
     for entry_dir in entry_dirs:
         rel_dir = entry_dir.relative_to(papers_root).as_posix() if entry_dir != papers_root else entry_dir.name
-        paper_id = _best_effort_paper_id(entry_dir)
+        paper_yaml = entry_dir / "paper.yaml"
+        paper_doc: Any = _UNSET
+        if not paper_yaml.is_symlink() and paper_yaml.is_file():
+            resolved_paper_yaml = paper_yaml.resolve()
+            if preloaded_papers is not None and resolved_paper_yaml in preloaded_papers:
+                paper_doc = preloaded_papers[resolved_paper_yaml]
+            else:
+                try:
+                    paper_doc = safe_yaml_load(paper_yaml.read_text(encoding="utf-8"))
+                except (OSError, UnicodeDecodeError, yaml.YAMLError):
+                    paper_doc = _UNSET
+        paper_id = _paper_id_from_doc(paper_doc, entry_dir.name)
         stage = "load"
         try:
-            paper_yaml = entry_dir / "paper.yaml"
             if paper_yaml.is_symlink():
                 raise ValueError(f"{paper_yaml} is a symbolic link, not a regular file")
             if not paper_yaml.is_file():
                 raise FileNotFoundError(f"{paper_yaml} is missing")
-            version = entry_version(entry_dir)
+            version = entry_version(entry_dir, paper_doc=paper_doc)
             stage = "validate"
             for name in V02_ENTRY_FILES:
                 fpath = entry_dir / f"{name}.yaml"
                 if fpath.is_symlink():
                     raise ValueError(f"{fpath} is a symbolic link, not a regular file")
             if version in CURRENT_VERSIONS:
-                read_doc = read_entry(entry_dir, reg, repo)
+                read_doc = read_entry(entry_dir, reg, repo, paper_doc=paper_doc)
                 _entry_contributor_key({"dir": str(entry_dir), "paper_id": read_doc["paper_id"], "paper": read_doc["paper"]})
                 view_doc = view_from_entry(read_doc)
                 view_entries.append(view_doc)
@@ -2308,17 +2354,19 @@ def _write_exclusions_csv(path: Path, excluded_entries: list[dict[str, str]]) ->
 
 def disease_data(disease_ids: list[str], papers_root: str | Path, views_dir: str | Path,
                  include_share_alike: bool = False, reg: Registry | None = None,
-                 _loaded: dict[str, Any] | None = None):
+                 _loaded: dict[str, Any] | None = None, _demo_checked: bool = False):
     """Yield (disease ID, site_data) for each disease, after the demo guard and the layer and source checks."""
     if not disease_ids:
         raise ValueError("give at least one disease ID")
     papers_root, views_dir = Path(papers_root), Path(views_dir)
     if not papers_root.is_dir():
         raise FileNotFoundError(f"papers root {papers_root} not found")
-    _refuse_demo(papers_root)
+    preloaded_papers = None if _demo_checked else _refuse_demo(papers_root)
     reg = reg or Registry.load()
     table = _source_table()
-    loaded = _loaded if _loaded is not None else _load_site_entries(papers_root, reg)
+    loaded = _loaded if _loaded is not None else _load_site_entries(
+        papers_root, reg, preloaded_papers=preloaded_papers
+    )
     view_entries = loaded["view_entries"]
     papers = _paper_info(view_entries, papers_root=papers_root, paper_docs=loaded["paper_docs"])
     with tempfile.TemporaryDirectory(prefix="a4b_site_") as tmp:
@@ -2352,10 +2400,12 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
     papers_path = Path(papers_root)
     if not papers_path.is_dir():
         raise FileNotFoundError(f"papers root {papers_path} not found")
-    _refuse_demo(papers_path)
+    preloaded_papers = _refuse_demo(papers_path)
     reg = reg or Registry.load()
-    loaded = _load_site_entries(papers_path, reg)
-    pages = list(disease_data(disease_ids, papers_path, views_dir, include_share_alike, reg, _loaded=loaded))
+    loaded = _load_site_entries(papers_path, reg, preloaded_papers=preloaded_papers)
+    pages = list(disease_data(
+        disease_ids, papers_path, views_dir, include_share_alike, reg, _loaded=loaded, _demo_checked=True
+    ))
     v02_entries = loaded["v02_entries"]
     left_out = list(loaded["left_out"])
     n_entries_left_out = loaded["n_v01"]

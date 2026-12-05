@@ -45,12 +45,12 @@ from pathlib import Path
 import re
 from typing import Any
 
-import yaml
-
 from a4b.schema_v02 import (
     ENTRY_FILES, association_key, check_uniform_schema_version, fixed_list,
-    is_method_performance_claim, qualified_id, upgrade_v02_to_v03, validate_entry_docs,
+    is_method_performance_claim, qualified_id, safe_yaml_load, upgrade_v02_to_v03, validate_entry_docs,
 )
+
+_UNSET = object()
 
 VERSIONS = ("0.1", "0.2", "0.3")
 CURRENT_VERSIONS = ("0.2", "0.3")
@@ -75,10 +75,10 @@ _P_TEXT = re.compile(r"\s*(<|>|=)?\s*(\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)\s*")
 _RELATIONS = {"<": "below", ">": "above", "=": "equal", None: "equal"}
 
 
-def entry_version(paper_dir: str | Path) -> str:
+def entry_version(paper_dir: str | Path, paper_doc: Any = _UNSET) -> str:
     """The schema_version of the entry in paper_dir, from its paper.yaml; an unknown version is an error."""
     path = Path(paper_dir) / "paper.yaml"
-    doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+    doc = safe_yaml_load(path.read_text(encoding="utf-8")) if paper_doc is _UNSET else paper_doc
     if not isinstance(doc, dict):
         raise ValueError(f"{path}: not a mapping of fields, so it names no schema_version")
     version = doc.get("schema_version")
@@ -94,7 +94,12 @@ def check_unique_paper_ids(paper_ids: list[str], root: str | Path) -> None:
         raise ValueError(f"{root}: paper_id {', '.join(twice)} is carried by more than one entry folder")
 
 
-def load_entry(paper_dir: str | Path, reg: Any = None, repo_root: Path | None = None) -> dict[str, Any]:
+def load_entry(
+    paper_dir: str | Path,
+    reg: Any = None,
+    repo_root: Path | None = None,
+    paper_doc: Any = _UNSET,
+) -> dict[str, Any]:
     """The files of one version 0.2 or 0.3 entry, upgraded in memory to 0.3 when stored as 0.2,
     after the full check of a4b.schema_v02. Raises on a missing file, on mixed schema_version across
     files, on a path that is not a regular file (a folder, a broken link), links.yaml included,
@@ -104,7 +109,9 @@ def load_entry(paper_dir: str | Path, reg: Any = None, repo_root: Path | None = 
     for name in ENTRY_FILES:
         path = pdir / f"{name}.yaml"
         if path.is_file():
-            docs[name] = yaml.safe_load(path.read_text(encoding="utf-8"))
+            docs[name] = paper_doc if (name == "paper" and paper_doc is not _UNSET) else safe_yaml_load(
+                path.read_text(encoding="utf-8")
+            )
         elif path.exists() or path.is_symlink():
             raise ValueError(f"{path} is not a regular file")
         elif name != "links":
@@ -315,9 +322,14 @@ def claim_key(claim: dict[str, Any], context: str) -> str:
     return association_key({**claim, "predicate": predicate, "context_id": context})
 
 
-def read_entry(paper_dir: str | Path, reg: Any = None, repo_root: Path | None = None) -> dict[str, Any]:
+def read_entry(
+    paper_dir: str | Path,
+    reg: Any = None,
+    repo_root: Path | None = None,
+    paper_doc: Any = _UNSET,
+) -> dict[str, Any]:
     """One checked version 0.2 entry with, for each claim, its normal form, its key and what was changed."""
-    docs = load_entry(paper_dir, reg, repo_root)
+    docs = load_entry(paper_dir, reg, repo_root, paper_doc=paper_doc)
     paper_id = docs["paper"]["paper_id"]
     models = {m["model_id"]: m for m in docs["experiments"]["models"]}
     contexts = {c["context_id"]: c for c in docs["experiments"]["contexts"]}
