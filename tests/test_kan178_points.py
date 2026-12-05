@@ -297,7 +297,7 @@ def test_points_counts_casefold_merge_padding_ordering_and_v01_left_out(
     points_sec = points_html.split('<section id="points"', 1)[1].split("</section>", 1)[0]
 
     assert '<a href="points/index.html">Points</a>' in home_html
-    assert '<a href="points/index.html" style="font-size:var(--text-sm);">Open Points page &rarr;</a>' in home_contrib_sec
+    assert '<a href="points/index.html" style="font-size:var(--text-sm);">Full leaderboard &rarr;</a>' in home_contrib_sec
     assert '<a href="../points/index.html" class="is-active">Points</a>' in points_html
 
     expected_table_cells = [
@@ -309,7 +309,7 @@ def test_points_counts_casefold_merge_padding_ordering_and_v01_left_out(
         ("fake_acct_review", "1", "0", "0"),
     ]
     left_out_sentence = "1 legacy entry is left out of this count."
-    for sec in (points_sec, home_contrib_sec):
+    for sec, expected_rows in ((points_sec, expected_table_cells), (home_contrib_sec, expected_table_cells[:5])):
         rule_idx = sec.index(
             "Each paper entry counts for 10 points plus 1 point per claim entered "
             "(capped at 100 claim points per paper)."
@@ -319,8 +319,9 @@ def test_points_counts_casefold_merge_padding_ordering_and_v01_left_out(
         table_end_idx = sec.index("</table>")
         left_out_idx = sec.index(left_out_sentence)
         assert rule_idx < unverified_idx < table_idx < table_end_idx < left_out_idx
-        assert _extract_table_rows(sec) == expected_table_cells
+        assert _extract_table_rows(sec) == expected_rows
         assert "fake_acct_v01_only" not in sec
+    assert "Showing top 5 of 6 contributors." in home_contrib_sec
 
 
 def test_reserved_label_and_non_printable_names_are_refused(reg: Registry) -> None:

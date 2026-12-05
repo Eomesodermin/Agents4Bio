@@ -279,8 +279,8 @@ def test_five_wording_cleanups_on_built_pages(built_option_a: tuple[Path, Path, 
     obs_map_html = (site_with_obs / "map" / "index.html").read_text(encoding="utf-8")
     assert "<h2>Claims beside public data (" in obs_map_html
 
-    # Cleanup 4: Structured claim (YAML) + Growing biological map (PMC9556320)
-    assert "Structured claim (YAML)" in home_html
+    # Cleanup 4: Structured claim (YAML) on Walkthrough + Growing biological map (PMC9556320) on Home & Walkthrough
+    assert "Structured claim (YAML)" not in home_html
     assert "Structured claim (YAML)" in wt_html
     assert "Structured claim (YAML)" not in join_html
     assert "Growing biological map (PMC9556320)" in home_html
@@ -288,7 +288,7 @@ def test_five_wording_cleanups_on_built_pages(built_option_a: tuple[Path, Path, 
     # Cleanup 5: desk/index.html href preserved on multipage build
     assert 'href="desk/index.html"' in home_html
     assert 'href="../desk/index.html"' in map_html
-    assert "view Diseases" in home_html
+    assert "View diseases" in home_html
 
     # Animated pathway graph canvas present on Home and not on inner pages
     assert 'class="hero-graph-bg" data-hero-canvas' in home_html

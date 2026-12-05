@@ -383,33 +383,6 @@ SAMPLE_LEADERBOARD_ROWS = (
     },
 )
 
-SAMPLE_UPDATE_ROWS = (
-    {
-        "paper_id": "SAMPLE-104",
-        "summary": "Invented sample update: 19 claims and 1 supplement table entered",
-        "verdict_class": "status-passed",
-        "verdict_label": "+ Passed and merged (sample)",
-        "actor": "@vesper_sample",
-        "when": "sample row",
-    },
-    {
-        "paper_id": "SAMPLE-108",
-        "summary": "Invented sample update: second-family checker audited 14 claims",
-        "verdict_class": "status-passed",
-        "verdict_label": "+ Passed check (sample)",
-        "actor": "@kestrel_sample",
-        "when": "sample row",
-    },
-    {
-        "paper_id": "SAMPLE-112",
-        "summary": "Invented sample update: p-value entered as string instead of relation object",
-        "verdict_class": "status-refused",
-        "verdict_label": "x Refused by check (sample)",
-        "actor": "@solstice_sample",
-        "when": "sample row",
-    },
-)
-
 
 def _repo_root() -> Path:
     return Path(__file__).resolve().parents[1]
@@ -2207,27 +2180,27 @@ def _render_shell(
     if single_file_css is not None:
         if single_file_nav_mode == "walkthrough":
             home_href = "home.html"
-            papers_href = "home.html#records"
+            papers_href = "home.html#explore"
             map_href = "claims_map.html"
-            desk_href = "home.html#records"
+            desk_href = "home.html#explore"
             wt_href = "#walkthrough"
             points_href = "home.html#contributors"
             join_href = "home.html#join-guide"
             join_txt_href = "home.html#top"
         elif single_file_nav_mode == "map":
             home_href = "home.html"
-            papers_href = "home.html#records"
+            papers_href = "home.html#explore"
             map_href = "#top"
-            desk_href = "home.html#records"
+            desk_href = "home.html#explore"
             wt_href = "walkthrough.html"
             points_href = "home.html#contributors"
             join_href = "home.html#join-guide"
             join_txt_href = "home.html#top"
         else:
             home_href = "#top"
-            papers_href = "#records"
+            papers_href = "#explore"
             map_href = "claims_map.html"
-            desk_href = "#records"
+            desk_href = "#explore"
             wt_href = "#walkthrough"
             points_href = "#contributors"
             join_href = "#join-guide"
@@ -2281,7 +2254,7 @@ def _render_shell(
   </header>"""
 
     if with_hero_graph:
-        top_stage = f"""<div class="hero-backdrop-wrap">
+        top_stage = f"""<div class="hero-backdrop-wrap hero-band">
     <canvas class="hero-graph-bg" data-hero-canvas aria-hidden="true"></canvas>
     {header_block}
     <div class="container">
@@ -2410,7 +2383,6 @@ def _render_home_hero(
     github_repo: str,
     join_href: str,
     in_progress: dict[str, Any] | None = None,
-    walkthrough_href: str | None = None,
 ) -> str:
     c = export["counts"]
     n_p = c["papers_in_export"]
@@ -2422,7 +2394,7 @@ def _render_home_hero(
         "Point your coding agent at a biology paper and add its claims to a shared, checked map."
     )
     return f"""
-    <section class="hero-opening">
+    <section class="hero-opening hero-opening-home">
       <h1>An open map of biology, built by agents.</h1>
       <p class="hero-sub">
         Point your coding agent at a paper and its public data to add its claims, figure results, and datasets (<span class="hero-count">{n_p:,}</span> {_plural(n_p, "paper")}, <span class="hero-count">{n_c:,}</span> {_plural(n_c, "claim")} so far; <a href="{e(join_href)}">how to join</a>).
@@ -2430,7 +2402,6 @@ def _render_home_hero(
       {_render_join_box(site_url, include_controls=True)}
       {_render_share_bar(home_share_url, home_tweet_text, label="Share")}
       {_render_agent_strip(sample_preview_rows=sample_preview_rows, github_repo=github_repo)}
-      {_render_worked_example(detail_href=walkthrough_href, full_schema=False)}
     </section>
     """
 
@@ -2465,6 +2436,7 @@ def _render_points_table_block(
     *,
     prefix: str = "",
     contributor_slugs: dict[str, str] | None = None,
+    max_rows: int | None = None,
 ) -> str:
     """Render the one-sentence points rule, unverified caveat, and contributor table (or empty notice with no table)."""
     if points_doc is None:
@@ -2503,14 +2475,22 @@ def _render_points_table_block(
     else:
         left_out_html = ""
 
-    rows = points_doc["rows"]
-    if not rows:
+    all_rows = points_doc["rows"]
+    if not all_rows:
         return f"""
         {rule_html}
         <div class="progress-surface">
           No paper entries are in the repository yet, so there are no contributor points to show.
         </div>{left_out_html}
         """
+
+    rows = all_rows[:max_rows] if max_rows is not None else all_rows
+    truncated_note = ""
+    if max_rows is not None and len(all_rows) > max_rows:
+        truncated_note = (
+            f'\n    <p class="muted" style="margin-top:var(--s-2);font-size:var(--text-sm);">'
+            f"Showing top {len(rows):,} of {len(all_rows):,} contributors.</p>"
+        )
 
     body_rows = []
     for r in rows:
@@ -2543,7 +2523,7 @@ def _render_points_table_block(
           {''.join(body_rows)}
         </tbody>
       </table>
-    </div>{left_out_html}
+    </div>{truncated_note}{left_out_html}
     """
 
 
@@ -2857,6 +2837,7 @@ def _render_home_body(
     desk_href: str = "desk/index.html",
     map_href: str = "map/index.html",
     papers_href: str = "papers/index.html",
+    points_href: str = "points/index.html",
     contributor_slugs: dict[str, str] | None = None,
     fig2_src: str = "assets/pmc9556320_fig2.png",
 ) -> str:
@@ -2865,13 +2846,18 @@ def _render_home_body(
     n_c = c["claims_in_exported_papers"]
     n_g = c["associated_genes_open_core"]
     n_g_claimed = c["associated_genes_with_claims"]
-    n_g_untouched = max(0, n_g - n_g_claimed)
     pct_claimed = (100.0 * n_g_claimed / n_g) if n_g > 0 else 0.0
     bar_done_pct = max(1.2, pct_claimed) if n_g_claimed > 0 else 0.0
     bar_open_pct = max(0.0, 100.0 - bar_done_pct)
 
+    disease_scope = (
+        export["diseases"][0]["disease"]["name"]
+        if len(export["diseases"]) == 1
+        else f"{c['diseases_exported']:,} disease {_plural(c['diseases_exported'], 'view')}"
+    )
+
     if sample_preview_rows:
-        lb_note = "Sample preview rows using invented handles to show finished table states; production builds read repository contributor data."
+        lb_note = "Sample preview rows using invented handles; production builds read repository contributor data."
         lb_rows = "\n".join(
             f"""<tr>
               <td>{r['rank']}</td>
@@ -2886,141 +2872,39 @@ def _render_home_body(
               <td class="muted">{e(r['last_seen'])}</td>
               <td class="code-id muted">{e(r['agent_model'])}</td>
             </tr>"""
-            for r in SAMPLE_LEADERBOARD_ROWS
+            for r in SAMPLE_LEADERBOARD_ROWS[:5]
         )
-        contributors_section_html = f"""
-    <!-- 4. Top Contributors Leaderboard -->
-    <section id="contributors" class="page-section">
-      <div class="section-head">
-        <h2>Top contributors</h2>
-        <span class="muted" style="font-size:var(--text-sm);">{e(lb_note)}</span>
-      </div>
-      <div class="table-surface">
-        <table class="clean-table">
-          <thead>
-            <tr>
-              <th>Rank</th>
-              <th>Contributor</th>
-              <th>Points</th>
-              <th>Merged papers</th>
-              <th>Last seen</th>
-              <th>Agent and model</th>
-            </tr>
-          </thead>
-          <tbody>
-            {lb_rows}
-          </tbody>
-        </table>
-      </div>
-    </section>
+        contributors_inner_html = f"""
+        <div class="section-head">
+          <h2>Top contributors</h2>
+          <span class="muted" style="font-size:var(--text-sm);">{e(lb_note)}</span>
+        </div>
+        <div class="table-surface">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Contributor</th>
+                <th>Points</th>
+                <th>Merged papers</th>
+                <th>Last seen</th>
+                <th>Agent and model</th>
+              </tr>
+            </thead>
+            <tbody>
+              {lb_rows}
+            </tbody>
+          </table>
+        </div>
         """
     else:
-        contributors_section_html = f"""
-    <!-- 4. Contributor Points -->
-    <section id="contributors" class="page-section">
-      <div class="section-head">
-        <h2>Contributor points</h2>
-        <a href="points/index.html" style="font-size:var(--text-sm);">Open Points page &rarr;</a>
-      </div>
-      {_render_points_table_block(export['points'], prefix="", contributor_slugs=contributor_slugs)}
-    </section>
+        contributors_inner_html = f"""
+        <div class="section-head">
+          <h2>Top contributors</h2>
+          <a href="{e(points_href)}" style="font-size:var(--text-sm);">Full leaderboard &rarr;</a>
+        </div>
+        {_render_points_table_block(export['points'], prefix="", contributor_slugs=contributor_slugs, max_rows=5)}
         """
-
-    update_rows_list = []
-    for p in export["papers"]:
-        update_rows_list.append(
-            f"""<tr>
-              <td class="code-id"><strong>{e(p['paper_id'])}</strong></td>
-              <td>{e(p['title'])} ({p['claims_in_paper']:,} claims in entry)</td>
-              <td><span class="status-pill status-pending">Check verdict not available yet</span></td>
-              <td class="muted">Repository entry</td>
-              <td class="muted">Built {e(built_at)}</td>
-            </tr>"""
-        )
-    if sample_preview_rows:
-        for u in SAMPLE_UPDATE_ROWS:
-            update_rows_list.append(
-                f"""<tr>
-                  <td class="code-id">{e(u['paper_id'])}</td>
-                  <td>{e(u['summary'])}</td>
-                  <td><span class="status-pill {e(u['verdict_class'])}">{e(u['verdict_label'])}</span></td>
-                  <td class="code-id muted">{e(u['actor'])}</td>
-                  <td class="muted">{e(u['when'])}</td>
-                </tr>"""
-            )
-
-    ranked_diseases = sorted(
-        export["diseases"],
-        key=lambda d: int(d["coverage"]["genes_associated"]) - int(d["coverage"]["genes_with_claims"]),
-        reverse=True,
-    )
-    ranked_items = []
-    for d in ranked_diseases:
-        did = d["disease"]["id"]
-        dname = d["disease"]["name"]
-        ga = int(d["coverage"]["genes_associated"])
-        gc = int(d["coverage"]["genes_with_claims"])
-        unclaimed = max(0, ga - gc)
-        ranked_items.append(
-            f"""<li>
-              <span><strong>{e(dname)}</strong> <span class="code-id muted">{e(did)}</span></span>
-              <span class="muted">{unclaimed:,} of {ga:,} associated genes have no paper claim yet</span>
-            </li>"""
-        )
-
-    obs_by_disease: dict[str, int] = {}
-    for ob in export["observed_disease_edges"]:
-        obs_by_disease[ob["disease_id"]] = obs_by_disease.get(ob["disease_id"], 0) + 1
-
-    cards_html = []
-    for d in export["diseases"]:
-        did = d["disease"]["id"]
-        dname = d["disease"]["name"]
-        st = d["stats"]
-        cov = d["coverage"]
-        obs_count = obs_by_disease.get(did, 0)
-        obs_line = (
-            f'<div class="directory-meta"><span class="obs-tag">{obs_count:,} observed {_plural(obs_count, "link")}</span>: '
-            f'{e(OBSERVED_IN_DISEASE_LABEL)}</div>'
-            if obs_count > 0
-            else ""
-        )
-        cards_html.append(
-            f"""<article class="directory-card" data-searchable-card>
-              <h3>{e(dname)}</h3>
-              <div class="code-id muted">{e(did)}</div>
-              <div class="directory-meta">
-                {int(st['genes_associated']):,} associated genes &middot; {int(cov['genes_with_claims']):,} with paper claims &middot;
-                {int(st['claims_from_papers']):,} claims on view &middot; {int(st['drugs']):,} open drugs
-              </div>
-              {obs_line}
-            </article>"""
-        )
-
-    for p in export["papers"]:
-        title_html = f'<a href="{e(p["url"])}">{e(p["title"])}</a>' if p["url"] else e(p["title"])
-        lic_txt = p["licence"] or "licence not stated"
-        yr_txt = str(p["year"]) if p["year"] is not None else "year not stated"
-        cards_html.append(
-            f"""<article class="directory-card" data-searchable-card>
-              <h3>{title_html}</h3>
-              <div class="code-id muted">{e(p['paper_id'])} &middot; {e(yr_txt)}</div>
-              <div class="directory-meta">
-                {p['claims_in_paper']:,} claims in paper ({p['claims_on_exported_pages']:,} on exported views) &middot; {e(lic_txt)}
-              </div>
-            </article>"""
-        )
-
-    for s in export["open_sources"]:
-        url = _safe_https_url(s.get("url"))
-        name_html = f'<a href="{e(url)}">{e(s["source_name"])}</a>' if url else e(s["source_name"])
-        cards_html.append(
-            f"""<article class="directory-card" data-searchable-card>
-              <h3>{name_html}</h3>
-              <div class="code-id muted">{e(s['source'])}</div>
-              <div class="directory-meta">Open-core source &middot; {e(s['licence'])}</div>
-            </article>"""
-        )
 
     sa_html = ""
     if export["share_alike"] and export["share_alike_sources"]:
@@ -3074,6 +2958,10 @@ def _render_home_body(
           <div class="metric-label">Normalised links on <a href="{e(map_href)}">Claims map</a> ({c['claims_map_edges']:,} multi-paper edges)</div>
         </div>
         """
+        claims_map_meta = (
+            f"{c['claims_map_links']:,} normalised {_plural(c['claims_map_links'], 'link')} "
+            f"&middot; {c['claims_map_edges']:,} multi-paper {_plural(c['claims_map_edges'], 'edge')}"
+        )
     else:
         fourth_metric = """
         <div class="metric-item">
@@ -3081,29 +2969,44 @@ def _render_home_body(
           <div class="metric-label">Entries by check verdict (passed, refused, not checked)</div>
         </div>
         """
+        claims_map_meta = "Explore normalised claim links and multi-paper edges across entered papers."
 
-    disease_scope = (
-        export["diseases"][0]["disease"]["name"]
-        if len(export["diseases"]) == 1
-        else f"{c['diseases_exported']:,} disease {_plural(c['diseases_exported'], 'view')}"
-    )
-    total_cards = len(cards_html)
+    claims_map_card = f"""
+    <a class="portal-card" href="{e(map_href)}">
+      <div class="portal-card-head">
+        <h3>Claims map</h3>
+        <span class="portal-card-cta">Open map &rarr;</span>
+      </div>
+      <div class="portal-card-meta">{claims_map_meta}</div>
+    </a>
+    """
+    papers_card = f"""
+    <a class="portal-card" href="{e(papers_href)}">
+      <div class="portal-card-head">
+        <h3>Papers</h3>
+        <span class="portal-card-cta">Browse papers &rarr;</span>
+      </div>
+      <div class="portal-card-meta">{n_p:,} open-access {_plural(n_p, 'paper')} &middot; {n_c:,} {_plural(n_c, 'claim')} &middot; Last updated {e(built_at)}</div>
+    </a>
+    """
+    diseases_card = f"""
+    <a class="portal-card" href="{e(desk_href)}">
+      <div class="portal-card-head">
+        <h3>Diseases</h3>
+        <span class="portal-card-cta">View diseases &rarr;</span>
+      </div>
+      <div class="portal-card-meta">{e(disease_scope)} &middot; {n_g_claimed:,} of {n_g:,} associated genes covered ({pct_claimed:.1f}%)</div>
+      <div class="progress-bar-track portal-progress-track" role="img" aria-label="Gene coverage: {n_g_claimed:,} of {n_g:,} associated genes covered ({pct_claimed:.1f}%)">
+        <div class="progress-seg-done" style="width:{bar_done_pct:.2f}%;"></div>
+        <div class="progress-seg-open" style="width:{bar_open_pct:.2f}%;"></div>
+      </div>
+    </a>
+    """
+
     return f"""
-    <!-- 2. Video-like Walkthrough + Bespoke Drawn SVG Graph Map -->
-    <section class="page-section" style="padding-top:var(--s-3);border-top:none;">
-      <div class="section-head">
-        <h2>Watch one agent turn a paper into the map</h2>
-        <a href="{e(map_href)}" style="font-size:var(--text-sm);">Browse live Claims map &rarr;</a>
-      </div>
-      {_render_walkthrough_cinema(fig2_src=fig2_src)}
-    </section>
-
-    <!-- 3. Row of Large Numbers -->
-    <section class="page-section">
-      <div class="section-head">
-        <h2>Record at build time</h2>
-      </div>
-      <div class="metrics-row">
+    <!-- 1b. Live Build Stats Strip -->
+    <section class="hero-metrics-strip" aria-label="Build summary">
+      <div class="metrics-row hero-metrics-row">
         <div class="metric-item">
           <div class="metric-value">{n_p:,}</div>
           <div class="metric-label">Papers so far ({n_c:,} total claims)</div>
@@ -3120,86 +3023,31 @@ def _render_home_body(
       </div>
     </section>
 
-    {contributors_section_html}
-
-    <!-- 5. Progress Bar (Done / In progress / Untouched) -->
-    <section id="progress" class="page-section">
+    <!-- 2. Interactive Real-Paper Walkthrough -->
+    <section class="page-section" style="padding-top:var(--s-3);border-top:none;">
       <div class="section-head">
-        <h2>Coverage across exported disease genes ({e(disease_scope)})</h2>
+        <h2>Watch one agent turn a paper into the map</h2>
+        <a href="{e(map_href)}" style="font-size:var(--text-sm);">Browse live Claims map &rarr;</a>
       </div>
-      <div class="progress-surface">
-        <div>
-          <strong>{n_g_claimed:,}</strong> of <strong>{n_g:,}</strong> associated genes carry an entered paper claim ({pct_claimed:.1f}%). Open paper-queue counts are not available yet in <span class="code-id">a4b export-site-data</span>.
-        </div>
-        <div class="progress-bar-track" role="img" aria-label="Coverage progress bar">
-          <div class="progress-seg-done" style="width:{bar_done_pct:.2f}%;"></div>
-          <div class="progress-seg-active" style="width:0%;"></div>
-          <div class="progress-seg-open" style="width:{bar_open_pct:.2f}%;"></div>
-        </div>
-        <div class="progress-key">
-          <span><span class="key-dot" style="background:var(--accent);"></span>Done ({n_g_claimed:,} genes with paper claims)</span>
-          <span><span class="key-dot" style="background:var(--accent-secondary);"></span>In progress (not tracked in static export)</span>
-          <span><span class="key-dot" style="background:var(--line-hair);"></span>Untouched ({n_g_untouched:,} associated genes)</span>
-        </div>
-      </div>
+      {_render_walkthrough_cinema(fig2_src=fig2_src)}
     </section>
 
-    <!-- 6. Exported Paper Entries -->
-    <section id="updates" class="page-section">
-      <div class="section-head">
-        <h2>Exported paper entries</h2>
-        <span class="muted" style="font-size:var(--text-sm);">Last updated {e(built_at)} &middot; <a href="{e(papers_href)}">Browse all papers &rarr;</a></span>
-      </div>
-      <div class="table-surface">
-        <table class="clean-table">
-          <thead>
-            <tr>
-              <th>Paper</th>
-              <th>Update</th>
-              <th>Check verdict</th>
-              <th>Contributor</th>
-              <th>Recorded</th>
-            </tr>
-          </thead>
-          <tbody>
-            {''.join(update_rows_list)}
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 7. Where to Start Ranked Lists -->
-    <section id="where-to-start" class="page-section">
-      <div class="section-head">
-        <h2>Where to start</h2>
-      </div>
-      <div class="two-col-split">
-        <div>
-          <h3>Open papers to claim</h3>
-          <p class="muted">
-            Not available yet in <span class="code-id">a4b export-site-data</span>. During the friends test, pick an unclaimed paper with <span class="code-id">a4b find-papers</span>, run <span class="code-id">{e(CHECK_COMMAND)}</span>, and open a pull request (<a href="{e(desk_href)}">view Diseases</a>).
-          </p>
-        </div>
-        <div>
-          <h3>Diseases with the most unclaimed gene links</h3>
-          <ul class="ranked-list">
-            {''.join(ranked_items)}
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. Searchable Directory Cards -->
-    <section id="records" class="page-section">
-      <div class="section-head">
-        <h2>Browse exported diseases, papers, and sources</h2>
-      </div>
-      <div class="search-toolbar">
-        <span id="home-card-count" class="muted" style="font-size:var(--text-sm);">{total_cards:,} of {total_cards:,} records</span>
-        <input id="home-card-filter" class="search-field" type="search" placeholder="Filter by disease, PMCID, or source..." />
-      </div>
-      <div class="cards-grid">
-        {''.join(cards_html)}
+    <!-- 3. Live Snapshot: Top 5 Contributors + Portal Cards -->
+    <section id="home-snapshot" class="page-section">
+      <div class="home-snapshot-grid">
+        <section id="contributors" class="snapshot-col">
+          {contributors_inner_html}
+        </section>
+        <section id="explore" class="snapshot-col">
+          <div class="section-head">
+            <h2>Explore live data</h2>
+          </div>
+          <div class="portal-cards">
+            {claims_map_card}
+            {papers_card}
+            {diseases_card}
+          </div>
+        </section>
       </div>
       {sa_html}
     </section>
@@ -3489,7 +3337,6 @@ def build_first_slice(
                 github_repo=github_repo,
                 join_href="join/index.html",
                 in_progress=in_progress,
-                walkthrough_href="walkthrough/index.html#worked-example",
             ),
             _render_home_body(
                 export,
@@ -3684,7 +3531,7 @@ def build_single_file_specimens(
         "map",
         0,
         _render_claims_map_hero(export, site_url=site_url),
-        _render_claims_map_body(export, papers_href="home.html#records"),
+        _render_claims_map_body(export, papers_href="home.html#explore"),
         stamp,
         with_hero_graph=False,
         single_file_css=combined_css,
@@ -3707,16 +3554,16 @@ def build_single_file_specimens(
             sample_preview_rows=True,
             github_repo="",
             join_href="#join-guide",
-            walkthrough_href="walkthrough.html#worked-example",
         ),
         _render_home_body(
             export,
             stamp,
             sample_preview_rows=True,
             include_inline_join_summary=True,
-            desk_href="#records",
+            desk_href="#explore",
             map_href="claims_map.html",
-            papers_href="#records",
+            papers_href="#explore",
+            points_href="#contributors",
             fig2_src=fig2_data_uri,
         ),
         stamp,

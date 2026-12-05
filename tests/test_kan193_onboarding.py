@@ -160,7 +160,7 @@ def test_worked_example_from_cc_by_seed_and_check_caveat(built_site: tuple[Path,
         "95% confidence interval (CI) \u201315.3 to \u20139.8, P < 0.0001)."
     )
 
-    for html_txt in (home, wt_html, home_spec, wt_spec):
+    for html_txt in (wt_html, wt_spec):
         plain_txt = html.unescape(html_txt)
         assert 'id="worked-example"' in html_txt
         assert "PMC9556320.c01" in html_txt
@@ -172,10 +172,13 @@ def test_worked_example_from_cc_by_seed_and_check_caveat(built_site: tuple[Path,
         assert "verifies format, identifiers, article identity, and quoted text" in html_txt
         assert "whether the claim faithfully represents the result" in html_txt
 
-    # Full claim fields are present on Walkthrough while Home stays compliant with KAN-163 invariants and Join omits YAML
+    # Full claim fields are present on Walkthrough while Home and Join omit the worked-example card
     assert "claim_type: quantitative_result" in wt_html
     assert "rests_on: text" in wt_html
-    assert 'id="worked-example"' not in join_html
+    assert "worked-example-yaml" not in home
     assert "worked-example-yaml" not in join_html
+    for non_wt_html in (home, home_spec, join_html):
+        assert 'id="worked-example"' not in non_wt_html
+        assert '<pre class="worked-example-yaml"' not in non_wt_html
     assert "verifies format, identifiers, article identity, and" in join_md
     assert "whether the claim faithfully represents the result" in join_md

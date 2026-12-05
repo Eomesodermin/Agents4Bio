@@ -334,19 +334,17 @@ def test_home_join_line_agent_strip_hero_graph_and_alpha_gate(
     assert "IntersectionObserver" in app_js
 
     # Home top-to-bottom order:
-    # hero canvas -> hero opening -> join box -> scrolling agent strip -> walkthrough + SVG map -> metrics -> contributors -> progress -> updates -> where-to-start -> searchable cards
+    # hero canvas -> hero opening -> join box -> scrolling agent strip -> metrics strip -> walkthrough -> live snapshot (contributors + explore)
     ordered_markers = [
         '<canvas class="hero-graph-bg"',
-        'class="hero-opening"',
+        'class="hero-opening hero-opening-home"',
         'class="join-command-bar"',
         "data-agent-strip",
+        'class="metrics-row hero-metrics-row"',
         'id="walkthrough"',
-        'class="metrics-row"',
+        'id="home-snapshot"',
         'id="contributors"',
-        'id="progress"',
-        'id="updates"',
-        'id="where-to-start"',
-        'id="records"',
+        'id="explore"',
     ]
     positions = [home.index(m) for m in ordered_markers]
     assert positions == sorted(positions), f"Home sections out of order: {positions}"
