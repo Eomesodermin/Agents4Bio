@@ -1,0 +1,506 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://a4b.invalid/schema/data_v0.1/data.schema.json",
+  "title": "Stage 1 Paper Data (data.yaml)",
+  "description": "Stage 1 tables-only data record for a paper entry (data_schema_version 0.1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "data_schema_version",
+    "paper_id",
+    "a4b_version",
+    "registry_version",
+    "environment",
+    "provenance",
+    "skipped_method_performance_claims",
+    "tables"
+  ],
+  "properties": {
+    "data_schema_version": {
+      "const": "0.1"
+    },
+    "paper_id": {
+      "type": "string",
+      "pattern": "^PMC[0-9]{1,12}$"
+    },
+    "a4b_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "registry_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["python"],
+      "properties": {
+        "python": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "pandas": {
+          "type": ["string", "null"],
+          "maxLength": 64
+        },
+        "openpyxl": {
+          "type": ["string", "null"],
+          "maxLength": 64
+        },
+        "numpy": {
+          "type": ["string", "null"],
+          "maxLength": 64
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contributor", "agent", "model", "submitted_at"],
+      "properties": {
+        "contributor": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$"
+        },
+        "contributor_id": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "agent": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "submitted_at": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 64
+        }
+      }
+    },
+    "skipped_method_performance_claims": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "tables": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "$ref": "#/$defs/table_record"
+      }
+    }
+  },
+  "$defs": {
+    "sha256_hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "effect_metric": {
+      "type": "string",
+      "enum": [
+        "log2FC",
+        "beta",
+        "odds_ratio",
+        "hazard_ratio",
+        "smd",
+        "corr_r",
+        "other"
+      ]
+    },
+    "table_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "table_id",
+        "stage",
+        "context_id",
+        "experiment_id",
+        "taxon",
+        "feature_namespace",
+        "source",
+        "columns",
+        "row_filters",
+        "low_mapping_reason",
+        "input",
+        "output_fingerprint",
+        "exclusions_summary",
+        "claim_evidence",
+        "top_unclaimed"
+      ],
+      "properties": {
+        "table_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+        },
+        "stage": {
+          "const": "author_table_only"
+        },
+        "context_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "experiment_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "taxon": {
+          "type": "string",
+          "pattern": "^NCBITaxon:[0-9]+$"
+        },
+        "feature_namespace": {
+          "type": "string",
+          "enum": [
+            "gene_symbol",
+            "ensembl_gene",
+            "ncbi_gene",
+            "uniprot",
+            "chebi",
+            "other"
+          ]
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "source_uri",
+            "supplement_filename",
+            "repository",
+            "accession",
+            "listed_in_section",
+            "archive_member",
+            "sheet",
+            "cell_range",
+            "encoding",
+            "decimal_separator"
+          ],
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": ["pmc_supplement", "paper_named_repository"]
+            },
+            "source_uri": {
+              "type": "string",
+              "pattern": "^https://",
+              "maxLength": 2048
+            },
+            "supplement_filename": {
+              "type": ["string", "null"],
+              "maxLength": 256
+            },
+            "repository": {
+              "type": ["string", "null"],
+              "enum": [
+                "GEO",
+                "ArrayExpress",
+                "BioStudies",
+                "Zenodo",
+                "Figshare",
+                "Dryad",
+                "OSF",
+                "Mendeley Data",
+                null
+              ]
+            },
+            "accession": {
+              "type": ["string", "null"],
+              "maxLength": 256
+            },
+            "listed_in_section": {
+              "type": ["string", "null"],
+              "enum": ["Data Availability", "Methods", null]
+            },
+            "archive_member": {
+              "type": ["string", "null"],
+              "maxLength": 512
+            },
+            "sheet": {
+              "type": ["string", "null"],
+              "maxLength": 256
+            },
+            "cell_range": {
+              "type": ["string", "null"],
+              "pattern": "^[A-Z]{1,3}[1-9][0-9]*:[A-Z]{1,3}[1-9][0-9]*$"
+            },
+            "encoding": {
+              "type": ["string", "null"],
+              "maxLength": 64
+            },
+            "decimal_separator": {
+              "type": "string",
+              "enum": [".", ","]
+            }
+          }
+        },
+        "columns": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "feature",
+            "effect_metric",
+            "effect_value",
+            "se",
+            "p_value",
+            "p_adjust",
+            "author_hit_flag"
+          ],
+          "properties": {
+            "feature": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "effect_metric": {
+              "$ref": "#/$defs/effect_metric"
+            },
+            "effect_value": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "se": {
+              "type": ["string", "null"],
+              "maxLength": 256
+            },
+            "p_value": {
+              "type": ["string", "null"],
+              "maxLength": 256
+            },
+            "p_adjust": {
+              "type": ["string", "null"],
+              "maxLength": 256
+            },
+            "author_hit_flag": {
+              "type": ["string", "null"],
+              "maxLength": 256
+            }
+          }
+        },
+        "row_filters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["drop_blank_feature", "duplicate_feature_policy"],
+          "properties": {
+            "drop_blank_feature": {
+              "type": "boolean"
+            },
+            "duplicate_feature_policy": {
+              "type": "string",
+              "enum": ["error", "keep_lowest_p"]
+            }
+          }
+        },
+        "low_mapping_reason": {
+          "type": ["string", "null"],
+          "maxLength": 512
+        },
+        "input": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["bytes", "sha256", "archive_member_sha256"],
+          "properties": {
+            "bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 52428800
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256_hex"
+            },
+            "archive_member_sha256": {
+              "oneOf": [
+                { "$ref": "#/$defs/sha256_hex" },
+                { "type": "null" }
+              ]
+            }
+          }
+        },
+        "output_fingerprint": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "canonical_format",
+            "float_sigfigs",
+            "total_source_rows",
+            "emitted_rows",
+            "mapped_feature_rows",
+            "mapping_rate",
+            "sha256",
+            "claim_evidence_sha256",
+            "top_unclaimed_sha256"
+          ],
+          "properties": {
+            "canonical_format": {
+              "const": "a4b_canonical_tsv_v1"
+            },
+            "float_sigfigs": {
+              "const": 8
+            },
+            "total_source_rows": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 250000
+            },
+            "emitted_rows": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 250000
+            },
+            "mapped_feature_rows": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 250000
+            },
+            "mapping_rate": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256_hex"
+            },
+            "claim_evidence_sha256": {
+              "$ref": "#/$defs/sha256_hex"
+            },
+            "top_unclaimed_sha256": {
+              "$ref": "#/$defs/sha256_hex"
+            }
+          }
+        },
+        "exclusions_summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["total_excluded", "by_reason"],
+          "properties": {
+            "total_excluded": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "by_reason": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "unmapped_feature",
+                "non_finite_effect",
+                "non_finite_p",
+                "excel_date_mangled_feature",
+                "duplicate_feature",
+                "parse_error"
+              ],
+              "properties": {
+                "unmapped_feature": { "type": "integer", "minimum": 0 },
+                "non_finite_effect": { "type": "integer", "minimum": 0 },
+                "non_finite_p": { "type": "integer", "minimum": 0 },
+                "excel_date_mangled_feature": { "type": "integer", "minimum": 0 },
+                "duplicate_feature": { "type": "integer", "minimum": 0 },
+                "parse_error": { "type": "integer", "minimum": 0 },
+                "blank_feature": { "type": "integer", "minimum": 0 }
+              }
+            }
+          }
+        },
+        "claim_evidence": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "claim_id",
+              "link_type",
+              "variable_match",
+              "context_match",
+              "modality_match",
+              "feature_id",
+              "feature_label",
+              "effect_metric",
+              "effect_value",
+              "se",
+              "p_value",
+              "p_adjust",
+              "direction_agreement",
+              "source_row_index"
+            ],
+            "properties": {
+              "claim_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+              "link_type": {
+                "type": "string",
+                "enum": [
+                  "same_experiment",
+                  "same_paper_other_experiment",
+                  "independent_dataset"
+                ]
+              },
+              "variable_match": {
+                "type": "string",
+                "enum": ["exact", "proxy", "broad", "different"]
+              },
+              "context_match": {
+                "type": "string",
+                "enum": ["exact", "partial", "different"]
+              },
+              "modality_match": {
+                "type": "string",
+                "enum": ["same", "different"]
+              },
+              "feature_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+              "feature_label": { "type": "string", "minLength": 1, "maxLength": 256 },
+              "effect_metric": { "$ref": "#/$defs/effect_metric" },
+              "effect_value": { "type": "number" },
+              "se": { "type": ["number", "null"] },
+              "p_value": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+              "p_adjust": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+              "direction_agreement": {
+                "type": "string",
+                "enum": ["agrees", "disagrees", "null_vs_claimed", "not_comparable"]
+              },
+              "source_row_index": { "type": "integer", "minimum": 1 }
+            }
+          }
+        },
+        "top_unclaimed": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "rank",
+              "feature_id",
+              "feature_label",
+              "effect_metric",
+              "effect_value",
+              "se",
+              "p_value",
+              "p_adjust",
+              "source_row_index"
+            ],
+            "properties": {
+              "rank": { "type": "integer", "minimum": 1, "maximum": 50 },
+              "feature_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+              "feature_label": { "type": "string", "minLength": 1, "maxLength": 256 },
+              "effect_metric": { "$ref": "#/$defs/effect_metric" },
+              "effect_value": { "type": "number" },
+              "se": { "type": ["number", "null"] },
+              "p_value": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+              "p_adjust": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+              "source_row_index": { "type": "integer", "minimum": 1 }
+            }
+          }
+        }
+      }
+    }
+  }
+}
