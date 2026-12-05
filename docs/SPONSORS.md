@@ -13,8 +13,13 @@ credits. These rules govern how sponsorships are received and shown during the b
 
 ## Editorial independence
 
-- **No influence over content.** Sponsors have no influence over paper selection (beyond naming a public topic or
-  tissue sprint), claim extraction, verification verdicts, map edges, rankings, or contributor credit.
+- **Topic priority queues (allowed, public, and unbiased).** Sponsors may suggest or fund a broad topic, disease, or
+  assay priority queue (for example, a named `--set` in `a4b find-papers`), publicly labeled *"Priority topic suggested
+  by [Sponsor]"*. The queue's query is public, includes all matching open papers (positive, negative, and contradictory
+  results alike), and is always optional for contributors.
+- **No influence over content.** Sponsors have no influence over individual paper selection (they may never cherry-pick
+  or exclude individual papers), claim extraction, statistical thresholds, verification verdicts, map edges, rankings,
+  or contributor credit.
 - **No private early access.** All open-core entries, datasets, and verification outputs are released publicly under
   CC BY 4.0 (`LICENSE-DATA.md`) to everyone at the same time. Sponsors receive no private early access to public data
   or results.
