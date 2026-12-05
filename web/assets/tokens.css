@@ -1,13 +1,13 @@
 /* Agents for Biology
- * Option A ("Dark Hero Band + Crisp White Body"):
- *   - Light body ground & crisp white surfaces (:root) with high-contrast deep-teal accent (#1E7A76)
+ * Light Ground + Light Hero Pathway Graph + Crisp Dark Focal Blocks:
+ *   - Light page ground, sticky header, & hero band (:root) with high-contrast deep-teal accent (#1E7A76)
  *   - Smoky Electric dark tokens (#0B0C10 / #1F2833 / #F2F5F7 / #66FCF1 / #45A29E) scoped onto
- *     .hero-backdrop-wrap, .site-header, and dark code/YAML <pre> blocks.
+ *     .join-command-bar and dark code/YAML <pre> blocks (.worked-example-yaml, .cli-pre).
  */
 :root {
   color-scheme: light;
 
-  /* Smoky Electric dark palette tokens (scoped onto dark hero band, header, and code blocks) */
+  /* Smoky Electric dark palette tokens (scoped onto .join-command-bar and code/YAML blocks) */
   --palette-black: #0B0C10;
   --palette-slate: #1F2833;
   --palette-gray: #C5C6C7;

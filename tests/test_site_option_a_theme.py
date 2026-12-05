@@ -1,4 +1,4 @@
-"""Tests for Option A (Dark Hero Band + Crisp White Body) CSS scoping and 5 wording cleanups."""
+"""Tests for Light Hero + Pathway Graph theme, dark focal blocks, and 5 wording cleanups."""
 
 from __future__ import annotations
 
@@ -27,6 +27,27 @@ OT_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan123_open_targets_raw"
 PAPERS_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan129_papers"
 DISEASE = "MONDO:0001734"
 PID = "PMC9900129"
+
+
+def _hex_rgb(hex_c: str) -> tuple[float, float, float]:
+    h = hex_c.lstrip("#")
+    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
+
+
+def _rel_lum_rgb(rgb: tuple[float, float, float]) -> float:
+    lin = [(c / 255.0) / 12.92 if (c / 255.0) <= 0.04045 else (((c / 255.0) + 0.055) / 1.055) ** 2.4 for c in rgb]
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+
+def _contrast_rgb(rgb1: tuple[float, float, float], rgb2: tuple[float, float, float]) -> float:
+    l1, l2 = _rel_lum_rgb(rgb1), _rel_lum_rgb(rgb2)
+    if l1 < l2:
+        l1, l2 = l2, l1
+    return (l1 + 0.05) / (l2 + 0.05)
+
+
+def _contrast(c1: str, c2: str) -> float:
+    return _contrast_rgb(_hex_rgb(c1), _hex_rgb(c2))
 
 
 @pytest.fixture(autouse=True)
@@ -100,9 +121,10 @@ def built_option_a(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path
     return site_dir, site_with_obs, site_no_cm, spec_dir
 
 
-def test_option_a_light_root_tokens_and_dark_hero_header_scoping() -> None:
+def test_light_hero_header_dark_focal_elements_and_wcag_contrast() -> None:
     tokens_css = (REPO_ROOT / "web" / "assets" / "tokens.css").read_text(encoding="utf-8")
     site_css = (REPO_ROOT / "web" / "assets" / "site.css").read_text(encoding="utf-8")
+    app_js = (REPO_ROOT / "web" / "assets" / "app.js").read_text(encoding="utf-8")
     css_no_comments = re.sub(r"/\*.*?\*/", "", site_css, flags=re.S)
 
     # Zero hardcoded hex colors in site.css rules
@@ -122,28 +144,67 @@ def test_option_a_light_root_tokens_and_dark_hero_header_scoping() -> None:
         assert "--dark-stage: #151B22;" in src
         assert "--dark-ink: #F2F5F7;" in src
 
-    # Dark hero band + dark header scoping
-    scope_match = re.search(r"\.hero-backdrop-wrap,\s*\.site-header\s*\{([^}]+)\}", site_css)
-    assert scope_match is not None
-    scope_body = scope_match.group(1)
-    assert "color-scheme: dark;" in scope_body
-    assert "--bg-page: var(--palette-black);" in scope_body
-    assert "--bg-surface: var(--palette-slate);" in scope_body
-    assert "--ink-primary: var(--dark-ink);" in scope_body
-    assert "--accent: var(--palette-aqua);" in scope_body
-    assert "--accent-ink: var(--palette-black);" in scope_body
+    # No dark override on .hero-backdrop-wrap / .site-header
+    assert "color-scheme: dark" not in css_no_comments
+    assert not re.search(r"\.hero-backdrop-wrap,\s*\.site-header\s*\{", site_css)
 
-    # Clean dark-to-light hero transition without dark-to-dark fade
+    # Light hero band with soft teal radial wash and hairline bottom border
+    hero_match = re.search(r"\.hero-backdrop-wrap\s*\{([^}]+)\}", site_css)
+    assert hero_match is not None
+    hero_body = hero_match.group(1)
+    assert "var(--bg-page)" in hero_body
+    assert "rgba(69, 162, 158," in hero_body
+    assert "border-bottom: 1px solid var(--line-hair);" in hero_body
+
+    # Translucent white sticky header with hairline bottom border
+    header_match = re.search(r"(?<!\.hero-backdrop-wrap )\.site-header\s*\{([^}]+)\}", site_css)
+    assert header_match is not None
+    header_body = header_match.group(1)
+    assert "rgba(255, 255, 255," in header_body
+    assert "border-bottom: 1px solid var(--line-hair);" in header_body
+
+    # Clean hero transition without dark fade overlay
     assert ".hero-backdrop-fade" not in site_css
 
-    # Dark code/YAML <pre> blocks on white cards
-    for cls in (r"\.worked-example-yaml", r"\.cli-pre"):
+    # Dark focal code/YAML blocks and .join-command-bar
+    for cls in (r"\.worked-example-yaml", r"\.cli-pre", r"\.join-command-bar"):
         m = re.search(cls + r"\s*\{([^}]+)\}", site_css)
         assert m is not None, f"missing {cls} rule"
         body = m.group(1)
         assert "background: var(--dark-stage);" in body
-        assert "color: var(--dark-ink);" in body
         assert "border: 1px solid var(--dark-line);" in body
+        if cls != r"\.join-command-bar":
+            assert "color: var(--dark-ink);" in body
+
+    join_text_m = re.search(r"\.join-command-text\s*\{([^}]+)\}", site_css)
+    assert join_text_m is not None
+    assert "color: var(--dark-ink);" in join_text_m.group(1)
+
+    join_btn_m = re.search(r"\.join-command-bar\s+\.btn-primary\s*\{([^}]+)\}", site_css)
+    assert join_btn_m is not None
+    assert "background: var(--palette-aqua);" in join_btn_m.group(1)
+    assert "color: var(--palette-black);" in join_btn_m.group(1)
+
+    # Light-mode animated pathway graph palette in app.js (teal edges/nodes + coral hub accents)
+    assert "rgba(30, 122, 118," in app_js
+    assert "rgba(232, 93, 74," in app_js
+
+    # WCAG AA (>= 4.5:1) contrast checks on light hero/header & dark focal elements
+    vals = dict(re.findall(r"(--[a-z-]+):\s*(#[0-9A-Fa-f]{6});", tokens_css))
+    assert _contrast(vals["--ink-primary"], vals["--bg-page"]) >= 4.5
+    assert _contrast(vals["--ink-secondary"], vals["--bg-page"]) >= 4.5
+    assert _contrast(vals["--accent"], vals["--bg-page"]) >= 4.5
+    assert _contrast(vals["--accent"], vals["--accent-soft"]) >= 4.5
+    assert _contrast(vals["--accent"], vals["--bg-surface"]) >= 4.5
+    assert _contrast(vals["--dark-ink"], vals["--dark-stage"]) >= 4.5
+    assert _contrast(vals["--palette-black"], vals["--palette-aqua"]) >= 4.5
+    assert _contrast(vals["--palette-black"], vals["--palette-teal"]) >= 4.5
+
+    # Worst-case light canvas pixel over #F8FAFB keeps >= 4.5:1 contrast for hero headline
+    bg = _hex_rgb(vals["--bg-page"])
+    for fg_rgb, alpha in (((30, 122, 118), 0.36), ((232, 93, 74), 0.45)):
+        px = tuple(bg[i] * (1.0 - alpha) + fg_rgb[i] * alpha for i in range(3))
+        assert _contrast_rgb(_hex_rgb(vals["--ink-primary"]), px) >= 4.5
 
 
 def test_five_wording_cleanups_on_built_pages(built_option_a: tuple[Path, Path, Path, Path]) -> None:
@@ -229,3 +290,8 @@ def test_five_wording_cleanups_on_built_pages(built_option_a: tuple[Path, Path, 
     assert 'href="desk/index.html"' in home_html
     assert 'href="../desk/index.html"' in map_html
     assert "view Diseases" in home_html
+
+    # Animated pathway graph canvas present on Home and not on inner pages
+    assert 'class="hero-graph-bg" data-hero-canvas' in home_html
+    assert 'class="hero-graph-bg" data-hero-canvas' in (spec_dir / "home.html").read_text(encoding="utf-8")
+    assert "data-hero-canvas" not in map_html

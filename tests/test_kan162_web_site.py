@@ -192,7 +192,8 @@ def test_five_colour_palette_convex_hull_wcag_contrast_and_cvd_cues() -> None:
     assert _contrast(vals["--accent-ink"], vals["--accent"]) >= 5.0
     assert _contrast(vals["--accent-ink"], vals["--accent-hover"]) >= 7.0
 
-    # Smoky Electric dark hero/header palette WCAG AA (>= 4.5:1) on #0B0C10 and #1F2833
+    # Smoky Electric dark focal blocks (.join-command-bar, .worked-example-yaml, .cli-pre) WCAG AA (>= 4.5:1)
+    assert _contrast(vals["--dark-ink"], vals["--dark-stage"]) >= 15.0
     assert _contrast(vals["--dark-ink"], "#0B0C10") >= 15.0
     assert _contrast(vals["--dark-ink"], "#1F2833") >= 12.0
     assert _contrast(vals["--dark-muted"], "#0B0C10") >= 9.0
@@ -202,12 +203,18 @@ def test_five_colour_palette_convex_hull_wcag_contrast_and_cvd_cues() -> None:
     assert _contrast("#45A29E", "#0B0C10") == pytest.approx(6.44, abs=0.05)
     assert _contrast("#45A29E", "#1F2833") == pytest.approx(4.91, abs=0.05)
 
-    # Worst-case animated hero canvas pixel (#66FCF1 at max alpha 0.16 over #0B0C10) keeps AA contrast
-    br, bg_c, bb = _hex_rgb("#0B0C10")
-    ar, ag, ab = _hex_rgb("#66FCF1")
-    worst_canvas_px = (br * 0.84 + ar * 0.16, bg_c * 0.84 + ag * 0.16, bb * 0.84 + ab * 0.16)
-    assert _contrast_rgb(_hex_rgb(vals["--dark-ink"]), worst_canvas_px) >= 10.0
-    assert _contrast_rgb(_hex_rgb(vals["--dark-muted"]), worst_canvas_px) >= 6.5
+    # Worst-case animated light hero canvas pixel (teal edge/node + coral hub over #F8FAFB) keeps AA contrast
+    br, bg_c, bb = _hex_rgb(vals["--bg-page"])
+    edge_px = (br * 0.80 + 30 * 0.20, bg_c * 0.80 + 122 * 0.20, bb * 0.80 + 118 * 0.20)
+    assert _contrast_rgb(_hex_rgb(vals["--ink-primary"]), edge_px) >= 10.0
+    assert _contrast_rgb(_hex_rgb(vals["--ink-secondary"]), edge_px) >= 4.5
+    for fg_rgb, alpha in (((30, 122, 118), 0.36), ((232, 93, 74), 0.45)):
+        node_px = (
+            br * (1.0 - alpha) + fg_rgb[0] * alpha,
+            bg_c * (1.0 - alpha) + fg_rgb[1] * alpha,
+            bb * (1.0 - alpha) + fg_rgb[2] * alpha,
+        )
+        assert _contrast_rgb(_hex_rgb(vals["--ink-primary"]), node_px) >= 10.0
 
     # Semantic states have AA contrast + non-colour border/dash distinguishability
     assert _contrast(vals["--pos-fg"], vals["--pos-bg"]) >= 5.0

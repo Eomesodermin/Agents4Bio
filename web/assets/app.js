@@ -36,7 +36,7 @@
           ny: 0.08 + rand() * 0.84,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          r: (i % 6 === 0) ? 2.4 : 1.7,
+          r: (i % 6 === 0) ? 2.8 : 1.9,
           focal: (i % 6 === 0)
         });
       }
@@ -71,7 +71,7 @@
           var dSq = dx * dx + dy * dy;
           if (dSq < maxDistSq) {
             var t = 1 - Math.sqrt(dSq) / maxDist;
-            ctx.strokeStyle = 'rgba(69, 162, 158, ' + (t * 0.095).toFixed(3) + ')';
+            ctx.strokeStyle = 'rgba(30, 122, 118, ' + (t * 0.20).toFixed(3) + ')';
             ctx.beginPath();
             ctx.moveTo(ax, ay);
             ctx.lineTo(bx, by);
@@ -82,7 +82,7 @@
 
       for (var k = 0; k < nodes.length; k++) {
         var nd = nodes[k];
-        ctx.fillStyle = nd.focal ? 'rgba(102, 252, 241, 0.16)' : 'rgba(69, 162, 158, 0.14)';
+        ctx.fillStyle = nd.focal ? 'rgba(232, 93, 74, 0.45)' : 'rgba(30, 122, 118, 0.36)';
         ctx.beginPath();
         ctx.arc(nd.nx * width, nd.ny * height, nd.r, 0, Math.PI * 2);
         ctx.fill();

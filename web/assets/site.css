@@ -46,37 +46,14 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 .muted { color: var(--ink-secondary); }
 
-/* Dark Hero Band + Dark Header (Smoky Electric tokens scoped onto hero band & header) */
-.hero-backdrop-wrap,
-.site-header {
-  color-scheme: dark;
-  --bg-page: var(--palette-black);
-  --bg-surface: var(--palette-slate);
-  --bg-stage: var(--dark-stage);
-  --bg-inset: var(--dark-inset);
-  --bg-hover: var(--dark-hover);
-  --line-hair: var(--dark-line);
-  --line-strong: var(--palette-teal);
-  --ink-primary: var(--dark-ink);
-  --ink-secondary: var(--dark-muted);
-  --accent: var(--palette-aqua);
-  --accent-secondary: var(--palette-teal);
-  --accent-hover: var(--palette-teal);
-  --accent-soft: var(--dark-accent-soft);
-  --accent-ink: var(--palette-black);
-  --surface-elevation: var(--dark-elevation);
-  --surface-hover-elevation: var(--dark-hover-elevation);
-  color: var(--ink-primary);
-}
-
-/* Quiet Animated Graph Background Stage (behind top hero + borderless header only) */
+/* Quiet Animated Graph Background Stage (light ground behind top hero + translucent header only) */
 .hero-backdrop-wrap {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(760px 340px at 50% 0%, rgba(69, 162, 158, 0.14), transparent 72%),
-    linear-gradient(180deg, var(--palette-black) 0%, var(--palette-slate) 100%);
-  border-bottom: 1px solid var(--dark-line);
+    radial-gradient(820px 360px at 50% 0%, rgba(69, 162, 158, 0.08), transparent 72%),
+    var(--bg-page);
+  border-bottom: 1px solid var(--line-hair);
 }
 .hero-graph-bg {
   position: absolute;
@@ -93,19 +70,20 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   z-index: 2;
 }
 
-/* Header: deep dark on inner pages; translucent over hero graph at y = 0, opaque slate once scrolled */
+/* Header: crisp light translucent surface with hairline bottom border; opaque white once scrolled */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: var(--palette-black);
-  border-bottom: 1px solid var(--dark-line);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line-hair);
   transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
               border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .hero-backdrop-wrap .site-header {
-  background: rgba(11, 12, 16, 0.72);
-  border-bottom-color: transparent;
+  background: rgba(255, 255, 255, 0.78);
+  border-bottom-color: var(--line-hair);
 }
 .site-header.is-scrolled,
 .hero-backdrop-wrap .site-header.is-scrolled {
@@ -264,9 +242,9 @@ ul, ol {
   gap: var(--s-1);
   padding: 4px 12px;
   border-radius: var(--r-pill);
-  background: var(--dark-stage);
-  border: 1px solid var(--dark-line);
-  color: var(--dark-muted);
+  background: var(--bg-surface);
+  border: 1px solid var(--line-hair);
+  color: var(--ink-secondary);
 }
 .hero-live-dot {
   width: 7px;
@@ -279,10 +257,10 @@ ul, ol {
   background: var(--accent);
 }
 .hero-live-dot.is-unavailable {
-  background: var(--dark-line);
+  background: var(--null-fg);
 }
 
-/* One-Line Join Copy Box (`Read <site>/join.txt and follow it.`) */
+/* One-Line Join Copy Box (`Read <site>/join.txt and follow it.`): crisp dark slate focal bar */
 .join-command-bar {
   max-width: 640px;
   margin-inline: auto;
@@ -291,16 +269,16 @@ ul, ol {
   align-items: center;
   gap: var(--s-1);
   padding: 6px 6px 6px var(--s-2);
-  background: var(--bg-surface);
-  border: 1px solid var(--line-strong);
+  background: var(--dark-stage);
+  border: 1px solid var(--dark-line);
   border-radius: var(--r-card);
-  box-shadow: var(--surface-elevation);
+  box-shadow: var(--dark-elevation);
   text-align: left;
   transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .join-command-bar:focus-within,
 .join-command-bar:hover {
-  border-color: var(--accent);
+  border-color: var(--palette-aqua);
 }
 .join-command-text {
   flex: 1 1 220px;
@@ -308,11 +286,30 @@ ul, ol {
   max-width: 100%;
   font-family: var(--font-mono);
   font-size: var(--text-sm);
-  color: var(--accent);
+  color: var(--dark-ink);
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   white-space: nowrap;
   padding-block: 6px;
+}
+.join-command-bar .btn-primary {
+  border-color: var(--palette-aqua);
+  background: var(--palette-aqua);
+  color: var(--palette-black);
+}
+.join-command-bar .btn-primary:hover {
+  background: var(--palette-teal);
+  border-color: var(--palette-teal);
+  color: var(--palette-black);
+}
+.join-command-bar .btn-primary.is-copied {
+  background: var(--palette-teal);
+  border-color: var(--palette-aqua);
+  color: var(--palette-black);
+}
+.join-command-bar .btn-primary:focus-visible {
+  outline: 2px solid var(--palette-aqua);
+  outline-offset: 2px;
 }
 
 /* Primary Action Button */
