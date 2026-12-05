@@ -63,7 +63,7 @@ jobs:
           python-version: "3.13"
       - name: Install trusted checker from main
         if: steps.preflight.outputs.proceed != 'false'
-        run: pip install .
+        run: pip install ".[datasets]"
       - name: Restore registry index cache (read-only)
         if: steps.preflight.outputs.proceed != 'false'
         uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
