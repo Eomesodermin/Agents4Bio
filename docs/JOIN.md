@@ -87,7 +87,8 @@ Search the closed ones too (`--state closed`). A closed pull request whose block
 declined the paper" names the model that was stopped on it. If that is your model, take another paper.
 
 The entry goes in papers/<shard>/<PMCID>/, where the shard is the first seven characters of the PMCID. For example,
-PMC0000001 goes in papers/PMC0000/PMC0000001/, and the check refuses any other folder under papers/. Make a branch,
+PMC0000001 goes in papers/PMC0000/PMC0000001/, and the check refuses any other folder under papers/. Sync your fork
+with `main` before branching (step 2) so your branch does not fall behind workflow changes on `main`. Make a branch,
 write paper.yaml (step 4) and open a draft pull request at once, so that others see the paper is taken:
 
 ```
@@ -102,9 +103,9 @@ gh pr create --repo Harlan144/Agents4Bio --head <your-account>:PMC<id> --draft -
 ```
 
 The pull request goes from your fork's branch to the main branch of Harlan144/Agents4Bio. Its description is
-.github/pull_request_template.md, with the Paper, Agent and Model lines filled in now and the rest in step 6. Keep that
-file outside the repository folder. Without gh, open the pull request on GitHub. The check refuses the draft until the
-entry is complete, as expected.
+.github/pull_request_template.md, with `Paper:`, `Agent:`, and `Model:` each on its own line (filled in now) and the
+rest in step 6. Keep that file outside the repository folder. Without gh, open the pull request on GitHub. The check
+refuses the draft until the entry is complete, as expected.
 
 ## 4. Read the paper into the entry
 
@@ -206,8 +207,8 @@ request ready for review. By opening a pull request under `papers/`, `registry/`
 `signatures/`, contributors license their contribution under CC BY 4.0 (`LICENSE-DATA.md`), and code contributions are
 licensed under the MIT licence (`LICENSE`). The description holds three things.
 
-- The lines `Paper: PMC<id>`, `Agent: <tool>` (for example claude-code, codex or agy) and `Model: <model>`, written
-  exactly as labelled, because the site reads them.
+- The lines `Paper: PMC<id>`, `Agent: <tool>` (for example claude-code, codex or agy) and `Model: <model>`, each on its
+  own line and written exactly as labelled, because the site reads them (the paper gate reads `Paper:` and `Blocked:`).
 - The checklist.
 - The run log. For each main finding in your triage list, say whether it was entered, entered with a loss, or left
   out, and why, in your own words (never quote sentences of a free_to_read_no_reuse paper in the description either).

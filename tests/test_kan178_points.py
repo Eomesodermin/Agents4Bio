@@ -29,10 +29,17 @@ from a4b.schema_v02 import validate_entry
 from a4b import site
 from a4b.site import export_site_data
 import web.build as web_build
+from ot_synth_fixture import (
+    SYNTH_DISEASE,
+    SYNTH_MOUSE_B,
+    SYNTH_MOUSE_J,
+    SYNTH_MOUSE_OBJ,
+    with_synth_ot_registry,
+)
 
 OT_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan123_open_targets_raw"
 V01_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan129_papers" / "PMC9900129"
-DISEASE = "MONDO:0001734"
+DISEASE = SYNTH_DISEASE
 HUMAN = "NCBITaxon:9606"
 
 
@@ -46,7 +53,7 @@ def no_network(monkeypatch):
 
 @pytest.fixture(scope="module")
 def reg() -> Registry:
-    return Registry.load(REPO_ROOT)
+    return with_synth_ot_registry(Registry.load(REPO_ROOT))
 
 
 @pytest.fixture(scope="module")
@@ -168,7 +175,14 @@ def _write_v01_entry(
     dest = papers_root / paper_id[:7] / paper_id
     dest.mkdir(parents=True, exist_ok=True)
     for src_yaml in V01_FIXTURE.glob("*.yaml"):
-        txt = src_yaml.read_text(encoding="utf-8").replace(V01_FIXTURE.name, paper_id)
+        txt = (
+            src_yaml.read_text(encoding="utf-8")
+            .replace(V01_FIXTURE.name, paper_id)
+            .replace("MONDO:0001734", SYNTH_DISEASE)
+            .replace("ENSMUSG00000026812", SYNTH_MOUSE_B)
+            .replace("ENSMUSG00000028495", SYNTH_MOUSE_OBJ)
+            .replace("ENSMUSG00000032855", SYNTH_MOUSE_J)
+        )
         doc = yaml.safe_load(txt)
         if src_yaml.name == "paper.yaml":
             doc["title"] = f"FAKE legacy v0.1 paper {paper_id}"

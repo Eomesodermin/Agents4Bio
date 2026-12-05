@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import base64
 from dataclasses import dataclass, field
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -48,15 +49,19 @@ GIT_TIMEOUT_S = 60
 API_TIMEOUT_S = 30
 GHOST_USER_ID = 10137
 GHOST_USER_LOGIN = "ghost"
+GITHUB_ACTIONS_BOT_ID = 41898282
+GITHUB_ACTIONS_BOT_LOGIN = "github-actions[bot]"
 
 ENTRY_FILES = ("paper.yaml", "experiments.yaml", "claims.yaml")
 ALLOWED_ACCESS_STATUSES = ("open_access_reuse", "free_to_read_no_reuse")
 VALID_VERDICTS = ("merge", "suggest", "flag", "tooling", "fail")
 GATE_LABELS = ("checked", "suggestion", "needs-owner")
 STICKY_MARKER = "<!-- a4b-paper-gate -->"
+MERGE_STATUS_403 = "behind_main_403"
 
 REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
+BODY_HASH_RE = re.compile(r"^[0-9a-f]{12}$")
 PMCID_RE = re.compile(r"^PMC[0-9]{1,12}$")
 LOGIN_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$")
 B64_RE = re.compile(r"^[A-Za-z0-9+/=]*$")
@@ -79,6 +84,20 @@ _YAML_SCALAR_RE = {
 
 class GateError(RuntimeError):
     """Unrecoverable operational failure (bad inputs, API failure, rate limit)."""
+
+
+class GitHubHTTPError(GateError):
+    """HTTP error returned by the GitHub REST API, preserving status code."""
+
+    def __init__(self, status_code: int, message: str, *, rate_limited: bool = False) -> None:
+        super().__init__(message)
+        self.status_code = status_code
+        self.rate_limited = rate_limited
+
+
+def compute_body_hash(body: str | None) -> str:
+    """Return a 12-hex SHA-256 digest of the pull request description."""
+    return hashlib.sha256((body or "").encode("utf-8")).hexdigest()[:12]
 
 
 @dataclass
@@ -180,6 +199,9 @@ def validate_output_token(key: str, value: str) -> str:
     elif key in ("proceed", "merged", "pages_dispatched"):
         if value not in ("true", "false"):
             raise GateError(f"invalid boolean token for {key!r}: {value!r}")
+    elif key == "merge_status":
+        if value not in ("merged", MERGE_STATUS_403):
+            raise GateError(f"invalid merge_status token: {value!r}")
     else:
         raise GateError(f"unknown output key: {key!r}")
     return value
@@ -224,8 +246,15 @@ class GitHubAPI:
         except urllib.error.HTTPError as exc:
             err_body = exc.read().decode("utf-8", errors="replace")
             if exc.code in (403, 429) and "rate limit" in err_body.lower():
-                raise GateError(f"GitHub API rate limit exceeded on {method} {path}: {exc.code}") from exc
-            raise GateError(f"GitHub API {method} {path} failed with HTTP {exc.code}: {err_body[:400]}") from exc
+                raise GitHubHTTPError(
+                    exc.code,
+                    f"GitHub API rate limit exceeded on {method} {path}: {exc.code}",
+                    rate_limited=True,
+                ) from exc
+            raise GitHubHTTPError(
+                exc.code,
+                f"GitHub API {method} {path} failed with HTTP {exc.code}: {err_body[:400]}",
+            ) from exc
         except OSError as exc:
             raise GateError(f"GitHub API {method} {path} network error: {exc}") from exc
 
@@ -614,19 +643,24 @@ def check_body_rules(body: str | None, pmcid: str) -> list[str]:
     if len(text) > MAX_PR_BODY_CHARS:
         return [f"PR body length {len(text)} exceeds {MAX_PR_BODY_CHARS}-char limit"]
     m_paper: re.Match[str] | None = None
-    m_blocked: re.Match[str] | None = None
+    has_blocked_reason = False
+    allowed_blocked = (
+        "",
+        "no",
+        "none",
+        "the step, one heading from docs/join.md, and the reason.",
+    )
     for raw_line in text.split("\n"):
         line = raw_line[:-1] if raw_line.endswith("\r") else raw_line
         if m_paper is None:
             m_paper = BODY_PAPER_RE.match(line)
-        if m_blocked is None:
-            m_blocked = BODY_BLOCKED_RE.match(line)
-        if m_paper is not None and m_blocked is not None:
-            break
+        m_blocked = BODY_BLOCKED_RE.match(line)
+        if m_blocked and m_blocked.group(1).strip(" \t").lower() not in allowed_blocked:
+            has_blocked_reason = True
     problems: list[str] = []
     if not m_paper or m_paper.group(1) != pmcid:
-        problems.append(f"PR body must contain `Paper: {pmcid}`")
-    if m_blocked and m_blocked.group(1).strip(" \t").lower() not in ("", "no", "none"):
+        problems.append(f"PR body must contain `Paper: {pmcid}` on its own line")
+    if has_blocked_reason:
         problems.append("PR body reports a `Blocked:` reason; resolve it or remove the line / set `Blocked: none`")
     return problems
 
@@ -940,10 +974,15 @@ def _break_mentions(text: str) -> str:
 
 
 def render_sticky_comment(verdict: str, pmcid: str, checked_sha: str, summary: dict[str, Any]) -> str:
-    """Render a hardened sticky comment with safe fencing, broken @-mentions, and size cap."""
+    """Render a hardened sticky comment with safe fencing, broken @-mentions, and anchored footer."""
     mode = summary.get("mode") or "entry"
     reasons = [str(r) for r in (summary.get("reasons") or [])]
     merged = summary.get("merged") is True
+    raw_body_hash = summary.get("body_hash")
+    body_hash = raw_body_hash if isinstance(raw_body_hash, str) and BODY_HASH_RE.fullmatch(raw_body_hash) else None
+    merge_403 = summary.get("merge_403") is True
+    pr_number = summary.get("pr_number")
+    pr_arg = str(pr_number) if isinstance(pr_number, int) and not isinstance(pr_number, bool) and pr_number > 0 else "<pr-number>"
 
     if verdict == "merge" and summary.get("post_merge_failed"):
         headline = f"**Merged, but post-merge check failed** (`{pmcid}`, `{checked_sha[:12]}`)."
@@ -962,19 +1001,56 @@ def render_sticky_comment(verdict: str, pmcid: str, checked_sha: str, summary: d
     else:
         headline = f"**Paper gate failed** (`{pmcid or 'pull request'}`, `{checked_sha[:12]}`)."
 
-    parts = [STICKY_MARKER, headline]
+    prefix_parts = [STICKY_MARKER, headline]
+    suffix_parts: list[str] = []
+    if merge_403:
+        suffix_parts.append(
+            f"To update this branch with `main`, run `gh pr update-branch {pr_arg}` or press **Update branch** "
+            "on GitHub; the paper gate will re-run automatically once updated. "
+            "(HTTP 403 on merge is commonly caused by a fork branch behind `main` across workflow changes, "
+            "though 403 can also have other causes such as branch protection or permissions.)"
+        )
+    if summary.get("not_checked"):
+        suffix_parts.append(
+            "If Europe PMC was temporarily unavailable, the scheduled sweep retries automatically "
+            "(up to 2 retries per 24 hours; retries reset after 24 hours), or close and reopen this pull request to re-run now."
+        )
+    if summary.get("pages_dispatch_failed"):
+        suffix_parts.append("Note: automatic site rebuild dispatch failed; the scheduled rebuild will pick up this entry.")
+
+    footer_bits = [f"mode: {mode}", f"sha: {checked_sha}"]
+    if body_hash:
+        footer_bits.append(f"body: {body_hash}")
+    if merge_403:
+        footer_bits.append(f"status: {MERGE_STATUS_403}")
+    footer = "_" + " · ".join(footer_bits) + "_"
+    suffix_parts.append(footer)
+
+    prefix_text = "\n\n".join(prefix_parts)
+    suffix_text = "\n\n".join(suffix_parts)
+
     if reasons:
         detail_text = "\n".join(f"- {_break_mentions(r)}" for r in reasons)
         fence = _safe_fence(detail_text)
-        parts.append(f"{fence}text\n{detail_text}\n{fence}")
-    if summary.get("not_checked"):
-        parts.append("If Europe PMC was temporarily unavailable, close and reopen this pull request to re-run the check.")
-    if summary.get("pages_dispatch_failed"):
-        parts.append("Note: automatic site rebuild dispatch failed; the scheduled rebuild will pick up this entry.")
-    parts.append(f"_mode: {mode} · sha: {checked_sha}_")
-    body = "\n\n".join(parts)
+        # Reserve space for prefix, suffix (including anchored footer), separators, and fence wrapper.
+        overhead = len(prefix_text) + len(suffix_text) + 4 + len(fence) * 2 + len("text\n\n")
+        budget = MAX_COMMENT_CHARS - overhead
+        if budget > 0 and len(detail_text) > budget:
+            trunc_marker = "\n...(truncated)"
+            keep = max(0, budget - len(trunc_marker))
+            detail_text = detail_text[:keep] + trunc_marker
+            fence = _safe_fence(detail_text)
+        if budget > 0:
+            body = f"{prefix_text}\n\n{fence}text\n{detail_text}\n{fence}\n\n{suffix_text}"
+        else:
+            body = f"{prefix_text}\n\n{suffix_text}"
+    else:
+        body = f"{prefix_text}\n\n{suffix_text}"
+
     if len(body) > MAX_COMMENT_CHARS:
-        body = body[: MAX_COMMENT_CHARS - 20] + "\n\n...(truncated)"
+        # Preserve the anchored final-line footer even under extreme headline/suffix length.
+        keep = max(0, MAX_COMMENT_CHARS - len(footer) - len("\n\n...(truncated)\n\n"))
+        body = body[:keep] + "\n\n...(truncated)\n\n" + footer
     return body
 
 
@@ -1065,7 +1141,18 @@ def _stage_and_check_entry(
                 return {"not_checked": True, "docs": docs}, [f"not checked: {reason}"]
             if cp.returncode != 0 or cp_out.get("result") != "passed":
                 errs = [f"{e.get('kind', 'ERR')}: {e.get('message', '')}" for e in (cp_out.get("errors") or [])]
-                return None, errs or [f"check-paper failed with exit code {cp.returncode}"]
+                if errs:
+                    return None, errs
+                detail = ""
+                for stream in (cp.stderr or "", cp.stdout or ""):
+                    lines = [ln.strip() for ln in stream.splitlines() if ln.strip()]
+                    if lines:
+                        detail = lines[-1][:300]
+                        break
+                msg = f"check-paper failed with exit code {cp.returncode}"
+                if detail:
+                    msg = f"{msg}: {detail}"
+                return None, [msg]
             if cp_out.get("text_source") != "fetched":
                 return None, [f"text_source must be 'fetched', got {cp_out.get('text_source')!r}"]
             if cp_out.get("identity") != "checked against the article's own identifiers":
@@ -1133,8 +1220,10 @@ def run_check(
     if expected_sha and head_sha != expected_sha:
         return None
 
+    body_hash = compute_body_hash(pr.get("body"))
+
     def result(verdict: str, pmcid: str, reasons: list[str], mode: str = "entry", **extra: Any) -> dict[str, str]:
-        summary = {"verdict": verdict, "mode": mode, "pmcid": pmcid, "reasons": reasons, **extra}
+        summary = {"verdict": verdict, "mode": mode, "pmcid": pmcid, "reasons": reasons, "body_hash": body_hash, **extra}
         return {
             "verdict": verdict,
             "checked_sha": head_sha,
@@ -1407,7 +1496,17 @@ def run_merge(
             message = f"Automated trusted paper gate merge of approved suggestion for {cls.pmcid} (PR #{pr_number})."
 
     pre_merge_main_sha = _git(repo_root, "rev-parse", "HEAD").stdout.decode("ascii").strip()
-    merge_resp = api.merge_pr(pr_number, checked_sha, title, message)
+    try:
+        merge_resp = api.merge_pr(pr_number, checked_sha, title, message)
+    except GitHubHTTPError as exc:
+        if exc.status_code == 403 and not exc.rate_limited:
+            print(
+                f"::warning::PR #{pr_number} merge returned HTTP 403 "
+                f"(commonly behind main across workflow changes; update branch and re-run): {exc}",
+                file=sys.stderr,
+            )
+            return {"merged": "false", "merge_status": MERGE_STATUS_403, "pages_dispatched": "false"}
+        raise
     merge_sha = merge_resp.get("sha")
     if not isinstance(merge_sha, str) or not SHA_RE.fullmatch(merge_sha):
         msg = f"PR #{pr_number} WAS MERGED, but post-merge diff check failed: merge response missing valid sha ({merge_sha!r})"
@@ -1488,6 +1587,7 @@ def run_report(
     summary_b64: str,
     *,
     merge_result: str = "",
+    merge_status: str = "",
     pages_dispatched: str = "",
 ) -> None:
     """Update labels and sticky comment for the checked head SHA."""
@@ -1504,6 +1604,7 @@ def run_report(
         return
 
     summary = decode_summary(summary_b64)
+    summary.setdefault("pr_number", pr_number)
     effective_verdict = verdict
     pr_is_merged = bool(pr.get("merged") or pr.get("merged_at"))
     if verdict == "merge":
@@ -1517,6 +1618,13 @@ def run_report(
                 summary["post_merge_failed"] = True
                 summary.setdefault("reasons", []).append(
                     f"pull request was merged, but the post-merge check failed (result={merge_result})"
+                )
+            elif merge_status == MERGE_STATUS_403:
+                effective_verdict = "fail"
+                summary["merge_403"] = True
+                summary.setdefault("reasons", []).append(
+                    f"merge returned HTTP 403; sync with main (`gh pr update-branch {pr_number}` or press Update branch) "
+                    "and note 403 can also have other causes"
                 )
             else:
                 effective_verdict = "fail"
@@ -1542,8 +1650,9 @@ def run_report(
         (
             c for c in existing_comments
             if isinstance(c.get("user"), dict)
+            and c["user"].get("id") == GITHUB_ACTIONS_BOT_ID
             and c["user"].get("type") == "Bot"
-            and c["user"].get("login") == "github-actions[bot]"
+            and c["user"].get("login") == GITHUB_ACTIONS_BOT_LOGIN
             and isinstance(c.get("body"), str)
             and STICKY_MARKER in c["body"]
         ),
@@ -1595,6 +1704,7 @@ def main(argv: list[str] | None = None) -> int:
     p_rep.add_argument("--pmcid", default="")
     p_rep.add_argument("--summary-b64", required=True)
     p_rep.add_argument("--merge-result", default="")
+    p_rep.add_argument("--merge-status", default="")
     p_rep.add_argument("--pages-dispatched", default="")
 
     args = parser.parse_args(argv)
@@ -1624,7 +1734,7 @@ def main(argv: list[str] | None = None) -> int:
             comment_id=cid, refresh_main=args.refresh_main,
         )
         write_github_output(args.github_output, out)
-        return 0
+        return 0 if out.get("merged") == "true" else 1
 
     if args.cmd == "report":
         run_report(
@@ -1635,6 +1745,7 @@ def main(argv: list[str] | None = None) -> int:
             args.pmcid,
             args.summary_b64,
             merge_result=args.merge_result,
+            merge_status=args.merge_status,
             pages_dispatched=args.pages_dispatched,
         )
         return 0

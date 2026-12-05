@@ -36,17 +36,30 @@ from a4b.schema_v02 import validate as validate_v02, validate_entry as validate_
 
 import pyarrow as pa  # noqa: E402
 import pyarrow.parquet as pq  # noqa: E402
+from ot_synth_fixture import (  # noqa: E402
+    SYNTH_DISEASE,
+    SYNTH_GENE_B,
+    SYNTH_GENE_C,
+    SYNTH_GENE_E,
+    SYNTH_GENE_Q,
+    SYNTH_GENE_R,
+    SYNTH_MOUSE_B,
+    SYNTH_MOUSE_R,
+    patch_registry_load,
+    stage_synth_kan129_papers,
+    with_synth_ot_registry,
+)
 
 OT_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan123_open_targets_raw"
 KAN129_PAPERS = REPO_ROOT / "tests" / "fixtures" / "kan129_papers"
 PID = "PMC9900129"
-DISEASE = "MONDO:0001734"
+DISEASE = SYNTH_DISEASE
 OTHER_DISEASE = "MONDO:0004691"
-TSC1_MOUSE, TSC1 = "ENSMUSG00000026812", "ENSG00000165699"
-MTOR_MOUSE, MTOR = "ENSMUSG00000028991", "ENSG00000198793"
-PTGS2 = "ENSG00000073756"
-VHL = "ENSG00000134086"
-FKBP1A = "ENSG00000088832"
+TSC1_MOUSE, TSC1 = SYNTH_MOUSE_B, SYNTH_GENE_B
+MTOR_MOUSE, MTOR = SYNTH_MOUSE_R, SYNTH_GENE_R
+PTGS2 = SYNTH_GENE_Q
+VHL = SYNTH_GENE_E
+FKBP1A = SYNTH_GENE_C
 
 # Clearly synthetic IDs for all synthetic unit tests (never pair real accessions/genes with invented numbers).
 SYNTH_CONTRAST = "GSE_SYNTH_140.knockout_vs_ctrl"
@@ -70,11 +83,12 @@ def no_network(monkeypatch):
         raise RuntimeError("tests must not touch the network")
 
     monkeypatch.setattr(socket.socket, "connect", refuse)
+    patch_registry_load(monkeypatch)
 
 
 @pytest.fixture(scope="module")
 def reg() -> Registry:
-    return Registry.load(REPO_ROOT)
+    return with_synth_ot_registry(Registry.load(REPO_ROOT))
 
 
 @pytest.fixture(scope="module")
@@ -560,21 +574,16 @@ def _build_paper_dir(
     disease_state: str | None,
     assay: str | None = None,
 ) -> Path:
-    dest = tmp_path / "papers" / PID
-    shutil.copytree(KAN129_PAPERS / PID, dest)
-    exp_doc = yaml.safe_load((dest / "experiments.yaml").read_text(encoding="utf-8"))
-    exp_doc["contexts"][0]["disease_state"] = disease_state
+    papers_root = stage_synth_kan129_papers(tmp_path, claims=claims, context={"disease_state": disease_state})
+    dest = papers_root / PID
     if assay is not None:
+        exp_doc = yaml.safe_load((dest / "experiments.yaml").read_text(encoding="utf-8"))
         exp_doc["experiments"][0]["assay"] = assay
-    (dest / "experiments.yaml").write_text(yaml.safe_dump(exp_doc), encoding="utf-8")
-
-    claims_doc = yaml.safe_load((dest / "claims.yaml").read_text(encoding="utf-8"))
-    claims_doc["claims"] = claims
-    (dest / "claims.yaml").write_text(yaml.safe_dump(claims_doc), encoding="utf-8")
+        (dest / "experiments.yaml").write_text(yaml.safe_dump(exp_doc), encoding="utf-8")
 
     links_doc = {"schema_version": "0.1", "paper_id": PID, "links": links}
     (dest / "links.yaml").write_text(yaml.safe_dump(links_doc), encoding="utf-8")
-    return tmp_path / "papers"
+    return papers_root
 
 
 def test_disease_view_attaches_recomputed_evidence_context_model_tests_and_renders(reg, views, tmp_path, capsys, monkeypatch):
@@ -1031,14 +1040,14 @@ def test_non_curated_sources_excluded_counted_and_named(reg, views, tmp_path, mo
         "claim_id": f"{PID}.c01",
         "paper_id": PID,
         "gene_id": VHL,
-        "symbol": "VHL",
+        "symbol": "SYNTH_GENE_E",
         "sources": [non_curated_source],
         "reason": "no curated genetic source in view",
     }]
     rendered = render_disease_view(v)
     assert "Excluded by curated-genetic rule: 1." in rendered
     assert "Gene-only claims excluded by curated-genetic rule: 1" in rendered
-    assert f"{PID}.c01 on VHL ({VHL}) [sources: {non_curated_source}]: no curated genetic source in view" in rendered
+    assert f"{PID}.c01 on SYNTH_GENE_E ({VHL}) [sources: {non_curated_source}]: no curated genetic source in view" in rendered
 
 
 def test_gene_only_real_fixture_layer_specificity_and_exclusions(reg, views, tmp_path):

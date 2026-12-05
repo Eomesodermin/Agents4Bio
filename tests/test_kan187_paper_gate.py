@@ -223,7 +223,7 @@ class FakeGitHubAPI(gate.GitHubAPI):
 
     def create_comment(self, pr_number: int, body: str) -> dict[str, Any]:
         cid = max((c.get("id", 0) for c in self.issue_comments), default=100) + 1
-        rec = {"id": cid, "user": {"login": "github-actions[bot]", "type": "Bot"}, "body": body}
+        rec = {"id": cid, "user": {"id": gate.GITHUB_ACTIONS_BOT_ID, "login": "github-actions[bot]", "type": "Bot"}, "body": body}
         self.issue_comments.append(rec)
         self.comments_by_id[cid] = rec
         return rec
@@ -813,7 +813,7 @@ def test_sticky_comment_ignores_attacker_spoofed_marker() -> None:
     }
     bot_comment = {
         "id": 9,
-        "user": {"login": "github-actions[bot]", "type": "Bot"},
+        "user": {"id": gate.GITHUB_ACTIONS_BOT_ID, "login": "github-actions[bot]", "type": "Bot"},
         "body": f"{gate.STICKY_MARKER}\nold bot status",
     }
     api = FakeGitHubAPI(pr=pr, comments={5: attacker_comment, 9: bot_comment})

@@ -1,6 +1,6 @@
 """KAN-99: static preview site built around an interactive map.
 
-Uses the KAN-129 fixtures: the synthetic paper entry and the KAN-123 Open Targets slice for MONDO:0001734. The page has
+Uses the KAN-129 synthetic paper entry and the KAN-123 synthetic Open Targets slice for MONDO:9999001. The page has
 not run in a browser; the script is checked against the markup it uses.
 """
 
@@ -29,13 +29,14 @@ from a4b.imports import LAYERS, build_open_targets_tables, load_licence_table
 from a4b.registry import Registry
 import a4b.site as site
 from a4b.site import build_site, claim_sentence, json_for_script, layout, quote_permitted
+from ot_synth_fixture import SYNTH_DISEASE, SYNTH_DISEASE_RAW, patch_registry_load, stage_synth_kan129_papers, with_synth_ot_registry
 
 OT_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan123_open_targets_raw"
 PAPERS = REPO_ROOT / "tests" / "fixtures" / "kan129_papers"
 CATALOGUE = REPO_ROOT / "tests" / "fixtures" / "kan99_catalogue.csv"
 PID = "PMC9900129"
-DISEASE = "MONDO:0001734"
-PAGE = "MONDO_0001734.html"
+DISEASE = SYNTH_DISEASE
+PAGE = f"{SYNTH_DISEASE_RAW}.html"
 HOSTILE = "<img src=x onerror=alert(1)>\"'</script><script>alert(2)</script>javascript:alert(3)\n&amp; end"
 INTERNAL = ("open_core", "share_alike", "UNRESOLVED", "ortholog_one2one", "subject_perturbation", "PHASE_",
             "licence_layer", "quantitative_result", "qualitative_result", "no_effect_on", "expressed_in", "assay_level",
@@ -47,11 +48,12 @@ def no_network(monkeypatch):
     def refuse(*args, **kwargs):
         raise RuntimeError("tests must not touch the network")
     monkeypatch.setattr(socket.socket, "connect", refuse)
+    patch_registry_load(monkeypatch)
 
 
 @pytest.fixture(scope="module")
 def reg() -> Registry:
-    return Registry.load(REPO_ROOT)
+    return with_synth_ot_registry(Registry.load(REPO_ROOT))
 
 
 @pytest.fixture(scope="module")
@@ -78,15 +80,10 @@ def views_sa(tables, tmp_path_factory) -> Path:
 
 
 def _papers(tmp_path: Path, licence="CC-BY-4.0", edit=None) -> Path:
-    dest = tmp_path / "papers" / PID
-    shutil.copytree(PAPERS / PID, dest)
-    doc = yaml.safe_load((dest / "paper.yaml").read_text(encoding="utf-8"))
-    doc["license"] = licence
-    doc["access_status"] = "open_access_reuse"
-    (dest / "paper.yaml").write_text(yaml.safe_dump(doc), encoding="utf-8")
+    papers_root = stage_synth_kan129_papers(tmp_path, licence=licence)
     if edit:
-        edit(dest)
-    return tmp_path / "papers"
+        edit(papers_root / PID)
+    return papers_root
 
 
 def _build(tmp_path, views, reg, papers=None, **kw) -> str:
@@ -626,7 +623,7 @@ def test_drug_names_and_trial_stages_read_from_the_data():
 def test_each_trial_stage_is_given_with_its_own_source(reg, views_sa, tmp_path):
     page = _build(tmp_path, views_sa, reg, include_share_alike=True)
     drugs = page.split('id="drugs"')[1].split("</section>")[0]
-    row = drugs.split("Everolimus")[1].split("</tr>")[0]
+    row = drugs.split("Synthdrug gamma")[1].split("</tr>")[0]
     assert "AACT (ClinicalTrials.gov): phase 4" in row and "European Medicines Agency: approved" in row
     assert "PMDA (Japan): approved" in row
     assert re.search(r"ChEMBL: approved <span class=\"mark sa\">Share-alike</span>", row)
@@ -707,17 +704,19 @@ def test_papers_page_from_a_catalogue_fixture(reg, views, tmp_path):
 
 
 def test_inputs_are_required(reg, views, tmp_path):
+    papers = _papers(tmp_path / "p")
     with pytest.raises(ValueError):
-        build_site([], PAPERS, views, tmp_path / "o", reg=reg)
+        build_site([], papers, views, tmp_path / "o", reg=reg)
     with pytest.raises(FileNotFoundError):
         build_site([DISEASE], tmp_path / "nope", views, tmp_path / "o", reg=reg)
     with pytest.raises(FileNotFoundError):
-        build_site([DISEASE], PAPERS, tmp_path / "no_views", tmp_path / "o", reg=reg)
+        build_site([DISEASE], papers, tmp_path / "no_views", tmp_path / "o", reg=reg)
 
 
 def test_cli_build_site(views_sa, tmp_path, capsys):
     out = tmp_path / "site"
-    assert main(["build-site", "MONDO_0001734", "--papers-root", str(PAPERS), "--views-dir", str(views_sa),
+    papers = _papers(tmp_path / "p")
+    assert main(["build-site", SYNTH_DISEASE_RAW, "--papers-root", str(papers), "--views-dir", str(views_sa),
                  "--out-dir", str(out), "--include-share-alike"]) == 0
     summary = json.loads(capsys.readouterr().out)
     assert summary["layers"] == ["open_core", "share_alike"] and (out / PAGE).is_file()
@@ -739,10 +738,10 @@ def test_export_site_data_writes_checked_structured_json_that_matches_its_schema
         out = tmp_path / f"json{flag}"
         papers = _papers(tmp_path / str(flag))
         summary = site.export_site_data([DISEASE], papers, views_sa, out, include_share_alike=flag, reg=reg)
-        data = json.loads((out / "MONDO_0001734.json").read_text())
+        data = json.loads((out / f"{SYNTH_DISEASE_RAW}.json").read_text())
         assert list(jsonschema.Draft202012Validator(schema).iter_errors(data)) == []
         index = json.loads((out / "index.json").read_text())
-        assert index["diseases"][0]["file"] == "MONDO_0001734.json" and index["schema_version"] == data["schema_version"]
+        assert index["diseases"][0]["file"] == f"{SYNTH_DISEASE_RAW}.json" and index["schema_version"] == data["schema_version"]
         v = disease_view(DISEASE, papers, views_sa, "open_core", reg)
         assert summary["diseases"][0]["genes"] == data["stats"]["genes_associated"] == len(
             v["parts"]["genes_associated"]["rows"])
@@ -764,15 +763,15 @@ def test_export_site_data_writes_checked_structured_json_that_matches_its_schema
         site.export_site_data([DISEASE], _papers(tmp_path / "bad"), views, tmp_path / "bad_out",
                               include_share_alike=True, reg=reg)
     assert not (tmp_path / "bad_out").exists()
-    assert main(["export-site-data", "MONDO_0001734", "--papers-root", str(PAPERS), "--views-dir", str(views_sa),
-                 "--out-dir", str(tmp_path / "cli")]) == 0
-    assert (tmp_path / "cli" / "MONDO_0001734.json").is_file()
+    assert main(["export-site-data", SYNTH_DISEASE_RAW, "--papers-root", str(_papers(tmp_path / "cli_p")), "--views-dir",
+                 str(views_sa), "--out-dir", str(tmp_path / "cli")]) == 0
+    assert (tmp_path / "cli" / f"{SYNTH_DISEASE_RAW}.json").is_file()
 
 
 def test_quotes_are_absent_from_the_export_when_the_licence_forbids_them(reg, views, tmp_path):
     quote = yaml.safe_load((PAPERS / PID / "claims.yaml").read_text())["claims"][0]["locator"]["quote"]
     site.export_site_data([DISEASE], _papers(tmp_path, "CC-BY-NC-4.0"), views, tmp_path / "o", reg=reg)
-    text = (tmp_path / "o" / "MONDO_0001734.json").read_text()
+    text = (tmp_path / "o" / f"{SYNTH_DISEASE_RAW}.json").read_text()
     assert quote not in text and "does not permit reuse of its text" in text
 
 

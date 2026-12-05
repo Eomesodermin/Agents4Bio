@@ -20,10 +20,11 @@ from a4b.imports import build_open_targets_tables  # noqa: E402
 from a4b.registry import Registry  # noqa: E402
 from a4b.site import export_site_data  # noqa: E402
 import web.build as web_build  # noqa: E402
+from ot_synth_fixture import SYNTH_DISEASE, stage_synth_kan129_papers, with_synth_ot_registry  # noqa: E402
 
 OT_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan123_open_targets_raw"
 PAPERS_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan129_papers"
-DISEASE = "MONDO:0001734"
+DISEASE = SYNTH_DISEASE
 PID = "PMC9900129"
 KOFI_URL = "https://ko-fi.com/harlanstevens"
 
@@ -49,13 +50,9 @@ def built_site(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path]:
     build_open_targets_tables(OT_FIXTURE, tables_dir)
     compile_edge_views(tables_dir, views_dir, combine=["open_core", "share_alike"])
 
-    dest = papers_root / PID
-    shutil.copytree(PAPERS_FIXTURE / PID, dest)
-    doc = yaml.safe_load((dest / "paper.yaml").read_text(encoding="utf-8"))
-    doc["license"] = "CC-BY-4.0"
-    (dest / "paper.yaml").write_text(yaml.safe_dump(doc), encoding="utf-8")
+    stage_synth_kan129_papers(base, licence="CC-BY-4.0")
 
-    reg = Registry.load(REPO_ROOT)
+    reg = with_synth_ot_registry(Registry.load(REPO_ROOT))
     export_site_data([DISEASE], papers_root, views_dir, exp_dir, include_share_alike=False, reg=reg)
     web_build.build_first_slice(exp_dir, site_dir, repo_root=REPO_ROOT, site_url="https://agents4bio.com")
     web_build.build_single_file_specimens(exp_dir, spec_dir, repo_root=REPO_ROOT, site_url="https://agents4bio.com")

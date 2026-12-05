@@ -25,9 +25,10 @@ from a4b.registry import Registry  # noqa: E402
 from a4b.schema_v02 import validate_entry  # noqa: E402
 from a4b.site import export_site_data  # noqa: E402
 import web.build as web_build  # noqa: E402
+from ot_synth_fixture import SYNTH_DISEASE, with_synth_ot_registry  # noqa: E402
 
 OT_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan123_open_targets_raw"
-DISEASE = "MONDO:0001734"
+DISEASE = SYNTH_DISEASE
 HUMAN = "NCBITaxon:9606"
 HOSTILE = "<img src=x onerror=alert(1)>\"'</script><script>alert(2)</script>&acct"
 
@@ -42,7 +43,7 @@ def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
 
 @pytest.fixture(scope="module")
 def reg() -> Registry:
-    return Registry.load(REPO_ROOT)
+    return with_synth_ot_registry(Registry.load(REPO_ROOT))
 
 
 @pytest.fixture(scope="module")

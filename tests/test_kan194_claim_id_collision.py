@@ -30,10 +30,11 @@ from a4b.schema_v02 import (  # noqa: E402
     check_unique_claim_ids, validate, validate_entry, validate_entry_docs,
 )
 from a4b.site import export_site_data  # noqa: E402
+from ot_synth_fixture import SYNTH_DISEASE, patch_registry_load, with_synth_ot_registry  # noqa: E402
 
 OT_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan123_open_targets_raw"
 V02_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "format_versions" / "0.2" / "papers" / "PMC0000" / "PMC0000001"
-DISEASE = "MONDO:0001734"
+DISEASE = SYNTH_DISEASE
 PID = "PMC0000194"
 HUMAN = "NCBITaxon:9606"
 
@@ -47,11 +48,12 @@ def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(socket.socket, "connect", refuse)
     monkeypatch.setattr(socket, "create_connection", refuse)
     monkeypatch.delenv(paper_text.CACHE_ENV, raising=False)
+    patch_registry_load(monkeypatch)
 
 
 @pytest.fixture(scope="module")
 def reg() -> Registry:
-    return Registry.load(REPO_ROOT)
+    return with_synth_ot_registry(Registry.load(REPO_ROOT))
 
 
 @pytest.fixture(scope="module")

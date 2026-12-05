@@ -1,0 +1,620 @@
+#!/usr/bin/env python3
+"""Scheduled sweep that re-dispatches paper_gate.yml for open non-draft paper PRs lacking a current verdict (KAN-218).
+
+Uses Python stdlib only and reads pull request numbers and head SHAs solely from the GitHub REST API listing.
+"""
+
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timedelta, timezone
+import hashlib
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from typing import Any
+
+DEFAULT_REPO = "Harlan144/Agents4Bio"
+DEFAULT_MAX_DISPATCHES_ACTIVE = 1
+DEFAULT_MAX_DISPATCHES_IDLE = 2
+MAX_RERUNS_PER_KEY = 2
+MAX_RERUNS_PER_SHA = 5
+CAP_WINDOW_HOURS = 24
+MAX_PR_PAGES = 10
+MAX_RUN_PAGES = 5
+API_TIMEOUT_S = 30
+
+WORKFLOW_FILE = "paper_gate.yml"
+STICKY_MARKER = "<!-- a4b-paper-gate -->"
+GITHUB_ACTIONS_BOT_ID = 41898282
+GITHUB_ACTIONS_BOT_LOGIN = "github-actions[bot]"
+MERGE_STATUS_403 = "behind_main_403"
+
+ACTIVE_RUN_STATUSES = frozenset({"queued", "in_progress", "waiting", "requested", "pending"})
+UNCOUNTED_CONCLUSIONS = frozenset({"cancelled"})
+
+REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+SHA_RE = re.compile(r"^[0-9a-f]{40}$")
+BODY_HASH_RE = re.compile(r"^[0-9a-f]{12}$")
+STICKY_FOOTER_RE = re.compile(
+    r"(?:\A|\n)_mode: ([a-z_]+) · sha: ([0-9a-f]{40})(?: · body: ([0-9a-f]{12}))?(?: · status: ([a-z0-9_]+))?_\Z"
+)
+RUN_TITLE_RE = re.compile(
+    r"^Paper gate #([1-9][0-9]*)(?: @?([0-9a-f]{12,40})(?: ([0-9a-f]{12}))?)?$"
+)
+
+
+class SweepError(RuntimeError):
+    """Operational failure while sweeping open pull requests."""
+
+
+def validate_repo(repo: str) -> str:
+    if not isinstance(repo, str) or not REPO_RE.fullmatch(repo):
+        raise SweepError(f"invalid repository name: {repo!r}")
+    return repo
+
+
+def validate_sha(sha: str) -> str:
+    if not isinstance(sha, str) or not SHA_RE.fullmatch(sha):
+        raise SweepError(f"invalid 40-hex SHA: {sha!r}")
+    return sha
+
+
+def validate_body_hash(body_hash: str) -> str:
+    if not isinstance(body_hash, str) or not BODY_HASH_RE.fullmatch(body_hash):
+        raise SweepError(f"invalid 12-hex body hash: {body_hash!r}")
+    return body_hash
+
+
+def validate_positive_int(raw: Any, label: str) -> int:
+    if isinstance(raw, bool):
+        raise SweepError(f"{label} must be a positive integer")
+    try:
+        val = int(str(raw).strip())
+    except ValueError as exc:
+        raise SweepError(f"{label} must be a positive integer, got {raw!r}") from exc
+    if val <= 0:
+        raise SweepError(f"{label} must be > 0, got {val}")
+    return val
+
+
+def compute_body_hash(body: str | None) -> str:
+    return hashlib.sha256((body or "").encode("utf-8")).hexdigest()[:12]
+
+
+def parse_iso8601(ts: Any) -> datetime | None:
+    if not isinstance(ts, str) or not ts.strip():
+        return None
+    text = ts.strip()
+    if text.endswith("Z"):
+        text = text[:-1] + "+00:00"
+    try:
+        dt = datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
+def _is_trusted_bot(user: Any) -> bool:
+    if not isinstance(user, dict):
+        return False
+    uid = user.get("id")
+    if isinstance(uid, bool) or uid != GITHUB_ACTIONS_BOT_ID:
+        return False
+    return user.get("type") == "Bot" and user.get("login") == GITHUB_ACTIONS_BOT_LOGIN
+
+
+def find_sticky_comment(comments: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Return the newest trusted github-actions[bot] sticky gate comment, if present."""
+    matches: list[tuple[datetime, int, dict[str, Any]]] = []
+    epoch = datetime(1970, 1, 1, tzinfo=timezone.utc)
+    for idx, comment in enumerate(comments):
+        if not isinstance(comment, dict):
+            continue
+        if not _is_trusted_bot(comment.get("user")):
+            continue
+        body = comment.get("body")
+        if not isinstance(body, str) or STICKY_MARKER not in body:
+            continue
+        ts = parse_iso8601(comment.get("updated_at") or comment.get("created_at")) or epoch
+        matches.append((ts, idx, comment))
+    if not matches:
+        return None
+    matches.sort(key=lambda item: (item[0], item[1]))
+    return matches[-1][2]
+
+
+def parse_sticky_footer(body: str) -> dict[str, str | None] | None:
+    """Parse the anchored final-line footer of a trusted sticky gate comment."""
+    if not isinstance(body, str):
+        return None
+    m = STICKY_FOOTER_RE.search(body.rstrip("\r\n"))
+    if not m:
+        return None
+    return {
+        "mode": m.group(1),
+        "sha": m.group(2),
+        "body_hash": m.group(3),
+        "status": m.group(4),
+    }
+
+
+def evaluate_pr(pr: dict[str, Any], comments: list[dict[str, Any]]) -> tuple[bool, str]:
+    """Return (needs_gate, reason) from PR metadata and its issue comments."""
+    if pr.get("state") != "open":
+        return False, "not open"
+    if pr.get("draft"):
+        return False, "draft"
+    base = pr.get("base")
+    if isinstance(base, dict) and base.get("ref") not in (None, "main"):
+        return False, "base is not main"
+
+    pr_number = pr.get("number")
+    if isinstance(pr_number, bool) or not isinstance(pr_number, int) or pr_number <= 0:
+        return False, "invalid PR number"
+
+    head_sha = (pr.get("head") or {}).get("sha")
+    if not isinstance(head_sha, str) or not SHA_RE.fullmatch(head_sha):
+        return False, "invalid head SHA"
+
+    sticky = find_sticky_comment(comments)
+    if sticky is None:
+        return True, "missing sticky comment"
+
+    sticky_body = sticky.get("body") or ""
+    footer = parse_sticky_footer(sticky_body)
+    if footer is None or footer["sha"] != head_sha:
+        return True, "sticky comment SHA mismatch"
+
+    if footer["status"] == MERGE_STATUS_403:
+        return False, "waiting on contributor (merge 403)"
+
+    current_body_hash = compute_body_hash(pr.get("body"))
+    if footer["body_hash"] is not None and footer["body_hash"] != current_body_hash:
+        return True, "PR description changed"
+
+    if "merge job did not succeed (result=cancelled)" in sticky_body:
+        return True, "previous merge job cancelled"
+
+    if "If Europe PMC was temporarily unavailable" in sticky_body or "not checked:" in sticky_body.lower():
+        return True, "previous run had not_checked"
+
+    return False, "up to date"
+
+
+def parse_run_title(run: dict[str, Any]) -> tuple[int, str | None, str | None] | None:
+    """Parse (pr_number, sha_or_none, body_hash_or_none) from a workflow run title."""
+    for field in ("display_title", "name"):
+        title = run.get(field)
+        if not isinstance(title, str):
+            continue
+        m = RUN_TITLE_RE.fullmatch(title.strip())
+        if m:
+            return int(m.group(1)), m.group(2), m.group(3)
+    return None
+
+
+def _sha_matches(run_sha: str | None, head_sha: str) -> bool:
+    if run_sha is None:
+        return True
+    if len(run_sha) == 40:
+        return run_sha == head_sha
+    if len(run_sha) == 12:
+        return head_sha.startswith(run_sha)
+    return False
+
+
+def _validate_runs_payload(data: Any, label: str) -> list[dict[str, Any]]:
+    if not isinstance(data, dict) or "workflow_runs" not in data:
+        raise SweepError(f"malformed {label} payload: missing workflow_runs object")
+    runs = data["workflow_runs"]
+    if not isinstance(runs, list):
+        raise SweepError(f"malformed {label} payload: workflow_runs is not a list")
+    for idx, item in enumerate(runs):
+        if not isinstance(item, dict):
+            raise SweepError(f"malformed {label} payload: workflow_runs[{idx}] is not an object")
+    return runs
+
+
+class SweepGitHubAPI:
+    def __init__(self, repo: str, token: str | None = None, base_url: str = "https://api.github.com") -> None:
+        self.repo = validate_repo(repo)
+        self.token = token
+        self.base_url = base_url.rstrip("/")
+
+    def request(self, method: str, path: str, body: dict[str, Any] | None = None) -> tuple[int, Any]:
+        url = f"{self.base_url}{path}"
+        headers = {
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "a4b-paper-gate-sweep",
+        }
+        if self.token:
+            headers["Authorization"] = f"Bearer {self.token}"
+        data = None
+        if body is not None:
+            data = json.dumps(body).encode("utf-8")
+            headers["Content-Type"] = "application/json"
+        req = urllib.request.Request(url, data=data, headers=headers, method=method)
+        try:
+            with urllib.request.urlopen(req, timeout=API_TIMEOUT_S) as resp:
+                raw = resp.read()
+                parsed = json.loads(raw.decode("utf-8")) if raw else None
+                return resp.status, parsed
+        except urllib.error.HTTPError as exc:
+            err_body = exc.read().decode("utf-8", errors="replace")
+            if exc.code in (403, 429) and "rate limit" in err_body.lower():
+                raise SweepError(f"GitHub API rate limit exceeded on {method} {path}: {exc.code}") from exc
+            raise SweepError(f"GitHub API {method} {path} failed with HTTP {exc.code}: {err_body[:400]}") from exc
+        except OSError as exc:
+            raise SweepError(f"GitHub API {method} {path} network error: {exc}") from exc
+
+    def list_open_prs(self, max_pages: int = MAX_PR_PAGES) -> list[dict[str, Any]]:
+        """List open PRs targeting main, oldest-updated first, paginating up to max_pages."""
+        prs: list[dict[str, Any]] = []
+        for page in range(1, max_pages + 1):
+            _, batch = self.request(
+                "GET",
+                f"/repos/{self.repo}/pulls?state=open&base=main&sort=updated&direction=asc&per_page=100&page={page}",
+            )
+            if not isinstance(batch, list):
+                raise SweepError("unexpected pull requests listing response")
+            prs.extend(batch)
+            if len(batch) < 100:
+                return prs
+        print(
+            f"::warning::open PR listing hit page cap ({max_pages} pages); remaining PRs deferred to next sweep",
+            file=sys.stderr,
+        )
+        return prs
+
+    def list_issue_comments(self, pr_number: int) -> list[dict[str, Any]]:
+        comments: list[dict[str, Any]] = []
+        page = 1
+        while True:
+            _, batch = self.request(
+                "GET",
+                f"/repos/{self.repo}/issues/{pr_number}/comments?per_page=100&page={page}",
+            )
+            if not isinstance(batch, list):
+                raise SweepError(f"unexpected issue comments response for PR #{pr_number}")
+            if not batch:
+                break
+            comments.extend(batch)
+            if len(batch) < 100 or page >= 10:
+                break
+            page += 1
+        return comments
+
+    def list_pr_files(self, pr_number: int) -> list[dict[str, Any]]:
+        _, data = self.request("GET", f"/repos/{self.repo}/pulls/{pr_number}/files?per_page=100&page=1")
+        if not isinstance(data, list):
+            raise SweepError(f"unexpected pull request files response for PR #{pr_number}")
+        return data
+
+    def list_active_workflow_runs(self) -> list[dict[str, Any]]:
+        """Return currently active paper_gate.yml runs across all triggering events."""
+        _, data = self.request(
+            "GET",
+            f"/repos/{self.repo}/actions/workflows/{WORKFLOW_FILE}/runs?per_page=30&page=1",
+        )
+        runs = _validate_runs_payload(data, "active workflow runs")
+        return [r for r in runs if r.get("status") in ACTIVE_RUN_STATUSES]
+
+    def list_dispatch_workflow_runs(self, since: datetime, max_pages: int = MAX_RUN_PAGES) -> list[dict[str, Any]]:
+        """Return workflow_dispatch runs for paper_gate.yml created at or after `since`."""
+        since_str = since.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        created_q = urllib.parse.quote(f">={since_str}", safe="")
+        collected: list[dict[str, Any]] = []
+        for page in range(1, max_pages + 1):
+            _, data = self.request(
+                "GET",
+                f"/repos/{self.repo}/actions/workflows/{WORKFLOW_FILE}/runs"
+                f"?event=workflow_dispatch&created={created_q}&per_page=100&page={page}",
+            )
+            runs = _validate_runs_payload(data, "dispatch workflow runs")
+            collected.extend(runs)
+            if len(runs) < 100:
+                break
+        return collected
+
+    def dispatch_paper_gate(
+        self,
+        pr_number: int,
+        head_sha: str,
+        body_hash: str = "",
+        ref: str = "main",
+    ) -> None:
+        num = validate_positive_int(pr_number, "pr_number")
+        sha = validate_sha(head_sha)
+        inputs: dict[str, str] = {"pr_number": str(num), "head_sha": sha}
+        if body_hash:
+            inputs["body_hash"] = validate_body_hash(body_hash)
+        self.request(
+            "POST",
+            f"/repos/{self.repo}/actions/workflows/{WORKFLOW_FILE}/dispatches",
+            {"ref": ref, "inputs": inputs},
+        )
+
+
+def _pr_run_guard(
+    pr_number: int,
+    head_sha: str,
+    body_hash: str,
+    active_runs: list[dict[str, Any]],
+    dispatch_runs: list[dict[str, Any]],
+    *,
+    now: datetime,
+    max_reruns_per_key: int = MAX_RERUNS_PER_KEY,
+    max_reruns_per_sha: int = MAX_RERUNS_PER_SHA,
+    window_hours: int = CAP_WINDOW_HOURS,
+) -> str | None:
+    """Return skip reason if an active run exists or either 24h rerun cap was reached."""
+    for run in active_runs + dispatch_runs:
+        if run.get("status") not in ACTIVE_RUN_STATUSES:
+            continue
+        parsed = parse_run_title(run)
+        if parsed is not None and parsed[0] == pr_number:
+            return "gate run already active"
+
+    cutoff = now - timedelta(hours=window_hours)
+    key_count = 0
+    sha_count = 0
+    for run in dispatch_runs:
+        if run.get("event") != "workflow_dispatch":
+            continue
+        if run.get("status") != "completed":
+            continue
+        if run.get("conclusion") in UNCOUNTED_CONCLUSIONS:
+            continue
+        created_at = parse_iso8601(run.get("created_at"))
+        if created_at is None or created_at < cutoff:
+            continue
+        parsed = parse_run_title(run)
+        if parsed is None:
+            continue
+        run_pr, run_sha, run_body_hash = parsed
+        if run_pr != pr_number or not _sha_matches(run_sha, head_sha):
+            continue
+        sha_count += 1
+        if run_body_hash is None or run_body_hash == body_hash:
+            key_count += 1
+
+    if key_count >= max_reruns_per_key:
+        return f"rerun cap reached for (pr, sha, body) ({key_count}/{max_reruns_per_key} in {window_hours}h)"
+    if sha_count >= max_reruns_per_sha:
+        return f"total rerun cap reached for (pr, sha) ({sha_count}/{max_reruns_per_sha} in {window_hours}h)"
+    return None
+
+
+def _ensure_runs_list(runs: Any, label: str) -> list[dict[str, Any]]:
+    if not isinstance(runs, list) or any(not isinstance(r, dict) for r in runs):
+        raise SweepError(f"malformed {label}: expected list of run objects")
+    return runs
+
+
+def _author_key(pr: dict[str, Any]) -> str | None:
+    """Return a stable per-author key (numeric user.id preferred, else casefolded login)."""
+    user = pr.get("user")
+    if not isinstance(user, dict):
+        return None
+    uid = user.get("id")
+    if isinstance(uid, int) and not isinstance(uid, bool):
+        return f"id:{uid}"
+    login = user.get("login")
+    if isinstance(login, str) and login.strip():
+        return f"login:{login.strip().casefold()}"
+    return None
+
+
+def _last_dispatch_at_by_pr(dispatch_runs: list[dict[str, Any]]) -> dict[int, datetime]:
+    """Return the most recent workflow_dispatch timestamp per PR number."""
+    latest: dict[int, datetime] = {}
+    for run in dispatch_runs:
+        if run.get("event") != "workflow_dispatch":
+            continue
+        parsed = parse_run_title(run)
+        if parsed is None:
+            continue
+        created_at = parse_iso8601(run.get("created_at"))
+        if created_at is None:
+            continue
+        pr_num = parsed[0]
+        prev = latest.get(pr_num)
+        if prev is None or created_at > prev:
+            latest[pr_num] = created_at
+    return latest
+
+
+def run_sweep(
+    api: Any,
+    *,
+    max_dispatches: int | None = None,
+    max_reruns_per_key: int = MAX_RERUNS_PER_KEY,
+    max_reruns_per_sha: int = MAX_RERUNS_PER_SHA,
+    window_hours: int = CAP_WINDOW_HOURS,
+    dry_run: bool = False,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """Inspect open PRs and dispatch paper_gate.yml fairly (never-dispatched first, oldest dispatch next, 1 per author)."""
+    current_time = now or datetime.now(timezone.utc)
+    prs = api.list_open_prs()
+    if not isinstance(prs, list):
+        raise SweepError("unexpected pull requests listing response")
+
+    dispatched: list[dict[str, Any]] = []
+    skipped: list[dict[str, Any]] = []
+    errors: list[dict[str, Any]] = []
+    candidates: list[dict[str, Any]] = []
+    effective_max_dispatches: int | None = max_dispatches
+    dispatch_capped = False
+
+    for pr in prs:
+        if not isinstance(pr, dict):
+            continue
+        pr_number = pr.get("number")
+        if pr.get("state") != "open":
+            skipped.append({"pr_number": pr_number, "reason": "not open"})
+            continue
+        if pr.get("draft"):
+            skipped.append({"pr_number": pr_number, "reason": "draft"})
+            continue
+        base = pr.get("base")
+        if isinstance(base, dict) and base.get("ref") not in (None, "main"):
+            skipped.append({"pr_number": pr_number, "reason": "base is not main"})
+            continue
+        if isinstance(pr_number, bool) or not isinstance(pr_number, int) or pr_number <= 0:
+            skipped.append({"pr_number": pr_number, "reason": "invalid PR number"})
+            continue
+        head_sha = (pr.get("head") or {}).get("sha")
+        if not isinstance(head_sha, str) or not SHA_RE.fullmatch(head_sha):
+            skipped.append({"pr_number": pr_number, "reason": "invalid head SHA"})
+            continue
+
+        try:
+            comments = api.list_issue_comments(pr_number)
+            needs_gate, reason = evaluate_pr(pr, comments)
+            if not needs_gate:
+                skipped.append({"pr_number": pr_number, "reason": reason})
+                continue
+
+            files = api.list_pr_files(pr_number)
+            if files and len(files) < 100 and not any(str(f.get("filename") or "").startswith("papers/") for f in files):
+                skipped.append({"pr_number": pr_number, "reason": "tooling PR (no papers/ paths)"})
+                continue
+        except SweepError as exc:
+            print(f"::warning::PR #{pr_number}: {exc}", file=sys.stderr)
+            errors.append({"pr_number": pr_number, "error": str(exc)})
+            skipped.append({"pr_number": pr_number, "reason": f"error: {exc}"})
+            continue
+
+        candidates.append(
+            {
+                "pr_number": pr_number,
+                "head_sha": head_sha,
+                "body_hash": compute_body_hash(pr.get("body")),
+                "reason": reason,
+                "author_key": _author_key(pr),
+            }
+        )
+
+    if candidates:
+        active_runs = _ensure_runs_list(api.list_active_workflow_runs(), "active workflow runs")
+        cutoff = current_time - timedelta(hours=window_hours)
+        dispatch_runs = _ensure_runs_list(api.list_dispatch_workflow_runs(cutoff), "dispatch workflow runs")
+        if effective_max_dispatches is None:
+            effective_max_dispatches = (
+                DEFAULT_MAX_DISPATCHES_IDLE if not active_runs else DEFAULT_MAX_DISPATCHES_ACTIVE
+            )
+
+        last_dispatch = _last_dispatch_at_by_pr(dispatch_runs)
+        epoch = datetime(1970, 1, 1, tzinfo=timezone.utc)
+        candidates.sort(
+            key=lambda c: (
+                0 if c["pr_number"] not in last_dispatch else 1,
+                last_dispatch.get(c["pr_number"], epoch),
+                c["pr_number"],
+            )
+        )
+
+        dispatched_authors: set[str] = set()
+        for cand in candidates:
+            pr_number = cand["pr_number"]
+            head_sha = cand["head_sha"]
+            body_hash = cand["body_hash"]
+            reason = cand["reason"]
+            author_key = cand["author_key"]
+
+            guard_reason = _pr_run_guard(
+                pr_number,
+                head_sha,
+                body_hash,
+                active_runs,
+                dispatch_runs,
+                now=current_time,
+                max_reruns_per_key=max_reruns_per_key,
+                max_reruns_per_sha=max_reruns_per_sha,
+                window_hours=window_hours,
+            )
+            if guard_reason is not None:
+                skipped.append({"pr_number": pr_number, "reason": guard_reason})
+                continue
+
+            if len(dispatched) >= effective_max_dispatches:
+                dispatch_capped = True
+                skipped.append({"pr_number": pr_number, "reason": "dispatch cap reached"})
+                continue
+
+            if author_key is not None and author_key in dispatched_authors:
+                skipped.append({"pr_number": pr_number, "reason": "author already dispatched this sweep"})
+                continue
+
+            try:
+                if not dry_run:
+                    api.dispatch_paper_gate(pr_number, head_sha, body_hash)
+            except SweepError as exc:
+                print(f"::warning::PR #{pr_number}: {exc}", file=sys.stderr)
+                errors.append({"pr_number": pr_number, "error": str(exc)})
+                skipped.append({"pr_number": pr_number, "reason": f"error: {exc}"})
+                continue
+
+            if author_key is not None:
+                dispatched_authors.add(author_key)
+            dispatched.append(
+                {
+                    "pr_number": pr_number,
+                    "head_sha": head_sha,
+                    "body_hash": body_hash,
+                    "reason": reason,
+                    "dry_run": dry_run,
+                }
+            )
+
+    return {
+        "inspected": len(prs),
+        "dispatched": dispatched,
+        "skipped": skipped,
+        "errors": errors,
+        "dispatch_capped": dispatch_capped,
+        "effective_max_dispatches": effective_max_dispatches,
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="sweep_paper_gate.py")
+    parser.add_argument("--repo", default=os.environ.get("GH_REPO") or DEFAULT_REPO)
+    parser.add_argument("--max-dispatches", type=int, default=None)
+    parser.add_argument("--max-reruns-per-key", type=int, default=MAX_RERUNS_PER_KEY)
+    parser.add_argument("--max-reruns-per-sha", type=int, default=MAX_RERUNS_PER_SHA)
+    parser.add_argument("--window-hours", type=int, default=CAP_WINDOW_HOURS)
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args(argv)
+
+    token = os.environ.get("GITHUB_TOKEN")
+    try:
+        api = SweepGitHubAPI(args.repo, token=token)
+        max_disp = validate_positive_int(args.max_dispatches, "max_dispatches") if args.max_dispatches is not None else None
+        summary = run_sweep(
+            api,
+            max_dispatches=max_disp,
+            max_reruns_per_key=validate_positive_int(args.max_reruns_per_key, "max_reruns_per_key"),
+            max_reruns_per_sha=validate_positive_int(args.max_reruns_per_sha, "max_reruns_per_sha"),
+            window_hours=validate_positive_int(args.window_hours, "window_hours"),
+            dry_run=args.dry_run,
+        )
+    except SweepError as exc:
+        print(f"::error::{exc}", file=sys.stderr)
+        return 1
+
+    print(json.dumps(summary, indent=2))
+    return 1 if summary["errors"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

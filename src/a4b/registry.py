@@ -52,19 +52,23 @@ LISTED, SPECIES_RANK, OTHER_RANK = 0, 1, 2
 EXACT_ID_OR_NAME, EXACT_SYNONYM, EXACT_AMBIGUOUS_SYNONYM, PREFIX, SUBSTRING = 0, 1, 2, 3, 4
 
 
-_PKG_FILE = Path(__file__).resolve()
-
-
 @functools.lru_cache(maxsize=64)
-def _find_repo_root_from(cur: Path) -> Path:
-    for candidate in [cur, *cur.parents, *_PKG_FILE.parents]:
+def _find_repo_root_from(cur: Path, pkg_file: Path, cwd: Path | None = None) -> Path:
+    for candidate in dict.fromkeys([cur, *cur.parents, *pkg_file.parents]):
         if (candidate / "registry" / "seed_terms.yaml").exists():
             return candidate
+    if cwd is not None:
+        for candidate in dict.fromkeys([cwd, *cwd.parents]):
+            if (candidate / "registry" / "seed_terms.yaml").exists() and (candidate / "schema").is_dir():
+                return candidate
     raise FileNotFoundError("Could not locate agents-for-biology repository root containing registry/seed_terms.yaml")
 
 
 def find_repo_root(start: Path | None = None) -> Path:
-    return _find_repo_root_from((start or Path.cwd()).resolve())
+    cur = (start or Path.cwd()).resolve()
+    pkg_file = Path(__file__).resolve()
+    cwd = Path.cwd().resolve() if start is not None else None
+    return _find_repo_root_from(cur, pkg_file, cwd)
 
 
 def _words(text: str) -> str:

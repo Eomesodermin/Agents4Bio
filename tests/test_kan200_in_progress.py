@@ -22,10 +22,11 @@ from a4b.registry import Registry  # noqa: E402
 from a4b.site import export_site_data  # noqa: E402
 import scripts.count_in_progress_prs as cip  # noqa: E402
 import web.build as web_build  # noqa: E402
+from ot_synth_fixture import SYNTH_DISEASE, stage_synth_kan129_papers, with_synth_ot_registry  # noqa: E402
 
 OT_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan123_open_targets_raw"
 PAPERS_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan129_papers"
-DISEASE = "MONDO:0001734"
+DISEASE = SYNTH_DISEASE
 PID = "PMC9900129"
 HOSTILE = "<img src=x onerror=alert(1)><script>alert(2)</script>"
 
@@ -49,13 +50,9 @@ def export_fixture(tmp_path_factory: pytest.TempPathFactory) -> Path:
     build_open_targets_tables(OT_FIXTURE, tables_dir)
     compile_edge_views(tables_dir, views_dir, combine=["open_core"])
 
-    dest = papers_root / PID
-    shutil.copytree(PAPERS_FIXTURE / PID, dest)
-    doc = yaml.safe_load((dest / "paper.yaml").read_text(encoding="utf-8"))
-    doc["license"] = "CC-BY-4.0"
-    (dest / "paper.yaml").write_text(yaml.safe_dump(doc), encoding="utf-8")
+    stage_synth_kan129_papers(base, licence="CC-BY-4.0")
 
-    reg = Registry.load(REPO_ROOT)
+    reg = with_synth_ot_registry(Registry.load(REPO_ROOT))
     export_site_data([DISEASE], papers_root, views_dir, exp_dir, include_share_alike=False, reg=reg)
     return exp_dir
 

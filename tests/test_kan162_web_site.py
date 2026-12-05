@@ -26,13 +26,14 @@ from a4b.registry import Registry
 from a4b.schema_v02 import entry_marks, validate_entry
 from a4b.site import export_site_data
 import web.build as web_build
+from ot_synth_fixture import SYNTH_DISEASE, patch_registry_load, stage_synth_kan129_papers, with_synth_ot_registry
 
 OT_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan123_open_targets_raw"
 PAPERS_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan129_papers"
 WALKTHROUGH_ENTRY = REPO_ROOT / "tests" / "fixtures" / "kan163_walkthrough_entry"
 WALKTHROUGH_TEXT = REPO_ROOT / "tests" / "fixtures" / "kan163_walkthrough_text.txt"
 PID = "PMC9900129"
-DISEASE = "MONDO:0001734"
+DISEASE = SYNTH_DISEASE
 HOSTILE = "<img src=x onerror=alert(1)>\"'</script><script>alert(2)</script>"
 
 
@@ -77,11 +78,12 @@ def no_network(monkeypatch):
         raise RuntimeError("tests must not touch the network")
 
     monkeypatch.setattr(socket.socket, "connect", refuse)
+    patch_registry_load(monkeypatch)
 
 
 @pytest.fixture(scope="module")
 def reg() -> Registry:
-    return Registry.load(REPO_ROOT)
+    return with_synth_ot_registry(Registry.load(REPO_ROOT))
 
 
 @pytest.fixture(scope="module")
@@ -99,14 +101,10 @@ def views_sa(tables, tmp_path_factory) -> Path:
 
 
 def _stage_papers(tmp_path: Path, licence: str = "CC-BY-4.0", edit=None) -> Path:
-    dest = tmp_path / "papers" / PID
-    shutil.copytree(PAPERS_FIXTURE / PID, dest)
-    doc = yaml.safe_load((dest / "paper.yaml").read_text(encoding="utf-8"))
-    doc["license"] = licence
-    (dest / "paper.yaml").write_text(yaml.safe_dump(doc), encoding="utf-8")
+    papers_root = stage_synth_kan129_papers(tmp_path, licence=licence)
     if edit is not None:
-        edit(dest)
-    return tmp_path / "papers"
+        edit(papers_root / PID)
+    return papers_root
 
 
 def _export_open(tmp_path: Path, views_sa: Path, reg: Registry, edit_papers=None) -> Path:
@@ -274,7 +272,7 @@ def test_home_join_line_agent_strip_hero_graph_and_alpha_gate(
         github_repo="example-org/agents-for-biology",
     )
 
-    raw_d = json.loads((exp_dir / "MONDO_0001734.json").read_text(encoding="utf-8"))
+    raw_d = json.loads((exp_dir / "MONDO_9999001.json").read_text(encoding="utf-8"))
     assert summary["layers"] == ["open_core"]
     assert summary["counts"]["diseases_exported"] == 1
     assert summary["counts"]["papers_in_export"] == len(raw_d["papers"])
@@ -548,7 +546,7 @@ def test_real_paper_quotes_never_reach_any_output_file(
 ) -> None:
     sentinel = "UNIQUE_REAL_PAPER_QUOTE_SENTINEL_DO_NOT_SHOW_8841"
     exp_dir = _export_open(tmp_path, views_sa, reg)
-    d_path = exp_dir / "MONDO_0001734.json"
+    d_path = exp_dir / "MONDO_9999001.json"
     d_doc = json.loads(d_path.read_text(encoding="utf-8"))
     assert d_doc["claims"], "fixture export must contain claims"
     d_doc["claims"][0]["quote"] = sentinel
@@ -612,9 +610,9 @@ def test_restricted_unreviewed_and_unallowed_layers_stop_the_build(
 
     for bad_src in ("cancer_gene_census", "europepmc", "chembl"):
         exp = _clone_export(f"bad_src_{bad_src}")
-        doc = json.loads((exp / "MONDO_0001734.json").read_text(encoding="utf-8"))
+        doc = json.loads((exp / "MONDO_9999001.json").read_text(encoding="utf-8"))
         doc["genes"][0]["sources"][0]["source"] = bad_src
-        (exp / "MONDO_0001734.json").write_text(json.dumps(doc), encoding="utf-8")
+        (exp / "MONDO_9999001.json").write_text(json.dumps(doc), encoding="utf-8")
         out = tmp_path / f"out_{bad_src}"
         with pytest.raises(ValueError, match="may be shown|may reach"):
             web_build.build_first_slice(exp, out, repo_root=REPO_ROOT)
@@ -638,11 +636,11 @@ def test_non_finite_numbers_stop_the_build(
     clean_dir = _export_open(tmp_path, views_sa, reg)
     exp = tmp_path / f"exp_{bad_token}"
     shutil.copytree(clean_dir, exp)
-    raw = (exp / "MONDO_0001734.json").read_text(encoding="utf-8")
+    raw = (exp / "MONDO_9999001.json").read_text(encoding="utf-8")
     raw = raw.replace('"genes_associated": 422', f'"genes_associated": {bad_token}', 1)
     if bad_token not in raw:
         raw = re.sub(r'"score":\s*[0-9.]+', f'"score": {bad_token}', raw, count=1)
-    (exp / "MONDO_0001734.json").write_text(raw, encoding="utf-8")
+    (exp / "MONDO_9999001.json").write_text(raw, encoding="utf-8")
 
     out = tmp_path / f"out_{bad_token}"
     with pytest.raises(ValueError, match="non-finite|not a finite"):
@@ -671,9 +669,9 @@ def test_tampered_index_unlisted_json_demo_entry_protected_out_and_xss(
 
     exp_demo = tmp_path / "exp_demo"
     shutil.copytree(clean_dir, exp_demo)
-    doc = json.loads((exp_demo / "MONDO_0001734.json").read_text(encoding="utf-8"))
+    doc = json.loads((exp_demo / "MONDO_9999001.json").read_text(encoding="utf-8"))
     doc["papers"][0]["paper_id"] = "PMC0000001"
-    (exp_demo / "MONDO_0001734.json").write_text(json.dumps(doc), encoding="utf-8")
+    (exp_demo / "MONDO_9999001.json").write_text(json.dumps(doc), encoding="utf-8")
     with pytest.raises(ValueError, match="demo paper"):
         web_build.build_first_slice(exp_demo, tmp_path / "out3", repo_root=REPO_ROOT)
 
@@ -693,22 +691,22 @@ def test_tampered_index_unlisted_json_demo_entry_protected_out_and_xss(
 
     exp_js_url = tmp_path / "exp_js_url"
     shutil.copytree(clean_dir, exp_js_url)
-    doc_js = json.loads((exp_js_url / "MONDO_0001734.json").read_text(encoding="utf-8"))
+    doc_js = json.loads((exp_js_url / "MONDO_9999001.json").read_text(encoding="utf-8"))
     doc_js["papers"][0]["url"] = "javascript:alert(9)"
-    (exp_js_url / "MONDO_0001734.json").write_text(json.dumps(doc_js), encoding="utf-8")
+    (exp_js_url / "MONDO_9999001.json").write_text(json.dumps(doc_js), encoding="utf-8")
     with pytest.raises(ValueError, match="site_export.schema.json"):
         web_build.build_first_slice(exp_js_url, tmp_path / "out_js_url", repo_root=REPO_ROOT)
 
     exp_xss = tmp_path / "exp_xss"
     shutil.copytree(clean_dir, exp_xss)
-    doc = copy.deepcopy(json.loads((exp_xss / "MONDO_0001734.json").read_text(encoding="utf-8")))
+    doc = copy.deepcopy(json.loads((exp_xss / "MONDO_9999001.json").read_text(encoding="utf-8")))
     doc["disease"]["name"] = HOSTILE
     doc["papers"][0]["title"] = HOSTILE
     doc["papers"][0]["url"] = 'https://example.org/x"onmouseover="alert(7)'
     doc["sources"][1]["url"] = "https://example.org/bad space"
     idx = json.loads((exp_xss / "index.json").read_text(encoding="utf-8"))
     idx["diseases"][0]["name"] = HOSTILE
-    (exp_xss / "MONDO_0001734.json").write_text(json.dumps(doc), encoding="utf-8")
+    (exp_xss / "MONDO_9999001.json").write_text(json.dumps(doc), encoding="utf-8")
     (exp_xss / "index.json").write_text(json.dumps(idx), encoding="utf-8")
 
     out_xss = tmp_path / "out_xss"
@@ -729,7 +727,7 @@ def test_tampered_index_unlisted_json_demo_entry_protected_out_and_xss(
     exp_trav = tmp_path / "exp_trav"
     shutil.copytree(clean_dir, exp_trav)
     idx_trav = json.loads((exp_trav / "index.json").read_text(encoding="utf-8"))
-    idx_trav["diseases"][0]["file"] = "../MONDO_0001734.json"
+    idx_trav["diseases"][0]["file"] = "../MONDO_9999001.json"
     (exp_trav / "index.json").write_text(json.dumps(idx_trav), encoding="utf-8")
     with pytest.raises(ValueError, match="safe plain .json"):
         web_build.build_first_slice(exp_trav, tmp_path / "out_trav", repo_root=REPO_ROOT)
@@ -737,31 +735,31 @@ def test_tampered_index_unlisted_json_demo_entry_protected_out_and_xss(
     exp_sym = tmp_path / "exp_sym"
     exp_sym.mkdir()
     shutil.copyfile(clean_dir / "index.json", exp_sym / "index.json")
-    (exp_sym / "MONDO_0001734.json").symlink_to(clean_dir / "MONDO_0001734.json")
+    (exp_sym / "MONDO_9999001.json").symlink_to(clean_dir / "MONDO_9999001.json")
     with pytest.raises(ValueError, match="without symlinks"):
         web_build.build_first_slice(exp_sym, tmp_path / "out_sym", repo_root=REPO_ROOT)
 
     exp_in_sym = tmp_path / "exp_in_sym"
     exp_in_sym.mkdir()
     shutil.copyfile(clean_dir / "index.json", exp_in_sym / "index.json")
-    shutil.copyfile(clean_dir / "MONDO_0001734.json", exp_in_sym / "COPY.json")
-    (exp_in_sym / "MONDO_0001734.json").symlink_to("COPY.json")
+    shutil.copyfile(clean_dir / "MONDO_9999001.json", exp_in_sym / "COPY.json")
+    (exp_in_sym / "MONDO_9999001.json").symlink_to("COPY.json")
     with pytest.raises(ValueError, match="without symlinks"):
         web_build.build_first_slice(exp_in_sym, tmp_path / "out_in_sym", repo_root=REPO_ROOT)
 
     exp_unk = tmp_path / "exp_unk"
     shutil.copytree(clean_dir, exp_unk)
-    doc_unk = json.loads((exp_unk / "MONDO_0001734.json").read_text(encoding="utf-8"))
+    doc_unk = json.loads((exp_unk / "MONDO_9999001.json").read_text(encoding="utf-8"))
     doc_unk["genes"][0]["sources"][0]["source"] = "unknown_unlisted_source"
-    (exp_unk / "MONDO_0001734.json").write_text(json.dumps(doc_unk), encoding="utf-8")
+    (exp_unk / "MONDO_9999001.json").write_text(json.dumps(doc_unk), encoding="utf-8")
     with pytest.raises(ValueError, match="missing from open_targets_sources.tsv"):
         web_build.build_first_slice(exp_unk, tmp_path / "out_unk", repo_root=REPO_ROOT)
 
     exp_row_layer = tmp_path / "exp_row_layer"
     shutil.copytree(clean_dir, exp_row_layer)
-    doc_rl = json.loads((clean_dir / "MONDO_0001734.json").read_text(encoding="utf-8"))
+    doc_rl = json.loads((clean_dir / "MONDO_9999001.json").read_text(encoding="utf-8"))
     doc_rl["claims"][0]["layer"] = "share_alike"
-    (exp_row_layer / "MONDO_0001734.json").write_text(json.dumps(doc_rl), encoding="utf-8")
+    (exp_row_layer / "MONDO_9999001.json").write_text(json.dumps(doc_rl), encoding="utf-8")
     with pytest.raises(ValueError, match="site_export.schema.json|may reach"):
         web_build.build_first_slice(exp_row_layer, tmp_path / "out_rl", repo_root=REPO_ROOT)
 
@@ -981,7 +979,7 @@ def test_claims_map_page_observed_disease_edges_and_pages_workflow(
 ) -> None:
     exp_dir = _export_open(tmp_path, views_sa, reg)
     idx_path = exp_dir / "index.json"
-    d_path = exp_dir / "MONDO_0001734.json"
+    d_path = exp_dir / "MONDO_9999001.json"
 
     idx_doc = json.loads(idx_path.read_text(encoding="utf-8"))
     idx_doc["claims_map"] = "claims_map.json"

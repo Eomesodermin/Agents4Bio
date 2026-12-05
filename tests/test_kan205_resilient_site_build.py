@@ -27,12 +27,13 @@ from a4b.registry import Registry  # noqa: E402
 from a4b.schema_v02 import validate_entry  # noqa: E402
 from a4b.site import export_site_data  # noqa: E402
 import web.build as web_build  # noqa: E402
+from ot_synth_fixture import SYNTH_DISEASE, SYNTH_DISEASE_RAW, with_synth_ot_registry  # noqa: E402
 
 OT_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan123_open_targets_raw"
 V01_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "format_versions" / "0.1" / "papers" / "PMC1072" / "PMC10724693"
 CI_WORKFLOW = REPO_ROOT / ".github" / "workflows" / "ci.yml"
 SITE_SCHEMA = REPO_ROOT / "src" / "a4b" / "site_export.schema.json"
-DISEASE = "MONDO:0001734"
+DISEASE = SYNTH_DISEASE
 HUMAN = "NCBITaxon:9606"
 
 
@@ -46,7 +47,7 @@ def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
 
 @pytest.fixture(scope="module")
 def reg() -> Registry:
-    return Registry.load(REPO_ROOT)
+    return with_synth_ot_registry(Registry.load(REPO_ROOT))
 
 
 @pytest.fixture(scope="module")
@@ -231,7 +232,7 @@ def test_bad_stored_entries_are_excluded_counted_named_written_warned_and_shown_
     assert "symbolic link" in by_pid["PMC0000815"]["reason"]
 
     # Valid entry exported, excluded entries omitted from disease JSON, points.json, claims_map.json
-    disease_doc = json.loads((exp_dir / "MONDO_0001734.json").read_text(encoding="utf-8"))
+    disease_doc = json.loads((exp_dir / f"{SYNTH_DISEASE_RAW}.json").read_text(encoding="utf-8"))
     exported_pids = {p["paper_id"] for p in disease_doc["papers"]}
     assert "PMC0000811" in exported_pids
     assert not (exported_pids & {"PMC0000812", "PMC0000813", "PMC0000814", "PMC0000815"})

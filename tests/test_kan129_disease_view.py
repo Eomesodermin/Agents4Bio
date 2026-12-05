@@ -26,6 +26,24 @@ from a4b.disease_view import TISSUE_TARGETING, disease_view, gene_matches, rende
 from a4b.imports import LAYERS, SCHEMAS, build_open_targets_tables, strictest
 from a4b.registry import Registry
 from a4b.schema_validator import load_and_validate
+from ot_synth_fixture import (
+    SYNTH_DISEASE,
+    SYNTH_DISEASE_RAW,
+    SYNTH_DRUG_MU,
+    SYNTH_GENE_B,
+    SYNTH_GENE_C,
+    SYNTH_GENE_J,
+    SYNTH_GENE_R,
+    SYNTH_MOUSE_B,
+    SYNTH_MOUSE_C,
+    SYNTH_MOUSE_J,
+    SYNTH_MOUSE_OBJ,
+    SYNTH_MOUSE_R,
+    SYNTH_MOUSE_T,
+    patch_registry_load,
+    stage_synth_kan129_papers,
+    with_synth_ot_registry,
+)
 
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -33,17 +51,17 @@ import pyarrow.parquet as pq
 OT_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan123_open_targets_raw"
 PAPERS = REPO_ROOT / "tests" / "fixtures" / "kan129_papers"
 PID = "PMC9900129"
-DISEASE = "MONDO:0001734"
+DISEASE = SYNTH_DISEASE
 OTHER_DISEASE = "MONDO:0004691"  # autosomal dominant polycystic kidney disease
-SUBTYPE = "MONDO:0008612"  # tuberous sclerosis 1, a more specific term under DISEASE
-TSC1_MOUSE, TSC1 = "ENSMUSG00000026812", "ENSG00000165699"
-PKD1 = "ENSG00000008710"
-RPS6_MOUSE = "ENSMUSG00000028495"  # its human ortholog is not in the slice
-MTOR_MOUSE, MTOR = "ENSMUSG00000028991", "ENSG00000198793"
-FKBP1A_MOUSE, FKBP1A = "ENSMUSG00000032966", "ENSG00000088832"
+SUBTYPE = "MONDO:0008612"  # tuberous sclerosis 1, a more specific term under MONDO:0001734
+TSC1_MOUSE, TSC1 = SYNTH_MOUSE_B, SYNTH_GENE_B
+PKD1 = SYNTH_GENE_J
+RPS6_MOUSE = SYNTH_MOUSE_OBJ  # its human ortholog is not in the slice
+MTOR_MOUSE, MTOR = SYNTH_MOUSE_R, SYNTH_GENE_R
+FKBP1A_MOUSE, FKBP1A = SYNTH_MOUSE_C, SYNTH_GENE_C
 ASNS_MOUSE, ASNS = "ENSMUSG00000029752", "ENSG00000070669"
 XIST_MOUSE = "ENSMUSG00000086503"
-CCL2_MOUSE = "ENSMUSG00000035385"  # one2one to CCL2, not high confidence
+CCL2_MOUSE = SYNTH_MOUSE_T  # one2one, not high confidence
 ATF4_MOUSE = "ENSMUSG00000042406"
 KIDNEY, PROXIMAL_TUBULE_CELL = "UBERON:0002113", "CL:0002306"
 
@@ -53,11 +71,17 @@ def no_network(monkeypatch):
     def refuse(*args, **kwargs):
         raise RuntimeError("tests must not touch the network")
     monkeypatch.setattr(socket.socket, "connect", refuse)
+    patch_registry_load(monkeypatch)
 
 
 @pytest.fixture(scope="module")
 def reg() -> Registry:
-    return Registry.load(REPO_ROOT)
+    return with_synth_ot_registry(Registry.load(REPO_ROOT))
+
+
+@pytest.fixture(scope="module")
+def synth_papers(tmp_path_factory) -> Path:
+    return stage_synth_kan129_papers(tmp_path_factory.mktemp("kan129_papers"))
 
 
 @pytest.fixture(scope="module")
@@ -74,23 +98,15 @@ def _load(name: str) -> dict:
 
 
 def _entry(tmp_path: Path, claims: list[dict] | None = None, context: dict | None = None) -> Path:
-    """Copy the fixture entry into tmp_path/papers, optionally replacing its claims and editing its one context."""
-    dest = tmp_path / "papers" / PID
-    shutil.copytree(PAPERS / PID, dest)
-    if claims is not None:
-        doc = _load("claims.yaml")
-        doc["claims"] = claims
-        (dest / "claims.yaml").write_text(yaml.safe_dump(doc), encoding="utf-8")
-    if context is not None:
-        doc = _load("experiments.yaml")
-        doc["contexts"][0].update(context)
-        (dest / "experiments.yaml").write_text(yaml.safe_dump(doc), encoding="utf-8")
-    return tmp_path / "papers"
+    """Copy the fixture entry into tmp_path/papers rewritten for the synthetic OT slice."""
+    return stage_synth_kan129_papers(tmp_path, claims=claims, context=context)
 
 
 def _claim(**changes) -> dict:
-    """The fixture's first claim (a Tsc1 knockout raising Rps6), with changes."""
+    """The fixture's first claim (a synthetic knockout raising a synthetic object), with changes."""
     claim = copy.deepcopy(_load("claims.yaml")["claims"][0])
+    claim["subject"]["target"] = TSC1_MOUSE
+    claim["object"]["id"] = RPS6_MOUSE
     claim.update(changes)
     return claim
 
@@ -119,12 +135,12 @@ def test_fixture_entry_is_schema_valid_and_its_ids_resolve(reg):
     for c in _load("claims.yaml")["claims"]:
         assert reg.exists(c["subject"]["target"], {"gene"}) and reg.exists(c["object"]["id"], {"gene"})
         assert c["locator"]["quote"]
-    rel = gene_matches(reg, TSC1_MOUSE)
-    assert list(rel) == [TSC1_MOUSE, TSC1] and rel[TSC1]["relation_type"] == "one2one"
+    rel = gene_matches(reg, "ENSMUSG00000026812")
+    assert list(rel) == ["ENSMUSG00000026812", "ENSG00000165699"] and rel["ENSG00000165699"]["relation_type"] == "one2one"
 
 
-def test_fixture_links_to_the_disease_gene_and_yields_affects_and_regulation_rows(reg, views):
-    v = disease_view(DISEASE, PAPERS, views, layer="open_core", reg=reg)
+def test_fixture_links_to_the_disease_gene_and_yields_affects_and_regulation_rows(reg, views, synth_papers):
+    v = disease_view(DISEASE, synth_papers, views, layer="open_core", reg=reg)
     assert v["n_claims"] == 2 and v["n_claims_recording_disease"] == 2 and v["n_claims_linked"] == 2
     subj = [lk for lk in v["links"] if lk["link_type"] == "subject_perturbation"]
     assert {lk["claim_id"] for lk in subj} == {f"{PID}.c01", f"{PID}.c02"}
@@ -152,8 +168,8 @@ def test_fixture_links_to_the_disease_gene_and_yields_affects_and_regulation_row
     reg_rows = v["parts"]["genes_regulating"]["rows"]
     assert {(r["perturbed_gene_id"], r["perturbation_kind"], r["predicate"], r["object_id"], r["direction"])
             for r in reg_rows} == {(TSC1_MOUSE, "knockout", "increases", RPS6_MOUSE, "increase"),
-                                   (TSC1_MOUSE, "knockout", "increases", "ENSMUSG00000032855", "increase")}
-    assert all(r["disease_genes"] == ["TSC1"] for r in reg_rows)
+                                   (TSC1_MOUSE, "knockout", "increases", SYNTH_MOUSE_J, "increase")}
+    assert all(r["disease_genes"] == ["SYNTH_GENE_B"] for r in reg_rows)
 
     genes = {g["gene_id"]: g for g in v["parts"]["genes_associated"]["rows"]}
     assert {c["claim_id"] for c in genes[TSC1]["linked_claims"]} == {f"{PID}.c01", f"{PID}.c02"}
@@ -237,21 +253,21 @@ def test_a_low_confidence_ortholog_says_so_in_its_grade(reg, views, tmp_path):
     assert "ortholog_one2one_low_confidence" in render_disease_view(v)
 
 
-def test_open_core_view_links_only_open_core_assertions(reg, views):
-    v = disease_view(DISEASE, PAPERS, views, "open_core", reg)
+def test_open_core_view_links_only_open_core_assertions(reg, views, synth_papers):
+    v = disease_view(DISEASE, synth_papers, views, "open_core", reg)
     assert v["links"] and {lk["assertion"]["licence_layer"] for lk in v["links"]} == {"open_core"}
     assert v["parts"]["tissues_affected"]["answered_by_layers"] == ["open_core"]
 
 
-def test_link_layer_is_the_stricter_of_claim_and_assertion(reg, views):
-    v = disease_view(DISEASE, PAPERS, views, "combined", reg)
+def test_link_layer_is_the_stricter_of_claim_and_assertion(reg, views, synth_papers):
+    v = disease_view(DISEASE, synth_papers, views, "combined", reg)
     layers = {lk["assertion"]["licence_layer"] for lk in v["links"]}
     assert {"restricted", "unreviewed", "open_core"} <= layers
     for lk in v["links"]:
         assert lk["licence_layer"] == strictest(["open_core", lk["assertion"]["licence_layer"]])
     restricted = [lk for lk in v["links"] if lk["assertion"]["source"] == "genomics_england"]
     assert restricted and {lk["licence_layer"] for lk in restricted} == {"restricted"}
-    assert disease_view(DISEASE, PAPERS, views, "restricted", reg)["links"][0]["licence_layer"] == "restricted"
+    assert disease_view(DISEASE, synth_papers, views, "restricted", reg)["links"][0]["licence_layer"] == "restricted"
 
 
 def test_duplicate_ortholog_records_give_one_link_per_assertion(reg, tmp_path):
@@ -386,12 +402,12 @@ def test_mutated_fields_raise_nothing_but_value_error(reg, views, tmp_path):
 # The command
 
 
-def test_cli_prints_all_five_parts(tmp_path, capsys):
+def test_cli_prints_all_five_parts(tmp_path, capsys, synth_papers):
     assert main(["ot-build-tables", str(OT_FIXTURE), "--out-dir", str(tmp_path / "tables")]) == 0
     assert main(["compile-edges", "--tables-dir", str(tmp_path / "tables"), "--out-dir", str(tmp_path / "views"),
                  "--combine", "open_core", "share_alike"]) == 0
     capsys.readouterr()
-    base = ["disease-view", "MONDO_0001734", "--papers-root", str(PAPERS), "--views-dir", str(tmp_path / "views")]
+    base = ["disease-view", SYNTH_DISEASE_RAW, "--papers-root", str(synth_papers), "--views-dir", str(tmp_path / "views")]
     assert main(base) == 0
     out = capsys.readouterr().out
     for header in ("1. TISSUES AFFECTED", "2. CELL TYPES AFFECTED", "3. GENES ASSOCIATED", "4. GENES REGULATING",
@@ -404,31 +420,31 @@ def test_cli_prints_all_five_parts(tmp_path, capsys):
     v = json.loads(capsys.readouterr().out)
     assert v["view"] == "combined" and v["parts"]["drugs"]["rows"]
     assert set(v["parts"]["drugs"]["answered_by_layers"]) == {"share_alike"}
-    assert v["n_drugs_on_associated_genes"] == 1  # aspirin on PTGS2
+    assert v["n_drugs_on_associated_genes"] == 1  # SYNTHDRUG LAMBDA on SYNTH_GENE_Q
 
 
 # KAN-147: drug sources, qualifiers, no-effect claims, one gene order, claim marks
 
 
-def test_drugs_with_no_target_carry_their_disease_link_rows_with_source_and_layer(reg, views):
-    v = disease_view(DISEASE, PAPERS, views, "open_core", reg)
+def test_drugs_with_no_target_carry_their_disease_link_rows_with_source_and_layer(reg, views, synth_papers):
+    v = disease_view(DISEASE, synth_papers, views, "open_core", reg)
     drugs = {d["name"]: d for d in v["drugs_linked_without_target"]}
     assert drugs and all(d["disease_links"] for d in drugs.values())
-    assert {(l["source"], l["licence_layer"]) for l in drugs["EVEROLIMUS"]["disease_links"]} == {
+    assert {(l["source"], l["licence_layer"]) for l in drugs["SYNTHDRUG GAMMA"]["disease_links"]} == {
         ("aact", "open_core"), ("ema", "open_core"), ("pmda", "open_core")}
-    assert drugs["NABIXIMOLS"]["disease_links"][0]["clinical_stages"]
-    assert "NABIXIMOLS (CHEMBL3833333; disease links aact)" in render_disease_view(v)
+    assert drugs["SYNTHDRUG MU"]["disease_links"][0]["clinical_stages"]
+    assert f"SYNTHDRUG MU ({SYNTH_DRUG_MU}; disease links aact)" in render_disease_view(v)
 
 
 @pytest.mark.parametrize("where, view", [("drug_disease", "open_core"), ("gene_disease", "open_core"),
                                          ("drug_gene", "share_alike")])
-def test_a_row_outside_the_views_layers_is_refused(reg, views, tmp_path, where, view):
+def test_a_row_outside_the_views_layers_is_refused(reg, views, synth_papers, tmp_path, where, view):
     import sqlite3
     shutil.copytree(views, tmp_path / "views")
     sql = {"drug_disease": "subject_type = 'drug' AND object_type = 'disease'",
            "drug_gene": "subject_type = 'drug' AND object_type = 'gene'",
            "gene_disease": "subject_type = 'gene' AND object_type = 'disease'"}[where]
-    assert disease_view(DISEASE, PAPERS, views, view, reg)
+    assert disease_view(DISEASE, synth_papers, views, view, reg)
     conn = sqlite3.connect(tmp_path / "views" / f"edges_{view}.sqlite")
     with conn:
         changed = conn.execute(f"UPDATE edges SET licence_layer = 'restricted' WHERE {sql}").rowcount
@@ -507,8 +523,8 @@ def test_a_no_effect_claim_is_studied_not_affected(reg, views, tmp_path, changes
 
 
 @pytest.mark.parametrize("layer", ["open_core", "combined", "unreviewed"])
-def test_genes_are_ordered_by_one_stated_basis_present_for_every_gene(reg, views, layer):
-    part = disease_view(DISEASE, PAPERS, views, layer, reg)["parts"]["genes_associated"]
+def test_genes_are_ordered_by_one_stated_basis_present_for_every_gene(reg, views, synth_papers, layer):
+    part = disease_view(DISEASE, synth_papers, views, layer, reg)["parts"]["genes_associated"]
     genes = part["rows"]
     assert "single data source" in part["order_basis"] and part["n_without_order_score"] == 0
     for g in genes:
@@ -518,7 +534,7 @@ def test_genes_are_ordered_by_one_stated_basis_present_for_every_gene(reg, views
     if layer == "open_core":
         with_overall = {g["gene_id"] for g in genes if any(e["source"] == "open_targets" for e in g["edges"])}
         assert with_overall and len(with_overall) < len(genes)
-        assert [g["symbol"] for g in genes[:2]] == ["TSC2", "TSC1"] and genes[0]["gene_id"] not in with_overall
+        assert [g["symbol"] for g in genes[:2]] == ["SYNTH_GENE_A", "SYNTH_GENE_B"] and genes[0]["gene_id"] not in with_overall
 
 
 def test_linked_claims_carry_claim_type_strength_and_certainty(reg, views, tmp_path):

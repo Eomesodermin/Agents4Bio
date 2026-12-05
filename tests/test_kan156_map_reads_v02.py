@@ -36,15 +36,25 @@ from a4b.registry import Registry
 from a4b.schema_v02 import validate_entry
 from a4b import site
 from a4b.site import export_site_data
+from ot_synth_fixture import (
+    SYNTH_DISEASE,
+    SYNTH_DISEASE_RAW,
+    SYNTH_GENE_B,
+    SYNTH_GENE_R,
+    SYNTH_MOUSE_B,
+    patch_registry_load,
+    stage_synth_kan129_papers,
+    with_synth_ot_registry,
+)
 
 OT_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan123_open_targets_raw"
 V01_ENTRY = REPO_ROOT / "tests" / "fixtures" / "kan129_papers" / "PMC9900129"
-DISEASE, OTHER_DISEASE = "MONDO:0001734", "MONDO:0004691"
-TSC1_MOUSE, TSC1 = "ENSMUSG00000026812", "ENSG00000165699"
+DISEASE, OTHER_DISEASE = SYNTH_DISEASE, "MONDO:0004691"
+TSC1_MOUSE, TSC1 = SYNTH_MOUSE_B, SYNTH_GENE_B
 KIDNEY = "UBERON:0002113"
 A, B = "PMC0000561", "PMC0000562"
 HUMAN, MOUSE = "NCBITaxon:9606", "NCBITaxon:10090"
-KNOCKOUT = {"action": "knockout", "entity": {"kind": "gene", "id": TSC1_MOUSE, "label": "Tsc1"}}
+KNOCKOUT = {"action": "knockout", "entity": {"kind": "gene", "id": TSC1_MOUSE, "label": "Synth_b"}}
 PATIENTS = {"kind": "disease", "label": "FAKE disease A"}
 DONORS = {"type": "two_group", "comparator": {"label": "FAKE healthy donors"}}
 CONTINUOUS = {"type": "continuous"}
@@ -55,11 +65,12 @@ def no_network(monkeypatch):
     def refuse(*args, **kwargs):
         raise RuntimeError("tests must not touch the network")
     monkeypatch.setattr(socket.socket, "connect", refuse)
+    patch_registry_load(monkeypatch)
 
 
 @pytest.fixture(scope="module")
 def reg() -> Registry:
-    return Registry.load(REPO_ROOT)
+    return with_synth_ot_registry(Registry.load(REPO_ROOT))
 
 
 @pytest.fixture(scope="module")
@@ -185,7 +196,7 @@ def _paper_b(root: Path) -> Path:
                significance="significant", claim_type="quantitative_result", reported_stats={"r": -0.4, "p_value": 0.01},
                backed_by=["e_patients"], locator={"section": "Results", "figure_or_table": "Figure 2"}),
         _claim("c04", _gene(1), "differs_between", PATIENTS, "increase", "cohort", comparison=DONORS),
-        _claim("c05", _outcome(2), "positively_associated_with", {"kind": "rna", "id": TSC1, "label": "TSC1"},
+        _claim("c05", _outcome(2), "positively_associated_with", {"kind": "rna", "id": TSC1, "label": "SYNTH_GENE_B"},
                "increase", "patients", comparison=CONTINUOUS),
         _claim("c06", KNOCKOUT, "increases", _outcome(1), "increase", "mice", asserted_strength="causal",
                comparison={"type": "two_group", "comparator": {"label": "FAKE wild-type littermates"}}),
@@ -196,10 +207,11 @@ def _paper_b(root: Path) -> Path:
 @pytest.fixture(scope="module")
 def papers(tmp_path_factory) -> Path:
     """The two version 0.2 entries beside the version 0.1 fixture entry."""
-    root = tmp_path_factory.mktemp("kan156_papers") / "papers"
+    base = tmp_path_factory.mktemp("kan156_papers")
+    root = base / "papers"
     _paper_a(root)
     _paper_b(root)
-    shutil.copytree(V01_ENTRY, root / V01_ENTRY.name)
+    stage_synth_kan129_papers(base)
     return root
 
 
@@ -577,8 +589,8 @@ def test_the_view_says_what_was_normalised_and_calls_nothing_confirmed(view):
     assert "confirmed" not in text.lower()
 
 
-def test_a_view_of_version_0_1_entries_alone_prints_no_normalisation_line(views, reg):
-    v = disease_view(DISEASE, V01_ENTRY.parent, views, "open_core", reg)
+def test_a_view_of_version_0_1_entries_alone_prints_no_normalisation_line(views, reg, tmp_path):
+    v = disease_view(DISEASE, stage_synth_kan129_papers(tmp_path), views, "open_core", reg)
     assert v["normalisation"]["n_claims_read"] == 0 and v["normalisation"]["claims"] == []
     assert "Version 0.2" not in render_disease_view(v)
 
@@ -594,8 +606,8 @@ def test_the_site_export_reads_version_0_2_entries(papers, views, reg, tmp_path)
 # Observations in a disease, and the claims map
 
 C, D, E, F = "PMC0000563", "PMC0000564", "PMC0000565", "PMC0000566"
-TSC1_RNA = {"kind": "rna", "id": TSC1, "label": "TSC1"}
-MTOR = "ENSG00000198793"
+TSC1_RNA = {"kind": "rna", "id": TSC1, "label": "SYNTH_GENE_B"}
+MTOR = SYNTH_GENE_R
 
 
 def _paper_c(root: Path) -> Path:
@@ -606,10 +618,10 @@ def _paper_c(root: Path) -> Path:
     claims = [
         _claim("c01", TSC1_RNA, "positively_associated_with", PATIENTS, "increase", "patients", comparison=DONORS),
         _claim("c02", TSC1_RNA, "negatively_associated_with", _outcome(1), "decrease", "untyped",
-               comparison={"type": "survival", "comparator": {"label": "FAKE donors with low TSC1"}}),
+               comparison={"type": "survival", "comparator": {"label": "FAKE donors with low SYNTH_GENE_B"}}),
         _claim("c03", KNOCKOUT, "increases", _outcome(1), "increase", "mice", asserted_strength="causal",
                comparison={"type": "two_group", "comparator": {"label": "FAKE wild-type littermates"}}),
-        _claim("c04", {"kind": "rna", "id": MTOR, "label": "MTOR"}, "differs_between", PATIENTS, "increase",
+        _claim("c04", {"kind": "rna", "id": MTOR, "label": "SYNTH_GENE_R"}, "differs_between", PATIENTS, "increase",
                "patients", comparison=DONORS),
     ]
     return _write(root, C, [_model("m1", {"mode": "germline"})], contexts, claims)
@@ -646,7 +658,7 @@ def test_an_observation_in_the_disease_links_with_its_own_type_apart_from_pertur
 
     out = tmp_path / "site"
     export_site_data([DISEASE], root, views, out, reg=reg)
-    data = json.loads((out / "MONDO_0001734.json").read_text(encoding="utf-8"))
+    data = json.loads((out / f"{SYNTH_DISEASE_RAW}.json").read_text(encoding="utf-8"))
     assert list(jsonschema.Draft202012Validator(json.loads(site.SCHEMA_FILE.read_text())).iter_errors(data)) == []
     tsc1 = next(g for g in data["genes"] if g["gene_id"] == TSC1)
     linked = {c["claim_id"]: c for c in tsc1["linked_claims"]}
@@ -923,9 +935,9 @@ def test_a_perturbation_written_as_the_object_keeps_its_action_and_links_as_the_
         ("subject_perturbation", TSC1)}
     assert not [lk for lk in v["links"] if lk["link_type"] == "object_gene_associated"]
     sentences = {c["claim_id"]: site.claim_sentence(reg, c)[0] for c in read_view_entry(entry, reg)["claims"]}
-    assert sentences[f"{F}.c01"] == "Knockout of Tsc1 is positively associated with FAKE_OUTCOME_1 (an increase)."
+    assert sentences[f"{F}.c01"] == "Knockout of Synth_b is positively associated with FAKE_OUTCOME_1 (an increase)."
     assert sentences[f"{F}.c02"] == "Treatment of FAKE drug is associated with FAKE_GENE_1."
-    assert sentences[f"{F}.c03"] == "Knockout of Tsc1 decreases IC50 of FAKE inhibitor."
+    assert sentences[f"{F}.c03"] == "Knockout of Synth_b decreases IC50 of FAKE inhibitor."
     assert sentences[f"{F}.c04"] == "FAKE_GENE_1 changes treatment of FAKE drug (an increase)."
     [row] = [r for r in v["parts"]["genes_regulating"]["rows"] if f"{F}.c03" in r["claim_ids"]]
     assert row["object_id"] == "UNRESOLVED:IC50 of FAKE inhibitor"
@@ -1031,7 +1043,7 @@ def test_a_conditional_model_says_why_it_gives_no_row_and_a_repeated_id_counts_o
     v = disease_view(DISEASE, root, views, "open_core", reg)
     assert v["disease_values_seen"] == {DISEASE: 1}
     export_site_data([DISEASE], root, views, tmp_path / "site", reg=reg)
-    data = json.loads((tmp_path / "site" / "MONDO_0001734.json").read_text(encoding="utf-8"))
+    data = json.loads((tmp_path / "site" / f"{SYNTH_DISEASE_RAW}.json").read_text(encoding="utf-8"))
     for kind, label in (("tissue", "tissue"), ("cell_type", "cell type")):
         reason = data["tissues"][kind]["empty_reason"]
         assert "model delivered conditional" in reason and f"do not record a {label}" not in reason
@@ -1229,7 +1241,7 @@ def test_a_measured_outcome_node_names_what_it_measures(reg):
     assert (node["id"], node["label"], node["kind"]) == (
         f"{A}:measured_outcome:ic50 of fake inhibitor", "IC50 of FAKE inhibitor", "measured_outcome")
     node = site._node(reg, {**ic50, "measures": TSC1_RNA}, A)
-    assert (node["id"], node["label"]) == (f"measured_outcome:ic50 of {TSC1}", "IC50 of TSC1")
+    assert (node["id"], node["label"]) == (f"measured_outcome:ic50 of {TSC1}", "IC50 of SYNTH_GENE_B")
 
 
 def test_a_version_0_1_and_a_version_0_2_entry_with_one_paper_id_are_an_error(reg, tmp_path):

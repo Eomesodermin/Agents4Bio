@@ -12,7 +12,7 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = REPO_ROOT / "scripts" / "benchmark_scale.py"
-OT_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan123_open_targets_raw"
+OT_SLICE = REPO_ROOT / "imports" / "open_targets" / "MONDO_0001734"
 
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 import benchmark_scale  # noqa: E402
@@ -33,7 +33,7 @@ def test_benchmark_scale_five_papers(tmp_path: Path) -> None:
             "--n-papers",
             "5",
             "--ot-dir",
-            str(OT_FIXTURE),
+            str(OT_SLICE),
             "--check-sample",
             "1",
             "--out-json",

@@ -25,9 +25,10 @@ from a4b import normaliser, paper_check_v02, schema_v02, site  # noqa: E402
 from a4b.compiler import compile_edge_views  # noqa: E402
 from a4b.imports import build_open_targets_tables  # noqa: E402
 from a4b.registry import Registry, find_repo_root  # noqa: E402
+from ot_synth_fixture import SYNTH_DISEASE, with_synth_ot_registry  # noqa: E402
 
 OT_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan123_open_targets_raw"
-DISEASE = "MONDO:0001734"
+DISEASE = SYNTH_DISEASE
 HUMAN = "NCBITaxon:9606"
 
 
@@ -41,7 +42,7 @@ def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
 
 @pytest.fixture(scope="module")
 def reg() -> Registry:
-    return Registry.load(REPO_ROOT)
+    return with_synth_ot_registry(Registry.load(REPO_ROOT))
 
 
 @pytest.fixture(scope="module")

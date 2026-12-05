@@ -2,6 +2,8 @@
 # with no human step. pull_request_target is allowed for this workflow file only; nothing from the pull request
 # head is ever checked out or executed.
 name: Paper gate
+run-name: >-
+  Paper gate #${{ github.event.pull_request.number || github.event.issue.number || inputs.pr_number }}${{ (github.event.pull_request.head.sha && format(' {0}', github.event.pull_request.head.sha)) || (inputs.head_sha && format(' {0}', inputs.head_sha)) || '' }}${{ (inputs.body_hash && format(' {0}', inputs.body_hash)) || '' }}
 
 on:
   pull_request_target:
@@ -13,6 +15,16 @@ on:
       pr_number:
         description: "Pull request number to re-check"
         required: true
+        type: string
+      head_sha:
+        description: "Optional 40-hex head SHA label (informational only; gate always reads real head from API)"
+        required: false
+        default: ""
+        type: string
+      body_hash:
+        description: "Optional 12-hex PR description SHA-256 prefix label (informational only)"
+        required: false
+        default: ""
         type: string
 
 permissions: {}
@@ -104,6 +116,7 @@ jobs:
       cancel-in-progress: false
     outputs:
       pages_dispatched: ${{ steps.merge.outputs.pages_dispatched }}
+      merge_status: ${{ steps.merge.outputs.merge_status }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -148,6 +161,7 @@ jobs:
           PMCID: ${{ needs.gate.outputs.pmcid }}
           SUMMARY_B64: ${{ needs.gate.outputs.summary_b64 }}
           MERGE_RESULT: ${{ needs.merge.result }}
+          MERGE_STATUS: ${{ needs.merge.outputs.merge_status }}
           PAGES_DISPATCHED: ${{ needs.merge.outputs.pages_dispatched }}
         run: |
           python3 -I scripts/ci_paper_gate.py report \
@@ -158,4 +172,5 @@ jobs:
             --pmcid "$PMCID" \
             --summary-b64 "$SUMMARY_B64" \
             --merge-result "$MERGE_RESULT" \
+            --merge-status "$MERGE_STATUS" \
             --pages-dispatched "$PAGES_DISPATCHED"

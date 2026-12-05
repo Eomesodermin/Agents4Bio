@@ -1,8 +1,8 @@
 """KAN-123: the Open Targets slice for one disease as assertion, evidence and level tables, with one edges view per
 licence layer and a disease query.
 
-The fixture under tests/fixtures/kan123_open_targets_raw holds real API responses for MONDO_0001734 (release
-26.09), trimmed to a few kilobytes per file. No test touches the network.
+The fixture under tests/fixtures/kan123_open_targets_raw holds 100% synthetic API-shaped responses for
+MONDO_9999001 (release 26.09). No test touches the network.
 """
 
 from __future__ import annotations
@@ -31,9 +31,9 @@ from a4b.imports import (
 )
 
 FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan123_open_targets_raw"
-DISEASE = "MONDO:0001734"
-TSC2, TSC1, FKBP1A = "ENSG00000103197", "ENSG00000165699", "ENSG00000088832"
-EVEROLIMUS = "CHEMBL1908360"
+DISEASE = "MONDO:9999001"
+TSC2, TSC1, FKBP1A = "ENSG99900000001", "ENSG99900000002", "ENSG99900000003"
+EVEROLIMUS = "CHEMBL9990003"
 
 
 @pytest.fixture(autouse=True)
@@ -220,14 +220,14 @@ def test_combined_view_only_on_request_and_labelled_most_restrictive(built, tmp_
     out, _, _ = built
     summary = compile_edge_views(out / "tables", tmp_path / "views", combine=["open_core", "share_alike"])
     assert summary["views"]["edges_combined.sqlite"]["licence_label"] == "share_alike: CC BY-SA 3.0"
-    result = disease_query(tmp_path / "views", "MONDO_0001734", layer="combined")
+    result = disease_query(tmp_path / "views", "MONDO_9999001", layer="combined")
     assert result["licence_label"].startswith("share_alike")
-    assert [g["symbol"] for g in result["genes"][:2]] == ["TSC2", "TSC1"]
+    assert [g["symbol"] for g in result["genes"][:2]] == ["SYNTH_GENE_A", "SYNTH_GENE_B"]
 
 
 def test_disease_query_returns_tsc2_and_tsc1_first_with_sources(built):
     out, _, _ = built
-    result = disease_query(out / "views", "MONDO_0001734", layer="open_core")
+    result = disease_query(out / "views", "MONDO_9999001", layer="open_core")
     top = result["genes"][:2]
     assert [g["gene_id"] for g in top] == [TSC2, TSC1]
     for g in top:
@@ -242,10 +242,10 @@ def test_disease_query_returns_tsc2_and_tsc1_first_with_sources(built):
 def test_combined_view_ranks_by_the_open_targets_overall_score(built, tmp_path):
     out, _, _ = built
     compile_edge_views(out / "tables", tmp_path / "views", combine=list(LAYERS))
-    result = disease_query(tmp_path / "views", "MONDO:0001734", layer="combined")
+    result = disease_query(tmp_path / "views", "MONDO:9999001", layer="combined")
     assert [g["gene_id"] for g in result["genes"][:3]] == [TSC2, TSC1, FKBP1A]
     assert result["genes"][0]["rank_basis"] == "open_targets overall score"
-    assert result["genes"][0]["rank_score"] == pytest.approx(0.8867, abs=1e-4)
+    assert result["genes"][0]["rank_score"] == pytest.approx(0.9000, abs=1e-4)
 
 
 def test_drug_targets_are_absent_from_open_core_and_present_in_share_alike(built):
@@ -255,7 +255,7 @@ def test_drug_targets_are_absent_from_open_core_and_present_in_share_alike(built
     assert {l["source"] for d in oc for l in d["disease_links"]} <= {"aact", "ema", "pmda"}
     sa = disease_query(out / "views", DISEASE, layer="share_alike")["drugs"]
     ever = next(d for d in sa if d["drug_id"] == EVEROLIMUS)
-    assert [(t["symbol"], t["action"], t["source"]) for t in ever["targets"]] == [("FKBP1A", "INHIBITOR", "chembl")]
+    assert [(t["symbol"], t["action"], t["source"]) for t in ever["targets"]] == [("SYNTH_GENE_C", "INHIBITOR", "chembl")]
     assert [l["source"] for l in ever["disease_links"]] == ["chembl"]
     assert all(t["licence_layer"] == "share_alike" for d in sa for t in d["targets"])
 
@@ -341,7 +341,7 @@ def test_symlinks_are_refused(built, tmp_path):
 def test_raw_file_changed_after_fetch_is_refused(tmp_path):
     raw = tmp_path / "raw"
     shutil.copytree(FIXTURE, raw)
-    (raw / "drugs.json").write_text((raw / "drugs.json").read_text().replace("EVEROLIMUS", "EVEROLIMUZ"))
+    (raw / "drugs.json").write_text((raw / "drugs.json").read_text().replace("SYNTHDRUG GAMMA", "SYNTHDRUG GAMMAZ"))
     with pytest.raises(ValueError, match="sha256"):
         build_open_targets_tables(raw, tmp_path / "tables")
 
@@ -358,10 +358,10 @@ def test_cli_builds_compiles_and_queries(tmp_path, capsys):
     assert main(["ot-build-tables", str(FIXTURE), "--out-dir", str(tmp_path / "tables")]) == 0
     assert main(["compile-edges", "--tables-dir", str(tmp_path / "tables"), "--out-dir", str(tmp_path / "views")]) == 0
     capsys.readouterr()
-    assert main(["disease-query", "MONDO_0001734", "--views-dir", str(tmp_path / "views"), "--layer", "open_core"]) == 0
+    assert main(["disease-query", "MONDO_9999001", "--views-dir", str(tmp_path / "views"), "--layer", "open_core"]) == 0
     text = capsys.readouterr().out
-    assert "TSC2 (ENSG00000103197)" in text and EXPRESSION_LABEL in text
-    assert main(["disease-query", "MONDO_0001734", "--views-dir", str(tmp_path / "views"), "--layer", "share_alike",
+    assert "SYNTH_GENE_A (ENSG99900000001)" in text and EXPRESSION_LABEL in text
+    assert main(["disease-query", "MONDO_9999001", "--views-dir", str(tmp_path / "views"), "--layer", "share_alike",
                  "--json"]) == 0
     assert json.loads(capsys.readouterr().out)["drugs"][0]["drug_id"] == EVEROLIMUS
 

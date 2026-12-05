@@ -86,11 +86,14 @@ def test_verifier_fails_loudly_on_tamper_missing_extra_dir_and_symlink(tmp_path:
     tampered = tmp_path / "tampered"
     shutil.copytree(TINY_FIXTURE, tampered)
     drugs_path = tampered / "drugs.json"
-    drugs_path.write_text(drugs_path.read_text(encoding="utf-8").replace("EVEROLIMUS", "EVEROLIMUZ"), encoding="utf-8")
+    drugs_path.write_text(
+        drugs_path.read_text(encoding="utf-8").replace("SYNTHDRUG GAMMA", "SYNTHDRUG GAMMAZ"),
+        encoding="utf-8",
+    )
     with pytest.raises(ValueError, match="sha256 mismatch"):
-        vos.verify_ot_slice(tampered, disease_id="MONDO_0001734")
+        vos.verify_ot_slice(tampered, disease_id="MONDO_9999001")
     proc = subprocess.run(
-        [sys.executable, "-I", str(VERIFIER_SCRIPT), str(tampered), "--disease-id", "MONDO_0001734"],
+        [sys.executable, "-I", str(VERIFIER_SCRIPT), str(tampered), "--disease-id", "MONDO_9999001"],
         capture_output=True,
         text=True,
         timeout=60,
@@ -164,7 +167,7 @@ def test_sync_skips_timestamp_only_diff_and_updates_when_data_changes(tmp_path: 
         "--sync-from",
         str(src1),
         "--disease-id",
-        "MONDO_0001734",
+        "MONDO_9999001",
         "--github-output",
         str(gh_out_noop),
     ])
@@ -175,9 +178,9 @@ def test_sync_skips_timestamp_only_diff_and_updates_when_data_changes(tmp_path: 
     # Real data change + release bump + removed stale file -> updates and cleans up stale file
     src2 = tmp_path / "src2"
     shutil.copytree(TINY_FIXTURE, src2)
-    stale_name = "evidence_ENSG00000088832_clinical_precedence.json"
+    stale_name = "evidence_ENSG99900000003_clinical_precedence.json"
     (src2 / stale_name).unlink()
-    new_drugs = (src2 / "drugs.json").read_text(encoding="utf-8").replace("EVEROLIMUS", "EVEROLIMUS_V2")
+    new_drugs = (src2 / "drugs.json").read_text(encoding="utf-8").replace("SYNTHDRUG GAMMA", "SYNTHDRUG GAMMA V2")
     (src2 / "drugs.json").write_text(new_drugs, encoding="utf-8")
 
     m2 = json.loads((src2 / "manifest.json").read_text(encoding="utf-8"))
@@ -193,7 +196,7 @@ def test_sync_skips_timestamp_only_diff_and_updates_when_data_changes(tmp_path: 
         "--sync-from",
         str(src2),
         "--disease-id",
-        "MONDO_0001734",
+        "MONDO_9999001",
         "--github-output",
         str(gh_out_chg),
     ])
@@ -202,7 +205,7 @@ def test_sync_skips_timestamp_only_diff_and_updates_when_data_changes(tmp_path: 
     assert "changed=true" in lines
     assert "release=26.12" in lines
     assert not (dest / stale_name).exists()
-    assert vos.verify_ot_slice(dest, disease_id="MONDO_0001734")["release"] == "26.12"
+    assert vos.verify_ot_slice(dest, disease_id="MONDO_9999001")["release"] == "26.12"
 
 
 def test_pages_and_health_check_use_stored_slice_with_no_live_fetch() -> None:
