@@ -211,7 +211,7 @@ ul, ol {
 }
 .section-head h2 { margin-bottom: 0; }
 
-/* Centered Opening Hero (inner pages) + Left-Weighted Home Hero over Interactive Network */
+/* Centered Opening Hero over Interactive Network */
 .hero-opening {
   padding-top: var(--s-4);
   padding-bottom: var(--s-4);
@@ -233,37 +233,13 @@ ul, ol {
 }
 .hero-opening-home {
   position: relative;
-  max-width: 680px;
-  margin-inline: 0;
-  padding-right: var(--s-4);
-  text-align: left;
   border-radius: var(--r-card);
-  background: linear-gradient(
-    90deg,
-    rgba(248, 250, 251, 0.92) 0%,
-    rgba(248, 250, 251, 0.85) 78%,
+  background: radial-gradient(
+    ellipse at center,
+    rgba(248, 250, 251, 0.88) 0%,
+    rgba(248, 250, 251, 0.65) 55%,
     rgba(248, 250, 251, 0) 100%
   );
-}
-.hero-opening-home h1 {
-  max-width: 18ch;
-  margin-inline: 0;
-}
-.hero-opening-home .hero-sub {
-  margin-inline: 0;
-}
-.hero-opening-home .hero-live-note,
-.hero-opening-home .join-widget,
-.hero-opening-home .join-command-bar,
-.hero-opening-home .join-env-note,
-.hero-opening-home .join-batch-fallback,
-.hero-opening-home .agent-strip {
-  margin-inline: 0;
-}
-.hero-opening-home .join-mode-row,
-.hero-opening-home .share-bar {
-  margin-inline: 0;
-  justify-content: flex-start;
 }
 .hero-live-note {
   margin: calc(-1 * var(--s-2)) auto var(--s-3) auto;
@@ -1810,7 +1786,6 @@ details.claim-link-row > summary::-webkit-details-marker {
 
 /* Responsive Mobile Layout (keeps join box + scrolling strip above the fold on 390x844 phones) */
 @media (max-width: 920px) {
-  .hero-opening-home { max-width: 100%; padding-right: 0; }
   .wt-reader-grid { grid-template-columns: 1fr; }
   .wt-sticky-col { position: static; }
   .metrics-row { grid-template-columns: repeat(2, 1fr); }

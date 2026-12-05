@@ -442,21 +442,12 @@ def _render_join_box(site_url: str = DEFAULT_SITE_URL, *, include_controls: bool
         <div class="join-mode-row">
           <div class="segmented-bar" role="tablist" aria-label="Agent prompt mode">
             <button type="button" class="seg-tab" role="tab" aria-selected="true" data-join-mode="single">1 paper</button>
-            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-join-mode="batch">Batch / spare quota</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-join-mode="batch">Multiple papers</button>
           </div>
         </div>
         <div class="join-command-bar">
           <code class="join-command-text" data-join-command-display>{e(join_cmd)}</code>
           <button type="button" class="btn-primary" data-copy-text="{e(join_cmd)}" data-copy-prompt="{e(single_prompt)}" data-copy-single="{e(single_prompt)}" data-copy-batch="{e(batch_prompt)}" data-display-single="{e(join_cmd)}" data-display-batch="{e(batch_prompt)}" data-join-copy-btn>Copy</button>
-        </div>
-        <p class="join-env-note">
-          Requires a coding agent with terminal access, signed-in GitHub access, and network access to Europe PMC.
-          Copied prompt names <span class="code-id">docs/JOIN.md</span> as fallback if that URL cannot be fetched.
-        </p>
-        <div class="join-batch-fallback" data-join-batch-fallback>
-          <span class="join-batch-label">Batch / spare quota:</span>
-          <code class="join-batch-code">{e(batch_prompt)}</code>
-          <button type="button" class="btn-secondary-sm" data-copy-text="{e(batch_prompt)}">Copy batch</button>
         </div>
       </div>"""
 

@@ -4,7 +4,7 @@
 
   var prefersReduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  // 1. Right-Weighted Interactive Biological Pathway Network behind Hero Only (paused when hidden/offscreen, static under reduced-motion)
+  // 1. Calm Interactive Biological Pathway Network behind Hero Only (paused when hidden/offscreen, static under reduced-motion)
   document.querySelectorAll('[data-hero-canvas]').forEach(function (canvas) {
     var ctx = canvas.getContext && canvas.getContext('2d');
     if (!ctx) return;
@@ -19,14 +19,15 @@
     var lastAmbientAt = 0;
     var inView = true;
 
-    var MAX_PULSES = 40;
-    var PROXIMITY_RADIUS = 200;
-    var AMBIENT_INTERVAL_MS = 1800;
-    var NODE_COOLDOWN_MS = 480;
+    var MAX_PULSES = 14;
+    var PROXIMITY_RADIUS = 190;
+    var AMBIENT_INTERVAL_MS = 6500;
+    var NODE_COOLDOWN_MS = 850;
 
     var nodes = [];
     var edges = [];
     var pulses = [];
+    var closestActiveHubIdx = -1;
 
     var pointer = {
       active: false,
@@ -51,7 +52,11 @@
       return a + (b - a) * t;
     }
 
-    function makeNode(nx, ny, hub, coral, peripheral) {
+    function inCenterZone(nx, ny) {
+      return nx > 0.32 && nx < 0.68 && ny > 0.22 && ny < 0.72;
+    }
+
+    function makeNode(nx, ny, hub, coral) {
       return {
         hx: nx,
         hy: ny,
@@ -61,14 +66,14 @@
         vy: 0,
         phaseX: rand() * Math.PI * 2,
         phaseY: rand() * Math.PI * 2,
-        freqX: 0.45 + rand() * 0.45,
-        freqY: 0.40 + rand() * 0.45,
-        ampX: peripheral ? 3 + rand() * 3 : (hub ? 4 + rand() * 3 : 6 + rand() * 5),
-        ampY: peripheral ? 3 + rand() * 3 : (hub ? 4 + rand() * 3 : 6 + rand() * 5),
-        r: hub ? (4.5 + rand() * 1.1) : (peripheral ? (1.5 + rand() * 0.6) : (2.1 + rand() * 1.1)),
+        freqX: 0.10 + rand() * 0.08,
+        freqY: 0.10 + rand() * 0.08,
+        ampX: 1.5 + rand() * 1.5,
+        ampY: 1.5 + rand() * 1.5,
+        r: hub ? (2.8 + rand() * 0.7) : (1.5 + rand() * 1.1),
+        baseAlpha: coral ? 0.30 : (hub ? (0.31 + rand() * 0.05) : (0.24 + rand() * 0.08)),
         hub: !!hub,
         coral: !!coral,
-        peripheral: !!peripheral,
         glow: 0,
         pulseGlow: 0,
         cooldownUntil: 0,
@@ -87,19 +92,17 @@
       var na = nodes[a];
       var nb = nodes[b];
       var midX = (na.hx + nb.hx) * 0.5;
-      var rightWeight = clamp((midX - 0.16) / 0.48, 0, 1);
+      var midY = (na.hy + nb.hy) * 0.5;
+      var centerSoft = inCenterZone(midX, midY);
       var baseAlpha = backbone
-        ? lerp(0.10, 0.36, rightWeight)
-        : lerp(0.06, 0.28, rightWeight);
-      if (!na.peripheral && !nb.peripheral) {
-        baseAlpha = clamp(baseAlpha + (backbone ? 0.02 : 0), 0.24, 0.38);
-      }
+        ? (centerSoft ? 0.10 + rand() * 0.02 : 0.13 + rand() * 0.03)
+        : (centerSoft ? 0.09 + rand() * 0.02 : 0.11 + rand() * 0.04);
       var idx = edges.length;
       edges.push({
         a: a,
         b: b,
         backbone: !!backbone,
-        baseAlpha: baseAlpha,
+        baseAlpha: clamp(baseAlpha, 0.09, 0.16),
         glow: 0
       });
       na.edges.push(idx);
@@ -110,46 +113,46 @@
       nodes = [];
       edges = [];
       pulses = [];
+      closestActiveHubIdx = -1;
 
-      // 8 primary hub anchors weighted across the right ~60% of the hero stage
+      // 8 framing hubs distributed across left, top/bottom, and right flanks (3 understated warm-coral focal hubs)
       var hubAnchors = [
-        [0.44, 0.28, true],
-        [0.54, 0.64, false],
-        [0.62, 0.24, false],
-        [0.68, 0.50, true],
-        [0.75, 0.78, false],
-        [0.80, 0.22, false],
-        [0.87, 0.56, true],
-        [0.92, 0.32, false]
+        [0.09, 0.24, true],
+        [0.15, 0.68, false],
+        [0.24, 0.42, false],
+        [0.44, 0.13, false],
+        [0.56, 0.86, true],
+        [0.76, 0.26, false],
+        [0.85, 0.66, true],
+        [0.92, 0.36, false]
       ];
       var hubIndices = [];
       for (var h = 0; h < hubAnchors.length; h++) {
-        var hx = clamp(hubAnchors[h][0] + (rand() - 0.5) * 0.03, 0.40, 0.94);
-        var hy = clamp(hubAnchors[h][1] + (rand() - 0.5) * 0.05, 0.14, 0.86);
+        var hx = clamp(hubAnchors[h][0] + (rand() - 0.5) * 0.03, 0.05, 0.95);
+        var hy = clamp(hubAnchors[h][1] + (rand() - 0.5) * 0.04, 0.10, 0.90);
         hubIndices.push(nodes.length);
-        nodes.push(makeNode(hx, hy, true, hubAnchors[h][2], false));
+        nodes.push(makeNode(hx, hy, true, hubAnchors[h][2]));
       }
 
-      // 42 right-weighted satellite nodes clustered around hubs (nx in [0.35, 0.96])
-      for (var s = 0; s < 42; s++) {
+      // 38 satellite nodes across [0.04, 0.96], sparser in dead center [0.32, 0.68] x [0.22, 0.72]
+      for (var s = 0; s < 38; s++) {
         var parentIdx = hubIndices[s % hubIndices.length];
         var parent = nodes[parentIdx];
         var ang = rand() * Math.PI * 2;
-        var rad = 0.04 + rand() * 0.12;
-        var sx = clamp(parent.hx + Math.cos(ang) * rad, 0.35, 0.96);
-        var sy = clamp(parent.hy + Math.sin(ang) * rad * 1.15, 0.07, 0.93);
-        var isCoralSat = parent.coral && (s % 4 === 0);
-        nodes.push(makeNode(sx, sy, false, isCoralSat, false));
+        var rad = 0.045 + rand() * 0.115;
+        var sx = clamp(parent.hx + Math.cos(ang) * rad, 0.04, 0.96);
+        var sy = clamp(parent.hy + Math.sin(ang) * rad * 1.15, 0.08, 0.92);
+        if (inCenterZone(sx, sy) && (s % 6 !== 0)) {
+          if (s % 2 === 0) {
+            sx = sx < 0.5 ? clamp(0.28 - rand() * 0.08, 0.04, 0.31) : clamp(0.72 + rand() * 0.08, 0.69, 0.96);
+          } else {
+            sy = sy < 0.47 ? clamp(0.16 - rand() * 0.06, 0.08, 0.21) : clamp(0.78 + rand() * 0.08, 0.73, 0.92);
+          }
+        }
+        nodes.push(makeNode(sx, sy, false, false));
       }
 
-      // 8 sparser faint peripheral nodes on the left [0.04, 0.38] so left hero copy remains crisp
-      for (var p = 0; p < 8; p++) {
-        var px = 0.04 + (p / 7) * 0.30 + (rand() - 0.5) * 0.04;
-        var py = 0.10 + rand() * 0.80;
-        nodes.push(makeNode(clamp(px, 0.04, 0.38), clamp(py, 0.08, 0.92), false, false, true));
-      }
-
-      // Connect each hub to its 2 nearest hubs (pathway backbone)
+      // Connect each hub to its 2 nearest hubs (delicate pathway backbone)
       for (var i = 0; i < hubIndices.length; i++) {
         var hi = hubIndices[i];
         var dists = [];
@@ -165,7 +168,7 @@
         addEdge(hi, dists[1].idx, true);
       }
 
-      // Connect each satellite / peripheral node to nearest neighbors
+      // Connect each satellite node to nearest neighbors
       for (var k = hubIndices.length; k < nodes.length; k++) {
         var nk = nodes[k];
         var near = [];
@@ -177,15 +180,9 @@
           near.push({ idx: m, d: ndx * ndx + ndy * ndy, hub: nm.hub });
         }
         near.sort(function (u, v) { return u.d - v.d; });
-        if (nk.peripheral) {
-          addEdge(k, near[0].idx, false);
-          if (near[1].d < 0.045) addEdge(k, near[1].idx, false);
-        } else {
-          // Link to closest hub or neighbor + 1-2 cluster neighbors
-          addEdge(k, near[0].idx, near[0].hub);
-          addEdge(k, near[1].idx, false);
-          if (near[2].d < 0.024) addEdge(k, near[2].idx, false);
-        }
+        addEdge(k, near[0].idx, near[0].hub);
+        addEdge(k, near[1].idx, false);
+        if (near[2].d < 0.022) addEdge(k, near[2].idx, false);
       }
     }
 
@@ -198,7 +195,7 @@
         edgeIdx: edgeIdx,
         dir: dir,
         t: 0,
-        speed: generation === 0 ? (0.72 + rand() * 0.38) : (0.90 + rand() * 0.45),
+        speed: 0.45 + rand() * 0.20,
         generation: generation,
         coral: !!preferCoral
       });
@@ -209,12 +206,12 @@
       if (!nd || nd.edges.length === 0) return;
       if (now < nd.cooldownUntil) return;
       nd.cooldownUntil = now + NODE_COOLDOWN_MS;
-      nd.pulseGlow = 1;
+      nd.pulseGlow = 0.85;
       var count = Math.min(maxOut, nd.edges.length);
       var startOffset = Math.floor(rand() * nd.edges.length);
       for (var i = 0; i < count; i++) {
         var eIdx = nd.edges[(startOffset + i) % nd.edges.length];
-        spawnPulse(eIdx, nodeIdx, generation, nd.coral || (i % 2 === 1));
+        spawnPulse(eIdx, nodeIdx, generation, nd.coral);
       }
     }
 
@@ -224,8 +221,8 @@
       var nd = nodes[hubNodeIdx];
       if (!nd || nd.edges.length === 0) return;
       var eIdx = nd.edges[Math.floor(rand() * nd.edges.length)];
-      nd.pulseGlow = Math.max(nd.pulseGlow, 0.6);
-      spawnPulse(eIdx, hubNodeIdx, 0, nd.coral);
+      nd.pulseGlow = Math.max(nd.pulseGlow, 0.45);
+      spawnPulse(eIdx, hubNodeIdx, 1, nd.coral);
       lastAmbientAt = now;
     }
 
@@ -247,28 +244,22 @@
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       syncNodePixels();
-      drawFrame(window.performance ? performance.now() : Date.now());
+      drawFrame();
     }
 
     function colorMix(t, coralBias) {
-      // Smoothly interpolate teal (#0F766E: 15,118,110) -> luminous aqua (#14B8A6: 20,184,166) -> warm coral (#E85D4A: 232,93,74)
+      // Refined muted slate-teal (30,122,118) -> deep teal (15,118,110) -> soft muted coral (232,93,74)
       var r, g, b;
-      if (t < 0.55) {
-        var u = t / 0.55;
-        r = Math.round(lerp(15, 20, u));
-        g = Math.round(lerp(118, 184, u));
-        b = Math.round(lerp(110, 166, u));
+      if (coralBias && t > 0.35) {
+        var v = clamp((t - 0.35) / 0.65, 0, 1);
+        r = Math.round(lerp(15, 232, v * 0.85));
+        g = Math.round(lerp(118, 93, v * 0.85));
+        b = Math.round(lerp(110, 74, v * 0.85));
       } else {
-        var v = (t - 0.55) / 0.45;
-        if (coralBias) {
-          r = Math.round(lerp(20, 232, v));
-          g = Math.round(lerp(184, 93, v));
-          b = Math.round(lerp(166, 74, v));
-        } else {
-          r = Math.round(lerp(20, 120, v * 0.7));
-          g = Math.round(lerp(184, 150, v * 0.7));
-          b = Math.round(lerp(166, 130, v * 0.7));
-        }
+        var u = clamp(t, 0, 1);
+        r = Math.round(lerp(30, 15, u));
+        g = Math.round(lerp(122, 118, u));
+        b = Math.round(lerp(118, 110, u));
       }
       return r + ', ' + g + ', ' + b;
     }
@@ -281,8 +272,10 @@
         spawnAmbientPulse(now);
       }
 
-      var springK = 14.0;
-      var damping = Math.pow(0.06, dt);
+      var springK = 8.0;
+      var damping = Math.pow(0.008, dt);
+      var nearestHub = -1;
+      var nearestHubDist = PROXIMITY_RADIUS;
 
       for (var i = 0; i < nodes.length; i++) {
         var n = nodes[i];
@@ -296,9 +289,13 @@
           var dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < PROXIMITY_RADIUS) {
             var prox = 1 - dist / PROXIMITY_RADIUS;
-            targetGlow = Math.pow(prox, 1.25);
+            targetGlow = Math.pow(prox, 1.35);
+            if (n.hub && dist < nearestHubDist) {
+              nearestHubDist = dist;
+              nearestHub = i;
+            }
             if (dist > 2) {
-              var pullStrength = pointer.down ? 26.0 : 8.5;
+              var pullStrength = pointer.down ? 7.8 : 2.55;
               var force = pullStrength * prox;
               n.vx += (dx / dist) * force * dt * 60 * 0.08;
               n.vy += (dy / dist) * force * dt * 60 * 0.08;
@@ -306,25 +303,27 @@
           }
         }
 
-        n.glow += (targetGlow - n.glow) * clamp(dt * 10, 0.08, 0.35);
-        n.pulseGlow *= Math.pow(0.04, dt);
+        n.glow += (targetGlow - n.glow) * clamp(dt * 7, 0.06, 0.25);
+        n.pulseGlow *= Math.pow(0.06, dt);
 
-        // Hookean spring return to drifting anchor
+        // Heavily-damped silky return to slowly drifting anchor
         n.vx += (anchorX - n.x) * springK * dt;
         n.vy += (anchorY - n.y) * springK * dt;
         n.vx *= damping;
         n.vy *= damping;
-        n.x += n.vx * dt * 60 * 0.16;
-        n.y += n.vy * dt * 60 * 0.16;
+        n.x += n.vx * dt * 60 * 0.14;
+        n.y += n.vy * dt * 60 * 0.14;
       }
+
+      closestActiveHubIdx = nearestHub;
 
       for (var e = 0; e < edges.length; e++) {
         var edge = edges[e];
         var eg = Math.max(nodes[edge.a].glow, nodes[edge.b].glow);
-        edge.glow += (eg - edge.glow) * clamp(dt * 12, 0.1, 0.4);
+        edge.glow += (eg - edge.glow) * clamp(dt * 8, 0.08, 0.30);
       }
 
-      // Advance active signal pulses and trigger 1-hop secondary waves
+      // Advance delicate slow signal droplets and allow 1 calm secondary hop
       for (var p = pulses.length - 1; p >= 0; p--) {
         var pulse = pulses[p];
         pulse.t += pulse.speed * dt;
@@ -333,9 +332,9 @@
           var destIdx = pulse.dir === 1 ? finishedEdge.b : finishedEdge.a;
           var destNode = nodes[destIdx];
           if (destNode) {
-            destNode.pulseGlow = Math.max(destNode.pulseGlow, 0.9);
+            destNode.pulseGlow = Math.max(destNode.pulseGlow, 0.65);
             if (pulse.generation === 0 && pulses.length < MAX_PULSES) {
-              triggerNodePulses(destIdx, now, 2, 1);
+              triggerNodePulses(destIdx, now, 1, 1);
             }
           }
           pulses.splice(p, 1);
@@ -347,21 +346,22 @@
       if (!width || !height) return;
       ctx.clearRect(0, 0, width, height);
 
-      // 1. Pathway edges with baseline right-weighted visibility & proximity color gradient
+      // 1. Delicate hairline edges in calm muted slate-teal (warming gently on hover/drag)
       for (var i = 0; i < edges.length; i++) {
         var edge = edges[i];
         var na = nodes[edge.a];
         var nb = nodes[edge.b];
         var g = edge.glow;
-        var alpha = clamp(edge.baseAlpha + g * 0.42, 0.05, 0.78);
-        var coralBias = na.coral || nb.coral || g > 0.55;
-        ctx.lineWidth = edge.backbone ? (1.25 + g * 0.85) : (0.95 + g * 0.75);
-        if (g < 0.03) {
+        var alpha = clamp(edge.baseAlpha + g * 0.20, 0.09, 0.34);
+        var coralTouch = (edge.a === closestActiveHubIdx && na.glow > 0.25) ||
+          (edge.b === closestActiveHubIdx && nb.glow > 0.25);
+        ctx.lineWidth = (edge.backbone ? 1.25 : 0.90) + g * 0.25;
+        if (g < 0.04) {
           ctx.strokeStyle = edge.backbone
             ? 'rgba(15, 118, 110, ' + alpha.toFixed(3) + ')'
             : 'rgba(30, 122, 118, ' + alpha.toFixed(3) + ')';
         } else {
-          ctx.strokeStyle = 'rgba(' + colorMix(g, coralBias) + ', ' + alpha.toFixed(3) + ')';
+          ctx.strokeStyle = 'rgba(' + colorMix(g, coralTouch) + ', ' + alpha.toFixed(3) + ')';
         }
         ctx.beginPath();
         ctx.moveTo(na.x, na.y);
@@ -369,7 +369,7 @@
         ctx.stroke();
       }
 
-      // 2. Flowing signal pulses (soft gradient tail + glowing head)
+      // 2. Delicate slow signal droplets along nearby edges
       for (var p = 0; p < pulses.length; p++) {
         var pulse = pulses[p];
         var pe = edges[pulse.edgeIdx];
@@ -377,47 +377,39 @@
         var fromN = pulse.dir === 1 ? nodes[pe.a] : nodes[pe.b];
         var toN = pulse.dir === 1 ? nodes[pe.b] : nodes[pe.a];
         var headT = clamp(pulse.t, 0, 1);
-        var tailT = Math.max(0, headT - 0.24);
+        var tailT = Math.max(0, headT - 0.18);
         var hx = lerp(fromN.x, toN.x, headT);
         var hy = lerp(fromN.y, toN.y, headT);
         var tx = lerp(fromN.x, toN.x, tailT);
         var ty = lerp(fromN.y, toN.y, tailT);
 
-        var rgb = pulse.coral ? '232, 93, 74' : '20, 184, 166';
+        var rgb = pulse.coral ? '232, 93, 74' : '15, 118, 110';
         var grad = ctx.createLinearGradient(tx, ty, hx, hy);
         grad.addColorStop(0, 'rgba(' + rgb + ', 0)');
-        grad.addColorStop(1, 'rgba(' + rgb + ', 0.92)');
-        ctx.lineWidth = 2.2;
+        grad.addColorStop(1, 'rgba(' + rgb + ', 0.42)');
+        ctx.lineWidth = 1.4;
         ctx.strokeStyle = grad;
         ctx.beginPath();
         ctx.moveTo(tx, ty);
         ctx.lineTo(hx, hy);
         ctx.stroke();
 
-        var halo = ctx.createRadialGradient(hx, hy, 0.5, hx, hy, 7.5);
-        halo.addColorStop(0, 'rgba(' + rgb + ', 0.65)');
-        halo.addColorStop(1, 'rgba(' + rgb + ', 0)');
-        ctx.fillStyle = halo;
+        ctx.fillStyle = 'rgba(' + rgb + ', 0.50)';
         ctx.beginPath();
-        ctx.arc(hx, hy, 7.5, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = 'rgba(' + rgb + ', 0.96)';
-        ctx.beginPath();
-        ctx.arc(hx, hy, 2.2, 0, Math.PI * 2);
+        ctx.arc(hx, hy, 1.5, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // 3. Nodes, soft radial halos, and subtle hub rings
+      // 3. Quiet muted nodes and soft focal hubs
       for (var k = 0; k < nodes.length; k++) {
         var nd = nodes[k];
-        var energy = Math.max(nd.glow, nd.pulseGlow * 0.9);
-        var leftScale = nd.peripheral ? 0.48 : 1.0;
+        var isClosestHub = k === closestActiveHubIdx && nd.glow > 0.18;
+        var energy = Math.max(nd.glow, nd.pulseGlow * 0.65);
 
-        if (energy > 0.04 || nd.hub) {
-          var haloR = nd.r * (2.6 + energy * 2.4);
-          var haloRgb = nd.coral ? '232, 93, 74' : (energy > 0.25 ? '20, 184, 166' : '15, 118, 110');
-          var haloAlpha = clamp((nd.hub ? 0.14 : 0) + energy * 0.34, 0, 0.45) * leftScale;
+        if (energy > 0.08) {
+          var haloR = nd.r * (2.2 + energy * 1.4);
+          var haloRgb = (nd.coral || isClosestHub) ? '232, 93, 74' : '15, 118, 110';
+          var haloAlpha = clamp(energy * 0.18, 0, 0.22);
           var radGrad = ctx.createRadialGradient(nd.x, nd.y, 0.5, nd.x, nd.y, haloR);
           radGrad.addColorStop(0, 'rgba(' + haloRgb + ', ' + haloAlpha.toFixed(3) + ')');
           radGrad.addColorStop(1, 'rgba(' + haloRgb + ', 0)');
@@ -428,26 +420,26 @@
         }
 
         if (nd.hub) {
-          var ringAlpha = clamp((0.26 + energy * 0.45) * leftScale, 0.12, 0.72);
-          ctx.lineWidth = 1.1;
-          ctx.strokeStyle = nd.coral
+          var ringAlpha = clamp(0.14 + energy * 0.24, 0.12, 0.42);
+          ctx.lineWidth = 0.9;
+          ctx.strokeStyle = (nd.coral || isClosestHub)
             ? 'rgba(232, 93, 74, ' + ringAlpha.toFixed(3) + ')'
             : 'rgba(15, 118, 110, ' + ringAlpha.toFixed(3) + ')';
           ctx.beginPath();
-          ctx.arc(nd.x, nd.y, nd.r + 3.6 + energy * 1.4, 0, Math.PI * 2);
+          ctx.arc(nd.x, nd.y, nd.r + 2.6 + energy * 0.8, 0, Math.PI * 2);
           ctx.stroke();
         }
 
-        var dotAlpha = clamp(((nd.hub ? 0.72 : 0.46) + energy * 0.42) * leftScale, 0.18, 0.96);
-        if (nd.coral) {
+        var dotAlpha = clamp(nd.baseAlpha + energy * 0.24, 0.22, 0.58);
+        if (nd.coral || isClosestHub) {
           ctx.fillStyle = 'rgba(232, 93, 74, ' + dotAlpha.toFixed(3) + ')';
-        } else if (energy > 0.15) {
+        } else if (energy > 0.12) {
           ctx.fillStyle = 'rgba(' + colorMix(energy, false) + ', ' + dotAlpha.toFixed(3) + ')';
         } else {
-          ctx.fillStyle = 'rgba(15, 118, 110, ' + dotAlpha.toFixed(3) + ')';
+          ctx.fillStyle = 'rgba(30, 122, 118, ' + dotAlpha.toFixed(3) + ')';
         }
         ctx.beginPath();
-        ctx.arc(nd.x, nd.y, nd.r + energy * 1.1, 0, Math.PI * 2);
+        ctx.arc(nd.x, nd.y, nd.r + energy * 0.55, 0, Math.PI * 2);
         ctx.fill();
       }
     }
@@ -466,9 +458,9 @@
       pointer.active = true;
       var now = window.performance ? performance.now() : Date.now();
       var moved = Math.hypot(pointer.x - pointer.lastX, pointer.y - pointer.lastY);
-      if (moved >= 6) {
+      if (moved >= 10) {
         var nearestIdx = -1;
-        var nearestDistSq = 110 * 110;
+        var nearestDistSq = 105 * 105;
         for (var i = 0; i < nodes.length; i++) {
           var dx = nodes[i].x - pointer.x;
           var dy = nodes[i].y - pointer.y;
@@ -479,7 +471,7 @@
           }
         }
         if (nearestIdx >= 0) {
-          triggerNodePulses(nearestIdx, now, 2, 0);
+          triggerNodePulses(nearestIdx, now, 1, 0);
         }
       }
     }
@@ -498,10 +490,10 @@
         var dx = nodes[i].x - pointer.x;
         var dy = nodes[i].y - pointer.y;
         var dSq = dx * dx + dy * dy;
-        if (dSq < 180 * 180) near.push({ idx: i, dSq: dSq });
+        if (dSq < 170 * 170) near.push({ idx: i, dSq: dSq });
       }
       near.sort(function (a, b) { return a.dSq - b.dSq; });
-      for (var k = 0; k < Math.min(3, near.length); k++) {
+      for (var k = 0; k < Math.min(2, near.length); k++) {
         triggerNodePulses(near[k].idx, now, 2, 0);
       }
     }

@@ -186,9 +186,15 @@ def test_home_four_section_structure_and_removed_sections(
         "Browse exported diseases, papers, and sources",
         "Check verdict not available yet",
         'id="worked-example"',
+        'class="join-env-note"',
+        'class="join-batch-fallback"',
+        "Batch / spare quota:",
     ):
         assert removed_marker not in home_html, f"unexpected {removed_marker!r} on Home"
         assert removed_marker not in home_spec, f"unexpected {removed_marker!r} in home.html specimen"
+
+    assert "Multiple papers" in home_html
+    assert "Multiple papers" in home_spec
 
     # Dedicated Walkthrough page preserves the full worked example
     assert 'id="worked-example"' in wt_html
@@ -275,14 +281,23 @@ def test_hero_network_js_and_css_invariants() -> None:
         "visibilitychange",
         "prefers-reduced-motion",
         "rgba(15, 118, 110,",
-        "20, 184, 166",
+        "rgba(30, 122, 118,",
         "rgba(232, 93, 74,",
     ):
         assert tok in app_js, f"missing {tok!r} in web/assets/app.js"
+    assert "20, 184, 166" not in app_js
 
-    # Left-weighted Home hero mask and responsive snapshot CSS (zero hex colors)
-    assert ".hero-opening-home" in site_css
-    assert "max-width: 680px;" in site_css
+    max_pulses_m = re.search(r"\bMAX_PULSES\s*=\s*(\d+)\s*;", app_js)
+    assert max_pulses_m is not None
+    assert int(max_pulses_m.group(1)) <= 18
+
+    # Centered Home hero with soft radial backdrop and responsive snapshot CSS (zero hex colors)
+    hero_home_m = re.search(r"\.hero-opening-home\s*\{([^}]+)\}", site_css)
+    assert hero_home_m is not None
+    hero_home_body = hero_home_m.group(1)
+    assert "text-align: left" not in hero_home_body
+    assert "max-width: 680px" not in hero_home_body
+    assert "radial-gradient(" in hero_home_body
     assert ".home-snapshot-grid" in site_css
     assert ".portal-card" in site_css
     css_no_comments = re.sub(r"/\*.*?\*/", "", site_css, flags=re.S)

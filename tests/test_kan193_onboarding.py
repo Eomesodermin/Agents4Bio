@@ -70,8 +70,9 @@ def test_environment_requirement_and_join_md_fallback(built_site: tuple[Path, Pa
 
     env_line = "Requires a coding agent with terminal access, signed-in GitHub access, and network access to Europe PMC."
     for html_txt in (home, home_spec):
-        assert env_line in html_txt
-        assert "Copied prompt names" in html_txt
+        assert 'class="join-env-note"' not in html_txt
+        assert env_line not in html_txt
+        assert "Copied prompt names" not in html_txt
 
     for html_txt in (home, join_html, home_spec):
         assert 'data-copy-text="Read https://example.org/join.txt and follow it."' in html_txt
@@ -99,11 +100,15 @@ def test_batch_spare_quota_toggle_and_no_js_fallback(built_site: tuple[Path, Pat
         assert 'data-join-mode="single"' in html_txt
         assert 'data-join-mode="batch"' in html_txt
         assert "1 paper" in html_txt
-        assert "Batch / spare quota" in html_txt
+        assert "Multiple papers" in html_txt
+        assert "data-copy-batch=" in html_txt
+        assert "Batch / spare quota" not in html_txt
+        assert 'class="join-env-note"' not in html_txt
+        assert 'class="join-batch-fallback"' not in html_txt
 
+    # Dedicated Join page and docs/JOIN.md keep the standalone batch prompt
+    assert 'class="join-batch-fallback"' in join_html
     for html_txt in (home, join_html, home_spec):
-        # Visible batch prompt works cleanly even without JS
-        assert 'class="join-batch-fallback"' in html_txt
         assert "N papers" in html_txt
         assert "time budget" in html_txt
         assert "usage-limit target" in html_txt
