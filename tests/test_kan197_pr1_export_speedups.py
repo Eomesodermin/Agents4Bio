@@ -143,6 +143,51 @@ def test_csafeloader_identical_on_stored_papers_examples_and_hostile_yaml(tmp_pa
     with pytest.raises(yaml.YAMLError):
         schema_v02.safe_yaml_load("key: [unclosed\n")
 
+    # Tab after colon parity with yaml.SafeLoader (unquoted raises YAMLError; quoted still parses).
+    for bad_tab in ("a:\t1\n", 'title:\t"x"\n', "a: \t1\n"):
+        with pytest.raises(yaml.YAMLError):
+            schema_v02.safe_yaml_load(bad_tab)
+    assert schema_v02.safe_yaml_load('key: "a:\tb"\n') == {"key": "a:\tb"}
+    assert schema_v02.safe_yaml_load("key: 'a:\tb'\n") == {"key": "a:\tb"}
+
+    # Deep flow/block nesting and quote-bypass payloads raise RecursionError instead of segfaulting libyaml.
+    hostile_payloads = (
+        "[" * 100000 + "]" * 100000,
+        "{" * 100000 + "}" * 100000,
+        '["]]]",' * 100000 + "1" + "]" * 100000,
+        '[-"x, ' + "[" * 100000 + "]" * 100000 + ', y"]',
+        "[-'x, " + "[" * 100000 + "]" * 100000 + ", y']",
+        '{a:"x, ' + "[" * 100000 + "]" * 100000 + ', y"}',
+        "- " * 1000 + "1",
+    )
+    for payload in hostile_payloads:
+        nest_res = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                "import sys; from a4b.schema_v02 import safe_yaml_load; safe_yaml_load(sys.stdin.read())",
+            ],
+            input=payload,
+            env={**os.environ, "PYTHONPATH": str(REPO_ROOT / "src")},
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert nest_res.returncode > 0, f"expected Python exception, got rc={nest_res.returncode}"
+        assert "RecursionError" in nest_res.stderr
+
+    # Boundary tests: depth 200, 300, and _YAML_SAFELOADER_FLOW_DEPTH (400) parse cleanly; >400 raises RecursionError.
+    for depth in (200, 300, schema_v02._YAML_SAFELOADER_FLOW_DEPTH):
+        flow_sample = "[" * depth + "]" * depth
+        assert schema_v02.safe_yaml_load(flow_sample) == yaml.safe_load(flow_sample)
+    block_sample = "- " * schema_v02._YAML_SAFELOADER_FLOW_DEPTH + "1"
+    assert schema_v02.safe_yaml_load(block_sample) == yaml.safe_load(block_sample)
+    quoted_sample = 'a: "' + "[" * 500 + "]" * 500 + '"'
+    assert schema_v02.safe_yaml_load(quoted_sample) == {"a": "[" * 500 + "]" * 500}
+    over_limit = "[" * (schema_v02._YAML_SAFELOADER_FLOW_DEPTH + 1) + "]" * (schema_v02._YAML_SAFELOADER_FLOW_DEPTH + 1)
+    with pytest.raises(RecursionError):
+        schema_v02.safe_yaml_load(over_limit)
+
     # Untrusted-entry _NoAliasLoader remains untouched and still refuses aliases/alias bombs.
     bomb_lines = ['a0: &a0 ["x","x","x","x","x","x","x","x","x","x"]']
     bomb_lines += [f"a{i}: &a{i} [" + ",".join([f"*a{i - 1}"] * 10) + "]" for i in range(1, 12)]

@@ -43,15 +43,39 @@ if _YAML_LOADER is None:
     _YAML_LOADER = yaml.SafeLoader
 
 
+_YAML_MAX_FLOW_DEPTH = 200
+_YAML_SAFELOADER_FLOW_DEPTH = 400
+
+
 def safe_yaml_load(text: str) -> Any:
     """Parse YAML via CSafeLoader when libyaml is available, else SafeLoader (with import-time warning)."""
+    if hasattr(text, "read"):
+        text = text.read()
+    if not isinstance(text, str):
+        return yaml.load(text, Loader=yaml.SafeLoader)
+    # CSafeLoader accepts literal tabs where SafeLoader rejects them; route tabbed inputs to SafeLoader for parity.
+    if "\t" in text or _YAML_LOADER is yaml.SafeLoader:
+        return yaml.load(text, Loader=yaml.SafeLoader)
     try:
+        if len(text) > _YAML_MAX_FLOW_DEPTH:
+            # Measure nesting via libyaml's iterative C event stream so plain-scalar quotes cannot hide deep nesting.
+            max_depth = 0
+            depth = 0
+            for ev in yaml.parse(text, Loader=_YAML_LOADER):
+                if isinstance(ev, (yaml.SequenceStartEvent, yaml.MappingStartEvent)):
+                    depth += 1
+                    if depth > max_depth:
+                        max_depth = depth
+                    if depth > _YAML_SAFELOADER_FLOW_DEPTH:
+                        raise RecursionError("YAML nesting depth exceeds safe limit")
+                elif isinstance(ev, (yaml.SequenceEndEvent, yaml.MappingEndEvent)):
+                    depth -= 1
+            if max_depth > _YAML_MAX_FLOW_DEPTH:
+                return yaml.load(text, Loader=yaml.SafeLoader)
         return yaml.load(text, Loader=_YAML_LOADER)
     except yaml.YAMLError:
-        if _YAML_LOADER is not yaml.SafeLoader:
-            # Re-parse with SafeLoader so YAMLError formatting matches _NoAliasLoader on invalid YAML.
-            return yaml.load(text, Loader=yaml.SafeLoader)
-        raise
+        # Re-parse with SafeLoader so YAMLError formatting matches _NoAliasLoader on invalid YAML.
+        return yaml.load(text, Loader=yaml.SafeLoader)
 
 SCHEMA_FILES = ("paper", "experiments", "claims", "links", "entry")
 ENTRY_FILES = ("paper", "experiments", "claims", "links")
