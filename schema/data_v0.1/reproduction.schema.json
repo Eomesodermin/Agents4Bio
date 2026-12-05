@@ -34,15 +34,16 @@
     "provenance": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["contributor", "agent", "model", "reproduced_at"],
+      "required": ["contributor", "contributor_id", "agent", "model", "reproduced_at"],
       "properties": {
         "contributor": {
           "type": "string",
           "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$"
         },
         "contributor_id": {
-          "type": ["integer", "null"],
-          "minimum": 1
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
         },
         "agent": {
           "type": "string",
@@ -97,6 +98,10 @@
               "upstream_file_changed",
               "upstream_file_unavailable"
             ]
+          },
+          "fetch_error": {
+            "type": ["string", "null"],
+            "maxLength": 512
           },
           "input_sha256": {
             "oneOf": [

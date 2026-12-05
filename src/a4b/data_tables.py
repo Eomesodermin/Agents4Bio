@@ -12,9 +12,11 @@ import io
 import ipaddress
 import json
 import math
+import os
 from pathlib import Path
 import platform
 import re
+import stat
 import unicodedata
 from typing import Any, Callable
 from urllib.parse import urlparse
@@ -42,10 +44,13 @@ MAX_EXCEL_SHEETS = 50
 MAX_TABLE_ROWS = 250_000
 MAX_TABLE_COLS = 200
 MAX_DATA_YAML_BYTES = 256 * 1024  # 256 KB
+MAX_CLAIMS_YAML_BYTES = 2 * 1024 * 1024  # 2 MB
 MAX_REPRODUCTION_YAML_BYTES = 4 * 1024  # 4 KB
+MAX_REPRODUCTION_FILES = 3
 MAX_TABLES_PER_PAPER = 10
-MAX_CLAIM_EVIDENCE_ROWS = 200
+MAX_CLAIM_EVIDENCE_ROWS = 100
 MAX_TOP_UNCLAIMED_ROWS = 50
+MAX_TOTAL_SLICE_ROWS_PER_PAPER = 500
 MAX_REDIRECTS = 3
 
 # Per-kind host allowlists (anti-SSRF)
@@ -76,7 +81,7 @@ VERIFICATION_LABELS: dict[str, str] = {
         "(confounds and replicate structure not checked)"
     ),
     "reproduced": (
-        "Author table — reproduced by 2 independent contributors, not yet audited "
+        "Author table — reproduced by an independent contributor, not yet audited "
         "(confounds and replicate structure not checked)"
     ),
     "audited": "Author table — audited by project (confounds and replicate structure not checked)",
@@ -120,6 +125,43 @@ class HostileInputError(DataTableError):
 
 class SourcePolicyError(DataTableError):
     """Raised when a source URI or repository declaration violates allowlist policy."""
+
+
+class _NoAliasSafeLoader(yaml.SafeLoader):
+    """YAML SafeLoader that refuses aliases to prevent billion-laughs memory expansion."""
+
+    def compose_node(self, parent: Any, index: Any) -> Any:
+        if self.check_event(yaml.AliasEvent):
+            raise yaml.YAMLError("YAML aliases are forbidden")
+        return super().compose_node(parent, index)
+
+
+def _safe_load_no_aliases(text: str) -> Any:
+    return yaml.load(text, Loader=_NoAliasSafeLoader)
+
+
+def _read_regular_file_bounded(path: Path, max_bytes: int, label: str) -> bytes:
+    """Stat-before-read a regular non-symlink file, refusing files exceeding `max_bytes` before loading."""
+    if path.is_symlink():
+        raise ValueError(f"{label} is a symlink; refused")
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        st = os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode):
+            raise ValueError(f"{label} is not a regular file; refused")
+        if st.st_size > max_bytes:
+            raise HostileInputError(
+                f"{label} is {st.st_size} bytes, exceeding hard cap of {max_bytes} bytes"
+            )
+        with os.fdopen(fd, "rb", closefd=False) as f:
+            data = f.read(max_bytes + 1)
+        if len(data) > max_bytes:
+            raise HostileInputError(
+                f"{label} exceeds hard cap of {max_bytes} bytes"
+            )
+        return data
+    finally:
+        os.close(fd)
 
 
 def _sha256_bytes(data: bytes) -> str:
@@ -175,6 +217,12 @@ def validate_source_uri(
         raise SourcePolicyError(f"source_uri must use https://, got {parsed.scheme!r}")
     if parsed.username or parsed.password:
         raise SourcePolicyError("source_uri must not contain embedded credentials")
+    try:
+        port = parsed.port
+    except ValueError as exc:
+        raise SourcePolicyError(f"Invalid port in source_uri: {exc}") from exc
+    if port is not None and port != 443:
+        raise SourcePolicyError(f"Non-443 port {port} is refused in source_uri")
     host = (parsed.hostname or "").lower()
     if not host:
         raise SourcePolicyError(f"source_uri has no hostname: {source_uri!r}")
@@ -615,13 +663,9 @@ def ingest_table(
     validate_source_uri(source["source_uri"], source["kind"], source.get("repository"))
 
     path = Path(input_path)
-    raw_bytes = read_regular_file(path)
+    raw_bytes = _read_regular_file_bounded(path, max_raw_bytes, f"Input file {path.name}")
     if len(raw_bytes) == 0:
         raise DataTableError(f"Input table file is empty: {path}")
-    if len(raw_bytes) > max_raw_bytes:
-        raise HostileInputError(
-            f"Input file {path.name} is {len(raw_bytes)} bytes, exceeding hard cap of {max_raw_bytes} bytes"
-        )
     input_sha256 = _sha256_bytes(raw_bytes)
 
     archive_member = source.get("archive_member")
@@ -713,8 +757,20 @@ def ingest_table(
     valid_rows: list[dict[str, Any]] = []
 
     needed_indices = [i for i in (feat_idx, eff_idx, se_idx, p_idx, padj_idx, flag_idx) if i is not None]
+    min_row_len = max(needed_indices) + 1
 
     for src_row_idx, row_vals in raw_rows:
+        if all(v is None or (isinstance(v, str) and not v.strip()) for v in row_vals):
+            if drop_blank_feature:
+                blank_feature_count += 1
+            else:
+                by_reason["parse_error"] += 1
+            continue
+
+        if len(row_vals) < min_row_len:
+            by_reason["parse_error"] += 1
+            continue
+
         def _cell(i: int | None) -> Any:
             if i is None or i >= len(row_vals):
                 return None
@@ -976,6 +1032,7 @@ def compute_verification_status(
         matching: set[str] = set()
         mismatching: set[str] = set()
         upstream_changed: set[str] = set()
+        version_mismatch: set[str] = set()
 
         for rdoc in reproduction_docs:
             if rdoc.get("paper_id") != data_doc.get("paper_id"):
@@ -1007,10 +1064,14 @@ def compute_verification_status(
                     and rdoc.get("a4b_version") == data_doc.get("a4b_version")
                     and rdoc.get("registry_version") == data_doc.get("registry_version")
                 )
-                if hashes_match and versions_match:
+                if hashes_match:
                     matching.add(rlogin)
+                    if not versions_match:
+                        version_mismatch.add(rlogin)
                 elif rtbl.get("input_sha256") == exp_in:
                     mismatching.add(rlogin)
+                    if not versions_match:
+                        version_mismatch.add(rlogin)
 
         audit = audited_by_table.get(tid)
         replaceable_junk = len(mismatching) >= 2
@@ -1034,6 +1095,8 @@ def compute_verification_status(
             "mismatching_reproducers": sorted(mismatching),
             "upstream_changed_reproducers": sorted(upstream_changed),
             "upstream_changed_badge": bool(upstream_changed),
+            "version_mismatch_reproducers": sorted(version_mismatch),
+            "version_mismatch_badge": bool(version_mismatch),
             "map_label": VERIFICATION_LABELS[state],
         }
     return statuses
@@ -1062,7 +1125,7 @@ def check_data_entry(
         }
 
     try:
-        raw_data = read_regular_file(data_path)
+        raw_data = _read_regular_file_bounded(data_path, MAX_DATA_YAML_BYTES, "data.yaml")
     except ValueError as exc:
         return {
             "passed": False,
@@ -1072,14 +1135,9 @@ def check_data_entry(
             "verification_status": {},
         }
 
-    if len(raw_data) > MAX_DATA_YAML_BYTES:
-        errors.append(
-            f"data.yaml is {len(raw_data)} bytes, exceeding hard cap of {MAX_DATA_YAML_BYTES} bytes"
-        )
-
     try:
-        data_doc = yaml.safe_load(raw_data.decode("utf-8"))
-    except (UnicodeDecodeError, yaml.YAMLError) as exc:
+        data_doc = _safe_load_no_aliases(raw_data.decode("utf-8"))
+    except (UnicodeDecodeError, yaml.YAMLError, RecursionError) as exc:
         return {
             "passed": False,
             "errors": [f"Failed to parse data.yaml: {exc}"],
@@ -1112,7 +1170,8 @@ def check_data_entry(
     known_claim_ids: set[str] | None = None
     if claims_path.exists():
         try:
-            claims_doc = yaml.safe_load(read_regular_file(claims_path).decode("utf-8"))
+            claims_bytes = _read_regular_file_bounded(claims_path, MAX_CLAIMS_YAML_BYTES, "claims.yaml")
+            claims_doc = _safe_load_no_aliases(claims_bytes.decode("utf-8"))
             claims_list = claims_doc.get("claims", []) if isinstance(claims_doc, dict) else []
             known_claim_ids = {c["id"] for c in claims_list if isinstance(c, dict) and "id" in c}
             method_perf_count = sum(
@@ -1124,15 +1183,17 @@ def check_data_entry(
                     f"skipped_method_performance_claims={data_doc['skipped_method_performance_claims']} "
                     f"does not match method_performance claims in claims.yaml ({method_perf_count})"
                 )
-        except (ValueError, UnicodeDecodeError, yaml.YAMLError) as exc:
+        except (ValueError, UnicodeDecodeError, yaml.YAMLError, RecursionError) as exc:
             errors.append(f"Failed to read claims.yaml: {exc}")
 
     seen_table_ids: set[str] = set()
+    total_slice_rows = 0
     for tbl in data_doc["tables"]:
         tid = tbl["table_id"]
         if tid in seen_table_ids:
             errors.append(f"Duplicate table_id {tid!r} in data.yaml")
         seen_table_ids.add(tid)
+        total_slice_rows += len(tbl["claim_evidence"]) + len(tbl["top_unclaimed"])
 
         src = tbl["source"]
         try:
@@ -1194,6 +1255,12 @@ def check_data_entry(
                     })
                     warnings.append(f"ORPHANED table {tid}: claim_id {cid!r} not found in claims.yaml")
 
+    if total_slice_rows > MAX_TOTAL_SLICE_ROWS_PER_PAPER:
+        errors.append(
+            f"data.yaml has {total_slice_rows} total claim_evidence + top_unclaimed rows, "
+            f"exceeding paper cap of {MAX_TOTAL_SLICE_ROWS_PER_PAPER}"
+        )
+
     # Validate reproductions/*.yaml
     repro_dir = pdir / "reproductions"
     if repro_dir.exists() or repro_dir.is_symlink():
@@ -1202,10 +1269,17 @@ def check_data_entry(
         else:
             repro_schema = _load_data_schema("reproduction.schema.json", repo_root=repo_root)
             orig_login = data_doc["provenance"]["contributor"].strip().lower()
-            orig_uid = data_doc["provenance"].get("contributor_id")
+            orig_uid = data_doc["provenance"]["contributor_id"]
             seen_logins: set[str] = set()
+            seen_uids: set[int] = set()
+            entries = sorted(repro_dir.iterdir())
+            yaml_entries = [p for p in entries if p.name.endswith(".yaml")]
+            if len(yaml_entries) > MAX_REPRODUCTION_FILES:
+                errors.append(
+                    f"reproductions/ has {len(yaml_entries)} files, exceeding cap of {MAX_REPRODUCTION_FILES}"
+                )
 
-            for rpath in sorted(repro_dir.iterdir()):
+            for rpath in entries:
                 if not rpath.name.endswith(".yaml"):
                     errors.append(f"reproductions/{rpath.name}: only .yaml files are permitted")
                     continue
@@ -1219,20 +1293,16 @@ def check_data_entry(
                 seen_logins.add(stem.lower())
 
                 try:
-                    rbytes = read_regular_file(rpath)
+                    rbytes = _read_regular_file_bounded(
+                        rpath, MAX_REPRODUCTION_YAML_BYTES, f"reproductions/{rpath.name}"
+                    )
                 except ValueError as exc:
-                    errors.append(f"reproductions/{rpath.name}: {exc}")
+                    errors.append(str(exc))
                     continue
 
-                if len(rbytes) > MAX_REPRODUCTION_YAML_BYTES:
-                    errors.append(
-                        f"reproductions/{rpath.name}: {len(rbytes)} bytes exceeds hard cap of "
-                        f"{MAX_REPRODUCTION_YAML_BYTES} bytes"
-                    )
-
                 try:
-                    rdoc = yaml.safe_load(rbytes.decode("utf-8"))
-                except (UnicodeDecodeError, yaml.YAMLError) as exc:
+                    rdoc = _safe_load_no_aliases(rbytes.decode("utf-8"))
+                except (UnicodeDecodeError, yaml.YAMLError, RecursionError) as exc:
                     errors.append(f"reproductions/{rpath.name}: failed to parse YAML: {exc}")
                     continue
 
@@ -1254,11 +1324,16 @@ def check_data_entry(
                     errors.append(
                         f"reproductions/{rpath.name}: self-reproduction by {rlogin!r} is forbidden"
                     )
-                ruid = rdoc["provenance"].get("contributor_id")
-                if orig_uid is not None and ruid is not None and int(orig_uid) == int(ruid):
+                ruid = rdoc["provenance"]["contributor_id"]
+                if int(orig_uid) == int(ruid):
                     errors.append(
                         f"reproductions/{rpath.name}: self-reproduction by contributor_id {ruid} is forbidden"
                     )
+                if int(ruid) in seen_uids:
+                    errors.append(
+                        f"reproductions/{rpath.name}: duplicate contributor_id {ruid}"
+                    )
+                seen_uids.add(int(ruid))
                 for rtbl in rdoc["tables"]:
                     if rtbl["table_id"] not in seen_table_ids:
                         errors.append(
@@ -1280,9 +1355,9 @@ def reproduce_data_entry(
     paper_dir: str | Path,
     *,
     contributor: str,
+    contributor_id: int,
     agent: str = "a4b-cli",
     model: str = "unknown",
-    contributor_id: int | None = None,
     table_files: dict[str, str | Path] | None = None,
     fetch_remote: bool = False,
     feature_map: dict[str, str] | Callable[[str], tuple[str, str] | None] | None = None,
@@ -1295,14 +1370,23 @@ def reproduce_data_entry(
     login_lower = contributor.strip().lower()
     if not _LOGIN_LOWER_RE.fullmatch(login_lower):
         raise DataTableError(f"Invalid GitHub login: {contributor!r}")
+    if isinstance(contributor_id, bool) or not isinstance(contributor_id, int) or contributor_id < 1:
+        raise DataTableError(f"contributor_id must be a positive integer GitHub user ID, got {contributor_id!r}")
 
     data_path = pdir / "data.yaml"
-    data_doc = yaml.safe_load(read_regular_file(data_path).decode("utf-8"))
+    try:
+        data_doc = _safe_load_no_aliases(
+            _read_regular_file_bounded(data_path, MAX_DATA_YAML_BYTES, "data.yaml").decode("utf-8")
+        )
+    except (UnicodeDecodeError, yaml.YAMLError, RecursionError) as exc:
+        raise DataTableError(f"Failed to parse data.yaml: {exc}") from exc
     orig_login = str(data_doc["provenance"]["contributor"]).strip().lower()
     if login_lower == orig_login:
         raise DataTableError(f"Contributor {login_lower!r} cannot reproduce their own data.yaml")
     orig_uid = data_doc["provenance"].get("contributor_id")
-    if orig_uid is not None and contributor_id is not None and int(orig_uid) == int(contributor_id):
+    if orig_uid is None or isinstance(orig_uid, bool) or not isinstance(orig_uid, int) or orig_uid < 1:
+        raise DataTableError("data.yaml provenance.contributor_id is missing or invalid")
+    if int(orig_uid) == int(contributor_id):
         raise DataTableError(f"Contributor ID {contributor_id} cannot reproduce their own data.yaml")
 
     files_map = {k: Path(v) for k, v in (table_files or {}).items()}
@@ -1323,6 +1407,7 @@ def reproduce_data_entry(
                     "table_id": tid,
                     "upstream_status": "upstream_file_unavailable",
                     "status": "upstream_file_unavailable",
+                    "fetch_error": "no local table file provided and fetch_remote=False",
                     "input_sha256": None,
                     "output_sha256": None,
                     "claim_evidence_sha256": None,
@@ -1332,11 +1417,12 @@ def reproduce_data_entry(
             try:
                 src = tbl["source"]
                 fetched = fetch_allowlisted_source(src["source_uri"], src["kind"], src.get("repository"))
-            except (urllib.error.URLError, OSError, DataTableError):
+            except (urllib.error.URLError, OSError, DataTableError) as exc:
                 receipt_tables.append({
                     "table_id": tid,
                     "upstream_status": "upstream_file_unavailable",
                     "status": "upstream_file_unavailable",
+                    "fetch_error": f"{type(exc).__name__}: {exc}"[:512],
                     "input_sha256": None,
                     "output_sha256": None,
                     "claim_evidence_sha256": None,
@@ -1393,12 +1479,11 @@ def reproduce_data_entry(
     ts = reproduced_at or datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     provenance: dict[str, Any] = {
         "contributor": login_lower,
+        "contributor_id": int(contributor_id),
         "agent": agent,
         "model": model,
         "reproduced_at": ts,
     }
-    if contributor_id is not None:
-        provenance["contributor_id"] = int(contributor_id)
 
     receipt: dict[str, Any] = {
         "data_schema_version": DATA_SCHEMA_VERSION,

@@ -621,7 +621,11 @@ def test_reproduce_data_match_mismatch_and_verification_transitions(tmp_path: Pa
     # Self-reproduction (case-insensitive login or same numeric contributor_id) is refused
     with pytest.raises(DataTableError, match="cannot reproduce their own"):
         reproduce_data_entry(
-            pdir, contributor="alice-contrib", table_files={"TableS1_DE": tsv_path}, feature_map=SYNTHETIC_FEATURE_MAP
+            pdir,
+            contributor="alice-contrib",
+            contributor_id=9999,
+            table_files={"TableS1_DE": tsv_path},
+            feature_map=SYNTHETIC_FEATURE_MAP,
         )
     with pytest.raises(DataTableError, match="cannot reproduce their own"):
         reproduce_data_entry(
@@ -665,7 +669,7 @@ def test_reproduce_data_match_mismatch_and_verification_transitions(tmp_path: Pa
     big_repro.write_bytes(b"a" * (MAX_REPRODUCTION_YAML_BYTES + 10))
     chk_big = check_data_entry(pdir, repo_root=REPO_ROOT)
     assert not chk_big["passed"]
-    assert any("exceeds hard cap" in e for e in chk_big["errors"])
+    assert any("hard cap" in e for e in chk_big["errors"])
     big_repro.unlink()
 
     # 2. Upstream file changed -> does not promote, sets upstream_changed_badge
@@ -674,6 +678,7 @@ def test_reproduce_data_match_mismatch_and_verification_transitions(tmp_path: Pa
     receipt_changed, _ = reproduce_data_entry(
         pdir,
         contributor="carol-repro",
+        contributor_id=3003,
         table_files={"TableS1_DE": changed_tsv},
         feature_map=SYNTHETIC_FEATURE_MAP,
         write_receipt=False,
@@ -691,6 +696,7 @@ def test_reproduce_data_match_mismatch_and_verification_transitions(tmp_path: Pa
     rec_m1, _ = reproduce_data_entry(
         pdir,
         contributor="dave-repro",
+        contributor_id=4004,
         table_files={"TableS1_DE": tsv_path},
         feature_map=SYNTHETIC_FEATURE_MAP,
         write_receipt=False,
@@ -698,6 +704,7 @@ def test_reproduce_data_match_mismatch_and_verification_transitions(tmp_path: Pa
     rec_m2, _ = reproduce_data_entry(
         pdir,
         contributor="erin-repro",
+        contributor_id=5005,
         table_files={"TableS1_DE": tsv_path},
         feature_map=SYNTHETIC_FEATURE_MAP,
         write_receipt=False,
@@ -744,3 +751,383 @@ def test_cli_check_data_and_reproduce_data(tmp_path: Path, capsys: pytest.Captur
     out = json.loads(capsys.readouterr().out)
     assert out["passed"] is True
     assert out["verification_status"]["TableS1_DE"]["status"] == "not_yet_reproduced"
+
+
+# ---------------------------------------------------------------------------
+# 8. Pre-gate hardening & mutant-killing tests (Fable REPORT.md follow-ups)
+# ---------------------------------------------------------------------------
+
+
+def test_reproduction_file_cap_3_and_required_contributor_id(tmp_path: Path) -> None:
+    tsv_path = tmp_path / "TableS1.tsv"
+    tsv_path.write_text(
+        "gene\tlog2FoldChange\tlfcSE\tpvalue\tpadj\nGENE1\t1.42\t0.21\t1.2e-11\t4.5e-8\n",
+        encoding="utf-8",
+    )
+    tbl = ingest_table(_base_spec(), tsv_path, feature_map=SYNTHETIC_FEATURE_MAP)
+    pdir = tmp_path / "PMC0000001"
+    pdir.mkdir()
+
+    # Missing contributor_id in data.yaml is refused by schema
+    no_uid = _wrap_data_yaml([tbl], contributor_id=None)
+    (pdir / "data.yaml").write_text(yaml.safe_dump(no_uid, sort_keys=False), encoding="utf-8")
+    chk_no_uid = check_data_entry(pdir, repo_root=REPO_ROOT)
+    assert not chk_no_uid["passed"]
+    assert any("contributor_id" in e for e in chk_no_uid["errors"])
+
+    # Restore valid data.yaml with numeric contributor_id
+    data_doc = _wrap_data_yaml([tbl], contributor="alice-contrib", contributor_id=1001)
+    (pdir / "data.yaml").write_text(yaml.safe_dump(data_doc, sort_keys=False), encoding="utf-8")
+
+    # 3 independent reproduction files pass
+    for idx, login in enumerate(("repro-one", "repro-two", "repro-three"), start=2001):
+        reproduce_data_entry(
+            pdir,
+            contributor=login,
+            contributor_id=idx,
+            table_files={"TableS1_DE": tsv_path},
+            feature_map=SYNTHETIC_FEATURE_MAP,
+            repo_root=REPO_ROOT,
+        )
+    chk_3 = check_data_entry(pdir, repo_root=REPO_ROOT)
+    assert chk_3["passed"], chk_3["errors"]
+    assert "2 independent contributors" not in chk_3["verification_status"]["TableS1_DE"]["map_label"]
+
+    # 4th reproduction file exceeds cap of 3 and is refused
+    reproduce_data_entry(
+        pdir,
+        contributor="repro-four",
+        contributor_id=2004,
+        table_files={"TableS1_DE": tsv_path},
+        feature_map=SYNTHETIC_FEATURE_MAP,
+        repo_root=REPO_ROOT,
+    )
+    chk_4 = check_data_entry(pdir, repo_root=REPO_ROOT)
+    assert not chk_4["passed"]
+    assert any("exceeding cap of 3" in e for e in chk_4["errors"])
+
+
+def test_version_only_mismatch_does_not_mark_disputed(tmp_path: Path) -> None:
+    tsv_path = tmp_path / "TableS1.tsv"
+    tsv_path.write_text(
+        "gene\tlog2FoldChange\tlfcSE\tpvalue\tpadj\nGENE1\t1.42\t0.21\t1.2e-11\t4.5e-8\n",
+        encoding="utf-8",
+    )
+    tbl = ingest_table(_base_spec(), tsv_path, feature_map=SYNTHETIC_FEATURE_MAP)
+    pdir = tmp_path / "PMC0000001"
+    pdir.mkdir()
+    data_doc = _wrap_data_yaml([tbl], contributor="alice-contrib", contributor_id=1001)
+    (pdir / "data.yaml").write_text(yaml.safe_dump(data_doc, sort_keys=False), encoding="utf-8")
+
+    rec_v, _ = reproduce_data_entry(
+        pdir,
+        contributor="erin-repro",
+        contributor_id=5005,
+        table_files={"TableS1_DE": tsv_path},
+        feature_map=SYNTHETIC_FEATURE_MAP,
+        write_receipt=False,
+    )
+    rec_v["a4b_version"] = "9.9.9"
+    st = compute_verification_status(data_doc, [rec_v])["TableS1_DE"]
+    assert st["status"] == "reproduced"
+    assert st["replaceable_junk"] is False
+    assert st["matching_reproducers"] == ["erin-repro"]
+    assert st["mismatching_reproducers"] == []
+    assert st["version_mismatch_reproducers"] == ["erin-repro"]
+    assert st["version_mismatch_badge"] is True
+
+    # B1 regression: changed a4b_version + changed output_sha256 MUST still mark disputed
+    rec_bad = yaml.safe_load(yaml.safe_dump(rec_v))
+    rec_bad["tables"][0]["output_sha256"] = "0" * 64
+    st_bad = compute_verification_status(data_doc, [rec_bad])["TableS1_DE"]
+    assert st_bad["status"] == "disputed"
+    assert st_bad["mismatching_reproducers"] == ["erin-repro"]
+    assert st_bad["matching_reproducers"] == []
+
+
+def test_short_row_labeled_parse_error_not_non_finite_p(tmp_path: Path) -> None:
+    tsv_path = tmp_path / "short.tsv"
+    tsv_path.write_text(
+        "gene\tlog2FoldChange\tlfcSE\tpvalue\tpadj\n"
+        "GENE1\t1.5\n"
+        "GENE2\t2.0\t0.1\t1e-5\t1e-4\n",
+        encoding="utf-8",
+    )
+    rec = ingest_table(_base_spec(), tsv_path, feature_map=SYNTHETIC_FEATURE_MAP)
+    assert rec["output_fingerprint"]["emitted_rows"] == 1
+    assert rec["exclusions_summary"]["by_reason"]["parse_error"] == 1
+    assert rec["exclusions_summary"]["by_reason"]["non_finite_p"] == 0
+
+
+def test_yaml_alias_bomb_refused_and_stat_before_read(tmp_path: Path) -> None:
+    pdir = tmp_path / "PMC0000001"
+    pdir.mkdir()
+    bomb = (
+        "a: &a [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]\n"
+        "b: &b [*a, *a, *a, *a, *a, *a, *a, *a, *a, *a]\n"
+        "c: &c [*b, *b, *b, *b, *b, *b, *b, *b, *b, *b]\n"
+    )
+    (pdir / "data.yaml").write_text(bomb, encoding="utf-8")
+    res = check_data_entry(pdir, repo_root=REPO_ROOT)
+    assert not res["passed"]
+    assert any("aliases are forbidden" in e for e in res["errors"])
+
+
+def test_mutant_killers_allowlist_ports_redirects_download_cap_and_fetch_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from a4b.data_tables import fetch_allowlisted_source
+
+    # 1. Suffix / substring / port / unknown-kind attacks on validate_source_uri
+    assert validate_source_uri(
+        "https://pmc.ncbi.nlm.nih.gov:443/articles/instance/123/bin/S1.tsv", "pmc_supplement"
+    )
+    for bad_uri, kind, repo in [
+        ("https://evil-ncbi.nlm.nih.gov.example.com/S1.tsv", "pmc_supplement", None),
+        ("https://evil.pmc.ncbi.nlm.nih.gov/S1.tsv", "pmc_supplement", None),
+        ("https://pmc.ncbi.nlm.nih.gov.evil.com/S1.tsv", "pmc_supplement", None),
+        ("https://myzenodo.org/records/1/files/S1.tsv", "paper_named_repository", "Zenodo"),
+        ("https://pmc.ncbi.nlm.nih.gov:8443/S1.tsv", "pmc_supplement", None),
+        ("https://pmc.ncbi.nlm.nih.gov/S1.tsv", "bogus_kind", None),
+    ]:
+        with pytest.raises(SourcePolicyError):
+            validate_source_uri(bad_uri, kind, repo)
+
+    # 2. Schema kind enum rejects bogus_kind
+    tsv_path = tmp_path / "TableS1.tsv"
+    tsv_path.write_text("gene\tlog2FoldChange\tlfcSE\tpvalue\tpadj\nGENE1\t1.0\t0.1\t1e-5\t1e-4\n", encoding="utf-8")
+    tbl = ingest_table(_base_spec(), tsv_path, feature_map=SYNTHETIC_FEATURE_MAP)
+    tbl["source"]["kind"] = "bogus_kind"
+    pdir = tmp_path / "PMC0000001"
+    pdir.mkdir()
+    (pdir / "data.yaml").write_text(yaml.safe_dump(_wrap_data_yaml([tbl]), sort_keys=False), encoding="utf-8")
+    chk_kind = check_data_entry(pdir, repo_root=REPO_ROOT)
+    assert not chk_kind["passed"]
+
+    # 3. Redirect target re-check (refuses redirect to unallowlisted host or http://)
+    import urllib.request
+
+    captured_handlers: list = []
+    real_build_opener = urllib.request.build_opener
+
+    class _FakeResp:
+        def __init__(self, chunks: list[bytes]) -> None:
+            self._chunks = list(chunks)
+
+        def read(self, n: int = -1) -> bytes:
+            return self._chunks.pop(0) if self._chunks else b""
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def _capture_opener(*handlers):
+        captured_handlers.extend(handlers)
+        opener = real_build_opener(*handlers)
+
+        def _fake_open(req, timeout=None):
+            return _FakeResp([b"A" * 60, b"B" * 60])
+
+        opener.open = _fake_open  # type: ignore[method-assign]
+        return opener
+
+    monkeypatch.setattr(urllib.request, "build_opener", _capture_opener)
+    with pytest.raises(HostileInputError, match="exceeds hard cap"):
+        fetch_allowlisted_source(
+            "https://pmc.ncbi.nlm.nih.gov/articles/instance/1/bin/S1.tsv",
+            "pmc_supplement",
+            max_raw_bytes=100,
+        )
+    redir_handler = captured_handlers[-1]
+    fake_req = urllib.request.Request("https://pmc.ncbi.nlm.nih.gov/articles/instance/1/bin/S1.tsv")
+    with pytest.raises(SourcePolicyError, match="not allowlisted"):
+        redir_handler.redirect_request(fake_req, None, 302, "Found", {}, "https://evil.example.com/S1.tsv")
+    with pytest.raises(SourcePolicyError, match="https://"):
+        redir_handler.redirect_request(fake_req, None, 302, "Found", {}, "http://pmc.ncbi.nlm.nih.gov/S1.tsv")
+
+    # 4. Fetch failure in reproduce_data_entry records fetch_error reason in receipt
+    tbl_ok = ingest_table(_base_spec(), tsv_path, feature_map=SYNTHETIC_FEATURE_MAP)
+    (pdir / "data.yaml").write_text(yaml.safe_dump(_wrap_data_yaml([tbl_ok]), sort_keys=False), encoding="utf-8")
+
+    def _boom(*a, **kw):
+        raise HostileInputError("Downloaded payload exceeds hard cap")
+
+    monkeypatch.setattr("a4b.data_tables.fetch_allowlisted_source", _boom)
+    rec_err, _ = reproduce_data_entry(
+        pdir,
+        contributor="fetch-repro",
+        contributor_id=7007,
+        fetch_remote=True,
+        write_receipt=False,
+    )
+    assert rec_err["tables"][0]["upstream_status"] == "upstream_file_unavailable"
+    assert "HostileInputError" in rec_err["tables"][0]["fetch_error"]
+
+
+def test_r2_mutants_redirect_cap_id_guards_recursion_and_500_row_cap(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import urllib.request
+    from a4b.data_tables import fetch_allowlisted_source
+
+    # M7b: redirect count cap (>3 redirects to allowlisted host refused)
+    captured_handlers: list = []
+    real_build_opener = urllib.request.build_opener
+
+    class _EmptyResp:
+        def read(self, n: int = -1) -> bytes:
+            return b"ok" if not hasattr(self, "_done") else b""
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def _capture_opener(*handlers):
+        captured_handlers.extend(handlers)
+        opener = real_build_opener(*handlers)
+
+        def _fake_open(req, timeout=None):
+            class _Once:
+                def __init__(self):
+                    self.done = False
+
+                def read(self, n=-1):
+                    if self.done:
+                        return b""
+                    self.done = True
+                    return b"ok"
+
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *a):
+                    return False
+
+            return _Once()
+
+        opener.open = _fake_open  # type: ignore[method-assign]
+        return opener
+
+    monkeypatch.setattr(urllib.request, "build_opener", _capture_opener)
+    fetch_allowlisted_source("https://pmc.ncbi.nlm.nih.gov/a.tsv", "pmc_supplement")
+    redir = captured_handlers[-1]
+    req = urllib.request.Request("https://pmc.ncbi.nlm.nih.gov/a.tsv")
+    for _ in range(3):
+        redir.redirect_request(req, None, 302, "Found", {}, "https://pmc.ncbi.nlm.nih.gov/next.tsv")
+    with pytest.raises(SourcePolicyError, match="Exceeded max redirects"):
+        redir.redirect_request(req, None, 302, "Found", {}, "https://pmc.ncbi.nlm.nih.gov/fourth.tsv")
+
+    # Setup paper dir
+    tsv_path = tmp_path / "TableS1.tsv"
+    tsv_path.write_text("gene\tlog2FoldChange\tlfcSE\tpvalue\tpadj\nGENE1\t1.0\t0.1\t1e-5\t1e-4\n", encoding="utf-8")
+    tbl = ingest_table(_base_spec(), tsv_path, feature_map=SYNTHETIC_FEATURE_MAP)
+    pdir = tmp_path / "PMC0000001"
+    pdir.mkdir()
+    data_doc = _wrap_data_yaml([tbl], contributor="alice-contrib", contributor_id=1001)
+    (pdir / "data.yaml").write_text(yaml.safe_dump(data_doc, sort_keys=False), encoding="utf-8")
+
+    # N4: contributor_id type/bounds validation in reproduce_data_entry
+    for bad_id in (0, -5, True, "123"):
+        with pytest.raises(DataTableError, match="positive integer"):
+            reproduce_data_entry(
+                pdir,
+                contributor="valid-repro",
+                contributor_id=bad_id,  # type: ignore[arg-type]
+                table_files={"TableS1_DE": tsv_path},
+                feature_map=SYNTHETIC_FEATURE_MAP,
+                write_receipt=False,
+            )
+
+    # N2: check_data_entry refuses self-reproduction by contributor_id under a different login
+    valid_rec, _ = reproduce_data_entry(
+        pdir,
+        contributor="other-login",
+        contributor_id=2002,
+        table_files={"TableS1_DE": tsv_path},
+        feature_map=SYNTHETIC_FEATURE_MAP,
+        write_receipt=False,
+    )
+    repro_dir = pdir / "reproductions"
+    repro_dir.mkdir(exist_ok=True)
+    same_uid_rec = yaml.safe_load(yaml.safe_dump(valid_rec))
+    same_uid_rec["provenance"]["contributor_id"] = 1001
+    (repro_dir / "other-login.yaml").write_text(yaml.safe_dump(same_uid_rec, sort_keys=False), encoding="utf-8")
+    chk_n2 = check_data_entry(pdir, repo_root=REPO_ROOT)
+    assert not chk_n2["passed"]
+    assert any("self-reproduction by contributor_id" in e for e in chk_n2["errors"])
+    (repro_dir / "other-login.yaml").unlink()
+
+    # N6: reproduction schema requires contributor_id
+    no_uid_rec = yaml.safe_load(yaml.safe_dump(valid_rec))
+    del no_uid_rec["provenance"]["contributor_id"]
+    (repro_dir / "other-login.yaml").write_text(yaml.safe_dump(no_uid_rec, sort_keys=False), encoding="utf-8")
+    chk_n6 = check_data_entry(pdir, repo_root=REPO_ROOT)
+    assert not chk_n6["passed"]
+    assert any("contributor_id" in e for e in chk_n6["errors"])
+    (repro_dir / "other-login.yaml").unlink()
+
+    # N1: duplicate contributor_id across two reproduction files is refused
+    rec_a = yaml.safe_load(yaml.safe_dump(valid_rec))
+    rec_a["provenance"]["contributor"] = "repro-a"
+    rec_a["provenance"]["contributor_id"] = 3000
+    rec_b = yaml.safe_load(yaml.safe_dump(valid_rec))
+    rec_b["provenance"]["contributor"] = "repro-b"
+    rec_b["provenance"]["contributor_id"] = 3000
+    (repro_dir / "repro-a.yaml").write_text(yaml.safe_dump(rec_a, sort_keys=False), encoding="utf-8")
+    (repro_dir / "repro-b.yaml").write_text(yaml.safe_dump(rec_b, sort_keys=False), encoding="utf-8")
+    chk_dup_uid = check_data_entry(pdir, repo_root=REPO_ROOT)
+    assert not chk_dup_uid["passed"]
+    assert any("duplicate contributor_id 3000" in e for e in chk_dup_uid["errors"])
+    (repro_dir / "repro-a.yaml").unlink()
+    (repro_dir / "repro-b.yaml").unlink()
+
+    # N15: paper-wide 500-row cap (10 tables x 51 rows = 510 > 500, under 256 KB)
+    lines = ["gene\tlog2FoldChange\tlfcSE\tpvalue\tpadj"] + [
+        f"GENE{i}\t{1.0 + i * 0.01}\t0.1\t{1e-6 * i}\t{1e-4 * i}" for i in range(1, 55)
+    ]
+    big_tsv = tmp_path / "fifty.tsv"
+    big_tsv.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    one_ce = [{
+        "claim_id": "PMC0000001.c01",
+        "link_type": "same_experiment",
+        "variable_match": "exact",
+        "context_match": "exact",
+        "modality_match": "same",
+        "feature_id": "MGI:0000001",
+        "feature_label": "GENE1",
+        "effect_metric": "log2FC",
+        "effect_value": 1.01,
+        "se": 0.1,
+        "p_value": 1e-6,
+        "p_adjust": 1e-4,
+        "direction_agreement": "agrees",
+        "source_row_index": 1,
+    }]
+    ten_tables = []
+    for t_i in range(10):
+        t_rec = ingest_table(
+            _base_spec(table_id=f"T{t_i}"), big_tsv, claim_evidence=[dict(one_ce[0])], feature_map=SYNTHETIC_FEATURE_MAP
+        )
+        ten_tables.append(t_rec)
+    pdir_500 = tmp_path / "PMC0000002"
+    pdir_500.mkdir()
+    (pdir_500 / "data.yaml").write_text(
+        yaml.safe_dump(_wrap_data_yaml(ten_tables, paper_id="PMC0000002"), sort_keys=False), encoding="utf-8"
+    )
+    chk_n15 = check_data_entry(pdir_500, repo_root=REPO_ROOT)
+    assert not chk_n15["passed"]
+    assert any("exceeding paper cap of 500" in e for e in chk_n15["errors"])
+
+    # Deeply nested YAML (RecursionError caught cleanly without traceback)
+    pdir_rec = tmp_path / "PMC0000003"
+    pdir_rec.mkdir()
+    (pdir_rec / "data.yaml").write_text("[" * 1500 + "]" * 1500, encoding="utf-8")
+    chk_rec = check_data_entry(pdir_rec, repo_root=REPO_ROOT)
+    assert not chk_rec["passed"]
+    assert any("Failed to parse data.yaml" in e for e in chk_rec["errors"])
+
+

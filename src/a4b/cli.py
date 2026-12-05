@@ -241,7 +241,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     p_rpd.add_argument("paper_dir", help="Paper directory containing data.yaml")
     p_rpd.add_argument("--contributor", required=True, help="GitHub login of the independent reproducer")
-    p_rpd.add_argument("--contributor-id", type=int, default=None, help="Optional numeric GitHub user ID")
+    p_rpd.add_argument("--contributor-id", type=int, required=True, help="Numeric GitHub user ID of the reproducer")
     p_rpd.add_argument("--agent", default="a4b-cli", help="Agent identifier")
     p_rpd.add_argument("--model", default="unknown", help="Model identifier")
     p_rpd.add_argument(
