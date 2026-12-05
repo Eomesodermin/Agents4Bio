@@ -493,6 +493,7 @@
     var triggers = Array.prototype.slice.call(stage.querySelectorAll('[data-wt-trigger]'));
     var nodes = Array.prototype.slice.call(stage.querySelectorAll('[data-wt-node]'));
     var edges = Array.prototype.slice.call(stage.querySelectorAll('[data-wt-edge]'));
+    var anatomyCard = stage.querySelector('[data-wt-anatomy-card]');
     var anatomyPanes = Array.prototype.slice.call(stage.querySelectorAll('[data-wt-anatomy]'));
     var caption = stage.querySelector('[data-wt-caption]');
     var nextBtn = stage.querySelector('[data-wt-next]');
@@ -504,7 +505,7 @@
     var CAPTIONS = {
       1: 'Step 1 of 5: Reading Results prose for body weight (ETD \u201312.6 percentage points, P < 0.0001).',
       2: 'Step 2 of 5: Reading Results prose for systolic blood pressure (ETD \u20134.2 mmHg, P = 0.01).',
-      3: 'Step 3 of 5: Reading Figure 2b responder proportions (\u226515% weight loss: 52.1% vs 7.0%, OR 9.4).',
+      3: 'Step 3 of 5: Reading Figure 2b responder proportions (\u22655% weight loss: 77.1% vs 34.4%, OR 5.0, P < 0.0001).',
       4: 'Step 4 of 5: Opening step5_table2_endpoints.tsv for C-reactive protein (\u201353.1% vs placebo).',
       5: 'Step 5 of 5: Keeping honest null results from Table 2 (HDL cholesterol +1.3%, 95% CI crosses 0).'
     };
@@ -563,7 +564,11 @@
 
       anatomyPanes.forEach(function (pane) {
         var s = Number(pane.getAttribute('data-wt-anatomy'));
-        pane.hidden = (s !== step);
+        var isMatch = (s === step);
+        pane.hidden = !isMatch;
+        if (isMatch && anatomyCard) {
+          anatomyCard.setAttribute('data-wt-tone', pane.getAttribute('data-wt-tone') || 'coral');
+        }
       });
 
       if (caption && CAPTIONS[step]) {
@@ -596,12 +601,12 @@
     triggers.forEach(function (el) {
       el.addEventListener('click', function (ev) {
         if (ev.target && ev.target.closest && ev.target.closest('a, summary')) return;
-        selectStepManually(el.getAttribute('data-wt-trigger'), false);
+        selectStepManually(el.getAttribute('data-wt-trigger'), el.hasAttribute('data-wt-node'));
       });
       el.addEventListener('keydown', function (ev) {
         if (ev.key === 'Enter' || ev.key === ' ') {
           ev.preventDefault();
-          selectStepManually(el.getAttribute('data-wt-trigger'), false);
+          selectStepManually(el.getAttribute('data-wt-trigger'), el.hasAttribute('data-wt-node'));
         }
       });
     });

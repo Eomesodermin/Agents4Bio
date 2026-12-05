@@ -1800,7 +1800,7 @@ def _render_agent_strip(sample_preview_rows: bool, github_repo: str) -> str:
     """
 
 
-def _render_walkthrough_cinema() -> str:
+def _render_walkthrough_cinema(fig2_src: str = "assets/pmc9556320_fig2.png") -> str:
     """Interactive real-paper reader for Garvey et al., Nature Medicine (2022), PMC9556320, CC BY 4.0."""
     yaml_1 = "\n".join([
         "claim_id: PMC9556320.c01",
@@ -1828,11 +1828,11 @@ def _render_walkthrough_cinema() -> str:
         "claim_id: PMC9556320.c03",
         'subject: {kind: chemical, id: "CHEBI:190448", label: semaglutide}',
         "predicate: increases",
-        "object: {kind: measured_outcome, label: \">=15% weight-loss responder\"}",
+        'object: {kind: measured_outcome, label: ">=5% weight loss"}',
         "direction: increase",
-        'magnitude: "52.1% vs 7.0% (OR 9.4)"',
+        'magnitude: "77.1% vs 34.4% (OR 5.0)"',
         "comparison: {type: two_group, comparator: {label: placebo}}",
-        "reported_stats: {p_value: {value: 0.0001, relation: below}, odds_ratio: 9.4, read_from_figure: true}",
+        "reported_stats: {p_value: {value: 0.0001, relation: below}, odds_ratio: 5.0, ci: {low: 3.0, high: 8.4, level: 95}, n_semaglutide: 144, n_placebo: 128, read_from_figure: true}",
         'locator: {section: Results, figure_or_table: "Figure 2b"}',
     ])
     yaml_4 = "\n".join([
@@ -1880,112 +1880,56 @@ def _render_walkthrough_cinema() -> str:
       </div>
 
       <div class="wt-reader-grid">
-        <!-- Left/center column: Real CC BY 4.0 paper manuscript in reading order -->
+        <!-- Left/center column: Authentic Nature Medicine article in reading order -->
         <div class="wt-paper-col">
-          <article class="wt-paper-sheet" aria-label="Adapted excerpts from PMC9556320">
-            <div class="wt-paper-journal-bar">
-              <span class="wt-journal-tag">NATURE MEDICINE &middot; 2022 &middot; PMC9556320 &middot; CC BY 4.0</span>
-              <span class="wt-journal-links">
-                <a href="https://europepmc.org/article/PMC/PMC9556320" target="_blank" rel="noopener noreferrer">Europe PMC</a>
+          <article class="wt-paper-sheet" aria-label="Excerpts and Figure 2 from PMC9556320">
+            <header class="wt-nm-masthead">
+              <div class="wt-nm-brand-row">
+                <span class="wt-nm-journal">nature medicine</span>
+                <span class="wt-nm-doctype">Article</span>
+                <span class="wt-nm-oa">Open Access &middot; <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></span>
+              </div>
+              <div class="wt-nm-links-row">
+                <a href="https://doi.org/10.1038/s41591-022-02026-4" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s41591-022-02026-4</a>
                 &middot;
-                <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
-              </span>
-            </div>
+                <a href="https://europepmc.org/article/PMC/PMC9556320" target="_blank" rel="noopener noreferrer">Europe PMC (PMC9556320)</a>
+              </div>
+            </header>
             <h3 class="wt-paper-title">Two-year effects of semaglutide in adults with overweight or obesity: the STEP 5 trial</h3>
-            <p class="wt-paper-meta">
-              Garvey WT et al. &middot; <em>Nature Medicine</em> 28, 2083&ndash;2091 (2022) &middot; DOI <span class="code-id">10.1038/s41591-022-02026-4</span><br />
-              Randomized double-blind trial, once-weekly subcutaneous semaglutide 2.4 mg (n = 152) vs placebo (n = 152) for 104 weeks in adults with overweight/obesity (mean baseline weight 106.0 kg, BMI 38.5 kg/m&sup2;).
+            <p class="wt-paper-authors">
+              W. Timothy Garvey, Rachel L. Batterham, Meena Bhatta, Silvio Buscemi, Louise N. Christensen, Juan P. Frias, Esteban J&oacute;dar, Kristian Kandler, Georgia Rigas, Thomas A. Wadden &amp; Sean Wharton
+            </p>
+            <p class="wt-paper-citation">
+              <em>Nature Medicine</em> 28, 2083&ndash;2091 (2022) &middot; Published 10 October 2022
             </p>
 
-            <div class="wt-paper-section">
-              <div class="wt-paper-sec-head">1. Results &middot; Body weight &amp; systolic blood pressure</div>
-              <div class="wt-passage is-active" data-wt-beat="1" data-wt-trigger="1" role="button" tabindex="0">
-                <div class="wt-passage-tag">
-                  <span class="wt-badge wt-badge-coral">Claim 1 &middot; Co-primary endpoint</span>
-                  <span class="wt-passage-hint">Click to inspect</span>
+            <section class="wt-paper-section wt-nm-prose-section" aria-label="Results">
+              <h4 class="wt-nm-section-head">Results</h4>
+              <p class="wt-nm-para">
+                From 5 October 2018 to 1 February 2019, 304 participants were randomly assigned to semaglutide 2.4 mg (<em>n</em> = 152) or placebo (<em>n</em> = 152) and included in the full analysis set. Mean baseline body weight was 106.0 kg and mean BMI was 38.5 kg m<sup>&minus;2</sup>. <span class="wt-hl-span wt-hl-coral is-active" data-wt-beat="1" data-wt-trigger="1" role="button" tabindex="0" aria-label="Claim 1: Body weight change">Based on the treatment policy estimand, the estimated mean (s.e.) change in body weight from baseline to week 104 was &ndash;15.2% (0.9) with semaglutide and &ndash;2.6% (1.1) with placebo (co-primary endpoint; estimated treatment difference (ETD) &ndash;12.6 percentage points, 95% confidence interval (CI) &ndash;15.3 to &ndash;9.8, <em>P</em> &lt; 0.0001).<sup class="wt-hl-num">1</sup></span>
+              </p>
+              <p class="wt-nm-para">
+                Semaglutide was associated with greater reductions from baseline to week 104 in waist circumference (&ndash;14.4 cm (0.9) with semaglutide versus &ndash;5.2 cm (1.2) with placebo; ETD &ndash;9.2 cm, 95% CI &ndash;12.2 to &ndash;6.2, <em>P</em> &lt; 0.0001) and <span class="wt-hl-span wt-hl-teal" data-wt-beat="2" data-wt-trigger="2" role="button" tabindex="0" aria-label="Claim 2: Systolic blood pressure change">systolic blood pressure (&ndash;5.7 mmHg (1.1) with semaglutide versus &ndash;1.6 (1.2) with placebo; ETD &ndash;4.2 mmHg, 95% CI &ndash;7.3 to &ndash;1.0; <em>P</em> = 0.01).<sup class="wt-hl-num">2</sup></span>
+              </p>
+            </section>
+
+            <section class="wt-paper-section" aria-label="Figure 2">
+              <figure class="wt-real-figure" data-wt-beat="3" data-wt-trigger="3" role="button" tabindex="0">
+                <div class="wt-fig-stage">
+                  <img class="wt-fig-img" src="{e(fig2_src)}" alt="Fig. 2 from Garvey et al., Nature Medicine 2022 (PMC9556320): a, body weight percent change from baseline over 104 weeks; b, proportion of participants achieving at least 5% weight loss at week 104 (77.1% vs 34.4%)." />
+                  <div class="wt-fig-bbox" aria-hidden="true">
+                    <span class="wt-fig-bbox-label">Fig. 2b &rarr; Claim 3</span>
+                  </div>
                 </div>
-                <p class="wt-prose-quote">
-                  &ldquo;Based on the treatment policy estimand, the estimated mean (s.e.) change in body weight from baseline to week 104 was <mark class="wt-hl wt-hl-coral">&ndash;15.2% (0.9) with semaglutide and &ndash;2.6% (1.1) with placebo</mark> (co-primary endpoint; <mark class="wt-hl wt-hl-coral">estimated treatment difference (ETD) &ndash;12.6 percentage points, 95% confidence interval (CI) &ndash;15.3 to &ndash;9.8, P &lt; 0.0001</mark>).&rdquo;
-                </p>
-              </div>
+                <figcaption class="wt-fig-caption">
+                  <strong>Fig. 2 | Comparison of body weight parameters for semaglutide versus placebo (co-primary endpoints; treatment policy estimand).</strong>
+                  <em>a, Observed mean percentage change from baseline in body weight over time (ETD &ndash;12.6 percentage points, P &lt; 0.0001). b, Observed proportions of participants achieving weight loss of at least 5% at week 104 (77.1% vs 34.4%, OR 5.0, 95% CI 3.0 to 8.4, P &lt; 0.0001). Reproduced from Garvey et al., Nature Medicine (2022), PMC9556320, CC BY 4.0.</em>
+                </figcaption>
+              </figure>
+            </section>
 
-              <div class="wt-passage" data-wt-beat="2" data-wt-trigger="2" role="button" tabindex="0">
-                <div class="wt-passage-tag">
-                  <span class="wt-badge wt-badge-teal">Claim 2 &middot; Cardiometabolic prose</span>
-                  <span class="wt-passage-hint">Click to inspect</span>
-                </div>
-                <p class="wt-prose-quote">
-                  &ldquo;Semaglutide was associated with greater reductions from baseline to week 104 in waist circumference (&ndash;14.4 cm (0.9) with semaglutide versus &ndash;5.2 cm (1.2) with placebo; ETD &ndash;9.2 cm, 95% CI &ndash;12.2 to &ndash;6.2, P &lt; 0.0001) and <mark class="wt-hl wt-hl-teal">systolic blood pressure (&ndash;5.7 mmHg (1.1) with semaglutide versus &ndash;1.6 (1.2) with placebo; ETD &ndash;4.2 mmHg, 95% CI &ndash;7.3 to &ndash;1.0; P = 0.01)</mark>.&rdquo;
-                </p>
-              </div>
-            </div>
-
-            <div class="wt-paper-section">
-              <div class="wt-paper-sec-head">2. Figure 2b &middot; Weight-loss responder thresholds at week 104</div>
-              <div class="wt-fig-block" data-wt-beat="3" data-wt-trigger="3" role="button" tabindex="0">
-                <div class="wt-passage-tag">
-                  <span class="wt-badge wt-badge-teal">Claim 3 &middot; Read directly from Figure 2b</span>
-                  <span class="wt-passage-hint">Semaglutide (n = 144) vs placebo (n = 128)</span>
-                </div>
-                <svg class="map-svg wt-fig2b-svg" viewBox="0 0 560 256" role="img" aria-label="STEP 5 Figure 2b weight-loss responder thresholds at week 104">
-                  <rect x="314" y="42" width="102" height="202" rx="8" class="wt-fig-callout" style="fill:var(--coral-bg);stroke:var(--coral-accent)" stroke-width="1.8" stroke-dasharray="5,3"/>
-                  <line x1="58" y1="196" x2="538" y2="196" style="stroke:var(--ink-secondary)" stroke-width="1.2"/>
-                  <line x1="58" y1="40" x2="58" y2="196" style="stroke:var(--ink-secondary)" stroke-width="1.2"/>
-                  <line x1="58" y1="157" x2="538" y2="157" style="stroke:var(--line-hair)" stroke-dasharray="3,4"/>
-                  <line x1="58" y1="118" x2="538" y2="118" style="stroke:var(--line-hair)" stroke-dasharray="3,4"/>
-                  <line x1="58" y1="79" x2="538" y2="79" style="stroke:var(--line-hair)" stroke-dasharray="3,4"/>
-                  <line x1="58" y1="40" x2="538" y2="40" style="stroke:var(--line-hair)" stroke-dasharray="3,4"/>
-
-                  <text x="16" y="200" font-size="13" style="fill:var(--ink-secondary)">0%</text>
-                  <text x="12" y="122" font-size="13" style="fill:var(--ink-secondary)">50%</text>
-                  <text x="6" y="44" font-size="13" style="fill:var(--ink-secondary)">100%</text>
-
-                  <!-- Legend -->
-                  <rect x="274" y="12" width="12" height="12" rx="2" style="fill:var(--wt-teal)"/>
-                  <text x="292" y="23" font-size="13" font-weight="600" style="fill:var(--ink-primary)">Semaglutide (n=144)</text>
-                  <rect x="436" y="12" width="12" height="12" rx="2" style="fill:var(--null-bg);stroke:var(--null-fg)"/>
-                  <text x="454" y="23" font-size="13" style="fill:var(--ink-secondary)">Placebo (n=128)</text>
-
-                  <!-- >=5%: 77.1% (120.3px) vs 34.4% (53.7px) -->
-                  <rect x="86" y="75.7" width="34" height="120.3" rx="3" style="fill:var(--wt-teal)"/>
-                  <text x="103" y="69" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--wt-teal)">77.1%</text>
-                  <rect x="124" y="142.3" width="34" height="53.7" rx="3" style="fill:var(--null-bg);stroke:var(--null-fg)"/>
-                  <text x="141" y="136" text-anchor="middle" font-size="13" style="fill:var(--ink-secondary)">34.4%</text>
-                  <text x="122" y="216" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--ink-primary)">&ge;5% loss</text>
-                  <text x="122" y="235" text-anchor="middle" font-size="13" style="fill:var(--ink-secondary)">OR 5.0</text>
-
-                  <!-- >=10%: 61.8% (96.4px) vs 13.3% (20.7px) -->
-                  <rect x="206" y="99.6" width="34" height="96.4" rx="3" style="fill:var(--wt-teal)"/>
-                  <text x="223" y="93" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--wt-teal)">61.8%</text>
-                  <rect x="244" y="175.3" width="34" height="20.7" rx="3" style="fill:var(--null-bg);stroke:var(--null-fg)"/>
-                  <text x="261" y="169" text-anchor="middle" font-size="13" style="fill:var(--ink-secondary)">13.3%</text>
-                  <text x="242" y="216" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--ink-primary)">&ge;10% loss</text>
-                  <text x="242" y="235" text-anchor="middle" font-size="13" style="fill:var(--ink-secondary)">OR 7.2</text>
-
-                  <!-- >=15% highlighted callout: 52.1% (81.3px) vs 7.0% (10.9px) -->
-                  <rect x="326" y="114.7" width="34" height="81.3" rx="3" style="fill:var(--coral-accent)"/>
-                  <text x="343" y="108" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--coral-fg)">52.1%</text>
-                  <rect x="364" y="185.1" width="34" height="10.9" rx="3" style="fill:var(--bg-surface);stroke:var(--null-fg)"/>
-                  <text x="381" y="178" text-anchor="middle" font-size="13" style="fill:var(--ink-secondary)">7.0%</text>
-                  <text x="365" y="216" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--coral-fg)">&ge;15% loss</text>
-                  <text x="365" y="235" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--coral-fg)">OR 9.4</text>
-
-                  <!-- >=20%: 36.1% (56.3px) vs 2.3% (3.6px) -->
-                  <rect x="446" y="139.7" width="34" height="56.3" rx="3" style="fill:var(--wt-teal)"/>
-                  <text x="463" y="133" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--wt-teal)">36.1%</text>
-                  <rect x="484" y="192.4" width="34" height="3.6" rx="2" style="fill:var(--null-bg);stroke:var(--null-fg)"/>
-                  <text x="501" y="185" text-anchor="middle" font-size="13" style="fill:var(--ink-secondary)">2.3%</text>
-                  <text x="482" y="216" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--ink-primary)">&ge;20% loss</text>
-                  <text x="482" y="235" text-anchor="middle" font-size="13" style="fill:var(--ink-secondary)">OR 12.8</text>
-                </svg>
-                <div class="wt-fig-stats-note">
-                  All thresholds &ge;5%, &ge;10%, and &ge;15% have P &lt; 0.0001 (week 104 observed responders; &ge;20% OR 12.8).
-                </div>
-              </div>
-            </div>
-
-            <div class="wt-paper-section">
-              <div class="wt-paper-sec-head">3. Table 2 &middot; Cardiometabolic &amp; biomarker endpoints (file &rarr; TSV view)</div>
+            <section class="wt-paper-section" aria-label="Source data and endpoints">
+              <h4 class="wt-nm-section-head">Source data &amp; endpoints</h4>
               <div class="wt-tsv-file-card" data-wt-file-card>
                 <div class="wt-tsv-file-meta">
                   <span class="wt-tsv-file-icon" aria-hidden="true">
@@ -2043,16 +1987,16 @@ def _render_walkthrough_cinema() -> str:
                   </table></div>
                 </div>
               </div>
-            </div>
+            </section>
 
             <div class="wt-paper-attribution">
-              Excerpts, Figure 2b data, and Table 2 values adapted from Garvey et al., <em>Nature Medicine</em> (2022), PMC9556320, CC BY 4.0.
+              Excerpts, Figure 2, and Table 2 values reproduced from Garvey et al., <em>Nature Medicine</em> (2022), PMC9556320, CC BY 4.0.
             </div>
           </article>
         </div>
 
-        <!-- Right column: Pinned Live Mini-Graph + Active Claim Anatomy Card -->
-        <aside class="wt-sticky-col" aria-label="Live biological map and claim anatomy">
+        <!-- Right column: Pinned Live Mini-Graph + Interactive Claim Popup -->
+        <aside class="wt-sticky-col" aria-label="Live biological map and claim popup">
           <div class="wt-graph-card">
             <div class="wt-card-head">
               <h3>Growing biological map (PMC9556320)</h3>
@@ -2074,7 +2018,7 @@ def _render_walkthrough_cinema() -> str:
               <!-- Edges from Semaglutide 2.4 mg hub (right edge x=186, y=178) to 5 target nodes (left edge x=326) -->
               <path class="map-edge-reveal is-drawn is-active-edge" data-map-part="m-bw" data-wt-edge="1" d="M 186 154 C 248 154, 256 41, 326 41" fill="none" style="stroke:var(--coral-accent)" stroke-width="2.4" marker-end="url(#wt-arrow-coral)"/>
               <path class="map-edge-reveal" data-map-part="m-sbp" data-wt-edge="2" d="M 186 166 C 248 166, 256 109, 326 109" fill="none" style="stroke:var(--wt-teal)" stroke-width="2.2" marker-end="url(#wt-arrow-teal)"/>
-              <path class="map-edge-reveal" data-map-part="m-resp" data-wt-edge="3" d="M 186 178 C 250 178, 256 177, 326 177" fill="none" style="stroke:var(--wt-teal)" stroke-width="2.2" marker-end="url(#wt-arrow-teal)"/>
+              <path class="map-edge-reveal" data-map-part="m-fig2b" data-wt-edge="3" d="M 186 178 C 250 178, 256 177, 326 177" fill="none" style="stroke:var(--wt-teal)" stroke-width="2.2" marker-end="url(#wt-arrow-teal)"/>
               <path class="map-edge-reveal" data-map-part="m-crp" data-wt-edge="4" d="M 186 190 C 248 190, 256 245, 326 245" fill="none" style="stroke:var(--coral-accent)" stroke-width="2.2" marker-end="url(#wt-arrow-coral)"/>
               <path class="map-edge-reveal" data-map-part="m-hdl" data-wt-edge="5" d="M 186 202 C 248 202, 256 313, 326 313" fill="none" style="stroke:var(--null-fg)" stroke-width="2.0" stroke-dasharray="6,4" marker-end="url(#wt-arrow-null)"/>
 
@@ -2101,11 +2045,11 @@ def _render_walkthrough_cinema() -> str:
                 <text x="340" y="125" font-size="13" font-weight="600" style="fill:var(--wt-teal)">decreases &minus;4.2 mmHg &middot; P = 0.01</text>
               </g>
 
-              <!-- Node 3: >=15% weight-loss responder (Figure 2b) -->
-              <g class="map-node-reveal wt-graph-node" data-map-part="m-resp" data-wt-node="3" data-wt-trigger="3" role="button" tabindex="0">
+              <!-- Node 3: >=5% weight loss (Figure 2b) -->
+              <g class="map-node-reveal wt-graph-node" data-map-part="m-fig2b" data-wt-node="3" data-wt-trigger="3" role="button" tabindex="0">
                 <rect x="326" y="150" width="258" height="54" rx="10" style="fill:var(--fig-bg);stroke:var(--wt-teal)" stroke-width="1.6"/>
-                <text x="340" y="173" font-size="15.5" font-weight="600" style="fill:var(--ink-primary)">&ge;15% weight-loss responder</text>
-                <text x="340" y="193" font-size="13" font-weight="600" style="fill:var(--fig-fg)">52.1% vs 7.0% &middot; OR 9.4 (Fig. 2b)</text>
+                <text x="340" y="173" font-size="15.5" font-weight="600" style="fill:var(--ink-primary)">&ge;5% weight loss (Fig. 2b)</text>
+                <text x="340" y="193" font-size="13" font-weight="600" style="fill:var(--fig-fg)">77.1% vs 34.4% &middot; OR 5.0, P &lt; 0.0001</text>
               </g>
 
               <!-- Node 4: C-reactive protein (Table 2 TSV) -->
@@ -2124,8 +2068,12 @@ def _render_walkthrough_cinema() -> str:
             </svg>
           </div>
 
-          <div class="wt-anatomy-card" aria-live="polite">
-            <div class="wt-anatomy-pane" data-wt-anatomy="1">
+          <div class="wt-anatomy-card" data-wt-anatomy-card data-wt-tone="coral" aria-live="polite">
+            <div class="wt-popup-kicker">
+              <span class="wt-popup-dot" aria-hidden="true"></span>
+              <span>Claim Popup &middot; Synced with graph &amp; paper</span>
+            </div>
+            <div class="wt-anatomy-pane" data-wt-anatomy="1" data-wt-tone="coral">
               <div class="wt-anatomy-top">
                 <span class="wt-badge wt-badge-coral">Claim 1 of 5 &middot; Co-primary endpoint</span>
                 <span class="wt-source-chip">Text &middot; Results</span>
@@ -2146,7 +2094,7 @@ def _render_walkthrough_cinema() -> str:
               </details>
             </div>
 
-            <div class="wt-anatomy-pane" data-wt-anatomy="2" hidden>
+            <div class="wt-anatomy-pane" data-wt-anatomy="2" data-wt-tone="teal" hidden>
               <div class="wt-anatomy-top">
                 <span class="wt-badge wt-badge-teal">Claim 2 of 5 &middot; Secondary endpoint</span>
                 <span class="wt-source-chip">Text &middot; Results</span>
@@ -2167,18 +2115,18 @@ def _render_walkthrough_cinema() -> str:
               </details>
             </div>
 
-            <div class="wt-anatomy-pane" data-wt-anatomy="3" hidden>
+            <div class="wt-anatomy-pane" data-wt-anatomy="3" data-wt-tone="teal" hidden>
               <div class="wt-anatomy-top">
                 <span class="wt-badge wt-badge-teal">Claim 3 of 5 &middot; Responder threshold</span>
                 <span class="wt-source-chip">Figure 2b</span>
               </div>
               <p class="wt-anatomy-summary">
-                Reading Figure 2b directly captures exact responder proportions: <strong>52.1%</strong> on semaglutide reached &ge;15% weight loss vs <strong>7.0%</strong> on placebo (OR 9.4, P &lt; 0.0001).
+                Reading Figure 2b directly captures exact responder proportions: <strong>77.1%</strong> on semaglutide reached &ge;5% weight loss vs <strong>34.4%</strong> on placebo (OR 5.0, 95% CI 3.0 to 8.4, P &lt; 0.0001, n = 144 vs 128).
               </p>
               <dl class="wt-anatomy-pills">
                 <div><dt>Subject</dt><dd>Semaglutide 2.4 mg (<span class="code-id">CHEBI:190448</span>)</dd></div>
                 <div><dt>Direction</dt><dd>increases</dd></div>
-                <div><dt>Effect &amp; stats</dt><dd>52.1% vs 7.0%, OR 9.4, P &lt; 0.0001</dd></div>
+                <div><dt>Effect &amp; stats</dt><dd>77.1% vs 34.4% (OR 5.0, 95% CI 3.0 to 8.4, P &lt; 0.0001, n = 144 vs 128)</dd></div>
                 <div><dt>Source</dt><dd>Figure 2b (n = 144 vs n = 128)</dd></div>
                 <div><dt>Population</dt><dd>Adults with overweight/obesity (104 wk)</dd></div>
               </dl>
@@ -2188,7 +2136,7 @@ def _render_walkthrough_cinema() -> str:
               </details>
             </div>
 
-            <div class="wt-anatomy-pane" data-wt-anatomy="4" hidden>
+            <div class="wt-anatomy-pane" data-wt-anatomy="4" data-wt-tone="coral" hidden>
               <div class="wt-anatomy-top">
                 <span class="wt-badge wt-badge-coral">Claim 4 of 5 &middot; Biomarker table</span>
                 <span class="wt-source-chip">Table 2 TSV</span>
@@ -2209,7 +2157,7 @@ def _render_walkthrough_cinema() -> str:
               </details>
             </div>
 
-            <div class="wt-anatomy-pane" data-wt-anatomy="5" hidden>
+            <div class="wt-anatomy-pane" data-wt-anatomy="5" data-wt-tone="slate" hidden>
               <div class="wt-anatomy-top">
                 <span class="wt-badge wt-badge-null">Claim 5 of 5 &middot; Honest null result</span>
                 <span class="wt-source-chip">Table 2 TSV</span>
@@ -2910,6 +2858,7 @@ def _render_home_body(
     map_href: str = "map/index.html",
     papers_href: str = "papers/index.html",
     contributor_slugs: dict[str, str] | None = None,
+    fig2_src: str = "assets/pmc9556320_fig2.png",
 ) -> str:
     c = export["counts"]
     n_p = c["papers_in_export"]
@@ -3146,7 +3095,7 @@ def _render_home_body(
         <h2>Watch one agent turn a paper into the map</h2>
         <a href="{e(map_href)}" style="font-size:var(--text-sm);">Browse live Claims map &rarr;</a>
       </div>
-      {_render_walkthrough_cinema()}
+      {_render_walkthrough_cinema(fig2_src=fig2_src)}
     </section>
 
     <!-- 3. Row of Large Numbers -->
@@ -3271,10 +3220,10 @@ def _render_walkthrough_hero(site_url: str) -> str:
     """
 
 
-def _render_walkthrough_page_body() -> str:
+def _render_walkthrough_page_body(fig2_src: str = "../assets/pmc9556320_fig2.png") -> str:
     return f"""
     <section class="page-section" style="border-top:none;padding-top:var(--s-2);">
-      {_render_walkthrough_cinema()}
+      {_render_walkthrough_cinema(fig2_src=fig2_src)}
     </section>
     <section class="page-section">
       {_render_worked_example(full_schema=True)}
@@ -3503,6 +3452,8 @@ def build_first_slice(
     assets_src = root / "web" / "assets"
     if not (assets_src / "og-card.png").is_file():
         raise FileNotFoundError(f"required social preview image not found: {assets_src / 'og-card.png'}")
+    if not (assets_src / "pmc9556320_fig2.png").is_file():
+        raise FileNotFoundError(f"required walkthrough figure image not found: {assets_src / 'pmc9556320_fig2.png'}")
     fonts_src = assets_src / "fonts"
     font_css = _font_face_css(fonts_src, inline_data_uri=False)
     _, brand_icon_svg = _load_favicon_assets(assets_src)
@@ -3590,7 +3541,7 @@ def build_first_slice(
             "walkthrough",
             1,
             _render_walkthrough_hero(site_url=site_url),
-            _render_walkthrough_page_body(),
+            _render_walkthrough_page_body(fig2_src="../assets/pmc9556320_fig2.png"),
             stamp,
             with_hero_graph=False,
             enable_alpha_service=enable_alpha_service,
@@ -3715,6 +3666,10 @@ def build_single_file_specimens(
     load_validated_walkthrough(root)
 
     assets_src = root / "web" / "assets"
+    fig2_path = assets_src / "pmc9556320_fig2.png"
+    if not fig2_path.is_file():
+        raise FileNotFoundError(f"required walkthrough figure image not found: {fig2_path}")
+    fig2_data_uri = "data:image/png;base64," + base64.b64encode(fig2_path.read_bytes()).decode("ascii")
     site_css = (assets_src / "site.css").read_text(encoding="utf-8")
     app_js = (assets_src / "app.js").read_text(encoding="utf-8")
     inlined_fonts_css = _font_face_css(assets_src / "fonts", inline_data_uri=True)
@@ -3762,6 +3717,7 @@ def build_single_file_specimens(
             desk_href="#records",
             map_href="claims_map.html",
             papers_href="#records",
+            fig2_src=fig2_data_uri,
         ),
         stamp,
         with_hero_graph=True,
@@ -3781,7 +3737,7 @@ def build_single_file_specimens(
         "walkthrough",
         0,
         _render_walkthrough_hero(site_url=site_url),
-        _render_walkthrough_page_body(),
+        _render_walkthrough_page_body(fig2_src=fig2_data_uri),
         stamp,
         with_hero_graph=False,
         single_file_css=combined_css,

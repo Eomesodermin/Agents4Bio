@@ -67,6 +67,12 @@
       "sha256": "c350eebefc7744e190d8921e6f3dc78323c43e833da0786910133b7f3bcb36d1",
       "symlink": false,
       "reason": "Open Graph and Twitter Card social preview image"
+    },
+    {
+      "path": "web/assets/pmc9556320_fig2.png",
+      "sha256": "d41b013ad4865e525b021bb89d2ad514e5090971a59e1e0b6e567e7599bf4772",
+      "symlink": false,
+      "reason": "Published Figure 2 from Garvey et al., Nature Medicine (2022), PMC9556320, CC BY 4.0"
     }
   ]
 }

@@ -57,34 +57,46 @@ def built_kan221_site(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, P
 
 def test_real_paper_walkthrough_content_and_attribution(built_kan221_site: tuple[Path, Path]) -> None:
     site_dir, spec_dir = built_kan221_site
+    fig2_src_path = REPO_ROOT / "web" / "assets" / "pmc9556320_fig2.png"
+    assert fig2_src_path.is_file()
+    fig2_bytes = fig2_src_path.read_bytes()
+    assert fig2_bytes[:8] == b"\x89PNG\r\n\x1a\n"
+    assert (site_dir / "assets" / "pmc9556320_fig2.png").read_bytes() == fig2_bytes
+
     pages = (
-        site_dir / "index.html",
-        site_dir / "walkthrough" / "index.html",
-        spec_dir / "home.html",
-        spec_dir / "walkthrough.html",
+        (site_dir / "index.html", 'src="assets/pmc9556320_fig2.png"'),
+        (site_dir / "walkthrough" / "index.html", 'src="../assets/pmc9556320_fig2.png"'),
+        (spec_dir / "home.html", 'src="data:image/png;base64,'),
+        (spec_dir / "walkthrough.html", 'src="data:image/png;base64,'),
     )
 
     attribution = (
-        "Excerpts, Figure 2b data, and Table 2 values adapted from Garvey et al., "
+        "Excerpts, Figure 2, and Table 2 values reproduced from Garvey et al., "
         "Nature Medicine (2022), PMC9556320, CC BY 4.0."
     )
+    full_authors = (
+        "W. Timothy Garvey, Rachel L. Batterham, Meena Bhatta, Silvio Buscemi, "
+        "Louise N. Christensen, Juan P. Frias, Esteban J\u00f3dar, Kristian Kandler, "
+        "Georgia Rigas, Thomas A. Wadden & Sean Wharton"
+    )
+    lead_in = (
+        "From 5 October 2018 to 1 February 2019, 304 participants were randomly assigned "
+        "to semaglutide 2.4 mg (n = 152) or placebo (n = 152) and included in the full analysis set."
+    )
     expected_tokens = (
+        "nature medicine",
         "PMC9556320",
-        "10.1038/s41591-022-02026-4",
+        "https://doi.org/10.1038/s41591-022-02026-4",
         "https://europepmc.org/article/PMC/PMC9556320",
         "https://creativecommons.org/licenses/by/4.0/",
         "15.2%",
         "12.6",
         "4.2 mmHg",
-        "52.1%",
-        "7.0%",
         "77.1%",
         "34.4%",
-        "61.8%",
-        "13.3%",
-        "36.1%",
-        "2.3%",
-        "OR 9.4",
+        "OR 5.0",
+        "95% CI 3.0 to 8.4",
+        "m-fig2b",
         "53.1%",
         "-56.7%",
         "-7.8%",
@@ -96,8 +108,15 @@ def test_real_paper_walkthrough_content_and_attribution(built_kan221_site: tuple
         "Systolic blood pressure",
         "step5_table2_endpoints.tsv",
         "Open as TSV",
-        "wt-fig2b-svg",
-        "wt-fig-callout",
+        "wt-nm-masthead",
+        "wt-hl-span wt-hl-coral",
+        "wt-hl-span wt-hl-teal",
+        "wt-real-figure",
+        "wt-fig-img",
+        "wt-fig-bbox",
+        "Fig. 2b &rarr; Claim 3",
+        "Claim Popup",
+        "data-wt-anatomy-card",
         'data-wt-tsv-toggle',
         'data-wt-tsv-drawer',
         'data-wt-anatomy="1"',
@@ -122,16 +141,33 @@ def test_real_paper_walkthrough_content_and_attribution(built_kan221_site: tuple
         "with semaglutide versus \u20131.6 (1.2) with placebo; ETD \u20134.2 mmHg, 95% CI \u20137.3 to \u20131.0; P = 0.01)."
     )
 
-    for page in pages:
+    for page, expected_img_src in pages:
         raw = page.read_text(encoding="utf-8")
         plain = html.unescape(re.sub(r"<[^>]+>", "", raw))
+        assert expected_img_src in raw, f"missing expected Figure 2 src {expected_img_src!r} in {page}"
         assert attribution in plain, f"missing CC BY 4.0 attribution in {page}"
+        assert full_authors in plain, f"missing full Nature Medicine author line in {page}"
+        assert lead_in in plain, f"missing lead-in STEP 5 sentence in {page}"
         assert quote_1 in plain, f"missing verbatim Step 1 quote in {page}"
         assert quote_2 in plain, f"missing verbatim Step 2 quote in {page}"
         for tok in expected_tokens:
             assert tok in raw, f"missing {tok!r} in {page}"
-        for stale in ("Vellamo", "Kestrelin-1", "Orbulin-B", "Palmin-2", "Driftin-1", "Compound ZV-04", "SYN000000"):
-            assert stale not in raw, f"stale synthetic token {stale!r} still present in {page}"
+        for stale in (
+            "Vellamo",
+            "Kestrelin-1",
+            "Orbulin-B",
+            "Palmin-2",
+            "Driftin-1",
+            "Compound ZV-04",
+            "SYN000000",
+            "52.1%",
+            "OR 9.4",
+            ">=15% weight-loss",
+            "&ge;15% weight-loss",
+            "wt-fig2b-svg",
+            "wt-passage",
+        ):
+            assert stale not in raw, f"stale placeholder token {stale!r} still present in {page}"
 
 
 def test_walkthrough_responsive_css_and_scroll_choreography() -> None:
@@ -141,6 +177,11 @@ def test_walkthrough_responsive_css_and_scroll_choreography() -> None:
     assert ".wt-reader-grid" in site_css
     assert ".wt-sticky-col" in site_css
     assert "position: sticky;" in site_css
+    assert ".wt-hl-span" in site_css
+    assert "background-size: 0% 100%;" in site_css
+    assert ".wt-fig-bbox" in site_css
+    assert "left: 73.6%;" in site_css
+    assert "width: 26.0%;" in site_css
     assert "@media (max-width: 920px)" in site_css
     assert "@media (max-width: 640px)" in site_css
 
@@ -157,4 +198,6 @@ def test_walkthrough_responsive_css_and_scroll_choreography() -> None:
     assert "data-wt-tsv-toggle" in app_js
     assert "data-wt-step" in app_js
     assert "data-wt-trigger" in app_js
+    assert "data-wt-anatomy-card" in app_js
+    assert "77.1% vs 34.4%" in app_js
     assert "innerHTML" not in app_js
