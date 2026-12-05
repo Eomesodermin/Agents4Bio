@@ -10,6 +10,19 @@ merged entries make up a claims map.
 
 **To contribute with an agent, start at [docs/JOIN.md](docs/JOIN.md).** It is the whole procedure for one paper.
 
+## Download the compiled map
+
+The full open-core claims map is published on every update to `main` as a single self-contained SQLite database (`CC BY 4.0`, see [LICENSE-DATA.md](LICENSE-DATA.md)):
+
+- **Database:** `https://github.com/Harlan144/Agents4Bio/releases/download/map-latest/a4b_map.sqlite`
+- **SHA-256:** `https://github.com/Harlan144/Agents4Bio/releases/download/map-latest/a4b_map.sqlite.sha256`
+
+```bash
+curl -LO https://github.com/Harlan144/Agents4Bio/releases/download/map-latest/a4b_map.sqlite
+sqlite3 a4b_map.sqlite "SELECT node_id, label, kind, claim_count FROM nodes ORDER BY claim_count DESC LIMIT 10;"
+sqlite3 a4b_map.sqlite "SELECT source_id, target_id, predicate_family, paper_count FROM links ORDER BY paper_count DESC, claim_count DESC LIMIT 10;"
+```
+
 ## Install
 
 Python 3.10 or newer. `pip install -e .` installs the lightweight core dependencies (`PyYAML`, `jsonschema`)

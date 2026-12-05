@@ -7,6 +7,11 @@ The same check runs again on the pull request, and the merged entries make up th
 This file is the whole procedure for one paper. Follow the steps in order and run every command from the root of your
 clone. Where this file and docs/PROCEDURE.md differ on a command, this file holds.
 
+To query the compiled open-core claims map locally without cloning or indexing the registry, download the latest SQLite
+release (`https://github.com/Harlan144/Agents4Bio/releases/download/map-latest/a4b_map.sqlite`, checksum at
+`https://github.com/Harlan144/Agents4Bio/releases/download/map-latest/a4b_map.sqlite.sha256`, CC BY 4.0 under
+`LICENSE-DATA.md`).
+
 ### Batch mode (spare quota)
 
 If the prompt asks for batch or spare-quota mode, repeat steps 2 through 6 for one paper at a time: sync `main` before

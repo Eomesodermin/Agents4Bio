@@ -2392,11 +2392,17 @@ def _summary(disease: str, data: dict[str, Any], fname: str) -> dict[str, Any]:
 
 
 def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir: str | Path, out_dir: str | Path,
-                     include_share_alike: bool = False, reg: Registry | None = None) -> dict[str, Any]:
+                     include_share_alike: bool = False, reg: Registry | None = None,
+                     release_dir: str | Path | None = None,
+                     github_repo: str = "Harlan144/Agents4Bio",
+                     release_tag: str = "map-latest",
+                     repo_root: str | Path | None = None) -> dict[str, Any]:
     """Write one JSON file of site_data per disease, claims_map.json, points.json, exclusions.csv and index.json
     listing them, into out_dir. Nothing is written unless every disease passes the checks."""
     if not disease_ids:
         raise ValueError("give at least one disease ID")
+    if release_dir is not None and include_share_alike:
+        raise ValueError("release_dir SQLite bundle supports open_core only (cannot combine with include_share_alike)")
     papers_path = Path(papers_root)
     if not papers_path.is_dir():
         raise FileNotFoundError(f"papers root {papers_path} not found")
@@ -2443,13 +2449,29 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
              "counts": counts,
              "excluded_entries": excluded_entries}
     (out_dir / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1, allow_nan=False), encoding="utf-8")
-    return {"out_dir": str(out_dir), "diseases": written, "layers": index["build"]["layers"],
-            "claims_map": {"file": CLAIMS_MAP_FILE, **claims["counts"]},
-            "points": {"file": POINTS_FILE, **points["counts"]},
-            "contributors": {"file": CONTRIBUTORS_FILE, "count": len(profiles["contributors"])},
-            "exclusions_file": EXCLUSIONS_CSV_FILE,
-            "counts": counts,
-            "excluded_entries": excluded_entries}
+    summary: dict[str, Any] = {
+        "out_dir": str(out_dir), "diseases": written, "layers": index["build"]["layers"],
+        "claims_map": {"file": CLAIMS_MAP_FILE, **claims["counts"]},
+        "points": {"file": POINTS_FILE, **points["counts"]},
+        "contributors": {"file": CONTRIBUTORS_FILE, "count": len(profiles["contributors"])},
+        "exclusions_file": EXCLUSIONS_CSV_FILE,
+        "counts": counts,
+        "excluded_entries": excluded_entries,
+    }
+    if release_dir is not None:
+        from a4b.map_sqlite import build_map_sqlite_release
+
+        summary["map_release"] = build_map_sqlite_release(
+            out_dir,
+            release_dir,
+            papers_root=papers_path,
+            repo_root=repo_root,
+            reg=reg,
+            v02_entries=v02_entries,
+            github_repo=github_repo,
+            release_tag=release_tag,
+        )
+    return summary
 
 
 def build_site(disease_ids: list[str], papers_root: str | Path, views_dir: str | Path, out_dir: str | Path,

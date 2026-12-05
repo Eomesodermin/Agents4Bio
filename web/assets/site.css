@@ -1649,6 +1649,32 @@ table.clean-table tbody tr:hover {
   margin-bottom: var(--s-3);
   font-size: var(--text-sm);
 }
+.map-download-card {
+  margin-bottom: var(--s-3);
+}
+.map-download-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  margin-bottom: var(--s-2);
+}
+.map-download-head h2 {
+  margin: 0;
+  font-size: var(--text-h2);
+}
+.map-download-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1);
+}
+.map-download-meta {
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  margin-bottom: var(--s-2);
+}
 .excluded-entries-notice {
   margin-bottom: var(--s-3);
   border-left: 3px solid var(--neg-fg);
@@ -1915,6 +1941,9 @@ details.claim-link-row > summary::-webkit-details-marker {
   .support-card-actions .btn-secondary-sm { width: 100%; min-height: 44px; }
 
   .claims-graph-stage { padding: var(--s-2); margin-bottom: var(--s-3); }
+  .map-download-actions { width: 100%; }
+  .map-download-actions .btn-primary,
+  .map-download-actions .btn-secondary-sm { flex: 1 1 auto; }
   .claims-graph-legend { gap: var(--s-1) var(--s-2); }
   details.claim-link-row.is-edge { padding-left: var(--s-1); }
   details.claim-link-row > summary { padding: 12px var(--s-1); gap: 6px var(--s-2); }

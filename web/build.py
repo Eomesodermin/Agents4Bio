@@ -39,6 +39,9 @@ SPONSOR_CONTACT_EMAIL = "harlanstevens144@gmail.com"
 GITHUB_SPONSORS_ENABLED = False
 GITHUB_SPONSORS_URL = "https://github.com/sponsors/Harlan144"
 DEFAULT_GITHUB_REPO = ""
+DEFAULT_MAP_RELEASE_TAG = "map-latest"
+MAP_SQLITE_FILENAME = "a4b_map.sqlite"
+MAP_SQLITE_SHA256_FILENAME = "a4b_map.sqlite.sha256"
 META_DESCRIPTION = "Point your coding agent at a biology paper and add its claims to a shared, checked map."
 OG_IMAGE_REL = "assets/og-card.png"
 CHECK_COMMAND = "a4b check-paper papers/<shard>/PMC<id>"
@@ -1526,13 +1529,139 @@ def _render_excluded_entries_notice(excluded_entries: list[dict[str, Any]]) -> s
     """
 
 
+def _human_bytes(size_bytes: int) -> str:
+    if size_bytes < 1024:
+        return f"{size_bytes:,} B"
+    if size_bytes < 1024 * 1024:
+        return f"{size_bytes / 1024:.1f} KB"
+    if size_bytes < 1024 * 1024 * 1024:
+        return f"{size_bytes / (1024 * 1024):.1f} MB"
+    return f"{size_bytes / (1024 * 1024 * 1024):.2f} GB"
+
+
+def _load_map_release_meta(path: Path) -> dict[str, Any]:
+    """Load and strictly validate `map_release_meta.json` emitted by `a4b build-map-sqlite`."""
+    if path.is_symlink():
+        raise ValueError(f"map_release_meta must not be a symlink: {path}")
+    doc = _load_json_strict(path)
+    if not isinstance(doc, dict):
+        raise ValueError(f"{path.name} must be a JSON object")
+    required_strs = ("filename", "sha256", "built_at", "build_commit", "release_tag", "download_url")
+    for key in required_strs:
+        val = doc.get(key)
+        if not isinstance(val, str) or not val.strip():
+            raise ValueError(f"{path.name} missing non-empty string {key!r}")
+    if not re.fullmatch(r"[0-9a-f]{64}", doc["sha256"]):
+        raise ValueError(f"{path.name} sha256 must be 64 lowercase hex characters")
+    download_url = _safe_https_url(doc["download_url"])
+    if download_url is None:
+        raise ValueError(f"{path.name} download_url must be a valid https:// URL")
+    sha256_url = _safe_https_url(doc.get("sha256_url")) or f"{download_url}.sha256"
+    for int_key in ("size_bytes", "paper_count", "claim_count", "node_count", "link_count"):
+        raw_int = doc.get(int_key)
+        if not isinstance(raw_int, int) or isinstance(raw_int, bool) or raw_int < 0:
+            raise ValueError(f"{path.name} {int_key} must be a non-negative integer")
+    return {
+        **doc,
+        "download_url": download_url,
+        "sha256_url": sha256_url,
+    }
+
+
+def _render_map_download_card(
+    export: dict[str, Any],
+    built_at: str,
+    *,
+    map_release_meta: dict[str, Any] | None = None,
+    github_repo: str = DEFAULT_GITHUB_REPO,
+) -> str:
+    clean_repo = github_repo.strip() if GITHUB_REPO_RE.fullmatch((github_repo or "").strip()) else ""
+    if map_release_meta is not None:
+        download_url: str | None = map_release_meta["download_url"]
+        sha256_url: str | None = map_release_meta["sha256_url"]
+        size_label = _human_bytes(int(map_release_meta["size_bytes"]))
+        date_label = str(map_release_meta["built_at"])
+        paper_count = int(map_release_meta["paper_count"])
+        sha_short = str(map_release_meta["sha256"])[:12]
+        license_label = str(map_release_meta.get("license") or "CC BY 4.0 (see LICENSE-DATA.md)")
+    else:
+        if clean_repo:
+            base = f"https://github.com/{clean_repo}/releases/download/{DEFAULT_MAP_RELEASE_TAG}"
+            download_url = f"{base}/{MAP_SQLITE_FILENAME}"
+            sha256_url = f"{base}/{MAP_SQLITE_SHA256_FILENAME}"
+        else:
+            download_url = None
+            sha256_url = None
+        size_label = "published per release"
+        date_label = built_at or "latest build"
+        paper_count = int(export["counts"]["papers_in_export"])
+        sha_short = ""
+        license_label = "CC BY 4.0 (see LICENSE-DATA.md)"
+
+    if download_url is not None and sha256_url is not None:
+        actions_html = (
+            f'<a class="btn-primary" href="{e(download_url)}" target="_blank" rel="noopener noreferrer">'
+            f'Download {e(MAP_SQLITE_FILENAME)}</a>'
+            f'<a class="btn-secondary-sm" href="{e(sha256_url)}" target="_blank" rel="noopener noreferrer">'
+            f'{e(MAP_SQLITE_SHA256_FILENAME)}</a>'
+        )
+        line1 = f"curl -LO {download_url}"
+    else:
+        actions_html = (
+            f'<span class="code-id">{e(MAP_SQLITE_FILENAME)}</span> '
+            f'<span class="muted">({e(MAP_SQLITE_SHA256_FILENAME)})</span>'
+        )
+        line1 = "a4b build-map-sqlite --export-dir export --release-dir release"
+
+    sql_example = "\n".join(
+        [
+            line1,
+            f'sqlite3 {MAP_SQLITE_FILENAME} "SELECT node_id, label, kind, claim_count FROM nodes ORDER BY claim_count DESC LIMIT 10;"',
+            f'sqlite3 {MAP_SQLITE_FILENAME} "SELECT source_id, target_id, predicate_family, paper_count FROM links ORDER BY paper_count DESC, claim_count DESC LIMIT 10;"',
+        ]
+    )
+    sha_note = f' &middot; SHA-256 <span class="code-id">{e(sha_short)}&hellip;</span>' if sha_short else ""
+    return f"""
+    <section class="progress-surface map-download-card" data-map-download-card aria-label="Download the full map">
+      <div class="map-download-head">
+        <h2>Download the full map</h2>
+        <div class="map-download-actions">
+          {actions_html}
+        </div>
+      </div>
+      <p class="map-download-meta">
+        Single self-contained SQLite database (<span class="code-id">{e(MAP_SQLITE_FILENAME)}</span>):
+        <strong>{e(size_label)}</strong> &middot;
+        built <strong>{e(date_label)}</strong> &middot;
+        <strong>{paper_count:,} {_plural(paper_count, 'paper')}</strong>{sha_note} &middot;
+        open-core data under {e(license_label)}.
+      </p>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--s-2);margin-bottom:var(--s-1);">
+        <span class="muted" style="font-size:var(--text-sm);">Quick <span class="code-id">sqlite3</span> query example:</span>
+        <button type="button" class="btn-secondary-sm" data-copy-text="{e(sql_example)}">Copy</button>
+      </div>
+      <pre class="cli-pre"><code>{e(sql_example)}</code></pre>
+    </section>
+    """
+
+
 def _render_claims_map_body(
     export: dict[str, Any],
     papers_href: str = "../papers/index.html",
+    *,
+    built_at: str = "",
+    github_repo: str = DEFAULT_GITHUB_REPO,
+    map_release_meta: dict[str, Any] | None = None,
 ) -> str:
     cm = export["claims_map"]
     observed_disease_html = _render_observed_disease_section(export["observed_disease_edges"])
     excluded_notice_html = _render_excluded_entries_notice(export.get("excluded_entries") or [])
+    download_card_html = _render_map_download_card(
+        export,
+        built_at,
+        map_release_meta=map_release_meta,
+        github_repo=github_repo,
+    )
 
     if cm is None:
         return f"""
@@ -1541,6 +1670,7 @@ def _render_claims_map_body(
             <h2>Biological claims map</h2>
           </div>
           {excluded_notice_html}
+          {download_card_html}
           <div class="progress-surface">
             <strong>Not available yet</strong> in this export folder (<span class="code-id">claims_map.json</span> was not included in this export).
           </div>
@@ -1708,6 +1838,7 @@ def _render_claims_map_body(
 
       {excluded_notice_html}
       {preview_banner_html}
+      {download_card_html}
       {focal_svg_html}
 
       <div class="section-head">
@@ -2730,6 +2861,7 @@ def _render_papers_body(
     *,
     github_repo: str = DEFAULT_GITHUB_REPO,
     contributor_slugs: dict[str, str] | None = None,
+    map_release_meta: dict[str, Any] | None = None,
 ) -> str:
     papers = sorted(
         export["papers"],
@@ -2823,6 +2955,12 @@ def _render_papers_body(
         """
 
     excluded_notice_html = _render_excluded_entries_notice(export.get("excluded_entries") or [])
+    download_card_html = _render_map_download_card(
+        export,
+        built_at,
+        map_release_meta=map_release_meta,
+        github_repo=github_repo,
+    )
     return f"""
     <section id="papers" class="page-section" style="border-top:none;padding-top:var(--s-2);">
       <div class="section-head">
@@ -2830,6 +2968,7 @@ def _render_papers_body(
         <span class="muted" style="font-size:var(--text-sm);">Last updated {e(built_at)} &middot; <a href="../map/index.html">Open Map preview &rarr;</a></span>
       </div>
       {excluded_notice_html}
+      {download_card_html}
       {table_html}
     </section>
     """
@@ -3363,6 +3502,7 @@ def build_first_slice(
     enable_alpha_service: bool = False,
     claims_map_override: Path | None = None,
     in_progress_json: str | Path | None = None,
+    map_release_meta: str | Path | None = None,
 ) -> dict[str, Any]:
     """Validate `export_dir` + KAN-163 fixture and write the multi-page static site into `out_dir`."""
     if theme not in CANDIDATE_THEMES:
@@ -3382,6 +3522,7 @@ def build_first_slice(
 
     export = load_checked_export(exp_path, root, claims_map_override=claims_map_override)
     in_progress = _load_in_progress_doc(Path(in_progress_json)) if in_progress_json is not None else None
+    release_meta = _load_map_release_meta(Path(map_release_meta)) if map_release_meta is not None else None
     load_validated_walkthrough(root)
     join_txt_content = _read_join_txt_from_docs(root)
 
@@ -3450,6 +3591,7 @@ def build_first_slice(
                 stamp,
                 github_repo=github_repo,
                 contributor_slugs=contributor_slugs,
+                map_release_meta=release_meta,
             ),
             stamp,
             with_hero_graph=False,
@@ -3463,7 +3605,13 @@ def build_first_slice(
             "map",
             1,
             _render_claims_map_hero(export, site_url=site_url),
-            _render_claims_map_body(export, papers_href="../papers/index.html"),
+            _render_claims_map_body(
+                export,
+                papers_href="../papers/index.html",
+                built_at=stamp,
+                github_repo=github_repo,
+                map_release_meta=release_meta,
+            ),
             stamp,
             with_hero_graph=False,
             enable_alpha_service=enable_alpha_service,
@@ -3603,6 +3751,7 @@ def build_single_file_specimens(
     built_at: str | None = None,
     site_url: str = DEFAULT_SITE_URL,
     claims_map_override: Path | None = None,
+    map_release_meta: str | Path | None = None,
 ) -> dict[str, Any]:
     """Emit `claims_map.html`, `home.html`, and `walkthrough.html` as self-contained single-file HTML documents."""
     root = repo_root or _repo_root()
@@ -3611,6 +3760,7 @@ def build_single_file_specimens(
     _check_safe_out_dir(spec_dir, root, exp_path)
 
     export = load_checked_export(exp_path, root, claims_map_override=claims_map_override)
+    release_meta = _load_map_release_meta(Path(map_release_meta)) if map_release_meta is not None else None
     load_validated_walkthrough(root)
 
     assets_src = root / "web" / "assets"
@@ -3632,7 +3782,12 @@ def build_single_file_specimens(
         "map",
         0,
         _render_claims_map_hero(export, site_url=site_url),
-        _render_claims_map_body(export, papers_href="home.html#explore"),
+        _render_claims_map_body(
+            export,
+            papers_href="home.html#explore",
+            built_at=stamp,
+            map_release_meta=release_meta,
+        ),
         stamp,
         with_hero_graph=False,
         single_file_css=combined_css,
@@ -3734,6 +3889,11 @@ def main(argv: list[str] | None = None) -> int:
         help="Optional JSON file from scripts/count_in_progress_prs.py showing live in-progress PR count.",
     )
     parser.add_argument(
+        "--map-release-meta",
+        default=None,
+        help="Optional map_release_meta.json from `a4b build-map-sqlite` for download size/date metadata.",
+    )
+    parser.add_argument(
         "--build-specimens",
         default=None,
         help="Write self-contained single-file claims_map.html, home.html, and walkthrough.html into this folder.",
@@ -3751,6 +3911,7 @@ def main(argv: list[str] | None = None) -> int:
 
     cm_override = Path(args.claims_map_json) if args.claims_map_json else None
     in_progress_path = Path(args.in_progress_json) if args.in_progress_json else None
+    map_release_meta_path = Path(args.map_release_meta) if args.map_release_meta else None
 
     def _run(exp_dir: Path) -> dict[str, Any]:
         if args.build_specimens:
@@ -3760,6 +3921,7 @@ def main(argv: list[str] | None = None) -> int:
                 repo_root=root,
                 site_url=args.site_url,
                 claims_map_override=cm_override,
+                map_release_meta=map_release_meta_path,
             )
         out_dir = Path(args.out_dir) if args.out_dir else (root / "web" / "dist")
         return build_first_slice(
@@ -3771,6 +3933,7 @@ def main(argv: list[str] | None = None) -> int:
             github_repo=args.github_repo,
             claims_map_override=cm_override,
             in_progress_json=in_progress_path,
+            map_release_meta=map_release_meta_path,
         )
 
     if args.export_dir:

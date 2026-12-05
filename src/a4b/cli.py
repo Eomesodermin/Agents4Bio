@@ -183,6 +183,18 @@ def main(argv: list[str] | None = None) -> int:
     p_ex.add_argument("--views-dir", required=True, help="folder written by compile-edges")
     p_ex.add_argument("--out-dir", required=True)
     p_ex.add_argument("--include-share-alike", action="store_true", help="Add share-alike rows, each marked")
+    p_ex.add_argument("--release-dir", default=None, help="Optional output folder for a4b_map.sqlite release bundle")
+    p_ex.add_argument("--github-repo", default="Harlan144/Agents4Bio", help="GitHub OWNER/REPO for release download URL")
+    p_ex.add_argument("--release-tag", default="map-latest", help="GitHub release tag for a4b_map.sqlite")
+
+    p_ms = sub.add_parser("build-map-sqlite", help="Build a4b_map.sqlite release bundle from exported site data")
+    p_ms.add_argument("--export-dir", required=True, help="folder written by export-site-data")
+    p_ms.add_argument("--release-dir", required=True, help="output folder for a4b_map.sqlite and release metadata")
+    p_ms.add_argument("--papers-root", default=None, help="optional papers folder to enrich paper DOI/PMID/method claims")
+    p_ms.add_argument("--github-repo", default="Harlan144/Agents4Bio", help="GitHub OWNER/REPO for release download URL")
+    p_ms.add_argument("--release-tag", default="map-latest", help="GitHub release tag for a4b_map.sqlite")
+    p_ms.add_argument("--built-at", default=None, help="optional UTC ISO timestamp override")
+    p_ms.add_argument("--build-commit", default=None, help="optional git commit SHA override")
 
     p_fp = sub.add_parser(
         "find-papers",
@@ -379,8 +391,31 @@ def _dispatch(args: argparse.Namespace) -> int:
 
     if args.cmd == "export-site-data":
         site = import_datasets_module("a4b.site", "a4b export-site-data")
-        summary = site.export_site_data(args.disease_ids, args.papers_root, args.views_dir, args.out_dir,
-                                         include_share_alike=args.include_share_alike)
+        summary = site.export_site_data(
+            args.disease_ids,
+            args.papers_root,
+            args.views_dir,
+            args.out_dir,
+            include_share_alike=args.include_share_alike,
+            release_dir=args.release_dir,
+            github_repo=args.github_repo,
+            release_tag=args.release_tag,
+        )
+        print(json.dumps(summary, indent=2))
+        return 0
+
+    if args.cmd == "build-map-sqlite":
+        from a4b.map_sqlite import build_map_sqlite_release
+
+        summary = build_map_sqlite_release(
+            args.export_dir,
+            args.release_dir,
+            papers_root=args.papers_root,
+            built_at=args.built_at,
+            build_commit=args.build_commit,
+            github_repo=args.github_repo,
+            release_tag=args.release_tag,
+        )
         print(json.dumps(summary, indent=2))
         return 0
 

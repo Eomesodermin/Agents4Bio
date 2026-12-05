@@ -1112,15 +1112,16 @@ def test_claims_map_page_observed_disease_edges_and_pages_workflow(
     triggers = pages_doc.get("on") or pages_doc.get(True)
     assert set(triggers.keys()) == {"push", "workflow_dispatch", "schedule"}
     assert triggers["push"]["branches"] == ["main"]
-    assert "pull_request" not in pages_raw
+    assert "pull_request" not in pages_raw.replace("github.event_name != 'pull_request'", "")
+    assert "pull_request_target" not in pages_raw
     assert pages_doc["permissions"] == {}
-    assert set(pages_doc["jobs"].keys()) == {"build", "deploy"}
+    assert set(pages_doc["jobs"].keys()) == {"build", "deploy", "publish-map-release"}
     build_job = pages_doc["jobs"]["build"]
     deploy_job = pages_doc["jobs"]["deploy"]
     assert build_job["permissions"] == {"contents": "read", "pages": "read"}
     assert build_job["if"] == "github.repository == 'Harlan144/Agents4Bio' && github.ref == 'refs/heads/main'"
     assert deploy_job["if"] == "github.repository == 'Harlan144/Agents4Bio' && github.ref == 'refs/heads/main'"
-    assert deploy_job["needs"] == "build"
+    assert deploy_job["needs"] == ["build", "publish-map-release"]
     assert deploy_job["permissions"] == {"pages": "write", "id-token": "write"}
     assert "a4b export-site-data" in pages_raw
     assert "python -I web/build.py" in pages_raw
