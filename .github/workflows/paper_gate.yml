@@ -102,7 +102,6 @@ jobs:
     concurrency:
       group: paper-gate-merge
       cancel-in-progress: false
-      queue: max
     outputs:
       pages_dispatched: ${{ steps.merge.outputs.pages_dispatched }}
     steps:

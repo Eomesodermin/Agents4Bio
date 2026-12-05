@@ -265,7 +265,7 @@ def test_paper_gate_workflow_security_invariants() -> None:
     assert "github.event.issue.pull_request != null" in jobs["gate"]["if"]
     assert "github.event.comment.user.type != 'Bot'" in jobs["gate"]["if"]
     assert "/approve" not in jobs["gate"]["if"]
-    assert jobs["merge"]["concurrency"]["queue"] == "max"
+    assert set(jobs["merge"]["concurrency"]) == {"group", "cancel-in-progress"}
     assert jobs["merge"]["concurrency"]["cancel-in-progress"] is False
     assert jobs["gate"]["concurrency"]["cancel-in-progress"] == "${{ github.event_name == 'pull_request_target' }}"
     assert "pages_dispatched" in (jobs["merge"].get("outputs") or {})
