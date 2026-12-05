@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 from a4b._sqlite import sqlite3  # must precede pyarrow
+import hashlib
 import json
+import math
 from pathlib import Path
 import re
 from typing import Any
@@ -14,7 +16,8 @@ import pyarrow.parquet as pq
 import yaml
 
 from a4b.imports import (
-    AGGREGATOR, LAYERS, STRICTNESS, load_licence_table, normalise_curie, prepare_out_dir, read_table, strictest,
+    AGGREGATOR, LAYERS, REQUIRED, SCHEMAS, SOURCE_TIERS, STRICTNESS, load_licence_table, normalise_curie,
+    prepare_out_dir, read_regular_file, read_table, strictest, write_bytes_new,
 )
 from a4b.models import LARGE_SHIFT_STATUS
 from a4b.normaliser import CURRENT_VERSIONS, check_unique_paper_ids, entry_version, read_entry, report, term_of
@@ -722,3 +725,351 @@ def render_disease_query(result: dict[str, Any], n_genes: int = 10) -> str:
                             + f" {t['value']:.4g}" for t in s["top_cell_types"]) or "none"
             lines.append(f"    {s['source']} [{s['unit']}], {s['n_rows']} rows. Tissues: {tis}. Cell types: {cel}")
     return "\n".join(lines)
+
+
+OPEN_CORE_VIEWS_FORMAT = "open_core_views_v1"
+OPEN_CORE_VIEW_FILES = ("edges_open_core.json", "levels_open_core.json", "view_meta.json")
+OPEN_CORE_VIEWS_LICENSE = (
+    "per-source open_core terms (see view_meta.licence_label and LICENSE-DATA.md)"
+)
+OPEN_CORE_MANIFEST_KEYS = frozenset({
+    "format",
+    "disease_id",
+    "release",
+    "layer",
+    "license",
+    "sources",
+    "n_edges",
+    "n_levels",
+    "files",
+    "sha256",
+})
+_SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+_CURIE_RE = re.compile(r"^[A-Za-z][A-Za-z0-9]*:[A-Za-z0-9]+$")
+_RELEASE_RE = re.compile(r"^[0-9]{2}\.[0-9]{2}(?:\.[0-9]+)?$")
+_DIGITS_RE = re.compile(r"^[0-9]+$")
+
+
+def _reject_nonfinite(const: str) -> Any:
+    raise ValueError(f"non-finite JSON constant {const!r} is not allowed")
+
+
+def _parse_strict_nonneg_int(val: Any, label: str) -> int:
+    if type(val) is int:
+        if val < 0:
+            raise ValueError(f"{label} must be >= 0, got {val!r}")
+        return val
+    if isinstance(val, str) and _DIGITS_RE.fullmatch(val):
+        return int(val)
+    raise ValueError(f"{label} must be a non-negative integer, got {val!r}")
+
+
+def _open_core_allowed_sources() -> set[str]:
+    table = load_licence_table()
+    return {sid for sid, row in table.items() if row["licence_layer"] == "open_core"}
+
+
+def _validate_open_core_manifest(manifest: Any, manifest_path: Path) -> dict[str, Any]:
+    if not isinstance(manifest, dict):
+        raise ValueError(f"{manifest_path} must contain a JSON object")
+    missing_keys = sorted(OPEN_CORE_MANIFEST_KEYS - set(manifest))
+    extra_keys = sorted(set(manifest) - OPEN_CORE_MANIFEST_KEYS)
+    if missing_keys:
+        raise ValueError(f"{manifest_path} missing required key(s): {missing_keys}")
+    if extra_keys:
+        raise ValueError(f"{manifest_path} contains unexpected top-level key(s): {extra_keys}")
+    if manifest["format"] != OPEN_CORE_VIEWS_FORMAT:
+        raise ValueError(f"{manifest_path} format must be {OPEN_CORE_VIEWS_FORMAT!r}, got {manifest['format']!r}")
+    if manifest["layer"] != "open_core":
+        raise ValueError(f"{manifest_path} layer must be 'open_core', got {manifest['layer']!r}")
+    if manifest["license"] != OPEN_CORE_VIEWS_LICENSE:
+        raise ValueError(
+            f"{manifest_path} license must be {OPEN_CORE_VIEWS_LICENSE!r}, got {manifest['license']!r}"
+        )
+    disease_id = manifest["disease_id"]
+    if not isinstance(disease_id, str) or not _CURIE_RE.fullmatch(disease_id):
+        raise ValueError(f"{manifest_path} disease_id must be a valid CURIE (e.g. 'MONDO:0001734'), got {disease_id!r}")
+    release = manifest["release"]
+    if not isinstance(release, str) or not _RELEASE_RE.fullmatch(release):
+        raise ValueError(f"{manifest_path} release must match YY.MM[.patch], got {release!r}")
+    for count_key in ("n_edges", "n_levels"):
+        val = manifest[count_key]
+        if type(val) is not int or val < 0:
+            raise ValueError(f"{manifest_path} {count_key} must be a non-negative int, got {val!r}")
+    sources = manifest["sources"]
+    if not isinstance(sources, list) or not all(isinstance(s, str) for s in sources) or sources != sorted(set(sources)):
+        raise ValueError(f"{manifest_path} sources must be a sorted list of unique strings")
+    if manifest["files"] != list(OPEN_CORE_VIEW_FILES):
+        raise ValueError(f"{manifest_path} files must be {list(OPEN_CORE_VIEW_FILES)!r}")
+    sha_map = manifest["sha256"]
+    if not isinstance(sha_map, dict) or set(sha_map) != set(OPEN_CORE_VIEW_FILES):
+        raise ValueError(f"{manifest_path} sha256 keys must be {sorted(OPEN_CORE_VIEW_FILES)}")
+    for name in OPEN_CORE_VIEW_FILES:
+        digest = sha_map[name]
+        if not isinstance(digest, str) or not _SHA256_RE.fullmatch(digest):
+            raise ValueError(f"{manifest_path} has invalid sha256 for {name!r}")
+    return manifest
+
+
+def _check_typed_value(table_name: str, idx: int, col: str, val: Any, ftype: pa.DataType, required: bool) -> None:
+    if val is None:
+        if required:
+            raise ValueError(f"{table_name}[{idx}].{col} is required and cannot be null")
+        return
+    if pa.types.is_floating(ftype):
+        if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(float(val)):
+            raise ValueError(f"{table_name}[{idx}].{col} must be a finite number, got {val!r}")
+        if table_name == "edges" and col == "score" and not (0.0 <= float(val) <= 1.0):
+            raise ValueError(f"{table_name}[{idx}].score out of [0, 1] bounds: {val!r}")
+        if table_name == "levels" and col == "value" and float(val) < 0.0:
+            raise ValueError(f"{table_name}[{idx}].value must be >= 0, got {val!r}")
+        return
+    if pa.types.is_integer(ftype):
+        if type(val) is not int:
+            raise ValueError(f"{table_name}[{idx}].{col} must be an integer, got {val!r}")
+        return
+    if not isinstance(val, str):
+        raise ValueError(f"{table_name}[{idx}].{col} must be a string, got {type(val).__name__}")
+
+
+def _check_open_core_rows(
+    edges: list[dict[str, Any]],
+    levels: list[dict[str, Any]],
+    view_meta: dict[str, Any],
+    allowed_sources: set[str],
+    *,
+    manifest: dict[str, Any] | None = None,
+) -> None:
+    if view_meta.get("layers") != "open_core":
+        raise ValueError(f"view_meta layers must be 'open_core', got {view_meta.get('layers')!r}")
+    if _parse_strict_nonneg_int(view_meta.get("n_edges"), "view_meta.n_edges") != len(edges):
+        raise ValueError(f"view_meta n_edges={view_meta.get('n_edges')!r} != {len(edges)}")
+    if _parse_strict_nonneg_int(view_meta.get("n_levels"), "view_meta.n_levels") != len(levels):
+        raise ValueError(f"view_meta n_levels={view_meta.get('n_levels')!r} != {len(levels)}")
+    if manifest is not None:
+        if manifest["n_edges"] != len(edges):
+            raise ValueError(f"manifest n_edges={manifest['n_edges']} != {len(edges)}")
+        if manifest["n_levels"] != len(levels):
+            raise ValueError(f"manifest n_levels={manifest['n_levels']} != {len(levels)}")
+
+    specs = (
+        ("edges", edges, SCHEMAS["assertions"], set(REQUIRED["assertions"]), "assertion_id"),
+        ("levels", levels, SCHEMAS["levels"], set(REQUIRED["levels"]), "level_id"),
+    )
+    direct_allowed = allowed_sources - {"open_targets"}
+    for table_name, rows, schema, required_cols, id_col in specs:
+        expected_cols = schema.names
+        expected_set = set(expected_cols)
+        col_types = {f.name: f.type for f in schema}
+        seen_ids: set[str] = set()
+        for idx, row in enumerate(rows):
+            if not isinstance(row, dict) or set(row) != expected_set:
+                raise ValueError(f"{table_name}[{idx}] columns do not match schema {expected_cols}")
+            for col in expected_cols:
+                _check_typed_value(table_name, idx, col, row[col], col_types[col], col in required_cols)
+            row_id = row[id_col]
+            if row_id in seen_ids:
+                raise ValueError(f"{table_name}[{idx}] duplicate {id_col}={row_id!r}")
+            seen_ids.add(row_id)
+            if row["source_tier"] not in SOURCE_TIERS:
+                raise ValueError(f"{table_name}[{idx}] unknown source_tier={row['source_tier']!r}")
+            if row["licence_layer"] != "open_core":
+                raise ValueError(
+                    f"{table_name}[{idx}] has non-open_core licence_layer={row['licence_layer']!r}; refused"
+                )
+            src = row["original_source"]
+            if src not in allowed_sources:
+                raise ValueError(
+                    f"{table_name}[{idx}] uses disallowed or unreviewed original_source={src!r}; refused"
+                )
+            if table_name == "edges":
+                detail_raw = row["source_detail"]
+                if detail_raw is not None:
+                    try:
+                        detail = json.loads(detail_raw, parse_constant=_reject_nonfinite)
+                    except ValueError as exc:
+                        raise ValueError(f"edges[{idx}].source_detail is invalid JSON: {exc}") from exc
+                    if not isinstance(detail, dict):
+                        raise ValueError(f"edges[{idx}].source_detail must decode to a JSON object")
+                else:
+                    detail = None
+                if src == "open_targets":
+                    if not isinstance(detail, dict) or not isinstance(detail.get("combines_datasources"), list):
+                        raise ValueError(f"edges[{idx}] open_targets row missing combines_datasources list")
+                    combines = detail["combines_datasources"]
+                    if not combines or not all(isinstance(ds, str) for ds in combines):
+                        raise ValueError(f"edges[{idx}] open_targets combines_datasources must be a non-empty list[str]")
+                    bad_inputs = [ds for ds in combines if ds not in direct_allowed]
+                    if bad_inputs:
+                        raise ValueError(
+                            f"edges[{idx}] open_targets combines_datasources includes non-open_core source(s): {bad_inputs}"
+                        )
+
+    meta_sources = [s for s in str(view_meta.get("sources") or "").split(",") if s]
+    bad_meta = [s for s in meta_sources if s not in allowed_sources]
+    if bad_meta:
+        raise ValueError(f"view_meta sources includes non-open_core source(s): {bad_meta}")
+    row_sources = sorted({r["original_source"] for r in edges + levels})
+    if sorted(meta_sources) != row_sources:
+        raise ValueError(f"view_meta sources {sorted(meta_sources)} != row sources {row_sources}")
+    if manifest is not None and manifest["sources"] != row_sources:
+        raise ValueError(f"manifest sources {manifest['sources']} != row sources {row_sources}")
+
+
+def _create_edges_sqlite(
+    db_path: Path,
+    edges: list[dict[str, Any]],
+    levels: list[dict[str, Any]],
+    view_meta: dict[str, Any],
+) -> None:
+    meta_rows = [(str(k), str(v)) for k, v in view_meta.items()]
+    conn = sqlite3.connect(db_path)
+    try:
+        for name, schema, rows in (("edges", SCHEMAS["assertions"], edges), ("levels", SCHEMAS["levels"], levels)):
+            cols = schema.names
+            sql_types = {
+                f.name: "REAL" if pa.types.is_floating(f.type)
+                else "INTEGER" if pa.types.is_integer(f.type) else "TEXT"
+                for f in schema
+            }
+            conn.execute(f"CREATE TABLE {name} (" + ", ".join(f"{c} {sql_types[c]}" for c in cols) + ")")
+            conn.executemany(
+                f"INSERT INTO {name} VALUES ({', '.join('?' * len(cols))})",
+                [tuple(r[c] for c in cols) for r in rows],
+            )
+        conn.execute("CREATE TABLE view_meta (key TEXT, value TEXT)")
+        conn.executemany("INSERT INTO view_meta VALUES (?, ?)", meta_rows)
+        conn.commit()
+        found = {r[0] for t in ("edges", "levels") for r in conn.execute(f"SELECT DISTINCT licence_layer FROM {t}")}
+    finally:
+        conn.close()
+    if found - {"open_core"}:
+        raise RuntimeError(f"{db_path.name} holds rows from layers {sorted(found - {'open_core'})}")
+
+
+def export_open_core_views(
+    views_dir: str | Path,
+    out_dir: str | Path,
+    *,
+    disease_id: str,
+    release: str,
+) -> dict[str, Any]:
+    """Export strictly open_core rows from edges_open_core.sqlite into plain-text UTF-8 JSON files."""
+    norm_disease = normalise_curie(disease_id)
+    if not isinstance(norm_disease, str) or not _CURIE_RE.fullmatch(norm_disease):
+        raise ValueError(f"disease_id must be a valid CURIE, got {disease_id!r}")
+    if not isinstance(release, str) or not _RELEASE_RE.fullmatch(release):
+        raise ValueError(f"release must match YY.MM[.patch], got {release!r}")
+
+    conn = _open_view(Path(views_dir), "open_core")
+    conn.row_factory = sqlite3.Row
+    try:
+        view_meta = {r["key"]: r["value"] for r in conn.execute("SELECT key, value FROM view_meta ORDER BY key")}
+        edges = [dict(r) for r in conn.execute("SELECT * FROM edges ORDER BY rowid")]
+        levels = [dict(r) for r in conn.execute("SELECT * FROM levels ORDER BY rowid")]
+    finally:
+        conn.close()
+
+    allowed = _open_core_allowed_sources()
+    _check_open_core_rows(edges, levels, view_meta, allowed)
+
+    out = prepare_out_dir(out_dir, [*OPEN_CORE_VIEW_FILES, "manifest.json"])
+    payloads = {
+        "edges_open_core.json": json.dumps(edges, ensure_ascii=False, indent=1, sort_keys=True, allow_nan=False) + "\n",
+        "levels_open_core.json": json.dumps(levels, ensure_ascii=False, indent=1, sort_keys=True, allow_nan=False) + "\n",
+        "view_meta.json": json.dumps(view_meta, ensure_ascii=False, indent=1, sort_keys=True, allow_nan=False) + "\n",
+    }
+    sha_map: dict[str, str] = {}
+    for name in OPEN_CORE_VIEW_FILES:
+        raw = payloads[name].encode("utf-8")
+        write_bytes_new(out / name, raw)
+        sha_map[name] = hashlib.sha256(raw).hexdigest()
+
+    manifest = {
+        "format": OPEN_CORE_VIEWS_FORMAT,
+        "disease_id": norm_disease,
+        "release": release,
+        "layer": "open_core",
+        "license": OPEN_CORE_VIEWS_LICENSE,
+        "sources": sorted({r["original_source"] for r in edges + levels}),
+        "n_edges": len(edges),
+        "n_levels": len(levels),
+        "files": list(OPEN_CORE_VIEW_FILES),
+        "sha256": sha_map,
+    }
+    write_bytes_new(
+        out / "manifest.json",
+        (json.dumps(manifest, ensure_ascii=False, indent=1, allow_nan=False) + "\n").encode("utf-8"),
+    )
+    return {
+        "out_dir": str(out),
+        "disease_id": norm_disease,
+        "release": release,
+        "layer": "open_core",
+        "n_edges": len(edges),
+        "n_levels": len(levels),
+        "sources": manifest["sources"],
+    }
+
+
+def materialize_open_core_views(src_dir: str | Path, out_views_dir: str | Path) -> dict[str, Any]:
+    """Build ephemeral edges_open_core.sqlite from verified plain-text open-core JSON views."""
+    src = Path(src_dir)
+    if src.is_symlink():
+        raise ValueError(f"{src} is a symlink; refused")
+    if not src.is_dir():
+        raise FileNotFoundError(f"{src} is not a directory")
+
+    manifest_path = src / "manifest.json"
+    manifest_raw = read_regular_file(manifest_path).decode("utf-8")
+    manifest = _validate_open_core_manifest(
+        json.loads(manifest_raw, parse_constant=_reject_nonfinite),
+        manifest_path,
+    )
+    expected_names = set(OPEN_CORE_VIEW_FILES)
+    sha_map = manifest["sha256"]
+
+    actual_files: set[str] = set()
+    for entry in sorted(src.iterdir(), key=lambda p: p.name):
+        if entry.is_symlink():
+            raise ValueError(f"{entry} is a symlink; refused")
+        if entry.is_dir():
+            raise ValueError(f"{entry} is an unexpected subdirectory")
+        if entry.name != "manifest.json":
+            actual_files.add(entry.name)
+    if actual_files != expected_names:
+        raise ValueError(f"{src} entries {sorted(actual_files)} != expected {sorted(expected_names)}")
+
+    parsed: dict[str, Any] = {}
+    for name in OPEN_CORE_VIEW_FILES:
+        digest = sha_map[name]
+        raw = read_regular_file(src / name)
+        actual_sha = hashlib.sha256(raw).hexdigest()
+        if actual_sha != digest:
+            raise ValueError(f"{src / name}: sha256 mismatch (expected {digest}, got {actual_sha})")
+        parsed[name] = json.loads(raw.decode("utf-8"), parse_constant=_reject_nonfinite)
+
+    edges = parsed["edges_open_core.json"]
+    levels = parsed["levels_open_core.json"]
+    view_meta = parsed["view_meta.json"]
+    if not isinstance(edges, list) or not isinstance(levels, list) or not isinstance(view_meta, dict):
+        raise ValueError(f"{src} view JSON payloads have invalid types")
+
+    _check_open_core_rows(edges, levels, view_meta, _open_core_allowed_sources(), manifest=manifest)
+
+    out = prepare_out_dir(out_views_dir, ["edges_open_core.sqlite"])
+    _create_edges_sqlite(out / "edges_open_core.sqlite", edges, levels, view_meta)
+    return {
+        "out_dir": str(out),
+        "disease_id": manifest["disease_id"],
+        "release": manifest["release"],
+        "layer": "open_core",
+        "views": {
+            "edges_open_core.sqlite": {
+                "layers": ["open_core"],
+                "licence_label": view_meta.get("licence_label"),
+                "n_edges": len(edges),
+                "n_levels": len(levels),
+            }
+        },
+    }

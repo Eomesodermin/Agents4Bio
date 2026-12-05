@@ -872,7 +872,6 @@ def test_ci_paper_gate_step3_runs_release_builder(
 ) -> None:
     """R3 B1(a): ci_paper_gate.py Step 3 runs export_site_data(..., release_dir=...) and fails loudly on build error."""
     import a4b.compiler as compiler_mod
-    import a4b.imports as imports_mod
     import a4b.site as site_mod
     import ci_paper_gate as gate
 
@@ -881,7 +880,7 @@ def test_ci_paper_gate_step3_runs_release_builder(
     shutil.copyfile(REPO_ROOT / "scripts" / "check_path_leaks.py", repo / "scripts" / "check_path_leaks.py")
     shutil.copyfile(REPO_ROOT / "LICENSE-DATA.md", repo / "LICENSE-DATA.md")
     shutil.copytree(REPO_ROOT / "schema", repo / "schema")
-    (repo / "imports" / "open_targets" / "MONDO_0001734").mkdir(parents=True)
+    (repo / "imports" / "open_targets_open_core" / "MONDO_0001734").mkdir(parents=True)
 
     stage_src = _write_v03_entry(tmp_path / "staging_src", "PMC0001099", contributor="Jane Doe")
     raw_blobs = {name: (stage_src / name).read_bytes() for name in ("paper.yaml", "experiments.yaml", "claims.yaml")}
@@ -935,8 +934,7 @@ def test_ci_paper_gate_step3_runs_release_builder(
 
     monkeypatch.setattr(gate.subprocess, "run", fake_run)
     monkeypatch.setattr(Registry, "load", classmethod(lambda cls_, *a, **kw: reg))
-    monkeypatch.setattr(imports_mod, "build_open_targets_tables", lambda *a, **kw: {})
-    monkeypatch.setattr(compiler_mod, "compile_edge_views", lambda *a, **kw: {})
+    monkeypatch.setattr(compiler_mod, "materialize_open_core_views", lambda *a, **kw: {})
     monkeypatch.setattr(site_mod, "export_site_data", wrapped_export)
     monkeypatch.setenv("SOURCE_DATE_EPOCH", "1764936000")
     monkeypatch.setenv("GITHUB_SHA", "66fb017")

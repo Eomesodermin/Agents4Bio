@@ -39,14 +39,13 @@ jobs:
         with:
           path: registry/build/registry_v1.sqlite
           key: a4b-registry-${{ hashFiles('registry/registry_v1_*.gz', 'registry/species/*.tsv.gz', 'registry/seed_terms.yaml', 'src/a4b/registry.py') }}
-      - name: Verify stored Open Targets slice checksums
-        run: python -I scripts/verify_ot_slice.py imports/open_targets/MONDO_0001734 --disease-id MONDO_0001734
-      - name: Compile Open Targets edge views and run a4b export-site-data
+      - name: Verify stored open-core Open Targets views checksums
+        run: python -I scripts/verify_ot_slice.py imports/open_targets_open_core/MONDO_0001734 --disease-id MONDO_0001734 --mode views
+      - name: Materialize open-core Open Targets edge views and run a4b export-site-data
         env:
           GH_REPO: ${{ github.repository }}
         run: |
-          a4b ot-build-tables imports/open_targets/MONDO_0001734 --out-dir _site_work/tables
-          a4b compile-edges --tables-dir _site_work/tables --out-dir _site_work/views
+          a4b ot-materialize-views imports/open_targets_open_core/MONDO_0001734 --out-dir _site_work/views
           a4b export-site-data MONDO:0001734 --papers-root papers --views-dir _site_work/views --out-dir _site_work/export --release-dir _site_work/release --github-repo "$GH_REPO"
       - name: Count open non-stale draft PRs
         env:

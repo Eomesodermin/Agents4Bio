@@ -12,7 +12,7 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = REPO_ROOT / "scripts" / "benchmark_scale.py"
-OT_SLICE = REPO_ROOT / "imports" / "open_targets" / "MONDO_0001734"
+OT_SLICE = REPO_ROOT / "tests" / "fixtures" / "kan123_open_targets_raw"
 
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 import benchmark_scale  # noqa: E402

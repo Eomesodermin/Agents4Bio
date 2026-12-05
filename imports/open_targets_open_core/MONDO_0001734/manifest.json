@@ -1,0 +1,33 @@
+{
+ "format": "open_core_views_v1",
+ "disease_id": "MONDO:0001734",
+ "release": "26.09",
+ "layer": "open_core",
+ "license": "per-source open_core terms (see view_meta.licence_label and LICENSE-DATA.md)",
+ "sources": [
+  "DICE",
+  "aact",
+  "ema",
+  "eva",
+  "eva_somatic",
+  "gtex",
+  "impc",
+  "open_targets",
+  "orphanet",
+  "pmda",
+  "uniprot_literature",
+  "uniprot_variants"
+ ],
+ "n_edges": 788,
+ "n_levels": 1650,
+ "files": [
+  "edges_open_core.json",
+  "levels_open_core.json",
+  "view_meta.json"
+ ],
+ "sha256": {
+  "edges_open_core.json": "871f0b4ff3bfcdbdd9520e2bda59b237d2c493e19d4f82d82894786ea9464a48",
+  "levels_open_core.json": "2840fbf2ff4d6f6d3a1a0de9b6b4c78b9a5700f7d68a4257dbd39fb9bc730187",
+  "view_meta.json": "3893091680a8124d2ff8c4f7ce8521914b3bbf2633fc590cd8965d86a20c502d"
+ }
+}

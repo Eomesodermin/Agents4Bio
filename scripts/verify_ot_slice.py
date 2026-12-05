@@ -8,6 +8,7 @@ project dependencies. Refuses symlinks, missing files, unexpected files, and che
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import os
@@ -35,6 +36,92 @@ SIGNATURE_KEYS = (
     "requests",
     "sha256",
 )
+OPEN_CORE_VIEWS_FORMAT = "open_core_views_v1"
+OPEN_CORE_VIEW_FILES = ("edges_open_core.json", "levels_open_core.json", "view_meta.json")
+OPEN_CORE_VIEWS_LICENSE = (
+    "per-source open_core terms (see view_meta.licence_label and LICENSE-DATA.md)"
+)
+OPEN_CORE_MANIFEST_KEYS = frozenset({
+    "format",
+    "disease_id",
+    "release",
+    "layer",
+    "license",
+    "sources",
+    "n_edges",
+    "n_levels",
+    "files",
+    "sha256",
+})
+VIEWS_SIGNATURE_KEYS = (
+    "format",
+    "disease_id",
+    "release",
+    "layer",
+    "license",
+    "sources",
+    "n_edges",
+    "n_levels",
+    "files",
+    "sha256",
+)
+CURIE_RE = re.compile(r"^[A-Za-z][A-Za-z0-9]*:[A-Za-z0-9]+$")
+RELEASE_RE = re.compile(r"^[0-9]{2}\.[0-9]{2}(?:\.[0-9]+)?$")
+DIGITS_RE = re.compile(r"^[0-9]+$")
+LICENCE_TABLE = Path(__file__).resolve().parents[1] / "src" / "a4b" / "open_targets_sources.tsv"
+FORBIDDEN_NON_OPEN_CORE_SOURCES = frozenset({
+    "genomics_england",
+    "cancer_gene_census",
+    "gene2phenotype",
+    "europepmc",
+    "clinical_precedence",
+    "tabula_sapiens",
+    "pride",
+    "ttd",
+    "chembl",
+})
+
+
+def _reject_nonfinite(constant: str) -> Any:
+    raise ValueError(f"non-finite JSON constant {constant!r} is not allowed")
+
+
+def _parse_strict_nonneg_int(val: Any, label: str) -> int:
+    if type(val) is int:
+        if val < 0:
+            raise ValueError(f"{label} must be >= 0, got {val!r}")
+        return val
+    if isinstance(val, str) and DIGITS_RE.fullmatch(val):
+        return int(val)
+    raise ValueError(f"{label} must be a non-negative integer, got {val!r}")
+
+
+def _normalise_curie(raw: str) -> str:
+    m = re.fullmatch(r"([A-Za-z][A-Za-z0-9]*)_(\w+)", raw)
+    return f"{m.group(1)}:{m.group(2)}" if m else raw
+
+
+def _open_core_source_sets() -> tuple[set[str], set[str]]:
+    tsv = Path(LICENCE_TABLE)
+    if tsv.is_symlink():
+        raise ValueError(f"Open Targets licence table {tsv} is a symlink; refused")
+    if not tsv.is_file():
+        raise FileNotFoundError(f"required Open Targets licence table is missing: {tsv}")
+    allowed: set[str] = set()
+    forbidden: set[str] = set(FORBIDDEN_NON_OPEN_CORE_SOURCES)
+    text = _read_regular_file(tsv).decode("utf-8")
+    reader = csv.DictReader(text.splitlines(), delimiter="\t")
+    if not reader.fieldnames or "source_id" not in reader.fieldnames or "licence_layer" not in reader.fieldnames:
+        raise ValueError(f"Open Targets licence table {tsv} missing required columns")
+    for row in reader:
+        sid = row["source_id"]
+        if row["licence_layer"] == "open_core":
+            allowed.add(sid)
+        else:
+            forbidden.add(sid.lower())
+    if not allowed:
+        raise ValueError(f"Open Targets licence table {tsv} lists zero open_core sources")
+    return allowed, forbidden
 
 
 def _read_regular_file(path: Path) -> bytes:
@@ -124,8 +211,162 @@ def _validate_manifest(manifest: Any, slice_dir: Path, disease_id: str | None) -
     return manifest
 
 
-def verify_ot_slice(slice_dir: str | Path, *, disease_id: str | None = None) -> dict[str, Any]:
+def _validate_views_manifest(manifest: Any, views_dir: Path, disease_id: str | None) -> dict[str, Any]:
+    manifest_path = views_dir / "manifest.json"
+    if not isinstance(manifest, dict):
+        raise ValueError(f"{manifest_path} must contain a JSON object")
+    missing_keys = sorted(OPEN_CORE_MANIFEST_KEYS - set(manifest))
+    extra_keys = sorted(set(manifest) - OPEN_CORE_MANIFEST_KEYS)
+    if missing_keys:
+        raise ValueError(f"{manifest_path} missing required key(s): {missing_keys}")
+    if extra_keys:
+        raise ValueError(f"{manifest_path} contains unexpected top-level key(s): {extra_keys}")
+    if manifest["format"] != OPEN_CORE_VIEWS_FORMAT:
+        raise ValueError(
+            f"{manifest_path} format is {manifest['format']!r}, expected {OPEN_CORE_VIEWS_FORMAT!r}"
+        )
+    if manifest["layer"] != "open_core":
+        raise ValueError(f"{manifest_path} layer is {manifest['layer']!r}, expected 'open_core'")
+    if manifest["license"] != OPEN_CORE_VIEWS_LICENSE:
+        raise ValueError(
+            f"{manifest_path} license must be {OPEN_CORE_VIEWS_LICENSE!r}, got {manifest['license']!r}"
+        )
+    raw_did = manifest["disease_id"]
+    if not isinstance(raw_did, str) or not CURIE_RE.fullmatch(raw_did):
+        raise ValueError(f"{manifest_path} disease_id must be a valid CURIE, got {raw_did!r}")
+    if disease_id is not None:
+        if not isinstance(disease_id, str) or _normalise_curie(raw_did) != _normalise_curie(disease_id):
+            raise ValueError(
+                f"{manifest_path} disease_id is {raw_did!r}, expected {disease_id!r}"
+            )
+    release = manifest["release"]
+    if not isinstance(release, str) or not RELEASE_RE.fullmatch(release):
+        raise ValueError(f"{manifest_path} release must match YY.MM[.patch], got {release!r}")
+    for count_key in ("n_edges", "n_levels"):
+        val = manifest[count_key]
+        if type(val) is not int or val < 0:
+            raise ValueError(f"{manifest_path} {count_key} must be a non-negative int, got {val!r}")
+    sources = manifest["sources"]
+    if not isinstance(sources, list) or not all(isinstance(s, str) for s in sources) or sources != sorted(set(sources)):
+        raise ValueError(f"{manifest_path} sources must be a sorted list of unique strings")
+    files = manifest["files"]
+    sha_map = manifest["sha256"]
+    if files != list(OPEN_CORE_VIEW_FILES):
+        raise ValueError(f"{manifest_path} files must be exactly {list(OPEN_CORE_VIEW_FILES)}")
+    if not isinstance(sha_map, dict) or set(sha_map) != set(OPEN_CORE_VIEW_FILES):
+        raise ValueError(f"{manifest_path} sha256 keys {sorted(sha_map) if isinstance(sha_map, dict) else sha_map!r} != {sorted(OPEN_CORE_VIEW_FILES)}")
+    for name, digest in sha_map.items():
+        if not isinstance(digest, str) or not SHA256_HEX_RE.fullmatch(digest):
+            raise ValueError(f"{manifest_path} has invalid sha256 digest for {name!r}")
+    return manifest
+
+
+def _scan_dir_regular_files(root: Path) -> set[str]:
+    actual_files: set[str] = set()
+    for entry in sorted(root.iterdir(), key=lambda p: p.name):
+        if entry.is_symlink():
+            raise ValueError(f"{entry} is a symlink; refused")
+        if entry.is_dir():
+            raise ValueError(f"{entry} is an unexpected subdirectory")
+        if entry.name == "manifest.json":
+            continue
+        actual_files.add(entry.name)
+    return actual_files
+
+
+def _verify_views_payloads(
+    root: Path,
+    manifest: dict[str, Any],
+    parsed: dict[str, Any],
+    total_bytes: int,
+) -> dict[str, Any]:
+    edges = parsed["edges_open_core.json"]
+    levels = parsed["levels_open_core.json"]
+    view_meta = parsed["view_meta.json"]
+    if not isinstance(edges, list) or not isinstance(levels, list) or not isinstance(view_meta, dict):
+        raise ValueError(f"{root}: invalid JSON structure in open-core view files")
+    if view_meta.get("layers") != "open_core":
+        raise ValueError(f"{root / 'view_meta.json'}: layers must be 'open_core', got {view_meta.get('layers')!r}")
+    if _parse_strict_nonneg_int(view_meta.get("n_edges"), "view_meta.n_edges") != len(edges):
+        raise ValueError(f"{root / 'view_meta.json'}: n_edges mismatch ({view_meta.get('n_edges')!r} != {len(edges)})")
+    if _parse_strict_nonneg_int(view_meta.get("n_levels"), "view_meta.n_levels") != len(levels):
+        raise ValueError(f"{root / 'view_meta.json'}: n_levels mismatch ({view_meta.get('n_levels')!r} != {len(levels)})")
+    if manifest["n_edges"] != len(edges):
+        raise ValueError(f"{root / 'manifest.json'}: n_edges mismatch ({manifest['n_edges']} != {len(edges)})")
+    if manifest["n_levels"] != len(levels):
+        raise ValueError(f"{root / 'manifest.json'}: n_levels mismatch ({manifest['n_levels']} != {len(levels)})")
+
+    allowed_sources, forbidden_lower = _open_core_source_sets()
+    direct_allowed = allowed_sources - {"open_targets"}
+    row_sources: set[str] = set()
+    for table_name, rows in (("edges_open_core.json", edges), ("levels_open_core.json", levels)):
+        for idx, row in enumerate(rows):
+            if not isinstance(row, dict):
+                raise ValueError(f"{root / table_name}[{idx}] must be a JSON object")
+            if row.get("licence_layer") != "open_core":
+                raise ValueError(
+                    f"{root / table_name}[{idx}] has non-open_core licence_layer={row.get('licence_layer')!r}; refused"
+                )
+            src = row.get("original_source")
+            if not isinstance(src, str) or src.lower() in forbidden_lower or src not in allowed_sources:
+                raise ValueError(
+                    f"{root / table_name}[{idx}] uses disallowed or non-open_core source {src!r}; refused"
+                )
+            row_sources.add(src)
+            if table_name == "edges_open_core.json" and src == "open_targets":
+                detail_raw = row.get("source_detail")
+                if not isinstance(detail_raw, str):
+                    raise ValueError(f"{root / table_name}[{idx}] open_targets row missing source_detail string")
+                try:
+                    detail = json.loads(detail_raw, parse_constant=_reject_nonfinite)
+                except ValueError as exc:
+                    raise ValueError(f"{root / table_name}[{idx}].source_detail invalid JSON: {exc}") from exc
+                if not isinstance(detail, dict) or not isinstance(detail.get("combines_datasources"), list):
+                    raise ValueError(f"{root / table_name}[{idx}] open_targets row missing combines_datasources list")
+                combines = detail["combines_datasources"]
+                if not combines or not all(isinstance(ds, str) for ds in combines):
+                    raise ValueError(
+                        f"{root / table_name}[{idx}] open_targets combines_datasources must be a non-empty list[str]"
+                    )
+                bad_inputs = [ds for ds in combines if ds.lower() in forbidden_lower or ds not in direct_allowed]
+                if bad_inputs:
+                    raise ValueError(
+                        f"{root / table_name}[{idx}] open_targets combines_datasources includes non-open_core source(s): {bad_inputs}"
+                    )
+
+    meta_sources = [s for s in str(view_meta.get("sources") or "").split(",") if s]
+    bad_meta = [s for s in meta_sources if s.lower() in forbidden_lower or s not in allowed_sources]
+    if bad_meta:
+        raise ValueError(f"{root / 'view_meta.json'} includes disallowed source(s): {bad_meta}")
+    sorted_rows = sorted(row_sources)
+    if sorted(meta_sources) != sorted_rows:
+        raise ValueError(f"{root / 'view_meta.json'} sources {sorted(meta_sources)} != row sources {sorted_rows}")
+    if manifest["sources"] != sorted_rows:
+        raise ValueError(f"{root / 'manifest.json'} sources {manifest['sources']} != row sources {sorted_rows}")
+
+    return {
+        "slice_dir": str(root),
+        "format": OPEN_CORE_VIEWS_FORMAT,
+        "disease_id": manifest["disease_id"],
+        "release": manifest["release"],
+        "layer": manifest["layer"],
+        "file_count": len(OPEN_CORE_VIEW_FILES),
+        "total_bytes": total_bytes,
+        "n_edges": len(edges),
+        "n_levels": len(levels),
+        "sources": sorted_rows,
+    }
+
+
+def verify_ot_slice(
+    slice_dir: str | Path,
+    *,
+    disease_id: str | None = None,
+    mode: str = "auto",
+) -> dict[str, Any]:
     """Verify every file in slice_dir matches manifest.json SHA-256 checksums with no missing/extra entries."""
+    if mode not in ("auto", "raw", "views"):
+        raise ValueError(f"mode must be 'auto', 'raw', or 'views', got {mode!r}")
     root = Path(slice_dir)
     if root.is_symlink():
         raise ValueError(f"{root} is a symlink; refused")
@@ -139,22 +380,23 @@ def verify_ot_slice(slice_dir: str | Path, *, disease_id: str | None = None) -> 
         raise FileNotFoundError(f"{manifest_path} is missing")
     try:
         manifest_raw = _read_regular_file(manifest_path).decode("utf-8")
-        manifest_doc = json.loads(manifest_raw)
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        manifest_doc = json.loads(manifest_raw, parse_constant=_reject_nonfinite)
+    except (UnicodeDecodeError, ValueError) as exc:
         raise ValueError(f"{manifest_path} is not valid UTF-8 JSON: {exc}") from exc
 
-    manifest = _validate_manifest(manifest_doc, root, disease_id)
-    expected: dict[str, str] = manifest["sha256"]
+    is_views_manifest = isinstance(manifest_doc, dict) and manifest_doc.get("format") == OPEN_CORE_VIEWS_FORMAT
+    if mode == "views" and not is_views_manifest:
+        raise ValueError(f"{manifest_path} is not an {OPEN_CORE_VIEWS_FORMAT!r} manifest")
+    if mode == "raw" and is_views_manifest:
+        raise ValueError(f"{manifest_path} is an {OPEN_CORE_VIEWS_FORMAT!r} manifest, expected raw slice")
 
-    actual_files: set[str] = set()
-    for entry in sorted(root.iterdir(), key=lambda p: p.name):
-        if entry.is_symlink():
-            raise ValueError(f"{entry} is a symlink; refused")
-        if entry.is_dir():
-            raise ValueError(f"{entry} is an unexpected subdirectory")
-        if entry.name == "manifest.json":
-            continue
-        actual_files.add(entry.name)
+    manifest = (
+        _validate_views_manifest(manifest_doc, root, disease_id)
+        if is_views_manifest
+        else _validate_manifest(manifest_doc, root, disease_id)
+    )
+    expected: dict[str, str] = manifest["sha256"]
+    actual_files = _scan_dir_regular_files(root)
 
     expected_names = set(expected)
     missing = sorted(expected_names - actual_files)
@@ -165,6 +407,7 @@ def verify_ot_slice(slice_dir: str | Path, *, disease_id: str | None = None) -> 
         raise ValueError(f"{root}: unexpected extra file(s) not in manifest.json: {extra[:10]}")
 
     total_bytes = 0
+    parsed_views: dict[str, Any] = {}
     for name in sorted(expected_names):
         data = _read_regular_file(root / name)
         total_bytes += len(data)
@@ -173,6 +416,14 @@ def verify_ot_slice(slice_dir: str | Path, *, disease_id: str | None = None) -> 
             raise ValueError(
                 f"{root / name}: sha256 mismatch (expected {expected[name]}, got {actual_sha})"
             )
+        if is_views_manifest:
+            try:
+                parsed_views[name] = json.loads(data.decode("utf-8"), parse_constant=_reject_nonfinite)
+            except (UnicodeDecodeError, ValueError) as exc:
+                raise ValueError(f"{root / name} is not valid UTF-8 JSON: {exc}") from exc
+
+    if is_views_manifest:
+        return _verify_views_payloads(root, manifest, parsed_views, total_bytes)
 
     return {
         "slice_dir": str(root),
@@ -185,22 +436,29 @@ def verify_ot_slice(slice_dir: str | Path, *, disease_id: str | None = None) -> 
 
 
 def _slice_signature(manifest: dict[str, Any]) -> dict[str, Any]:
-    return {k: manifest.get(k) for k in SIGNATURE_KEYS}
+    keys = VIEWS_SIGNATURE_KEYS if manifest.get("format") == OPEN_CORE_VIEWS_FORMAT else SIGNATURE_KEYS
+    return {k: manifest.get(k) for k in keys}
 
 
-def sync_ot_slice(src_dir: str | Path, dest_dir: str | Path, *, disease_id: str | None = None) -> dict[str, Any]:
-    """Verify a freshly fetched slice and update dest_dir atomically only if content or metadata changed."""
+def sync_ot_slice(
+    src_dir: str | Path,
+    dest_dir: str | Path,
+    *,
+    disease_id: str | None = None,
+    mode: str = "auto",
+) -> dict[str, Any]:
+    """Verify a freshly fetched slice or views dir and update dest_dir atomically only if content changed."""
     src = Path(src_dir)
     dest = Path(dest_dir)
     if dest.is_symlink():
         raise ValueError(f"{dest} is a symlink; refused")
 
-    src_summary = verify_ot_slice(src, disease_id=disease_id)
+    src_summary = verify_ot_slice(src, disease_id=disease_id, mode=mode)
     src_manifest = json.loads(_read_regular_file(src / "manifest.json").decode("utf-8"))
 
     if dest.exists():
         try:
-            verify_ot_slice(dest, disease_id=disease_id)
+            verify_ot_slice(dest, disease_id=disease_id, mode=mode)
             dest_manifest = json.loads(_read_regular_file(dest / "manifest.json").decode("utf-8"))
         except (ValueError, FileNotFoundError):
             dest_manifest = None
@@ -222,8 +480,8 @@ def sync_ot_slice(src_dir: str | Path, dest_dir: str | Path, *, disease_id: str 
             recomputed_sha[name] = hashlib.sha256(data).hexdigest()
         updated_manifest = dict(src_manifest)
         updated_manifest["sha256"] = recomputed_sha
-        (stage_dir / "manifest.json").write_text(json.dumps(updated_manifest, indent=1), encoding="utf-8")
-        verify_ot_slice(stage_dir, disease_id=disease_id)
+        (stage_dir / "manifest.json").write_text(json.dumps(updated_manifest, indent=1) + "\n", encoding="utf-8")
+        verify_ot_slice(stage_dir, disease_id=disease_id, mode=mode)
 
         if dest.exists():
             backup_dir = dest.parent / f".{dest.name}.old.{os.getpid()}"
@@ -241,24 +499,25 @@ def sync_ot_slice(src_dir: str | Path, dest_dir: str | Path, *, disease_id: str 
         if stage_dir.exists():
             shutil.rmtree(stage_dir)
 
-    final_summary = verify_ot_slice(dest, disease_id=disease_id)
+    final_summary = verify_ot_slice(dest, disease_id=disease_id, mode=mode)
     return {**final_summary, "changed": True}
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("slice_dir", type=Path, help="Stored Open Targets slice directory containing manifest.json")
-    ap.add_argument("--disease-id", help="Expected disease_id in manifest.json (e.g. MONDO_0001734)")
-    ap.add_argument("--sync-from", type=Path, help="Verify source slice dir and sync to slice_dir if changed")
+    ap.add_argument("slice_dir", type=Path, help="Stored Open Targets slice or views directory containing manifest.json")
+    ap.add_argument("--disease-id", help="Expected disease_id in manifest.json (e.g. MONDO_0001734 or MONDO:0001734)")
+    ap.add_argument("--mode", choices=("auto", "raw", "views"), default="auto", help="Verification mode")
+    ap.add_argument("--sync-from", type=Path, help="Verify source slice/views dir and sync to slice_dir if changed")
     ap.add_argument("--github-output", type=Path, help="Append changed and release outputs for GitHub Actions")
     ap.add_argument("--json", action="store_true", help="Print verification summary as JSON")
     args = ap.parse_args(argv)
 
     try:
         if args.sync_from is not None:
-            summary = sync_ot_slice(args.sync_from, args.slice_dir, disease_id=args.disease_id)
+            summary = sync_ot_slice(args.sync_from, args.slice_dir, disease_id=args.disease_id, mode=args.mode)
         else:
-            summary = verify_ot_slice(args.slice_dir, disease_id=args.disease_id)
+            summary = verify_ot_slice(args.slice_dir, disease_id=args.disease_id, mode=args.mode)
     except (ValueError, FileNotFoundError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1

@@ -1186,27 +1186,27 @@ def _stage_and_check_entry(
                 view_entry(target_dir, reg=reg, repo_root=repo_root)
                 rows, years, left_out = claims_map_input(repo_root / "papers", reg)
                 claims_map(rows, years, left_out, reg)
-                ot_slice = repo_root / "imports" / "open_targets" / "MONDO_0001734"
-                if ot_slice.is_dir():
-                    from a4b.compiler import compile_edge_views
-                    from a4b.imports import build_open_targets_tables
-                    from a4b.site import export_site_data
-
-                    tables_dir = Path(stage_tmp) / "tables"
-                    views_dir = Path(stage_tmp) / "views"
-                    export_dir = Path(stage_tmp) / "export"
-                    release_dir = Path(stage_tmp) / "release"
-                    build_open_targets_tables(ot_slice, tables_dir)
-                    compile_edge_views(tables_dir, views_dir)
-                    export_site_data(
-                        ["MONDO:0001734"],
-                        repo_root / "papers",
-                        views_dir,
-                        export_dir,
-                        reg=reg,
-                        release_dir=release_dir,
-                        repo_root=repo_root,
+                ot_views_src = repo_root / "imports" / "open_targets_open_core" / "MONDO_0001734"
+                if not ot_views_src.is_dir():
+                    raise FileNotFoundError(
+                        f"missing open-core Open Targets views directory: {ot_views_src}"
                     )
+                from a4b.compiler import materialize_open_core_views
+                from a4b.site import export_site_data
+
+                views_dir = Path(stage_tmp) / "views"
+                export_dir = Path(stage_tmp) / "export"
+                release_dir = Path(stage_tmp) / "release"
+                materialize_open_core_views(ot_views_src, views_dir)
+                export_site_data(
+                    ["MONDO:0001734"],
+                    repo_root / "papers",
+                    views_dir,
+                    export_dir,
+                    reg=reg,
+                    release_dir=release_dir,
+                    repo_root=repo_root,
+                )
             except Exception as exc:
                 return None, [f"site export dry-run failed ({type(exc).__name__}: {exc})"]
 

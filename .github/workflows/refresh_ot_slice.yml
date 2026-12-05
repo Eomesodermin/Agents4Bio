@@ -1,5 +1,6 @@
-# Weekly refresh of the stored, checksummed Open Targets slice (imports/open_targets/MONDO_0001734).
-# Opens or updates a pull request targeting main when upstream data changes; never pushes directly to main.
+# Weekly refresh of the stored, checksummed open-core Open Targets views (imports/open_targets_open_core/MONDO_0001734).
+# Split into an unprivileged build job (contents: read) and a stdlib-only open-pr job (contents/pull-requests: write)
+# so third-party package installs never run with write tokens. Never stores raw Open Targets files in git.
 name: Refresh Open Targets slice
 
 on:
@@ -14,13 +15,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  refresh:
+  build:
     if: github.repository == 'Harlan144/Agents4Bio' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
+    outputs:
+      changed: ${{ steps.sync.outputs.changed }}
+      release: ${{ steps.sync.outputs.release }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -28,7 +31,8 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.13"
-      - name: Fetch fresh Open Targets slice (3 tries)
+      - run: pip install -e ".[datasets]"
+      - name: Fetch fresh Open Targets slice into temp dir (3 tries)
         run: |
           rm -rf _ot_fetch
           for attempt in 1 2 3; do
@@ -43,48 +47,89 @@ jobs:
             sleep 10
           done
       - id: sync
-        name: Update manifest checksums and verify stored slice
+        name: Compile open_core JSON views and check for changes
         run: |
           FETCHED_RAW="$(ls -d _ot_fetch/*/MONDO_0001734/raw | head -n 1)"
           if [ -z "$FETCHED_RAW" ]; then
             echo "Fetched Open Targets raw directory missing" >&2
             exit 1
           fi
-          python -I scripts/verify_ot_slice.py imports/open_targets/MONDO_0001734 \
-            --sync-from "$FETCHED_RAW" \
+          rm -rf _ot_work
+          python -I scripts/verify_ot_slice.py "$FETCHED_RAW" --disease-id MONDO_0001734 --mode raw
+          OT_REL="$(python -I scripts/verify_ot_slice.py "$FETCHED_RAW" --disease-id MONDO_0001734 --mode raw --json | python -I -c 'import json,sys; print(json.load(sys.stdin)["release"])')"
+          a4b ot-build-tables "$FETCHED_RAW" --out-dir _ot_work/tables
+          a4b compile-edges --tables-dir _ot_work/tables --out-dir _ot_work/views --combine open_core
+          a4b ot-export-open-core-views --views-dir _ot_work/views --out-dir _ot_work/open_core_json --disease-id MONDO_0001734 --release "$OT_REL"
+          python -I scripts/verify_ot_slice.py imports/open_targets_open_core/MONDO_0001734 \
+            --sync-from _ot_work/open_core_json \
             --disease-id MONDO_0001734 \
+            --mode views \
             --github-output "$GITHUB_OUTPUT"
-      - name: Check refreshed Open Targets slice for path leaks
+          rm -rf _ot_fetch _ot_work
+      - name: Upload verified open-core views bundle
         if: steps.sync.outputs.changed == 'true'
-        run: python -I scripts/check_path_leaks.py imports/open_targets/MONDO_0001734 --fail-on-unlisted-skips
-      - name: Open or update pull request when slice changed
-        if: steps.sync.outputs.changed == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: open-core-views-bundle
+          path: imports/open_targets_open_core/MONDO_0001734/
+          if-no-files-found: error
+          retention-days: 1
+
+  open-pr:
+    if: github.repository == 'Harlan144/Agents4Bio' && github.ref == 'refs/heads/main' && needs.build.outputs.changed == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: open-core-views-bundle
+          path: _open_core_bundle
+      - name: Verify and sync open-core views (stdlib-only) and check path leaks
+        run: |
+          python -I scripts/verify_ot_slice.py _open_core_bundle --disease-id MONDO_0001734 --mode views
+          python -I scripts/verify_ot_slice.py imports/open_targets_open_core/MONDO_0001734 \
+            --sync-from _open_core_bundle \
+            --disease-id MONDO_0001734 \
+            --mode views
+          rm -rf _open_core_bundle
+          python -I scripts/check_path_leaks.py imports/open_targets_open_core/MONDO_0001734 --fail-on-unlisted-skips
+      - name: Open or update pull request when views changed
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          OT_RELEASE: ${{ steps.sync.outputs.release }}
+          OT_RELEASE: ${{ needs.build.outputs.release }}
         run: |
           BRANCH="chore/refresh-ot-slice-MONDO_0001734"
           if [ "$BRANCH" = "main" ]; then
             echo "Refusing to push directly to main" >&2
             exit 1
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B "$BRANCH"
-          git add imports/open_targets/MONDO_0001734
-          if git diff --cached --quiet; then
+          git -c core.hooksPath=/dev/null config user.name "github-actions[bot]"
+          git -c core.hooksPath=/dev/null config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -c core.hooksPath=/dev/null checkout -B "$BRANCH"
+          git -c core.hooksPath=/dev/null add imports/open_targets_open_core/MONDO_0001734
+          if git -c core.hooksPath=/dev/null diff --cached --quiet; then
             echo "No staged changes to commit."
             exit 0
           fi
-          git commit -m "Refresh Open Targets MONDO_0001734 slice (${OT_RELEASE})"
+          git -c core.hooksPath=/dev/null commit --no-verify -m "Refresh Open Targets MONDO_0001734 open-core views (${OT_RELEASE})"
           AUTH_HEADER="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH_HEADER}" \
+          git -c core.hooksPath=/dev/null -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH_HEADER}" \
             fetch origin "$BRANCH" || true
-          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH_HEADER}" \
+          git -c core.hooksPath=/dev/null -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH_HEADER}" \
             push --force-with-lease origin "HEAD:refs/heads/${BRANCH}"
-          TITLE="Refresh Open Targets MONDO_0001734 slice (release ${OT_RELEASE})"
-          BODY="Automated weekly refresh of the stored, checksummed Open Targets slice under \`imports/open_targets/MONDO_0001734/\` (release \`${OT_RELEASE}\`, verified with \`scripts/verify_ot_slice.py\`)."
+          TITLE="Refresh Open Targets MONDO_0001734 open-core views (release ${OT_RELEASE})"
+          BODY="Automated weekly refresh of the stored, checksummed open-core Open Targets views under \`imports/open_targets_open_core/MONDO_0001734/\` (release \`${OT_RELEASE}\`, verified with \`scripts/verify_ot_slice.py --mode views\`; no raw Open Targets files stored)."
           EXISTING_PR="$(gh pr list --repo "$GH_REPO" --state open --head "$BRANCH" --base main --json number --jq '.[0].number // empty')"
           if [ -n "$EXISTING_PR" ]; then
             gh pr edit "$EXISTING_PR" --repo "$GH_REPO" --title "$TITLE" --body "$BODY"

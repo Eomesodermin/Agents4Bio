@@ -149,6 +149,22 @@ def main(argv: list[str] | None = None) -> int:
     p_ce.add_argument("--combine", nargs="+", choices=LAYERS, default=None,
                       help="Also write edges_combined.sqlite from these layers, labelled with the most restrictive")
 
+    p_mv_ot = sub.add_parser(
+        "ot-materialize-views",
+        help="Materialize ephemeral edges_open_core.sqlite from plain-text open-core Open Targets JSON views",
+    )
+    p_mv_ot.add_argument("src_dir")
+    p_mv_ot.add_argument("--out-dir", required=True)
+
+    p_ev_ot = sub.add_parser(
+        "ot-export-open-core-views",
+        help="Export strictly open_core rows from edges_open_core.sqlite to plain-text JSON views",
+    )
+    p_ev_ot.add_argument("--views-dir", required=True)
+    p_ev_ot.add_argument("--out-dir", required=True)
+    p_ev_ot.add_argument("--disease-id", required=True)
+    p_ev_ot.add_argument("--release", required=True)
+
     p_dq = sub.add_parser("disease-query", help="Genes, drugs and expression for one disease from one edges view")
     p_dq.add_argument("disease_id")
     p_dq.add_argument("--views-dir", required=True)
@@ -372,6 +388,24 @@ def _dispatch(args: argparse.Namespace) -> int:
         compiler = import_datasets_module("a4b.compiler", "a4b compile-edges")
         print(json.dumps(compiler.compile_edge_views(args.tables_dir, args.out_dir, args.contributed, args.combine),
                          indent=2))
+        return 0
+
+    if args.cmd == "ot-materialize-views":
+        compiler = import_datasets_module("a4b.compiler", "a4b ot-materialize-views")
+        print(json.dumps(compiler.materialize_open_core_views(args.src_dir, args.out_dir), indent=2))
+        return 0
+
+    if args.cmd == "ot-export-open-core-views":
+        compiler = import_datasets_module("a4b.compiler", "a4b ot-export-open-core-views")
+        print(json.dumps(
+            compiler.export_open_core_views(
+                args.views_dir,
+                args.out_dir,
+                disease_id=args.disease_id,
+                release=args.release,
+            ),
+            indent=2,
+        ))
         return 0
 
     if args.cmd == "disease-query":

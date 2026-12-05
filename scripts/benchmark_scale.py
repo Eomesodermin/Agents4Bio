@@ -28,7 +28,7 @@ from typing import Any
 import yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OT_DIR = REPO_ROOT / "imports" / "open_targets" / "MONDO_0001734"
+DEFAULT_OT_DIR = REPO_ROOT / "tests" / "fixtures" / "kan123_open_targets_raw"
 DEFAULT_DISEASE = "MONDO:0001734"
 
 PINNED_IDS = {
@@ -753,7 +753,7 @@ def main(argv: list[str] | None = None) -> int:
         "--ot-dir",
         type=Path,
         default=DEFAULT_OT_DIR,
-        help="Open Targets slice directory for export-site-data (default: imports/open_targets/MONDO_0001734).",
+        help="Open Targets slice directory for export-site-data (default: tests/fixtures/kan123_open_targets_raw).",
     )
     parser.add_argument(
         "--check-sample",

@@ -693,7 +693,7 @@ def test_export_site_data_exports_v03_entries_with_zero_exclusions_and_counts_po
 
     papers_root = tmp_path / "papers"
     shutil.copytree(V03_ENTRY, papers_root / "PMC0000" / "PMC0000003")
-    build_open_targets_tables(REPO_ROOT / "imports" / "open_targets" / "MONDO_0001734", tmp_path / "tables")
+    build_open_targets_tables(REPO_ROOT / "tests" / "fixtures" / "kan123_open_targets_raw", tmp_path / "tables")
     views_dir = tmp_path / "views"
     compile_edge_views(tmp_path / "tables", views_dir, combine=["open_core", "share_alike"])
     out_dir = tmp_path / "export"
