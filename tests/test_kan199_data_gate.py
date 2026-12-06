@@ -8,7 +8,6 @@ from pathlib import Path
 import socket
 import subprocess
 import sys
-import tempfile
 from typing import Any
 import zipfile
 
@@ -24,7 +23,6 @@ from a4b.data_tables import (  # noqa: E402
     DATA_SCHEMA_VERSION,
     canonical_json_sha256,
     ingest_table,
-    recompute_data_dir,
     reproduce_data_entry,
 )
 
@@ -47,31 +45,10 @@ def supplement_package(files: dict[str, bytes] | None = None) -> bytes:
     return buf.getvalue()
 
 
-def make_recomputer(package: bytes | None = None):
-    """A gate recomputer that runs `recompute_data_dir` in-process against a stub package (no network)."""
-    def recomputer(repo_root: Path, data_bytes: bytes, holder_id: int) -> dict[str, Any]:
-        with tempfile.TemporaryDirectory() as td:
-            (Path(td) / "data.yaml").write_bytes(data_bytes)
-            return recompute_data_dir(
-                td, holder_id, fetcher=lambda pid: package or supplement_package(),
-                feature_map=SYNTHETIC_FEATURE_MAP, repo_root=REPO_ROOT,
-            )
-    return recomputer
-
-
 @pytest.fixture(autouse=True)
 def data_auto_merge_on(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(gate, "DATA_AUTO_MERGE", True)
     monkeypatch.setattr(gate, "REPRODUCTION_AUTO_MERGE", True)
-    monkeypatch.setattr(gate, "DATA_RECOMPUTER", make_recomputer())
-    real_run_merge = gate.run_merge
-
-    def run_merge_after_recompute(api: Any, repo_root: Path, pr: int, sha: str, event: str, **kw: Any) -> Any:
-        kw.setdefault("recomputed_sha", sha)
-        kw.setdefault("recomputed_blob", gate._main_data_blob(repo_root, FOLDER))
-        return real_run_merge(api, repo_root, pr, sha, event, **kw)
-
-    monkeypatch.setattr(gate, "run_merge", run_merge_after_recompute)
 
 
 @pytest.fixture(autouse=True)

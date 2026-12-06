@@ -23,7 +23,6 @@ from test_kan199_data_gate import (  # noqa: E402
     FakeGitHubAPI as DataFakeAPI,
     _fake_stage_with_data,
     _make_bare_pr_remote,
-    make_recomputer,
     _sample_core_blobs,
     _sample_data_bytes,
     _sample_repro_bytes,
@@ -299,7 +298,6 @@ def test_data_prs_end_in_flag_and_merge_refuses(tmp_path: Path, monkeypatch: pyt
 def test_data_prs_merge_only_when_constant_is_true(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, kind: str) -> None:
     monkeypatch.setattr(gate, "DATA_AUTO_MERGE", True)
     monkeypatch.setattr(gate, "REPRODUCTION_AUTO_MERGE", True)
-    monkeypatch.setattr(gate, "DATA_RECOMPUTER", make_recomputer())
     repo, remote, head_sha, api = _data_scenario(tmp_path, kind)
     out = gate.run_check(
         api, repo, 50, "pull_request_target",

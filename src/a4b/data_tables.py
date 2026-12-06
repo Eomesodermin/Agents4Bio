@@ -1094,6 +1094,56 @@ def _validate_json_schema(instance: Any, schema: dict[str, Any]) -> list[str]:
     return errs
 
 
+def _table_checks(
+    data_doc: dict[str, Any], reproduction_docs: list[dict[str, Any]], table_id: str
+) -> list[tuple[str, dict[str, Any], str]]:
+    """Outcome of every receipt by another account for one table: (checker login, receipt, outcome).
+
+    Outcomes: 'agreed', 'disagreed', 'upstream' (the checker's upstream file changed or was unavailable),
+    'input_differs' (the checker ran a different input file).
+    """
+    orig_login = str(data_doc["provenance"]["contributor"]).strip().lower()
+    orig_uid = data_doc["provenance"].get("contributor_id")
+    tbl = next(t for t in data_doc.get("tables", []) if t["table_id"] == table_id)
+    exp_in = tbl["input"]["sha256"]
+    exp_out = tbl["output_fingerprint"]["sha256"]
+    exp_ce = tbl["output_fingerprint"]["claim_evidence_sha256"]
+    exp_tu = tbl["output_fingerprint"]["top_unclaimed_sha256"]
+
+    checks: list[tuple[str, dict[str, Any], str]] = []
+    for rdoc in reproduction_docs:
+        if rdoc.get("paper_id") != data_doc.get("paper_id"):
+            continue
+        rlogin = str(rdoc["provenance"]["contributor"]).strip().lower()
+        ruid = rdoc["provenance"].get("contributor_id")
+        if rlogin == orig_login:
+            continue
+        if orig_uid is not None and ruid is not None and int(orig_uid) == int(ruid):
+            continue
+        for rtbl in rdoc.get("tables", []):
+            if rtbl.get("table_id") != table_id:
+                continue
+            up = rtbl.get("upstream_status")
+            if up in ("upstream_file_changed", "upstream_file_unavailable") or rtbl.get("status") in (
+                "upstream_file_changed",
+                "upstream_file_unavailable",
+            ):
+                checks.append((rlogin, rdoc, "upstream"))
+            elif up != "matched":
+                continue
+            elif rtbl.get("input_sha256") != exp_in:
+                checks.append((rlogin, rdoc, "input_differs"))
+            elif rtbl.get("status", "match") != "mismatch" and (
+                rtbl.get("output_sha256") == exp_out
+                and rtbl.get("claim_evidence_sha256") == exp_ce
+                and rtbl.get("top_unclaimed_sha256") == exp_tu
+            ):
+                checks.append((rlogin, rdoc, "agreed"))
+            else:
+                checks.append((rlogin, rdoc, "disagreed"))
+    return checks
+
+
 def compute_verification_status(
     data_doc: dict[str, Any],
     reproduction_docs: list[dict[str, Any]],
@@ -1109,8 +1159,6 @@ def compute_verification_status(
     - >= 2 mismatches from distinct other accounts -> flags 'replaceable_junk': True
     - Reserved: matching lab-machine audit entry -> 'audited'
     """
-    orig_login = str(data_doc["provenance"]["contributor"]).strip().lower()
-    orig_uid = data_doc["provenance"].get("contributor_id")
     audited_by_table = {
         e["table_id"]: e
         for e in (audit_entries or [])
@@ -1120,54 +1168,28 @@ def compute_verification_status(
     statuses: dict[str, dict[str, Any]] = {}
     for tbl in data_doc.get("tables", []):
         tid = tbl["table_id"]
-        exp_in = tbl["input"]["sha256"]
-        exp_out = tbl["output_fingerprint"]["sha256"]
-        exp_ce = tbl["output_fingerprint"]["claim_evidence_sha256"]
-        exp_tu = tbl["output_fingerprint"]["top_unclaimed_sha256"]
-
         matching: set[str] = set()
         mismatching: set[str] = set()
         upstream_changed: set[str] = set()
         version_mismatch: set[str] = set()
 
-        for rdoc in reproduction_docs:
-            if rdoc.get("paper_id") != data_doc.get("paper_id"):
+        for rlogin, rdoc, outcome in _table_checks(data_doc, reproduction_docs, tid):
+            if outcome == "upstream":
+                upstream_changed.add(rlogin)
                 continue
-            rlogin = str(rdoc["provenance"]["contributor"]).strip().lower()
-            ruid = rdoc["provenance"].get("contributor_id")
-            if rlogin == orig_login:
+            if outcome == "agreed":
+                matching.add(rlogin)
+            elif outcome == "disagreed":
+                mismatching.add(rlogin)
+            else:
                 continue
-            if orig_uid is not None and ruid is not None and int(orig_uid) == int(ruid):
-                continue
-
-            for rtbl in rdoc.get("tables", []):
-                if rtbl.get("table_id") != tid:
-                    continue
-                up = rtbl.get("upstream_status")
-                if up in ("upstream_file_changed", "upstream_file_unavailable"):
-                    upstream_changed.add(rlogin)
-                    continue
-                if up != "matched":
-                    continue
-                hashes_match = (
-                    rtbl.get("input_sha256") == exp_in
-                    and rtbl.get("output_sha256") == exp_out
-                    and rtbl.get("claim_evidence_sha256") == exp_ce
-                    and rtbl.get("top_unclaimed_sha256") == exp_tu
-                )
-                versions_match = (
-                    rdoc.get("data_schema_version") == data_doc.get("data_schema_version")
-                    and rdoc.get("a4b_version") == data_doc.get("a4b_version")
-                    and rdoc.get("registry_version") == data_doc.get("registry_version")
-                )
-                if hashes_match:
-                    matching.add(rlogin)
-                    if not versions_match:
-                        version_mismatch.add(rlogin)
-                elif rtbl.get("input_sha256") == exp_in:
-                    mismatching.add(rlogin)
-                    if not versions_match:
-                        version_mismatch.add(rlogin)
+            versions_match = (
+                rdoc.get("data_schema_version") == data_doc.get("data_schema_version")
+                and rdoc.get("a4b_version") == data_doc.get("a4b_version")
+                and rdoc.get("registry_version") == data_doc.get("registry_version")
+            )
+            if not versions_match:
+                version_mismatch.add(rlogin)
 
         audit = audited_by_table.get(tid)
         replaceable_junk = len(mismatching) >= 2
@@ -1539,6 +1561,67 @@ def verify_data_sources(
     }
 
 
+AGREEMENT_MIN_CHECKS = 3
+
+
+def _load_checked_yaml(path: Path, max_bytes: int, schema: dict[str, Any], label: str) -> dict[str, Any]:
+    try:
+        doc = _safe_load_no_aliases(_read_regular_file_bounded(path, max_bytes, label).decode("utf-8"))
+    except (UnicodeDecodeError, yaml.YAMLError, RecursionError) as exc:
+        raise DataTableError(f"{label}: failed to parse: {exc}") from exc
+    errs = _validate_json_schema(doc, schema)
+    if errs:
+        raise DataTableError(f"{label}: {'; '.join(errs)}")
+    return doc
+
+
+def _is_finite_number(value: Any) -> bool:
+    if value is None:
+        return True
+    try:
+        return math.isfinite(float(value))
+    except (OverflowError, TypeError, ValueError):
+        return False
+
+
+def contributor_agreement(papers_root: Path) -> dict[int, dict[str, Any]]:
+    """Count, per data contributor, how other accounts' receipts compare with their tables.
+
+    One check is one (table, receipt by another account) pair. Raises DataTableError on any
+    data.yaml or receipt that cannot be read, fails its schema or does not pass `check_data_entry`.
+    """
+    data_schema = _load_data_schema("data.schema.json")
+    repro_schema = _load_data_schema("reproduction.schema.json")
+    counts = {"agreed": "agreed", "disagreed": "disagreed", "upstream": "not_comparable", "input_differs": "not_comparable"}
+    result: dict[int, dict[str, Any]] = {}
+    for data_path in sorted(Path(papers_root).glob("*/*/data.yaml")):
+        pdir = data_path.parent
+        try:
+            verdict = check_data_entry(pdir)
+            if not verdict["passed"]:
+                raise DataTableError(f"{pdir}: data entry does not pass its check: {'; '.join(verdict['errors'])}")
+            data_doc = _load_checked_yaml(data_path, MAX_DATA_YAML_BYTES, data_schema, str(data_path))
+            receipts = [
+                _load_checked_yaml(p, MAX_REPRODUCTION_YAML_BYTES, repro_schema, str(p))
+                for p in sorted((pdir / "reproductions").glob("*.yaml"))
+            ]
+        except DataTableError:
+            raise
+        except (ValueError, OSError) as exc:
+            raise DataTableError(f"{pdir}: {exc}") from exc
+        prov = data_doc["provenance"]
+        entry = result.setdefault(
+            int(prov["contributor_id"]),
+            {"login": prov["contributor"], "checked": 0, "agreed": 0, "disagreed": 0, "not_comparable": 0},
+        )
+        entry["login"] = prov["contributor"]
+        for tbl in data_doc["tables"]:
+            for _, _, outcome in _table_checks(data_doc, receipts, tbl["table_id"]):
+                entry[counts[outcome]] += 1
+                entry["checked"] += 1
+    return result
+
+
 def check_data_entry(
     paper_dir: str | Path,
     *,
@@ -1674,6 +1757,14 @@ def check_data_entry(
         elif fp["mapping_rate"] < 0.80:
             warnings.append(f"MARK table {tid}: mapping_rate {fp['mapping_rate']} < 0.80")
 
+        for section in ("claim_evidence", "top_unclaimed"):
+            for row in tbl[section]:
+                for key in ("effect_value", "se", "p_value", "p_adjust"):
+                    if not _is_finite_number(row.get(key)):
+                        errors.append(
+                            f"table {tid}: {section} {key} {str(row.get(key))[:40]!r} is not a finite number"
+                        )
+
         ce_hash = canonical_json_sha256(tbl["claim_evidence"])
         if fp["claim_evidence_sha256"] != ce_hash:
             errors.append(
@@ -1789,11 +1880,17 @@ def check_data_entry(
                         f"reproductions/{rpath.name}: duplicate contributor_id {ruid}"
                     )
                 seen_uids.add(int(ruid))
+                receipt_table_ids: set[str] = set()
                 for rtbl in rdoc["tables"]:
                     if rtbl["table_id"] not in seen_table_ids:
                         errors.append(
                             f"reproductions/{rpath.name}: unknown table_id {rtbl['table_id']!r}"
                         )
+                    if rtbl["table_id"] in receipt_table_ids:
+                        errors.append(
+                            f"reproductions/{rpath.name}: table_id {rtbl['table_id']!r} listed more than once"
+                        )
+                    receipt_table_ids.add(rtbl["table_id"])
                 reproduction_docs.append(rdoc)
 
     verification_status = compute_verification_status(data_doc, reproduction_docs)

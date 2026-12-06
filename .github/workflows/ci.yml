@@ -7,7 +7,11 @@ on:
   push:
     branches:
       - main
+  # A pull request that only touches papers/ is left to the paper gate, which runs the paper and data checkers, the
+  # path-leak check and a site export dry run itself.
   pull_request:
+    paths-ignore:
+      - "papers/**"
 
 concurrency:
   group: ci-${{ github.ref }}

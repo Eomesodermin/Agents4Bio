@@ -257,7 +257,7 @@ def test_paper_gate_workflow_security_invariants() -> None:
     assert "pr_number" in triggers["workflow_dispatch"]["inputs"]
 
     jobs = wf["jobs"]
-    assert set(jobs) == {"preflight", "gate", "recompute", "merge", "report"}
+    assert set(jobs) == {"preflight", "gate", "merge", "report"}
     assert jobs["preflight"]["permissions"] == {"contents": "read", "pull-requests": "read"}
     assert "concurrency" not in jobs["preflight"]
     assert jobs["gate"]["needs"] == "preflight"
@@ -266,10 +266,10 @@ def test_paper_gate_workflow_security_invariants() -> None:
     assert "needs.gate.result == 'success'" in merge_if
     assert "needs.gate.outputs.verdict == 'merge'" in merge_if
     assert jobs["gate"]["permissions"] == {"contents": "read", "pull-requests": "read"}
-    assert jobs["recompute"]["permissions"] == {"contents": "read", "pull-requests": "read"}
-    assert jobs["recompute"]["needs"] == "gate"
-    assert jobs["merge"]["needs"] == ["gate", "recompute"]
-    assert "needs.recompute.result == 'success'" in jobs["merge"]["if"]
+    assert "recompute" not in jobs
+    assert jobs["merge"]["needs"] == "gate"
+    assert "recompute" not in jobs["merge"]["if"]
+    assert "recompute" not in raw
     assert jobs["merge"]["permissions"] == {"contents": "write", "pull-requests": "write", "actions": "write"}
     assert jobs["report"]["permissions"] == {"contents": "read", "pull-requests": "write"}
     assert "!github.event.pull_request.draft" in jobs["gate"]["if"]
@@ -290,7 +290,7 @@ def test_paper_gate_workflow_security_invariants() -> None:
                 if uses.startswith("actions/checkout@"):
                     step_with = step.get("with") or {}
                     assert step_with.get("persist-credentials") is False, f"{jname}: checkout must disable persist-credentials"
-                    if jname in ("merge", "recompute"):
+                    if jname == "merge":
                         assert step_with.get("ref") == "main"
                     else:
                         assert "ref" not in step_with, f"{jname}: checkout must not specify untrusted ref"

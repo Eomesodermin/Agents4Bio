@@ -1198,7 +1198,9 @@ def test_ci_and_blocked_names_workflows(tmp_path: Path) -> None:
     ci_triggers = ci[True]
     assert set(ci_triggers) == {"push", "pull_request"}
     assert ci_triggers["push"] == {"branches": ["main"]}, "ci.yml push trigger must target main only without path filters"
-    assert ci_triggers["pull_request"] is None, "ci.yml pull_request trigger must not restrict branches or paths"
+    assert ci_triggers["pull_request"] == {"paths-ignore": ["papers/**"]}, (
+        "ci.yml pull_request trigger may skip only pull requests that touch nothing but papers/"
+    )
 
     # 1. Verify tests job in ci.yml
     tests_job = ci["jobs"]["tests"]

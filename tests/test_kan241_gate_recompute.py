@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import socket
 import subprocess
+import tempfile
 import sys
 from types import SimpleNamespace
 from typing import Any
@@ -46,7 +47,6 @@ from test_kan199_data_gate import (  # noqa: E402
     _sample_core_blobs,
     _sample_data_bytes,
     _sample_repro_bytes,
-    make_recomputer,
     supplement_package,
 )
 
@@ -64,7 +64,6 @@ def switch_on_and_no_network(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(socket.socket, "connect", refuse)
     monkeypatch.setattr(gate, "DATA_AUTO_MERGE", True)
     monkeypatch.setattr(gate, "REPRODUCTION_AUTO_MERGE", True)
-    monkeypatch.setattr(gate, "DATA_RECOMPUTER", make_recomputer())
 
 
 # ------------------------------------------------------------------ helpers
@@ -140,7 +139,7 @@ def _recompute(tmp: Path, raw: bytes, package: bytes | None = None, holder: int 
 
 
 @pytest.mark.parametrize("claim_id", [None, CLAIM], ids=["computed_top_unclaimed", "claim_lookup"])
-def test_honest_entry_recomputes_and_merges_with_switch_on(tmp_path: Path, claim_id: str | None) -> None:
+def test_honest_entry_merges_with_switch_on(tmp_path: Path, claim_id: str | None) -> None:
     repo, pulls = _paper_on_main(tmp_path)
     raw, _ = _sample_data_bytes(tmp_path, contributor=ALICE["login"], contributor_id=ALICE["id"], claim_id=claim_id)
     doc = yaml.safe_load(raw)
@@ -148,15 +147,12 @@ def test_honest_entry_recomputes_and_merges_with_switch_on(tmp_path: Path, claim
     assert bool(doc["tables"][0]["top_unclaimed"]) == (claim_id is None)
     api, remote, head = _open_pr(tmp_path, repo, 10, {f"{FOLDER}/data.yaml": raw}, ALICE, pulls)
     out = _check(api, repo, remote, head, 10)
-    assert out["verdict"] == "merge" and out["has_data"] == "true"
-    merged = gate.run_merge(
-        api, repo, 10, head, "pull_request_target", remote_url=remote, allow_local_remote=True,
-        recomputed_sha=head, recomputed_blob="",
-    )
+    assert out["verdict"] == "merge"
+    merged = gate.run_merge(api, repo, 10, head, "pull_request_target", remote_url=remote, allow_local_remote=True)
     assert merged["merged"] == "true"
 
 
-def test_fabricated_values_are_refused_p4(tmp_path: Path) -> None:
+def test_data_the_gate_cannot_reproduce_still_merges(tmp_path: Path) -> None:
     raw, _ = _sample_data_bytes(tmp_path, contributor=ALICE["login"], contributor_id=ALICE["id"])
     doc = yaml.safe_load(raw)
     tbl = doc["tables"][0]
@@ -171,8 +167,7 @@ def test_fabricated_values_are_refused_p4(tmp_path: Path) -> None:
 
     repo, pulls = _paper_on_main(tmp_path)
     api, remote, head = _open_pr(tmp_path, repo, 11, {f"{FOLDER}/data.yaml": fabricated}, ALICE, pulls)
-    out = _check(api, repo, remote, head, 11)
-    assert out["verdict"] == "fail" and out["has_data"] == "false"
+    assert _check(api, repo, remote, head, 11)["verdict"] == "merge"
 
 
 def test_fabricated_computed_rows_with_the_true_input_hash_are_refused(tmp_path: Path) -> None:
@@ -186,13 +181,13 @@ def test_fabricated_computed_rows_with_the_true_input_hash_are_refused(tmp_path:
     assert any("output_fingerprint differs" in r for r in res["reasons"])
 
 
-def test_fabricated_claim_lookup_value_is_refused(tmp_path: Path) -> None:
+def test_fabricated_claim_lookup_value_fails_the_library_recompute_only(tmp_path: Path) -> None:
     res = _recompute(tmp_path, _data_with_tampered_claim(tmp_path))
     assert res["status"] == "fail"
     assert any("effect_value 9.99 differs from the authors' table value" in r for r in res["reasons"])
     repo, pulls = _paper_on_main(tmp_path)
     api, remote, head = _open_pr(tmp_path, repo, 12, {f"{FOLDER}/data.yaml": _data_with_tampered_claim(tmp_path)}, ALICE, pulls)
-    assert _check(api, repo, remote, head, 12)["verdict"] == "fail"
+    assert _check(api, repo, remote, head, 12)["verdict"] == "merge"
 
 
 def test_claim_row_pointing_at_a_row_outside_the_table_is_refused(tmp_path: Path) -> None:
@@ -219,21 +214,27 @@ def test_values_within_tolerance_pass_and_beyond_fail(tmp_path: Path) -> None:
     assert dt._close_or_both_none(None, None) and not dt._close_or_both_none(None, 0.0)
 
 
-def test_unsupported_sources_go_to_owner_review(tmp_path: Path) -> None:
+@pytest.mark.parametrize("kind", ["archive_member", "geo", "zenodo"])
+def test_repository_and_archive_member_tables_merge(tmp_path: Path, kind: str) -> None:
     raw, _ = _sample_data_bytes(tmp_path, contributor=ALICE["login"], contributor_id=ALICE["id"])
     doc = yaml.safe_load(raw)
-    doc["tables"][0]["source"]["archive_member"] = "inner.tsv"
-    res = _recompute(tmp_path, yaml.safe_dump(doc, sort_keys=False).encode("utf-8"))
-    assert res["status"] == "flag" and "archive members" in res["reasons"][0]
-    doc["tables"][0]["source"].update(archive_member=None, kind="paper_named_repository", repository="GEO",
-                                      accession="SYNTHETIC0001", listed_in_section="Data Availability",
-                                      source_uri="https://ftp.ncbi.nlm.nih.gov/geo/x.tsv")
-    res = _recompute(tmp_path, yaml.safe_dump(doc, sort_keys=False).encode("utf-8"))
-    assert res["status"] == "flag"
+    src = doc["tables"][0]["source"]
+    if kind == "archive_member":
+        src["archive_member"] = "inner.tsv"
+    elif kind == "geo":
+        src.update(kind="paper_named_repository", repository="GEO", accession="GSE000001",
+                   listed_in_section="Data Availability", source_uri="https://ftp.ncbi.nlm.nih.gov/geo/x.tsv")
+    else:
+        src.update(kind="paper_named_repository", repository="Zenodo", accession="1234567",
+                   listed_in_section="Data Availability", source_uri="https://zenodo.org/records/1234567/files/x.tsv")
+    raw = yaml.safe_dump(doc, sort_keys=False).encode("utf-8")
+    assert _recompute(tmp_path, raw)["status"] == "flag"
 
     repo, pulls = _paper_on_main(tmp_path)
-    api, remote, head = _open_pr(tmp_path, repo, 13, {f"{FOLDER}/data.yaml": yaml.safe_dump(doc, sort_keys=False).encode()}, ALICE, pulls)
-    assert _check(api, repo, remote, head, 13)["verdict"] == "flag"
+    api, remote, head = _open_pr(tmp_path, repo, 13, {f"{FOLDER}/data.yaml": raw}, ALICE, pulls)
+    assert _check(api, repo, remote, head, 13)["verdict"] == "merge"
+    gate.run_merge(api, repo, 13, head, "pull_request_target", remote_url=remote, allow_local_remote=True)
+    assert len(api.merged_calls) == 1
 
 
 def test_xlsx_table_is_recomputed(tmp_path: Path) -> None:
@@ -267,13 +268,16 @@ def test_xlsx_table_is_recomputed(tmp_path: Path) -> None:
     assert res["status"] == "ok" and res["tables"][0]["holder_proof"] == holder_proof(xlsx, 7)
 
 
+PILOT_FOLDERS = ["papers/PMC1147/PMC11474080", "papers/PMC4041/PMC4041451", "papers/PMC9396/PMC9396789"]
+
+
 def test_the_three_pilot_papers_cite_the_mirror_and_pass_the_source_uri_rule() -> None:
     """The pilots cite the open-data mirror. The source_uri rule accepts it, so the gate goes on to the
     Europe PMC fetch (stubbed here as unreachable) instead of refusing the entry."""
     def unreachable(pid: str) -> bytes:
         raise dt.SourceVerificationUnavailable("stubbed")
 
-    pilots = [REPO_ROOT / ln / "data.yaml" for ln in _owner_reviewed()]
+    pilots = [REPO_ROOT / ln / "data.yaml" for ln in PILOT_FOLDERS]
     assert len(pilots) == 3 and all(p.is_file() for p in pilots)
     for path in pilots:
         doc = yaml.safe_load(path.read_text())
@@ -356,17 +360,6 @@ def test_europe_pmc_and_mirror_tables_mix_and_one_bad_table_fails_the_document(t
     assert _refused_for_uri(res) and res["reasons"][0].endswith("_2")
 
 
-def _owner_reviewed() -> list[str]:
-    text = (REPO_ROOT / "schema" / "data_v0.1" / "owner_reviewed.txt").read_text()
-    return [ln.strip() for ln in text.splitlines() if ln.strip() and not ln.startswith("#")]
-
-
-def test_owner_reviewed_list_names_the_three_pilots() -> None:
-    assert _owner_reviewed() == [
-        "papers/PMC1147/PMC11474080", "papers/PMC4041/PMC4041451", "papers/PMC9396/PMC9396789",
-    ]
-
-
 # ------------------------------------------------------------------ receipts
 
 
@@ -376,22 +369,14 @@ def _main_with_data_by_alice(tmp: Path) -> tuple[Path, dict[str, list[dict[str, 
     return repo, pulls, raw, tsv
 
 
-def test_honest_receipt_merges_and_binding_is_checked(tmp_path: Path) -> None:
+def test_honest_receipt_merges(tmp_path: Path) -> None:
     repo, pulls, raw, tsv = _main_with_data_by_alice(tmp_path)
     receipt = _sample_repro_bytes(raw, tsv, tmp_path, contributor=CAROL["login"], contributor_id=CAROL["id"])
     rel = f"{FOLDER}/reproductions/{CAROL['login']}.yaml"
     api, remote, head = _open_pr(tmp_path, repo, 20, {rel: receipt}, CAROL, pulls)
     out = _check(api, repo, remote, head, 20)
-    assert out["verdict"] == "merge" and out["has_data"] == "true", _reasons(out)
-    blob = gate._main_data_blob(repo, FOLDER)
-    assert len(blob) == 40
-    kw = {"remote_url": remote, "allow_local_remote": True}
-    for sha, b, why in ((None, blob, "was not recomputed"), ("0" * 40, blob, "was not recomputed"),
-                        (head, "", "changed after"), (head, "a" * 40, "changed after")):
-        with pytest.raises(gate.GateError, match=why):
-            gate.run_merge(api, repo, 20, head, "pull_request_target", recomputed_sha=sha, recomputed_blob=b, **kw)
-    assert api.merged_calls == []
-    gate.run_merge(api, repo, 20, head, "pull_request_target", recomputed_sha=head, recomputed_blob=blob, **kw)
+    assert out["verdict"] == "merge", _reasons(out)
+    gate.run_merge(api, repo, 20, head, "pull_request_target", remote_url=remote, allow_local_remote=True)
     assert len(api.merged_calls) == 1
 
 
@@ -417,77 +402,158 @@ def _copied_receipt(raw: bytes, login: str, uid: int, *, holder: str | None = No
     return yaml.safe_dump(rec, sort_keys=False).encode("utf-8")
 
 
-def test_copied_receipt_without_the_file_is_refused_p1(tmp_path: Path) -> None:
+def _stage_with_real_check_data(repo_root: Path, cls: gate.FileClassification, raw_blobs: dict[str, bytes]):
+    out, problems = _fake_stage_with_data(repo_root, cls, raw_blobs)
+    with tempfile.TemporaryDirectory() as td:
+        folder = Path(td) / cls.pmcid
+        (folder / "reproductions").mkdir(parents=True)
+        (folder / "data.yaml").write_bytes((repo_root / cls.folder / "data.yaml").read_bytes())
+        for rel, raw in raw_blobs.items():
+            if rel.startswith("reproductions/"):
+                (folder / rel).write_bytes(raw)
+        res = dt.check_data_entry(folder, repo_root=REPO_ROOT)
+    return out, problems + [str(e) for e in res["errors"]]
+
+
+def _receipt_pr(tmp_path: Path, number: int, make_receipt: Any, author: dict[str, Any] = CAROL, name: str | None = None):
     repo, pulls, raw, tsv = _main_with_data_by_alice(tmp_path)
-    copied = _copied_receipt(raw, "sock-puppet-1", 999001)
-    rel = f"{FOLDER}/reproductions/sock-puppet-1.yaml"
-    api, remote, head = _open_pr(tmp_path, repo, 21, {rel: copied}, {"login": "sock-puppet-1", "id": 999001}, pulls)
-    out = _check(api, repo, remote, head, 21)
-    assert out["verdict"] == "fail"
-    assert any("holder_proof is missing" in r for r in _reasons(out))
+    rel = f"{FOLDER}/reproductions/{name or author['login']}.yaml"
+    api, remote, head = _open_pr(tmp_path, repo, number, {rel: make_receipt(raw)}, author, pulls)
+    return repo, remote, head, api
 
 
-def test_holder_proof_is_bound_to_the_pull_request_author_id(tmp_path: Path) -> None:
+def _check_real(api: FakeGitHubAPI, repo: Path, remote: str, head: str, number: int) -> dict[str, Any]:
+    out = gate.run_check(
+        api, repo, number, "pull_request_target", expected_sha=head, remote_url=remote,
+        allow_local_remote=True, stage_runner=_stage_with_real_check_data,
+    )
+    assert out is not None
+    return out
+
+
+def test_receipt_without_holder_proof_merges(tmp_path: Path) -> None:
     repo, pulls, raw, tsv = _main_with_data_by_alice(tmp_path)
-    file_bytes = SUPPLEMENT_TEXT.encode("utf-8")
-    assert holder_proof(file_bytes, 3003) == __import__("hashlib").sha256(file_bytes + b"\n" + b"3003").hexdigest()
-    assert holder_proof(file_bytes, 3003) != holder_proof(file_bytes, 3004)
-    proof_of_carol = holder_proof(file_bytes, CAROL["id"])
-    # a second account copies carol's merged receipt, proof included, under its own name and id
-    copied = _copied_receipt(raw, "sock-puppet-2", 999002, holder=proof_of_carol)
-    rel = f"{FOLDER}/reproductions/sock-puppet-2.yaml"
-    api, remote, head = _open_pr(tmp_path, repo, 22, {rel: copied}, {"login": "sock-puppet-2", "id": 999002}, pulls)
-    assert _check(api, repo, remote, head, 22)["verdict"] == "fail"
-    # the same receipt with the account's own proof needs the file and passes
-    own = _copied_receipt(raw, "sock-puppet-2", 999002, holder=holder_proof(file_bytes, 999002))
-    api2, remote2, head2 = _open_pr(tmp_path / "b", repo, 23, {rel: own}, {"login": "sock-puppet-2", "id": 999002}, pulls)
-    assert _check(api2, repo, remote2, head2, 23)["verdict"] == "merge"
+    receipt = _copied_receipt(raw, "other-checker", 999001)
+    rel = f"{FOLDER}/reproductions/other-checker.yaml"
+    api, remote, head = _open_pr(tmp_path, repo, 21, {rel: receipt}, {"login": "other-checker", "id": 999001}, pulls)
+    assert _check_real(api, repo, remote, head, 21)["verdict"] == "merge"
 
 
-def test_mismatch_receipts_cannot_dispute_or_fill_the_cap_p3(tmp_path: Path) -> None:
+def test_mismatch_receipt_merges_and_the_entry_is_then_disputed(tmp_path: Path) -> None:
     repo, pulls, raw, tsv = _main_with_data_by_alice(tmp_path)
-    for i in (1, 2, 3):
-        bad = _sample_repro_bytes(raw, tsv, tmp_path, contributor=f"sock-{i}", contributor_id=990000 + i, force_mismatch=True)
-        rel = f"{FOLDER}/reproductions/sock-{i}.yaml"
-        api, remote, head = _open_pr(tmp_path / f"s{i}", repo, 30 + i, {rel: bad}, {"login": f"sock-{i}", "id": 990000 + i}, pulls)
-        out = _check(api, repo, remote, head, 30 + i)
-        assert out["verdict"] == "fail", i
-        assert any("disagrees with the gate's recomputation" in r for r in _reasons(out))
-        with pytest.raises(gate.GateError, match="not recomputed|classification"):
-            gate.run_merge(api, repo, 30 + i, head, "pull_request_target", remote_url=remote, allow_local_remote=True)
-    assert not (repo / FOLDER / "reproductions").exists()
+    bad = _sample_repro_bytes(raw, tsv, tmp_path, contributor=CAROL["login"], contributor_id=CAROL["id"], force_mismatch=True)
+    assert yaml.safe_load(bad)["tables"][0]["status"] == "mismatch"
+    rel = f"{FOLDER}/reproductions/{CAROL['login']}.yaml"
+    api, remote, head = _open_pr(tmp_path, repo, 30, {rel: bad}, CAROL, pulls)
+    assert _check_real(api, repo, remote, head, 30)["verdict"] == "merge"
+    gate.run_merge(api, repo, 30, head, "pull_request_target", remote_url=remote, allow_local_remote=True)
+    assert len(api.merged_calls) == 1
+
+    (repo / FOLDER / "reproductions").mkdir()
+    (repo / FOLDER / "reproductions" / f"{CAROL['login']}.yaml").write_bytes(bad)
+    res = dt.check_data_entry(repo / FOLDER, repo_root=REPO_ROOT)
+    assert res["passed"] is True
+    assert {v["status"] for v in res["verification_status"].values()} == {"disputed"}
 
 
 @pytest.mark.parametrize("override", [
     {"upstream_status": "upstream_file_changed", "status": "upstream_file_changed"},
-    {"top_unclaimed_sha256": "0" * 64},
-    {"input_sha256": "0" * 64},
+    {"upstream_status": "upstream_file_unavailable", "status": "upstream_file_unavailable"},
+    {"status": "mismatch", "top_unclaimed_sha256": "0" * 64},
+    {"status": "mismatch", "input_sha256": "0" * 64},
 ])
-def test_receipt_that_disagrees_with_the_gate_is_refused(tmp_path: Path, override: dict[str, Any]) -> None:
+def test_receipt_may_record_any_status(tmp_path: Path, override: dict[str, Any]) -> None:
+    repo, remote, head, api = _receipt_pr(tmp_path, 24, lambda raw: _copied_receipt(raw, CAROL["login"], CAROL["id"], **override))
+    assert _check_real(api, repo, remote, head, 24)["verdict"] == "merge"
+
+
+def test_receipt_under_a_name_other_than_the_author_is_refused(tmp_path: Path) -> None:
+    repo, remote, head, api = _receipt_pr(
+        tmp_path, 25, lambda raw: _copied_receipt(raw, CAROL["login"], CAROL["id"]), name="someone-else"
+    )
+    out = _check_real(api, repo, remote, head, 25)
+    assert out["verdict"] == "fail" and any("must match pull request author" in r for r in _reasons(out))
+
+
+def test_receipt_with_another_login_or_id_inside_is_refused(tmp_path: Path) -> None:
+    for i, (login, uid) in enumerate((("not-carol", CAROL["id"]), (CAROL["login"], 4242))):
+        (tmp_path / f"w{i}").mkdir()
+        repo, remote, head, api = _receipt_pr(tmp_path / f"w{i}", 26 + i, lambda raw: _copied_receipt(raw, login, uid))
+        out = _check_real(api, repo, remote, head, 26 + i)
+        assert out["verdict"] == "fail" and any("provenance.contributor" in r for r in _reasons(out)), i
+
+
+def test_receipt_listing_an_unknown_or_repeated_table_is_refused(tmp_path: Path) -> None:
+    def unknown(raw: bytes) -> bytes:
+        doc = yaml.safe_load(_copied_receipt(raw, CAROL["login"], CAROL["id"]))
+        doc["tables"][0]["table_id"] = "NoSuchTable"
+        return yaml.safe_dump(doc, sort_keys=False).encode()
+
+    def repeated(raw: bytes) -> bytes:
+        doc = yaml.safe_load(_copied_receipt(raw, CAROL["login"], CAROL["id"]))
+        doc["tables"].append(copy.deepcopy(doc["tables"][0]))
+        return yaml.safe_dump(doc, sort_keys=False).encode()
+
+    for i, make in enumerate((unknown, repeated)):
+        (tmp_path / f"t{i}").mkdir()
+        repo, remote, head, api = _receipt_pr(tmp_path / f"t{i}", 27 + i, make)
+        out = _check_real(api, repo, remote, head, 27 + i)
+        assert out["verdict"] == "fail" and any("table_id" in r for r in _reasons(out)), i
+
+
+def test_receipt_edits_renames_and_extra_files_are_refused(tmp_path: Path) -> None:
     repo, pulls, raw, tsv = _main_with_data_by_alice(tmp_path)
-    proof = holder_proof(SUPPLEMENT_TEXT.encode("utf-8"), CAROL["id"])
-    receipt = _copied_receipt(raw, CAROL["login"], CAROL["id"], holder=proof, **override)
+    receipt = _copied_receipt(raw, CAROL["login"], CAROL["id"])
     rel = f"{FOLDER}/reproductions/{CAROL['login']}.yaml"
-    api, remote, head = _open_pr(tmp_path, repo, 24, {rel: receipt}, CAROL, pulls)
-    assert _check(api, repo, remote, head, 24)["verdict"] == "fail"
+    other = f"{FOLDER}/reproductions/dave.yaml"
+    sha = "0" * 40
+    added = {"filename": rel, "status": "added", "sha": sha}
+    for files, kind, why in (
+        ([{"filename": rel, "status": "modified", "sha": sha}], "fail", "append-only"),
+        ([{"filename": rel, "status": "removed", "sha": sha}], "fail", "append-only"),
+        ([{"filename": rel, "status": "renamed", "previous_filename": other, "sha": sha}], "fail", "disallowed rename"),
+        ([added, {"filename": f"{FOLDER}/paper.yaml", "status": "modified", "sha": sha}], "fail", "unsupported file status"),
+        ([added, {"filename": other, "status": "added", "sha": sha}], "fail", "unsupported added file set"),
+        ([added, {"filename": "README.md", "status": "added", "sha": sha}], "fail", "non-paper path"),
+    ):
+        cls = gate.classify_pr_files(files, len(files), repo)
+        assert cls.kind == kind and cls.reasons, files
+        assert why in " ".join(cls.reasons), (files, cls.reasons)
+
+
+def test_receipt_is_never_merged_from_an_issue_comment_event(tmp_path: Path) -> None:
+    repo, pulls, raw, tsv = _main_with_data_by_alice(tmp_path)
+    receipt = _copied_receipt(raw, CAROL["login"], CAROL["id"])
+    rel = f"{FOLDER}/reproductions/{CAROL['login']}.yaml"
+    api, remote, head = _open_pr(tmp_path, repo, 26, {rel: receipt}, CAROL, pulls)
+    with pytest.raises(gate.GateError, match="never merged from an issue_comment"):
+        gate._verify_for_merge(
+            api, repo, 26, head, "issue_comment", comment_id=1, remote_url=remote, allow_local_remote=True,
+        )
+    assert api.merged_calls == []
+
+
+def test_receipt_checked_against_data_v1_is_refused_after_v2_lands(tmp_path: Path) -> None:
+    repo, pulls, raw, tsv = _main_with_data_by_alice(tmp_path)
+    receipt = _copied_receipt(raw, CAROL["login"], CAROL["id"])
+    rel = f"{FOLDER}/reproductions/{CAROL['login']}.yaml"
+    api, remote, head = _open_pr(tmp_path, repo, 28, {rel: receipt}, CAROL, pulls)
+    assert _check_real(api, repo, remote, head, 28)["verdict"] == "merge"
+    (repo / FOLDER / "data.yaml").write_bytes(raw + b"# v2\n")
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-qm", "Data v2")
+    with pytest.raises(gate.GateError, match="changed on main since this branch diverged"):
+        gate.run_merge(api, repo, 28, head, "pull_request_target", remote_url=remote, allow_local_remote=True)
+    assert api.merged_calls == []
 
 
 def test_self_reproduction_is_still_refused(tmp_path: Path) -> None:
     repo, pulls, raw, tsv = _main_with_data_by_alice(tmp_path)
-    receipt = _copied_receipt(raw, ALICE["login"], ALICE["id"], holder=holder_proof(SUPPLEMENT_TEXT.encode(), ALICE["id"]))
+    receipt = _copied_receipt(raw, ALICE["login"], ALICE["id"])
     rel = f"{FOLDER}/reproductions/{ALICE['login']}.yaml"
     api, remote, head = _open_pr(tmp_path, repo, 25, {rel: receipt}, ALICE, pulls)
     out = _check(api, repo, remote, head, 25)
     assert out["verdict"] == "fail" and any("self-reproduction refused" in r for r in _reasons(out))
-
-
-def test_receipt_needs_main_data_that_recomputes(tmp_path: Path) -> None:
-    tampered = _data_with_tampered_claim(tmp_path)
-    repo, pulls = _paper_on_main(tmp_path, data=(tampered, tmp_path))
-    receipt = _copied_receipt(tampered, CAROL["login"], CAROL["id"], holder="0" * 64)
-    rel = f"{FOLDER}/reproductions/{CAROL['login']}.yaml"
-    api, remote, head = _open_pr(tmp_path, repo, 26, {rel: receipt}, CAROL, pulls)
-    assert _check(api, repo, remote, head, 26)["verdict"] == "fail"
 
 
 # ------------------------------------------------------------------ per-account receipt cap
@@ -522,8 +588,7 @@ def test_receipt_cap_counts_numeric_id_in_the_last_day(tmp_path: Path) -> None:
     out = _check(api, repo, remote, head, 41)
     assert out["verdict"] == "fail" and "reproduction cap reached" in _reasons(out)[0]
     with pytest.raises(gate.GateError, match="reproduction cap reached"):
-        gate._verify_for_merge(api, repo, 41, head, "pull_request_target", remote_url=remote, allow_local_remote=True,
-                               recomputed_sha=head, recomputed_blob=gate._main_data_blob(repo, FOLDER))
+        gate._verify_for_merge(api, repo, 41, head, "pull_request_target", remote_url=remote, allow_local_remote=True)
 
 
 # ------------------------------------------------------------------ who may add data
@@ -534,7 +599,7 @@ def test_data_added_by_someone_other_than_the_paper_contributor_is_flagged(tmp_p
     raw, _ = _sample_data_bytes(tmp_path, contributor=BOB["login"], contributor_id=BOB["id"])
     api, remote, head = _open_pr(tmp_path, repo, 50, {f"{FOLDER}/data.yaml": raw}, BOB, pulls)
     out = _check(api, repo, remote, head, 50)
-    assert out["verdict"] == "flag" and out["has_data"] == "false"
+    assert out["verdict"] == "flag"
     api_unknown = FakeGitHubAPI(pr=api.pr, files=api.files, commit_pulls={})
     assert _check(api_unknown, repo, remote, head, 50)["verdict"] == "flag"
 
@@ -542,80 +607,42 @@ def test_data_added_by_someone_other_than_the_paper_contributor_is_flagged(tmp_p
 # ------------------------------------------------------------------ switch off, merge-time binding, recompute job
 
 
-def test_with_the_switch_off_every_data_pull_request_is_flagged_and_nothing_is_fetched(
+def test_with_the_switches_off_every_data_pull_request_is_flagged(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setattr(gate, "DATA_AUTO_MERGE", False)
     monkeypatch.setattr(gate, "REPRODUCTION_AUTO_MERGE", False)
-    calls: list[int] = []
-    monkeypatch.setattr(gate, "DATA_RECOMPUTER", lambda *a: calls.append(1))
     repo, pulls, raw, tsv = _main_with_data_by_alice(tmp_path)
     receipt = _sample_repro_bytes(raw, tsv, tmp_path, contributor=CAROL["login"], contributor_id=CAROL["id"])
     api, remote, head = _open_pr(tmp_path, repo, 60, {f"{FOLDER}/reproductions/{CAROL['login']}.yaml": receipt}, CAROL, pulls)
     out = _check(api, repo, remote, head, 60)
-    assert out["verdict"] == "flag" and out["has_data"] == "false" and calls == []
+    assert out["verdict"] == "flag"
     with pytest.raises(gate.GateError, match="classification is 'flag'"):
-        gate.run_merge(api, repo, 60, head, "pull_request_target", remote_url=remote, allow_local_remote=True,
-                       recomputed_sha=head, recomputed_blob="")
+        gate.run_merge(api, repo, 60, head, "pull_request_target", remote_url=remote, allow_local_remote=True)
 
 
-def test_recompute_job_vouches_for_data_prs_and_ignores_paper_only_prs(tmp_path: Path) -> None:
-    repo, pulls = _paper_on_main(tmp_path)
-    raw, _ = _sample_data_bytes(tmp_path, contributor=ALICE["login"], contributor_id=ALICE["id"])
-    api, remote, head = _open_pr(tmp_path, repo, 70, {f"{FOLDER}/data.yaml": raw}, ALICE, pulls)
-    kw = {"remote_url": remote, "allow_local_remote": True}
-    assert gate.run_recompute(api, repo, 70, head, "pull_request_target", **kw) == {"recomputed_sha": head, "recomputed_blob": ""}
-
-    bad, _ = _sample_data_bytes(tmp_path, contributor=ALICE["login"], contributor_id=ALICE["id"], tamper_output=True)
-    api2, remote2, head2 = _open_pr(tmp_path / "t", repo, 71, {f"{FOLDER}/data.yaml": bad}, ALICE, pulls)
-    with pytest.raises(gate.GateError, match="recompute refused"):
-        gate.run_recompute(api2, repo, 71, head2, "pull_request_target", remote_url=remote2, allow_local_remote=True)
-
-    fresh = _init_repo_with_main(tmp_path / "fresh")
-    core = _sample_core_blobs(contributor=ALICE["login"], pmcid="PMC9876544")
-    folder = "papers/PMC9876/PMC9876544"
-    api3, remote3, head3 = _open_pr(
-        tmp_path / "p", fresh, 72, {f"{folder}/{k}": v for k, v in core.items()}, ALICE, {},
-    )
-    api3.pr["body"] = "Paper: PMC9876544\nBlocked: no\n"
-    assert gate.run_recompute(api3, fresh, 72, head3, "pull_request_target", remote_url=remote3, allow_local_remote=True) == {
-        "recomputed_sha": "", "recomputed_blob": "",
-    }
-
-
-def test_report_marks_a_failed_recompute_as_retryable_not_checked() -> None:
+def test_report_has_no_recompute_downgrade() -> None:
     api = K187.FakeGitHubAPI(pr={"number": 7, "state": "open", "merged": False, "head": {"sha": "a" * 40}})
     summary = gate.encode_summary({"verdict": "merge", "mode": "data_add", "pmcid": PMCID, "reasons": [], "body_hash": "a" * 12})
-    gate.run_report(api, 7, "merge", "a" * 40, PMCID, summary, merge_result="skipped", recompute_result="failure")
-    assert api.labels == []
-    body = api.issue_comments[0]["body"]
-    assert "data recomputation before merge did not succeed" in body
-    assert "status: not_checked" in body
+    with pytest.raises(TypeError):
+        gate.run_report(api, 7, "merge", "a" * 40, PMCID, summary, merge_result="skipped", recompute_result="failure")
 
 
-def test_output_tokens_for_the_new_job_are_validated() -> None:
-    for key in ("recomputed_sha", "recomputed_blob"):
-        assert gate.validate_output_token(key, "") == ""
-        assert gate.validate_output_token(key, "a" * 40) == "a" * 40
-        with pytest.raises(gate.GateError):
-            gate.validate_output_token(key, "abc\nx")
-    assert gate.validate_output_token("has_data", "true") == "true"
-    with pytest.raises(gate.GateError):
-        gate.validate_output_token("has_data", "yes")
-
-
-def test_workflow_recompute_job_is_read_only_and_merge_waits_for_it() -> None:
+def test_gate_has_no_recompute_subcommand_or_job() -> None:
     wf = yaml.safe_load((REPO_ROOT / ".github" / "workflows" / "paper_gate.yml").read_text())
-    job = wf["jobs"]["recompute"]
-    assert job["permissions"] == {"contents": "read", "pull-requests": "read"}
+    assert "recompute" not in wf["jobs"]
+    assert "recompute" not in json.dumps(wf)
+    assert wf["jobs"]["merge"]["needs"] == "gate"
     assert "secrets." not in json.dumps(wf)
-    assert "has_data == 'true'" in job["if"]
-    assert wf["jobs"]["gate"]["permissions"] == {"contents": "read", "pull-requests": "read"}
     assert wf["jobs"]["merge"]["permissions"] == {"contents": "write", "pull-requests": "write", "actions": "write"}
     assert not any("pip" in str(s.get("run", "")) for s in wf["jobs"]["merge"]["steps"])
     uses = [str(s.get("uses", "")) for j in wf["jobs"].values() for s in j["steps"]]
     assert all("/restore@" in u for u in uses if u.startswith("actions/cache"))
     assert not any("artifact" in u for u in uses)
+    for gone in ("run_recompute", "run_head_check", "DATA_RECOMPUTER", "_receipt_problems", "_recompute_pr_data", "_main_data_blob"):
+        assert not hasattr(gate, gone)
+    with pytest.raises(gate.GateError):
+        gate.validate_output_token("recomputed_sha", "")
 
 
 # ------------------------------------------------------------------ fetch and unpack hardening
@@ -666,27 +693,15 @@ def test_hostile_packages_end_in_not_merge(tmp_path: Path, monkeypatch: pytest.M
     assert _recompute(tmp_path, raw, _hostile_package(monkeypatch, case))["status"] == "fail"
 
 
-@pytest.mark.parametrize("case", HOSTILE_CASES + ["wrong_hash", "http500", "redirect", "timeout"])
-def test_every_fetch_or_unpack_failure_ends_in_a_failing_gate_verdict(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, case: str
+def test_a_data_pull_request_merges_with_network_refused_and_the_recomputer_unreachable(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     raw, _ = _sample_data_bytes(tmp_path, contributor=ALICE["login"], contributor_id=ALICE["id"])
-    network = {"http500": _http_error(500), "redirect": _http_error(302), "timeout": TimeoutError("slow")}
-    if case in network:
-        _stub_opener(monkeypatch, lambda: (_ for _ in ()).throw(network[case]))
 
-        def recomputer(root: Path, data: bytes, uid: int) -> dict[str, Any]:
-            return recompute_data_dir(_write_dir(tmp_path, data), uid, feature_map=SYNTHETIC_FEATURE_MAP, repo_root=REPO_ROOT)
-    elif case == "wrong_hash":
-        recomputer = make_recomputer(supplement_package({SUPPLEMENT_NAME: SUPPLEMENT_TEXT.encode().replace(b"1.42", b"1.43")}))
-    else:
-        recomputer = make_recomputer(_hostile_package(monkeypatch, case))
-    monkeypatch.setattr(gate, "DATA_RECOMPUTER", recomputer)
+    monkeypatch.setattr(dt, "recompute_data_dir", lambda *a, **k: pytest.fail("the gate must not recompute data"))
     repo, pulls = _paper_on_main(tmp_path)
     api, remote, head = _open_pr(tmp_path, repo, 80, {f"{FOLDER}/data.yaml": raw}, ALICE, pulls)
-    out = _check(api, repo, remote, head, 80)
-    assert out["verdict"] == "fail" and out["has_data"] == "false"
-    assert bool(gate.decode_summary(out["summary_b64"]).get("not_checked")) == (case in network)
+    assert _check(api, repo, remote, head, 80)["verdict"] == "merge"
 
 
 def test_nested_archives_next_to_the_declared_file_do_not_block_it(tmp_path: Path) -> None:
@@ -761,13 +776,6 @@ def test_fetch_failures_are_never_a_pass(tmp_path: Path, monkeypatch: pytest.Mon
     res = recompute_data_dir(_write_dir(tmp_path, raw), 1, feature_map=SYNTHETIC_FEATURE_MAP, repo_root=REPO_ROOT)
     assert res["status"] == "not_checked" and res["tables"] == []
 
-    problems, flags, not_checked = gate._recompute_pr_data(
-        gate.FileClassification("new_with_data", pmcid=PMCID, folder=FOLDER, files_by_name={"data.yaml": {}}),
-        {"data.yaml": raw}, REPO_ROOT, 1,
-        lambda root, data, uid: recompute_data_dir(_write_dir(tmp_path, data), uid, feature_map=SYNTHETIC_FEATURE_MAP, repo_root=REPO_ROOT),
-    )
-    assert problems and flags == [] and not_checked is True
-
 
 def test_http_404_and_oversize_download_are_refusals(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     raw, _ = _sample_data_bytes(tmp_path, contributor=ALICE["login"], contributor_id=ALICE["id"])
@@ -806,38 +814,6 @@ def test_nothing_is_written_outside_a_temp_dir(tmp_path: Path) -> None:
 
 
 # ------------------------------------------------------------------ the isolated child and the CLI
-
-
-def test_subprocess_recomputer_failures_are_not_passes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    def run(stdout: str, rc: int = 1) -> Any:
-        return lambda *a, **k: subprocess.CompletedProcess(a, rc, stdout=stdout, stderr="")
-
-    monkeypatch.setattr(gate.subprocess, "run", run("not json"))
-    assert gate._subprocess_data_recomputer(tmp_path, b"x", 1)["status"] == "fail"
-    monkeypatch.setattr(gate.subprocess, "run", run(json.dumps({"status": "maybe"})))
-    assert gate._subprocess_data_recomputer(tmp_path, b"x", 1)["status"] == "fail"
-    monkeypatch.setattr(gate.subprocess, "run", run(json.dumps({"status": "ok", "reasons": [], "tables": []}), 0))
-    assert gate._subprocess_data_recomputer(tmp_path, b"x", 1)["status"] == "ok"
-
-    def timeout(*a: Any, **k: Any) -> Any:
-        raise subprocess.TimeoutExpired("x", 1)
-
-    monkeypatch.setattr(gate.subprocess, "run", timeout)
-    assert gate._subprocess_data_recomputer(tmp_path, b"x", 1)["status"] == "not_checked"
-
-
-def test_subprocess_recomputer_runs_isolated_without_the_token(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    seen: dict[str, Any] = {}
-
-    def run(cmd: list[str], **kw: Any) -> Any:
-        seen.update(cmd=cmd, env=kw["env"], cwd=kw["cwd"])
-        return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps({"status": "ok", "reasons": [], "tables": []}), stderr="")
-
-    monkeypatch.setenv("GITHUB_TOKEN", "must-not-leak")
-    monkeypatch.setattr(gate.subprocess, "run", run)
-    gate._subprocess_data_recomputer(REPO_ROOT, b"x", 5)
-    assert seen["cmd"][1:4] == ["-I", "-m", "a4b.cli"] and "recompute-data" in seen["cmd"]
-    assert "GITHUB_TOKEN" not in seen["env"]
 
 
 def test_cli_recompute_data_prints_json_and_fails_when_unchecked(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
@@ -962,11 +938,10 @@ def test_reproduction_receipts_go_to_owner_review_whatever_the_data_switch_b3(tm
     receipt = _sample_repro_bytes(raw, tsv, tmp_path, contributor=CAROL["login"], contributor_id=CAROL["id"])
     api, remote, head = _open_pr(tmp_path, repo, 90, {f"{FOLDER}/reproductions/{CAROL['login']}.yaml": receipt}, CAROL, pulls)
     out = _check(api, repo, remote, head, 90)
-    assert out["verdict"] == "flag" and out["has_data"] == "false"
+    assert out["verdict"] == "flag"
     assert _reasons(out) == ["reproduction receipts need owner review"]
     with pytest.raises(gate.GateError, match="classification is 'flag'"):
-        gate.run_merge(api, repo, 90, head, "pull_request_target", remote_url=remote, allow_local_remote=True,
-                       recomputed_sha=head, recomputed_blob=gate._main_data_blob(repo, FOLDER))
+        gate.run_merge(api, repo, 90, head, "pull_request_target", remote_url=remote, allow_local_remote=True)
     assert api.merged_calls == []
 
     monkeypatch.setattr(gate, "DATA_AUTO_MERGE", False)
@@ -1036,27 +1011,6 @@ def test_data_edit_in_a_folder_with_receipts_goes_to_owner_review_m2(tmp_path: P
     assert _check(api2, clean, remote2, head2, 94)["verdict"] == "merge"
 
 
-def test_recompute_job_has_its_own_concurrency_group_and_checks_the_head_first_m3() -> None:
-    wf = yaml.safe_load((REPO_ROOT / ".github" / "workflows" / "paper_gate.yml").read_text())
-    job = wf["jobs"]["recompute"]
-    assert job["concurrency"]["cancel-in-progress"] is True
-    assert job["concurrency"]["group"].startswith("paper-gate-recompute-") and "pr_number" in job["concurrency"]["group"]
-    runs = [str(st.get("run", "")) for st in job["steps"]]
-    head = next(i for i, r in enumerate(runs) if "head-check" in r)
-    assert head < next(i for i, r in enumerate(runs) if "pip install" in r)
-    assert head < next(i for i, st in enumerate(job["steps"]) if str(st.get("uses", "")).startswith("actions/cache"))
-
-
-def test_head_check_refuses_a_moved_or_closed_pull_request_m3() -> None:
-    api = K187.FakeGitHubAPI(pr={"number": 7, "state": "open", "head": {"sha": "a" * 40}})
-    gate.run_head_check(api, 7, "a" * 40)
-    with pytest.raises(gate.GateError, match="head SHA changed"):
-        gate.run_head_check(api, 7, "b" * 40)
-    api.pr["state"] = "closed"
-    with pytest.raises(gate.GateError, match="not open"):
-        gate.run_head_check(api, 7, "a" * 40)
-
-
 def _flaky(monkeypatch: pytest.MonkeyPatch, *behaviours: Any) -> list[int]:
     calls: list[int] = []
 
@@ -1090,10 +1044,9 @@ def test_fetch_gives_up_after_the_second_failure_and_never_retries_http_errors(m
         assert len(calls) == 1
 
 
-def test_fetch_limits_and_the_recompute_timeout_fit_two_attempts() -> None:
+def test_fetch_limits() -> None:
     assert dt.SUPPLEMENT_TIMEOUT_S == 120.0 and dt.MAX_SUPPLEMENT_ZIP_BYTES == 64 * 1024 * 1024
     assert dt.MAX_SUPPLEMENT_MEMBER_BYTES == 25 * 1024 * 1024
-    assert gate.RECOMPUTE_TIMEOUT_S >= 2 * dt.SUPPLEMENT_TIMEOUT_S + 60
 
 
 def test_gunzipped_member_is_capped_at_the_member_cap_l5(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -1112,7 +1065,7 @@ def test_gunzipped_member_is_capped_at_the_member_cap_l5(tmp_path: Path, monkeyp
 
 
 @pytest.mark.parametrize("kind", ["data_add", "data_edit"])
-def test_merge_refuses_data_add_and_data_edit_without_a_matching_recompute_l6(tmp_path: Path, kind: str) -> None:
+def test_data_add_and_data_edit_merge_with_network_refused_and_no_tokens(tmp_path: Path, kind: str) -> None:
     if kind == "data_add":
         repo, pulls = _paper_on_main(tmp_path)
         raw, _ = _sample_data_bytes(tmp_path, contributor=ALICE["login"], contributor_id=ALICE["id"])
@@ -1122,13 +1075,5 @@ def test_merge_refuses_data_add_and_data_edit_without_a_matching_recompute_l6(tm
         edited, _ = _sample_data_bytes(tmp_path, contributor=ALICE["login"], contributor_id=ALICE["id"], claim_id=CLAIM)
         api, remote, head = _open_pr(tmp_path, repo, 95, {f"{FOLDER}/data.yaml": edited}, ALICE, pulls, status="modified")
     assert _check(api, repo, remote, head, 95)["verdict"] == "merge"
-    blob = gate._main_data_blob(repo, FOLDER)
-    kw = {"remote_url": remote, "allow_local_remote": True}
-    for sha, b, why in (("", blob, "was not recomputed"), (None, blob, "was not recomputed"),
-                        ("0" * 40, blob, "was not recomputed"), (head, "a" * 40, "changed after"),
-                        (head, "b" * 40 if blob else "c" * 40, "changed after")):
-        with pytest.raises(gate.GateError, match=why):
-            gate.run_merge(api, repo, 95, head, "pull_request_target", recomputed_sha=sha, recomputed_blob=b, **kw)
-    assert api.merged_calls == []
-    gate.run_merge(api, repo, 95, head, "pull_request_target", recomputed_sha=head, recomputed_blob=blob, **kw)
+    gate.run_merge(api, repo, 95, head, "pull_request_target", remote_url=remote, allow_local_remote=True)
     assert len(api.merged_calls) == 1

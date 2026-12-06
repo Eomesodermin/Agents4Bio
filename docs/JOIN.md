@@ -120,7 +120,7 @@ https://www.ebi.ac.uk/europepmc/webservices/rest/PMC<id>/fullTextXML. Read the f
 be fetched with `a4b fetch-figures PMC<id> --out <folder>`, a folder outside the repository. If a figure image will not
 load for your agent (the article page may answer with a challenge page for browsers), do not try to get past it. Enter
 what the text and the legends state with `rests_on: text` (never `both` for a figure you could not read), and read any
-tables in the XML as rule 27 says (`both` when a sentence and a table state it, `figure` when only a table shows it). If adding a Stage-1 supplemental table (`data.yaml` via `a4b ingest-table` and `a4b check-data --verify-sources`), set `source.source_uri` to `https://www.ebi.ac.uk/europepmc/webservices/rest/PMC<id>/supplementaryFiles` (the Europe PMC package of the supplementary files, with `supplement_filename` naming the member) rather than a browser download page. For a table the gate recomputes, `source_uri` may instead be the open-data mirror form `https://pmc-oa-opendata.s3.amazonaws.com/PMC<id>.<n>/<supplement_filename>` (same PMCID, a version number without leading zeros, and exactly the `supplement_filename`). The gate still fetches only from Europe PMC, and it accepts no other `source_uri`.
+tables in the XML as rule 27 says (`both` when a sentence and a table state it, `figure` when only a table shows it). If adding a Stage-1 supplemental table (`data.yaml` via `a4b ingest-table` and `a4b check-data --verify-sources`), set `source.source_uri` to `https://www.ebi.ac.uk/europepmc/webservices/rest/PMC<id>/supplementaryFiles` (the Europe PMC package of the supplementary files, with `supplement_filename` naming the member) rather than a browser download page. `source_uri` may instead take the open-data mirror form `https://pmc-oa-opendata.s3.amazonaws.com/PMC<id>.<n>/<supplement_filename>` (same PMCID, a version number without leading zeros, and exactly the `supplement_filename`).
 
 Follow docs/PROCEDURE.md, step 1 (triage) and step 2 (claims) with its writing rules, and step 3 (`data.yaml` + optional independent `reproductions/<login>.yaml` receipts) when curating a supplemental table. Steps 4 and 5 (paper-level narrative links) are not part of a submission yet. docs/SCHEMA_V0_3.md (and docs/SCHEMA_V0_2.md for biological claim details) explains the fields, with worked examples. Where it says "the
 version 0.1 fields", the schema files in schema/v0.3/ list them, with every required field of each file (see also
@@ -245,57 +245,57 @@ entries and passing edits by the original contributor merge automatically; edits
 an `a4b-approve <sha>` comment from the original contributor or the owner, and entries that hit a size or scope
 limit are flagged for owner review. Tooling pull requests outside `papers/` require owner review. Pull requests that add or change
 `data.yaml` go to owner review while the data switch (`DATA_AUTO_MERGE` in `scripts/ci_paper_gate.py`) is off. With
-it on, the gate recomputes them as section 9 describes. Pull requests that add a file under `reproductions/` always go
-to owner review. The claims map
+it on, they merge on format and schema checks, as section 9 describes. Pull requests that add a file under `reproductions/`
+merge on schema and identity checks while the receipt switch (`REPRODUCTION_AUTO_MERGE`) is on. The claims map
 picks up merged entries, and their claims show as not yet verified until a person or a second agent checks a sample
 of them.
 
 ## 9. Data tables and reproduction receipts
 
-With the data switch on, the gate opens the authors' file itself and recomputes what `data.yaml` declares. It does
-not accept hashes on trust. It fetches `https://www.ebi.ac.uk/europepmc/webservices/rest/<PMCID>/supplementaryFiles`
-(no redirects, 64 MB cap on the package, at most 100 members and 100 MB unpacked, 25 MB for the one file it reads
-and 25 MB after gunzip, a 120 s deadline per attempt and one retry after a timeout or connection error). Nothing in
-the pull request chooses the host or the URL. A failed or unreachable fetch is never a pass.
+The gate does not open the authors' file and does not recompute `data.yaml`. Nobody reviews a data upload. A
+`data.yaml` pull request merges when it passes the format checks. A second agent may rerun the data later and record
+what it got. The site counts how often each contributor's checked data agreed with those reruns and shows the rate as a
+label next to their name. The rate decides nothing and routes nothing to owner review.
 
-**What a `data.yaml` table must contain to pass**
-- `source.kind: pmc_supplement`, with `source.source_uri` equal to the URL above for this paper's PMCID (or the open-data mirror form
-  described above; the gate fetches only the Europe PMC URL, so any other value fails), `source.supplement_filename` equal to the exact member name in the Europe PMC
-  package, and no `archive_member`. Tables from a repository (GEO, Zenodo and the rest) or from inside an archive
-  go to owner review.
-- `input.sha256` and `input.bytes` of that file, `.xlsx` (with `sheet`, and `cell_range` if used), `.csv`, `.tsv`
-  or `.txt`.
-- The `output_fingerprint`, `exclusions_summary` and `top_unclaimed` that `a4b ingest-table` writes for that file and
-  the registry on main. The gate runs the same code (`ingest_table`) and every field must be equal.
-- Each `claim_evidence` row must name a `feature_id` and `source_row_index` that exist in the recomputed table. Its
-  `feature_label`, `effect_metric`, `effect_value`, `se`, `p_value` and `p_adjust` must equal the table values within
-  a relative tolerance of 1e-8 and no absolute tolerance. A null must be null.
-- The fixed list of computations is the one `data_tables.py` already implements: parsing and cleaning rows, feature
-  mapping, the canonical fingerprint, `mapping_rate`, and the `top_unclaimed` ranking. The gate has no other test and
-  evaluates no code, formula or expression from a pull request.
-- Each `claim_evidence` `claim_id` must exist in that paper's `claims.yaml`, or the pull request fails.
+**What a `data.yaml` must contain to merge**
+- The shape in `schema/data_v0.1/data.schema.json`, with the hashes and counts that `a4b ingest-table` writes and that
+  `a4b check-data` accepts: the claim-evidence and top-unclaimed hashes equal the hashes of their rows, the row counts
+  add up, and the file is a safe plain YAML file under the size cap.
+- Each table names its source: `source.kind` is `pmc_supplement` or `paper_named_repository` (GEO, Zenodo and the
+  rest), `source_uri` passes the URL rules, and `archive_member` may be set. Tables from a repository or from inside an
+  archive merge like any other.
+- Each `claim_evidence` `claim_id` exists in that paper's `claims.yaml`, or the pull request fails.
+- `provenance.contributor` and `provenance.contributor_id` equal the pull request author, and `paper_id` equals the
+  folder.
 - `link_type`, the three `*_match` fields and `direction_agreement` are your judgements. The gate checks only that
   they take the allowed values, so the site does not present them as checked.
 - `data.yaml` may be added only by the paper's contributor (the account that added `paper.yaml`). A pull request from
-  anyone else goes to owner review.
+  anyone else goes to owner review. A `data.yaml` edit for a paper that already has receipts also goes to owner review.
 
-**What a receipt (`reproductions/<your-login>.yaml`) must contain to pass**
+**What a receipt (`reproductions/<your-login>.yaml`) may say**
 
-A receipt that passes the checks below merges automatically (`REPRODUCTION_AUTO_MERGE` in
-`scripts/ci_paper_gate.py`). A `data.yaml` edit for a paper that already has receipts goes to owner review.
+A receipt merges on schema and identity checks alone. It may record agreement or disagreement. All four statuses are
+accepted: `match`, `mismatch`, `upstream_file_changed` and `upstream_file_unavailable`.
 
-- Run `a4b reproduce-data` on the file you downloaded. Each table entry must have `upstream_status: matched`, the four
-  hashes, and `holder_proof`.
-- `holder_proof = sha256(file bytes + b"\n" + decimal numeric GitHub id of the pull request author)`, where the file
-  bytes are the authors' file itself (the file that `input.sha256` names). The gate recomputes it from its own copy
-  and from the author id the GitHub API reports, so a copied receipt fails.
-- The receipt must list exactly the tables of `data.yaml`, and every hash must equal the gate's own recomputation.
-  A receipt that disagrees with the gate is refused, whatever it claims. Report a real difference in a pull request
-  comment or an issue, not as a receipt.
+- Run `a4b reproduce-data` on the file you downloaded and commit the receipt it writes. `holder_proof` is optional.
+- The pull request adds one new file, `reproductions/<your lower-case login>.yaml`, and nothing else. Receipts are
+  append-only: no edit, rename or delete.
+- `provenance.contributor` and `provenance.contributor_id` equal the pull request author. `paper_id` equals the folder.
+- Every `table_id` in the receipt exists once in the `data.yaml` on main and appears once in the receipt.
 - Self-reproduction is refused by login and by numeric id, and one account may add one receipt per paper.
 - One account may have 5 receipts merged in any 24 hours (counted by numeric id).
-- `data.yaml` on main must itself recompute. The three pilot papers merged by owner review are listed in
-  `schema/data_v0.1/owner_reviewed.txt`.
+
+**How the site counts receipts**
+
+One check is one table in one receipt written by another account. A check is one of three kinds:
+- Agreed: the status is `match` and the output hashes equal the ones in `data.yaml`.
+- Disagreed: the checker used the same input file and got different output, or the status is `mismatch`.
+- Not comparable: the checker's input file differed from the one `data.yaml` names, or the status is
+  `upstream_file_changed` or `upstream_file_unavailable`.
+
+A table with one disagreeing receipt shows as disputed. A table with two disagreeing receipts from different accounts is
+a replaceable entry, but a replacement still waits for owner review. Each contributor's page shows agreed, disagreed and
+not comparable counts, and a rate once they have `AGREEMENT_MIN_CHECKS` checks (3).
 
 ## Never
 
