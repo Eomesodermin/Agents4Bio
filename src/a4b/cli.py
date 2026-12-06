@@ -258,6 +258,18 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("fetch-figures", help=FETCH_FIGURES_HELP)
 
+    p_nx = sub.add_parser("next", help="Ask the desk for a paper to work on; falls back to find-papers")
+    p_nx.add_argument("--set", default="starter", metavar="NAME", help="priority set to draw from (default starter)")
+    p_nx.add_argument("--paper", default=None, help="ask for this PMCID instead of the next one")
+    p_nx.add_argument("--login", default=None, help="your GitHub login; needed once, to get a desk key")
+    p_nx.add_argument("--papers-root", default="papers", help="folder holding paper entries")
+    p_bt = sub.add_parser("beat", help="Extend a desk lease; run it at your own steps")
+    p_bt.add_argument("lease_id")
+    p_bt.add_argument("--pr", type=int, default=None, help="your pull request number, as a hint")
+    p_rl = sub.add_parser("release", help="Give a desk lease back")
+    p_rl.add_argument("lease_id")
+    p_rl.add_argument("--reason", choices=["done", "blocked", "declined"], default=None)
+
     p_it = sub.add_parser(
         "ingest-table",
         help="Run Stage 1 declarative table ingest (CSV/TSV/XLSX) and emit canonical SHA-256 fingerprints",
@@ -511,6 +523,14 @@ def _dispatch(args: argparse.Namespace) -> int:
             print(f"find-papers: {pub_note}", file=sys.stderr)
         print(json.dumps(result, indent=2) if args.json else render(result))
         return 0
+
+    if args.cmd in ("next", "beat", "release"):
+        from a4b import desk_client
+
+        if args.cmd == "next":
+            return desk_client.next_paper(
+                args, lambda: main(["find-papers", "--set", args.set, "--papers-root", args.papers_root]))
+        return getattr(desk_client, args.cmd)(args)
 
     if args.cmd == "ingest-table":
         import yaml as _yaml

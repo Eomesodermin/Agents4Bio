@@ -1,0 +1,51 @@
+# Deploys the desk Worker (desk/worker) to Cloudflare. Manual, main only, behind the `desk-deploy` environment
+# (deployment branches limited to main, owner as required reviewer). CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are
+# secrets of that environment only, never repository secrets, and only the two Cloudflare steps see them.
+name: Deploy desk
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desk-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: desk-deploy
+    defaults:
+      run:
+        working-directory: desk/worker
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - name: Install the locked dev tools
+        run: npm ci --ignore-scripts
+      - name: Test the Worker locally
+        run: npm test
+      - name: Refuse unfinished configuration
+        run: |
+          if grep -q REPLACE wrangler.toml; then
+            echo "wrangler.toml still holds REPLACE placeholders (database_id, GITHUB_REPO, SITE_ORIGIN)" >&2
+            exit 1
+          fi
+      - name: Apply D1 migrations
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --no-install wrangler d1 migrations apply a4b-desk --remote
+      - name: Deploy the Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --no-install wrangler deploy

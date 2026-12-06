@@ -1,0 +1,5 @@
+# Sponsor priority topics for the desk feed. Changed only by pull request with owner review (docs/SPONSORS.md).
+# Each topic: id (letters, digits, _ or -, 40 at most), label (letters, digits and , . ' ( ) / - only, 80 at most),
+# query (Europe PMC syntax, searched under the licence filters), expires (YYYY-MM-DD, at most 30 days ahead; renew by pull request).
+# At most 5 active topics, at most 200 queued papers each.
+topics: []
