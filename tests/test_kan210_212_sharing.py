@@ -245,14 +245,11 @@ def test_kan210_link_previews_and_kan212_sharing_and_contributor_pages(
                 if clean_rel:
                     assert ((site_dir / rel).parent / clean_rel).resolve().is_file(), f"broken {attr_val!r} in {rel}"
 
-    # Home Share bar: Copy link + Post on X + app.js Copied! feedback
+    # Home inline black Share on X pill (no separate Share row on home)
     home_html = (site_dir / "index.html").read_text(encoding="utf-8")
-    assert 'data-share-bar' in home_html
-    assert 'data-copy-text="https://agents4bio.com/"' in home_html
-    assert 'data-copied-label="Copied!"' in home_html
-    assert ">Copy link</button>" in home_html
+    assert 'data-share-bar' not in home_html
     x_match = re.search(
-        r'<a class="btn-secondary-sm" href="(https://twitter\.com/intent/tweet\?[^"]+)" target="_blank" rel="noopener noreferrer">Post on X</a>',
+        r'<a class="share-x-pill" href="(https://twitter\.com/intent/tweet\?[^"]+)" target="_blank" rel="noopener noreferrer" data-share-x>.*?<span>Share on X</span></a>',
         home_html,
     )
     assert x_match is not None

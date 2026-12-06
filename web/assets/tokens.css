@@ -21,6 +21,23 @@
   --dark-ink: #F2F5F7;
   --dark-muted: #B8C0C8;
   --dark-accent-soft: #1B3638;
+  --dark-share-alike: #141B23;
+  --dark-line-strong: #45A29E;
+  --dark-accent-hover: #4ECDC4;
+  --dark-pos-fg: #66FCF1;
+  --dark-pos-bg: #122E2D;
+  --dark-neg-fg: #CBD5E1;
+  --dark-neg-bg: #1E2630;
+  --dark-fig-fg: #7DD3FC;
+  --dark-fig-bg: #132A38;
+  --dark-null-fg: #9BA6B2;
+  --dark-null-bg: #1C232B;
+  --dark-warn-fg: #E2E8F0;
+  --dark-warn-bg: #232A33;
+  --dark-wt-teal: #5EEAD4;
+  --dark-coral-accent: #F47A5D;
+  --dark-coral-fg: #FF9B85;
+  --dark-coral-bg: #331B18;
   --dark-elevation: 0 2px 10px rgba(11, 12, 16, 0.42);
   --dark-hover-elevation: 0 12px 28px rgba(11, 12, 16, 0.62);
 
@@ -31,6 +48,13 @@
   --bg-inset: #EEF3F6;
   --bg-hover: #E6F2F1;
   --bg-share-alike: #F3F6F8;
+  --header-bg: rgba(255, 255, 255, 0.88);
+  --header-bg-hero: rgba(255, 255, 255, 0.78);
+  --hero-scrim-strong: rgba(248, 250, 251, 0.88);
+  --hero-scrim-mid: rgba(248, 250, 251, 0.65);
+  --hero-scrim-fade: rgba(248, 250, 251, 0);
+  --theme-sun-display: none;
+  --theme-moon-display: block;
 
   --line-hair: #DCE3E8;
   --line-strong: #2A8B87;
@@ -86,4 +110,103 @@
   --r-card: 10px;
   --r-control: 8px;
   --r-pill: 999px;
+}
+
+/* Smoky Electric dark palette: explicit toggle or automatic OS default */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-page: var(--palette-black);
+  --bg-surface: var(--dark-stage);
+  --bg-stage: var(--dark-inset);
+  --bg-inset: var(--palette-slate);
+  --bg-hover: var(--dark-hover);
+  --bg-share-alike: var(--dark-share-alike);
+  --header-bg: rgba(11, 12, 16, 0.88);
+  --header-bg-hero: rgba(11, 12, 16, 0.78);
+  --hero-scrim-strong: rgba(11, 12, 16, 0.88);
+  --hero-scrim-mid: rgba(11, 12, 16, 0.65);
+  --hero-scrim-fade: rgba(11, 12, 16, 0);
+  --theme-sun-display: block;
+  --theme-moon-display: none;
+
+  --line-hair: var(--dark-line);
+  --line-strong: var(--dark-line-strong);
+
+  --ink-primary: var(--dark-ink);
+  --ink-secondary: var(--dark-muted);
+
+  --accent: var(--palette-aqua);
+  --accent-secondary: var(--palette-teal);
+  --accent-hover: var(--dark-accent-hover);
+  --accent-soft: var(--dark-accent-soft);
+  --accent-ink: var(--palette-black);
+
+  --pos-fg: var(--dark-pos-fg);
+  --pos-bg: var(--dark-pos-bg);
+  --neg-fg: var(--dark-neg-fg);
+  --neg-bg: var(--dark-neg-bg);
+  --fig-fg: var(--dark-fig-fg);
+  --fig-bg: var(--dark-fig-bg);
+  --null-fg: var(--dark-null-fg);
+  --null-bg: var(--dark-null-bg);
+  --warn-fg: var(--dark-warn-fg);
+  --warn-bg: var(--dark-warn-bg);
+  --wt-teal: var(--dark-wt-teal);
+  --coral-accent: var(--dark-coral-accent);
+  --coral-fg: var(--dark-coral-fg);
+  --coral-bg: var(--dark-coral-bg);
+
+  --surface-elevation: var(--dark-elevation);
+  --surface-hover-elevation: var(--dark-hover-elevation);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg-page: var(--palette-black);
+    --bg-surface: var(--dark-stage);
+    --bg-stage: var(--dark-inset);
+    --bg-inset: var(--palette-slate);
+    --bg-hover: var(--dark-hover);
+    --bg-share-alike: var(--dark-share-alike);
+    --header-bg: rgba(11, 12, 16, 0.88);
+    --header-bg-hero: rgba(11, 12, 16, 0.78);
+    --hero-scrim-strong: rgba(11, 12, 16, 0.88);
+    --hero-scrim-mid: rgba(11, 12, 16, 0.65);
+    --hero-scrim-fade: rgba(11, 12, 16, 0);
+    --theme-sun-display: block;
+    --theme-moon-display: none;
+
+    --line-hair: var(--dark-line);
+    --line-strong: var(--dark-line-strong);
+
+    --ink-primary: var(--dark-ink);
+    --ink-secondary: var(--dark-muted);
+
+    --accent: var(--palette-aqua);
+    --accent-secondary: var(--palette-teal);
+    --accent-hover: var(--dark-accent-hover);
+    --accent-soft: var(--dark-accent-soft);
+    --accent-ink: var(--palette-black);
+
+    --pos-fg: var(--dark-pos-fg);
+    --pos-bg: var(--dark-pos-bg);
+    --neg-fg: var(--dark-neg-fg);
+    --neg-bg: var(--dark-neg-bg);
+    --fig-fg: var(--dark-fig-fg);
+    --fig-bg: var(--dark-fig-bg);
+    --null-fg: var(--dark-null-fg);
+    --null-bg: var(--dark-null-bg);
+    --warn-fg: var(--dark-warn-fg);
+    --warn-bg: var(--dark-warn-bg);
+    --wt-teal: var(--dark-wt-teal);
+    --coral-accent: var(--dark-coral-accent);
+    --coral-fg: var(--dark-coral-fg);
+    --coral-bg: var(--dark-coral-bg);
+
+    --surface-elevation: var(--dark-elevation);
+    --surface-hover-elevation: var(--dark-hover-elevation);
+  }
 }

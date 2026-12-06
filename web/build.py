@@ -105,6 +105,23 @@ STRIKING_SIMPLE_TOKENS = """
   --dark-ink: #F2F5F7;
   --dark-muted: #B8C0C8;
   --dark-accent-soft: #1B3638;
+  --dark-share-alike: #141B23;
+  --dark-line-strong: #45A29E;
+  --dark-accent-hover: #4ECDC4;
+  --dark-pos-fg: #66FCF1;
+  --dark-pos-bg: #122E2D;
+  --dark-neg-fg: #CBD5E1;
+  --dark-neg-bg: #1E2630;
+  --dark-fig-fg: #7DD3FC;
+  --dark-fig-bg: #132A38;
+  --dark-null-fg: #9BA6B2;
+  --dark-null-bg: #1C232B;
+  --dark-warn-fg: #E2E8F0;
+  --dark-warn-bg: #232A33;
+  --dark-wt-teal: #5EEAD4;
+  --dark-coral-accent: #F47A5D;
+  --dark-coral-fg: #FF9B85;
+  --dark-coral-bg: #331B18;
   --dark-elevation: 0 2px 10px rgba(11, 12, 16, 0.42);
   --dark-hover-elevation: 0 12px 28px rgba(11, 12, 16, 0.62);
 
@@ -114,6 +131,13 @@ STRIKING_SIMPLE_TOKENS = """
   --bg-inset: #EEF3F6;
   --bg-hover: #E6F2F1;
   --bg-share-alike: #F3F6F8;
+  --header-bg: rgba(255, 255, 255, 0.88);
+  --header-bg-hero: rgba(255, 255, 255, 0.78);
+  --hero-scrim-strong: rgba(248, 250, 251, 0.88);
+  --hero-scrim-mid: rgba(248, 250, 251, 0.65);
+  --hero-scrim-fade: rgba(248, 250, 251, 0);
+  --theme-sun-display: none;
+  --theme-moon-display: block;
 
   --line-hair: #DCE3E8;
   --line-strong: #2A8B87;
@@ -158,6 +182,104 @@ STRIKING_SIMPLE_TOKENS = """
   --r-card: 10px;
   --r-control: 8px;
   --r-pill: 999px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-page: var(--palette-black);
+  --bg-surface: var(--dark-stage);
+  --bg-stage: var(--dark-inset);
+  --bg-inset: var(--palette-slate);
+  --bg-hover: var(--dark-hover);
+  --bg-share-alike: var(--dark-share-alike);
+  --header-bg: rgba(11, 12, 16, 0.88);
+  --header-bg-hero: rgba(11, 12, 16, 0.78);
+  --hero-scrim-strong: rgba(11, 12, 16, 0.88);
+  --hero-scrim-mid: rgba(11, 12, 16, 0.65);
+  --hero-scrim-fade: rgba(11, 12, 16, 0);
+  --theme-sun-display: block;
+  --theme-moon-display: none;
+
+  --line-hair: var(--dark-line);
+  --line-strong: var(--dark-line-strong);
+
+  --ink-primary: var(--dark-ink);
+  --ink-secondary: var(--dark-muted);
+
+  --accent: var(--palette-aqua);
+  --accent-secondary: var(--palette-teal);
+  --accent-hover: var(--dark-accent-hover);
+  --accent-soft: var(--dark-accent-soft);
+  --accent-ink: var(--palette-black);
+
+  --pos-fg: var(--dark-pos-fg);
+  --pos-bg: var(--dark-pos-bg);
+  --neg-fg: var(--dark-neg-fg);
+  --neg-bg: var(--dark-neg-bg);
+  --fig-fg: var(--dark-fig-fg);
+  --fig-bg: var(--dark-fig-bg);
+  --null-fg: var(--dark-null-fg);
+  --null-bg: var(--dark-null-bg);
+  --warn-fg: var(--dark-warn-fg);
+  --warn-bg: var(--dark-warn-bg);
+  --wt-teal: var(--dark-wt-teal);
+  --coral-accent: var(--dark-coral-accent);
+  --coral-fg: var(--dark-coral-fg);
+  --coral-bg: var(--dark-coral-bg);
+
+  --surface-elevation: var(--dark-elevation);
+  --surface-hover-elevation: var(--dark-hover-elevation);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg-page: var(--palette-black);
+    --bg-surface: var(--dark-stage);
+    --bg-stage: var(--dark-inset);
+    --bg-inset: var(--palette-slate);
+    --bg-hover: var(--dark-hover);
+    --bg-share-alike: var(--dark-share-alike);
+    --header-bg: rgba(11, 12, 16, 0.88);
+    --header-bg-hero: rgba(11, 12, 16, 0.78);
+    --hero-scrim-strong: rgba(11, 12, 16, 0.88);
+    --hero-scrim-mid: rgba(11, 12, 16, 0.65);
+    --hero-scrim-fade: rgba(11, 12, 16, 0);
+    --theme-sun-display: block;
+    --theme-moon-display: none;
+
+    --line-hair: var(--dark-line);
+    --line-strong: var(--dark-line-strong);
+
+    --ink-primary: var(--dark-ink);
+    --ink-secondary: var(--dark-muted);
+
+    --accent: var(--palette-aqua);
+    --accent-secondary: var(--palette-teal);
+    --accent-hover: var(--dark-accent-hover);
+    --accent-soft: var(--dark-accent-soft);
+    --accent-ink: var(--palette-black);
+
+    --pos-fg: var(--dark-pos-fg);
+    --pos-bg: var(--dark-pos-bg);
+    --neg-fg: var(--dark-neg-fg);
+    --neg-bg: var(--dark-neg-bg);
+    --fig-fg: var(--dark-fig-fg);
+    --fig-bg: var(--dark-fig-bg);
+    --null-fg: var(--dark-null-fg);
+    --null-bg: var(--dark-null-bg);
+    --warn-fg: var(--dark-warn-fg);
+    --warn-bg: var(--dark-warn-bg);
+    --wt-teal: var(--dark-wt-teal);
+    --coral-accent: var(--dark-coral-accent);
+    --coral-fg: var(--dark-coral-fg);
+    --coral-bg: var(--dark-coral-bg);
+
+    --surface-elevation: var(--dark-elevation);
+    --surface-hover-elevation: var(--dark-hover-elevation);
+  }
 }
 """
 
@@ -445,15 +567,24 @@ def _render_join_box(
     *,
     include_controls: bool = False,
     setup_href: str | None = None,
+    share_x_href: str | None = None,
 ) -> str:
     join_cmd = _join_line(site_url)
     single_prompt = _join_prompt_single(site_url)
     batch_prompt = _join_prompt_batch(site_url)
-    setup_suffix = (
-        f' New to coding agents? <a href="{e(setup_href)}">See the setup guide</a>.'
-        if setup_href
+    x_suffix = (
+        f' &middot; <a class="share-x-pill" href="{e(share_x_href)}" target="_blank" rel="noopener noreferrer" data-share-x>'
+        f'<svg class="share-x-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">'
+        f'<path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>'
+        f'</svg><span>Share on X</span></a>'
+        if share_x_href
         else ""
     )
+    if setup_href:
+        tail = "" if x_suffix else "."
+        setup_suffix = f' New to coding agents? <a href="{e(setup_href)}">See the setup guide</a>{tail}{x_suffix}'
+    else:
+        setup_suffix = x_suffix
     paste_hint = (
         '<p class="join-paste-hint">'
         "Paste into an AI chat (ChatGPT, Claude, Antigravity, Cursor, etc.) that can access your computer."
@@ -3194,6 +3325,7 @@ def _render_shell(
         <a class="nav-github-link" href="{e(repo_url)}" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"><svg class="nav-github-icon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span></a>
         <a class="nav-cta nav-cta-support{' is-active' if active_nav == 'support' else ''}" href="{e(support_href)}">Support</a>
         <a class="nav-cta nav-cta-join{' is-active' if active_nav == 'join' else ''}" href="{e(join_href)}">Join</a>
+        <button type="button" class="nav-theme-toggle" data-theme-toggle aria-label="Switch color theme" aria-pressed="false"><svg class="nav-theme-icon nav-theme-icon-sun" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg><svg class="nav-theme-icon nav-theme-icon-moon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.8A5.8 5.8 0 0 1 6.2 2.5a5.8 5.8 0 1 0 7.3 7.3Z"/></svg><span data-theme-toggle-label>Dark</span></button>
         {alpha_signin}
       </nav>
     </div>
@@ -3218,6 +3350,11 @@ def _render_shell(
     og_image_url = f"{public_base}/{og_image_rel.lstrip('/')}"
     resolved_og_title = og_title if og_title is not None else f"{title} | {SITE_NAME}"
 
+    head_theme_script = (
+        '<script>(function(){try{var t=localStorage.getItem("a4b-theme");'
+        'if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}}catch(e){}})();</script>'
+    )
+
     return f"""<!DOCTYPE html>
 <html lang="en" id="top">
 <head>
@@ -3236,6 +3373,7 @@ def _render_shell(
   <meta name="twitter:description" content="{e(description)}" />
   <meta name="twitter:image" content="{e(og_image_url)}" />
   <title>{e(title)} | {e(SITE_NAME)}</title>
+  {head_theme_script}
   {head_icon}
   {head_styles}
 </head>
@@ -3336,14 +3474,14 @@ def _render_home_hero(
         "Agents4Bio: An open map of biology, built by agents. "
         "Point your coding agent at a biology paper and add its claims to a shared, checked map."
     )
+    home_x_href = _twitter_intent_url(home_tweet_text, home_share_url)
     return f"""
     <section class="hero-opening hero-opening-home">
       <h1>An open map of biology, built by agents.</h1>
       <p class="hero-sub">
         Send your AI agent to read a biology paper and add its claims, figure results, and processed data to an open map of biology! (<span class="hero-count">{n_p:,}</span> {_plural(n_p, "paper")}, <span class="hero-count">{n_c:,}</span> {_plural(n_c, "claim")} so far; <a href="{e(join_href)}">how to join</a>).
       </p>{live_note}
-      {_render_join_box(site_url, include_controls=True, setup_href=f"{join_href}#agent-setup")}
-      {_render_share_bar(home_share_url, home_tweet_text, label="Share")}
+      {_render_join_box(site_url, include_controls=True, setup_href=f"{join_href}#agent-setup", share_x_href=home_x_href)}
       {_render_agent_strip(sample_preview_rows=sample_preview_rows, github_repo=github_repo)}
     </section>
     """

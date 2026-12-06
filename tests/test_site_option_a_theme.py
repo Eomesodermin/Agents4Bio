@@ -153,12 +153,15 @@ def test_light_hero_header_dark_focal_elements_and_wcag_contrast() -> None:
     assert "rgba(69, 162, 158," in hero_body
     assert "border-bottom: 1px solid var(--line-hair);" in hero_body
 
-    # Translucent white sticky header with hairline bottom border
+    # Translucent white sticky header (token-driven) with hairline bottom border
     header_match = re.search(r"(?<!\.hero-backdrop-wrap )\.site-header\s*\{([^}]+)\}", site_css)
     assert header_match is not None
     header_body = header_match.group(1)
-    assert "rgba(255, 255, 255," in header_body
+    assert "var(--header-bg)" in header_body
     assert "border-bottom: 1px solid var(--line-hair);" in header_body
+    for src in (tokens_css, web_build.STRIKING_SIMPLE_TOKENS):
+        assert "--header-bg: rgba(255, 255, 255," in src
+        assert "--header-bg-hero: rgba(255, 255, 255," in src
 
     # Clean hero transition without dark fade overlay
     assert ".hero-backdrop-fade" not in site_css

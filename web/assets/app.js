@@ -3,6 +3,59 @@
   'use strict';
 
   var prefersReduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var darkMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function getEffectiveTheme() {
+    var explicit = document.documentElement.dataset ? document.documentElement.dataset.theme : '';
+    if (explicit === 'dark' || explicit === 'light') return explicit;
+    return (darkMq && darkMq.matches) ? 'dark' : 'light';
+  }
+
+  function syncThemeToggles() {
+    var isDark = getEffectiveTheme() === 'dark';
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      btn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+      var lbl = btn.querySelector('[data-theme-toggle-label]');
+      if (lbl) lbl.textContent = isDark ? 'Light' : 'Dark';
+    });
+  }
+
+  document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+      if (document.documentElement.dataset) {
+        document.documentElement.dataset.theme = next;
+      } else {
+        document.documentElement.setAttribute('data-theme', next);
+      }
+      try {
+        window.localStorage.setItem('a4b-theme', next);
+      } catch (err) {}
+      syncThemeToggles();
+      if (typeof Event === 'function') {
+        document.dispatchEvent(new Event('a4b:themechange'));
+      }
+    });
+  });
+
+  if (darkMq) {
+    var onSchemeChange = function () {
+      var explicit = document.documentElement.dataset ? document.documentElement.dataset.theme : '';
+      if (explicit !== 'light' && explicit !== 'dark') {
+        syncThemeToggles();
+        if (typeof Event === 'function') {
+          document.dispatchEvent(new Event('a4b:themechange'));
+        }
+      }
+    };
+    if (typeof darkMq.addEventListener === 'function') {
+      darkMq.addEventListener('change', onSchemeChange);
+    } else if (typeof darkMq.addListener === 'function') {
+      darkMq.addListener(onSchemeChange);
+    }
+  }
+  syncThemeToggles();
 
   // 1. Calm Interactive Biological Pathway Network behind Hero Only (paused when hidden/offscreen, static under reduced-motion)
   document.querySelectorAll('[data-hero-canvas]').forEach(function (canvas) {
@@ -247,19 +300,20 @@
       drawFrame();
     }
 
-    function colorMix(t, coralBias) {
-      // Refined muted slate-teal (30,122,118) -> deep teal (15,118,110) -> soft muted coral (232,93,74)
+    function colorMix(t, coralBias, isDark) {
+      // Light: slate-teal (30,122,118) -> deep teal (15,118,110) -> muted coral (232,93,74)
+      // Dark: muted teal (69,162,158) -> aqua (102,252,241) -> coral (244,122,93)
       var r, g, b;
       if (coralBias && t > 0.35) {
         var v = clamp((t - 0.35) / 0.65, 0, 1);
-        r = Math.round(lerp(15, 232, v * 0.85));
-        g = Math.round(lerp(118, 93, v * 0.85));
-        b = Math.round(lerp(110, 74, v * 0.85));
+        r = Math.round(lerp(isDark ? 102 : 15, isDark ? 244 : 232, v * 0.85));
+        g = Math.round(lerp(isDark ? 252 : 118, isDark ? 122 : 93, v * 0.85));
+        b = Math.round(lerp(isDark ? 241 : 110, isDark ? 93 : 74, v * 0.85));
       } else {
         var u = clamp(t, 0, 1);
-        r = Math.round(lerp(30, 15, u));
-        g = Math.round(lerp(122, 118, u));
-        b = Math.round(lerp(118, 110, u));
+        r = Math.round(lerp(isDark ? 69 : 30, isDark ? 102 : 15, u));
+        g = Math.round(lerp(isDark ? 162 : 122, isDark ? 252 : 118, u));
+        b = Math.round(lerp(isDark ? 158 : 118, isDark ? 241 : 110, u));
       }
       return r + ', ' + g + ', ' + b;
     }
@@ -345,6 +399,7 @@
     function drawFrame() {
       if (!width || !height) return;
       ctx.clearRect(0, 0, width, height);
+      var isDark = getEffectiveTheme() === 'dark';
 
       // 1. Delicate hairline edges in calm muted slate-teal (warming gently on hover/drag)
       for (var i = 0; i < edges.length; i++) {
@@ -357,11 +412,17 @@
           (edge.b === closestActiveHubIdx && nb.glow > 0.25);
         ctx.lineWidth = (edge.backbone ? 1.25 : 0.90) + g * 0.25;
         if (g < 0.04) {
-          ctx.strokeStyle = edge.backbone
-            ? 'rgba(15, 118, 110, ' + alpha.toFixed(3) + ')'
-            : 'rgba(30, 122, 118, ' + alpha.toFixed(3) + ')';
+          if (isDark) {
+            ctx.strokeStyle = edge.backbone
+              ? 'rgba(102, 252, 241, ' + alpha.toFixed(3) + ')'
+              : 'rgba(69, 162, 158, ' + alpha.toFixed(3) + ')';
+          } else {
+            ctx.strokeStyle = edge.backbone
+              ? 'rgba(15, 118, 110, ' + alpha.toFixed(3) + ')'
+              : 'rgba(30, 122, 118, ' + alpha.toFixed(3) + ')';
+          }
         } else {
-          ctx.strokeStyle = 'rgba(' + colorMix(g, coralTouch) + ', ' + alpha.toFixed(3) + ')';
+          ctx.strokeStyle = 'rgba(' + colorMix(g, coralTouch, isDark) + ', ' + alpha.toFixed(3) + ')';
         }
         ctx.beginPath();
         ctx.moveTo(na.x, na.y);
@@ -383,7 +444,9 @@
         var tx = lerp(fromN.x, toN.x, tailT);
         var ty = lerp(fromN.y, toN.y, tailT);
 
-        var rgb = pulse.coral ? '232, 93, 74' : '15, 118, 110';
+        var rgb = pulse.coral
+          ? (isDark ? '244, 122, 93' : '232, 93, 74')
+          : (isDark ? '102, 252, 241' : '15, 118, 110');
         var grad = ctx.createLinearGradient(tx, ty, hx, hy);
         grad.addColorStop(0, 'rgba(' + rgb + ', 0)');
         grad.addColorStop(1, 'rgba(' + rgb + ', 0.42)');
@@ -408,7 +471,9 @@
 
         if (energy > 0.08) {
           var haloR = nd.r * (2.2 + energy * 1.4);
-          var haloRgb = (nd.coral || isClosestHub) ? '232, 93, 74' : '15, 118, 110';
+          var haloRgb = (nd.coral || isClosestHub)
+            ? (isDark ? '244, 122, 93' : '232, 93, 74')
+            : (isDark ? '102, 252, 241' : '15, 118, 110');
           var haloAlpha = clamp(energy * 0.18, 0, 0.22);
           var radGrad = ctx.createRadialGradient(nd.x, nd.y, 0.5, nd.x, nd.y, haloR);
           radGrad.addColorStop(0, 'rgba(' + haloRgb + ', ' + haloAlpha.toFixed(3) + ')');
@@ -422,9 +487,15 @@
         if (nd.hub) {
           var ringAlpha = clamp(0.14 + energy * 0.24, 0.12, 0.42);
           ctx.lineWidth = 0.9;
-          ctx.strokeStyle = (nd.coral || isClosestHub)
-            ? 'rgba(232, 93, 74, ' + ringAlpha.toFixed(3) + ')'
-            : 'rgba(15, 118, 110, ' + ringAlpha.toFixed(3) + ')';
+          if (nd.coral || isClosestHub) {
+            ctx.strokeStyle = isDark
+              ? 'rgba(244, 122, 93, ' + ringAlpha.toFixed(3) + ')'
+              : 'rgba(232, 93, 74, ' + ringAlpha.toFixed(3) + ')';
+          } else {
+            ctx.strokeStyle = isDark
+              ? 'rgba(102, 252, 241, ' + ringAlpha.toFixed(3) + ')'
+              : 'rgba(15, 118, 110, ' + ringAlpha.toFixed(3) + ')';
+          }
           ctx.beginPath();
           ctx.arc(nd.x, nd.y, nd.r + 2.6 + energy * 0.8, 0, Math.PI * 2);
           ctx.stroke();
@@ -432,11 +503,15 @@
 
         var dotAlpha = clamp(nd.baseAlpha + energy * 0.24, 0.22, 0.58);
         if (nd.coral || isClosestHub) {
-          ctx.fillStyle = 'rgba(232, 93, 74, ' + dotAlpha.toFixed(3) + ')';
+          ctx.fillStyle = isDark
+            ? 'rgba(244, 122, 93, ' + dotAlpha.toFixed(3) + ')'
+            : 'rgba(232, 93, 74, ' + dotAlpha.toFixed(3) + ')';
         } else if (energy > 0.12) {
-          ctx.fillStyle = 'rgba(' + colorMix(energy, false) + ', ' + dotAlpha.toFixed(3) + ')';
+          ctx.fillStyle = 'rgba(' + colorMix(energy, false, isDark) + ', ' + dotAlpha.toFixed(3) + ')';
         } else {
-          ctx.fillStyle = 'rgba(30, 122, 118, ' + dotAlpha.toFixed(3) + ')';
+          ctx.fillStyle = isDark
+            ? 'rgba(69, 162, 158, ' + dotAlpha.toFixed(3) + ')'
+            : 'rgba(30, 122, 118, ' + dotAlpha.toFixed(3) + ')';
         }
         ctx.beginPath();
         ctx.arc(nd.x, nd.y, nd.r + energy * 0.55, 0, Math.PI * 2);
@@ -533,6 +608,7 @@
     initTopology();
     resize();
     window.addEventListener('resize', resize, { passive: true });
+    document.addEventListener('a4b:themechange', drawFrame);
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) stopLoop();
       else startLoop();
