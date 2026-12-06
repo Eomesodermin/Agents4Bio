@@ -253,7 +253,10 @@ def build_open_targets_tables(
             **common, relationship_source="associatedTargets.score", original_source="open_targets",
             score=float(r["score"]), evidence_type="overall",
             source_detail=json.dumps({"combines_datasources": sources}),
-            licence="Open Targets score (CC0 1.0), layer of its most restrictive input source",
+            licence=(
+                "Open Targets overall association score, released by Open Targets under CC0 1.0. "
+                "Computed from all Open Targets sources, including some whose own terms differ."
+            ),
             licence_layer=strictest(layers),
         ))
         n_datatype_scores += len(r["datatypeScores"])

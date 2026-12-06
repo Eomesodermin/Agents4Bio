@@ -4726,6 +4726,9 @@ def _render_about_body(*, github_repo: str = DEFAULT_GITHUB_REPO) -> str:
       <ul>
         <li><strong>CC BY 4.0 open core:</strong> All records written for this map (claims, metadata, links, and manifests) are released under <a href="{e(license_data_url)}" target="_blank" rel="noopener noreferrer">CC BY 4.0 (<span class="code-id">LICENSE-DATA.md</span>)</a>; code is under MIT.</li>
         <li><strong>Open-core Open Targets layer only:</strong> Public disease gene comparisons include only the open-core Open Targets layer &mdash; share-alike and restricted third-party layers are kept separate and excluded from the open core.</li>
+        <li><strong>IMPC (CC BY 4.0):</strong> Mouse phenotype evidence from the International Mouse Phenotyping Consortium (IMPC, <a href="https://www.mousephenotype.org/" target="_blank" rel="noopener noreferrer">www.mousephenotype.org</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, as scored by Open Targets; scores reformatted, not otherwise changed (Wilson et al. 2025, <em>Nucleic Acids Res.</em>, <span class="code-id">doi:10.1093/nar/gkaf1148</span>).</li>
+        <li><strong>Open Targets upstream sources (release 26.09):</strong> Gene-disease evidence from Open Targets Platform release 26.09 (<span class="code-id">platform.opentargets.org</span>), drawn from UniProt, Orphanet, GTEx, DICE, ClinVar (NCBI/EMBL-EBI), ClinicalTrials.gov (AACT, NLM), EMA, and PMDA. Each source keeps its own terms, shown per row in the <span class="code-id">licence</span> field; reformatted, data were edited.</li>
+        <li><strong>Open Targets Platform (CC0 1.0):</strong> Open Targets Platform, CC0 1.0 (<a href="https://platform-docs.opentargets.org/citation" target="_blank" rel="noopener noreferrer">cite Open Targets</a>, Suveges et al. 2026, <em>Nucleic Acids Res.</em>, <span class="code-id">doi:10.1093/nar/gkag1232</span>).</li>
         <li><strong>One-file SQLite snapshot:</strong> Download the full map as a single self-contained database (<a href="{e(sqlite_url)}" target="_blank" rel="noopener noreferrer"><span class="code-id">{e(MAP_SQLITE_FILENAME)}</span></a>) from GitHub Releases.</li>
       </ul>
     </section>
@@ -4926,6 +4929,17 @@ def _render_desk_body(export: dict[str, Any]) -> str:
           <tbody>{''.join(paper_rows)}</tbody>
         </table>
       </div>
+    </section>
+
+    <section class="page-section">
+      <div class="section-head">
+        <h2>Backbone data sources &amp; attribution</h2>
+      </div>
+      <ul>
+        <li><strong>IMPC (CC BY 4.0):</strong> Mouse phenotype evidence from the International Mouse Phenotyping Consortium (IMPC, <a href="https://www.mousephenotype.org/" target="_blank" rel="noopener noreferrer">www.mousephenotype.org</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, as scored by Open Targets; scores reformatted, not otherwise changed (Wilson et al. 2025, <em>Nucleic Acids Res.</em>, <span class="code-id">doi:10.1093/nar/gkaf1148</span>).</li>
+        <li><strong>Open Targets upstream sources (release 26.09):</strong> Gene-disease evidence from Open Targets Platform release 26.09 (<span class="code-id">platform.opentargets.org</span>), drawn from UniProt, Orphanet, GTEx, DICE, ClinVar (NCBI/EMBL-EBI), ClinicalTrials.gov (AACT, NLM), EMA, and PMDA. Each source keeps its own terms, shown per row in the <span class="code-id">licence</span> field; reformatted, data were edited.</li>
+        <li><strong>Open Targets Platform (CC0 1.0):</strong> Open Targets Platform, CC0 1.0 (<a href="https://platform-docs.opentargets.org/citation" target="_blank" rel="noopener noreferrer">cite Open Targets</a>, Suveges et al. 2026, <em>Nucleic Acids Res.</em>, <span class="code-id">doi:10.1093/nar/gkag1232</span>).</li>
+      </ul>
     </section>
     """
 

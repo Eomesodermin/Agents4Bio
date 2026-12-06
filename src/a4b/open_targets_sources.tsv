@@ -20,4 +20,4 @@ aact	(not listed)	NLM terms and conditions, no licence agreement needed	open_cor
 ema	(not listed)	EMA legal notice: reuse for non-commercial and commercial purposes with acknowledgement	open_core	https://www.ema.europa.eu/en/about-us/legal-notice	2026-12-01	Acknowledge EMA as the source; does not cover third-party content
 pmda	(not listed)	Public Data License 1.0 (PDL 1.0)	open_core	https://www.pmda.go.jp/english/0013.html	2026-12-01	Cite the source; state when the content has been edited
 ttd	(not listed)	not on the licence page	unreviewed	https://platform-docs.opentargets.org/licence	2026-12-01	Clinical report provider
-open_targets	Open Targets	CC0 1.0	open_core	https://platform-docs.opentargets.org/licence	2026-12-01	Overall association scores (CC0 1.0), layer of its most restrictive input source
+open_targets	Open Targets	CC0 1.0	open_core	https://platform-docs.opentargets.org/licence	2026-12-01	Open Targets overall association score, released by Open Targets under CC0 1.0. Computed from all Open Targets sources, including some whose own terms differ.

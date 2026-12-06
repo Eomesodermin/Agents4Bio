@@ -91,3 +91,7 @@ only inside an isolated container with no network (`hpc/`, `--inside-container`)
 - **Code:** MIT. See `LICENSE`.
 - **Data in the open core:** CC BY 4.0. See `LICENSE-DATA.md`, which also says what is outside the open core,
   including the Open Targets layers and the EFO terms under Apache 2.0.
+- **Open Targets & IMPC attribution (backbone slice, Open Targets release 26.09):**
+  - Mouse phenotype evidence from the International Mouse Phenotyping Consortium (IMPC, `www.mousephenotype.org`), CC BY 4.0 (`https://creativecommons.org/licenses/by/4.0/`), as scored by Open Targets; scores reformatted, not otherwise changed (Wilson et al. 2025, `doi:10.1093/nar/gkaf1148`).
+  - Gene-disease evidence from Open Targets Platform release 26.09 (`platform.opentargets.org`), drawn from UniProt, Orphanet, GTEx, DICE, ClinVar (NCBI/EMBL-EBI), ClinicalTrials.gov (AACT, NLM), EMA and PMDA. Each source keeps its own terms, shown per row in the `licence` field. Reformatted; data were edited.
+  - Open Targets Platform, CC0 1.0 (`https://platform-docs.opentargets.org/citation`, Suveges et al. 2026, `doi:10.1093/nar/gkag1232`).

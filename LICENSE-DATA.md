@@ -33,4 +33,8 @@ Short quoted sentences copied from open-access reuse papers into `papers/` remai
 
 ## Attribution
 
-Cite the project and, where a record comes from an imported source, that source and its release.
+Cite the project and, where a record comes from an imported source, that source and its release:
+
+- **IMPC (CC BY 4.0):** Mouse phenotype evidence from the International Mouse Phenotyping Consortium (IMPC, `www.mousephenotype.org`), CC BY 4.0 (`https://creativecommons.org/licenses/by/4.0/`), as scored by Open Targets; scores reformatted, not otherwise changed. See Wilson et al. 2025, *Nucleic Acids Res.*, `doi:10.1093/nar/gkaf1148`.
+- **Open Targets upstream open-core sources (release 26.09):** Gene-disease evidence from Open Targets Platform release 26.09 (`platform.opentargets.org`), drawn from UniProt, Orphanet, GTEx, DICE, ClinVar (NCBI/EMBL-EBI), ClinicalTrials.gov (AACT, NLM), EMA and PMDA. Each source keeps its own terms, shown per row in the `licence` field. Reformatted; data were edited.
+- **Open Targets Platform (CC0 1.0):** Open Targets Platform, CC0 1.0. Cite Open Targets (`https://platform-docs.opentargets.org/citation`, Suveges et al. 2026, *Nucleic Acids Res.*, `doi:10.1093/nar/gkag1232`).

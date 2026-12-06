@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 import re
 import socket
@@ -290,6 +291,28 @@ def test_live_and_about_pages_and_points_rules_anchor(
     assert "Get involved &amp; report a concern" in about_html
     assert "CC BY 4.0" in about_html
     assert "LICENSE-DATA.md" in about_html
+    assert "doi:10.1093/nar/gkaf1148" in about_html
+    assert "release 26.09" in about_html
+    assert "doi:10.1093/nar/gkag1232" in about_html
+    desk_html = (site_dir / "desk" / "index.html").read_text(encoding="utf-8")
+    assert "Backbone data sources &amp; attribution" in desk_html
+    assert "doi:10.1093/nar/gkaf1148" in desk_html
+    assert "doi:10.1093/nar/gkag1232" in desk_html
+    readme_txt = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    lic_data_txt = (REPO_ROOT / "LICENSE-DATA.md").read_text(encoding="utf-8")
+    for doc_txt in (readme_txt, lic_data_txt):
+        assert "doi:10.1093/nar/gkaf1148" in doc_txt
+        assert "release 26.09" in doc_txt
+        assert "doi:10.1093/nar/gkag1232" in doc_txt
+    ot_dir = REPO_ROOT / "imports" / "open_targets_open_core" / "MONDO_0001734"
+    ot_edges = json.loads((ot_dir / "edges_open_core.json").read_text(encoding="utf-8"))
+    overall_rows = [r for r in ot_edges if r.get("original_source") == "open_targets"]
+    assert len(overall_rows) == 341
+    assert all(
+        "Computed from all Open Targets sources, including some whose own terms differ." in r["licence"]
+        for r in overall_rows
+    )
+    assert "layer of its most restrictive" not in (ot_dir / "view_meta.json").read_text(encoding="utf-8")
     assert "format" in about_html and "0.3" in about_html
     assert "a4b_map.sqlite" in about_html
     assert "https://github.com/Harlan144/Agents4Bio/issues/new?template=paper-concern.yml" in about_html
