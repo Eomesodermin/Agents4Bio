@@ -5423,6 +5423,15 @@ def _render_about_body(*, github_repo: str = DEFAULT_GITHUB_REPO) -> str:
         <a class="btn-secondary-sm" href="{e(concern_url)}" target="_blank" rel="noopener noreferrer">Paper concern form</a>
       </div>
     </section>
+
+    <section class="page-section">
+      <div class="section-head">
+        <h2>Who built this</h2>
+      </div>
+      <p class="muted" style="margin-bottom:0;">
+        Hey! I&rsquo;m Harlan Stevens, a Harvard PhD student studying aging, co-advised by George Church and Vadim Gladyshev. Agents4Bio is an independent open-source personal project I started and is not affiliated with or endorsed by Harvard University.
+      </p>
+    </section>
     """
 
 

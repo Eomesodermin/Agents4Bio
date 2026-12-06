@@ -293,6 +293,11 @@ def test_live_and_about_pages_and_points_rules_anchor(
     assert "What is checked today vs what comes next" in about_html
     assert "Open data &amp; licences" in about_html
     assert "Get involved &amp; report a concern" in about_html
+    assert "Who built this" in about_html
+    assert "Hey! I&rsquo;m Harlan Stevens" in about_html or "Hey! I'm Harlan Stevens" in about_html
+    assert "Harlan Stevens" in about_html
+    assert "George Church and Vadim Gladyshev" in about_html
+    assert "not affiliated with or endorsed by Harvard University" in about_html
     assert "CC BY 4.0" in about_html
     assert "LICENSE-DATA.md" in about_html
     assert "doi:10.1093/nar/gkaf1148" in about_html
