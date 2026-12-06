@@ -44,6 +44,9 @@ MAX_FETCH_BLOB_BYTES = 1_048_576
 MAX_DATA_YAML_BYTES = 262_144
 MAX_REPRO_YAML_BYTES = 4_096
 MAX_REPRODUCTION_FILES = 3
+MAX_REVIEW_YAML_BYTES = 32_768
+REVIEW_SLOTS = 2
+REVIEW_MAX_FILES = 20
 MAX_PAPER_YAML_LINE_CHARS = 1_000
 MAX_PR_BODY_CHARS = 65_536
 MAX_YAML_DEPTH = 12
@@ -52,6 +55,7 @@ MAX_PR_COMMITS = 50
 MERGE_VERIFY_ATTEMPTS = 3
 DATA_AUTO_MERGE = True
 REPRODUCTION_AUTO_MERGE = True
+REVIEW_AUTO_MERGE = True
 DATA_RECEIPT_CAP_PER_DAY = 5
 DATA_RECEIPT_WINDOW_HOURS = 24
 MAX_RECEIPTS_SCANNED = 500
@@ -93,6 +97,8 @@ PAPER_PATH_RE = re.compile(r"^papers/([^/]+)/(PMC[0-9]{1,12})/(paper|experiments
 DATA_PATH_RE = re.compile(r"^papers/([^/]+)/(PMC[0-9]{1,12})/data\.yaml$")
 REPRO_PATH_RE = re.compile(r"^papers/([^/]+)/(PMC[0-9]{1,12})/reproductions/([a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?)\.yaml$")
 REPRO_REL_RE = re.compile(r"^reproductions/([a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?)\.yaml$")
+REVIEW_PATH_RE = re.compile(r"^papers/([^/]+)/(PMC[0-9]{1,12})/reviews/([a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?)\.yaml$")
+REVIEW_REL_RE = re.compile(r"^reviews/([a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?)\.yaml$")
 APPROVE_RE = re.compile(r"^a4b-approve ([0-9a-f]{40})$")
 BODY_PAPER_RE = re.compile(r"(?i)^[ \t]*Paper:[ \t]*(PMC[0-9]{1,12})[ \t]*$")
 BODY_BLOCKED_RE = re.compile(r"(?i)^[ \t]*Blocked(?:[ \t]*\([^)]*\))?:(.*)$")
@@ -129,7 +135,7 @@ def compute_body_hash(body: str | None) -> str:
 
 @dataclass
 class FileClassification:
-    kind: str  # "new" | "edit" | "new_with_data" | "data_add" | "data_edit" | "reproduction_add" | "tooling" | "flag" | "fail"
+    kind: str  # "new" | "edit" | "new_with_data" | "data_add" | "data_edit" | "reproduction_add" | "review_add" | "tooling" | "flag" | "fail"
     pmcid: str = ""
     shard: str = ""
     folder: str = ""
@@ -477,14 +483,42 @@ def yaml_max_depth(obj: Any, current: int = 0) -> int:
 
 
 def _match_entry_path(path: str) -> tuple[str, str, str] | None:
-    """Match a PR path against core entry files, data.yaml, or reproductions/<login>.yaml."""
+    """Match a PR path against core entry files, data.yaml, reproductions/<login>.yaml or reviews/<login>.yaml."""
     if m := PAPER_PATH_RE.fullmatch(path):
         return m.group(1), m.group(2), f"{m.group(3)}.yaml"
     if m := DATA_PATH_RE.fullmatch(path):
         return m.group(1), m.group(2), "data.yaml"
     if m := REPRO_PATH_RE.fullmatch(path):
         return m.group(1), m.group(2), f"reproductions/{m.group(3)}.yaml"
+    if m := REVIEW_PATH_RE.fullmatch(path):
+        return m.group(1), m.group(2), f"reviews/{m.group(3)}.yaml"
     return None
+
+
+def _fresh_review_count(folder_dir: Path) -> int:
+    """Review files on main that count toward REVIEW_SLOTS: claims_sha256 equals the hash of main's claims.yaml.
+
+    A review file that cannot be read, or has no readable claims_sha256, counts as fresh, so a bad file never frees a slot.
+    """
+    review_dir = folder_dir / "reviews"
+    if not review_dir.is_dir() or review_dir.is_symlink():
+        return 0
+    files = [p for p in review_dir.iterdir() if p.name.endswith(".yaml")]
+    try:
+        current = hashlib.sha256((folder_dir / "claims.yaml").read_bytes()).hexdigest()
+    except OSError:
+        return len(files)
+    fresh = 0
+    for path in files:
+        try:
+            if path.is_symlink() or not path.is_file() or path.stat().st_size > MAX_REVIEW_YAML_BYTES:
+                raise OSError
+            reviewed = _top_level_scalar(path.read_text(encoding="utf-8"), "claims_sha256")
+        except (OSError, UnicodeDecodeError, GateError):
+            fresh += 1
+            continue
+        fresh += reviewed == current or not isinstance(reviewed, str)
+    return fresh
 
 
 def classify_pr_files(
@@ -492,7 +526,7 @@ def classify_pr_files(
     changed_files_count: int,
     repo_root: Path,
 ) -> FileClassification:
-    """Classify the PR file list across core paper classes and Stage-1 data/reproduction classes."""
+    """Classify the PR file list across core paper classes and Stage-1 data/reproduction/review classes."""
     if changed_files_count > MAX_PR_FILES or len(files) > MAX_PR_FILES:
         return FileClassification("fail", reasons=[f"pull request changes more than {MAX_PR_FILES} files"])
     if not files:
@@ -544,7 +578,7 @@ def classify_pr_files(
                 "fail",
                 reasons=[
                     f"invalid paper entry path {path!r}; expected papers/<PMCID[:7]>/<PMCID>/"
-                    "{paper,experiments,claims,data}.yaml or reproductions/<lowercase_login>.yaml"
+                    "{paper,experiments,claims,data}.yaml, reproductions/<lowercase_login>.yaml or reviews/<lowercase_login>.yaml"
                 ],
             )
         shard, pmcid, rel_name = matched
@@ -562,6 +596,8 @@ def classify_pr_files(
                 )
         if status in ("removed", "renamed"):
             flag_reasons.append(f"file {path} has status {status!r}; deletions and renames need owner")
+        elif rel_name.startswith("reviews/") and status != "added":
+            flag_reasons.append(f"review file {path} has status {status!r}; reviews are append-only and a change needs owner")
         folders.add((shard, pmcid))
         by_name[rel_name] = f
 
@@ -578,6 +614,11 @@ def classify_pr_files(
         return FileClassification(
             "flag", pmcid=pmcid, shard=shard, folder=rel_folder,
             reasons=["reproduction receipts need owner review"],
+        )
+    if any(name.startswith("reviews/") for name in by_name) and not REVIEW_AUTO_MERGE:
+        return FileClassification(
+            "flag", pmcid=pmcid, shard=shard, folder=rel_folder,
+            reasons=["claim reviews need owner review"],
         )
     if not DATA_AUTO_MERGE and "data.yaml" in by_name:
         return FileClassification(
@@ -633,6 +674,36 @@ def classify_pr_files(
                         reasons=[f"{rel_folder}/reproductions/{new_fname} collides with an existing reproduction file"],
                     )
             return FileClassification("reproduction_add", pmcid=pmcid, shard=shard, folder=rel_folder, files_by_name=by_name)
+
+        if len(keys) == 1 and next(iter(keys)).startswith("reviews/"):
+            if not core_on_main:
+                return FileClassification(
+                    "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
+                    reasons=[f"{rel_folder} core files do not exist on main; a review needs a merged paper"],
+                )
+            review_dir = folder_dir / "reviews"
+            if review_dir.is_symlink() or (review_dir.exists() and not review_dir.is_dir()):
+                return FileClassification("fail", pmcid=pmcid, shard=shard, folder=rel_folder, reasons=["reviews on main must be a regular directory"])
+            if review_dir.is_dir():
+                existing = [p for p in review_dir.iterdir() if p.name.endswith(".yaml")]
+                if len(existing) >= REVIEW_MAX_FILES:
+                    return FileClassification(
+                        "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
+                        reasons=[f"{rel_folder}/reviews already has {len(existing)} review files; no paper takes more than {REVIEW_MAX_FILES}"],
+                    )
+                fresh = _fresh_review_count(folder_dir)
+                if fresh >= REVIEW_SLOTS:
+                    return FileClassification(
+                        "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
+                        reasons=[f"{rel_folder}/reviews already has {fresh} reviews of the current claims; all {REVIEW_SLOTS} review slots are taken"],
+                    )
+                new_fname = Path(next(iter(keys))).name
+                if any(p.name.lower() == new_fname for p in existing):
+                    return FileClassification(
+                        "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
+                        reasons=[f"{rel_folder}/reviews/{new_fname} collides with an existing review file"],
+                    )
+            return FileClassification("review_add", pmcid=pmcid, shard=shard, folder=rel_folder, files_by_name=by_name)
 
         return FileClassification(
             "fail",
@@ -845,7 +916,7 @@ def _parse_yaml_scalar_stdlib(raw_val: str, *, allow_quoted: bool = True, field_
         return None
     if any(ch in s for ch in ("!", "&", "*", "{", "}", "[", "]", "'", '"')) or s[0] in ("|", ">", "?", "%", "@", "`"):
         raise GateError(f"unsupported YAML syntax in {field_name}: {s!r}")
-    if field_name in ("paper_id", "provenance.contributor") and _YAML_SPECIAL_PLAIN_RE.fullmatch(s):
+    if field_name in ("paper_id", "provenance.contributor", "provenance.reviewer") and _YAML_SPECIAL_PLAIN_RE.fullmatch(s):
         raise GateError(f"{field_name} must not be an unquoted YAML boolean/null/number/date scalar ({s!r})")
     return s
 
@@ -868,8 +939,18 @@ def _split_mapping_line_stdlib(stripped: str, *, lineno: int) -> tuple[str, str]
     return stripped[:idx], stripped[idx + 1 :]
 
 
-def extract_data_provenance_stdlib(raw_text: str) -> dict[str, Any]:
-    """Stdlib-only linear parser extracting top-level paper_id and provenance.{contributor,contributor_id}."""
+def extract_data_provenance_stdlib(
+    raw_text: str,
+    *,
+    name_key: str = "contributor",
+    id_key: str = "contributor_id",
+    skip_blocks: tuple[str, ...] = (),
+) -> dict[str, Any]:
+    """Stdlib-only linear parser extracting top-level paper_id and provenance.{name_key,id_key}.
+
+    Lines under a top-level key named in `skip_blocks` (free-text lists such as a review's verdicts) are not read;
+    the key must open a block, and the block ends at the next top-level key.
+    """
     for bad, label in (
         ("\r", "carriage return"),
         ("\t", "tab character"),
@@ -894,6 +975,7 @@ def extract_data_provenance_stdlib(raw_text: str) -> dict[str, Any]:
     seen_contrib = False
     seen_contrib_id = False
     block_scalar_indent: int | None = None
+    in_skipped_block = False
 
     for lineno, line in enumerate(raw_text.split("\n"), 1):
         raw_stripped = line.lstrip(" ")
@@ -901,6 +983,11 @@ def extract_data_provenance_stdlib(raw_text: str) -> dict[str, Any]:
         if not stripped or stripped.startswith("#"):
             continue
         indent = len(line) - len(raw_stripped)
+
+        if in_skipped_block:
+            if indent > 0 or stripped == "-" or stripped.startswith("- "):
+                continue
+            in_skipped_block = False
 
         if block_scalar_indent is not None:
             if indent > block_scalar_indent:
@@ -973,6 +1060,10 @@ def extract_data_provenance_stdlib(raw_text: str) -> dict[str, Any]:
                     raise GateError("duplicate top-level paper_id")
                 seen_paper_id = True
                 paper_id = _parse_yaml_scalar_stdlib(rest, field_name="paper_id")
+            elif key in skip_blocks:
+                if _strip_yaml_comment_stdlib(rest).strip(" "):
+                    raise GateError(f"top-level {key} must be a block")
+                in_skipped_block = True
             elif key == "provenance":
                 if seen_provenance:
                     raise GateError("duplicate top-level provenance block")
@@ -1001,20 +1092,20 @@ def extract_data_provenance_stdlib(raw_text: str) -> dict[str, Any]:
             raise GateError("invalid entry inside provenance block")
         sub_key_raw, sub_rest = sub_kv
         sub_key = _unquote_yaml_key_stdlib(sub_key_raw)
-        if sub_key == "contributor":
+        if sub_key == name_key:
             if seen_contrib:
-                raise GateError("duplicate provenance.contributor")
+                raise GateError(f"duplicate provenance.{name_key}")
             seen_contrib = True
-            contributor = _parse_yaml_scalar_stdlib(sub_rest, field_name="provenance.contributor")
-        elif sub_key == "contributor_id":
+            contributor = _parse_yaml_scalar_stdlib(sub_rest, field_name=f"provenance.{name_key}")
+        elif sub_key == id_key:
             if seen_contrib_id:
-                raise GateError("duplicate provenance.contributor_id")
+                raise GateError(f"duplicate provenance.{id_key}")
             seen_contrib_id = True
             raw_uid = _parse_yaml_scalar_stdlib(
-                sub_rest, allow_quoted=False, field_name="provenance.contributor_id"
+                sub_rest, allow_quoted=False, field_name=f"provenance.{id_key}"
             )
             if raw_uid is None or not re.fullmatch(r"[1-9][0-9]*", raw_uid):
-                raise GateError(f"provenance.contributor_id must be a canonical positive integer, got {raw_uid!r}")
+                raise GateError(f"provenance.{id_key} must be a canonical positive integer, got {raw_uid!r}")
             contributor_id = int(raw_uid)
 
     return {
@@ -1262,6 +1353,18 @@ def check_soft_limits(
             reasons.append(
                 f"{repro_rel} has a string or key of {max_len} chars, above the {MAX_STRING_CHARS}-char limit"
             )
+    if kind == "review_add":
+        if classification is None or not classification.files_by_name:
+            raise GateError("missing review file classification in check_soft_limits")
+        review_rel = next(iter(classification.files_by_name))
+        review_doc = (docs.get("reviews") or {}).get(review_rel)
+        if review_doc is None:
+            raise GateError(f"missing parsed {review_rel} document for review_add")
+        max_len = _max_string_len(review_doc)
+        if max_len > MAX_STRING_CHARS:
+            reasons.append(
+                f"{review_rel} has a string or key of {max_len} chars, above the {MAX_STRING_CHARS}-char limit"
+            )
     return reasons
 
 
@@ -1299,6 +1402,8 @@ def _validate_rel_in_folder(rel: str) -> int | None:
         return MAX_DATA_YAML_BYTES
     if REPRO_REL_RE.fullmatch(rel):
         return MAX_REPRO_YAML_BYTES
+    if REVIEW_REL_RE.fullmatch(rel):
+        return MAX_REVIEW_YAML_BYTES
     return None
 
 
@@ -1457,6 +1562,11 @@ def fetch_and_verify_blobs(
                 if any(r.lower() == new_repro_rel for r in base_tree) or any(r.lower() == new_repro_rel for r in main_tree):
                     return None, [f"{new_repro_rel}: already exists at merge-base or main; update your branch from main"]
 
+            if classification.kind == "review_add":
+                new_review_rel = next(iter(api_rel_names))
+                if any(r.lower() == new_review_rel for r in base_tree) or any(r.lower() == new_review_rel for r in main_tree):
+                    return None, [f"{new_review_rel}: already exists at merge-base or main; update your branch from main"]
+
             for rel, main_meta in main_tree.items():
                 base_meta = base_tree.get(rel)
                 if base_meta is None or base_meta[2] != main_meta[2]:
@@ -1516,6 +1626,16 @@ def fetch_and_verify_blobs(
         if len({r.lower() for r in repro_entries}) != len(repro_entries):
             return None, [f"{classification.folder}: case-colliding filenames in reproductions/"]
 
+        review_entries = [rel for rel in entries if rel.startswith("reviews/")]
+        if len(review_entries) > REVIEW_MAX_FILES:
+            return None, [f"{classification.folder}: has {len(review_entries)} review files, exceeding the cap of {REVIEW_MAX_FILES}"]
+        if classification.kind == "review_add":
+            fresh_on_main = _fresh_review_count(repo_root / classification.folder)
+            if fresh_on_main + 1 > REVIEW_SLOTS:
+                return None, [f"{classification.folder}: has {fresh_on_main} reviews of the current claims, exceeding the {REVIEW_SLOTS} review slots"]
+        if len({r.lower() for r in review_entries}) != len(review_entries):
+            return None, [f"{classification.folder}: case-colliding filenames in reviews/"]
+
         # Verify API blob SHAs for changed files and main/merge-base SHAs for every unchanged file
         for rel, (_, _, blob_sha, _) in sorted(entries.items()):
             if rel in classification.files_by_name:
@@ -1559,14 +1679,20 @@ def _is_ghost_user(user: Any) -> bool:
 
 
 def lookup_original_contributor_id(api: GitHubAPI, repo_root: Path, path_or_folder: str) -> int | None:
-    """Find the numeric GitHub user.id of the merged PR whose merge_commit_sha added target YAML on main."""
+    """Find the numeric GitHub user.id of the merged PR whose merge_commit_sha added target YAML on main.
+
+    The history is followed across exact renames only (`-M100%`), so a folder move is not read as the file's first add
+    and a new file that merely resembles an existing one is not read as its copy. A file added more than
+    once (deleted and re-added) is ambiguous and returns None.
+    """
     rel_path = path_or_folder if path_or_folder.endswith(".yaml") else f"{path_or_folder}/paper.yaml"
-    proc = _git(repo_root, "log", "--diff-filter=A", "--format=%H", "-n", "1", "--", rel_path, check=False)
+    proc = _git(repo_root, "log", "--follow", "-M100%", "--diff-filter=A", "--format=%H", "--", rel_path, check=False)
     if proc.returncode != 0:
         return None
-    commit_sha = proc.stdout.decode("ascii", errors="replace").strip()
-    if not SHA_RE.fullmatch(commit_sha):
+    adds = proc.stdout.decode("ascii", errors="replace").split()
+    if len(adds) != 1 or not SHA_RE.fullmatch(adds[0]):
         return None
+    commit_sha = adds[0]
     pulls = api.list_commit_pulls(commit_sha)
     merged_prs = [
         p for p in pulls
@@ -1898,6 +2024,7 @@ def _stage_and_check_entry(
     # Parse all folder YAML blobs with _NoAliasLoader and check depth <= 12
     docs: dict[str, Any] = {}
     repro_docs: dict[str, Any] = {}
+    review_docs: dict[str, Any] = {}
     for rel, raw in sorted(raw_blobs.items()):
         try:
             doc = yaml.load(raw.decode("utf-8"), Loader=_NoAliasLoader)
@@ -1911,8 +2038,12 @@ def _stage_and_check_entry(
             docs["data"] = doc
         elif rel.startswith("reproductions/"):
             repro_docs[rel] = doc
+        elif rel.startswith("reviews/"):
+            review_docs[rel] = doc
     if repro_docs:
         docs["reproductions"] = repro_docs
+    if review_docs:
+        docs["reviews"] = review_docs
 
     paper_doc = docs.get("paper")
     if not isinstance(paper_doc, dict):
@@ -1920,9 +2051,18 @@ def _stage_and_check_entry(
 
     target_dir = repo_root / classification.folder
     backup_dir: Path | None = None
+    main_invalid: set[str] = set()
     with tempfile.TemporaryDirectory(prefix="a4b_stage_") as stage_tmp:
         try:
             if target_dir.exists():
+                from a4b.reviews import contributor_claim_agreement, review_tally
+
+                main_invalid_items: list[dict[str, str]] = []
+                contributor_claim_agreement(
+                    repo_root / "papers", only_dirs={target_dir.resolve()}, invalid_reviews=main_invalid_items
+                )
+                review_tally(repo_root / "papers", only_dirs={target_dir.resolve()}, invalid_reviews=main_invalid_items)
+                main_invalid = {item["path"] for item in main_invalid_items}
                 backup_dir = Path(stage_tmp) / "backup"
                 shutil.copytree(target_dir, backup_dir)
                 shutil.rmtree(target_dir)
@@ -1976,11 +2116,11 @@ def _stage_and_check_entry(
                 if cp_out.get("licence") != "checked against Europe PMC":
                     return None, [f"paper licence was not verified: {cp_out.get('licence')!r}"]
 
-            # Stage data.yaml and reproductions/*.yaml after check-paper (check-paper enforces core-only folder)
+            # Stage data.yaml, reproductions/*.yaml and reviews/*.yaml after check-paper
             if "data.yaml" in raw_blobs:
                 (target_dir / "data.yaml").write_bytes(raw_blobs["data.yaml"])
             for rel, raw in sorted(raw_blobs.items()):
-                if rel.startswith("reproductions/"):
+                if rel.startswith(("reproductions/", "reviews/")):
                     dest = target_dir / rel
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     dest.write_bytes(raw)
@@ -2058,6 +2198,8 @@ def _stage_and_check_entry(
                 ]
 
             # 4. Dry-run site export: view_entry + claims_map + SQLite map release build
+            export_invalid: list[dict[str, str]] = []
+
             def _run_site_export_dry_run() -> None:
                 reg = Registry.load(repo_root)
                 view_entry(target_dir, reg=reg, repo_root=repo_root)
@@ -2073,7 +2215,7 @@ def _stage_and_check_entry(
                 materialize_open_core_views(
                     [repo_root / VIEWS_REL / folder for folder in load_disease_folders(repo_root)], views_dir
                 )
-                export_site_data(
+                export_summary = export_site_data(
                     load_disease_curies(repo_root),
                     repo_root / "papers",
                     views_dir,
@@ -2081,7 +2223,10 @@ def _stage_and_check_entry(
                     reg=reg,
                     release_dir=release_dir,
                     repo_root=repo_root,
+                    only_dirs={target_dir.resolve()},
                 )
+                invalid = (export_summary.get("invalid_reviews") if isinstance(export_summary, dict) else None) or []
+                export_invalid[:] = invalid
 
             if threading.current_thread() is threading.main_thread() and hasattr(signal, "setitimer"):
                 class _SiteExportTimeout(BaseException):
@@ -2125,7 +2270,17 @@ def _stage_and_check_entry(
                     exc = worker_err[0]
                     return None, [f"site export dry-run failed ({type(exc).__name__}: {exc})"]
 
-            return {"docs": docs, "check_paper": cp_out, "check_data": cd_out}, []
+            new_invalid = [item for item in export_invalid if item["path"] not in main_invalid]
+            if new_invalid:
+                return None, [f"{Path(item['path']).name}: {item['reason']}" for item in new_invalid]
+            existing_invalid = [
+                f"{Path(item['path']).name}: {item['reason']}" for item in export_invalid if item["path"] in main_invalid
+            ]
+
+            return {
+                "docs": docs, "check_paper": cp_out, "check_data": cd_out,
+                "existing_invalid_reviews": existing_invalid,
+            }, []
         finally:
             if target_dir.exists():
                 shutil.rmtree(target_dir)
@@ -2226,6 +2381,218 @@ def _receipt_cap_problem(repo_root: Path, holder_id: int) -> str | None:
             f"receipts merged in the last {DATA_RECEIPT_WINDOW_HOURS} h"
         )
     return None
+
+
+def _top_level_scalar(raw_text: str, key: str) -> str | None:
+    """The first column-0 `key: value` scalar of a YAML file with quotes and a trailing comment removed."""
+    pat = re.compile(rf"^{re.escape(key)}:[ \t]*(.*)$")
+    for line in raw_text.split("\n"):
+        if len(line) > MAX_PAPER_YAML_LINE_CHARS:
+            continue
+        m = pat.match(line)
+        if not m:
+            continue
+        rest = m.group(1).split("#", 1)[0].strip(" \t")
+        if len(rest) >= 2 and rest[0] == rest[-1] and rest[0] in ("'", '"'):
+            rest = rest[1:-1].strip(" \t")
+        if "'" in rest or '"' in rest:
+            return None
+        return rest or None
+    return None
+
+
+def extract_review_identity_stdlib(raw_text: str) -> dict[str, Any]:
+    """paper_id, provenance.reviewer, provenance.reviewer_id and claims_sha256 of a review file, stdlib only."""
+    ident = extract_data_provenance_stdlib(raw_text, name_key="reviewer", id_key="reviewer_id", skip_blocks=("verdicts",))
+    return {
+        "paper_id": ident["paper_id"],
+        "reviewer": ident["contributor"],
+        "reviewer_id": ident["contributor_id"],
+        "claims_sha256": _top_level_scalar(raw_text, "claims_sha256"),
+    }
+
+
+def _review_identity_problems(
+    raw_text: str, *, label: str, pmcid: str, author_login: str, author_id: int, claims_raw: bytes,
+) -> list[str]:
+    """Check a review's identity fields against the pull request event, never the other way round."""
+    try:
+        ident = extract_review_identity_stdlib(raw_text)
+    except GateError as exc:
+        return [f"{label} stdlib parser refused YAML: {exc}"]
+    problems: list[str] = []
+    if ident["paper_id"] != pmcid:
+        problems.append(f"{label} paper_id {ident['paper_id']!r} must equal {pmcid!r}")
+    reviewer = ident["reviewer"]
+    if not isinstance(reviewer, str) or reviewer.lower() != author_login.lower():
+        problems.append(f"{label} provenance.reviewer {reviewer!r} must equal pull request author {author_login!r}")
+    if ident["reviewer_id"] != author_id:
+        problems.append(
+            f"{label} provenance.reviewer_id {ident['reviewer_id']!r} must equal pull request author id {author_id}"
+        )
+    if ident["claims_sha256"] != hashlib.sha256(claims_raw).hexdigest():
+        problems.append(
+            f"{label} claims_sha256 does not match the claims.yaml on main; "
+            "the entry changed after you generated this review, so run a4b review-template again and redo the review"
+        )
+    return problems
+
+
+def _cross_check_review_identity(raw_bytes: bytes, parsed_doc: Any, *, label: str) -> list[str]:
+    """Fail closed if PyYAML (_NoAliasLoader) and the stdlib parser disagree on a review's identity fields."""
+    if not isinstance(parsed_doc, dict):
+        return [f"{label} must be a YAML mapping"]
+    prov = parsed_doc.get("provenance")
+    if not isinstance(prov, dict):
+        return [f"{label} must contain a provenance mapping"]
+    py = {
+        "paper_id": parsed_doc.get("paper_id"),
+        "reviewer": prov.get("reviewer"),
+        "reviewer_id": prov.get("reviewer_id"),
+        "claims_sha256": parsed_doc.get("claims_sha256"),
+    }
+    for key, want in (("paper_id", str), ("reviewer", str), ("reviewer_id", int), ("claims_sha256", str)):
+        if type(py[key]) is not want:
+            return [f"{label} {key} must be a {want.__name__}, got {type(py[key]).__name__}"]
+    try:
+        std = extract_review_identity_stdlib(raw_bytes.decode("utf-8"))
+    except (UnicodeDecodeError, GateError) as exc:
+        return [f"{label} stdlib parser refused YAML: {exc}"]
+    if std != py:
+        return [f"{label} identity parser mismatch between PyYAML and stdlib parser (PyYAML={py!r}, stdlib={std!r})"]
+    return []
+
+
+def _review_main_side(
+    api: GitHubAPI, repo_root: Path, cls: FileClassification, author_login: str, author_id: int,
+) -> tuple[str, list[str], int | None]:
+    """Rules that read main: access status, no self-review, one review per account. Returns (ok|flag|fail, reasons, paper contributor id)."""
+    folder_dir = repo_root / cls.folder
+    paper_text = (folder_dir / "paper.yaml").read_text(encoding="utf-8", errors="replace")
+    fails: list[str] = []
+    flags: list[str] = []
+
+    access = _top_level_scalar(paper_text, "access_status")
+    if access != "open_access_reuse":
+        flags.append(f"access_status is {access!r}; a review stores quotes, so only open_access_reuse papers take reviews")
+
+    contributor = extract_paper_ids_regex(paper_text).get("contributor")
+    if not contributor:
+        fails.append(f"{cls.folder}/paper.yaml names no provenance.contributor")
+    elif contributor.lower() == author_login.lower():
+        fails.append(f"self-review refused: {author_login!r} is the paper's contributor")
+
+    owner_id = lookup_original_contributor_id(api, repo_root, cls.folder)
+    if owner_id is None:
+        flags.append("the account that added this paper could not be identified, so self-review cannot be ruled out; owner review")
+    elif owner_id == author_id:
+        fails.append(f"self-review refused: contributor id {author_id} added this paper")
+
+    data_path = folder_dir / "data.yaml"
+    if data_path.is_symlink():
+        fails.append(f"{cls.folder}/data.yaml must be a regular file")
+    elif data_path.exists() and not data_path.is_file():
+        fails.append(f"{cls.folder}/data.yaml must be a regular file")
+    elif data_path.exists():
+        try:
+            d_prov = extract_data_provenance_stdlib(data_path.read_text(encoding="utf-8"))
+        except (GateError, UnicodeDecodeError) as exc:
+            fails.append(f"main {cls.folder}/data.yaml cannot be read: {exc}")
+        else:
+            if d_prov["contributor_id"] == author_id:
+                fails.append(f"self-review refused: contributor id {author_id} matches data.yaml provenance.contributor_id")
+            if isinstance(d_prov["contributor"], str) and d_prov["contributor"].lower() == author_login.lower():
+                fails.append(f"self-review refused: {author_login!r} matches data.yaml provenance.contributor")
+
+    review_dir = folder_dir / "reviews"
+    if review_dir.is_symlink() or (review_dir.exists() and not review_dir.is_dir()):
+        fails.append("reviews on main must be a regular directory")
+    elif review_dir.is_dir():
+        existing = sorted(p for p in review_dir.iterdir() if p.name.endswith(".yaml"))
+        if len(existing) >= REVIEW_MAX_FILES:
+            fails.append(f"{cls.folder}/reviews already has {len(existing)} review files; no paper takes more than {REVIEW_MAX_FILES}")
+        fresh = _fresh_review_count(folder_dir)
+        if fresh >= REVIEW_SLOTS:
+            fails.append(f"{cls.folder}/reviews already has {fresh} reviews of the current claims; all {REVIEW_SLOTS} review slots are taken")
+        for path in existing:
+            rel = f"reviews/{path.name}"
+            if path.is_symlink() or not path.is_file() or path.stat().st_size > MAX_REVIEW_YAML_BYTES:
+                fails.append(f"main {cls.folder}/{rel} must be a regular file of at most {MAX_REVIEW_YAML_BYTES} bytes")
+                continue
+            try:
+                ident = extract_review_identity_stdlib(path.read_text(encoding="utf-8"))
+            except (GateError, UnicodeDecodeError) as exc:
+                fails.append(f"main {cls.folder}/{rel} cannot be read: {exc}")
+                continue
+            if ident["reviewer_id"] == author_id or (
+                isinstance(ident["reviewer"], str) and ident["reviewer"].lower() == author_login.lower()
+            ):
+                fails.append(f"one review per account: {rel} was already added by this account")
+                continue
+            adder_id = lookup_original_contributor_id(api, repo_root, f"{cls.folder}/{rel}")
+            if adder_id == author_id:
+                fails.append(f"one review per account: {rel} was already added by contributor id {author_id}")
+            elif adder_id is None:
+                flags.append(f"the account that added {rel} could not be identified; owner review")
+
+    if fails:
+        return "fail", fails, owner_id
+    if flags:
+        return "flag", flags, owner_id
+    return "ok", [], owner_id
+
+
+def _check_review_on_staged_copy(
+    cls: FileClassification, raw_blobs: dict[str, bytes], contributor_id: int | None,
+) -> tuple[list[str], bool]:
+    """Run check_review with quote verification on a copy of main's folder plus the new review. Returns (problems, not_checked)."""
+    from a4b.paper_text import NoFullText, PaperTextError
+    from a4b.reviews import check_review
+
+    review_rel = next(iter(cls.files_by_name))
+    with tempfile.TemporaryDirectory(prefix="a4b_review_") as tmp:
+        folder = Path(tmp) / "papers" / cls.shard / cls.pmcid
+        for rel, raw in raw_blobs.items():
+            dest = folder / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(raw)
+        try:
+            problems = check_review(folder, folder / review_rel, contributor_id=contributor_id, verify_quotes=True)
+        except NoFullText as exc:
+            return [f"Europe PMC has no full text for {cls.pmcid}, so the quotes cannot be verified: {exc}"], False
+        except PaperTextError as exc:
+            return [f"not checked: quotes could not be verified ({exc})"], True
+    stale_hint = "claims_sha256 does not match the claims.yaml in the folder"
+    return [
+        "claims_sha256 is stale: the entry changed after you generated this review; run a4b review-template again and redo the review"
+        if p == stale_hint else p
+        for p in problems
+    ], False
+
+
+def _review_content_problems(
+    cls: FileClassification, raw_blobs: dict[str, bytes], author_login: str, author_id: int, bound_id: int | None,
+) -> tuple[list[str], bool]:
+    """Parse the review safely, bind its identity to the event, then run check_review. Returns (problems, not_checked)."""
+    import yaml
+    from a4b.paper_check_v02 import _NoAliasLoader
+
+    review_rel = next(iter(cls.files_by_name))
+    raw = raw_blobs[review_rel]
+    try:
+        doc = yaml.load(raw.decode("utf-8"), Loader=_NoAliasLoader)
+    except Exception as exc:
+        return [f"{review_rel}: YAML parse error ({type(exc).__name__}: {exc})"], False
+    if yaml_max_depth(doc) > MAX_YAML_DEPTH:
+        return [f"{review_rel}: YAML nesting depth exceeds {MAX_YAML_DEPTH}"], False
+    problems = _cross_check_review_identity(raw, doc, label=review_rel)
+    problems += _review_identity_problems(
+        raw.decode("utf-8"), label=review_rel, pmcid=cls.pmcid, author_login=author_login,
+        author_id=author_id, claims_raw=raw_blobs["claims.yaml"],
+    )
+    if problems:
+        return problems, False
+    return _check_review_on_staged_copy(cls, raw_blobs, bound_id)
 
 
 def run_check(
@@ -2343,7 +2710,7 @@ def run_check(
                 return None
             approved_by_comment = True
     elif event == "issue_comment":
-        # new, new_with_data, data_add, and reproduction_add are never approved via issue_comment.
+        # new, new_with_data, data_add, reproduction_add, and review_add are never approved via issue_comment.
         return None
 
     if cls.kind == "data_add":
@@ -2365,6 +2732,22 @@ def run_check(
                 [f"reproduction filename {repro_rel!r} must match pull request author {author_login.lower()!r}"],
                 mode=cls.kind,
             )
+
+    review_bound_id: int | None = None
+    main_review_flags: list[str] = []
+    if cls.kind == "review_add":
+        review_rel = next(iter(cls.files_by_name))
+        if Path(review_rel).stem != author_login.lower():
+            return result(
+                "fail",
+                cls.pmcid,
+                [f"review filename {review_rel!r} must match pull request author {author_login.lower()!r}"],
+                mode=cls.kind,
+            )
+        main_verdict, main_reasons, review_bound_id = _review_main_side(api, repo_root, cls, author_login, author_id)
+        if main_verdict == "fail":
+            return result(main_verdict, cls.pmcid, main_reasons, mode=cls.kind)
+        main_review_flags = main_reasons if main_verdict == "flag" else []
 
     clone_url = remote_url or f"https://github.com/{api.repo}.git"
     raw_blobs, fetch_problems = fetch_and_verify_blobs(
@@ -2393,16 +2776,26 @@ def run_check(
         if dup_problems:
             return result("fail", cls.pmcid, dup_problems, mode=cls.kind)
 
+    if cls.kind == "review_add":
+        review_problems, review_not_checked = _review_content_problems(
+            cls, raw_blobs, author_login, author_id, review_bound_id
+        )
+        if review_problems:
+            return result("fail", cls.pmcid, review_problems, mode=cls.kind, not_checked=review_not_checked)
+
     runner = stage_runner or _stage_and_check_entry
     stage_out, stage_problems = runner(repo_root, cls, raw_blobs)
     if stage_problems:
         not_checked = bool(stage_out and stage_out.get("not_checked"))
         return result("fail", cls.pmcid, stage_problems, mode=cls.kind, not_checked=not_checked)
 
+    for line in (stage_out or {}).get("existing_invalid_reviews") or []:
+        print(f"note: review already invalid on main, not caused by this pull request: {line}", file=sys.stderr)
     docs = (stage_out or {}).get("docs") or {}
     paper_doc = docs.get("paper") or {}
     data_doc = docs.get("data") or {}
     repro_docs = docs.get("reproductions") or {}
+    review_flag_reasons: list[str] = []
 
     if cls.kind in ("new", "new_with_data"):
         parsed_pmid = str(paper_doc.get("pmid")) if paper_doc.get("pmid") is not None else None
@@ -2563,6 +2956,12 @@ def run_check(
                     f"duplicate reproduction by contributor_id {author_id} (already in {existing_rel})"
                 )
 
+    if cls.kind == "review_add":
+        if paper_doc.get("access_status") != "open_access_reuse" and not any("access_status" in r for r in main_review_flags):
+            review_flag_reasons.append(
+                f"access_status is {paper_doc.get('access_status')!r}; only open_access_reuse papers take reviews"
+            )
+
     if meta_problems:
         return result("fail", cls.pmcid, meta_problems, mode="suggestion" if is_suggestion else cls.kind)
 
@@ -2585,6 +2984,8 @@ def run_check(
         check_soft_limits(raw_blobs, docs, classification=cls)
         + check_body_rules(pr.get("body"), cls.pmcid)
         + replaceable_junk_reasons
+        + main_review_flags
+        + review_flag_reasons
     )
     if cls.kind == "edit" and "claims.yaml" in cls.files_by_name and "data.yaml" in raw_blobs:
         cd_out = (stage_out or {}).get("check_data") or {}
@@ -2662,9 +3063,9 @@ def _verify_for_merge(
     changed_files_count = int(pr.get("changed_files") or 0)
     files = api.list_pr_files(pr_number)
     cls = classify_pr_files(files, changed_files_count, repo_root)
-    if cls.kind not in ("new", "edit", "new_with_data", "data_add", "data_edit", "reproduction_add"):
+    if cls.kind not in ("new", "edit", "new_with_data", "data_add", "data_edit", "reproduction_add", "review_add"):
         raise GateError(f"merge refused: classification is {cls.kind!r} ({'; '.join(cls.reasons)})")
-    if event == "issue_comment" and cls.kind in ("new_with_data", "data_add", "reproduction_add"):
+    if event == "issue_comment" and cls.kind in ("new_with_data", "data_add", "reproduction_add", "review_add"):
         raise GateError(f"merge refused: {cls.kind} is never merged from an issue_comment event")
     body_problems = check_body_rules(pr.get("body"), cls.pmcid)
     if body_problems:
@@ -2794,7 +3195,7 @@ def _verify_for_merge(
                 raise GateError("merge refused: approval commenter is neither data.yaml contributor nor owner")
             title = f"Update data for {cls.pmcid} (approved suggestion, #{pr_number})"
             message = f"Automated trusted paper gate merge of approved data.yaml suggestion for {cls.pmcid} (PR #{pr_number})."
-    else:  # cls.kind == "reproduction_add"
+    elif cls.kind == "reproduction_add":
         repro_rel = next(iter(cls.files_by_name))
         if Path(repro_rel).stem != author_login.lower():
             raise GateError(f"merge refused: reproduction filename {repro_rel!r} does not match {author_login.lower()!r}")
@@ -2834,6 +3235,21 @@ def _verify_for_merge(
                 raise GateError(f"merge refused: duplicate contributor_id {author_id} across reproductions/")
         title = f"Add data reproduction for {cls.pmcid} by {author_login.lower()} (#{pr_number})"
         message = f"Automated trusted paper gate merge for {cls.pmcid} reproduction (PR #{pr_number})."
+    else:  # cls.kind == "review_add"
+        review_rel = next(iter(cls.files_by_name))
+        if Path(review_rel).stem != author_login.lower():
+            raise GateError(f"merge refused: review filename {review_rel!r} does not match {author_login.lower()!r}")
+        main_verdict, main_reasons, _ = _review_main_side(api, repo_root, cls, author_login, author_id)
+        if main_verdict != "ok":
+            raise GateError(f"merge refused: {'; '.join(main_reasons)}")
+        r_probs = _review_identity_problems(
+            raw_blobs[review_rel].decode("utf-8"), label=review_rel, pmcid=cls.pmcid,
+            author_login=author_login, author_id=author_id, claims_raw=raw_blobs["claims.yaml"],
+        )
+        if r_probs:
+            raise GateError(f"merge refused: {'; '.join(r_probs)}")
+        title = f"Add claim review for {cls.pmcid} by {author_login.lower()} (#{pr_number})"
+        message = f"Automated trusted paper gate merge for {cls.pmcid} claim review (PR #{pr_number})."
 
     return cls, title, message, clone_url, head_ids
 

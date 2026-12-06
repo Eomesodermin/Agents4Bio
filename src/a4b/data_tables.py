@@ -1584,11 +1584,12 @@ def _is_finite_number(value: Any) -> bool:
         return False
 
 
-def contributor_agreement(papers_root: Path) -> dict[int, dict[str, Any]]:
+def contributor_agreement(papers_root: Path, *, only_dirs: set[Path] | None = None) -> dict[int, dict[str, Any]]:
     """Count, per data contributor, how other accounts' receipts compare with their tables.
 
     One check is one (table, receipt by another account) pair. Raises DataTableError on any
     data.yaml or receipt that cannot be read, fails its schema or does not pass `check_data_entry`.
+    With `only_dirs`, paper folders not in the set (resolved paths) are not read.
     """
     data_schema = _load_data_schema("data.schema.json")
     repro_schema = _load_data_schema("reproduction.schema.json")
@@ -1596,6 +1597,8 @@ def contributor_agreement(papers_root: Path) -> dict[int, dict[str, Any]]:
     result: dict[int, dict[str, Any]] = {}
     for data_path in sorted(Path(papers_root).glob("*/*/data.yaml")):
         pdir = data_path.parent
+        if only_dirs is not None and pdir.resolve() not in only_dirs:
+            continue
         try:
             verdict = check_data_entry(pdir)
             if not verdict["passed"]:

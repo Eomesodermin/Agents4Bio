@@ -123,6 +123,7 @@ def test_contributor_points_gives_zero_bonus_for_zero_claim_entry(tmp_path: Path
         "contributor_label": "fake_zero",
         "papers": 1,
         "claims": 0,
+        "reviews": 0, "reruns": 0,
         "points": 0,
     }
     assert by_who["fake_one"]["points"] == 11

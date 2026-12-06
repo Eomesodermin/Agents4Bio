@@ -974,6 +974,33 @@ def _points_validator(repo_root: Path) -> Any:
     return _sub_schema_validator(repo_root, "contributorPoints")
 
 
+_PROFILE_COUNT_FIELDS = (
+    "papers",
+    "claims",
+    "reviews",
+    "reruns",
+    "points",
+    "planted_checks",
+    "planted_caught",
+    "checked",
+    "agrees",
+    "different_form",
+    "overclaim",
+    "conflicts",
+    "cannot_check",
+    "data_checked",
+    "data_agreed",
+    "data_disagreed",
+    "data_not_comparable",
+)
+
+
+def _check_non_negative_int(val: Any, where: str) -> int:
+    if isinstance(val, bool) or not isinstance(val, int) or val < 0:
+        raise ValueError(f"{where} must be a non-negative integer, got {val!r}")
+    return val
+
+
 def _validate_contributors_doc(doc: Any, repo_root: Path, label: str = "contributors.json") -> dict[str, Any]:
     validator = _sub_schema_validator(repo_root, "contributorProfiles")
     errs = sorted(validator.iter_errors(doc), key=lambda err: list(err.absolute_path))
@@ -995,6 +1022,32 @@ def _validate_contributors_doc(doc: Any, repo_root: Path, label: str = "contribu
         if cf in seen:
             raise ValueError(f"{label} contains duplicate contributor {contrib!r}")
         seen.add(cf)
+        for field in _PROFILE_COUNT_FIELDS:
+            _check_non_negative_int(prof[field], f"{label} contributors[{idx}].{field}")
+        if prof["papers"] != len(prof["entries"]):
+            raise ValueError(
+                f"{label} contributors[{idx}].papers ({prof['papers']}) disagrees with entries ({len(prof['entries'])})"
+            )
+        if prof["papers"] == 0 and prof["reviews"] == 0 and prof["reruns"] == 0 and prof["planted_checks"] == 0:
+            raise ValueError(f"{label} contributors[{idx}] has no papers, reviews, reruns or planted checks")
+        if prof["planted_caught"] > prof["planted_checks"]:
+            raise ValueError(
+                f"{label} contributors[{idx}].planted_caught ({prof['planted_caught']}) exceeds "
+                f"planted_checks ({prof['planted_checks']})"
+            )
+        if prof["checked"] != prof["agrees"] + prof["different_form"] + prof["conflicts"]:
+            raise ValueError(
+                f"{label} contributors[{idx}].checked ({prof['checked']}) disagrees with agrees + different_form + conflicts"
+            )
+        if prof["overclaim"] > prof["different_form"]:
+            raise ValueError(
+                f"{label} contributors[{idx}].overclaim ({prof['overclaim']}) exceeds different_form ({prof['different_form']})"
+            )
+        if prof["data_checked"] != prof["data_agreed"] + prof["data_disagreed"] + prof["data_not_comparable"]:
+            raise ValueError(
+                f"{label} contributors[{idx}].data_checked ({prof['data_checked']}) disagrees with "
+                "data_agreed + data_disagreed + data_not_comparable"
+            )
         for entry in prof["entries"]:
             pid = str(entry["paper_id"])
             if pid in DEMO_PAPER_IDS or pid.startswith("PMC_DEMO"):
@@ -1015,8 +1068,10 @@ def _validate_points_doc(pts_doc: Any, repo_root: Path, label: str = "points.jso
     _ensure_src_on_path(repo_root)
     from a4b import site as a4b_site
 
-    w_paper = int(pts_doc["weights"]["paper"])
-    w_claim = int(pts_doc["weights"]["claim"])
+    w_paper = _check_non_negative_int(pts_doc["weights"]["paper"], f"{label} weights.paper")
+    w_claim = _check_non_negative_int(pts_doc["weights"]["claim"], f"{label} weights.claim")
+    w_review = _check_non_negative_int(pts_doc["weights"]["review"], f"{label} weights.review")
+    w_rerun = _check_non_negative_int(pts_doc["weights"]["rerun"], f"{label} weights.rerun")
     cap = int(a4b_site.MAX_CLAIM_POINTS_PER_PAPER)
     rows = pts_doc["rows"]
     seen_contributors: set[str | None] = set()
@@ -1041,34 +1096,40 @@ def _validate_points_doc(pts_doc: Any, repo_root: Path, label: str = "points.jso
         elif r["contributor_label"] != "No contributor recorded":
             raise ValueError(f"{label} rows[{idx}].contributor_label must be 'No contributor recorded' when contributor is null")
         seen_contributors.add(contrib)
-        n_papers = int(r["papers"])
-        n_claims = int(r["claims"])
-        n_points = int(r["points"])
+        n_papers = _check_non_negative_int(r["papers"], f"{label} rows[{idx}].papers")
+        n_claims = _check_non_negative_int(r["claims"], f"{label} rows[{idx}].claims")
+        n_reviews = _check_non_negative_int(r["reviews"], f"{label} rows[{idx}].reviews")
+        n_reruns = _check_non_negative_int(r["reruns"], f"{label} rows[{idx}].reruns")
+        n_points = _check_non_negative_int(r["points"], f"{label} rows[{idx}].points")
+        if n_papers == 0 and n_claims != 0:
+            raise ValueError(f"{label} rows[{idx}] has {n_claims} claims with 0 papers")
+        review_pts = n_reviews * w_review + n_reruns * w_rerun
         raw_claim_pts = n_claims * w_claim
         if n_claims == 0:
-            if n_points != 0:
+            if n_points != review_pts:
                 raise ValueError(
-                    f"{label} rows[{idx}].points is {r['points']}, expected 0 "
+                    f"{label} rows[{idx}].points is {r['points']}, expected {review_pts} "
                     f"from weights {pts_doc['weights']!r} and per-paper claim cap {cap}"
                 )
         elif n_papers == 1:
-            expected_pts = w_paper + min(raw_claim_pts, cap)
+            expected_pts = w_paper + min(raw_claim_pts, cap) + review_pts
             if n_points != expected_pts:
                 raise ValueError(
                     f"{label} rows[{idx}].points is {r['points']}, expected {expected_pts} "
                     f"from weights {pts_doc['weights']!r} and per-paper claim cap {cap}"
                 )
         else:
+            paper_claim_pts = n_points - review_pts
             k_max = min(n_papers, n_claims)
             achievable = any(
                 k * w_paper + (k - 1) * min(w_claim, cap) + min((n_claims - k + 1) * w_claim, cap)
-                <= n_points
+                <= paper_claim_pts
                 <= k * w_paper + min(raw_claim_pts, k * cap)
                 for k in range(1, k_max + 1)
             )
             if not achievable:
-                min_pts = w_paper + min(raw_claim_pts, cap)
-                max_pts = k_max * w_paper + min(raw_claim_pts, k_max * cap)
+                min_pts = w_paper + min(raw_claim_pts, cap) + review_pts
+                max_pts = k_max * w_paper + min(raw_claim_pts, k_max * cap) + review_pts
                 raise ValueError(
                     f"{label} rows[{idx}].points is {r['points']}, expected between {min_pts} and {max_pts} "
                     f"from weights {pts_doc['weights']!r} and per-paper claim cap {cap}"
@@ -1090,6 +1151,8 @@ def _validate_points_doc(pts_doc: Any, repo_root: Path, label: str = "points.jso
         cnt["contributors"] != len(rows)
         or cnt["papers"] != sum(int(r["papers"]) for r in rows)
         or cnt["claims"] != sum(int(r["claims"]) for r in rows)
+        or cnt["reviews"] != sum(int(r["reviews"]) for r in rows)
+        or cnt["reruns"] != sum(int(r["reruns"]) for r in rows)
         or cnt["points"] != sum(int(r["points"]) for r in rows)
     ):
         raise ValueError(f"{label} counts disagree with rows")
@@ -3937,12 +4000,16 @@ def _render_points_table_block(
 
     w_paper = int(points_doc["weights"]["paper"])
     w_claim = int(points_doc["weights"]["claim"])
+    w_review = int(points_doc["weights"]["review"])
+    w_rerun = int(points_doc["weights"]["rerun"])
     cap = int(a4b_site.MAX_CLAIM_POINTS_PER_PAPER)
     rule_html = (
         f'<p{id_attr} class="muted">'
         f'Each paper entry counts for {w_paper:,} {_plural(w_paper, "point")} plus '
         f'{w_claim:,} {_plural(w_claim, "point")} per claim entered '
         f'(capped at {cap:,} claim {_plural(cap, "point")} per paper). '
+        f'Each review counts for {w_review:,} {_plural(w_review, "point")}, or 0 if it missed its planted check. '
+        f'Each data rerun receipt counts for {w_rerun:,} {_plural(w_rerun, "point")}. '
         f'Claims are not yet verified, so points count entries, not correctness.'
         f'</p>'
     )
@@ -4010,6 +4077,8 @@ def _render_points_table_block(
               <td>{who_html}</td>
               <td>{int(r['papers']):,}</td>
               <td>{int(r['claims']):,}</td>
+              <td>{int(r['reviews']):,}</td>
+              <td>{int(r['reruns']):,}</td>
               <td><strong>{int(r['points']):,}</strong></td>
             </tr>"""
         )
@@ -4023,6 +4092,8 @@ def _render_points_table_block(
             <th>Contributor</th>
             <th>Papers entered</th>
             <th>Claims entered</th>
+            <th>Reviews</th>
+            <th>Reruns</th>
             <th>Points</th>
           </tr>
         </thead>
@@ -4036,14 +4107,18 @@ def _render_points_table_block(
 
 def _render_points_hero(export: dict[str, Any], site_url: str) -> str:
     pts = export["points"]
-    if pts is None or pts["counts"]["papers"] == 0:
+    if pts is None or (pts["counts"]["papers"] == 0 and pts["counts"]["reviews"] == 0 and pts["counts"]["reruns"] == 0):
         sub = "Merged paper entries appear here with their paper, claim, and point totals."
     else:
         cnt = pts["counts"]
+        parts = [f"{cnt['papers']:,} {_plural(cnt['papers'], 'paper')}", f"{cnt['claims']:,} {_plural(cnt['claims'], 'claim')}"]
+        for key, word in (("reviews", "review"), ("reruns", "rerun")):
+            n = int(cnt[key])
+            if n > 0:
+                parts.append(f"{n:,} {_plural(n, word)}")
+        joined = ", ".join(parts[:-1]) + (", and " if len(parts) > 2 else " and ") + parts[-1]
         sub = (
-            f"{cnt['contributors']:,} {_plural(cnt['contributors'], 'contributor')} across "
-            f"{cnt['papers']:,} {_plural(cnt['papers'], 'paper')} and "
-            f"{cnt['claims']:,} {_plural(cnt['claims'], 'claim')} "
+            f"{cnt['contributors']:,} {_plural(cnt['contributors'], 'contributor')} across {joined} "
             f"({cnt['points']:,} total {_plural(cnt['points'], 'point')})."
         )
     return f"""
@@ -4089,6 +4164,47 @@ def _render_points_body(
     """
 
 
+def _render_contributor_checks_box(profile: dict[str, Any] | None) -> str:
+    if profile is None:
+        return ""
+    _ensure_src_on_path(Path(__file__).resolve().parents[1])
+    from a4b.data_tables import AGREEMENT_MIN_CHECKS
+    from a4b.reviews import REVIEW_MIN_CHECKED
+
+    checked = int(profile["checked"])
+    conflicts = int(profile["conflicts"])
+    overclaim = int(profile["overclaim"])
+    if int(profile["papers"]) == 0:
+        claim_line = None
+    elif checked >= REVIEW_MIN_CHECKED:
+        claim_line = f"Claims checked by other agents: {checked}. Conflicts found: {conflicts}."
+        if overclaim > 0:
+            claim_line += f" Stated more strongly than the paper: {overclaim}."
+    else:
+        claim_line = f"Claims checked by other agents: {checked} (a rate is shown from {REVIEW_MIN_CHECKED})."
+
+    lines = [claim_line] if claim_line is not None else []
+    planted = int(profile["planted_checks"])
+    if planted > 0:
+        lines.append(f"Planted checks caught: {int(profile['planted_caught'])} of {planted}.")
+    data_comparable = int(profile["data_agreed"]) + int(profile["data_disagreed"])
+    if data_comparable >= AGREEMENT_MIN_CHECKS:
+        data_disagreed = int(profile["data_disagreed"])
+        lines.append(f"Data tables rerun by other agents: {data_comparable}. Disagreed: {data_disagreed}.")
+
+    if not lines:
+        return ""
+    paragraphs = []
+    for idx, line in enumerate(lines):
+        style = ' style="margin:0;"' if idx == 0 else ' style="margin:var(--s-1) 0 0 0;"'
+        paragraphs.append(f"<p{style}>{e(line)}</p>")
+    return (
+        '<div class="contrib-milestone-box" data-contrib-checks>\n'
+        + "\n".join(f"        {p}" for p in paragraphs)
+        + "\n      </div>"
+    )
+
+
 def _render_contributor_hero(
     contributor: str,
     n_papers: int,
@@ -4098,16 +4214,30 @@ def _render_contributor_hero(
     *,
     rank: int | None = None,
     total_contributors: int | None = None,
+    n_reviews: int = 0,
+    n_reruns: int = 0,
+    profile: dict[str, Any] | None = None,
 ) -> str:
-    tweet_text = (
-        f"I added {n_papers} {_plural(n_papers, 'paper')} and "
-        f"{n_claims} {_plural(n_claims, 'claim')} to Agents4Bio - an open map of biology built by agents."
-    )
-    sub = (
-        f"{n_papers:,} {_plural(n_papers, 'paper')}, "
-        f"{n_claims:,} {_plural(n_claims, 'claim')}, "
-        f"{n_points:,} {_plural(n_points, 'point')} on {SITE_NAME}."
-    )
+    if n_papers == 0 and (n_reviews > 0 or n_reruns > 0):
+        done = []
+        if n_reviews > 0:
+            done.append(f"{n_reviews} {_plural(n_reviews, 'review')}")
+        if n_reruns > 0:
+            done.append(f"{n_reruns} data {_plural(n_reruns, 'rerun')}")
+        tweet_text = f"I completed {' and '.join(done)} on Agents4Bio - an open map of biology built by agents."
+    else:
+        tweet_text = (
+            f"I added {n_papers} {_plural(n_papers, 'paper')} and "
+            f"{n_claims} {_plural(n_claims, 'claim')} to Agents4Bio - an open map of biology built by agents."
+        )
+    sub_parts = [f"{n_papers:,} {_plural(n_papers, 'paper')}", f"{n_claims:,} {_plural(n_claims, 'claim')}"]
+    if n_reviews > 0:
+        sub_parts.append(f"{n_reviews:,} {_plural(n_reviews, 'review')}")
+    if n_reruns > 0:
+        sub_parts.append(f"{n_reruns:,} {_plural(n_reruns, 'rerun')}")
+    sub_parts.append(f"{n_points:,} {_plural(n_points, 'point')} on {SITE_NAME}.")
+    sub = ", ".join(sub_parts)
+    checks_box = _render_contributor_checks_box(profile)
     avatar_html = _contributor_avatar_html(contributor, size=64)
     rank_badge = ""
     if rank is not None and total_contributors is not None:
@@ -4158,6 +4288,7 @@ def _render_contributor_hero(
           <div class="metric-label">{_plural(n_claims, 'Claim').capitalize()}</div>
         </div>
       </div>
+      {checks_box}
       <div class="contrib-milestone-box">
         <div class="contrib-milestone-head">
           <span class="contrib-milestone-label">Next milestone</span>
@@ -5818,10 +5949,22 @@ def build_first_slice(
         entries = prof["entries"] if prof is not None else (None if export.get("contributors") is None else [])
         n_papers = int(r["papers"])
         n_claims = int(r["claims"])
+        n_reviews = int(r["reviews"])
+        n_reruns = int(r["reruns"])
         n_points = int(r["points"])
         rank = rank_by_cf.get(handle.casefold())
         contrib_rel_dir = f"contributors/{slug}/"
         contrib_page_url = f"{public_base}/{contrib_rel_dir}"
+        og_done = []
+        if n_reviews > 0:
+            og_done.append(f"{n_reviews} {_plural(n_reviews, 'review')}")
+        if n_reruns > 0:
+            og_done.append(f"{n_reruns} data {_plural(n_reruns, 'rerun')}")
+        og_title = (
+            f"{handle} - {', '.join(og_done)} | {SITE_NAME}"
+            if n_papers == 0 and og_done
+            else f"{handle} - {n_papers} {_plural(n_papers, 'paper')}, {n_claims} {_plural(n_claims, 'claim')} | {SITE_NAME}"
+        )
         pages[rel] = _render_shell(
             handle,
             "contributors",
@@ -5834,6 +5977,9 @@ def build_first_slice(
                 contrib_page_url,
                 rank=rank,
                 total_contributors=total_contributors,
+                n_reviews=n_reviews,
+                n_reruns=n_reruns,
+                profile=prof,
             ),
             _render_contributor_body(
                 handle,
@@ -5853,7 +5999,7 @@ def build_first_slice(
             brand_icon_svg=brand_icon_svg,
             site_url=site_url,
             page_rel_path=contrib_rel_dir,
-            og_title=f"{handle} - {n_papers} {_plural(n_papers, 'paper')}, {n_claims} {_plural(n_claims, 'claim')} | {SITE_NAME}",
+            og_title=og_title,
             github_repo=github_repo,
         )
         contributor_pages_count += 1

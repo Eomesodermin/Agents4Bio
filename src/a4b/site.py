@@ -2084,26 +2084,225 @@ def claims_map_input(papers_root: Path, reg: Registry) -> tuple[list[dict[str, A
 
 POINTS_FILE = "points.json"
 CONTRIBUTORS_FILE = "contributors.json"
-POINT_WEIGHTS = {"paper": 10, "claim": 1}
+POINT_WEIGHTS = {"paper": 10, "claim": 1, "review": 5, "rerun": 8}
 MAX_CLAIM_POINTS_PER_PAPER = 100
 NO_CONTRIBUTOR_LABEL = "No contributor recorded"
+
+
+def _normalise_contributor_name(raw: Any, where: str, field: str = "provenance.contributor") -> str | None:
+    if raw is not None and not isinstance(raw, str):
+        raise ValueError(f"{where}: {field} must be a string, got {type(raw).__name__}")
+    key = raw.strip() if isinstance(raw, str) and raw.strip() else None
+    if key is not None:
+        if not key.isprintable():
+            raise ValueError(f"{where}: {field} {key!r} contains non-printable characters")
+        if key.casefold() == NO_CONTRIBUTOR_LABEL.casefold():
+            raise ValueError(
+                f"{where}: {field} {key!r} matches reserved label {NO_CONTRIBUTOR_LABEL!r}"
+            )
+    return key
 
 
 def _entry_contributor_key(entry: dict[str, Any]) -> str | None:
     where = entry.get("dir") or entry.get("paper_id") or entry["paper"].get("paper_id") or "<entry>"
     prov = entry["paper"].get("provenance")
     raw = prov.get("contributor") if isinstance(prov, dict) else None
-    if raw is not None and not isinstance(raw, str):
-        raise ValueError(f"{where}: provenance.contributor must be a string, got {type(raw).__name__}")
-    key = raw.strip() if isinstance(raw, str) and raw.strip() else None
-    if key is not None:
-        if not key.isprintable():
-            raise ValueError(f"{where}: provenance.contributor {key!r} contains non-printable characters")
-        if key.casefold() == NO_CONTRIBUTOR_LABEL.casefold():
-            raise ValueError(
-                f"{where}: provenance.contributor {key!r} matches reserved label {NO_CONTRIBUTOR_LABEL!r}"
+    return _normalise_contributor_name(raw, where)
+
+
+def _data_checks(papers_root: Path, only_dirs: set[Path]) -> tuple[set[Path], list[dict[str, str]]]:
+    """Run `data_tables.check_data_entry` once on each kept paper folder that has data or receipts.
+
+    Returns the folders whose data passes, and {"paper_id", "folder", "reason"} for each folder whose data.yaml fails
+    its check (left out of agreement and rerun counts, as the depth badge leaves it off). A failing receipt, or
+    receipts with no data.yaml, raises DataTableError.
+    """
+    from a4b import data_tables as dt
+
+    root = Path(papers_root)
+    candidates = sorted({p.parent for pat in ("*/*/data.yaml", "*/*/reproductions") for p in root.glob(pat)})
+    passed: set[Path] = set()
+    failed: list[dict[str, str]] = []
+    for pdir in candidates:
+        if pdir.resolve() not in only_dirs:
+            continue
+        has_data = (pdir / "data.yaml").exists() or (pdir / "data.yaml").is_symlink()
+        verdict = dt.check_data_entry(pdir)
+        if verdict["passed"]:
+            passed.add(pdir.resolve())
+            continue
+        errors = verdict["errors"]
+        receipt_problem = any(str(e).startswith("reproductions") for e in errors)
+        if receipt_problem or not has_data:
+            raise dt.DataTableError(f"{pdir}: data entry does not pass its check: {'; '.join(errors)}")
+        failed.append({"paper_id": pdir.name, "folder": pdir.relative_to(root).as_posix(), "reason": "; ".join(errors)})
+    return passed, failed
+
+
+def _rerun_counts_by_login(papers_root: Path, dirs: set[Path]) -> dict[str, tuple[str, int]]:
+    """Count data rerun receipts (reproductions/<login>.yaml) per casefolded provenance.contributor.
+
+    `dirs` are paper folders whose data passed `_data_checks`. The credit goes to the receipt's own login, never to
+    the data contributor.
+    """
+    from a4b import data_tables as dt
+
+    schema = dt._load_data_schema("reproduction.schema.json")
+    counts: dict[str, tuple[str, int]] = {}
+    for repro_dir in sorted(Path(papers_root).glob("*/*/reproductions")):
+        if repro_dir.parent.resolve() not in dirs:
+            continue
+        for rpath in sorted(repro_dir.glob("*.yaml")):
+            rdoc = dt._load_checked_yaml(rpath, dt.MAX_REPRODUCTION_YAML_BYTES, schema, str(rpath))
+            login = _normalise_contributor_name(
+                rdoc["provenance"]["contributor"], str(rpath), field="provenance.contributor"
             )
-    return key
+            if login is None:
+                raise dt.DataTableError(f"{rpath}: provenance.contributor is empty")
+            name, n = counts.get(login.casefold(), (login, 0))
+            counts[login.casefold()] = (name, n + 1)
+    return counts
+
+
+def review_and_rerun_tallies(
+    papers_root: Path, entries: list[dict[str, Any]], *, only_dirs: set[Path] | None = None
+) -> dict[str, Any]:
+    """Scan reviews, rerun receipts and data checks once, for the paper folders in `entries` only.
+
+    With `only_dirs` (resolved paths), only those folders among them are scanned and checked.
+
+    Returns {"reviews": reviews.review_tally(...), "reruns": {casefolded login: (login, receipts)},
+    "data_changed_reviews": reviews counted with the data_supports check skipped, "invalid_reviews": reviews that fail validation, named and left out, "history": the claims-history cache the agreement counts reuse, "unscored_reviews": stale reviews whose reviewed claims version was not found in git history, "keep": the entry folders, "data_dirs": folders whose data passes, "data_excluded": data entries left out because data.yaml fails its check}.
+    Pass the result to `contributor_points` and `contributor_profiles` so an export reads each file once.
+    """
+    from a4b.reviews import review_tally
+
+    keep = {Path(e["dir"]).resolve() for e in entries if e.get("dir")}
+    if only_dirs is not None:
+        keep &= only_dirs
+    data_dirs, data_excluded = _data_checks(Path(papers_root), keep)
+    unscored: list[dict[str, str]] = []
+    data_changed: list[dict[str, str]] = []
+    invalid: list[dict[str, str]] = []
+    history: dict[Path, Any] = {}
+    return {
+        "reviews": review_tally(Path(papers_root), stale_reviews=unscored, only_dirs=keep,
+                                data_changed_reviews=data_changed, invalid_reviews=invalid, history_cache=history),
+        "unscored_reviews": unscored,
+        "data_changed_reviews": data_changed,
+        "invalid_reviews": invalid,
+        "history": history,
+        "reruns": _rerun_counts_by_login(Path(papers_root), data_dirs),
+        "keep": keep,
+        "data_dirs": data_dirs,
+        "data_excluded": data_excluded,
+    }
+
+
+def _data_agreement_by_login(papers_root: Path, dirs: set[Path]) -> dict[str, dict[str, int]]:
+    """Data table agreement counts keyed by casefolded contributor login, over the paper folders in `dirs` only."""
+    from a4b.data_tables import contributor_agreement
+
+    by_cf: dict[str, dict[str, int]] = {}
+    for uid, row in contributor_agreement(Path(papers_root), only_dirs=dirs).items():
+        login = _normalise_contributor_name(
+            row.get("login"), f"data.yaml contributor_id {uid}", field="provenance.contributor"
+        )
+        if login is None:
+            continue
+        group = login.casefold()
+        acc = by_cf.setdefault(
+            group, {"checked": 0, "agreed": 0, "disagreed": 0, "not_comparable": 0}
+        )
+        for field in ("checked", "agreed", "disagreed", "not_comparable"):
+            acc[field] += int(row[field])
+    return by_cf
+
+
+def _warn_unscored_reviews(unscored: list[dict[str, str]]) -> None:
+    if not unscored:
+        return
+    noun = "review" if len(unscored) == 1 else "reviews"
+    print(
+        f"WARNING: gave 0 points to {len(unscored)} stale {noun}: the reviewed claims version was not found in git history.",
+        file=sys.stderr,
+    )
+
+
+def _tallies_with_warning(papers_root: Path, entries: list[dict[str, Any]]) -> dict[str, Any]:
+    """`review_and_rerun_tallies` for a caller that passed no `scan`: invalid reviews are named on stderr, not dropped silently."""
+    tallies = review_and_rerun_tallies(papers_root, entries)
+    tallies["invalid_reviews"][:] = _unique_by_path(tallies["invalid_reviews"])
+    _warn_invalid_reviews(tallies["invalid_reviews"])
+    return tallies
+
+
+def _write_review_exclusions_csv(
+    path: Path, papers_root: Path, *, invalid: list[dict[str, str]], unscored: list[dict[str, str]],
+    data_changed: list[dict[str, str]],
+) -> None:
+    """One row per review left out or counted with a check skipped: file, what happened and why."""
+    buf = io.StringIO()
+    writer = csv.DictWriter(buf, fieldnames=["review", "outcome", "reason"], lineterminator="\n")
+    writer.writeheader()
+    root = Path(papers_root).resolve()
+    for outcome, items in (("invalid_left_out", invalid), ("unscored", unscored), ("data_check_skipped", data_changed)):
+        for item in items:
+            try:
+                rel = Path(item["path"]).resolve().relative_to(root).as_posix()
+            except ValueError:
+                rel = item["path"]
+            writer.writerow({"review": rel, "outcome": outcome, "reason": item["reason"].replace(str(root) + "/", "")})
+    path.write_text(buf.getvalue(), encoding="utf-8")
+
+
+def _warn_invalid_reviews(invalid: list[dict[str, str]]) -> None:
+    if not invalid:
+        return
+    noun = "review" if len(invalid) == 1 else "reviews"
+    print(f"WARNING: left {len(invalid)} invalid {noun} out of the counts:", file=sys.stderr)
+    for item in invalid:
+        print(f"  - {item['path']}: {item['reason']}", file=sys.stderr)
+
+
+def _unique_by_path(items: list[dict[str, str]]) -> list[dict[str, str]]:
+    seen: set[str] = set()
+    out = []
+    for item in items:
+        if item["path"] not in seen:
+            seen.add(item["path"])
+            out.append(item)
+    return out
+
+
+def _warn_data_changed_reviews(changed: list[dict[str, str]]) -> None:
+    if not changed:
+        return
+    noun = "review" if len(changed) == 1 else "reviews"
+    print(f"WARNING: counted {len(changed)} {noun} without the data_supports check: data.yaml changed after the review.",
+          file=sys.stderr)
+
+
+def _warn_data_excluded(data_excluded: list[dict[str, str]]) -> None:
+    if not data_excluded:
+        return
+    noun = "entry" if len(data_excluded) == 1 else "entries"
+    print(
+        f"WARNING: left {len(data_excluded)} data {noun} out of agreement and rerun counts because data.yaml fails its check:",
+        file=sys.stderr,
+    )
+    for item in data_excluded:
+        print(f"  - {item['paper_id']} ({item['folder']}): {item['reason']}", file=sys.stderr)
+
+
+def _warn_stale_reviews(stale_reviews: list[dict[str, str]]) -> None:
+    if not stale_reviews:
+        return
+    noun = "review" if len(stale_reviews) == 1 else "reviews"
+    print(
+        f"Skipped {len(stale_reviews)} stale {noun} from claim agreement counts.",
+        file=sys.stderr,
+    )
 
 
 def _entry_points(n_claims: int) -> int:
@@ -2112,15 +2311,28 @@ def _entry_points(n_claims: int) -> int:
     return POINT_WEIGHTS["paper"] + min(n_claims * POINT_WEIGHTS["claim"], MAX_CLAIM_POINTS_PER_PAPER)
 
 
-def contributor_points(entries: list[dict[str, Any]], entries_left_out: int = 0) -> dict[str, Any]:
-    """Points per provenance.contributor across validated version 0.2 entries.
+def contributor_points(
+    entries: list[dict[str, Any]],
+    entries_left_out: int = 0,
+    papers_root: Path | None = None,
+    *,
+    scan: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Points per contributor across validated version 0.2/0.3 entries and merged review files.
 
     Each entry with at least one claim earns `POINT_WEIGHTS["paper"]` plus at most `MAX_CLAIM_POINTS_PER_PAPER`
-    claim points (zero-claim entries earn 0 points), while `claims` keeps the total claims entered. Contributor names
-    are compared without case (casefold), keeping the spelling of the first entry in sorted paper order; non-printable
-    names and names matching `NO_CONTRIBUTOR_LABEL` (casefold) are refused. Entries that omit provenance or carry a
-    blank contributor are counted together in one row (`contributor: None`, labelled `NO_CONTRIBUTOR_LABEL`). Rows are
-    sorted by points descending, then contributor name ascending.
+    claim points (zero-claim entries earn 0 points), while `claims` keeps the total claims entered. Each review file
+    under `papers_root` earns its `provenance.reviewer` `POINT_WEIGHTS["review"]` points flat when it caught its
+    planted claim or when the paper had none (a missed plant earns 0). A review made stale by a later edit to
+    claims.yaml is judged against the version it reviewed, recovered from git history; when that version is not found
+    it earns 0 and is named in the stale list. Each rerun receipt earns
+    its own login `POINT_WEIGHTS["rerun"]` points. Reviews and receipts on folders not in `entries` earn nothing.
+    Contributor names are
+    compared without case (casefold), keeping the spelling of the first paper entry in sorted paper order (or first
+    review file when a reviewer has no papers); non-printable names and names matching `NO_CONTRIBUTOR_LABEL`
+    (casefold) are refused. Entries that omit provenance or carry a blank contributor are counted together in one row
+    (`contributor: None`, labelled `NO_CONTRIBUTOR_LABEL`). Rows are sorted by points descending, then contributor
+    name ascending.
     """
     if entries_left_out < 0:
         raise ValueError(f"entries_left_out must be >= 0, got {entries_left_out}")
@@ -2128,7 +2340,10 @@ def contributor_points(entries: list[dict[str, Any]], entries_left_out: int = 0)
         entries,
         key=lambda e: (e.get("paper_id") or e["paper"].get("paper_id") or "", e.get("dir") or ""),
     )
-    w_paper, w_claim = POINT_WEIGHTS["paper"], POINT_WEIGHTS["claim"]
+    w_paper = POINT_WEIGHTS["paper"]
+    w_claim = POINT_WEIGHTS["claim"]
+    w_review = POINT_WEIGHTS["review"]
+    w_rerun = POINT_WEIGHTS["rerun"]
     tallies: dict[str | None, list[int]] = {}
     display_names: dict[str | None, str | None] = {}
     for entry in ordered:
@@ -2136,28 +2351,44 @@ def contributor_points(entries: list[dict[str, Any]], entries_left_out: int = 0)
         group = key.casefold() if key is not None else None
         display_names.setdefault(group, key)
         n_claims = len(entry["claims"]) + len(entry.get("method_performance_claims", []))
-        cur = tallies.setdefault(group, [0, 0, 0])
+        cur = tallies.setdefault(group, [0, 0, 0, 0, 0])
         cur[0] += 1
         cur[1] += n_claims
-        cur[2] += _entry_points(n_claims)
+        cur[4] += _entry_points(n_claims)
+    if papers_root is not None:
+        tallies_ = scan if scan is not None else _tallies_with_warning(Path(papers_root), entries)
+        for group, row in tallies_["reviews"].items():
+            display_names.setdefault(group, row["login"])
+            cur = tallies.setdefault(group, [0, 0, 0, 0, 0])
+            cur[2] += row["reviews"]
+            cur[4] += row["reviews"] * w_review
+        for group, (rerunner, n_reruns) in tallies_["reruns"].items():
+            display_names.setdefault(group, rerunner)
+            cur = tallies.setdefault(group, [0, 0, 0, 0, 0])
+            cur[3] += n_reruns
+            cur[4] += n_reruns * w_rerun
     rows = [
         {
             "contributor": display_names[group],
             "contributor_label": display_names[group] if display_names[group] is not None else NO_CONTRIBUTOR_LABEL,
             "papers": n_papers,
             "claims": n_claims,
+            "reviews": n_reviews,
+            "reruns": n_reruns,
             "points": n_points,
         }
-        for group, (n_papers, n_claims, n_points) in tallies.items()
+        for group, (n_papers, n_claims, n_reviews, n_reruns, n_points) in tallies.items()
     ]
     rows.sort(key=lambda r: (-r["points"], r["contributor"] is None, (r["contributor"] or "").casefold()))
     return {
         "schema_version": SCHEMA_VERSION,
-        "weights": {"paper": w_paper, "claim": w_claim},
+        "weights": {"paper": w_paper, "claim": w_claim, "review": w_review, "rerun": w_rerun},
         "counts": {
             "contributors": len(rows),
             "papers": sum(r["papers"] for r in rows),
             "claims": sum(r["claims"] for r in rows),
+            "reviews": sum(r["reviews"] for r in rows),
+            "reruns": sum(r["reruns"] for r in rows),
             "points": sum(r["points"] for r in rows),
             "entries_left_out": entries_left_out,
         },
@@ -2165,13 +2396,45 @@ def contributor_points(entries: list[dict[str, Any]], entries_left_out: int = 0)
     }
 
 
-def contributor_profiles(entries: list[dict[str, Any]], papers_root: Path | None = None) -> dict[str, Any]:
-    """Per-contributor totals and submitted version 0.2 entries for permanent contributor pages."""
+def _blank_profile(contributor: str) -> dict[str, Any]:
+    return {
+        "contributor": contributor,
+        "papers": 0,
+        "claims": 0,
+        "reviews": 0,
+        "reruns": 0,
+        "points": 0,
+        "planted_checks": 0,
+        "planted_caught": 0,
+        "checked": 0,
+        "agrees": 0,
+        "different_form": 0,
+        "overclaim": 0,
+        "conflicts": 0,
+        "cannot_check": 0,
+        "data_checked": 0,
+        "data_agreed": 0,
+        "data_disagreed": 0,
+        "data_not_comparable": 0,
+        "entries": [],
+    }
+
+
+def contributor_profiles(
+    entries: list[dict[str, Any]],
+    papers_root: Path | None = None,
+    *,
+    stale_reviews: list[dict[str, str]] | None = None,
+    scan: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Per-contributor totals, review and agreement counts, and submitted entries for contributor pages."""
     ordered = sorted(
         entries,
         key=lambda e: (e.get("paper_id") or e["paper"].get("paper_id") or "", e.get("dir") or ""),
     )
-    resolved_root = papers_root.resolve() if papers_root is not None else None
+    resolved_root = Path(papers_root).resolve() if papers_root is not None else None
+    w_review = POINT_WEIGHTS["review"]
+    w_rerun = POINT_WEIGHTS["rerun"]
     groups: dict[str, dict[str, Any]] = {}
     for entry in ordered:
         key = _entry_contributor_key(entry)
@@ -2186,10 +2449,7 @@ def contributor_profiles(entries: list[dict[str, Any]], papers_root: Path | None
         n_claims = len(entry["claims"]) + len(entry.get("method_performance_claims", []))
         pts = _entry_points(n_claims)
         entry_rel = _entry_rel_path(entry.get("dir"), resolved_root)
-        prof = groups.setdefault(
-            group,
-            {"contributor": key, "papers": 0, "claims": 0, "points": 0, "entries": []},
-        )
+        prof = groups.setdefault(group, _blank_profile(key))
         prof["papers"] += 1
         prof["claims"] += n_claims
         prof["points"] += pts
@@ -2205,6 +2465,42 @@ def contributor_profiles(entries: list[dict[str, Any]], papers_root: Path | None
                 "retracted": paper_doc.get("retracted") is True,
             }
         )
+    if papers_root is not None:
+        papers_path = Path(papers_root)
+        tallies_ = scan if scan is not None else _tallies_with_warning(papers_path, entries)
+        for group, row in tallies_["reviews"].items():
+            prof = groups.setdefault(group, _blank_profile(row["login"]))
+            prof["reviews"] += row["reviews"]
+            prof["points"] += row["reviews"] * w_review
+            prof["planted_checks"] = row["planted"]
+            prof["planted_caught"] = row["caught"]
+        for group, (rerunner, n_reruns) in tallies_["reruns"].items():
+            prof = groups.setdefault(group, _blank_profile(rerunner))
+            prof["reruns"] += n_reruns
+            prof["points"] += n_reruns * w_rerun
+
+        from a4b.reviews import contributor_claim_agreement
+
+        skipped = stale_reviews if stale_reviews is not None else []
+        claim_agree = contributor_claim_agreement(
+            papers_path, stale_reviews=skipped, only_dirs=tallies_["keep"],
+            invalid_reviews=tallies_.get("invalid_reviews"), history_cache=tallies_.get("history"),
+        )
+        if stale_reviews is None:
+            _warn_stale_reviews(skipped)
+        for group, counts in claim_agree.items():
+            if group in groups:
+                for field in ("checked", "agrees", "different_form", "overclaim", "conflicts", "cannot_check"):
+                    groups[group][field] = int(counts[field])
+
+        data_agree = _data_agreement_by_login(papers_path, tallies_["data_dirs"])
+        for group, counts in data_agree.items():
+            if group in groups:
+                groups[group]["data_checked"] = counts["checked"]
+                groups[group]["data_agreed"] = counts["agreed"]
+                groups[group]["data_disagreed"] = counts["disagreed"]
+                groups[group]["data_not_comparable"] = counts["not_comparable"]
+
     contributors = sorted(groups.values(), key=lambda r: (-r["points"], r["contributor"].casefold()))
     return {"schema_version": SCHEMA_VERSION, "contributors": contributors}
 
@@ -2213,6 +2509,7 @@ def contributor_profiles(entries: list[dict[str, Any]], papers_root: Path | None
 
 
 EXCLUSIONS_CSV_FILE = "exclusions.csv"
+REVIEW_EXCLUSIONS_CSV_FILE = "review_exclusions.csv"
 EXCLUSIONS_CSV_COLUMNS = ("paper_id", "folder", "stage", "reason")
 _ENTRY_LOAD_ERRORS = (OSError, UnicodeDecodeError, yaml.YAMLError, ValueError, TypeError, KeyError)
 
@@ -2396,9 +2693,13 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
                      release_dir: str | Path | None = None,
                      github_repo: str = "Harlan144/Agents4Bio",
                      release_tag: str = "map-latest",
-                     repo_root: str | Path | None = None) -> dict[str, Any]:
+                     repo_root: str | Path | None = None,
+                     only_dirs: set[Path] | None = None) -> dict[str, Any]:
     """Write one JSON file of site_data per disease, claims_map.json, points.json, exclusions.csv and index.json
-    listing them, into out_dir. Nothing is written unless every disease passes the checks."""
+    listing them, into out_dir. Nothing is written unless every disease passes the checks.
+
+    With `only_dirs` (resolved paper folders), reviews, claim agreement and receipt checks cover those folders only;
+    the gate's dry run uses it so a bad review or receipt elsewhere cannot fail an unrelated pull request."""
     if not disease_ids:
         raise ValueError("give at least one disease ID")
     if release_dir is not None and include_share_alike:
@@ -2418,8 +2719,10 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
     excluded_entries = loaded["excluded_entries"]
     normal_rows, years, left_out = _claims_map_rows_and_years(v02_entries, left_out)
     claims = claims_map(normal_rows, years, left_out, reg)
-    points = contributor_points(v02_entries, entries_left_out=n_entries_left_out)
-    profiles = contributor_profiles(v02_entries, papers_root=papers_path)
+    stale_reviews: list[dict[str, str]] = []
+    tallies = review_and_rerun_tallies(papers_path, v02_entries, only_dirs=only_dirs)
+    points = contributor_points(v02_entries, entries_left_out=n_entries_left_out, papers_root=papers_path, scan=tallies)
+    profiles = contributor_profiles(v02_entries, papers_root=papers_path, stale_reviews=stale_reviews, scan=tallies)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     written = []
@@ -2435,6 +2738,18 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
                                              encoding="utf-8")
     _write_exclusions_csv(out_dir / EXCLUSIONS_CSV_FILE, excluded_entries)
     _warn_excluded_entries(excluded_entries)
+    _warn_stale_reviews(stale_reviews)
+    _warn_unscored_reviews(tallies["unscored_reviews"])
+    _warn_data_changed_reviews(tallies["data_changed_reviews"])
+    tallies["invalid_reviews"][:] = _unique_by_path(tallies["invalid_reviews"])
+    _warn_invalid_reviews(tallies["invalid_reviews"])
+    listed = {(x["path"], x["reason"]) for x in stale_reviews}
+    stale_reviews.extend(x for x in tallies["unscored_reviews"] if (x["path"], x["reason"]) not in listed)
+    _write_review_exclusions_csv(
+        out_dir / REVIEW_EXCLUSIONS_CSV_FILE, papers_path, invalid=tallies["invalid_reviews"],
+        unscored=stale_reviews, data_changed=tallies["data_changed_reviews"],
+    )
+    _warn_data_excluded(tallies["data_excluded"])
     counts = {
         "excluded_entries": len(excluded_entries),
         "legacy_entries_excluded": n_entries_left_out,
@@ -2457,6 +2772,11 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
         "exclusions_file": EXCLUSIONS_CSV_FILE,
         "counts": counts,
         "excluded_entries": excluded_entries,
+        "stale_reviews": stale_reviews,
+        "data_excluded": tallies["data_excluded"],
+        "data_changed_reviews": tallies["data_changed_reviews"],
+        "invalid_reviews": tallies["invalid_reviews"],
+        "review_exclusions_file": REVIEW_EXCLUSIONS_CSV_FILE,
     }
     if release_dir is not None:
         from a4b.map_sqlite import build_map_sqlite_release

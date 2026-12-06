@@ -225,7 +225,7 @@ def test_agreement_counts_over_a_small_tree(tmp_path: Path) -> None:
     assert out["other-author"]["checked"] == 10 and out["other-author"]["agrees"] == 10
     assert out["third-author"]["login"] == "Third-Author" and out["third-author"]["checked"] == 10
     assert sorted(Path(s["path"]).parent.parent.name for s in skipped) == ["PMC9000004", "PMC9000006"]
-    assert "changed after" in skipped[0]["reason"] and "no contributor" in skipped[1]["reason"]
+    assert skipped[0]["reason"] == reviews.NOT_IN_HISTORY and "no contributor" in skipped[1]["reason"]
 
 
 def test_agreement_raises_on_malformed_review(tmp_path: Path) -> None:
@@ -373,7 +373,7 @@ def test_plant_record_reports_stale_and_raises_on_malformed(tmp_path: Path) -> N
     add_fields(folder, direction="decrease")
     stale: list[dict[str, str]] = []
     assert reviewer_plant_record(tmp_path, stale_reviews=stale) == {}
-    assert len(stale) == 1 and "changed after" in stale[0]["reason"]
+    assert len(stale) == 1 and "not found in git history" in stale[0]["reason"]
     doc = good_doc(folder)
     doc["verdicts"][0]["verdict"] = "maybe"
     write_review(folder, doc)

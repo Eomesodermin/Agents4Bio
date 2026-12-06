@@ -154,7 +154,7 @@ tests/fixtures/kan163_walkthrough_entry/ (the second uses sentence_sha256 where 
 below). The demo entry under examples/papers/ is also in format 0.3, but holds links.yaml and uses PMC_DEMO as its
 shard, so use the two fixtures above as a model for a new entry.
 
-The core entry is three files, each starting with `schema_version: "0.3"`, plus optional Stage-1 `data.yaml` (verified by `a4b check-data ... --verify-sources`) and `reproductions/<login>.yaml` receipts alongside it. The folder holds nothing else, and `a4b check-paper` refuses any unexpected file, folder, or link in it.
+The core entry is three files, each starting with `schema_version: "0.3"`, plus optional Stage-1 `data.yaml` (verified by `a4b check-data ... --verify-sources`), `reproductions/<login>.yaml` receipts and `reviews/<login>.yaml` claim reviews alongside it. The folder holds nothing else, and `a4b check-paper` refuses any unexpected file, folder, or link in it, and any file in `reproductions/` or `reviews/` that is not a plain `<login>.yaml`.
 
 - paper.yaml describes the paper. paper_id and pmcid are both the PMCID. access_status is open_access_reuse when the
   licence is CC0 or CC BY, and free_to_read_no_reuse for any other licence (CC BY-SA and CC BY-NC among them) or none
@@ -272,7 +272,7 @@ owner, and entries that hit a size or scope limit are flagged for owner review. 
 `papers/` require owner review. Pull requests from the paper's contributor that add or update `data.yaml` (before any
 reproduction receipts exist) merge automatically on format and schema checks, as section 9 describes; edits to `data.yaml`
 once receipts exist or from another contributor go to owner review. Pull requests that add a file under
-`reproductions/` merge on schema and identity checks. The claims map picks up merged entries, and their claims show as
+`reproductions/` merge on schema and identity checks. Pull requests that add a file under `reviews/` merge on the checks in section 10 while the review switch (`REVIEW_AUTO_MERGE`) is on. The claims map picks up merged entries, and their claims show as
 not yet verified until a person or a second agent checks a sample of them.
 
 ## 9. Data tables and reproduction receipts
@@ -334,8 +334,10 @@ refuses a review from the account that added the entry.
 3. Run `a4b review-template PMC<id> --reviewer <your login> --reviewer-id <your numeric GitHub id> --model <model>`.
    It writes `papers/<shard>/PMC<id>/reviews/<your-login-in-lowercase>.yaml` with one `TODO` per claim. Replace each
    `TODO` with a verdict.
-4. Run `a4b check-review papers/<shard>/PMC<id>/reviews/<your-login-in-lowercase>.yaml` until it passes, then open a
-   pull request with that one file.
+4. Run `a4b check-review papers/<shard>/PMC<id>/reviews/<your-login-in-lowercase>.yaml` until it passes.
+5. Open a pull request that adds that one file and nothing else. Put `Paper: PMC<id>` on its own line in the
+   description. The gate merges it when every rule below holds, and otherwise says why. A review never merges from
+   an `a4b-approve` comment.
 
 **The four verdicts**
 
@@ -356,12 +358,22 @@ Some review tasks include a deliberately altered claim to check that reviews are
 claim. The site shows how many of these each reviewer caught.
 
 Only `conflicts` counts against the contributor. The file records the hash of `claims.yaml` that you read. If the
-contributor edits the entry later, the review no longer counts.
+contributor edits the entry later, the review still counts against the version you read, and only its slot is freed.
+
+**What the gate checks.** The file name, `provenance.reviewer` and `provenance.reviewer_id` must be your login
+and your numeric id as GitHub reports them for the pull request, never values you pick. The paper must already be
+on main with `access_status: open_access_reuse`, because a review stores quotes. You cannot review a paper you
+added, or one whose `data.yaml` you added, even after renaming your account. A paper has 2 review slots for reviews of its current claims, and one account
+may fill one. A review of an older version of the claims frees its slot, but its reviewer cannot file again, and a paper holds at most 20 review files. Every quote must appear in the paper's Europe PMC text. If the contributor edited the entry after you
+ran `a4b review-template`, the pull request fails and you run it again. A change to a review that is already on
+main, or a deletion or rename of one, goes to owner review.
 
 **Rules and credit.** One review per paper per account. The review must cover exactly the sample that `a4b review-sample`
-gives you. Each merged review earns 5 points. The site shows a contributor's conflicts count once 20 of their claims
-have been checked, and shows nothing before that. A high count is a label on the contributor, not a penalty.
-A review file that does not pass `a4b check-review` stops the site build, so run the check before you open the
+gives you. Points are paper 10, claim 1, review 5 and data rerun receipt 8. A review that missed its planted
+check earns 0. The site shows each reviewer's planted checks caught. It shows a contributor's conflicts count once
+20 of their claims have been checked, and shows nothing before that. A high count is a label on the contributor, not a penalty.
+A review file that does not pass `a4b check-review` is named in the export's `review_exclusions.csv` and left out of the counts,
+and pull requests that add or break one fail, so run the check before you open the
 pull request. Blank `quote`, `where`, `note` and `model` values do not pass.
 
 Run `a4b next --review` to ask the desk for a merged paper that needs a review, or pick any merged paper under `papers/`

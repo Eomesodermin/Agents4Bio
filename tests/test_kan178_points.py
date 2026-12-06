@@ -211,7 +211,7 @@ def _extract_table_rows(section_html: str) -> list[tuple[str, str, str, str]]:
 def test_points_counts_casefold_merge_padding_ordering_and_v01_left_out(
     tmp_path: Path, views: Path, reg: Registry
 ) -> None:
-    assert site.POINT_WEIGHTS == {"paper": 10, "claim": 1}
+    assert site.POINT_WEIGHTS == {"paper": 10, "claim": 1, "review": 5, "rerun": 8}
     assert site.MAX_CLAIM_POINTS_PER_PAPER == 100
     assert not hasattr(site, "points_from_papers")
 
@@ -256,19 +256,21 @@ def test_points_counts_casefold_merge_padding_ordering_and_v01_left_out(
     assert list(Draft202012Validator(schema).iter_errors(pts_direct)) == []
 
     expected_rows = [
-        {"contributor": "Fake_Acct_Top", "contributor_label": "Fake_Acct_Top", "papers": 2, "claims": 5, "points": 25},
-        {"contributor": None, "contributor_label": site.NO_CONTRIBUTOR_LABEL, "papers": 2, "claims": 3, "points": 23},
-        {"contributor": "fake_acct_alpha", "contributor_label": "fake_acct_alpha", "papers": 1, "claims": 12, "points": 22},
-        {"contributor": "Fake_Acct_Alpha2", "contributor_label": "Fake_Acct_Alpha2", "papers": 1, "claims": 12, "points": 22},
-        {"contributor": "fake_acct_beta", "contributor_label": "fake_acct_beta", "papers": 2, "claims": 2, "points": 22},
-        {"contributor": "fake_acct_review", "contributor_label": "fake_acct_review", "papers": 1, "claims": 0, "points": 0},
+        {"contributor": "Fake_Acct_Top", "contributor_label": "Fake_Acct_Top", "papers": 2, "claims": 5, "reviews": 0, "reruns": 0, "points": 25},
+        {"contributor": None, "contributor_label": site.NO_CONTRIBUTOR_LABEL, "papers": 2, "claims": 3, "reviews": 0, "reruns": 0, "points": 23},
+        {"contributor": "fake_acct_alpha", "contributor_label": "fake_acct_alpha", "papers": 1, "claims": 12, "reviews": 0, "reruns": 0, "points": 22},
+        {"contributor": "Fake_Acct_Alpha2", "contributor_label": "Fake_Acct_Alpha2", "papers": 1, "claims": 12, "reviews": 0, "reruns": 0, "points": 22},
+        {"contributor": "fake_acct_beta", "contributor_label": "fake_acct_beta", "papers": 2, "claims": 2, "reviews": 0, "reruns": 0, "points": 22},
+        {"contributor": "fake_acct_review", "contributor_label": "fake_acct_review", "papers": 1, "claims": 0, "reviews": 0, "reruns": 0, "points": 0},
     ]
-    assert pts_direct["weights"] == {"paper": 10, "claim": 1}
+    assert pts_direct["weights"] == {"paper": 10, "claim": 1, "review": 5, "rerun": 8}
     assert pts_direct["rows"] == expected_rows
     assert pts_direct["counts"] == {
         "contributors": 6,
         "papers": 9,
         "claims": 34,
+        "reviews": 0,
+        "reruns": 0,
         "points": 114,
         "entries_left_out": 1,
     }
@@ -280,6 +282,8 @@ def test_points_counts_casefold_merge_padding_ordering_and_v01_left_out(
         "contributors": 6,
         "papers": 9,
         "claims": 34,
+        "reviews": 0,
+        "reruns": 0,
         "points": 114,
         "entries_left_out": 1,
     }
@@ -307,12 +311,12 @@ def test_points_counts_casefold_merge_padding_ordering_and_v01_left_out(
     assert '<a href="../points/index.html" class="is-active">' in points_html
 
     expected_table_cells = [
-        ("Fake_Acct_Top", "2", "5", "25"),
-        (site.NO_CONTRIBUTOR_LABEL, "2", "3", "23"),
-        ("fake_acct_alpha", "1", "12", "22"),
-        ("Fake_Acct_Alpha2", "1", "12", "22"),
-        ("fake_acct_beta", "2", "2", "22"),
-        ("fake_acct_review", "1", "0", "0"),
+        ("Fake_Acct_Top", "2", "5", "0", "0", "25"),
+        (site.NO_CONTRIBUTOR_LABEL, "2", "3", "0", "0", "23"),
+        ("fake_acct_alpha", "1", "12", "0", "0", "22"),
+        ("Fake_Acct_Alpha2", "1", "12", "0", "0", "22"),
+        ("fake_acct_beta", "2", "2", "0", "0", "22"),
+        ("fake_acct_review", "1", "0", "0", "0", "0"),
     ]
     left_out_sentence = "1 legacy entry is left out of this count."
     for sec, expected_rows in ((points_sec, expected_table_cells), (home_contrib_sec, expected_table_cells[:5])):
@@ -384,11 +388,11 @@ def test_missing_contributor_tie_zero_left_out_sentence_omitted_and_single_weigh
 
     # Changing site.POINT_WEIGHTS in that one place updates both points.json and rendered rule + totals,
     # and when entries_left_out == 0 no left-out sentence appears under the table.
-    monkeypatch.setattr(site, "POINT_WEIGHTS", {"paper": 20, "claim": 3})
+    monkeypatch.setattr(site, "POINT_WEIGHTS", {"paper": 20, "claim": 3, "review": 7, "rerun": 9})
     exp_dir = tmp_path / "export_custom_weights"
     export_site_data([DISEASE], papers_root, views, exp_dir, reg=reg)
     pts_custom = json.loads((exp_dir / "points.json").read_text(encoding="utf-8"))
-    assert pts_custom["weights"] == {"paper": 20, "claim": 3}
+    assert pts_custom["weights"] == {"paper": 20, "claim": 3, "review": 7, "rerun": 9}
     assert pts_custom["counts"]["entries_left_out"] == 0
     assert [r["points"] for r in pts_custom["rows"]] == [26, 26]
 
@@ -401,8 +405,8 @@ def test_missing_contributor_tie_zero_left_out_sentence_omitted_and_single_weigh
     ) in points_html
     assert "left out of this count" not in points_html
     assert _extract_table_rows(points_html) == [
-        ("fake_acct_zeta", "1", "2", "26"),
-        (site.NO_CONTRIBUTOR_LABEL, "1", "2", "26"),
+        ("fake_acct_zeta", "1", "2", "0", "0", "26"),
+        (site.NO_CONTRIBUTOR_LABEL, "1", "2", "0", "0", "26"),
     ]
 
 
@@ -415,6 +419,8 @@ def test_empty_v02_cases_and_plural_left_out_entries_counted(
         "contributors": 0,
         "papers": 0,
         "claims": 0,
+        "reviews": 0,
+        "reruns": 0,
         "points": 0,
         "entries_left_out": 0,
     }
@@ -432,6 +438,8 @@ def test_empty_v02_cases_and_plural_left_out_entries_counted(
         "contributors": 0,
         "papers": 0,
         "claims": 0,
+        "reviews": 0,
+        "reruns": 0,
         "points": 0,
         "entries_left_out": 2,
     }
@@ -509,11 +517,11 @@ def test_account_names_are_html_escaped_and_all_points_build_checks_are_enforced
     # web03: duplicate contributor in points.json (plus case-variant duplicate)
     bad_dup = {
         "schema_version": "0.1",
-        "weights": {"paper": 10, "claim": 1},
-        "counts": {"contributors": 2, "papers": 2, "claims": 2, "points": 22, "entries_left_out": 0},
+        "weights": {"paper": 10, "claim": 1, "review": 5, "rerun": 8},
+        "counts": {"contributors": 2, "papers": 2, "claims": 2, "reviews": 0, "reruns": 0, "points": 22, "entries_left_out": 0},
         "rows": [
-            {"contributor": "fake_dup", "contributor_label": "fake_dup", "papers": 1, "claims": 1, "points": 11},
-            {"contributor": "fake_dup", "contributor_label": "fake_dup", "papers": 1, "claims": 1, "points": 11},
+            {"contributor": "fake_dup", "contributor_label": "fake_dup", "papers": 1, "claims": 1, "reviews": 0, "reruns": 0, "points": 11},
+            {"contributor": "fake_dup", "contributor_label": "fake_dup", "papers": 1, "claims": 1, "reviews": 0, "reruns": 0, "points": 11},
         ],
     }
     with pytest.raises(ValueError, match="duplicate contributor"):
@@ -549,11 +557,11 @@ def test_account_names_are_html_escaped_and_all_points_build_checks_are_enforced
     # web07: unsorted rows
     bad_order = {
         "schema_version": "0.1",
-        "weights": {"paper": 10, "claim": 1},
-        "counts": {"contributors": 2, "papers": 2, "claims": 5, "points": 25, "entries_left_out": 0},
+        "weights": {"paper": 10, "claim": 1, "review": 5, "rerun": 8},
+        "counts": {"contributors": 2, "papers": 2, "claims": 5, "reviews": 0, "reruns": 0, "points": 25, "entries_left_out": 0},
         "rows": [
-            {"contributor": "fake_b", "contributor_label": "fake_b", "papers": 1, "claims": 1, "points": 11},
-            {"contributor": "fake_a", "contributor_label": "fake_a", "papers": 1, "claims": 4, "points": 14},
+            {"contributor": "fake_b", "contributor_label": "fake_b", "papers": 1, "claims": 1, "reviews": 0, "reruns": 0, "points": 11},
+            {"contributor": "fake_a", "contributor_label": "fake_a", "papers": 1, "claims": 4, "reviews": 0, "reruns": 0, "points": 14},
         ],
     }
     with pytest.raises(ValueError, match="not sorted"):
@@ -648,17 +656,19 @@ def test_per_paper_claim_points_cap_and_validation(
     pts_doc = json.loads((exp_dir / "points.json").read_text(encoding="utf-8"))
 
     expected_rows = [
-        {"contributor": "fake_cap_multi", "contributor_label": "fake_cap_multi", "papers": 2, "claims": 170, "points": 140},
-        {"contributor": "fake_cap_100", "contributor_label": "fake_cap_100", "papers": 1, "claims": 100, "points": 110},
-        {"contributor": "fake_cap_101", "contributor_label": "fake_cap_101", "papers": 1, "claims": 101, "points": 110},
-        {"contributor": "fake_cap_250", "contributor_label": "fake_cap_250", "papers": 1, "claims": 250, "points": 110},
-        {"contributor": "fake_cap_099", "contributor_label": "fake_cap_099", "papers": 1, "claims": 99, "points": 109},
+        {"contributor": "fake_cap_multi", "contributor_label": "fake_cap_multi", "papers": 2, "claims": 170, "reviews": 0, "reruns": 0, "points": 140},
+        {"contributor": "fake_cap_100", "contributor_label": "fake_cap_100", "papers": 1, "claims": 100, "reviews": 0, "reruns": 0, "points": 110},
+        {"contributor": "fake_cap_101", "contributor_label": "fake_cap_101", "papers": 1, "claims": 101, "reviews": 0, "reruns": 0, "points": 110},
+        {"contributor": "fake_cap_250", "contributor_label": "fake_cap_250", "papers": 1, "claims": 250, "reviews": 0, "reruns": 0, "points": 110},
+        {"contributor": "fake_cap_099", "contributor_label": "fake_cap_099", "papers": 1, "claims": 99, "reviews": 0, "reruns": 0, "points": 109},
     ]
     assert pts_doc["rows"] == expected_rows
     assert pts_doc["counts"] == {
         "contributors": 5,
         "papers": 6,
         "claims": 720,
+        "reviews": 0,
+        "reruns": 0,
         "points": 579,
         "entries_left_out": 0,
     }
@@ -670,11 +680,11 @@ def test_per_paper_claim_points_cap_and_validation(
 
     points_html = (site_dir / "points" / "index.html").read_text(encoding="utf-8")
     assert _extract_table_rows(points_html) == [
-        ("fake_cap_multi", "2", "170", "140"),
-        ("fake_cap_100", "1", "100", "110"),
-        ("fake_cap_101", "1", "101", "110"),
-        ("fake_cap_250", "1", "250", "110"),
-        ("fake_cap_099", "1", "99", "109"),
+        ("fake_cap_multi", "2", "170", "0", "0", "140"),
+        ("fake_cap_100", "1", "100", "0", "0", "110"),
+        ("fake_cap_101", "1", "101", "0", "0", "110"),
+        ("fake_cap_250", "1", "250", "0", "0", "110"),
+        ("fake_cap_099", "1", "99", "0", "0", "109"),
     ]
 
     # _validate_points_doc accepts valid capped rows and rejects impossible points
@@ -683,14 +693,16 @@ def test_per_paper_claim_points_cap_and_validation(
     def _single_row_doc(papers: int, claims: int, points: int) -> dict:
         return {
             "schema_version": "0.1",
-            "weights": {"paper": 10, "claim": 1},
-            "counts": {"contributors": 1, "papers": papers, "claims": claims, "points": points, "entries_left_out": 0},
+            "weights": {"paper": 10, "claim": 1, "review": 5, "rerun": 8},
+            "counts": {"contributors": 1, "papers": papers, "claims": claims, "reviews": 0, "reruns": 0, "points": points, "entries_left_out": 0},
             "rows": [
                 {
                     "contributor": "fake_check",
                     "contributor_label": "fake_check",
                     "papers": papers,
                     "claims": claims,
+                    "reviews": 0,
+        "reruns": 0,
                     "points": points,
                 }
             ],

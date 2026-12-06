@@ -20,6 +20,7 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+import re
 import stat
 import sys
 from typing import Any
@@ -33,6 +34,7 @@ V02_ONLY = ("--text", "--no-fetch", "--verify-licence", "--json")
 NEWEST = VERSIONS[-1]
 STORED_V01_FLAG = "--stored-format-0.1"
 ENTRY_FILE_NAMES = tuple(f"{name}.yaml" for name in ENTRY_FILES)
+REVIEW_FILE_NAME_RE = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?\.yaml")
 ENTRY_FILES_TEXT = ", ".join(ENTRY_FILE_NAMES[:-1]) + " and " + ENTRY_FILE_NAMES[-1]
 check_paper_dir: Any = None
 
@@ -114,8 +116,32 @@ def _reproductions_problems(folder: Path, repro_dir: Path) -> list[str]:
     return problems
 
 
+def _reviews_problems(review_dir: Path) -> list[str]:
+    """Validate optional `reviews/` subfolder: regular `<lowercase login>.yaml` files only."""
+    problems: list[str] = []
+    try:
+        children = sorted(os.listdir(review_dir))
+    except OSError as exc:
+        return [f"reviews: cannot be read ({exc.strerror})"]
+    for child_name in children:
+        try:
+            cmode = os.lstat(review_dir / child_name).st_mode
+        except OSError as exc:
+            problems.append(f"reviews/{child_name}: cannot be read ({exc.strerror})")
+            continue
+        if stat.S_ISLNK(cmode):
+            problems.append(f"reviews/{child_name}: is a symbolic link, not a regular .yaml file")
+        elif stat.S_ISDIR(cmode):
+            problems.append(f"reviews/{child_name}: is a folder, not a regular .yaml file")
+        elif not stat.S_ISREG(cmode):
+            problems.append(f"reviews/{child_name}: is not a regular .yaml file")
+        elif not REVIEW_FILE_NAME_RE.fullmatch(child_name):
+            problems.append(f"reviews/{child_name}: must be a plain <lowercase login>.yaml file")
+    return problems
+
+
 def _extra_entries(folder: Path) -> list[str]:
-    """One refusal for each file, folder or link in a version 0.2/0.3 entry folder that is not an entry file or Stage-1 data artifact."""
+    """One refusal for each file, folder or link in a version 0.2/0.3 entry folder that is not an entry file, Stage-1 data artifact or review."""
     problems = []
     for name in sorted(os.listdir(folder)):
         if name in ENTRY_FILE_NAMES:
@@ -125,6 +151,9 @@ def _extra_entries(folder: Path) -> list[str]:
             continue
         if name == "reproductions" and not stat.S_ISLNK(mode) and stat.S_ISDIR(mode):
             problems.extend(_reproductions_problems(folder, folder / name))
+            continue
+        if name == "reviews" and not stat.S_ISLNK(mode) and stat.S_ISDIR(mode):
+            problems.extend(_reviews_problems(folder / name))
             continue
         kind = "a symbolic link" if stat.S_ISLNK(mode) else "a folder" if stat.S_ISDIR(mode) else "a file"
         problems.append(f"{name}: {kind} that is not an entry file; an entry folder holds only {ENTRY_FILES_TEXT}")
