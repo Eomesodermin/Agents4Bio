@@ -37,6 +37,9 @@ MAX_STRING_CHARS = 2_000
 
 # Hard safety limits
 MAX_FETCH_BLOB_BYTES = 1_048_576
+MAX_DATA_YAML_BYTES = 262_144
+MAX_REPRO_YAML_BYTES = 4_096
+MAX_REPRODUCTION_FILES = 3
 MAX_PAPER_YAML_LINE_CHARS = 1_000
 MAX_PR_BODY_CHARS = 65_536
 MAX_YAML_DEPTH = 12
@@ -64,8 +67,12 @@ SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 BODY_HASH_RE = re.compile(r"^[0-9a-f]{12}$")
 PMCID_RE = re.compile(r"^PMC[0-9]{1,12}$")
 LOGIN_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$")
+LOGIN_LOWER_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$")
 B64_RE = re.compile(r"^[A-Za-z0-9+/=]*$")
 PAPER_PATH_RE = re.compile(r"^papers/([^/]+)/(PMC[0-9]{1,12})/(paper|experiments|claims)\.yaml$")
+DATA_PATH_RE = re.compile(r"^papers/([^/]+)/(PMC[0-9]{1,12})/data\.yaml$")
+REPRO_PATH_RE = re.compile(r"^papers/([^/]+)/(PMC[0-9]{1,12})/reproductions/([a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?)\.yaml$")
+REPRO_REL_RE = re.compile(r"^reproductions/([a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?)\.yaml$")
 APPROVE_RE = re.compile(r"^a4b-approve ([0-9a-f]{40})$")
 BODY_PAPER_RE = re.compile(r"(?i)^[ \t]*Paper:[ \t]*(PMC[0-9]{1,12})[ \t]*$")
 BODY_BLOCKED_RE = re.compile(r"(?i)^[ \t]*Blocked(?:[ \t]*\([^)]*\))?:(.*)$")
@@ -102,7 +109,7 @@ def compute_body_hash(body: str | None) -> str:
 
 @dataclass
 class FileClassification:
-    kind: str  # "new" | "edit" | "tooling" | "flag" | "fail"
+    kind: str  # "new" | "edit" | "new_with_data" | "data_add" | "data_edit" | "reproduction_add" | "tooling" | "flag" | "fail"
     pmcid: str = ""
     shard: str = ""
     folder: str = ""
@@ -402,12 +409,23 @@ def yaml_max_depth(obj: Any, current: int = 0) -> int:
     return current
 
 
+def _match_entry_path(path: str) -> tuple[str, str, str] | None:
+    """Match a PR path against core entry files, data.yaml, or reproductions/<login>.yaml."""
+    if m := PAPER_PATH_RE.fullmatch(path):
+        return m.group(1), m.group(2), f"{m.group(3)}.yaml"
+    if m := DATA_PATH_RE.fullmatch(path):
+        return m.group(1), m.group(2), "data.yaml"
+    if m := REPRO_PATH_RE.fullmatch(path):
+        return m.group(1), m.group(2), f"reproductions/{m.group(3)}.yaml"
+    return None
+
+
 def classify_pr_files(
     files: list[dict[str, Any]],
     changed_files_count: int,
     repo_root: Path,
 ) -> FileClassification:
-    """Classify the PR file list per ci_trusted_design.md §3.1 step 2 and §3.3."""
+    """Classify the PR file list across core paper classes and Stage-1 data/reproduction classes."""
     if changed_files_count > MAX_PR_FILES or len(files) > MAX_PR_FILES:
         return FileClassification("fail", reasons=[f"pull request changes more than {MAX_PR_FILES} files"])
     if not files:
@@ -433,65 +451,143 @@ def classify_pr_files(
     folders: set[tuple[str, str]] = set()
     by_name: dict[str, dict[str, Any]] = {}
     statuses: set[str] = set()
+    flag_reasons: list[str] = []
+
     for f in files:
         path = str(f.get("filename") or "")
+        prev = f.get("previous_filename")
         status = str(f.get("status") or "")
         statuses.add(status)
-        if status in ("removed", "renamed"):
-            return FileClassification("flag", reasons=[f"file {path} has status {status!r}; deletions and renames need owner"])
-        m = PAPER_PATH_RE.fullmatch(path)
-        if not m:
+
+        if isinstance(prev, str) and prev:
+            if "/reproductions/" in prev or _match_entry_path(prev) is None:
+                return FileClassification(
+                    "fail",
+                    reasons=[f"disallowed rename source path {prev!r}"],
+                )
+        if "/reproductions/" in path and status in ("removed", "renamed", "modified"):
             return FileClassification(
                 "fail",
-                reasons=[f"invalid paper entry path {path!r}; expected papers/<PMCID[:7]>/<PMCID>/{{paper,experiments,claims}}.yaml"],
+                reasons=[f"reproduction file {path} cannot be {status!r}; reproductions are append-only"],
             )
-        shard, pmcid, stem = m.group(1), m.group(2), m.group(3)
+
+        matched = _match_entry_path(path)
+        if matched is None:
+            return FileClassification(
+                "fail",
+                reasons=[
+                    f"invalid paper entry path {path!r}; expected papers/<PMCID[:7]>/<PMCID>/"
+                    "{paper,experiments,claims,data}.yaml or reproductions/<lowercase_login>.yaml"
+                ],
+            )
+        shard, pmcid, rel_name = matched
         if shard != pmcid[:7]:
             return FileClassification(
                 "fail",
                 reasons=[f"shard {shard!r} does not match {pmcid[:7]!r} for {pmcid}"],
             )
+        if isinstance(prev, str) and prev:
+            prev_matched = _match_entry_path(prev)
+            if prev_matched is None or prev_matched[:2] != (shard, pmcid):
+                return FileClassification(
+                    "fail",
+                    reasons=[f"rename from {prev!r} to {path!r} crosses folders"],
+                )
+        if status in ("removed", "renamed"):
+            flag_reasons.append(f"file {path} has status {status!r}; deletions and renames need owner")
         folders.add((shard, pmcid))
-        by_name[f"{stem}.yaml"] = f
+        by_name[rel_name] = f
 
     if len(folders) != 1:
         return FileClassification("fail", reasons=["pull request touches more than one paper folder"])
 
     shard, pmcid = next(iter(folders))
     rel_folder = f"papers/{shard}/{pmcid}"
-    folder_exists_on_main = (repo_root / rel_folder).exists()
+
+    if flag_reasons:
+        return FileClassification("flag", pmcid=pmcid, shard=shard, folder=rel_folder, reasons=flag_reasons)
+
+    folder_dir = repo_root / rel_folder
+    folder_exists_on_main = folder_dir.exists()
+    core_on_main = folder_dir.is_dir() and all((folder_dir / name).is_file() for name in ENTRY_FILES)
+    data_path_main = folder_dir / "data.yaml"
+    data_exists_on_main = data_path_main.exists() or data_path_main.is_symlink()
+    keys = set(by_name)
 
     if statuses == {"added"}:
-        if changed_files_count != 3 or set(by_name) != set(ENTRY_FILES):
-            return FileClassification(
-                "fail",
-                pmcid=pmcid,
-                shard=shard,
-                folder=rel_folder,
-                reasons=[f"new entry must add exactly {list(ENTRY_FILES)}"],
-            )
-        if folder_exists_on_main:
-            return FileClassification(
-                "fail",
-                pmcid=pmcid,
-                shard=shard,
-                folder=rel_folder,
-                reasons=[f"{rel_folder} already exists on main"],
-            )
-        return FileClassification("new", pmcid=pmcid, shard=shard, folder=rel_folder, files_by_name=by_name)
+        if keys == set(ENTRY_FILES):
+            if folder_exists_on_main:
+                return FileClassification("fail", pmcid=pmcid, shard=shard, folder=rel_folder, reasons=[f"{rel_folder} already exists on main"])
+            return FileClassification("new", pmcid=pmcid, shard=shard, folder=rel_folder, files_by_name=by_name)
+
+        if keys == set(ENTRY_FILES) | {"data.yaml"}:
+            if folder_exists_on_main:
+                return FileClassification("fail", pmcid=pmcid, shard=shard, folder=rel_folder, reasons=[f"{rel_folder} already exists on main"])
+            return FileClassification("new_with_data", pmcid=pmcid, shard=shard, folder=rel_folder, files_by_name=by_name)
+
+        if keys == {"data.yaml"}:
+            if not core_on_main:
+                return FileClassification("fail", pmcid=pmcid, shard=shard, folder=rel_folder, reasons=[f"{rel_folder} core files do not exist on main"])
+            if data_exists_on_main:
+                return FileClassification("fail", pmcid=pmcid, shard=shard, folder=rel_folder, reasons=[f"{rel_folder}/data.yaml already exists on main"])
+            return FileClassification("data_add", pmcid=pmcid, shard=shard, folder=rel_folder, files_by_name=by_name)
+
+        if len(keys) == 1 and next(iter(keys)).startswith("reproductions/"):
+            if not core_on_main or not data_path_main.is_file():
+                return FileClassification(
+                    "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
+                    reasons=[f"{rel_folder}/data.yaml must exist on main before adding a reproduction"],
+                )
+            repro_dir = folder_dir / "reproductions"
+            if repro_dir.is_symlink() or (repro_dir.exists() and not repro_dir.is_dir()):
+                return FileClassification("fail", pmcid=pmcid, shard=shard, folder=rel_folder, reasons=["reproductions on main must be a regular directory"])
+            if repro_dir.is_dir():
+                existing = [p for p in repro_dir.iterdir() if p.name.endswith(".yaml")]
+                if len(existing) >= MAX_REPRODUCTION_FILES:
+                    return FileClassification(
+                        "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
+                        reasons=[f"{rel_folder}/reproductions already has {len(existing)} files (cap {MAX_REPRODUCTION_FILES})"],
+                    )
+                new_fname = Path(next(iter(keys))).name
+                if any(p.name.lower() == new_fname for p in existing):
+                    return FileClassification(
+                        "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
+                        reasons=[f"{rel_folder}/reproductions/{new_fname} collides with an existing reproduction file"],
+                    )
+            return FileClassification("reproduction_add", pmcid=pmcid, shard=shard, folder=rel_folder, files_by_name=by_name)
+
+        return FileClassification(
+            "fail",
+            pmcid=pmcid,
+            shard=shard,
+            folder=rel_folder,
+            reasons=[f"unsupported added file set: {sorted(keys)}"],
+        )
 
     if statuses == {"modified"}:
-        if not (1 <= len(by_name) <= 3):
-            return FileClassification("fail", pmcid=pmcid, shard=shard, folder=rel_folder, reasons=["invalid edit file count"])
-        if not folder_exists_on_main:
-            return FileClassification(
-                "fail",
-                pmcid=pmcid,
-                shard=shard,
-                folder=rel_folder,
-                reasons=[f"edit target {rel_folder} does not exist on main"],
-            )
-        return FileClassification("edit", pmcid=pmcid, shard=shard, folder=rel_folder, files_by_name=by_name)
+        if keys == {"data.yaml"}:
+            if not core_on_main or not data_path_main.is_file():
+                return FileClassification(
+                    "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
+                    reasons=[f"data edit target {rel_folder}/data.yaml does not exist on main"],
+                )
+            return FileClassification("data_edit", pmcid=pmcid, shard=shard, folder=rel_folder, files_by_name=by_name)
+
+        if 1 <= len(keys) <= 3 and keys.issubset(set(ENTRY_FILES)):
+            if not folder_exists_on_main:
+                return FileClassification(
+                    "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
+                    reasons=[f"edit target {rel_folder} does not exist on main"],
+                )
+            return FileClassification("edit", pmcid=pmcid, shard=shard, folder=rel_folder, files_by_name=by_name)
+
+        return FileClassification(
+            "fail",
+            pmcid=pmcid,
+            shard=shard,
+            folder=rel_folder,
+            reasons=[f"unsupported modified file set: {sorted(keys)}"],
+        )
 
     return FileClassification(
         "fail",
@@ -544,6 +640,341 @@ def extract_paper_ids_regex(raw_text: str) -> dict[str, str | None]:
         if len(found) == len(_YAML_SCALAR_RE):
             break
     return out
+
+
+_YAML_SPECIAL_PLAIN_RE = re.compile(
+    r"^(?:y|Y|yes|Yes|YES|n|N|no|No|NO|true|True|TRUE|false|False|FALSE|"
+    r"on|On|ON|off|Off|OFF|null|Null|NULL|~|0[oOxXbB][0-9a-fA-F_]+|"
+    r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?|"
+    r"\d{4}-\d{2}-\d{2}(?:[Tt ]\d.*)?)$"
+)
+_YAML_FORBIDDEN_START_CHARS = ("?", "!", "&", "*", "%")
+
+
+def _strip_yaml_comment_stdlib(text: str) -> str:
+    """Strip YAML inline `#` comment only at start or after spaces (never `99#1`)."""
+    if text.startswith("#"):
+        return ""
+    m = re.search(r" +#", text)
+    return text[: m.start()] if m else text
+
+
+def _scan_quoted_end_stdlib(text: str, start: int) -> int:
+    """Return index of closing quote matching text[start], or -1 if unclosed on this line."""
+    q = text[start]
+    i = start + 1
+    n = len(text)
+    if q == '"':
+        while i < n:
+            ch = text[i]
+            if ch == "\\":
+                i += 2
+                continue
+            if ch == '"':
+                return i
+            i += 1
+        return -1
+    while i < n:
+        if text[i] == "'":
+            if i + 1 < n and text[i + 1] == "'":
+                i += 2
+                continue
+            return i
+        i += 1
+    return -1
+
+
+def _validate_single_line_value_stdlib(val: str, *, lineno: int) -> None:
+    """Refuse tags/anchors/aliases, multiline quoted strings, or multiline flow collections starting at `val`."""
+    s = val.lstrip(" ")
+    if not s or s.startswith("#"):
+        return
+    if s[0] in _YAML_FORBIDDEN_START_CHARS:
+        raise GateError(f"line {lineno}: YAML directive/tag/anchor/alias/explicit-key syntax is not allowed ({s[0]!r})")
+    if s[0] in ("'", '"'):
+        end = _scan_quoted_end_stdlib(s, 0)
+        if end < 0:
+            raise GateError(f"line {lineno}: multiline quoted string is not allowed in YAML")
+        trailing = s[end + 1 :].lstrip(" ")
+        if trailing and not trailing.startswith("#"):
+            raise GateError(f"line {lineno}: unexpected trailing content after quoted YAML scalar")
+        return
+    if s[0] in ("{", "["):
+        depth = 0
+        i = 0
+        n = len(s)
+        while i < n:
+            ch = s[i]
+            if ch in ("'", '"'):
+                end = _scan_quoted_end_stdlib(s, i)
+                if end < 0:
+                    raise GateError(f"line {lineno}: multiline quoted string inside flow collection")
+                i = end + 1
+                continue
+            if ch == "#" and (i == 0 or s[i - 1] == " "):
+                break
+            if ch in ("{", "["):
+                depth += 1
+            elif ch in ("}", "]"):
+                depth -= 1
+                if depth == 0:
+                    return
+            i += 1
+        if depth > 0:
+            raise GateError(f"line {lineno}: multiline flow collection is not allowed in YAML")
+
+
+def _unquote_yaml_key_stdlib(raw_key: str) -> str:
+    k = raw_key.strip(" ")
+    if len(k) >= 2 and k[0] == k[-1] and k[0] in ("'", '"'):
+        inner = k[1:-1]
+        if k[0] == '"':
+            if "\\" in inner:
+                raise GateError("backslash escapes inside double-quoted YAML keys are not allowed")
+            return inner
+        return inner.replace("''", "'")
+    return k
+
+
+def _parse_yaml_scalar_stdlib(raw_val: str, *, allow_quoted: bool = True, field_name: str = "value") -> str | None:
+    s = raw_val.lstrip(" ")
+    if not s or s.startswith("#"):
+        return None
+    if s[0] in _YAML_FORBIDDEN_START_CHARS:
+        raise GateError(f"unsupported YAML syntax in {field_name}: {s!r}")
+    if s[0] in ("'", '"'):
+        end = _scan_quoted_end_stdlib(s, 0)
+        if end < 0:
+            raise GateError(f"unclosed quote in {field_name}")
+        inner = s[1:end]
+        trailing = s[end + 1 :].lstrip(" ")
+        if trailing and not trailing.startswith("#"):
+            raise GateError(f"unexpected trailing content after quoted {field_name}")
+        if not allow_quoted:
+            raise GateError(f"{field_name} must not be quoted")
+        if s[0] == '"':
+            if "\\" in inner:
+                raise GateError(f"backslash escapes are not allowed in {field_name}")
+            return inner
+        return inner.replace("''", "'")
+    s = _strip_yaml_comment_stdlib(s).strip(" ")
+    if not s:
+        return None
+    if any(ch in s for ch in ("!", "&", "*", "{", "}", "[", "]", "'", '"')) or s[0] in ("|", ">", "?", "%", "@", "`"):
+        raise GateError(f"unsupported YAML syntax in {field_name}: {s!r}")
+    if field_name in ("paper_id", "provenance.contributor") and _YAML_SPECIAL_PLAIN_RE.fullmatch(s):
+        raise GateError(f"{field_name} must not be an unquoted YAML boolean/null/number/date scalar ({s!r})")
+    return s
+
+
+def _split_mapping_line_stdlib(stripped: str, *, lineno: int) -> tuple[str, str] | None:
+    """Split a mapping line `key: rest` respecting quoted keys; refuse multiline quoted keys."""
+    if stripped[0] in ("'", '"'):
+        end = _scan_quoted_end_stdlib(stripped, 0)
+        if end < 0:
+            raise GateError(f"line {lineno}: multiline quoted key/scalar is not allowed in YAML")
+        after = stripped[end + 1 :].lstrip(" ")
+        if after.startswith(":"):
+            if stripped[0] == '"' and "\\" in stripped[1:end]:
+                raise GateError(f"line {lineno}: backslash escapes inside double-quoted YAML keys are not allowed")
+            return stripped[: end + 1], after[1:]
+        return None
+    if ":" not in stripped:
+        return None
+    idx = stripped.find(":")
+    return stripped[:idx], stripped[idx + 1 :]
+
+
+def extract_data_provenance_stdlib(raw_text: str) -> dict[str, Any]:
+    """Stdlib-only linear parser extracting top-level paper_id and provenance.{contributor,contributor_id}."""
+    for bad, label in (
+        ("\r", "carriage return"),
+        ("\t", "tab character"),
+        ("\x00", "NUL byte"),
+        ("\x85", "NEL line break"),
+        ("\u2028", "Unicode line separator"),
+        ("\u2029", "Unicode paragraph separator"),
+        ("\ufeff", "UTF-8 BOM"),
+    ):
+        if bad in raw_text:
+            raise GateError(f"{label} is not allowed in YAML")
+
+    paper_id: str | None = None
+    contributor: str | None = None
+    contributor_id: int | None = None
+    seen_doc_content = False
+    seen_doc_end = False
+    seen_paper_id = False
+    seen_provenance = False
+    in_provenance = False
+    prov_indent: int | None = None
+    seen_contrib = False
+    seen_contrib_id = False
+    block_scalar_indent: int | None = None
+
+    for lineno, line in enumerate(raw_text.split("\n"), 1):
+        raw_stripped = line.lstrip(" ")
+        stripped = raw_stripped.rstrip(" ")
+        if not stripped or stripped.startswith("#"):
+            continue
+        indent = len(line) - len(raw_stripped)
+
+        if block_scalar_indent is not None:
+            if indent > block_scalar_indent:
+                continue
+            block_scalar_indent = None
+
+        if stripped == "---" or stripped.startswith("--- "):
+            if indent != 0:
+                raise GateError(f"line {lineno}: document start marker '---' must be at column 0")
+            after_marker = stripped[3:].lstrip(" ")
+            if after_marker and not after_marker.startswith("#"):
+                raise GateError(f"line {lineno}: unexpected content after '---' document start marker")
+            if seen_doc_content:
+                raise GateError("multiple YAML documents are not allowed")
+            continue
+        if stripped == "..." or stripped.startswith("... "):
+            if indent != 0:
+                raise GateError(f"line {lineno}: document end marker '...' must be at column 0")
+            after_marker = stripped[3:].lstrip(" ")
+            if after_marker and not after_marker.startswith("#"):
+                raise GateError(f"line {lineno}: unexpected content after '...' document end marker")
+            seen_doc_end = True
+            in_provenance = False
+            continue
+        if seen_doc_end:
+            raise GateError(f"line {lineno}: unexpected YAML content after '...' document end marker")
+        seen_doc_content = True
+
+        # Guard every non-block-scalar line against tags, anchors, flow collections, multiline quotes, or nested dashes
+        check_target = stripped
+        had_seq_dash = False
+        while check_target == "-" or check_target.startswith("- "):
+            had_seq_dash = True
+            check_target = check_target[1:].lstrip(" ")
+        if check_target:
+            if check_target[0] in _YAML_FORBIDDEN_START_CHARS:
+                raise GateError(
+                    f"line {lineno}: YAML directive/tag/anchor/alias/explicit-key syntax is not allowed ({check_target[0]!r})"
+                )
+            if check_target[0] in ("{", "["):
+                raise GateError(f"line {lineno}: flow collection syntax is not allowed in YAML")
+            kv = _split_mapping_line_stdlib(check_target, lineno=lineno)
+            if kv is not None:
+                val_part = kv[1].lstrip(" ")
+                _validate_single_line_value_stdlib(val_part, lineno=lineno)
+                val_clean = _strip_yaml_comment_stdlib(val_part).strip(" ")
+                if val_clean and val_clean[0] in ("|", ">"):
+                    if not re.fullmatch(r"[|>][+-]?\d*[+-]?", val_clean):
+                        raise GateError(f"line {lineno}: unsupported block scalar header {val_clean!r}")
+                    block_scalar_indent = indent
+            else:
+                _validate_single_line_value_stdlib(check_target, lineno=lineno)
+                seq_clean = _strip_yaml_comment_stdlib(check_target).strip(" ")
+                if had_seq_dash and seq_clean and seq_clean[0] in ("|", ">"):
+                    if not re.fullmatch(r"[|>][+-]?\d*[+-]?", seq_clean):
+                        raise GateError(f"line {lineno}: unsupported block scalar header {seq_clean!r}")
+                    block_scalar_indent = indent
+
+        if indent == 0:
+            in_provenance = False
+            if stripped.startswith("- ") or stripped == "-":
+                continue
+            kv0 = _split_mapping_line_stdlib(stripped, lineno=lineno)
+            if kv0 is None:
+                continue
+            raw_key, rest = kv0
+            key = _unquote_yaml_key_stdlib(raw_key)
+            if key == "paper_id":
+                if seen_paper_id:
+                    raise GateError("duplicate top-level paper_id")
+                seen_paper_id = True
+                paper_id = _parse_yaml_scalar_stdlib(rest, field_name="paper_id")
+            elif key == "provenance":
+                if seen_provenance:
+                    raise GateError("duplicate top-level provenance block")
+                seen_provenance = True
+                rest_clean = _strip_yaml_comment_stdlib(rest).strip(" ")
+                if rest_clean:
+                    raise GateError("top-level provenance must be a block mapping")
+                in_provenance = True
+                prov_indent = None
+            continue
+
+        if not in_provenance:
+            continue
+        if prov_indent is None:
+            prov_indent = indent
+        elif indent < prov_indent:
+            in_provenance = False
+            continue
+        elif indent > prov_indent:
+            raise GateError("unexpected nested indentation inside provenance block")
+
+        if stripped.startswith("- ") or stripped == "-":
+            raise GateError("invalid entry inside provenance block")
+        sub_kv = _split_mapping_line_stdlib(stripped, lineno=lineno)
+        if sub_kv is None:
+            raise GateError("invalid entry inside provenance block")
+        sub_key_raw, sub_rest = sub_kv
+        sub_key = _unquote_yaml_key_stdlib(sub_key_raw)
+        if sub_key == "contributor":
+            if seen_contrib:
+                raise GateError("duplicate provenance.contributor")
+            seen_contrib = True
+            contributor = _parse_yaml_scalar_stdlib(sub_rest, field_name="provenance.contributor")
+        elif sub_key == "contributor_id":
+            if seen_contrib_id:
+                raise GateError("duplicate provenance.contributor_id")
+            seen_contrib_id = True
+            raw_uid = _parse_yaml_scalar_stdlib(
+                sub_rest, allow_quoted=False, field_name="provenance.contributor_id"
+            )
+            if raw_uid is None or not re.fullmatch(r"[1-9][0-9]*", raw_uid):
+                raise GateError(f"provenance.contributor_id must be a canonical positive integer, got {raw_uid!r}")
+            contributor_id = int(raw_uid)
+
+    return {
+        "paper_id": paper_id,
+        "contributor": contributor,
+        "contributor_id": contributor_id,
+    }
+
+
+def _cross_check_data_provenance(raw_bytes: bytes, parsed_doc: Any, *, label: str) -> list[str]:
+    """Fail closed if PyYAML (_NoAliasLoader) and extract_data_provenance_stdlib disagree on provenance."""
+    if not isinstance(parsed_doc, dict):
+        return [f"{label} must be a YAML mapping"]
+    prov = parsed_doc.get("provenance")
+    if not isinstance(prov, dict):
+        return [f"{label} must contain a provenance mapping"]
+    py_paper_id = parsed_doc.get("paper_id")
+    py_contrib = prov.get("contributor")
+    py_uid = prov.get("contributor_id")
+    if type(py_paper_id) is not str:
+        return [f"{label} paper_id must be a string, got {type(py_paper_id).__name__}"]
+    if type(py_contrib) is not str:
+        return [f"{label} provenance.contributor must be a string, got {type(py_contrib).__name__}"]
+    if type(py_uid) is not int:
+        return [f"{label} provenance.contributor_id must be an integer, got {type(py_uid).__name__}"]
+    try:
+        std = extract_data_provenance_stdlib(raw_bytes.decode("utf-8"))
+    except (UnicodeDecodeError, GateError) as exc:
+        return [f"{label} stdlib parser refused YAML: {exc}"]
+    if (
+        std.get("paper_id") != py_paper_id
+        or std.get("contributor") != py_contrib
+        or std.get("contributor_id") != py_uid
+        or type(std.get("paper_id")) is not str
+        or type(std.get("contributor")) is not str
+        or type(std.get("contributor_id")) is not int
+    ):
+        return [
+            f"{label} provenance parser mismatch between PyYAML and stdlib parser "
+            f"(PyYAML={(py_paper_id, py_contrib, py_uid)!r}, "
+            f"stdlib={(std.get('paper_id'), std.get('contributor'), std.get('contributor_id'))!r})"
+        ]
+    return []
 
 
 def _extract_paper_ids_yaml(raw_text: str) -> dict[str, str | None]:
@@ -690,31 +1121,64 @@ def _max_string_len(obj: Any) -> int:
     return 0
 
 
-def check_soft_limits(raw_blobs: dict[str, bytes], docs: dict[str, Any]) -> list[str]:
-    """Check owner-ruled auto-merge limits (400 KB/file, 400 claims, etc.)."""
+def check_soft_limits(
+    raw_blobs: dict[str, bytes],
+    docs: dict[str, Any],
+    *,
+    classification: FileClassification | None = None,
+) -> list[str]:
+    """Check owner-ruled auto-merge limits (400 KB/core file, 400 claims, 2000-char strings, etc.)."""
     reasons: list[str] = []
-    for name, raw in raw_blobs.items():
-        if len(raw) > MAX_FILE_BYTES:
-            reasons.append(f"{name} is {len(raw)} bytes, above the {MAX_FILE_BYTES}-byte auto-merge limit")
-    claims_doc = docs.get("claims") or {}
-    claims_list = claims_doc.get("claims") if isinstance(claims_doc, dict) else []
-    if isinstance(claims_list, list) and len(claims_list) > MAX_CLAIMS:
-        reasons.append(f"entry has {len(claims_list)} claims, above the {MAX_CLAIMS}-claim auto-merge limit")
-    citations = claims_doc.get("citations") if isinstance(claims_doc, dict) else []
-    if isinstance(citations, list) and len(citations) > MAX_CITATIONS:
-        reasons.append(f"entry has {len(citations)} citations, above the {MAX_CITATIONS}-citation auto-merge limit")
-    for name, doc in docs.items():
-        max_len = _max_string_len(doc)
+    kind = classification.kind if classification is not None else None
+    check_core = kind in (None, "new", "new_with_data", "edit")
+
+    if check_core:
+        for name in ENTRY_FILES:
+            raw = raw_blobs.get(name)
+            if raw is not None and len(raw) > MAX_FILE_BYTES:
+                reasons.append(f"{name} is {len(raw)} bytes, above the {MAX_FILE_BYTES}-byte auto-merge limit")
+        claims_doc = docs.get("claims") or {}
+        claims_list = claims_doc.get("claims") if isinstance(claims_doc, dict) else []
+        if isinstance(claims_list, list) and len(claims_list) > MAX_CLAIMS:
+            reasons.append(f"entry has {len(claims_list)} claims, above the {MAX_CLAIMS}-claim auto-merge limit")
+        citations = claims_doc.get("citations") if isinstance(claims_doc, dict) else []
+        if isinstance(citations, list) and len(citations) > MAX_CITATIONS:
+            reasons.append(f"entry has {len(citations)} citations, above the {MAX_CITATIONS}-citation auto-merge limit")
+        for stem in ("paper", "experiments", "claims"):
+            doc = docs.get(stem)
+            if doc is not None:
+                max_len = _max_string_len(doc)
+                if max_len > MAX_STRING_CHARS:
+                    reasons.append(
+                        f"{stem}.yaml has a string or key of {max_len} chars, above the {MAX_STRING_CHARS}-char limit"
+                    )
+        paper_doc = docs.get("paper") or {}
+        if isinstance(paper_doc, dict) and paper_doc.get("kind") == "research":
+            text_claims = sum(
+                1 for c in (claims_list or [])
+                if isinstance(c, dict) and c.get("rests_on") in ("text", "both")
+            )
+            if text_claims == 0:
+                reasons.append("research entry has no claim resting on text")
+
+    if kind in ("new_with_data", "data_add", "data_edit"):
+        if "data" not in docs:
+            raise GateError(f"missing parsed data.yaml document for classification {kind!r}")
+        max_len = _max_string_len(docs["data"])
         if max_len > MAX_STRING_CHARS:
-            reasons.append(f"{name}.yaml has a string or key of {max_len} chars, above the {MAX_STRING_CHARS}-char limit")
-    paper_doc = docs.get("paper") or {}
-    if isinstance(paper_doc, dict) and paper_doc.get("kind") == "research":
-        text_claims = sum(
-            1 for c in (claims_list or [])
-            if isinstance(c, dict) and c.get("rests_on") in ("text", "both")
-        )
-        if text_claims == 0:
-            reasons.append("research entry has no claim resting on text")
+            reasons.append(f"data.yaml has a string or key of {max_len} chars, above the {MAX_STRING_CHARS}-char limit")
+    if kind == "reproduction_add":
+        if classification is None or not classification.files_by_name:
+            raise GateError("missing reproduction file classification in check_soft_limits")
+        repro_rel = next(iter(classification.files_by_name))
+        repro_doc = (docs.get("reproductions") or {}).get(repro_rel)
+        if repro_doc is None:
+            raise GateError(f"missing parsed {repro_rel} document for reproduction_add")
+        max_len = _max_string_len(repro_doc)
+        if max_len > MAX_STRING_CHARS:
+            reasons.append(
+                f"{repro_rel} has a string or key of {max_len} chars, above the {MAX_STRING_CHARS}-char limit"
+            )
     return reasons
 
 
@@ -744,6 +1208,62 @@ def _git(
         raise GateError(f"git {sub} timed out after {timeout}s") from exc
 
 
+def _validate_rel_in_folder(rel: str) -> int | None:
+    """Return hard byte cap for a valid relative path inside a paper folder, or None if disallowed."""
+    if rel in ENTRY_FILES:
+        return MAX_FETCH_BLOB_BYTES
+    if rel == "data.yaml":
+        return MAX_DATA_YAML_BYTES
+    if REPRO_REL_RE.fullmatch(rel):
+        return MAX_REPRO_YAML_BYTES
+    return None
+
+
+def _ls_tree_folder(
+    bare: Path,
+    rev: str,
+    folder: str,
+    *,
+    with_sizes: bool = False,
+) -> tuple[dict[str, tuple[str, str, str, int | None]] | None, list[str]]:
+    args = ["ls-tree", "-r"]
+    if with_sizes:
+        args.append("-l")
+    args.extend([rev, "--", f"{folder}/"])
+    ls_proc = _git(bare, *args, check=False)
+    if ls_proc.returncode != 0:
+        return None, [f"git ls-tree failed for {folder} at {rev}"]
+    entries: dict[str, tuple[str, str, str, int | None]] = {}
+    prefix = f"{folder}/"
+    for line in ls_proc.stdout.decode("utf-8", errors="replace").splitlines():
+        if not line.strip():
+            continue
+        meta, path = line.split("\t", 1)
+        parts = meta.split()
+        expected_parts = 4 if with_sizes else 3
+        if len(parts) != expected_parts:
+            return None, [f"unexpected ls-tree line: {line!r}"]
+        mode, obj_type, blob_sha = parts[:3]
+        if not path.startswith(prefix):
+            return None, [f"unexpected tree path {path!r}"]
+        rel = path[len(prefix) :]
+        max_bytes = _validate_rel_in_folder(rel)
+        if max_bytes is None:
+            return None, [f"disallowed file path {path!r} inside {folder}"]
+        if mode != "100644" or obj_type != "blob":
+            return None, [f"{path}: must be a regular blob of mode 100644 (got mode={mode}, type={obj_type})"]
+        size: int | None = None
+        if with_sizes:
+            size_str = parts[3]
+            if size_str == "-" or not size_str.isdigit():
+                return None, [f"{path}: missing blob size (possibly over {max_bytes} bytes)"]
+            size = int(size_str)
+            if size > max_bytes:
+                return None, [f"{path}: size {size} exceeds hard limit {max_bytes} bytes"]
+        entries[rel] = (mode, obj_type, blob_sha, size)
+    return entries, []
+
+
 def fetch_and_verify_blobs(
     remote_url: str,
     pr_number: int,
@@ -753,7 +1273,7 @@ def fetch_and_verify_blobs(
     *,
     allow_local_remote: bool = False,
 ) -> tuple[dict[str, bytes] | None, list[str]]:
-    """Bare fetch PR head (blobless for graph/diff, then depth-1 blob-limited for the 3 blobs) and verify."""
+    """Bare fetch PR head (blobless for graph/diff, then depth-1 blob-limited for folder blobs) and verify."""
     with tempfile.TemporaryDirectory(prefix="a4b_bare_") as tmp:
         bare = Path(tmp) / "bare.git"
         bare.mkdir()
@@ -777,8 +1297,6 @@ def fetch_and_verify_blobs(
         if fetched_sha != head_sha:
             return None, [f"FETCH_HEAD {fetched_sha} does not match expected head SHA {head_sha}"]
 
-        # Load trusted main history (blobless) for BOTH new and edit to verify a unique merge-base,
-        # compute the real changed-path set from git (not just the API list), and block criss-cross / 3-way bypasses.
         main_fetch = _git(
             bare,
             "-c",
@@ -810,17 +1328,20 @@ def fetch_and_verify_blobs(
         if diff_proc.returncode != 0:
             return None, ["could not compute changed paths from git merge-base"]
         git_changed = [p for p in diff_proc.stdout.decode("utf-8", errors="surrogateescape").split("\0") if p]
-        allowed_folder_paths = {f"{classification.folder}/{name}" for name in ENTRY_FILES}
-        outside_git = [p for p in git_changed if p not in allowed_folder_paths]
+        api_paths = {str(f.get("filename") or "") for f in classification.files_by_name.values()}
+        outside_git = [p for p in git_changed if p not in api_paths]
         if not git_changed or outside_git:
             return None, [
                 f"git diff from merge-base touches disallowed path(s): {', '.join(outside_git[:5]) or 'none'}"
             ]
-        api_paths = {str(f.get("filename") or "") for f in classification.files_by_name.values()}
         if set(git_changed) != api_paths:
             return None, ["git diff from merge-base does not match pull request API file list; update your branch from main"]
 
-        if classification.kind == "new":
+        api_rel_names = set(classification.files_by_name)
+        base_tree: dict[str, tuple[str, str, str, int | None]] = {}
+        main_tree: dict[str, tuple[str, str, str, int | None]] = {}
+
+        if classification.kind in ("new", "new_with_data"):
             at_base = _git(bare, "rev-parse", "--verify", f"{merge_base}:{classification.folder}", check=False)
             if at_base.returncode == 0:
                 return None, [f"{classification.folder} already exists at merge-base"]
@@ -828,15 +1349,40 @@ def fetch_and_verify_blobs(
             if at_main.returncode == 0:
                 return None, [f"{classification.folder} already exists on main"]
         else:
-            for name in ENTRY_FILES:
-                base_blob = _git(bare, "rev-parse", f"{merge_base}:{classification.folder}/{name}", check=False)
-                main_blob = _git(bare, "rev-parse", f"refs/heads/trusted_main:{classification.folder}/{name}", check=False)
-                if base_blob.returncode != 0 or main_blob.returncode != 0:
-                    return None, [f"{name}: missing at merge-base or main; update your branch from main"]
-                if base_blob.stdout.strip() != main_blob.stdout.strip():
-                    return None, [f"{name}: changed on main since this branch diverged; update your branch from main"]
+            base_tree_res, base_errs = _ls_tree_folder(bare, merge_base, classification.folder)
+            if base_errs or base_tree_res is None:
+                return None, base_errs
+            main_tree_res, main_errs = _ls_tree_folder(bare, "refs/heads/trusted_main", classification.folder)
+            if main_errs or main_tree_res is None:
+                return None, main_errs
+            base_tree = base_tree_res
+            main_tree = main_tree_res
 
-        # Fetch only the tip commit's blobs (bounded by depth=1 and blob:limit) to read the 3 entry files.
+            for name in ENTRY_FILES:
+                if name not in base_tree or name not in main_tree:
+                    return None, [f"{name}: missing at merge-base or main; update your branch from main"]
+
+            if classification.kind == "data_add":
+                if "data.yaml" in base_tree or "data.yaml" in main_tree:
+                    return None, ["data.yaml: already exists at merge-base or main; update your branch from main"]
+            elif classification.kind in ("data_edit", "reproduction_add"):
+                if "data.yaml" not in base_tree or "data.yaml" not in main_tree:
+                    return None, ["data.yaml: missing at merge-base or main; update your branch from main"]
+
+            if classification.kind == "reproduction_add":
+                new_repro_rel = next(iter(api_rel_names))
+                if any(r.lower() == new_repro_rel for r in base_tree) or any(r.lower() == new_repro_rel for r in main_tree):
+                    return None, [f"{new_repro_rel}: already exists at merge-base or main; update your branch from main"]
+
+            for rel, main_meta in main_tree.items():
+                base_meta = base_tree.get(rel)
+                if base_meta is None or base_meta[2] != main_meta[2]:
+                    return None, [f"{rel}: changed on main since this branch diverged; update your branch from main"]
+            for rel in base_tree:
+                if rel not in main_tree:
+                    return None, [f"{rel}: removed on main since this branch diverged; update your branch from main"]
+
+        # Fetch only the tip commit's blobs (bounded by depth=1 and blob:limit).
         head_bare = Path(tmp) / "head_bare.git"
         head_bare.mkdir()
         _git(head_bare, "init", "--bare", "-q")
@@ -860,72 +1406,63 @@ def fetch_and_verify_blobs(
         if head_fetched_sha != head_sha:
             return None, [f"FETCH_HEAD {head_fetched_sha} does not match expected head SHA {head_sha}"]
 
-        ls_proc = _git(
-            head_bare,
-            "ls-tree",
-            "-l",
-            head_sha,
-            "--",
-            f"{classification.folder}/",
-            check=False,
-        )
-        if ls_proc.returncode != 0:
-            return None, [f"git ls-tree failed for {classification.folder}"]
+        entries, ls_errs = _ls_tree_folder(head_bare, head_sha, classification.folder, with_sizes=True)
+        if ls_errs or entries is None:
+            return None, ls_errs
 
-        entries: dict[str, tuple[str, str, str, int]] = {}
-        for line in ls_proc.stdout.decode("utf-8", errors="replace").splitlines():
-            if not line.strip():
-                continue
-            meta, path = line.split("\t", 1)
-            parts = meta.split()
-            if len(parts) != 4:
-                return None, [f"unexpected ls-tree line: {line!r}"]
-            mode, obj_type, blob_sha, size_str = parts
-            if not path.startswith(f"{classification.folder}/"):
-                return None, [f"unexpected tree path {path!r}"]
-            name = path[len(classification.folder) + 1 :]
-            if "/" in name:
-                return None, [f"nested path {path!r} is not allowed"]
-            if mode != "100644" or obj_type != "blob":
-                return None, [f"{path}: must be a regular blob of mode 100644 (got mode={mode}, type={obj_type})"]
-            if size_str == "-" or not size_str.isdigit():
-                return None, [f"{path}: missing blob size (possibly over {MAX_FETCH_BLOB_BYTES} bytes)"]
-            size = int(size_str)
-            if size > MAX_FETCH_BLOB_BYTES:
-                return None, [f"{path}: size {size} exceeds hard limit {MAX_FETCH_BLOB_BYTES} bytes"]
-            entries[name] = (mode, obj_type, blob_sha, size)
+        if not set(ENTRY_FILES).issubset(entries):
+            return None, [f"{classification.folder}: missing required core files {list(ENTRY_FILES)}"]
 
-        if set(entries) != set(ENTRY_FILES):
-            return None, [f"{classification.folder}: expected exact files {list(ENTRY_FILES)}, found {sorted(entries)}"]
+        if classification.kind == "new":
+            if set(entries) != set(ENTRY_FILES):
+                return None, [f"{classification.folder}: expected exact files {list(ENTRY_FILES)}, found {sorted(entries)}"]
+        elif classification.kind == "new_with_data":
+            expected = set(ENTRY_FILES) | {"data.yaml"}
+            if set(entries) != expected:
+                return None, [f"{classification.folder}: expected exact files {sorted(expected)}, found {sorted(entries)}"]
+        else:
+            expected_head = set(main_tree) | api_rel_names
+            if set(entries) != expected_head:
+                return None, [f"{classification.folder}: head tree {sorted(entries)} does not match expected {sorted(expected_head)}"]
+            if classification.kind in ("data_add", "data_edit", "reproduction_add") and "data.yaml" not in entries:
+                return None, [f"{classification.folder}: missing data.yaml"]
 
-        # Verify API blob SHAs and main's unchanged blob SHAs (for edits)
-        for name in ENTRY_FILES:
-            _, _, blob_sha, _ = entries[name]
-            if name in classification.files_by_name:
-                api_sha = classification.files_by_name[name].get("sha")
+        repro_entries = [rel for rel in entries if rel.startswith("reproductions/")]
+        if len(repro_entries) > MAX_REPRODUCTION_FILES:
+            return None, [f"{classification.folder}: has {len(repro_entries)} reproduction files, exceeding cap of {MAX_REPRODUCTION_FILES}"]
+        if len({r.lower() for r in repro_entries}) != len(repro_entries):
+            return None, [f"{classification.folder}: case-colliding filenames in reproductions/"]
+
+        # Verify API blob SHAs for changed files and main/merge-base SHAs for every unchanged file
+        for rel, (_, _, blob_sha, _) in sorted(entries.items()):
+            if rel in classification.files_by_name:
+                api_sha = classification.files_by_name[rel].get("sha")
                 if api_sha and api_sha != blob_sha:
-                    return None, [f"{name}: blob SHA {blob_sha} does not match pull request API SHA {api_sha}"]
-            elif classification.kind == "edit":
-                main_sha_proc = _git(repo_root, "rev-parse", f"HEAD:{classification.folder}/{name}", check=False)
+                    return None, [f"{rel}: blob SHA {blob_sha} does not match pull request API SHA {api_sha}"]
+            else:
+                if rel not in main_tree or main_tree[rel][2] != blob_sha:
+                    return None, [f"{rel}: differs from main; update your branch from main"]
+                if rel not in base_tree or base_tree[rel][2] != blob_sha:
+                    return None, [f"{rel}: differs from merge-base; update your branch from main"]
+                main_sha_proc = _git(repo_root, "rev-parse", f"HEAD:{classification.folder}/{rel}", check=False)
                 if main_sha_proc.returncode != 0:
-                    return None, [f"{name}: could not resolve blob on main"]
-                main_sha = main_sha_proc.stdout.decode("ascii").strip()
-                if blob_sha != main_sha:
-                    return None, [f"{name}: differs from main; update your branch from main"]
+                    return None, [f"{rel}: could not resolve blob on main"]
+                if blob_sha != main_sha_proc.stdout.decode("ascii").strip():
+                    return None, [f"{rel}: differs from main checkout; update your branch from main"]
 
         # Read blobs with lazy fetch disabled (GIT_NO_LAZY_FETCH=1)
         raw_blobs: dict[str, bytes] = {}
-        for name in ENTRY_FILES:
-            _, _, blob_sha, _ = entries[name]
+        for rel, (_, _, blob_sha, _) in sorted(entries.items()):
+            max_bytes = _validate_rel_in_folder(rel) or MAX_FETCH_BLOB_BYTES
             exists = _git(head_bare, "cat-file", "-e", blob_sha, check=False)
             if exists.returncode != 0:
-                return None, [f"{name}: blob omitted by size filter (exceeds {MAX_FETCH_BLOB_BYTES} bytes)"]
+                return None, [f"{rel}: blob omitted by size filter (exceeds {MAX_FETCH_BLOB_BYTES} bytes)"]
             cat = _git(head_bare, "cat-file", "blob", blob_sha, check=False)
             if cat.returncode != 0:
-                return None, [f"{name}: could not read blob {blob_sha}"]
-            if len(cat.stdout) > MAX_FETCH_BLOB_BYTES:
-                return None, [f"{name}: blob size exceeds {MAX_FETCH_BLOB_BYTES} bytes"]
-            raw_blobs[name] = cat.stdout
+                return None, [f"{rel}: could not read blob {blob_sha}"]
+            if len(cat.stdout) > max_bytes:
+                return None, [f"{rel}: blob size {len(cat.stdout)} exceeds hard limit {max_bytes} bytes"]
+            raw_blobs[rel] = cat.stdout
 
         return raw_blobs, []
 
@@ -938,9 +1475,10 @@ def _is_ghost_user(user: Any) -> bool:
     return uid == GHOST_USER_ID or (isinstance(login, str) and login.lower() == GHOST_USER_LOGIN)
 
 
-def lookup_original_contributor_id(api: GitHubAPI, repo_root: Path, folder: str) -> int | None:
-    """Find the numeric GitHub user.id of the merged PR whose merge_commit_sha added folder/paper.yaml on main."""
-    proc = _git(repo_root, "log", "--diff-filter=A", "--format=%H", "-n", "1", "--", f"{folder}/paper.yaml", check=False)
+def lookup_original_contributor_id(api: GitHubAPI, repo_root: Path, path_or_folder: str) -> int | None:
+    """Find the numeric GitHub user.id of the merged PR whose merge_commit_sha added target YAML on main."""
+    rel_path = path_or_folder if path_or_folder.endswith(".yaml") else f"{path_or_folder}/paper.yaml"
+    proc = _git(repo_root, "log", "--diff-filter=A", "--format=%H", "-n", "1", "--", rel_path, check=False)
     if proc.returncode != 0:
         return None
     commit_sha = proc.stdout.decode("ascii", errors="replace").strip()
@@ -956,8 +1494,9 @@ def lookup_original_contributor_id(api: GitHubAPI, repo_root: Path, folder: str)
     user = merged_prs[0].get("user")
     if _is_ghost_user(user):
         return None
-    if isinstance(user, dict) and isinstance(user.get("id"), int):
-        return user["id"]
+    uid = user.get("id") if isinstance(user, dict) else None
+    if isinstance(uid, int) and not isinstance(uid, bool):
+        return uid
     return None
 
 
@@ -1075,30 +1614,36 @@ def _stage_and_check_entry(
     classification: FileClassification,
     raw_blobs: dict[str, bytes],
 ) -> tuple[dict[str, Any] | None, list[str]]:
-    """Run check-paper --verify-licence, check_path_leaks, and site export dry-run on staged main copy."""
+    """Run check-paper, check-data, check_path_leaks, and site export dry-run on staged main copy."""
     import yaml
     from a4b.normaliser import view_entry
     from a4b.paper_check_v02 import _NoAliasLoader
     from a4b.registry import Registry
     from a4b.site import claims_map, claims_map_input
 
-    # Parse with _NoAliasLoader and check depth <= 12
+    # Parse all folder YAML blobs with _NoAliasLoader and check depth <= 12
     docs: dict[str, Any] = {}
-    for name in ENTRY_FILES:
-        stem = name[:-5]
+    repro_docs: dict[str, Any] = {}
+    for rel, raw in sorted(raw_blobs.items()):
         try:
-            doc = yaml.load(raw_blobs[name].decode("utf-8"), Loader=_NoAliasLoader)
+            doc = yaml.load(raw.decode("utf-8"), Loader=_NoAliasLoader)
         except Exception as exc:
-            return None, [f"{name}: YAML parse error ({type(exc).__name__}: {exc})"]
+            return None, [f"{rel}: YAML parse error ({type(exc).__name__}: {exc})"]
         if yaml_max_depth(doc) > MAX_YAML_DEPTH:
-            return None, [f"{name}: YAML nesting depth exceeds {MAX_YAML_DEPTH}"]
-        docs[stem] = doc
+            return None, [f"{rel}: YAML nesting depth exceeds {MAX_YAML_DEPTH}"]
+        if rel in ENTRY_FILES:
+            docs[rel[:-5]] = doc
+        elif rel == "data.yaml":
+            docs["data"] = doc
+        elif rel.startswith("reproductions/"):
+            repro_docs[rel] = doc
+    if repro_docs:
+        docs["reproductions"] = repro_docs
 
-    paper_doc = docs["paper"]
+    paper_doc = docs.get("paper")
     if not isinstance(paper_doc, dict):
         return None, ["paper.yaml: must be a YAML mapping"]
 
-    # Create a temporary work area pointing at main's checkout with ONLY the 3 blobs written into the target folder.
     target_dir = repo_root / classification.folder
     backup_dir: Path | None = None
     with tempfile.TemporaryDirectory(prefix="a4b_stage_") as stage_tmp:
@@ -1108,62 +1653,131 @@ def _stage_and_check_entry(
                 shutil.copytree(target_dir, backup_dir)
                 shutil.rmtree(target_dir)
             target_dir.mkdir(parents=True, exist_ok=True)
-            written_paths: list[Path] = []
             for name in ENTRY_FILES:
-                p = target_dir / name
-                p.write_bytes(raw_blobs[name])
-                written_paths.append(p)
+                (target_dir / name).write_bytes(raw_blobs[name])
 
-            # 1. a4b check-paper --verify-licence --json (120s timeout, no text cache, no tokens)
-            env = {k: v for k, v in os.environ.items() if k not in ("A4B_TEXT_CACHE", "GITHUB_TOKEN", "GH_TOKEN")}
+            allowed_env_keys = (
+                "PATH",
+                "HOME",
+                "LANG",
+                "LC_ALL",
+                "LC_CTYPE",
+                "TMPDIR",
+                "TEMP",
+                "TMP",
+                "SSL_CERT_FILE",
+                "SSL_CERT_DIR",
+                "REQUESTS_CA_BUNDLE",
+            )
+            env = {k: os.environ[k] for k in allowed_env_keys if k in os.environ}
             src_dir = repo_root / "src"
             if src_dir.is_dir():
                 env["PYTHONPATH"] = str(src_dir)
-            try:
-                cp = subprocess.run(
-                    [sys.executable, "-I", "-m", "a4b.cli", "check-paper", str(target_dir), "--verify-licence", "--json"],
-                    capture_output=True,
-                    text=True,
-                    timeout=CHECK_PAPER_TIMEOUT_S,
-                    env=env,
-                    cwd=str(repo_root),
-                )
-            except subprocess.TimeoutExpired:
-                return None, [f"check-paper timed out after {CHECK_PAPER_TIMEOUT_S}s"]
 
-            try:
-                cp_out = json.loads(cp.stdout) if cp.stdout.strip() else {}
-            except ValueError:
-                cp_out = {}
+            # 1. a4b check-paper --verify-licence --json (core-touching classes only; stage before data.yaml)
+            cp_out: dict[str, Any] = {}
+            if classification.kind in ("new", "new_with_data", "edit"):
+                try:
+                    cp = subprocess.run(
+                        [sys.executable, "-I", "-m", "a4b.cli", "check-paper", str(target_dir), "--verify-licence", "--json"],
+                        capture_output=True,
+                        text=True,
+                        timeout=CHECK_PAPER_TIMEOUT_S,
+                        env=env,
+                        cwd=str(repo_root),
+                    )
+                except subprocess.TimeoutExpired:
+                    return None, [f"check-paper timed out after {CHECK_PAPER_TIMEOUT_S}s"]
 
-            if cp.returncode == 2 or cp_out.get("result") == "not checked":
-                reason = cp_out.get("reason") or "Europe PMC could not be reached"
-                return {"not_checked": True, "docs": docs}, [f"not checked: {reason}"]
-            if cp.returncode != 0 or cp_out.get("result") != "passed":
-                errs = [f"{e.get('kind', 'ERR')}: {e.get('message', '')}" for e in (cp_out.get("errors") or [])]
-                if errs:
-                    return None, errs
-                detail = ""
-                for stream in (cp.stderr or "", cp.stdout or ""):
-                    lines = [ln.strip() for ln in stream.splitlines() if ln.strip()]
-                    if lines:
-                        detail = lines[-1][:300]
-                        break
-                msg = f"check-paper failed with exit code {cp.returncode}"
-                if detail:
-                    msg = f"{msg}: {detail}"
-                return None, [msg]
-            if cp_out.get("text_source") != "fetched":
-                return None, [f"text_source must be 'fetched', got {cp_out.get('text_source')!r}"]
-            if cp_out.get("identity") != "checked against the article's own identifiers":
-                return None, [f"paper identity was not verified: {cp_out.get('identity')!r}"]
-            if cp_out.get("licence") != "checked against Europe PMC":
-                return None, [f"paper licence was not verified: {cp_out.get('licence')!r}"]
+                try:
+                    cp_out = json.loads(cp.stdout) if cp.stdout.strip() else {}
+                except ValueError:
+                    cp_out = {}
 
-            # 2. scripts/check_path_leaks.py on the 3 files (no tokens in env)
+                if cp_out.get("result") == "not checked":
+                    reason = cp_out.get("reason") or "Europe PMC could not be reached"
+                    return {"not_checked": True, "docs": docs}, [f"not checked: {reason}"]
+                if cp.returncode != 0 or cp_out.get("result") != "passed":
+                    errs = [f"{e.get('kind', 'ERR')}: {e.get('message', '')}" for e in (cp_out.get("errors") or [])]
+                    if errs:
+                        return None, errs
+                    detail = ""
+                    for stream in (cp.stderr or "", cp.stdout or ""):
+                        lines = [ln.strip() for ln in stream.splitlines() if ln.strip()]
+                        if lines:
+                            detail = lines[-1][:300]
+                            break
+                    msg = f"check-paper failed with exit code {cp.returncode}"
+                    if detail:
+                        msg = f"{msg}: {detail}"
+                    return None, [msg]
+                if cp_out.get("text_source") != "fetched":
+                    return None, [f"text_source must be 'fetched', got {cp_out.get('text_source')!r}"]
+                if cp_out.get("identity") != "checked against the article's own identifiers":
+                    return None, [f"paper identity was not verified: {cp_out.get('identity')!r}"]
+                if cp_out.get("licence") != "checked against Europe PMC":
+                    return None, [f"paper licence was not verified: {cp_out.get('licence')!r}"]
+
+            # Stage data.yaml and reproductions/*.yaml after check-paper (check-paper enforces core-only folder)
+            if "data.yaml" in raw_blobs:
+                (target_dir / "data.yaml").write_bytes(raw_blobs["data.yaml"])
+            for rel, raw in sorted(raw_blobs.items()):
+                if rel.startswith("reproductions/"):
+                    dest = target_dir / rel
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    dest.write_bytes(raw)
+
+            # 2. a4b check-data [--verify-sources] --json whenever data.yaml is present
+            cd_out: dict[str, Any] = {}
+            if "data.yaml" in raw_blobs:
+                verify_sources = classification.kind in ("new_with_data", "data_add", "data_edit")
+                cd_cmd = [sys.executable, "-I", "-m", "a4b.cli", "check-data", str(target_dir)]
+                if verify_sources:
+                    cd_cmd.append("--verify-sources")
+                cd_cmd.append("--json")
+                try:
+                    cd = subprocess.run(
+                        cd_cmd,
+                        capture_output=True,
+                        text=True,
+                        timeout=CHECK_PAPER_TIMEOUT_S,
+                        env=env,
+                        cwd=str(repo_root),
+                    )
+                except subprocess.TimeoutExpired:
+                    return None, [f"check-data timed out after {CHECK_PAPER_TIMEOUT_S}s"]
+
+                try:
+                    cd_out = json.loads(cd.stdout) if cd.stdout.strip() else {}
+                except ValueError:
+                    cd_out = {}
+
+                if cd_out.get("not_checked") is True:
+                    reason = cd_out.get("reason") or "Europe PMC could not be reached for source verification"
+                    return {"not_checked": True, "docs": docs, "check_paper": cp_out, "check_data": cd_out}, [f"not checked: {reason}"]
+                if cd.returncode != 0 or cd_out.get("passed") is not True:
+                    errs = [str(e) for e in (cd_out.get("errors") or [])]
+                    if errs:
+                        return None, errs
+                    detail = ""
+                    for stream in (cd.stderr or "", cd.stdout or ""):
+                        lines = [ln.strip() for ln in stream.splitlines() if ln.strip()]
+                        if lines:
+                            detail = lines[-1][:300]
+                            break
+                    msg = f"check-data failed with exit code {cd.returncode}"
+                    if detail:
+                        msg = f"{msg}: {detail}"
+                    return None, [msg]
+
+            # 3. scripts/check_path_leaks.py on all PR-touched files (no tokens in env)
+            if not classification.files_by_name:
+                raise GateError("classification.files_by_name is unexpectedly empty for path leak scan")
+            pr_rel_paths = sorted(classification.files_by_name)
+            written_pr_paths = [target_dir / rel for rel in pr_rel_paths]
             leak_script = repo_root / "scripts" / "check_path_leaks.py"
             lp = subprocess.run(
-                [sys.executable, "-I", str(leak_script), "--json", "--fail-on-unlisted-skips", *(str(p) for p in written_paths)],
+                [sys.executable, "-I", str(leak_script), "--json", "--fail-on-unlisted-skips", *(str(p) for p in written_pr_paths)],
                 capture_output=True,
                 text=True,
                 timeout=60,
@@ -1174,13 +1788,18 @@ def _stage_and_check_entry(
                 lp_out = json.loads(lp.stdout) if lp.stdout.strip() else {}
             except ValueError:
                 lp_out = {}
-            if lp.returncode != 0 or lp_out.get("scanned_count") != 3 or lp_out.get("skipped_count") != 0 or lp_out.get("hits"):
+            if (
+                lp.returncode != 0
+                or lp_out.get("scanned_count") != len(written_pr_paths)
+                or lp_out.get("skipped_count") != 0
+                or lp_out.get("hits")
+            ):
                 return None, [
                     f"path leak guard failed (rc={lp.returncode}, scanned={lp_out.get('scanned_count')}, "
                     f"skipped={lp_out.get('skipped_count')}, hits={len(lp_out.get('hits') or [])})"
                 ]
 
-            # 3. Dry-run site export: view_entry + claims_map + SQLite map release build
+            # 4. Dry-run site export: view_entry + claims_map + SQLite map release build
             try:
                 reg = Registry.load(repo_root)
                 view_entry(target_dir, reg=reg, repo_root=repo_root)
@@ -1210,12 +1829,75 @@ def _stage_and_check_entry(
             except Exception as exc:
                 return None, [f"site export dry-run failed ({type(exc).__name__}: {exc})"]
 
-            return {"docs": docs, "check_paper": cp_out}, []
+            return {"docs": docs, "check_paper": cp_out, "check_data": cd_out}, []
         finally:
             if target_dir.exists():
                 shutil.rmtree(target_dir)
             if backup_dir is not None and backup_dir.exists():
                 shutil.copytree(backup_dir, target_dir)
+
+
+def _is_approver(comment: dict[str, Any], owner: str, expected_contributor_id: int | None) -> bool:
+    c_user = comment.get("user") or {}
+    c_id = c_user.get("id")
+    c_login = c_user.get("login")
+    is_owner = (isinstance(c_login, str) and c_login == owner) or comment.get("author_association") == "OWNER"
+    is_orig = expected_contributor_id is not None and not _is_ghost_user(c_user) and c_id == expected_contributor_id
+    return bool(is_orig or is_owner)
+
+
+def _check_data_provenance_matches_author(
+    paper_id: Any,
+    contributor: Any,
+    contributor_id: Any,
+    *,
+    label: str,
+    expected_pmcid: str,
+    author_login: str,
+    author_id: int,
+) -> list[str]:
+    problems: list[str] = []
+    if paper_id != expected_pmcid:
+        problems.append(f"{label} paper_id {paper_id!r} must equal {expected_pmcid!r}")
+    if not isinstance(contributor, str) or contributor.lower() != author_login.lower():
+        problems.append(
+            f"{label} provenance.contributor {contributor!r} must equal pull request author {author_login!r}"
+        )
+    if isinstance(contributor_id, bool) or contributor_id != author_id:
+        problems.append(
+            f"{label} provenance.contributor_id {contributor_id!r} must equal pull request author id {author_id}"
+        )
+    return problems
+
+
+def _self_reproduction_reason(
+    author_login: str,
+    author_id: int,
+    data_owner_id: int | None,
+    main_data_contributor: Any,
+    main_data_contributor_id: Any,
+) -> str | None:
+    if data_owner_id is not None and author_id == data_owner_id:
+        return f"self-reproduction refused: contributor id {author_id} matches data.yaml owner"
+    if not isinstance(main_data_contributor_id, bool) and main_data_contributor_id is not None and author_id == main_data_contributor_id:
+        return f"self-reproduction refused: contributor id {author_id} matches data.yaml provenance.contributor_id"
+    if isinstance(main_data_contributor, str) and author_login.lower() == main_data_contributor.lower():
+        return f"self-reproduction refused: contributor {author_login!r} matches data.yaml provenance.contributor"
+    return None
+
+
+def _main_data_is_replaceable_junk(repo_root: Path, folder: str) -> bool:
+    src_dir = str(repo_root / "src")
+    if src_dir not in sys.path:
+        sys.path.insert(0, src_dir)
+    from a4b.data_tables import check_data_entry
+
+    schema_root = repo_root if (repo_root / "schema" / "data_v0.1").is_dir() else None
+    res = check_data_entry(repo_root / folder, repo_root=schema_root)
+    return any(
+        isinstance(st, dict) and st.get("replaceable_junk") is True
+        for st in (res.get("verification_status") or {}).values()
+    )
 
 
 def run_check(
@@ -1259,7 +1941,7 @@ def run_check(
     user = pr.get("user") or {}
     author_login = validate_login(user.get("login"))
     author_id = user.get("id")
-    if not author_login or not isinstance(author_id, int) or _is_ghost_user(user):
+    if not author_login or not isinstance(author_id, int) or isinstance(author_id, bool) or _is_ghost_user(user):
         return result("fail", "", ["pull request author login or numeric id is invalid"])
 
     commits_err = _validate_commits_count(pr)
@@ -1286,6 +1968,10 @@ def run_check(
     approved_by_comment = False
     original_contributor_id: int | None = None
     main_contributor: str | None = None
+    data_owner_id: int | None = None
+    is_own_data_edit = False
+    main_data_doc: Any = None
+    main_data_xcheck_errs: list[str] = []
 
     if cls.kind == "edit":
         original_contributor_id = lookup_original_contributor_id(api, repo_root, cls.folder)
@@ -1294,20 +1980,52 @@ def run_check(
         if original_contributor_id is None or author_id != original_contributor_id:
             is_suggestion = True
             if event == "issue_comment" and approval_comment is not None:
-                c_user = approval_comment.get("user") or {}
-                c_id = c_user.get("id")
-                c_login = c_user.get("login")
-                is_owner = (isinstance(c_login, str) and c_login == owner) or approval_comment.get("author_association") == "OWNER"
-                is_orig = original_contributor_id is not None and not _is_ghost_user(c_user) and c_id == original_contributor_id
-                if not (is_orig or is_owner):
+                if not _is_approver(approval_comment, owner, original_contributor_id):
                     return None
                 approved_by_comment = True
         elif event == "issue_comment":
-            # Own edit does not need approval comments; ignore random comments cleanly.
             return None
+    elif cls.kind == "data_edit":
+        import yaml
+        from a4b.paper_check_v02 import _NoAliasLoader
+
+        main_data_bytes = (repo_root / cls.folder / "data.yaml").read_bytes()
+        try:
+            main_data_doc = yaml.load(main_data_bytes.decode("utf-8"), Loader=_NoAliasLoader)
+        except Exception as exc:
+            raise GateError(f"main {cls.folder}/data.yaml is invalid YAML: {exc}") from exc
+        main_data_xcheck_errs = _cross_check_data_provenance(
+            main_data_bytes, main_data_doc, label=f"{cls.folder}/data.yaml (main)"
+        )
+        main_d_prov = (main_data_doc.get("provenance") or {}) if isinstance(main_data_doc, dict) else {}
+        main_d_uid = main_d_prov.get("contributor_id")
+        data_owner_id = (
+            main_d_uid
+            if (not main_data_xcheck_errs and type(main_d_uid) is int and main_d_uid >= 1)
+            else None
+        )
+        is_own_data_edit = data_owner_id is not None and author_id == data_owner_id
+        if is_own_data_edit:
+            if event == "issue_comment":
+                return None
+        elif event == "issue_comment" and approval_comment is not None:
+            if not _is_approver(approval_comment, owner, data_owner_id):
+                return None
+            approved_by_comment = True
     elif event == "issue_comment":
-        # New entry is never approved via issue_comment.
+        # new, new_with_data, data_add, and reproduction_add are never approved via issue_comment.
         return None
+
+    if cls.kind == "reproduction_add":
+        repro_rel = next(iter(cls.files_by_name))
+        repro_stem = Path(repro_rel).stem
+        if repro_stem != author_login.lower():
+            return result(
+                "fail",
+                cls.pmcid,
+                [f"reproduction filename {repro_rel!r} must match pull request author {author_login.lower()!r}"],
+                mode=cls.kind,
+            )
 
     clone_url = remote_url or f"https://github.com/{api.repo}.git"
     raw_blobs, fetch_problems = fetch_and_verify_blobs(
@@ -1317,17 +2035,18 @@ def run_check(
         return result("fail", cls.pmcid, fetch_problems, mode=cls.kind)
 
     byte_problems: list[str] = []
-    for name in ENTRY_FILES:
-        byte_problems.extend(scan_raw_bytes(name, raw_blobs[name]))
+    for rel, raw in sorted(raw_blobs.items()):
+        byte_problems.extend(scan_raw_bytes(rel, raw))
     if byte_problems:
         return result("fail", cls.pmcid, byte_problems, mode=cls.kind)
 
     paper_text = raw_blobs["paper.yaml"].decode("utf-8")
-    line_problems = check_paper_yaml_line_lengths(paper_text)
-    if line_problems:
-        return result("fail", cls.pmcid, line_problems, mode=cls.kind)
+    if cls.kind in ("new", "new_with_data", "edit"):
+        line_problems = check_paper_yaml_line_lengths(paper_text)
+        if line_problems:
+            return result("fail", cls.pmcid, line_problems, mode=cls.kind)
 
-    if cls.kind == "new":
+    if cls.kind in ("new", "new_with_data"):
         head_ids = extract_paper_ids_regex(paper_text)
         dup_problems = find_duplicate_ids_on_main(
             repo_root, cls.pmcid, head_ids.get("pmid"), head_ids.get("doi"), use_yaml=True,
@@ -1343,8 +2062,10 @@ def run_check(
 
     docs = (stage_out or {}).get("docs") or {}
     paper_doc = docs.get("paper") or {}
+    data_doc = docs.get("data") or {}
+    repro_docs = docs.get("reproductions") or {}
 
-    if cls.kind == "new":
+    if cls.kind in ("new", "new_with_data"):
         parsed_pmid = str(paper_doc.get("pmid")) if paper_doc.get("pmid") is not None else None
         parsed_doi = str(paper_doc.get("doi")) if paper_doc.get("doi") is not None else None
         parsed_dups = find_duplicate_ids_on_main(
@@ -1353,45 +2074,175 @@ def run_check(
         if parsed_dups:
             return result("fail", cls.pmcid, parsed_dups, mode=cls.kind)
 
-    # Format 0.3, identifiers, provenance, contributor, access_status rules
     meta_problems: list[str] = []
-    if paper_doc.get("schema_version") != "0.3":
-        meta_problems.append(f"schema_version must be '0.3', got {paper_doc.get('schema_version')!r}")
-    for doc_key in ("experiments", "claims"):
-        sub_doc = docs.get(doc_key)
-        if isinstance(sub_doc, dict) and sub_doc.get("schema_version") != "0.3":
-            meta_problems.append(
-                f"{doc_key}.yaml schema_version must be '0.3', got {sub_doc.get('schema_version')!r} "
-                "(mixed 0.2/0.3 folders are refused; rewrite the whole folder as '0.3')"
-            )
-    if paper_doc.get("paper_id") != cls.pmcid or paper_doc.get("pmcid") != cls.pmcid:
-        meta_problems.append(f"paper_id and pmcid must both equal {cls.pmcid!r}")
-    if paper_doc.get("access_status") not in ALLOWED_ACCESS_STATUSES:
-        meta_problems.append(f"access_status must be one of {list(ALLOWED_ACCESS_STATUSES)}")
-    prov = paper_doc.get("provenance")
-    if not isinstance(prov, dict):
-        meta_problems.append("paper.yaml must contain a provenance mapping")
-        contributor = None
-    else:
-        contributor = prov.get("contributor")
-        if not isinstance(contributor, str) or not contributor or contributor == "demo_seed":
-            meta_problems.append("provenance.contributor must be a valid GitHub login and not 'demo_seed'")
-    if contributor is not None:
-        if is_suggestion:
-            if contributor != main_contributor:
+    if cls.kind in ("new", "new_with_data", "edit"):
+        if paper_doc.get("schema_version") != "0.3":
+            meta_problems.append(f"schema_version must be '0.3', got {paper_doc.get('schema_version')!r}")
+        for doc_key in ("experiments", "claims"):
+            sub_doc = docs.get(doc_key)
+            if isinstance(sub_doc, dict) and sub_doc.get("schema_version") != "0.3":
                 meta_problems.append(
-                    f"suggestion must leave provenance.contributor unchanged ({main_contributor!r}), got {contributor!r}"
+                    f"{doc_key}.yaml schema_version must be '0.3', got {sub_doc.get('schema_version')!r} "
+                    "(mixed 0.2/0.3 folders are refused; rewrite the whole folder as '0.3')"
                 )
+        if paper_doc.get("paper_id") != cls.pmcid or paper_doc.get("pmcid") != cls.pmcid:
+            meta_problems.append(f"paper_id and pmcid must both equal {cls.pmcid!r}")
+        if paper_doc.get("access_status") not in ALLOWED_ACCESS_STATUSES:
+            meta_problems.append(f"access_status must be one of {list(ALLOWED_ACCESS_STATUSES)}")
+        prov = paper_doc.get("provenance")
+        if not isinstance(prov, dict):
+            meta_problems.append("paper.yaml must contain a provenance mapping")
+            contributor = None
         else:
-            if contributor != author_login:
-                meta_problems.append(
-                    f"provenance.contributor {contributor!r} must equal pull request author {author_login!r}"
+            contributor = prov.get("contributor")
+            if not isinstance(contributor, str) or not contributor or contributor == "demo_seed":
+                meta_problems.append("provenance.contributor must be a valid GitHub login and not 'demo_seed'")
+        if contributor is not None:
+            if is_suggestion:
+                if contributor != main_contributor:
+                    meta_problems.append(
+                        f"suggestion must leave provenance.contributor unchanged ({main_contributor!r}), got {contributor!r}"
+                    )
+            else:
+                if contributor != author_login:
+                    meta_problems.append(
+                        f"provenance.contributor {contributor!r} must equal pull request author {author_login!r}"
+                    )
+
+    replaceable_junk_reasons: list[str] = []
+    if cls.kind in ("new_with_data", "data_add", "data_edit"):
+        if not isinstance(data_doc, dict):
+            meta_problems.append("data.yaml must be a YAML mapping")
+        else:
+            meta_problems.extend(
+                _cross_check_data_provenance(raw_blobs["data.yaml"], data_doc, label="data.yaml")
+            )
+            d_prov = data_doc.get("provenance") if isinstance(data_doc.get("provenance"), dict) else {}
+            d_contrib = d_prov.get("contributor")
+            d_uid = d_prov.get("contributor_id")
+            if cls.kind in ("new_with_data", "data_add") or is_own_data_edit:
+                meta_problems.extend(
+                    _check_data_provenance_matches_author(
+                        data_doc.get("paper_id"),
+                        d_contrib,
+                        d_uid,
+                        label="data.yaml",
+                        expected_pmcid=cls.pmcid,
+                        author_login=author_login,
+                        author_id=author_id,
+                    )
                 )
+            else:
+                meta_problems.extend(main_data_xcheck_errs)
+                main_d_prov = (main_data_doc.get("provenance") or {}) if isinstance(main_data_doc, dict) else {}
+                main_d_contrib = main_d_prov.get("contributor")
+                main_d_uid = main_d_prov.get("contributor_id")
+                if data_doc.get("paper_id") != cls.pmcid:
+                    meta_problems.append(f"data.yaml paper_id {data_doc.get('paper_id')!r} must equal {cls.pmcid!r}")
+                same_prov = (
+                    not isinstance(d_uid, bool)
+                    and d_uid == main_d_uid
+                    and isinstance(d_contrib, str)
+                    and isinstance(main_d_contrib, str)
+                    and d_contrib.lower() == main_d_contrib.lower()
+                )
+                if same_prov:
+                    is_suggestion = True
+                else:
+                    author_matches = not _check_data_provenance_matches_author(
+                        data_doc.get("paper_id"),
+                        d_contrib,
+                        d_uid,
+                        label="data.yaml",
+                        expected_pmcid=cls.pmcid,
+                        author_login=author_login,
+                        author_id=author_id,
+                    )
+                    if author_matches and _main_data_is_replaceable_junk(repo_root, cls.folder):
+                        replaceable_junk_reasons.append(
+                            f"data.yaml replacement for replaceable_junk entry by {author_login} requires owner review"
+                        )
+                    else:
+                        meta_problems.append(
+                            "third-party data.yaml edit must keep original provenance (as a suggestion) "
+                            "unless the main entry is flagged replaceable_junk"
+                        )
+
+    if cls.kind == "reproduction_add":
+        import yaml
+        from a4b.paper_check_v02 import _NoAliasLoader
+
+        repro_rel = next(iter(cls.files_by_name))
+        repro_doc = repro_docs.get(repro_rel)
+        if not isinstance(repro_doc, dict):
+            meta_problems.append(f"{repro_rel} must be a YAML mapping")
+        else:
+            meta_problems.extend(
+                _cross_check_data_provenance(raw_blobs[repro_rel], repro_doc, label=repro_rel)
+            )
+            r_prov = repro_doc.get("provenance") if isinstance(repro_doc.get("provenance"), dict) else {}
+            meta_problems.extend(
+                _check_data_provenance_matches_author(
+                    repro_doc.get("paper_id"),
+                    r_prov.get("contributor"),
+                    r_prov.get("contributor_id"),
+                    label=repro_rel,
+                    expected_pmcid=cls.pmcid,
+                    author_login=author_login,
+                    author_id=author_id,
+                )
+            )
+        try:
+            main_data_bytes = (repo_root / cls.folder / "data.yaml").read_bytes()
+            main_data_doc = yaml.load(main_data_bytes.decode("utf-8"), Loader=_NoAliasLoader)
+        except (UnicodeDecodeError, yaml.YAMLError, RecursionError) as exc:
+            raise GateError(f"main {cls.folder}/data.yaml is invalid YAML: {exc}") from exc
+        meta_problems.extend(
+            _cross_check_data_provenance(main_data_bytes, main_data_doc, label=f"{cls.folder}/data.yaml (main)")
+        )
+        main_d_prov = (main_data_doc.get("provenance") or {}) if isinstance(main_data_doc, dict) else {}
+        main_d_uid = main_d_prov.get("contributor_id")
+        data_owner_id = main_d_uid if (type(main_d_uid) is int and main_d_uid >= 1) else None
+        self_reason = _self_reproduction_reason(
+            author_login,
+            author_id,
+            data_owner_id,
+            main_d_prov.get("contributor"),
+            main_d_uid,
+        )
+        if self_reason:
+            meta_problems.append(self_reason)
+        for existing_rel, existing_doc in sorted(repro_docs.items()):
+            if existing_rel == repro_rel or not isinstance(existing_doc, dict):
+                continue
+            meta_problems.extend(
+                _cross_check_data_provenance(raw_blobs[existing_rel], existing_doc, label=existing_rel)
+            )
+            ex_uid = (existing_doc.get("provenance") or {}).get("contributor_id")
+            if not isinstance(ex_uid, bool) and ex_uid == author_id:
+                meta_problems.append(
+                    f"duplicate reproduction by contributor_id {author_id} (already in {existing_rel})"
+                )
+
     if meta_problems:
         return result("fail", cls.pmcid, meta_problems, mode="suggestion" if is_suggestion else cls.kind)
 
-    # Soft limits & body rules -> flag
-    flag_reasons = check_soft_limits(raw_blobs, docs) + check_body_rules(pr.get("body"), cls.pmcid)
+    # Soft limits, orphaned claims, replaceable_junk replacement, & body rules -> flag
+    flag_reasons = (
+        check_soft_limits(raw_blobs, docs, classification=cls)
+        + check_body_rules(pr.get("body"), cls.pmcid)
+        + replaceable_junk_reasons
+    )
+    if cls.kind == "edit" and "claims.yaml" in cls.files_by_name and "data.yaml" in raw_blobs:
+        cd_out = (stage_out or {}).get("check_data") or {}
+        orphaned = cd_out.get("orphaned_claims") or []
+        if orphaned:
+            claim_ids = sorted({str(o.get("claim_id") or "") for o in orphaned if isinstance(o, dict) and o.get("claim_id")})
+            flag_reasons.append(
+                f"editing claims.yaml orphaned {len(orphaned)} claim_evidence row(s) in data.yaml: "
+                f"{', '.join(claim_ids) or 'unknown'}"
+            )
+
     mode = "suggestion" if is_suggestion else cls.kind
     if flag_reasons:
         return result("flag", cls.pmcid, flag_reasons, mode=mode)
@@ -1429,7 +2280,7 @@ def run_merge(
     owner_login: str | None = None,
     refresh_main: bool = False,
 ) -> dict[str, str]:
-    """Stdlib + git only merge job: re-verifies PR, tree modes, main state, ownership, approval, then merges."""
+    """Stdlib + git only merge job: relies on a passing `run_check` on `checked_sha`; re-verifies PR, main state, ownership, approval, then merges."""
     validate_sha(checked_sha)
     clone_url = remote_url or f"https://github.com/{api.repo}.git"
     if refresh_main:
@@ -1448,7 +2299,7 @@ def run_merge(
     user = pr.get("user") or {}
     author_login = validate_login(user.get("login"))
     author_id = user.get("id")
-    if not author_login or not isinstance(author_id, int) or _is_ghost_user(user):
+    if not author_login or not isinstance(author_id, int) or isinstance(author_id, bool) or _is_ghost_user(user):
         raise GateError("PR author login or numeric id is invalid")
 
     commits_err = _validate_commits_count(pr)
@@ -1458,36 +2309,53 @@ def run_merge(
     changed_files_count = int(pr.get("changed_files") or 0)
     files = api.list_pr_files(pr_number)
     cls = classify_pr_files(files, changed_files_count, repo_root)
-    if cls.kind not in ("new", "edit"):
+    if cls.kind not in ("new", "edit", "new_with_data", "data_add", "data_edit", "reproduction_add"):
         raise GateError(f"merge refused: classification is {cls.kind!r} ({'; '.join(cls.reasons)})")
 
     body_problems = check_body_rules(pr.get("body"), cls.pmcid)
     if body_problems:
         raise GateError(f"merge refused: body rules failed ({'; '.join(body_problems)})")
 
-    clone_url = remote_url or f"https://github.com/{api.repo}.git"
     raw_blobs, fetch_problems = fetch_and_verify_blobs(
         clone_url, pr_number, checked_sha, cls, repo_root, allow_local_remote=allow_local_remote,
     )
     if fetch_problems or raw_blobs is None:
         raise GateError(f"merge refused: blob verification failed ({'; '.join(fetch_problems)})")
 
+    owner = owner_login or api.repo.split("/", 1)[0]
     paper_text = raw_blobs["paper.yaml"].decode("utf-8", errors="replace")
-    line_problems = check_paper_yaml_line_lengths(paper_text)
-    if line_problems:
-        raise GateError(f"merge refused: {'; '.join(line_problems)}")
+    if cls.kind in ("new", "new_with_data", "edit"):
+        line_problems = check_paper_yaml_line_lengths(paper_text)
+        if line_problems:
+            raise GateError(f"merge refused: {'; '.join(line_problems)}")
 
     head_ids = extract_paper_ids_regex(paper_text)
-    if cls.kind == "new":
+
+    if cls.kind in ("new", "new_with_data"):
         dup_problems = find_duplicate_ids_on_main(repo_root, cls.pmcid, head_ids.get("pmid"), head_ids.get("doi"))
         if dup_problems:
             raise GateError(f"merge refused: duplicate on fresh main ({'; '.join(dup_problems)})")
         if head_ids.get("contributor") != author_login:
             raise GateError("merge refused: provenance.contributor does not match PR author")
-        title = f"Add paper {cls.pmcid} (#{pr_number})"
-        message = f"Automated trusted paper gate merge for {cls.pmcid} (PR #{pr_number})."
-    else:
-        owner = owner_login or api.repo.split("/", 1)[0]
+        if cls.kind == "new_with_data":
+            data_prov = extract_data_provenance_stdlib(raw_blobs["data.yaml"].decode("utf-8"))
+            d_probs = _check_data_provenance_matches_author(
+                data_prov["paper_id"],
+                data_prov["contributor"],
+                data_prov["contributor_id"],
+                label="data.yaml",
+                expected_pmcid=cls.pmcid,
+                author_login=author_login,
+                author_id=author_id,
+            )
+            if d_probs:
+                raise GateError(f"merge refused: {'; '.join(d_probs)}")
+            title = f"Add paper and data {cls.pmcid} (#{pr_number})"
+            message = f"Automated trusted paper gate merge for {cls.pmcid} with data (PR #{pr_number})."
+        else:
+            title = f"Add paper {cls.pmcid} (#{pr_number})"
+            message = f"Automated trusted paper gate merge for {cls.pmcid} (PR #{pr_number})."
+    elif cls.kind == "edit":
         original_contributor_id = lookup_original_contributor_id(api, repo_root, cls.folder)
         main_paper_text = (repo_root / cls.folder / "paper.yaml").read_text(encoding="utf-8", errors="replace")
         main_contributor = extract_paper_ids_regex(main_paper_text).get("contributor")
@@ -1506,15 +2374,104 @@ def run_merge(
             ok, why = parse_approval_comment(comment, checked_sha)
             if not ok:
                 raise GateError(f"merge refused: approval comment invalid ({why})")
-            c_user = comment.get("user") or {}
-            c_id = c_user.get("id")
-            c_login = c_user.get("login")
-            is_owner = (isinstance(c_login, str) and c_login == owner) or comment.get("author_association") == "OWNER"
-            is_orig = original_contributor_id is not None and not _is_ghost_user(c_user) and c_id == original_contributor_id
-            if not (is_orig or is_owner):
+            if not _is_approver(comment, owner, original_contributor_id):
                 raise GateError("merge refused: approval commenter is neither original contributor nor owner")
             title = f"Update paper {cls.pmcid} (approved suggestion, #{pr_number})"
             message = f"Automated trusted paper gate merge of approved suggestion for {cls.pmcid} (PR #{pr_number})."
+    elif cls.kind == "data_add":
+        data_prov = extract_data_provenance_stdlib(raw_blobs["data.yaml"].decode("utf-8"))
+        d_probs = _check_data_provenance_matches_author(
+            data_prov["paper_id"],
+            data_prov["contributor"],
+            data_prov["contributor_id"],
+            label="data.yaml",
+            expected_pmcid=cls.pmcid,
+            author_login=author_login,
+            author_id=author_id,
+        )
+        if d_probs:
+            raise GateError(f"merge refused: {'; '.join(d_probs)}")
+        title = f"Add data for {cls.pmcid} (#{pr_number})"
+        message = f"Automated trusted paper gate merge for {cls.pmcid} data.yaml (PR #{pr_number})."
+    elif cls.kind == "data_edit":
+        data_prov = extract_data_provenance_stdlib(raw_blobs["data.yaml"].decode("utf-8"))
+        if data_prov["paper_id"] != cls.pmcid:
+            raise GateError(f"merge refused: data.yaml paper_id {data_prov['paper_id']!r} != {cls.pmcid!r}")
+        main_data_text = (repo_root / cls.folder / "data.yaml").read_text(encoding="utf-8")
+        main_data_prov = extract_data_provenance_stdlib(main_data_text)
+        main_d_uid = main_data_prov["contributor_id"]
+        data_owner_id = main_d_uid if (type(main_d_uid) is int and main_d_uid >= 1) else None
+        is_own_data_edit = data_owner_id is not None and author_id == data_owner_id
+        if is_own_data_edit:
+            d_probs = _check_data_provenance_matches_author(
+                data_prov["paper_id"],
+                data_prov["contributor"],
+                data_prov["contributor_id"],
+                label="data.yaml",
+                expected_pmcid=cls.pmcid,
+                author_login=author_login,
+                author_id=author_id,
+            )
+            if d_probs:
+                raise GateError(f"merge refused: {'; '.join(d_probs)}")
+            title = f"Update data for {cls.pmcid} (#{pr_number})"
+            message = f"Automated trusted paper gate update for {cls.pmcid} data.yaml (PR #{pr_number})."
+        else:
+            same_prov = (
+                data_prov["contributor_id"] == main_data_prov["contributor_id"]
+                and isinstance(data_prov["contributor"], str)
+                and isinstance(main_data_prov["contributor"], str)
+                and data_prov["contributor"].lower() == main_data_prov["contributor"].lower()
+            )
+            if not same_prov:
+                raise GateError("merge refused: third-party data.yaml edit altered provenance")
+            if event != "issue_comment" or comment_id is None:
+                raise GateError("merge refused: data.yaml suggestion has no approval comment")
+            comment = api.get_comment(comment_id)
+            ok, why = parse_approval_comment(comment, checked_sha)
+            if not ok:
+                raise GateError(f"merge refused: approval comment invalid ({why})")
+            if not _is_approver(comment, owner, data_owner_id):
+                raise GateError("merge refused: approval commenter is neither data.yaml contributor nor owner")
+            title = f"Update data for {cls.pmcid} (approved suggestion, #{pr_number})"
+            message = f"Automated trusted paper gate merge of approved data.yaml suggestion for {cls.pmcid} (PR #{pr_number})."
+    else:  # cls.kind == "reproduction_add"
+        repro_rel = next(iter(cls.files_by_name))
+        if Path(repro_rel).stem != author_login.lower():
+            raise GateError(f"merge refused: reproduction filename {repro_rel!r} does not match {author_login.lower()!r}")
+        repro_prov = extract_data_provenance_stdlib(raw_blobs[repro_rel].decode("utf-8"))
+        r_probs = _check_data_provenance_matches_author(
+            repro_prov["paper_id"],
+            repro_prov["contributor"],
+            repro_prov["contributor_id"],
+            label=repro_rel,
+            expected_pmcid=cls.pmcid,
+            author_login=author_login,
+            author_id=author_id,
+        )
+        if r_probs:
+            raise GateError(f"merge refused: {'; '.join(r_probs)}")
+        main_data_text = (repo_root / cls.folder / "data.yaml").read_text(encoding="utf-8")
+        main_data_prov = extract_data_provenance_stdlib(main_data_text)
+        main_d_uid = main_data_prov["contributor_id"]
+        data_owner_id = main_d_uid if (type(main_d_uid) is int and main_d_uid >= 1) else None
+        self_reason = _self_reproduction_reason(
+            author_login,
+            author_id,
+            data_owner_id,
+            main_data_prov["contributor"],
+            main_d_uid,
+        )
+        if self_reason:
+            raise GateError(f"merge refused: {self_reason}")
+        for rel, blob in sorted(raw_blobs.items()):
+            if rel == repro_rel or not rel.startswith("reproductions/"):
+                continue
+            ex_prov = extract_data_provenance_stdlib(blob.decode("utf-8"))
+            if ex_prov["contributor_id"] == author_id:
+                raise GateError(f"merge refused: duplicate contributor_id {author_id} across reproductions/")
+        title = f"Add data reproduction for {cls.pmcid} by {author_login.lower()} (#{pr_number})"
+        message = f"Automated trusted paper gate merge for {cls.pmcid} reproduction (PR #{pr_number})."
 
     pre_merge_main_sha = _git(repo_root, "rev-parse", "HEAD").stdout.decode("ascii").strip()
     try:
@@ -1555,7 +2512,7 @@ def run_merge(
         msg = f"PR #{pr_number} WAS MERGED ({merge_sha}), but post-merge diff check failed: merge commit reported no files"
         print(f"::error::{msg}", file=sys.stderr)
         raise GateError(msg)
-    allowed_folder_paths = {f"{cls.folder}/{name}" for name in ENTRY_FILES}
+    allowed_folder_paths = {str(f.get("filename") or "") for f in cls.files_by_name.values()}
     touched: list[str] = []
     for f in commit_files:
         if not isinstance(f, dict):

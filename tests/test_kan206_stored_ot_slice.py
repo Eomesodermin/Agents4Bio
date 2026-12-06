@@ -544,7 +544,13 @@ def test_ci_paper_gate_step3_refuses_loudly_when_open_core_views_missing(
 
     v03_entry = REPO_ROOT / "tests" / "fixtures" / "format_versions" / "0.3" / "papers" / "PMC0000" / "PMC0000003"
     raw_blobs = {n: (v03_entry / n).read_bytes() for n in ("paper.yaml", "experiments.yaml", "claims.yaml")}
-    cls = gate.FileClassification(kind="new", pmcid="PMC0000003", shard="PMC0000", folder="papers/PMC0000/PMC0000003")
+    cls = gate.FileClassification(
+        kind="new",
+        pmcid="PMC0000003",
+        shard="PMC0000",
+        folder="papers/PMC0000/PMC0000003",
+        files_by_name={n: {"filename": f"papers/PMC0000/PMC0000003/{n}"} for n in ("paper.yaml", "experiments.yaml", "claims.yaml")},
+    )
 
     def fake_run(cmd: list[str], **kwargs: Any) -> subprocess.CompletedProcess[str]:
         if "check-paper" in cmd:

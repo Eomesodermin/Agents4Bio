@@ -746,7 +746,7 @@ def test_cli_check_data_and_reproduce_data(tmp_path: Path, capsys: pytest.Captur
     pdir.mkdir()
     (pdir / "data.yaml").write_text(yaml.safe_dump(_wrap_data_yaml([tbl]), sort_keys=False), encoding="utf-8")
 
-    rc = cli_main(["check-data", str(pdir)])
+    rc = cli_main(["check-data", str(pdir), "--json"])
     assert rc == 0
     out = json.loads(capsys.readouterr().out)
     assert out["passed"] is True
@@ -793,15 +793,27 @@ def test_reproduction_file_cap_3_and_required_contributor_id(tmp_path: Path) -> 
     assert chk_3["passed"], chk_3["errors"]
     assert "2 independent contributors" not in chk_3["verification_status"]["TableS1_DE"]["map_label"]
 
-    # 4th reproduction file exceeds cap of 3 and is refused
-    reproduce_data_entry(
+    # 4th reproduction file exceeds cap of 3: reproduce_data_entry refuses to write it,
+    # and check_data_entry refuses a 4th file written directly on disk
+    with pytest.raises(DataTableError, match="reaching cap of 3"):
+        reproduce_data_entry(
+            pdir,
+            contributor="repro-four",
+            contributor_id=2004,
+            table_files={"TableS1_DE": tsv_path},
+            feature_map=SYNTHETIC_FEATURE_MAP,
+            repo_root=REPO_ROOT,
+        )
+    rec_4, _ = reproduce_data_entry(
         pdir,
         contributor="repro-four",
         contributor_id=2004,
         table_files={"TableS1_DE": tsv_path},
         feature_map=SYNTHETIC_FEATURE_MAP,
         repo_root=REPO_ROOT,
+        write_receipt=False,
     )
+    (pdir / "reproductions" / "repro-four.yaml").write_text(yaml.safe_dump(rec_4, sort_keys=False), encoding="utf-8")
     chk_4 = check_data_entry(pdir, repo_root=REPO_ROOT)
     assert not chk_4["passed"]
     assert any("exceeding cap of 3" in e for e in chk_4["errors"])

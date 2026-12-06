@@ -8,6 +8,7 @@ import datetime
 from decimal import Decimal, ROUND_HALF_EVEN, localcontext
 import gzip
 import hashlib
+import http.client
 import io
 import ipaddress
 import json
@@ -17,11 +18,15 @@ from pathlib import Path
 import platform
 import re
 import stat
+import tempfile
+import time
 import unicodedata
 from typing import Any, Callable
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 import urllib.error
 import urllib.request
+import xml.etree.ElementTree as ET
+import xml.parsers.expat
 import zipfile
 
 import jsonschema
@@ -29,6 +34,7 @@ import yaml
 
 from a4b import __version__ as A4B_VERSION
 from a4b._common import import_datasets_module, read_regular_file
+from a4b.paper_text import article_ids
 from a4b.registry import Registry, find_repo_root
 
 DATA_SCHEMA_VERSION = "0.1"
@@ -52,6 +58,9 @@ MAX_CLAIM_EVIDENCE_ROWS = 100
 MAX_TOP_UNCLAIMED_ROWS = 50
 MAX_TOTAL_SLICE_ROWS_PER_PAPER = 500
 MAX_REDIRECTS = 3
+MAX_SOURCE_XML_BYTES = 4 * 1024 * 1024  # 4 MB
+SOURCE_XML_TIMEOUT_S = 10.0
+EPMC_REST_BASE = "https://www.ebi.ac.uk/europepmc/webservices/rest"
 
 # Per-kind host allowlists (anti-SSRF)
 ALLOWED_HOSTS_BY_REPOSITORY: dict[str, frozenset[str]] = {
@@ -125,6 +134,15 @@ class HostileInputError(DataTableError):
 
 class SourcePolicyError(DataTableError):
     """Raised when a source URI or repository declaration violates allowlist policy."""
+
+
+class SourceVerificationUnavailable(DataTableError):
+    """Raised when Europe PMC is temporarily unavailable for source verification."""
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args: object, **kwargs: object) -> None:
+        return None
 
 
 class _NoAliasSafeLoader(yaml.SafeLoader):
@@ -302,10 +320,33 @@ def _check_zip_member_name(name: str) -> None:
         raise HostileInputError(f"Zip member uses drive prefix: {name!r}")
 
 
-def _stream_read_bounded(stream: io.BufferedIOBase | Any, max_bytes: int, label: str) -> bytes:
+def _tighten_stream_timeout(stream: Any, remaining_s: float) -> None:
+    """Clamp underlying HTTPResponse socket timeout to the remaining fetch deadline when exposed."""
+    clamped = max(remaining_s, 0.01)
+    for owner in (stream, getattr(stream, "fp", None)):
+        raw = getattr(owner, "raw", None) if owner is not None else None
+        sock = getattr(raw, "_sock", None) if raw is not None else None
+        if sock is not None and hasattr(sock, "settimeout"):
+            sock.settimeout(clamped)
+            return
+
+
+def _stream_read_bounded(
+    stream: io.BufferedIOBase | Any,
+    max_bytes: int,
+    label: str,
+    *,
+    deadline: float | None = None,
+) -> bytes:
     buf = bytearray()
+    read_fn = getattr(stream, "read1", stream.read)
     while True:
-        chunk = stream.read(65536)
+        if deadline is not None:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError(f"{label} exceeded fetch deadline")
+            _tighten_stream_timeout(stream, remaining)
+        chunk = read_fn(65536)
         if not chunk:
             break
         buf.extend(chunk)
@@ -1102,10 +1143,351 @@ def compute_verification_status(
     return statuses
 
 
+_XML_ENCODING_RE = re.compile(r'<\?xml[^>]*\bencoding\s*=\s*["\']([^"\']+)["\']', re.IGNORECASE)
+_XML_ENTITY_RE = re.compile(r"<!ENTITY\b", re.IGNORECASE)
+_RAW_CONTRIBUTOR_ID_LINE_RE = re.compile(r"^[ \t]*contributor_id:[ \t]*(.*)$")
+_BLOCK_SCALAR_HEADER_RE = re.compile(r"^[^:#][^:]*:\s*[|>][+-]?\d*(?:\s+#.*)?$|^-\s*[|>][+-]?\d*(?:\s+#.*)?$")
+_ACCESSION_SHAPE_BY_REPOSITORY: dict[str, re.Pattern[str]] = {
+    "geo": re.compile(
+        r"^(?:GS[EM]\d+|GDS\d+|GPL\d+|PRJ[NED][A-Z]\d+|[ESD]R[APRSX]\d+|SAM[NED][A-Z]?\d+)$",
+        re.IGNORECASE,
+    ),
+    "arrayexpress": re.compile(r"^E-[A-Z]{3,8}-\d+$", re.IGNORECASE),
+    "biostudies": re.compile(r"^S-[A-Z]{2,10}\d+$", re.IGNORECASE),
+    "zenodo": re.compile(
+        r"^(?:(?:https?://(?:dx\.)?doi\.org/|doi:\s*)?10\.5281/zenodo\.\d+|zenodo\.\d+)$",
+        re.IGNORECASE,
+    ),
+    "figshare": re.compile(
+        r"^(?:(?:https?://(?:dx\.)?doi\.org/|doi:\s*)?10\.6084/m9\.figshare\.[A-Za-z0-9._-]+|figshare\.\d+)$",
+        re.IGNORECASE,
+    ),
+    "dryad": re.compile(
+        r"^(?:(?:https?://(?:dx\.)?doi\.org/|doi:\s*)?10\.5061/dryad\.[A-Za-z0-9._/-]+|dryad\.[A-Za-z0-9._/-]+)$",
+        re.IGNORECASE,
+    ),
+    "osf": re.compile(
+        r"^(?:(?:https?://(?:dx\.)?doi\.org/|doi:\s*)?10\.17605/osf\.io/[A-Za-z0-9]{4,12}|"
+        r"osf\.io/[A-Za-z0-9]{4,12})$",
+        re.IGNORECASE,
+    ),
+    "mendeley data": re.compile(
+        r"^(?:(?:https?://(?:dx\.)?doi\.org/|doi:\s*)?10\.17632/[A-Za-z0-9._-]+|"
+        r"data\.mendeley\.com/datasets/[A-Za-z0-9._-]+)$",
+        re.IGNORECASE,
+    ),
+}
+
+
+def _check_raw_contributor_ids(raw_text: str, label: str) -> list[str]:
+    """Reject leading-zero/octal or non-canonical contributor_id integers before PyYAML parses them."""
+    errs: list[str] = []
+    in_block_indent: int | None = None
+    for lineno, line in enumerate(raw_text.splitlines(), 1):
+        stripped = line.lstrip(" ")
+        if not stripped or stripped.startswith("#"):
+            continue
+        indent = len(line) - len(stripped)
+        if in_block_indent is not None:
+            if indent > in_block_indent:
+                continue
+            in_block_indent = None
+        m = _RAW_CONTRIBUTOR_ID_LINE_RE.match(line)
+        if m:
+            val = m.group(1).split("#", 1)[0].strip(" \t")
+            if val and val[0] not in ("'", '"') and not re.fullmatch(r"[1-9][0-9]*", val):
+                errs.append(
+                    f"{label}:{lineno}: provenance.contributor_id must be a canonical decimal positive integer, got {val!r}"
+                )
+            continue
+        if _BLOCK_SCALAR_HEADER_RE.match(stripped):
+            in_block_indent = indent
+    return errs
+
+
+def _classify_epmc_http_error(exc: urllib.error.HTTPError, pmcid: str) -> DataTableError:
+    try:
+        if 300 <= exc.code < 400:
+            return SourceVerificationUnavailable(
+                f"Europe PMC returned unexpected redirect HTTP {exc.code} for {pmcid}; endpoint changed?"
+            )
+        if exc.code == 404:
+            return DataTableError(
+                f"{pmcid} not in Europe PMC open-access fullTextXML subset (HTTP 404); sources unverifiable"
+            )
+        if exc.code == 429 or exc.code >= 500:
+            return SourceVerificationUnavailable(
+                f"Europe PMC temporarily unavailable for {pmcid} (HTTP {exc.code})"
+            )
+        return DataTableError(f"Europe PMC returned HTTP {exc.code} for {pmcid} fullTextXML")
+    finally:
+        if exc.fp is not None:
+            exc.fp.close()
+
+
+def fetch_epmc_fulltext_xml(
+    pmcid: str,
+    *,
+    timeout: float = SOURCE_XML_TIMEOUT_S,
+    max_bytes: int = MAX_SOURCE_XML_BYTES,
+) -> bytes:
+    """Fetch read-only Europe PMC fullTextXML for `pmcid` with no redirects, total deadline, and strict 4 MB cap."""
+    if not isinstance(pmcid, str) or not re.fullmatch(r"PMC[0-9]{1,12}", pmcid):
+        raise DataTableError(f"Invalid PMCID for source verification: {pmcid!r}")
+    url = f"{EPMC_REST_BASE}/{pmcid}/fullTextXML"
+    opener = urllib.request.build_opener(_NoRedirect())
+    req = urllib.request.Request(url, headers={"User-Agent": f"a4b/{A4B_VERSION}"})
+    deadline = time.monotonic() + timeout
+    try:
+        with opener.open(req, timeout=timeout) as resp:
+            return _stream_read_bounded(
+                resp, max_bytes, f"Europe PMC XML for {pmcid}", deadline=deadline
+            )
+    except urllib.error.HTTPError as exc:
+        raise _classify_epmc_http_error(exc, pmcid) from exc
+    except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as exc:
+        raise SourceVerificationUnavailable(
+            f"Europe PMC unreachable for {pmcid}: {type(exc).__name__}: {exc}"
+        ) from exc
+
+
+def _validate_utf8_xml_bytes(xml_bytes: bytes, pmcid: str) -> str:
+    """Enforce 4 MB cap, UTF-8-only encoding (no UTF-16/32 BOM or NUL), and zero DOCTYPE/ENTITY declarations."""
+    if len(xml_bytes) > MAX_SOURCE_XML_BYTES:
+        raise HostileInputError(
+            f"Europe PMC XML for {pmcid} exceeds hard cap of {MAX_SOURCE_XML_BYTES} bytes"
+        )
+    if xml_bytes.startswith((b"\xff\xfe\x00\x00", b"\x00\x00\xfe\xff", b"\xff\xfe", b"\xfe\xff")):
+        raise HostileInputError(f"Europe PMC XML for {pmcid} uses forbidden UTF-16/UTF-32 BOM")
+    if b"\x00" in xml_bytes:
+        raise HostileInputError(f"Europe PMC XML for {pmcid} contains NUL bytes")
+    try:
+        xml_text = xml_bytes.decode("utf-8", errors="strict")
+    except UnicodeDecodeError as exc:
+        raise HostileInputError(f"Europe PMC XML for {pmcid} is not valid UTF-8: {exc}") from exc
+    enc_m = _XML_ENCODING_RE.search(xml_text[:512])
+    if enc_m and enc_m.group(1).strip().lower() not in ("utf-8", "utf8"):
+        raise HostileInputError(
+            f"Europe PMC XML for {pmcid} declares unsupported encoding {enc_m.group(1)!r}"
+        )
+    if _XML_ENTITY_RE.search(xml_text):
+        raise HostileInputError(
+            f"Europe PMC XML for {pmcid} contains forbidden DOCTYPE/ENTITY declaration"
+        )
+    # Use Expat's StartDoctypeDeclHandler to catch internal DTD subsets even when SYSTEM/PUBLIC literals contain '>'
+    expat_parser = xml.parsers.expat.ParserCreate()
+
+    def _on_doctype(
+        doctype_name: str,
+        system_id: str | None,
+        public_id: str | None,
+        has_internal_subset: int,
+    ) -> None:
+        if has_internal_subset:
+            raise HostileInputError(
+                f"Europe PMC XML for {pmcid} contains forbidden internal DTD subset in DOCTYPE"
+            )
+
+    expat_parser.StartDoctypeDeclHandler = _on_doctype
+    try:
+        expat_parser.Parse(xml_bytes, True)
+    except xml.parsers.expat.ExpatError as exc:
+        raise HostileInputError(f"Europe PMC XML for {pmcid} is invalid XML: {exc}") from exc
+    return xml_text
+
+
+def _extract_xml_sources(root: ET.Element) -> tuple[set[str], list[str]]:
+    """Return (exact supplement href basenames, lowercased text/link chunks) skipping citation/article-id/related trees."""
+    supp_basenames: set[str] = set()
+    repo_chunks: list[str] = []
+    skip_tags = {"ref-list", "mixed-citation", "element-citation", "sub-article", "related-article", "article-id"}
+    supp_tags = {"supplementary-material", "media", "inline-supplementary-material"}
+    href_keys = ("{http://www.w3.org/1999/xlink}href", "xlink:href", "href")
+
+    stack: list[ET.Element] = [root]
+    while stack:
+        elem = stack.pop()
+        if elem.tail and elem.tail.strip():
+            s = elem.tail.lower()
+            repo_chunks.append(s)
+            uq = unquote(s)
+            if uq != s:
+                repo_chunks.append(uq)
+        tag = elem.tag.rsplit("}", 1)[-1]
+        if tag in skip_tags:
+            continue
+        if tag in supp_tags:
+            for hk in href_keys:
+                href = elem.attrib.get(hk)
+                if href:
+                    raw_name = unquote(Path(urlparse(href.strip()).path).name)
+                    if raw_name and "/" not in raw_name and "\\" not in raw_name and raw_name not in (".", ".."):
+                        supp_basenames.add(raw_name)
+        if tag in ("ext-link", "uri"):
+            for hk in href_keys:
+                href = elem.attrib.get(hk)
+                if href:
+                    s = href.strip().lower()
+                    repo_chunks.append(s)
+                    uq = unquote(s)
+                    if uq != s:
+                        repo_chunks.append(uq)
+        if elem.text and elem.text.strip():
+            s = elem.text.lower()
+            repo_chunks.append(s)
+            uq = unquote(s)
+            if uq != s:
+                repo_chunks.append(uq)
+        for child in reversed(list(elem)):
+            stack.append(child)
+    return supp_basenames, repo_chunks
+
+
+def verify_data_sources(
+    data_doc: dict[str, Any],
+    *,
+    source_fetcher: Callable[[str], bytes] | None = None,
+    timeout: float = SOURCE_XML_TIMEOUT_S,
+) -> dict[str, Any]:
+    """Verify every table's declared supplement filename or repository accession against Europe PMC XML."""
+    pmcid = str(data_doc.get("paper_id") or "")
+    fetcher = source_fetcher or (lambda pid: fetch_epmc_fulltext_xml(pid, timeout=timeout))
+    try:
+        xml_bytes = fetcher(pmcid)
+    except SourceVerificationUnavailable as exc:
+        return {"passed": False, "not_checked": True, "reason": str(exc), "errors": [], "table_results": []}
+    except urllib.error.HTTPError as exc:
+        err = _classify_epmc_http_error(exc, pmcid)
+        if isinstance(err, SourceVerificationUnavailable):
+            return {"passed": False, "not_checked": True, "reason": str(err), "errors": [], "table_results": []}
+        return {"passed": False, "not_checked": False, "reason": None, "errors": [str(err)], "table_results": []}
+    except FileNotFoundError:
+        raise
+    except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as exc:
+        return {
+            "passed": False,
+            "not_checked": True,
+            "reason": f"Europe PMC unreachable for {pmcid}: {type(exc).__name__}: {exc}",
+            "errors": [],
+            "table_results": [],
+        }
+    except (HostileInputError, DataTableError) as exc:
+        return {"passed": False, "not_checked": False, "reason": None, "errors": [str(exc)], "table_results": []}
+
+    try:
+        xml_text = _validate_utf8_xml_bytes(xml_bytes, pmcid)
+        root = ET.fromstring(xml_text)
+        ids = article_ids(xml_bytes)
+    except (HostileInputError, ET.ParseError, ValueError) as exc:
+        return {
+            "passed": False,
+            "not_checked": False,
+            "reason": None,
+            "errors": [f"Europe PMC XML for {pmcid} is invalid: {exc}"],
+            "table_results": [],
+        }
+
+    errors: list[str] = []
+    table_results: list[dict[str, str]] = []
+    xml_pmcid = ids.get("pmcid")
+    if xml_pmcid != pmcid:
+        errors.append(
+            f"Europe PMC XML PMCID {xml_pmcid!r} does not match data.yaml paper_id {pmcid!r}"
+        )
+        return {"passed": False, "not_checked": False, "reason": None, "errors": errors, "table_results": []}
+
+    def _norm_id_token(val: str) -> str:
+        s = val.strip().lower()
+        return re.sub(r"^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)", "", s)
+
+    own_ids_norm = {
+        _norm_id_token(str(v))
+        for v in (pmcid, ids.get("pmcid"), ids.get("pmid"), ids.get("doi"))
+        if v
+    }
+
+    supp_basenames, repo_chunks = _extract_xml_sources(root)
+    for tbl in data_doc.get("tables", []):
+        tid = tbl["table_id"]
+        src = tbl["source"]
+        kind = src.get("kind")
+        if kind == "pmc_supplement":
+            raw_fn = str(src.get("supplement_filename") or "").strip()
+            if (
+                not raw_fn
+                or "/" in raw_fn
+                or "\\" in raw_fn
+                or raw_fn in (".", "..")
+                or ".." in Path(raw_fn).parts
+            ):
+                msg = f"table {tid}: supplement_filename {raw_fn!r} must be a plain filename without path components"
+                errors.append(msg)
+                table_results.append({"table_id": tid, "kind": str(kind), "status": "failed", "detail": msg})
+            elif raw_fn not in supp_basenames:
+                msg = (
+                    f"table {tid}: supplement_filename {raw_fn!r} not found as an exact xlink:href basename in {pmcid} "
+                    "Europe PMC supplementary-material/media XML"
+                )
+                errors.append(msg)
+                table_results.append({"table_id": tid, "kind": str(kind), "status": "failed", "detail": msg})
+            else:
+                table_results.append({"table_id": tid, "kind": str(kind), "status": "verified", "detail": raw_fn})
+        elif kind == "paper_named_repository":
+            raw_acc = str(src.get("accession") or "").strip()
+            repo_name = str(src.get("repository") or "").strip()
+            repo_norm = repo_name.lower()
+            acc_lower = raw_acc.lower()
+            acc_no_doi = _norm_id_token(raw_acc)
+            if acc_lower in own_ids_norm or acc_no_doi in own_ids_norm:
+                msg = (
+                    f"table {tid}: accession {raw_acc!r} matches the paper's own identifier "
+                    "rather than an external dataset"
+                )
+                errors.append(msg)
+                table_results.append({"table_id": tid, "kind": str(kind), "status": "failed", "detail": msg})
+                continue
+            repo_pat = _ACCESSION_SHAPE_BY_REPOSITORY.get(repo_norm)
+            if repo_pat is None:
+                msg = f"table {tid}: unsupported repository {repo_name!r} for source verification"
+                errors.append(msg)
+                table_results.append({"table_id": tid, "kind": str(kind), "status": "failed", "detail": msg})
+                continue
+            if not repo_pat.fullmatch(raw_acc):
+                msg = (
+                    f"table {tid}: accession {raw_acc!r} does not match expected "
+                    f"{repo_name} identifier shape"
+                )
+                errors.append(msg)
+                table_results.append({"table_id": tid, "kind": str(kind), "status": "failed", "detail": msg})
+                continue
+            candidates = {c for c in (acc_lower, acc_no_doi) if c}
+            patterns = [re.compile(r"(?<![a-z0-9])" + re.escape(c) + r"(?![a-z0-9])") for c in candidates]
+            if not any(pat.search(chunk) for pat in patterns for chunk in repo_chunks):
+                msg = f"table {tid}: accession {raw_acc!r} not found with token boundaries in {pmcid} Europe PMC full text"
+                errors.append(msg)
+                table_results.append({"table_id": tid, "kind": str(kind), "status": "failed", "detail": msg})
+            else:
+                table_results.append({"table_id": tid, "kind": str(kind), "status": "verified", "detail": raw_acc})
+        else:
+            msg = f"table {tid}: unsupported source.kind {kind!r} for source verification"
+            errors.append(msg)
+            table_results.append({"table_id": tid, "kind": str(kind), "status": "failed", "detail": msg})
+
+    return {
+        "passed": not errors,
+        "not_checked": False,
+        "reason": None,
+        "errors": errors,
+        "table_results": table_results,
+    }
+
+
 def check_data_entry(
     paper_dir: str | Path,
     *,
     repo_root: Path | None = None,
+    verify_sources: bool = False,
+    source_fetcher: Callable[[str], bytes] | None = None,
 ) -> dict[str, Any]:
     """Validate `data.yaml` and any `reproductions/*.yaml` in a paper directory."""
     pdir = Path(paper_dir)
@@ -1114,50 +1496,42 @@ def check_data_entry(
     orphaned_claims: list[dict[str, str]] = []
     reproduction_docs: list[dict[str, Any]] = []
 
-    data_path = pdir / "data.yaml"
-    if not data_path.exists() and not data_path.is_symlink():
+    def _fail_early(err_list: list[str]) -> dict[str, Any]:
         return {
             "passed": False,
-            "errors": [f"Missing data.yaml in {pdir}"],
-            "warnings": [],
-            "orphaned_claims": [],
+            "not_checked": False,
+            "reason": None,
+            "sources_checked": False,
+            "source_checks": [],
+            "errors": err_list,
+            "warnings": warnings,
+            "orphaned_claims": orphaned_claims,
             "verification_status": {},
         }
+
+    data_path = pdir / "data.yaml"
+    if not data_path.exists() and not data_path.is_symlink():
+        return _fail_early([f"Missing data.yaml in {pdir}"])
 
     try:
         raw_data = _read_regular_file_bounded(data_path, MAX_DATA_YAML_BYTES, "data.yaml")
     except ValueError as exc:
-        return {
-            "passed": False,
-            "errors": [str(exc)],
-            "warnings": [],
-            "orphaned_claims": [],
-            "verification_status": {},
-        }
+        return _fail_early([str(exc)])
 
     try:
-        data_doc = _safe_load_no_aliases(raw_data.decode("utf-8"))
+        raw_data_text = raw_data.decode("utf-8")
+        data_doc = _safe_load_no_aliases(raw_data_text)
     except (UnicodeDecodeError, yaml.YAMLError, RecursionError) as exc:
-        return {
-            "passed": False,
-            "errors": [f"Failed to parse data.yaml: {exc}"],
-            "warnings": [],
-            "orphaned_claims": [],
-            "verification_status": {},
-        }
+        return _fail_early([f"Failed to parse data.yaml: {exc}"])
+
+    errors.extend(_check_raw_contributor_ids(raw_data_text, "data.yaml"))
 
     data_schema = _load_data_schema("data.schema.json", repo_root=repo_root)
     schema_errs = _validate_json_schema(data_doc, data_schema)
     errors.extend(f"data.yaml {e}" for e in schema_errs)
 
     if not isinstance(data_doc, dict) or schema_errs:
-        return {
-            "passed": False,
-            "errors": errors,
-            "warnings": warnings,
-            "orphaned_claims": orphaned_claims,
-            "verification_status": {},
-        }
+        return _fail_early(errors)
 
     # Paper ID must match folder name
     if data_doc["paper_id"] != pdir.name:
@@ -1273,13 +1647,22 @@ def check_data_entry(
             seen_logins: set[str] = set()
             seen_uids: set[int] = set()
             entries = sorted(repro_dir.iterdir())
-            yaml_entries = [p for p in entries if p.name.endswith(".yaml")]
+            non_regular_entries: set[Path] = set()
+            for rpath in entries:
+                if rpath.is_symlink() or not rpath.is_file():
+                    errors.append(
+                        f"reproductions/{rpath.name}: must be a regular file (symlinks and directories are refused)"
+                    )
+                    non_regular_entries.add(rpath)
+            yaml_entries = [p for p in entries if p not in non_regular_entries and p.name.endswith(".yaml")]
             if len(yaml_entries) > MAX_REPRODUCTION_FILES:
                 errors.append(
                     f"reproductions/ has {len(yaml_entries)} files, exceeding cap of {MAX_REPRODUCTION_FILES}"
                 )
 
             for rpath in entries:
+                if rpath in non_regular_entries:
+                    continue
                 if not rpath.name.endswith(".yaml"):
                     errors.append(f"reproductions/{rpath.name}: only .yaml files are permitted")
                     continue
@@ -1301,10 +1684,13 @@ def check_data_entry(
                     continue
 
                 try:
-                    rdoc = _safe_load_no_aliases(rbytes.decode("utf-8"))
+                    rtext = rbytes.decode("utf-8")
+                    rdoc = _safe_load_no_aliases(rtext)
                 except (UnicodeDecodeError, yaml.YAMLError, RecursionError) as exc:
                     errors.append(f"reproductions/{rpath.name}: failed to parse YAML: {exc}")
                     continue
+
+                errors.extend(_check_raw_contributor_ids(rtext, f"reproductions/{rpath.name}"))
 
                 r_errs = _validate_json_schema(rdoc, repro_schema)
                 if r_errs:
@@ -1342,13 +1728,53 @@ def check_data_entry(
                 reproduction_docs.append(rdoc)
 
     verification_status = compute_verification_status(data_doc, reproduction_docs)
+    not_checked = False
+    reason: str | None = None
+    sources_checked = False
+    source_checks: list[dict[str, str]] = []
+    if verify_sources and not errors:
+        src_res = verify_data_sources(data_doc, source_fetcher=source_fetcher)
+        if src_res["not_checked"]:
+            not_checked = True
+            reason = src_res["reason"]
+        else:
+            sources_checked = True
+            source_checks = src_res.get("table_results", [])
+            errors.extend(src_res["errors"])
+
     return {
-        "passed": not errors,
+        "passed": (not errors) and (not not_checked),
+        "not_checked": not_checked,
+        "reason": reason,
+        "sources_checked": sources_checked,
+        "source_checks": source_checks,
         "errors": errors,
         "warnings": warnings,
         "orphaned_claims": orphaned_claims,
         "verification_status": verification_status,
     }
+
+
+def _validate_reproduction_target(pdir: Path, login_lower: str) -> Path:
+    """Validate reproductions/ dir, symlink safety, case collisions, and MAX_REPRODUCTION_FILES cap."""
+    repro_dir = pdir / "reproductions"
+    if repro_dir.is_symlink() or (repro_dir.exists() and not repro_dir.is_dir()):
+        raise DataTableError("reproductions must be a regular directory")
+    out_path = repro_dir / f"{login_lower}.yaml"
+    if out_path.is_symlink():
+        raise DataTableError(f"reproductions/{out_path.name} is a symlink; refused")
+    if repro_dir.is_dir():
+        entries = sorted(repro_dir.iterdir())
+        if out_path.exists() and not out_path.is_file():
+            raise DataTableError(f"reproductions/{out_path.name} is not a regular file; refused")
+        yaml_entries = [p for p in entries if p.is_file() and not p.is_symlink() and p.name.endswith(".yaml")]
+        if any(p.name.lower() == out_path.name and p != out_path for p in yaml_entries):
+            raise DataTableError(f"reproductions/ already contains a case-colliding receipt for {login_lower!r}")
+        if not out_path.exists() and len(yaml_entries) >= MAX_REPRODUCTION_FILES:
+            raise DataTableError(
+                f"reproductions/ already has {len(yaml_entries)} files, reaching cap of {MAX_REPRODUCTION_FILES}"
+            )
+    return out_path
 
 
 def reproduce_data_entry(
@@ -1375,9 +1801,11 @@ def reproduce_data_entry(
 
     data_path = pdir / "data.yaml"
     try:
-        data_doc = _safe_load_no_aliases(
-            _read_regular_file_bounded(data_path, MAX_DATA_YAML_BYTES, "data.yaml").decode("utf-8")
-        )
+        raw_data_text = _read_regular_file_bounded(data_path, MAX_DATA_YAML_BYTES, "data.yaml").decode("utf-8")
+        raw_id_errs = _check_raw_contributor_ids(raw_data_text, "data.yaml")
+        if raw_id_errs:
+            raise DataTableError(raw_id_errs[0])
+        data_doc = _safe_load_no_aliases(raw_data_text)
     except (UnicodeDecodeError, yaml.YAMLError, RecursionError) as exc:
         raise DataTableError(f"Failed to parse data.yaml: {exc}") from exc
     orig_login = str(data_doc["provenance"]["contributor"]).strip().lower()
@@ -1388,6 +1816,9 @@ def reproduce_data_entry(
         raise DataTableError("data.yaml provenance.contributor_id is missing or invalid")
     if int(orig_uid) == int(contributor_id):
         raise DataTableError(f"Contributor ID {contributor_id} cannot reproduce their own data.yaml")
+
+    if write_receipt:
+        _validate_reproduction_target(pdir, login_lower)
 
     files_map = {k: Path(v) for k, v in (table_files or {}).items()}
     receipt_tables: list[dict[str, Any]] = []
@@ -1429,7 +1860,6 @@ def reproduce_data_entry(
                     "top_unclaimed_sha256": None,
                 })
                 continue
-            import tempfile
             suffix = Path(src.get("supplement_filename") or urlparse(src["source_uri"]).path).suffix or ".tsv"
             tf = tempfile.NamedTemporaryFile(delete=False, suffix=suffix)
             tf.write(fetched)
@@ -1496,15 +1926,30 @@ def reproduce_data_entry(
 
     out_path: Path | None = None
     if write_receipt:
-        repro_dir = pdir / "reproductions"
-        repro_dir.mkdir(parents=True, exist_ok=True)
-        out_path = repro_dir / f"{login_lower}.yaml"
+        out_path = _validate_reproduction_target(pdir, login_lower)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
         serialized = yaml.safe_dump(receipt, sort_keys=False).encode("utf-8")
         if len(serialized) > MAX_REPRODUCTION_YAML_BYTES:
             raise DataTableError(
                 f"Reproduction receipt is {len(serialized)} bytes, exceeding cap of {MAX_REPRODUCTION_YAML_BYTES}"
             )
-        out_path.write_bytes(serialized)
+        tmp_path: Path | None = None
+        try:
+            with tempfile.NamedTemporaryFile(
+                mode="wb",
+                dir=out_path.parent,
+                prefix=f".{login_lower}.",
+                suffix=".tmp",
+                delete=False,
+            ) as fh:
+                tmp_path = Path(fh.name)
+                fh.write(serialized)
+            os.chmod(tmp_path, 0o644)
+            os.replace(tmp_path, out_path)
+            tmp_path = None
+        finally:
+            if tmp_path is not None and tmp_path.exists():
+                tmp_path.unlink(missing_ok=True)
 
     return receipt, out_path
 

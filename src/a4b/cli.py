@@ -262,6 +262,12 @@ def main(argv: list[str] | None = None) -> int:
         help="Validate Stage 1 data.yaml, reproductions/*.yaml, slice hashes, and compile-time verification status",
     )
     p_ckd.add_argument("paper_dir", help="Paper directory containing data.yaml (and optional reproductions/)")
+    p_ckd.add_argument(
+        "--verify-sources",
+        action="store_true",
+        help="Fetch Europe PMC fullTextXML (read-only) to verify supplement filenames and repository accessions",
+    )
+    p_ckd.add_argument("--json", action="store_true", help="Print JSON output")
 
     p_rpd = sub.add_parser(
         "reproduce-data",
@@ -506,8 +512,22 @@ def _dispatch(args: argparse.Namespace) -> int:
     if args.cmd == "check-data":
         from a4b.data_tables import check_data_entry
 
-        res = check_data_entry(args.paper_dir)
-        print(json.dumps(res, indent=2))
+        res = check_data_entry(args.paper_dir, verify_sources=args.verify_sources)
+        if args.json:
+            print(json.dumps(res, indent=2))
+        else:
+            for err in res["errors"]:
+                print(f"ERROR   {err}")
+            for warn in res["warnings"]:
+                print(f"WARN    {warn}")
+            if res.get("not_checked"):
+                print(f"RESULT: not checked: {res.get('reason') or 'source verification unavailable'}")
+            elif res["passed"]:
+                print("RESULT: passed")
+            else:
+                print(f"RESULT: refused ({len(res['errors'])} error(s))")
+        if res.get("not_checked"):
+            return 2
         return 0 if res["passed"] else 1
 
     if args.cmd == "reproduce-data":

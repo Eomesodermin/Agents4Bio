@@ -1,6 +1,6 @@
-# Trusted paper gate (KAN-187): checks a paper-only pull request with code from main and merges passing entries
-# with no human step. pull_request_target is allowed for this workflow file only; nothing from the pull request
-# head is ever checked out or executed.
+# Trusted paper gate (KAN-187, KAN-199): checks paper, data.yaml, and reproductions/*.yaml pull requests with code from main
+# and merges passing entries with no human step. pull_request_target is allowed for this workflow file only; nothing
+# from the pull request head is ever checked out or executed.
 name: Paper gate
 run-name: >-
   Paper gate #${{ github.event.pull_request.number || github.event.issue.number || inputs.pr_number }}${{ (github.event.pull_request.head.sha && format(' {0}', github.event.pull_request.head.sha)) || (inputs.head_sha && format(' {0}', inputs.head_sha)) || '' }}${{ (inputs.body_hash && format(' {0}', inputs.body_hash)) || '' }}

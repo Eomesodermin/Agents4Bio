@@ -889,6 +889,7 @@ def test_ci_paper_gate_step3_runs_release_builder(
         pmcid="PMC0001099",
         shard="PMC0001",
         folder="papers/PMC0001/PMC0001099",
+        files_by_name={k: {"filename": f"papers/PMC0001/PMC0001099/{k}"} for k in gate.ENTRY_FILES},
     )
 
     real_run = subprocess.run
@@ -958,6 +959,7 @@ def test_ci_paper_gate_step3_runs_release_builder(
         pmcid="PMC0001098",
         shard="PMC0001",
         folder="papers/PMC0001/PMC0001098",
+        files_by_name={k: {"filename": f"papers/PMC0001/PMC0001098/{k}"} for k in gate.ENTRY_FILES},
     )
     monkeypatch.setenv("USER", acct_tok)
     bad_out, bad_errs = gate._stage_and_check_entry(repo, bad_cls, bad_blobs)
