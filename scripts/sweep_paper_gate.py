@@ -33,6 +33,12 @@ STICKY_MARKER = "<!-- a4b-paper-gate -->"
 GITHUB_ACTIONS_BOT_ID = 41898282
 GITHUB_ACTIONS_BOT_LOGIN = "github-actions[bot]"
 MERGE_STATUS_403 = "behind_main_403"
+RETRY_STATUS_REASONS = {
+    "merge_cancelled": "previous merge job cancelled",
+    "merge_failed": "previous merge job failed",
+    "not_checked": "previous run had not_checked",
+}
+NO_AUTHOR_KEY = "none"
 
 ACTIVE_RUN_STATUSES = frozenset({"queued", "in_progress", "waiting", "requested", "pending"})
 UNCOUNTED_CONCLUSIONS = frozenset({"cancelled"})
@@ -40,11 +46,12 @@ UNCOUNTED_CONCLUSIONS = frozenset({"cancelled"})
 REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 BODY_HASH_RE = re.compile(r"^[0-9a-f]{12}$")
+AUTHOR_KEY_RE = re.compile(r"^(?:id-[0-9]{1,20}|login-[a-z0-9-]{1,39}|none)$")
 STICKY_FOOTER_RE = re.compile(
     r"(?:\A|\n)_mode: ([a-z_]+) · sha: ([0-9a-f]{40})(?: · body: ([0-9a-f]{12}))?(?: · status: ([a-z0-9_]+))?_\Z"
 )
 RUN_TITLE_RE = re.compile(
-    r"^Paper gate #([1-9][0-9]*)(?: @?([0-9a-f]{12,40})(?: ([0-9a-f]{12}))?)?$"
+    r"^Paper gate #([1-9][0-9]*)(?: @?([0-9a-f]{12,40})(?: ([0-9a-f]{12})(?: ((?:id-[0-9]{1,20}|login-[a-z0-9-]{1,39}|none)))?)?)?$"
 )
 
 
@@ -68,6 +75,12 @@ def validate_body_hash(body_hash: str) -> str:
     if not isinstance(body_hash, str) or not BODY_HASH_RE.fullmatch(body_hash):
         raise SweepError(f"invalid 12-hex body hash: {body_hash!r}")
     return body_hash
+
+
+def validate_author_key(author_key: str) -> str:
+    if not isinstance(author_key, str) or not AUTHOR_KEY_RE.fullmatch(author_key):
+        raise SweepError(f"invalid author key: {author_key!r}")
+    return author_key
 
 
 def validate_positive_int(raw: Any, label: str) -> int:
@@ -175,28 +188,27 @@ def evaluate_pr(pr: dict[str, Any], comments: list[dict[str, Any]]) -> tuple[boo
     if footer["status"] == MERGE_STATUS_403:
         return False, "waiting on contributor (merge 403)"
 
-    current_body_hash = compute_body_hash(pr.get("body"))
-    if footer["body_hash"] is not None and footer["body_hash"] != current_body_hash:
+    if footer["body_hash"] is None:
+        return True, "sticky comment has no body hash"
+
+    if footer["body_hash"] != compute_body_hash(pr.get("body")):
         return True, "PR description changed"
 
-    if "merge job did not succeed (result=cancelled)" in sticky_body:
-        return True, "previous merge job cancelled"
-
-    if "If Europe PMC was temporarily unavailable" in sticky_body or "not checked:" in sticky_body.lower():
-        return True, "previous run had not_checked"
+    if footer["status"] in RETRY_STATUS_REASONS:
+        return True, RETRY_STATUS_REASONS[footer["status"]]
 
     return False, "up to date"
 
 
-def parse_run_title(run: dict[str, Any]) -> tuple[int, str | None, str | None] | None:
-    """Parse (pr_number, sha_or_none, body_hash_or_none) from a workflow run title."""
+def parse_run_title(run: dict[str, Any]) -> tuple[int, str | None, str | None, str | None] | None:
+    """Parse (pr_number, sha, body_hash, author_key), each but the number optional, from a workflow run title."""
     for field in ("display_title", "name"):
         title = run.get(field)
         if not isinstance(title, str):
             continue
         m = RUN_TITLE_RE.fullmatch(title.strip())
         if m:
-            return int(m.group(1)), m.group(2), m.group(3)
+            return int(m.group(1)), m.group(2), m.group(3), m.group(4)
     return None
 
 
@@ -298,14 +310,21 @@ class SweepGitHubAPI:
             raise SweepError(f"unexpected pull request files response for PR #{pr_number}")
         return data
 
-    def list_active_workflow_runs(self) -> list[dict[str, Any]]:
-        """Return currently active paper_gate.yml runs across all triggering events."""
-        _, data = self.request(
-            "GET",
-            f"/repos/{self.repo}/actions/workflows/{WORKFLOW_FILE}/runs?per_page=30&page=1",
-        )
-        runs = _validate_runs_payload(data, "active workflow runs")
-        return [r for r in runs if r.get("status") in ACTIVE_RUN_STATUSES]
+    def list_active_workflow_runs(self, max_pages: int = MAX_RUN_PAGES) -> list[dict[str, Any]]:
+        """Return currently active paper_gate.yml runs across all triggering events, asked for by status."""
+        active: list[dict[str, Any]] = []
+        for status in sorted(ACTIVE_RUN_STATUSES):
+            for page in range(1, max_pages + 1):
+                _, data = self.request(
+                    "GET",
+                    f"/repos/{self.repo}/actions/workflows/{WORKFLOW_FILE}/runs"
+                    f"?status={status}&per_page=100&page={page}",
+                )
+                runs = _validate_runs_payload(data, "active workflow runs")
+                active.extend(r for r in runs if r.get("status") in ACTIVE_RUN_STATUSES)
+                if len(runs) < 100:
+                    break
+        return active
 
     def list_dispatch_workflow_runs(self, since: datetime, max_pages: int = MAX_RUN_PAGES) -> list[dict[str, Any]]:
         """Return workflow_dispatch runs for paper_gate.yml created at or after `since`."""
@@ -330,12 +349,15 @@ class SweepGitHubAPI:
         head_sha: str,
         body_hash: str = "",
         ref: str = "main",
+        author_key: str = "",
     ) -> None:
         num = validate_positive_int(pr_number, "pr_number")
         sha = validate_sha(head_sha)
         inputs: dict[str, str] = {"pr_number": str(num), "head_sha": sha}
         if body_hash:
             inputs["body_hash"] = validate_body_hash(body_hash)
+            if author_key:
+                inputs["author_key"] = validate_author_key(author_key)
         self.request(
             "POST",
             f"/repos/{self.repo}/actions/workflows/{WORKFLOW_FILE}/dispatches",
@@ -379,7 +401,7 @@ def _pr_run_guard(
         parsed = parse_run_title(run)
         if parsed is None:
             continue
-        run_pr, run_sha, run_body_hash = parsed
+        run_pr, run_sha, run_body_hash, _ = parsed
         if run_pr != pr_number or not _sha_matches(run_sha, head_sha):
             continue
         sha_count += 1
@@ -399,37 +421,41 @@ def _ensure_runs_list(runs: Any, label: str) -> list[dict[str, Any]]:
     return runs
 
 
-def _author_key(pr: dict[str, Any]) -> str | None:
-    """Return a stable per-author key (numeric user.id preferred, else casefolded login)."""
+def _author_key(pr: dict[str, Any]) -> str:
+    """Return a stable per-author key: numeric user.id, else casefolded login, else one shared key."""
     user = pr.get("user")
     if not isinstance(user, dict):
-        return None
+        return NO_AUTHOR_KEY
     uid = user.get("id")
-    if isinstance(uid, int) and not isinstance(uid, bool):
-        return f"id:{uid}"
+    if isinstance(uid, int) and not isinstance(uid, bool) and uid >= 0:
+        return f"id-{uid}"
     login = user.get("login")
-    if isinstance(login, str) and login.strip():
-        return f"login:{login.strip().casefold()}"
-    return None
+    if isinstance(login, str):
+        key = f"login-{login.strip().casefold()}"
+        if AUTHOR_KEY_RE.fullmatch(key):
+            return key
+    return NO_AUTHOR_KEY
 
 
-def _last_dispatch_at_by_pr(dispatch_runs: list[dict[str, Any]]) -> dict[int, datetime]:
-    """Return the most recent workflow_dispatch timestamp per PR number."""
-    latest: dict[int, datetime] = {}
+def _last_dispatch(dispatch_runs: list[dict[str, Any]]) -> tuple[dict[int, datetime], dict[str, datetime]]:
+    """Return the latest dispatch time per PR number and per author key.
+
+    Every dispatch counts, whatever its status or conclusion: an author can cancel
+    their own dispatched run, so a cancelled run must still count as a turn taken.
+    """
+    by_pr: dict[int, datetime] = {}
+    by_author: dict[str, datetime] = {}
     for run in dispatch_runs:
         if run.get("event") != "workflow_dispatch":
             continue
         parsed = parse_run_title(run)
-        if parsed is None:
-            continue
         created_at = parse_iso8601(run.get("created_at"))
-        if created_at is None:
+        if parsed is None or created_at is None:
             continue
-        pr_num = parsed[0]
-        prev = latest.get(pr_num)
-        if prev is None or created_at > prev:
-            latest[pr_num] = created_at
-    return latest
+        by_pr[parsed[0]] = max(created_at, by_pr.get(parsed[0], created_at))
+        if parsed[3] is not None:
+            by_author[parsed[3]] = max(created_at, by_author.get(parsed[3], created_at))
+    return by_pr, by_author
 
 
 def run_sweep(
@@ -442,7 +468,7 @@ def run_sweep(
     dry_run: bool = False,
     now: datetime | None = None,
 ) -> dict[str, Any]:
-    """Inspect open PRs and dispatch paper_gate.yml fairly (never-dispatched first, oldest dispatch next, 1 per author)."""
+    """Inspect open PRs and dispatch paper_gate.yml fairly (author last served first, then PR last served, 1 slot per author)."""
     current_time = now or datetime.now(timezone.utc)
     prs = api.list_open_prs()
     if not isinstance(prs, list):
@@ -513,12 +539,12 @@ def run_sweep(
                 DEFAULT_MAX_DISPATCHES_IDLE if not active_runs else DEFAULT_MAX_DISPATCHES_ACTIVE
             )
 
-        last_dispatch = _last_dispatch_at_by_pr(dispatch_runs)
+        pr_last, author_last = _last_dispatch(dispatch_runs)
         epoch = datetime(1970, 1, 1, tzinfo=timezone.utc)
         candidates.sort(
             key=lambda c: (
-                0 if c["pr_number"] not in last_dispatch else 1,
-                last_dispatch.get(c["pr_number"], epoch),
+                author_last.get(c["author_key"], epoch),
+                pr_last.get(c["pr_number"], epoch),
                 c["pr_number"],
             )
         )
@@ -551,26 +577,26 @@ def run_sweep(
                 skipped.append({"pr_number": pr_number, "reason": "dispatch cap reached"})
                 continue
 
-            if author_key is not None and author_key in dispatched_authors:
+            if author_key in dispatched_authors:
                 skipped.append({"pr_number": pr_number, "reason": "author already dispatched this sweep"})
                 continue
 
             try:
                 if not dry_run:
-                    api.dispatch_paper_gate(pr_number, head_sha, body_hash)
+                    api.dispatch_paper_gate(pr_number, head_sha, body_hash, author_key=author_key)
             except SweepError as exc:
                 print(f"::warning::PR #{pr_number}: {exc}", file=sys.stderr)
                 errors.append({"pr_number": pr_number, "error": str(exc)})
                 skipped.append({"pr_number": pr_number, "reason": f"error: {exc}"})
                 continue
 
-            if author_key is not None:
-                dispatched_authors.add(author_key)
+            dispatched_authors.add(author_key)
             dispatched.append(
                 {
                     "pr_number": pr_number,
                     "head_sha": head_sha,
                     "body_hash": body_hash,
+                    "author_key": author_key,
                     "reason": reason,
                     "dry_run": dry_run,
                 }

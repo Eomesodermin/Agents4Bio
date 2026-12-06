@@ -257,7 +257,14 @@ def test_paper_gate_workflow_security_invariants() -> None:
     assert "pr_number" in triggers["workflow_dispatch"]["inputs"]
 
     jobs = wf["jobs"]
-    assert set(jobs) == {"gate", "merge", "report"}
+    assert set(jobs) == {"preflight", "gate", "merge", "report"}
+    assert jobs["preflight"]["permissions"] == {"contents": "read", "pull-requests": "read"}
+    assert "concurrency" not in jobs["preflight"]
+    assert jobs["gate"]["needs"] == "preflight"
+    merge_if = jobs["merge"]["if"]
+    assert "!cancelled()" in merge_if
+    assert "needs.gate.result == 'success'" in merge_if
+    assert "needs.gate.outputs.verdict == 'merge'" in merge_if
     assert jobs["gate"]["permissions"] == {"contents": "read", "pull-requests": "read"}
     assert jobs["merge"]["permissions"] == {"contents": "write", "pull-requests": "write", "actions": "write"}
     assert jobs["report"]["permissions"] == {"contents": "read", "pull-requests": "write"}

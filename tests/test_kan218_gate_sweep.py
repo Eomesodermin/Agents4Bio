@@ -76,6 +76,7 @@ def _run(
     pr_number: int,
     sha: str | None = SHA_1,
     body_hash: str | None = None,
+    author_key: str | None = None,
     *,
     event: str = "workflow_dispatch",
     status: str = "completed",
@@ -87,6 +88,8 @@ def _run(
         title += f" {sha}"
         if body_hash:
             title += f" {body_hash}"
+            if author_key:
+                title += f" {author_key}"
     return {
         "display_title": title,
         "name": title,
@@ -115,6 +118,7 @@ class FakeSweepAPI:
         self.dispatch_runs = [] if dispatch_runs is None else dispatch_runs
         self.error_prs = error_prs or {}
         self.dispatched: list[tuple[int, str, str]] = []
+        self.dispatched_authors: list[str] = []
 
     def list_open_prs(self) -> list[dict[str, Any]]:
         return list(self.prs)
@@ -138,12 +142,17 @@ class FakeSweepAPI:
     def list_dispatch_workflow_runs(self, since: datetime) -> Any:
         return self.dispatch_runs
 
-    def dispatch_paper_gate(self, pr_number: int, head_sha: str, body_hash: str = "", ref: str = "main") -> None:
+    def dispatch_paper_gate(
+        self, pr_number: int, head_sha: str, body_hash: str = "", ref: str = "main", author_key: str = ""
+    ) -> None:
         sweep.validate_positive_int(pr_number, "pr_number")
         sweep.validate_sha(head_sha)
         if body_hash:
             sweep.validate_body_hash(body_hash)
+        if author_key:
+            sweep.validate_author_key(author_key)
         self.dispatched.append((pr_number, head_sha, body_hash))
+        self.dispatched_authors.append(author_key)
 
 
 # ---------------------------------------------------------------- 1. Workflow invariants
@@ -226,7 +235,12 @@ def test_cancelled_merge_sticky_is_retried_and_cancelled_runs_do_not_burn_cap() 
         "fail",
         "PMC1234567",
         SHA_1,
-        {"mode": "new", "body_hash": bh, "reasons": ["merge job did not succeed (result=cancelled)"]},
+        {
+            "mode": "new",
+            "body_hash": bh,
+            "retry_status": "merge_cancelled",
+            "reasons": ["merge job did not succeed (result=cancelled)"],
+        },
     )
     api = FakeSweepAPI(
         prs=[_pr(11, SHA_1, body)],
@@ -468,9 +482,9 @@ def test_24h_window_expiry_allows_retry_next_day() -> None:
 
 def test_starvation_oldest_first_and_idle_vs_active_dispatch_limit() -> None:
     prs = [
-        _pr(1, SHA_1, updated_at=NOW - timedelta(hours=10)),
-        _pr(2, SHA_1, updated_at=NOW - timedelta(hours=5)),
-        _pr(3, SHA_1, updated_at=NOW - timedelta(hours=1)),
+        _pr(1, SHA_1, user={"id": 1, "login": "a"}, updated_at=NOW - timedelta(hours=10)),
+        _pr(2, SHA_1, user={"id": 2, "login": "b"}, updated_at=NOW - timedelta(hours=5)),
+        _pr(3, SHA_1, user={"id": 3, "login": "c"}, updated_at=NOW - timedelta(hours=1)),
     ]
     # Idle (no active gate runs) -> dispatches 2 oldest PRs
     api_idle = FakeSweepAPI(prs=prs, active_runs=[])
@@ -624,7 +638,12 @@ def test_fairness_ordering_defeats_comment_and_edit_starvation_probe01() -> None
         "fail",
         "PMC1234567",
         SHA_1,
-        {"mode": "new", "body_hash": victim_bh, "reasons": ["merge job did not succeed (result=cancelled)"]},
+        {
+            "mode": "new",
+            "body_hash": victim_bh,
+            "retry_status": "merge_cancelled",
+            "reasons": ["merge job did not succeed (result=cancelled)"],
+        },
     )
 
     # Case A (idle, 2 slots): attacker has 2 PRs (#101, #102) listed BEFORE victim (#103, newest updated_at).
@@ -640,7 +659,7 @@ def test_fairness_ordering_defeats_comment_and_edit_starvation_probe01() -> None
     assert any(s == {"pr_number": 102, "reason": "author already dispatched this sweep"} for s in out_idle["skipped"])
 
     # Case B (busy, 1 slot per sweep): attacker keeps editing descriptions on #101/#102 and commenting on #103
-    # before every sweep; last_dispatch_at ordering (never-dispatched first) guarantees victim #103 runs by sweep 3.
+    # before every sweep; author-first ordering sends victim #103 right after the attacker's first dispatch.
     dispatch_history: list[dict[str, Any]] = []
     victim_dispatched_sweep: int | None = None
     for step in range(1, 4):
@@ -662,9 +681,9 @@ def test_fairness_ordering_defeats_comment_and_edit_starvation_probe01() -> None
         if d["pr_number"] == 103:
             victim_dispatched_sweep = step
         dispatch_history.append(
-            _run(d["pr_number"], d["head_sha"], d["body_hash"], conclusion="failure", created_at=t)
+            _run(d["pr_number"], d["head_sha"], d["body_hash"], d["author_key"], conclusion="failure", created_at=t)
         )
-    assert victim_dispatched_sweep == 3
+    assert victim_dispatched_sweep == 2
 
     # Case C: per-author fallback to casefolded login when numeric user.id is absent
     prs_login = [
@@ -744,3 +763,284 @@ def test_non_cancelled_completed_conclusions_count_toward_cap() -> None:
     out = sweep.run_sweep(api, now=NOW)
     assert out["dispatched"] == []
     assert "rerun cap reached for (pr, sha, body) (2/2 in 24h)" in out["skipped"][0]["reason"]
+
+
+# ---------------------------------------------------------------- 10. KAN-222 follow-ups
+
+
+def _failing_sticky(n: int, sha: str, body: str, **extra: Any) -> str:
+    return gate.render_sticky_comment(
+        "fail",
+        f"PMC{n:07d}",
+        sha,
+        {"mode": "new", "body_hash": sweep.compute_body_hash(body), "reasons": ["claims.yaml: bad"], **extra},
+    )
+
+
+def test_author_first_ordering_two_accounts_with_older_pools_cannot_starve_victim() -> None:
+    """C2: two accounts each hold older PRs that need a gate; the victim is served on the second sweep."""
+    victim_body = "Paper: PMC0000100\n"
+    victim = _pr(100, SHA_1, victim_body, user={"id": 5000, "login": "honest"})
+    victim_sticky = _failing_sticky(100, SHA_1, victim_body, retry_status="merge_cancelled")
+    pools = {
+        9001: [_pr(n, SHA_1, f"Paper: PMC{n:07d}\nx\n", user={"id": 9001, "login": "x"}) for n in range(1, 6)],
+        9002: [_pr(n, SHA_1, f"Paper: PMC{n:07d}\nx\n", user={"id": 9002, "login": "y"}) for n in range(11, 16)],
+    }
+    prs = pools[9001] + pools[9002] + [victim]
+    history: list[dict[str, Any]] = []
+    served: list[list[int]] = []
+    for step in range(3):
+        t = NOW + timedelta(minutes=30 * step)
+        api = FakeSweepAPI(prs=prs, comments_by_pr={100: [_sticky_comment(victim_sticky)]}, dispatch_runs=list(history))
+        out = sweep.run_sweep(api, now=t)
+        served.append([d["pr_number"] for d in out["dispatched"]])
+        for d in out["dispatched"]:
+            history.append(_run(d["pr_number"], d["head_sha"], d["body_hash"], d["author_key"], created_at=t))
+        if 100 in served[-1]:
+            break
+    assert 100 in served[-1] and len(served) <= 2
+
+
+def test_ordering_uses_run_title_author_so_closed_prs_still_count() -> None:
+    """C4: attackers close each PR after its dispatch; the author label in the run title still ranks them last."""
+    victim_body = "Paper: PMC0000100\n"
+    runs = [_run(7, SHA_1, "0" * 12, "id-9001", created_at=NOW - timedelta(minutes=30)),
+            _run(8, SHA_1, "0" * 12, "id-9002", created_at=NOW - timedelta(minutes=30))]
+    prs = [
+        _pr(50, SHA_1, "Paper: PMC0000050\nx\n", user={"id": 9001}),
+        _pr(51, SHA_1, "Paper: PMC0000051\nx\n", user={"id": 9002}),
+        _pr(100, SHA_1, victim_body, user={"id": 5000}),
+    ]
+    api = FakeSweepAPI(
+        prs=prs,
+        comments_by_pr={100: [_sticky_comment(_failing_sticky(100, SHA_1, victim_body, retry_status="not_checked"))]},
+        dispatch_runs=runs,
+    )
+    out = sweep.run_sweep(api, now=NOW)
+    assert [d["pr_number"] for d in out["dispatched"]] == [100, 50]
+
+
+def test_ordering_counts_cancelled_and_running_dispatches() -> None:
+    """An author who cancels their own dispatched run has still taken a turn."""
+    runs = [
+        _run(1, SHA_1, "0" * 12, "id-1", conclusion="cancelled", created_at=NOW - timedelta(minutes=10)),
+        _run(1, SHA_1, "0" * 12, "id-1", status="in_progress", conclusion=None, created_at=NOW - timedelta(minutes=5)),
+        _run(2, SHA_1, "0" * 12, "id-2", created_at=NOW - timedelta(hours=2)),
+    ]
+    pr_last, author_last = sweep._last_dispatch(runs)
+    assert pr_last[1] == NOW - timedelta(minutes=5) and author_last["id-1"] == NOW - timedelta(minutes=5)
+    assert pr_last[2] == NOW - timedelta(hours=2) and author_last["id-2"] == NOW - timedelta(hours=2)
+
+
+def test_null_author_prs_share_one_key_and_one_slot() -> None:
+    assert sweep._author_key({"user": None}) == sweep.NO_AUTHOR_KEY
+    assert sweep._author_key({}) == sweep.NO_AUTHOR_KEY
+    assert sweep._author_key({"user": {"login": "Bad_Login!"}}) == sweep.NO_AUTHOR_KEY
+    api = FakeSweepAPI(prs=[_pr(1, SHA_1, "Paper: PMC0000001\n"), _pr(2, SHA_1, "Paper: PMC0000002\n")])
+    api.prs[0]["user"] = None
+    api.prs[1]["user"] = None
+    out = sweep.run_sweep(api, now=NOW)
+    assert [d["pr_number"] for d in out["dispatched"]] == [1]
+    assert out["skipped"] == [{"pr_number": 2, "reason": "author already dispatched this sweep"}]
+    assert api.dispatched_authors == ["none"]
+
+
+def test_active_runs_are_requested_by_status_and_validated(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Probe 02: newer completed runs cannot hide an active one, because each active status is asked for."""
+    api = sweep.SweepGitHubAPI("Harlan144/Agents4Bio", token="tok")
+    seen: list[str] = []
+    queued = {"display_title": f"Paper gate #5 {SHA_1}", "status": "queued", "event": "pull_request_target"}
+
+    def fake_request(method: str, path: str, body: Any = None) -> tuple[int, Any]:
+        seen.append(path)
+        return 200, {"workflow_runs": [queued] if "status=queued&" in path else []}
+
+    monkeypatch.setattr(api, "request", fake_request)
+    assert api.list_active_workflow_runs() == [queued]
+    asked = {re.search(r"status=([a-z_]+)&", p).group(1) for p in seen}
+    assert asked == set(sweep.ACTIVE_RUN_STATUSES)
+    assert all("per_page=100" in p for p in seen)
+
+    monkeypatch.setattr(api, "request", lambda *a, **k: (200, {"nope": []}))
+    with pytest.raises(sweep.SweepError):
+        api.list_active_workflow_runs()
+
+
+def test_active_run_for_same_pr_blocks_duplicate_dispatch() -> None:
+    """S16: an active run titled for the PR means no second dispatch."""
+    body = "Paper: PMC0000001\n"
+    api = FakeSweepAPI(
+        prs=[_pr(1, SHA_1, body, user={"id": 1})],
+        active_runs=[_run(1, SHA_1, event="pull_request_target", status="queued", conclusion=None)],
+    )
+    out = sweep.run_sweep(api, now=NOW)
+    assert out["dispatched"] == [] and out["skipped"] == [{"pr_number": 1, "reason": "gate run already active"}]
+
+
+@pytest.mark.parametrize(
+    ("merge_result", "status"), [("failure", "merge_failed"), ("timed_out", "merge_failed"), ("cancelled", "merge_cancelled")]
+)
+def test_merge_failures_other_than_403_are_retried_under_caps(merge_result: str, status: str) -> None:
+    body = "Paper: PMC1234567\n"
+    bh = sweep.compute_body_hash(body)
+    posted: list[str] = []
+
+    class FakeReportAPI:
+        def get_pr(self, n: int) -> dict[str, Any]:
+            return _pr(n, SHA_1, body)
+
+        def list_issue_labels(self, n: int) -> list[str]:
+            return []
+
+        def remove_label(self, n: int, label: str) -> None:
+            pass
+
+        def add_labels(self, n: int, labels: list[str]) -> None:
+            pass
+
+        def list_issue_comments(self, n: int) -> list[dict[str, Any]]:
+            return []
+
+        def create_comment(self, n: int, text: str) -> dict[str, Any]:
+            posted.append(text)
+            return {"id": 1}
+
+    summary_b64 = gate.encode_summary({"verdict": "merge", "mode": "new", "pmcid": "PMC1234567", "reasons": [], "body_hash": bh})
+    gate.run_report(FakeReportAPI(), 3, "merge", SHA_1, "PMC1234567", summary_b64, merge_result=merge_result)  # type: ignore[arg-type]
+    assert sweep.parse_sticky_footer(posted[0])["status"] == status
+    api = FakeSweepAPI(prs=[_pr(3, SHA_1, body)], comments_by_pr={3: [_sticky_comment(posted[0])]})
+    out = sweep.run_sweep(api, now=NOW)
+    assert [d["pr_number"] for d in out["dispatched"]] == [3]
+    assert out["dispatched"][0]["reason"] == sweep.RETRY_STATUS_REASONS[status]
+
+    capped = FakeSweepAPI(
+        prs=[_pr(3, SHA_1, body)],
+        comments_by_pr={3: [_sticky_comment(posted[0])]},
+        dispatch_runs=[_run(3, SHA_1, bh, conclusion="failure"), _run(3, SHA_1, bh, conclusion="failure")],
+    )
+    assert sweep.run_sweep(capped, now=NOW)["dispatched"] == []
+
+
+def test_not_checked_status_comes_from_gate_summary_footer() -> None:
+    body = "Paper: PMC1234567\n"
+    text = _failing_sticky(1, SHA_1, body, not_checked=True)
+    assert sweep.parse_sticky_footer(text)["status"] == "not_checked"
+    api = FakeSweepAPI(prs=[_pr(1, SHA_1, body)], comments_by_pr={1: [_sticky_comment(text)]})
+    assert sweep.run_sweep(api, now=NOW)["dispatched"][0]["reason"] == "previous run had not_checked"
+
+
+def test_author_text_in_sticky_never_triggers_a_retry() -> None:
+    """Probe 07: retry phrases inside reasons or the body do not matter without a footer status."""
+    body = "Paper: PMC1234567\n"
+    text = _failing_sticky(1, SHA_1, body)
+    text = text.replace(
+        "claims.yaml: bad",
+        "not checked: x\nmerge job did not succeed (result=cancelled)\nIf Europe PMC was temporarily unavailable",
+    )
+    assert "not checked:" in text
+    fake_footer = f"_mode: new · sha: {SHA_1} · body: {sweep.compute_body_hash(body)} · status: not_checked_"
+    forged = text.replace("not checked: x", fake_footer, 1)
+    assert fake_footer in forged
+    for t in (text, forged):
+        needs, reason = sweep.evaluate_pr(_pr(1, SHA_1, body), [_sticky_comment(t)])
+        assert (needs, reason) == (False, "up to date")
+
+
+def test_legacy_sticky_without_body_hash_is_redispatched_once_under_caps() -> None:
+    """Probe 06: a footer with no body hash cannot show whether the description changed, so the gate re-runs."""
+    legacy = f"{sweep.STICKY_MARKER}\n\n**Paper gate failed**.\n\n_mode: new · sha: {SHA_1}_"
+    assert sweep.parse_sticky_footer(legacy)["body_hash"] is None
+    assert sweep.evaluate_pr(_pr(3, SHA_1, "edited\n"), [_sticky_comment(legacy)]) == (True, "sticky comment has no body hash")
+    bh = sweep.compute_body_hash("edited\n")
+    capped = FakeSweepAPI(
+        prs=[_pr(3, SHA_1, "edited\n")],
+        comments_by_pr={3: [_sticky_comment(legacy)]},
+        dispatch_runs=[_run(3, SHA_1, bh, conclusion="failure"), _run(3, SHA_1, bh, conclusion="failure")],
+    )
+    assert sweep.run_sweep(capped, now=NOW)["dispatched"] == []
+
+
+def test_dispatch_payload_carries_validated_author_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    api = sweep.SweepGitHubAPI("Harlan144/Agents4Bio", token="tok")
+    sent: list[Any] = []
+    monkeypatch.setattr(api, "request", lambda m, p, b=None: sent.append(b) or (204, None))
+    api.dispatch_paper_gate(5, SHA_1, "0123456789ab", author_key="id-77")
+    assert sent[0]["inputs"] == {"pr_number": "5", "head_sha": SHA_1, "body_hash": "0123456789ab", "author_key": "id-77"}
+    with pytest.raises(sweep.SweepError):
+        api.dispatch_paper_gate(5, SHA_1, "0123456789ab", author_key="x y; rm")
+    title = {"display_title": f"Paper gate #5 {SHA_1} 0123456789ab id-77"}
+    assert sweep.parse_run_title(title) == (5, SHA_1, "0123456789ab", "id-77")
+    assert sweep.parse_run_title({"display_title": f"Paper gate #5 {SHA_1} 0123456789ab evil"}) is None
+
+
+def test_sweep_main_exits_nonzero_when_a_pr_errors(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    """S23: per-PR errors are isolated but still fail the step."""
+    fake = FakeSweepAPI(prs=[_pr(1, SHA_1)], error_prs={1: sweep.SweepError("boom")})
+    monkeypatch.setattr(sweep, "SweepGitHubAPI", lambda repo, token=None: fake)
+    assert sweep.main(["--repo", "Harlan144/Agents4Bio", "--dry-run"]) == 1
+    assert "boom" in capsys.readouterr().out
+
+
+def test_merge_non_403_http_errors_propagate_and_unmerged_exit_is_nonzero(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """G03: a 500 on merge is raised, not labelled 403. G04: an unmerged result exits 1."""
+    cls = gate.FileClassification(kind="new", pmcid="PMC1234567", shard="PMC1234", folder="papers/PMC1234/PMC1234567")
+
+    class FakeMergeAPI:
+        repo = "Harlan144/Agents4Bio"
+
+        def get_pr(self, n: int) -> dict[str, Any]:
+            return {
+                "number": n, "state": "open", "draft": False, "base": {"ref": "main"}, "head": {"sha": SHA_1},
+                "user": {"login": "alice", "id": 1001, "type": "User"}, "changed_files": 3, "commits": 1,
+                "body": "Paper: PMC1234567\n",
+            }
+
+        def list_pr_files(self, n: int) -> list[dict[str, Any]]:
+            return []
+
+        def merge_pr(self, n: int, sha: str, title: str, message: str) -> dict[str, Any]:
+            raise gate.GitHubHTTPError(500, "HTTP 500 server error")
+
+    monkeypatch.setattr(gate, "classify_pr_files", lambda *a, **kw: cls)
+    monkeypatch.setattr(
+        gate, "fetch_and_verify_blobs",
+        lambda *a, **kw: ({"paper.yaml": b"pmcid: PMC1234567\nprovenance:\n  contributor: alice\n"}, []),
+    )
+    monkeypatch.setattr(gate, "find_duplicate_ids_on_main", lambda *a, **kw: [])
+    monkeypatch.setattr(gate, "_git", lambda *a, **kw: type("P", (), {"stdout": (SHA_2 + "\n").encode(), "returncode": 0})())
+    (tmp_path / "repo").mkdir()
+    with pytest.raises(gate.GitHubHTTPError):
+        gate.run_merge(FakeMergeAPI(), tmp_path / "repo", 77, SHA_1, "pull_request_target")  # type: ignore[arg-type]
+
+    monkeypatch.setattr(gate, "GitHubAPI", lambda repo, token=None: object())
+    monkeypatch.setattr(
+        gate, "run_merge", lambda *a, **kw: {"merged": "false", "merge_status": gate.MERGE_STATUS_403, "pages_dispatched": "false"}
+    )
+    argv = ["merge", "--repo", "Harlan144/Agents4Bio", "--pr", "77", "--checked-sha", SHA_1,
+            "--event", "pull_request_target", "--github-output", str(tmp_path / "out.txt")]
+    assert gate.main(argv) == 1
+
+
+def test_approve_preflight_is_a_separate_job_outside_the_concurrency_group() -> None:
+    """Item 13: a rejected approve comment never reaches the gate job's concurrency group."""
+    wf = yaml.safe_load(PAPER_GATE_YML.read_text(encoding="utf-8"))
+    jobs = wf["jobs"]
+    pre, gate_job = jobs["preflight"], jobs["gate"]
+    assert "concurrency" not in pre
+    assert "startsWith(github.event.comment.body, 'a4b-approve ')" in pre["if"]
+    assert gate_job["needs"] == "preflight"
+    cond = " ".join(gate_job["if"].split())
+    assert "!cancelled()" in cond
+    assert "needs.preflight.result == 'skipped'" in cond
+    assert "needs.preflight.result == 'success' && needs.preflight.outputs.proceed == 'true'" in cond
+    assert "steps.preflight" not in yaml.safe_dump(gate_job)
+    assert pre["outputs"]["proceed"] == "${{ steps.preflight.outputs.proceed }}"
+    pre_run = next(s["run"] for s in pre["steps"] if s.get("id") == "preflight")
+    assert pre_run.startswith("python3 -I scripts/ci_paper_gate.py preflight") and "${{" not in pre_run
+    for step in pre["steps"]:
+        if str(step.get("uses", "")).startswith("actions/checkout@"):
+            assert step["with"]["persist-credentials"] is False and "ref" not in step["with"]
+    assert "inputs.author_key" in wf["run-name"]
+    assert "inputs.author_key" not in yaml.safe_dump({k: v for k, v in wf.items() if k != "run-name"})

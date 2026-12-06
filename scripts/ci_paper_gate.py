@@ -61,6 +61,7 @@ VALID_VERDICTS = ("merge", "suggest", "flag", "tooling", "fail")
 GATE_LABELS = ("checked", "suggestion", "needs-owner")
 STICKY_MARKER = "<!-- a4b-paper-gate -->"
 MERGE_STATUS_403 = "behind_main_403"
+RETRY_STATUSES = frozenset({"merge_cancelled", "merge_failed", "not_checked"})
 
 REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
@@ -1560,8 +1561,11 @@ def render_sticky_comment(verdict: str, pmcid: str, checked_sha: str, summary: d
     footer_bits = [f"mode: {mode}", f"sha: {checked_sha}"]
     if body_hash:
         footer_bits.append(f"body: {body_hash}")
+    retry_status = "not_checked" if summary.get("not_checked") else summary.get("retry_status")
     if merge_403:
         footer_bits.append(f"status: {MERGE_STATUS_403}")
+    elif retry_status in RETRY_STATUSES:
+        footer_bits.append(f"status: {retry_status}")
     footer = "_" + " · ".join(footer_bits) + "_"
     suffix_parts.append(footer)
 
@@ -2606,6 +2610,7 @@ def run_report(
                 )
             else:
                 effective_verdict = "fail"
+                summary["retry_status"] = "merge_cancelled" if merge_result == "cancelled" else "merge_failed"
                 summary.setdefault("reasons", []).append(f"merge job did not succeed (result={merge_result})")
 
     desired_label: str | None = {
