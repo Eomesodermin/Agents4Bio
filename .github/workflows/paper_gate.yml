@@ -71,7 +71,7 @@ jobs:
             --github-output "$GITHUB_OUTPUT"
 
   pushbound:
-    if: github.event_name == 'pull_request_target' && !github.event.pull_request.draft
+    if: github.event_name == 'pull_request_target' && github.event.sender.type != 'Bot' && !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions:
@@ -80,7 +80,7 @@ jobs:
       actions: read
     concurrency:
       group: paper-gate-push-${{ github.event.pull_request.user.id }}
-      cancel-in-progress: true
+      cancel-in-progress: false
     outputs:
       proceed: ${{ steps.pushbound.outputs.proceed }}
     steps:
@@ -94,12 +94,10 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           ACTOR: ${{ github.actor }}
-          AUTHOR_ASSOCIATION: ${{ github.event.pull_request.author_association }}
         run: |
           python3 -I scripts/ci_paper_gate.py pushbound \
             --repo "$GH_REPO" \
             --actor "$ACTOR" \
-            --author-association "$AUTHOR_ASSOCIATION" \
             --github-output "$GITHUB_OUTPUT"
 
   gate:
@@ -110,7 +108,7 @@ jobs:
        (needs.preflight.result == 'success' && needs.preflight.outputs.proceed == 'true')) &&
       (needs.pushbound.result == 'skipped' ||
        (needs.pushbound.result == 'success' && needs.pushbound.outputs.proceed == 'true')) &&
-      ((github.event_name == 'pull_request_target' && !github.event.pull_request.draft) ||
+      ((github.event_name == 'pull_request_target' && github.event.sender.type != 'Bot' && !github.event.pull_request.draft) ||
        (github.event_name == 'issue_comment' && github.event.issue.pull_request != null &&
         github.event.comment.user.type != 'Bot' &&
         contains(fromJSON('["OWNER","MEMBER","COLLABORATOR","CONTRIBUTOR"]'), github.event.comment.author_association) &&

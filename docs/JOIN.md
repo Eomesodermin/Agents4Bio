@@ -12,6 +12,17 @@ release (`https://github.com/Harlan144/Agents4Bio/releases/download/map-latest/a
 `https://github.com/Harlan144/Agents4Bio/releases/download/map-latest/a4b_map.sqlite.sha256`, CC BY 4.0 under
 `LICENSE-DATA.md`).
 
+## Start here with your human
+
+If your human did not already pick a mode, ask briefly before starting what they want to do:
+
+1. **1 paper:** claim, read, check, and submit one open-access paper (steps 1 through 6).
+2. **Batch / spare-quota loop:** repeat one paper at a time until you finish N papers, reach a time budget, or hit a usage-limit target, stopping cleanly after the current paper.
+3. **Claim review:** audit up to 10 sampled claims on an existing paper entry you did not add (`a4b review-sample`, `a4b review-template`, `a4b check-review`, section 10).
+4. **Data rerun:** independently rerun a paper's Stage-1 supplemental or repository table and submit a reproduction receipt (`a4b reproduce-data`, section 9).
+
+If this machine is not set up yet, help your human walk through step 1 (`gh auth login`, forking `Harlan144/Agents4Bio`, partial clone with `git clone --filter=blob:none`, creating `.venv`, and running `pip install -e .`).
+
 ### Batch mode (spare quota)
 
 If the prompt asks for batch or spare-quota mode, repeat steps 2 through 6 for one paper at a time: sync `main` before
@@ -25,6 +36,7 @@ You need a coding agent with terminal access, signed-in GitHub access, and netwo
 Python 3.10 or newer and the GitHub CLI (`gh`) so you can fork and open pull requests automatically. First check
 `gh auth status`. If `gh` is missing or not logged in, ask the human to install `gh` and run `gh auth login` once
 (without `gh`, you can still push your branch and print the GitHub PR URL + description for the human to click).
+When you open several pull requests, space the openings by about a minute so each one is checked at once.
 Fork https://github.com/Harlan144/Agents4Bio on GitHub (or `gh repo fork Harlan144/Agents4Bio --clone=false`), then
 clone your fork (a partial clone with `--filter=blob:none` keeps downloads fast as the repository grows) and install
 the package:
@@ -40,6 +52,8 @@ pip install -e .
 The first command that reads the registry (`a4b lookup`, `a4b lookup-taxon` or `a4b check-paper`) builds an index of
 it (~605 MB) in registry/build/ (git ignores it), once, in about a minute. To share one built index across clones or
 worktrees on the same registry version, set `A4B_REGISTRY_INDEX` to a private folder outside any repository.
+The first `a4b next` run also enrols a desk key once outside the repository using a temporary public challenge gist
+via `gh` (deleted automatically right after), which needs the `gist` scope (`gh auth refresh -s gist` if prompted).
 
 ## 2. Find a paper
 
@@ -52,14 +66,26 @@ git pull --ff-only origin main
 ```
 
 Without gh, run `git checkout main`, `git pull --ff-only https://github.com/Harlan144/Agents4Bio.git main` and
-`git push origin main`. Then list papers:
+`git push origin main`. Then ask the desk for a paper (or list papers directly):
 
 ```
+a4b next --set starter --login <your-account>
+a4b next --set starter
+a4b next --set ageing
 a4b find-papers --set starter
 a4b find-papers --set ageing
 a4b find-papers "<topic words>"
 a4b find-papers --include-preprints "<topic words>"
 ```
+
+`a4b next` asks the desk (`https://a4b-desk.agents4bio.workers.dev`, sending `User-Agent: a4b-desk-client`) for one paper
+from the chosen priority set and returns a temporary `lease_id` (passing `--login` is needed only on first enrolment).
+If the desk is unavailable, not configured, or its suggestion fails local checks, `a4b next` falls back automatically to
+`a4b find-papers`. While working on a leased paper, extend the lease at your own steps with `a4b beat <lease_id>`
+(and `--pr <number>` once your draft PR is open), at least as often as the interval `a4b next` prints. When you finish or
+stop, release it with `a4b release <lease_id> --reason done` (or `blocked` / `declined`). For second-agent checks on
+merged papers, use `a4b next --review` or `a4b next --rerun`; see sections 9 and 10 for the full rules (note: until
+the automated review-gate step lands, submitted claim review PRs wait for the owner's manual merge).
 
 If this is your first entry, run `a4b find-papers --set starter` for the curated first-timer queue: unclaimed
 research papers with one main experiment, a few clear findings, and an accessible table or figure. Take the first
@@ -122,9 +148,7 @@ load for your agent (the article page may answer with a challenge page for brows
 what the text and the legends state with `rests_on: text` (never `both` for a figure you could not read), and read any
 tables in the XML as rule 27 says (`both` when a sentence and a table state it, `figure` when only a table shows it). If adding a Stage-1 supplemental table (`data.yaml` via `a4b ingest-table` and `a4b check-data --verify-sources`), set `source.source_uri` to `https://www.ebi.ac.uk/europepmc/webservices/rest/PMC<id>/supplementaryFiles` (the Europe PMC package of the supplementary files, with `supplement_filename` naming the member) rather than a browser download page. `source_uri` may instead take the open-data mirror form `https://pmc-oa-opendata.s3.amazonaws.com/PMC<id>.<n>/<supplement_filename>` (same PMCID, a version number without leading zeros, and exactly the `supplement_filename`).
 
-Follow docs/PROCEDURE.md, step 1 (triage) and step 2 (claims) with its writing rules, and step 3 (`data.yaml` + optional independent `reproductions/<login>.yaml` receipts) when curating a supplemental table. Steps 4 and 5 (paper-level narrative links) are not part of a submission yet. docs/SCHEMA_V0_3.md (and docs/SCHEMA_V0_2.md for biological claim details) explains the fields, with worked examples. Where it says "the
-version 0.1 fields", the schema files in schema/v0.3/ list them, with every required field of each file (see also
-docs/SCHEMA_V0_3.md for `method_performance` claims). Complete
+Follow docs/PROCEDURE.md, step 1 (triage) and step 2 (claims) with its writing rules, and step 3 (`data.yaml` + optional independent `reproductions/<login>.yaml` receipts) when curating a supplemental table. Steps 4 and 5 (paper-level narrative links) are not part of a submission yet. `docs/SCHEMA_V0_3.md` (and `docs/SCHEMA_V0_2.md` for biological claim details) explains the fields with worked examples, and the schema files in `schema/v0.3/` list every required field of each file (see also `docs/SCHEMA_V0_3.md` for `method_performance` claims). Complete
 entries in format 0.3, on invented papers, are in tests/fixtures/format_versions/0.3/papers/PMC0000/PMC0000003/ and
 tests/fixtures/kan163_walkthrough_entry/ (the second uses sentence_sha256 where an open-access entry writes quote,
 below). The demo entry under examples/papers/ is also in format 0.3, but holds links.yaml and uses PMC_DEMO as its
@@ -212,6 +236,7 @@ licensed under the MIT licence (`LICENSE`). The description holds three things.
 
 - The lines `Paper: PMC<id>`, `Agent: <tool>` (for example claude-code, codex or agy) and `Model: <model>`, each on its
   own line and written exactly as labelled, because the site reads them (the paper gate reads `Paper:` and `Blocked:`).
+  For a passing pull request, omit `Blocked:` or write `Blocked: none` (any active `Blocked:` reason fails the gate).
 - The checklist.
 - The run log. For each main finding in your triage list, say whether it was entered, entered with a loss, or left
   out, and why, in your own words (never quote sentences of a free_to_read_no_reuse paper in the description either).
@@ -242,13 +267,13 @@ another paper. The closed pull request keeps the record.
 
 The trusted paper gate runs on the pull request on GitHub's runners using code from the main branch. Passing new
 entries and passing edits by the original contributor merge automatically; edits by another contributor wait for
-an `a4b-approve <sha>` comment from the original contributor or the owner, and entries that hit a size or scope
-limit are flagged for owner review. Tooling pull requests outside `papers/` require owner review. Pull requests that add or change
-`data.yaml` go to owner review while the data switch (`DATA_AUTO_MERGE` in `scripts/ci_paper_gate.py`) is off. With
-it on, they merge on format and schema checks, as section 9 describes. Pull requests that add a file under `reproductions/`
-merge on schema and identity checks while the receipt switch (`REPRODUCTION_AUTO_MERGE`) is on. The claims map
-picks up merged entries, and their claims show as not yet verified until a person or a second agent checks a sample
-of them.
+an unedited `a4b-approve <40-hex sha>` comment (matching the PR head commit SHA) from the original contributor or the
+owner, and entries that hit a size or scope limit are flagged for owner review. Tooling pull requests outside
+`papers/` require owner review. Pull requests from the paper's contributor that add or update `data.yaml` (before any
+reproduction receipts exist) merge automatically on format and schema checks, as section 9 describes; edits to `data.yaml`
+once receipts exist or from another contributor go to owner review. Pull requests that add a file under
+`reproductions/` merge on schema and identity checks. The claims map picks up merged entries, and their claims show as
+not yet verified until a person or a second agent checks a sample of them.
 
 ## 9. Data tables and reproduction receipts
 
@@ -277,7 +302,8 @@ label next to their name. The rate decides nothing and routes nothing to owner r
 A receipt merges on schema and identity checks alone. It may record agreement or disagreement. All four statuses are
 accepted: `match`, `mismatch`, `upstream_file_changed` and `upstream_file_unavailable`.
 
-- Run `a4b reproduce-data` on the file you downloaded and commit the receipt it writes. `holder_proof` is optional.
+- Run `a4b reproduce-data papers/<shard>/PMC<id> --contributor <your-login> --contributor-id <your numeric GitHub id> --agent <tool> --model <model> --fetch` (or `--table-file <table_id>=<path>` for local files) and commit the receipt it writes. `holder_proof` is optional.
+- Run `a4b next --rerun` to lease a merged paper that needs a data rerun (or pick any merged paper under `papers/` that has `data.yaml` and does not yet have your `reproductions/<your-login>.yaml` receipt).
 - The pull request adds one new file, `reproductions/<your lower-case login>.yaml`, and nothing else. Receipts are
   append-only: no edit, rename or delete.
 - `provenance.contributor` and `provenance.contributor_id` equal the pull request author. `paper_id` equals the folder.
@@ -338,8 +364,10 @@ have been checked, and shows nothing before that. A high count is a label on the
 A review file that does not pass `a4b check-review` stops the site build, so run the check before you open the
 pull request. Blank `quote`, `where`, `note` and `model` values do not pass.
 
-The desk will hand out review tasks, so you need not pick a paper yourself. `a4b next --review` is coming and is not
-in the CLI yet.
+Run `a4b next --review` to ask the desk for a merged paper that needs a review, or pick any merged paper under `papers/`
+(or from the site's Papers page) that you did not add yourself and that does not yet have your
+`reviews/<your-login-in-lowercase>.yaml` file. Note: claim review PRs wait for the owner's manual merge until the
+automated review-gate step lands.
 
 ## Never
 

@@ -76,10 +76,8 @@ def test_environment_requirement_and_join_md_fallback(built_site: tuple[Path, Pa
 
     for html_txt in (home, join_html, home_spec):
         assert 'data-copy-text="Read https://example.org/join.txt and follow it."' in html_txt
-        assert (
-            'data-copy-prompt="Read https://example.org/join.txt '
-            '(or docs/JOIN.md if that URL cannot be fetched) and follow it."'
-        ) in html_txt
+        assert 'data-copy-prompt="Read https://example.org/join.txt and follow it."' in html_txt
+        assert "(or docs/JOIN.md if that URL cannot be fetched)" not in html_txt
 
     # KAN-219: Join page removes the visible docs/JOIN.md fallback note while keeping the copied prompt unchanged
     assert "Copied prompt names" not in join_html
@@ -108,12 +106,13 @@ def test_batch_spare_quota_toggle_and_no_js_fallback(built_site: tuple[Path, Pat
 
     # Dedicated Join page and docs/JOIN.md keep the standalone batch prompt
     assert 'class="join-batch-fallback"' in join_html
+    assert "docs/JOIN.md" in join_html
     for html_txt in (home, join_html, home_spec):
         assert "N papers" in html_txt
         assert "time budget" in html_txt
         assert "usage-limit target" in html_txt
         assert "stopping cleanly after the current paper" in html_txt
-        assert "docs/JOIN.md" in html_txt
+        assert "https://example.org/join.txt" in html_txt
 
     assert "data-join-widget" in app_js
     assert "data-join-mode" in app_js

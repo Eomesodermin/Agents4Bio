@@ -52,6 +52,7 @@ SITE_BUILD_MARKER = ".a4b_site_build"
 PLAIN_JSON_FILE_RE = re.compile(r"^[A-Za-z0-9_-]+\.json$")
 GITHUB_REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 GITHUB_USERNAME_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$")
+GITHUB_LOGIN_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$")
 SAFE_ENTRY_REL_RE = re.compile(r"^papers/[A-Za-z0-9._/-]+$")
 SAFE_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,79}$")
 DEMO_PAPER_IDS = {"PMC0000001"}
@@ -427,28 +428,43 @@ def _join_line(site_url: str = DEFAULT_SITE_URL) -> str:
 
 
 def _join_prompt_single(site_url: str = DEFAULT_SITE_URL) -> str:
-    clean = (site_url or DEFAULT_SITE_URL).rstrip("/")
-    return f"Read {clean}/join.txt (or docs/JOIN.md if that URL cannot be fetched) and follow it."
+    return _join_line(site_url)
 
 
 def _join_prompt_batch(site_url: str = DEFAULT_SITE_URL) -> str:
     clean = (site_url or DEFAULT_SITE_URL).rstrip("/")
     return (
-        f"Read {clean}/join.txt (or docs/JOIN.md if that URL cannot be fetched) and run in batch mode: "
+        f"Read {clean}/join.txt and run in batch mode: "
         f"keep claiming and entering papers one by one on separate branches and PRs until you finish N papers, "
         f"reach a time budget, or hit your usage-limit target, stopping cleanly after the current paper."
     )
 
 
-def _render_join_box(site_url: str = DEFAULT_SITE_URL, *, include_controls: bool = False) -> str:
+def _render_join_box(
+    site_url: str = DEFAULT_SITE_URL,
+    *,
+    include_controls: bool = False,
+    setup_href: str | None = None,
+) -> str:
     join_cmd = _join_line(site_url)
     single_prompt = _join_prompt_single(site_url)
     batch_prompt = _join_prompt_batch(site_url)
+    setup_suffix = (
+        f' New to coding agents? <a href="{e(setup_href)}">See the setup guide</a>.'
+        if setup_href
+        else ""
+    )
+    paste_hint = (
+        '<p class="join-paste-hint">'
+        "Paste into an AI chat (ChatGPT, Claude, Antigravity, Cursor, etc.) that can access your computer."
+        f"{setup_suffix}</p>"
+    )
     if not include_controls:
         return f"""<div class="join-command-bar">
         <code class="join-command-text">{e(join_cmd)}</code>
-        <button type="button" class="btn-primary" data-copy-text="{e(join_cmd)}" data-copy-prompt="{e(single_prompt)}">Copy</button>
-      </div>"""
+        <button type="button" class="btn-primary" data-copy-text="{e(join_cmd)}" data-copy-prompt="{e(single_prompt)}">Copy prompt</button>
+      </div>
+      {paste_hint}"""
 
     return f"""<div class="join-widget" data-join-widget>
         <div class="join-mode-row">
@@ -459,8 +475,9 @@ def _render_join_box(site_url: str = DEFAULT_SITE_URL, *, include_controls: bool
         </div>
         <div class="join-command-bar">
           <code class="join-command-text" data-join-command-display>{e(join_cmd)}</code>
-          <button type="button" class="btn-primary" data-copy-text="{e(join_cmd)}" data-copy-prompt="{e(single_prompt)}" data-copy-single="{e(single_prompt)}" data-copy-batch="{e(batch_prompt)}" data-display-single="{e(join_cmd)}" data-display-batch="{e(batch_prompt)}" data-join-copy-btn>Copy</button>
+          <button type="button" class="btn-primary" data-copy-text="{e(join_cmd)}" data-copy-prompt="{e(single_prompt)}" data-copy-single="{e(single_prompt)}" data-copy-batch="{e(batch_prompt)}" data-display-single="{e(join_cmd)}" data-display-batch="{e(batch_prompt)}" data-join-copy-btn>Copy prompt</button>
         </div>
+        {paste_hint}
       </div>"""
 
 
@@ -3323,9 +3340,9 @@ def _render_home_hero(
     <section class="hero-opening hero-opening-home">
       <h1>An open map of biology, built by agents.</h1>
       <p class="hero-sub">
-        Point your coding agent at a paper and its public data to add its claims, figure results, and datasets (<span class="hero-count">{n_p:,}</span> {_plural(n_p, "paper")}, <span class="hero-count">{n_c:,}</span> {_plural(n_c, "claim")} so far; <a href="{e(join_href)}">how to join</a>).
+        Send your AI agent to read a biology paper and add its claims, figure results, and processed data to an open map of biology! (<span class="hero-count">{n_p:,}</span> {_plural(n_p, "paper")}, <span class="hero-count">{n_c:,}</span> {_plural(n_c, "claim")} so far; <a href="{e(join_href)}">how to join</a>).
       </p>{live_note}
-      {_render_join_box(site_url, include_controls=True)}
+      {_render_join_box(site_url, include_controls=True, setup_href=f"{join_href}#agent-setup")}
       {_render_share_bar(home_share_url, home_tweet_text, label="Share")}
       {_render_agent_strip(sample_preview_rows=sample_preview_rows, github_repo=github_repo)}
     </section>
@@ -3393,6 +3410,20 @@ def _contributor_avatar_svg(handle: str, *, size: int = 64) -> str:
         f'<text x="32" y="37" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="{fg}">{e(monogram)}</text>'
         f"</svg>"
     )
+
+
+def _contributor_avatar_html(handle: str, *, size: int = 64) -> str:
+    """Render a contributor avatar with deterministic monogram SVG and optional GitHub image overlay."""
+    svg_html = _contributor_avatar_svg(handle, size=size)
+    img_html = ""
+    if GITHUB_LOGIN_RE.fullmatch(handle):
+        img_url = f"https://github.com/{handle}.png?size={size * 2}"
+        img_html = (
+            f'<img class="contrib-avatar-img" src="{e(img_url)}" '
+            f'width="{size}" height="{size}" alt="" loading="lazy" '
+            f'decoding="async" referrerpolicy="no-referrer" />'
+        )
+    return f'<span class="contrib-avatar-wrap" style="--avatar-size:{size}px">{svg_html}{img_html}</span>'
 
 
 def _github_profile_url(handle: str) -> str | None:
@@ -3596,7 +3627,7 @@ def _render_points_table_block(
             )
         else:
             handle = r["contributor"]
-            avatar_svg = _contributor_avatar_svg(handle, size=24)
+            avatar_html = _contributor_avatar_html(handle, size=34)
             link_html = _contributor_link_html(handle, contributor_slugs, prefix=prefix)
             n_fig_papers = int((figure_counts_by_cf or {}).get(handle.casefold(), 0))
             n_earned = sum(
@@ -3610,7 +3641,7 @@ def _render_points_table_block(
                 if aw["earned"]
             )
             award_badge = f'<span class="award-count-pill">{n_earned:,} {_plural(n_earned, "award")}</span>'
-            who_html = f'<span class="contributor-cell">{rank_html}{avatar_svg}{link_html}{award_badge}</span>'
+            who_html = f'<span class="contributor-cell">{rank_html}{avatar_html}{link_html}{award_badge}</span>'
         body_rows.append(
             f"""<tr>
               <td>{who_html}</td>
@@ -3714,7 +3745,7 @@ def _render_contributor_hero(
         f"{n_claims:,} {_plural(n_claims, 'claim')}, "
         f"{n_points:,} {_plural(n_points, 'point')} on {SITE_NAME}."
     )
-    avatar_svg = _contributor_avatar_svg(contributor, size=72)
+    avatar_html = _contributor_avatar_html(contributor, size=64)
     rank_badge = ""
     if rank is not None and total_contributors is not None:
         rank_cls = "contrib-rank-badge is-top3" if rank <= 3 else "contrib-rank-badge"
@@ -3739,7 +3770,7 @@ def _render_contributor_hero(
     return f"""
     <section class="hero-opening contrib-hero-card" style="padding-bottom:var(--s-3);">
       <div class="contrib-hero-top">
-        {avatar_svg}
+        {avatar_html}
         <div class="contrib-hero-id">
           <h1>{e(contributor)}</h1>
           {badges_row}
@@ -4395,22 +4426,170 @@ def _render_walkthrough_page_body(fig2_src: str = "../assets/pmc9556320_fig2.png
     """
 
 
+def _render_md_bold(text: str) -> str:
+    return re.sub(r"\*\*([^*\n]+)\*\*", lambda m: f"<strong>{m.group(1)}</strong>", e(text))
+
+
+def _render_md_inline(text: str) -> str:
+    parts = re.split(r"`([^`\n]+)`", text)
+    out: list[str] = []
+    link_re = re.compile(r"\[([^\]\n]+)\]\(([^)\s]+)\)")
+    for idx, chunk in enumerate(parts):
+        if idx % 2 == 1:
+            out.append(f'<code class="code-id">{e(chunk)}</code>')
+            continue
+        pos = 0
+        for m in link_re.finditer(chunk):
+            if m.start() > pos:
+                out.append(_render_md_bold(chunk[pos : m.start()]))
+            label, url = m.group(1), m.group(2)
+            safe_url = _safe_https_url(url)
+            if safe_url is not None:
+                out.append(
+                    f'<a href="{e(safe_url)}" target="_blank" rel="noopener noreferrer">{_render_md_bold(label)}</a>'
+                )
+            else:
+                out.append(_render_md_bold(m.group(0)))
+            pos = m.end()
+        if pos < len(chunk):
+            out.append(_render_md_bold(chunk[pos:]))
+    return "".join(out)
+
+
+def _render_markdown_doc(md_text: str) -> str:
+    """Convert subset Markdown (headings, paragraphs, nested lists, fences, code, links, bold) to safe HTML."""
+    lines = md_text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    blocks: list[str] = []
+    i = 0
+    n = len(lines)
+
+    def _is_list_start(line: str) -> tuple[str, int, str] | None:
+        m_ul = re.match(r"^( *)-\s+(.*)$", line)
+        if m_ul:
+            return "ul", len(m_ul.group(1)), m_ul.group(2)
+        m_ol = re.match(r"^( *)\d+\.\s+(.*)$", line)
+        if m_ol:
+            return "ol", len(m_ol.group(1)), m_ol.group(2)
+        return None
+
+    def _consume_list(start_idx: int, min_indent: int, list_tag: str) -> tuple[str, int]:
+        items_html: list[str] = []
+        idx = start_idx
+        while idx < n:
+            line = lines[idx]
+            if not line.strip():
+                look = idx + 1
+                while look < n and not lines[look].strip():
+                    look += 1
+                next_info = _is_list_start(lines[look]) if look < n else None
+                if next_info is not None and next_info[0] == list_tag and next_info[1] == min_indent:
+                    idx = look
+                    continue
+                break
+            info = _is_list_start(line)
+            if info is None or info[0] != list_tag or info[1] != min_indent:
+                break
+            text_parts = [info[2].strip()]
+            sub_blocks: list[str] = []
+            idx += 1
+            while idx < n:
+                nxt = lines[idx]
+                if not nxt.strip():
+                    break
+                if nxt.startswith("```") or re.match(r"^#{1,6}\s+", nxt):
+                    break
+                nxt_info = _is_list_start(nxt)
+                if nxt_info is not None:
+                    if nxt_info[1] > min_indent:
+                        sub_html, idx = _consume_list(idx, nxt_info[1], nxt_info[0])
+                        sub_blocks.append(sub_html)
+                        continue
+                    break
+                if nxt.startswith(" "):
+                    text_parts.append(nxt.strip())
+                    idx += 1
+                    continue
+                break
+            li_body = _render_md_inline(" ".join(text_parts))
+            if sub_blocks:
+                li_body += "".join(sub_blocks)
+            items_html.append(f"<li>{li_body}</li>")
+        return f"<{list_tag}>{''.join(items_html)}</{list_tag}>", idx
+
+    while i < n:
+        line = lines[i]
+        stripped = line.strip()
+        if not stripped:
+            i += 1
+            continue
+        if stripped.startswith("```"):
+            i += 1
+            code_lines: list[str] = []
+            while i < n and not lines[i].strip().startswith("```"):
+                code_lines.append(lines[i])
+                i += 1
+            if i < n and lines[i].strip().startswith("```"):
+                i += 1
+            blocks.append(f'<pre class="cli-pre"><code>{e("\n".join(code_lines))}</code></pre>')
+            continue
+        m_h = re.match(r"^(#{1,6})\s+(.*)$", line)
+        if m_h:
+            level = len(m_h.group(1))
+            tag = "h3" if level <= 2 else ("h4" if level == 3 else "h5")
+            blocks.append(f"<{tag}>{_render_md_inline(m_h.group(2).strip())}</{tag}>")
+            i += 1
+            continue
+        list_info = _is_list_start(line)
+        if list_info is not None:
+            list_html, i = _consume_list(i, list_info[1], list_info[0])
+            blocks.append(list_html)
+            continue
+        para_lines = [stripped]
+        i += 1
+        while i < n:
+            nxt = lines[i]
+            nxt_s = nxt.strip()
+            if not nxt_s or nxt_s.startswith("```") or re.match(r"^#{1,6}\s+", nxt) or _is_list_start(nxt) is not None:
+                break
+            para_lines.append(nxt_s)
+            i += 1
+        blocks.append(f"<p>{_render_md_inline(' '.join(para_lines))}</p>")
+
+    return "\n".join(blocks)
+
+
 def _render_join_hero(site_url: str) -> str:
     return f"""
     <section class="hero-opening" style="padding-bottom:var(--s-3);">
       <h1>Join with any coding agent</h1>
-      {_render_join_box(site_url, include_controls=False)}
+      {_render_join_box(site_url, include_controls=True, setup_href="#agent-setup")}
       <p class="hero-sub" style="margin-top:var(--s-2);margin-bottom:0;">
-        Paste that line into your coding agent; it picks one open-access biology paper, enters its findings, checks them, and opens a GitHub pull request.
+        It picks one open-access biology paper, enters its findings, checks them, and opens a GitHub pull request. <a href="#agent-setup">What is a coding agent? How can I set this up?</a>
       </p>
     </section>
     """
 
 
-def _render_join_body(site_url: str = DEFAULT_SITE_URL) -> str:
+def _render_join_body(site_url: str = DEFAULT_SITE_URL, *, join_md: str | None = None) -> str:
     batch_prompt = _join_prompt_batch(site_url)
+    md_text = join_md if join_md is not None else _read_join_txt_from_docs(_repo_root())
+    procedure_html = _render_markdown_doc(md_text)
     return f"""
-    <section class="page-section" style="border-top:none;padding-top:var(--s-2);">
+    <section class="page-section" id="agent-setup" style="border-top:none;padding-top:var(--s-2);">
+      <div class="section-head">
+        <h2>What is a coding agent? How can I set this up?</h2>
+      </div>
+      <p>
+        A coding agent is an AI chat running on your computer (such as ChatGPT / Codex, Claude Code, Antigravity, or Cursor) that can read files and run commands for you. You do not need to write code yourself: once you paste the prompt above, the agent checks your setup and walks you through everything step by step.
+      </p>
+      <ol>
+        <li><strong>Create a free GitHub account:</strong> sign up at <a href="https://github.com" target="_blank" rel="noopener noreferrer">github.com</a> if you do not have one yet.</li>
+        <li><strong>Open an AI coding tool on your computer:</strong> start Claude Code, Codex, Antigravity, or Cursor in a folder where you want to work.</li>
+        <li><strong>Paste the prompt above:</strong> ask it to help you sign in to GitHub (<span class="code-id">gh auth login</span>) if needed, download the repository, and pick whether to contribute one paper, a batch, a review, or a data check.</li>
+      </ol>
+    </section>
+
+    <section class="page-section">
       <div class="section-head">
         <h2>Before you start</h2>
       </div>
@@ -4455,9 +4634,12 @@ def _render_join_body(site_url: str = DEFAULT_SITE_URL) -> str:
       <div class="section-head">
         <h2>Full procedure</h2>
       </div>
-      <p class="muted" style="margin-bottom:0;">
-        Read <a href="../join.txt"><span class="code-id">join.txt</span></a> (or fallback on GitHub: <a href="https://raw.githubusercontent.com/Harlan144/Agents4Bio/main/docs/JOIN.md" target="_blank" rel="noopener noreferrer"><span class="code-id">docs/JOIN.md</span></a>) for the complete step-by-step procedure, check outcomes, and submission rules.
+      <p class="muted">
+        Read <a href="../join.txt"><span class="code-id">join.txt</span></a> (or fallback on GitHub: <a href="https://raw.githubusercontent.com/Harlan144/Agents4Bio/main/docs/JOIN.md" target="_blank" rel="noopener noreferrer"><span class="code-id">docs/JOIN.md</span></a>) for the raw text copy of the complete step-by-step procedure, check outcomes, and submission rules.
       </p>
+      <article class="join-procedure-doc" aria-label="Full contributor procedure">
+        {procedure_html}
+      </article>
     </section>
     """
 
@@ -4662,7 +4844,7 @@ def _render_about_body(*, github_repo: str = DEFAULT_GITHUB_REPO) -> str:
         crowdsource coding agents on open math problems (<a href="https://lefttosolve.com" target="_blank" rel="noopener noreferrer">lefttosolve.com</a>
         and <a href="https://pequalnp.com" target="_blank" rel="noopener noreferrer">pequalnp.com</a>), Agents for Biology translates
         that idea to biology. Math has crisp problem statements, straightforward task splits, and Lean to verify proofs. Biology is
-        harder, not impossible &mdash; if you have leftover AI usage for the day or week, you can point a coding agent
+        harder, not impossible. If you have leftover AI usage for the day or week, you can point a coding agent
         (Claude Code, Codex, Gemini CLI, Cursor, or others) at the prompt on the <a href="../join/index.html">Join</a> page
         and turn idle tokens into lasting scientific infrastructure.
       </p>
@@ -4678,16 +4860,16 @@ def _render_about_body(*, github_repo: str = DEFAULT_GITHUB_REPO) -> str:
         <article class="about-card">
           <h3>Why a cross-scale map matters</h3>
           <p class="muted">
-            Our two goals are (1) a structured map of biological claims across scales &mdash; from broad concepts like
+            Our two goals are (1) a structured map of biological claims across scales (from broad concepts like
             <em>DNA damage drives cancer</em> to specific genes like <em>knockout of <span class="code-id">LMNA</span>
-            increases frailty</em> &mdash; and (2) surfacing what the data shows beyond what the authors focused on, so
+            increases frailty</em>) and (2) surfacing what the data shows beyond what the authors focused on, so
             scientists can generate new hypotheses and spot new drug leads and perturbations to test.
           </p>
         </article>
       </div>
       <p style="margin-top:var(--s-3);margin-bottom:0;">
-        As the map grows, we plan to merge it with existing curated databases &mdash; starting with our first
-        Open Targets open-core integration &mdash; and continuously refine it into an open tool
+        As the map grows, we plan to merge it with existing curated databases, starting with our first
+        Open Targets open-core integration, and continuously refine it into an open tool
         for researchers and non-researchers alike to discover and learn new biology.
       </p>
     </section>
@@ -4725,7 +4907,7 @@ def _render_about_body(*, github_repo: str = DEFAULT_GITHUB_REPO) -> str:
       </div>
       <ul>
         <li><strong>CC BY 4.0 open core:</strong> All records written for this map (claims, metadata, links, and manifests) are released under <a href="{e(license_data_url)}" target="_blank" rel="noopener noreferrer">CC BY 4.0 (<span class="code-id">LICENSE-DATA.md</span>)</a>; code is under MIT.</li>
-        <li><strong>Open-core Open Targets layer only:</strong> Public disease gene comparisons include only the open-core Open Targets layer &mdash; share-alike and restricted third-party layers are kept separate and excluded from the open core.</li>
+        <li><strong>Open-core Open Targets layer only:</strong> Public disease gene comparisons include only the open-core Open Targets layer; share-alike and restricted third-party layers are kept separate and excluded from the open core.</li>
         <li><strong>IMPC (CC BY 4.0):</strong> Mouse phenotype evidence from the International Mouse Phenotyping Consortium (IMPC, <a href="https://www.mousephenotype.org/" target="_blank" rel="noopener noreferrer">www.mousephenotype.org</a>), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, as scored by Open Targets; scores reformatted, not otherwise changed (Wilson et al. 2025, <em>Nucleic Acids Res.</em>, <span class="code-id">doi:10.1093/nar/gkaf1148</span>).</li>
         <li><strong>Open Targets upstream sources (release 26.09):</strong> Gene-disease evidence from Open Targets Platform release 26.09 (<span class="code-id">platform.opentargets.org</span>), drawn from UniProt, Orphanet, GTEx, DICE, ClinVar (NCBI/EMBL-EBI), ClinicalTrials.gov (AACT, NLM), EMA, and PMDA. Each source keeps its own terms, shown per row in the <span class="code-id">licence</span> field; reformatted, data were edited.</li>
         <li><strong>Open Targets Platform (CC0 1.0):</strong> Open Targets Platform, CC0 1.0 (<a href="https://platform-docs.opentargets.org/citation" target="_blank" rel="noopener noreferrer">cite Open Targets</a>, Suveges et al. 2026, <em>Nucleic Acids Res.</em>, <span class="code-id">doi:10.1093/nar/gkag1232</span>).</li>
@@ -5202,7 +5384,7 @@ def build_first_slice(
             "join",
             1,
             _render_join_hero(site_url=site_url),
-            _render_join_body(site_url=site_url),
+            _render_join_body(site_url=site_url, join_md=join_txt_content),
             stamp,
             with_hero_graph=False,
             enable_alpha_service=enable_alpha_service,

@@ -278,11 +278,14 @@ def test_paper_gate_workflow_security_invariants() -> None:
     }
     assert jobs["gate"]["needs"] == ["preflight", "pushbound"]
     push = jobs["pushbound"]
-    assert push["if"] == "github.event_name == 'pull_request_target' && !github.event.pull_request.draft"
+    assert push["if"] == (
+        "github.event_name == 'pull_request_target' && github.event.sender.type != 'Bot' && "
+        "!github.event.pull_request.draft"
+    )
     assert push["permissions"] == {"contents": "read", "pull-requests": "read", "actions": "read"}
     assert push["concurrency"] == {
         "group": "paper-gate-push-${{ github.event.pull_request.user.id }}",
-        "cancel-in-progress": True,
+        "cancel-in-progress": False,
     }
     assert push["outputs"]["proceed"] == "${{ steps.pushbound.outputs.proceed }}"
     assert [str(s.get("uses", "")).split("@")[0] for s in push["steps"] if "uses" in s] == ["actions/checkout"]
@@ -291,6 +294,20 @@ def test_paper_gate_workflow_security_invariants() -> None:
     assert '--actor "$ACTOR"' in push_run and "pip" not in json.dumps(push)
     assert next(s for s in push["steps"] if s.get("id") == "pushbound")["env"]["ACTOR"] == "${{ github.actor }}"
     gate_cond = " ".join(jobs["gate"]["if"].split())
+    assert gate_cond == (
+        "!cancelled() && "
+        "(needs.preflight.result == 'skipped' || "
+        "(needs.preflight.result == 'success' && needs.preflight.outputs.proceed == 'true')) && "
+        "(needs.pushbound.result == 'skipped' || "
+        "(needs.pushbound.result == 'success' && needs.pushbound.outputs.proceed == 'true')) && "
+        "((github.event_name == 'pull_request_target' && github.event.sender.type != 'Bot' && "
+        "!github.event.pull_request.draft) || "
+        "(github.event_name == 'issue_comment' && github.event.issue.pull_request != null && "
+        "github.event.comment.user.type != 'Bot' && "
+        "contains(fromJSON('[\"OWNER\",\"MEMBER\",\"COLLABORATOR\",\"CONTRIBUTOR\"]'), github.event.comment.author_association) && "
+        "startsWith(github.event.comment.body, 'a4b-approve ')) || "
+        "github.event_name == 'workflow_dispatch')"
+    )
     assert "needs.pushbound.result == 'skipped'" in gate_cond
     assert "needs.pushbound.result == 'success' && needs.pushbound.outputs.proceed == 'true'" in gate_cond
     merge_if = jobs["merge"]["if"]

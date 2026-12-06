@@ -1779,7 +1779,6 @@ def run_pushbound(
     api: GitHubAPI,
     actor_login: str,
     *,
-    author_association: str = "",
     owner_login: str | None = None,
 ) -> bool:
     """Stdlib-only bound on pull_request_target runs per triggering account. True means the gate may start."""
@@ -1787,7 +1786,7 @@ def run_pushbound(
     login = validate_login(actor_login)
     if not login:
         raise GateError(f"invalid workflow actor: {actor_login!r}")
-    if login == owner or author_association == "OWNER":
+    if login == owner:
         return True
     if not _push_rate_exceeded(api, login):
         return True
@@ -3087,7 +3086,6 @@ def main(argv: list[str] | None = None) -> int:
     p_pb = sub.add_parser("pushbound")
     p_pb.add_argument("--repo", required=True)
     p_pb.add_argument("--actor", required=True)
-    p_pb.add_argument("--author-association", default="")
     p_pb.add_argument("--github-output", default=os.environ.get("GITHUB_OUTPUT"))
 
     p_chk = sub.add_parser("check")
@@ -3126,7 +3124,7 @@ def main(argv: list[str] | None = None) -> int:
     api = GitHubAPI(args.repo, token=token)
 
     if args.cmd == "pushbound":
-        ok = run_pushbound(api, args.actor, author_association=args.author_association)
+        ok = run_pushbound(api, args.actor)
         write_github_output(args.github_output, {"proceed": "true" if ok else "false"})
         return 0
 

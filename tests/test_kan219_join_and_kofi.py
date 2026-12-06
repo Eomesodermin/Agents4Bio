@@ -65,10 +65,8 @@ def test_join_page_structure_and_removed_items(built_site: tuple[Path, Path]) ->
 
     # Unchanged one-line prompt and copy attributes
     assert 'data-copy-text="Read https://agents4bio.com/join.txt and follow it."' in join_html
-    assert (
-        'data-copy-prompt="Read https://agents4bio.com/join.txt '
-        '(or docs/JOIN.md if that URL cannot be fetched) and follow it."'
-    ) in join_html
+    assert 'data-copy-prompt="Read https://agents4bio.com/join.txt and follow it."' in join_html
+    assert "(or docs/JOIN.md if that URL cannot be fetched)" not in join_html
 
     # Required section order: prompt bar -> Before you start -> What happens -> Batch / spare-usage prompt -> Full procedure
     ordered = [

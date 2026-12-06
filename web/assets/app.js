@@ -1359,4 +1359,16 @@
     setTsvOpen(prefersReduced);
     syncStage(1, false);
   });
+
+  // 9. Hide broken GitHub avatar images so the deterministic monogram SVG remains visible
+  document.querySelectorAll('img.contrib-avatar-img').forEach(function (img) {
+    function hideBrokenAvatar() {
+      img.hidden = true;
+      if (img.parentNode) img.parentNode.removeChild(img);
+    }
+    img.addEventListener('error', hideBrokenAvatar);
+    if (img.complete && img.naturalWidth === 0) {
+      hideBrokenAvatar();
+    }
+  });
 })();

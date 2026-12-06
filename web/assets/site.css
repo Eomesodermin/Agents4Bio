@@ -504,6 +504,13 @@ ul, ol {
   font-size: var(--text-sm);
   color: var(--ink-secondary);
 }
+.join-paste-hint {
+  max-width: 660px;
+  margin: var(--s-1) auto 0 auto;
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  text-align: center;
+}
 .join-batch-fallback {
   max-width: 760px;
   margin: var(--s-1) auto 0 auto;
@@ -536,6 +543,45 @@ ul, ol {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   white-space: nowrap;
+}
+.join-procedure-doc {
+  margin-top: var(--s-2);
+  padding: var(--s-3);
+  background: var(--bg-surface);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--r-card);
+  box-shadow: var(--surface-elevation);
+}
+.join-procedure-doc > :first-child {
+  margin-top: 0;
+}
+.join-procedure-doc > :last-child {
+  margin-bottom: 0;
+}
+.join-procedure-doc h3 {
+  margin: var(--s-3) 0 var(--s-1) 0;
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--line-hair);
+}
+.join-procedure-doc > h3:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+.join-procedure-doc h4 {
+  margin: var(--s-2) 0 var(--s-1) 0;
+  font-size: var(--text-body);
+  color: var(--ink-primary);
+}
+.join-procedure-doc p,
+.join-procedure-doc ul,
+.join-procedure-doc ol {
+  max-width: 72ch;
+}
+.join-procedure-doc li + li {
+  margin-top: 4px;
+}
+.join-procedure-doc pre {
+  margin-block: var(--s-2);
 }
 .btn-secondary-sm {
   display: inline-flex;
@@ -996,9 +1042,31 @@ ul, ol {
   font-weight: 500;
   white-space: nowrap;
 }
+.contrib-avatar-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--avatar-size, 34px);
+  height: var(--avatar-size, 34px);
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+}
 .contrib-avatar-svg {
   display: block;
+  width: 100%;
+  height: 100%;
   flex-shrink: 0;
+}
+.contrib-avatar-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
 }
 .contrib-hero-card {
   text-align: center;
@@ -1793,20 +1861,26 @@ ul, ol {
 
 .wt-sticky-col {
   position: sticky;
-  top: 84px;
+  top: 72px;
+  max-height: calc(100vh - 84px);
+  overflow-y: auto;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--s-2);
+  gap: 10px;
 }
 .wt-graph-card,
 .wt-anatomy-card {
   background: var(--bg-surface);
   border: 1px solid var(--line-hair);
   border-radius: var(--r-card);
-  padding: var(--s-3);
+  padding: var(--s-2);
   box-shadow: var(--surface-elevation);
   min-width: 0;
+}
+.wt-graph-svg {
+  width: 100%;
+  max-height: clamp(190px, 28vh, 250px);
 }
 .wt-anatomy-card {
   border-top: 3px solid var(--coral-accent);
@@ -1828,7 +1902,7 @@ ul, ol {
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--ink-secondary);
-  margin-bottom: var(--s-1);
+  margin-bottom: 6px;
 }
 .wt-popup-dot {
   width: 8px;
@@ -1849,7 +1923,7 @@ ul, ol {
   align-items: baseline;
   justify-content: space-between;
   gap: var(--s-1);
-  margin-bottom: var(--s-2);
+  margin-bottom: var(--s-1);
 }
 .wt-card-head h3 { margin: 0; }
 .wt-card-sub {
@@ -1902,7 +1976,7 @@ ul, ol {
   align-items: center;
   justify-content: space-between;
   gap: var(--s-1);
-  margin-bottom: var(--s-2);
+  margin-bottom: var(--s-1);
 }
 .wt-source-chip {
   font-family: var(--font-mono);
@@ -1914,18 +1988,19 @@ ul, ol {
 }
 .wt-anatomy-summary {
   font-size: var(--text-body);
+  line-height: 1.45;
   color: var(--ink-primary);
-  margin: 0 0 var(--s-2) 0;
+  margin: 0 0 10px 0;
   max-width: none;
 }
 .wt-anatomy-pills {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s-1);
+  gap: 6px;
   margin: 0;
 }
 .wt-anatomy-pills > div {
-  padding: 6px 10px;
+  padding: 4px 8px;
   background: var(--bg-page);
   border: 1px solid var(--line-hair);
   border-radius: var(--r-control);
@@ -1934,18 +2009,20 @@ ul, ol {
 .wt-anatomy-pills dt {
   font-size: var(--text-sm);
   font-weight: 600;
+  line-height: 1.25;
   color: var(--ink-secondary);
 }
 .wt-anatomy-pills dd {
-  margin: 2px 0 0 0;
+  margin: 1px 0 0 0;
   font-size: var(--text-sm);
+  line-height: 1.3;
   color: var(--ink-primary);
   overflow-wrap: anywhere;
 }
 .wt-yaml-peek {
-  margin-top: var(--s-2);
+  margin-top: 10px;
   border-top: 1px solid var(--line-hair);
-  padding-top: var(--s-2);
+  padding-top: 8px;
 }
 .wt-yaml-peek > summary {
   cursor: pointer;
@@ -2563,6 +2640,8 @@ details.claim-link-row > summary::-webkit-details-marker {
 @media (max-width: 920px) {
   .wt-reader-grid { grid-template-columns: 1fr; }
   .wt-sticky-col { position: static; }
+  .wt-sticky-col { max-height: none; overflow-y: visible; }
+  .wt-graph-svg { max-height: none; }
   .metrics-row { grid-template-columns: repeat(2, 1fr); }
   .metric-item:nth-child(3) { border-left: none; }
   .metric-item:nth-child(n+3) { border-top: 1px solid var(--line-hair); }
@@ -2665,6 +2744,7 @@ details.claim-link-row > summary::-webkit-details-marker {
     width: 100%;
     min-height: 44px;
   }
+  .join-procedure-doc { padding: var(--s-2); }
   .btn-primary, .btn-secondary-sm { min-height: 44px; }
   .share-bar { flex-direction: column; align-items: stretch; }
   .share-actions { width: 100%; }

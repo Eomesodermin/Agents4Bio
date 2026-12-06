@@ -208,11 +208,11 @@ def test_pushbound_counts_the_triggering_account_and_preserves_merges(monkeypatc
         for i in range(30)
     ] + [{"id": 77777, "created_at": _iso_ago(1), "conclusion": None, "pull_requests": [_own_pr(10)]}]
     api_blocked = _pushbound_api(spam_runs)
-    assert gate.run_pushbound(api_blocked, "alice-bio", author_association="CONTRIBUTOR") is False
+    assert gate.run_pushbound(api_blocked, "alice-bio") is False
     assert api_blocked.calls == ["list_recent_workflow_runs", "list_recent_closed_prs"]
 
     under = _pushbound_api(spam_runs[:29])
-    assert gate.run_pushbound(under, "alice-bio", author_association="CONTRIBUTOR") is True
+    assert gate.run_pushbound(under, "alice-bio") is True
     assert under.calls == ["list_recent_workflow_runs"]
 
     # 35 successful merged PRs (realistic GitHub REST shape: static name, run-name in display_title, [] pull_requests)
@@ -228,7 +228,7 @@ def test_pushbound_counts_the_triggering_account_and_preserves_merges(monkeypatc
         for i in range(35)
     ]
     closed_merged = [{"number": 200 + i, "merged_at": _iso_ago(12)} for i in range(35)]
-    assert gate.run_pushbound(_pushbound_api(merged_runs, closed_merged), "alice-bio", author_association="CONTRIBUTOR") is True
+    assert gate.run_pushbound(_pushbound_api(merged_runs, closed_merged), "alice-bio") is True
 
     # 1 merged PR excuses at most 1 successful run; 30 failed runs on that same PR still trigger the bound
     same_pr_spam = [{"id": 500, "created_at": _iso_ago(10), "conclusion": "success", "pull_requests": [_own_pr(200)]}] + [
@@ -236,13 +236,14 @@ def test_pushbound_counts_the_triggering_account_and_preserves_merges(monkeypatc
         for i in range(30)
     ]
     same = _pushbound_api(same_pr_spam, [{"number": 200, "merged_at": _iso_ago(9)}])
-    assert gate.run_pushbound(same, "alice-bio", author_association="CONTRIBUTOR") is False
+    assert gate.run_pushbound(same, "alice-bio") is False
 
-    # the owner, and an OWNER-association author, are never counted and cost no API call
+    # the owner login is never counted and costs no API call
     api_owner = _pushbound_api(spam_runs)
     assert gate.run_pushbound(api_owner, "owner") is True
-    assert gate.run_pushbound(api_owner, "someone", author_association="OWNER") is True
     assert api_owner.calls == []
+    # any other actor is counted
+    assert gate.run_pushbound(api_owner, "someone") is False
 
     with pytest.raises(gate.GateError):
         gate.run_pushbound(api_owner, "bad login;rm")
@@ -263,8 +264,8 @@ def test_pushbound_queries_the_runs_of_the_actor_not_the_pr_author(monkeypatch: 
             return list(now_runs.get(actor, []))
 
     api = _ActorFilterAPI("owner/repo")
-    assert gate.run_pushbound(api, "mallory2", author_association="NONE") is False
-    assert gate.run_pushbound(api, "mallory", author_association="NONE") is True
+    assert gate.run_pushbound(api, "mallory2") is False
+    assert gate.run_pushbound(api, "mallory") is True
     assert api.calls[0] == "runs:mallory2:pull_request_target"
     assert "runs:mallory:pull_request_target" in api.calls
 
@@ -301,7 +302,7 @@ def test_pushbound_blocked_run_leaves_a_visible_reason(tmp_path: Path, monkeypat
     monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
     runs = [{"id": i, "created_at": _iso_ago(5), "conclusion": "failure", "pull_requests": [_own_pr(400 + i)]} for i in range(30)]
     api = _pushbound_api(runs)
-    assert gate.run_pushbound(api, "alice-bio", author_association="NONE") is False
+    assert gate.run_pushbound(api, "alice-bio") is False
     assert "::warning title=Paper gate rate limit::" in capsys.readouterr().err
     assert "sweep" in summary.read_text()
     assert api.calls == ["list_recent_workflow_runs", "list_recent_closed_prs"]
@@ -350,7 +351,7 @@ def test_a_fork_pr_listed_on_a_run_does_not_remove_the_merge_exemption(monkeypat
         for i in range(35)
     ]
     closed = [{"number": 200 + i, "merged_at": _iso_ago(12)} for i in range(35)]
-    assert gate.run_pushbound(_pushbound_api(runs, closed), "alice-bio", author_association="CONTRIBUTOR") is True
+    assert gate.run_pushbound(_pushbound_api(runs, closed), "alice-bio") is True
 
 
 # ---------------------------------------------------------------- 3. Sweep reads last comment page when page 1 is full
@@ -589,3 +590,44 @@ def test_stage_and_check_entry_times_out_on_slow_site_export(
     assert threading.active_count() == threads_before
     assert len(errs) == 1
     assert errs[0].startswith("not checked: site export dry-run timed out after")
+
+
+def test_pushbound_rejects_bot_actors_and_malformed_actors() -> None:
+    for bad in ("my-app[bot]", "dependabot[bot]", "[bot]", "bad login", "x[bot]y", "alice[BOT]", "alice\n", "-x"):
+        with pytest.raises(gate.GateError):
+            gate.run_pushbound(_pushbound_api([]), bad)
+    with pytest.raises(gate.GateError):
+        gate.GitHubAPI("owner/repo").list_recent_workflow_runs(
+            actor="my-app[bot]", event="pull_request_target", since_iso="2026-01-01T00:00:00Z"
+        )
+
+
+def _job_if(wf: dict[str, Any], job: str) -> str:
+    return " ".join(wf["jobs"][job]["if"].split())
+
+
+def test_bot_sender_skips_pushbound_and_gate_for_pull_request_target() -> None:
+    wf = yaml.safe_load((REPO_ROOT / ".github" / "workflows" / "paper_gate.yml").read_text())
+    guard = "github.event.sender.type != 'Bot'"
+    assert guard in _job_if(wf, "pushbound")
+    gate_if = _job_if(wf, "gate")
+    assert "github.event_name == 'pull_request_target' && " + guard + " && !github.event.pull_request.draft" in gate_if
+    # the dispatch branch of gate carries no sender guard, so the sweep still reaches bot-opened pull requests
+    assert "|| github.event_name == 'workflow_dispatch')" in gate_if
+    assert "workflow_dispatch" not in _job_if(wf, "pushbound")
+
+
+def test_pushbound_cli_rejects_a_bot_actor(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    out = tmp_path / "out.txt"
+    monkeypatch.setattr(gate, "GitHubAPI", lambda repo, token=None: _SpyGateCheckAPI(repo, recent_runs=[]))
+    with pytest.raises(gate.GateError):
+        gate.main(["pushbound", "--repo", "owner/repo", "--actor", "renovate[bot]", "--github-output", str(out)])
+    assert not out.exists()
+
+
+def test_pushbound_workflow_queues_instead_of_cancelling_and_ignores_author_association() -> None:
+    wf = yaml.safe_load((REPO_ROOT / ".github" / "workflows" / "paper_gate.yml").read_text())
+    push = wf["jobs"]["pushbound"]
+    assert push["concurrency"]["cancel-in-progress"] is False
+    assert "author_association" not in yaml.safe_dump(push)
+    assert "space the openings" in (REPO_ROOT / "docs" / "JOIN.md").read_text()
