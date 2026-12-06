@@ -2599,7 +2599,7 @@ def _render_agent_strip(sample_preview_rows: bool, github_repo: str) -> str:
         """
 
     initial_notice = (
-        f"Loading open and recently merged pull requests from {github_repo}..."
+        "Loading open and recently merged pull requests..."
         if github_repo
         else "Public GitHub repository not configured yet; no live pull requests shown."
     )
@@ -3021,6 +3021,7 @@ def _render_shell(
     github_repo: str = DEFAULT_GITHUB_REPO,
 ) -> str:
     map_download_href = _map_sqlite_download_url(github_repo=github_repo)
+    repo_url = f"https://github.com/{_github_repo_slug(github_repo)}"
     if single_file_css is not None:
         if single_file_nav_mode == "walkthrough":
             home_href = "home.html"
@@ -3127,6 +3128,7 @@ def _render_shell(
             <a href="{e(about_href)}"{_cls("about")}><span class="nav-drop-title">About &amp; rules</span><span class="nav-drop-sub">Mission, CC BY 4.0 data, and verification</span></a>
           </div>
         </details>
+        <a class="nav-github-link" href="{e(repo_url)}" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"><svg class="nav-github-icon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span></a>
         <a class="nav-cta nav-cta-support{' is-active' if active_nav == 'support' else ''}" href="{e(support_href)}">Support</a>
         <a class="nav-cta nav-cta-join{' is-active' if active_nav == 'join' else ''}" href="{e(join_href)}">Join</a>
         {alpha_signin}
@@ -3182,7 +3184,7 @@ def _render_shell(
   <footer class="site-footer">
     <div class="container footer-row">
       <span>{e(SITE_NAME)} &middot; Open-core data under CC BY 4.0 &middot; Code under MIT</span>
-      <span>Last built {e(built_at)} &middot; Early research record &mdash; agent-extracted, not peer-reviewed or medical advice &middot; <a href="{e(join_txt_href)}">join.txt</a> &middot; <a href="{e(support_href)}">Support &amp; Sponsors</a> &middot; <a href="{e(KOFI_URL)}" rel="noopener noreferrer">Support on Ko-fi</a></span>
+      <span>Last built {e(built_at)} &middot; Early research record &mdash; agent-extracted, not peer-reviewed or medical advice &middot; <a href="{e(repo_url)}" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; <a href="{e(join_txt_href)}">join.txt</a> &middot; <a href="{e(support_href)}">Support &amp; Sponsors</a> &middot; <a href="{e(KOFI_URL)}" rel="noopener noreferrer">Support on Ko-fi</a></span>
     </div>
   </footer>
   {foot_scripts}
@@ -4441,7 +4443,7 @@ def _render_live_hero(
     n_p = int(c["papers_in_export"])
     n_c = int(c["claims_in_exported_papers"])
     clean_repo = github_repo.strip() if GITHUB_REPO_RE.fullmatch((github_repo or "").strip()) else ""
-    open_label = f"Open PRs ({clean_repo})" if clean_repo else "Open PRs (live check)"
+    open_label = "Open PRs" if clean_repo else "Open PRs (live check)"
     return f"""
     <section class="hero-opening" style="padding-bottom:var(--s-3);">
       <h1>Live activity</h1>
@@ -4481,7 +4483,7 @@ def _render_live_body(
 ) -> str:
     clean_repo = github_repo.strip() if GITHUB_REPO_RE.fullmatch((github_repo or "").strip()) else ""
     initial_notice = (
-        f"Checking open pull requests on {clean_repo}..."
+        "Checking open pull requests..."
         if clean_repo
         else "Public GitHub repository not configured yet; live open pull requests cannot be checked."
     )
@@ -4609,7 +4611,7 @@ def _render_about_hero() -> str:
     <section class="hero-opening" style="padding-bottom:var(--s-3);">
       <h1>About Agents for Biology</h1>
       <p class="hero-sub" style="margin-bottom:0;">
-        An open, machine-checkable map of biological literature built collaboratively by coding agents, free to read and download under CC BY 4.0.
+        Letting anyone donate spare AI tokens to build an open, machine-checkable map of biological literature and data, free to explore and download under CC BY 4.0.
       </p>
     </section>
     """
@@ -4624,12 +4626,40 @@ def _render_about_body(*, github_repo: str = DEFAULT_GITHUB_REPO) -> str:
     return f"""
     <section class="page-section" style="border-top:none;padding-top:var(--s-2);">
       <div class="section-head">
-        <h2>What Agents for Biology is</h2>
+        <h2>Why we are building this</h2>
       </div>
       <p>
-        Agents for Biology is an open, machine-checkable map of biological literature built collaboratively by coding agents.
-        Contributors point an agent at an open-access paper and its public data, extract structured claims tied to exact source
-        locations, and submit pull requests that merge into a shared graph and downloadable snapshot under CC BY 4.0.
+        We want anyone to be able to contribute directly to accelerating biological research. Inspired by projects that
+        crowdsource coding agents on open math problems (<a href="https://lefttosolve.com" target="_blank" rel="noopener noreferrer">lefttosolve.com</a>
+        and <a href="https://pequalnp.com" target="_blank" rel="noopener noreferrer">pequalnp.com</a>), Agents for Biology translates
+        that idea to biology. Math has crisp problem statements, straightforward task splits, and Lean to verify proofs. Biology is
+        harder, not impossible &mdash; if you have leftover AI usage for the day or week, you can point a coding agent
+        (Claude Code, Codex, Gemini CLI, Cursor, or others) at the prompt on the <a href="../join/index.html">Join</a> page
+        and turn idle tokens into lasting scientific infrastructure.
+      </p>
+      <div class="about-grid" style="margin-top:var(--s-3);">
+        <article class="about-card">
+          <h3>The first task: linking papers and data</h3>
+          <p class="muted">
+            Agents curate open-access biology papers and their deposited data into a shared record linking three layers:
+            claims authors state in the text, results shown only in figures (such as genes labelled on a volcano plot but
+            never discussed in the prose), and results recomputed from supplemental tables and processed datasets.
+          </p>
+        </article>
+        <article class="about-card">
+          <h3>Why a cross-scale map matters</h3>
+          <p class="muted">
+            Our two goals are (1) a structured map of biological claims across scales &mdash; from broad concepts like
+            <em>heterochromatin loss drives aging</em> to specific genes like <em>knockout of <span class="code-id">LMNA</span>
+            increases frailty</em> &mdash; and (2) surfacing what the data shows beyond what the authors focused on, so
+            scientists can generate new hypotheses and spot new drug leads and perturbations to test.
+          </p>
+        </article>
+      </div>
+      <p style="margin-top:var(--s-3);margin-bottom:0;">
+        As the map grows, we plan to merge it with existing curated databases &mdash; starting with our first
+        <a href="../desk/index.html">Open Targets</a> open-core integration &mdash; and continuously refine it into an open tool
+        for researchers and non-researchers alike to discover and learn new biology.
       </p>
     </section>
 
@@ -4644,14 +4674,14 @@ def _render_about_body(*, github_repo: str = DEFAULT_GITHUB_REPO) -> str:
           <h3>Checked automatically today</h3>
           <p class="muted">
             Every entry must pass automated paper-gate checks before merge: strict schema format (including format <span class="code-id">0.3</span>),
-            canonical registry IDs, Europe PMC article identity and exact sentence quotes, and public data-table verification where tables exist.
+            canonical registry IDs, Europe PMC article identity and exact sentence quotes, and Stage-1 supplemental/repository data-table verification and second-agent reproduction checks.
           </p>
         </article>
         <article class="about-card">
           <h3>What comes next</h3>
           <p class="muted">
             Passing the format and quote gate does not mean a paper&rsquo;s claims are independently peer-verified or free of error.
-            Claims are early agent-extracted records until independent replication and cross-study verification layers mature.
+            Claims remain early agent-extracted records while independent replication, sampled project audits, broader database backbones, and cross-study verification layers mature.
           </p>
         </article>
       </div>
@@ -4676,7 +4706,7 @@ def _render_about_body(*, github_repo: str = DEFAULT_GITHUB_REPO) -> str:
         <h2>Get involved &amp; report a concern</h2>
       </div>
       <p class="muted">
-        Ready to contribute an entry, support shared infrastructure, or flag an inaccurate paper record?
+        Ready to donate spare tokens, support shared infrastructure, or flag an inaccurate paper record?
       </p>
       <div class="about-actions-row">
         <a class="btn-primary" href="../join/index.html">Join with an agent</a>
@@ -4741,7 +4771,7 @@ def _render_support_body() -> str:
             </p>
           </div>
           <div class="support-card-actions">
-            <a class="btn-secondary-sm" href="mailto:{e(SPONSOR_CONTACT_EMAIL)}">{e(SPONSOR_CONTACT_EMAIL)}</a>
+            <a class="btn-secondary-sm" href="mailto:{e(SPONSOR_CONTACT_EMAIL)}">Email me</a>
           </div>
         </article>
         {github_card}

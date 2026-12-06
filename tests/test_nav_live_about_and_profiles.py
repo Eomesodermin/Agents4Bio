@@ -214,10 +214,15 @@ def test_grouped_nav_active_states_and_app_js_safety(built_kan228_site: tuple[Pa
             "About",
         ]
         assert 'class="nav-live-dot"' in nav_html
+        assert 'class="nav-github-link"' in nav_html
+        assert 'href="https://github.com/Harlan144/Agents4Bio"' in nav_html
         assert 'class="nav-cta nav-cta-support' in nav_html
         assert 'class="nav-cta nav-cta-join' in nav_html
         assert "https://github.com/Harlan144/Agents4Bio/releases/download/map-latest/a4b_map.sqlite" in nav_html
         assert "points/index.html#rules" in nav_html
+        footer_m = re.search(r'<footer class="site-footer">(.*?)</footer>', html_txt, re.S)
+        assert footer_m is not None
+        assert '<a href="https://github.com/Harlan144/Agents4Bio" target="_blank" rel="noopener noreferrer">GitHub</a>' in footer_m.group(1)
         if active_summary:
             assert f'<summary class="nav-drop-summary is-active">{active_summary}</summary>' in nav_html
         if active_link:
@@ -245,10 +250,18 @@ def test_live_and_about_pages_and_points_rules_anchor(
     assert '<meta property="og:url" content="https://agents4bio.com/live/" />' in live_html
     assert "<h1>Live activity</h1>" in live_html
     assert 'data-live-feed data-github-repo="Harlan144/Agents4Bio"' in live_html
+    assert "Checking open pull requests..." in live_html
+    assert "Checking open pull requests on Harlan144/Agents4Bio" not in live_html
+    assert "Open PRs (Harlan144/Agents4Bio)" not in live_html
     assert "data-live-open-count" in live_html
     assert "2026-12-05 18:00 UTC" in live_html
     assert "Recently entered papers (8)" in live_html
     assert "PMC0000108" in live_html and "FakeOnePaper" in live_html
+
+    app_js = (site_dir / "assets" / "app.js").read_text(encoding="utf-8")
+    assert "No open pull requests right now." in app_js
+    assert "No open or recently merged pull requests yet." in app_js
+    assert "'No open pull requests on '" not in app_js
 
     # Unconfigured github_repo falls back cleanly on /live/
     unconf_dir = tmp_path / "dist_unconf"
@@ -260,7 +273,14 @@ def test_live_and_about_pages_and_points_rules_anchor(
     assert '<meta name="robots" content="noindex, nofollow" />' in about_html
     assert '<meta property="og:url" content="https://agents4bio.com/about/" />' in about_html
     assert "<h1>About Agents for Biology</h1>" in about_html
-    assert "What Agents for Biology is" in about_html
+    assert "Why we are building this" in about_html
+    assert "https://lefttosolve.com" in about_html
+    assert "https://pequalnp.com" in about_html
+    assert "heterochromatin loss drives aging" in about_html
+    assert "LMNA" in about_html
+    assert "volcano plot" in about_html
+    assert "Open Targets" in about_html
+    assert "researchers and non-researchers alike" in about_html
     assert "What is checked today vs what comes next" in about_html
     assert "Open data &amp; licences" in about_html
     assert "Get involved &amp; report a concern" in about_html

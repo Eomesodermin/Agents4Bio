@@ -226,6 +226,15 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   align-items: center;
   gap: 6px;
 }
+.nav-github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.nav-github-icon {
+  flex-shrink: 0;
+}
 @keyframes nav-live-pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.45; transform: scale(0.84); }
@@ -2759,6 +2768,9 @@ details.claim-link-row > summary::-webkit-details-marker {
     padding: 8px 10px;
   }
   .nav-bar a.nav-cta { padding: 6px 8px; }
+  .nav-bar a.nav-cta-join {
+    grid-column: 1 / -1;
+  }
   .signin-trigger,
   .nav-bar a.signin-trigger {
     grid-column: 1 / -1;

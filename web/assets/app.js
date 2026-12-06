@@ -851,7 +851,7 @@
           }
         } catch (e) {}
         if (mapped.length === 0) {
-          renderPlainStripNotice(track, 'No open or recently merged pull requests on ' + repo + ' yet.');
+          renderPlainStripNotice(track, 'No open or recently merged pull requests yet.');
           return;
         }
         while (track.firstChild) track.removeChild(track.firstChild);
@@ -950,10 +950,10 @@
       : [];
 
     if (openCountEl) openCountEl.textContent = String(list.length);
-    if (statusEl) statusEl.textContent = list.length + (list.length === 1 ? ' open PR' : ' open PRs') + ' on ' + repo;
+    if (statusEl) statusEl.textContent = list.length + (list.length === 1 ? ' open PR' : ' open PRs');
 
     if (!tbody || list.length === 0) {
-      renderLiveFeedNotice(noticeEl, tableWrap, 'No open pull requests on ' + repo + ' right now.');
+      renderLiveFeedNotice(noticeEl, tableWrap, 'No open pull requests right now.');
       return;
     }
     while (tbody.firstChild) tbody.removeChild(tbody.firstChild);

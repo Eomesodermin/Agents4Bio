@@ -85,7 +85,8 @@ def test_support_page_content_noindex_and_github_toggle(
     assert f'href="{web_build.KOFI_URL}"' in html_txt
     assert 'rel="noopener noreferrer"' in html_txt
     assert f'href="mailto:{web_build.SPONSOR_CONTACT_EMAIL}"' in html_txt
-    assert f">{web_build.SPONSOR_CONTACT_EMAIL}</a>" in html_txt
+    assert ">Email me</a>" in html_txt
+    assert f">{web_build.SPONSOR_CONTACT_EMAIL}</a>" not in html_txt
 
     # Disabled-by-default GitHub Sponsors toggle must not emit github.com/sponsors in HTML
     assert web_build.GITHUB_SPONSORS_ENABLED is False
