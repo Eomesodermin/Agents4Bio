@@ -5365,7 +5365,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--export-dir", default=None, help="Folder written by `a4b export-site-data`.")
     parser.add_argument("--views-dir", default=None, help="Run `a4b export-site-data` from --views-dir first.")
     parser.add_argument("--papers-root", default=None, help="Papers folder used with --views-dir (default: papers).")
-    parser.add_argument("--diseases", nargs="+", default=["MONDO:0001734"], help="Disease CURIEs for --views-dir.")
+    parser.add_argument("--diseases", nargs="+", default=None, help="Disease CURIEs for --views-dir (default: the listed diseases).")
     parser.add_argument("--include-share-alike", action="store_true", help="Include share-alike layer with --views-dir.")
     parser.add_argument("--theme", choices=sorted(CANDIDATE_THEMES), default="striking_simple", help="Theme ID.")
     parser.add_argument("--site-url", default=DEFAULT_SITE_URL, help="Site base URL for the join.txt copy box.")
@@ -5438,12 +5438,14 @@ def main(argv: list[str] | None = None) -> int:
         summary = _run(Path(args.export_dir), explicit_pr)
     else:
         _ensure_src_on_path(root)
+        from a4b.diseases import load_disease_curies
         from a4b.site import export_site_data
 
+        diseases = list(args.diseases) if args.diseases else load_disease_curies(root)
         papers_root = Path(args.papers_root) if args.papers_root else (root / "papers")
         with tempfile.TemporaryDirectory(prefix="a4b_web_export_") as tmp_exp:
             export_site_data(
-                list(args.diseases),
+                diseases,
                 papers_root=papers_root,
                 views_dir=Path(args.views_dir),
                 out_dir=Path(tmp_exp),

@@ -1012,8 +1012,8 @@ def export_open_core_views(
     }
 
 
-def materialize_open_core_views(src_dir: str | Path, out_views_dir: str | Path) -> dict[str, Any]:
-    """Build ephemeral edges_open_core.sqlite from verified plain-text open-core JSON views."""
+def _load_open_core_view(src_dir: str | Path) -> tuple[dict[str, Any], list[Any], list[Any], dict[str, Any]]:
+    """Read and fully check one stored open-core views folder: (manifest, edges, levels, view_meta)."""
     src = Path(src_dir)
     if src.is_symlink():
         raise ValueError(f"{src} is a symlink; refused")
@@ -1057,11 +1057,53 @@ def materialize_open_core_views(src_dir: str | Path, out_views_dir: str | Path) 
 
     _check_open_core_rows(edges, levels, view_meta, _open_core_allowed_sources(), manifest=manifest)
 
+    return manifest, edges, levels, view_meta
+
+
+def _merge_rows(table: str, id_col: str, per_view: list[list[dict[str, Any]]]) -> list[dict[str, Any]]:
+    merged: dict[str, dict[str, Any]] = {}
+    for rows in per_view:
+        for row in rows:
+            seen = merged.setdefault(row[id_col], row)
+            if seen != row:
+                raise ValueError(f"{table} {id_col}={row[id_col]!r} appears in two views with different content")
+    return list(merged.values())
+
+
+def materialize_open_core_views(src_dirs: str | Path | list[str | Path], out_views_dir: str | Path) -> dict[str, Any]:
+    """Build ephemeral edges_open_core.sqlite from one or more verified plain-text open-core JSON views.
+
+    Every folder is checked on its own. Rows shared between diseases (same id, same content) are kept once."""
+    srcs = [src_dirs] if isinstance(src_dirs, (str, Path)) else list(src_dirs)
+    if not srcs:
+        raise ValueError("give at least one views folder")
+    views = [_load_open_core_view(src) for src in srcs]
+    disease_ids = [m["disease_id"] for m, *_ in views]
+    if len(set(disease_ids)) != len(disease_ids):
+        raise ValueError(f"views folders hold the same disease more than once: {sorted(disease_ids)}")
+    releases = {m["release"] for m, *_ in views}
+    if len(releases) != 1:
+        raise ValueError(f"views folders come from different releases: {sorted(releases)}")
+    if len(views) == 1:
+        manifest, edges, levels, view_meta = views[0]
+    else:
+        manifest = views[0][0]
+        edges = _merge_rows("edges", "assertion_id", [v[1] for v in views])
+        levels = _merge_rows("levels", "level_id", [v[2] for v in views])
+        rows = edges + levels
+        view_meta = {
+            "layers": "open_core",
+            "licence_label": _layer_label("open_core", [r["licence"] for r in rows]),
+            "n_edges": str(len(edges)),
+            "n_levels": str(len(levels)),
+            "sources": ",".join(sorted({r["original_source"] for r in rows})),
+        }
+
     out = prepare_out_dir(out_views_dir, ["edges_open_core.sqlite"])
     _create_edges_sqlite(out / "edges_open_core.sqlite", edges, levels, view_meta)
     return {
         "out_dir": str(out),
-        "disease_id": manifest["disease_id"],
+        **({"disease_id": manifest["disease_id"]} if len(views) == 1 else {"disease_ids": disease_ids}),
         "release": manifest["release"],
         "layer": "open_core",
         "views": {

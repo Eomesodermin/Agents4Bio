@@ -362,10 +362,10 @@ def test_pages_and_health_check_use_open_core_views_with_no_live_fetch() -> None
         assert "imports/open_targets/MONDO_0001734" not in raw
         assert "ot-build-tables" not in raw
         assert (
-            "python -I scripts/verify_ot_slice.py imports/open_targets_open_core/MONDO_0001734 --disease-id MONDO_0001734 --mode views"
+            'python -I scripts/verify_ot_slice.py "imports/open_targets_open_core/$d" --disease-id "$d" --mode views'
             in raw
         )
-        assert "a4b ot-materialize-views imports/open_targets_open_core/MONDO_0001734 --out-dir _site_work/views" in raw
+        assert 'a4b ot-materialize-views "${SRC_DIRS[@]}" --out-dir _site_work/views' in raw
 
     pages_doc = yaml.safe_load(PAGES_YML.read_text(encoding="utf-8"))
     triggers = pages_doc.get("on") or pages_doc.get(True)
@@ -428,15 +428,15 @@ def test_refresh_ot_slice_workflow_security_and_pr_invariants() -> None:
     pr_run = "\n".join(s.get("run", "") for s in pr_job["steps"])
     assert "pip install" in build_run
     assert "pip install" not in pr_run and "pip " not in pr_run, "open-pr write job must not run pip install"
-    assert "scripts/fetch_open_targets_slice.py MONDO_0001734" in build_run
+    assert "scripts/fetch_open_targets_slice.py \"$OT_DISEASE\"" in build_run
     assert "a4b compile-edges --tables-dir _ot_work/tables --out-dir _ot_work/views --combine open_core" in build_run
     assert "a4b ot-export-open-core-views" in build_run
-    assert "scripts/verify_ot_slice.py imports/open_targets_open_core/MONDO_0001734" in build_run
+    assert 'scripts/verify_ot_slice.py "imports/open_targets_open_core/$OT_DISEASE"' in build_run
     assert "--sync-from" in build_run and "--sync-from _open_core_bundle" in pr_run
-    assert "scripts/verify_ot_slice.py _open_core_bundle --disease-id MONDO_0001734 --mode views" in pr_run
-    assert "scripts/check_path_leaks.py imports/open_targets_open_core/MONDO_0001734" in pr_run
+    assert "scripts/verify_ot_slice.py _open_core_bundle --disease-id \"$OT_DISEASE\" --mode views" in pr_run
+    assert 'scripts/check_path_leaks.py "imports/open_targets_open_core/$OT_DISEASE"' in pr_run
     assert "core.hooksPath=/dev/null" in pr_run
-    assert "git -c core.hooksPath=/dev/null add imports/open_targets_open_core/MONDO_0001734" in pr_run
+    assert 'git -c core.hooksPath=/dev/null add "imports/open_targets_open_core/$OT_DISEASE"' in pr_run
     assert "gh pr create" in pr_run
     assert "gh pr edit" in pr_run
     assert "HEAD:refs/heads/${BRANCH}" in pr_run
@@ -535,7 +535,7 @@ def test_views_verifier_and_materializer_enforce_strict_manifest_json_and_types(
 def test_ci_paper_gate_step3_refuses_loudly_when_open_core_views_missing(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """KAN-217 R3 condition: missing imports/open_targets_open_core/MONDO_0001734 must refuse loudly, never skip."""
+    """KAN-217 R3 condition: a missing disease list must refuse loudly, never skip."""
     repo = tmp_path / "repo"
     (repo / "scripts").mkdir(parents=True)
     shutil.copyfile(REPO_ROOT / "scripts" / "check_path_leaks.py", repo / "scripts" / "check_path_leaks.py")
@@ -580,5 +580,6 @@ def test_ci_paper_gate_step3_refuses_loudly_when_open_core_views_missing(
     assert out is None
     assert len(errs) == 1
     assert "site export dry-run failed" in errs[0]
-    assert "FileNotFoundError" in errs[0]
-    assert "open_targets_open_core" in errs[0]
+    assert "ValueError" in errs[0]
+    assert "imports/open_targets_open_core/diseases.txt is missing" in errs[0]
+    assert str(tmp_path) not in errs[0]

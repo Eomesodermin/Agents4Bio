@@ -23,6 +23,12 @@ FETCH_FIGURES_HELP = "Download the figure images of an open-access paper into a 
 NOT_A_0_2_PHENOTYPE_ID = "not_a_format_0_2_phenotype_id"
 
 
+def _listed_curies() -> list[str]:
+    from a4b.diseases import load_disease_curies
+
+    return load_disease_curies(".")
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else list(argv)
     # Parsed by a4b.check_paper itself: exit 0 means passed there, so wrong usage and --help exit 3, not argparse's 2 and 0.
@@ -153,7 +159,7 @@ def main(argv: list[str] | None = None) -> int:
         "ot-materialize-views",
         help="Materialize ephemeral edges_open_core.sqlite from plain-text open-core Open Targets JSON views",
     )
-    p_mv_ot.add_argument("src_dir")
+    p_mv_ot.add_argument("src_dirs", nargs="+", help="one or more stored views folders")
     p_mv_ot.add_argument("--out-dir", required=True)
 
     p_ev_ot = sub.add_parser(
@@ -186,15 +192,19 @@ def main(argv: list[str] | None = None) -> int:
     p_dv.add_argument("--json", action="store_true")
 
     p_bs = sub.add_parser("build-site", help="Write the static preview site (one page per disease) to a local folder")
-    p_bs.add_argument("disease_ids", nargs="+")
+    p_bs.add_argument("disease_ids", nargs="*", help="disease CURIEs; default: the listed diseases")
     p_bs.add_argument("--papers-root", required=True, help="folder holding paper entries (paper.yaml and its files)")
     p_bs.add_argument("--views-dir", required=True, help="folder written by compile-edges")
     p_bs.add_argument("--out-dir", required=True)
     p_bs.add_argument("--include-share-alike", action="store_true", help="Add a labelled block of share-alike rows")
     p_bs.add_argument("--catalogue", default=None, help="CSV or parquet of papers; builds the Papers page")
 
+    p_ls = sub.add_parser("diseases", help="Print the validated disease list (imports/open_targets_open_core/diseases.txt)")
+    p_ls.add_argument("--root", default=".", help="repository root")
+    p_ls.add_argument("--curie", action="store_true", help="print CURIEs (MONDO:0000000) instead of folder IDs")
+
     p_ex = sub.add_parser("export-site-data", help="Write the checked page data for each disease as JSON")
-    p_ex.add_argument("disease_ids", nargs="+")
+    p_ex.add_argument("disease_ids", nargs="*", help="disease CURIEs; default: the listed diseases")
     p_ex.add_argument("--papers-root", required=True, help="folder holding paper entries (paper.yaml and its files)")
     p_ex.add_argument("--views-dir", required=True, help="folder written by compile-edges")
     p_ex.add_argument("--out-dir", required=True)
@@ -398,7 +408,7 @@ def _dispatch(args: argparse.Namespace) -> int:
 
     if args.cmd == "ot-materialize-views":
         compiler = import_datasets_module("a4b.compiler", "a4b ot-materialize-views")
-        print(json.dumps(compiler.materialize_open_core_views(args.src_dir, args.out_dir), indent=2))
+        print(json.dumps(compiler.materialize_open_core_views(args.src_dirs, args.out_dir), indent=2))
         return 0
 
     if args.cmd == "ot-export-open-core-views":
@@ -429,10 +439,21 @@ def _dispatch(args: argparse.Namespace) -> int:
         print(json.dumps(result, indent=2, default=str) if args.json else dv.render_disease_view(result, n_genes=args.top))
         return 0
 
+    if args.cmd == "diseases":
+        from a4b import diseases as disease_list
+
+        load = disease_list.load_disease_curies if args.curie else disease_list.load_disease_folders
+        try:
+            print("\n".join(load(args.root)))
+        except ValueError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        return 0
+
     if args.cmd == "export-site-data":
         site = import_datasets_module("a4b.site", "a4b export-site-data")
         summary = site.export_site_data(
-            args.disease_ids,
+            args.disease_ids or _listed_curies(),
             args.papers_root,
             args.views_dir,
             args.out_dir,
@@ -461,7 +482,7 @@ def _dispatch(args: argparse.Namespace) -> int:
 
     if args.cmd == "build-site":
         site = import_datasets_module("a4b.site", "a4b build-site")
-        summary = site.build_site(args.disease_ids, args.papers_root, args.views_dir, args.out_dir,
+        summary = site.build_site(args.disease_ids or _listed_curies(), args.papers_root, args.views_dir, args.out_dir,
                                   include_share_alike=args.include_share_alike, catalogue=args.catalogue)
         print(json.dumps(summary, indent=2))
         return 0

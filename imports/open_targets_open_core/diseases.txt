@@ -1,0 +1,2 @@
+# One disease ID per line, in folder form. Each needs a folder next to this file.
+MONDO_0001734

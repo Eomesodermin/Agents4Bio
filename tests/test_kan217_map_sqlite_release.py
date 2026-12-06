@@ -881,6 +881,7 @@ def test_ci_paper_gate_step3_runs_release_builder(
     shutil.copyfile(REPO_ROOT / "LICENSE-DATA.md", repo / "LICENSE-DATA.md")
     shutil.copytree(REPO_ROOT / "schema", repo / "schema")
     (repo / "imports" / "open_targets_open_core" / "MONDO_0001734").mkdir(parents=True)
+    (repo / "imports" / "open_targets_open_core" / "diseases.txt").write_text("MONDO_0001734\n", encoding="utf-8")
 
     stage_src = _write_v03_entry(tmp_path / "staging_src", "PMC0001099", contributor="Jane Doe")
     raw_blobs = {name: (stage_src / name).read_bytes() for name in ("paper.yaml", "experiments.yaml", "claims.yaml")}

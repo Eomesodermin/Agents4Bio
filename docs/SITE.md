@@ -8,12 +8,15 @@ styling is a first pass and will change when the front end is built.
 ## Build locally
 
 ```
-a4b build-site MONDO:0001734 \
+a4b build-site [MONDO:0001734 ...] \
   --papers-root <folder of paper entries> \
   --views-dir <folder written by compile-edges> \
   --out-dir <new folder> \
   [--include-share-alike] [--catalogue papers.csv]
 ```
+
+Disease IDs are optional in `build-site` and `export-site-data` (and `--diseases` in `web/build.py`). Left out, they
+default to the list in `imports/open_targets_open_core/diseases.txt`; `a4b diseases [--curie]` prints the validated list.
 
 Open `<out-dir>/index.html` in a browser. The output holds `index.html`, one page per disease, `robots.txt` (disallows
 everything) and, with `--catalogue`, `papers.html`. Existing files with the same names are overwritten. Each page is one
@@ -27,7 +30,7 @@ layer of every row of every part and the licence-table entry of every source, an
 `index.json` into `--out-dir`:
 
 ```
-a4b export-site-data MONDO:0001734 --papers-root <folder> --views-dir <folder> --out-dir <new folder> \
+a4b export-site-data [MONDO:0001734 ...] --papers-root <folder> --views-dir <folder> --out-dir <new folder> \
   [--include-share-alike]
 ```
 
@@ -163,7 +166,7 @@ python web/build.py --views-dir <views_dir> --papers-root papers --build-specime
 Or build the multi-page directory from an `a4b export-site-data` folder:
 
 ```
-a4b export-site-data MONDO:0001734 --papers-root papers --views-dir <views_dir> --out-dir <export_dir>
+a4b export-site-data [MONDO:0001734 ...] --papers-root papers --views-dir <views_dir> --out-dir <export_dir>
 python web/build.py --export-dir <export_dir> --out-dir web/dist
 ```
 
@@ -171,7 +174,7 @@ python web/build.py --export-dir <export_dir> --out-dir web/dist
 `github.repository == 'Harlan144/Agents4Bio'`, split into a read-only `build` job with `contents: read`, `pages: read`
 and a separate `deploy` job with `needs: build` and `pages: write`, `id-token: write`, requiring
 `Settings -> Pages -> Source: GitHub Actions` in the repository settings and never executing pull-request code). It
-verifies and reads the stored, checksummed Open Targets slice in `imports/open_targets/MONDO_0001734/` (refreshed weekly
+verifies and reads the stored, checksummed Open Targets views in `imports/open_targets_open_core/<disease>/` (refreshed weekly
 via pull request by `.github/workflows/refresh_ot_slice.yml`, with no live Open Targets API call during deploys).
 `web/build.py` writes a `.a4b_site_build` marker file into `--out-dir` and refuses to overwrite any non-empty directory
 lacking that marker, re-validates `index.json`, every `<disease>.json`, optional `claims_map.json`, and optional
@@ -182,3 +185,11 @@ format 0.3 entries exist), shows `Not available yet` wherever `a4b export-site-d
 verdict, or open queue, keeps sign-in gated behind `enable_alpha_service=False` until the alpha submit service is live,
 and validates the invented walkthrough fixture (`tests/fixtures/kan163_walkthrough_entry/`) at build time. All pages
 carry `noindex, nofollow` and `robots.txt` disallows crawlers.
+
+## Adding a disease
+
+1. Add its stored views folder `imports/open_targets_open_core/<PREFIX_0000000>/` (four files and a manifest).
+2. Add the ID, in folder form, as a line in `imports/open_targets_open_core/diseases.txt`.
+3. The list must match the folders exactly; the paper gate, `pages.yml` and the health check refuse otherwise.
+4. All listed diseases must come from the same Open Targets release. The weekly refresh workflow refreshes one disease
+   (its `OT_DISEASE` value), so a further disease needs its own refresh entry.

@@ -1809,20 +1809,18 @@ def _stage_and_check_entry(
                 view_entry(target_dir, reg=reg, repo_root=repo_root)
                 rows, years, left_out = claims_map_input(repo_root / "papers", reg)
                 claims_map(rows, years, left_out, reg)
-                ot_views_src = repo_root / "imports" / "open_targets_open_core" / "MONDO_0001734"
-                if not ot_views_src.is_dir():
-                    raise FileNotFoundError(
-                        f"missing open-core Open Targets views directory: {ot_views_src}"
-                    )
                 from a4b.compiler import materialize_open_core_views
+                from a4b.diseases import VIEWS_REL, load_disease_curies, load_disease_folders
                 from a4b.site import export_site_data
 
                 views_dir = Path(stage_tmp) / "views"
                 export_dir = Path(stage_tmp) / "export"
                 release_dir = Path(stage_tmp) / "release"
-                materialize_open_core_views(ot_views_src, views_dir)
+                materialize_open_core_views(
+                    [repo_root / VIEWS_REL / folder for folder in load_disease_folders(repo_root)], views_dir
+                )
                 export_site_data(
-                    ["MONDO:0001734"],
+                    load_disease_curies(repo_root),
                     repo_root / "papers",
                     views_dir,
                     export_dir,

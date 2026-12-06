@@ -1,4 +1,4 @@
-# Weekly refresh of the stored, checksummed open-core Open Targets views (imports/open_targets_open_core/MONDO_0001734).
+# Weekly refresh of the stored, checksummed open-core Open Targets views (imports/open_targets_open_core/<disease>, from diseases.txt).
 # Split into an unprivileged build job (contents: read) and a stdlib-only open-pr job (contents/pull-requests: write)
 # so third-party package installs never run with write tokens. Never stores raw Open Targets files in git.
 name: Refresh Open Targets slice
@@ -9,6 +9,9 @@ on:
   workflow_dispatch:
 
 permissions: {}
+
+env:
+  OT_DISEASE: MONDO_0001734
 
 concurrency:
   group: refresh-ot-slice
@@ -32,11 +35,13 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -e ".[datasets]"
+      - name: Check the disease is listed
+        run: a4b diseases | grep -Fx -- "$OT_DISEASE"
       - name: Fetch fresh Open Targets slice into temp dir (3 tries)
         run: |
           rm -rf _ot_fetch
           for attempt in 1 2 3; do
-            if python -I scripts/fetch_open_targets_slice.py MONDO_0001734 --out-root _ot_fetch --top-n 25 --evidence-per-source 25 --pause 0.25; then
+            if python -I scripts/fetch_open_targets_slice.py "$OT_DISEASE" --out-root _ot_fetch --top-n 25 --evidence-per-source 25 --pause 0.25; then
               break
             fi
             if [ "$attempt" -eq 3 ]; then
@@ -49,20 +54,20 @@ jobs:
       - id: sync
         name: Compile open_core JSON views and check for changes
         run: |
-          FETCHED_RAW="$(ls -d _ot_fetch/*/MONDO_0001734/raw | head -n 1)"
+          FETCHED_RAW="$(ls -d _ot_fetch/*/"$OT_DISEASE"/raw | head -n 1)"
           if [ -z "$FETCHED_RAW" ]; then
             echo "Fetched Open Targets raw directory missing" >&2
             exit 1
           fi
           rm -rf _ot_work
-          python -I scripts/verify_ot_slice.py "$FETCHED_RAW" --disease-id MONDO_0001734 --mode raw
-          OT_REL="$(python -I scripts/verify_ot_slice.py "$FETCHED_RAW" --disease-id MONDO_0001734 --mode raw --json | python -I -c 'import json,sys; print(json.load(sys.stdin)["release"])')"
+          python -I scripts/verify_ot_slice.py "$FETCHED_RAW" --disease-id "$OT_DISEASE" --mode raw
+          OT_REL="$(python -I scripts/verify_ot_slice.py "$FETCHED_RAW" --disease-id "$OT_DISEASE" --mode raw --json | python -I -c 'import json,sys; print(json.load(sys.stdin)["release"])')"
           a4b ot-build-tables "$FETCHED_RAW" --out-dir _ot_work/tables
           a4b compile-edges --tables-dir _ot_work/tables --out-dir _ot_work/views --combine open_core
-          a4b ot-export-open-core-views --views-dir _ot_work/views --out-dir _ot_work/open_core_json --disease-id MONDO_0001734 --release "$OT_REL"
-          python -I scripts/verify_ot_slice.py imports/open_targets_open_core/MONDO_0001734 \
+          a4b ot-export-open-core-views --views-dir _ot_work/views --out-dir _ot_work/open_core_json --disease-id "$OT_DISEASE" --release "$OT_REL"
+          python -I scripts/verify_ot_slice.py "imports/open_targets_open_core/$OT_DISEASE" \
             --sync-from _ot_work/open_core_json \
-            --disease-id MONDO_0001734 \
+            --disease-id "$OT_DISEASE" \
             --mode views \
             --github-output "$GITHUB_OUTPUT"
           rm -rf _ot_fetch _ot_work
@@ -71,7 +76,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: open-core-views-bundle
-          path: imports/open_targets_open_core/MONDO_0001734/
+          path: imports/open_targets_open_core/${{ env.OT_DISEASE }}/
           if-no-files-found: error
           retention-days: 1
 
@@ -96,20 +101,20 @@ jobs:
           path: _open_core_bundle
       - name: Verify and sync open-core views (stdlib-only) and check path leaks
         run: |
-          python -I scripts/verify_ot_slice.py _open_core_bundle --disease-id MONDO_0001734 --mode views
-          python -I scripts/verify_ot_slice.py imports/open_targets_open_core/MONDO_0001734 \
+          python -I scripts/verify_ot_slice.py _open_core_bundle --disease-id "$OT_DISEASE" --mode views
+          python -I scripts/verify_ot_slice.py "imports/open_targets_open_core/$OT_DISEASE" \
             --sync-from _open_core_bundle \
-            --disease-id MONDO_0001734 \
+            --disease-id "$OT_DISEASE" \
             --mode views
           rm -rf _open_core_bundle
-          python -I scripts/check_path_leaks.py imports/open_targets_open_core/MONDO_0001734 --fail-on-unlisted-skips
+          python -I scripts/check_path_leaks.py "imports/open_targets_open_core/$OT_DISEASE" --fail-on-unlisted-skips
       - name: Open or update pull request when views changed
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           OT_RELEASE: ${{ needs.build.outputs.release }}
         run: |
-          BRANCH="chore/refresh-ot-slice-MONDO_0001734"
+          BRANCH="chore/refresh-ot-slice-${OT_DISEASE}"
           if [ "$BRANCH" = "main" ]; then
             echo "Refusing to push directly to main" >&2
             exit 1
@@ -117,19 +122,19 @@ jobs:
           git -c core.hooksPath=/dev/null config user.name "github-actions[bot]"
           git -c core.hooksPath=/dev/null config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git -c core.hooksPath=/dev/null checkout -B "$BRANCH"
-          git -c core.hooksPath=/dev/null add imports/open_targets_open_core/MONDO_0001734
+          git -c core.hooksPath=/dev/null add "imports/open_targets_open_core/$OT_DISEASE"
           if git -c core.hooksPath=/dev/null diff --cached --quiet; then
             echo "No staged changes to commit."
             exit 0
           fi
-          git -c core.hooksPath=/dev/null commit --no-verify -m "Refresh Open Targets MONDO_0001734 open-core views (${OT_RELEASE})"
+          git -c core.hooksPath=/dev/null commit --no-verify -m "Refresh Open Targets ${OT_DISEASE} open-core views (${OT_RELEASE})"
           AUTH_HEADER="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git -c core.hooksPath=/dev/null -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH_HEADER}" \
             fetch origin "$BRANCH" || true
           git -c core.hooksPath=/dev/null -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH_HEADER}" \
             push --force-with-lease origin "HEAD:refs/heads/${BRANCH}"
-          TITLE="Refresh Open Targets MONDO_0001734 open-core views (release ${OT_RELEASE})"
-          BODY="Automated weekly refresh of the stored, checksummed open-core Open Targets views under \`imports/open_targets_open_core/MONDO_0001734/\` (release \`${OT_RELEASE}\`, verified with \`scripts/verify_ot_slice.py --mode views\`; no raw Open Targets files stored)."
+          TITLE="Refresh Open Targets ${OT_DISEASE} open-core views (release ${OT_RELEASE})"
+          BODY="Automated weekly refresh of the stored, checksummed open-core Open Targets views under \`imports/open_targets_open_core/${OT_DISEASE}/\` (release \`${OT_RELEASE}\`, verified with \`scripts/verify_ot_slice.py --mode views\`; no raw Open Targets files stored)."
           EXISTING_PR="$(gh pr list --repo "$GH_REPO" --state open --head "$BRANCH" --base main --json number --jq '.[0].number // empty')"
           if [ -n "$EXISTING_PR" ]; then
             gh pr edit "$EXISTING_PR" --repo "$GH_REPO" --title "$TITLE" --body "$BODY"

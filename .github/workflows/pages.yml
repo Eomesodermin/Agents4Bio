@@ -41,13 +41,26 @@ jobs:
           path: registry/build/registry_v1.sqlite
           key: a4b-registry-${{ hashFiles('registry/registry_v1_*.gz', 'registry/species/*.tsv.gz', 'registry/seed_terms.yaml', 'src/a4b/registry.py') }}
       - name: Verify stored open-core Open Targets views checksums
-        run: python -I scripts/verify_ot_slice.py imports/open_targets_open_core/MONDO_0001734 --disease-id MONDO_0001734 --mode views
+        run: |
+          DISEASES="$(a4b diseases)"
+          mapfile -t FOLDERS <<<"$DISEASES"
+          for d in "${FOLDERS[@]}"; do
+            python -I scripts/verify_ot_slice.py "imports/open_targets_open_core/$d" --disease-id "$d" --mode views
+          done
       - name: Materialize open-core Open Targets edge views and run a4b export-site-data
         env:
           GH_REPO: ${{ github.repository }}
         run: |
-          a4b ot-materialize-views imports/open_targets_open_core/MONDO_0001734 --out-dir _site_work/views
-          a4b export-site-data MONDO:0001734 --papers-root papers --views-dir _site_work/views --out-dir _site_work/export --release-dir _site_work/release --github-repo "$GH_REPO"
+          DISEASES="$(a4b diseases)"
+          CURIE_LIST="$(a4b diseases --curie)"
+          mapfile -t FOLDERS <<<"$DISEASES"
+          mapfile -t CURIES <<<"$CURIE_LIST"
+          SRC_DIRS=()
+          for d in "${FOLDERS[@]}"; do
+            SRC_DIRS+=("imports/open_targets_open_core/$d")
+          done
+          a4b ot-materialize-views "${SRC_DIRS[@]}" --out-dir _site_work/views
+          a4b export-site-data "${CURIES[@]}" --papers-root papers --views-dir _site_work/views --out-dir _site_work/export --release-dir _site_work/release --github-repo "$GH_REPO"
       - name: Count open non-stale draft PRs
         env:
           GH_REPO: ${{ github.repository }}

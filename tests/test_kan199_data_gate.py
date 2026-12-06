@@ -918,6 +918,7 @@ def test_stage_and_check_entry_ordering_leak_counts_and_not_checked(
     monkeypatch.setattr(site_mod, "claims_map_input", lambda *a, **kw: ([], [], []))
     monkeypatch.setattr(site_mod, "claims_map", lambda *a, **kw: {})
     (repo / "imports" / "open_targets_open_core" / "MONDO_0001734").mkdir(parents=True)
+    (repo / "imports" / "open_targets_open_core" / "diseases.txt").write_text("MONDO_0001734\n", encoding="utf-8")
     import a4b.compiler as compiler_mod
 
     monkeypatch.setattr(compiler_mod, "materialize_open_core_views", lambda *a, **kw: None)
@@ -1227,6 +1228,7 @@ def test_soft_limits_and_stage_env_allowlist_for_check_data_and_leak_scan(
     monkeypatch.setattr(site_mod, "claims_map_input", lambda *a, **kw: ([], [], []))
     monkeypatch.setattr(site_mod, "claims_map", lambda *a, **kw: {})
     (repo / "imports" / "open_targets_open_core" / "MONDO_0001734").mkdir(parents=True)
+    (repo / "imports" / "open_targets_open_core" / "diseases.txt").write_text("MONDO_0001734\n", encoding="utf-8")
     import a4b.compiler as compiler_mod
 
     monkeypatch.setattr(compiler_mod, "materialize_open_core_views", lambda *a, **kw: None)
