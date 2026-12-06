@@ -1,0 +1,197 @@
+data_schema_version: '0.1'
+paper_id: PMC4041451
+a4b_version: 0.1.0
+registry_version: 2026.12.ensembl-verified-v0.2
+environment:
+  python: 3.13.5
+  pandas: 2.3.1
+  openpyxl: 3.1.5
+  numpy: 2.3.1
+provenance:
+  contributor: Harlan144
+  contributor_id: 27825556
+  agent: antigravity
+  model: gemini-3.1-pro
+  submitted_at: '2026-12-06T05:13:00Z'
+skipped_method_performance_claims: 0
+tables:
+- table_id: TableS6_TSC2_up_CloneP
+  stage: author_table_only
+  context_id: ctx_kb_tsc2_oe
+  experiment_id: P4041451.e04
+  taxon: NCBITaxon:9606
+  feature_namespace: gene_symbol
+  source:
+    kind: pmc_supplement
+    source_uri: https://pmc-oa-opendata.s3.amazonaws.com/PMC4041451.1/supp_gku278_nar-03278-v-2013-File016.xlsx
+    supplement_filename: supp_gku278_nar-03278-v-2013-File016.xlsx
+    repository: null
+    accession: null
+    listed_in_section: null
+    archive_member: null
+    sheet: Sheet1
+    cell_range: B6:F26
+    encoding: null
+    decimal_separator: .
+  columns:
+    feature: Gene
+    effect_metric: log2FC
+    effect_value: Clone P  (fold change)
+    se: null
+    p_value: Clone P (p-value)
+    p_adjust: null
+    author_hit_flag: null
+  row_filters:
+    drop_blank_feature: true
+    duplicate_feature_policy: error
+  low_mapping_reason: null
+  input:
+    bytes: 250588
+    sha256: a367d45b11a38dbcf7445e939b1c58d182357cb2191684e8861644e2a39522ed
+    archive_member_sha256: null
+  output_fingerprint:
+    canonical_format: a4b_canonical_tsv_v1
+    float_sigfigs: 8
+    total_source_rows: 20
+    emitted_rows: 20
+    mapped_feature_rows: 20
+    mapping_rate: 1.0
+    sha256: 072229f5c64a5d82bdc9426b5123a4b658c35a77541a9685c85efdc89a37a48c
+    claim_evidence_sha256: 2a3a1e7b6a9661e085fb1307867179635998c981457faaaed49be18c2c15789f
+    top_unclaimed_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  exclusions_summary:
+    total_excluded: 0
+    by_reason:
+      unmapped_feature: 0
+      non_finite_effect: 0
+      non_finite_p: 0
+      excel_date_mangled_feature: 0
+      duplicate_feature: 0
+      parse_error: 0
+  claim_evidence:
+  - claim_id: P4041451.c07
+    link_type: same_experiment
+    variable_match: exact
+    context_match: exact
+    modality_match: same
+    feature_id: ENSG00000047617
+    feature_label: ANO2
+    effect_metric: log2FC
+    effect_value: 3.67
+    se: null
+    p_value: 0.013904903552674147
+    p_adjust: null
+    direction_agreement: agrees
+    source_row_index: 5
+  - claim_id: P4041451.c08
+    link_type: same_experiment
+    variable_match: exact
+    context_match: exact
+    modality_match: same
+    feature_id: ENSG00000141639
+    feature_label: MAPK4
+    effect_metric: log2FC
+    effect_value: 2.29
+    se: null
+    p_value: 0.017898455661804518
+    p_adjust: null
+    direction_agreement: agrees
+    source_row_index: 10
+  - claim_id: P4041451.c10
+    link_type: same_experiment
+    variable_match: exact
+    context_match: exact
+    modality_match: same
+    feature_id: ENSG00000131711
+    feature_label: MAP1B
+    effect_metric: log2FC
+    effect_value: 1.93
+    se: null
+    p_value: 0.023566005600172982
+    p_adjust: null
+    direction_agreement: agrees
+    source_row_index: 13
+  top_unclaimed: []
+- table_id: TableS7_TSC2_down_CloneP
+  stage: author_table_only
+  context_id: ctx_kb_tsc2_oe
+  experiment_id: P4041451.e04
+  taxon: NCBITaxon:9606
+  feature_namespace: gene_symbol
+  source:
+    kind: pmc_supplement
+    source_uri: https://pmc-oa-opendata.s3.amazonaws.com/PMC4041451.1/supp_gku278_nar-03278-v-2013-File016.xlsx
+    supplement_filename: supp_gku278_nar-03278-v-2013-File016.xlsx
+    repository: null
+    accession: null
+    listed_in_section: null
+    archive_member: null
+    sheet: Sheet1
+    cell_range: B32:F52
+    encoding: null
+    decimal_separator: .
+  columns:
+    feature: Gene
+    effect_metric: log2FC
+    effect_value: Clone P (fold change)
+    se: null
+    p_value: Clone P (p-value)
+    p_adjust: null
+    author_hit_flag: null
+  row_filters:
+    drop_blank_feature: true
+    duplicate_feature_policy: error
+  low_mapping_reason: null
+  input:
+    bytes: 250588
+    sha256: a367d45b11a38dbcf7445e939b1c58d182357cb2191684e8861644e2a39522ed
+    archive_member_sha256: null
+  output_fingerprint:
+    canonical_format: a4b_canonical_tsv_v1
+    float_sigfigs: 8
+    total_source_rows: 20
+    emitted_rows: 19
+    mapped_feature_rows: 19
+    mapping_rate: 0.95
+    sha256: 86b7a035561c008466ed20ea0a915c5e244d3e1abb80ad7d4876c1e6d7660f7b
+    claim_evidence_sha256: a1053fb5c31ec4789766d834946232daa2fc88e3cb1879fcb93bc90b6a57885d
+    top_unclaimed_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  exclusions_summary:
+    total_excluded: 1
+    by_reason:
+      unmapped_feature: 1
+      non_finite_effect: 0
+      non_finite_p: 0
+      excel_date_mangled_feature: 0
+      duplicate_feature: 0
+      parse_error: 0
+  claim_evidence:
+  - claim_id: P4041451.c06
+    link_type: same_experiment
+    variable_match: exact
+    context_match: exact
+    modality_match: same
+    feature_id: ENSG00000124882
+    feature_label: EREG
+    effect_metric: log2FC
+    effect_value: -4.75
+    se: null
+    p_value: 0.03535542
+    p_adjust: null
+    direction_agreement: agrees
+    source_row_index: 1
+  - claim_id: P4041451.c09
+    link_type: same_experiment
+    variable_match: exact
+    context_match: exact
+    modality_match: same
+    feature_id: ENSG00000214049
+    feature_label: UCA1
+    effect_metric: log2FC
+    effect_value: -3.14
+    se: null
+    p_value: 0.011227116706471358
+    p_adjust: null
+    direction_agreement: agrees
+    source_row_index: 4
+  top_unclaimed: []

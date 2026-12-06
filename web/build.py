@@ -1564,14 +1564,37 @@ def _safe_entry_dir(papers_root: Path, resolved_root: Path, entry_rel: str | Non
     return cur
 
 
+def _count_figure_papers(depth_counts: dict[str, int] | None) -> int:
+    if not depth_counts:
+        return 0
+    return sum(int(depth_counts.get(k, 0)) for k in DEPTH_LABELS if "Figures" in k)
+
+
+DEPTH_LABELS = (
+    "Text + Figures + Data (Reproduced)",
+    "Text + Data (Reproduced)",
+    "Text + Figures + Data",
+    "Text + Data",
+    "Text + Figures",
+    "Text",
+)
+
+
 def _load_papers_metadata(
     export: dict[str, Any],
     papers_root: Path | None,
     repo_root: Path,
 ) -> dict[str, Any]:
-    """Safely inspect `claims.yaml` (`rests_on`) and `paper.yaml` (`provenance`) for validated exported papers."""
+    """Safely inspect `claims.yaml` (`rests_on`), `paper.yaml` (`provenance`), and `data.yaml` for validated exported papers."""
     _ensure_src_on_path(repo_root)
+    from a4b.data_tables import check_data_entry
     from a4b.schema_v02 import safe_yaml_load
+
+    schema_root = (
+        repo_root
+        if (repo_root / "schema" / "data_v0.1" / "data.schema.json").is_file()
+        else _repo_root()
+    )
 
     paper_refs: dict[str, dict[str, Any]] = {}
     for p in export.get("papers", []):
@@ -1605,7 +1628,7 @@ def _load_papers_metadata(
     by_paper: dict[str, dict[str, Any]] = {}
     unreadable_entries: list[dict[str, str]] = []
     overall = {
-        "depth_counts": {"Text + Figures": 0, "Text": 0},
+        "depth_counts": {k: 0 for k in DEPTH_LABELS},
         "provenance_papers": 0,
         "model_counts": {m: 0 for m in MODEL_FAMILIES},
         "agent_counts": {a: 0 for a in AGENT_TOOLS},
@@ -1617,7 +1640,7 @@ def _load_papers_metadata(
         return by_contributor_cf.setdefault(
             name.casefold(),
             {
-                "depth_counts": {"Text + Figures": 0, "Text": 0},
+                "depth_counts": {k: 0 for k in DEPTH_LABELS},
                 "provenance_papers": 0,
                 "model_counts": {m: 0 for m in MODEL_FAMILIES},
                 "agent_counts": {a: 0 for a in AGENT_TOOLS},
@@ -1679,6 +1702,19 @@ def _load_papers_metadata(
                             else:
                                 entry_errors.append({"paper_id": pid, "file": "paper.yaml", "reason": "invalid_structure"})
 
+                data_path = entry_dir / "data.yaml"
+                if data_path.exists() or data_path.is_symlink():
+                    dres = check_data_entry(entry_dir, verify_sources=False, repo_root=schema_root)
+                    if not dres.get("passed"):
+                        entry_errors.append({"paper_id": pid, "file": "data.yaml", "reason": "invalid_data"})
+                    else:
+                        statuses = [str(v.get("status") or "") for v in (dres.get("verification_status") or {}).values()]
+                        if statuses and "disputed" not in statuses:
+                            if all(s in ("reproduced", "audited") for s in statuses):
+                                depth = f"{depth} + Data (Reproduced)"
+                            else:
+                                depth = f"{depth} + Data"
+
         by_paper[pid] = {
             "depth": depth,
             "has_provenance": has_provenance,
@@ -1728,16 +1764,31 @@ def _render_unreadable_metadata_notice(unreadable_entries: list[dict[str, str]] 
 
 
 def _render_depth_badge(depth: str) -> str:
-    """Render subtle extraction depth badge (`Text` or `Text + Figures` only)."""
+    """Render extraction depth badge (`Text`, `Text + Figures`, `+ Data`, or `+ Data (Reproduced)`)."""
+    if "(Reproduced)" in depth:
+        return f'<span class="depth-badge is-data-reproduced">{e(depth)}</span>'
+    if "+ Data" in depth:
+        return f'<span class="depth-badge is-data">{e(depth)}</span>'
     if depth == "Text + Figures":
         return '<span class="depth-badge is-figures">Text + Figures</span>'
     return '<span class="depth-badge is-text">Text</span>'
 
 
 def _depth_summary_text(depth_counts: dict[str, int]) -> str:
+    n_repro = int(depth_counts.get("Text + Figures + Data (Reproduced)", 0)) + int(depth_counts.get("Text + Data (Reproduced)", 0))
+    n_data = int(depth_counts.get("Text + Figures + Data", 0)) + int(depth_counts.get("Text + Data", 0))
     n_fig = int(depth_counts.get("Text + Figures", 0))
     n_txt = int(depth_counts.get("Text", 0))
-    return f"{n_fig:,} Text + Figures &middot; {n_txt:,} Text"
+    if n_repro == 0 and n_data == 0:
+        return f"{n_fig:,} Text + Figures &middot; {n_txt:,} Text"
+    parts: list[str] = []
+    if n_repro > 0:
+        parts.append(f"{n_repro:,} + Data (Reproduced)")
+    if n_data > 0:
+        parts.append(f"{n_data:,} + Data")
+    parts.append(f"{n_fig:,} Text + Figures")
+    parts.append(f"{n_txt:,} Text")
+    return " &middot; ".join(parts)
 
 
 def _staged_milestone_state(n_papers: int) -> dict[str, Any]:
@@ -3621,7 +3672,7 @@ def _render_points_body(
     overall_meta = papers_meta.get("overall") if papers_meta else None
     by_cf = papers_meta.get("by_contributor_cf", {}) if papers_meta else {}
     figure_counts_by_cf = {
-        cf: int(cb["depth_counts"].get("Text + Figures", 0))
+        cf: _count_figure_papers(cb["depth_counts"])
         for cf, cb in by_cf.items()
     }
     return f"""
@@ -3751,7 +3802,7 @@ def _render_contributor_body(
     papers_meta_by_id: dict[str, dict[str, Any]] | None = None,
 ) -> str:
     clean_repo = github_repo.strip() if GITHUB_REPO_RE.fullmatch((github_repo or "").strip()) else ""
-    n_fig_papers = int(contrib_meta["depth_counts"].get("Text + Figures", 0)) if contrib_meta else 0
+    n_fig_papers = _count_figure_papers(contrib_meta["depth_counts"]) if contrib_meta else 0
     awards = _contributor_awards(n_papers, n_points, rank, n_figure_papers=n_fig_papers)
     n_earned = sum(1 for a in awards if a["earned"])
     awards_cards = []
@@ -4976,7 +5027,7 @@ def build_first_slice(
     papers_meta = _load_papers_metadata(export, resolved_papers_dir, root)
     timeline = _collect_cumulative_timeline(export, resolved_papers_dir)
     figure_counts_by_cf = {
-        cf: int(cb["depth_counts"].get("Text + Figures", 0))
+        cf: _count_figure_papers(cb["depth_counts"])
         for cf, cb in papers_meta["by_contributor_cf"].items()
     }
 

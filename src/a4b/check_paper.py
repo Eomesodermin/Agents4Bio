@@ -77,13 +77,55 @@ def _file_problem(path: Path) -> str | None:
     return None
 
 
+def _reproductions_problems(folder: Path, repro_dir: Path) -> list[str]:
+    """Validate optional `reproductions/` subfolder beside `data.yaml`: regular `.yaml` files only."""
+    problems: list[str] = []
+    data_path = folder / "data.yaml"
+    try:
+        data_mode = os.lstat(data_path).st_mode
+    except FileNotFoundError:
+        problems.append("reproductions: folder is only allowed alongside data.yaml")
+    except OSError as exc:
+        problems.append(f"reproductions: cannot check data.yaml ({exc.strerror})")
+    else:
+        if stat.S_ISLNK(data_mode) or not stat.S_ISREG(data_mode):
+            problems.append("reproductions: folder is only allowed alongside a regular data.yaml file")
+
+    try:
+        children = sorted(os.listdir(repro_dir))
+    except OSError as exc:
+        return problems + [f"reproductions: cannot be read ({exc.strerror})"]
+
+    for child_name in children:
+        cpath = repro_dir / child_name
+        try:
+            cmode = os.lstat(cpath).st_mode
+        except OSError as exc:
+            problems.append(f"reproductions/{child_name}: cannot be read ({exc.strerror})")
+            continue
+        if stat.S_ISLNK(cmode):
+            problems.append(f"reproductions/{child_name}: is a symbolic link, not a regular .yaml file")
+        elif stat.S_ISDIR(cmode):
+            problems.append(f"reproductions/{child_name}: is a folder, not a regular .yaml file")
+        elif not stat.S_ISREG(cmode):
+            problems.append(f"reproductions/{child_name}: is not a regular .yaml file")
+        elif child_name.startswith(".") or not child_name.endswith(".yaml"):
+            problems.append(f"reproductions/{child_name}: must be a plain <contributor>.yaml file")
+    return problems
+
+
 def _extra_entries(folder: Path) -> list[str]:
-    """One refusal for each file, folder or link in a version 0.2 entry folder that is not an entry file."""
+    """One refusal for each file, folder or link in a version 0.2/0.3 entry folder that is not an entry file or Stage-1 data artifact."""
     problems = []
     for name in sorted(os.listdir(folder)):
         if name in ENTRY_FILE_NAMES:
             continue
         mode = os.lstat(folder / name).st_mode
+        if name == "data.yaml" and not stat.S_ISLNK(mode) and stat.S_ISREG(mode):
+            continue
+        if name == "reproductions" and not stat.S_ISLNK(mode) and stat.S_ISDIR(mode):
+            problems.extend(_reproductions_problems(folder, folder / name))
+            continue
         kind = "a symbolic link" if stat.S_ISLNK(mode) else "a folder" if stat.S_ISDIR(mode) else "a file"
         problems.append(f"{name}: {kind} that is not an entry file; an entry folder holds only {ENTRY_FILES_TEXT}")
     return problems
@@ -141,11 +183,21 @@ def _refuse(problems: list[str], as_json: bool) -> int:
 def _check_v02(parser: paper_check_v02._Parser, args: Any, folder: Path, paper: dict[str, Any]) -> int:
     if args.trusted_text_dir is not None:
         parser.error("--trusted-text-dir is for a format 0.1 entry; give a format 0.2 entry's text with --text FILE")
-    problems = _extra_entries(folder) + [p for name in ENTRY_FILE_NAMES if (p := _file_problem(folder / name))]
+    problems = _extra_entries(folder) + [
+        p for name in (*ENTRY_FILE_NAMES, "data.yaml") if (p := _file_problem(folder / name))
+    ]
     if layout := _layout_problem(folder, paper):
         problems.append(layout)
     if problems:
         return _refuse(problems, args.json)
+    data_path = folder / "data.yaml"
+    if data_path.is_file() and not data_path.is_symlink():
+        from a4b.data_tables import check_data_entry
+
+        dres = check_data_entry(folder, verify_sources=False)
+        if not dres.get("passed"):
+            data_errs = [f"data: {err}" for err in (dres.get("errors") or [])] or ["data: data.yaml failed check-data"]
+            return _refuse(data_errs, args.json)
     forward = [] if args.text is None else [f"--text={args.text}"]
     if args.no_fetch:
         forward.append("--no-fetch")

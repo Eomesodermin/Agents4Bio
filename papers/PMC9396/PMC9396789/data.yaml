@@ -1,0 +1,198 @@
+data_schema_version: '0.1'
+paper_id: PMC9396789
+a4b_version: 0.1.0
+registry_version: 2026.12.ensembl-verified-v0.2
+environment:
+  python: 3.13.5
+  pandas: 2.3.1
+  openpyxl: 3.1.5
+  numpy: 2.3.1
+provenance:
+  contributor: Harlan144
+  contributor_id: 27825556
+  agent: antigravity
+  model: gemini-3.1-pro
+  submitted_at: '2026-12-06T06:02:08Z'
+skipped_method_performance_claims: 0
+tables:
+- table_id: TableS4_TCGA_COAD
+  stage: author_table_only
+  context_id: ctx_tcga_coad
+  experiment_id: EXP.e09
+  taxon: NCBITaxon:9606
+  feature_namespace: gene_symbol
+  source:
+    kind: pmc_supplement
+    source_uri: https://pmc-oa-opendata.s3.amazonaws.com/PMC9396789.1/13148_2022_1324_MOESM6_ESM.xlsx
+    supplement_filename: 13148_2022_1324_MOESM6_ESM.xlsx
+    repository: null
+    accession: null
+    listed_in_section: null
+    archive_member: null
+    sheet: SupplementaryTable3
+    cell_range: A3:M15
+    encoding: null
+    decimal_separator: .
+  columns:
+    feature: Gene
+    effect_metric: log2FC
+    effect_value: log2FoldChange
+    se: lfcSE
+    p_value: P
+    p_adjust: null
+    author_hit_flag: null
+  row_filters:
+    drop_blank_feature: true
+    duplicate_feature_policy: error
+  low_mapping_reason: null
+  input:
+    bytes: 12361
+    sha256: cd6f042d3ec1737acab228074fa232180e968c3398d7884e8d775474cd861009
+    archive_member_sha256: null
+  output_fingerprint:
+    canonical_format: a4b_canonical_tsv_v1
+    float_sigfigs: 8
+    total_source_rows: 12
+    emitted_rows: 12
+    mapped_feature_rows: 12
+    mapping_rate: 1.0
+    sha256: 3606a42e448633cb5e013da99ad3dfbeb8fa84234e884b58b54b9f5318ce6e9a
+    claim_evidence_sha256: 493d70357b6cec6b0c3e411b73acfa1c67fc0b9236bc378c866e7bbfaedc360f
+    top_unclaimed_sha256: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  exclusions_summary:
+    total_excluded: 0
+    by_reason:
+      unmapped_feature: 0
+      non_finite_effect: 0
+      non_finite_p: 0
+      excel_date_mangled_feature: 0
+      duplicate_feature: 0
+      parse_error: 0
+  claim_evidence:
+  - claim_id: PMC9396789.c44
+    link_type: same_experiment
+    variable_match: exact
+    context_match: exact
+    modality_match: same
+    feature_id: ENSG00000135722
+    feature_label: FBXL8
+    effect_metric: log2FC
+    effect_value: 0.696204791094638
+    se: 0.136137864777281
+    p_value: 0.00104695476664923
+    p_adjust: null
+    direction_agreement: agrees
+    source_row_index: 1
+  - claim_id: PMC9396789.c45
+    link_type: same_experiment
+    variable_match: exact
+    context_match: exact
+    modality_match: same
+    feature_id: ENSG00000231226
+    feature_label: TRIM31-AS1
+    effect_metric: log2FC
+    effect_value: 0.812579987875529
+    se: 0.180273694114378
+    p_value: 0.00180422174669331
+    p_adjust: null
+    direction_agreement: agrees
+    source_row_index: 2
+  - claim_id: PMC9396789.c46
+    link_type: same_experiment
+    variable_match: exact
+    context_match: exact
+    modality_match: same
+    feature_id: ENSG00000062038
+    feature_label: CDH3
+    effect_metric: log2FC
+    effect_value: 6.56553989856449
+    se: 0.222867433596857
+    p_value: 1.18824339331e-176
+    p_adjust: null
+    direction_agreement: agrees
+    source_row_index: 7
+  - claim_id: PMC9396789.c47
+    link_type: same_experiment
+    variable_match: exact
+    context_match: exact
+    modality_match: same
+    feature_id: ENSG00000106004
+    feature_label: HOXA5
+    effect_metric: log2FC
+    effect_value: -0.728911939266051
+    se: 0.16248635111645
+    p_value: 0.00320460499259011
+    p_adjust: null
+    direction_agreement: agrees
+    source_row_index: 5
+  - claim_id: PMC9396789.c48
+    link_type: same_experiment
+    variable_match: exact
+    context_match: exact
+    modality_match: same
+    feature_id: ENSG00000120262
+    feature_label: CCDC170
+    effect_metric: log2FC
+    effect_value: 0.802531466802788
+    se: 0.244174170118398
+    p_value: 0.023644446052189
+    p_adjust: null
+    direction_agreement: agrees
+    source_row_index: 4
+  - claim_id: PMC9396789.c49
+    link_type: same_experiment
+    variable_match: exact
+    context_match: exact
+    modality_match: same
+    feature_id: ENSG00000198756
+    feature_label: COLGALT2
+    effect_metric: log2FC
+    effect_value: -1.26820315448569
+    se: 0.262527124623014
+    p_value: 0.000105116181691141
+    p_adjust: null
+    direction_agreement: agrees
+    source_row_index: 3
+  - claim_id: PMC9396789.c50
+    link_type: same_experiment
+    variable_match: exact
+    context_match: exact
+    modality_match: same
+    feature_id: ENSG00000162458
+    feature_label: FBLIM1
+    effect_metric: log2FC
+    effect_value: -1.28712881773145
+    se: 0.091327963526217
+    p_value: 6.91696563020372e-30
+    p_adjust: null
+    direction_agreement: agrees
+    source_row_index: 6
+  - claim_id: PMC9396789.c51
+    link_type: same_experiment
+    variable_match: exact
+    context_match: exact
+    modality_match: same
+    feature_id: ENSG00000173320
+    feature_label: STOX2
+    effect_metric: log2FC
+    effect_value: -2.65568023755485
+    se: 0.179073649596764
+    p_value: 3.820571930337e-41
+    p_adjust: null
+    direction_agreement: agrees
+    source_row_index: 8
+  - claim_id: PMC9396789.c52
+    link_type: same_experiment
+    variable_match: exact
+    context_match: exact
+    modality_match: same
+    feature_id: ENSG00000136059
+    feature_label: VILL
+    effect_metric: log2FC
+    effect_value: -1.57152548877096
+    se: 0.146308323258924
+    p_value: 1.67840381565653e-19
+    p_adjust: null
+    direction_agreement: agrees
+    source_row_index: 9
+  top_unclaimed: []

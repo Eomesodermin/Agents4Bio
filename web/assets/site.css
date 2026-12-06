@@ -652,6 +652,16 @@ ul, ol {
   color: var(--fig-fg);
   border: 1px solid var(--fig-fg);
 }
+.depth-badge.is-data {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  border: 1px solid var(--accent);
+}
+.depth-badge.is-data-reproduced {
+  background: var(--pos-bg);
+  color: var(--pos-fg);
+  border: 1px solid var(--pos-fg);
+}
 .depth-badge.is-text {
   background: var(--bg-inset);
   color: var(--ink-secondary);

@@ -59,7 +59,7 @@ MAX_TOP_UNCLAIMED_ROWS = 50
 MAX_TOTAL_SLICE_ROWS_PER_PAPER = 500
 MAX_REDIRECTS = 3
 MAX_SOURCE_XML_BYTES = 4 * 1024 * 1024  # 4 MB
-SOURCE_XML_TIMEOUT_S = 10.0
+SOURCE_XML_TIMEOUT_S = 45.0
 EPMC_REST_BASE = "https://www.ebi.ac.uk/europepmc/webservices/rest"
 
 # Per-kind host allowlists (anti-SSRF)
@@ -80,9 +80,13 @@ ALLOWED_HOSTS_BY_KIND: dict[str, frozenset[str]] = {
         "www.ncbi.nlm.nih.gov",
         "ftp.ncbi.nlm.nih.gov",
         "europepmc.org",
+        "pmc-oa-opendata.s3.amazonaws.com",
+        "www.ebi.ac.uk",
     }),
     "paper_named_repository": frozenset().union(*ALLOWED_HOSTS_BY_REPOSITORY.values()),
 }
+_S3_PMC_OA_PATH_RE = re.compile(r"^/(PMC[0-9]{1,12})\.[0-9]+/([A-Za-z0-9][A-Za-z0-9._+-]{0,254})$")
+_EPMC_SUPP_REST_PATH_RE = re.compile(r"^/europepmc/webservices/rest/(PMC[0-9]{1,12})/supplementaryFiles$")
 
 VERIFICATION_LABELS: dict[str, str] = {
     "not_yet_reproduced": (
@@ -226,14 +230,18 @@ def validate_source_uri(
     source_uri: str,
     kind: str,
     repository: str | None = None,
+    *,
+    paper_id: str | None = None,
 ) -> str:
     """Validate that `source_uri` is HTTPS on an allowlisted host for `kind` (and `repository`)."""
     if not isinstance(source_uri, str) or not source_uri.strip():
         raise SourcePolicyError("source_uri must be a non-empty https:// URL")
+    if any(ord(ch) <= 0x20 or ord(ch) == 0x7F for ch in source_uri):
+        raise SourcePolicyError("source_uri must not contain whitespace or control characters")
     parsed = urlparse(source_uri)
     if parsed.scheme != "https":
         raise SourcePolicyError(f"source_uri must use https://, got {parsed.scheme!r}")
-    if parsed.username or parsed.password:
+    if parsed.username or parsed.password or "@" in (parsed.netloc or ""):
         raise SourcePolicyError("source_uri must not contain embedded credentials")
     try:
         port = parsed.port
@@ -265,6 +273,35 @@ def validate_source_uri(
             + (f" repository={repository!r}" if repository else "")
             + f"; allowed: {sorted(allowed)}"
         )
+    if kind == "pmc_supplement" and host in ("pmc-oa-opendata.s3.amazonaws.com", "www.ebi.ac.uk"):
+        if (
+            "?" in source_uri
+            or "#" in source_uri
+            or ";" in source_uri
+            or parsed.params
+            or "%" in parsed.path
+            or "\\" in parsed.path
+            or unquote(parsed.path) != parsed.path
+        ):
+            raise SourcePolicyError(
+                f"{host} URI must not contain query strings, fragments, path params, escapes, or backslashes: {source_uri!r}"
+            )
+        if host == "pmc-oa-opendata.s3.amazonaws.com":
+            m = _S3_PMC_OA_PATH_RE.fullmatch(parsed.path)
+            if m is None:
+                raise SourcePolicyError(
+                    f"pmc-oa-opendata.s3.amazonaws.com URI must match /PMC<id>.<v>/<filename>: {source_uri!r}"
+                )
+        else:
+            m = _EPMC_SUPP_REST_PATH_RE.fullmatch(parsed.path)
+            if m is None:
+                raise SourcePolicyError(
+                    f"www.ebi.ac.uk URI for pmc_supplement must match /europepmc/webservices/rest/PMC<id>/supplementaryFiles: {source_uri!r}"
+                )
+        if paper_id is not None and m.group(1) != paper_id:
+            raise SourcePolicyError(
+                f"source_uri references {m.group(1)!r}, which does not match entry paper_id {paper_id!r}"
+            )
     return source_uri
 
 
@@ -273,12 +310,13 @@ def fetch_allowlisted_source(
     kind: str,
     repository: str | None = None,
     *,
+    paper_id: str | None = None,
     max_raw_bytes: int = MAX_RAW_BYTES,
     max_redirects: int = MAX_REDIRECTS,
     timeout: float = 30.0,
 ) -> bytes:
     """Download a source table with anti-SSRF redirect checks and streaming byte cap."""
-    validate_source_uri(source_uri, kind, repository)
+    validate_source_uri(source_uri, kind, repository, paper_id=paper_id)
 
     class _AllowlistRedirectHandler(urllib.request.HTTPRedirectHandler):
         def __init__(self) -> None:
@@ -289,7 +327,7 @@ def fetch_allowlisted_source(
             self._redirects += 1
             if self._redirects > max_redirects:
                 raise SourcePolicyError(f"Exceeded max redirects ({max_redirects}) fetching {source_uri}")
-            validate_source_uri(newurl, kind, repository)
+            validate_source_uri(newurl, kind, repository, paper_id=paper_id)
             return super().redirect_request(req, fp, code, msg, headers, newurl)
 
     opener = urllib.request.build_opener(_AllowlistRedirectHandler())
@@ -1515,7 +1553,7 @@ def check_data_entry(
 
     try:
         raw_data = _read_regular_file_bounded(data_path, MAX_DATA_YAML_BYTES, "data.yaml")
-    except ValueError as exc:
+    except (ValueError, OSError) as exc:
         return _fail_early([str(exc)])
 
     try:
@@ -1546,8 +1584,15 @@ def check_data_entry(
         try:
             claims_bytes = _read_regular_file_bounded(claims_path, MAX_CLAIMS_YAML_BYTES, "claims.yaml")
             claims_doc = _safe_load_no_aliases(claims_bytes.decode("utf-8"))
-            claims_list = claims_doc.get("claims", []) if isinstance(claims_doc, dict) else []
-            known_claim_ids = {c["id"] for c in claims_list if isinstance(c, dict) and "id" in c}
+            raw_claims = claims_doc.get("claims") if isinstance(claims_doc, dict) else []
+            claims_list = raw_claims if isinstance(raw_claims, list) else []
+            known_claim_ids = {
+                cid
+                for c in claims_list
+                if isinstance(c, dict)
+                for cid in (c.get("claim_id") if c.get("claim_id") is not None else c.get("id"),)
+                if isinstance(cid, str) and cid
+            }
             method_perf_count = sum(
                 1 for c in claims_list
                 if isinstance(c, dict) and c.get("claim_kind") == "method_performance"
@@ -1557,7 +1602,7 @@ def check_data_entry(
                     f"skipped_method_performance_claims={data_doc['skipped_method_performance_claims']} "
                     f"does not match method_performance claims in claims.yaml ({method_perf_count})"
                 )
-        except (ValueError, UnicodeDecodeError, yaml.YAMLError, RecursionError) as exc:
+        except (ValueError, OSError, UnicodeDecodeError, yaml.YAMLError, RecursionError) as exc:
             errors.append(f"Failed to read claims.yaml: {exc}")
 
     seen_table_ids: set[str] = set()
@@ -1571,7 +1616,12 @@ def check_data_entry(
 
         src = tbl["source"]
         try:
-            validate_source_uri(src["source_uri"], src["kind"], src.get("repository"))
+            validate_source_uri(
+                src["source_uri"],
+                src["kind"],
+                src.get("repository"),
+                paper_id=data_doc["paper_id"],
+            )
         except SourcePolicyError as exc:
             errors.append(f"table {tid}: {exc}")
 
@@ -1847,7 +1897,12 @@ def reproduce_data_entry(
                 continue
             try:
                 src = tbl["source"]
-                fetched = fetch_allowlisted_source(src["source_uri"], src["kind"], src.get("repository"))
+                fetched = fetch_allowlisted_source(
+                    src["source_uri"],
+                    src["kind"],
+                    src.get("repository"),
+                    paper_id=data_doc.get("paper_id"),
+                )
             except (urllib.error.URLError, OSError, DataTableError) as exc:
                 receipt_tables.append({
                     "table_id": tid,

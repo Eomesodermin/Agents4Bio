@@ -517,6 +517,12 @@ def test_source_uri_allowlist_and_ssrf_refusal() -> None:
         "https://pmc.ncbi.nlm.nih.gov/articles/instance/123/bin/S1.xlsx", "pmc_supplement"
     )
     assert validate_source_uri(
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC11474080.1/pnas.2408549121.sd01.xlsx", "pmc_supplement"
+    )
+    assert validate_source_uri(
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9396789/supplementaryFiles", "pmc_supplement"
+    )
+    assert validate_source_uri(
         "https://zenodo.org/records/123/files/S1.tsv", "paper_named_repository", "Zenodo"
     )
     for bad_uri, kind, repo in [
@@ -524,10 +530,34 @@ def test_source_uri_allowlist_and_ssrf_refusal() -> None:
         ("https://127.0.0.1/S1.tsv", "pmc_supplement", None),
         ("https://user:pass" + "@" + "pmc.ncbi.nlm.nih.gov/S1.tsv", "pmc_supplement", None),
         ("https://evil.example.com/S1.tsv", "pmc_supplement", None),
+        ("https://pmc-oa-opendata.s3.amazonaws.com/other/secret.xlsx", "pmc_supplement", None),
+        ("https://pmc-oa-opendata.s3.amazonaws.com/PMC11474080.1/../secret.xlsx", "pmc_supplement", None),
+        ("https://pmc-oa-opendata.s3.amazonaws.com/PMC11474080.1/sub/S1.xlsx", "pmc_supplement", None),
+        ("https://pmc-oa-opendata.s3.amazonaws.com/PMC11474080.1/S1.xlsx?list=1", "pmc_supplement", None),
+        ("https://pmc-oa-opendata.s3.amazonaws.com/PMC11474080.1/%2e%2e", "pmc_supplement", None),
+        ("https://pmc-oa-opendata.s3.amazonaws.com/PMC11474080.1/..%2fsecret.xlsx", "pmc_supplement", None),
+        ("https://pmc-oa-opendata.s3.amazonaws.com/PMC11474080.1/sub%2Fsecret.xlsx", "pmc_supplement", None),
+        ("https://pmc-oa-opendata.s3.amazonaws.com/PMC11474080.1/.", "pmc_supplement", None),
+        ("https://pmc-oa-opendata.s3.amazonaws.com/PMC11474080.1/..\\secret.xlsx", "pmc_supplement", None),
+        ("https://pmc-oa-opendata.s3.amazonaws.com/PMC11474080.1/file.xlsx;list=1", "pmc_supplement", None),
+        ("https://pmc-oa-opendata.s3.amazonaws.com/PMC11474080.1/file.xlsx?", "pmc_supplement", None),
+        ("https://pmc-oa-opendata.s3.amazonaws.com/PMC11474080.1/file.xlsx#", "pmc_supplement", None),
+        ("https://" + "@" + "pmc-oa-opendata.s3.amazonaws.com/PMC11474080.1/file.xlsx", "pmc_supplement", None),
+        ("https://pmc-oa-opendata.s3.amazonaws.com/PMC11474080.1/file.xlsx\n", "pmc_supplement", None),
+        ("https://www.ebi.ac.uk/biostudies/files/S1.xlsx", "pmc_supplement", None),
+        ("https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9396789/supplementaryFiles?x=1", "pmc_supplement", None),
+        ("https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9396789/supplementaryFiles;evil=1", "pmc_supplement", None),
+        ("https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9396789/supplementaryFiles#", "pmc_supplement", None),
         ("https://zenodo.org/records/1/files/a.tsv", "paper_named_repository", "GEO"),
     ]:
         with pytest.raises(SourcePolicyError):
             validate_source_uri(bad_uri, kind, repo)
+    with pytest.raises(SourcePolicyError, match="does not match entry paper_id"):
+        validate_source_uri(
+            "https://pmc-oa-opendata.s3.amazonaws.com/PMC11474080.1/pnas.2408549121.sd01.xlsx",
+            "pmc_supplement",
+            paper_id="PMC9396789",
+        )
 
 
 # ---------------------------------------------------------------------------
@@ -577,6 +607,20 @@ def test_check_data_valid_invalid_and_orphaned_claims(tmp_path: Path) -> None:
     assert res["orphaned_claims"] == []
     assert res["verification_status"]["TableS1_DE"]["status"] == "not_yet_reproduced"
 
+    # Real v0.2/v0.3 claims.yaml uses `claim_id` instead of `id` — must not false-orphan
+    (pdir / "claims.yaml").write_text(
+        yaml.safe_dump({
+            "claims": [
+                {"claim_id": "PMC0000001.c01", "claim_type": "quantitative_result"},
+                {"claim_id": "PMC0000001.c02", "claim_kind": "method_performance"},
+            ]
+        }),
+        encoding="utf-8",
+    )
+    res_v03 = check_data_entry(pdir, repo_root=REPO_ROOT)
+    assert res_v03["passed"], res_v03["errors"]
+    assert res_v03["orphaned_claims"] == []
+
     # Orphaned claim when claims.yaml removes c01
     (pdir / "claims.yaml").write_text(
         yaml.safe_dump({"claims": [{"id": "PMC0000001.c02", "claim_kind": "method_performance"}]}),
@@ -590,6 +634,12 @@ def test_check_data_valid_invalid_and_orphaned_claims(tmp_path: Path) -> None:
         "claim_id": "PMC0000001.c01",
         "status": "orphaned",
     }
+
+    # claims: null must not crash check_data_entry with TypeError
+    (pdir / "claims.yaml").write_text("claims: null\n", encoding="utf-8")
+    pdir_null_res = check_data_entry(pdir, repo_root=REPO_ROOT)
+    assert isinstance(pdir_null_res, dict)
+    assert pdir_null_res["orphaned_claims"][0]["claim_id"] == "PMC0000001.c01"
 
     # Tampered slice hash fails
     bad_doc = yaml.safe_load((pdir / "data.yaml").read_text(encoding="utf-8"))

@@ -1,0 +1,634 @@
+data_schema_version: '0.1'
+paper_id: PMC11474080
+a4b_version: 0.1.0
+registry_version: 2026.12.ensembl-verified-v0.2
+environment:
+  python: 3.13.5
+  pandas: 2.3.1
+  openpyxl: 3.1.5
+  numpy: 2.3.1
+provenance:
+  contributor: Harlan144
+  contributor_id: 27825556
+  agent: antigravity
+  model: gemini-3.1-pro
+  submitted_at: '2026-12-06T05:13:00Z'
+skipped_method_performance_claims: 0
+tables:
+- table_id: Dataset_S1F_TumorClust2_vs_1
+  stage: author_table_only
+  context_id: ctx_creless_tumor
+  experiment_id: P11474080.e12
+  taxon: NCBITaxon:10090
+  feature_namespace: gene_symbol
+  source:
+    kind: pmc_supplement
+    source_uri: https://pmc-oa-opendata.s3.amazonaws.com/PMC11474080.1/pnas.2408549121.sd01.xlsx
+    supplement_filename: pnas.2408549121.sd01.xlsx
+    repository: null
+    accession: null
+    listed_in_section: null
+    archive_member: null
+    sheet: Dataset S1F
+    cell_range: A2:F23873
+    encoding: null
+    decimal_separator: .
+  columns:
+    feature: Gene
+    effect_metric: log2FC
+    effect_value: avg_log2FC
+    se: null
+    p_value: p_val
+    p_adjust: p_val_adj
+    author_hit_flag: null
+  row_filters:
+    drop_blank_feature: true
+    duplicate_feature_policy: keep_lowest_p
+  low_mapping_reason: null
+  input:
+    bytes: 6737175
+    sha256: 2d6daa2af444526db708b6ddad8d52b8a4f0626c485eef329c28c4885d320a02
+    archive_member_sha256: null
+  output_fingerprint:
+    canonical_format: a4b_canonical_tsv_v1
+    float_sigfigs: 8
+    total_source_rows: 23871
+    emitted_rows: 23465
+    mapped_feature_rows: 23518
+    mapping_rate: 0.9852
+    sha256: c619ebc69db259ef6011a790b5a6cafd61690fa03fc53a3c179feeaa86f611e1
+    claim_evidence_sha256: 9d826fee998b93862fe1c96e231e91e608dfe0a7ccb745617567b12ebbbd90ea
+    top_unclaimed_sha256: 582c848014f029652691926045ce1e6d8084eb43b749edde4fbae1fa89035fe0
+  exclusions_summary:
+    total_excluded: 406
+    by_reason:
+      unmapped_feature: 353
+      non_finite_effect: 0
+      non_finite_p: 0
+      excel_date_mangled_feature: 0
+      duplicate_feature: 53
+      parse_error: 0
+  claim_evidence:
+  - claim_id: P11474080.c65
+    link_type: same_experiment
+    variable_match: exact
+    context_match: exact
+    modality_match: same
+    feature_id: ENSMUSG00000063229
+    feature_label: Ldha
+    effect_metric: log2FC
+    effect_value: 2.224676431
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    direction_agreement: agrees
+    source_row_index: 334
+  - claim_id: P11474080.c66
+    link_type: same_experiment
+    variable_match: exact
+    context_match: exact
+    modality_match: same
+    feature_id: ENSMUSG00000028463
+    feature_label: Car9
+    effect_metric: log2FC
+    effect_value: 0.245782722
+    se: null
+    p_value: 9.40613586199341e-68
+    p_adjust: 2.24533869161645e-63
+    direction_agreement: agrees
+    source_row_index: 2988
+  - claim_id: P11474080.c67
+    link_type: same_experiment
+    variable_match: exact
+    context_match: exact
+    modality_match: same
+    feature_id: ENSMUSG00000035105
+    feature_label: Egln3
+    effect_metric: log2FC
+    effect_value: 0.716996295
+    se: null
+    p_value: 3.05841920918848e-276
+    p_adjust: 7.30075249425382e-272
+    direction_agreement: agrees
+    source_row_index: 1016
+  - claim_id: P11474080.c68
+    link_type: same_experiment
+    variable_match: exact
+    context_match: exact
+    modality_match: same
+    feature_id: ENSMUSG00000033307
+    feature_label: Mif
+    effect_metric: log2FC
+    effect_value: 3.14331732
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    direction_agreement: agrees
+    source_row_index: 483
+  - claim_id: P11474080.c69
+    link_type: same_experiment
+    variable_match: exact
+    context_match: exact
+    modality_match: same
+    feature_id: ENSMUSG00000027962
+    feature_label: Vcam1
+    effect_metric: log2FC
+    effect_value: 0.514256405
+    se: null
+    p_value: 7.13877792391352e-128
+    p_adjust: 1.7040976782174e-123
+    direction_agreement: agrees
+    source_row_index: 1957
+  - claim_id: P11474080.c70
+    link_type: same_experiment
+    variable_match: exact
+    context_match: exact
+    modality_match: same
+    feature_id: ENSMUSG00000015090
+    feature_label: Ptgds
+    effect_metric: log2FC
+    effect_value: 2.508330667
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    direction_agreement: agrees
+    source_row_index: 40
+  - claim_id: P11474080.c71
+    link_type: same_experiment
+    variable_match: exact
+    context_match: exact
+    modality_match: same
+    feature_id: ENSMUSG00000026728
+    feature_label: Vim
+    effect_metric: log2FC
+    effect_value: 1.198684686
+    se: null
+    p_value: 1.72259506275791e-238
+    p_adjust: 4.1120066743094e-234
+    direction_agreement: agrees
+    source_row_index: 1167
+  - claim_id: P11474080.c72
+    link_type: same_experiment
+    variable_match: exact
+    context_match: exact
+    modality_match: same
+    feature_id: ENSMUSG00000026193
+    feature_label: Fn1
+    effect_metric: log2FC
+    effect_value: 0.232495164
+    se: null
+    p_value: 1.46809960181543e-48
+    p_adjust: 3.50450055949362e-44
+    direction_agreement: agrees
+    source_row_index: 3635
+  top_unclaimed:
+  - rank: 1
+    feature_id: ENSMUSG00000060126
+    feature_label: Tpt1
+    effect_metric: log2FC
+    effect_value: 3.80936546
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 670
+  - rank: 2
+    feature_id: ENSMUSG00000079523
+    feature_label: Tmsb10
+    effect_metric: log2FC
+    effect_value: 3.676904246
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 265
+  - rank: 3
+    feature_id: ENSMUSG00000071415
+    feature_label: Rpl23
+    effect_metric: log2FC
+    effect_value: 3.6143737
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 565
+  - rank: 4
+    feature_id: ENSMUSG00000034892
+    feature_label: Rps29
+    effect_metric: log2FC
+    effect_value: 3.576884327
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 603
+  - rank: 5
+    feature_id: ENSMUSG00000007892
+    feature_label: Rplp1
+    effect_metric: log2FC
+    effect_value: 3.565935444
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 436
+  - rank: 6
+    feature_id: ENSMUSG00000079641
+    feature_label: Rpl39
+    effect_metric: log2FC
+    effect_value: 3.48165738
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 843
+  - rank: 7
+    feature_id: ENSMUSG00000022037
+    feature_label: Clu
+    effect_metric: log2FC
+    effect_value: 3.471403006
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 666
+  - rank: 8
+    feature_id: ENSMUSG00000057841
+    feature_label: Rpl32
+    effect_metric: log2FC
+    effect_value: 3.403319552
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 274
+  - rank: 9
+    feature_id: ENSMUSG00000057666
+    feature_label: Gapdh
+    effect_metric: log2FC
+    effect_value: 3.402843953
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 279
+  - rank: 10
+    feature_id: ENSMUSG00000024661
+    feature_label: Fth1
+    effect_metric: log2FC
+    effect_value: 3.368619733
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 823
+  - rank: 11
+    feature_id: ENSMUSG00000067288
+    feature_label: Rps28
+    effect_metric: log2FC
+    effect_value: 3.327643158
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 752
+  - rank: 12
+    feature_id: ENSMUSG00000005054
+    feature_label: Cstb
+    effect_metric: log2FC
+    effect_value: 3.320559262
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 485
+  - rank: 13
+    feature_id: ENSMUSG00000057322
+    feature_label: Rpl38
+    effect_metric: log2FC
+    effect_value: 3.306780124
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 577
+  - rank: 14
+    feature_id: ENSMUSG00000070493
+    feature_label: Chchd2
+    effect_metric: log2FC
+    effect_value: 3.303357755
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 226
+  - rank: 15
+    feature_id: ENSMUSG00000037563
+    feature_label: Rps16
+    effect_metric: log2FC
+    effect_value: 3.290014736
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 306
+  - rank: 16
+    feature_id: ENSMUSG00000038274
+    feature_label: Fau
+    effect_metric: log2FC
+    effect_value: 3.271976762
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 815
+  - rank: 17
+    feature_id: ENSMUSG00000050708
+    feature_label: Ftl1
+    effect_metric: log2FC
+    effect_value: 3.252221772
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 330
+  - rank: 18
+    feature_id: ENSMUSG00000018585
+    feature_label: Atox1
+    effect_metric: log2FC
+    effect_value: 3.247042214
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 539
+  - rank: 19
+    feature_id: ENSMUSG00000035885
+    feature_label: Cox8a
+    effect_metric: log2FC
+    effect_value: 3.231512907
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 819
+  - rank: 20
+    feature_id: ENSMUSG00000026385
+    feature_label: Dbi
+    effect_metric: log2FC
+    effect_value: 3.224779153
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 20
+  - rank: 21
+    feature_id: ENSMUSG00000020857
+    feature_label: Nme2
+    effect_metric: log2FC
+    effect_value: 3.205405753
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 559
+  - rank: 22
+    feature_id: ENSMUSG00000017404
+    feature_label: Rpl19
+    effect_metric: log2FC
+    effect_value: 3.184279937
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 566
+  - rank: 23
+    feature_id: ENSMUSG00000030432
+    feature_label: Rpl28
+    effect_metric: log2FC
+    effect_value: 3.158178499
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 291
+  - rank: 24
+    feature_id: ENSMUSG00000044533
+    feature_label: Rps2
+    effect_metric: log2FC
+    effect_value: 3.134158101
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 740
+  - rank: 25
+    feature_id: ENSMUSG00000060636
+    feature_label: Rpl35a
+    effect_metric: log2FC
+    effect_value: 3.131434672
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 719
+  - rank: 26
+    feature_id: ENSMUSG00000049517
+    feature_label: Rps23
+    effect_metric: log2FC
+    effect_value: 3.124868116
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 638
+  - rank: 27
+    feature_id: ENSMUSG00000093674
+    feature_label: Rpl41
+    effect_metric: log2FC
+    effect_value: 3.119998564
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 512
+  - rank: 28
+    feature_id: ENSMUSG00000028234
+    feature_label: Rps20
+    effect_metric: log2FC
+    effect_value: 3.117365225
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 132
+  - rank: 29
+    feature_id: ENSMUSG00000052146
+    feature_label: Rps10
+    effect_metric: log2FC
+    effect_value: 3.113536934
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 748
+  - rank: 30
+    feature_id: ENSMUSG00000003429
+    feature_label: Rps11
+    effect_metric: log2FC
+    effect_value: 3.10730398
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 327
+  - rank: 31
+    feature_id: ENSMUSG00000036751
+    feature_label: Cox6b1
+    effect_metric: log2FC
+    effect_value: 3.10672171
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 318
+  - rank: 32
+    feature_id: ENSMUSG00000067274
+    feature_label: Rplp0
+    effect_metric: log2FC
+    effect_value: 3.08497068
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 219
+  - rank: 33
+    feature_id: ENSMUSG00000031818
+    feature_label: Cox4i1
+    effect_metric: log2FC
+    effect_value: 3.079090675
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 403
+  - rank: 34
+    feature_id: ENSMUSG00000020460
+    feature_label: Rps27a
+    effect_metric: log2FC
+    effect_value: 3.075369173
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 526
+  - rank: 35
+    feature_id: ENSMUSG00000041841
+    feature_label: Rpl37
+    effect_metric: log2FC
+    effect_value: 3.066550007
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 675
+  - rank: 36
+    feature_id: ENSMUSG00000060938
+    feature_label: Rpl26
+    effect_metric: log2FC
+    effect_value: 3.054061956
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 544
+  - rank: 37
+    feature_id: ENSMUSG00000029580
+    feature_label: Actb
+    effect_metric: log2FC
+    effect_value: 3.046042456
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 234
+  - rank: 38
+    feature_id: ENSMUSG00000000088
+    feature_label: Cox5a
+    effect_metric: log2FC
+    effect_value: 3.045798269
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 433
+  - rank: 39
+    feature_id: ENSMUSG00000018339
+    feature_label: Gpx3
+    effect_metric: log2FC
+    effect_value: 3.038274734
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 537
+  - rank: 40
+    feature_id: ENSMUSG00000008683
+    feature_label: Rps15a
+    effect_metric: log2FC
+    effect_value: 3.033674059
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 350
+  - rank: 41
+    feature_id: ENSMUSG00000098274
+    feature_label: Rpl24
+    effect_metric: log2FC
+    effect_value: 3.007634742
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 725
+  - rank: 42
+    feature_id: ENSMUSG00000025290
+    feature_label: Rps24
+    effect_metric: log2FC
+    effect_value: 3.003346181
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 650
+  - rank: 43
+    feature_id: ENSMUSG00000028367
+    feature_label: Txn1
+    effect_metric: log2FC
+    effect_value: 2.985027703
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 153
+  - rank: 44
+    feature_id: ENSMUSG00000024608
+    feature_label: Rps14
+    effect_metric: log2FC
+    effect_value: 2.977750102
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 792
+  - rank: 45
+    feature_id: ENSMUSG00000039001
+    feature_label: Rps21
+    effect_metric: log2FC
+    effect_value: 2.96728937
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 86
+  - rank: 46
+    feature_id: ENSMUSG00000016252
+    feature_label: Atp5f1e
+    effect_metric: log2FC
+    effect_value: 2.967123175
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 84
+  - rank: 47
+    feature_id: ENSMUSG00000058600
+    feature_label: Rpl30
+    effect_metric: log2FC
+    effect_value: 2.965339428
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 679
+  - rank: 48
+    feature_id: ENSMUSG00000001025
+    feature_label: S100a6
+    effect_metric: log2FC
+    effect_value: 2.965281775
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 106
+  - rank: 49
+    feature_id: ENSMUSG00000032330
+    feature_label: Cox7a2
+    effect_metric: log2FC
+    effect_value: 2.962880656
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 450
+  - rank: 50
+    feature_id: ENSMUSG00000046330
+    feature_label: Rpl37a
+    effect_metric: log2FC
+    effect_value: 2.949861926
+    se: null
+    p_value: 0.0
+    p_adjust: 0.0
+    source_row_index: 15

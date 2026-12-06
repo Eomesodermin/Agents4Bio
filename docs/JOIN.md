@@ -120,10 +120,9 @@ https://www.ebi.ac.uk/europepmc/webservices/rest/PMC<id>/fullTextXML. Read the f
 be fetched with `a4b fetch-figures PMC<id> --out <folder>`, a folder outside the repository. If a figure image will not
 load for your agent (the article page may answer with a challenge page for browsers), do not try to get past it. Enter
 what the text and the legends state with `rests_on: text` (never `both` for a figure you could not read), and read any
-tables in the XML as rule 27 says (`both` when a sentence and a table state it, `figure` when only a table shows it).
+tables in the XML as rule 27 says (`both` when a sentence and a table state it, `figure` when only a table shows it). If adding a Stage-1 supplemental table (`data.yaml` via `a4b ingest-table` and `a4b check-data --verify-sources`), prefer direct open-data mirrors such as `https://pmc-oa-opendata.s3.amazonaws.com/PMC<id>.<v>/<filename>` or `https://www.ebi.ac.uk/europepmc/webservices/rest/PMC<id>/supplementaryFiles` rather than browser download pages.
 
-Follow docs/PROCEDURE.md, step 1 (triage) and step 2 (claims) with its writing rules. Steps 3 to 5 (data and links)
-are not part of a submission yet. docs/SCHEMA_V0_3.md (and docs/SCHEMA_V0_2.md for biological claim details) explains the fields, with worked examples. Where it says "the
+Follow docs/PROCEDURE.md, step 1 (triage) and step 2 (claims) with its writing rules, and step 3 (`data.yaml` + optional independent `reproductions/<login>.yaml` receipts) when curating a supplemental table. Steps 4 and 5 (paper-level narrative links) are not part of a submission yet. docs/SCHEMA_V0_3.md (and docs/SCHEMA_V0_2.md for biological claim details) explains the fields, with worked examples. Where it says "the
 version 0.1 fields", the schema files in schema/v0.3/ list them, with every required field of each file (see also
 docs/SCHEMA_V0_3.md for `method_performance` claims). Complete
 entries in format 0.3, on invented papers, are in tests/fixtures/format_versions/0.3/papers/PMC0000/PMC0000003/ and
@@ -131,8 +130,7 @@ tests/fixtures/kan163_walkthrough_entry/ (the second uses sentence_sha256 where 
 below). The demo entry under examples/papers/ is also in format 0.3, but holds links.yaml and uses PMC_DEMO as its
 shard, so use the two fixtures above as a model for a new entry.
 
-The entry is three files, and each starts with `schema_version: "0.3"`. The folder holds nothing else, and the check
-refuses any other file, folder or link in it.
+The core entry is three files, each starting with `schema_version: "0.3"`, plus optional Stage-1 `data.yaml` (verified by `a4b check-data ... --verify-sources`) and `reproductions/<login>.yaml` receipts alongside it. The folder holds nothing else, and `a4b check-paper` refuses any unexpected file, folder, or link in it.
 
 - paper.yaml describes the paper. paper_id and pmcid are both the PMCID. access_status is open_access_reuse when the
   licence is CC0 or CC BY, and free_to_read_no_reuse for any other licence (CC BY-SA and CC BY-NC among them) or none

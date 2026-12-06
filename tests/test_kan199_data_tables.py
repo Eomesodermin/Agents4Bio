@@ -435,7 +435,7 @@ def test_fetch_epmc_fulltext_xml_safety_bounds(monkeypatch: pytest.MonkeyPatch) 
     body = fetch_epmc_fulltext_xml(PMCID)
     assert body == b"<article/>"
     assert seen_urls == [f"https://www.ebi.ac.uk/europepmc/webservices/rest/{PMCID}/fullTextXML"]
-    assert seen_timeouts == [10.0]
+    assert seen_timeouts == [45.0]
     # Redirects disabled by _NoRedirect
     req = urllib.request.Request(seen_urls[0])
     assert captured_handlers[-1].redirect_request(req, None, 302, "Found", {}, "https://evil.example/") is None
