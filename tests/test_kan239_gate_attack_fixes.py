@@ -275,12 +275,13 @@ def _data_scenario(tmp_path: Path, kind: str) -> tuple[Path, str, str, DataFakeA
 
 def test_data_auto_merge_switch_is_on() -> None:
     assert gate.DATA_AUTO_MERGE is True
-    assert gate.REPRODUCTION_AUTO_MERGE is False
+    assert gate.REPRODUCTION_AUTO_MERGE is True
 
 
 @pytest.mark.parametrize("kind", ["data_only", "paper_and_data", "reproduction"])
 def test_data_prs_end_in_flag_and_merge_refuses(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, kind: str) -> None:
     monkeypatch.setattr(gate, "DATA_AUTO_MERGE", False)
+    monkeypatch.setattr(gate, "REPRODUCTION_AUTO_MERGE", False)
     repo, remote, head_sha, api = _data_scenario(tmp_path, kind)
     out = gate.run_check(
         api, repo, 50, "pull_request_target",

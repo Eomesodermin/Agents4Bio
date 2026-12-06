@@ -24,7 +24,7 @@ import urllib.request
 from a4b import paper_search
 from a4b.paper_search import _RefuseRedirect
 
-DESK_ORIGIN = ""
+DESK_ORIGIN = "https://a4b-desk.agents4bio.workers.dev"
 TIMEOUT = 10.0
 MAX_BODY = 64 * 1024
 MAX_ERROR_BODY = 1024

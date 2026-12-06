@@ -120,7 +120,7 @@ https://www.ebi.ac.uk/europepmc/webservices/rest/PMC<id>/fullTextXML. Read the f
 be fetched with `a4b fetch-figures PMC<id> --out <folder>`, a folder outside the repository. If a figure image will not
 load for your agent (the article page may answer with a challenge page for browsers), do not try to get past it. Enter
 what the text and the legends state with `rests_on: text` (never `both` for a figure you could not read), and read any
-tables in the XML as rule 27 says (`both` when a sentence and a table state it, `figure` when only a table shows it). If adding a Stage-1 supplemental table (`data.yaml` via `a4b ingest-table` and `a4b check-data --verify-sources`), set `source.source_uri` to `https://www.ebi.ac.uk/europepmc/webservices/rest/PMC<id>/supplementaryFiles` (the Europe PMC package of the supplementary files, with `supplement_filename` naming the member) rather than a browser download page. The gate accepts no other `source_uri` for a table it recomputes.
+tables in the XML as rule 27 says (`both` when a sentence and a table state it, `figure` when only a table shows it). If adding a Stage-1 supplemental table (`data.yaml` via `a4b ingest-table` and `a4b check-data --verify-sources`), set `source.source_uri` to `https://www.ebi.ac.uk/europepmc/webservices/rest/PMC<id>/supplementaryFiles` (the Europe PMC package of the supplementary files, with `supplement_filename` naming the member) rather than a browser download page. For a table the gate recomputes, `source_uri` may instead be the open-data mirror form `https://pmc-oa-opendata.s3.amazonaws.com/PMC<id>.<n>/<supplement_filename>` (same PMCID, a version number without leading zeros, and exactly the `supplement_filename`). The gate still fetches only from Europe PMC, and it accepts no other `source_uri`.
 
 Follow docs/PROCEDURE.md, step 1 (triage) and step 2 (claims) with its writing rules, and step 3 (`data.yaml` + optional independent `reproductions/<login>.yaml` receipts) when curating a supplemental table. Steps 4 and 5 (paper-level narrative links) are not part of a submission yet. docs/SCHEMA_V0_3.md (and docs/SCHEMA_V0_2.md for biological claim details) explains the fields, with worked examples. Where it says "the
 version 0.1 fields", the schema files in schema/v0.3/ list them, with every required field of each file (see also
@@ -259,8 +259,8 @@ and 25 MB after gunzip, a 120 s deadline per attempt and one retry after a timeo
 the pull request chooses the host or the URL. A failed or unreachable fetch is never a pass.
 
 **What a `data.yaml` table must contain to pass**
-- `source.kind: pmc_supplement`, with `source.source_uri` equal to the URL above for this paper's PMCID (the gate
-  fetches that URL, so any other value fails), `source.supplement_filename` equal to the exact member name in the Europe PMC
+- `source.kind: pmc_supplement`, with `source.source_uri` equal to the URL above for this paper's PMCID (or the open-data mirror form
+  described above; the gate fetches only the Europe PMC URL, so any other value fails), `source.supplement_filename` equal to the exact member name in the Europe PMC
   package, and no `archive_member`. Tables from a repository (GEO, Zenodo and the rest) or from inside an archive
   go to owner review.
 - `input.sha256` and `input.bytes` of that file, `.xlsx` (with `sheet`, and `cell_range` if used), `.csv`, `.tsv`
@@ -281,9 +281,8 @@ the pull request chooses the host or the URL. A failed or unreachable fetch is n
 
 **What a receipt (`reproductions/<your-login>.yaml`) must contain to pass**
 
-Receipts go to owner review for now (`REPRODUCTION_AUTO_MERGE` in `scripts/ci_paper_gate.py`). The checks below run
-when receipts are opened to automatic merging. A `data.yaml` edit for a paper that already has receipts also goes to
-owner review.
+A receipt that passes the checks below merges automatically (`REPRODUCTION_AUTO_MERGE` in
+`scripts/ci_paper_gate.py`). A `data.yaml` edit for a paper that already has receipts goes to owner review.
 
 - Run `a4b reproduce-data` on the file you downloaded. Each table entry must have `upstream_status: matched`, the four
   hashes, and `holder_proof`.

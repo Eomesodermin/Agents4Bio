@@ -267,16 +267,93 @@ def test_xlsx_table_is_recomputed(tmp_path: Path) -> None:
     assert res["status"] == "ok" and res["tables"][0]["holder_proof"] == holder_proof(xlsx, 7)
 
 
-def test_the_three_pilot_papers_cite_another_host_and_fail_the_source_uri_rule() -> None:
-    """The pilots are on the owner-reviewed list and are not recomputed at merge. A later edit of one would be
-    refused at once, because each cites the open-data mirror instead of the Europe PMC package the gate fetches."""
+def test_the_three_pilot_papers_cite_the_mirror_and_pass_the_source_uri_rule() -> None:
+    """The pilots cite the open-data mirror. The source_uri rule accepts it, so the gate goes on to the
+    Europe PMC fetch (stubbed here as unreachable) instead of refusing the entry."""
+    def unreachable(pid: str) -> bytes:
+        raise dt.SourceVerificationUnavailable("stubbed")
+
     pilots = [REPO_ROOT / ln / "data.yaml" for ln in _owner_reviewed()]
     assert len(pilots) == 3 and all(p.is_file() for p in pilots)
     for path in pilots:
-        res = recompute_data_dir(path.parent, 1, fetcher=lambda pid: pytest.fail("nothing is fetched"),
+        doc = yaml.safe_load(path.read_text())
+        for tbl in doc["tables"]:
+            src = tbl["source"]
+            assert src["source_uri"].rsplit("/", 1)[1] == src["supplement_filename"], path
+            assert src["source_uri"] != dt.epmc_supplement_uri(doc["paper_id"]), path
+        res = recompute_data_dir(path.parent, 1, fetcher=unreachable,
                                  feature_map=SYNTHETIC_FEATURE_MAP, repo_root=REPO_ROOT)
-        assert res["status"] == "fail", path
-        assert "source_uri must be https://www.ebi.ac.uk/europepmc/webservices/rest/PMC" in res["reasons"][0], path
+        assert res["status"] == "not_checked", path
+        assert not any("source_uri must be" in r for r in res["reasons"]), path
+
+
+MIRROR_NAME = SUPPLEMENT_NAME
+
+
+def _mirror(pmcid: str = PMCID, version: str = "1", name: str = MIRROR_NAME) -> str:
+    return f"https://pmc-oa-opendata.s3.amazonaws.com/{pmcid}.{version}/{name}"
+
+
+def _with_uris(tmp: Path, *uris: str) -> dict[str, Any]:
+    raw, _ = _sample_data_bytes(tmp, contributor=ALICE["login"], contributor_id=ALICE["id"])
+    doc = yaml.safe_load(raw)
+    first = doc["tables"][0]
+    assert first["source"]["supplement_filename"] == MIRROR_NAME
+    doc["tables"] = []
+    for i, uri in enumerate(uris):
+        tbl = copy.deepcopy(first)
+        tbl["table_id"] = f"{first['table_id']}_{i}"
+        tbl["source"]["source_uri"] = uri
+        doc["tables"].append(tbl)
+    return _recompute(tmp, yaml.safe_dump(doc, sort_keys=False).encode("utf-8"))
+
+
+def _refused_for_uri(res: dict[str, Any]) -> bool:
+    return res["status"] == "fail" and "source_uri" in res["reasons"][0] and res["tables"] == []
+
+
+def test_mirror_uri_with_matching_pmcid_and_file_name_passes_the_source_uri_rule(tmp_path: Path) -> None:
+    for version in ("1", "2", "10"):
+        assert not _refused_for_uri(_with_uris(tmp_path, _mirror(version=version))), version
+
+
+BAD_MIRRORS = {
+    "other_pmcid": _mirror(pmcid="PMC1234567"),
+    "other_file": _mirror(name="other.tsv"),
+    "lower_pmcid": _mirror(pmcid=PMCID.lower()),
+    "upper_name": _mirror(name=SUPPLEMENT_NAME.upper()),
+    "upper_host": _mirror().replace("pmc-oa", "PMC-OA"),
+    "port": _mirror().replace(".com/", ".com:443/"),
+    "query": _mirror() + "?x=1",
+    "fragment": _mirror() + "#x",
+    "trailing_slash": _mirror() + "/",
+    "leading_space": " " + _mirror(),
+    "trailing_space": _mirror() + " ",
+    "http": _mirror().replace("https", "http"),
+    "version_leading_zero": _mirror(version="01"),
+    "version_zero": _mirror(version="0"),
+    "missing_version": f"https://pmc-oa-opendata.s3.amazonaws.com/{PMCID}/{MIRROR_NAME}",
+    "non_ascii_digit": _mirror(version="\u0661"),
+    "percent_encoded_name": _mirror(name=SUPPLEMENT_NAME.replace("_", "%5F", 1) if "_" in SUPPLEMENT_NAME
+                                    else SUPPLEMENT_NAME.replace(".", "%2E", 1)),
+    "extra_segment": _mirror(name="x/" + SUPPLEMENT_NAME),
+    "other_bucket": _mirror().replace("pmc-oa-opendata", "other-bucket"),
+}
+
+
+@pytest.mark.parametrize("uri", list(BAD_MIRRORS.values()), ids=list(BAD_MIRRORS))
+def test_malformed_mirror_uri_fails_the_source_uri_rule(tmp_path: Path, uri: str) -> None:
+    res = _with_uris(tmp_path, uri)
+    assert _refused_for_uri(res)
+    if "source_uri must be" in res["reasons"][0]:
+        assert "pmc-oa-opendata.s3.amazonaws.com" in res["reasons"][0] and "europepmc" in res["reasons"][0]
+
+
+def test_europe_pmc_and_mirror_tables_mix_and_one_bad_table_fails_the_document(tmp_path: Path) -> None:
+    epmc = dt.epmc_supplement_uri(PMCID)
+    assert not _refused_for_uri(_with_uris(tmp_path, epmc, _mirror()))
+    res = _with_uris(tmp_path, epmc, _mirror(), _mirror(pmcid="PMC1234567"))
+    assert _refused_for_uri(res) and res["reasons"][0].endswith("_2")
 
 
 def _owner_reviewed() -> list[str]:
@@ -848,14 +925,16 @@ def test_source_uri_must_be_the_europe_pmc_uri_the_gate_fetches_b2(tmp_path: Pat
     assert _recompute(tmp_path, raw)["status"] == "ok"
     for bad in (
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC1111111/bin/unrelated.xlsx",
-        f"https://pmc-oa-opendata.s3.amazonaws.com/{PMCID}.1/{SUPPLEMENT_NAME}",
+        f"https://pmc-oa-opendata.s3.amazonaws.com/{PMCID}.1/other.tsv",
         dt.epmc_supplement_uri("PMC1111111"),
     ):
         doc["tables"][0]["source"]["source_uri"] = bad
         res = _recompute(tmp_path, yaml.safe_dump(doc, sort_keys=False).encode(), holder=1)
         assert res["status"] == "fail" and res["tables"] == []
         assert res["reasons"] == [
-            f"source_uri must be {dt.epmc_supplement_uri(PMCID)} for every table the gate recomputes: TableS1_DE"
+            f"source_uri must be {dt.epmc_supplement_uri(PMCID)} or "
+            f"https://pmc-oa-opendata.s3.amazonaws.com/{PMCID}.<version>/<supplement_filename> "
+            "for every table the gate recomputes: TableS1_DE"
         ]
 
 
@@ -878,7 +957,7 @@ def test_reproduce_downloads_the_file_the_gate_uses_b2(tmp_path: Path, monkeypat
 
 def test_reproduction_receipts_go_to_owner_review_whatever_the_data_switch_b3(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(gate, "REPRODUCTION_AUTO_MERGE", False)
-    assert gate.DATA_AUTO_MERGE is True and gate.REPRODUCTION_AUTO_MERGE is False
+    assert gate.DATA_AUTO_MERGE is True
     repo, pulls, raw, tsv = _main_with_data_by_alice(tmp_path)
     receipt = _sample_repro_bytes(raw, tsv, tmp_path, contributor=CAROL["login"], contributor_id=CAROL["id"])
     api, remote, head = _open_pr(tmp_path, repo, 90, {f"{FOLDER}/reproductions/{CAROL['login']}.yaml": receipt}, CAROL, pulls)

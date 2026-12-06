@@ -2038,6 +2038,18 @@ def epmc_supplement_uri(pmcid: str) -> str:
     return f"{EPMC_REST_BASE}/{pmcid}/supplementaryFiles"
 
 
+PMC_MIRROR_BASE = "https://pmc-oa-opendata.s3.amazonaws.com"
+
+
+def source_uri_is_gate_citable(source_uri: str, pmcid: str, supplement_filename: str | None) -> bool:
+    if source_uri == epmc_supplement_uri(pmcid):
+        return True
+    if not supplement_filename:
+        return False
+    mirror = re.escape(f"{PMC_MIRROR_BASE}/{pmcid}.") + "[1-9][0-9]*/" + re.escape(supplement_filename)
+    return re.fullmatch(mirror, source_uri, re.ASCII) is not None
+
+
 def fetch_epmc_supplement_zip(
     pmcid: str,
     *,
@@ -2176,12 +2188,16 @@ def recompute_data_dir(
             f"(not repositories or archive members): {', '.join(unsupported)}",
         )
 
-    expected_uri = epmc_supplement_uri(doc["paper_id"])
-    wrong_uri = [t["table_id"] for t in doc["tables"] if t["source"]["source_uri"] != expected_uri]
+    wrong_uri = [
+        t["table_id"] for t in doc["tables"]
+        if not source_uri_is_gate_citable(t["source"]["source_uri"], doc["paper_id"], t["source"].get("supplement_filename"))
+    ]
     if wrong_uri:
         return _end(
             "fail",
-            f"source_uri must be {expected_uri} for every table the gate recomputes: {', '.join(wrong_uri)}",
+            f"source_uri must be {epmc_supplement_uri(doc['paper_id'])} or "
+            f"{PMC_MIRROR_BASE}/{doc['paper_id']}.<version>/<supplement_filename> "
+            f"for every table the gate recomputes: {', '.join(wrong_uri)}",
         )
 
     fetch = fetcher or fetch_epmc_supplement_zip
