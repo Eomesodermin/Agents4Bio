@@ -27,7 +27,7 @@ import urllib.request
 
 import yaml
 
-from a4b import catalogue, paper_search
+from a4b import paper_search
 from a4b.desk_client import PAPER, TOPIC_LABEL, _printable
 from a4b.paper_search import PULL_TITLE, SearchError, _RefuseRedirect
 
@@ -220,7 +220,7 @@ class Desk:
         request = urllib.request.Request(
             self.url, data=json.dumps(body, ensure_ascii=False).encode(), method="POST",
             headers={"Content-Type": "application/json", "Authorization": f"Bearer {self.secret}",
-                     "User-Agent": catalogue.USER_AGENT})
+                     "User-Agent": "a4b-desk-feed"})
         try:
             with urllib.request.build_opener(_RefuseRedirect).open(request, timeout=DESK_TIMEOUT) as response:
                 raw = response.read(DESK_MAX_RESPONSE + 1)
