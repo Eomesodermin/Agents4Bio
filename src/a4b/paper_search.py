@@ -395,7 +395,14 @@ def _page(query: str, cursor: str, size: int) -> dict:
         {"query": query, "format": "json", "resultType": "core", "pageSize": size, "cursorMark": cursor,
          "sort": SORT})
     try:
-        payload = json.loads(_get(url))
+        try:
+            body = _get(url)
+        except urllib.error.HTTPError:
+            raise
+        except (OSError, http.client.HTTPException):
+            # One slow or dropped answer must not lose a whole run; an HTTP error status is not retried.
+            body = _get(url)
+        payload = json.loads(body)
     except (OSError, http.client.HTTPException) as e:
         raise SearchError(f"Europe PMC could not be reached: {type(e).__name__}: {e}") from e
     except ValueError as e:
