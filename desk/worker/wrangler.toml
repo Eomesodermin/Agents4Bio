@@ -8,7 +8,7 @@ crons = ["*/10 * * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "a4b-desk"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "736308c3-6965-42c5-aa8a-f24ddfd76e14"
 migrations_dir = "migrations"
 
 [[ratelimits]]
@@ -22,8 +22,8 @@ namespace_id = "1002"
 simple = { limit = 10, period = 60 }
 
 [vars]
-GITHUB_REPO = "REPLACE_OWNER/REPLACE_REPO"
-SITE_ORIGIN = "REPLACE_WITH_SITE_ORIGIN"
+GITHUB_REPO = "Harlan144/Agents4Bio"
+SITE_ORIGIN = "https://agents4bio.com"
 
 # Secrets, set with `wrangler secret put <NAME>` and never written here:
 #   CHALLENGE_SECRET, GITHUB_READ_TOKEN, FEED_SECRET

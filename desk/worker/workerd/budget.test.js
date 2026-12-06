@@ -212,12 +212,12 @@ describe("verify per address", () => {
   it("at the global hourly ceiling a verify is refused and the global count is not written", async () => {
     await verify("198.51.100.5");
     const hour = Math.floor(desk.now / 3600);
-    await desk.db.prepare("UPDATE counters SET n = 1500 WHERE k = ?1").bind(`verify:${hour}`).run();
+    await desk.db.prepare("UPDATE counters SET n = 600 WHERE k = ?1").bind(`verify:${hour}`).run();
     m.reset();
     const githubBefore = desk.githubCalls.length;
     expect((await verify("198.51.100.6")).status).toBe(429);
     expect(m.tally.written).toBeLessThanOrEqual(2);
-    expect((await desk.rows("SELECT n FROM counters WHERE k = ?1", `verify:${hour}`))[0].n).toBe(1500);
+    expect((await desk.rows("SELECT n FROM counters WHERE k = ?1", `verify:${hour}`))[0].n).toBe(600);
     expect(desk.githubCalls).toHaveLength(githubBefore);
   });
 });
