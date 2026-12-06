@@ -297,7 +297,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p_rcd = sub.add_parser(
         "recompute-data",
-        help="Gate-side recomputation of data.yaml from the Europe PMC copy of the authors' files (prints JSON)",
+        help="Recompute data.yaml from the Europe PMC copy of the authors' files (prints JSON)",
     )
     p_rcd.add_argument("paper_dir", help="Directory containing data.yaml")
     p_rcd.add_argument("--holder-id", type=int, required=True, help="Numeric GitHub user ID bound into holder_proof")
@@ -318,7 +318,7 @@ def main(argv: list[str] | None = None) -> int:
         metavar="TABLE_ID=PATH",
         help="Local table file for a table_id (may be repeated)",
     )
-    p_rpd.add_argument("--fetch", action="store_true", help="Fetch missing tables the way the gate does (Europe PMC supplementary files for pmc_supplement, else the allowlisted source_uri)")
+    p_rpd.add_argument("--fetch", action="store_true", help="Fetch missing tables from upstream (Europe PMC supplementary files for pmc_supplement, else the allowlisted source_uri)")
     p_rpd.add_argument("--dry-run", action="store_true", help="Compute receipt without writing to reproductions/")
 
     p_rs = sub.add_parser("review-sample", help="List the claims you must check in another contributor's paper entry")

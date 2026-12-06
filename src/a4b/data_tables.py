@@ -1749,7 +1749,11 @@ def check_data_entry(
                 f"!= emitted_rows ({fp['emitted_rows']}) + total_excluded ({exc_sum['total_excluded']})"
             )
 
-        if fp["mapping_rate"] < 0.50:
+        if not _is_finite_number(fp["mapping_rate"]):
+            errors.append(
+                f"table {tid}: output_fingerprint.mapping_rate {str(fp['mapping_rate'])[:40]!r} is not a finite number"
+            )
+        elif fp["mapping_rate"] < 0.50:
             if not tbl.get("low_mapping_reason"):
                 errors.append(
                     f"table {tid}: mapping_rate {fp['mapping_rate']} < 0.50 requires low_mapping_reason"
@@ -2281,7 +2285,7 @@ def recompute_data_dir(
     if unsupported:
         return _end(
             "flag",
-            "owner review: the gate recomputes only plain Europe PMC supplementary files "
+            "recompute_data_dir only supports plain Europe PMC supplementary files "
             f"(not repositories or archive members): {', '.join(unsupported)}",
         )
 
@@ -2294,7 +2298,7 @@ def recompute_data_dir(
             "fail",
             f"source_uri must be {epmc_supplement_uri(doc['paper_id'])} or "
             f"{PMC_MIRROR_BASE}/{doc['paper_id']}.<version>/<supplement_filename> "
-            f"for every table the gate recomputes: {', '.join(wrong_uri)}",
+            f"for every recomputed table: {', '.join(wrong_uri)}",
         )
 
     fetch = fetcher or fetch_epmc_supplement_zip

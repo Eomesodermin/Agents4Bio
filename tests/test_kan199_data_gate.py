@@ -345,6 +345,19 @@ class FakeGitHubAPI(gate.GitHubAPI):
     def dispatch_pages(self, ref: str = "main") -> None:
         self.dispatched_refs.append(ref)
 
+    def list_recent_workflow_runs(
+        self,
+        *,
+        actor: str,
+        event: str,
+        since_iso: str,
+        per_page: int = 100,
+    ) -> list[dict[str, Any]]:
+        return []
+
+    def list_recent_closed_prs(self, per_page: int = 100) -> list[dict[str, Any]]:
+        return []
+
 
 def _fake_stage_with_data(repo_root: Path, cls: gate.FileClassification, raw_blobs: dict[str, bytes]):
     docs: dict[str, Any] = {}

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import math
 from pathlib import Path
 import sys
 from typing import Any
@@ -302,3 +303,19 @@ def test_non_finite_data_values_are_refused(tmp_path: Path, bad: Any) -> None:
     res = check_data_entry(pdir)
     assert res["passed"] is False
     assert any("not a finite number" in e for e in res["errors"]), res["errors"]
+
+
+@pytest.mark.parametrize("bad", [float("nan"), float("inf"), float("-inf"), 10**400])
+def test_non_finite_mapping_rate_is_refused(tmp_path: Path, bad: Any) -> None:
+    from a4b.data_tables import check_data_entry
+
+    t = _table(tmp_path, "T1")
+    t["output_fingerprint"]["mapping_rate"] = bad
+    pdir = _write_data(tmp_path / "papers", [t])
+    res = check_data_entry(pdir)
+    assert res["passed"] is False
+    assert res["errors"]
+    if isinstance(bad, float) and math.isnan(bad):
+        assert any("output_fingerprint.mapping_rate" in e and "not a finite number" in e for e in res["errors"]), res["errors"]
+    with pytest.raises(DataTableError):
+        contributor_agreement(tmp_path / "papers")

@@ -26,6 +26,7 @@ MAX_RERUNS_PER_SHA = 5
 CAP_WINDOW_HOURS = 24
 MAX_PR_PAGES = 10
 MAX_RUN_PAGES = 5
+MAX_COMMENT_LAST_PAGE = 200
 API_TIMEOUT_S = 30
 
 WORKFLOW_FILE = "paper_gate.yml"
@@ -240,7 +241,12 @@ class SweepGitHubAPI:
         self.token = token
         self.base_url = base_url.rstrip("/")
 
-    def request(self, method: str, path: str, body: dict[str, Any] | None = None) -> tuple[int, Any]:
+    def _request_with_headers(
+        self,
+        method: str,
+        path: str,
+        body: dict[str, Any] | None = None,
+    ) -> tuple[int, Any, dict[str, str]]:
         url = f"{self.base_url}{path}"
         headers = {
             "Accept": "application/vnd.github+json",
@@ -258,7 +264,8 @@ class SweepGitHubAPI:
             with urllib.request.urlopen(req, timeout=API_TIMEOUT_S) as resp:
                 raw = resp.read()
                 parsed = json.loads(raw.decode("utf-8")) if raw else None
-                return resp.status, parsed
+                resp_headers = {k.lower(): v for k, v in resp.headers.items()}
+                return resp.status, parsed, resp_headers
         except urllib.error.HTTPError as exc:
             err_body = exc.read().decode("utf-8", errors="replace")
             if exc.code in (403, 429) and "rate limit" in err_body.lower():
@@ -266,6 +273,35 @@ class SweepGitHubAPI:
             raise SweepError(f"GitHub API {method} {path} failed with HTTP {exc.code}: {err_body[:400]}") from exc
         except OSError as exc:
             raise SweepError(f"GitHub API {method} {path} network error: {exc}") from exc
+
+    def request(self, method: str, path: str, body: dict[str, Any] | None = None) -> tuple[int, Any]:
+        status, parsed, _ = self._request_with_headers(method, path, body=body)
+        return status, parsed
+
+    def _parse_last_comment_page(self, link_header: str, pr_number: int) -> int | None:
+        if not link_header:
+            return None
+        base_parts = urllib.parse.urlsplit(self.base_url)
+        expected_path = f"{base_parts.path.rstrip('/')}/repos/{self.repo}/issues/{pr_number}/comments"
+        for segment in link_header.split(","):
+            m = re.match(r'\s*<([^>]+)>\s*(?:;(.*))?$', segment)
+            if not m:
+                continue
+            params = m.group(2) or ""
+            if not re.search(r'(?:^|;)\s*rel=(?:"[^"]*\blast\b[^"]*"|last\b)', params):
+                continue
+            target = urllib.parse.urlsplit(m.group(1).strip())
+            if target.scheme != base_parts.scheme or target.netloc != base_parts.netloc:
+                continue
+            if target.path != expected_path:
+                continue
+            page_vals = urllib.parse.parse_qs(target.query).get("page")
+            if not page_vals or not (page_vals[0].isascii() and page_vals[0].isdigit()):
+                continue
+            page = int(page_vals[0])
+            if 2 <= page <= MAX_COMMENT_LAST_PAGE:
+                return page
+        return None
 
     def list_open_prs(self, max_pages: int = MAX_PR_PAGES) -> list[dict[str, Any]]:
         """List open PRs targeting main, oldest-updated first, paginating up to max_pages."""
@@ -287,11 +323,29 @@ class SweepGitHubAPI:
         return prs
 
     def list_issue_comments(self, pr_number: int) -> list[dict[str, Any]]:
-        """First page (oldest 100) of issue comments; the bot's sticky is posted with the first verdict."""
-        _, batch = self.request("GET", f"/repos/{self.repo}/issues/{pr_number}/comments?per_page=100&page=1")
+        """Page 1 (oldest 100) plus the last page if page 1 is full and Link rel='last' exists."""
+        page1_path = f"/repos/{self.repo}/issues/{pr_number}/comments?per_page=100&page=1"
+        _, batch, resp_headers = self._request_with_headers("GET", page1_path)
         if not isinstance(batch, list):
             raise SweepError(f"unexpected issue comments response for PR #{pr_number}")
-        return batch
+        if len(batch) < 100:
+            return batch
+        last_page = self._parse_last_comment_page(resp_headers.get("link", ""), pr_number)
+        if last_page is None:
+            return batch
+        _, last_batch = self.request("GET", f"/repos/{self.repo}/issues/{pr_number}/comments?per_page=100&page={last_page}")
+        if not isinstance(last_batch, list):
+            raise SweepError(f"unexpected issue comments response for PR #{pr_number} page {last_page}")
+        seen_ids = {c.get("id") for c in batch if isinstance(c, dict) and c.get("id") is not None}
+        merged = list(batch)
+        for comment in last_batch:
+            cid = comment.get("id") if isinstance(comment, dict) else None
+            if cid is not None and cid in seen_ids:
+                continue
+            if cid is not None:
+                seen_ids.add(cid)
+            merged.append(comment)
+        return merged
 
     def list_pr_files(self, pr_number: int) -> list[dict[str, Any]]:
         _, data = self.request("GET", f"/repos/{self.repo}/pulls/{pr_number}/files?per_page=100&page=1")

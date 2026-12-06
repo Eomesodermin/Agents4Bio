@@ -1028,9 +1028,13 @@ def test_approve_preflight_is_a_separate_job_outside_the_concurrency_group() -> 
     wf = yaml.safe_load(PAPER_GATE_YML.read_text(encoding="utf-8"))
     jobs = wf["jobs"]
     pre, gate_job = jobs["preflight"], jobs["gate"]
-    assert "concurrency" not in pre
+    assert pre["concurrency"] == {
+        "group": "paper-gate-preflight-${{ github.event.comment.user.id || github.run_id }}-${{ github.event.issue.number || github.run_id }}",
+        "cancel-in-progress": True,
+    }
+    assert pre["concurrency"]["group"] != gate_job["concurrency"]["group"]
     assert "startsWith(github.event.comment.body, 'a4b-approve ')" in pre["if"]
-    assert gate_job["needs"] == "preflight"
+    assert gate_job["needs"] == ["preflight", "pushbound"]
     cond = " ".join(gate_job["if"].split())
     assert "!cancelled()" in cond
     assert "needs.preflight.result == 'skipped'" in cond

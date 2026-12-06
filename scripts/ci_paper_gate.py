@@ -3,6 +3,7 @@
 
 Subcommands:
   preflight  Stdlib-only early filter for issue_comment approval events.
+  pushbound  Stdlib-only per-account bound on pull_request_target runs, before the gate job starts.
   check      Full trusted paper check (runs in `gate` job on code from main).
   merge      Stdlib + git only re-verification, squash merge, and Pages dispatch.
   report     Stdlib-only label update and hardened sticky comment.
@@ -13,15 +14,18 @@ from __future__ import annotations
 import argparse
 import base64
 from dataclasses import dataclass, field
+from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unicodedata
 import urllib.error
@@ -51,8 +55,13 @@ REPRODUCTION_AUTO_MERGE = True
 DATA_RECEIPT_CAP_PER_DAY = 5
 DATA_RECEIPT_WINDOW_HOURS = 24
 MAX_RECEIPTS_SCANNED = 500
+SITE_EXPORT_TIMEOUT_S = 180
+COMMENT_TRIGGER_MAX_PER_ACTOR_PER_HOUR = 15
+PUSH_TRIGGER_MAX_PER_AUTHOR_PER_HOUR = 30
+TRIGGER_RATE_WINDOW_HOURS = 1
 MAX_SUMMARY_B64_BYTES = 32_768
 MAX_COMMENT_CHARS = 60_000
+MAX_MERGE_DETAIL_CHARS = 500
 CHECK_PAPER_TIMEOUT_S = 120
 GIT_TIMEOUT_S = 60
 API_TIMEOUT_S = 30
@@ -67,9 +76,13 @@ VALID_VERDICTS = ("merge", "suggest", "flag", "tooling", "fail")
 GATE_LABELS = ("checked", "suggestion", "needs-owner")
 STICKY_MARKER = "<!-- a4b-paper-gate -->"
 MERGE_STATUS_403 = "behind_main_403"
+MERGE_STATUS_DUP = "duplicate_ids_post_merge"
 RETRY_STATUSES = frozenset({"merge_cancelled", "merge_failed", "not_checked"})
 
 REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+_RUN_PR_RE = re.compile(
+    r"^Paper gate #([1-9][0-9]*)(?: @?[0-9a-f]{12,40}(?: [0-9a-f]{12}(?: (?:id-[0-9]{1,20}|login-[a-z0-9-]{1,39}|none))?)?)?$"
+)
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 BODY_HASH_RE = re.compile(r"^[0-9a-f]{12}$")
 PMCID_RE = re.compile(r"^PMC[0-9]{1,12}$")
@@ -195,6 +208,17 @@ def decode_summary(b64: str) -> dict[str, Any]:
     return data
 
 
+def _sanitize_merge_detail(text: str) -> str:
+    """Scrub control characters, newlines, and heredoc markers for GITHUB_OUTPUT and sticky reporting."""
+    cleaned = "".join(" " if ord(ch) < 32 or ord(ch) == 127 else ch for ch in text)
+    while "<<" in cleaned:
+        cleaned = cleaned.replace("<<", "< <")
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    if len(cleaned) > MAX_MERGE_DETAIL_CHARS:
+        cleaned = cleaned[: MAX_MERGE_DETAIL_CHARS - 3].rstrip() + "..."
+    return cleaned
+
+
 def validate_output_token(key: str, value: str) -> str:
     if not isinstance(value, str) or "\n" in value or "\r" in value or "<<" in value:
         raise GateError(f"unsafe output value for {key!r}")
@@ -214,8 +238,11 @@ def validate_output_token(key: str, value: str) -> str:
         if value not in ("true", "false"):
             raise GateError(f"invalid boolean token for {key!r}: {value!r}")
     elif key == "merge_status":
-        if value not in ("merged", MERGE_STATUS_403):
+        if value not in ("merged", MERGE_STATUS_403, MERGE_STATUS_DUP):
             raise GateError(f"invalid merge_status token: {value!r}")
+    elif key == "merge_detail":
+        if len(value) > MAX_MERGE_DETAIL_CHARS or any(ord(ch) < 32 or ord(ch) == 127 for ch in value):
+            raise GateError(f"invalid merge_detail token: {value!r}")
     else:
         raise GateError(f"unknown output key: {key!r}")
     return value
@@ -367,6 +394,39 @@ class GitHubAPI:
     def update_comment(self, comment_id: int, body: str) -> dict[str, Any]:
         _, data = self.request("PATCH", f"/repos/{self.repo}/issues/comments/{comment_id}", {"body": body})
         return data if isinstance(data, dict) else {}
+
+    def list_recent_workflow_runs(
+        self,
+        *,
+        actor: str,
+        event: str,
+        since_iso: str,
+        per_page: int = 100,
+    ) -> list[dict[str, Any]]:
+        actor_login = validate_login(actor)
+        if not actor_login:
+            raise GateError(f"invalid workflow run actor: {actor!r}")
+        if event not in ("issue_comment", "pull_request_target"):
+            raise GateError(f"unsupported rate-limit event filter: {event!r}")
+        query = (
+            f"actor={urllib.parse.quote(actor_login, safe='')}"
+            f"&event={urllib.parse.quote(event, safe='')}"
+            f"&created={urllib.parse.quote('>=' + since_iso, safe='')}"
+            f"&per_page={per_page}"
+        )
+        _, data = self.request("GET", f"/repos/{self.repo}/actions/workflows/paper_gate.yml/runs?{query}")
+        if not isinstance(data, dict) or not isinstance(data.get("workflow_runs"), list):
+            raise GateError("unexpected workflow runs response")
+        return [r for r in data["workflow_runs"] if isinstance(r, dict)]
+
+    def list_recent_closed_prs(self, per_page: int = 100) -> list[dict[str, Any]]:
+        _, data = self.request(
+            "GET",
+            f"/repos/{self.repo}/pulls?state=closed&sort=updated&direction=desc&per_page={per_page}",
+        )
+        if not isinstance(data, list):
+            raise GateError("unexpected closed pull requests response")
+        return [p for p in data if isinstance(p, dict)]
 
 
 # ---------------------------------------------------------------- pure checks & scanners
@@ -1622,8 +1682,162 @@ def render_sticky_comment(verdict: str, pmcid: str, checked_sha: str, summary: d
 # ---------------------------------------------------------------- subcommands
 
 
-def run_preflight(api: GitHubAPI, pr_number: int, comment_id: int) -> bool:
+def _parse_iso_utc(raw: Any) -> datetime | None:
+    if not isinstance(raw, str) or not raw:
+        return None
+    try:
+        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
+def _filter_recent_runs(
+    runs: list[dict[str, Any]],
+    *,
+    cutoff: datetime,
+    exclude_run_id: str = "",
+) -> list[dict[str, Any]]:
+    recent: list[dict[str, Any]] = []
+    for run in runs:
+        if not isinstance(run, dict):
+            continue
+        if exclude_run_id and str(run.get("id") or "") == exclude_run_id:
+            continue
+        created = _parse_iso_utc(run.get("created_at"))
+        # Fail closed when created_at is absent/malformed; drop only clearly older runs.
+        if created is not None and created < cutoff:
+            continue
+        recent.append(run)
+    return recent
+
+
+def _extract_run_pr_number(run: dict[str, Any], repo: str) -> int | None:
+    for field_name in ("display_title", "name"):
+        m = _RUN_PR_RE.fullmatch(str(run.get(field_name) or "").strip())
+        if m:
+            return int(m.group(1))
+    prs = run.get("pull_requests")
+    if isinstance(prs, list):
+        for item in prs:
+            if not isinstance(item, dict):
+                continue
+            base_repo = (item.get("base") or {}).get("repo") or {}
+            if not str(base_repo.get("url") or "").endswith(f"/repos/{repo}"):
+                continue
+            num = item.get("number")
+            if isinstance(num, int) and not isinstance(num, bool) and num > 0:
+                return num
+    return None
+
+
+def _comment_rate_exceeded(api: GitHubAPI, actor_login: str) -> bool:
+    now = datetime.now(timezone.utc)
+    cutoff = now - timedelta(hours=TRIGGER_RATE_WINDOW_HOURS)
+    since_iso = cutoff.strftime("%Y-%m-%dT%H:%M:%SZ")
+    runs = api.list_recent_workflow_runs(actor=actor_login, event="issue_comment", since_iso=since_iso)
+    recent = _filter_recent_runs(runs, cutoff=cutoff, exclude_run_id=os.environ.get("GITHUB_RUN_ID", ""))
+    return len(recent) >= COMMENT_TRIGGER_MAX_PER_ACTOR_PER_HOUR
+
+
+def _push_rate_exceeded(api: GitHubAPI, actor_login: str) -> bool:
+    now = datetime.now(timezone.utc)
+    cutoff = now - timedelta(hours=TRIGGER_RATE_WINDOW_HOURS)
+    since_iso = cutoff.strftime("%Y-%m-%dT%H:%M:%SZ")
+    runs = api.list_recent_workflow_runs(actor=actor_login, event="pull_request_target", since_iso=since_iso)
+    recent = _filter_recent_runs(runs, cutoff=cutoff, exclude_run_id=os.environ.get("GITHUB_RUN_ID", ""))
+    if len(recent) < PUSH_TRIGGER_MAX_PER_AUTHOR_PER_HOUR:
+        return False
+    closed_prs = api.list_recent_closed_prs()
+    merged_prs = {
+        p["number"]
+        for p in closed_prs
+        if isinstance(p, dict)
+        and isinstance(p.get("number"), int)
+        and not isinstance(p.get("number"), bool)
+        and p.get("merged_at")
+    }
+    excused_merged_prs: set[int] = set()
+    counted = 0
+    for run in recent:
+        run_pr = _extract_run_pr_number(run, api.repo)
+        if (
+            run.get("conclusion") == "success"
+            and run_pr is not None
+            and run_pr in merged_prs
+            and run_pr not in excused_merged_prs
+        ):
+            excused_merged_prs.add(run_pr)
+            continue
+        counted += 1
+    return counted >= PUSH_TRIGGER_MAX_PER_AUTHOR_PER_HOUR
+
+
+def run_pushbound(
+    api: GitHubAPI,
+    actor_login: str,
+    *,
+    author_association: str = "",
+    owner_login: str | None = None,
+) -> bool:
+    """Stdlib-only bound on pull_request_target runs per triggering account. True means the gate may start."""
+    owner = owner_login or api.repo.split("/", 1)[0]
+    login = validate_login(actor_login)
+    if not login:
+        raise GateError(f"invalid workflow actor: {actor_login!r}")
+    if login == owner or author_association == "OWNER":
+        return True
+    if not _push_rate_exceeded(api, login):
+        return True
+    message = (
+        f"Paper gate did not start for this push: {login} has reached {PUSH_TRIGGER_MAX_PER_AUTHOR_PER_HOUR} "
+        f"pull request runs in {TRIGGER_RATE_WINDOW_HOURS} hour. The scheduled sweep re-checks open pull requests "
+        "and no action is needed."
+    )
+    print(f"::warning title=Paper gate rate limit::{message}", file=sys.stderr)
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary_path:
+        with open(summary_path, "a", encoding="utf-8") as fh:
+            fh.write(message + "\n")
+    return False
+
+
+def run_preflight(
+    api: GitHubAPI,
+    pr_number: int,
+    comment_id: int,
+    *,
+    owner_login: str | None = None,
+    event_payload: dict[str, Any] | None = None,
+) -> bool:
     """Fast stdlib-only check on issue_comment before checking out or installing anything."""
+    owner = owner_login or api.repo.split("/", 1)[0]
+    rate_checked = False
+    if isinstance(event_payload, dict):
+        ev_comment = event_payload.get("comment")
+        if isinstance(ev_comment, dict) and ev_comment.get("id") in (None, comment_id):
+            ev_user = ev_comment.get("user") or {}
+            if ev_user.get("type") == "Bot":
+                return False
+            ev_body = ev_comment.get("body")
+            if not isinstance(ev_body, str) or not APPROVE_RE.fullmatch(ev_body.strip("\r\n")):
+                return False
+            ev_login = validate_login(ev_user.get("login"))
+            if not ev_login or _is_ghost_user(ev_user):
+                return False
+            ev_assoc = ev_comment.get("author_association")
+            if ev_login != owner and ev_assoc != "OWNER":
+                rate_checked = True
+                if _comment_rate_exceeded(api, ev_login):
+                    print(
+                        f"::warning::issue_comment trigger rate limit reached for {ev_login} "
+                        f"({COMMENT_TRIGGER_MAX_PER_ACTOR_PER_HOUR}/{TRIGGER_RATE_WINDOW_HOURS}h); skipping approval gate",
+                        file=sys.stderr,
+                    )
+                    return False
+
     pr = api.get_pr(pr_number)
     if pr.get("state") != "open" or pr.get("draft"):
         return False
@@ -1632,7 +1846,21 @@ def run_preflight(api: GitHubAPI, pr_number: int, comment_id: int) -> bool:
         return False
     comment = api.get_comment(comment_id)
     ok, _ = parse_approval_comment(comment, head_sha)
-    return ok
+    if not ok:
+        return False
+    c_user = comment.get("user") or {}
+    c_login = validate_login(c_user.get("login"))
+    if not c_login or _is_ghost_user(c_user):
+        return False
+    if not rate_checked and c_login != owner and comment.get("author_association") != "OWNER":
+        if _comment_rate_exceeded(api, c_login):
+            print(
+                f"::warning::issue_comment trigger rate limit reached for {c_login} "
+                f"({COMMENT_TRIGGER_MAX_PER_ACTOR_PER_HOUR}/{TRIGGER_RATE_WINDOW_HOURS}h); skipping approval gate",
+                file=sys.stderr,
+            )
+            return False
+    return True
 
 
 def _stage_env(repo_root: Path) -> dict[str, str]:
@@ -1831,7 +2059,7 @@ def _stage_and_check_entry(
                 ]
 
             # 4. Dry-run site export: view_entry + claims_map + SQLite map release build
-            try:
+            def _run_site_export_dry_run() -> None:
                 reg = Registry.load(repo_root)
                 view_entry(target_dir, reg=reg, repo_root=repo_root)
                 rows, years, left_out = claims_map_input(repo_root / "papers", reg)
@@ -1855,8 +2083,48 @@ def _stage_and_check_entry(
                     release_dir=release_dir,
                     repo_root=repo_root,
                 )
-            except Exception as exc:
-                return None, [f"site export dry-run failed ({type(exc).__name__}: {exc})"]
+
+            if threading.current_thread() is threading.main_thread() and hasattr(signal, "setitimer"):
+                class _SiteExportTimeout(BaseException):
+                    pass
+
+                prev_handler = signal.getsignal(signal.SIGALRM)
+
+                def _on_site_export_alarm(_signum: int, _frame: Any) -> None:
+                    raise _SiteExportTimeout()
+
+                signal.signal(signal.SIGALRM, _on_site_export_alarm)
+                signal.setitimer(signal.ITIMER_REAL, float(SITE_EXPORT_TIMEOUT_S))
+                try:
+                    _run_site_export_dry_run()
+                except _SiteExportTimeout:
+                    return {"not_checked": True, "docs": docs}, [
+                        f"not checked: site export dry-run timed out after {SITE_EXPORT_TIMEOUT_S}s"
+                    ]
+                except Exception as exc:
+                    return None, [f"site export dry-run failed ({type(exc).__name__}: {exc})"]
+                finally:
+                    signal.setitimer(signal.ITIMER_REAL, 0.0)
+                    signal.signal(signal.SIGALRM, prev_handler)
+            else:
+                worker_err: list[Exception] = []
+
+                def _worker() -> None:
+                    try:
+                        _run_site_export_dry_run()
+                    except Exception as exc:
+                        worker_err.append(exc)
+
+                t = threading.Thread(target=_worker, daemon=True)
+                t.start()
+                t.join(timeout=float(SITE_EXPORT_TIMEOUT_S))
+                if t.is_alive():
+                    return {"not_checked": True, "docs": docs}, [
+                        f"not checked: site export dry-run timed out after {SITE_EXPORT_TIMEOUT_S}s"
+                    ]
+                if worker_err:
+                    exc = worker_err[0]
+                    return None, [f"site export dry-run failed ({type(exc).__name__}: {exc})"]
 
             return {"docs": docs, "check_paper": cp_out, "check_data": cd_out}, []
         finally:
@@ -2007,6 +2275,7 @@ def run_check(
     if not author_login or not isinstance(author_id, int) or isinstance(author_id, bool) or _is_ghost_user(user):
         return result("fail", "", ["pull request author login or numeric id is invalid"])
 
+    owner = owner_login or api.repo.split("/", 1)[0]
     commits_err = _validate_commits_count(pr)
     if commits_err:
         return result("fail", "", [commits_err])
@@ -2026,7 +2295,6 @@ def run_check(
     if cls.kind in ("tooling", "flag", "fail"):
         return result(cls.kind, cls.pmcid, cls.reasons, mode=cls.kind)
 
-    owner = owner_login or api.repo.split("/", 1)[0]
     is_suggestion = False
     approved_by_comment = False
     original_contributor_id: int | None = None
@@ -2583,6 +2851,7 @@ def run_merge(
     allow_local_remote: bool = False,
     owner_login: str | None = None,
     refresh_main: bool = False,
+    github_output: str | Path | None = None,
 ) -> dict[str, str]:
     """Stdlib + git only merge job: relies on a passing `run_check` on `checked_sha`; re-verifies on fresh main, merges, then rescans for cross-paper duplicates."""
     for _ in range(MERGE_VERIFY_ATTEMPTS):
@@ -2676,6 +2945,16 @@ def run_merge(
             repo_root, cls.pmcid, head_ids.get("pmid"), head_ids.get("doi"), exclude_folder=cls.folder,
         )
         if dup_problems:
+            if github_output:
+                write_github_output(
+                    github_output,
+                    {
+                        "merged": "false",
+                        "merge_status": MERGE_STATUS_DUP,
+                        "merge_detail": _sanitize_merge_detail("; ".join(dup_problems)),
+                        "pages_dispatched": "false",
+                    },
+                )
             msg = (
                 f"PR #{pr_number} WAS MERGED ({merge_sha}), but main now holds a duplicate id "
                 f"({'; '.join(dup_problems)}); owner must resolve"
@@ -2706,6 +2985,7 @@ def run_report(
     *,
     merge_result: str = "",
     merge_status: str = "",
+    merge_detail: str = "",
     pages_dispatched: str = "",
 ) -> None:
     """Update labels and sticky comment for the checked head SHA."""
@@ -2734,9 +3014,15 @@ def run_report(
             if pr_is_merged:
                 summary["merged"] = True
                 summary["post_merge_failed"] = True
-                summary.setdefault("reasons", []).append(
-                    f"pull request was merged, but the post-merge check failed (result={merge_result})"
-                )
+                if merge_status == MERGE_STATUS_DUP:
+                    safe_detail = _sanitize_merge_detail(merge_detail) if merge_detail else "see merge job log"
+                    summary.setdefault("reasons", []).append(
+                        f"pull request was merged, but main now holds a duplicate id ({safe_detail}); owner must resolve"
+                    )
+                else:
+                    summary.setdefault("reasons", []).append(
+                        f"pull request was merged, but the post-merge check failed (result={merge_result})"
+                    )
             elif merge_status == MERGE_STATUS_403:
                 effective_verdict = "fail"
                 summary["merge_403"] = True
@@ -2755,6 +3041,8 @@ def run_report(
         "flag": "needs-owner",
         "fail": None,
     }[effective_verdict]
+    if pr_is_merged and merge_status == MERGE_STATUS_DUP:
+        desired_label = "needs-owner"
 
     existing_labels = set(api.list_issue_labels(pr_number))
     for lb in GATE_LABELS:
@@ -2796,6 +3084,12 @@ def main(argv: list[str] | None = None) -> int:
     p_pre.add_argument("--comment-id", required=True)
     p_pre.add_argument("--github-output", default=os.environ.get("GITHUB_OUTPUT"))
 
+    p_pb = sub.add_parser("pushbound")
+    p_pb.add_argument("--repo", required=True)
+    p_pb.add_argument("--actor", required=True)
+    p_pb.add_argument("--author-association", default="")
+    p_pb.add_argument("--github-output", default=os.environ.get("GITHUB_OUTPUT"))
+
     p_chk = sub.add_parser("check")
     p_chk.add_argument("--repo", required=True)
     p_chk.add_argument("--pr", required=True)
@@ -2824,16 +3118,32 @@ def main(argv: list[str] | None = None) -> int:
     p_rep.add_argument("--summary-b64", required=True)
     p_rep.add_argument("--merge-result", default="")
     p_rep.add_argument("--merge-status", default="")
+    p_rep.add_argument("--merge-detail", default="")
     p_rep.add_argument("--pages-dispatched", default="")
 
     args = parser.parse_args(argv)
     token = os.environ.get("GITHUB_TOKEN")
     api = GitHubAPI(args.repo, token=token)
+
+    if args.cmd == "pushbound":
+        ok = run_pushbound(api, args.actor, author_association=args.author_association)
+        write_github_output(args.github_output, {"proceed": "true" if ok else "false"})
+        return 0
+
     pr_num = validate_positive_int(args.pr, "pr")
 
     if args.cmd == "preflight":
         cid = validate_positive_int(args.comment_id, "comment_id")
-        ok = run_preflight(api, pr_num, cid)
+        event_payload: dict[str, Any] | None = None
+        event_path = os.environ.get("GITHUB_EVENT_PATH")
+        if event_path and Path(event_path).is_file():
+            try:
+                loaded = json.loads(Path(event_path).read_text(encoding="utf-8"))
+                if isinstance(loaded, dict):
+                    event_payload = loaded
+            except (OSError, ValueError):
+                event_payload = None
+        ok = run_preflight(api, pr_num, cid, event_payload=event_payload)
         write_github_output(args.github_output, {"proceed": "true" if ok else "false"})
         return 0
 
@@ -2851,6 +3161,7 @@ def main(argv: list[str] | None = None) -> int:
         out = run_merge(
             api, args.repo_root.resolve(), pr_num, args.checked_sha, args.event,
             comment_id=cid, refresh_main=args.refresh_main,
+            github_output=args.github_output,
         )
         write_github_output(args.github_output, out)
         return 0 if out.get("merged") == "true" else 1
@@ -2865,6 +3176,7 @@ def main(argv: list[str] | None = None) -> int:
             args.summary_b64,
             merge_result=args.merge_result,
             merge_status=args.merge_status,
+            merge_detail=args.merge_detail,
             pages_dispatched=args.pages_dispatched,
         )
         return 0

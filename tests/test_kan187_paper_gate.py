@@ -235,6 +235,19 @@ class FakeGitHubAPI(gate.GitHubAPI):
                 return rec
         raise AssertionError(f"comment {comment_id} not found")
 
+    def list_recent_workflow_runs(
+        self,
+        *,
+        actor: str,
+        event: str,
+        since_iso: str,
+        per_page: int = 100,
+    ) -> list[dict[str, Any]]:
+        return list(getattr(self, "recent_workflow_runs", []))
+
+    def list_recent_closed_prs(self, per_page: int = 100) -> list[dict[str, Any]]:
+        return list(getattr(self, "recent_closed_prs", []))
+
 
 def _fake_stage_ok(repo_root: Path, cls: gate.FileClassification, raw_blobs: dict[str, bytes]):
     docs = {name[:-5]: yaml.safe_load(raw_blobs[name].decode("utf-8")) for name in gate.ENTRY_FILES}
@@ -257,15 +270,34 @@ def test_paper_gate_workflow_security_invariants() -> None:
     assert "pr_number" in triggers["workflow_dispatch"]["inputs"]
 
     jobs = wf["jobs"]
-    assert set(jobs) == {"preflight", "gate", "merge", "report"}
-    assert jobs["preflight"]["permissions"] == {"contents": "read", "pull-requests": "read"}
-    assert "concurrency" not in jobs["preflight"]
-    assert jobs["gate"]["needs"] == "preflight"
+    assert set(jobs) == {"preflight", "pushbound", "gate", "merge", "report"}
+    assert jobs["preflight"]["permissions"] == {"contents": "read", "pull-requests": "read", "actions": "read"}
+    assert jobs["preflight"]["concurrency"] == {
+        "group": "paper-gate-preflight-${{ github.event.comment.user.id || github.run_id }}-${{ github.event.issue.number || github.run_id }}",
+        "cancel-in-progress": True,
+    }
+    assert jobs["gate"]["needs"] == ["preflight", "pushbound"]
+    push = jobs["pushbound"]
+    assert push["if"] == "github.event_name == 'pull_request_target' && !github.event.pull_request.draft"
+    assert push["permissions"] == {"contents": "read", "pull-requests": "read", "actions": "read"}
+    assert push["concurrency"] == {
+        "group": "paper-gate-push-${{ github.event.pull_request.user.id }}",
+        "cancel-in-progress": True,
+    }
+    assert push["outputs"]["proceed"] == "${{ steps.pushbound.outputs.proceed }}"
+    assert [str(s.get("uses", "")).split("@")[0] for s in push["steps"] if "uses" in s] == ["actions/checkout"]
+    push_run = next(s["run"] for s in push["steps"] if s.get("id") == "pushbound")
+    assert push_run.startswith("python3 -I scripts/ci_paper_gate.py pushbound")
+    assert '--actor "$ACTOR"' in push_run and "pip" not in json.dumps(push)
+    assert next(s for s in push["steps"] if s.get("id") == "pushbound")["env"]["ACTOR"] == "${{ github.actor }}"
+    gate_cond = " ".join(jobs["gate"]["if"].split())
+    assert "needs.pushbound.result == 'skipped'" in gate_cond
+    assert "needs.pushbound.result == 'success' && needs.pushbound.outputs.proceed == 'true'" in gate_cond
     merge_if = jobs["merge"]["if"]
     assert "!cancelled()" in merge_if
     assert "needs.gate.result == 'success'" in merge_if
     assert "needs.gate.outputs.verdict == 'merge'" in merge_if
-    assert jobs["gate"]["permissions"] == {"contents": "read", "pull-requests": "read"}
+    assert jobs["gate"]["permissions"] == {"contents": "read", "pull-requests": "read", "actions": "read"}
     assert "recompute" not in jobs
     assert jobs["merge"]["needs"] == "gate"
     assert "recompute" not in jobs["merge"]["if"]
@@ -280,6 +312,7 @@ def test_paper_gate_workflow_security_invariants() -> None:
     assert jobs["merge"]["concurrency"]["cancel-in-progress"] is False
     assert jobs["gate"]["concurrency"]["cancel-in-progress"] == "${{ github.event_name == 'pull_request_target' }}"
     assert "pages_dispatched" in (jobs["merge"].get("outputs") or {})
+    assert "merge_detail" in (jobs["merge"].get("outputs") or {})
 
     sha_pin_re = re.compile(r"^actions/[A-Za-z0-9/_-]+@[0-9a-f]{40}$")
     for jname, job in jobs.items():
@@ -290,7 +323,7 @@ def test_paper_gate_workflow_security_invariants() -> None:
                 if uses.startswith("actions/checkout@"):
                     step_with = step.get("with") or {}
                     assert step_with.get("persist-credentials") is False, f"{jname}: checkout must disable persist-credentials"
-                    if jname == "merge":
+                    if jname in ("merge", "pushbound"):
                         assert step_with.get("ref") == "main"
                     else:
                         assert "ref" not in step_with, f"{jname}: checkout must not specify untrusted ref"

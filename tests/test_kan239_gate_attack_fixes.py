@@ -216,14 +216,14 @@ def test_sweep_fetches_one_comment_page(monkeypatch: pytest.MonkeyPatch) -> None
     api = sweep.SweepGitHubAPI("Harlan144/Agents4Bio", token="t")
     paths: list[str] = []
 
-    def fake_request(method: str, path: str, body: Any = None) -> tuple[int, Any]:
+    def fake_request(method: str, path: str, body: Any = None) -> tuple[int, Any, dict[str, str]]:
         paths.append(path)
-        return 200, [{"id": i} for i in range(100)]
+        return 200, [{"id": i} for i in range(100)], {}
 
-    monkeypatch.setattr(api, "request", fake_request)
+    monkeypatch.setattr(api, "_request_with_headers", fake_request)
     assert len(api.list_issue_comments(7)) == 100
     assert paths == ["/repos/Harlan144/Agents4Bio/issues/7/comments?per_page=100&page=1"]
-    monkeypatch.setattr(api, "request", lambda *a, **k: (200, {"message": "x"}))
+    monkeypatch.setattr(api, "_request_with_headers", lambda *a, **k: (200, {"message": "x"}, {}))
     with pytest.raises(sweep.SweepError):
         api.list_issue_comments(7)
 

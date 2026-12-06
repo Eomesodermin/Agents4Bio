@@ -46,6 +46,10 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+      actions: read
+    concurrency:
+      group: paper-gate-preflight-${{ github.event.comment.user.id || github.run_id }}-${{ github.event.issue.number || github.run_id }}
+      cancel-in-progress: true
     outputs:
       proceed: ${{ steps.preflight.outputs.proceed }}
     steps:
@@ -66,12 +70,46 @@ jobs:
             --comment-id "$COMMENT_ID" \
             --github-output "$GITHUB_OUTPUT"
 
+  pushbound:
+    if: github.event_name == 'pull_request_target' && !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: read
+    concurrency:
+      group: paper-gate-push-${{ github.event.pull_request.user.id }}
+      cancel-in-progress: true
+    outputs:
+      proceed: ${{ steps.pushbound.outputs.proceed }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          persist-credentials: false
+      - id: pushbound
+        name: Stdlib bound on runs per triggering account
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ACTOR: ${{ github.actor }}
+          AUTHOR_ASSOCIATION: ${{ github.event.pull_request.author_association }}
+        run: |
+          python3 -I scripts/ci_paper_gate.py pushbound \
+            --repo "$GH_REPO" \
+            --actor "$ACTOR" \
+            --author-association "$AUTHOR_ASSOCIATION" \
+            --github-output "$GITHUB_OUTPUT"
+
   gate:
-    needs: preflight
+    needs: [preflight, pushbound]
     if: >-
       !cancelled() &&
       (needs.preflight.result == 'skipped' ||
        (needs.preflight.result == 'success' && needs.preflight.outputs.proceed == 'true')) &&
+      (needs.pushbound.result == 'skipped' ||
+       (needs.pushbound.result == 'success' && needs.pushbound.outputs.proceed == 'true')) &&
       ((github.event_name == 'pull_request_target' && !github.event.pull_request.draft) ||
        (github.event_name == 'issue_comment' && github.event.issue.pull_request != null &&
         github.event.comment.user.type != 'Bot' &&
@@ -83,6 +121,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+      actions: read
     concurrency:
       group: paper-gate-${{ github.event.pull_request.number || github.event.issue.number || inputs.pr_number }}
       cancel-in-progress: ${{ github.event_name == 'pull_request_target' }}
@@ -140,6 +179,7 @@ jobs:
     outputs:
       pages_dispatched: ${{ steps.merge.outputs.pages_dispatched }}
       merge_status: ${{ steps.merge.outputs.merge_status }}
+      merge_detail: ${{ steps.merge.outputs.merge_detail }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -185,6 +225,7 @@ jobs:
           SUMMARY_B64: ${{ needs.gate.outputs.summary_b64 }}
           MERGE_RESULT: ${{ needs.merge.result }}
           MERGE_STATUS: ${{ needs.merge.outputs.merge_status }}
+          MERGE_DETAIL: ${{ needs.merge.outputs.merge_detail }}
           PAGES_DISPATCHED: ${{ needs.merge.outputs.pages_dispatched }}
         run: |
           python3 -I scripts/ci_paper_gate.py report \
@@ -196,4 +237,5 @@ jobs:
             --summary-b64 "$SUMMARY_B64" \
             --merge-result "$MERGE_RESULT" \
             --merge-status "$MERGE_STATUS" \
+            --merge-detail="$MERGE_DETAIL" \
             --pages-dispatched "$PAGES_DISPATCHED"

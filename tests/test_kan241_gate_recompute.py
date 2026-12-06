@@ -225,7 +225,7 @@ def test_repository_and_archive_member_tables_merge(tmp_path: Path, kind: str) -
         src.update(kind="paper_named_repository", repository="GEO", accession="GSE000001",
                    listed_in_section="Data Availability", source_uri="https://ftp.ncbi.nlm.nih.gov/geo/x.tsv")
     else:
-        src.update(kind="paper_named_repository", repository="Zenodo", accession="1234567",
+        src.update(kind="paper_named_repository", repository="Zenodo", accession="10.5281/zenodo.1234567",
                    listed_in_section="Data Availability", source_uri="https://zenodo.org/records/1234567/files/x.tsv")
     raw = yaml.safe_dump(doc, sort_keys=False).encode("utf-8")
     assert _recompute(tmp_path, raw)["status"] == "flag"
@@ -533,6 +533,31 @@ def test_receipt_is_never_merged_from_an_issue_comment_event(tmp_path: Path) -> 
     assert api.merged_calls == []
 
 
+@pytest.mark.parametrize("kind", ["new_with_data", "data_add", "own_data_edit"])
+def test_data_prs_are_never_merged_from_an_issue_comment_event(tmp_path: Path, kind: str) -> None:
+    raw, _ = _sample_data_bytes(tmp_path, contributor=ALICE["login"], contributor_id=ALICE["id"], claim_id=CLAIM)
+    if kind == "new_with_data":
+        repo = _init_repo_with_main(tmp_path / "repo")
+        pulls: dict[str, Any] = {}
+        core = {f"{FOLDER}/{k}": v for k, v in _sample_core_blobs(contributor=ALICE["login"], claim_id=CLAIM).items()}
+        files, status = {**core, f"{FOLDER}/data.yaml": raw}, "added"
+    elif kind == "data_add":
+        repo, pulls = _paper_on_main(tmp_path)
+        files, status = {f"{FOLDER}/data.yaml": raw}, "added"
+    else:
+        repo, pulls, _, _ = _main_with_data_by_alice(tmp_path)
+        edited, _ = _sample_data_bytes(tmp_path, contributor=ALICE["login"], contributor_id=ALICE["id"], claim_id=CLAIM)
+        files, status = {f"{FOLDER}/data.yaml": edited}, "modified"
+    api, remote, head = _open_pr(tmp_path, repo, 29, files, ALICE, pulls, status=status)
+    api.comments_by_id[1] = {"user": {"login": "repo-owner", "id": 999}, "body": f"approve {head}"}
+    with pytest.raises(gate.GateError, match="never merged from an issue_comment"):
+        gate._verify_for_merge(
+            api, repo, 29, head, "issue_comment", comment_id=1, remote_url=remote, allow_local_remote=True,
+            owner_login="repo-owner",
+        )
+    assert api.merged_calls == []
+
+
 def test_receipt_checked_against_data_v1_is_refused_after_v2_lands(tmp_path: Path) -> None:
     repo, pulls, raw, tsv = _main_with_data_by_alice(tmp_path)
     receipt = _copied_receipt(raw, CAROL["login"], CAROL["id"])
@@ -634,6 +659,7 @@ def test_gate_has_no_recompute_subcommand_or_job() -> None:
     assert "recompute" not in json.dumps(wf)
     assert wf["jobs"]["merge"]["needs"] == "gate"
     assert "secrets." not in json.dumps(wf)
+    assert wf["jobs"]["gate"]["permissions"] == {"contents": "read", "pull-requests": "read", "actions": "read"}
     assert wf["jobs"]["merge"]["permissions"] == {"contents": "write", "pull-requests": "write", "actions": "write"}
     assert not any("pip" in str(s.get("run", "")) for s in wf["jobs"]["merge"]["steps"])
     uses = [str(s.get("uses", "")) for j in wf["jobs"].values() for s in j["steps"]]
@@ -910,7 +936,7 @@ def test_source_uri_must_be_the_europe_pmc_uri_the_gate_fetches_b2(tmp_path: Pat
         assert res["reasons"] == [
             f"source_uri must be {dt.epmc_supplement_uri(PMCID)} or "
             f"https://pmc-oa-opendata.s3.amazonaws.com/{PMCID}.<version>/<supplement_filename> "
-            "for every table the gate recomputes: TableS1_DE"
+            "for every recomputed table: TableS1_DE"
         ]
 
 

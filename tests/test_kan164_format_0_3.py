@@ -555,6 +555,19 @@ class _FakeGateAPI:
     def get_pr_commits(self, pr_number: int) -> list[dict[str, Any]]:
         return []
 
+    def list_recent_workflow_runs(
+        self,
+        *,
+        actor: str,
+        event: str,
+        since_iso: str,
+        per_page: int = 100,
+    ) -> list[dict[str, Any]]:
+        return []
+
+    def list_recent_closed_prs(self, per_page: int = 100) -> list[dict[str, Any]]:
+        return []
+
 
 @pytest.mark.parametrize(
     ("versions", "expected_verdict", "expected_substr"),
