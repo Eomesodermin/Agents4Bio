@@ -33,6 +33,11 @@ SYNTHETIC_FEATURE_MAP = {f"GENE{i}": f"MGI:{i:07d}" for i in range(1, 20)}
 
 
 @pytest.fixture(autouse=True)
+def data_auto_merge_on(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(gate, "DATA_AUTO_MERGE", True)
+
+
+@pytest.fixture(autouse=True)
 def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
     def refuse(*args: Any, **kwargs: Any) -> Any:
         raise RuntimeError("tests must not touch the network")

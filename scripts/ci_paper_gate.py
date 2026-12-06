@@ -45,6 +45,8 @@ MAX_PR_BODY_CHARS = 65_536
 MAX_YAML_DEPTH = 12
 MAX_PR_FILES = 3_000
 MAX_PR_COMMITS = 50
+MERGE_VERIFY_ATTEMPTS = 3
+DATA_AUTO_MERGE = False
 MAX_SUMMARY_B64_BYTES = 32_768
 MAX_COMMENT_CHARS = 60_000
 CHECK_PAPER_TIMEOUT_S = 120
@@ -507,6 +509,12 @@ def classify_pr_files(
 
     if flag_reasons:
         return FileClassification("flag", pmcid=pmcid, shard=shard, folder=rel_folder, reasons=flag_reasons)
+
+    if not DATA_AUTO_MERGE and any(name == "data.yaml" or name.startswith("reproductions/") for name in by_name):
+        return FileClassification(
+            "flag", pmcid=pmcid, shard=shard, folder=rel_folder,
+            reasons=["data and reproduction files need owner review"],
+        )
 
     folder_dir = repo_root / rel_folder
     folder_exists_on_main = folder_dir.exists()
@@ -2269,7 +2277,7 @@ def refresh_main_checkout(repo_root: Path, remote_url: str, *, allow_local_remot
         raise GateError(f"failed to detach main checkout: {err[:300]}")
 
 
-def run_merge(
+def _verify_for_merge(
     api: GitHubAPI,
     repo_root: Path,
     pr_number: int,
@@ -2281,8 +2289,8 @@ def run_merge(
     allow_local_remote: bool = False,
     owner_login: str | None = None,
     refresh_main: bool = False,
-) -> dict[str, str]:
-    """Stdlib + git only merge job: relies on a passing `run_check` on `checked_sha`; re-verifies PR, main state, ownership, approval, then merges."""
+) -> tuple[FileClassification, str, str, str, dict[str, str | None]]:
+    """Re-verify PR, main state, ownership and approval; return (classification, title, message, clone_url, head_ids)."""
     validate_sha(checked_sha)
     clone_url = remote_url or f"https://github.com/{api.repo}.git"
     if refresh_main:
@@ -2475,6 +2483,38 @@ def run_merge(
         title = f"Add data reproduction for {cls.pmcid} by {author_login.lower()} (#{pr_number})"
         message = f"Automated trusted paper gate merge for {cls.pmcid} reproduction (PR #{pr_number})."
 
+    return cls, title, message, clone_url, head_ids
+
+
+def run_merge(
+    api: GitHubAPI,
+    repo_root: Path,
+    pr_number: int,
+    checked_sha: str,
+    event: str,
+    *,
+    comment_id: int | None = None,
+    remote_url: str | None = None,
+    allow_local_remote: bool = False,
+    owner_login: str | None = None,
+    refresh_main: bool = False,
+) -> dict[str, str]:
+    """Stdlib + git only merge job: relies on a passing `run_check` on `checked_sha`; re-verifies on fresh main, merges, then rescans for cross-paper duplicates."""
+    for _ in range(MERGE_VERIFY_ATTEMPTS):
+        cls, title, message, clone_url, head_ids = _verify_for_merge(
+            api, repo_root, pr_number, checked_sha, event,
+            comment_id=comment_id, remote_url=remote_url, allow_local_remote=allow_local_remote,
+            owner_login=owner_login, refresh_main=refresh_main,
+        )
+        verified_main = _git(repo_root, "rev-parse", "HEAD").stdout.decode("ascii").strip()
+        if not refresh_main:
+            break
+        refresh_main_checkout(repo_root, clone_url, allow_local_remote=allow_local_remote)
+        if _git(repo_root, "rev-parse", "HEAD").stdout.decode("ascii").strip() == verified_main:
+            break
+    else:
+        raise GateError(f"merge refused: main kept moving during {MERGE_VERIFY_ATTEMPTS} verification attempts")
+
     pre_merge_main_sha = _git(repo_root, "rev-parse", "HEAD").stdout.decode("ascii").strip()
     try:
         merge_resp = api.merge_pr(pr_number, checked_sha, title, message)
@@ -2544,6 +2584,19 @@ def run_merge(
             f"({merge_sha[:12]}, parent={parents[0][:12]}); post-merge diff verified only {cls.folder} was touched.",
             file=sys.stderr,
         )
+
+    if refresh_main and cls.kind in ("new", "new_with_data"):
+        refresh_main_checkout(repo_root, clone_url, allow_local_remote=allow_local_remote)
+        dup_problems = find_duplicate_ids_on_main(
+            repo_root, cls.pmcid, head_ids.get("pmid"), head_ids.get("doi"), exclude_folder=cls.folder,
+        )
+        if dup_problems:
+            msg = (
+                f"PR #{pr_number} WAS MERGED ({merge_sha}), but main now holds a duplicate id "
+                f"({'; '.join(dup_problems)}); owner must resolve"
+            )
+            print(f"::error::{msg}", file=sys.stderr)
+            raise GateError(msg)
 
     dispatched = "false"
     try:

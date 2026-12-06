@@ -287,22 +287,11 @@ class SweepGitHubAPI:
         return prs
 
     def list_issue_comments(self, pr_number: int) -> list[dict[str, Any]]:
-        comments: list[dict[str, Any]] = []
-        page = 1
-        while True:
-            _, batch = self.request(
-                "GET",
-                f"/repos/{self.repo}/issues/{pr_number}/comments?per_page=100&page={page}",
-            )
-            if not isinstance(batch, list):
-                raise SweepError(f"unexpected issue comments response for PR #{pr_number}")
-            if not batch:
-                break
-            comments.extend(batch)
-            if len(batch) < 100 or page >= 10:
-                break
-            page += 1
-        return comments
+        """First page (oldest 100) of issue comments; the bot's sticky is posted with the first verdict."""
+        _, batch = self.request("GET", f"/repos/{self.repo}/issues/{pr_number}/comments?per_page=100&page=1")
+        if not isinstance(batch, list):
+            raise SweepError(f"unexpected issue comments response for PR #{pr_number}")
+        return batch
 
     def list_pr_files(self, pr_number: int) -> list[dict[str, Any]]:
         _, data = self.request("GET", f"/repos/{self.repo}/pulls/{pr_number}/files?per_page=100&page=1")
@@ -379,7 +368,7 @@ def _pr_run_guard(
 ) -> str | None:
     """Return skip reason if an active run exists or either 24h rerun cap was reached."""
     for run in active_runs + dispatch_runs:
-        if run.get("status") not in ACTIVE_RUN_STATUSES:
+        if run.get("status") not in ACTIVE_RUN_STATUSES or run.get("event") == "issue_comment":
             continue
         parsed = parse_run_title(run)
         if parsed is not None and parsed[0] == pr_number:

@@ -243,7 +243,8 @@ another paper. The closed pull request keeps the record.
 The trusted paper gate runs on the pull request on GitHub's runners using code from the main branch. Passing new
 entries and passing edits by the original contributor merge automatically; edits by another contributor wait for
 an `a4b-approve <sha>` comment from the original contributor or the owner, and entries that hit a size or scope
-limit are flagged for owner review. Tooling pull requests outside `papers/` require owner review. The claims map
+limit are flagged for owner review. Tooling pull requests outside `papers/` require owner review. For now, pull requests that add or change
+`data.yaml` or a file under `reproductions/` also go to owner review and do not merge automatically. The claims map
 picks up merged entries, and their claims show as not yet verified until a person or a second agent checks a sample
 of them.
 
