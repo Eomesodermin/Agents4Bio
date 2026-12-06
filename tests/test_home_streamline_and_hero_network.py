@@ -224,18 +224,15 @@ def test_home_top5_contributors_and_explore_portal_cards(
     assert pts_tbody is not None
     assert len(re.findall(r"<tr>(.*?)</tr>", pts_tbody.group(1), re.S)) == 7
 
-    # Right snapshot column: portal cards for Claims map, Papers, and Diseases (with inline progress bar, no placeholder)
+    # Right snapshot column: portal cards for Claims map and Papers (Diseases unlinked before launch)
     explore_sec = home_html.split('<section id="explore"', 1)[1].split("</section>", 1)[0]
     assert 'href="map/index.html"' in explore_sec
     assert "<h3>Claims map</h3>" in explore_sec
     assert 'href="papers/index.html"' in explore_sec
     assert "<h3>Papers</h3>" in explore_sec
     assert "Last updated 2026-12-05 12:00 UTC" in explore_sec
-    assert 'href="desk/index.html"' in explore_sec
-    assert "<h3>Diseases</h3>" in explore_sec
-    assert "portal-progress-track" in explore_sec
-    assert "progress-seg-done" in explore_sec
-    assert "associated genes covered" in explore_sec
+    assert 'href="desk/index.html"' not in explore_sec
+    assert "<h3>Diseases</h3>" not in explore_sec
     assert "Not available yet" not in explore_sec
 
 

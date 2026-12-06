@@ -3027,7 +3027,6 @@ def _render_shell(
             home_href = "home.html"
             papers_href = "home.html#explore"
             map_href = "claims_map.html"
-            desk_href = "home.html#explore"
             wt_href = "#walkthrough"
             points_href = "home.html#contributors"
             points_rules_href = "home.html#contributors"
@@ -3039,7 +3038,6 @@ def _render_shell(
             home_href = "home.html"
             papers_href = "home.html#explore"
             map_href = "#top"
-            desk_href = "home.html#explore"
             wt_href = "walkthrough.html"
             points_href = "home.html#contributors"
             points_rules_href = "home.html#contributors"
@@ -3051,7 +3049,6 @@ def _render_shell(
             home_href = "#top"
             papers_href = "#explore"
             map_href = "claims_map.html"
-            desk_href = "#explore"
             wt_href = "#walkthrough"
             points_href = "#contributors"
             points_rules_href = "#contributors"
@@ -3070,7 +3067,6 @@ def _render_shell(
         home_href = f"{prefix}index.html"
         papers_href = f"{prefix}papers/index.html"
         map_href = f"{prefix}map/index.html"
-        desk_href = f"{prefix}desk/index.html"
         wt_href = f"{prefix}walkthrough/index.html"
         points_href = f"{prefix}points/index.html"
         points_rules_href = f"{prefix}points/index.html#rules"
@@ -3108,7 +3104,6 @@ def _render_shell(
           <div class="nav-drop-menu">
             <a href="{e(map_href)}"{_cls("map")}><span class="nav-drop-title">Claims map</span><span class="nav-drop-sub">Interactive claim network &amp; links</span></a>
             <a href="{e(papers_href)}"{_cls("papers")}><span class="nav-drop-title">Papers</span><span class="nav-drop-sub">All entered open-access papers</span></a>
-            <a href="{e(desk_href)}"{_cls("desk")}><span class="nav-drop-title">Diseases</span><span class="nav-drop-sub">Gene coverage beside Open Targets</span></a>
             <a href="{e(map_download_href)}" target="_blank" rel="noopener noreferrer"><span class="nav-drop-title">Download full map</span><span class="nav-drop-sub">One-file SQLite snapshot (CC BY 4.0)</span></a>
           </div>
         </details>
@@ -4113,9 +4108,6 @@ def _render_home_body(
     n_c = c["claims_in_exported_papers"]
     n_g = c["associated_genes_open_core"]
     n_g_claimed = c["associated_genes_with_claims"]
-    pct_claimed = (100.0 * n_g_claimed / n_g) if n_g > 0 else 0.0
-    bar_done_pct = max(1.2, pct_claimed) if n_g_claimed > 0 else 0.0
-    bar_open_pct = max(0.0, 100.0 - bar_done_pct)
 
     disease_scope = (
         export["diseases"][0]["disease"]["name"]
@@ -4256,19 +4248,6 @@ def _render_home_body(
       <div class="portal-card-meta">{n_p:,} open-access {_plural(n_p, 'paper')} &middot; {n_c:,} {_plural(n_c, 'claim')} &middot; Last updated {e(built_at)}</div>
     </a>
     """
-    diseases_card = f"""
-    <a class="portal-card" href="{e(desk_href)}">
-      <div class="portal-card-head">
-        <h3>Diseases</h3>
-        <span class="portal-card-cta">View diseases &rarr;</span>
-      </div>
-      <div class="portal-card-meta">{e(disease_scope)} &middot; {n_g_claimed:,} of {n_g:,} associated genes covered ({pct_claimed:.1f}%)</div>
-      <div class="progress-bar-track portal-progress-track" role="img" aria-label="Gene coverage: {n_g_claimed:,} of {n_g:,} associated genes covered ({pct_claimed:.1f}%)">
-        <div class="progress-seg-done" style="width:{bar_done_pct:.2f}%;"></div>
-        <div class="progress-seg-open" style="width:{bar_open_pct:.2f}%;"></div>
-      </div>
-    </a>
-    """
 
     return f"""
     <!-- 1b. Live Build Stats Strip -->
@@ -4313,7 +4292,6 @@ def _render_home_body(
           <div class="portal-cards">
             {claims_map_card}
             {papers_card}
-            {diseases_card}
           </div>
         </section>
       </div>
@@ -4650,7 +4628,7 @@ def _render_about_body(*, github_repo: str = DEFAULT_GITHUB_REPO) -> str:
           <h3>Why a cross-scale map matters</h3>
           <p class="muted">
             Our two goals are (1) a structured map of biological claims across scales &mdash; from broad concepts like
-            <em>heterochromatin loss drives aging</em> to specific genes like <em>knockout of <span class="code-id">LMNA</span>
+            <em>DNA damage drives cancer</em> to specific genes like <em>knockout of <span class="code-id">LMNA</span>
             increases frailty</em> &mdash; and (2) surfacing what the data shows beyond what the authors focused on, so
             scientists can generate new hypotheses and spot new drug leads and perturbations to test.
           </p>
@@ -4658,7 +4636,7 @@ def _render_about_body(*, github_repo: str = DEFAULT_GITHUB_REPO) -> str:
       </div>
       <p style="margin-top:var(--s-3);margin-bottom:0;">
         As the map grows, we plan to merge it with existing curated databases &mdash; starting with our first
-        <a href="../desk/index.html">Open Targets</a> open-core integration &mdash; and continuously refine it into an open tool
+        Open Targets open-core integration &mdash; and continuously refine it into an open tool
         for researchers and non-researchers alike to discover and learn new biology.
       </p>
     </section>

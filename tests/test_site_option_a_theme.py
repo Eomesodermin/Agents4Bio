@@ -238,12 +238,12 @@ def test_five_wording_cleanups_on_built_pages(built_option_a: tuple[Path, Path, 
         footer_txt = html.unescape(footer_match.group(1))
         assert "Early research record — agent-extracted, not peer-reviewed or medical advice" in footer_txt
 
-        # Cleanup 5: "Diseases" nav label inside Map dropdown while preserving desk/index.html link in multipage build
+        # "Diseases" unlinked from Map dropdown while desk/index.html still builds cleanly
         nav_match = re.search(r'<nav class="nav-bar"[^>]*>(.*?)</nav>', raw, re.S)
         assert nav_match is not None
         nav_html = nav_match.group(1)
         assert re.findall(r"<summary\b[^>]*>([^<]+)</summary>", nav_html) == ["Map", "People", "About"]
-        assert '<span class="nav-drop-title">Diseases</span>' in nav_html
+        assert '<span class="nav-drop-title">Diseases</span>' not in nav_html
         assert '<span class="nav-drop-title">Claims map</span>' in nav_html
         assert '<span class="nav-drop-title">Papers</span>' in nav_html
         assert '<span class="nav-drop-title">Walkthrough</span>' in nav_html
@@ -282,10 +282,11 @@ def test_five_wording_cleanups_on_built_pages(built_option_a: tuple[Path, Path, 
     assert "Structured claim (YAML)" not in join_html
     assert "Growing biological map (PMC9556320)" in home_html
 
-    # Cleanup 5: desk/index.html href preserved on multipage build
-    assert 'href="desk/index.html"' in home_html
-    assert 'href="../desk/index.html"' in map_html
-    assert "View diseases" in home_html
+    # Diseases page still builds underneath while unlinked from Home and Map nav
+    assert 'href="desk/index.html"' not in home_html
+    assert 'href="../desk/index.html"' not in map_html
+    assert "View diseases" not in home_html
+    assert "<h1>Diseases</h1>" in desk_html
 
     # Animated pathway graph canvas present on Home and not on inner pages
     assert 'class="hero-graph-bg" data-hero-canvas' in home_html
