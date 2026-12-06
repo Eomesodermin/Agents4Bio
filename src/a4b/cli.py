@@ -336,6 +336,46 @@ def main(argv: list[str] | None = None) -> int:
     p_rt.add_argument("--model", required=True, help="Model name")
     p_rt.add_argument("--papers-root", default="papers", help="folder holding paper entries (used when PAPER is a PMCID)")
 
+    p_sub = sub.add_parser(
+        "submit",
+        help="Validate a paper entry, push the branch, and idempotently create or update its GitHub pull request",
+    )
+    p_sub.add_argument(
+        "target",
+        nargs="?",
+        default=None,
+        help="Paper folder (papers/<shard>/PMC<id>) or PMCID; auto-detects a single changed paper in git status if omitted",
+    )
+    p_sub.add_argument("--paper", default=None, help="Paper folder (papers/<shard>/PMC<id>) or PMCID")
+    p_sub.add_argument("--papers-root", default="papers", help="Folder holding paper entries (used when a PMCID is given)")
+    p_sub.add_argument("--agent", default=None, help="Agent identifier (defaults to paper.yaml provenance.agent)")
+    p_sub.add_argument("--model", default=None, help="Model identifier (defaults to paper.yaml provenance.model)")
+    p_sub.add_argument("--base", default="main", help="Target base branch (default: main)")
+    p_sub.add_argument("--title", default=None, help="Pull request title (defaults to 'PMC<id>: <title>')")
+    sub_state = p_sub.add_mutually_exclusive_group()
+    sub_state.add_argument("--draft", action="store_true", help="Create PR as draft or mark an existing PR as draft")
+    sub_state.add_argument("--ready", action="store_true", help="Create PR as ready or mark an existing draft PR ready")
+    p_sub.add_argument("--skip-check", action="store_true", help="Skip running a4b check-paper before pushing")
+    p_sub.add_argument("--text", default=None, help="Local paper text file passed to a4b check-paper --text")
+    p_sub.add_argument("--verify-licence", action="store_true", help="Pass --verify-licence to a4b check-paper")
+    p_sub.add_argument(
+        "--no-update-branch",
+        action="store_true",
+        help="Do not automatically run gh pr update-branch when behind base or requested in PR comments",
+    )
+    p_sub.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Validate and print the submission payload without pushing or modifying pull requests",
+    )
+    p_sub.add_argument("--repo", default=None, help="Optional GitHub OWNER/REPO passed to gh")
+    p_sub.add_argument("--json", action="store_true", help="Print structured JSON output")
+
+    p_cb = sub.add_parser("compare-blind", help="Compare primary claims.yaml against a blind second-pass claims.yaml")
+    p_cb.add_argument("primary_claims_path", help="Path to primary claims.yaml")
+    p_cb.add_argument("blind_claims_path", help="Path to blind second-pass claims.yaml")
+    p_cb.add_argument("--json", action="store_true", help="Print JSON output")
+
     args = parser.parse_args(argv)
 
     try:
@@ -705,6 +745,44 @@ def _dispatch(args: argparse.Namespace) -> int:
                   "# data_supports (claims with a table): yes, no or unclear; no and unclear need a note.\n")
         out.write_text(header + _yaml.safe_dump(skeleton, sort_keys=False), encoding="utf-8")
         print(out)
+        return 0
+
+    if args.cmd == "submit":
+        from a4b.submit import SubmitError, submit_pr
+
+        try:
+            result = submit_pr(
+                args.target,
+                paper=args.paper,
+                papers_root=args.papers_root,
+                agent=args.agent,
+                model=args.model,
+                base=args.base,
+                title=args.title,
+                draft=args.draft,
+                ready=args.ready,
+                skip_check=args.skip_check,
+                text_file=args.text,
+                verify_licence=args.verify_licence,
+                no_update_branch=args.no_update_branch,
+                dry_run=args.dry_run,
+                repo=args.repo,
+            )
+        except SubmitError as exc:
+            print(f"submit failed: {exc}", file=sys.stderr)
+            return exc.exit_code
+        print(json.dumps(result, indent=2))
+        return 0
+
+    if args.cmd == "compare-blind":
+        from a4b.blind_pass import BlindPassError, compare_claims_files, render_comparison
+
+        try:
+            result = compare_claims_files(Path(args.primary_claims_path), Path(args.blind_claims_path))
+        except BlindPassError as exc:
+            print(f"compare-blind failed: {exc}", file=sys.stderr)
+            return 1
+        print(json.dumps(result, indent=2, default=str, allow_nan=False) if args.json else render_comparison(result))
         return 0
 
     return 1
