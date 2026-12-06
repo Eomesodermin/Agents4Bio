@@ -424,7 +424,7 @@ def test_home_join_line_agent_strip_hero_graph_and_alpha_gate(
         assert "submit service" not in text.lower()
         assert 'id="worked-example"' not in text
 
-    assert "Not available yet" in desk
+    assert "Pending" in desk
     assert PID in desk
     assert 'id="desk-paper-filter"' in desk
 
@@ -725,7 +725,14 @@ def test_tampered_index_unlisted_json_demo_entry_protected_out_and_xss(
         assert "<img src=x" not in txt
         assert 'onmouseover="alert(7)"' not in txt
         assert "https://example.org/bad space" not in txt
-        assert "&lt;script&gt;alert(2)&lt;/script&gt;" in txt
+        if rel == "desk/index.html":
+            assert "&lt;script&gt;alert(2)&lt;/script&gt;" in txt
+        else:
+            # The home page no longer renders the disease name, so none of the hostile text may appear in any form.
+            assert "alert(2)" not in txt
+            assert "alert(1)" not in txt
+            assert "onerror" not in txt
+            assert "&lt;img src=x" not in txt
     assert 'href="https://example.org/x&quot;onmouseover=&quot;alert(7)"' in (out_xss / "desk/index.html").read_text(
         encoding="utf-8"
     )

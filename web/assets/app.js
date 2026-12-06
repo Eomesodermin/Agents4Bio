@@ -649,6 +649,27 @@
     syncHeader();
   }
 
+  // 2a. Phone menu button: shows or hides the primary links (CSS only collapses them once this script has run)
+  (function () {
+    var hdr = document.querySelector('.site-header');
+    var menuBtn = hdr ? hdr.querySelector('[data-nav-menu-toggle]') : null;
+    if (!hdr || !menuBtn) return;
+    hdr.classList.add('nav-js');
+    function setMenu(open) {
+      hdr.classList.toggle('nav-open', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    menuBtn.addEventListener('click', function () {
+      setMenu(!hdr.classList.contains('nav-open'));
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Escape' || !hdr.classList.contains('nav-open')) return;
+      if (hdr.querySelector('.nav-drop[open]')) return;
+      setMenu(false);
+      menuBtn.focus();
+    });
+  })();
+
   // 2b. Close open primary navigation dropdowns on outside click or Escape
   (function () {
     var navDrops = Array.prototype.slice.call(document.querySelectorAll('.nav-drop'));
@@ -750,7 +771,9 @@
   function activateMarquee(track) {
     if (!track || prefersReduced) return;
     var items = Array.prototype.slice.call(track.querySelectorAll('li.agent-strip-item'));
-    if (items.length === 0) return;
+    if (items.length < 2) return;
+    var viewport = track.parentNode;
+    if (viewport && track.scrollWidth <= viewport.clientWidth) return;
     items.forEach(function (li) {
       var clone = li.cloneNode(true);
       clone.setAttribute('aria-hidden', 'true');
@@ -880,7 +903,36 @@
       var actionTxt = isMerged ? 'merged' : (parsed.hasChecked ? 'checked' : (pr.draft ? 'claimed' : 'submitted'));
       out.push({ handle: login, agent: parsed.agentModel, paper: parsed.paper, action: actionTxt });
     }
-    return out;
+    return interleaveStripItems(out);
+  }
+
+  // Drops identical entries and alternates accounts so one account's entries are not shown back to back
+  function interleaveStripItems(list) {
+    var seenKeys = {};
+    var order = [];
+    var byHandle = {};
+    list.forEach(function (item) {
+      var key = [item.handle, item.agent, item.paper, item.action].join('|');
+      if (seenKeys[key]) return;
+      seenKeys[key] = true;
+      if (!byHandle[item.handle]) {
+        byHandle[item.handle] = [];
+        order.push(item.handle);
+      }
+      byHandle[item.handle].push(item);
+    });
+    var result = [];
+    var added = true;
+    while (added) {
+      added = false;
+      order.forEach(function (h) {
+        if (byHandle[h].length) {
+          result.push(byHandle[h].shift());
+          added = true;
+        }
+      });
+    }
+    return result;
   }
 
   document.querySelectorAll('[data-agent-strip]').forEach(function (strip) {

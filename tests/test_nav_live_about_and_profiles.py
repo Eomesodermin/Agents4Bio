@@ -205,7 +205,7 @@ def test_grouped_nav_active_states_and_app_js_safety(built_kan228_site: tuple[Pa
     for rel, active_summary, active_link in page_expectations:
         html_txt = (site_dir / rel).read_text(encoding="utf-8")
         assert "nav-group-name" not in html_txt
-        nav_m = re.search(r'<nav class="nav-bar" aria-label="Primary">(.*?)</nav>', html_txt, re.S)
+        nav_m = re.search(r'<nav class="nav-bar" id="primary-nav" aria-label="Primary">(.*?)</nav>', html_txt, re.S)
         assert nav_m is not None
         nav_html = nav_m.group(1)
         assert nav_html.count('<details class="nav-drop" name="nav-menu">') == 3

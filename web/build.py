@@ -600,7 +600,7 @@ def _render_join_box(
     return f"""<div class="join-widget" data-join-widget>
         <div class="join-mode-row">
           <div class="segmented-bar" role="tablist" aria-label="Agent prompt mode">
-            <button type="button" class="seg-tab" role="tab" aria-selected="true" data-join-mode="single">1 paper</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="true" data-join-mode="single">Contribute 1 paper</button>
             <button type="button" class="seg-tab" role="tab" aria-selected="false" data-join-mode="batch">Multiple papers</button>
           </div>
         </div>
@@ -1530,70 +1530,205 @@ def _select_map_preview_links(
     return ordered[:cap], len(ordered) > cap
 
 
+def _multi_paper_clause(n_edges: int) -> str:
+    """Wording for the multi-paper edge count; empty while there are none."""
+    return f"{n_edges:,} multi-paper {_plural(n_edges, 'edge')}" if n_edges > 0 else ""
+
+
+def _flatten_leaves(obj: Any, prefix: str = "") -> list[str]:
+    if isinstance(obj, dict):
+        out: list[str] = []
+        for k in sorted(obj):
+            if k == "node":
+                continue
+            out += _flatten_leaves(obj[k], str(k) if not prefix else f"{prefix} {k}")
+        return out
+    if isinstance(obj, list):
+        out = []
+        for item in obj:
+            out += _flatten_leaves(item, prefix)
+        return out
+    if obj is None or obj == "":
+        return []
+    return [f"{prefix}: {obj}" if prefix else str(obj)]
+
+
+def _link_variant_note(lk: dict[str, Any]) -> str:
+    """What sets a link apart from others between the same two things: context, end qualifiers, comparison, conditions."""
+    parts: list[str] = []
+    ctx = _format_context_summary(lk["context"])
+    parts.append(ctx if ctx != "context: general" else "no cell line, anatomy or model recorded")
+    key = json.loads(lk["key"])
+    for end in key[1]:
+        parts += _flatten_leaves(json.loads(end))
+    parts += _flatten_leaves(key[3])
+    parts += _flatten_leaves(key[4])
+    return _shorten(" \u00b7 ".join(parts), 600)
+
+
+def _select_focal_nodes(
+    links: list[dict[str, Any]],
+    nodes_by_id: dict[str, dict[str, Any]],
+    limit: int = 18,
+    max_papers: int = 6,
+) -> list[str]:
+    """Pick connected nodes from several papers: each top paper (by link count) adds its strongest link and grows a
+    little, at most about a third of the nodes per paper when three or more papers are present. Every chosen node
+    shares a link with another chosen node."""
+    if not links:
+        return []
+    ordered = sorted(links, key=lambda lk: _map_link_sort_key(lk, nodes_by_id))
+    by_paper: dict[str, list[dict[str, Any]]] = {}
+    for lk in ordered:
+        for p in lk["papers"]:
+            by_paper.setdefault(p["paper_id"], []).append(lk)
+    top = sorted(by_paper, key=lambda pid: (-len(by_paper[pid]), pid))[:max_papers]
+    cap = max(math.ceil(limit / 3), math.ceil(limit / len(top))) if top else limit
+
+    selected: list[str] = []
+    chosen: set[str] = set()
+    added_by: dict[str, int] = {pid: 0 for pid in top}
+
+    def add(nid: str, pid: str) -> None:
+        chosen.add(nid)
+        selected.append(nid)
+        added_by[pid] += 1
+
+    for pid in top:
+        if len(selected) >= limit:
+            break
+        for lk in by_paper[pid]:
+            fresh = [n for n in (lk["source"], lk["target"]) if n not in chosen]
+            if fresh and added_by[pid] + len(fresh) <= cap and len(selected) + len(fresh) <= limit:
+                for n in fresh:
+                    add(n, pid)
+                break
+
+    def weight(lk: dict[str, Any]) -> int:
+        return 2 if lk["status"] == "edge" else 1
+
+    grew = True
+    while grew and len(selected) < limit:
+        grew = False
+        for pid in top:
+            if len(selected) >= limit:
+                break
+            if added_by[pid] >= cap:
+                continue
+            scores: dict[str, int] = {}
+            for lk in by_paper[pid]:
+                for here, there in ((lk["source"], lk["target"]), (lk["target"], lk["source"])):
+                    if here in chosen and there not in chosen:
+                        scores[there] = scores.get(there, 0) + weight(lk)
+            if not scores:
+                continue
+            best = max(
+                scores,
+                key=lambda nid: (
+                    scores[nid],
+                    int(nodes_by_id[nid]["n_papers"]),
+                    int(nodes_by_id[nid]["n_claims"]),
+                    nodes_by_id[nid]["label"].lower(),
+                    nid,
+                ),
+            )
+            add(best, pid)
+            grew = True
+    return selected
+
+
+def _focal_display_labels(selected_ids: list[str], nodes_by_id: dict[str, dict[str, Any]]) -> dict[str, str]:
+    """Node labels, with a short kind or ID tail added when two drawn nodes share a label."""
+    by_label: dict[str, list[str]] = {}
+    for nid in selected_ids:
+        by_label.setdefault(nodes_by_id[nid]["label"], []).append(nid)
+    out = {nid: nodes_by_id[nid]["label"] for nid in selected_ids}
+    for label, ids in by_label.items():
+        if len(ids) < 2:
+            continue
+        kinds = {}
+        for nid in ids:
+            parts = nid.split(":")
+            kinds[nid] = parts[1] if re.fullmatch(r"PMC\d+", parts[0]) and len(parts) > 1 else parts[0]
+        unique = len(set(kinds.values())) == len(ids)
+        for nid in ids:
+            tail = "" if unique else " " + str(nodes_by_id[nid]["key"])[-4:]
+            out[nid] = f"{label} ({kinds[nid]}{tail})"
+    return out
+
+
+def _order_focal_ring(selected_ids: list[str], drawn_links: list[dict[str, Any]]) -> list[str]:
+    """Ring order with each connected cluster in consecutive positions, its best-connected node in the middle."""
+    position = {nid: i for i, nid in enumerate(selected_ids)}
+    adjacency: dict[str, list[str]] = {nid: [] for nid in selected_ids}
+    for lk in drawn_links:
+        adjacency[lk["source"]].append(lk["target"])
+        adjacency[lk["target"]].append(lk["source"])
+    clusters: list[list[str]] = []
+    seen: set[str] = set()
+    for start in selected_ids:
+        if start in seen:
+            continue
+        seen.add(start)
+        members = [start]
+        for nid in members:
+            for other in adjacency[nid]:
+                if other not in seen:
+                    seen.add(other)
+                    members.append(other)
+        clusters.append(members)
+    clusters.sort(key=lambda c: (-len(c), position[c[0]]))
+    ring: list[str] = []
+    for members in clusters:
+        hub = max(members, key=lambda nid: (len(set(adjacency[nid])), -position[nid]))
+        order = [hub]
+        for nid in order:
+            for other in sorted(set(adjacency[nid]), key=lambda n: position[n]):
+                if other not in order:
+                    order.append(other)
+        rest = order[1:]
+        ring += rest[1::2][::-1] + [hub] + rest[0::2]
+    return ring
+
+
+def _wrap_focal_label(label: str, width: int = 22, max_lines: int = 2) -> list[str]:
+    lines: list[str] = []
+    for word in str(label).split():
+        if lines and len(lines[-1]) + 1 + len(word) <= width and len(lines) <= max_lines:
+            lines[-1] += " " + word
+        else:
+            lines.append(word)
+    if len(lines) > max_lines:
+        lines = lines[: max_lines - 1] + [" ".join(lines[max_lines - 1 :])]
+    return [_shorten(ln, width + 4) for ln in lines] or [""]
+
+
 def _render_claims_map_focal_svg(
     cm: dict[str, Any],
     nodes_by_id: dict[str, dict[str, Any]],
     links: list[dict[str, Any]] | None = None,
 ) -> str:
-    """Render a quiet, legible SVG subgraph of the highest-signal nodes & links (edges bold #66FCF1, claims #45A29E)."""
+    """Render a quiet, legible SVG subgraph of connected, highly linked nodes (edges bold, claims thin)."""
     links = cm["links"] if links is None else links
-    if not links:
-        return ""
-
-    # Prioritize all multi-paper 'edge' links first, then links connecting the highest-claim hub nodes
-    edge_links = [lk for lk in links if lk["status"] == "edge"]
-    ranked_nodes = sorted(
-        cm["nodes"],
-        key=lambda n: (int(n["n_papers"]), int(n["n_claims"]), n["has_registry_id"]),
-        reverse=True,
-    )
-    selected_ids: list[str] = []
-    seen_sel: set[str] = set()
-
-    for lk in edge_links[:10]:
-        for end_id in (lk["source"], lk["target"]):
-            if end_id not in seen_sel and len(selected_ids) < 18:
-                seen_sel.add(end_id)
-                selected_ids.append(end_id)
-
-    for nd in ranked_nodes:
-        if len(selected_ids) >= 18:
-            break
-        nid = nd["id"]
-        if nid not in seen_sel:
-            seen_sel.add(nid)
-            selected_ids.append(nid)
-
-    drawn_links = [
-        lk for lk in links if lk["source"] in seen_sel and lk["target"] in seen_sel
-    ]
-    # If top hubs aren't mutually connected yet, add primary partner of top 8 hubs so graph shows real links
-    if len(drawn_links) < min(6, len(links)):
-        for lk in sorted(links, key=lambda x: (x["status"] == "edge", x["n_papers"], x["n_claims"]), reverse=True):
-            if len(selected_ids) >= 20:
-                break
-            for end_id in (lk["source"], lk["target"]):
-                if end_id not in seen_sel:
-                    seen_sel.add(end_id)
-                    selected_ids.append(end_id)
-            drawn_links = [
-                item for item in links if item["source"] in seen_sel and item["target"] in seen_sel
-            ]
-
+    selected_ids = _select_focal_nodes(links, nodes_by_id)
     n_sel = len(selected_ids)
     if n_sel == 0:
         return ""
+    seen_sel = set(selected_ids)
+    display_labels = _focal_display_labels(selected_ids, nodes_by_id)
+    drawn_links = [lk for lk in links if lk["source"] in seen_sel and lk["target"] in seen_sel]
+    selected_ids = _order_focal_ring(selected_ids, drawn_links)
 
     # Deterministic elliptical ring layout with generous label margins
-    cx, cy = 440.0, 175.0
-    rx, ry = 310.0, 126.0
+    cx, cy = 500.0, 195.0
+    rx, ry = 300.0, 118.0
     coords: dict[str, tuple[float, float]] = {}
     for i, nid in enumerate(selected_ids):
         angle = -math.pi / 2.0 + (2.0 * math.pi * i) / n_sel
         coords[nid] = (cx + rx * math.cos(angle), cy + ry * math.sin(angle))
 
     svg_lines: list[str] = []
-    for lk in drawn_links[:40]:
+    for lk in drawn_links:
         x1, y1 = coords[lk["source"]]
         x2, y2 = coords[lk["target"]]
         obs = _is_observational_link(lk)
@@ -1610,7 +1745,7 @@ def _render_claims_map_focal_svg(
                 f'style="stroke:var(--accent-secondary)" stroke-width="1.35" opacity="0.62"{dash}/>'
             )
 
-    edge_Endpoints = {
+    edge_endpoints = {
         end_id
         for lk in drawn_links
         if lk["status"] == "edge"
@@ -1621,30 +1756,46 @@ def _render_claims_map_focal_svg(
     for nid in selected_ids:
         nd = nodes_by_id[nid]
         x, y = coords[nid]
-        r = 7.5 if nid in edge_Endpoints else 5.5
-        stroke_var = "var(--accent)" if nid in edge_Endpoints else "var(--accent-secondary)"
-        fill_var = "var(--pos-bg)" if nid in edge_Endpoints else "var(--bg-surface)"
+        r = 7.5 if nid in edge_endpoints else 5.5
+        stroke_var = "var(--accent)" if nid in edge_endpoints else "var(--accent-secondary)"
+        fill_var = "var(--pos-bg)" if nid in edge_endpoints else "var(--bg-surface)"
         anchor = "start" if x >= cx + 18 else ("end" if x <= cx - 18 else "middle")
         dx = 11.0 if anchor == "start" else (-11.0 if anchor == "end" else 0.0)
-        dy = -11.0 if (anchor == "middle" and y < cy) else (18.0 if anchor == "middle" else 4.5)
-        lbl = _shorten(nd["label"], 22)
+        full_label = display_labels[nid]
+        lines = _wrap_focal_label(full_label)
+        line_h = 15.0
+        if anchor == "middle":
+            first_y = y - 11.0 - line_h * (len(lines) - 1) if y < cy else y + 19.0
+        else:
+            first_y = y + 4.5 - line_h * (len(lines) - 1) / 2.0
+        tspans = "".join(
+            f'<tspan x="{x + dx:.1f}" y="{first_y + i * line_h:.1f}">{e(ln)}</tspan>'
+            for i, ln in enumerate(lines)
+        )
         svg_nodes.append(
             f'<g class="cmap-node-group" data-cmap-node-label="{e(nd["label"])}">'
+            f'<title>{e(full_label)}</title>'
             f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" style="fill:{fill_var};stroke:{stroke_var}" stroke-width="1.8"/>'
-            f'<text x="{x + dx:.1f}" y="{y + dy:.1f}" text-anchor="{anchor}" font-size="13" '
-            f'style="fill:var(--ink-primary)">{e(lbl)}</text>'
+            f'<text text-anchor="{anchor}" font-size="13" style="fill:var(--ink-primary)">{tspans}</text>'
             f"</g>"
         )
 
+    edge_legend = (
+        '<span><span class="legend-swatch-edge"></span>Edge: 2+ independent papers</span>'
+        if edge_endpoints
+        else ""
+    )
     return f"""
     <div class="claims-graph-stage">
-      <h3>Focal overview ({len(selected_ids)} highest-connected nodes; click any node to filter)</h3>
-      <svg class="map-svg" viewBox="0 0 880 350" role="img" aria-label="Quiet overview graph of top connected claim entities">
-        {''.join(svg_lines)}
-        {''.join(svg_nodes)}
-      </svg>
+      <h3>Focal overview ({n_sel} connected nodes; click any node to filter)</h3>
+      <div class="claims-graph-scroll" role="region" aria-label="Overview graph, scrolls sideways on narrow screens" tabindex="0">
+        <svg class="map-svg claims-focal-svg" viewBox="0 0 1000 390" role="img" aria-label="Quiet overview graph of top connected claim entities">
+          {''.join(svg_lines)}
+          {''.join(svg_nodes)}
+        </svg>
+      </div>
       <div class="claims-graph-legend">
-        <span><span class="legend-swatch-edge"></span>Edge: 2+ independent papers</span>
+        {edge_legend}
         <span><span class="legend-swatch-claim"></span>Single-paper claim</span>
         <span><span class="legend-swatch-obs"></span>Association (no direction)</span>
       </div>
@@ -2446,10 +2597,12 @@ def _render_claims_map_hero(export: dict[str, Any], site_url: str) -> str:
             prefix_txt = f"Preview of top {MAP_PREVIEW_LINK_CAP:,} of {cnt['links']:,}"
         else:
             prefix_txt = f"Map preview: {cnt['links']:,}"
+        single_clause = f"{cnt['claim']:,} single-paper {_plural(cnt['claim'], 'claim')}"
+        breakdown = ", ".join(x for x in (_multi_paper_clause(cnt["edge"]), single_clause) if x)
         sub = (
             f"{prefix_txt} {_plural(cnt['links'], 'link')} across {cnt['nodes']:,} {_plural(cnt['nodes'], 'entity', 'entities')} "
             f"from {cnt['claims']:,} {_plural(cnt['claims'], 'claim')} "
-            f"({cnt['edge']:,} multi-paper {_plural(cnt['edge'], 'edge')}, {cnt['claim']:,} single-paper {_plural(cnt['claim'], 'claim')})."
+            f"({breakdown})."
         )
     return f"""
     <section class="hero-opening" style="padding-bottom:var(--s-3);">
@@ -2661,6 +2814,11 @@ def _render_claims_map_body(
 
     focal_svg_html = _render_claims_map_focal_svg(cm, nodes_by_id, links=preview_links)
 
+    pair_counts: dict[tuple[str, str, str], int] = {}
+    for lk in preview_links:
+        pair_key = (lk["source"], lk["predicate_family"], lk["target"])
+        pair_counts[pair_key] = pair_counts.get(pair_key, 0) + 1
+
     rows_html: list[str] = []
     for lk in preview_links:
         src = nodes_by_id[lk["source"]]
@@ -2724,6 +2882,10 @@ def _render_claims_map_body(
         src_key_note = f' <span class="code-id muted">({e(src["key"])})</span>' if src["has_registry_id"] else ""
         tgt_key_note = f' <span class="code-id muted">({e(tgt["key"])})</span>' if tgt["has_registry_id"] else ""
 
+        variant_html = ""
+        if pair_counts[(lk["source"], lk["predicate_family"], lk["target"])] > 1:
+            variant_html = f'<span class="claim-link-variant muted">{e(_link_variant_note(lk))}</span>'
+
         rows_html.append(
             f"""<details class="{row_cls}" data-cmap-link data-cmap-status="{e(lk['status'])}" data-cmap-undirected="{'1' if is_undirected else '0'}">
               <summary>
@@ -2731,6 +2893,7 @@ def _render_claims_map_body(
                   <strong>{e(src['label'])}</strong>{src_key_note}
                   <span class="claim-link-verb">{arrow_sym} {e(lk['predicate_family_label'])}</span>
                   <strong>{e(tgt['label'])}</strong>{tgt_key_note}
+                  {variant_html}
                 </span>
                 <span class="claim-link-meta">
                   {status_html}
@@ -2769,6 +2932,25 @@ def _render_claims_map_body(
             f'<p class="muted" style="font-size:var(--text-sm);margin-top:var(--s-3);">{e(cm["authors"])}</p>'
         )
 
+    edge_metric_html = ""
+    if cnt["edge"] > 0:
+        edge_metric_html = f"""<div class="metric-item">
+          <div class="metric-value">{cnt['edge']:,}</div>
+          <div class="metric-label">Multi-paper edges (2+ independent papers)</div>
+        </div>"""
+    single_metric_html = ""
+    if cnt["claim"] != cnt["links"]:
+        single_metric_html = f"""<div class="metric-item">
+          <div class="metric-value">{cnt['claim']:,}</div>
+          <div class="metric-label">Single-paper claims</div>
+        </div>"""
+    edge_tab_html = ""
+    if preview_edges > 0:
+        edge_tab_html = (
+            f'<button type="button" class="seg-tab" role="tab" aria-selected="false" data-cmap-tab="edge">'
+            f"Edges: 2+ papers ({preview_edges:,})</button>"
+        )
+
     return f"""
     <section class="page-section" style="border-top:none;padding-top:var(--s-2);" data-claims-map>
       <div class="metrics-row" style="margin-bottom:var(--s-4);">
@@ -2776,14 +2958,8 @@ def _render_claims_map_body(
           <div class="metric-value">{cnt['links']:,}</div>
           <div class="metric-label">Normalised claim links ({cnt['nodes']:,} entities)</div>
         </div>
-        <div class="metric-item">
-          <div class="metric-value">{cnt['edge']:,}</div>
-          <div class="metric-label">Multi-paper edges (2+ independent papers)</div>
-        </div>
-        <div class="metric-item">
-          <div class="metric-value">{cnt['claim']:,}</div>
-          <div class="metric-label">Single-paper claims</div>
-        </div>
+        {edge_metric_html}
+        {single_metric_html}
         <div class="metric-item">
           <div class="metric-value">{total_undirected:,}</div>
           <div class="metric-label">Associations (no direction)</div>
@@ -2803,7 +2979,7 @@ def _render_claims_map_body(
       <div class="search-toolbar">
         <div class="segmented-bar" role="tablist" aria-label="Filter claims map links">
           <button type="button" class="seg-tab" role="tab" aria-selected="true" data-cmap-tab="all">All ({len(preview_links):,})</button>
-          <button type="button" class="seg-tab" role="tab" aria-selected="false" data-cmap-tab="edge">Edges: 2+ papers ({preview_edges:,})</button>
+          {edge_tab_html}
           <button type="button" class="seg-tab" role="tab" aria-selected="false" data-cmap-tab="claim">Single-paper ({preview_claims:,})</button>
           <button type="button" class="seg-tab" role="tab" aria-selected="false" data-cmap-tab="undirected">Associations, no direction ({preview_undirected:,})</button>
         </div>
@@ -3347,7 +3523,9 @@ def _render_shell(
         {brand_icon_svg}
         <span class="brand-wordmark">{e(SITE_NAME)}</span>
       </a>
-      <nav class="nav-bar" aria-label="Primary">
+      <a class="nav-join-compact" href="{e(join_href)}">Join</a>
+      <button type="button" class="nav-menu-toggle" data-nav-menu-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Menu"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span class="nav-menu-label">Menu</span></button>
+      <nav class="nav-bar" id="primary-nav" aria-label="Primary">
         <details class="nav-drop" name="nav-menu">
           <summary class="{_drop_cls(('map', 'papers', 'desk'))}">Map</summary>
           <div class="nav-drop-menu">
@@ -3375,7 +3553,6 @@ def _render_shell(
         <a class="nav-github-link" href="{e(repo_url)}" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"><svg class="nav-github-icon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span></a>
         <a class="nav-cta nav-cta-support{' is-active' if active_nav == 'support' else ''}" href="{e(support_href)}">Support</a>
         <a class="nav-cta nav-cta-join{' is-active' if active_nav == 'join' else ''}" href="{e(join_href)}">Join</a>
-        <button type="button" class="nav-theme-toggle" data-theme-toggle aria-label="Switch color theme" aria-pressed="false"><svg class="nav-theme-icon nav-theme-icon-sun" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg><svg class="nav-theme-icon nav-theme-icon-moon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.8A5.8 5.8 0 0 1 6.2 2.5a5.8 5.8 0 1 0 7.3 7.3Z"/></svg><span data-theme-toggle-label>Dark</span></button>
         {alpha_signin}
       </nav>
     </div>
@@ -3436,6 +3613,7 @@ def _render_shell(
     <div class="container footer-row">
       <span>{e(SITE_NAME)} &middot; Open-core data under CC BY 4.0 &middot; Code under MIT</span>
       <span>Last built {e(built_at)} &middot; Early research record &mdash; agent-extracted, not peer-reviewed or medical advice &middot; <a href="{e(repo_url)}" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; <a href="{e(join_txt_href)}">join.txt</a> &middot; <a href="{e(support_href)}">Support &amp; Sponsors</a> &middot; <a href="{e(KOFI_URL)}" rel="noopener noreferrer">Support on Ko-fi</a></span>
+      <button type="button" class="footer-theme-toggle" data-theme-toggle aria-label="Switch color theme" aria-pressed="false"><svg class="footer-theme-icon footer-theme-icon-sun" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg><svg class="footer-theme-icon footer-theme-icon-moon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.8A5.8 5.8 0 0 1 6.2 2.5a5.8 5.8 0 1 0 7.3 7.3Z"/></svg><span data-theme-toggle-label>Dark</span></button>
     </div>
   </footer>
   {foot_scripts}
@@ -3515,9 +3693,6 @@ def _render_home_hero(
     join_href: str,
     in_progress: dict[str, Any] | None = None,
 ) -> str:
-    c = export["counts"]
-    n_p = c["papers_in_export"]
-    n_c = c["claims_in_exported_papers"]
     live_note = _render_in_progress_note(in_progress)
     home_share_url = f"{_public_site_url(site_url)}/"
     home_tweet_text = (
@@ -3529,7 +3704,7 @@ def _render_home_hero(
     <section class="hero-opening hero-opening-home">
       <h1>An open map of biology, built by agents.</h1>
       <p class="hero-sub">
-        Send your AI agent to read a biology paper and add its claims, figure results, and processed data to an open map of biology! (<span class="hero-count">{n_p:,}</span> {_plural(n_p, "paper")}, <span class="hero-count">{n_c:,}</span> {_plural(n_c, "claim")} so far; <a href="{e(join_href)}">how to join</a>).
+        Send your AI agent to read a biology paper and add its claims, figure results, and processed data to an open map of biology!
       </p>{live_note}
       {_render_join_box(site_url, include_controls=True, setup_href=f"{join_href}#agent-setup", share_x_href=home_x_href)}
       {_render_agent_strip(sample_preview_rows=sample_preview_rows, github_repo=github_repo)}
@@ -4376,14 +4551,6 @@ def _render_home_body(
     c = export["counts"]
     n_p = c["papers_in_export"]
     n_c = c["claims_in_exported_papers"]
-    n_g = c["associated_genes_open_core"]
-    n_g_claimed = c["associated_genes_with_claims"]
-
-    disease_scope = (
-        export["diseases"][0]["disease"]["name"]
-        if len(export["diseases"]) == 1
-        else f"{c['diseases_exported']:,} disease {_plural(c['diseases_exported'], 'view')}"
-    )
 
     if sample_preview_rows:
         lb_note = "Sample preview rows using invented handles; production builds read repository contributor data."
@@ -4480,17 +4647,28 @@ def _render_home_body(
         </section>
         """
 
+    entities_metric = ""
+    if export["claims_map"] is not None and int(export["claims_map"]["counts"]["nodes"]) > 0:
+        n_entities = int(export["claims_map"]["counts"]["nodes"])
+        entities_metric = f"""
+        <div class="metric-item">
+          <div class="metric-value"><a href="{e(map_href)}">{n_entities:,}</a></div>
+          <div class="metric-label">Distinct {_plural(n_entities, 'entity', 'entities')} on the <a href="{e(map_href)}">Claims map</a></div>
+        </div>
+        """
+
     if export["claims_map"] is not None:
+        edge_clause = _multi_paper_clause(int(c["claims_map_edges"]))
+        edge_label = f" ({edge_clause})" if edge_clause else ""
         fourth_metric = f"""
         <div class="metric-item">
           <div class="metric-value"><a href="{e(map_href)}">{c['claims_map_links']:,}</a></div>
-          <div class="metric-label">Normalised links on <a href="{e(map_href)}">Claims map</a> ({c['claims_map_edges']:,} multi-paper edges)</div>
+          <div class="metric-label">Normalised links on <a href="{e(map_href)}">Claims map</a>{edge_label}</div>
         </div>
         """
-        claims_map_meta = (
-            f"{c['claims_map_links']:,} normalised {_plural(c['claims_map_links'], 'link')} "
-            f"&middot; {c['claims_map_edges']:,} multi-paper {_plural(c['claims_map_edges'], 'edge')}"
-        )
+        claims_map_meta = f"{c['claims_map_links']:,} normalised {_plural(c['claims_map_links'], 'link')}"
+        if edge_clause:
+            claims_map_meta += f" &middot; {edge_clause}"
     else:
         fourth_metric = """
         <div class="metric-item">
@@ -4531,10 +4709,7 @@ def _render_home_body(
           <div class="metric-value">{c['claims_on_exported_pages']:,}</div>
           <div class="metric-label">Claims linked onto {c['diseases_exported']:,} disease {_plural(c['diseases_exported'], "view")}</div>
         </div>
-        <div class="metric-item">
-          <div class="metric-value">{n_g:,}</div>
-          <div class="metric-label">Open-core gene links on {e(disease_scope)} ({n_g_claimed:,} with a paper claim)</div>
-        </div>
+        {entities_metric}
         {fourth_metric}
       </div>
       {_render_staged_milestone_card(n_p, compact=True)}
@@ -5202,12 +5377,35 @@ def _render_support_body() -> str:
     """
 
 
+LICENCE_DISPLAY_MAX = 16
+
+
+def _display_licence(raw: str) -> str:
+    """Short licence label for display, e.g. CC-BY-4.0, "CC BY 4.0 (Creative Commons ...)" and "cc by (... /by/4.0/)"
+    all read CC BY 4.0; stored data stays as is."""
+    return _shorten(_normalise_licence(raw), LICENCE_DISPLAY_MAX)
+
+
+def _normalise_licence(raw: str) -> str:
+    base = raw.split("(", 1)[0].strip()
+    m = re.fullmatch(r"(?i)cc[-_ ]((?:by|sa|nc|nd)(?:[-_ ](?:by|sa|nc|nd))*)(?:[-_ ](\d(?:\.\d)?))?", base)
+    if not m:
+        return raw
+    version = m.group(2)
+    if version is None:
+        url_version = re.search(r"/licenses/[a-z-]+/(\d(?:\.\d)?)", raw)
+        version = url_version.group(1) if url_version else None
+    terms = [t.upper() for t in re.split(r"[-_ ]", m.group(1))]
+    label = f"CC {terms[0]}" + "".join(f"-{t}" for t in terms[1:])
+    return f"{label} {version}" if version else label
+
+
 def _render_desk_hero() -> str:
     return """
     <section class="hero-opening" style="padding-bottom:var(--s-3);">
       <h1>Diseases</h1>
       <p class="hero-sub">
-        Gene coverage per exported disease beside open-core Open Targets evidence and paper claim links.
+        Papers entered so far, with open-core gene coverage for each disease view in this build.
       </p>
     </section>
     """
@@ -5247,36 +5445,26 @@ def _render_desk_body(export: dict[str, Any]) -> str:
     for p in papers:
         title_html = f'<a href="{e(p["url"])}">{e(p["title"])}</a>' if p["url"] else e(p["title"])
         year_txt = str(p["year"]) if p["year"] is not None else "Not stated"
-        lic_txt = p["licence"] or "Not stated"
+        lic_txt = _display_licence(p["licence"]) if p["licence"] else "Not stated"
         retracted_html = ' <span class="status-pill status-refused">x Retracted</span>' if p["retracted"] else ""
         on_views = int(p["claims_on_exported_pages"])
-        claims_cell = (
-            f"{p['claims_in_paper']:,} ({on_views:,} on disease views)"
-            if on_views > 0
-            else f"{p['claims_in_paper']:,}"
-        )
+        claims_cell = f"{p['claims_in_paper']:,}"
+        if on_views > 0:
+            claims_cell += f'<span class="claims-on-views muted">{on_views:,} on disease views</span>'
+        claims_cell = f'<span class="claims-cell">{claims_cell}</span>'
         paper_rows.append(
             f"""<tr>
               <td class="code-id"><strong>{e(p['paper_id'])}</strong>{retracted_html}</td>
               <td>{title_html}</td>
               <td>{e(year_txt)}</td>
-              <td>{e(lic_txt)}</td>
+              <td title="{e(p['licence'] or '')}">{e(lic_txt)}</td>
               <td>{claims_cell}</td>
-              <td><span class="muted">Not available yet</span></td>
+              <td><span class="muted" title="Check verdict not available yet">Pending</span></td>
             </tr>"""
         )
 
     return f"""
     <section class="page-section" style="border-top:none;padding-top:var(--s-2);">
-      <div class="section-head">
-        <h2>Exported disease coverage ({len(export['diseases']):,})</h2>
-      </div>
-      <div class="cards-grid">
-        {''.join(disease_cards)}
-      </div>
-    </section>
-
-    <section class="page-section">
       <div class="section-head">
         <h2>Papers so far ({len(papers):,})</h2>
       </div>
@@ -5298,6 +5486,15 @@ def _render_desk_body(export: dict[str, Any]) -> str:
           </thead>
           <tbody>{''.join(paper_rows)}</tbody>
         </table>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="section-head">
+        <h2>Exported disease coverage ({len(export['diseases']):,})</h2>
+      </div>
+      <div class="cards-grid">
+        {''.join(disease_cards)}
       </div>
     </section>
 

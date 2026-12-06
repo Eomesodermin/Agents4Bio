@@ -133,13 +133,13 @@ def test_site_css_and_app_js_theme_toggle_invariants() -> None:
     assert "var(--hero-scrim-strong)" in site_css
 
     # Toggle button desktop + icon + <=640px / <=480px mobile rules
-    assert ".nav-theme-toggle" in site_css
-    assert ".nav-theme-icon-sun" in site_css
-    assert ".nav-theme-icon-moon" in site_css
+    assert ".footer-theme-toggle" in site_css
+    assert ".footer-theme-icon-sun" in site_css
+    assert ".footer-theme-icon-moon" in site_css
     assert "display: var(--theme-sun-display);" in site_css
     assert "display: var(--theme-moon-display);" in site_css
     mobile_tail = site_css.split("@media (max-width: 640px)", 1)[1]
-    assert ".nav-theme-toggle" in mobile_tail
+    assert ".footer-theme-toggle" in mobile_tail
     assert "min-height: 44px;" in mobile_tail
 
     # app.js wires theme toggle, storage in try/catch, matchMedia, and safe DOM APIs
@@ -188,15 +188,17 @@ def test_built_pages_and_specimens_include_head_script_and_nav_toggle(
         style_pos = head_html.index("<style>") if "<style>" in head_html else head_html.index('<link rel="stylesheet"')
         assert script_pos < style_pos
 
-        # Accessible toggle button in nav bar alongside preserved ["Map", "People", "About"] summaries
+        # Accessible toggle button in the footer, none in the nav bar, alongside preserved ["Map", "People", "About"] summaries
         nav_match = re.search(r'<nav class="nav-bar"[^>]*>(.*?)</nav>', txt, re.S)
         assert nav_match is not None
         nav_html = nav_match.group(1)
         assert re.findall(r"<summary\b[^>]*>([^<]+)</summary>", nav_html) == ["Map", "People", "About"]
-        assert 'class="nav-theme-toggle"' in nav_html
-        assert "data-theme-toggle" in nav_html
-        assert 'aria-label="Switch color theme"' in nav_html
-        assert 'aria-pressed="false"' in nav_html
+        assert "data-theme-toggle" not in nav_html
+        footer_html = txt.split('<footer class="site-footer">', 1)[1].split("</footer>", 1)[0]
+        assert 'class="footer-theme-toggle"' in footer_html
+        assert "data-theme-toggle" in footer_html
+        assert 'aria-label="Switch color theme"' in footer_html
+        assert 'aria-pressed="false"' in footer_html
 
     for spec in (spec_dir / "home.html", spec_dir / "claims_map.html", spec_dir / "walkthrough.html"):
         spec_txt = spec.read_text(encoding="utf-8")
