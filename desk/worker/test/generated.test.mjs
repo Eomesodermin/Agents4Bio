@@ -45,3 +45,9 @@ test("migrations/0001_schema.sql is frozen once a database exists (update 0001_s
   const digest = createHash("sha256").update(read("migrations/0001_schema.sql")).digest("hex");
   assert.equal(digest, read("migrations/0001_schema.sha256").trim(), "0001 changed: after the first deploy put schema changes in 0002_*.sql");
 });
+
+test("migrations/0002_review_tasks.sql matches its pin and 0001 is untouched by it", () => {
+  const digest = createHash("sha256").update(read("migrations/0002_review_tasks.sql")).digest("hex");
+  assert.equal(digest, read("migrations/0002_review_tasks.sha256").trim(), "0002 changed: put further schema changes in 0003_*.sql");
+  assert.doesNotMatch(read("migrations/0001_schema.sql"), /review/);
+});

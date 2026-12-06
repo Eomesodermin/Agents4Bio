@@ -4,7 +4,13 @@ The queue is the project's own sets (`priority_sets.yaml`) plus the owner-curate
 (`desk/sponsor_topics.yaml`), each searched through `paper_search.search`, which keeps the licence filter and the query
 builder. Papers already in `papers/`, and papers an open pull request claims, are left out. The feed then reads what the
 desk holds, and sends only what differs: new or changed rows, papers that were merged, papers no longer wanted, and the
-pull requests that closed. Network calls go to Europe PMC, api.github.com and the desk origin only.
+pull requests that closed. It also picks the merged papers that get a review task (10%, or 30% of a contributor's first
+five merged papers, chosen from sha256 of the merge commit and the paper id) and sends them with the merge time, the
+contributor's login and the numeric id of the author of the pull request that merged the file (a task without one is not
+queued); a task whose `reviews/` folder holds two reviewer files by two accounts is marked done, and a queued task that
+is no longer wanted is removed. Papers with a `data.yaml` get a rerun task at the same rates, drawn separately and
+counted per data contributor, done at two receipts in `reproductions/`. Network calls go to Europe PMC, api.github.com
+and the desk origin only.
 
     python -I -m a4b.desk_feed [--dry-run]
 
@@ -14,13 +20,16 @@ from __future__ import annotations
 
 import argparse
 from datetime import date, datetime, timedelta, timezone
+import hashlib
 import http.client
 import json
 import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 import unicodedata
+from typing import NamedTuple
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -28,6 +37,7 @@ import urllib.request
 import yaml
 
 from a4b import paper_search
+from a4b._common import read_regular_file
 from a4b.desk_client import PAPER, TOPIC_LABEL, _printable
 from a4b.paper_search import PULL_TITLE, SearchError, _RefuseRedirect
 
@@ -50,7 +60,16 @@ REMOVE_FLOOR = 10
 DESK_TIMEOUT = 60
 DESK_MAX_RESPONSE = 4 * 1024 * 1024
 TOPIC_KEYS = {"id", "label", "query", "expires"}
-APPLY_KEYS = ("done", "return_prs", "remove", "upsert")
+LOWER_LOGIN = re.compile(r"[a-z0-9-]{1,39}")
+REVIEW_SLOTS = 2
+REVIEW_RATE = 0.1
+FIRST_PAPERS_RATE = 0.3
+FIRST_PAPERS = 5
+MAX_ID_LOOKUPS = 40
+GHOST_USER_ID = 10137
+MAINTAINER_ASSOCIATIONS = ("OWNER", "MEMBER", "COLLABORATOR")
+SHA = re.compile(r"[0-9a-f]{40}")
+APPLY_KEYS = ("done", "return_prs", "remove", "upsert", "review_upsert", "review_done", "review_remove")
 
 
 class FeedError(RuntimeError):
@@ -154,6 +173,364 @@ def merged_papers(papers_root: Path) -> set[str]:
     return {value for kind, value in paper_search.entered_ids(papers_root) if kind == "pmcid"}
 
 
+def _adds(papers_root: Path, renames: bool) -> list[tuple[str, int, str]]:
+    """(path, time, commit) of every add of an existing file under `papers_root` on the first-parent line of the current
+    branch, newest first. An add is a file's merge into main. With `renames` a moved file is a rename, not an add, as
+    the merge gate's own lookup reads it. The history must be complete: a shallow clone stops the feed."""
+    shallow = subprocess.run(["git", "rev-parse", "--show-toplevel", "--is-shallow-repository"], capture_output=True, text=True)
+    if shallow.returncode != 0:
+        raise FeedError(f"git rev-parse failed: {shallow.stderr.strip()[:200]}")
+    top, _, state = shallow.stdout.strip().partition("\n")
+    if state != "false":
+        raise FeedError("the repository is a shallow clone; the feed needs the full history")
+    done = subprocess.run(
+        ["git", "-c", "core.quotepath=off", "log", "--first-parent", "--diff-merges=first-parent", "-M" if renames else "--no-renames",
+         "--diff-filter=A", "--name-only", "--format=@%ct %H", "--", str(papers_root)], capture_output=True, text=True)
+    if done.returncode != 0:
+        raise FeedError(f"git log failed: {done.stderr.strip()[:200]}")
+    out: list[tuple[str, int, str]] = []
+    stamp, commit = 0, ""
+    for line in done.stdout.splitlines():
+        if line.startswith("@"):
+            when, commit = line[1:].split()
+            stamp = int(when)
+        elif line and (Path(top) / line).exists():
+            out.append((line, stamp, commit))
+    return out
+
+
+def _first_adds(papers_root: Path) -> dict[str, tuple[int, str]]:
+    """Each existing file mapped to the time and commit of its oldest add, a moved folder counting as an add."""
+    return {path: (stamp, commit) for path, stamp, commit in _adds(papers_root, renames=False)}
+
+
+def _bound_adds(papers_root: Path) -> dict[str, str]:
+    """Each existing file mapped to the commit of its newest add, with rename detection on. A file that only arrived by
+    a move has no add, so it has no entry."""
+    out: dict[str, str] = {}
+    for path, _, commit in _adds(papers_root, renames=True):
+        out.setdefault(path, commit)
+    return out
+
+
+def merge_times(papers_root: Path, name: str = "paper.yaml") -> dict[str, int]:
+    """The time each paper's file `name` was first added on main (its merge)."""
+    return {Path(path).parent.name: when for path, (when, _) in _first_adds(papers_root).items() if path.endswith(f"/{name}")}
+
+
+def merge_commits(papers_root: Path, name: str = "paper.yaml") -> dict[str, str]:
+    """The commit on main that first added each paper's file `name`. It dates and salts the draw, so a later re-add
+    cannot re-roll it."""
+    return {Path(path).parent.name: commit for path, (_, commit) in _first_adds(papers_root).items() if path.endswith(f"/{name}")}
+
+
+def bound_commits(papers_root: Path, name: str = "paper.yaml") -> dict[str, str]:
+    """The commit on main that last added each paper's file `name`, the one the merge gate reads the author from. A
+    paper whose file arrived by a move is missing."""
+    return {Path(path).parent.name: commit for path, commit in _bound_adds(papers_root).items() if path.endswith(f"/{name}")}
+
+
+def filed_commits(papers_root: Path) -> dict[tuple[str, str, str], str]:
+    """The commit on main that last added each file `reviews/<stem>.yaml` or `reproductions/<stem>.yaml`, keyed by
+    (paper folder, "reviews" or "reproductions", lower-cased stem)."""
+    out = {}
+    for path, commit in _bound_adds(papers_root).items():
+        parts = Path(path).parts
+        if len(parts) >= 3 and parts[-2] in ("reviews", "reproductions") and parts[-1].endswith(".yaml"):
+            out[(parts[-3], parts[-2], parts[-1][:-len(".yaml")].lower())] = commit
+    return out
+
+
+class PrAuthor(NamedTuple):
+    id: int
+    login: str | None
+    association: str | None
+
+
+def merged_pr_author(commit: str) -> PrAuthor | None:
+    """The author of the merged pull request whose merge commit is `commit`, found as the merge gate does (the commit's
+    pull requests, the merged one with that merge_commit_sha), or None when there is none, the author is the
+    deleted-account placeholder, or the answer has no integer id."""
+    if not SHA.fullmatch(commit):
+        raise FeedError("a commit id was not 40 lowercase hex characters")
+    pulls = _github(f"commits/{commit}/pulls")
+    if not isinstance(pulls, list):
+        raise FeedError("GitHub's list of pull requests for a commit was not a list")
+    merged = [p for p in pulls if isinstance(p, dict) and p.get("merged_at") and p.get("merge_commit_sha") == commit]
+    user = merged[0].get("user") if merged else None
+    if not isinstance(user, dict):
+        return None
+    uid, login = user.get("id"), user.get("login")
+    if uid == GHOST_USER_ID or (isinstance(login, str) and login.lower() == "ghost"):
+        return None
+    if type(uid) is not int or uid <= 0:
+        return None
+    association = merged[0].get("author_association")
+    return PrAuthor(uid, login.lower() if isinstance(login, str) else None, association if isinstance(association, str) else None)
+
+
+def merged_pr_author_id(commit: str) -> int | None:
+    """The numeric id of `merged_pr_author`, or None."""
+    author = merged_pr_author(commit)
+    return author.id if author else None
+
+
+def _sampled(key: str, position: int) -> bool:
+    if position == 0:
+        return True
+    draw = int.from_bytes(hashlib.sha256(key.encode()).digest()[:8], "big") / 2**64
+    return draw < (FIRST_PAPERS_RATE if position < FIRST_PAPERS else REVIEW_RATE)
+
+
+def review_sampled(paper: str, position: int, commit: str) -> bool:
+    """Whether a paper gets a review task: always for a contributor's first merged paper, otherwise a fixed draw from
+    sha256 of the merge commit of its paper.yaml and its id, against 30% for the rest of their first FIRST_PAPERS merged
+    papers and 10% after. The commit is not known before the merge, so nobody can choose a paper that is never drawn."""
+    return _sampled(f"{commit}:{paper}", position)
+
+
+def rerun_sampled(paper: str, position: int, commit: str) -> bool:
+    """Whether a paper's data gets a rerun task: the review rule, with position counted over the data contributor's
+    merged data files and the draw taken from "rerun:", the merge commit of the data.yaml and the paper id, so it is
+    independent of the review draw."""
+    return _sampled(f"rerun:{commit}:{paper}", position)
+
+
+def _contributor(doc: dict) -> tuple[int | None, str | None]:
+    """The numeric id and the lower-cased login of `provenance.contributor_id` and `provenance.contributor`, each None
+    when absent or malformed. The id only numbers a contributor's papers; the desk gets the pull request author's id."""
+    prov = doc.get("provenance")
+    prov = prov if isinstance(prov, dict) else {}
+    uid, login = prov.get("contributor_id"), prov.get("contributor")
+    login = login.lower() if isinstance(login, str) else None
+    return (uid if type(uid) is int and uid > 0 else None), (login if login and LOWER_LOGIN.fullmatch(login) else None)
+
+
+def _filed(folder: Path) -> tuple[list[str], list[str]]:
+    """The distinct lower-cased stems of `folder/*.yaml` that are valid logins, and the ones that are not."""
+    stems = sorted({f.stem.lower() for f in folder.glob("*.yaml")}) if folder.is_dir() else []
+    return [s for s in stems if LOWER_LOGIN.fullmatch(s)], [s for s in stems if not LOWER_LOGIN.fullmatch(s)]
+
+
+def _read_yaml(path: Path) -> dict:
+    try:
+        doc = yaml.safe_load(read_regular_file(path).decode("utf-8"))
+    except (OSError, ValueError, yaml.YAMLError) as e:
+        raise FeedError(f"cannot read {path}: {e}") from e
+    if not isinstance(doc, dict):
+        raise FeedError(f"{path} is not a YAML mapping")
+    return doc
+
+
+def _task_row(c: dict, owner_id: int | None, filed: list[str], filed_ids: list[int], slots: int) -> dict:
+    return {"paper": c["paper"], "task": c["task"], "title": c["paper"], "contributor": owner_id, "login": c["login"],
+            "merged_at": c["when"], "slots": slots, "filed": filed, "filed_ids": filed_ids, "bound": c["bound"]}
+
+
+def review_tasks(papers_root: Path, held: dict[tuple[str, str], dict] | None = None, resolve=None) -> tuple[dict[tuple[str, str], dict], dict]:
+    """The review and rerun tasks as {(paper, task): row}, with counts.
+
+    Review: papers are put in merge order (git merge time of `paper.yaml`, then paper id) and numbered per contributor,
+    by the lower-cased `provenance.contributor` or, when a paper has none, the numeric `contributor_id`. A paper is
+    sampled by `review_sampled`, salted with the commit that first added the file, so a re-add cannot re-roll the draw.
+    Filed reviews are the distinct lower-cased stems of `reviews/*.yaml`.
+
+    Rerun: papers with a `data.yaml` are put in the merge order of that file and numbered per data contributor, the
+    same way, and sampled by `rerun_sampled`. The id in data.yaml is not sent, but the merge gate checks it against the
+    pull request author at every change of provenance, so a task is excluded when it differs from the bound id (data
+    that was replaced in place by another contributor keeps its first add). A task is dated by that merge time. Filed
+    receipts are the stems of `reproductions/*.yaml` other than the data contributor's own login.
+
+    `resolve(commit)` gives the pull request author of a commit as a `PrAuthor` or a bare numeric id, or None when there
+    is none. It binds
+    the contributor and each filer to an account, reading the commit that last added the file, as the merge gate does.
+    A row's `contributor` is that id and `bound` that commit; the id written in the yaml is not sent. The commit is read
+    with rename detection on, as the gate does, so a paper folder that was moved has no add and is excluded; and a
+    paper.yaml added by a pull request whose author is a maintainer (OWNER, MEMBER or COLLABORATOR) who is not the
+    login in the yaml (a restore) is excluded. Logins are not compared for other authors. The desk's `held`
+    rows supply an id already found while their `bound` commit is unchanged, so only a new task, a task whose file was
+    added again, or one whose filed files changed costs lookups. At most MAX_ID_LOOKUPS are made a run, in this order:
+    held tasks that changed, new tasks, and last tasks already complete by file names that the desk never held. A lookup
+    result, found or not, is kept for the run per commit. A task whose lookup fails with a GitHub error, or that is
+    over the limit, keeps its held row when that row's bound commit is unchanged (its id is still right), and otherwise
+    is left out so that the held row is removed or withheld; it is named and counted in `id_deferred`. A filed file
+    counts toward the slots once per distinct author id, and not at all when its author is the contributor; a file whose
+    author cannot be found counts as one filer and is counted in `filed_unbound`. With `resolve` None nothing is bound
+    (a dry run): rows carry no ids.
+
+    A task is excluded, named on stderr and counted when its contributor has neither a login nor a numeric id, its folder
+    holds a file whose name is not a login, its data.yaml cannot be read, names no contributor or names an id other than
+    the pull request author's, or no pull request author can be found for its file. The desk's title is the PMC id, because the client never shows it. `slots` is what
+    REVIEW_SLOTS leaves after the filed files; 0 means the task is done."""
+    held = held or {}
+    found = []
+    for path in sorted(papers_root.rglob("paper.yaml")):
+        if PAPER.fullmatch(path.parent.name):
+            found.append((path, _read_yaml(path)))
+    counts = {"merged": len(found), "sampled": 0, "excluded": 0, "reruns": 0, "reruns_sampled": 0, "reruns_excluded": 0,
+              "id_lookups": 0, "id_deferred": 0, "filed_unbound": 0}
+    if not found:
+        return {}, counts
+    times = merge_times(papers_root)
+    commits = merge_commits(papers_root)
+    bound = bound_commits(papers_root)
+    missing = sorted(path.parent.name for path, _ in found if not all(path.parent.name in d for d in (times, commits)))
+    if missing:
+        raise FeedError(f"no git history for {', '.join(missing[:5])}; the feed needs a full clone")
+    found.sort(key=lambda item: (times[item[0].parent.name], item[0].parent.name))
+    candidates = []
+
+    def exclude(paper: str, task: str, key: str, problem: str) -> None:
+        counts[key] += 1
+        print(f"no {task} task for {paper}: {problem}", file=sys.stderr)
+
+    def usable(paper, task, key, owner, folder, bad):
+        if owner == (None, None):
+            exclude(paper, task, key, "no provenance.contributor or provenance.contributor_id" + (" in data.yaml" if task == "rerun" else ""))
+        elif bad:
+            exclude(paper, task, key, f"{folder.name}/ holds files whose names are not logins: {', '.join(bad[:3])}")
+        else:
+            return True
+        return False
+
+    seen: dict[object, int] = {}
+    for path, doc in found:
+        paper = path.parent.name
+        owner = _contributor(doc)
+        who = owner[1] or owner[0]
+        position = seen[who] = seen.get(who, -1) + 1
+        if not review_sampled(paper, position, commits[paper]):
+            continue
+        counts["sampled"] += 1
+        names, bad = _filed(path.parent / "reviews")
+        if paper not in bound:
+            exclude(paper, "review", "excluded", "paper.yaml arrived by a move, so no pull request added it")
+        elif usable(paper, "review", "excluded", owner, path.parent / "reviews", bad):
+            candidates.append({"paper": paper, "task": "review", "login": owner[1], "when": times[paper], "bound": bound[paper],
+                               "names": names, "dir": "reviews", "count": "excluded"})
+    with_data = [(path, doc) for path, doc in found if (path.parent / "data.yaml").is_file()]
+    data_times = merge_times(papers_root, "data.yaml") if with_data else {}
+    data_commits = merge_commits(papers_root, "data.yaml") if with_data else {}
+    data_bound = bound_commits(papers_root, "data.yaml") if with_data else {}
+    missing = sorted(path.parent.name for path, _ in with_data if not all(path.parent.name in d for d in (data_times, data_commits)))
+    if missing:
+        raise FeedError(f"no git history for the data.yaml of {', '.join(missing[:5])}; the feed needs a full clone")
+    with_data.sort(key=lambda item: (data_times[item[0].parent.name], item[0].parent.name))
+    seen = {}
+    for path, doc in with_data:
+        paper = path.parent.name
+        counts["reruns"] += 1
+        try:
+            owner = _contributor(_read_yaml(path.parent / "data.yaml"))
+        except FeedError as e:
+            exclude(paper, "rerun", "reruns_excluded", f"data.yaml is unreadable ({e})")
+            continue
+        login, who = owner[1], owner[1] or owner[0]
+        position = seen[who] = seen.get(who, -1) + 1
+        if not rerun_sampled(paper, position, data_commits[paper]):
+            continue
+        counts["reruns_sampled"] += 1
+        names, bad = _filed(path.parent / "reproductions")
+        if paper not in data_bound:
+            exclude(paper, "rerun", "reruns_excluded", "data.yaml arrived by a move, so no pull request added it")
+        elif usable(paper, "rerun", "reruns_excluded", owner, path.parent / "reproductions", bad):
+            candidates.append({"paper": paper, "task": "rerun", "login": login, "yaml_id": owner[0], "when": data_times[paper], "bound": data_bound[paper],
+                               "names": [n for n in names if n != login], "dir": "reproductions", "count": "reruns_excluded"})
+
+    rows: dict[tuple[str, str], dict] = {}
+    if resolve is None:
+        for c in candidates:
+            rows[(c["paper"], c["task"])] = _task_row(c, None, c["names"][:REVIEW_SLOTS], [], max(0, REVIEW_SLOTS - len(c["names"])))
+        return rows, counts
+    filer_commits = filed_commits(papers_root) if any(c["names"] for c in candidates) else {}
+    cache: dict[str, PrAuthor | None] = {}
+
+    def author(commit: str) -> PrAuthor | None:
+        if commit not in cache:
+            counts["id_lookups"] += 1
+            found = resolve(commit)
+            cache[commit] = PrAuthor(found, None, None) if type(found) is int else found
+        return cache[commit]
+
+    def plan(c):
+        old = held.get((c["paper"], c["task"]))
+        reuse_owner = bool(old and old.get("contributor") and old.get("bound") == c["bound"])
+        reuse_filed = reuse_owner and len(c["names"]) <= REVIEW_SLOTS and old.get("filed") == c["names"]
+        if old is not None:
+            priority = 2 if reuse_filed else 0
+        else:
+            priority = 3 if len(c["names"]) >= REVIEW_SLOTS else 1
+        return old, reuse_owner, reuse_filed, priority
+
+    planned = sorted(((plan(c), c) for c in candidates), key=lambda item: (item[0][3], -item[1]["when"], item[1]["paper"], item[1]["task"]))
+    for (old, reuse_owner, reuse_filed, _), c in planned:
+        key = (c["paper"], c["task"])
+        owed = (0 if reuse_owner else 1) + (0 if reuse_filed else len(c["names"]))
+        if counts["id_lookups"] + owed > MAX_ID_LOOKUPS:
+            if reuse_owner:
+                rows[key] = old
+            else:
+                counts["id_deferred"] += 1
+                print(f"no {c['task']} task for {c['paper']} yet: this run's {MAX_ID_LOOKUPS} id lookups are used up", file=sys.stderr)
+            continue
+        try:
+            found = None if reuse_owner else author(c["bound"])
+            owner_id = old["contributor"] if reuse_owner else found and found.id
+            if owner_id is None:
+                counts[c["count"]] += 1
+                print(f"no {c['task']} task for {c['paper']}: no merged pull request author found for commit {c['bound'][:12]}", file=sys.stderr)
+                continue
+            if (found is not None and c["task"] == "review" and c["login"] is not None and found.login is not None
+                    and found.association in MAINTAINER_ASSOCIATIONS and found.login != c["login"]):
+                counts[c["count"]] += 1
+                print(f"no review task for {c['paper']}: its paper.yaml was added by a maintainer ({found.login}) "
+                      f"but names contributor {c['login']}", file=sys.stderr)
+                continue
+            if c.get("yaml_id") is not None and c["yaml_id"] != owner_id:
+                counts[c["count"]] += 1
+                print(f"no rerun task for {c['paper']}: data.yaml names contributor id {c['yaml_id']}, but its pull request author is {owner_id}", file=sys.stderr)
+                continue
+            if reuse_filed:
+                ids, slots = list(old["filed_ids"]), old["slots"]
+            else:
+                ids, unbound = [], 0
+                for stem in c["names"]:
+                    commit = filer_commits.get((c["paper"], c["dir"], stem))
+                    filer = author(commit) if commit else None
+                    filer = filer and filer.id
+                    if filer is None:
+                        unbound += 1
+                        counts["filed_unbound"] += 1
+                        print(f"{c['paper']}: no merged pull request author found for {c['dir']}/{stem}.yaml; it counts as one filer", file=sys.stderr)
+                    elif filer == owner_id:
+                        print(f"{c['paper']}: {c['dir']}/{stem}.yaml was merged by the contributor and does not count", file=sys.stderr)
+                    elif filer not in ids:
+                        ids.append(filer)
+                slots = max(0, REVIEW_SLOTS - len(ids) - unbound)
+        except FeedError as e:
+            counts["id_deferred"] += 1
+            print(f"no {c['task']} task for {c['paper']} this run: {e}", file=sys.stderr)
+            if reuse_owner:
+                rows[key] = old
+            continue
+        rows[key] = _task_row(c, owner_id, c["names"][:REVIEW_SLOTS], sorted(ids)[:REVIEW_SLOTS], slots)
+    return rows, counts
+
+
+def review_items(rows: dict[tuple[str, str], dict], held: dict[tuple[str, str], dict]) -> list[tuple[str, object]]:
+    """Done markers for held tasks that have all their files, upserts for open ones that are new or differ, and a
+    removal for every held task that is no longer wanted (its paper is gone, it is no longer sampled or it was excluded)."""
+    items: list[tuple[str, object]] = []
+    for key, row in sorted(rows.items()):
+        if row["slots"] == 0:
+            if key in held:
+                items.append(("review_done", {"paper": row["paper"], "task": row["task"]}))
+        elif held.get(key) != row:
+            items.append(("review_upsert", row))
+    items += [("review_remove", {"paper": paper, "task": task}) for paper, task in sorted(held) if (paper, task) not in rows]
+    return items
+
+
 def title_problem(title: object) -> str | None:
     """Why a Europe PMC title cannot be queued. A long title is shortened by `_printable`, so length is not a reason."""
     if not isinstance(title, str) or not title.strip():
@@ -244,7 +621,7 @@ class Desk:
     def pages(self, op: str, key: str, cursor: str) -> list[dict]:
         """All rows of a list op, a page at a time, by keyset on `cursor`."""
         rows: list[dict] = []
-        after: object = "" if op == "papers" else 0
+        after: object = "" if op in ("papers", "reviews") else 0
         while True:
             data = self.post({"op": op, "after": after})
             page = data.get(key)
@@ -255,7 +632,7 @@ class Desk:
                 return rows
             if not page:
                 raise FeedError(f"the desk's {op} page was empty but not the last")
-            after = page[-1][cursor]
+            after = cursor(page[-1]) if callable(cursor) else page[-1][cursor]
 
 
 def plan_changes(desk_rows: list[dict], desk_leases: list[dict], merged: set[str], open_numbers: set[int]) -> dict:
@@ -376,9 +753,13 @@ def run(topics_file: Path, papers_root: Path, dry_run: bool, env: dict) -> dict:
     topics, expired = load_topics(topics_file, _today())
     merged = merged_papers(papers_root)
     desk = None
-    if not dry_run:
+    if dry_run:
+        reviews, review_counts = review_tasks(papers_root)
+    else:
         desk = Desk(env.get("DESK_ORIGIN", ""), env.get("DESK_FEED_SECRET", ""))
         desk_leases = desk.pages("leases", "leases", "pr")
+        held_reviews = {(r["paper"], r["task"]): r for r in desk.pages("reviews", "reviews", lambda r: f"{r['paper']}:{r['task']}")}
+        reviews, review_counts = review_tasks(papers_root, held_reviews, merged_pr_author)
     pulls = open_pulls()
     claimed = claimed_papers(pulls, _now())
     refusals = []
@@ -393,7 +774,8 @@ def run(topics_file: Path, papers_root: Path, dry_run: bool, env: dict) -> dict:
                  for name, (got, wanted) in counts["short"].items()]
     summary = {"sets": len(sets), "topics": len(topics), "topics_expired": expired, "merged_papers": len(merged),
                "open_pulls": len(pulls), "claimed_papers": len(claimed), "wanted": len(queue or ()),
-               "skipped": counts["skipped"], "invalid": counts["invalid"], "by_source": counts["by_source"]}
+               "skipped": counts["skipped"], "invalid": counts["invalid"], "by_source": counts["by_source"],
+               "reviews": review_counts}
     if dry_run:
         summary["refusals"] = refusals
         return summary
@@ -401,11 +783,18 @@ def run(topics_file: Path, papers_root: Path, dry_run: bool, env: dict) -> dict:
     returned, deferred = settle_closed(plan, lambda pr: _github(f"pulls/{pr}"))
     items, more = build_items(plan, queue, returned, counts["returned"], claimed)
     refusals += more
+    review_work = review_items(reviews, held_reviews)
+    removals = sum(1 for kind, _ in review_work if kind == "review_remove")
+    review_limit = max(REMOVE_FLOOR, int(REMOVE_SHARE * len(held_reviews)))
+    if removals > review_limit:
+        review_work = [item for item in review_work if item[0] != "review_remove"]
+        refusals.append(f"{removals} review tasks to remove of {len(held_reviews)} held exceed the limit of {review_limit}; none were removed")
+    items += review_work
     if more or counts["short"]:
         withheld = sum(1 for kind, _ in items if kind == "remove")
         items = [item for item in items if item[0] != "remove"]
         refusals.append(f"{withheld} remove items withheld")
-    changed = {"upserted": 0, "done": 0, "removed": 0, "returned": 0}
+    changed = {"upserted": 0, "done": 0, "removed": 0, "returned": 0, "review_upserted": 0, "review_done": 0, "review_removed": 0}
     sent = 0
     for body in batches(items):
         data = desk.post({"op": "apply", **body})

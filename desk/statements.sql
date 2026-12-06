@@ -17,8 +17,9 @@ WHERE p.state = 'queued' AND p.lane = 'general'
     OR (l.pr IS NOT NULL AND l.granted_at <= ?3 - 120 - 604800))))
   AND NOT EXISTS (SELECT 1 FROM holds h WHERE h.paper_id = p.paper_id AND h.gh_id = ?2 AND h.until > ?3)
   AND NOT EXISTS (SELECT 1 FROM declines d WHERE d.paper_id = p.paper_id AND d.gh_id = ?2 AND d.until > ?3)
-  AND p.rank >= CASE WHEN (SELECT COUNT(*) FROM leases x WHERE x.gh_id = ?2
-    AND (x.expires_at > ?3 - 120 OR (x.pr IS NOT NULL AND x.granted_at > ?3 - 120 - 604800))) < ?4
+  AND p.rank >= CASE WHEN ((SELECT COUNT(*) FROM leases x WHERE x.gh_id = ?2
+    AND (x.expires_at > ?3 - 120 OR (x.pr IS NOT NULL AND x.granted_at > ?3 - 120 - 604800)))
+    + (SELECT COUNT(*) FROM review_leases z WHERE z.gh_id = ?2 AND z.expires_at > ?3 - 120)) < ?4
     THEN -9223372036854775808 ELSE 9223372036854775807 END
 ORDER BY p.rank LIMIT 1
 ON CONFLICT(paper_id) DO UPDATE SET lease_id=excluded.lease_id, gh_id=excluded.gh_id, granted_at=excluded.granted_at,
@@ -37,8 +38,9 @@ WHERE p.state = 'queued' AND p.lane = 'general' AND p.set_name = ?5
     OR (l.pr IS NOT NULL AND l.granted_at <= ?3 - 120 - 604800))))
   AND NOT EXISTS (SELECT 1 FROM holds h WHERE h.paper_id = p.paper_id AND h.gh_id = ?2 AND h.until > ?3)
   AND NOT EXISTS (SELECT 1 FROM declines d WHERE d.paper_id = p.paper_id AND d.gh_id = ?2 AND d.until > ?3)
-  AND p.rank >= CASE WHEN (SELECT COUNT(*) FROM leases x WHERE x.gh_id = ?2
-    AND (x.expires_at > ?3 - 120 OR (x.pr IS NOT NULL AND x.granted_at > ?3 - 120 - 604800))) < ?4
+  AND p.rank >= CASE WHEN ((SELECT COUNT(*) FROM leases x WHERE x.gh_id = ?2
+    AND (x.expires_at > ?3 - 120 OR (x.pr IS NOT NULL AND x.granted_at > ?3 - 120 - 604800)))
+    + (SELECT COUNT(*) FROM review_leases z WHERE z.gh_id = ?2 AND z.expires_at > ?3 - 120)) < ?4
     THEN -9223372036854775808 ELSE 9223372036854775807 END
 ORDER BY p.rank LIMIT 1
 ON CONFLICT(paper_id) DO UPDATE SET lease_id=excluded.lease_id, gh_id=excluded.gh_id, granted_at=excluded.granted_at,
@@ -57,8 +59,9 @@ WHERE p.state = 'queued' AND p.lane = 'sponsor' AND p.topic_id = ?5
     OR (l.pr IS NOT NULL AND l.granted_at <= ?3 - 120 - 604800))))
   AND NOT EXISTS (SELECT 1 FROM holds h WHERE h.paper_id = p.paper_id AND h.gh_id = ?2 AND h.until > ?3)
   AND NOT EXISTS (SELECT 1 FROM declines d WHERE d.paper_id = p.paper_id AND d.gh_id = ?2 AND d.until > ?3)
-  AND p.rank >= CASE WHEN (SELECT COUNT(*) FROM leases x WHERE x.gh_id = ?2
-    AND (x.expires_at > ?3 - 120 OR (x.pr IS NOT NULL AND x.granted_at > ?3 - 120 - 604800))) < ?4
+  AND p.rank >= CASE WHEN ((SELECT COUNT(*) FROM leases x WHERE x.gh_id = ?2
+    AND (x.expires_at > ?3 - 120 OR (x.pr IS NOT NULL AND x.granted_at > ?3 - 120 - 604800)))
+    + (SELECT COUNT(*) FROM review_leases z WHERE z.gh_id = ?2 AND z.expires_at > ?3 - 120)) < ?4
     THEN -9223372036854775808 ELSE 9223372036854775807 END
 ORDER BY p.rank LIMIT 1
 ON CONFLICT(paper_id) DO UPDATE SET lease_id=excluded.lease_id, gh_id=excluded.gh_id, granted_at=excluded.granted_at,
@@ -77,8 +80,9 @@ WHERE p.state = 'queued' AND p.paper_id = ?5
     OR (l.pr IS NOT NULL AND l.granted_at <= ?3 - 120 - 604800))))
   AND NOT EXISTS (SELECT 1 FROM holds h WHERE h.paper_id = p.paper_id AND h.gh_id = ?2 AND h.until > ?3)
   AND NOT EXISTS (SELECT 1 FROM declines d WHERE d.paper_id = p.paper_id AND d.gh_id = ?2 AND d.until > ?3)
-  AND (SELECT COUNT(*) FROM leases x WHERE x.gh_id = ?2
-    AND (x.expires_at > ?3 - 120 OR (x.pr IS NOT NULL AND x.granted_at > ?3 - 120 - 604800))) < ?4
+  AND ((SELECT COUNT(*) FROM leases x WHERE x.gh_id = ?2
+    AND (x.expires_at > ?3 - 120 OR (x.pr IS NOT NULL AND x.granted_at > ?3 - 120 - 604800)))
+    + (SELECT COUNT(*) FROM review_leases z WHERE z.gh_id = ?2 AND z.expires_at > ?3 - 120)) < ?4
 ORDER BY p.rank LIMIT 1
 ON CONFLICT(paper_id) DO UPDATE SET lease_id=excluded.lease_id, gh_id=excluded.gh_id, granted_at=excluded.granted_at,
   expires_at=excluded.expires_at, max_until=excluded.max_until, pr=NULL, pr_checks=0
@@ -171,7 +175,8 @@ DELETE FROM keys WHERE expires_at <= ?1;
 -- name: meta_leases_held
 -- params: ?1 now
 INSERT OR REPLACE INTO meta (k, v)
-SELECT 'leases_held', COUNT(*) FROM leases WHERE expires_at > ?1 OR (pr IS NOT NULL AND granted_at > ?1 - 604800);
+SELECT 'leases_held', (SELECT COUNT(*) FROM leases WHERE expires_at > ?1 OR (pr IS NOT NULL AND granted_at > ?1 - 604800))
+  + (SELECT COUNT(*) FROM review_leases WHERE expires_at > ?1);
 
 -- name: meta_queue_length
 -- params: ?1 now
@@ -264,8 +269,9 @@ RETURNING n;
 SELECT gh_id, expires_at, pr FROM leases WHERE lease_id = ?1;
 
 -- name: lease_count
--- params: ?1 gh_id, ?2 now. Leases that count toward the cap, with the same grace window as the take statements.
-SELECT COUNT(*) AS n FROM leases WHERE gh_id = ?1 AND (expires_at > ?2 - 120 OR (pr IS NOT NULL AND granted_at > ?2 - 120 - 604800));
+-- params: ?1 gh_id, ?2 now. Paper and review leases that count toward the cap, with the same grace window as the take statements.
+SELECT (SELECT COUNT(*) FROM leases WHERE gh_id = ?1 AND (expires_at > ?2 - 120 OR (pr IS NOT NULL AND granted_at > ?2 - 120 - 604800)))
+  + (SELECT COUNT(*) FROM review_leases WHERE gh_id = ?1 AND expires_at > ?2 - 120) AS n;
 
 -- name: paper_by_id
 -- params: ?1 paper_id
@@ -321,3 +327,129 @@ ON CONFLICT(paper_id, gh_id) DO UPDATE SET until = MAX(until, excluded.until);
 -- name: feed_pr_return
 -- params: ?1 JSON array of pull request numbers. The leased paper is queued again.
 DELETE FROM leases WHERE pr IN (SELECT value FROM json_each(?1));
+
+-- Review lane. `reviews` holds two kinds of task, `review` (check a merged paper's claims) and `rerun` (reproduce its data
+-- tables), one row per paper and task. Leases sit in `review_leases`, at most `slots` live per task and one per account.
+-- `contributor_id` is the numeric id of the author of the pull request that merged the file, as the feed finds it, and
+-- `bound_commit` the commit it was found for; a row
+-- without one is never offered. An account is never offered a task whose contributor is that account (by id or lower-cased
+-- login) or whose `filed` list of logins or `filed_ids` list of ids holds it. Holds and declines use the key task || ':' || paper_id. A task lease has no pull request.
+
+-- name: take_review
+-- params: ?1 lease_id, ?2 gh_id, ?3 now, ?4 cap, ?5 newest merged_at wanted (now - 86400 for overdue reviews only, now otherwise), ?6 task. Oldest first, from the 500 oldest queued tasks of that kind.
+INSERT INTO review_leases (paper_id, task, gh_id, lease_id, granted_at, expires_at, max_until)
+SELECT r.paper_id, r.task, ?2, ?1, ?3, ?3+5400, ?3+43200
+FROM (SELECT * FROM reviews WHERE state = 'queued' AND task = ?6 AND merged_at <= ?5 ORDER BY merged_at, paper_id LIMIT 500) r
+WHERE r.contributor_id IS NOT NULL AND r.contributor_id <> ?2
+  AND (r.contributor_login IS NULL OR r.contributor_login IS NOT (SELECT lower(login) FROM accounts WHERE gh_id = ?2))
+  AND NOT EXISTS (SELECT 1 FROM json_each(r.filed) f WHERE f.value = (SELECT lower(login) FROM accounts WHERE gh_id = ?2))
+  AND NOT EXISTS (SELECT 1 FROM json_each(r.filed_ids) f WHERE f.value = ?2)
+  AND NOT EXISTS (SELECT 1 FROM review_leases y WHERE y.paper_id = r.paper_id AND y.task = r.task AND y.gh_id = ?2)
+  AND (SELECT COUNT(*) FROM review_leases y WHERE y.paper_id = r.paper_id AND y.task = r.task AND y.expires_at > ?3 - 120) < r.slots
+  AND NOT EXISTS (SELECT 1 FROM holds h WHERE h.paper_id = r.task || ':' || r.paper_id AND h.gh_id = ?2 AND h.until > ?3)
+  AND NOT EXISTS (SELECT 1 FROM declines d WHERE d.paper_id = r.task || ':' || r.paper_id AND d.gh_id = ?2 AND d.until > ?3)
+  AND r.merged_at >= CASE WHEN ((SELECT COUNT(*) FROM leases x WHERE x.gh_id = ?2
+    AND (x.expires_at > ?3 - 120 OR (x.pr IS NOT NULL AND x.granted_at > ?3 - 120 - 604800)))
+    + (SELECT COUNT(*) FROM review_leases z WHERE z.gh_id = ?2 AND z.expires_at > ?3 - 120)) < ?4
+    THEN -9223372036854775808 ELSE 9223372036854775807 END
+ORDER BY r.merged_at, r.paper_id LIMIT 1
+RETURNING paper_id, task, lease_id, expires_at, max_until;
+
+-- name: review_by_id
+-- params: ?1 paper_id, ?2 task
+SELECT paper_id, title, task, state FROM reviews WHERE paper_id = ?1 AND task = ?2;
+
+-- name: review_lease_by_id
+-- params: ?1 lease_id
+SELECT gh_id, expires_at FROM review_leases WHERE lease_id = ?1;
+
+-- name: beat_review
+-- params: ?1 lease_id, ?2 gh_id, ?3 now
+UPDATE review_leases SET expires_at = MIN(?3+5400, max_until)
+WHERE lease_id = ?1 AND gh_id = ?2 AND expires_at > ?3
+RETURNING expires_at, max_until, 0 AS pr_confirmed;
+
+-- name: release_hold_review
+-- params: ?1 lease_id, ?2 gh_id, ?3 now. Run first, as release_hold does.
+INSERT OR REPLACE INTO holds (paper_id, gh_id, until)
+SELECT task || ':' || paper_id, gh_id, ?3 + 86400 FROM review_leases
+WHERE lease_id = ?1 AND gh_id = ?2 AND expires_at > ?3;
+
+-- name: release_decline_review
+-- params: ?1 lease_id, ?2 gh_id, ?3 now, ?4 most active declines. Run second, only for reason "declined".
+INSERT OR REPLACE INTO declines (paper_id, gh_id, until)
+SELECT task || ':' || paper_id, gh_id, ?3 + 2592000 FROM review_leases
+WHERE lease_id = ?1 AND gh_id = ?2
+  AND (SELECT COUNT(*) FROM declines d WHERE d.gh_id = ?2 AND d.until > ?3) < ?4;
+
+-- name: release_delete_review
+-- params: ?1 lease_id, ?2 gh_id, ?3 now. Run last.
+DELETE FROM review_leases
+WHERE lease_id = ?1 AND gh_id = ?2 AND expires_at > ?3
+RETURNING paper_id;
+
+-- name: expire_review_to_hold
+-- params: ?1 now. Sweep step 1: each expired task lease becomes a hold for its account.
+INSERT OR REPLACE INTO holds (paper_id, gh_id, until)
+SELECT task || ':' || paper_id, gh_id, expires_at + 86400 FROM review_leases
+WHERE expires_at <= ?1 AND expires_at + 86400 > ?1;
+
+-- name: sweep_review_leases
+-- params: ?1 now. Sweep step 2, after expire_review_to_hold.
+DELETE FROM review_leases WHERE expires_at <= ?1;
+
+-- name: meta_reviews_open
+-- params: ?1 now. Queued review tasks with a free slot.
+INSERT OR REPLACE INTO meta (k, v)
+SELECT 'reviews_open', COUNT(*) FROM reviews r
+WHERE r.state = 'queued' AND r.task = 'review'
+  AND (SELECT COUNT(*) FROM review_leases y WHERE y.paper_id = r.paper_id AND y.task = r.task AND y.expires_at > ?1) < r.slots;
+
+-- name: meta_reviews_overdue
+-- params: ?1 now. Open review tasks merged more than 24 h ago.
+INSERT OR REPLACE INTO meta (k, v)
+SELECT 'reviews_overdue', COUNT(*) FROM reviews r
+WHERE r.state = 'queued' AND r.task = 'review' AND r.merged_at <= ?1 - 86400
+  AND (SELECT COUNT(*) FROM review_leases y WHERE y.paper_id = r.paper_id AND y.task = r.task AND y.expires_at > ?1) < r.slots;
+
+-- name: meta_reruns_open
+-- params: ?1 now. Queued rerun tasks with a free slot.
+INSERT OR REPLACE INTO meta (k, v)
+SELECT 'reruns_open', COUNT(*) FROM reviews r
+WHERE r.state = 'queued' AND r.task = 'rerun'
+  AND (SELECT COUNT(*) FROM review_leases y WHERE y.paper_id = r.paper_id AND y.task = r.task AND y.expires_at > ?1) < r.slots;
+
+-- name: feed_reviews_page
+-- params: ?1 after this paper_id:task key, ?2 page size. Feed read: queued tasks in key order, through reviews_by_id.
+SELECT paper_id, task, title, contributor_id, contributor_login, merged_at, slots, filed, filed_ids, bound_commit FROM reviews
+WHERE state = 'queued' AND (paper_id || ':' || task) > ?1 ORDER BY (paper_id || ':' || task) LIMIT ?2;
+
+-- name: feed_review_upsert
+-- params: ?1 JSON array of {paper, task, title, contributor, login, merged_at, slots, filed, filed_ids, bound}. Writes a row only when it is new or a field changed, and never touches a done task.
+INSERT INTO reviews (paper_id, task, title, contributor_id, contributor_login, merged_at, slots, filed, filed_ids, bound_commit, state)
+SELECT json_extract(j.value, '$.paper'), json_extract(j.value, '$.task'), json_extract(j.value, '$.title'),
+  json_extract(j.value, '$.contributor'), json_extract(j.value, '$.login'), json_extract(j.value, '$.merged_at'),
+  json_extract(j.value, '$.slots'), json_extract(j.value, '$.filed'), json_extract(j.value, '$.filed_ids'), json_extract(j.value, '$.bound'), 'queued'
+FROM json_each(?1) j WHERE true
+ON CONFLICT(paper_id, task) DO UPDATE SET title = excluded.title, contributor_id = excluded.contributor_id,
+  contributor_login = excluded.contributor_login, merged_at = excluded.merged_at, slots = excluded.slots, filed = excluded.filed,
+  filed_ids = excluded.filed_ids, bound_commit = excluded.bound_commit
+  WHERE reviews.state = 'queued' AND (reviews.title IS NOT excluded.title OR reviews.contributor_id IS NOT excluded.contributor_id
+    OR reviews.contributor_login IS NOT excluded.contributor_login OR reviews.merged_at IS NOT excluded.merged_at
+    OR reviews.slots IS NOT excluded.slots OR reviews.filed IS NOT excluded.filed OR reviews.filed_ids IS NOT excluded.filed_ids
+    OR reviews.bound_commit IS NOT excluded.bound_commit);
+
+-- name: feed_review_remove
+-- params: ?1 JSON array of {paper, task}, ?2 now. A queued task that holds a live lease is left in place.
+DELETE FROM reviews WHERE state = 'queued'
+  AND (paper_id, task) IN (SELECT json_extract(value, '$.paper'), json_extract(value, '$.task') FROM json_each(?1))
+  AND NOT EXISTS (SELECT 1 FROM review_leases y WHERE y.paper_id = reviews.paper_id AND y.task = reviews.task AND y.expires_at > ?2 - 120);
+
+-- name: feed_review_done_leases
+-- params: ?1 JSON array of {paper, task}. Run before feed_review_done.
+DELETE FROM review_leases WHERE (paper_id, task) IN (SELECT json_extract(value, '$.paper'), json_extract(value, '$.task') FROM json_each(?1));
+
+-- name: feed_review_done
+-- params: ?1 JSON array of {paper, task}
+UPDATE reviews SET state = 'done' WHERE state = 'queued'
+  AND (paper_id, task) IN (SELECT json_extract(value, '$.paper'), json_extract(value, '$.task') FROM json_each(?1));

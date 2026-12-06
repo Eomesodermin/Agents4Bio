@@ -23,6 +23,10 @@ const GITHUB_TIMEOUT_MS = 5000;
 const SPONSOR_SHARE = 0.5;
 const TOPIC_SHARE = 0.25;
 const SPONSOR_LABEL = "Priority topic";
+const REVIEW_OVERDUE = 86400;
+const KINDS = ["paper", "review", "rerun", "any"];
+const TASK = /^(review|rerun)$/;
+const LOWER_LOGIN = /^[a-z0-9-]{1,39}$/;
 
 const PAPER = /^PMC[0-9]{1,12}$/;
 const LOGIN = /^[A-Za-z0-9-]{1,39}$/;
@@ -258,12 +262,31 @@ function laneAttempts(topics, rand) {
 async function next(ctx, body, who) {
   if (body.paper !== undefined && (typeof body.paper !== "string" || !PAPER.test(body.paper))) throw bad();
   if (body.set !== undefined && (typeof body.set !== "string" || !SET_NAME.test(body.set))) throw bad();
+  if (body.kind !== undefined && !KINDS.includes(body.kind)) throw bad();
+  const kind = body.kind ?? "paper";
+  if ((kind === "review" || kind === "rerun") && (body.paper !== undefined || body.set !== undefined)) throw bad();
   const hour = Math.floor(ctx.now / 3600);
   if ((await counter(ctx, `next:${who.ghId}:${hour}`, 7200)) > NEXT_PER_HOUR) throw new HttpError(429, "slow_down", 60);
 
   const cap = who.young ? 1 : 2;
   if ((await first(ctx, "lease_count", who.ghId, ctx.now)).n >= cap) throw new HttpError(429, "too_many_leases");
   const leaseId = hex(randomBytes(ctx, 16));
+  if (kind === "review" || kind === "rerun" || (kind === "any" && body.paper === undefined)) {
+    const task = kind === "rerun" ? "rerun" : "review";
+    const wanted = kind === "any" ? ctx.now - REVIEW_OVERDUE : ctx.now;
+    const review = await first(ctx, "take_review", leaseId, who.ghId, ctx.now, cap, wanted, task);
+    if (review) {
+      const row = await first(ctx, "review_by_id", review.paper_id, review.task);
+      return reply(200, {
+        kind: row.task, paper: row.paper_id, title: row.title, lease_id: review.lease_id,
+        expires_at: review.expires_at, beat_every: BEAT_EVERY, max_until: review.max_until,
+      });
+    }
+    if (kind !== "any") {
+      if ((await first(ctx, "lease_count", who.ghId, ctx.now)).n >= cap) throw new HttpError(429, "too_many_leases");
+      throw new HttpError(404, "queue_empty");
+    }
+  }
   let taken = null;
   if (body.paper !== undefined) {
     taken = await first(ctx, "take_paper", leaseId, who.ghId, ctx.now, cap, body.paper);
@@ -317,7 +340,9 @@ async function confirmPr(ctx, leaseId, ghId, pr) {
 }
 
 async function ownedLease(ctx, leaseId, ghId) {
-  const lease = await first(ctx, "lease_by_id", leaseId);
+  let lease = await first(ctx, "lease_by_id", leaseId);
+  if (lease) lease.review = false;
+  else if ((lease = await first(ctx, "review_lease_by_id", leaseId))) lease.review = true;
   if (!lease) throw new HttpError(404, "no_lease");
   if (lease.gh_id !== ghId) throw new HttpError(403, "not_yours");
   return lease;
@@ -332,7 +357,7 @@ async function beat(ctx, body, who) {
   const leaseId = leaseIdOf(body);
   if (body.pr !== undefined && (!Number.isSafeInteger(body.pr) || body.pr <= 0)) throw bad();
   if ((await counter(ctx, `beat:${who.ghId}:${Math.floor(ctx.now / 3600)}`, 7200)) > BEAT_PER_HOUR) throw new HttpError(429, "slow_down", 60);
-  const row = await first(ctx, "beat", leaseId, who.ghId, ctx.now);
+  const row = (await first(ctx, "beat", leaseId, who.ghId, ctx.now)) ?? (await first(ctx, "beat_review", leaseId, who.ghId, ctx.now));
   if (!row) {
     await ownedLease(ctx, leaseId, who.ghId);
     throw new HttpError(410, "lease_expired");
@@ -347,10 +372,11 @@ async function release(ctx, body, who) {
   if (body.reason !== undefined && !["done", "blocked", "declined"].includes(body.reason)) throw bad();
   if ((await counter(ctx, `release:${who.ghId}:${Math.floor(ctx.now / 86400)}`, 2 * 86400)) > RELEASES_PER_DAY) throw new HttpError(429, "release_limit");
   const lease = await ownedLease(ctx, leaseId, who.ghId);
-  if (lease.pr !== null) throw new HttpError(409, "pr_open");
-  const steps = [stmt(ctx, "release_hold", leaseId, who.ghId, ctx.now)];
-  if (body.reason === "declined") steps.push(stmt(ctx, "release_decline", leaseId, who.ghId, ctx.now, MOST_DECLINES));
-  steps.push(stmt(ctx, "release_delete", leaseId, who.ghId, ctx.now));
+  if (!lease.review && lease.pr !== null) throw new HttpError(409, "pr_open");
+  const suffix = lease.review ? "_review" : "";
+  const steps = [stmt(ctx, `release_hold${suffix}`, leaseId, who.ghId, ctx.now)];
+  if (body.reason === "declined") steps.push(stmt(ctx, `release_decline${suffix}`, leaseId, who.ghId, ctx.now, MOST_DECLINES));
+  steps.push(stmt(ctx, `release_delete${suffix}`, leaseId, who.ghId, ctx.now));
   await ctx.db.batch(steps);
   return reply(200, { ok: true });
 }
@@ -367,6 +393,7 @@ async function stats(ctx) {
   return reply(200, {
     leases_held: count("leases_held"), queue_length: count("queue_length"), done: count("done"), by_set: bySet,
     read_token_ok: meta.get("read_token_ok") === 1, updated_at: count("updated_at"),
+    reviews_open: count("reviews_open"), reviews_overdue: count("reviews_overdue"), reruns_open: count("reruns_open"),
   }, headers);
 }
 
@@ -400,9 +427,36 @@ function feedRow(row) {
   if (row.lane === "general" ? !(name(row.set) && row.topic === undefined) : !(row.lane === "sponsor" && name(row.topic) && row.set === undefined)) throw bad();
 }
 
+function feedTaskKey(row) {
+  if (row === null || typeof row !== "object" || Array.isArray(row)) throw bad();
+  if (typeof row.paper !== "string" || !PAPER.test(row.paper) || typeof row.task !== "string" || !TASK.test(row.task)) throw bad();
+}
+
+function feedReviewDone(row) {
+  feedTaskKey(row);
+  if (Object.keys(row).length !== 2) throw bad();
+}
+
+function feedReviewRow(row) {
+  feedTaskKey(row);
+  if (!Object.keys(row).every((k) => ["paper", "task", "title", "contributor", "login", "merged_at", "slots", "filed", "filed_ids", "bound"].includes(k))) throw bad();
+  const login = (v) => typeof v === "string" && LOWER_LOGIN.test(v);
+  const id = (v) => Number.isSafeInteger(v) && v >= 1;
+  if (!id(row.contributor) || typeof row.bound !== "string" || !/^[0-9a-f]{40}$/.test(row.bound)) throw bad();
+  if (row.login !== undefined && row.login !== null && !login(row.login)) throw bad();
+  if (!Array.isArray(row.filed) || row.filed.length > 2 || !row.filed.every(login) || new Set(row.filed).size !== row.filed.length) throw bad();
+  if (!Array.isArray(row.filed_ids) || row.filed_ids.length > 2 || !row.filed_ids.every(id) || new Set(row.filed_ids).size !== row.filed_ids.length) throw bad();
+  if (typeof row.title !== "string" || row.title.length < 1 || row.title.length > FEED_TITLE_MAX || !FEED_TITLE.test(row.title)) throw bad();
+  if (!Number.isSafeInteger(row.merged_at) || row.merged_at < 1 || row.merged_at >= 10 ** 10) throw bad();
+  if (row.slots !== 1 && row.slots !== 2) throw bad();
+}
+
 const FEED_PAGE = {
   papers: { statement: "feed_papers_page", cursor: (after) => (after === "" || (typeof after === "string" && PAPER.test(after))), key: "papers",
     out: (r) => ({ paper: r.paper_id, title: r.title, lane: r.lane, topic: r.topic_id, set: r.set_name, rank: r.rank }), last: (r) => r.paper_id, empty: "" },
+  reviews: { statement: "feed_reviews_page", cursor: (after) => (after === "" || (typeof after === "string" && /^PMC[0-9]{1,12}:(review|rerun)$/.test(after))), key: "reviews",
+    out: (r) => ({ paper: r.paper_id, task: r.task, title: r.title, contributor: r.contributor_id, login: r.contributor_login, merged_at: r.merged_at, slots: r.slots, filed: JSON.parse(r.filed), filed_ids: JSON.parse(r.filed_ids), bound: r.bound_commit }),
+    last: (r) => `${r.paper_id}:${r.task}`, empty: "" },
   leases: { statement: "feed_pr_leases_page", cursor: (after) => Number.isSafeInteger(after) && after >= 0, key: "leases",
     out: (r) => ({ pr: r.pr, paper: r.paper_id }), last: (r) => r.pr, empty: 0 },
 };
@@ -415,7 +469,7 @@ async function feedPage(ctx, body, page) {
 }
 
 async function feedApply(ctx, body) {
-  if (Object.keys(body).some((k) => !["op", "upsert", "done", "remove", "return_prs"].includes(k))) throw bad();
+  if (Object.keys(body).some((k) => !["op", "upsert", "done", "remove", "return_prs", "review_upsert", "review_done", "review_remove"].includes(k))) throw bad();
   const paperId = (v) => {
     if (typeof v !== "string" || !PAPER.test(v)) throw bad();
   };
@@ -425,9 +479,13 @@ async function feedApply(ctx, body) {
   const returned = feedList(body, "return_prs", (v) => {
     if (!Number.isSafeInteger(v) || v < 1) throw bad();
   });
-  if (upsert.length + done.length + remove.length + returned.length > FEED_MAX_ITEMS) throw new HttpError(413, "too_many_items");
+  const reviewUpsert = feedList(body, "review_upsert", feedReviewRow);
+  const reviewDone = feedList(body, "review_done", feedReviewDone);
+  const reviewRemove = feedList(body, "review_remove", feedReviewDone);
+  if (upsert.length + done.length + remove.length + returned.length + reviewUpsert.length + reviewDone.length + reviewRemove.length > FEED_MAX_ITEMS) throw new HttpError(413, "too_many_items");
   const ids = [...upsert.map((r) => r.paper), ...done, ...remove];
-  if (new Set(ids).size !== ids.length || new Set(returned).size !== returned.length) throw bad();
+  const reviewIds = [...reviewUpsert, ...reviewDone, ...reviewRemove].map((r) => `${r.paper}:${r.task}`);
+  if (new Set(ids).size !== ids.length || new Set(returned).size !== returned.length || new Set(reviewIds).size !== reviewIds.length) throw bad();
 
   const steps = [];
   const counted = [];
@@ -443,7 +501,12 @@ async function feedApply(ctx, body) {
   add("returned", "feed_pr_return", returned);
   add("removed", "feed_remove", remove);
   add("upserted", "feed_upsert", upsert.map((r) => ({ paper: r.paper, title: r.title, lane: r.lane, topic: r.topic ?? null, set: r.set ?? null, rank: r.rank })));
-  const changed = { upserted: 0, done: 0, removed: 0, returned: 0 };
+  const taskKey = (r) => ({ paper: r.paper, task: r.task });
+  add(null, "feed_review_done_leases", reviewDone.map(taskKey));
+  add("review_done", "feed_review_done", reviewDone.map(taskKey));
+  add("review_upserted", "feed_review_upsert", reviewUpsert.map((r) => ({ ...taskKey(r), title: r.title, contributor: r.contributor ?? null, login: r.login ?? null, merged_at: r.merged_at, slots: r.slots, filed: JSON.stringify(r.filed), filed_ids: JSON.stringify(r.filed_ids), bound: r.bound })));
+  add("review_removed", "feed_review_remove", reviewRemove.map(taskKey), ctx.now);
+  const changed = { upserted: 0, done: 0, removed: 0, returned: 0, review_upserted: 0, review_done: 0, review_removed: 0 };
   if (steps.length > 0) {
     (await ctx.db.batch(steps)).forEach((r, i) => {
       if (counted[i] !== null) changed[counted[i]] += r.meta.changes;
@@ -507,13 +570,14 @@ export async function sweep(env, deps = {}) {
   const countsAt = await ctx.db.prepare(STATEMENTS.counts_at).first();
   const refreshCounts = !countsAt || now - countsAt.v >= COUNTS_EVERY;
   const steps = [
-    stmt(ctx, "expire_to_hold", graceNow), stmt(ctx, "expire_pr_to_hold", graceNow),
-    stmt(ctx, "sweep_leases", graceNow), stmt(ctx, "sweep_pr_leases", graceNow),
+    stmt(ctx, "expire_to_hold", graceNow), stmt(ctx, "expire_pr_to_hold", graceNow), stmt(ctx, "expire_review_to_hold", graceNow),
+    stmt(ctx, "sweep_leases", graceNow), stmt(ctx, "sweep_pr_leases", graceNow), stmt(ctx, "sweep_review_leases", graceNow),
     ...["sweep_holds", "sweep_declines", "sweep_counters", "sweep_verifies", "sweep_keys", "meta_leases_held"].map((name) => stmt(ctx, name, now)),
   ];
   if (refreshCounts) {
     steps.push(
-      stmt(ctx, "meta_queue_length", now), ctx.db.prepare(STATEMENTS.meta_done),
+      stmt(ctx, "meta_queue_length", now), stmt(ctx, "meta_reviews_open", now), stmt(ctx, "meta_reviews_overdue", now), stmt(ctx, "meta_reruns_open", now),
+      ctx.db.prepare(STATEMENTS.meta_done),
       ctx.db.prepare(STATEMENTS.meta_clear_sets), ctx.db.prepare(STATEMENTS.meta_by_set),
       ctx.db.prepare(STATEMENTS.meta_clear_topics), ctx.db.prepare(STATEMENTS.meta_topics), stmt(ctx, "meta_counts_at", now),
     );

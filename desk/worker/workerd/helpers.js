@@ -95,6 +95,11 @@ export class Desk {
       .bind(id, `Title of ${id}`, lane, topic, set, rank, state).run();
   }
 
+  async addReview(id, { task = "review", contributor = 900, login = null, mergedAt = T0 - 3600, slots = 2, filed = [], filedIds = [], bound = "", state = "queued" } = {}) {
+    await this.db.prepare("INSERT INTO reviews (paper_id, task, title, contributor_id, contributor_login, merged_at, slots, filed, filed_ids, bound_commit, state) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)")
+      .bind(id, task, `Title of ${id}`, contributor, login, mergedAt, slots, JSON.stringify(filed), JSON.stringify(filedIds), bound, state).run();
+  }
+
   async rows(sql, ...params) {
     return (await this.db.prepare(sql).bind(...params).all()).results;
   }

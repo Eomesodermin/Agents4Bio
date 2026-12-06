@@ -138,3 +138,8 @@ def test_feed_does_nothing_while_the_origin_is_unset():
     assert feed["run"] == "python -I -m a4b.desk_feed"
     assert feed["env"] == {"DESK_ORIGIN": "${{ vars.DESK_ORIGIN }}", "DESK_FEED_SECRET": "${{ secrets.DESK_FEED_SECRET }}", "GH_TOKEN": "${{ github.token }}"}
     assert not any("secrets." in str(s) for s in steps[:-1])
+
+
+def test_feed_checks_out_the_full_history_for_merge_times():
+    checkout = next(s for s in only_job(FEED)["steps"] if s.get("uses", "").startswith("actions/checkout@"))
+    assert checkout["with"]["fetch-depth"] == 0

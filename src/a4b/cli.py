@@ -261,7 +261,10 @@ def main(argv: list[str] | None = None) -> int:
 
     p_nx = sub.add_parser("next", help="Ask the desk for a paper to work on; falls back to find-papers")
     p_nx.add_argument("--set", default="starter", metavar="NAME", help="priority set to draw from (default starter)")
-    p_nx.add_argument("--paper", default=None, help="ask for this PMCID instead of the next one")
+    p_nx.add_argument("--paper", nargs="?", const="", default=None, metavar="PMCID",
+                      help="ask for this PMCID, or with no value ask for a new paper (never a review)")
+    p_nx.add_argument("--review", action="store_true", help="ask for a review of a merged paper (never a new paper)")
+    p_nx.add_argument("--rerun", action="store_true", help="ask for a data rerun of a merged paper (never a new paper)")
     p_nx.add_argument("--login", default=None, help="your GitHub login; needed once, to get a desk key")
     p_nx.add_argument("--papers-root", default="papers", help="folder holding paper entries")
     p_bt = sub.add_parser("beat", help="Extend a desk lease; run it at your own steps")

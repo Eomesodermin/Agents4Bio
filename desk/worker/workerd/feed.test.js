@@ -95,7 +95,7 @@ describe("feed writes", () => {
     desk.env = { ...desk.env, DB: m.db };
     expect((await apply({ upsert: rows(50) })).json.changed.upserted).toBe(50);
     m.reset();
-    expect((await apply({ upsert: rows(50) })).json).toEqual({ ok: true, changed: { upserted: 0, done: 0, removed: 0, returned: 0 } });
+    expect((await apply({ upsert: rows(50) })).json).toEqual({ ok: true, changed: { upserted: 0, done: 0, removed: 0, returned: 0, review_upserted: 0, review_done: 0, review_removed: 0 } });
     expect(m.tally.written).toBe(0);
     const edited = rows(50);
     edited[3].title = "New title";

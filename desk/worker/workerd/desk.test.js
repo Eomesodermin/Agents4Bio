@@ -283,11 +283,14 @@ describe("pull request proof on beat", () => {
   });
 });
 
-describe("sponsor lane", () => {
+describe("sponsor lane", { timeout: 120000 }, () => {
+  const addMany = (rows) => desk.db.batch(rows.map(([id, opts]) =>
+    desk.db.prepare("INSERT INTO papers (paper_id, title, lane, topic_id, set_name, rank, state) VALUES (?1, ?2, ?3, ?4, ?5, ?6, 'queued')")
+      .bind(id, `Title of ${id}`, opts.lane ?? "general", opts.topic ?? null, "starter", opts.rank)));
   const seed = async () => {
-    for (let i = 0; i < 400; i++) await desk.addPaper(`PMC${100000 + i}`, { rank: i + 1, lane: "general" });
+    await addMany([...Array(400)].map((_, i) => [`PMC${100000 + i}`, { rank: i + 1 }]));
     for (const [t, base] of [["t1", 200000], ["t2", 300000], ["t3", 400000]]) {
-      for (let i = 0; i < 150; i++) await desk.addPaper(`PMC${base + i}`, { rank: i + 1, lane: "sponsor", topic: t });
+      await addMany([...Array(150)].map((_, i) => [`PMC${base + i}`, { rank: i + 1, lane: "sponsor", topic: t }]));
     }
     await desk.sweep();
   };
@@ -316,8 +319,8 @@ describe("sponsor lane", () => {
   });
 
   it("with one topic the sponsor share is a quarter", async () => {
-    for (let i = 0; i < 400; i++) await desk.addPaper(`PMC${100000 + i}`, { rank: i + 1 });
-    for (let i = 0; i < 150; i++) await desk.addPaper(`PMC${200000 + i}`, { rank: i + 1, lane: "sponsor", topic: "t1" });
+    await addMany([...Array(400)].map((_, i) => [`PMC${100000 + i}`, { rank: i + 1 }]));
+    await addMany([...Array(150)].map((_, i) => [`PMC${200000 + i}`, { rank: i + 1, lane: "sponsor", topic: "t1" }]));
     await desk.sweep();
     const rows = await draw(200);
     const share = rows.filter((r) => r.lane === "sponsor").length / rows.length;
@@ -536,7 +539,7 @@ describe("sweep and stats", () => {
     await desk.sweep();
     const r = await desk.call("/v1/stats?x=" + CANARY, undefined, { method: "GET" });
     expect(r.status).toBe(200);
-    expect(r.json).toEqual({ leases_held: 1, queue_length: 1, done: 1, by_set: { ageing: 1, starter: 1 }, read_token_ok: true, updated_at: T0 });
+    expect(r.json).toEqual({ leases_held: 1, queue_length: 1, done: 1, by_set: { ageing: 1, starter: 1 }, read_token_ok: true, updated_at: T0, reviews_open: 0, reviews_overdue: 0, reruns_open: 0 });
     expect(r.text).not.toContain(CANARY);
     expect(r.headers.get("access-control-allow-origin")).toBe("https://site.example");
     expect(r.headers.get("cache-control")).toBe("public, max-age=60");
@@ -544,7 +547,7 @@ describe("sweep and stats", () => {
   });
 
   it("stats before any sweep is zeros, and a failing read token shows as false", async () => {
-    expect((await desk.call("/v1/stats", undefined, { method: "GET" })).json).toEqual({ leases_held: 0, queue_length: 0, done: 0, by_set: {}, read_token_ok: false, updated_at: 0 });
+    expect((await desk.call("/v1/stats", undefined, { method: "GET" })).json).toEqual({ leases_held: 0, queue_length: 0, done: 0, by_set: {}, read_token_ok: false, updated_at: 0, reviews_open: 0, reviews_overdue: 0, reruns_open: 0 });
     desk.github = () => new Response("{}", { status: 401 });
     await desk.sweep();
     expect((await desk.call("/v1/stats", undefined, { method: "GET" })).json.read_token_ok).toBe(false);

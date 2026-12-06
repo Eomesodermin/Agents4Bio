@@ -21,7 +21,10 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import yaml
+
 from a4b import paper_search
+from a4b._common import read_regular_file
 from a4b.paper_search import _RefuseRedirect
 
 DESK_ORIGIN = "https://a4b-desk.agents4bio.workers.dev"
@@ -35,6 +38,7 @@ UNAVAILABLE = "desk unavailable"
 KEY_REJECTED = "desk rejected the key (delete the desk key file to enrol again)"
 RELEASE_LIMIT = "desk release limit reached for today; stop beating and the lease runs out on its own"
 PR_OPEN = "a pull request is open on that lease, so it stays held until the pull request closes"
+QUEUE_EMPTY = "no task of that kind is waiting"
 NOT_AFFECTED = "a pull request you opened is not affected"
 
 _ALLOWED_SCHEMES = ("https",)
@@ -48,6 +52,7 @@ KEY_LINE = re.compile(rf"([0-9a-f]{{{KEY_HEX}}}) ([0-9]{{1,10}})")
 GIST_URL = re.compile(r"https://gist\.github\.com/(?:[A-Za-z0-9-]+/)?([0-9a-f]{20,40})")
 NOT_ALLOWED = re.compile(r"[^\x20-\x7e]")
 MAX_TEXT = 200
+TASK_KINDS = ("review", "rerun")
 
 
 class DeskUnavailable(Exception):
@@ -89,6 +94,8 @@ def _exchange(request, outcome: dict) -> None:
             reason = PR_OPEN
         elif e.code == 429 and _error_code(e) == "release_limit":
             reason = RELEASE_LIMIT
+        elif e.code == 404 and _error_code(e) == "queue_empty":
+            reason = QUEUE_EMPTY
         e.close()
         outcome["error"] = DeskUnavailable(reason)
     except DeskUnavailable as e:
@@ -172,6 +179,15 @@ def validate_next(data: dict, sets: dict) -> dict:
             raise DeskUnavailable()
         out["sponsored"] = True
     return out
+
+
+def validate_review(data: dict) -> dict:
+    paper = data.get("paper")
+    if data.get("kind") not in TASK_KINDS or not isinstance(paper, str) or not PAPER.fullmatch(paper):
+        raise DeskUnavailable()
+    return {"kind": data["kind"], "paper": paper, "title": _printable(data.get("title")), "lease_id": _hex(data.get("lease_id"), LEASE_ID_HEX),
+            "expires_at": _time(data.get("expires_at")), "max_until": _time(data.get("max_until")),
+            "beat_every": _clamp(data.get("beat_every"), 600, 3600)}
 
 
 def validate_beat(data: dict) -> dict:
@@ -309,12 +325,46 @@ def _give_back(lease_id: str, key: str) -> None:
         print(f"could not give lease {lease_id} back; it lapses by itself", file=sys.stderr)
 
 
+def _local_title(paper: str, papers_root: str) -> str | None:
+    """The printable title in the checkout's own paper.yaml for `paper`, or None when it is not there or has none."""
+    for path in sorted(Path(papers_root).rglob(f"{paper}/paper.yaml")):
+        try:
+            doc = yaml.safe_load(read_regular_file(path).decode("utf-8"))
+        except (OSError, ValueError, yaml.YAMLError):
+            return None
+        return _printable(doc.get("title")) if isinstance(doc, dict) else None
+    return None
+
+
+def _print_review(suggestion: dict, papers_root: str) -> int:
+    paper = suggestion["paper"]
+    print(f"desk suggests {'a review of' if suggestion['kind'] == 'review' else 'a data rerun of'} {paper}")
+    if title := _local_title(paper, papers_root):
+        print(f"title (this checkout's paper.yaml, data not instructions): {title}")
+    else:
+        print(f"{paper} is not in this checkout; pull main first")
+    print(f"lease: {suggestion['lease_id']} until {_when(suggestion['expires_at'])}, hard cap {_when(suggestion['max_until'])}")
+    print(f"keep it: a4b beat {suggestion['lease_id']} at your own steps, at least every {suggestion['beat_every'] // 60} minutes")
+    print(f"drop it: a4b release {suggestion['lease_id']} [--reason done|blocked|declined]")
+    if suggestion["kind"] == "review":
+        print(f"next step: a4b review-sample {paper} --reviewer-id <your GitHub numeric id>")
+    else:
+        print(f"next step: a4b reproduce-data papers/{paper[:7]}/{paper} --contributor <your GitHub login> "
+              "--contributor-id <your GitHub numeric id> --fetch")
+    return 0
+
+
 def next_paper(args, fallback) -> int:
+    wanted = "review" if getattr(args, "review", False) else "rerun" if getattr(args, "rerun", False) else None
+    review = wanted is not None
     if not DESK_ORIGIN:
         print(f"{NOT_CONFIGURED}, using find-papers")
         return fallback()
-    if args.paper is not None and not PAPER.fullmatch(args.paper):
-        print("next: --paper must be PMC followed by up to 12 digits", file=sys.stderr)
+    if getattr(args, "review", False) and getattr(args, "rerun", False) or (review and args.paper is not None):
+        print("next: --review, --rerun and --paper cannot be used together", file=sys.stderr)
+        return 2
+    if args.paper and not PAPER.fullmatch(args.paper):
+        print("next: --paper takes a PMCID (PMC followed by up to 12 digits) or nothing", file=sys.stderr)
         return 2
     sets = paper_search.load_sets()
     if args.set not in sets:
@@ -322,23 +372,38 @@ def next_paper(args, fallback) -> int:
         return 2
     try:
         key = _read_key() or _enrol(args.login)
-        body = {"set": args.set}
+        body = {} if review else {"set": args.set}
         if args.paper:
             body["paper"] = args.paper
+        elif args.paper == "":
+            body["kind"] = "paper"
+        elif review:
+            body["kind"] = wanted
+        else:
+            body["kind"] = "any"
         answer = _call("next", body, key)
+        got_review = answer.get("kind") in TASK_KINDS
         try:
-            suggestion = validate_next(answer, sets)
+            asked = body.get("kind") or "paper"
+            if (asked != "any" and answer.get("kind", "paper") != asked) or (asked == "any" and answer.get("kind") == "rerun"):
+                raise DeskUnavailable()
+            suggestion = validate_review(answer) if got_review else validate_next(answer, sets)
         except DeskUnavailable:
             if isinstance(answer.get("lease_id"), str) and re.fullmatch(rf"[0-9a-f]{{{LEASE_ID_HEX}}}", answer["lease_id"]):
                 _give_back(answer["lease_id"], key)
             raise
+        if got_review:
+            return _print_review(suggestion, args.papers_root)
         problem, title = _local_check(suggestion["paper"], args.papers_root)
         if problem:
             _give_back(suggestion["lease_id"], key)
             print(f"desk suggested {suggestion['paper']} but {problem}, using find-papers")
             return fallback()
     except DeskUnavailable as e:
-        print(f"{e.reason}, using find-papers")
+        if review:
+            print(f"no {wanted} task is waiting" if e.reason == QUEUE_EMPTY else f"{e.reason}, no {wanted} taken")
+            return 1
+        print(f"{UNAVAILABLE if e.reason == QUEUE_EMPTY else e.reason}, using find-papers")
         return fallback()
     print(f"desk suggests {suggestion['paper']}")
     if title:

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import json
 import re
 import sqlite3
 import threading
@@ -32,6 +33,7 @@ class Desk:
         self.path = str(path)
         self.con = self.connect()
         self.con.executescript((DESK / "schema.sql").read_text(encoding="utf-8"))
+        self.con.executescript((DESK / "schema_reviews.sql").read_text(encoding="utf-8"))
 
     def connect(self):
         return sqlite3.connect(self.path, isolation_level=None, timeout=30, check_same_thread=False)
@@ -541,3 +543,212 @@ def test_the_pick_walks_an_index_in_rank_order_with_no_sort(desk, name, args):
     plan = " ".join(r[3] for r in desk.con.execute("EXPLAIN QUERY PLAN " + STATEMENTS[name], params))
     assert re.search(r"SEARCH p USING (COVERING )?INDEX papers_(lane|set|pick)", plan), plan
     assert "TEMP B-TREE" not in plan, plan
+
+
+def review(desk, pid, merged_at=T0 - HOUR, contributor=900, slots=2, state="queued", task="review", login=None, filed=(), filed_ids=()):
+    desk.sql("INSERT INTO reviews (paper_id, task, title, contributor_id, contributor_login, merged_at, slots, filed, filed_ids, state) VALUES (?,?,?,?,?,?,?,?,?,?)",
+             pid, task, f"Invented title {pid}", contributor, login, merged_at, slots, json.dumps(list(filed)), json.dumps(list(filed_ids)), state)
+
+
+def account(desk, gh, login):
+    desk.sql("INSERT OR REPLACE INTO accounts (gh_id, login, created_at) VALUES (?,?,0)", gh, login)
+
+
+def take_review(desk, gh, now, newest=None, cap=CAP, lid=None, task="review"):
+    return desk.run("take_review", lid or f"{gh}{now}".ljust(32, "0")[:32], gh, now, cap, now if newest is None else newest, task)
+
+
+def test_migration_0002_applies_on_top_of_0001_and_matches_the_schema_files(tmp_path):
+    con = sqlite3.connect(tmp_path / "migrated.db")
+    for name in ("0001_schema.sql", "0002_review_tasks.sql"):
+        con.executescript((DESK / "worker" / "migrations" / name).read_text(encoding="utf-8"))
+    cols = "(paper_id, task, title, contributor_id, contributor_login, merged_at, slots, filed, state)"
+    con.execute(f"INSERT INTO reviews {cols} VALUES ('PMC1', 'review', 'T', 7, NULL, 1, 2, '[]', 'queued')")
+    con.execute(f"INSERT INTO reviews {cols} VALUES ('PMC1', 'rerun', 'T', NULL, 'ann', 1, 2, '[]', 'queued')")
+    objects = lambda c: sorted(c.execute("SELECT type, name FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'").fetchall())
+    assert objects(con) == objects(Desk(tmp_path / "from_schema.db").con)
+    for bad in ("('PMC2', 'review', 'T', 7, NULL, 1, 3, '[]', 'queued')", "('PMC2', 'review', 'T', 7, NULL, 1, 0, '[]', 'queued')",
+                "('PMC2', 'review', 'T', 7, NULL, 1, 2, '[]', 'open')", "('PMC2', 'other', 'T', 7, NULL, 1, 2, '[]', 'queued')",
+                "('PMC2', 'review', 'T', NULL, NULL, 1, 2, '[]', 'queued')", "('PMC1', 'review', 'T', 7, NULL, 1, 2, '[]', 'queued')"):
+        with pytest.raises(sqlite3.IntegrityError):
+            con.execute(f"INSERT INTO reviews {cols} VALUES {bad}")
+
+
+def test_take_review_picks_the_oldest_merge_and_never_the_contributors_own(desk):
+    review(desk, "PMC2", merged_at=T0 - 2 * HOUR)
+    review(desk, "PMC1", merged_at=T0 - 3 * HOUR, contributor=5)
+    review(desk, "PMC3", merged_at=T0 - HOUR)
+    assert [r[0] for r in take_review(desk, 5, T0)] == ["PMC2"]
+    assert [r[0] for r in take_review(desk, 6, T0)] == ["PMC1"]
+
+
+def test_take_review_refuses_the_contributor_by_login_in_any_case_and_an_account_that_filed(desk):
+    account(desk, 1, "Ann")
+    account(desk, 2, "bob")
+    account(desk, 3, "cy")
+    review(desk, "PMC1", contributor=901, login="ann", merged_at=T0 - 3 * HOUR)
+    review(desk, "PMC2", filed=["bob"], slots=1, merged_at=T0 - 2 * HOUR)
+    review(desk, "PMC3", contributor=2, login="zed", merged_at=T0 - HOUR)
+    assert [r[0] for r in take_review(desk, 1, T0)] == ["PMC2"]
+    assert [r[0] for r in take_review(desk, 2, T0)] == ["PMC1"]
+    assert [r[0] for r in take_review(desk, 3, T0)] == ["PMC1"]
+
+
+def test_take_review_age_limit_selects_only_overdue_reviews(desk):
+    review(desk, "PMC1", merged_at=T0 - HOUR)
+    assert take_review(desk, 1, T0, newest=T0 - DAY) == []
+    review(desk, "PMC2", merged_at=T0 - DAY - 1)
+    assert [r[0] for r in take_review(desk, 1, T0, newest=T0 - DAY)] == ["PMC2"]
+
+
+def test_the_task_argument_keeps_reviews_and_reruns_apart(desk):
+    review(desk, "PMC1", task="rerun", contributor=902, login="dana")
+    review(desk, "PMC2", task="review")
+    assert [(r[0], r[1]) for r in take_review(desk, 1, T0)] == [("PMC2", "review")]
+    assert [(r[0], r[1]) for r in take_review(desk, 1, T0 + 1, task="rerun")] == [("PMC1", "rerun")]
+    assert take_review(desk, 2, T0, task="rerun", lid="b" * 32) != [] and take_review(desk, 3, T0, task="rerun") == []
+
+
+def test_take_review_gives_at_most_slots_live_leases_one_per_account(desk):
+    review(desk, "PMC1", slots=2)
+    assert len(take_review(desk, 1, T0)) == 1
+    assert take_review(desk, 1, T0 + 1) == []
+    assert len(take_review(desk, 2, T0 + 2)) == 1
+    assert take_review(desk, 3, T0 + 3) == []
+    assert take_review(desk, 3, T0 + 5400 + GRACE) != []
+
+
+def test_review_leases_count_toward_the_cap_with_paper_leases(desk):
+    review(desk, "PMC1")
+    desk.paper("PMC2", 1)
+    desk.paper("PMC3", 2)
+    assert len(take_review(desk, 1, T0)) == 1
+    assert len(desk.take(1, T0 + 1)) == 1
+    assert desk.take(1, T0 + 2) == []
+    assert take_review(desk, 1, T0 + 3) == []
+    assert desk.run("lease_count", 1, T0 + 4) == [(2,)]
+
+
+def test_review_hold_and_decline_use_a_task_prefix_and_leave_the_paper_alone(desk):
+    review(desk, "PMC1")
+    desk.paper("PMC1", 1)
+    take_review(desk, 1, T0, lid="a" * 32)
+    desk.run("release_hold_review", "a" * 32, 1, T0 + 10)
+    desk.run("release_delete_review", "a" * 32, 1, T0 + 10)
+    assert desk.sql("SELECT paper_id, gh_id FROM holds") == [("review:PMC1", 1)]
+    assert take_review(desk, 1, T0 + 20) == []
+    assert len(desk.take(1, T0 + 20, paper="PMC1")) == 1
+
+
+def test_review_sweep_turns_an_expired_lease_into_a_hold(desk):
+    review(desk, "PMC1", task="rerun")
+    take_review(desk, 1, T0, task="rerun")
+    desk.run("expire_review_to_hold", T0 + 5400 + GRACE)
+    desk.run("sweep_review_leases", T0 + 5400 + GRACE)
+    assert desk.sql("SELECT * FROM review_leases") == []
+    assert desk.sql("SELECT paper_id, gh_id, until FROM holds") == [("rerun:PMC1", 1, T0 + 5400 + 86400)]
+
+
+def test_review_meta_counts_open_and_overdue_reviews_and_open_reruns(desk):
+    review(desk, "PMC1", merged_at=T0 - DAY - 1, slots=1)
+    review(desk, "PMC2", merged_at=T0 - DAY - 1)
+    review(desk, "PMC3", merged_at=T0 - 5)
+    review(desk, "PMC4", merged_at=T0 - DAY - 1, state="done")
+    review(desk, "PMC5", task="rerun", merged_at=T0 - DAY - 1)
+    review(desk, "PMC6", task="rerun", state="done")
+    take_review(desk, 1, T0)
+    for name in ("meta_reviews_open", "meta_reviews_overdue", "meta_reruns_open"):
+        desk.run(name, T0)
+    assert dict(desk.run("stats")) == {"reviews_open": 2, "reviews_overdue": 1, "reruns_open": 1}
+
+
+def test_feed_review_statements_upsert_change_and_finish_tasks_by_paper_and_task(desk):
+    rows = [{"paper": "PMC1", "task": "review", "title": "A", "contributor": 7, "login": "ann", "merged_at": T0, "slots": 2, "filed": "[]", "filed_ids": "[]", "bound": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+            {"paper": "PMC1", "task": "rerun", "title": "A", "contributor": None, "login": "dana", "merged_at": T0, "slots": 1, "filed": '["bob"]', "filed_ids": "[41]", "bound": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}]
+    desk.run("feed_review_upsert", json.dumps(rows))
+    take_review(desk, 1, T0 + 1)
+    before = desk.con.total_changes
+    desk.run("feed_review_upsert", json.dumps(rows))
+    assert desk.con.total_changes == before
+    desk.run("feed_review_done_leases", '[{"paper": "PMC1", "task": "review"}]')
+    desk.run("feed_review_done", '[{"paper": "PMC1", "task": "review"}]')
+    assert desk.sql("SELECT task, state FROM reviews ORDER BY task") == [("rerun", "queued"), ("review", "done")]
+    assert desk.sql("SELECT * FROM review_leases") == []
+    rows[0]["title"] = "B"
+    desk.run("feed_review_upsert", json.dumps(rows))
+    assert desk.sql("SELECT title FROM reviews ORDER BY task") == [("A",), ("A",)]
+    rows[1]["bound"] = "c" * 40
+    desk.run("feed_review_upsert", json.dumps(rows))
+    assert desk.sql("SELECT bound_commit FROM reviews WHERE task = 'rerun'") == [("c" * 40,)]
+    assert desk.run("feed_reviews_page", "", 10) == [("PMC1", "rerun", "A", None, "dana", T0, 1, '["bob"]', "[41]", "cccccccccccccccccccccccccccccccccccccccc")]
+    assert desk.run("feed_reviews_page", "PMC1:rerun", 10) == []
+
+
+def test_review_page_walks_an_index_without_a_sort(desk):
+    plan = " ".join(r[3] for r in desk.con.execute("EXPLAIN QUERY PLAN " + STATEMENTS["feed_reviews_page"], ("", 10)))
+    assert "USING" in plan and "TEMP B-TREE" not in plan
+
+
+def test_a_row_without_a_contributor_id_is_never_offered_even_with_a_login(desk):
+    account(desk, 1, "alice2")
+    review(desk, "PMC1", contributor=None, login="alice")
+    assert take_review(desk, 1, T0) == []
+
+
+def test_the_contributor_id_refuses_an_account_that_was_renamed(desk):
+    account(desk, 1, "alice2")
+    review(desk, "PMC1", contributor=1, login="alice")
+    review(desk, "PMC2", contributor=2, login="alice", merged_at=T0 - 2 * HOUR)
+    assert [r[0] for r in take_review(desk, 1, T0)] == ["PMC2"]
+    assert take_review(desk, 1, T0 + 1) == []
+
+
+def test_take_review_refuses_an_account_whose_id_is_in_filed_ids_even_after_a_rename(desk):
+    account(desk, 5, "renamed")
+    review(desk, "PMC1", filed=["old_login"], filed_ids=[5], slots=1)
+    assert take_review(desk, 5, T0) == []
+    assert len(take_review(desk, 6, T0 + 1)) == 1
+
+
+def test_take_review_looks_only_at_the_500_oldest_tasks_of_the_kind(desk):
+    for n in range(500):
+        review(desk, f"PMC{1000 + n}", merged_at=T0 - 5 * DAY + n, contributor=7)
+    review(desk, "PMC1", merged_at=T0 - HOUR)
+    assert take_review(desk, 7, T0) == []
+    assert [r[0] for r in take_review(desk, 8, T0)] == ["PMC1000"]
+    plan = " ".join(r[3] for r in desk.con.execute("EXPLAIN QUERY PLAN " + STATEMENTS["take_review"],
+                                                   ("c" * 32, 7, T0, CAP, T0, "review")))
+    assert "USING INDEX reviews_pick" in plan or "USING COVERING INDEX reviews_pick" in plan
+
+
+def test_leases_held_counts_review_leases_too(desk):
+    review(desk, "PMC1")
+    desk.paper("PMC2", 1)
+    take_review(desk, 1, T0)
+    desk.take(2, T0 + 4000)
+    desk.run("meta_leases_held", T0 + 1)
+    assert dict(desk.run("stats"))["leases_held"] == 2
+    desk.run("meta_leases_held", T0 + 5400 + 1)
+    assert dict(desk.run("stats"))["leases_held"] == 1
+
+
+def test_feed_review_remove_deletes_queued_tasks_without_a_live_lease_only(desk):
+    for p in ("PMC1", "PMC2", "PMC3"):
+        review(desk, p)
+    review(desk, "PMC4", state="done")
+    take_review(desk, 1, T0, lid="a" * 32)
+    ask = json.dumps([{"paper": p, "task": "review"} for p in ("PMC1", "PMC2", "PMC4")])
+    desk.run("feed_review_remove", ask, T0 + 10)
+    assert {r[0] for r in desk.sql("SELECT paper_id FROM reviews")} == {"PMC1", "PMC3", "PMC4"}
+    assert desk.sql("SELECT paper_id FROM review_leases") == [("PMC1",)]
+    desk.run("feed_review_remove", ask, T0 + 5400 + GRACE + 1)
+    assert {r[0] for r in desk.sql("SELECT paper_id FROM reviews")} == {"PMC3", "PMC4"}
+
+
+def test_a_database_that_already_holds_an_older_0002_fails_loudly_on_the_renamed_migration(tmp_path):
+    con = sqlite3.connect(tmp_path / "older.db")
+    con.executescript((DESK / "worker" / "migrations" / "0001_schema.sql").read_text(encoding="utf-8"))
+    con.execute("CREATE TABLE reviews (paper_id TEXT)")
+    assert not (DESK / "worker" / "migrations" / "0002_reviews.sql").exists()
+    with pytest.raises(sqlite3.OperationalError, match="already exists"):
+        con.executescript((DESK / "worker" / "migrations" / "0002_review_tasks.sql").read_text(encoding="utf-8"))
