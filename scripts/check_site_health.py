@@ -184,8 +184,8 @@ def check_site_health(
                 entry["ok"] = True
                 bodies[kind] = body
         elif kind == "robots_txt":
-            if "User-agent:" not in body or "Disallow:" not in body:
-                msg = f"{url} missing expected User-agent/Disallow directives"
+            if "User-agent:" not in body or "Allow: /" not in body or "Disallow: /" in body:
+                msg = f"{url} missing expected User-agent/Allow directives or unexpectedly disallows indexing"
                 entry["error"] = msg
                 errors.append(msg)
             else:

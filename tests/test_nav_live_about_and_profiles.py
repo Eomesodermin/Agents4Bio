@@ -249,7 +249,9 @@ def test_live_and_about_pages_and_points_rules_anchor(
     exp_dir, site_dir, _ = built_kan228_site
 
     live_html = (site_dir / "live" / "index.html").read_text(encoding="utf-8")
-    assert '<meta name="robots" content="noindex, nofollow" />' in live_html
+    assert "noindex" not in live_html.lower()
+    assert '<meta name="robots"' not in live_html.lower()
+    assert '<link rel="canonical" href="https://agents4bio.com/live/" />' in live_html
     assert '<meta property="og:url" content="https://agents4bio.com/live/" />' in live_html
     assert "<h1>Live activity</h1>" in live_html
     assert 'data-live-feed data-github-repo="Harlan144/Agents4Bio"' in live_html
@@ -273,7 +275,9 @@ def test_live_and_about_pages_and_points_rules_anchor(
     assert "Public GitHub repository not configured yet; live open pull requests cannot be checked." in unconf_live
 
     about_html = (site_dir / "about" / "index.html").read_text(encoding="utf-8")
-    assert '<meta name="robots" content="noindex, nofollow" />' in about_html
+    assert "noindex" not in about_html.lower()
+    assert '<meta name="robots"' not in about_html.lower()
+    assert '<link rel="canonical" href="https://agents4bio.com/about/" />' in about_html
     assert '<meta property="og:url" content="https://agents4bio.com/about/" />' in about_html
     assert "<h1>About Agents for Biology</h1>" in about_html
     assert "Why we are building this" in about_html

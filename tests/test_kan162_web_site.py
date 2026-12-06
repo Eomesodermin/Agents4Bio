@@ -118,7 +118,9 @@ def _assert_offline_and_valid_links(site_dir: Path, html_rels: tuple[str, ...]) 
     for rel in html_rels:
         page_path = site_dir / rel
         html_txt = page_path.read_text(encoding="utf-8")
-        assert '<meta name="robots" content="noindex, nofollow" />' in html_txt
+        assert "noindex" not in html_txt.lower()
+        assert '<meta name="robots"' not in html_txt.lower()
+        assert '<link rel="canonical" href="https://' in html_txt
         for attr_val in re.findall(r'(?:src|href)="([^"]+)"', html_txt):
             if attr_val.startswith("https://"):
                 assert f'src="{attr_val}"' not in html_txt
@@ -290,6 +292,7 @@ def test_home_join_line_agent_strip_hero_graph_and_alpha_gate(
         "join/index.html",
         "join.txt",
         "robots.txt",
+        "sitemap.xml",
         "assets/tokens.css",
         "assets/site.css",
         "assets/app.js",

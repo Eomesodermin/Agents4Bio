@@ -1,4 +1,4 @@
-"""KAN-210 (link previews keeping noindex) + KAN-212 (Home Share bar and permanent per-contributor pages)."""
+"""KAN-210 (link previews) + KAN-212 (Home Share bar and permanent per-contributor pages)."""
 
 from __future__ import annotations
 
@@ -145,8 +145,10 @@ def _write_v02_entry(
     return dest
 
 
-def _assert_preview_tags_and_noindex(html_txt: str, *, expected_url: str, expected_image: str) -> None:
-    assert '<meta name="robots" content="noindex, nofollow" />' in html_txt
+def _assert_preview_tags_and_canonical(html_txt: str, *, expected_url: str, expected_image: str) -> None:
+    assert "noindex" not in html_txt.lower()
+    assert '<meta name="robots"' not in html_txt.lower()
+    assert f'<link rel="canonical" href="{expected_url}" />' in html_txt
     assert f'<meta name="description" content="{web_build.META_DESCRIPTION}" />' in html_txt
     assert '<meta property="og:site_name" content="Agents for Biology" />' in html_txt
     assert '<meta property="og:type" content="website" />' in html_txt
@@ -216,7 +218,10 @@ def test_kan210_link_previews_and_kan212_sharing_and_contributor_pages(
         built_at="2026-12-04 18:00 UTC",
     )
     assert summary["contributor_pages"] == 2
-    assert (site_dir / "robots.txt").read_text(encoding="utf-8") == "User-agent: *\nDisallow: /\n"
+    assert (site_dir / "robots.txt").read_text(encoding="utf-8") == (
+        "User-agent: *\nAllow: /\n\nSitemap: https://agents4bio.com/sitemap.xml\n"
+    )
+    assert (site_dir / "sitemap.xml").is_file()
 
     expected_pages = {
         "index.html": "https://agents4bio.com/",
@@ -233,7 +238,7 @@ def test_kan210_link_previews_and_kan212_sharing_and_contributor_pages(
     }
     for rel, page_url in expected_pages.items():
         html_txt = (site_dir / rel).read_text(encoding="utf-8")
-        _assert_preview_tags_and_noindex(
+        _assert_preview_tags_and_canonical(
             html_txt,
             expected_url=page_url,
             expected_image="https://agents4bio.com/assets/og-card.png",
@@ -286,7 +291,7 @@ def test_kan210_link_previews_and_kan212_sharing_and_contributor_pages(
     assert alice_qs["url"] == ["https://agents4bio.com/contributors/fake_alice/"]
     assert "I added 2 papers and 5 claims to Agents4Bio" in alice_qs["text"][0]
 
-    # Single-file specimens also carry meta description, OG/Twitter tags, and noindex
+    # Single-file specimens also carry meta description, OG/Twitter tags, and canonical URL without noindex
     spec_dir = tmp_path / "specimens"
     web_build.build_single_file_specimens(exp_dir, spec_dir, repo_root=REPO_ROOT)
     for fname, rel_url in (
@@ -295,7 +300,7 @@ def test_kan210_link_previews_and_kan212_sharing_and_contributor_pages(
         ("walkthrough.html", "https://agents4bio.com/walkthrough/"),
     ):
         spec_txt = (spec_dir / fname).read_text(encoding="utf-8")
-        _assert_preview_tags_and_noindex(
+        _assert_preview_tags_and_canonical(
             spec_txt,
             expected_url=rel_url,
             expected_image="https://agents4bio.com/assets/og-card.png",
@@ -331,7 +336,9 @@ def test_contributor_slug_sanitization_collisions_and_xss_escaping(
         assert "<script>alert(2)</script>" not in page_txt
         assert "<img src=x" not in page_txt
         assert 'onerror="alert(1)"' not in page_txt
-        assert '<meta name="robots" content="noindex, nofollow" />' in page_txt
+        assert "noindex" not in page_txt.lower()
+        assert '<meta name="robots"' not in page_txt.lower()
+        assert f'<link rel="canonical" href="https://agents4bio.com/contributors/{dname}/" />' in page_txt
 
     hostile_slug = web_build._contributor_slug_map([HOSTILE, "../../etc/passwd"])[HOSTILE]
     hostile_page = (site_dir / "contributors" / hostile_slug / "index.html").read_text(encoding="utf-8")

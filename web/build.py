@@ -27,6 +27,7 @@ import sys
 import tempfile
 from typing import Any
 from urllib.parse import quote as url_quote
+from xml.sax.saxutils import escape as xml_escape
 
 from jsonschema import Draft202012Validator
 import yaml
@@ -47,7 +48,6 @@ MAP_SQLITE_SHA256_FILENAME = "a4b_map.sqlite.sha256"
 META_DESCRIPTION = "Point your coding agent at a biology paper and add its claims to a shared, checked map."
 OG_IMAGE_REL = "assets/og-card.png"
 CHECK_COMMAND = "a4b check-paper papers/<shard>/PMC<id>"
-ROBOTS_TXT = "User-agent: *\nDisallow: /\n"
 SITE_BUILD_MARKER = ".a4b_site_build"
 PLAIN_JSON_FILE_RE = re.compile(r"^[A-Za-z0-9_-]+\.json$")
 GITHUB_REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
@@ -707,6 +707,56 @@ def _map_sqlite_download_url(*, github_repo: str = DEFAULT_GITHUB_REPO) -> str:
 def _public_site_url(site_url: str = DEFAULT_SITE_URL) -> str:
     safe = _safe_https_url(site_url)
     return safe.rstrip("/") if safe else PUBLIC_SITE_URL
+
+
+def _xml_escape(text: str) -> str:
+    return xml_escape(text, {'"': "&quot;", "'": "&apos;"})
+
+
+def _canonical_page_url(public_base: str, rel: str) -> str:
+    clean = rel.lstrip("/")
+    if clean == "index.html":
+        return f"{public_base}/"
+    if clean.endswith("/index.html"):
+        return f"{public_base}/{clean[:-len('index.html')]}"
+    return f"{public_base}/{clean}"
+
+
+def _sitemap_lastmod(stamp: str) -> str:
+    match = re.match(r"^(\d{4}-\d{2}-\d{2})\b", stamp.strip())
+    if match:
+        try:
+            datetime.strptime(match.group(1), "%Y-%m-%d")
+            return match.group(1)
+        except ValueError:
+            pass
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
+def _render_robots_txt(site_url: str = DEFAULT_SITE_URL) -> str:
+    public_base = _public_site_url(site_url)
+    return f"User-agent: *\nAllow: /\n\nSitemap: {public_base}/sitemap.xml\n"
+
+
+def _render_sitemap_xml(page_rels: list[str], *, site_url: str, lastmod: str) -> str:
+    public_base = _public_site_url(site_url)
+    escaped_lastmod = _xml_escape(lastmod)
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for rel in page_rels:
+        loc = _canonical_page_url(public_base, rel)
+        lines.extend(
+            [
+                "  <url>",
+                f"    <loc>{_xml_escape(loc)}</loc>",
+                f"    <lastmod>{escaped_lastmod}</lastmod>",
+                "  </url>",
+            ]
+        )
+    lines.append("</urlset>")
+    return "\n".join(lines) + "\n"
 
 
 def _safe_entry_rel(val: Any) -> str | None:
@@ -3360,8 +3410,8 @@ def _render_shell(
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
   <meta name="description" content="{e(description)}" />
+  <link rel="canonical" href="{e(page_url)}" />
   <meta property="og:site_name" content="{e(SITE_NAME)}" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="{e(resolved_og_title)}" />
@@ -5546,7 +5596,7 @@ def build_first_slice(
             github_repo=github_repo,
         ),
         "join.txt": join_txt_content,
-        "robots.txt": ROBOTS_TXT,
+        "robots.txt": _render_robots_txt(site_url),
         SITE_BUILD_MARKER: "a4b-web-build\n",
     }
 
@@ -5610,6 +5660,12 @@ def build_first_slice(
             github_repo=github_repo,
         )
         contributor_pages_count += 1
+
+    pages["sitemap.xml"] = _render_sitemap_xml(
+        [rel for rel in pages if rel.endswith(".html")],
+        site_url=site_url,
+        lastmod=_sitemap_lastmod(stamp),
+    )
 
     for rel, content in pages.items():
         dest = out_path / rel

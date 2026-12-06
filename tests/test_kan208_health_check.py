@@ -23,7 +23,7 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 import check_site_health as csh  # noqa: E402
 
 SAMPLE_JOIN_TXT = "# Join Agents for Biology\n\nRun `a4b check-paper papers/<shard>/PMC<id>`.\n"
-SAMPLE_ROBOTS_TXT = "User-agent: *\nDisallow: /\n"
+SAMPLE_ROBOTS_TXT = "User-agent: *\nAllow: /\n\nSitemap: https://agents4bio.com/sitemap.xml\n"
 
 
 @pytest.fixture(autouse=True)

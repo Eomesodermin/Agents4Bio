@@ -148,7 +148,7 @@ def _write_v02_entry(
     return dest
 
 
-def test_papers_list_page_rows_links_search_table_surface_and_noindex(
+def test_papers_list_page_rows_links_search_table_surface_and_indexing(
     tmp_path: Path, views: Path, reg: Registry
 ) -> None:
     papers_root = tmp_path / "papers"
@@ -210,8 +210,10 @@ def test_papers_list_page_rows_links_search_table_surface_and_noindex(
     assert papers_html_path.is_file()
     papers_html = papers_html_path.read_text(encoding="utf-8")
 
-    # Meta robots noindex + OG URL + viewport
-    assert '<meta name="robots" content="noindex, nofollow" />' in papers_html
+    # Canonical URL + indexable (no robots noindex) + OG URL + viewport
+    assert "noindex" not in papers_html.lower()
+    assert '<meta name="robots"' not in papers_html.lower()
+    assert '<link rel="canonical" href="https://agents4bio.com/papers/" />' in papers_html
     assert '<meta property="og:url" content="https://agents4bio.com/papers/" />' in papers_html
     assert '<meta name="viewport" content="width=device-width, initial-scale=1.0" />' in papers_html
 

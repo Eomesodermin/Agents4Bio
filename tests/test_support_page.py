@@ -51,15 +51,17 @@ def built_site(tmp_path_factory: pytest.TempPathFactory) -> Path:
     return site_dir
 
 
-def test_support_page_content_noindex_and_github_toggle(
+def test_support_page_content_indexing_and_github_toggle(
     built_site: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     support_path = built_site / "support" / "index.html"
     assert support_path.is_file()
     html_txt = support_path.read_text(encoding="utf-8")
 
-    # Keeps noindex and full OG/Twitter metadata
-    assert '<meta name="robots" content="noindex, nofollow" />' in html_txt
+    # Indexable with canonical URL and full OG/Twitter metadata
+    assert "noindex" not in html_txt.lower()
+    assert '<meta name="robots"' not in html_txt.lower()
+    assert '<link rel="canonical" href="https://agents4bio.com/support/" />' in html_txt
     assert '<meta property="og:url" content="https://agents4bio.com/support/" />' in html_txt
     assert '<meta property="og:image" content="https://agents4bio.com/assets/og-card.png" />' in html_txt
     assert '<meta name="twitter:card" content="summary_large_image" />' in html_txt
