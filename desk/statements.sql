@@ -425,7 +425,7 @@ SELECT paper_id, task, title, contributor_id, contributor_login, merged_at, slot
 WHERE state = 'queued' AND (paper_id || ':' || task) > ?1 ORDER BY (paper_id || ':' || task) LIMIT ?2;
 
 -- name: feed_review_upsert
--- params: ?1 JSON array of {paper, task, title, contributor, login, merged_at, slots, filed, filed_ids, bound}. Writes a row only when it is new or a field changed, and never touches a done task.
+-- params: ?1 JSON array of {paper, task, title, contributor, login, merged_at, slots, filed, filed_ids, bound}. Writes a row only when it is new or a field changed. A done task is sent only when the repository shows open slots again (a review went stale), and is reopened.
 INSERT INTO reviews (paper_id, task, title, contributor_id, contributor_login, merged_at, slots, filed, filed_ids, bound_commit, state)
 SELECT json_extract(j.value, '$.paper'), json_extract(j.value, '$.task'), json_extract(j.value, '$.title'),
   json_extract(j.value, '$.contributor'), json_extract(j.value, '$.login'), json_extract(j.value, '$.merged_at'),
@@ -433,8 +433,8 @@ SELECT json_extract(j.value, '$.paper'), json_extract(j.value, '$.task'), json_e
 FROM json_each(?1) j WHERE true
 ON CONFLICT(paper_id, task) DO UPDATE SET title = excluded.title, contributor_id = excluded.contributor_id,
   contributor_login = excluded.contributor_login, merged_at = excluded.merged_at, slots = excluded.slots, filed = excluded.filed,
-  filed_ids = excluded.filed_ids, bound_commit = excluded.bound_commit
-  WHERE reviews.state = 'queued' AND (reviews.title IS NOT excluded.title OR reviews.contributor_id IS NOT excluded.contributor_id
+  filed_ids = excluded.filed_ids, bound_commit = excluded.bound_commit, state = 'queued'
+  WHERE reviews.state = 'done' OR (reviews.title IS NOT excluded.title OR reviews.contributor_id IS NOT excluded.contributor_id
     OR reviews.contributor_login IS NOT excluded.contributor_login OR reviews.merged_at IS NOT excluded.merged_at
     OR reviews.slots IS NOT excluded.slots OR reviews.filed IS NOT excluded.filed OR reviews.filed_ids IS NOT excluded.filed_ids
     OR reviews.bound_commit IS NOT excluded.bound_commit);

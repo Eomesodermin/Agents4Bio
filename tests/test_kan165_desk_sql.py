@@ -676,8 +676,11 @@ def test_feed_review_statements_upsert_change_and_finish_tasks_by_paper_and_task
     assert desk.sql("SELECT * FROM review_leases") == []
     rows[0]["title"] = "B"
     desk.run("feed_review_upsert", json.dumps(rows))
-    assert desk.sql("SELECT title FROM reviews ORDER BY task") == [("A",), ("A",)]
-    rows[1]["bound"] = "c" * 40
+    assert desk.sql("SELECT title, state FROM reviews ORDER BY task") == [("A", "queued"), ("B", "queued")]
+    desk.run("feed_review_done", '[{"paper": "PMC1", "task": "review"}]')
+    assert desk.sql("SELECT state FROM reviews WHERE task = 'review'") == [("done",)]
+    rows.pop(0)
+    rows[0]["bound"] = "c" * 40
     desk.run("feed_review_upsert", json.dumps(rows))
     assert desk.sql("SELECT bound_commit FROM reviews WHERE task = 'rerun'") == [("c" * 40,)]
     assert desk.run("feed_reviews_page", "", 10) == [("PMC1", "rerun", "A", None, "dana", T0, 1, '["bob"]', "[41]", "cccccccccccccccccccccccccccccccccccccccc")]
@@ -752,3 +755,16 @@ def test_a_database_that_already_holds_an_older_0002_fails_loudly_on_the_renamed
     assert not (DESK / "worker" / "migrations" / "0002_reviews.sql").exists()
     with pytest.raises(sqlite3.OperationalError, match="already exists"):
         con.executescript((DESK / "worker" / "migrations" / "0002_review_tasks.sql").read_text(encoding="utf-8"))
+
+
+def test_a_reopened_task_with_two_stale_reviews_goes_to_a_third_account_only(desk):
+    for gh, login in ((2, "bob"), (3, "cy"), (4, "dee"), (900, "alice")):
+        account(desk, gh, login)
+    review(desk, "PMC1", state="done")
+    row = {"paper": "PMC1", "task": "review", "title": "PMC1", "contributor": 900, "login": "alice", "merged_at": T0 - HOUR, "slots": 2,
+           "filed": '["bob","cy"]', "filed_ids": "[2,3]", "bound": "a" * 40}
+    desk.run("feed_review_upsert", json.dumps([row]))
+    assert desk.sql("SELECT state, slots FROM reviews") == [("queued", 2)]
+    for gh in (2, 3, 900):
+        assert take_review(desk, gh, T0, lid=f"{gh}".ljust(32, "0")) == [], gh
+    assert len(take_review(desk, 4, T0, lid="4".ljust(32, "0"))) == 1

@@ -4,6 +4,7 @@ from pathlib import Path
 from datetime import date, datetime, timedelta, timezone
 import json
 import os
+import hashlib
 import socket
 import subprocess
 import urllib.error
@@ -16,6 +17,8 @@ from a4b import desk_feed, paper_search
 from a4b.desk_feed import FeedError
 from a4b.paper_search import SearchError
 
+REAL_CLAIMS_TIMES = desk_feed.claims_times
+REAL_REVIEW_TIMES = desk_feed.review_times
 REAL_MERGE_TIMES = desk_feed.merge_times
 REAL_MERGE_COMMITS = desk_feed.merge_commits
 REAL_FILED_COMMITS = desk_feed.filed_commits
@@ -43,6 +46,8 @@ def no_network(monkeypatch):
         (f.parent.parent.name, f.parent.name, f.stem.lower()): "c" + f"{sum(map(ord, f.stem.lower())):039x}"
         for f in sorted(root.rglob("*.yaml")) if f.parent.name in ("reviews", "reproductions")})
     monkeypatch.setattr(desk_feed, "merged_pr_author", fake_author_id)
+    monkeypatch.setattr(desk_feed, "claims_times", lambda root: {})
+    monkeypatch.setattr(desk_feed, "review_times", lambda root: {})
 
 
 def fake_author_id(commit):
@@ -661,6 +666,11 @@ class TestDeskTransport:
             desk.pages("papers", "papers", "paper")
 
 
+CLAIMS = "claims: []\n"
+CLAIMS_SHA = hashlib.sha256(CLAIMS.encode()).hexdigest()
+REVIEW = f"claims_sha256: {CLAIMS_SHA}\n"
+
+
 def write_paper(root, n, contributor_id=7, title=None, reviewers=(), login=None, shard="PMC1", data=None, receipts=()):
     """A paper folder. `login` defaults to one per contributor id; `data` is a contributor (id, login) for a data.yaml."""
     folder = root / shard / f"PMC{n}"
@@ -668,8 +678,9 @@ def write_paper(root, n, contributor_id=7, title=None, reviewers=(), login=None,
     login = login if login is not None else f"user{contributor_id}"
     prov = {**({"contributor": login} if login else {}), **({"contributor_id": contributor_id} if contributor_id is not None else {})}
     (folder / "paper.yaml").write_text(yaml.safe_dump({"paper_id": f"PMC{n}", "title": title or f"Paper {n}", "provenance": prov}))
+    (folder / "claims.yaml").write_text(CLAIMS)
     for who in reviewers:
-        (folder / "reviews" / f"{who}.yaml").write_text("x: 1\n")
+        (folder / "reviews" / f"{who}.yaml").write_text(yaml.safe_dump({"claims_sha256": CLAIMS_SHA}))
     if data is not None:
         (folder / "reproductions").mkdir(exist_ok=True)
         (folder / "data.yaml").write_text(yaml.safe_dump({"provenance": {k: v for k, v in zip(("contributor_id", "contributor"), data) if v is not None}}))
@@ -769,7 +780,7 @@ class TestReviews:
                                             "bound": "a" + f"{2:039x}"}
         assert rows[("PMC3", "review")]["slots"] == 0 and rows[("PMC3", "review")]["login"] is None
         assert counts == {"merged": 3, "sampled": 3, "excluded": 0, "reruns": 0, "reruns_sampled": 0, "reruns_excluded": 0,
-                          "id_lookups": 5, "id_deferred": 0, "filed_unbound": 0}
+                          "id_lookups": 5, "claims_unreadable": 0, "id_deferred": 0, "association_deferred": 0, "filed_unbound": 0}
 
     def test_a_sampled_paper_without_a_contributor_is_excluded_named_and_counted_but_a_bad_title_is_not(self, monkeypatch, tmp_path, capsys):
         root = tmp_path / "papers"
@@ -824,7 +835,7 @@ class TestReviews:
         empty.mkdir()
         monkeypatch.setattr(desk_feed, "merge_times", lambda *a: pytest.fail("git was read"))
         assert desk_feed.review_tasks(empty) == ({}, {"merged": 0, "sampled": 0, "excluded": 0, "reruns": 0, "reruns_sampled": 0, "reruns_excluded": 0,
-                                                       "id_lookups": 0, "id_deferred": 0, "filed_unbound": 0})
+                                                       "id_lookups": 0, "claims_unreadable": 0, "id_deferred": 0, "association_deferred": 0, "filed_unbound": 0})
 
     def test_a_paper_missing_from_the_history_stops_the_feed(self, monkeypatch, tmp_path):
         root = tmp_path / "papers"
@@ -947,10 +958,10 @@ class TestBinding:
         monkeypatch.setattr(desk_feed, "MAX_ID_LOOKUPS", 1)
         held = {("PMC1", "review"): {"paper": "PMC1", "task": "review", "contributor": 101, "filed": [], "filed_ids": [], "slots": 2, "bound": "a" + f"{1:039x}"}}
         held |= queued("PMC2")
-        (root / "PMC1" / "PMC1" / "reviews" / "ann.yaml").write_text("x: 1\n")
+        (root / "PMC1" / "PMC1" / "reviews" / "ann.yaml").write_text(REVIEW)
         rows, counts = desk_feed.review_tasks(root, held, fake_author_id)
         assert sorted(rows) == [("PMC1", "review"), ("PMC2", "review")]
-        assert rows[("PMC1", "review")] is held[("PMC1", "review")] and rows[("PMC2", "review")]["contributor"] == 102
+        assert rows[("PMC1", "review")] == {**held[("PMC1", "review")], "slots": 1} and rows[("PMC2", "review")]["contributor"] == 102
         assert counts["id_lookups"] == 1 and counts["id_deferred"] == 2
         assert "no review task for PMC4 yet" in capsys.readouterr().err
 
@@ -961,21 +972,21 @@ class TestBinding:
         monkeypatch.setattr(desk_feed, "merged_pr_author", lambda c: pytest.fail("looked up"))
         assert go(ctx, dry_run=True, env={})["reviews"]["id_lookups"] == 0
 
-    def test_a_filed_file_counts_once_per_author_so_a_renamed_account_cannot_fill_both_slots(self, monkeypatch, tmp_path):
+    def test_review_slots_follow_the_fresh_file_count_whoever_filed_them(self, monkeypatch, tmp_path):
         root = self.one_paper(tmp_path, monkeypatch, reviewers=["ann", "ann2"])
         same = lambda c: 101 if c[0] == "a" else 900
         rows, _ = desk_feed.review_tasks(root, queued("PMC1"), same)
         row = rows[("PMC1", "review")]
-        assert row["slots"] == 1 and row["filed"] == ["ann", "ann2"] and row["filed_ids"] == [900]
+        assert row["slots"] == 0 and row["filed"] == ["ann", "ann2"] and row["filed_ids"] == [900]
         two = lambda c: 101 if c[0] == "a" else fake_author_id(c)
         assert desk_feed.review_tasks(root, queued("PMC1"), two)[0][("PMC1", "review")]["slots"] == 0
 
-    def test_a_file_merged_by_the_contributor_does_not_fill_a_slot_and_an_unbound_file_counts_as_one_filer(self, monkeypatch, tmp_path, capsys):
+    def test_a_file_merged_by_the_contributor_still_counts_as_a_review_and_an_unbound_file_is_counted(self, monkeypatch, tmp_path, capsys):
         root = self.one_paper(tmp_path, monkeypatch, reviewers=["me", "zed"])
         monkeypatch.setattr(desk_feed, "filed_commits", lambda r: {("PMC1", "reviews", "me"): "c" + "1".zfill(39)})
         rows, counts = desk_feed.review_tasks(root, queued("PMC1"), lambda c: 101)
         row = rows[("PMC1", "review")]
-        assert row["slots"] == 1 and row["filed_ids"] == [] and counts["filed_unbound"] == 1
+        assert row["slots"] == 0 and row["filed_ids"] == [] and counts["filed_unbound"] == 1
         assert "reviews/me.yaml was merged by the contributor" in capsys.readouterr().err
 
     def test_reruns_count_receipts_by_author_too(self, monkeypatch, tmp_path):
@@ -1021,7 +1032,7 @@ class TestAuthorLookup:
         asked = self.github(monkeypatch, [
             {"merged_at": None, "merge_commit_sha": self.SHA, "user": {"id": 1, "login": "closed"}},
             {"merged_at": "2026-12-01T00:00:00Z", "merge_commit_sha": "cd" * 20, "user": {"id": 2, "login": "other"}},
-            {"merged_at": "2026-12-01T00:00:00Z", "merge_commit_sha": self.SHA, "user": {"id": 77, "login": "ann"}}])
+            {"merged_at": "2026-12-01T00:00:00Z", "merge_commit_sha": self.SHA, "author_association": "NONE", "user": {"id": 77, "login": "ann"}}])
         assert REAL_AUTHOR_ID(self.SHA) == 77 and asked == [f"commits/{self.SHA}/pulls"]
 
     @pytest.mark.parametrize("answer", [[], [{"merged_at": "t", "merge_commit_sha": "ab" * 20, "user": None}],
@@ -1204,8 +1215,8 @@ class TestRound4:
     def test_case_variant_filed_names_collapse_to_one_and_the_row_stays_valid(self, monkeypatch, tmp_path):
         root = tmp_path / "papers"
         folder = write_paper(root, 1)
-        (folder / "reviews" / "Bob.yaml").write_text("x: 1\n")
-        (folder / "reviews" / "bob.yaml").write_text("x: 1\n")
+        (folder / "reviews" / "Bob.yaml").write_text(REVIEW)
+        (folder / "reviews" / "bob.yaml").write_text(REVIEW)
         self.sampled(monkeypatch)
         rows, _ = desk_feed.review_tasks(root, queued("PMC1"), fake_author_id)
         row = rows[("PMC1", "review")]
@@ -1218,7 +1229,7 @@ class TestRound4:
         self.sampled(monkeypatch)
         order = []
         rows, _ = desk_feed.review_tasks(root, resolve=lambda c: order.append(c) or (500 if c[0] == "c" else fake_author_id(c)))
-        assert order[0] == "a" + f"{2:039x}" and rows[("PMC1", "review")]["slots"] == 1 and rows[("PMC1", "review")]["filed_ids"] == [500]
+        assert order[0] == "a" + f"{2:039x}" and rows[("PMC1", "review")]["slots"] == 0 and rows[("PMC1", "review")]["filed_ids"] == [500]
 
     def test_held_tasks_whose_files_changed_are_bound_before_new_tasks(self, monkeypatch, tmp_path):
         root = tmp_path / "papers"
@@ -1240,7 +1251,7 @@ class TestRound4:
         rows, counts = desk_feed.review_tasks(root, resolve=lambda c: asked.append(c))
         assert rows == {} and asked == ["9" * 40] and counts["excluded"] == 2
 
-    def test_a_lookup_error_defers_that_task_only_and_keeps_a_held_row(self, monkeypatch, tmp_path, capsys):
+    def test_a_lookup_error_defers_that_task_only_and_leaves_out_a_held_row_with_a_stale_bound(self, monkeypatch, tmp_path, capsys):
         root = tmp_path / "papers"
         write_paper(root, 1)
         write_paper(root, 2, login="two")
@@ -1256,6 +1267,20 @@ class TestRound4:
         rows, counts = desk_feed.review_tasks(root, held, resolve)
         assert sorted(rows) == [("PMC3", "review")]
         assert counts["id_deferred"] == 2 and "no review task for PMC2 this run: GitHub: GitHub answered 502" in capsys.readouterr().err
+
+    def test_a_lookup_error_keeps_a_held_row_whose_bound_is_current(self, monkeypatch, tmp_path):
+        root = tmp_path / "papers"
+        write_paper(root, 1, reviewers=("bob",))
+        self.sampled(monkeypatch)
+        bound = desk_feed.bound_commits(root)["PMC1"]
+        held = {("PMC1", "review"): {"paper": "PMC1", "task": "review", "contributor": 107, "login": "user7", "filed": [], "filed_ids": [],
+                                     "slots": 2, "bound": bound, "title": "PMC1", "merged_at": 5}}
+
+        def failing(commit):
+            raise FeedError("GitHub: GitHub answered 502")
+
+        rows, counts = desk_feed.review_tasks(root, held, failing)
+        assert rows[("PMC1", "review")] == {**held[("PMC1", "review")], "slots": 1} and counts["id_deferred"] == 1
 
     def test_a_run_survives_a_lookup_error_and_still_sends_paper_items(self, monkeypatch, tmp_path):
         ctx = setup_run(monkeypatch, tmp_path, {"qa": [pmc(1)], "qb": []})
@@ -1334,7 +1359,7 @@ class TestRound5:
         root = tmp_path / "papers"
         write_paper(root, 1, login="Alice")
         self.sampled(monkeypatch)
-        for association in ("NONE", "CONTRIBUTOR", "FIRST_TIME_CONTRIBUTOR", None):
+        for association in ("NONE", "CONTRIBUTOR", "FIRST_TIME_CONTRIBUTOR"):
             rows, _ = desk_feed.review_tasks(root, resolve=lambda c, a=association: self.PrAuthor(7, "someone_else", a))
             assert rows[("PMC1", "review")]["contributor"] == 7, association
         rows, _ = desk_feed.review_tasks(root, resolve=lambda c: self.PrAuthor(7, "alice", "OWNER"))
@@ -1345,3 +1370,390 @@ class TestRound5:
         monkeypatch.setattr(paper_search, "_github", lambda path: [{"merged_at": "t", "merge_commit_sha": sha, "author_association": "OWNER",
                                                                    "user": {"id": 3, "login": "Owner"}}])
         assert REAL_PR_AUTHOR(sha) == desk_feed.PrAuthor(3, "owner", "OWNER")
+
+    @pytest.mark.parametrize("association", [None, 5, "", "owner", "STRANGER"])
+    def test_a_missing_or_unknown_author_association_stops_the_lookup(self, monkeypatch, association):
+        sha = "ab" * 20
+        pull = {"merged_at": "t", "merge_commit_sha": sha, "user": {"id": 3, "login": "x"}}
+        if association is not None:
+            pull["author_association"] = association
+        monkeypatch.setattr(paper_search, "_github", lambda path: [pull])
+        with pytest.raises(desk_feed.AssociationError, match="author_association"):
+            REAL_PR_AUTHOR(sha)
+
+    @pytest.mark.parametrize("association", ["OWNER", "MEMBER", "COLLABORATOR", "CONTRIBUTOR", "FIRST_TIME_CONTRIBUTOR", "FIRST_TIMER", "MANNEQUIN", "NONE"])
+    def test_every_documented_association_is_accepted(self, monkeypatch, association):
+        sha = "ab" * 20
+        monkeypatch.setattr(paper_search, "_github", lambda path: [{"merged_at": "t", "merge_commit_sha": sha, "author_association": association,
+                                                                   "user": {"id": 3, "login": "x"}}])
+        assert REAL_PR_AUTHOR(sha).association == association
+
+
+class TestFollowups:
+    PrAuthor = desk_feed.PrAuthor
+
+    def setup(self, monkeypatch, root, moved=False):
+        monkeypatch.setattr(desk_feed, "review_sampled", lambda paper, position, commit: True)
+        monkeypatch.setattr(desk_feed, "rerun_sampled", lambda paper, position, commit: True)
+        if moved:
+            monkeypatch.setattr(desk_feed, "bound_commits", lambda r, name="paper.yaml": {
+                p.parent.name: ("e" if name == "paper.yaml" else "f") + f"{int(p.parent.name[3:]):039x}" for p in sorted(r.rglob(name))})
+
+    def test_a_restored_paper_by_a_stranger_is_excluded_when_the_login_differs(self, monkeypatch, tmp_path, capsys):
+        root = tmp_path / "papers"
+        write_paper(root, 1, login="alice")
+        self.setup(monkeypatch, root, moved=True)
+        rows, counts = desk_feed.review_tasks(root, resolve=lambda c: self.PrAuthor(7 if c[0] in "ef" else 100, "mallory", "NONE"))
+        assert rows == {} and counts["excluded"] == 1 and "added again (mallory) but names contributor alice" in capsys.readouterr().err
+        rows, _ = desk_feed.review_tasks(root, resolve=lambda c: self.PrAuthor(7, "alice", "NONE"))
+        assert rows[("PMC1", "review")]["contributor"] == 7
+
+    def test_a_first_add_is_never_compared(self, monkeypatch, tmp_path):
+        root = tmp_path / "papers"
+        write_paper(root, 1, login="alice")
+        self.setup(monkeypatch, root)
+        rows, _ = desk_feed.review_tasks(root, resolve=lambda c: self.PrAuthor(7, "renamed_account", "NONE"))
+        assert rows[("PMC1", "review")]["contributor"] == 7
+
+    def test_a_maintainer_rerun_for_someone_else_is_excluded(self, monkeypatch, tmp_path, capsys):
+        root = tmp_path / "papers"
+        write_paper(root, 1, login="alice", data=(5, "alice"))
+        self.setup(monkeypatch, root)
+        resolve = lambda c: self.PrAuthor(5, "owner" if c[0] == "b" else "alice", "OWNER" if c[0] == "b" else "NONE")
+        rows, counts = desk_feed.review_tasks(root, resolve=resolve)
+        assert ("PMC1", "rerun") not in rows and ("PMC1", "review") in rows and counts["reruns_excluded"] == 1
+        assert "no rerun task for PMC1: its yaml was added by a maintainer (owner) but names contributor alice" in capsys.readouterr().err
+
+    def test_a_restored_rerun_by_a_stranger_is_excluded_when_the_login_differs(self, monkeypatch, tmp_path):
+        root = tmp_path / "papers"
+        write_paper(root, 1, login="alice", data=(5, "alice"))
+        self.setup(monkeypatch, root, moved=True)
+        rows, counts = desk_feed.review_tasks(root, resolve=lambda c: self.PrAuthor(5 if c[0] in "ef" else 100, "mallory", "NONE"))
+        assert rows == {} and counts["reruns_excluded"] == 1
+
+    def test_a_maintainer_add_with_nothing_to_compare_is_excluded(self, monkeypatch, tmp_path, capsys):
+        root = tmp_path / "papers"
+        write_paper(root, 1, login="", contributor_id=7, data=(None, "alice"))
+        self.setup(monkeypatch, root)
+        rows, counts = desk_feed.review_tasks(root, resolve=lambda c: self.PrAuthor(7, "owner", "MEMBER"))
+        assert rows == {} and counts["excluded"] == 1 and counts["reruns_excluded"] == 1
+        err = capsys.readouterr().err
+        assert "no review task for PMC1: its review yaml was added by a maintainer (owner) but names no login" in err
+        assert "no rerun task for PMC1: its rerun yaml was added by a maintainer (owner) but names no contributor_id" in err
+        rows, _ = desk_feed.review_tasks(root, resolve=lambda c: self.PrAuthor(7, "owner", "NONE"))
+        assert ("PMC1", "review") in rows and ("PMC1", "rerun") in rows
+
+
+class TestStaleReviews:
+    PrAuthor = desk_feed.PrAuthor
+
+    def sampled(self, monkeypatch):
+        monkeypatch.setattr(desk_feed, "review_sampled", lambda paper, position, commit: True)
+
+    def stale(self, folder, who):
+        (folder / "reviews" / f"{who}.yaml").write_text("claims_sha256: " + "f" * 64 + "\n")
+
+    def test_a_stale_review_frees_its_slot_but_its_filer_stays_listed(self, monkeypatch, tmp_path):
+        root = tmp_path / "papers"
+        folder = write_paper(root, 1, reviewers=("bob", "cy"))
+        self.sampled(monkeypatch)
+        row = desk_feed.review_tasks(root, resolve=fake_author_id)[0][("PMC1", "review")]
+        assert row["slots"] == 0 and row["filed"] == ["bob", "cy"]
+        self.stale(folder, "cy")
+        row = desk_feed.review_tasks(root, resolve=fake_author_id)[0][("PMC1", "review")]
+        assert row["slots"] == 1 and row["filed"] == ["bob", "cy"] and len(row["filed_ids"]) == 2
+        self.stale(folder, "bob")
+        row = desk_feed.review_tasks(root, resolve=fake_author_id)[0][("PMC1", "review")]
+        assert row["slots"] == 2 and row["filed"] == ["bob", "cy"] and len(row["filed_ids"]) == 2
+
+    def test_a_dry_run_counts_only_fresh_reviews(self, monkeypatch, tmp_path):
+        root = tmp_path / "papers"
+        folder = write_paper(root, 1, reviewers=("bob", "cy"))
+        self.stale(folder, "bob")
+        self.sampled(monkeypatch)
+        row = desk_feed.review_tasks(root)[0][("PMC1", "review")]
+        assert row["slots"] == 1 and row["filed"] == ["bob", "cy"]
+
+    def test_a_task_with_a_stale_review_is_not_reused_from_a_held_row_and_a_done_task_is_sent_again(self, monkeypatch, tmp_path):
+        root = tmp_path / "papers"
+        folder = write_paper(root, 1, reviewers=("bob", "cy"))
+        self.sampled(monkeypatch)
+        rows, _ = desk_feed.review_tasks(root, resolve=fake_author_id)
+        done = {("PMC1", "review"): {**rows[("PMC1", "review")], "slots": 0}}
+        assert desk_feed.review_items(rows, {}) == []
+        self.stale(folder, "cy")
+        held = {("PMC1", "review"): {**done[("PMC1", "review")], "slots": 2}}
+        rows, _ = desk_feed.review_tasks(root, held, fake_author_id)
+        assert rows[("PMC1", "review")]["slots"] == 1
+        assert [kind for kind, _ in desk_feed.review_items(rows, {})] == ["review_upsert"]
+
+    def test_a_review_the_desk_cannot_read_counts_as_fresh_as_in_the_gate(self, monkeypatch, tmp_path):
+        root = tmp_path / "papers"
+        folder = write_paper(root, 1, reviewers=("bob", "dee"))
+        (folder / "reviews" / "bob.yaml").write_text("x: 1\n")
+        self.stale(folder, "dee")
+        self.sampled(monkeypatch)
+        row = desk_feed.review_tasks(root, resolve=fake_author_id)[0][("PMC1", "review")]
+        assert row["slots"] == 1 and row["filed"] == ["bob", "dee"]
+        (folder / "reviews" / "dee.yaml").write_text(": : [\n")
+        assert desk_feed.review_tasks(root, resolve=fake_author_id)[0][("PMC1", "review")]["slots"] == 0
+        self.stale(folder, "dee")
+        (folder / "claims.yaml").unlink()
+        assert desk_feed.review_tasks(root, resolve=fake_author_id)[0][("PMC1", "review")]["slots"] == 0
+
+    def test_more_reviewers_than_the_desk_can_list_exclude_the_task(self, monkeypatch, tmp_path):
+        root = tmp_path / "papers"
+        write_paper(root, 1, reviewers=tuple(f"u{i}" for i in range(desk_feed.FILED_MAX + 1)))
+        self.sampled(monkeypatch)
+        rows, counts = desk_feed.review_tasks(root, resolve=fake_author_id)
+        assert rows == {} and counts["excluded"] == 1
+
+    def test_real_git_corrected_claims_offer_the_paper_again_to_a_third_account_only(self, monkeypatch, tmp_path):
+        repo = tmp_path / "repo"
+        repo.mkdir()
+        git_in(repo, "init", "-q", "-b", "main")
+        monkeypatch.chdir(repo)
+        folder = write_paper(repo / "papers", 1, login="alice")
+        git_in(repo, "add", "papers")
+        git_in(repo, "commit", "-q", "-m", "alice")
+        for who in ("bob", "cy"):
+            (folder / "reviews" / f"{who}.yaml").write_text(REVIEW)
+            git_in(repo, "add", "papers")
+            git_in(repo, "commit", "-q", "-m", who)
+        for name, real in (("merge_times", REAL_MERGE_TIMES), ("merge_commits", REAL_MERGE_COMMITS),
+                           ("bound_commits", REAL_BOUND_COMMITS), ("filed_commits", REAL_FILED_COMMITS)):
+            monkeypatch.setattr(desk_feed, name, real)
+        self.sampled(monkeypatch)
+        ids = {"alice": 1, "bob": 2, "cy": 3}
+        resolve = lambda commit: self.PrAuthor(ids[git_in(repo, "log", "-1", "--format=%s", commit)], None, "NONE")
+        rows, _ = desk_feed.review_tasks(repo / "papers", resolve=resolve)
+        assert rows[("PMC1", "review")]["slots"] == 0
+        (folder / "claims.yaml").write_text("claims: [{id: c1}]\n")
+        git_in(repo, "commit", "-q", "-am", "alice")
+        rows, _ = desk_feed.review_tasks(repo / "papers", resolve=resolve)
+        row = rows[("PMC1", "review")]
+        assert row["slots"] == 2 and row["contributor"] == 1 and row["filed"] == ["bob", "cy"] and row["filed_ids"] == [2, 3]
+        assert [kind for kind, _ in desk_feed.review_items(rows, {})] == ["review_upsert"]
+
+    def test_an_unknown_association_defers_the_task_and_makes_the_run_a_refusal_but_a_gateway_error_does_not(self, monkeypatch, tmp_path):
+        ctx = setup_run(monkeypatch, tmp_path, {"qa": [pmc(1)], "qb": []})
+        write_paper(ctx["root"], 9)
+        self.sampled(monkeypatch)
+        monkeypatch.setattr(desk_feed, "merged_pr_author", lambda c: (_ for _ in ()).throw(desk_feed.AssociationError("no association")))
+        summary = go(ctx)
+        assert summary["reviews"]["association_deferred"] == 1 and summary["reviews"]["id_deferred"] == 1
+        assert any("author_association" in r for r in summary["refusals"])
+        monkeypatch.setattr(desk_feed, "merged_pr_author", lambda c: (_ for _ in ()).throw(FeedError("GitHub: down")))
+        summary = go(ctx)
+        assert summary["reviews"]["association_deferred"] == 0 and summary["reviews"]["id_deferred"] == 1
+        assert not any("author_association" in r for r in summary["refusals"])
+
+    def test_a_re_adder_who_is_the_held_contributor_is_not_compared_by_login(self, monkeypatch, tmp_path):
+        root = tmp_path / "papers"
+        write_paper(root, 1, login="alice")
+        monkeypatch.setattr(desk_feed, "review_sampled", lambda paper, position, commit: True)
+        monkeypatch.setattr(desk_feed, "bound_commits", lambda r, name="paper.yaml": {"PMC1": "e" * 40})
+        held = {("PMC1", "review"): {"paper": "PMC1", "task": "review", "contributor": 7, "login": "alice", "filed": [], "filed_ids": [],
+                                     "slots": 2, "bound": "d" * 40, "title": "PMC1", "merged_at": 5}}
+        rows, _ = desk_feed.review_tasks(root, held, lambda c: self.PrAuthor(7, "alice_renamed", "NONE"))
+        assert rows[("PMC1", "review")]["contributor"] == 7
+        rows, counts = desk_feed.review_tasks(root, held, lambda c: self.PrAuthor(8 if c[0] == "e" else 100, "alice_renamed", "NONE"))
+        assert rows == {} and counts["excluded"] == 1
+        rows, counts = desk_feed.review_tasks(root, held, lambda c: self.PrAuthor(7, "owner", "OWNER"))
+        assert rows == {} and counts["excluded"] == 1
+
+    def test_a_re_add_by_the_first_adder_after_a_rename_is_kept_with_no_held_row(self, monkeypatch, tmp_path):
+        root = tmp_path / "papers"
+        write_paper(root, 1, login="alice")
+        monkeypatch.setattr(desk_feed, "review_sampled", lambda paper, position, commit: True)
+        monkeypatch.setattr(desk_feed, "bound_commits", lambda r, name="paper.yaml": {"PMC1": "e" * 40})
+        asked = []
+        rows, _ = desk_feed.review_tasks(root, {}, lambda c: asked.append(c) or self.PrAuthor(7, "alice_renamed", "NONE"))
+        assert rows[("PMC1", "review")]["contributor"] == 7 and asked == ["e" * 40, "a" + f"{1:039x}"]
+        rows, counts = desk_feed.review_tasks(root, {}, lambda c: self.PrAuthor(7 if c[0] == "e" else 8, "alice_renamed", "NONE"))
+        assert rows == {} and counts["excluded"] == 1
+
+    def lifecycle_repo(self, monkeypatch, tmp_path):
+        repo = tmp_path / "repo"
+        repo.mkdir()
+        git_in(repo, "init", "-q", "-b", "main")
+        monkeypatch.chdir(repo)
+
+        def commit(when, who):
+            env = {**GIT_ENV, "GIT_COMMITTER_DATE": f"{when} +0000", "GIT_AUTHOR_DATE": f"{when} +0000"}
+            subprocess.run(["git", "add", "-A", "papers"], cwd=repo, env=env, check=True)
+            subprocess.run(["git", "commit", "-q", "-m", who], cwd=repo, env=env, check=True)
+
+        folder = write_paper(repo / "papers", 1, login="alice")
+        commit(1_700_000_000, "alice")
+        for n, who in enumerate(("bob", "cy")):
+            (folder / "reviews" / f"{who}.yaml").write_text(REVIEW)
+            commit(1_700_000_100 + n, who)
+        for name, real in (("merge_times", REAL_MERGE_TIMES), ("merge_commits", REAL_MERGE_COMMITS), ("bound_commits", REAL_BOUND_COMMITS),
+                           ("filed_commits", REAL_FILED_COMMITS), ("claims_times", REAL_CLAIMS_TIMES), ("review_times", REAL_REVIEW_TIMES)):
+            monkeypatch.setattr(desk_feed, name, real)
+        self.sampled(monkeypatch)
+        ids = {"alice": 1, "bob": 2, "cy": 3}
+        looked = []
+        resolve = lambda c: looked.append(c) or self.PrAuthor(ids[git_in(repo, "log", "-1", "--format=%s", c)], None, "NONE")
+        return repo, folder, commit, resolve, looked
+
+    def test_real_git_a_claims_edit_reopens_dated_by_the_edit_and_a_revert_closes_it_again(self, monkeypatch, tmp_path):
+        repo, folder, commit, resolve, looked = self.lifecycle_repo(monkeypatch, tmp_path)
+        papers = repo / "papers"
+        held = {}
+        rows, _ = desk_feed.review_tasks(papers, held, resolve)
+        assert rows[("PMC1", "review")]["slots"] == 0
+        (folder / "claims.yaml").write_text("claims: [{id: c1}]\n")
+        commit(1_700_900_000, "alice")
+        rows, _ = desk_feed.review_tasks(papers, held, resolve)
+        row = rows[("PMC1", "review")]
+        assert row["slots"] == 2 and row["merged_at"] == 1_700_900_000
+        held = {("PMC1", "review"): row}
+        looked.clear()
+        rows, counts = desk_feed.review_tasks(papers, held, resolve)
+        assert rows == held and looked == [] and counts["id_lookups"] == 0
+        (folder / "claims.yaml").write_text(CLAIMS)
+        commit(1_700_900_500, "alice")
+        rows, _ = desk_feed.review_tasks(papers, held, resolve)
+        assert rows[("PMC1", "review")]["slots"] == 0 and rows[("PMC1", "review")]["merged_at"] == 1_700_000_000
+        assert desk_feed.review_items(rows, held) == [("review_done", {"paper": "PMC1", "task": "review"})]
+
+    def test_real_git_a_task_with_a_stale_review_costs_no_lookups_when_nothing_changed(self, monkeypatch, tmp_path):
+        repo, folder, commit, resolve, looked = self.lifecycle_repo(monkeypatch, tmp_path)
+        (folder / "claims.yaml").write_text("claims: [{id: c1}]\n")
+        commit(1_700_900_000, "alice")
+        (folder / "reviews" / "dee.yaml").write_text(f"claims_sha256: {hashlib.sha256((folder / 'claims.yaml').read_bytes()).hexdigest()}\n")
+        commit(1_700_900_100, "bob")
+        rows, _ = desk_feed.review_tasks(repo / "papers", {}, resolve)
+        row = rows[("PMC1", "review")]
+        assert row["slots"] == 1 and row["filed"] == ["bob", "cy", "dee"] and len(looked) >= 4
+        looked.clear()
+        again, counts = desk_feed.review_tasks(repo / "papers", {("PMC1", "review"): row}, resolve)
+        assert again[("PMC1", "review")] == row and looked == [] and counts["id_lookups"] == 0
+
+    def test_a_symlinked_claims_file_leaves_that_paper_out_and_fails_the_run_but_not_the_others(self, monkeypatch, tmp_path, capsys):
+        ctx = setup_run(monkeypatch, tmp_path, {"qa": [pmc(1)], "qb": []})
+        bad = write_paper(ctx["root"], 8, reviewers=("bob",))
+        (bad / "claims.yaml").unlink()
+        (bad / "claims.yaml").symlink_to(bad / "paper.yaml")
+        write_paper(ctx["root"], 9, reviewers=("bob",))
+        self.sampled(monkeypatch)
+        summary = go(ctx)
+        assert summary["reviews"]["claims_unreadable"] == 1
+        assert any("claims.yaml is a symlink" in r for r in summary["refusals"])
+        assert sorted(paper for paper, _ in ctx["desk"].reviews) == ["PMC9"]
+        assert "no review task for PMC8: claims.yaml cannot be read" in capsys.readouterr().err
+
+    def test_a_kept_held_row_gets_its_slots_from_the_fresh_count_on_a_lookup_error_and_on_a_spent_budget(self, monkeypatch, tmp_path):
+        root = tmp_path / "papers"
+        write_paper(root, 1, reviewers=("bob", "cy", "dee"))
+        self.sampled(monkeypatch)
+        bound = desk_feed.bound_commits(root)["PMC1"]
+        held = {("PMC1", "review"): {"paper": "PMC1", "task": "review", "contributor": 101, "login": "user7", "filed": ["bob", "cy"], "filed_ids": [],
+                                     "slots": 2, "bound": bound, "title": "PMC1", "merged_at": 5}}
+
+        def failing(commit):
+            raise FeedError("GitHub: GitHub answered 502")
+
+        rows, counts = desk_feed.review_tasks(root, held, failing)
+        assert rows[("PMC1", "review")]["slots"] == 0 and rows[("PMC1", "review")]["filed"] == ["bob", "cy"] and counts["id_deferred"] == 1
+        assert desk_feed.review_items(rows, held) == [("review_done", {"paper": "PMC1", "task": "review"})]
+        monkeypatch.setattr(desk_feed, "MAX_ID_LOOKUPS", 0)
+        rows, _ = desk_feed.review_tasks(root, held, fake_author_id)
+        assert rows[("PMC1", "review")]["slots"] == 0
+
+    def test_twenty_review_files_are_full_whatever_their_freshness(self, monkeypatch, tmp_path):
+        root = tmp_path / "papers"
+        folder = write_paper(root, 1, reviewers=tuple(f"u{i}" for i in range(desk_feed.REVIEW_MAX_FILES)))
+        for i in range(18):
+            self.stale(folder, f"u{i}")
+        self.sampled(monkeypatch)
+        assert desk_feed.REVIEW_MAX_FILES == 20
+        assert desk_feed.review_tasks(root, resolve=fake_author_id)[0][("PMC1", "review")]["slots"] == 0
+        assert desk_feed.review_tasks(root)[0][("PMC1", "review")]["slots"] == 0
+        (folder / "reviews" / "u19.yaml").unlink()
+        row = desk_feed.review_tasks(root, resolve=fake_author_id)[0][("PMC1", "review")]
+        assert row["slots"] == 1 and len(row["filed"]) == 19
+
+    def test_a_re_add_check_is_charged_to_the_lookup_budget(self, monkeypatch, tmp_path):
+        root = tmp_path / "papers"
+        write_paper(root, 1, login="alice")
+        monkeypatch.setattr(desk_feed, "review_sampled", lambda paper, position, commit: True)
+        monkeypatch.setattr(desk_feed, "bound_commits", lambda r, name="paper.yaml": {"PMC1": "e" * 40})
+        monkeypatch.setattr(desk_feed, "MAX_ID_LOOKUPS", 1)
+        asked = []
+        rows, counts = desk_feed.review_tasks(root, {}, lambda c: asked.append(c) or self.PrAuthor(7, "alice_renamed", "NONE"))
+        assert rows == {} and asked == [] and counts["id_deferred"] == 1
+        monkeypatch.setattr(desk_feed, "MAX_ID_LOOKUPS", 2)
+        rows, _ = desk_feed.review_tasks(root, {}, lambda c: self.PrAuthor(7, "alice_renamed", "NONE"))
+        assert ("PMC1", "review") in rows
+
+    def history(self, monkeypatch, tmp_path):
+        repo = tmp_path / "repo"
+        repo.mkdir()
+        git_in(repo, "init", "-q", "-b", "main")
+        monkeypatch.chdir(repo)
+
+        def run(when, *args):
+            env = {**GIT_ENV, "GIT_COMMITTER_DATE": f"{when} +0000", "GIT_AUTHOR_DATE": f"{when} +0000"}
+            subprocess.run(["git", *args], cwd=repo, env=env, check=True, capture_output=True)
+
+        def commit(when, who):
+            run(when, "add", "-A", "papers")
+            run(when, "commit", "-q", "-m", who)
+
+        folder = write_paper(repo / "papers", 1, login="alice")
+        commit(1_700_000_000, "alice")
+        (folder / "reviews" / "bob.yaml").write_text(REVIEW)
+        commit(1_700_000_100, "bob")
+        for name, real in (("merge_times", REAL_MERGE_TIMES), ("merge_commits", REAL_MERGE_COMMITS), ("bound_commits", REAL_BOUND_COMMITS),
+                           ("filed_commits", REAL_FILED_COMMITS), ("claims_times", REAL_CLAIMS_TIMES), ("review_times", REAL_REVIEW_TIMES)):
+            monkeypatch.setattr(desk_feed, name, real)
+        self.sampled(monkeypatch)
+        ids = {"alice": 1, "bob": 2}
+        resolve = lambda c: self.PrAuthor(ids.get(git_in(repo, "log", "-1", "--format=%s", c), 9), None, "NONE")
+        return repo, folder, run, commit, resolve
+
+    def test_real_git_later_edits_do_not_move_the_reopen_date_and_a_day_later_the_default_path_offers_it(self, monkeypatch, tmp_path):
+        repo, folder, run, commit, resolve = self.history(monkeypatch, tmp_path)
+        first = 1_700_100_000
+        for n, when in enumerate((first, first + 60_000, first + 120_000)):
+            (folder / "claims.yaml").write_text(f"claims: [{{id: c{n}}}]\n")
+            commit(when, "alice")
+            row = desk_feed.review_tasks(repo / "papers", resolve=resolve)[0][("PMC1", "review")]
+            assert row["merged_at"] == first and row["slots"] == 2
+        now = first + 86_400 + 1
+        assert row["merged_at"] <= now - 86_400
+
+    def test_real_git_a_new_review_that_goes_stale_moves_the_date(self, monkeypatch, tmp_path):
+        repo, folder, run, commit, resolve = self.history(monkeypatch, tmp_path)
+        (folder / "claims.yaml").write_text("claims: [{id: c1}]\n")
+        commit(1_700_100_000, "alice")
+        (folder / "reviews" / "cy.yaml").write_text("claims_sha256: " + hashlib.sha256((folder / "claims.yaml").read_bytes()).hexdigest() + "\n")
+        commit(1_700_200_000, "cy")
+        (folder / "claims.yaml").write_text("claims: [{id: c2}]\n")
+        commit(1_700_300_000, "alice")
+        row = desk_feed.review_tasks(repo / "papers", resolve=resolve)[0][("PMC1", "review")]
+        assert row["slots"] == 2 and row["merged_at"] == 1_700_300_000
+
+    def test_real_git_a_merge_commit_on_the_first_parent_line_dates_the_reopen_and_side_commits_are_ignored(self, monkeypatch, tmp_path):
+        repo, folder, run, commit, resolve = self.history(monkeypatch, tmp_path)
+        git_in(repo, "checkout", "-q", "-b", "side")
+        (folder / "claims.yaml").write_text("claims: [{id: c1}]\n")
+        commit(1_700_150_000, "alice")
+        git_in(repo, "checkout", "-q", "main")
+        (folder / "reviews" / "other.txt").write_text("x\n")
+        commit(1_700_160_000, "alice")
+        run(1_700_900_000, "merge", "--no-ff", "-q", "-m", "alice", "side")
+        assert desk_feed.claims_times(repo / "papers") == {"PMC1": [1_700_000_000, 1_700_900_000]}
+        row = desk_feed.review_tasks(repo / "papers", resolve=resolve)[0][("PMC1", "review")]
+        assert row["slots"] == 2 and row["merged_at"] == 1_700_900_000
+
+    def test_a_git_time_that_cannot_be_read_is_a_feed_error(self, monkeypatch, tmp_path):
+        class Done:
+            returncode, stderr = 0, ""
+            stdout = "@notatime\npapers/PMC1/PMC1/claims.yaml\n"
+        monkeypatch.setattr(desk_feed.subprocess, "run", lambda *a, **k: Done())
+        with pytest.raises(FeedError, match="unreadable time"):
+            REAL_CLAIMS_TIMES(tmp_path)

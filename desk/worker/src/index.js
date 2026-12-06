@@ -5,6 +5,7 @@ const FEED_MAX_BODY = 256 * 1024;
 const FEED_MAX_ITEMS = 480;
 const FEED_CHUNK = 120;
 const FEED_TITLE_MAX = 300;
+const FILED_MAX = 20;
 const BEAT_EVERY = 1800;
 const CHALLENGE_TTL = 600;
 const GRACE = 120;
@@ -444,8 +445,8 @@ function feedReviewRow(row) {
   const id = (v) => Number.isSafeInteger(v) && v >= 1;
   if (!id(row.contributor) || typeof row.bound !== "string" || !/^[0-9a-f]{40}$/.test(row.bound)) throw bad();
   if (row.login !== undefined && row.login !== null && !login(row.login)) throw bad();
-  if (!Array.isArray(row.filed) || row.filed.length > 2 || !row.filed.every(login) || new Set(row.filed).size !== row.filed.length) throw bad();
-  if (!Array.isArray(row.filed_ids) || row.filed_ids.length > 2 || !row.filed_ids.every(id) || new Set(row.filed_ids).size !== row.filed_ids.length) throw bad();
+  if (!Array.isArray(row.filed) || row.filed.length > FILED_MAX || !row.filed.every(login) || new Set(row.filed).size !== row.filed.length) throw bad();
+  if (!Array.isArray(row.filed_ids) || row.filed_ids.length > FILED_MAX || !row.filed_ids.every(id) || new Set(row.filed_ids).size !== row.filed_ids.length) throw bad();
   if (typeof row.title !== "string" || row.title.length < 1 || row.title.length > FEED_TITLE_MAX || !FEED_TITLE.test(row.title)) throw bad();
   if (!Number.isSafeInteger(row.merged_at) || row.merged_at < 1 || row.merged_at >= 10 ** 10) throw bad();
   if (row.slots !== 1 && row.slots !== 2) throw bad();

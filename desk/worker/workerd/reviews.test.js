@@ -193,8 +193,10 @@ describe("review feed", () => {
     const done = await apply({ review_done: [{ paper: "PMC50", task: "review" }] });
     expect(done.json.changed.review_done).toBe(1);
     expect(await desk.rows("SELECT * FROM review_leases")).toEqual([]);
-    expect((await apply({ review_upsert: [review(50, { title: "Revived" })] })).json.changed.review_upserted).toBe(0);
-    expect((await desk.rows("SELECT state FROM reviews WHERE paper_id = 'PMC50'"))[0].state).toBe("done");
+    expect((await apply({ review_upsert: [review(50, { title: "Revived", slots: 1, filed: ["ann", "bob", "cy"], filed_ids: [1, 2, 3] })] })).json.changed.review_upserted).toBe(1);
+    expect((await desk.rows("SELECT state, slots, filed FROM reviews WHERE paper_id = 'PMC50'"))[0]).toEqual({ state: "queued", slots: 1, filed: '["ann","bob","cy"]' });
+    expect((await desk.call("/v1/feed", { op: "reviews" }, { key: SECRET })).json.reviews.map((r) => r.paper)).toEqual(["PMC50", "PMC51"]);
+    await apply({ review_done: [{ paper: "PMC50", task: "review" }] });
     expect((await desk.call("/v1/feed", { op: "reviews" }, { key: SECRET })).json.reviews.map((r) => r.paper)).toEqual(["PMC51"]);
   });
 
@@ -204,10 +206,10 @@ describe("review feed", () => {
       review(50, { contributor: 0 }), review(50, { contributor: "7" }), review(50, { contributor: 1.5 }),
       review(50, { task: "other" }), review(50, { task: undefined }), review(50, { contributor: null, login: null }), review(50, { contributor: undefined, login: undefined }),
       review(50, { login: "Mixed" }), review(50, { login: "a b" }), review(50, { filed: "ann" }), review(50, { filed: ["Ann"] }),
-      review(50, { filed: ["ann", "ann"] }), review(50, { filed: ["a", "b", "c"] }), review(50, { filed: [1] }),
+      review(50, { filed: ["ann", "ann"] }), review(50, { filed: Array.from({ length: 21 }, (_, i) => `u${i}`) }), review(50, { filed: [1] }),
       review(50, { bound: undefined }), review(50, { bound: "" }), review(50, { bound: "A".repeat(40) }), review(50, { bound: "a".repeat(39) }), review(50, { bound: 5 }),
       review(50, { filed_ids: undefined }), review(50, { filed_ids: "7" }), review(50, { filed_ids: [0] }), review(50, { filed_ids: ["7"] }),
-      review(50, { filed_ids: [7, 7] }), review(50, { filed_ids: [1, 2, 3] }), review(50, { filed_ids: [1.5] }),
+      review(50, { filed_ids: [7, 7] }), review(50, { filed_ids: Array.from({ length: 21 }, (_, i) => i + 1) }), review(50, { filed_ids: [1.5] }),
       review(50, { merged_at: 0 }), review(50, { merged_at: 10 ** 10 }), review(50, { merged_at: "1" }),
       review(50, { slots: 0 }), review(50, { slots: 3 }), review(50, { slots: "2" }), null, "PMC50", [],
     ];
