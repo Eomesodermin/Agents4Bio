@@ -304,11 +304,17 @@ def test_sqlite_map_bundle_counts_indexes_license_and_privacy(
             "idx_claims_subject",
             "idx_claims_object",
             "idx_claims_paper",
+            "idx_claims_link_key",
             "idx_links_source",
             "idx_links_target",
             "idx_nodes_label",
         ):
             assert expected_idx in idx_names
+        eqp = " ".join(
+            str(r[3])
+            for r in conn.execute("EXPLAIN QUERY PLAN SELECT claim_id FROM claims WHERE link_key = 'k1'")
+        )
+        assert "idx_claims_link_key" in eqp
 
         # No absolute paths or runtime username/hostname anywhere in SQLite or metadata JSON
         current_user = getpass.getuser()

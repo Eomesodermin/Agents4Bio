@@ -508,6 +508,7 @@ def _create_schema(conn: sqlite3.Connection) -> None:
         CREATE INDEX idx_claims_object ON claims(object_id);
         CREATE INDEX idx_claims_paper ON claims(paper_id);
         CREATE INDEX idx_claims_predicate ON claims(predicate);
+        CREATE INDEX idx_claims_link_key ON claims(link_key);
         CREATE INDEX idx_links_source ON links(source_id);
         CREATE INDEX idx_links_target ON links(target_id);
         CREATE INDEX idx_links_status ON links(status);
