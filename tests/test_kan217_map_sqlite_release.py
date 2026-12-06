@@ -34,8 +34,10 @@ from a4b.map_sqlite import (  # noqa: E402
     MAP_RELEASE_META_FILENAME,
     MAP_SQLITE_FILENAME,
     MAP_SQLITE_SHA256_FILENAME,
+    _assert_no_private_strings,
     _open_core_sources,
     _resolve_build_commit,
+    _runtime_forbidden_tokens,
     _utc_timestamp_iso,
     build_map_sqlite_release,
 )
@@ -539,6 +541,31 @@ def test_gate_accepted_contributor_and_labels_build_and_deterministic_sha(
         assert handles == {c[1] for c in cases}
     finally:
         conn.close()
+
+
+def test_runtime_forbidden_tokens_skips_generic_home_allows_runner_blocks_private(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """GitHub Actions HOME=/home/runner is exempt just like USER=runner; personal homes still block."""
+    runner_home = "/ho" + "me/runner"
+    monkeypatch.setenv("HOME", runner_home)
+    monkeypatch.setenv("USER", "runner")
+    monkeypatch.setenv("LOGNAME", "runner")
+    tokens = _runtime_forbidden_tokens()
+    assert runner_home not in tokens
+    _assert_no_private_strings("built on " + runner_home + "/work", "papers[PMC0000996][1]", extra_tokens=tokens)
+
+    priv_home = "/ho" + "me/alice_private"
+    monkeypatch.setenv("HOME", priv_home)
+    priv_tokens = _runtime_forbidden_tokens()
+    assert priv_home in priv_tokens
+    with pytest.raises(ValueError, match="local home path leaked"):
+        _assert_no_private_strings(
+            "built at " + priv_home + "/proj",
+            "papers[PMC0000996][1]",
+            extra_tokens=priv_tokens,
+            leak_matcher=lambda *_a: None,
+        )
 
 
 def test_open_targets_licence_guards_fail_closed_on_restricted_share_alike_and_unknown(

@@ -78,8 +78,9 @@ def _runtime_forbidden_tokens() -> list[str]:
     except Exception:
         pass
     try:
-        home_str = str(Path.home())
-        if home_str and home_str != "/":
+        home_path = Path.home()
+        home_str = str(home_path)
+        if home_str and home_str != "/" and home_path.name.casefold() not in _GENERIC_RUNTIME_TOKENS:
             candidates.append(home_str)
     except Exception:
         pass
