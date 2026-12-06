@@ -1016,7 +1016,7 @@ def test_mutant_killers_allowlist_ports_redirects_download_cap_and_fetch_error(
     def _boom(*a, **kw):
         raise HostileInputError("Downloaded payload exceeds hard cap")
 
-    monkeypatch.setattr("a4b.data_tables.fetch_allowlisted_source", _boom)
+    monkeypatch.setattr("a4b.data_tables.fetch_epmc_supplement_zip", _boom)
     rec_err, _ = reproduce_data_entry(
         pdir,
         contributor="fetch-repro",

@@ -60,6 +60,12 @@ MAX_TOTAL_SLICE_ROWS_PER_PAPER = 500
 MAX_REDIRECTS = 3
 MAX_SOURCE_XML_BYTES = 4 * 1024 * 1024  # 4 MB
 SOURCE_XML_TIMEOUT_S = 45.0
+MAX_SUPPLEMENT_ZIP_BYTES = 64 * 1024 * 1024
+MAX_SUPPLEMENT_MEMBERS = 100
+MAX_SUPPLEMENT_MEMBER_BYTES = 25 * 1024 * 1024
+MAX_SUPPLEMENT_TOTAL_BYTES = 100 * 1024 * 1024
+SUPPLEMENT_TIMEOUT_S = 120.0
+RECOMPUTE_REL_TOL = 1e-8
 EPMC_REST_BASE = "https://www.ebi.ac.uk/europepmc/webservices/rest"
 
 # Per-kind host allowlists (anti-SSRF)
@@ -188,6 +194,11 @@ def _read_regular_file_bounded(path: Path, max_bytes: int, label: str) -> bytes:
 
 def _sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def holder_proof(file_bytes: bytes, holder_id: int) -> str:
+    """Proof that a reproducer held the authors' file: sha256(file bytes + LF + decimal GitHub user id)."""
+    return _sha256_bytes(file_bytes + b"\n" + str(int(holder_id)).encode("ascii"))
 
 
 def canonical_json_sha256(obj: Any) -> str:
@@ -729,6 +740,7 @@ def ingest_table(
     max_excel_sheets: int = MAX_EXCEL_SHEETS,
     max_table_rows: int = MAX_TABLE_ROWS,
     max_table_cols: int = MAX_TABLE_COLS,
+    emitted_out: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Run Stage 1 declarative ingest on a local table file and return the complete `tables[]` record."""
     source = table_spec["source"]
@@ -765,7 +777,9 @@ def ingest_table(
 
     if effective_name.lower().endswith(".gz"):
         with gzip.GzipFile(fileobj=io.BytesIO(payload_bytes), mode="rb") as gz:
-            payload_bytes = _stream_read_bounded(gz, max_decompressed_bytes, f"Gzip stream {effective_name!r}")
+            payload_bytes = _stream_read_bounded(
+                gz, min(max_decompressed_bytes, MAX_SUPPLEMENT_MEMBER_BYTES), f"Gzip stream {effective_name!r}"
+            )
 
     fmt = _detect_file_format(effective_name, source.get("sheet"))
     uncached_formulas: set[tuple[int, int]] = set()
@@ -1002,6 +1016,9 @@ def ingest_table(
         has_p_value=p_idx is not None,
         has_author_hit_flag=flag_idx is not None,
     )
+
+    if emitted_out is not None:
+        emitted_out.extend(emitted_rows)
 
     return {
         "table_id": table_spec["table_id"],
@@ -1243,7 +1260,9 @@ def _check_raw_contributor_ids(raw_text: str, label: str) -> list[str]:
     return errs
 
 
-def _classify_epmc_http_error(exc: urllib.error.HTTPError, pmcid: str) -> DataTableError:
+def _classify_epmc_http_error(
+    exc: urllib.error.HTTPError, pmcid: str, endpoint: str = "fullTextXML"
+) -> DataTableError:
     try:
         if 300 <= exc.code < 400:
             return SourceVerificationUnavailable(
@@ -1251,13 +1270,13 @@ def _classify_epmc_http_error(exc: urllib.error.HTTPError, pmcid: str) -> DataTa
             )
         if exc.code == 404:
             return DataTableError(
-                f"{pmcid} not in Europe PMC open-access fullTextXML subset (HTTP 404); sources unverifiable"
+                f"{pmcid} not in Europe PMC open-access {endpoint} subset (HTTP 404); sources unverifiable"
             )
         if exc.code == 429 or exc.code >= 500:
             return SourceVerificationUnavailable(
                 f"Europe PMC temporarily unavailable for {pmcid} (HTTP {exc.code})"
             )
-        return DataTableError(f"Europe PMC returned HTTP {exc.code} for {pmcid} fullTextXML")
+        return DataTableError(f"Europe PMC returned HTTP {exc.code} for {pmcid} {endpoint}")
     finally:
         if exc.fp is not None:
             exc.fp.close()
@@ -1897,12 +1916,17 @@ def reproduce_data_entry(
                 continue
             try:
                 src = tbl["source"]
-                fetched = fetch_allowlisted_source(
-                    src["source_uri"],
-                    src["kind"],
-                    src.get("repository"),
-                    paper_id=data_doc.get("paper_id"),
-                )
+                if src["kind"] == "pmc_supplement" and src.get("archive_member") is None:
+                    fetched = read_supplement_member(
+                        fetch_epmc_supplement_zip(data_doc["paper_id"]), src["supplement_filename"]
+                    )
+                else:
+                    fetched = fetch_allowlisted_source(
+                        src["source_uri"],
+                        src["kind"],
+                        src.get("repository"),
+                        paper_id=data_doc.get("paper_id"),
+                    )
             except (urllib.error.URLError, OSError, DataTableError) as exc:
                 receipt_tables.append({
                     "table_id": tid,
@@ -1952,6 +1976,7 @@ def reproduce_data_entry(
                 "table_id": tid,
                 "upstream_status": "matched",
                 "status": "match" if matched else "mismatch",
+                "holder_proof": holder_proof(raw_bytes, contributor_id),
                 "input_sha256": got_in,
                 "output_sha256": got_out,
                 "claim_evidence_sha256": got_ce,
@@ -2007,6 +2032,218 @@ def reproduce_data_entry(
                 tmp_path.unlink(missing_ok=True)
 
     return receipt, out_path
+
+
+def epmc_supplement_uri(pmcid: str) -> str:
+    return f"{EPMC_REST_BASE}/{pmcid}/supplementaryFiles"
+
+
+def fetch_epmc_supplement_zip(
+    pmcid: str,
+    *,
+    timeout: float = SUPPLEMENT_TIMEOUT_S,
+    max_bytes: int = MAX_SUPPLEMENT_ZIP_BYTES,
+) -> bytes:
+    """Fetch the Europe PMC supplementary-files package for `pmcid`: fixed host, no redirects, byte cap.
+
+    Each attempt has its own deadline. A timeout or connection error is retried once; an HTTP error status is not."""
+    if not isinstance(pmcid, str) or not re.fullmatch(r"PMC[0-9]{1,12}", pmcid):
+        raise DataTableError(f"Invalid PMCID for supplement fetch: {pmcid!r}")
+    opener = urllib.request.build_opener(_NoRedirect())
+    req = urllib.request.Request(epmc_supplement_uri(pmcid), headers={"User-Agent": f"a4b/{A4B_VERSION}"})
+    for attempt in (1, 2):
+        deadline = time.monotonic() + timeout
+        try:
+            with opener.open(req, timeout=timeout) as resp:
+                return _stream_read_bounded(
+                    resp, max_bytes, f"Europe PMC supplement package for {pmcid}", deadline=deadline
+                )
+        except urllib.error.HTTPError as exc:
+            raise _classify_epmc_http_error(exc, pmcid, "supplementaryFiles") from exc
+        except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as exc:
+            if attempt == 2:
+                raise SourceVerificationUnavailable(
+                    f"Europe PMC unreachable for {pmcid}: {type(exc).__name__}: {exc}"
+                ) from exc
+
+
+def _is_plain_filename(name: Any) -> bool:
+    return (
+        isinstance(name, str)
+        and 0 < len(name) <= 255
+        and "/" not in name
+        and "\\" not in name
+        and name not in (".", "..")
+        and not any(ord(ch) < 0x20 or ord(ch) == 0x7F for ch in name)
+    )
+
+
+def read_supplement_member(zip_bytes: bytes, name: str) -> bytes:
+    """Return the bytes of the single member named exactly `name`, refusing zip bombs and hostile member names."""
+    if not _is_plain_filename(name):
+        raise DataTableError(f"supplement_filename {name!r} must be a plain filename")
+    try:
+        zf = zipfile.ZipFile(io.BytesIO(zip_bytes))
+    except zipfile.BadZipFile as exc:
+        raise HostileInputError(f"Corrupt supplement package: {exc}") from exc
+    with zf:
+        infos = zf.infolist()
+        if len(infos) > MAX_SUPPLEMENT_MEMBERS:
+            raise HostileInputError(
+                f"Supplement package has {len(infos)} members, exceeding cap of {MAX_SUPPLEMENT_MEMBERS}"
+            )
+        if sum(i.file_size for i in infos) > MAX_SUPPLEMENT_TOTAL_BYTES:
+            raise HostileInputError(
+                f"Supplement package declares more than {MAX_SUPPLEMENT_TOTAL_BYTES} uncompressed bytes"
+            )
+        for info in infos:
+            _check_zip_member_name(info.filename)
+            if (info.external_attr >> 16) & 0o170000 == 0o120000:
+                raise HostileInputError(f"Supplement package contains symlink member: {info.filename!r}")
+        matches = [i for i in infos if i.filename == name]
+        if len(matches) != 1 or matches[0].is_dir():
+            raise DataTableError(f"Supplement package has {len(matches)} file members named {name!r}")
+        info = matches[0]
+        if info.file_size > MAX_SUPPLEMENT_MEMBER_BYTES:
+            raise HostileInputError(f"Supplement member {name!r} exceeds cap of {MAX_SUPPLEMENT_MEMBER_BYTES} bytes")
+        try:
+            with zf.open(info, "r") as fp:
+                return _stream_read_bounded(fp, MAX_SUPPLEMENT_MEMBER_BYTES, f"Supplement member {name!r}")
+        except (RuntimeError, NotImplementedError, zipfile.BadZipFile) as exc:
+            raise HostileInputError(f"Supplement member {name!r} cannot be read: {exc}") from exc
+
+
+def _close_or_both_none(a: float | None, b: float | None) -> bool:
+    if a is None or b is None:
+        return a is None and b is None
+    return math.isclose(a, b, rel_tol=RECOMPUTE_REL_TOL, abs_tol=0.0)
+
+
+def _claim_row_problems(tid: str, claim_rows: list[dict[str, Any]], emitted: list[dict[str, Any]]) -> list[str]:
+    by_key = {(r["feature_id"], r["source_row_index"]): r for r in emitted}
+    problems: list[str] = []
+    for ce in claim_rows:
+        where = f"table {tid} claim_evidence {ce['claim_id']} row {ce['source_row_index']}"
+        row = by_key.get((ce["feature_id"], ce["source_row_index"]))
+        if row is None:
+            problems.append(f"{where}: feature {ce['feature_id']} is not in the authors' table at that row")
+            continue
+        if ce["feature_label"] != row["feature_label"] or ce["effect_metric"] != row["effect_metric"]:
+            problems.append(f"{where}: feature label or effect metric differs from the authors' table")
+        for key in ("effect_value", "se", "p_value", "p_adjust"):
+            if not _close_or_both_none(ce[key], row[key]):
+                problems.append(f"{where}: {key} {ce[key]!r} differs from the authors' table value {row[key]!r}")
+    return problems
+
+
+def recompute_data_dir(
+    paper_dir: str | Path,
+    holder_id: int,
+    *,
+    fetcher: Callable[[str], bytes] | None = None,
+    feature_map: dict[str, str] | Callable[[str], tuple[str, str] | None] | None = None,
+    repo_root: Path | None = None,
+) -> dict[str, Any]:
+    """Recompute every table of `paper_dir/data.yaml` from the Europe PMC copy of the authors' file.
+
+    Returns {"status": "ok" | "fail" | "flag" | "not_checked", "reasons": [...], "paper_id", "tables": [...]}.
+    Each table entry carries the recomputed hashes and the holder proof for `holder_id`."""
+    out: dict[str, Any] = {"status": "fail", "reasons": [], "paper_id": None, "tables": []}
+
+    def _end(status: str, *reasons: str) -> dict[str, Any]:
+        out["status"] = status
+        out["reasons"] = list(reasons)
+        return out
+
+    try:
+        raw = _read_regular_file_bounded(Path(paper_dir) / "data.yaml", MAX_DATA_YAML_BYTES, "data.yaml")
+        doc = _safe_load_no_aliases(raw.decode("utf-8"))
+    except (ValueError, OSError, yaml.YAMLError, RecursionError) as exc:
+        return _end("fail", f"data.yaml cannot be read: {type(exc).__name__}")
+    schema_errs = _validate_json_schema(doc, _load_data_schema("data.schema.json", repo_root=repo_root))
+    if schema_errs:
+        return _end("fail", f"data.yaml does not match the schema: {schema_errs[0]}")
+    out["paper_id"] = doc["paper_id"]
+
+    unsupported = [
+        t["table_id"] for t in doc["tables"]
+        if t["source"]["kind"] != "pmc_supplement" or t["source"].get("archive_member") is not None
+    ]
+    if unsupported:
+        return _end(
+            "flag",
+            "owner review: the gate recomputes only plain Europe PMC supplementary files "
+            f"(not repositories or archive members): {', '.join(unsupported)}",
+        )
+
+    expected_uri = epmc_supplement_uri(doc["paper_id"])
+    wrong_uri = [t["table_id"] for t in doc["tables"] if t["source"]["source_uri"] != expected_uri]
+    if wrong_uri:
+        return _end(
+            "fail",
+            f"source_uri must be {expected_uri} for every table the gate recomputes: {', '.join(wrong_uri)}",
+        )
+
+    fetch = fetcher or fetch_epmc_supplement_zip
+    try:
+        package = fetch(doc["paper_id"])
+    except SourceVerificationUnavailable:
+        return _end("not_checked", "Europe PMC supplementary files could not be fetched (network, HTTP 429/5xx or redirect)")
+    except (DataTableError, urllib.error.URLError, OSError) as exc:
+        return _end("fail", f"Europe PMC supplementary files were refused: {type(exc).__name__}")
+
+    registry_indexes: dict[str, dict[str, tuple[str, str]]] = {}
+
+    def _feature_map_for(taxon: str) -> Any:
+        if feature_map is not None:
+            return feature_map
+        if taxon not in registry_indexes:
+            registry_indexes[taxon] = _build_registry_feature_index(taxon, repo_root=repo_root)
+        index = registry_indexes[taxon]
+        return lambda symbol: index.get(symbol.lower())
+
+    problems: list[str] = []
+    with tempfile.TemporaryDirectory(prefix="a4b_recompute_") as td:
+        for tbl in doc["tables"]:
+            tid = tbl["table_id"]
+            name = tbl["source"]["supplement_filename"]
+            try:
+                member = read_supplement_member(package, name)
+            except DataTableError as exc:
+                problems.append(f"table {tid}: {exc}")
+                continue
+            file_sha = _sha256_bytes(member)
+            if file_sha != tbl["input"]["sha256"] or len(member) != tbl["input"]["bytes"]:
+                problems.append(f"table {tid}: the authors' file does not match the declared input hash")
+                continue
+            path = Path(td) / name
+            path.write_bytes(member)
+            emitted: list[dict[str, Any]] = []
+            try:
+                rec = ingest_table(
+                    tbl, path, claim_evidence=tbl["claim_evidence"],
+                    feature_map=_feature_map_for(tbl["taxon"]), repo_root=repo_root, emitted_out=emitted,
+                )
+            except DataTableError as exc:
+                problems.append(f"table {tid}: recomputation failed: {str(exc)[:200]}")
+                continue
+            path.unlink()
+            for section in ("input", "output_fingerprint", "exclusions_summary"):
+                if rec[section] != tbl[section]:
+                    problems.append(f"table {tid}: recomputed {section} differs from the declared one")
+            problems.extend(_claim_row_problems(tid, tbl["claim_evidence"], emitted))
+            fp = rec["output_fingerprint"]
+            out["tables"].append({
+                "table_id": tid,
+                "input_sha256": rec["input"]["sha256"],
+                "output_sha256": fp["sha256"],
+                "claim_evidence_sha256": fp["claim_evidence_sha256"],
+                "top_unclaimed_sha256": fp["top_unclaimed_sha256"],
+                "holder_proof": holder_proof(member, holder_id),
+            })
+    if problems:
+        return _end("fail", *problems[:20])
+    return _end("ok")
 
 
 def runtime_environment_info() -> dict[str, str | None]:

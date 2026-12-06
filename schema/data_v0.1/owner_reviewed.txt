@@ -1,0 +1,5 @@
+# Folders whose data.yaml reached main by owner review, not by gate recomputation.
+# With the gate's data switch on, every other data.yaml on main was recomputed at merge time.
+papers/PMC1147/PMC11474080
+papers/PMC4041/PMC4041451
+papers/PMC9396/PMC9396789

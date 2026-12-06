@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+import io
 import json
 from pathlib import Path
 import socket
 import subprocess
 import sys
+import tempfile
 from typing import Any
+import zipfile
 
 import pytest
 import yaml
@@ -21,6 +24,7 @@ from a4b.data_tables import (  # noqa: E402
     DATA_SCHEMA_VERSION,
     canonical_json_sha256,
     ingest_table,
+    recompute_data_dir,
     reproduce_data_entry,
 )
 
@@ -30,11 +34,44 @@ FOLDER = f"papers/{SHARD}/{PMCID}"
 SHA_A = "a" * 40
 SHA_B = "b" * 40
 SYNTHETIC_FEATURE_MAP = {f"GENE{i}": f"MGI:{i:07d}" for i in range(1, 20)}
+SUPPLEMENT_NAME = "TableS1.tsv"
+SUPPLEMENT_TEXT = "gene\tlog2FoldChange\tlfcSE\tpvalue\tpadj\nGENE1\t1.42\t0.21\t1.2e-11\t4.5e-8\n"
+
+
+def supplement_package(files: dict[str, bytes] | None = None) -> bytes:
+    """A stand-in for the Europe PMC supplementary-files zip."""
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as zf:
+        for name, raw in (files or {SUPPLEMENT_NAME: SUPPLEMENT_TEXT.encode("utf-8")}).items():
+            zf.writestr(name, raw)
+    return buf.getvalue()
+
+
+def make_recomputer(package: bytes | None = None):
+    """A gate recomputer that runs `recompute_data_dir` in-process against a stub package (no network)."""
+    def recomputer(repo_root: Path, data_bytes: bytes, holder_id: int) -> dict[str, Any]:
+        with tempfile.TemporaryDirectory() as td:
+            (Path(td) / "data.yaml").write_bytes(data_bytes)
+            return recompute_data_dir(
+                td, holder_id, fetcher=lambda pid: package or supplement_package(),
+                feature_map=SYNTHETIC_FEATURE_MAP, repo_root=REPO_ROOT,
+            )
+    return recomputer
 
 
 @pytest.fixture(autouse=True)
 def data_auto_merge_on(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(gate, "DATA_AUTO_MERGE", True)
+    monkeypatch.setattr(gate, "REPRODUCTION_AUTO_MERGE", True)
+    monkeypatch.setattr(gate, "DATA_RECOMPUTER", make_recomputer())
+    real_run_merge = gate.run_merge
+
+    def run_merge_after_recompute(api: Any, repo_root: Path, pr: int, sha: str, event: str, **kw: Any) -> Any:
+        kw.setdefault("recomputed_sha", sha)
+        kw.setdefault("recomputed_blob", gate._main_data_blob(repo_root, FOLDER))
+        return real_run_merge(api, repo_root, pr, sha, event, **kw)
+
+    monkeypatch.setattr(gate, "run_merge", run_merge_after_recompute)
 
 
 @pytest.fixture(autouse=True)
@@ -119,10 +156,7 @@ def _sample_data_bytes(
     tamper_output: bool = False,
 ) -> tuple[bytes, Path]:
     tsv_path = tmp_path / f"{pmcid}_TableS1.tsv"
-    tsv_path.write_text(
-        "gene\tlog2FoldChange\tlfcSE\tpvalue\tpadj\nGENE1\t1.42\t0.21\t1.2e-11\t4.5e-8\n",
-        encoding="utf-8",
-    )
+    tsv_path.write_text(SUPPLEMENT_TEXT, encoding="utf-8")
     spec = {
         "table_id": "TableS1_DE",
         "context_id": "CTX_DEMO",
@@ -131,7 +165,7 @@ def _sample_data_bytes(
         "feature_namespace": "gene_symbol",
         "source": {
             "kind": "pmc_supplement",
-            "source_uri": "https://pmc.ncbi.nlm.nih.gov/articles/instance/9876543/bin/TableS1.tsv",
+            "source_uri": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9876543/supplementaryFiles",
             "supplement_filename": "TableS1.tsv",
             "repository": None,
             "accession": None,
@@ -381,7 +415,7 @@ def test_new_with_data_auto_merges_and_verifies_exact_paths(tmp_path: Path) -> N
 
 
 @pytest.mark.parametrize("main_schema", ["0.2", "0.3"])
-def test_data_add_on_v02_and_v03_paper_auto_merges_without_paper_author_approval(
+def test_data_add_on_v02_and_v03_paper_auto_merges_for_the_paper_contributor_only(
     tmp_path: Path, main_schema: str
 ) -> None:
     repo = _init_repo_with_main(tmp_path / f"repo_{main_schema}")
@@ -391,26 +425,34 @@ def test_data_add_on_v02_and_v03_paper_auto_merges_without_paper_author_approval
         (repo / FOLDER / k).write_bytes(v)
     _git(repo, "add", "-A")
     _git(repo, "commit", "-qm", f"Add paper {PMCID} ({main_schema})")
+    add_sha = _git(repo, "rev-parse", "HEAD")
+    commit_pulls = {add_sha: [{
+        "number": 1, "merged_at": "2026-12-04T00:00:00Z", "merge_commit_sha": add_sha,
+        "user": {"login": "alice-bio", "id": 1001},
+    }]}
 
-    # User B (bob-data, 2002) adds data.yaml to Alice's paper without Alice's approval
-    data_bytes, _ = _sample_data_bytes(tmp_path, contributor="Bob-Data", contributor_id=2002)
-    remote, head_sha, shas = _make_bare_pr_remote(tmp_path, repo, 11, {f"{FOLDER}/data.yaml": data_bytes})
-    files = [{"filename": f"{FOLDER}/data.yaml", "status": "added", "sha": shas[f"{FOLDER}/data.yaml"]}]
-    pr = {
-        "number": 11, "state": "open", "draft": False, "base": {"ref": "main"}, "head": {"sha": head_sha},
-        "user": {"login": "bob-data", "id": 2002}, "changed_files": 1, "body": f"Paper: {PMCID}\n",
-    }
-    api = FakeGitHubAPI(pr=pr, files=files)
-    out = gate.run_check(
-        api, repo, 11, "pull_request_target",
-        expected_sha=head_sha, remote_url=remote, allow_local_remote=True, stage_runner=_fake_stage_with_data,
-    )
-    assert out is not None and out["verdict"] == "merge"
-    assert gate.decode_summary(out["summary_b64"])["mode"] == "data_add"
-
-    m_out = gate.run_merge(api, repo, 11, head_sha, "pull_request_target", remote_url=remote, allow_local_remote=True)
-    assert m_out == {"merged": "true", "pages_dispatched": "true"}
-    assert api.merged_calls[0]["title"] == f"Add data for {PMCID} (#11)"
+    for pr_number, login, uid, expected in ((11, "bob-data", 2002, "flag"), (12, "alice-bio", 1001, "merge")):
+        data_bytes, _ = _sample_data_bytes(tmp_path, contributor=login, contributor_id=uid)
+        remote, head_sha, shas = _make_bare_pr_remote(tmp_path, repo, pr_number, {f"{FOLDER}/data.yaml": data_bytes})
+        files = [{"filename": f"{FOLDER}/data.yaml", "status": "added", "sha": shas[f"{FOLDER}/data.yaml"]}]
+        pr = {
+            "number": pr_number, "state": "open", "draft": False, "base": {"ref": "main"}, "head": {"sha": head_sha},
+            "user": {"login": login, "id": uid}, "changed_files": 1, "body": f"Paper: {PMCID}\n",
+        }
+        api = FakeGitHubAPI(pr=pr, files=files, commit_pulls=commit_pulls)
+        out = gate.run_check(
+            api, repo, pr_number, "pull_request_target",
+            expected_sha=head_sha, remote_url=remote, allow_local_remote=True, stage_runner=_fake_stage_with_data,
+        )
+        assert out is not None and out["verdict"] == expected
+        if expected == "flag":
+            with pytest.raises(gate.GateError, match="only by the paper's contributor"):
+                gate.run_merge(api, repo, pr_number, head_sha, "pull_request_target", remote_url=remote, allow_local_remote=True)
+            continue
+        assert gate.decode_summary(out["summary_b64"])["mode"] == "data_add"
+        m_out = gate.run_merge(api, repo, pr_number, head_sha, "pull_request_target", remote_url=remote, allow_local_remote=True)
+        assert m_out == {"merged": "true", "pages_dispatched": "true"}
+        assert api.merged_calls[0]["title"] == f"Add data for {PMCID} (#{pr_number})"
 
 
 def test_data_edit_own_suggestion_approval_and_takeover_resistance(tmp_path: Path) -> None:
@@ -552,9 +594,9 @@ def test_replaceable_junk_routes_to_flag_and_never_auto_merges(tmp_path: Path) -
         expected_sha=sha_fix, remote_url=r_fix, allow_local_remote=True, stage_runner=_fake_stage_with_data,
     )
     assert out is not None and out["verdict"] == "flag"
-    assert any("replaceable_junk" in r for r in gate.decode_summary(out["summary_b64"])["reasons"])
+    assert any("has reproduction receipts" in r for r in gate.decode_summary(out["summary_b64"])["reasons"])
 
-    with pytest.raises(gate.GateError, match="altered provenance"):
+    with pytest.raises(gate.GateError, match="classification is 'flag'"):
         gate.run_merge(api_fix, repo, 25, sha_fix, "pull_request_target", remote_url=r_fix, allow_local_remote=True)
 
 
@@ -650,6 +692,12 @@ def test_reproduction_add_allows_paper_author_for_other_data_and_blocks_self_rep
 # ---------------------------------------------------------------------------
 
 
+def _as_data_edit(repo: Path, entry: dict[str, Any]) -> gate.FileClassification:
+    """The folder holds receipts, so classification flags a data edit; the blob checks are exercised on the data_edit form."""
+    assert gate.classify_pr_files([entry], 1, repo).kind == "flag"
+    return gate.FileClassification("data_edit", pmcid=PMCID, shard=SHARD, folder=FOLDER, files_by_name={"data.yaml": entry})
+
+
 def test_reproduction_and_data_path_and_mode_attacks_refused(tmp_path: Path) -> None:
     repo = _init_repo_with_main(tmp_path / "repo")
     core = _sample_core_blobs(contributor="alice-bio")
@@ -709,21 +757,21 @@ def test_reproduction_and_data_path_and_mode_attacks_refused(tmp_path: Path) -> 
     r_sym, sha_sym, shas_sym = _make_bare_pr_remote(
         tmp_path, repo, 40, {}, symlinks={f"{FOLDER}/data.yaml": "/etc/passwd"}
     )
-    cls_edit = gate.classify_pr_files([{"filename": f"{FOLDER}/data.yaml", "status": "modified", "sha": shas_sym[f"{FOLDER}/data.yaml"]}], 1, repo)
+    cls_edit = _as_data_edit(repo, {"filename": f"{FOLDER}/data.yaml", "status": "modified", "sha": shas_sym[f"{FOLDER}/data.yaml"]})
     got, probs = gate.fetch_and_verify_blobs(r_sym, 40, sha_sym, cls_edit, repo, allow_local_remote=True)
     assert got is None and any("100644" in p for p in probs)
 
     r_exe, sha_exe, shas_exe = _make_bare_pr_remote(
         tmp_path, repo, 41, {f"{FOLDER}/data.yaml": data_bytes + b"# exe\n"}, executables={f"{FOLDER}/data.yaml"}
     )
-    cls_exe = gate.classify_pr_files([{"filename": f"{FOLDER}/data.yaml", "status": "modified", "sha": shas_exe[f"{FOLDER}/data.yaml"]}], 1, repo)
+    cls_exe = _as_data_edit(repo, {"filename": f"{FOLDER}/data.yaml", "status": "modified", "sha": shas_exe[f"{FOLDER}/data.yaml"]})
     got, probs = gate.fetch_and_verify_blobs(r_exe, 41, sha_exe, cls_exe, repo, allow_local_remote=True)
     assert got is None and any("100644" in p for p in probs)
 
     r_big_d, sha_big_d, shas_big_d = _make_bare_pr_remote(
         tmp_path, repo, 42, {f"{FOLDER}/data.yaml": b"#" * (gate.MAX_DATA_YAML_BYTES + 1)}
     )
-    cls_big_d = gate.classify_pr_files([{"filename": f"{FOLDER}/data.yaml", "status": "modified", "sha": shas_big_d[f"{FOLDER}/data.yaml"]}], 1, repo)
+    cls_big_d = _as_data_edit(repo, {"filename": f"{FOLDER}/data.yaml", "status": "modified", "sha": shas_big_d[f"{FOLDER}/data.yaml"]})
     got, probs = gate.fetch_and_verify_blobs(r_big_d, 42, sha_big_d, cls_big_d, repo, allow_local_remote=True)
     assert got is None and any(str(gate.MAX_DATA_YAML_BYTES) in p for p in probs)
 
@@ -849,6 +897,10 @@ def test_core_edit_orphaning_claim_routes_to_flag_and_post_merge_disallowed_file
     api_bad_pm = FakeGitHubAPI(
         pr=pr_da,
         files=files_da,
+        commit_pulls={add_sha: [{
+            "number": 1, "merged_at": "2026-12-04T00:00:00Z", "merge_commit_sha": add_sha,
+            "user": {"login": "bob-data", "id": 2002},
+        }]},
         commits_by_sha={
             bad_merge_sha: {
                 "sha": bad_merge_sha,

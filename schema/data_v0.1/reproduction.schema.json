@@ -126,7 +126,8 @@
               { "$ref": "#/$defs/sha256_hex" },
               { "type": "null" }
             ]
-          }
+          },
+          "holder_proof": { "$ref": "#/$defs/sha256_hex" }
         }
       }
     }

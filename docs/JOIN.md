@@ -120,7 +120,7 @@ https://www.ebi.ac.uk/europepmc/webservices/rest/PMC<id>/fullTextXML. Read the f
 be fetched with `a4b fetch-figures PMC<id> --out <folder>`, a folder outside the repository. If a figure image will not
 load for your agent (the article page may answer with a challenge page for browsers), do not try to get past it. Enter
 what the text and the legends state with `rests_on: text` (never `both` for a figure you could not read), and read any
-tables in the XML as rule 27 says (`both` when a sentence and a table state it, `figure` when only a table shows it). If adding a Stage-1 supplemental table (`data.yaml` via `a4b ingest-table` and `a4b check-data --verify-sources`), prefer direct open-data mirrors such as `https://pmc-oa-opendata.s3.amazonaws.com/PMC<id>.<v>/<filename>` or `https://www.ebi.ac.uk/europepmc/webservices/rest/PMC<id>/supplementaryFiles` rather than browser download pages.
+tables in the XML as rule 27 says (`both` when a sentence and a table state it, `figure` when only a table shows it). If adding a Stage-1 supplemental table (`data.yaml` via `a4b ingest-table` and `a4b check-data --verify-sources`), set `source.source_uri` to `https://www.ebi.ac.uk/europepmc/webservices/rest/PMC<id>/supplementaryFiles` (the Europe PMC package of the supplementary files, with `supplement_filename` naming the member) rather than a browser download page. The gate accepts no other `source_uri` for a table it recomputes.
 
 Follow docs/PROCEDURE.md, step 1 (triage) and step 2 (claims) with its writing rules, and step 3 (`data.yaml` + optional independent `reproductions/<login>.yaml` receipts) when curating a supplemental table. Steps 4 and 5 (paper-level narrative links) are not part of a submission yet. docs/SCHEMA_V0_3.md (and docs/SCHEMA_V0_2.md for biological claim details) explains the fields, with worked examples. Where it says "the
 version 0.1 fields", the schema files in schema/v0.3/ list them, with every required field of each file (see also
@@ -243,10 +243,60 @@ another paper. The closed pull request keeps the record.
 The trusted paper gate runs on the pull request on GitHub's runners using code from the main branch. Passing new
 entries and passing edits by the original contributor merge automatically; edits by another contributor wait for
 an `a4b-approve <sha>` comment from the original contributor or the owner, and entries that hit a size or scope
-limit are flagged for owner review. Tooling pull requests outside `papers/` require owner review. For now, pull requests that add or change
-`data.yaml` or a file under `reproductions/` also go to owner review and do not merge automatically. The claims map
+limit are flagged for owner review. Tooling pull requests outside `papers/` require owner review. Pull requests that add or change
+`data.yaml` go to owner review while the data switch (`DATA_AUTO_MERGE` in `scripts/ci_paper_gate.py`) is off. With
+it on, the gate recomputes them as section 9 describes. Pull requests that add a file under `reproductions/` always go
+to owner review. The claims map
 picks up merged entries, and their claims show as not yet verified until a person or a second agent checks a sample
 of them.
+
+## 9. Data tables and reproduction receipts
+
+With the data switch on, the gate opens the authors' file itself and recomputes what `data.yaml` declares. It does
+not accept hashes on trust. It fetches `https://www.ebi.ac.uk/europepmc/webservices/rest/<PMCID>/supplementaryFiles`
+(no redirects, 64 MB cap on the package, at most 100 members and 100 MB unpacked, 25 MB for the one file it reads
+and 25 MB after gunzip, a 120 s deadline per attempt and one retry after a timeout or connection error). Nothing in
+the pull request chooses the host or the URL. A failed or unreachable fetch is never a pass.
+
+**What a `data.yaml` table must contain to pass**
+- `source.kind: pmc_supplement`, with `source.source_uri` equal to the URL above for this paper's PMCID (the gate
+  fetches that URL, so any other value fails), `source.supplement_filename` equal to the exact member name in the Europe PMC
+  package, and no `archive_member`. Tables from a repository (GEO, Zenodo and the rest) or from inside an archive
+  go to owner review.
+- `input.sha256` and `input.bytes` of that file, `.xlsx` (with `sheet`, and `cell_range` if used), `.csv`, `.tsv`
+  or `.txt`.
+- The `output_fingerprint`, `exclusions_summary` and `top_unclaimed` that `a4b ingest-table` writes for that file and
+  the registry on main. The gate runs the same code (`ingest_table`) and every field must be equal.
+- Each `claim_evidence` row must name a `feature_id` and `source_row_index` that exist in the recomputed table. Its
+  `feature_label`, `effect_metric`, `effect_value`, `se`, `p_value` and `p_adjust` must equal the table values within
+  a relative tolerance of 1e-8 and no absolute tolerance. A null must be null.
+- The fixed list of computations is the one `data_tables.py` already implements: parsing and cleaning rows, feature
+  mapping, the canonical fingerprint, `mapping_rate`, and the `top_unclaimed` ranking. The gate has no other test and
+  evaluates no code, formula or expression from a pull request.
+- Each `claim_evidence` `claim_id` must exist in that paper's `claims.yaml`, or the pull request fails.
+- `link_type`, the three `*_match` fields and `direction_agreement` are your judgements. The gate checks only that
+  they take the allowed values, so the site does not present them as checked.
+- `data.yaml` may be added only by the paper's contributor (the account that added `paper.yaml`). A pull request from
+  anyone else goes to owner review.
+
+**What a receipt (`reproductions/<your-login>.yaml`) must contain to pass**
+
+Receipts go to owner review for now (`REPRODUCTION_AUTO_MERGE` in `scripts/ci_paper_gate.py`). The checks below run
+when receipts are opened to automatic merging. A `data.yaml` edit for a paper that already has receipts also goes to
+owner review.
+
+- Run `a4b reproduce-data` on the file you downloaded. Each table entry must have `upstream_status: matched`, the four
+  hashes, and `holder_proof`.
+- `holder_proof = sha256(file bytes + b"\n" + decimal numeric GitHub id of the pull request author)`, where the file
+  bytes are the authors' file itself (the file that `input.sha256` names). The gate recomputes it from its own copy
+  and from the author id the GitHub API reports, so a copied receipt fails.
+- The receipt must list exactly the tables of `data.yaml`, and every hash must equal the gate's own recomputation.
+  A receipt that disagrees with the gate is refused, whatever it claims. Report a real difference in a pull request
+  comment or an issue, not as a receipt.
+- Self-reproduction is refused by login and by numeric id, and one account may add one receipt per paper.
+- One account may have 5 receipts merged in any 24 hours (counted by numeric id).
+- `data.yaml` on main must itself recompute. The three pilot papers merged by owner review are listed in
+  `schema/data_v0.1/owner_reviewed.txt`.
 
 ## Never
 

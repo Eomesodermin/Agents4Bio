@@ -291,6 +291,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     p_ckd.add_argument("--json", action="store_true", help="Print JSON output")
 
+    p_rcd = sub.add_parser(
+        "recompute-data",
+        help="Gate-side recomputation of data.yaml from the Europe PMC copy of the authors' files (prints JSON)",
+    )
+    p_rcd.add_argument("paper_dir", help="Directory containing data.yaml")
+    p_rcd.add_argument("--holder-id", type=int, required=True, help="Numeric GitHub user ID bound into holder_proof")
+
     p_rpd = sub.add_parser(
         "reproduce-data",
         help="Re-run Stage 1 declarative ingest for a paper's data.yaml and write reproductions/<login>.yaml",
@@ -307,7 +314,7 @@ def main(argv: list[str] | None = None) -> int:
         metavar="TABLE_ID=PATH",
         help="Local table file for a table_id (may be repeated)",
     )
-    p_rpd.add_argument("--fetch", action="store_true", help="Fetch missing tables from allowlisted source_uri")
+    p_rpd.add_argument("--fetch", action="store_true", help="Fetch missing tables the way the gate does (Europe PMC supplementary files for pmc_supplement, else the allowlisted source_uri)")
     p_rpd.add_argument("--dry-run", action="store_true", help="Compute receipt without writing to reproductions/")
 
     args = parser.parse_args(argv)
@@ -570,6 +577,13 @@ def _dispatch(args: argparse.Namespace) -> int:
         if res.get("not_checked"):
             return 2
         return 0 if res["passed"] else 1
+
+    if args.cmd == "recompute-data":
+        from a4b.data_tables import recompute_data_dir
+
+        res = recompute_data_dir(args.paper_dir, args.holder_id)
+        print(json.dumps(res, indent=2))
+        return 0 if res["status"] == "ok" else 1
 
     if args.cmd == "reproduce-data":
         from a4b.data_tables import DataTableError, reproduce_data_entry

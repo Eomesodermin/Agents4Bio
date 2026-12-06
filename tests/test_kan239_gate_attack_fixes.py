@@ -23,6 +23,7 @@ from test_kan199_data_gate import (  # noqa: E402
     FakeGitHubAPI as DataFakeAPI,
     _fake_stage_with_data,
     _make_bare_pr_remote,
+    make_recomputer,
     _sample_core_blobs,
     _sample_data_bytes,
     _sample_repro_bytes,
@@ -241,9 +242,11 @@ def _data_scenario(tmp_path: Path, kind: str) -> tuple[Path, str, str, DataFakeA
             (repo / FOLDER / k).write_bytes(v)
         _git(repo, "add", "-A")
         _git(repo, "commit", "-qm", "Add paper")
-        data_bytes, _ = _sample_data_bytes(tmp_path, contributor="bob-data", contributor_id=2002)
+        add_sha = _git(repo, "rev-parse", "HEAD")
+        commit_pulls = {add_sha: [{"number": 1, "merged_at": "2026-12-04T00:00:00Z", "merge_commit_sha": add_sha, "user": {"login": "alice-bio", "id": 1001}}]}
+        data_bytes, _ = _sample_data_bytes(tmp_path, contributor="alice-bio", contributor_id=1001)
         pr_files = {f"{FOLDER}/data.yaml": data_bytes}
-        author = {"login": "bob-data", "id": 2002}
+        author = {"login": "alice-bio", "id": 1001}
     elif kind == "paper_and_data":
         data_bytes, _ = _sample_data_bytes(tmp_path, contributor="alice-bio", contributor_id=1001)
         pr_files = {f"{FOLDER}/{k}": v for k, v in {**core, "data.yaml": data_bytes}.items()}
@@ -270,19 +273,22 @@ def _data_scenario(tmp_path: Path, kind: str) -> tuple[Path, str, str, DataFakeA
     return repo, remote, head_sha, DataFakeAPI(pr=pr, files=files, commit_pulls=commit_pulls)
 
 
-def test_data_auto_merge_is_off_by_default() -> None:
-    assert gate.DATA_AUTO_MERGE is False
+def test_data_auto_merge_switch_is_on() -> None:
+    assert gate.DATA_AUTO_MERGE is True
+    assert gate.REPRODUCTION_AUTO_MERGE is False
 
 
 @pytest.mark.parametrize("kind", ["data_only", "paper_and_data", "reproduction"])
-def test_data_prs_end_in_flag_and_merge_refuses(tmp_path: Path, kind: str) -> None:
+def test_data_prs_end_in_flag_and_merge_refuses(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, kind: str) -> None:
+    monkeypatch.setattr(gate, "DATA_AUTO_MERGE", False)
     repo, remote, head_sha, api = _data_scenario(tmp_path, kind)
     out = gate.run_check(
         api, repo, 50, "pull_request_target",
         expected_sha=head_sha, remote_url=remote, allow_local_remote=True, stage_runner=_fake_stage_with_data,
     )
     assert out is not None and out["verdict"] == "flag"
-    assert gate.decode_summary(out["summary_b64"])["reasons"] == ["data and reproduction files need owner review"]
+    expected = "reproduction receipts need owner review" if kind == "reproduction" else "data files need owner review"
+    assert gate.decode_summary(out["summary_b64"])["reasons"] == [expected]
     with pytest.raises(gate.GateError, match="classification is 'flag'"):
         gate.run_merge(api, repo, 50, head_sha, "pull_request_target", remote_url=remote, allow_local_remote=True)
     assert api.merged_calls == []
@@ -291,6 +297,8 @@ def test_data_prs_end_in_flag_and_merge_refuses(tmp_path: Path, kind: str) -> No
 @pytest.mark.parametrize("kind", ["data_only", "paper_and_data", "reproduction"])
 def test_data_prs_merge_only_when_constant_is_true(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, kind: str) -> None:
     monkeypatch.setattr(gate, "DATA_AUTO_MERGE", True)
+    monkeypatch.setattr(gate, "REPRODUCTION_AUTO_MERGE", True)
+    monkeypatch.setattr(gate, "DATA_RECOMPUTER", make_recomputer())
     repo, remote, head_sha, api = _data_scenario(tmp_path, kind)
     out = gate.run_check(
         api, repo, 50, "pull_request_target",

@@ -4,6 +4,7 @@
 Subcommands:
   preflight  Stdlib-only early filter for issue_comment approval events.
   check      Full trusted paper check (runs in `gate` job on code from main).
+  recompute  Read-only re-fetch and recomputation of data.yaml before merge (data pull requests only).
   merge      Stdlib + git only re-verification, squash merge, and Pages dispatch.
   report     Stdlib-only label update and hardened sticky comment.
 """
@@ -46,7 +47,13 @@ MAX_YAML_DEPTH = 12
 MAX_PR_FILES = 3_000
 MAX_PR_COMMITS = 50
 MERGE_VERIFY_ATTEMPTS = 3
-DATA_AUTO_MERGE = False
+DATA_AUTO_MERGE = True
+REPRODUCTION_AUTO_MERGE = False
+DATA_KINDS = ("new_with_data", "data_add", "data_edit", "reproduction_add")
+DATA_RECEIPT_CAP_PER_DAY = 5
+DATA_RECEIPT_WINDOW_HOURS = 24
+MAX_RECEIPTS_SCANNED = 500
+RECOMPUTE_TIMEOUT_S = 360
 MAX_SUMMARY_B64_BYTES = 32_768
 MAX_COMMENT_CHARS = 60_000
 CHECK_PAPER_TIMEOUT_S = 120
@@ -206,7 +213,10 @@ def validate_output_token(key: str, value: str) -> str:
     elif key == "summary_b64":
         if len(value) > MAX_SUMMARY_B64_BYTES or not B64_RE.fullmatch(value):
             raise GateError("invalid summary_b64 output token")
-    elif key in ("proceed", "merged", "pages_dispatched"):
+    elif key in ("recomputed_sha", "recomputed_blob"):
+        if value != "" and not SHA_RE.fullmatch(value):
+            raise GateError(f"invalid {key} token: {value!r}")
+    elif key in ("proceed", "merged", "pages_dispatched", "has_data"):
         if value not in ("true", "false"):
             raise GateError(f"invalid boolean token for {key!r}: {value!r}")
     elif key == "merge_status":
@@ -510,10 +520,15 @@ def classify_pr_files(
     if flag_reasons:
         return FileClassification("flag", pmcid=pmcid, shard=shard, folder=rel_folder, reasons=flag_reasons)
 
-    if not DATA_AUTO_MERGE and any(name == "data.yaml" or name.startswith("reproductions/") for name in by_name):
+    if any(name.startswith("reproductions/") for name in by_name) and not REPRODUCTION_AUTO_MERGE:
         return FileClassification(
             "flag", pmcid=pmcid, shard=shard, folder=rel_folder,
-            reasons=["data and reproduction files need owner review"],
+            reasons=["reproduction receipts need owner review"],
+        )
+    if not DATA_AUTO_MERGE and "data.yaml" in by_name:
+        return FileClassification(
+            "flag", pmcid=pmcid, shard=shard, folder=rel_folder,
+            reasons=["data files need owner review"],
         )
 
     folder_dir = repo_root / rel_folder
@@ -579,6 +594,11 @@ def classify_pr_files(
                 return FileClassification(
                     "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
                     reasons=[f"data edit target {rel_folder}/data.yaml does not exist on main"],
+                )
+            if (folder_dir / "reproductions").exists():
+                return FileClassification(
+                    "flag", pmcid=pmcid, shard=shard, folder=rel_folder,
+                    reasons=[f"{rel_folder} has reproduction receipts; a data edit needs owner review"],
                 )
             return FileClassification("data_edit", pmcid=pmcid, shard=shard, folder=rel_folder, files_by_name=by_name)
 
@@ -1621,6 +1641,27 @@ def run_preflight(api: GitHubAPI, pr_number: int, comment_id: int) -> bool:
     return ok
 
 
+def _stage_env(repo_root: Path) -> dict[str, str]:
+    allowed_env_keys = (
+        "PATH",
+        "HOME",
+        "LANG",
+        "LC_ALL",
+        "LC_CTYPE",
+        "TMPDIR",
+        "TEMP",
+        "TMP",
+        "SSL_CERT_FILE",
+        "SSL_CERT_DIR",
+        "REQUESTS_CA_BUNDLE",
+    )
+    env = {k: os.environ[k] for k in allowed_env_keys if k in os.environ}
+    src_dir = repo_root / "src"
+    if src_dir.is_dir():
+        env["PYTHONPATH"] = str(src_dir)
+    return env
+
+
 def _stage_and_check_entry(
     repo_root: Path,
     classification: FileClassification,
@@ -1668,23 +1709,7 @@ def _stage_and_check_entry(
             for name in ENTRY_FILES:
                 (target_dir / name).write_bytes(raw_blobs[name])
 
-            allowed_env_keys = (
-                "PATH",
-                "HOME",
-                "LANG",
-                "LC_ALL",
-                "LC_CTYPE",
-                "TMPDIR",
-                "TEMP",
-                "TMP",
-                "SSL_CERT_FILE",
-                "SSL_CERT_DIR",
-                "REQUESTS_CA_BUNDLE",
-            )
-            env = {k: os.environ[k] for k in allowed_env_keys if k in os.environ}
-            src_dir = repo_root / "src"
-            if src_dir.is_dir():
-                env["PYTHONPATH"] = str(src_dir)
+            env = _stage_env(repo_root)
 
             # 1. a4b check-paper --verify-licence --json (core-touching classes only; stage before data.yaml)
             cp_out: dict[str, Any] = {}
@@ -1910,6 +1935,122 @@ def _main_data_is_replaceable_junk(repo_root: Path, folder: str) -> bool:
     )
 
 
+def _main_data_blob(repo_root: Path, folder: str) -> str:
+    proc = _git(repo_root, "rev-parse", "--verify", "-q", f"HEAD:{folder}/data.yaml", check=False)
+    blob = proc.stdout.decode("ascii", errors="replace").strip() if proc.returncode == 0 else ""
+    return blob if SHA_RE.fullmatch(blob) else ""
+
+
+def count_receipts_by_id(repo_root: Path, holder_id: int) -> int:
+    """Count reproductions/*.yaml files added to main in the last day whose contributor_id is `holder_id`."""
+    proc = _git(
+        repo_root, "log", f"--since={DATA_RECEIPT_WINDOW_HOURS} hours ago", "--diff-filter=A", "--name-only",
+        "--format=@%H", "--", "papers",
+    )
+    commit = ""
+    receipts: list[tuple[str, str]] = []
+    for line in proc.stdout.decode("utf-8", errors="replace").splitlines():
+        if line.startswith("@") and SHA_RE.fullmatch(line[1:]):
+            commit = line[1:]
+        elif commit and REPRO_PATH_RE.fullmatch(line):
+            receipts.append((commit, line))
+    if len(receipts) > MAX_RECEIPTS_SCANNED:
+        raise GateError(f"{len(receipts)} receipts were added to main in {DATA_RECEIPT_WINDOW_HOURS} h; too many to count")
+    count = 0
+    for commit, rel in receipts:
+        blob = _git(repo_root, "show", f"{commit}:{rel}").stdout.decode("utf-8")
+        if extract_data_provenance_stdlib(blob)["contributor_id"] == holder_id:
+            count += 1
+    return count
+
+
+def _receipt_cap_problem(repo_root: Path, holder_id: int) -> str | None:
+    if count_receipts_by_id(repo_root, holder_id) >= DATA_RECEIPT_CAP_PER_DAY:
+        return (
+            f"reproduction cap reached: contributor id {holder_id} already has {DATA_RECEIPT_CAP_PER_DAY} "
+            f"receipts merged in the last {DATA_RECEIPT_WINDOW_HOURS} h"
+        )
+    return None
+
+
+def _subprocess_data_recomputer(repo_root: Path, data_bytes: bytes, holder_id: int) -> dict[str, Any]:
+    """Run `a4b recompute-data` in a token-free isolated child and return its parsed JSON result."""
+    with tempfile.TemporaryDirectory(prefix="a4b_recompute_") as td:
+        (Path(td) / "data.yaml").write_bytes(data_bytes)
+        try:
+            proc = subprocess.run(
+                [sys.executable, "-I", "-m", "a4b.cli", "recompute-data", td, "--holder-id", str(holder_id)],
+                capture_output=True,
+                text=True,
+                timeout=RECOMPUTE_TIMEOUT_S,
+                env=_stage_env(repo_root),
+                cwd=str(repo_root),
+            )
+        except subprocess.TimeoutExpired:
+            return {"status": "not_checked", "reasons": [f"data recomputation timed out after {RECOMPUTE_TIMEOUT_S}s"]}
+    try:
+        res = json.loads(proc.stdout)
+    except ValueError:
+        res = None
+    if not isinstance(res, dict) or res.get("status") not in ("ok", "fail", "flag", "not_checked"):
+        return {"status": "fail", "reasons": [f"data recomputation did not produce a result (exit code {proc.returncode})"]}
+    return res
+
+
+DATA_RECOMPUTER = _subprocess_data_recomputer
+
+
+def _receipt_problems(receipt: Any, recomputed_tables: list[dict[str, Any]]) -> list[str]:
+    mine = {t["table_id"]: t for t in recomputed_tables}
+    got = receipt.get("tables") if isinstance(receipt, dict) else None
+    if not isinstance(got, list) or not all(isinstance(t, dict) for t in got):
+        return ["receipt tables must be a list of mappings"]
+    ids = [t.get("table_id") for t in got]
+    if len(set(ids)) != len(ids) or set(ids) != set(mine):
+        return ["receipt must list exactly the tables of data.yaml, each once"]
+    problems: list[str] = []
+    for t in got:
+        want = mine[t["table_id"]]
+        where = f"receipt table {t['table_id']}"
+        if t.get("upstream_status") != "matched" or t.get("status", "match") != "match":
+            problems.append(f"{where}: status disagrees with the gate's recomputation (the gate fetched the authors' file and it matched)")
+        for key in ("input_sha256", "output_sha256", "claim_evidence_sha256", "top_unclaimed_sha256"):
+            if t.get(key) != want[key]:
+                problems.append(f"{where}: {key} disagrees with the gate's recomputation")
+        if t.get("holder_proof") != want["holder_proof"]:
+            problems.append(f"{where}: holder_proof is missing or is not sha256(file bytes + LF + the pull request author's numeric id)")
+    return problems
+
+
+def _recompute_pr_data(
+    cls: FileClassification,
+    raw_blobs: dict[str, bytes],
+    repo_root: Path,
+    author_id: int,
+    recomputer: Any,
+) -> tuple[list[str], list[str], bool]:
+    """Recompute the data a pull request would put on main. Returns (problems, flag_reasons, not_checked)."""
+    receipt_rel = next(iter(cls.files_by_name)) if cls.kind == "reproduction_add" else None
+    data_bytes = (repo_root / cls.folder / "data.yaml").read_bytes() if receipt_rel else raw_blobs["data.yaml"]
+    res = recomputer(repo_root, data_bytes, author_id)
+    reasons = [str(r) for r in res.get("reasons") or []]
+    if res["status"] == "not_checked":
+        return [f"not checked: {'; '.join(reasons)}"], [], True
+    if res["status"] == "flag":
+        return [], reasons, False
+    if res["status"] != "ok":
+        return reasons or ["data recomputation failed"], [], False
+    if res.get("paper_id") != cls.pmcid:
+        return [f"data.yaml paper_id {res.get('paper_id')!r} must equal {cls.pmcid!r}"], [], False
+    if receipt_rel is None:
+        return [], [], False
+    import yaml
+    from a4b.paper_check_v02 import _NoAliasLoader
+
+    receipt = yaml.load(raw_blobs[receipt_rel].decode("utf-8"), Loader=_NoAliasLoader)
+    return _receipt_problems(receipt, res["tables"]), [], False
+
+
 def run_check(
     api: GitHubAPI,
     repo_root: Path,
@@ -1935,13 +2076,16 @@ def run_check(
 
     body_hash = compute_body_hash(pr.get("body"))
 
-    def result(verdict: str, pmcid: str, reasons: list[str], mode: str = "entry", **extra: Any) -> dict[str, str]:
+    def result(
+        verdict: str, pmcid: str, reasons: list[str], mode: str = "entry", has_data: bool = False, **extra: Any
+    ) -> dict[str, str]:
         summary = {"verdict": verdict, "mode": mode, "pmcid": pmcid, "reasons": reasons, "body_hash": body_hash, **extra}
         return {
             "verdict": verdict,
             "checked_sha": head_sha,
             "pmcid": pmcid,
             "summary_b64": encode_summary(summary),
+            "has_data": "true" if has_data else "false",
         }
 
     base_ref = (pr.get("base") or {}).get("ref")
@@ -2025,6 +2169,15 @@ def run_check(
     elif event == "issue_comment":
         # new, new_with_data, data_add, and reproduction_add are never approved via issue_comment.
         return None
+
+    if cls.kind == "data_add":
+        paper_owner_id = lookup_original_contributor_id(api, repo_root, cls.folder)
+        if paper_owner_id is None or author_id != paper_owner_id:
+            return result(
+                "flag", cls.pmcid,
+                ["data.yaml may be added automatically only by the paper's contributor; owner review"],
+                mode=cls.kind,
+            )
 
     if cls.kind == "reproduction_add":
         repro_rel = next(iter(cls.files_by_name))
@@ -2237,11 +2390,36 @@ def run_check(
     if meta_problems:
         return result("fail", cls.pmcid, meta_problems, mode="suggestion" if is_suggestion else cls.kind)
 
+    recompute_flags: list[str] = []
+    if cls.kind in DATA_KINDS:
+        if cls.kind == "reproduction_add":
+            cap_problem = _receipt_cap_problem(repo_root, author_id)
+            if cap_problem:
+                return result("fail", cls.pmcid, [cap_problem], mode=cls.kind)
+        rc_problems, recompute_flags, rc_not_checked = _recompute_pr_data(
+            cls, raw_blobs, repo_root, author_id, DATA_RECOMPUTER,
+        )
+        if rc_problems:
+            return result(
+                "fail", cls.pmcid, rc_problems, mode="suggestion" if is_suggestion else cls.kind,
+                not_checked=rc_not_checked,
+            )
+
+    if cls.kind in ("new_with_data", "data_add", "data_edit"):
+        orphaned = ((stage_out or {}).get("check_data") or {}).get("orphaned_claims") or []
+        if orphaned:
+            claim_ids = sorted({str(o.get("claim_id") or "") for o in orphaned if isinstance(o, dict)})
+            return result(
+                "fail", cls.pmcid, [f"claim_evidence names claim_id(s) not in claims.yaml: {', '.join(claim_ids)}"],
+                mode="suggestion" if is_suggestion else cls.kind,
+            )
+
     # Soft limits, orphaned claims, replaceable_junk replacement, & body rules -> flag
     flag_reasons = (
         check_soft_limits(raw_blobs, docs, classification=cls)
         + check_body_rules(pr.get("body"), cls.pmcid)
         + replaceable_junk_reasons
+        + recompute_flags
     )
     if cls.kind == "edit" and "claims.yaml" in cls.files_by_name and "data.yaml" in raw_blobs:
         cd_out = (stage_out or {}).get("check_data") or {}
@@ -2258,7 +2436,7 @@ def run_check(
         return result("flag", cls.pmcid, flag_reasons, mode=mode)
     if is_suggestion and not approved_by_comment:
         return result("suggest", cls.pmcid, ["passed all checks; awaiting contributor or owner approval"], mode="suggestion")
-    return result("merge", cls.pmcid, [], mode=mode)
+    return result("merge", cls.pmcid, [], mode=mode, has_data=cls.kind in DATA_KINDS)
 
 
 def refresh_main_checkout(repo_root: Path, remote_url: str, *, allow_local_remote: bool = False) -> None:
@@ -2289,6 +2467,9 @@ def _verify_for_merge(
     allow_local_remote: bool = False,
     owner_login: str | None = None,
     refresh_main: bool = False,
+    recomputed_sha: str | None = None,
+    recomputed_blob: str | None = None,
+    require_recompute: bool = True,
 ) -> tuple[FileClassification, str, str, str, dict[str, str | None]]:
     """Re-verify PR, main state, ownership and approval; return (classification, title, message, clone_url, head_ids)."""
     validate_sha(checked_sha)
@@ -2321,6 +2502,11 @@ def _verify_for_merge(
     cls = classify_pr_files(files, changed_files_count, repo_root)
     if cls.kind not in ("new", "edit", "new_with_data", "data_add", "data_edit", "reproduction_add"):
         raise GateError(f"merge refused: classification is {cls.kind!r} ({'; '.join(cls.reasons)})")
+    if cls.kind in DATA_KINDS and require_recompute:
+        if recomputed_sha != checked_sha:
+            raise GateError("merge refused: the data was not recomputed for this commit")
+        if recomputed_blob != _main_data_blob(repo_root, cls.folder):
+            raise GateError("merge refused: main's data.yaml changed after the data was recomputed")
 
     body_problems = check_body_rules(pr.get("body"), cls.pmcid)
     if body_problems:
@@ -2389,6 +2575,9 @@ def _verify_for_merge(
             title = f"Update paper {cls.pmcid} (approved suggestion, #{pr_number})"
             message = f"Automated trusted paper gate merge of approved suggestion for {cls.pmcid} (PR #{pr_number})."
     elif cls.kind == "data_add":
+        paper_owner_id = lookup_original_contributor_id(api, repo_root, cls.folder)
+        if paper_owner_id is None or author_id != paper_owner_id:
+            raise GateError("merge refused: data.yaml may be added automatically only by the paper's contributor")
         data_prov = extract_data_provenance_stdlib(raw_blobs["data.yaml"].decode("utf-8"))
         d_probs = _check_data_provenance_matches_author(
             data_prov["paper_id"],
@@ -2474,6 +2663,9 @@ def _verify_for_merge(
         )
         if self_reason:
             raise GateError(f"merge refused: {self_reason}")
+        cap_problem = _receipt_cap_problem(repo_root, author_id)
+        if cap_problem:
+            raise GateError(f"merge refused: {cap_problem}")
         for rel, blob in sorted(raw_blobs.items()):
             if rel == repro_rel or not rel.startswith("reproductions/"):
                 continue
@@ -2498,13 +2690,18 @@ def run_merge(
     allow_local_remote: bool = False,
     owner_login: str | None = None,
     refresh_main: bool = False,
+    recomputed_sha: str | None = None,
+    recomputed_blob: str | None = None,
 ) -> dict[str, str]:
-    """Stdlib + git only merge job: relies on a passing `run_check` on `checked_sha`; re-verifies on fresh main, merges, then rescans for cross-paper duplicates."""
+    """Stdlib + git only merge job: relies on a passing `run_check` on `checked_sha`; re-verifies on fresh main, merges, then rescans for cross-paper duplicates.
+
+    A data pull request merges only with the recompute job's output for this commit and this main data.yaml."""
     for _ in range(MERGE_VERIFY_ATTEMPTS):
         cls, title, message, clone_url, head_ids = _verify_for_merge(
             api, repo_root, pr_number, checked_sha, event,
             comment_id=comment_id, remote_url=remote_url, allow_local_remote=allow_local_remote,
             owner_login=owner_login, refresh_main=refresh_main,
+            recomputed_sha=recomputed_sha, recomputed_blob=recomputed_blob,
         )
         verified_main = _git(repo_root, "rev-parse", "HEAD").stdout.decode("ascii").strip()
         if not refresh_main:
@@ -2611,6 +2808,49 @@ def run_merge(
     return {"merged": "true", "pages_dispatched": dispatched}
 
 
+def run_recompute(
+    api: GitHubAPI,
+    repo_root: Path,
+    pr_number: int,
+    checked_sha: str,
+    event: str,
+    *,
+    comment_id: int | None = None,
+    remote_url: str | None = None,
+    allow_local_remote: bool = False,
+    owner_login: str | None = None,
+    refresh_main: bool = False,
+) -> dict[str, str]:
+    """Read-only job before merge: re-verify on fresh main, fetch and recompute the data again, and vouch for the commit."""
+    cls, _, _, clone_url, _ = _verify_for_merge(
+        api, repo_root, pr_number, checked_sha, event,
+        comment_id=comment_id, remote_url=remote_url, allow_local_remote=allow_local_remote,
+        owner_login=owner_login, refresh_main=refresh_main, require_recompute=False,
+    )
+    if cls.kind not in DATA_KINDS:
+        return {"recomputed_sha": "", "recomputed_blob": ""}
+    raw_blobs, fetch_problems = fetch_and_verify_blobs(
+        clone_url, pr_number, checked_sha, cls, repo_root, allow_local_remote=allow_local_remote,
+    )
+    if fetch_problems or raw_blobs is None:
+        raise GateError(f"recompute refused: blob verification failed ({'; '.join(fetch_problems)})")
+    author_id = api.get_pr(pr_number)["user"]["id"]
+    problems, flags, _ = _recompute_pr_data(cls, raw_blobs, repo_root, author_id, DATA_RECOMPUTER)
+    if problems or flags:
+        raise GateError(f"recompute refused: {'; '.join(problems + flags)}")
+    return {"recomputed_sha": checked_sha, "recomputed_blob": _main_data_blob(repo_root, cls.folder)}
+
+
+def run_head_check(api: GitHubAPI, pr_number: int, checked_sha: str) -> None:
+    """Stdlib-only early exit for the recompute job: the pull request must still be open at the checked commit."""
+    pr = api.get_pr(pr_number)
+    if pr.get("state") != "open":
+        raise GateError(f"PR #{pr_number} is not open (state={pr.get('state')!r})")
+    head_sha = (pr.get("head") or {}).get("sha")
+    if head_sha != checked_sha:
+        raise GateError(f"PR #{pr_number} head SHA changed ({head_sha} != {checked_sha})")
+
+
 def run_report(
     api: GitHubAPI,
     pr_number: int,
@@ -2622,6 +2862,7 @@ def run_report(
     merge_result: str = "",
     merge_status: str = "",
     pages_dispatched: str = "",
+    recompute_result: str = "",
 ) -> None:
     """Update labels and sticky comment for the checked head SHA."""
     validate_output_token("verdict", verdict)
@@ -2640,7 +2881,13 @@ def run_report(
     summary.setdefault("pr_number", pr_number)
     effective_verdict = verdict
     pr_is_merged = bool(pr.get("merged") or pr.get("merged_at"))
-    if verdict == "merge":
+    if verdict == "merge" and recompute_result not in ("", "success", "skipped"):
+        effective_verdict = "fail"
+        summary["retry_status"] = "not_checked"
+        summary.setdefault("reasons", []).append(
+            f"the data recomputation before merge did not succeed (result={recompute_result}); it is retried"
+        )
+    elif verdict == "merge":
         if merge_result == "success":
             summary["merged"] = True
             if pages_dispatched == "false":
@@ -2728,7 +2975,24 @@ def main(argv: list[str] | None = None) -> int:
     p_mrg.add_argument("--comment-id", default=None)
     p_mrg.add_argument("--repo-root", type=Path, default=Path("."))
     p_mrg.add_argument("--refresh-main", action="store_true")
+    p_mrg.add_argument("--recomputed-sha", default="")
+    p_mrg.add_argument("--recomputed-blob", default="")
     p_mrg.add_argument("--github-output", default=os.environ.get("GITHUB_OUTPUT"))
+
+    p_rcp = sub.add_parser("recompute")
+    p_rcp.add_argument("--repo", required=True)
+    p_rcp.add_argument("--pr", required=True)
+    p_rcp.add_argument("--checked-sha", required=True)
+    p_rcp.add_argument("--event", required=True, choices=("pull_request_target", "issue_comment", "workflow_dispatch"))
+    p_rcp.add_argument("--comment-id", default=None)
+    p_rcp.add_argument("--repo-root", type=Path, default=Path("."))
+    p_rcp.add_argument("--refresh-main", action="store_true")
+    p_rcp.add_argument("--github-output", default=os.environ.get("GITHUB_OUTPUT"))
+
+    p_hd = sub.add_parser("head-check")
+    p_hd.add_argument("--repo", required=True)
+    p_hd.add_argument("--pr", required=True)
+    p_hd.add_argument("--checked-sha", required=True)
 
     p_rep = sub.add_parser("report")
     p_rep.add_argument("--repo", required=True)
@@ -2740,6 +3004,7 @@ def main(argv: list[str] | None = None) -> int:
     p_rep.add_argument("--merge-result", default="")
     p_rep.add_argument("--merge-status", default="")
     p_rep.add_argument("--pages-dispatched", default="")
+    p_rep.add_argument("--recompute-result", default="")
 
     args = parser.parse_args(argv)
     token = os.environ.get("GITHUB_TOKEN")
@@ -2766,9 +3031,23 @@ def main(argv: list[str] | None = None) -> int:
         out = run_merge(
             api, args.repo_root.resolve(), pr_num, args.checked_sha, args.event,
             comment_id=cid, refresh_main=args.refresh_main,
+            recomputed_sha=args.recomputed_sha, recomputed_blob=args.recomputed_blob,
         )
         write_github_output(args.github_output, out)
         return 0 if out.get("merged") == "true" else 1
+
+    if args.cmd == "recompute":
+        cid = validate_positive_int(args.comment_id, "comment_id") if args.comment_id else None
+        out = run_recompute(
+            api, args.repo_root.resolve(), pr_num, validate_sha(args.checked_sha), args.event,
+            comment_id=cid, refresh_main=args.refresh_main,
+        )
+        write_github_output(args.github_output, out)
+        return 0
+
+    if args.cmd == "head-check":
+        run_head_check(api, pr_num, validate_sha(args.checked_sha))
+        return 0
 
     if args.cmd == "report":
         run_report(
@@ -2781,6 +3060,7 @@ def main(argv: list[str] | None = None) -> int:
             merge_result=args.merge_result,
             merge_status=args.merge_status,
             pages_dispatched=args.pages_dispatched,
+            recompute_result=args.recompute_result,
         )
         return 0
 
