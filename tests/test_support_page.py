@@ -90,11 +90,10 @@ def test_support_page_content_indexing_and_github_toggle(
     assert ">Email me</a>" in html_txt
     assert f">{web_build.SPONSOR_CONTACT_EMAIL}</a>" not in html_txt
 
-    # Disabled-by-default GitHub Sponsors toggle must not emit github.com/sponsors in HTML
-    assert web_build.GITHUB_SPONSORS_ENABLED is False
-    assert "github.com/sponsors" not in html_txt.lower()
-    assert 'class="support-cards-grid"' in html_txt
-    assert "is-three-col" not in html_txt
+    # Enabled-by-default GitHub Sponsors expands to 3 columns and includes the GitHub Sponsors card
+    assert web_build.GITHUB_SPONSORS_ENABLED is True
+    assert 'class="support-cards-grid is-three-col"' in html_txt
+    assert web_build.GITHUB_SPONSORS_URL in html_txt
 
     # Editorial independence rules & current sponsors section
     lower = html_txt.lower()
@@ -106,11 +105,12 @@ def test_support_page_content_indexing_and_github_toggle(
     assert "conflict-of-interest disclosure" in lower
     assert "No organizational sponsors listed yet." in html_txt
 
-    # Enabling the toggle expands to 3 columns and includes the GitHub Sponsors card
-    monkeypatch.setattr(web_build, "GITHUB_SPONSORS_ENABLED", True)
-    enabled_body = web_build._render_support_body()
-    assert 'class="support-cards-grid is-three-col"' in enabled_body
-    assert web_build.GITHUB_SPONSORS_URL in enabled_body
+    # Disabling the toggle hides the GitHub Sponsors card and falls back to 2 columns
+    monkeypatch.setattr(web_build, "GITHUB_SPONSORS_ENABLED", False)
+    disabled_body = web_build._render_support_body()
+    assert 'class="support-cards-grid"' in disabled_body
+    assert "is-three-col" not in disabled_body
+    assert "github.com/sponsors" not in disabled_body.lower()
 
 
 def test_footer_links_to_support_and_preserves_kofi_and_clean_top_nav(built_site: Path) -> None:
@@ -140,7 +140,9 @@ def test_footer_links_to_support_and_preserves_kofi_and_clean_top_nav(built_site
         footer_html = footer_match.group(1)
         assert f'<a href="{expected_support_href}">Support &amp; Sponsors</a>' in footer_html
         assert kofi_anchor in footer_html
-        assert "github.com/sponsors" not in raw.lower()
+        assert "github.com/sponsors" not in footer_html.lower()
+        if page != built_site / "support" / "index.html":
+            assert "github.com/sponsors" not in raw.lower()
 
 
 def test_support_cards_mobile_responsive_css() -> None:

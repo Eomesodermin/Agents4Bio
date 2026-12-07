@@ -147,14 +147,13 @@ def test_funding_yml_and_sponsors_kofi_wiring() -> None:
     funding_path = REPO_ROOT / ".github" / "FUNDING.yml"
     assert funding_path.is_file()
     funding = yaml.safe_load(funding_path.read_text(encoding="utf-8"))
-    assert funding == {"ko_fi": "harlanstevens"}
-    assert "github" not in funding
+    assert funding == {"github": "Harlan144", "ko_fi": "harlanstevens"}
 
     sponsors_text = (REPO_ROOT / "docs" / "SPONSORS.md").read_text(encoding="utf-8")
     assert "## Support the project" in sponsors_text
     assert KOFI_URL in sponsors_text
     assert "written agreement before funds" in sponsors_text.lower()
-    assert "github.com/sponsors" not in sponsors_text.lower()
+    assert "https://github.com/sponsors/Harlan144" in sponsors_text
 
     readme_text = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     assert KOFI_URL in readme_text

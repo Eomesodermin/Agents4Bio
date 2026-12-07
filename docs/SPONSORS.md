@@ -5,6 +5,7 @@ credits. These rules govern how sponsorships are received and shown during the b
 
 ## Support the project
 
+- **GitHub Sponsors** (`https://github.com/sponsors/Harlan144`): monthly or one-time support through GitHub Sponsors.
 - **Ko-fi** (`https://ko-fi.com/harlanstevens`): one-time or recurring support by card, no GitHub account needed.
 - **Larger sponsorships or compute credits**: contact the maintainer at `harlanstevens144@gmail.com` for written agreement before funds, per the rules below.
 
