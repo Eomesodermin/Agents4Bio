@@ -1,0 +1,77 @@
+schema_version: '0.3'
+paper_id: PMC12574874
+claims:
+- claim_id: PMC12574874.c01
+  subject:
+    kind: exposure
+    label: in-bloom pollen sources
+  predicate: occurs_in
+  object:
+    kind: measured_outcome
+    label: weekly number of sources observed in bloom and used
+  direction: present
+  context_id: ctx
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e1
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: 13.7 different pollen source species
+  reported_stats:
+    mean_in_bloom: 13.7
+    mean_sources_used: 5.6
+  notes: weekly plant bloom
+  significance: not_reported
+- claim_id: PMC12574874.c02
+  subject:
+    kind: exposure
+    label: newly used pollen sources
+  predicate: occurs_in
+  object:
+    kind: measured_outcome
+    label: mean newly used botanical sources per week
+  direction: present
+  context_id: ctx
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e2
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: 2.3 new species per week
+  reported_stats:
+    mean_new_sources_per_week: 2.3
+  notes: seasonal pollen collection
+  significance: not_reported
+- claim_id: PMC12574874.c03
+  subject:
+    kind: exposure
+    label: pollen sources with observed bloom
+  predicate: occurs_in
+  object:
+    kind: measured_outcome
+    label: number no longer collected before bloom ended
+  direction: present
+  context_id: ctx
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e3
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5
+    quote: Fourteen source species were abandoned
+  reported_stats:
+    sources_abandoned_before_bloom_ended: 14
+  notes: timing relative to bloom
+  significance: not_reported
+citations: []

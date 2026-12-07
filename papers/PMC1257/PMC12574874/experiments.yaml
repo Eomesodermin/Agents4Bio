@@ -1,0 +1,44 @@
+schema_version: '0.3'
+paper_id: PMC12574874
+models: []
+contexts:
+- context_id: ctx
+  taxon: NCBITaxon:7460
+  strain_or_population: Two honey bee colonies followed over 20 weeks at one urbanized
+    site in northeastern United States
+  anatomy: []
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+experiments:
+- experiment_id: e1
+  locator: Figure 2
+  assay: UNRESOLVED:weekly number of sources observed in bloom and used
+  design: prospective_cohort
+  context_id: ctx
+  reported_n: not_reported
+  reported_unit: not_reported
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: Supporting Information
+- experiment_id: e2
+  locator: Figure 4
+  assay: UNRESOLVED:mean newly used botanical sources per week
+  design: prospective_cohort
+  context_id: ctx
+  reported_n: not_reported
+  reported_unit: not_reported
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: Supporting Information
+- experiment_id: e3
+  locator: Figure 5
+  assay: UNRESOLVED:number no longer collected before bloom ended
+  design: prospective_cohort
+  context_id: ctx
+  reported_n: not_reported
+  reported_unit: not_reported
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: Supporting Information
