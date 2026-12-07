@@ -1,0 +1,72 @@
+schema_version: '0.3'
+paper_id: PMC12985302
+claims:
+- claim_id: PMC12985302.c01
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: owner present while food is available
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: seconds gazing at food pot
+  direction: increase
+  context_id: ctx
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e1
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3 / Table 1
+    quote: in the “Owner + Food” than in the “Food-only” condition
+  reported_stats:
+    chi_squared: 12.591
+    df: 1
+    p_value:
+      value: 0.001
+      relation: below
+  notes: Owner + Food versus Food-only
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: Food-only
+- claim_id: PMC12985302.c02
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: food present while owner is present
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: owner-pot gaze alternation bouts
+  direction: increase
+  context_id: ctx
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e2
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4 / Table 1
+    quote: a higher number of gaze alternation
+  reported_stats:
+    chi_squared: 13.642
+    df: 1
+    p_value:
+      value: 0.001
+      relation: below
+  notes: Owner + Food versus Owner-only
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: Owner-only
+citations: []

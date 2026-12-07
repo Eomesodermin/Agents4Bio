@@ -1,0 +1,34 @@
+schema_version: '0.3'
+paper_id: PMC12985302
+models: []
+contexts:
+- context_id: ctx
+  taxon: NCBITaxon:9615
+  strain_or_population: 101 pet dogs in a within-dog hidden-food task; each selected
+    condition contrast contains 202 trial rows
+  anatomy: []
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+experiments:
+- experiment_id: e1
+  locator: Figure 3 / Table 1
+  assay: UNRESOLVED:seconds gazing at food pot
+  design: controlled_laboratory_experiment
+  context_id: ctx
+  reported_n: not_reported
+  reported_unit: not_reported
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: Supplementary Material
+- experiment_id: e2
+  locator: Figure 4 / Table 1
+  assay: UNRESOLVED:owner-pot gaze alternation bouts
+  design: controlled_laboratory_experiment
+  context_id: ctx
+  reported_n: not_reported
+  reported_unit: not_reported
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: Supplementary Material
