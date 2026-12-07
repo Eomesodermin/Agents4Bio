@@ -54,6 +54,14 @@ MAX_INT_TEXT = 64
 MAX_PR_FILES = 3_000
 MAX_PR_COMMITS = 50
 MERGE_VERIFY_ATTEMPTS = 3
+MERGE_BASE_MODIFIED_ATTEMPTS = 4
+MERGE_BASE_MODIFIED_BACKOFF_S = 2.0
+MERGE_BASE_MODIFIED_TEXT = "Base branch was modified"
+MERGE_RETRY_DEADLINE_S = 150
+MAX_CONCURRENT_GATES_PER_AUTHOR = 2
+PUSH_RUNS_PER_PAGE = 100
+GATE_CONCURRENCY_WINDOW_MINUTES = 40
+ACTIVE_RUN_STATUSES = frozenset({"queued", "in_progress", "waiting", "requested", "pending"})
 DATA_AUTO_MERGE = True
 REPRODUCTION_AUTO_MERGE = True
 REVIEW_AUTO_MERGE = True
@@ -62,7 +70,7 @@ DATA_RECEIPT_WINDOW_HOURS = 24
 MAX_RECEIPTS_SCANNED = 500
 SITE_EXPORT_TIMEOUT_S = 180
 COMMENT_TRIGGER_MAX_PER_ACTOR_PER_HOUR = 15
-PUSH_TRIGGER_MAX_PER_AUTHOR_PER_HOUR = 30
+PUSH_TRIGGER_MAX_PER_AUTHOR_PER_HOUR = 60
 TRIGGER_RATE_WINDOW_HOURS = 1
 MAX_SUMMARY_B64_BYTES = 32_768
 MAX_COMMENT_CHARS = 60_000
@@ -171,6 +179,15 @@ def validate_login(login: Any) -> str | None:
     return login
 
 
+def validate_nonneg_int(raw: Any, label: str) -> int:
+    if isinstance(raw, bool):
+        raise GateError(f"{label} must be a non-negative integer")
+    text = str(raw).strip()
+    if not text.isascii() or not text.isdigit() or len(text) > 9:
+        raise GateError(f"{label} must be a non-negative integer, got {raw!r}")
+    return int(text)
+
+
 def validate_positive_int(raw: Any, label: str) -> int:
     if isinstance(raw, bool):
         raise GateError(f"{label} must be a positive integer")
@@ -244,7 +261,7 @@ def validate_output_token(key: str, value: str) -> str:
     elif key == "summary_b64":
         if len(value) > MAX_SUMMARY_B64_BYTES or not B64_RE.fullmatch(value):
             raise GateError("invalid summary_b64 output token")
-    elif key in ("proceed", "merged", "pages_dispatched"):
+    elif key in ("proceed", "skip_queue", "merged", "pages_dispatched"):
         if value not in ("true", "false"):
             raise GateError(f"invalid boolean token for {key!r}: {value!r}")
     elif key == "merge_status":
@@ -366,6 +383,9 @@ class GitHubAPI:
     def dispatch_pages(self, ref: str = "main") -> None:
         self.request("POST", f"/repos/{self.repo}/actions/workflows/pages.yml/dispatches", {"ref": ref})
 
+    def dispatch_sweep(self, ref: str = "main") -> None:
+        self.request("POST", f"/repos/{self.repo}/actions/workflows/paper_gate_sweep.yml/dispatches", {"ref": ref})
+
     def list_issue_labels(self, pr_number: int) -> list[str]:
         _, data = self.request("GET", f"/repos/{self.repo}/issues/{pr_number}/labels")
         if not isinstance(data, list):
@@ -384,18 +404,22 @@ class GitHubAPI:
             if "HTTP 404" not in str(exc):
                 raise
 
-    def list_issue_comments(self, pr_number: int) -> list[dict[str, Any]]:
-        comments: list[dict[str, Any]] = []
-        page = 1
-        while True:
-            _, batch = self.request("GET", f"/repos/{self.repo}/issues/{pr_number}/comments?per_page=100&page={page}")
-            if not isinstance(batch, list) or not batch:
-                break
-            comments.extend(batch)
-            if len(batch) < 100 or page >= 10:
-                break
-            page += 1
-        return comments
+    def list_issue_comments(self, pr_number: int, total: int | None = None) -> list[dict[str, Any]]:
+        """Page 1 (oldest 100) plus the last page when `total` (the PR's comment count) says there is one.
+
+        Cost is at most two calls whatever the comment count; a comment on neither page is not seen."""
+        base = f"/repos/{self.repo}/issues/{pr_number}/comments?per_page=100&page="
+        _, first = self.request("GET", base + "1")
+        if not isinstance(first, list):
+            return []
+        if len(first) < 100 or not isinstance(total, int) or isinstance(total, bool):
+            return first
+        last_page = -(-total // 100)
+        if last_page < 2:
+            return first
+        _, last = self.request("GET", base + str(last_page))
+        seen = {c.get("id") for c in first if isinstance(c, dict)}
+        return first + [c for c in (last if isinstance(last, list) else []) if isinstance(c, dict) and c.get("id") not in seen]
 
     def create_comment(self, pr_number: int, body: str) -> dict[str, Any]:
         _, data = self.request("POST", f"/repos/{self.repo}/issues/{pr_number}/comments", {"body": body})
@@ -411,7 +435,7 @@ class GitHubAPI:
         actor: str,
         event: str,
         since_iso: str,
-        per_page: int = 100,
+        per_page: int = PUSH_RUNS_PER_PAGE,
     ) -> list[dict[str, Any]]:
         actor_login = validate_login(actor)
         if not actor_login:
@@ -424,6 +448,13 @@ class GitHubAPI:
             f"&created={urllib.parse.quote('>=' + since_iso, safe='')}"
             f"&per_page={per_page}"
         )
+        _, data = self.request("GET", f"/repos/{self.repo}/actions/workflows/paper_gate.yml/runs?{query}")
+        if not isinstance(data, dict) or not isinstance(data.get("workflow_runs"), list):
+            raise GateError("unexpected workflow runs response")
+        return [r for r in data["workflow_runs"] if isinstance(r, dict)]
+
+    def list_recent_dispatch_runs(self, *, since_iso: str, per_page: int = PUSH_RUNS_PER_PAGE) -> list[dict[str, Any]]:
+        query = f"event=workflow_dispatch&created={urllib.parse.quote('>=' + since_iso, safe='')}&per_page={per_page}"
         _, data = self.request("GET", f"/repos/{self.repo}/actions/workflows/paper_gate.yml/runs?{query}")
         if not isinstance(data, dict) or not isinstance(data.get("workflow_runs"), list):
             raise GateError("unexpected workflow runs response")
@@ -1880,8 +1911,13 @@ def render_sticky_comment(verdict: str, pmcid: str, checked_sha: str, summary: d
         )
     if summary.get("not_checked"):
         suffix_parts.append(
-            "If Europe PMC was temporarily unavailable, the scheduled sweep retries automatically "
+            "If Europe PMC was temporarily unavailable or a check timed out, the gate retries automatically "
             "(up to 2 retries per 24 hours; retries reset after 24 hours), or close and reopen this pull request to re-run now."
+        )
+    elif summary.get("retry_status") in RETRY_STATUSES and not merge_403:
+        suffix_parts.append(
+            "The merge step did not finish for a reason outside this pull request, such as another merge landing first. "
+            "The gate retries automatically (up to 2 retries per 24 hours); no action is needed."
         )
     if summary.get("pages_dispatch_failed"):
         suffix_parts.append("Note: automatic site rebuild dispatch failed; the scheduled rebuild will pick up this entry.")
@@ -1988,14 +2024,31 @@ def _comment_rate_exceeded(api: GitHubAPI, actor_login: str) -> bool:
     return len(recent) >= COMMENT_TRIGGER_MAX_PER_ACTOR_PER_HOUR
 
 
-def _push_rate_exceeded(api: GitHubAPI, actor_login: str) -> bool:
+def _list_pushed_runs(api: GitHubAPI, actor_login: str) -> list[dict[str, Any]]:
+    """One page (PUSH_RUNS_PER_PAGE, newest first) of the actor's pull_request_target runs from the last rate window."""
+    since = datetime.now(timezone.utc) - timedelta(hours=TRIGGER_RATE_WINDOW_HOURS)
+    return api.list_recent_workflow_runs(
+        actor=actor_login, event="pull_request_target", since_iso=since.strftime("%Y-%m-%dT%H:%M:%SZ")
+    )
+
+
+def _push_rate_exceeded(api: GitHubAPI, actor_login: str, runs: list[dict[str, Any]] | None = None) -> bool:
     now = datetime.now(timezone.utc)
     cutoff = now - timedelta(hours=TRIGGER_RATE_WINDOW_HOURS)
-    since_iso = cutoff.strftime("%Y-%m-%dT%H:%M:%SZ")
-    runs = api.list_recent_workflow_runs(actor=actor_login, event="pull_request_target", since_iso=since_iso)
+    if runs is None:
+        runs = _list_pushed_runs(api, actor_login)
     recent = _filter_recent_runs(runs, cutoff=cutoff, exclude_run_id=os.environ.get("GITHUB_RUN_ID", ""))
+    if len(runs) < PUSH_RUNS_PER_PAGE:
+        recent = [run for run in recent if run.get("conclusion") != "skipped"]
     if len(recent) < PUSH_TRIGGER_MAX_PER_AUTHOR_PER_HOUR:
         return False
+    excusable = {
+        _extract_run_pr_number(run, api.repo)
+        for run in recent
+        if run.get("conclusion") == "success" and _extract_run_pr_number(run, api.repo) is not None
+    }
+    if len(recent) - len(excusable) >= PUSH_TRIGGER_MAX_PER_AUTHOR_PER_HOUR:
+        return True
     closed_prs = api.list_recent_closed_prs()
     merged_prs = {
         p["number"]
@@ -2021,11 +2074,53 @@ def _push_rate_exceeded(api: GitHubAPI, actor_login: str) -> bool:
     return counted >= PUSH_TRIGGER_MAX_PER_AUTHOR_PER_HOUR
 
 
+def _run_sort_key(run: dict[str, Any]) -> tuple[datetime, int]:
+    created = _parse_iso_utc(run.get("created_at")) or datetime.max.replace(tzinfo=timezone.utc)
+    rid = run.get("id")
+    return created, rid if isinstance(rid, int) and not isinstance(rid, bool) else 0
+
+
+def _gates_ahead(
+    api: GitHubAPI, actor_login: str, author_id: int, pushed: list[dict[str, Any]] | None = None
+) -> int:
+    """Active paper gate runs of this author that started before the current run, from pushes and from the sweep.
+
+    `pushed` is the actor's run page the rate check already read; its window is wider, so older runs are dropped here.
+    A full page may hide runs, so it counts as the cap."""
+    since = datetime.now(timezone.utc) - timedelta(minutes=GATE_CONCURRENCY_WINDOW_MINUTES)
+    since_iso = since.strftime("%Y-%m-%dT%H:%M:%SZ")
+    own_id = os.environ.get("GITHUB_RUN_ID", "")
+    if pushed is None:
+        pushed = api.list_recent_workflow_runs(actor=actor_login, event="pull_request_target", since_iso=since_iso)
+    if len(pushed) >= PUSH_RUNS_PER_PAGE:
+        return MAX_CONCURRENT_GATES_PER_AUTHOR
+    pushed = _filter_recent_runs(pushed, cutoff=since)
+    own = next((r for r in pushed if str(r.get("id")) == own_id), None)
+    own_key = _run_sort_key(own) if own is not None else None
+    key = f"id-{author_id}"
+
+    def ahead(run: dict[str, Any]) -> bool:
+        if str(run.get("id")) == own_id or run.get("status") not in ACTIVE_RUN_STATUSES:
+            return False
+        return own_key is None or _run_sort_key(run) < own_key
+
+    n = sum(1 for r in pushed if ahead(r))
+    dispatched = api.list_recent_dispatch_runs(since_iso=since_iso)
+    if len(dispatched) >= PUSH_RUNS_PER_PAGE:
+        return MAX_CONCURRENT_GATES_PER_AUTHOR
+    for run in dispatched:
+        title = str(run.get("display_title") or run.get("name") or "").split()
+        if title[:2] and title[0] == "Paper" and title[-1] == key and ahead(run):
+            n += 1
+    return n
+
+
 def run_pushbound(
     api: GitHubAPI,
     actor_login: str,
     *,
     owner_login: str | None = None,
+    author_id: int | None = None,
 ) -> bool:
     """Stdlib-only bound on pull_request_target runs per triggering account. True means the gate may start."""
     owner = owner_login or api.repo.split("/", 1)[0]
@@ -2034,19 +2129,111 @@ def run_pushbound(
         raise GateError(f"invalid workflow actor: {actor_login!r}")
     if login == owner:
         return True
-    if not _push_rate_exceeded(api, login):
-        return True
-    message = (
-        f"Paper gate did not start for this push: {login} has reached {PUSH_TRIGGER_MAX_PER_AUTHOR_PER_HOUR} "
-        f"pull request runs in {TRIGGER_RATE_WINDOW_HOURS} hour. The scheduled sweep re-checks open pull requests "
-        "and no action is needed."
-    )
+    pushed = _list_pushed_runs(api, login)
+    if not _push_rate_exceeded(api, login, pushed):
+        if author_id is None or _gates_ahead(api, login, author_id, pushed) < MAX_CONCURRENT_GATES_PER_AUTHOR:
+            return True
+        message = (
+            f"Paper gate is waiting for this push: {login} already has {MAX_CONCURRENT_GATES_PER_AUTHOR} gate runs "
+            "active. The pull request is queued: the sweep gates it when a run finishes, so no action is needed."
+        )
+    else:
+        message = (
+            f"Paper gate did not start for this push: {login} has reached {PUSH_TRIGGER_MAX_PER_AUTHOR_PER_HOUR} "
+            f"pull request runs in {TRIGGER_RATE_WINDOW_HOURS} hour. The pull request is queued: the sweep gates "
+            "open pull requests one after another, so no action is needed."
+        )
     print(f"::warning title=Paper gate rate limit::{message}", file=sys.stderr)
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
         with open(summary_path, "a", encoding="utf-8") as fh:
             fh.write(message + "\n")
     return False
+
+
+QUEUED_MARKER = "<!-- a4b-paper-gate-queued -->"
+QUEUED_LABEL = "gate-queued"
+QUEUED_BODY = (
+    QUEUED_MARKER + "\n"
+    "**Paper gate: queued.** This account has many pull requests being checked, so this one waits its turn. "
+    "The gate will check it automatically and post the result here. No action is needed, with one exception: "
+    "if you closed and reopened this pull request to re-run a check that did not finish, and the same commit and "
+    "description were already retried twice in the last 24 hours, push a new commit instead, because the automatic "
+    "check does not retry that case again until those 24 hours have passed."
+)
+QUEUED_DONE_BODY = (
+    QUEUED_MARKER + "\n"
+    "**Paper gate: checked.** The gate has run on this pull request. See the gate comment for the result."
+)
+
+
+def _is_gate_bot(comment: dict[str, Any]) -> bool:
+    user = comment.get("user")
+    return (
+        isinstance(user, dict)
+        and user.get("id") == GITHUB_ACTIONS_BOT_ID
+        and user.get("type") == "Bot"
+        and user.get("login") == GITHUB_ACTIONS_BOT_LOGIN
+        and isinstance(comment.get("body"), str)
+        and isinstance(comment.get("id"), int)
+    )
+
+
+def _newest(comments: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """The newest comment by update time, later list position breaking ties."""
+    best: tuple[datetime, int] | None = None
+    pick: dict[str, Any] | None = None
+    epoch = datetime(1970, 1, 1, tzinfo=timezone.utc)
+    for idx, c in enumerate(comments):
+        key = (_parse_iso_utc(c.get("updated_at") or c.get("created_at")) or epoch, idx)
+        if best is None or key >= best:
+            best, pick = key, c
+    return pick
+
+
+def _find_sticky_comment(comments: list[dict[str, Any]]) -> dict[str, Any] | None:
+    return _newest([c for c in comments if _is_gate_bot(c) and STICKY_MARKER in c["body"]])
+
+
+def _find_queued_comment(comments: list[dict[str, Any]]) -> dict[str, Any] | None:
+    return _newest(
+        [c for c in comments if _is_gate_bot(c) and c["body"].startswith(QUEUED_MARKER) and STICKY_MARKER not in c["body"]]
+    )
+
+
+def run_queued_comment(api: GitHubAPI, pr_number: int, comments_total: int | None = None) -> str:
+    """Post or edit the single queued comment on a pull request the push bound refused."""
+    existing = _find_queued_comment(api.list_issue_comments(pr_number, comments_total))
+    if existing is None:
+        api.create_comment(pr_number, QUEUED_BODY)
+        return "created"
+    if existing["body"] != QUEUED_BODY:
+        api.update_comment(existing["id"], QUEUED_BODY)
+        return "updated"
+    return "unchanged"
+
+
+def run_queue_job(api: GitHubAPI, pr_number: int, refused: bool, comments_total: int | None = None) -> bool:
+    """After a gate run or a refused push: label and comment the held PR, then start the sweep. True if it dispatched.
+
+    The label goes first. If that call fails, the job warns and returns without reading comments or starting the sweep,
+    so a missing label costs one call per refused push and the sweep's own schedule picks the PR up. A comment call that
+    fails after the label call succeeded warns and still starts the sweep; the label then skips later refusals."""
+    changed = True
+    if refused:
+        try:
+            api.add_labels(pr_number, [QUEUED_LABEL])
+        except GateError as exc:
+            print(f"::warning::PR #{pr_number}: could not add the gate-queued label: {exc}", file=sys.stderr)
+            return False
+        try:
+            changed = run_queued_comment(api, pr_number, comments_total) != "unchanged"
+        except GateError as exc:
+            print(f"::warning::PR #{pr_number}: could not post or edit the queued comment: {exc}", file=sys.stderr)
+    if refused and not changed:
+        return False
+    api.dispatch_sweep("main")
+    return True
 
 
 def run_preflight(
@@ -2214,7 +2401,9 @@ def _stage_and_check_entry(
                         cwd=str(repo_root),
                     )
                 except subprocess.TimeoutExpired:
-                    return None, [f"check-paper timed out after {CHECK_PAPER_TIMEOUT_S}s"]
+                    return {"not_checked": True, "docs": docs}, [
+                        f"not checked: check-paper timed out after {CHECK_PAPER_TIMEOUT_S}s"
+                    ]
 
                 try:
                     cp_out = json.loads(cp.stdout) if cp.stdout.strip() else {}
@@ -2272,7 +2461,9 @@ def _stage_and_check_entry(
                         cwd=str(repo_root),
                     )
                 except subprocess.TimeoutExpired:
-                    return None, [f"check-data timed out after {CHECK_PAPER_TIMEOUT_S}s"]
+                    return {"not_checked": True, "docs": docs}, [
+                        f"not checked: check-data timed out after {CHECK_PAPER_TIMEOUT_S}s"
+                    ]
 
                 try:
                     cd_out = json.loads(cd.stdout) if cd.stdout.strip() else {}
@@ -3440,33 +3631,51 @@ def run_merge(
     github_output: str | Path | None = None,
 ) -> dict[str, str]:
     """Stdlib + git only merge job: relies on a passing `run_check` on `checked_sha`; re-verifies on fresh main, merges, then rescans for cross-paper duplicates."""
-    for _ in range(MERGE_VERIFY_ATTEMPTS):
-        cls, title, message, clone_url, head_ids = _verify_for_merge(
-            api, repo_root, pr_number, checked_sha, event,
-            comment_id=comment_id, remote_url=remote_url, allow_local_remote=allow_local_remote,
-            owner_login=owner_login, refresh_main=refresh_main,
-        )
-        verified_main = _git(repo_root, "rev-parse", "HEAD").stdout.decode("ascii").strip()
-        if not refresh_main:
-            break
-        refresh_main_checkout(repo_root, clone_url, allow_local_remote=allow_local_remote)
-        if _git(repo_root, "rev-parse", "HEAD").stdout.decode("ascii").strip() == verified_main:
-            break
-    else:
-        raise GateError(f"merge refused: main kept moving during {MERGE_VERIFY_ATTEMPTS} verification attempts")
-
-    pre_merge_main_sha = _git(repo_root, "rev-parse", "HEAD").stdout.decode("ascii").strip()
-    try:
-        merge_resp = api.merge_pr(pr_number, checked_sha, title, message)
-    except GitHubHTTPError as exc:
-        if exc.status_code == 403 and not exc.rate_limited:
-            print(
-                f"::warning::PR #{pr_number} merge returned HTTP 403 "
-                f"(commonly behind main across workflow changes; update branch and re-run): {exc}",
-                file=sys.stderr,
+    merge_started = time.monotonic()
+    for merge_attempt in range(1, MERGE_BASE_MODIFIED_ATTEMPTS + 1):
+        for _ in range(MERGE_VERIFY_ATTEMPTS):
+            cls, title, message, clone_url, head_ids = _verify_for_merge(
+                api, repo_root, pr_number, checked_sha, event,
+                comment_id=comment_id, remote_url=remote_url, allow_local_remote=allow_local_remote,
+                owner_login=owner_login, refresh_main=refresh_main,
             )
-            return {"merged": "false", "merge_status": MERGE_STATUS_403, "pages_dispatched": "false"}
-        raise
+            verified_main = _git(repo_root, "rev-parse", "HEAD").stdout.decode("ascii").strip()
+            if not refresh_main:
+                break
+            refresh_main_checkout(repo_root, clone_url, allow_local_remote=allow_local_remote)
+            if _git(repo_root, "rev-parse", "HEAD").stdout.decode("ascii").strip() == verified_main:
+                break
+        else:
+            raise GateError(f"merge refused: main kept moving during {MERGE_VERIFY_ATTEMPTS} verification attempts")
+
+        pre_merge_main_sha = _git(repo_root, "rev-parse", "HEAD").stdout.decode("ascii").strip()
+        try:
+            merge_resp = api.merge_pr(pr_number, checked_sha, title, message)
+            break
+        except GitHubHTTPError as exc:
+            if exc.status_code == 403 and not exc.rate_limited:
+                print(
+                    f"::warning::PR #{pr_number} merge returned HTTP 403 "
+                    f"(commonly behind main across workflow changes; update branch and re-run): {exc}",
+                    file=sys.stderr,
+                )
+                return {"merged": "false", "merge_status": MERGE_STATUS_403, "pages_dispatched": "false"}
+            if (
+                exc.status_code == 405
+                and not exc.rate_limited
+                and MERGE_BASE_MODIFIED_TEXT in str(exc)
+                and refresh_main
+                and merge_attempt < MERGE_BASE_MODIFIED_ATTEMPTS
+                and time.monotonic() - merge_started < MERGE_RETRY_DEADLINE_S
+            ):
+                print(
+                    f"::warning::PR #{pr_number} merge lost a race to another merge (attempt {merge_attempt}); "
+                    "re-verifying on fresh main",
+                    file=sys.stderr,
+                )
+                time.sleep(MERGE_BASE_MODIFIED_BACKOFF_S * merge_attempt + (pr_number % 5) * 0.5)
+                continue
+            raise
     merge_sha = merge_resp.get("sha")
     if not isinstance(merge_sha, str) or not SHA_RE.fullmatch(merge_sha):
         msg = f"PR #{pr_number} WAS MERGED, but post-merge diff check failed: merge response missing valid sha ({merge_sha!r})"
@@ -3638,23 +3847,21 @@ def run_report(
         api.add_labels(pr_number, [desired_label])
 
     comment_body = render_sticky_comment(effective_verdict, pmcid, checked_sha, summary)
-    existing_comments = api.list_issue_comments(pr_number)
-    sticky = next(
-        (
-            c for c in existing_comments
-            if isinstance(c.get("user"), dict)
-            and c["user"].get("id") == GITHUB_ACTIONS_BOT_ID
-            and c["user"].get("type") == "Bot"
-            and c["user"].get("login") == GITHUB_ACTIONS_BOT_LOGIN
-            and isinstance(c.get("body"), str)
-            and STICKY_MARKER in c["body"]
-        ),
-        None,
-    )
+    total = pr.get("comments")
+    if isinstance(total, int) and not isinstance(total, bool) and total > 100:
+        existing_comments = api.list_issue_comments(pr_number, total)
+    else:
+        existing_comments = api.list_issue_comments(pr_number)
+    sticky = _find_sticky_comment(existing_comments)
     if sticky and isinstance(sticky.get("id"), int):
         api.update_comment(sticky["id"], comment_body)
     else:
         api.create_comment(pr_number, comment_body)
+    queued = _find_queued_comment([c for c in existing_comments if c is not sticky])
+    if queued is not None and queued["body"] != QUEUED_DONE_BODY:
+        api.update_comment(queued["id"], QUEUED_DONE_BODY)
+    if QUEUED_LABEL in existing_labels:
+        api.remove_label(pr_number, QUEUED_LABEL)
 
 
 # ---------------------------------------------------------------- CLI
@@ -3673,7 +3880,15 @@ def main(argv: list[str] | None = None) -> int:
     p_pb = sub.add_parser("pushbound")
     p_pb.add_argument("--repo", required=True)
     p_pb.add_argument("--actor", required=True)
+    p_pb.add_argument("--author-id", required=True)
+    p_pb.add_argument("--queued", required=True, choices=("true", "false"))
     p_pb.add_argument("--github-output", default=os.environ.get("GITHUB_OUTPUT"))
+
+    p_q = sub.add_parser("queue")
+    p_q.add_argument("--repo", required=True)
+    p_q.add_argument("--pr", required=True)
+    p_q.add_argument("--refused", required=True, choices=("true", "false"))
+    p_q.add_argument("--comments", required=True)
 
     p_chk = sub.add_parser("check")
     p_chk.add_argument("--repo", required=True)
@@ -3712,11 +3927,19 @@ def main(argv: list[str] | None = None) -> int:
     api = GitHubAPI(args.repo, token=token)
 
     if args.cmd == "pushbound":
-        ok = run_pushbound(api, args.actor)
-        write_github_output(args.github_output, {"proceed": "true" if ok else "false"})
+        author_id = validate_positive_int(args.author_id, "author_id")
+        ok = run_pushbound(api, args.actor, author_id=author_id)
+        write_github_output(
+            args.github_output,
+            {"proceed": "true" if ok else "false", "skip_queue": "true" if not ok and args.queued == "true" else "false"},
+        )
         return 0
 
     pr_num = validate_positive_int(args.pr, "pr")
+
+    if args.cmd == "queue":
+        run_queue_job(api, pr_num, args.refused == "true", validate_nonneg_int(args.comments, "comments"))
+        return 0
 
     if args.cmd == "preflight":
         cid = validate_positive_int(args.comment_id, "comment_id")

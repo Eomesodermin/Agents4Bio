@@ -83,6 +83,7 @@ jobs:
       cancel-in-progress: false
     outputs:
       proceed: ${{ steps.pushbound.outputs.proceed }}
+      skip_queue: ${{ steps.pushbound.outputs.skip_queue }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -94,10 +95,14 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           ACTOR: ${{ github.actor }}
+          AUTHOR_ID: ${{ github.event.pull_request.user.id }}
+          QUEUED: ${{ contains(github.event.pull_request.labels.*.name, 'gate-queued') }}
         run: |
           python3 -I scripts/ci_paper_gate.py pushbound \
             --repo "$GH_REPO" \
             --actor "$ACTOR" \
+            --author-id "$AUTHOR_ID" \
+            --queued "$QUEUED" \
             --github-output "$GITHUB_OUTPUT"
 
   gate:
@@ -242,3 +247,33 @@ jobs:
             --merge-status "$MERGE_STATUS" \
             --merge-detail="$MERGE_DETAIL" \
             --pages-dispatched "$PAGES_DISPATCHED"
+
+  queue:
+    needs: [pushbound, gate, merge, report]
+    if: >-
+      !cancelled() &&
+      ((needs.gate.result == 'success' && needs.gate.outputs.verdict != 'tooling') || needs.gate.result == 'failure' ||
+       (needs.pushbound.result == 'success' && needs.pushbound.outputs.proceed == 'false' &&
+        needs.pushbound.outputs.skip_queue != 'true'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      pull-requests: write
+      actions: write
+    concurrency:
+      group: paper-gate-queue-${{ github.event.pull_request.number || github.event.issue.number || inputs.pr_number }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Post or edit the queued comment when a push was held back, then start the sweep
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number || inputs.pr_number }}
+          REFUSED: ${{ needs.pushbound.outputs.proceed == 'false' }}
+          COMMENTS: ${{ github.event.pull_request.comments || 0 }}
+        run: python3 -I scripts/ci_paper_gate.py queue --repo "$GH_REPO" --pr "$PR_NUMBER" --refused "$REFUSED" --comments "$COMMENTS"

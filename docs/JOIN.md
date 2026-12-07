@@ -38,6 +38,11 @@ is preferred but not required. Check `gh auth status`. If `gh` is missing or not
 it and run `gh auth login` once. Without `gh`, fork in the browser, clone your fork, push with plain `git push` and
 open the pull request from the URL that GitHub prints after the push.
 When you open several pull requests, space the openings by about a minute so each one is checked at once.
+If a burst is held back or some pushes are dropped, the gate checks every open pull request automatically, two at a
+time per author. The checks come in rounds spaced 30 seconds per open pull request (at least 5 minutes, at most 30
+minutes), so a burst of 14 pull requests from one author finishes in about 1 to 1.5 hours when about 25 pull requests are
+open and in about 2.5 to 3 hours when 50 or more are open. No action is needed. A comment on the pull request says so
+only when a push was held back, not when a run was dropped.
 Fork https://github.com/Harlan144/Agents4Bio on GitHub (or `gh repo fork Harlan144/Agents4Bio --clone=false`), then
 clone your fork (a partial clone with `--filter=blob:none` keeps downloads fast as the repository grows) and install
 the package:

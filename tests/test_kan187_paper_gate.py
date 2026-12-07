@@ -270,7 +270,7 @@ def test_paper_gate_workflow_security_invariants() -> None:
     assert "pr_number" in triggers["workflow_dispatch"]["inputs"]
 
     jobs = wf["jobs"]
-    assert set(jobs) == {"preflight", "pushbound", "gate", "merge", "report"}
+    assert set(jobs) == {"preflight", "pushbound", "gate", "merge", "report", "queue"}
     assert jobs["preflight"]["permissions"] == {"contents": "read", "pull-requests": "read", "actions": "read"}
     assert jobs["preflight"]["concurrency"] == {
         "group": "paper-gate-preflight-${{ github.event.comment.user.id || github.run_id }}-${{ github.event.issue.number || github.run_id }}",
@@ -340,7 +340,7 @@ def test_paper_gate_workflow_security_invariants() -> None:
                 if uses.startswith("actions/checkout@"):
                     step_with = step.get("with") or {}
                     assert step_with.get("persist-credentials") is False, f"{jname}: checkout must disable persist-credentials"
-                    if jname in ("merge", "pushbound"):
+                    if jname in ("merge", "pushbound", "queue"):
                         assert step_with.get("ref") == "main"
                     else:
                         assert "ref" not in step_with, f"{jname}: checkout must not specify untrusted ref"

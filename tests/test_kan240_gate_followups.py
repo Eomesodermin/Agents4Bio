@@ -205,17 +205,17 @@ def test_pushbound_counts_the_triggering_account_and_preserves_merges(monkeypatc
 
     spam_runs = [
         {"id": i, "created_at": _iso_ago(10), "conclusion": "failure", "pull_requests": [_own_pr(100 + i)]}
-        for i in range(30)
+        for i in range(60)
     ] + [{"id": 77777, "created_at": _iso_ago(1), "conclusion": None, "pull_requests": [_own_pr(10)]}]
     api_blocked = _pushbound_api(spam_runs)
     assert gate.run_pushbound(api_blocked, "alice-bio") is False
-    assert api_blocked.calls == ["list_recent_workflow_runs", "list_recent_closed_prs"]
+    assert api_blocked.calls == ["list_recent_workflow_runs"]
 
-    under = _pushbound_api(spam_runs[:29])
+    under = _pushbound_api(spam_runs[:59])
     assert gate.run_pushbound(under, "alice-bio") is True
     assert under.calls == ["list_recent_workflow_runs"]
 
-    # 35 successful merged PRs (realistic GitHub REST shape: static name, run-name in display_title, [] pull_requests)
+    # 65 successful merged PRs (realistic GitHub REST shape: static name, run-name in display_title, [] pull_requests)
     merged_runs = [
         {
             "id": i,
@@ -225,15 +225,15 @@ def test_pushbound_counts_the_triggering_account_and_preserves_merges(monkeypatc
             "display_title": f"Paper gate #{200 + i} {'a' * 40}",
             "pull_requests": [],
         }
-        for i in range(35)
+        for i in range(65)
     ]
-    closed_merged = [{"number": 200 + i, "merged_at": _iso_ago(12)} for i in range(35)]
+    closed_merged = [{"number": 200 + i, "merged_at": _iso_ago(12)} for i in range(65)]
     assert gate.run_pushbound(_pushbound_api(merged_runs, closed_merged), "alice-bio") is True
 
-    # 1 merged PR excuses at most 1 successful run; 30 failed runs on that same PR still trigger the bound
+    # 1 merged PR excuses at most 1 successful run; 60 failed runs on that same PR still trigger the bound
     same_pr_spam = [{"id": 500, "created_at": _iso_ago(10), "conclusion": "success", "pull_requests": [_own_pr(200)]}] + [
         {"id": 600 + i, "created_at": _iso_ago(5), "conclusion": "cancelled", "pull_requests": [_own_pr(200)]}
-        for i in range(30)
+        for i in range(60)
     ]
     same = _pushbound_api(same_pr_spam, [{"number": 200, "merged_at": _iso_ago(9)}])
     assert gate.run_pushbound(same, "alice-bio") is False
@@ -254,7 +254,7 @@ def test_pushbound_queries_the_runs_of_the_actor_not_the_pr_author(monkeypatch: 
     the author's PR is therefore counted against that second account and never against the author."""
     monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
     now_runs = {
-        "mallory2": [{"id": i, "created_at": _iso_ago(5), "conclusion": "failure", "pull_requests": [_own_pr(300 + i)]} for i in range(30)],
+        "mallory2": [{"id": i, "created_at": _iso_ago(5), "conclusion": "failure", "pull_requests": [_own_pr(300 + i)]} for i in range(60)],
         "mallory": [{"id": 900, "created_at": _iso_ago(50), "conclusion": "success", "pull_requests": [_own_pr(300)]}],
     }
 
@@ -300,23 +300,24 @@ def test_pushbound_blocked_run_leaves_a_visible_reason(tmp_path: Path, monkeypat
     summary = tmp_path / "summary.md"
     monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
     monkeypatch.delenv("GITHUB_RUN_ID", raising=False)
-    runs = [{"id": i, "created_at": _iso_ago(5), "conclusion": "failure", "pull_requests": [_own_pr(400 + i)]} for i in range(30)]
+    runs = [{"id": i, "created_at": _iso_ago(5), "conclusion": "failure", "pull_requests": [_own_pr(400 + i)]} for i in range(60)]
     api = _pushbound_api(runs)
     assert gate.run_pushbound(api, "alice-bio") is False
     assert "::warning title=Paper gate rate limit::" in capsys.readouterr().err
     assert "sweep" in summary.read_text()
-    assert api.calls == ["list_recent_workflow_runs", "list_recent_closed_prs"]
+    assert api.calls == ["list_recent_workflow_runs"]
 
 
 def test_pushbound_cli_writes_proceed_output(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     out = tmp_path / "out.txt"
 
     class _Stub(_SpyGateCheckAPI):
-        pass
+        def list_recent_dispatch_runs(self, **kw: Any) -> list[dict[str, Any]]:
+            return []
 
     monkeypatch.setattr(gate, "GitHubAPI", lambda repo, token=None: _Stub(repo, recent_runs=[]))
-    assert gate.main(["pushbound", "--repo", "owner/repo", "--actor", "alice-bio", "--github-output", str(out)]) == 0
-    assert out.read_text() == "proceed=true\n"
+    assert gate.main(["pushbound", "--repo", "owner/repo", "--actor", "alice-bio", "--author-id", "42", "--queued", "false", "--github-output", str(out)]) == 0
+    assert out.read_text() == "proceed=true\nskip_queue=false\n"
 
 
 def test_extract_run_pr_number_prefers_title_and_checks_base_repo() -> None:
@@ -348,9 +349,9 @@ def test_a_fork_pr_listed_on_a_run_does_not_remove_the_merge_exemption(monkeypat
             "display_title": f"Paper gate #{200 + i} {'a' * 40}",
             "pull_requests": [fork_pr],
         }
-        for i in range(35)
+        for i in range(65)
     ]
-    closed = [{"number": 200 + i, "merged_at": _iso_ago(12)} for i in range(35)]
+    closed = [{"number": 200 + i, "merged_at": _iso_ago(12)} for i in range(65)]
     assert gate.run_pushbound(_pushbound_api(runs, closed), "alice-bio") is True
 
 
@@ -621,7 +622,7 @@ def test_pushbound_cli_rejects_a_bot_actor(tmp_path: Path, monkeypatch: pytest.M
     out = tmp_path / "out.txt"
     monkeypatch.setattr(gate, "GitHubAPI", lambda repo, token=None: _SpyGateCheckAPI(repo, recent_runs=[]))
     with pytest.raises(gate.GateError):
-        gate.main(["pushbound", "--repo", "owner/repo", "--actor", "renovate[bot]", "--github-output", str(out)])
+        gate.main(["pushbound", "--repo", "owner/repo", "--actor", "renovate[bot]", "--author-id", "42", "--queued", "false", "--github-output", str(out)])
     assert not out.exists()
 
 

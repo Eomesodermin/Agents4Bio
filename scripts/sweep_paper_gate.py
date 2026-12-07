@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -21,11 +22,20 @@ from typing import Any
 DEFAULT_REPO = "Harlan144/Agents4Bio"
 DEFAULT_MAX_DISPATCHES_ACTIVE = 1
 DEFAULT_MAX_DISPATCHES_IDLE = 2
+MAX_CONCURRENT_GATES_PER_AUTHOR = 2
+SWEEP_MIN_INTERVAL_S = 300
+SWEEP_INTERVAL_PER_PR_S = 30
+SWEEP_MAX_INTERVAL_S = 1800
+SWEEP_RUNS_PER_PAGE = 100
+SWEEP_WORKFLOW_FILE = "paper_gate_sweep.yml"
+GATE_JOB_TIMEOUT_S = 25 * 60
+TIMED_OUT_MIN_DURATION_S = GATE_JOB_TIMEOUT_S - 60
 MAX_RERUNS_PER_KEY = 2
 MAX_RERUNS_PER_SHA = 5
 CAP_WINDOW_HOURS = 24
 MAX_PR_PAGES = 10
 MAX_RUN_PAGES = 5
+MAX_DISPATCH_PAGES = 10
 MAX_COMMENT_LAST_PAGE = 200
 API_TIMEOUT_S = 30
 
@@ -58,6 +68,10 @@ RUN_TITLE_RE = re.compile(
 
 class SweepError(RuntimeError):
     """Operational failure while sweeping open pull requests."""
+
+
+class ActiveRunCapReached(SweepError):
+    """The active gate run listing filled its page cap, so the number of active gates is unknown."""
 
 
 def validate_repo(repo: str) -> str:
@@ -367,9 +381,11 @@ class SweepGitHubAPI:
                 active.extend(r for r in runs if r.get("status") in ACTIVE_RUN_STATUSES)
                 if len(runs) < 100:
                     break
+                if page == max_pages:
+                    raise ActiveRunCapReached(f"{status} workflow runs fill {max_pages} pages; cannot count active gates")
         return active
 
-    def list_dispatch_workflow_runs(self, since: datetime, max_pages: int = MAX_RUN_PAGES) -> list[dict[str, Any]]:
+    def list_dispatch_workflow_runs(self, since: datetime, max_pages: int = MAX_DISPATCH_PAGES) -> list[dict[str, Any]]:
         """Return workflow_dispatch runs for paper_gate.yml created at or after `since`."""
         since_str = since.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         created_q = urllib.parse.quote(f">={since_str}", safe="")
@@ -383,8 +399,15 @@ class SweepGitHubAPI:
             runs = _validate_runs_payload(data, "dispatch workflow runs")
             collected.extend(runs)
             if len(runs) < 100:
-                break
-        return collected
+                return collected
+        raise SweepError(f"dispatch workflow runs fill {max_pages} pages; cannot apply the rerun caps")
+
+    def list_sweep_runs(self, per_page: int = SWEEP_RUNS_PER_PAGE) -> list[dict[str, Any]]:
+        """The newest runs of the sweep workflow itself, one page. A full page may hide older runs."""
+        _, data = self.request(
+            "GET", f"/repos/{self.repo}/actions/workflows/{SWEEP_WORKFLOW_FILE}/runs?per_page={per_page}"
+        )
+        return _validate_runs_payload(data, "sweep workflow runs")
 
     def dispatch_paper_gate(
         self,
@@ -406,6 +429,15 @@ class SweepGitHubAPI:
             f"/repos/{self.repo}/actions/workflows/{WORKFLOW_FILE}/dispatches",
             {"ref": ref, "inputs": inputs},
         )
+
+
+def _ran_to_the_job_limit(run: dict[str, Any]) -> bool:
+    """A cancelled run that lasted about as long as the gate job's time limit hit that limit; it still did the work."""
+    started = parse_iso8601(run.get("run_started_at") or run.get("created_at"))
+    ended = parse_iso8601(run.get("updated_at"))
+    if started is None or ended is None:
+        return False
+    return (ended - started).total_seconds() >= TIMED_OUT_MIN_DURATION_S
 
 
 def _pr_run_guard(
@@ -436,7 +468,7 @@ def _pr_run_guard(
             continue
         if run.get("status") != "completed":
             continue
-        if run.get("conclusion") in UNCOUNTED_CONCLUSIONS:
+        if run.get("conclusion") in UNCOUNTED_CONCLUSIONS and not _ran_to_the_job_limit(run):
             continue
         created_at = parse_iso8601(run.get("created_at"))
         if created_at is None or created_at < cutoff:
@@ -501,6 +533,87 @@ def _last_dispatch(dispatch_runs: list[dict[str, Any]]) -> tuple[dict[int, datet
     return by_pr, by_author
 
 
+def sweep_interval_s(open_non_draft_prs: int) -> int:
+    """Minimum gap between sweeps: grows with the open PR count so sweep API spend stays bounded, capped at the cron period."""
+    return min(SWEEP_MAX_INTERVAL_S, max(SWEEP_MIN_INTERVAL_S, SWEEP_INTERVAL_PER_PR_S * open_non_draft_prs))
+
+
+def count_open_non_draft(prs: list[dict[str, Any]]) -> int:
+    return sum(1 for pr in prs if isinstance(pr, dict) and pr.get("state") == "open" and not pr.get("draft"))
+
+
+def seconds_until_next_sweep(
+    runs: list[dict[str, Any]],
+    own_run_id: int,
+    now: datetime,
+    min_interval_s: int = SWEEP_MIN_INTERVAL_S,
+    page_size: int = SWEEP_RUNS_PER_PAGE,
+) -> float:
+    """Seconds this sweep must wait so its work starts at least min_interval_s after the previous sweep run ended.
+
+    The sweep concurrency group keeps one run at a time, so the previous run has ended when this one starts; a run
+    with no end time yet is measured from its start. Cancelled runs (replaced kicks) are skipped. If the page is full
+    and holds no earlier non-cancelled run, the previous sweep may be off the page, so wait the whole interval."""
+    previous: datetime | None = None
+    for run in runs:
+        rid = run.get("id")
+        if isinstance(rid, bool) or not isinstance(rid, int) or rid >= own_run_id or run.get("conclusion") == "cancelled":
+            continue
+        ended = parse_iso8601(run.get("updated_at")) if run.get("status") == "completed" else None
+        started = ended or parse_iso8601(run.get("run_started_at") or run.get("created_at"))
+        if started is not None and (previous is None or started > previous):
+            previous = started
+    if previous is None:
+        return float(min_interval_s) if len(runs) >= page_size else 0.0
+    return max(0.0, (previous + timedelta(seconds=min_interval_s) - now).total_seconds())
+
+
+def wait_for_min_interval(
+    api: Any, own_run_id: int, *, sleep: Any, now_fn: Any, min_interval_s: int = SWEEP_MIN_INTERVAL_S
+) -> float:
+    waited = seconds_until_next_sweep(api.list_sweep_runs(), own_run_id, now_fn(), min_interval_s)
+    if waited > 0:
+        sleep(waited)
+    return waited
+
+
+def _author_by_pr(prs: list[dict[str, Any]]) -> dict[int, str]:
+    return {pr["number"]: _author_key(pr) for pr in prs if isinstance(pr, dict) and isinstance(pr.get("number"), int)}
+
+
+def _author_by_login(prs: list[dict[str, Any]]) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for pr in prs:
+        user = pr.get("user") if isinstance(pr, dict) else None
+        login = user.get("login") if isinstance(user, dict) else None
+        if isinstance(login, str):
+            out[login.strip().casefold()] = _author_key(pr)
+    return out
+
+
+def _active_gates_by_author(
+    active_runs: list[dict[str, Any]], author_of: dict[int, str], author_of_login: dict[str, str] | None = None
+) -> dict[str, int]:
+    """Active gate runs per author key. A run whose PR is no longer open still counts: it is mapped through the
+    author key in its dispatch title, else through its actor's login when that account has an open PR."""
+    counts: dict[str, int] = {}
+    for run in active_runs:
+        if run.get("status") not in ACTIVE_RUN_STATUSES or run.get("event") not in ("pull_request_target", "workflow_dispatch"):
+            continue
+        parsed = parse_run_title(run)
+        if parsed is None:
+            continue
+        author = author_of.get(parsed[0]) or parsed[3]
+        if author is None and author_of_login:
+            actor = run.get("actor") if isinstance(run.get("actor"), dict) else {}
+            login = actor.get("login") or (run.get("triggering_actor") or {}).get("login")
+            if isinstance(login, str):
+                author = author_of_login.get(login.strip().casefold())
+        if author is not None:
+            counts[author] = counts.get(author, 0) + 1
+    return counts
+
+
 def run_sweep(
     api: Any,
     *,
@@ -510,10 +623,15 @@ def run_sweep(
     window_hours: int = CAP_WINDOW_HOURS,
     dry_run: bool = False,
     now: datetime | None = None,
+    max_concurrent_per_author: int = MAX_CONCURRENT_GATES_PER_AUTHOR,
+    prs: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    """Inspect open PRs and dispatch paper_gate.yml fairly (author last served first, then PR last served, 1 slot per author)."""
+    """Inspect open PRs and dispatch paper_gate.yml fairly (author last served first, then PR last served, 1 slot per author).
+
+    `prs` is the open PR listing when the caller already read it (main reads it first to size the wait)."""
     current_time = now or datetime.now(timezone.utc)
-    prs = api.list_open_prs()
+    if prs is None:
+        prs = api.list_open_prs()
     if not isinstance(prs, list):
         raise SweepError("unexpected pull requests listing response")
 
@@ -574,7 +692,19 @@ def run_sweep(
         )
 
     if candidates:
-        active_runs = _ensure_runs_list(api.list_active_workflow_runs(), "active workflow runs")
+        try:
+            active_runs = _ensure_runs_list(api.list_active_workflow_runs(), "active workflow runs")
+        except ActiveRunCapReached as exc:
+            print(f"::warning::{exc}; dispatching nothing in this sweep", file=sys.stderr)
+            return {
+                "inspected": len(prs),
+                "dispatched": [],
+                "skipped": skipped,
+                "errors": errors,
+                "dispatch_capped": True,
+                "effective_max_dispatches": 0,
+                "active_run_cap_reached": True,
+            }
         cutoff = current_time - timedelta(hours=window_hours)
         dispatch_runs = _ensure_runs_list(api.list_dispatch_workflow_runs(cutoff), "dispatch workflow runs")
         if effective_max_dispatches is None:
@@ -592,18 +722,43 @@ def run_sweep(
             )
         )
 
-        dispatched_authors: set[str] = set()
-        for cand in candidates:
-            pr_number = cand["pr_number"]
-            head_sha = cand["head_sha"]
-            body_hash = cand["body_hash"]
-            reason = cand["reason"]
-            author_key = cand["author_key"]
+        active_by_author = _active_gates_by_author(active_runs, _author_by_pr(prs), _author_by_login(prs))
+        dispatched_by_author: dict[str, int] = {}
+        deferred: list[dict[str, Any]] = []
 
+        def _dispatch(cand: dict[str, Any]) -> bool:
+            try:
+                if not dry_run:
+                    api.dispatch_paper_gate(
+                        cand["pr_number"], cand["head_sha"], cand["body_hash"], author_key=cand["author_key"]
+                    )
+            except SweepError as exc:
+                print(f"::warning::PR #{cand['pr_number']}: {exc}", file=sys.stderr)
+                errors.append({"pr_number": cand["pr_number"], "error": str(exc)})
+                skipped.append({"pr_number": cand["pr_number"], "reason": f"error: {exc}"})
+                return False
+            author = cand["author_key"]
+            dispatched_by_author[author] = dispatched_by_author.get(author, 0) + 1
+            dispatched.append(
+                {
+                    "pr_number": cand["pr_number"],
+                    "head_sha": cand["head_sha"],
+                    "body_hash": cand["body_hash"],
+                    "author_key": author,
+                    "reason": cand["reason"],
+                    "dry_run": dry_run,
+                }
+            )
+            return True
+
+        def _holds(author: str) -> int:
+            return active_by_author.get(author, 0) + dispatched_by_author.get(author, 0)
+
+        for cand in candidates:
             guard_reason = _pr_run_guard(
-                pr_number,
-                head_sha,
-                body_hash,
+                cand["pr_number"],
+                cand["head_sha"],
+                cand["body_hash"],
                 active_runs,
                 dispatch_runs,
                 now=current_time,
@@ -612,38 +767,33 @@ def run_sweep(
                 window_hours=window_hours,
             )
             if guard_reason is not None:
-                skipped.append({"pr_number": pr_number, "reason": guard_reason})
+                skipped.append({"pr_number": cand["pr_number"], "reason": guard_reason})
                 continue
 
             if len(dispatched) >= effective_max_dispatches:
                 dispatch_capped = True
-                skipped.append({"pr_number": pr_number, "reason": "dispatch cap reached"})
+                skipped.append({"pr_number": cand["pr_number"], "reason": "dispatch cap reached"})
                 continue
 
-            if author_key in dispatched_authors:
-                skipped.append({"pr_number": pr_number, "reason": "author already dispatched this sweep"})
+            if _holds(cand["author_key"]) >= max_concurrent_per_author:
+                skipped.append({"pr_number": cand["pr_number"], "reason": "author at concurrent gate cap"})
                 continue
 
-            try:
-                if not dry_run:
-                    api.dispatch_paper_gate(pr_number, head_sha, body_hash, author_key=author_key)
-            except SweepError as exc:
-                print(f"::warning::PR #{pr_number}: {exc}", file=sys.stderr)
-                errors.append({"pr_number": pr_number, "error": str(exc)})
-                skipped.append({"pr_number": pr_number, "reason": f"error: {exc}"})
+            if dispatched_by_author.get(cand["author_key"]):
+                skipped.append({"pr_number": cand["pr_number"], "reason": "author already dispatched this sweep"})
+                deferred.append(cand)
                 continue
 
-            dispatched_authors.add(author_key)
-            dispatched.append(
-                {
-                    "pr_number": pr_number,
-                    "head_sha": head_sha,
-                    "body_hash": body_hash,
-                    "author_key": author_key,
-                    "reason": reason,
-                    "dry_run": dry_run,
-                }
-            )
+            _dispatch(cand)
+
+        # Second pass: every author has had a first slot, so spare global slots go to authors still under their cap.
+        for cand in deferred:
+            if len(dispatched) >= effective_max_dispatches:
+                break
+            if cand["author_key"] == NO_AUTHOR_KEY or _holds(cand["author_key"]) >= max_concurrent_per_author:
+                continue
+            if _dispatch(cand):
+                skipped.remove({"pr_number": cand["pr_number"], "reason": "author already dispatched this sweep"})
 
     return {
         "inspected": len(prs),
@@ -668,6 +818,16 @@ def main(argv: list[str] | None = None) -> int:
     token = os.environ.get("GITHUB_TOKEN")
     try:
         api = SweepGitHubAPI(args.repo, token=token)
+        prs = api.list_open_prs()
+        run_id = os.environ.get("GITHUB_RUN_ID")
+        if run_id:
+            waited = wait_for_min_interval(
+                api, validate_positive_int(run_id, "GITHUB_RUN_ID"),
+                sleep=time.sleep, now_fn=lambda: datetime.now(timezone.utc),
+                min_interval_s=sweep_interval_s(count_open_non_draft(prs)),
+            )
+            if waited > 0:
+                prs = api.list_open_prs()
         max_disp = validate_positive_int(args.max_dispatches, "max_dispatches") if args.max_dispatches is not None else None
         summary = run_sweep(
             api,
@@ -676,6 +836,7 @@ def main(argv: list[str] | None = None) -> int:
             max_reruns_per_sha=validate_positive_int(args.max_reruns_per_sha, "max_reruns_per_sha"),
             window_hours=validate_positive_int(args.window_hours, "window_hours"),
             dry_run=args.dry_run,
+            prs=prs,
         )
     except SweepError as exc:
         print(f"::error::{exc}", file=sys.stderr)

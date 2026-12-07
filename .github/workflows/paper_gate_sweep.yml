@@ -1,11 +1,14 @@
 # Scheduled sweep (KAN-218): re-dispatches paper_gate.yml for open non-draft paper PRs that
 # lack a current verdict (e.g. cancelled gate/merge runs, transient Europe PMC outages, or
-# description edits) without checking out any PR code.
+# description edits) without checking out any PR code. paper_gate.yml also dispatches it after each gate run and
+# after each held-back push. A run waits, inside the job, until min(1800 s, max(300 s, 30 s x open non-draft PRs))
+# after the previous sweep ended, and gives each author at most two gates at once, so a burst drains two pull
+# requests per author per run without waiting for the cron. The job limit covers the longest wait plus the work.
 name: Paper gate sweep
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "17,47 * * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -18,7 +21,7 @@ jobs:
   sweep:
     if: github.repository == 'Harlan144/Agents4Bio' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 50
     permissions:
       contents: read
       pull-requests: read
