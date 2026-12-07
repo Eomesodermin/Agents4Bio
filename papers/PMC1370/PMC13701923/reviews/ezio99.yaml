@@ -21,14 +21,18 @@ verdicts:
     claim's null direction and not_significant. The Methods name a firefly luciferase siRNA as the negative
     control, which matches the claim's comparator.
 - claim_id: TPD.c18
-  verdict: agrees
+  verdict: conflicts
   quote: Nascent RNA pull-down assays demonstrated that EGF markedly increased the transcription of TPD52,
     TPD53, and TPD54 (Figure 2a).
   where: Results, Section 3.2, Figure 2a
-  note: This sentence names TPD53 and gives the direction for the nascent-RNA readout, so the claim's
-    entity and direction hold. Its significance rests on an asterisk in Figure 2a and the sentence says
-    only markedly, so the significance itself was not checked. The figure images were not read in this
-    review, so only what the Results state was checked.
+  note: 'The direction holds, but the claim calls the result significant and the paper does not. In the
+    nascent-RNA panel of Figure 2a the TPD53 asterisk sits on the EGF plus gefitinib bar, not on the EGF
+    bar, which is unmarked, so the claim''s stars: 1 and read_from_figure: true record a mark that is
+    not on the bar the claim is about. The TPD52 and TPD54 panels of Figure 2a do mark their EGF bars,
+    and all three EGF bars are marked in the steady-state panel of Figure 2b, so the mark may have been
+    taken from one of those. The sentence says EGF markedly increased transcription and does not call
+    it significant, and by Writing Rule 22 an unmarked bar whose sentence names no test result is not_reported,
+    not significant. This verdict replaces an agrees I filed in PR #33 before reading the figure images.'
 - claim_id: TPD.c14
   verdict: agrees
   quote: The half-maximal inhibitory concentration (IC50) of gefitinib was calculated as 6.28 µM (R2 =
@@ -48,18 +52,20 @@ verdicts:
   quote: Similarly, caspase 3/7 activity showed little change in apoptotic activity, regardless of EGF
     treatment (Figure 3b).
   where: Results, Section 3.3, Figure 3b
-  note: The sentence gives no value and no test result, which matches the claim's null direction and not_reported
-    significance. The entry's own discrepancy record notes that Figure 3b marks some bars with an asterisk;
-    whether any marked bar is the TPD54-overexpression one could not be checked here. The figure images
-    were not read in this review, so only what the Results state was checked.
+  note: 'The sentence gives no value and no test result, which matches the claim''s null direction and
+    not_reported significance. Figure 3b was read for this amendment: in the overexpression panel the
+    asterisks are on TPD52 under EGF, gefitinib and EGF plus gefitinib and on TPD53 under EGF, and in
+    the knockdown panel on TPD54 under EGF plus gefitinib. No asterisk sits on a TPD54 overexpression
+    bar, so the entry''s discrepancy record about the asterisks does not touch this claim and the null
+    stands.'
 - claim_id: TPD.c24
   verdict: agrees
   quote: EGF shortened the mRNA half-life of all three TPD52 family members compared to the control group,
     and gefitinib further reduced mRNA stability.
   where: Results, Section 3.2, Figure 2c,d
-  note: The sentence gives the direction for gefitinib against the control group. The two half-lives in
-    the claim, 2.38 h and 5.64 h, appear only in Figure 2d, so the numbers themselves were not checked.
-    The figure images were not read in this review, so only what the Results state was checked.
+  note: 'The sentence gives the direction for gefitinib against the control group, and the table in Figure
+    2d confirms both numbers exactly: the TPD54 row reads 5.64 +/- 1.22 h for the control and 2.38 +/-
+    0.21 h for gefitinib. Checked against the figure, which PR #33 had left unchecked.'
 - claim_id: PMC13701923.c1cf7
   verdict: conflicts
   quote: Furthermore, treatment with 0.5 μM of gefitinib abolished the EGF-induced upregulation of TPD52
