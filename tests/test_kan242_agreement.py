@@ -302,7 +302,8 @@ def test_non_finite_data_values_are_refused(tmp_path: Path, bad: Any) -> None:
     pdir = _write_data(tmp_path / "papers", [t])
     res = check_data_entry(pdir)
     assert res["passed"] is False
-    assert any("not a finite number" in e for e in res["errors"]), res["errors"]
+    expected = "integer longer than 64 characters" if isinstance(bad, int) else "not a finite number"
+    assert any(expected in e for e in res["errors"]), res["errors"]
 
 
 @pytest.mark.parametrize("bad", [float("nan"), float("inf"), float("-inf"), 10**400])

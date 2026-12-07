@@ -10,6 +10,7 @@
     "schema_version": { "const": "review-0.1" },
     "paper_id": { "type": "string", "pattern": "^PMC[0-9]{1,12}$" },
     "claims_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "claims_content_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
     "provenance": {
       "type": "object",
       "additionalProperties": false,

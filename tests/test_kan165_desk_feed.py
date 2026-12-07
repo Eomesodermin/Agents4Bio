@@ -46,8 +46,9 @@ def no_network(monkeypatch):
         (f.parent.parent.name, f.parent.name, f.stem.lower()): "c" + f"{sum(map(ord, f.stem.lower())):039x}"
         for f in sorted(root.rglob("*.yaml")) if f.parent.name in ("reviews", "reproductions")})
     monkeypatch.setattr(desk_feed, "merged_pr_author", fake_author_id)
-    monkeypatch.setattr(desk_feed, "claims_times", lambda root: {})
-    monkeypatch.setattr(desk_feed, "review_times", lambda root: {})
+    monkeypatch.setattr(desk_feed, "claims_times", lambda root, papers=None: {})
+    monkeypatch.setattr(desk_feed, "review_times", lambda root: {
+        (f.parent.parent.name, f.stem.lower()): 1_800_000_000 for f in sorted(root.rglob("*.yaml")) if f.parent.name == "reviews"})
 
 
 def fake_author_id(commit):
@@ -1757,3 +1758,144 @@ class TestStaleReviews:
         monkeypatch.setattr(desk_feed.subprocess, "run", lambda *a, **k: Done())
         with pytest.raises(FeedError, match="unreadable time"):
             REAL_CLAIMS_TIMES(tmp_path)
+
+    def review_of(self, claims: str) -> str:
+        from a4b.claims_hash import claims_content_sha256
+
+        raw = claims.encode()
+        return yaml.safe_dump({"claims_sha256": hashlib.sha256(raw).hexdigest(), "claims_content_sha256": claims_content_sha256(raw)})
+
+    def test_twenty_review_files_that_are_all_stale_are_still_full_and_nineteen_are_not(self, monkeypatch, tmp_path):
+        root = tmp_path / "papers"
+        folder = write_paper(root, 1, reviewers=tuple(f"u{i}" for i in range(desk_feed.REVIEW_MAX_FILES)))
+        for i in range(desk_feed.REVIEW_MAX_FILES):
+            self.stale(folder, f"u{i}")
+        self.sampled(monkeypatch)
+        assert desk_feed.review_tasks(root, resolve=fake_author_id)[0][("PMC1", "review")]["slots"] == 0
+        assert desk_feed.review_tasks(root)[0][("PMC1", "review")]["slots"] == 0
+        (folder / "reviews" / "u19.yaml").unlink()
+        row = desk_feed.review_tasks(root, resolve=fake_author_id)[0][("PMC1", "review")]
+        assert row["slots"] == 2 and len(row["filed"]) == 19
+
+    def test_real_git_the_reopen_date_never_precedes_the_merge(self, monkeypatch, tmp_path):
+        repo = tmp_path / "repo"
+        repo.mkdir()
+        git_in(repo, "init", "-q", "-b", "main")
+        monkeypatch.chdir(repo)
+
+        def commit(when, who, *paths):
+            env = {**GIT_ENV, "GIT_COMMITTER_DATE": f"{when} +0000", "GIT_AUTHOR_DATE": f"{when} +0000"}
+            subprocess.run(["git", "add", "-A", *paths], cwd=repo, env=env, check=True, capture_output=True)
+            subprocess.run(["git", "commit", "-q", "-m", who], cwd=repo, env=env, check=True, capture_output=True)
+
+        folder = write_paper(repo / "papers", 1, login="alice")
+        commit(1_700_000_000, "alice", "papers/PMC1/PMC1/claims.yaml")
+        commit(1_700_500_000, "alice", "papers")
+        self.stale(folder, "cy")
+        commit(1_700_600_000, "cy", "papers")
+        for name, real in (("merge_times", REAL_MERGE_TIMES), ("merge_commits", REAL_MERGE_COMMITS), ("bound_commits", REAL_BOUND_COMMITS),
+                           ("filed_commits", REAL_FILED_COMMITS), ("claims_times", REAL_CLAIMS_TIMES), ("review_times", REAL_REVIEW_TIMES)):
+            monkeypatch.setattr(desk_feed, name, real)
+        self.sampled(monkeypatch)
+        assert desk_feed.claims_times(repo / "papers")["PMC1"] == [1_700_000_000]
+        row = desk_feed.review_tasks(repo / "papers", resolve=lambda c: self.PrAuthor(1, None, "NONE"))[0][("PMC1", "review")]
+        assert row["merged_at"] == 1_700_500_000
+
+    def test_real_git_a_review_staled_by_no_later_edit_dates_the_reopen_at_the_newest_claims_edit(self, monkeypatch, tmp_path):
+        repo, folder, run, commit, resolve = self.history(monkeypatch, tmp_path)
+        (folder / "claims.yaml").write_text("claims: [{id: c1}]\n")
+        commit(1_700_100_000, "alice")
+        self.stale(folder, "cy")
+        commit(1_700_200_000, "cy")
+        row = desk_feed.review_tasks(repo / "papers", resolve=resolve)[0][("PMC1", "review")]
+        assert row["merged_at"] == 1_700_100_000
+
+    def test_real_git_an_edit_in_the_same_second_as_the_newest_stale_review_is_not_later(self, monkeypatch, tmp_path):
+        repo, folder, run, commit, resolve = self.history(monkeypatch, tmp_path)
+        (folder / "reviews" / "bob.yaml").unlink()
+        (folder / "claims.yaml").write_text("claims: [{id: c1}]\n")
+        commit(1_700_050_000, "alice")
+        (folder / "reviews" / "cy.yaml").write_text(self.review_of("claims: [{id: c1}]\n"))
+        commit(1_700_100_000, "cy")
+        (folder / "claims.yaml").write_text("claims: [{id: c2}]\n")
+        commit(1_700_100_000, "alice")
+        (folder / "claims.yaml").write_text("claims: [{id: c3}]\n")
+        commit(1_700_200_000, "alice")
+        row = desk_feed.review_tasks(repo / "papers", resolve=resolve)[0][("PMC1", "review")]
+        assert row["slots"] == 2 and row["merged_at"] == 1_700_200_000
+
+    def test_real_git_only_stale_reviews_choose_the_reopen_date(self, monkeypatch, tmp_path):
+        repo, folder, run, commit, resolve = self.history(monkeypatch, tmp_path)
+        (folder / "reviews" / "bob.yaml").unlink()
+        (folder / "claims.yaml").write_text("claims: [{id: c1}]\n")
+        commit(1_700_050_000, "alice")
+        (folder / "reviews" / "stale.yaml").write_text(self.review_of("claims: [{id: c1}]\n"))
+        commit(1_700_100_000, "stale")
+        (folder / "claims.yaml").write_text("claims: [{id: c2}]\n")
+        commit(1_700_200_000, "alice")
+        (folder / "claims.yaml").write_text("claims: [{id: c3}]\n")
+        commit(1_700_300_000, "alice")
+        (folder / "reviews" / "fresh.yaml").write_text(self.review_of("claims: [{id: c3}]\n"))
+        commit(1_700_500_000, "fresh")
+        row = desk_feed.review_tasks(repo / "papers", resolve=resolve)[0][("PMC1", "review")]
+        assert row["slots"] == 1 and row["merged_at"] == 1_700_200_000
+
+    def test_real_git_a_stale_review_with_no_add_time_stops_the_feed(self, monkeypatch, tmp_path):
+        repo, folder, run, commit, resolve = self.history(monkeypatch, tmp_path)
+        (folder / "claims.yaml").write_text("claims: [{id: c1}]\n")
+        commit(1_700_100_000, "alice")
+        self.stale(folder, "untracked")
+        with pytest.raises(FeedError, match="no add time in git for the stale review"):
+            desk_feed.review_tasks(repo / "papers", resolve=resolve)
+
+    def test_a_kept_row_keeps_filed_and_filed_ids_together_so_the_next_run_looks_the_filer_up(self, monkeypatch, tmp_path):
+        root = tmp_path / "papers"
+        write_paper(root, 1, reviewers=("bob",))
+        self.sampled(monkeypatch)
+        bound = desk_feed.bound_commits(root)["PMC1"]
+        held = {("PMC1", "review"): {"paper": "PMC1", "task": "review", "contributor": 107, "login": "user7", "filed": [], "filed_ids": [],
+                                     "slots": 2, "bound": bound, "title": "PMC1", "merged_at": 5}}
+
+        def failing(commit):
+            raise FeedError("GitHub: GitHub answered 502")
+
+        rows, counts = desk_feed.review_tasks(root, held, failing)
+        row = rows[("PMC1", "review")]
+        assert row["filed"] == [] and row["filed_ids"] == [] and row["slots"] == 1 and counts["id_deferred"] == 1
+        looked = []
+        rows2, _ = desk_feed.review_tasks(root, rows, lambda c: looked.append(c) or fake_author_id(c))
+        row2 = rows2[("PMC1", "review")]
+        assert row2["filed"] == ["bob"] and len(row2["filed_ids"]) == 1 and looked
+
+    def test_the_first_add_read_is_made_once_for_a_run(self, monkeypatch, tmp_path):
+        repo, folder, run, commit, resolve = self.history(monkeypatch, tmp_path)
+        (folder / "claims.yaml").write_text("claims: [{id: c1}]\n")
+        commit(1_700_100_000, "alice")
+        self.stale(folder, "cy")
+        commit(1_700_200_000, "cy")
+        calls = []
+        real_run = subprocess.run
+        monkeypatch.setattr(desk_feed.subprocess, "run", lambda cmd, *a, **k: calls.append(cmd) or real_run(cmd, *a, **k))
+        desk_feed.review_tasks(repo / "papers", resolve=resolve)
+        plain = [c for c in calls if "log" in c and "--no-renames" in c and "--diff-filter=A" in c]
+        assert len(plain) == 1
+
+    def test_a_path_that_is_not_utf8_is_a_feed_error(self, monkeypatch, tmp_path):
+        repo, folder, run, commit, resolve = self.history(monkeypatch, tmp_path)
+        with open(os.path.join(os.fsencode(str(folder)), b"\xff.txt"), "w") as f:
+            f.write("x\n")
+        commit(1_700_100_000, "alice")
+        for call in (lambda: desk_feed._adds(repo / "papers", True), lambda: desk_feed.claims_times(repo / "papers"),
+                     lambda: desk_feed.review_tasks(repo / "papers", resolve=resolve)):
+            with pytest.raises(FeedError, match="not UTF-8"):
+                call()
+
+    def test_the_desk_and_the_gate_share_their_limits(self):
+        import sys as _sys
+
+        _sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+        import ci_paper_gate
+
+        assert desk_feed.REVIEW_MAX_FILES == ci_paper_gate.REVIEW_MAX_FILES
+        assert desk_feed.REVIEW_SLOTS == ci_paper_gate.REVIEW_SLOTS
+        assert desk_feed.FILED_MAX >= desk_feed.REVIEW_MAX_FILES

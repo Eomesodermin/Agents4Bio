@@ -127,6 +127,7 @@ jobs:
       verdict: ${{ steps.check.outputs.verdict }}
       checked_sha: ${{ steps.check.outputs.checked_sha }}
       pmcid: ${{ steps.check.outputs.pmcid }}
+      claims_hash: ${{ steps.check.outputs.claims_hash }}
       summary_b64: ${{ steps.check.outputs.summary_b64 }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -192,9 +193,13 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number || inputs.pr_number }}
           CHECKED_SHA: ${{ needs.gate.outputs.checked_sha }}
+          CHECKED_CLAIMS: ${{ needs.gate.outputs.claims_hash }}
           COMMENT_ID: ${{ github.event.comment.id }}
         run: |
           args=(--repo "$GH_REPO" --pr "$PR_NUMBER" --checked-sha "$CHECKED_SHA" --event "$EVENT_NAME" --refresh-main --github-output "$GITHUB_OUTPUT")
+          if [ -n "$CHECKED_CLAIMS" ]; then
+            args+=(--checked-claims "$CHECKED_CLAIMS")
+          fi
           if [ -n "$COMMENT_ID" ]; then
             args+=(--comment-id "$COMMENT_ID")
           fi

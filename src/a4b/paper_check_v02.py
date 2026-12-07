@@ -32,6 +32,7 @@ from a4b.grounding import (
     covers_consecutive_words, normalize_text, sentence_locator, sentence_sha256, word_runs,
 )
 from a4b.normaliser import VERSIONS
+from a4b.yaml_bounds import MAX_INT_TEXT, AliasUsed, BoundedSafeLoader, IntTooLong, YamlTooDeep
 from a4b.paper_search import (
     QUOTE_STORE_LICENCES, REUSE_LICENCES, SearchError, cc_licence_name, fetch_epmc_licence, reuse_licence,
 )
@@ -82,15 +83,8 @@ class _Parser(argparse.ArgumentParser):
         self.exit(USAGE_EXIT, f"{self.prog}: error: {message}\n")
 
 
-class _AliasUsed(Exception):
-    pass
-
-
-class _NoAliasLoader(yaml.SafeLoader):
-    def compose_node(self, parent: Any, index: Any) -> Any:
-        if self.check_event(yaml.AliasEvent):
-            raise _AliasUsed
-        return super().compose_node(parent, index)
+_AliasUsed = AliasUsed
+_NoAliasLoader = BoundedSafeLoader
 
 
 def _is_disallowed_char(ch: str) -> bool:
@@ -178,8 +172,10 @@ def _read_entry_file(name: str, path: Path) -> tuple[Any, str | None]:
         doc = yaml.load(text, Loader=_NoAliasLoader)
     except _AliasUsed:
         return None, f"{label}: YAML aliases are not used in entries; write each value out"
-    except RecursionError:
+    except (RecursionError, YamlTooDeep):
         return None, f"{label}: nested too deeply"
+    except IntTooLong:
+        return None, f"{label}: integer longer than {MAX_INT_TEXT} characters"
     except (yaml.YAMLError, ValueError) as exc:
         return None, f"{label}: invalid YAML: {exc}"
     char_problem = _disallowed_char_in_doc(doc, label)

@@ -20,6 +20,7 @@ from a4b.data_tables import (
     _safe_load_no_aliases,
     _validate_json_schema,
 )
+from a4b.claims_hash import ClaimsHashError, claims_content_sha256
 from a4b.grounding import check_quote_grounding
 from a4b.paper_text import fetch_open_access_text
 from a4b.registry import find_repo_root
@@ -256,6 +257,12 @@ def _semantic_problems(
         return [*problems, str(exc)]
     if not stale and doc["claims_sha256"] != hashlib.sha256(claims_raw).hexdigest():
         problems.append("claims_sha256 does not match the claims.yaml in the folder")
+    if not stale and "claims_content_sha256" in doc:
+        try:
+            if doc["claims_content_sha256"] != claims_content_sha256(claims_raw):
+                problems.append("claims_content_sha256 does not match the content of the claims.yaml in the folder")
+        except ClaimsHashError as exc:
+            problems.append(f"claims_content_sha256 cannot be checked: {exc}")
 
     known_ids = {i for i in (contributor_id, data_id) if i is not None}
     if login is not None and prov["reviewer"].lower() == login.lower():
@@ -424,7 +431,8 @@ def _discard(stream: Any, count: int) -> None:
 
 def _has_git_entry(path: Path) -> bool:
     """Whether `path` or a parent holds a .git file or folder, so a "not a git repository" there is a broken checkout."""
-    return any((p / ".git").exists() or (p / ".git").is_symlink() for p in [Path(path).absolute(), *Path(path).absolute().parents])
+    where = Path(path).resolve()
+    return any((p / ".git").exists() or (p / ".git").is_symlink() for p in [where, *where.parents])
 
 
 def _git_stdout(paper_dir: Path, *args: str) -> bytes | None:
@@ -440,6 +448,14 @@ def _git_stdout(paper_dir: Path, *args: str) -> bytes | None:
             return None
         raise HistoryUnavailable(f"{paper_dir}: git {args[0]} failed: {res.stderr.decode('utf-8', 'replace').strip()[:300]}")
     return res.stdout
+
+
+def _require_full_history(paper_dir: Path) -> None:
+    """Raise HistoryUnavailable when the clone is shallow: a stale review's version may be in the part that is missing, and
+    reading that as "not in history" would score the review as unfindable."""
+    out = _git_stdout(paper_dir, "rev-parse", "--is-shallow-repository")
+    if out is not None and out.strip() == b"true":
+        raise HistoryUnavailable(f"{paper_dir}: the clone is shallow, so the claims.yaml history is incomplete; fetch the full history")
 
 
 def _cat_file_batch(paper_dir: Path, specs: list[str], on_blob: Any) -> None:
@@ -546,51 +562,85 @@ def claims_versions_from_git(
 REVIEW_ADD_PATH_RE = re.compile(r"[A-Za-z0-9_./-]+")
 
 
+def _add_commits_by_review(paper_dir: Path) -> dict[str, list[tuple[str, str]]] | None:
+    """{review file name: [(commit, path of the file in that commit), ...] newest first}, from one
+    `git log --diff-filter=A` over the folder's reviews/, with rename detection off so a moved file is an add at its new
+    path. None when paper_dir is in no repository."""
+    out = _git_stdout(paper_dir, "log", "--no-renames", "--diff-filter=A", "--format=@%H", "--name-only", "--", "reviews")
+    if out is None:
+        return None
+    adds: dict[str, list[tuple[str, str]]] = {}
+    commit = ""
+    for line in out.decode("ascii", "replace").splitlines():
+        if line.startswith("@"):
+            commit = line[1:]
+        elif line and re.fullmatch(r"[0-9a-f]{40,64}", commit) and REVIEW_ADD_PATH_RE.fullmatch(line):
+            adds.setdefault(PurePosixPath(line).name, []).append((commit, line))
+    return adds
+
+
+def _followed_adds(paper_dir: Path, name: str) -> list[tuple[str, str]]:
+    """The add commits of one review file followed across exact folder moves (`--follow -M100%`), newest first."""
+    out = _git_stdout(paper_dir, "log", "--follow", "-M100%", "--diff-filter=A", "--format=@%H", "--name-only", "--",
+                      f"reviews/{name}")
+    found: list[tuple[str, str]] = []
+    commit = ""
+    for line in (out or b"").decode("ascii", "replace").splitlines():
+        if line.startswith("@"):
+            commit = line[1:]
+        elif line and re.fullmatch(r"[0-9a-f]{40,64}", commit) and REVIEW_ADD_PATH_RE.fullmatch(line) and line.endswith(f"/reviews/{name}"):
+            found.append((commit, line))
+    return found
+
+
 def claims_at_review_adds(
     paper_dir: Path, stale: dict[str, str]
 ) -> tuple[dict[str, tuple[bytes, Any]], set[str]]:
-    """For each stale review file name in `stale` ({file name: claims_sha256}), the claims.yaml of the commit that added it.
+    """For each stale review file name in `stale` ({file name: claims_sha256}), the claims.yaml of an add commit of that file.
 
     The gate requires a review's claims_sha256 to equal main's claims.yaml at check and at merge, so the claims.yaml in
-    the review's add commit is the version it reviewed, however long the claims history has grown since. The add commit
-    comes from `git log --follow -M100% --diff-filter=A --name-only` on the review file, which follows an exact folder
-    move, and all claims.yaml blobs are read through one `git cat-file --batch`. A blob is kept only if its sha256
-    equals the review's claims_sha256. Returns ({sha256: (raw, doc)}, hashes whose anchor did not match). A review with
-    no single add commit in this clone is neither found nor mismatched, and is left to the fallback scan.
+    the review's add commit is the version it reviewed, however long the claims history has grown since. Every commit
+    that added the file counts (a file deleted and restored, or added again by an owner, has several), and the version is
+    kept when its sha256 equals the review's claims_sha256. One `git log --diff-filter=A` over the folder's reviews/ lists
+    the add commits of all files, and one `git cat-file --batch` reads the claims.yaml blobs. A review that no add
+    commit of that walk resolves is looked up once with `--follow -M100%`, which crosses an exact folder move, and read
+    in a second batch. Returns ({sha256: (raw, doc)}, hashes whose add commits held no matching version). A review with
+    no add commit in this clone is neither found nor mismatched, and is left to the fallback scan.
     """
     paper_dir = Path(paper_dir)
-    specs: list[str] = []
-    digests: list[str] = []
-    for name, digest in sorted(stale.items()):
-        out = _git_stdout(paper_dir, "log", "--follow", "-M100%", "--diff-filter=A", "--format=%H", "--name-only",
-                          "--", f"reviews/{name}")
-        if out is None:
-            return {}, set()
-        tokens = out.decode("ascii", "replace").split()
-        if (len(tokens) != 2 or not re.fullmatch(r"[0-9a-f]{40,64}", tokens[0])
-                or not REVIEW_ADD_PATH_RE.fullmatch(tokens[1]) or not tokens[1].endswith(f"/reviews/{name}")):
-            continue
-        claims_path = (PurePosixPath(tokens[1]).parent.parent / "claims.yaml").as_posix()
-        specs.append(f"{tokens[0]}:{claims_path}")
-        digests.append(digest)
     found: dict[str, tuple[bytes, Any]] = {}
-    mismatched: set[str] = set()
-    if not specs:
-        return found, mismatched
+    tried: set[str] = set()
+    pending = dict(sorted(stale.items()))
+    walked = _add_commits_by_review(paper_dir) if pending else None
+    if walked is None:
+        return found, set()
 
-    def on_blob(index: int, raw: bytes | None) -> bool:
-        digest = digests[index]
-        if digest in found:
+    def read(candidates: dict[str, list[tuple[str, str]]]) -> None:
+        specs: list[str] = []
+        digests: list[str] = []
+        for name, adds in candidates.items():
+            for commit, path in adds:
+                specs.append(f"{commit}:{(PurePosixPath(path).parent.parent / 'claims.yaml').as_posix()}")
+                digests.append(pending[name])
+        if not specs:
+            return
+
+        def on_blob(index: int, raw: bytes | None) -> bool:
+            digest = digests[index]
+            tried.add(digest)
+            if digest not in found and raw is not None and hashlib.sha256(raw).hexdigest() == digest:
+                doc = _parse_claims(raw)
+                if doc is not None:
+                    found[digest] = (raw, doc)
             return False
-        doc = _parse_claims(raw) if raw is not None and hashlib.sha256(raw).hexdigest() == digest else None
-        if doc is not None:
-            found[digest] = (raw, doc)
-        else:
-            mismatched.add(digest)
-        return False
 
-    _cat_file_batch(paper_dir, specs, on_blob)
-    return found, mismatched - set(found)
+        _cat_file_batch(paper_dir, specs, on_blob)
+
+    read({name: walked[name] for name in pending if name in walked})
+    for name in [n for n, digest in pending.items() if digest not in found]:
+        extra = [add for add in _followed_adds(paper_dir, name) if add not in walked.get(name, [])]
+        read({name: extra})
+    return found, tried - set(found)
 
 
 ANCHOR_MISMATCH = "reviewed claims version is not in the review's add commit and was not found by the history scan"
@@ -605,6 +655,7 @@ class _FolderHistory:
 
     def __init__(self, paper_dir: Path, stale: dict[str, str]) -> None:
         self.paper_dir = paper_dir
+        _require_full_history(paper_dir)
         self.found, self.mismatched = claims_at_review_adds(paper_dir, stale)
         self.asked = set(stale.values())
         self.truncated = False

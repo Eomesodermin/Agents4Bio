@@ -40,6 +40,7 @@ from a4b import paper_search
 from a4b._common import read_regular_file
 from a4b.desk_client import PAPER, TOPIC_LABEL, _printable
 from a4b.paper_search import PULL_TITLE, SearchError, _RefuseRedirect
+from a4b.claims_hash import ClaimsHashError, claims_content_sha256
 
 TOPICS_FILE = Path("desk/sponsor_topics.yaml")
 PAPERS_ROOT = Path("papers")
@@ -176,6 +177,19 @@ def merged_papers(papers_root: Path) -> set[str]:
     return {value for kind, value in paper_search.entered_ids(papers_root) if kind == "pmcid"}
 
 
+def _git_log(args: list[str]) -> str:
+    """stdout of a first-parent `git log` as text. A failure, or a path that is not UTF-8, is a FeedError."""
+    done = subprocess.run(["git", "-c", "core.quotepath=off", "log", "--first-parent", "--diff-merges=first-parent", *args],
+                          capture_output=True, text=True, errors="surrogateescape")
+    if done.returncode != 0:
+        raise FeedError(f"git log failed: {done.stderr.strip()[:200]}")
+    try:
+        done.stdout.encode("utf-8")
+    except UnicodeEncodeError as e:
+        raise FeedError("git log listed a path under papers/ whose name is not UTF-8; rename it") from e
+    return done.stdout
+
+
 def _adds(papers_root: Path, renames: bool) -> list[tuple[str, int, str]]:
     """(path, time, commit) of every add of an existing file under `papers_root` on the first-parent line of the current
     branch, newest first. An add is a file's merge into main. With `renames` a moved file is a rename, not an add. The
@@ -187,14 +201,10 @@ def _adds(papers_root: Path, renames: bool) -> list[tuple[str, int, str]]:
     top, _, state = shallow.stdout.strip().partition("\n")
     if state != "false":
         raise FeedError("the repository is a shallow clone; the feed needs the full history")
-    done = subprocess.run(
-        ["git", "-c", "core.quotepath=off", "log", "--first-parent", "--diff-merges=first-parent", "-M" if renames else "--no-renames",
-         "--diff-filter=A", "--name-only", "--format=@%ct %H", "--", str(papers_root)], capture_output=True, text=True)
-    if done.returncode != 0:
-        raise FeedError(f"git log failed: {done.stderr.strip()[:200]}")
+    stdout = _git_log(["-M" if renames else "--no-renames", "--diff-filter=A", "--name-only", "--format=@%ct %H", "--", str(papers_root)])
     out: list[tuple[str, int, str]] = []
     stamp, commit = 0, ""
-    for line in done.stdout.splitlines():
+    for line in stdout.splitlines():
         if line.startswith("@"):
             when, commit = line[1:].split()
             stamp = int(when)
@@ -203,9 +213,18 @@ def _adds(papers_root: Path, renames: bool) -> list[tuple[str, int, str]]:
     return out
 
 
+_FIRST_ADDS_MEMO: dict[Path, dict[str, tuple[int, str]]] | None = None
+
+
 def _first_adds(papers_root: Path) -> dict[str, tuple[int, str]]:
-    """Each existing file mapped to the time and commit of its oldest add, a moved folder counting as an add."""
-    return {path: (stamp, commit) for path, stamp, commit in _adds(papers_root, renames=False)}
+    """Each existing file mapped to the time and commit of its oldest add, a moved folder counting as an add. During
+    `review_tasks` the one read is shared by `merge_times`, `merge_commits` and `review_times`."""
+    if _FIRST_ADDS_MEMO is not None and papers_root in _FIRST_ADDS_MEMO:
+        return _FIRST_ADDS_MEMO[papers_root]
+    found = {path: (stamp, commit) for path, stamp, commit in _adds(papers_root, renames=False)}
+    if _FIRST_ADDS_MEMO is not None:
+        _FIRST_ADDS_MEMO[papers_root] = found
+    return found
 
 
 def _bound_adds(papers_root: Path) -> dict[str, str]:
@@ -323,16 +342,33 @@ def _filed(folder: Path) -> tuple[list[str], list[str]]:
     return [s for s in stems if LOWER_LOGIN.fullmatch(s)], [s for s in stems if not LOWER_LOGIN.fullmatch(s)]
 
 
+def _review_doc_is_fresh(doc: object, raw_sha: str, content_sha: str) -> bool:
+    """The gate's rule (`_review_text_is_fresh`) on a parsed review: with a `claims_content_sha256` key, stale only when
+    it is a 64-hex string that differs from the content hash of the current claims.yaml; without the key, stale only
+    when a 64-hex `claims_sha256` differs from the sha256 of its bytes. Anything unreadable or not a hex hash is fresh."""
+    if not isinstance(doc, dict):
+        return True
+    if "claims_content_sha256" in doc:
+        got = doc["claims_content_sha256"]
+        return not (isinstance(got, str) and re.fullmatch(r"[0-9a-f]{64}", got) and got != content_sha)
+    got = doc.get("claims_sha256")
+    return not (isinstance(got, str) and re.fullmatch(r"[0-9a-f]{64}", got)) or got == raw_sha
+
+
 def _fresh_names(folder: Path, names: list[str], claims: bytes | None) -> list[str]:
     """The `names` that count toward the review slots, by the merge gate's rule (`_fresh_review_count`): a review is
-    fresh when its `claims_sha256` equals the sha256 of the current claims.yaml bytes. A review file that cannot be read,
-    or has no string `claims_sha256`, counts as fresh, so a bad file never frees a slot, and with no readable claims.yaml
-    (`claims` None) every review is fresh. This matches the gate for every file a gate pull request can land (lower-case
-    names, a string hash, under the size cap); it differs only for files that only the owner can put on main, such as a
-    non-string hash, case-variant names, an oversized file or a quote inside the hash."""
+    fresh unless its `claims_content_sha256` differs from the content hash of the current claims.yaml, so comment,
+    whitespace, quoting and key-order edits never free a slot. A review without that key is compared on `claims_sha256`
+    against the sha256 of the claims.yaml bytes. A review file that cannot be read counts as fresh, so a bad file never
+    frees a slot, and with no readable claims.yaml (`claims` None) every review is fresh. A claims.yaml that cannot be
+    hashed raises ClaimsHashError; `review_tasks` then offers the paper no slots. This matches the
+    gate for every file a gate pull request can land (lower-case names, a hex hash, under the size cap); it differs
+    only for files that only the owner can put on main, such as case-variant names, an oversized file or a quote inside
+    the hash."""
     if claims is None:
         return list(names)
-    want = hashlib.sha256(claims).hexdigest()
+    content_sha = claims_content_sha256(claims)
+    raw_sha = hashlib.sha256(claims).hexdigest()
     fresh = []
     for name in names:
         for f in sorted((folder / "reviews").glob("*.yaml")):
@@ -341,32 +377,70 @@ def _fresh_names(folder: Path, names: list[str], claims: bytes | None) -> list[s
             try:
                 doc = yaml.safe_load(read_regular_file(f).decode("utf-8"))
             except (OSError, ValueError, yaml.YAMLError):
-                got = None
-            else:
-                got = doc.get("claims_sha256") if isinstance(doc, dict) else None
-            if (not isinstance(got, str) or got == want) and name not in fresh:
+                doc = None
+            if _review_doc_is_fresh(doc, raw_sha, content_sha) and name not in fresh:
                 fresh.append(name)
     return fresh
 
 
-def claims_times(papers_root: Path) -> dict[str, list[int]]:
-    """For each paper folder, the times (oldest first) of the first-parent commits on main that added or changed its
-    claims.yaml."""
-    done = subprocess.run(
-        ["git", "-c", "core.quotepath=off", "log", "--first-parent", "--diff-merges=first-parent", "--no-renames", "--diff-filter=AM",
-         "--name-only", "--format=@%ct", "--", str(papers_root)], capture_output=True, text=True)
+def _read_blobs(ids: list[str]) -> dict[str, bytes]:
+    """The content of each blob id, from one `git cat-file --batch`."""
+    if not ids:
+        return {}
+    done = subprocess.run(["git", "cat-file", "--batch"], input="".join(f"{i}\n" for i in ids).encode(), capture_output=True)
     if done.returncode != 0:
-        raise FeedError(f"git log failed: {done.stderr.strip()[:200]}")
-    out: dict[str, list[int]] = {}
+        raise FeedError(f"git cat-file failed: {done.stderr.decode(errors='replace').strip()[:200]}")
+    out: dict[str, bytes] = {}
+    data, pos = done.stdout, 0
+    for blob in ids:
+        end = data.find(b"\n", pos)
+        head = data[pos:end].split() if end >= 0 else []
+        if len(head) != 3 or head[1] != b"blob":
+            raise FeedError(f"git cat-file gave no blob for {blob[:12]}")
+        size = int(head[2])
+        out[blob] = data[end + 1:end + 1 + size]
+        pos = end + 1 + size + 1
+    return out
+
+
+def claims_times(papers_root: Path, papers: set[str] | None = None) -> dict[str, list[int]]:
+    """For each paper folder, the times (oldest first) of the first-parent commits on main that added claims.yaml or
+    changed its parsed content. A comment, whitespace, quoting or key-order edit is left out, as the gate does not count
+    it as a change. A version that cannot be parsed counts by its bytes. With `papers`, only those paper folders are read,
+    so the cost does not grow with the claims history of other papers."""
+    stdout = _git_log(["--no-renames", "--diff-filter=AM", "--raw", "--no-abbrev", "--format=@%ct", "--", str(papers_root)])
+    commits: list[tuple[str, int, str]] = []
     stamp = 0
-    for line in done.stdout.splitlines():
+    for line in stdout.splitlines():
         if line.startswith("@"):
             try:
                 stamp = int(line[1:])
             except ValueError as e:
                 raise FeedError(f"git log gave an unreadable time: {line[:60]!r}") from e
-        elif line.endswith("/claims.yaml"):
-            out.setdefault(Path(line).parent.name, []).append(stamp)
+        elif line.startswith(":"):
+            meta, _, path = line.partition("\t")
+            fields = meta.split()
+            if path.endswith("/claims.yaml") and len(fields) >= 5 and (papers is None or Path(path).parent.name in papers):
+                commits.append((path, stamp, fields[3]))
+    blobs = _read_blobs(sorted({blob for _, _, blob in commits}))
+    hashes: dict[str, str] = {}
+
+    def content(blob: str) -> str:
+        if blob not in hashes:
+            try:
+                hashes[blob] = claims_content_sha256(blobs[blob])
+            except ClaimsHashError:
+                hashes[blob] = "raw:" + hashlib.sha256(blobs[blob]).hexdigest()
+        return hashes[blob]
+
+    out: dict[str, list[int]] = {}
+    last: dict[str, str] = {}
+    for path, when, blob in reversed(commits):
+        folder = str(Path(path).parent)
+        digest = content(blob)
+        if last.get(folder) != digest:
+            out.setdefault(Path(folder).name, []).append(when)
+            last[folder] = digest
     return {paper: sorted(times) for paper, times in out.items()}
 
 
@@ -402,7 +476,8 @@ def review_tasks(papers_root: Path, held: dict[tuple[str, str], dict] | None = N
     by the lower-cased `provenance.contributor` or, when a paper has none, the numeric `contributor_id`. A paper is
     sampled by `review_sampled`, salted with the commit that first added the file, so a re-add cannot re-roll the draw.
     Filed reviews are the distinct lower-cased stems of `reviews/*.yaml`. Only a fresh review counts toward the slots:
-    one whose `claims_sha256` is the sha256 of the paper's current claims.yaml bytes. A stale review frees its slot, so
+    one whose `claims_content_sha256` equals the content hash of the paper's current claims.yaml (see `_fresh_names`; a comment,
+    whitespace or key-order edit does not change it). A stale review frees its slot, so
     a corrected paper is offered again, but its filer stays in `filed` and `filed_ids` and is never offered the paper.
 
     Rerun: papers with a `data.yaml` are put in the merge order of that file and numbered per data contributor, the
@@ -436,6 +511,17 @@ def review_tasks(papers_root: Path, held: dict[tuple[str, str], dict] | None = N
     holds a file whose name is not a login, its data.yaml cannot be read, names no contributor or names an id other than
     the pull request author's, or no pull request author can be found for its file. The desk's title is the PMC id, because the client never shows it. `slots` is what
     REVIEW_SLOTS leaves after the filed files; 0 means the task is done."""
+    global _FIRST_ADDS_MEMO
+    if _FIRST_ADDS_MEMO is not None:
+        return _review_tasks(papers_root, held, resolve)
+    _FIRST_ADDS_MEMO = {}
+    try:
+        return _review_tasks(papers_root, held, resolve)
+    finally:
+        _FIRST_ADDS_MEMO = None
+
+
+def _review_tasks(papers_root: Path, held, resolve):
     held = held or {}
     found = []
     for path in sorted(papers_root.rglob("paper.yaml")):
@@ -492,7 +578,11 @@ def review_tasks(papers_root: Path, held: dict[tuple[str, str], dict] | None = N
                     continue
                 except OSError:
                     claims = None
-            fresh = _fresh_names(path.parent, names, claims)
+            try:
+                fresh = _fresh_names(path.parent, names, claims)
+            except ClaimsHashError as e:
+                exclude(paper, "review", "claims_unreadable", f"claims.yaml cannot be hashed ({e})")
+                continue
             candidates.append({"paper": paper, "task": "review", "login": owner[1], "when": times[paper], "bound": bound[paper], "commit": commits[paper],
                                "names": names, "dir": "reviews", "count": "excluded", "fresh": fresh,
                                "stale": [n for n in names if n not in fresh]})
@@ -528,11 +618,14 @@ def review_tasks(papers_root: Path, held: dict[tuple[str, str], dict] | None = N
 
     reopened = [c for c in candidates if c.get("stale")]
     if reopened:
-        edits, added = claims_times(papers_root), review_times(papers_root)
+        edits, added = claims_times(papers_root, {c["paper"] for c in reopened}), review_times(papers_root)
         for c in reopened:
-            newest = max((added[(c["paper"], n)] for n in c["stale"] if (c["paper"], n) in added), default=None)
+            unknown = [n for n in c["stale"] if (c["paper"], n) not in added]
+            if unknown:
+                raise FeedError(f"{c['paper']}: no add time in git for the stale review(s) {', '.join(unknown[:3])}; the feed needs a full clone")
+            newest = max(added[(c["paper"], n)] for n in c["stale"])
             edited = edits.get(c["paper"], [])
-            later = [t for t in edited if newest is not None and t > newest]
+            later = [t for t in edited if t > newest]
             c["when"] = max(c["when"], later[0] if later else edited[-1] if edited else 0)
 
     def open_slots(c, otherwise):
@@ -561,6 +654,17 @@ def review_tasks(papers_root: Path, held: dict[tuple[str, str], dict] | None = N
         first = author(c["commit"])
         return first is not None and first.id == found.id
 
+    def kept(old, c):
+        """A held row kept for this run. Its filers are refreshed only together with every filer's id, as found by lookups
+        already made this run; otherwise `filed` and `filed_ids` stay as held, so the next run does not take a list
+        without ids for a complete one."""
+        if old.get("filed") != c["names"]:
+            commits = [filer_commits.get((c["paper"], c["dir"], stem)) for stem in c["names"]]
+            if all(commit in cache for commit in commits):
+                ids = {cache[commit].id for commit in commits if cache[commit] is not None} - {old["contributor"]}
+                return {**old, "filed": c["names"], "filed_ids": sorted(ids), "slots": open_slots(c, old["slots"])}
+        return {**old, "slots": open_slots(c, old["slots"])}
+
     def plan(c):
         old = held.get((c["paper"], c["task"]))
         reuse_owner = bool(old and old.get("contributor") and old.get("bound") == c["bound"])
@@ -578,7 +682,7 @@ def review_tasks(papers_root: Path, held: dict[tuple[str, str], dict] | None = N
         owed = (0 if reuse_owner else 1) + int(recheck) + (0 if reuse_filed else len(c["names"]))
         if counts["id_lookups"] + owed > MAX_ID_LOOKUPS:
             if reuse_owner:
-                rows[key] = {**old, "slots": open_slots(c, old["slots"])}
+                rows[key] = kept(old, c)
             else:
                 counts["id_deferred"] += 1
                 print(f"no {c['task']} task for {c['paper']} yet: this run's {MAX_ID_LOOKUPS} id lookups are used up", file=sys.stderr)
@@ -639,7 +743,7 @@ def review_tasks(papers_root: Path, held: dict[tuple[str, str], dict] | None = N
                 counts["association_deferred"] += 1
             print(f"no {c['task']} task for {c['paper']} this run: {e}", file=sys.stderr)
             if reuse_owner:
-                rows[key] = {**old, "slots": open_slots(c, old["slots"])}
+                rows[key] = kept(old, c)
             continue
         rows[key] = _task_row(c, owner_id, c["names"], sorted(ids), slots)
     return rows, counts
@@ -892,7 +996,7 @@ def run(topics_file: Path, papers_root: Path, dry_run: bool, env: dict) -> dict:
     claimed = claimed_papers(pulls, _now())
     refusals = []
     if review_counts["claims_unreadable"]:
-        refusals.append(f"{review_counts['claims_unreadable']} review tasks were left out because their claims.yaml is a symlink or not a regular file")
+        refusals.append(f"{review_counts['claims_unreadable']} review tasks were left out because their claims.yaml is a symlink or not a regular file, or its claims cannot be hashed")
     if review_counts["association_deferred"]:
         refusals.append(f"{review_counts['association_deferred']} review tasks were deferred because GitHub gave no known author_association")
     try:

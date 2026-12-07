@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 dependencies = [
-    "PyYAML>=6.0",
+    "PyYAML>=6.0,<7",
     "jsonschema>=4.18",
 ]
 

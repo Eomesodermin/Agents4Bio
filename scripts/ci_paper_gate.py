@@ -50,6 +50,7 @@ REVIEW_MAX_FILES = 20
 MAX_PAPER_YAML_LINE_CHARS = 1_000
 MAX_PR_BODY_CHARS = 65_536
 MAX_YAML_DEPTH = 12
+MAX_INT_TEXT = 64
 MAX_PR_FILES = 3_000
 MAX_PR_COMMITS = 50
 MERGE_VERIFY_ATTEMPTS = 3
@@ -237,6 +238,9 @@ def validate_output_token(key: str, value: str) -> str:
     elif key == "pmcid":
         if value != "" and not PMCID_RE.fullmatch(value):
             raise GateError(f"invalid pmcid token: {value!r}")
+    elif key == "claims_hash":
+        if value != "" and not CHECKED_CLAIMS_RE.fullmatch(value):
+            raise GateError(f"invalid claims_hash token: {value!r}")
     elif key == "summary_b64":
         if len(value) > MAX_SUMMARY_B64_BYTES or not B64_RE.fullmatch(value):
             raise GateError("invalid summary_b64 output token")
@@ -475,7 +479,7 @@ def yaml_max_depth(obj: Any, current: int = 0) -> int:
         if not obj:
             return current + 1
         return max(yaml_max_depth(v, current + 1) for v in obj.values())
-    if isinstance(obj, list):
+    if isinstance(obj, (list, tuple, set, frozenset)):
         if not obj:
             return current + 1
         return max(yaml_max_depth(v, current + 1) for v in obj)
@@ -495,29 +499,145 @@ def _match_entry_path(path: str) -> tuple[str, str, str] | None:
     return None
 
 
-def _fresh_review_count(folder_dir: Path) -> int:
-    """Review files on main that count toward REVIEW_SLOTS: claims_sha256 equals the hash of main's claims.yaml.
+def _canonical_yaml_value(obj: Any) -> str:
+    """Deterministic text of a parsed YAML value, kept equal to a4b.claims_hash._canonical (a test compares them)."""
+    import datetime
 
-    A review file that cannot be read, or has no readable claims_sha256, counts as fresh, so a bad file never frees a slot.
+    if obj is None:
+        return "n"
+    if isinstance(obj, bool):
+        return f"b{int(obj)}"
+    if isinstance(obj, int):
+        return f"i{obj:x}"
+    if isinstance(obj, float):
+        return f"f{obj!r}"
+    if isinstance(obj, str):
+        return "s" + json.dumps(obj, ensure_ascii=True)
+    if isinstance(obj, (datetime.datetime, datetime.date)):
+        return f"t{type(obj).__name__}:{obj.isoformat()}"
+    if isinstance(obj, bytes):
+        return "x" + obj.hex()
+    if isinstance(obj, (list, tuple)):
+        return "[" + ",".join(_canonical_yaml_value(v) for v in obj) + "]"
+    if isinstance(obj, (set, frozenset)):
+        return "<" + ",".join(sorted(_canonical_yaml_value(v) for v in obj)) + ">"
+    if isinstance(obj, dict):
+        return "{" + ",".join(sorted(f"{_canonical_yaml_value(k)}:{_canonical_yaml_value(v)}" for k, v in obj.items())) + "}"
+    raise GateError(f"cannot canonicalise a {type(obj).__name__}")
+
+
+def claims_content_sha256(raw: bytes) -> str:
+    """sha256 of the canonical form of a parsed claims.yaml: comments, whitespace, quoting and mapping key order do not
+    change it, and list order does. Equal to a4b.claims_hash.claims_content_sha256. Raises GateError when the bytes do not
+    parse, or when PyYAML is not installed (the merge job installs nothing and gets the hash from the check job)."""
+    try:
+        import yaml
+    except ImportError as exc:
+        raise GateError("PyYAML is required to hash the content of claims.yaml") from exc
+
+    class _Bounded(yaml.SafeLoader):
+        """Refuses aliases, nesting deeper than MAX_YAML_DEPTH and int text longer than MAX_INT_TEXT, as
+        a4b.yaml_bounds.BoundedSafeLoader does."""
+
+        def __init__(self, stream: Any) -> None:
+            super().__init__(stream)
+            self._bounded_depth = 0
+
+        def compose_node(self, parent: Any, index: Any) -> Any:
+            if self.check_event(yaml.AliasEvent):
+                raise GateError("claims.yaml uses a YAML alias")
+            nested = self.check_event(yaml.SequenceStartEvent, yaml.MappingStartEvent)
+            if nested:
+                self._bounded_depth += 1
+                if self._bounded_depth > MAX_YAML_DEPTH:
+                    raise GateError(f"YAML nesting depth exceeds {MAX_YAML_DEPTH}")
+            try:
+                node = super().compose_node(parent, index)
+            finally:
+                if nested:
+                    self._bounded_depth -= 1
+            if isinstance(node, yaml.ScalarNode) and node.tag == "tag:yaml.org,2002:int" and len(node.value) > MAX_INT_TEXT:
+                raise GateError(f"integer longer than {MAX_INT_TEXT} characters")
+            return node
+
+    try:
+        doc = yaml.load(raw.decode("utf-8"), Loader=_Bounded)
+        return hashlib.sha256(_canonical_yaml_value(doc).encode("utf-8")).hexdigest()
+    except GateError:
+        raise
+    except Exception as exc:
+        raise GateError(f"claims.yaml cannot be parsed for its content hash: {type(exc).__name__}: {exc}") from exc
+
+
+_HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
+CHECKED_CLAIMS_RE = re.compile(r"^([0-9a-f]{64}):([0-9a-f]{64})$")
+_CONTENT_SHA_HINTS: dict[str, str] = {}
+
+
+def set_checked_claims(value: str | None) -> None:
+    """Give the merge job the content hash the check job computed for main's claims.yaml, as `<sha256 of the bytes>:<content
+    hash>`. The merge job installs nothing, so it may have no PyYAML. A hint applies only to bytes with that sha256."""
+    _CONTENT_SHA_HINTS.clear()
+    if value:
+        m = CHECKED_CLAIMS_RE.fullmatch(value)
+        if not m:
+            raise GateError(f"invalid checked claims hash: {value!r}")
+        _CONTENT_SHA_HINTS[m.group(1)] = m.group(2)
+
+
+def _main_content_sha(claims_raw: bytes) -> str:
+    """The content hash of claims bytes: the checked hint for these exact bytes if the merge job was given one, else computed."""
+    hint = _CONTENT_SHA_HINTS.get(hashlib.sha256(claims_raw).hexdigest())
+    return hint if hint is not None else claims_content_sha256(claims_raw)
+
+
+def _claims_hash_problem(raw: bytes) -> str | None:
+    """A refusal reason when claims.yaml cannot be content-hashed. A claims.yaml that cannot be hashed would hold every
+    review slot of its paper for good, so it is refused at add and at edit."""
+    try:
+        claims_content_sha256(raw)
+    except GateError as exc:
+        return f"claims.yaml: its content cannot be hashed for review freshness, so it is refused ({exc})"
+    return None
+
+
+def _review_text_is_fresh(raw_text: str, raw_sha: str, content_sha: str) -> bool:
+    """Whether a review file counts toward the slots. A review carrying `claims_content_sha256` is stale only when that
+    is a 64-hex string that differs from the content hash of main's claims.yaml. One without the key is compared on
+    `claims_sha256` against the raw hash. A value that is not a readable string never frees a slot."""
+    if any(line.startswith("claims_content_sha256:") for line in raw_text.split("\n")):
+        got = _top_level_scalar(raw_text, "claims_content_sha256")
+        return not (isinstance(got, str) and _HEX64_RE.match(got) and got != content_sha)
+    got = _top_level_scalar(raw_text, "claims_sha256")
+    return got == raw_sha or not (isinstance(got, str) and _HEX64_RE.match(got))
+
+
+def _fresh_review_count(folder_dir: Path) -> int:
+    """Review files on main that count toward REVIEW_SLOTS (see `_review_text_is_fresh`).
+
+    A review file that cannot be read counts as fresh, and so does every file when main's claims.yaml cannot be read or
+    parsed, so a bad file never frees a slot.
     """
     review_dir = folder_dir / "reviews"
     if not review_dir.is_dir() or review_dir.is_symlink():
         return 0
     files = [p for p in review_dir.iterdir() if p.name.endswith(".yaml")]
     try:
-        current = hashlib.sha256((folder_dir / "claims.yaml").read_bytes()).hexdigest()
-    except OSError:
+        claims_raw = (folder_dir / "claims.yaml").read_bytes()
+        raw_sha = hashlib.sha256(claims_raw).hexdigest()
+        content_sha = _main_content_sha(claims_raw)
+    except (OSError, GateError) as exc:
+        print(f"note: cannot hash the content of {folder_dir.name}/claims.yaml, so every review counts as fresh: {exc}", file=sys.stderr)
         return len(files)
     fresh = 0
     for path in files:
         try:
             if path.is_symlink() or not path.is_file() or path.stat().st_size > MAX_REVIEW_YAML_BYTES:
                 raise OSError
-            reviewed = _top_level_scalar(path.read_text(encoding="utf-8"), "claims_sha256")
+            text = path.read_text(encoding="utf-8")
+            fresh += _review_text_is_fresh(text, raw_sha, content_sha)
         except (OSError, UnicodeDecodeError, GateError):
             fresh += 1
-            continue
-        fresh += reviewed == current or not isinstance(reviewed, str)
     return fresh
 
 
@@ -2032,6 +2152,10 @@ def _stage_and_check_entry(
             return None, [f"{rel}: YAML parse error ({type(exc).__name__}: {exc})"]
         if yaml_max_depth(doc) > MAX_YAML_DEPTH:
             return None, [f"{rel}: YAML nesting depth exceeds {MAX_YAML_DEPTH}"]
+        if rel == "claims.yaml":
+            hash_problem = _claims_hash_problem(raw)
+            if hash_problem:
+                return None, [hash_problem]
         if rel in ENTRY_FILES:
             docs[rel[:-5]] = doc
         elif rel == "data.yaml":
@@ -2058,10 +2182,15 @@ def _stage_and_check_entry(
                 from a4b.reviews import contributor_claim_agreement, review_tally
 
                 main_invalid_items: list[dict[str, str]] = []
+                main_history: dict[Path, Any] = {}
                 contributor_claim_agreement(
-                    repo_root / "papers", only_dirs={target_dir.resolve()}, invalid_reviews=main_invalid_items
+                    repo_root / "papers", only_dirs={target_dir.resolve()}, invalid_reviews=main_invalid_items,
+                    history_cache=main_history,
                 )
-                review_tally(repo_root / "papers", only_dirs={target_dir.resolve()}, invalid_reviews=main_invalid_items)
+                review_tally(
+                    repo_root / "papers", only_dirs={target_dir.resolve()}, invalid_reviews=main_invalid_items,
+                    history_cache=main_history,
+                )
                 main_invalid = {item["path"] for item in main_invalid_items}
                 backup_dir = Path(stage_tmp) / "backup"
                 shutil.copytree(target_dir, backup_dir)
@@ -2402,13 +2531,14 @@ def _top_level_scalar(raw_text: str, key: str) -> str | None:
 
 
 def extract_review_identity_stdlib(raw_text: str) -> dict[str, Any]:
-    """paper_id, provenance.reviewer, provenance.reviewer_id and claims_sha256 of a review file, stdlib only."""
+    """paper_id, provenance.reviewer, provenance.reviewer_id, claims_sha256 and claims_content_sha256 of a review file, stdlib only."""
     ident = extract_data_provenance_stdlib(raw_text, name_key="reviewer", id_key="reviewer_id", skip_blocks=("verdicts",))
     return {
         "paper_id": ident["paper_id"],
         "reviewer": ident["contributor"],
         "reviewer_id": ident["contributor_id"],
         "claims_sha256": _top_level_scalar(raw_text, "claims_sha256"),
+        "claims_content_sha256": _top_level_scalar(raw_text, "claims_content_sha256"),
     }
 
 
@@ -2435,6 +2565,16 @@ def _review_identity_problems(
             f"{label} claims_sha256 does not match the claims.yaml on main; "
             "the entry changed after you generated this review, so run a4b review-template again and redo the review"
         )
+    try:
+        content = _main_content_sha(claims_raw)
+    except GateError as exc:
+        problems.append(f"{label} cannot check claims_content_sha256: {exc}")
+    else:
+        if ident["claims_content_sha256"] != content:
+            problems.append(
+                f"{label} claims_content_sha256 does not match the content of the claims.yaml on main; "
+                "run a4b review-template again and redo the review"
+            )
     return problems
 
 
@@ -2450,8 +2590,11 @@ def _cross_check_review_identity(raw_bytes: bytes, parsed_doc: Any, *, label: st
         "reviewer": prov.get("reviewer"),
         "reviewer_id": prov.get("reviewer_id"),
         "claims_sha256": parsed_doc.get("claims_sha256"),
+        "claims_content_sha256": parsed_doc.get("claims_content_sha256"),
     }
-    for key, want in (("paper_id", str), ("reviewer", str), ("reviewer_id", int), ("claims_sha256", str)):
+    for key, want in (
+        ("paper_id", str), ("reviewer", str), ("reviewer_id", int), ("claims_sha256", str), ("claims_content_sha256", str),
+    ):
         if type(py[key]) is not want:
             return [f"{label} {key} must be a {want.__name__}, got {type(py[key]).__name__}"]
     try:
@@ -2619,17 +2762,21 @@ def run_check(
         return None
 
     body_hash = compute_body_hash(pr.get("body"))
+    checked_claims: list[str] = []
 
     def result(
         verdict: str, pmcid: str, reasons: list[str], mode: str = "entry", **extra: Any
     ) -> dict[str, str]:
         summary = {"verdict": verdict, "mode": mode, "pmcid": pmcid, "reasons": reasons, "body_hash": body_hash, **extra}
-        return {
+        out = {
             "verdict": verdict,
             "checked_sha": head_sha,
             "pmcid": pmcid,
             "summary_b64": encode_summary(summary),
         }
+        if checked_claims:
+            out["claims_hash"] = checked_claims[0]
+        return out
 
     base_ref = (pr.get("base") or {}).get("ref")
     if base_ref != "main":
@@ -2768,6 +2915,11 @@ def run_check(
         if line_problems:
             return result("fail", cls.pmcid, line_problems, mode=cls.kind)
 
+    if cls.kind in ("new", "new_with_data", "edit") and "claims.yaml" in raw_blobs:
+        hash_problem = _claims_hash_problem(raw_blobs["claims.yaml"])
+        if hash_problem:
+            return result("fail", cls.pmcid, [hash_problem], mode=cls.kind)
+
     if cls.kind in ("new", "new_with_data"):
         head_ids = extract_paper_ids_regex(paper_text)
         dup_problems = find_duplicate_ids_on_main(
@@ -2782,6 +2934,8 @@ def run_check(
         )
         if review_problems:
             return result("fail", cls.pmcid, review_problems, mode=cls.kind, not_checked=review_not_checked)
+        claims_blob = raw_blobs["claims.yaml"]
+        checked_claims.append(f"{hashlib.sha256(claims_blob).hexdigest()}:{claims_content_sha256(claims_blob)}")
 
     runner = stage_runner or _stage_and_check_entry
     stage_out, stage_problems = runner(repo_root, cls, raw_blobs)
@@ -2955,6 +3109,23 @@ def run_check(
                 meta_problems.append(
                     f"duplicate reproduction by contributor_id {author_id} (already in {existing_rel})"
                 )
+
+    if cls.kind == "edit" and "paper.yaml" in cls.files_by_name and paper_doc.get("access_status") != "open_access_reuse":
+        import yaml
+        from a4b.paper_check_v02 import _NoAliasLoader
+
+        main_folder = repo_root / cls.folder
+        stored_reviews = (main_folder / "reviews").is_dir() and any((main_folder / "reviews").glob("*.yaml"))
+        try:
+            main_paper = yaml.load((main_folder / "paper.yaml").read_text(encoding="utf-8"), Loader=_NoAliasLoader)
+        except Exception:
+            was_open = True
+        else:
+            was_open = not isinstance(main_paper, dict) or main_paper.get("access_status") == "open_access_reuse"
+        if stored_reviews and was_open:
+            review_flag_reasons.append(
+                f"access_status changes from open_access_reuse to {paper_doc.get('access_status')!r} on a paper whose reviews store quotes; owner review"
+            )
 
     if cls.kind == "review_add":
         if paper_doc.get("access_status") != "open_access_reuse" and not any("access_status" in r for r in main_review_flags):
@@ -3521,6 +3692,7 @@ def main(argv: list[str] | None = None) -> int:
     p_mrg.add_argument("--comment-id", default=None)
     p_mrg.add_argument("--repo-root", type=Path, default=Path("."))
     p_mrg.add_argument("--refresh-main", action="store_true")
+    p_mrg.add_argument("--checked-claims", default="")
     p_mrg.add_argument("--github-output", default=os.environ.get("GITHUB_OUTPUT"))
 
     p_rep = sub.add_parser("report")
@@ -3572,6 +3744,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "merge":
         cid = validate_positive_int(args.comment_id, "comment_id") if args.comment_id else None
+        set_checked_claims(args.checked_claims)
         out = run_merge(
             api, args.repo_root.resolve(), pr_num, args.checked_sha, args.event,
             comment_id=cid, refresh_main=args.refresh_main,

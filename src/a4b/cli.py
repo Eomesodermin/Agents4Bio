@@ -712,6 +712,7 @@ def _dispatch(args: argparse.Namespace) -> int:
         import datetime
 
         import yaml as _yaml
+        from a4b.claims_hash import claims_content_sha256
         from a4b.reviews import MAX_CLAIMS_YAML_BYTES, ReviewError, _load_yaml, claim_ids_of, data_evidence, review_task
 
         if not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?", args.reviewer):
@@ -733,6 +734,7 @@ def _dispatch(args: argparse.Namespace) -> int:
             "schema_version": "review-0.1",
             "paper_id": pdir.resolve().name,
             "claims_sha256": hashlib.sha256(raw).hexdigest(),
+            "claims_content_sha256": claims_content_sha256(raw),
             "provenance": {"reviewer": args.reviewer, "reviewer_id": args.reviewer_id, "model": args.model,
                            "reviewed_at": datetime.date.today().isoformat()},
             "verdicts": [{"claim_id": c, "verdict": "TODO", **({"data_supports": "TODO"} if c in backed else {})}

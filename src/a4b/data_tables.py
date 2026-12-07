@@ -35,6 +35,7 @@ import yaml
 from a4b import __version__ as A4B_VERSION
 from a4b._common import import_datasets_module, read_regular_file
 from a4b.paper_text import article_ids
+from a4b.yaml_bounds import BoundedSafeLoader
 from a4b.registry import Registry, find_repo_root
 
 DATA_SCHEMA_VERSION = "0.1"
@@ -155,13 +156,7 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-class _NoAliasSafeLoader(yaml.SafeLoader):
-    """YAML SafeLoader that refuses aliases to prevent billion-laughs memory expansion."""
-
-    def compose_node(self, parent: Any, index: Any) -> Any:
-        if self.check_event(yaml.AliasEvent):
-            raise yaml.YAMLError("YAML aliases are forbidden")
-        return super().compose_node(parent, index)
+_NoAliasSafeLoader = BoundedSafeLoader
 
 
 def _safe_load_no_aliases(text: str) -> Any:

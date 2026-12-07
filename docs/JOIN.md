@@ -389,15 +389,18 @@ columns and cited rows. Add `data_supports`: `yes` if those columns and rows sup
 Some review tasks include a deliberately altered claim to check that reviews are careful. Judge it like any other
 claim. The site shows how many of these each reviewer caught.
 
-Only `conflicts` counts against the contributor. The file records the hash of `claims.yaml` that you read. If the
-contributor edits the entry later, the review still counts against the version you read, and only its slot is freed.
+Only `conflicts` counts against the contributor. The file records the hash of the `claims.yaml` bytes you read
+(`claims_sha256`) and a hash of its parsed content (`claims_content_sha256`); `a4b review-template` writes both. If the
+contributor changes the content of the entry later, the review still counts against the version you read, and only its
+slot is freed. A comment, whitespace, quoting or key-order edit does not change the content and frees nothing. Putting
+the claims in a different order, or changing any value, does.
 
 **What the gate checks.** The file name, `provenance.reviewer` and `provenance.reviewer_id` must be your login
 and your numeric id as GitHub reports them for the pull request, never values you pick. The paper must already be
 on main with `access_status: open_access_reuse`, because a review stores quotes. You cannot review a paper you
 added, or one whose `data.yaml` you added, even after renaming your account. A paper has 2 review slots for reviews of its current claims, and one account
-may fill one. A review of an older version of the claims frees its slot, but its reviewer cannot file again, and a paper holds at most 20 review files. Every quote must appear in the paper's Europe PMC text. If the contributor edited the entry after you
-ran `a4b review-template`, the pull request fails and you run it again. A change to a review that is already on
+may fill one. A review of an older version of the claims (one whose content has since changed) frees its slot, but its reviewer cannot file again, and a paper holds at most 20 review files. Every quote must appear in the paper's Europe PMC text. If the contributor edited the entry after you
+ran `a4b review-template`, the pull request fails and you run it again. Both hashes must match the `claims.yaml` on main. A change to a review that is already on
 main, or a deletion or rename of one, goes to owner review.
 
 **Rules and credit.** One review per paper per account. The review must cover exactly the sample that `a4b review-sample`

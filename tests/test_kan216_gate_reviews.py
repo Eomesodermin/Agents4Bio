@@ -96,6 +96,7 @@ def _review_bytes(
         "schema_version": "review-0.1",
         "paper_id": PMCID,
         "claims_sha256": claims_sha or hashlib.sha256(claims_raw).hexdigest(),
+        "claims_content_sha256": gate.claims_content_sha256(claims_raw),
         "provenance": {"reviewer": reviewer or user["login"], "reviewer_id": rid, "model": "fake-model", "reviewed_at": "2026-12-06"},
         "verdicts": verdicts,
     }
@@ -432,6 +433,7 @@ def test_stdlib_identity_reader_skips_verdict_text_but_not_identity_keys() -> No
         "schema_version: review-0.1\n"
         "paper_id: PMC1234567\n"
         f"claims_sha256: '{'a' * 64}'\n"
+        f"claims_content_sha256: '{'b' * 64}'\n"
         "provenance:\n  reviewer: Bob-Reviewer\n  reviewer_id: 2002\n  model: m\n  reviewed_at: '2026-12-06'\n"
         "verdicts:\n"
         "- claim_id: PMC1234567.c01\n  verdict: agrees\n"
@@ -439,7 +441,8 @@ def test_stdlib_identity_reader_skips_verdict_text_but_not_identity_keys() -> No
         "  note: !!str tagged text\n"
     )
     ident = gate.extract_review_identity_stdlib(folded)
-    assert ident == {"paper_id": "PMC1234567", "reviewer": "Bob-Reviewer", "reviewer_id": 2002, "claims_sha256": "a" * 64}
+    assert ident == {"paper_id": "PMC1234567", "reviewer": "Bob-Reviewer", "reviewer_id": 2002, "claims_sha256": "a" * 64,
+                     "claims_content_sha256": "b" * 64}
     for text in (
         folded + "reviewer_id: 7\nprovenance:\n  reviewer: x\n",
         folded.replace("reviewer_id: 2002", "reviewer_id: 0x7d2"),
@@ -1017,10 +1020,14 @@ EVE = {"login": "eve-reviewer", "id": 5005}
 FRANK = {"login": "frank-reviewer", "id": 6006}
 
 
+_EDITS = [0]
+
+
 def _edit_claims_on_main(repo: Path) -> None:
-    """An author's one-line claims.yaml edit, merged: every earlier review's claims_sha256 is now stale."""
+    """An author's one-line claims.yaml edit that changes its content, merged: every earlier review is now stale."""
     path = repo / FOLDER / "claims.yaml"
-    path.write_bytes(path.read_bytes() + b"# reworded\n")
+    _EDITS[0] += 1
+    path.write_bytes(path.read_bytes() + f"reworded: {_EDITS[0]}\n".encode())
     _git(repo, "add", "-A")
     _git(repo, "commit", "-qm", "Edit claims")
 
@@ -1541,7 +1548,7 @@ def test_a_paper_with_twenty_review_files_takes_no_more_even_when_all_are_stale(
     repo, pulls = _main_repo(tmp_path)
     review_dir = repo / FOLDER / "reviews"
     review_dir.mkdir()
-    raw = _review_bytes(repo / FOLDER, BOB, claims_sha="a" * 64)
+    raw = _review_bytes(repo / FOLDER, BOB, claims_sha="a" * 64, claims_content_sha256="b" * 64)
     for i in range(gate.REVIEW_MAX_FILES):
         (review_dir / f"user{i:02d}.yaml").write_bytes(raw)
     _git(repo, "add", "-A")
