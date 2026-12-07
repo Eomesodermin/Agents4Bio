@@ -24,7 +24,7 @@ datasets = [
     "statsmodels>=0.14",
 ]
 duckdb = ["duckdb>=0.10"]
-dev = ["a4b[datasets]", "pytest>=7.0", "setuptools>=68.0"]
+dev = ["a4b[datasets]", "pytest>=7.0", "pytest-xdist>=3.5", "setuptools>=68.0"]
 all = ["a4b[datasets,duckdb]"]
 
 [project.scripts]

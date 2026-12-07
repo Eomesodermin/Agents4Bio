@@ -13,7 +13,7 @@ EXP_SCHEMA = REPO_ROOT / "schema" / "v0.2" / "experiments.schema.json"
 LICENSE_DATA = REPO_ROOT / "LICENSE-DATA.md"
 JOIN_DOC = REPO_ROOT / "docs" / "JOIN.md"
 PR_TEMPLATE = REPO_ROOT / ".github" / "pull_request_template.md"
-SCHEMA_DOC = REPO_ROOT / "docs" / "SCHEMA_V0_2.md"
+SCHEMA_DOC = REPO_ROOT / "docs" / "SCHEMA_V0_3.md"
 PROCEDURE_DOC = REPO_ROOT / "docs" / "PROCEDURE.md"
 
 
@@ -60,3 +60,8 @@ def test_doi_dataset_id_examples_match_experiments_schema_pattern() -> None:
     for example_id in ("figshare_00000001", "zenodo_00000001", "dryad_00000001", "dryad_aa0b1c2d_1"):
         assert re.fullmatch(pattern, example_id) is not None
         assert re.search(r"\s", example_id) is None
+
+
+@pytest.mark.parametrize("name", ["docs/JOIN.md", "docs/PROCEDURE.md", "README.md", "CONTRIBUTING.md"])
+def test_contributor_docs_do_not_point_at_the_retired_schema_doc(name: str) -> None:
+    assert "SCHEMA_V0_2.md" not in (REPO_ROOT / name).read_text(encoding="utf-8")

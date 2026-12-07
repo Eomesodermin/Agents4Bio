@@ -670,7 +670,7 @@ def _render_worked_example(detail_href: str | None = None, *, full_schema: bool 
           <div>
             <div class="muted" style="font-size:var(--text-sm);margin-bottom:var(--s-1);">Sentence from paper (Results, PMC9556320)</div>
             <blockquote class="worked-example-quote">&ldquo;{e(quote_txt)}&rdquo;</blockquote>
-            <div class="muted" style="font-size:var(--text-sm);">First-timer queue: run <span class="code-id">a4b find-papers --set starter</span> and take the first open paper.</div>
+            <div class="muted" style="font-size:var(--text-sm);">Starter search: run <span class="code-id">a4b find-papers --set starter</span> and take any open paper.</div>
           </div>
           <div>
             <div class="muted" style="font-size:var(--text-sm);margin-bottom:var(--s-1);">Structured claim (YAML)</div>

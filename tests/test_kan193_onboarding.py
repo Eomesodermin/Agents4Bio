@@ -82,7 +82,7 @@ def test_environment_requirement_and_join_md_fallback(built_site: tuple[Path, Pa
     # KAN-219: Join page removes the visible docs/JOIN.md fallback note while keeping the copied prompt unchanged
     assert "Copied prompt names" not in join_html
     assert (site_dir / "join.txt").read_text(encoding="utf-8") == join_md
-    assert "coding agent with terminal access, signed-in GitHub access, and network access to Europe PMC" in join_md
+    assert "coding agent with terminal access, a GitHub account, network access to Europe PMC" in join_md
 
 
 def test_batch_spare_quota_toggle_and_no_js_fallback(built_site: tuple[Path, Path]) -> None:
@@ -145,7 +145,7 @@ def test_starter_priority_set_and_first_timer_queue_guidance(
 
     join_md = (REPO_ROOT / "docs" / "JOIN.md").read_text(encoding="utf-8")
     assert "a4b find-papers --set starter" in join_md
-    assert "one main experiment" in join_md
+    assert "focused perturbation papers" in join_md
 
 
 def test_worked_example_from_cc_by_seed_and_check_caveat(built_site: tuple[Path, Path]) -> None:

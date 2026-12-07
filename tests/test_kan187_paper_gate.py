@@ -379,7 +379,10 @@ def test_ci_workflow_main_push_concurrency_and_registry_cache() -> None:
     ci = yaml.safe_load(ci_raw)
     triggers = ci.get("on") or ci.get(True)
     assert triggers["push"]["branches"] == ["main"]
-    assert ci["concurrency"] == {"group": "ci-${{ github.ref }}", "cancel-in-progress": True}
+    assert ci["concurrency"] == {
+        "group": "ci-${{ github.ref }}",
+        "cancel-in-progress": "${{ github.event_name == 'pull_request' }}",
+    }
     assert "registry/build/registry_v1.sqlite" in ci_raw
     sha_pin_re = re.compile(r"^actions/[A-Za-z0-9/_-]+@[0-9a-f]{40}$")
     for jname, job in ci["jobs"].items():

@@ -506,7 +506,7 @@ def test_no_twice_mark_for_one_order_with_a_respelled_label() -> None:
     assert entry_marks(entry) == []
 
 
-DOC_BLOCKS = re.findall(r"```yaml\n(.*?)```", (REPO_ROOT / "docs" / "SCHEMA_V0_2.md").read_text(encoding="utf-8"), re.S)
+DOC_BLOCKS = re.findall(r"```yaml\n(.*?)```", (REPO_ROOT / "docs" / "SCHEMA_V0_3.md").read_text(encoding="utf-8"), re.S)
 
 
 def _doc_claim(entry: dict[str, Any], block: dict[str, Any]) -> dict[str, Any]:
@@ -531,6 +531,9 @@ def _place_doc_block(entry: dict[str, Any], block: Any) -> None:
         claims.pop(3)
     elif isinstance(block, dict) and "predicate" in block:
         claims[3] = _doc_claim(entry, block)
+    elif isinstance(block, dict) and block.get("claim_kind") == "method_performance":
+        host = {k: copy.deepcopy(claims[3][k]) for k in ("context_id", "backed_by")}
+        claims.append({**host, "claim_id": "K152.m01", **copy.deepcopy(block)})
     elif isinstance(block, dict) and set(block) == {"datasets"}:
         entry["experiments"]["experiments"][0].update(copy.deepcopy(block))
     elif isinstance(block, dict) and set(block) == {"discrepancies"}:

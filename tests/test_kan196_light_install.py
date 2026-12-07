@@ -315,10 +315,18 @@ def test_recompute_p_value_returns_none_without_importing_scipy_for_unsupported_
     assert recompute_p_value({"test": "mann_whitney", "statistic": 2.1}) == (None, None)
 
 
+def test_ci_tests_job_checks_out_full_history() -> None:
+    ci = yaml.safe_load((REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8"))
+    checkout = ci["jobs"]["tests"]["steps"][0]
+    assert checkout["uses"].startswith("actions/checkout@")
+    assert checkout.get("with", {}).get("fetch-depth") == 0
+
+
 def test_workflows_install_required_extras() -> None:
     ci = yaml.safe_load((REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8"))
     tests_runs = "\n".join(s.get("run", "") for s in ci["jobs"]["tests"]["steps"])
     assert 'pip install -e ".[dev]"' in tests_runs
+    assert "-n auto" in tests_runs
     stage1_runs = "\n".join(s.get("run", "") for s in ci["jobs"]["stage1"]["steps"])
     assert 'pip install -e ".[datasets]"' in stage1_runs
     assert "pip install -e ." in stage1_runs

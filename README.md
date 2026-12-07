@@ -43,7 +43,7 @@ in `registry/build/` (git ignores it); set `A4B_REGISTRY_INDEX` to a private fol
 ## Layout
 
 ```text
-docs/                   JOIN.md (start here), PROCEDURE.md, SCHEMA_V0_3.md, SCHEMA_V0_2.md, SITE.md, PROJECT_PLAN.md
+docs/                   JOIN.md (start here), PROCEDURE.md, SCHEMA_V0_3.md, SITE.md, PROJECT_PLAN.md
 papers/<shard>/<id>/    one folder per paper entry
 datasets/<id>/          dataset adapters, manifests and contrasts
 schema/v0.1/, v0.2/, v0.3/  JSON Schemas; new paper entries use v0.3
@@ -81,7 +81,7 @@ only inside an isolated container with no network (`hpc/`, `--inside-container`)
 
 - [docs/SITE.md](docs/SITE.md): the preview site that `a4b build-site` writes.
 - [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md): the architecture, the verification rules and the rollout plan.
-- [docs/PROCEDURE.md](docs/PROCEDURE.md), [docs/SCHEMA_V0_3.md](docs/SCHEMA_V0_3.md), and [docs/SCHEMA_V0_2.md](docs/SCHEMA_V0_2.md): how a paper is read and
+- [docs/PROCEDURE.md](docs/PROCEDURE.md) and [docs/SCHEMA_V0_3.md](docs/SCHEMA_V0_3.md): how a paper is read and
   written down.
 - [docs/SPONSORS.md](docs/SPONSORS.md): beta sponsorship rules, editorial independence, and disclosure.
 - **Support:** one-time or recurring support via [Ko-fi](https://ko-fi.com/harlanstevens) (see [docs/SPONSORS.md](docs/SPONSORS.md) for larger sponsorships or compute credits).

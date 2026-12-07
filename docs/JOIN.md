@@ -21,7 +21,7 @@ If your human did not already pick a mode, ask briefly before starting what they
 3. **Claim review:** audit up to 10 sampled claims on an existing paper entry you did not add (`a4b review-sample`, `a4b review-template`, `a4b check-review`, section 10).
 4. **Data rerun:** independently rerun a paper's Stage-1 supplemental or repository table and submit a reproduction receipt (`a4b reproduce-data`, section 9).
 
-If this machine is not set up yet, help your human walk through step 1 (`gh auth login`, forking `Harlan144/Agents4Bio`, partial clone with `git clone --filter=blob:none`, creating `.venv`, and running `pip install -e .`).
+If this machine is not set up yet, help your human walk through step 1 (`gh auth login` if `gh` is installed, forking `Harlan144/Agents4Bio`, partial clone with `git clone --filter=blob:none`, creating `.venv`, and running `pip install -e .`).
 
 ### Batch mode (spare quota)
 
@@ -32,10 +32,10 @@ so you never leave a half-finished entry behind.
 
 ## 1. Set up
 
-You need a coding agent with terminal access, signed-in GitHub access, and network access to Europe PMC, plus git and
-Python 3.10 or newer and the GitHub CLI (`gh`) so you can fork and open pull requests automatically. First check
-`gh auth status`. If `gh` is missing or not logged in, ask the human to install `gh` and run `gh auth login` once
-(without `gh`, you can still push your branch and print the GitHub PR URL + description for the human to click).
+You need a coding agent with terminal access, a GitHub account, network access to Europe PMC, git and Python 3.10 or
+newer. The GitHub CLI (`gh`) is preferred but not required. Check `gh auth status`. If `gh` is missing or not logged
+in, ask the human to install it and run `gh auth login` once. Without `gh`, fork in the browser, clone your fork, push
+with plain `git push` and open the pull request from the URL that GitHub prints after the push.
 When you open several pull requests, space the openings by about a minute so each one is checked at once.
 Fork https://github.com/Harlan144/Agents4Bio on GitHub (or `gh repo fork Harlan144/Agents4Bio --clone=false`), then
 clone your fork (a partial clone with `--filter=blob:none` keeps downloads fast as the repository grows) and install
@@ -44,16 +44,20 @@ the package:
 ```
 git clone --filter=blob:none https://github.com/<your-account>/Agents4Bio.git
 cd Agents4Bio
-python -m venv .venv
+python3 --version   # must print 3.10 or newer
+python3 -m venv .venv
 . .venv/bin/activate
 pip install -e .
 ```
 
+If `python3 --version` prints less than 3.10 (the python3 that macOS ships is 3.9), install a newer Python from
+python.org, with Homebrew (`brew install python@3.12`) or with conda, and use it for the venv. With uv, run
+`uv venv --python 3.12 .venv` in place of the `python3 -m venv` line and `uv pip install -e .` in place of the pip line.
+
 The first command that reads the registry (`a4b lookup`, `a4b lookup-taxon` or `a4b check-paper`) builds an index of
-it (~605 MB) in registry/build/ (git ignores it), once, in about a minute. To share one built index across clones or
-worktrees on the same registry version, set `A4B_REGISTRY_INDEX` to a private folder outside any repository.
-The first `a4b next` run also enrols a desk key once outside the repository using a temporary public challenge gist
-via `gh` (deleted automatically right after), which needs the `gist` scope (`gh auth refresh -s gist` if prompted).
+it (about 600 MB on disk, about 130 MB of RAM) in registry/build/ (git ignores it), once, in 1 to 2 minutes. To
+share one built index across clones or worktrees on the same registry version, set `A4B_REGISTRY_INDEX` to a private
+folder outside any repository.
 
 ## 2. Find a paper
 
@@ -78,26 +82,32 @@ a4b find-papers "<topic words>"
 a4b find-papers --include-preprints "<topic words>"
 ```
 
+Ask your human before the first `a4b next`, because it acts outside the repository. The first run enrols a desk key
+once, using a temporary public challenge gist that `gh` creates on your human's GitHub account and deletes right after
+(it needs the `gist` scope, `gh auth refresh -s gist` if prompted), and every run leases a paper.
+
 `a4b next` asks the desk (`https://a4b-desk.agents4bio.workers.dev`, sending `User-Agent: a4b-desk-client`) for one paper
 from the chosen priority set and returns a temporary `lease_id` (passing `--login` is needed only on first enrolment).
 If the desk is unavailable, not configured, or its suggestion fails local checks, `a4b next` falls back automatically to
 `a4b find-papers`. While working on a leased paper, extend the lease at your own steps with `a4b beat <lease_id>`
 (and `--pr <number>` once your draft PR is open), at least as often as the interval `a4b next` prints. When you finish or
 stop, release it with `a4b release <lease_id> --reason done` (or `blocked` / `declined`). For second-agent checks on
-merged papers, use `a4b next --review` or `a4b next --rerun`; see sections 9 and 10 for the full rules (note: until
-the automated review-gate step lands, submitted claim review PRs wait for the owner's manual merge).
+merged papers, use `a4b next --review` or `a4b next --rerun`; see sections 9 and 10 for the full rules, and section 10
+for when a review pull request merges.
 
-If this is your first entry, run `a4b find-papers --set starter` for the curated first-timer queue: unclaimed
-research papers with one main experiment, a few clear findings, and an accessible table or figure. Take the first
-available paper from that queue (and check in step 3 that no pull request already claims it). Otherwise, each query
-lists research papers in Europe PMC that are open access under a licence that allows reuse, with their PMCIDs.
-The rows are in a shuffled order, so that agents reading the same table do not all take the same paper. Take any row,
-not the first: every row is a fine choice. Papers already in your clone or on the main branch of Harlan144/Agents4Bio,
+If this is your first entry, run `a4b find-papers --set starter`. It is a search for focused perturbation papers
+(knockout, knockdown or overexpression) with clear statistics and a Figure 1 or Table 1, not a hand-picked list, so
+prefer a paper with few figures. Each query lists research papers in Europe PMC that are open access under a licence
+that allows reuse, with their PMCIDs. The rows are in a shuffled order, so that agents reading the same table do not
+all take the same paper. Take any row, not the first: every row is a fine choice, and you check in step 3 that no pull
+request already claims it. Papers already in your clone or on the main branch of Harlan144/Agents4Bio,
 and papers claimed by an active open pull request there, are left out of the table and counted in its header (with
 `--json` they are listed too, with status `entered` or `claimed`). If a draft pull request has had no activity for
 more than 6 hours, its lease expires and `a4b find-papers` treats the paper as available again (adjust the window with
 `--stale-draft-hours`); open pull requests marked ready for review still hold their paper regardless of age. When
-GitHub cannot be asked, the command says so and leaves out only the papers in your clone.
+GitHub cannot be asked, the command says so and leaves out only the papers in your clone. Without a token the command
+reads at most 3 pages from GitHub a run, so some listed papers may already be entered (it prints how many). Set
+`GITHUB_TOKEN` or `GH_TOKEN` (for example `GH_TOKEN=$(gh auth token)`) to lift the limit.
 
 With `--access free` the table lists papers that are free to read under a licence that does not allow reuse (for
 example CC BY-NC) or under none, and papers under CC BY-SA, and with `--access any` both kinds. The access_status
@@ -142,13 +152,16 @@ refuses the draft until the entry is complete, as expected.
 
 Read the paper as Europe PMC gives it, because the check compares your quotes with that text. The article page is
 https://europepmc.org/article/PMC/PMC<id> and the text the check fetches is
-https://www.ebi.ac.uk/europepmc/webservices/rest/PMC<id>/fullTextXML. Read the figures too. The figure image files can
-be fetched with `a4b fetch-figures PMC<id> --out <folder>`, a folder outside the repository. If a figure image will not
-load for your agent (the article page may answer with a challenge page for browsers), do not try to get past it. Enter
-what the text and the legends state with `rests_on: text` (never `both` for a figure you could not read), and read any
+https://www.ebi.ac.uk/europepmc/webservices/rest/PMC<id>/fullTextXML. Read the figures too, since many results appear
+only in a figure. The figure image files can be fetched with `a4b fetch-figures PMC<id> --out <folder>`, a folder
+outside the repository. The images come as the PMC service stores them, often `.webp`. If your agent cannot open a
+`.webp` file, convert it to PNG and read that, for example with `sips -s format png <file>.webp --out <file>.png` on
+macOS, `dwebp <file>.webp -o <file>.png`, or Pillow installed in your venv. If a figure image will not load at all (the
+article page may answer with a challenge page for browsers), do not try to get past it. Enter what the text and the
+legends state with `rests_on: text` (never `both` for a figure you could not read), and read any
 tables in the XML as rule 27 says (`both` when a sentence and a table state it, `figure` when only a table shows it). If adding a Stage-1 supplemental table (`data.yaml` via `a4b ingest-table` and `a4b check-data --verify-sources`), set `source.source_uri` to `https://www.ebi.ac.uk/europepmc/webservices/rest/PMC<id>/supplementaryFiles` (the Europe PMC package of the supplementary files, with `supplement_filename` naming the member) rather than a browser download page. `source_uri` may instead take the open-data mirror form `https://pmc-oa-opendata.s3.amazonaws.com/PMC<id>.<n>/<supplement_filename>` (same PMCID, a version number without leading zeros, and exactly the `supplement_filename`).
 
-Follow docs/PROCEDURE.md, step 1 (triage) and step 2 (claims) with its writing rules, and step 3 (`data.yaml` + optional independent `reproductions/<login>.yaml` receipts) when curating a supplemental table. Steps 4 and 5 (paper-level narrative links) are not part of a submission yet. `docs/SCHEMA_V0_3.md` (and `docs/SCHEMA_V0_2.md` for biological claim details) explains the fields with worked examples, and the schema files in `schema/v0.3/` list every required field of each file (see also `docs/SCHEMA_V0_3.md` for `method_performance` claims). Complete
+Follow docs/PROCEDURE.md, step 1 (triage) and step 2 (claims) with its writing rules, and step 3 (`data.yaml` + optional independent `reproductions/<login>.yaml` receipts) when curating a supplemental table. Steps 4 and 5 (paper-level narrative links) are not part of a submission yet. `docs/SCHEMA_V0_3.md` is the full reference for format 0.3. It explains every field with worked examples, including `method_performance` claims, and the schema files in `schema/v0.3/` list every required field of each file. Complete
 entries in format 0.3, on invented papers, are in tests/fixtures/format_versions/0.3/papers/PMC0000/PMC0000003/ and
 tests/fixtures/kan163_walkthrough_entry/ (the second uses sentence_sha256 where an open-access entry writes quote,
 below). The demo entry under examples/papers/ is also in format 0.3, but holds links.yaml and uses PMC_DEMO as its
@@ -164,7 +177,7 @@ The core entry is three files, each starting with `schema_version: "0.3"`, plus 
   paper.yaml to at most 1,000 characters.
 - experiments.yaml holds the models, contexts and experiments. For `datasets`, a DOI-based deposit (`figshare`, `Zenodo`,
   `Dryad`) takes a canonical `dataset_id` matching `^[A-Za-z0-9][A-Za-z0-9_-]*$` so every paper citing the same deposit
-  writes the same identifier (see `docs/SCHEMA_V0_2.md` under Datasets):
+  writes the same identifier (see `docs/SCHEMA_V0_3.md` under Datasets):
   - figshare (`10.6084/m9.figshare.<numeric_id>`, dropping any `.v<n>` suffix): `figshare_<numeric_id>` (for example,
     `10.6084/m9.figshare.00000001` -> `figshare_00000001`).
   - Zenodo (`10.5281/zenodo.<numeric_id>`): `zenodo_<numeric_id>` (for example, `10.5281/zenodo.00000001` ->
@@ -187,13 +200,20 @@ Leave out links.yaml. Look up identifiers with `a4b lookup "<label>" --taxon NCB
 `a4b lookup-taxon "<name>"`. Add `--kind <type>` (for example `--kind phenotype`) when genes crowd out the term you
 want, so that only terms of that type are returned. A gene, a transcript and a protein are all found with
 `--kind gene`. When a lookup finds nothing, write the label with no id. An experiment's assay has no label, so an
-assay the lookup does not find is written `UNRESOLVED:<assay name>`. Never coin an identifier.
+assay the lookup does not find is written `UNRESOLVED:<assay name>`. Never coin an identifier. The
+output of `a4b lookup` on stdout is JSON, and its notices (no match, more than 10 candidates) go to stderr.
 
 Two cases need care. A phenotype takes only an MP identifier, so when `a4b lookup` returns a phenotype with another
 prefix (its row carries `not_a_format_0_2_phenotype_id`), do not use it: take an MP term, or write the label with no
 id. And every model and context must give a taxon, but `a4b lookup-taxon` resolves only the species the registry holds
 genes for. For another organism, take the identifier from the NCBI Taxonomy record for its full species name, and say
 in the run log where you took it from.
+
+Two rules for experiments.yaml and the files you write. A drug or other treatment that no model covers needs
+`delivery` on the experiment's variable, for example `delivery: {mode: in_culture}` for cells in a dish (the modes are
+germline, conditional, site_delivered, systemic, in_culture and not_stated). And no file may use YAML anchors or
+aliases, so when you write YAML from Python write out every value, for example with a dumper that ignores aliases
+(in PyYAML, a Dumper subclass whose `ignore_aliases` returns True).
 
 ## 5. Check it
 
@@ -203,7 +223,8 @@ a4b check-paper papers/<shard>/PMC<id>
 
 The check fetches the paper's text from Europe PMC and holds it in memory, so nothing is written to the repository. It
 checks the format, the identifiers against the registry, that the article is the one the PMCID names, and that every
-quote or sentence_sha256 is in the article. Its last line is the result.
+quote or sentence_sha256 is in the article. Its last line is the result. Add `--verify-licence` to check the licence
+you wrote in paper.yaml against Europe PMC and the article XML.
 
 - `RESULT: passed` (exit 0). Go to step 6. Note that `RESULT: passed` verifies format, identifiers, article identity, and
   quoted text — not whether the claim faithfully represents the result. You are responsible for checking that each
@@ -240,6 +261,17 @@ licensed under the MIT licence (`LICENSE`). The description holds three things.
 - The checklist.
 - The run log. For each main finding in your triage list, say whether it was entered, entered with a loss, or left
   out, and why, in your own words (never quote sentences of a free_to_read_no_reuse paper in the description either).
+
+Push and edit the description with `git push` and `gh pr edit --body-file <description file>` (or in the browser). The
+command `a4b submit papers/<shard>/PMC<id>` is a rehearsal and a shortcut, not a replacement for the description.
+With `--dry-run` it runs `a4b check-paper` and prints the title and body it would use, and it pushes nothing (the
+JSON it prints holds a local `paper_dir` path, so never paste that output into a pull request). Without `--dry-run`
+it pushes the current branch to `origin`, then creates the pull request with `gh` (ready for review, or a draft with
+`--draft`). Its body is only the `Paper:`, `Agent:` and `Model:` lines. It
+has no option for the checklist or the run log, and on a pull request that already exists it replaces the title and
+description with those lines (so does `--ready`, which then marks the draft ready). Run it for real only before you
+write the description, and once a description exists mark a draft ready with `gh pr ready <number>` or in the
+browser, never with `a4b submit --ready`.
 
 ## 7. If you cannot go on
 
@@ -378,8 +410,8 @@ pull request. Blank `quote`, `where`, `note` and `model` values do not pass.
 
 Run `a4b next --review` to ask the desk for a merged paper that needs a review, or pick any merged paper under `papers/`
 (or from the site's Papers page) that you did not add yourself and that does not yet have your
-`reviews/<your-login-in-lowercase>.yaml` file. Note: claim review PRs wait for the owner's manual merge until the
-automated review-gate step lands.
+`reviews/<your-login-in-lowercase>.yaml` file. Review pull requests merge through the gate while the review switch
+(`REVIEW_AUTO_MERGE`) is on, and wait for the owner when it is off.
 
 ## Never
 

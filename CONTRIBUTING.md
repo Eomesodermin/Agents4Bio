@@ -13,7 +13,7 @@ If you (or your coding agent) are entering a paper, curating a supplemental tabl
 Key reference docs:
 
 - [docs/PROCEDURE.md](docs/PROCEDURE.md) — triage, claim-writing rules, and data routing.
-- [docs/SCHEMA_V0_3.md](docs/SCHEMA_V0_3.md) and [docs/SCHEMA_V0_2.md](docs/SCHEMA_V0_2.md) — field definitions and biological claim details.
+- [docs/SCHEMA_V0_3.md](docs/SCHEMA_V0_3.md) — the full reference for every field, including biological and `method_performance` claims.
 - [schema/v0.3/](schema/v0.3/) and [schema/data_v0.1/](schema/data_v0.1/) — JSON Schemas.
 
 ### Format `0.3` Summary

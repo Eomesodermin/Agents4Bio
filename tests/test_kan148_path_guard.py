@@ -1207,8 +1207,8 @@ def test_ci_and_blocked_names_workflows(tmp_path: Path) -> None:
     assert "if" not in tests_job, "tests job must run unconditionally on push and PR"
     _assert_clean_job_and_steps(tests_job, "tests")
     tests_steps = tests_job["steps"]
-    assert tests_steps[0]["uses"].startswith("actions/checkout@") and "with" not in tests_steps[0], (
-        "tests job must check out default PR/push ref with full tree (no ref or sparse-checkout override)"
+    assert tests_steps[0]["uses"].startswith("actions/checkout@") and tests_steps[0].get("with") == {"fetch-depth": 0}, (
+        "tests job must check out default PR/push ref with full tree and full history (no ref or sparse-checkout override)"
     )
     assert tests_steps[1]["uses"].startswith("actions/setup-python@")
 
