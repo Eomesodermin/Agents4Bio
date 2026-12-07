@@ -557,10 +557,27 @@ def _canonical_yaml_value(obj: Any) -> str:
     raise GateError(f"cannot canonicalise a {type(obj).__name__}")
 
 
+def _claims_sort_key(entry: Any) -> tuple[str, str]:
+    """The canonical text of an entry's claim_id, then of the whole entry. An entry that is not a mapping or has no
+    claim_id sorts after the rest. Text compares with text, so the sort never mixes types."""
+    cid = _canonical_yaml_value(entry["claim_id"]) if isinstance(entry, dict) and "claim_id" in entry else "~"
+    return cid, _canonical_yaml_value(entry)
+
+
+def _claims_sorted(doc: Any) -> Any:
+    """`doc` with its top-level `claims` list in claim_id order, so reordering the claims is not a content change. A
+    document whose `claims` is missing or not a list is left as it is. Any list gets an order, and a missing, non-string
+    or repeated claim_id, or an entry that is not a mapping, never raises."""
+    if not isinstance(doc, dict) or not isinstance(doc.get("claims"), list):
+        return doc
+    return {**doc, "claims": sorted(doc["claims"], key=_claims_sort_key)}
+
+
 def claims_content_sha256(raw: bytes) -> str:
-    """sha256 of the canonical form of a parsed claims.yaml: comments, whitespace, quoting and mapping key order do not
-    change it, and list order does. Equal to a4b.claims_hash.claims_content_sha256. Raises GateError when the bytes do not
-    parse, or when PyYAML is not installed (the merge job installs nothing and gets the hash from the check job)."""
+    """sha256 of the canonical form of a parsed claims.yaml: comments, whitespace, quoting, mapping key order and the
+    order of the top-level claims do not change it, and the order of every other list does. Equal to
+    a4b.claims_hash.claims_content_sha256. Raises GateError when the bytes do not parse,
+    or when PyYAML is not installed (the merge job installs nothing and gets the hash from the check job)."""
     try:
         import yaml
     except ImportError as exc:
@@ -593,7 +610,7 @@ def claims_content_sha256(raw: bytes) -> str:
 
     try:
         doc = yaml.load(raw.decode("utf-8"), Loader=_Bounded)
-        return hashlib.sha256(_canonical_yaml_value(doc).encode("utf-8")).hexdigest()
+        return hashlib.sha256(_canonical_yaml_value(_claims_sorted(doc)).encode("utf-8")).hexdigest()
     except GateError:
         raise
     except Exception as exc:
@@ -2751,11 +2768,8 @@ def _review_identity_problems(
         problems.append(
             f"{label} provenance.reviewer_id {ident['reviewer_id']!r} must equal pull request author id {author_id}"
         )
-    if ident["claims_sha256"] != hashlib.sha256(claims_raw).hexdigest():
-        problems.append(
-            f"{label} claims_sha256 does not match the claims.yaml on main; "
-            "the entry changed after you generated this review, so run a4b review-template again and redo the review"
-        )
+    if not (isinstance(ident["claims_sha256"], str) and _HEX64_RE.match(ident["claims_sha256"])):
+        problems.append(f"{label} claims_sha256 must be 64 lowercase hex characters")
     try:
         content = _main_content_sha(claims_raw)
     except GateError as exc:
@@ -2896,12 +2910,7 @@ def _check_review_on_staged_copy(
             return [f"Europe PMC has no full text for {cls.pmcid}, so the quotes cannot be verified: {exc}"], False
         except PaperTextError as exc:
             return [f"not checked: quotes could not be verified ({exc})"], True
-    stale_hint = "claims_sha256 does not match the claims.yaml in the folder"
-    return [
-        "claims_sha256 is stale: the entry changed after you generated this review; run a4b review-template again and redo the review"
-        if p == stale_hint else p
-        for p in problems
-    ], False
+    return problems, False
 
 
 def _review_content_problems(

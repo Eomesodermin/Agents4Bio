@@ -1,7 +1,8 @@
 """The content hash of a claims.yaml: sha256 of the canonical form of its parsed value.
 
-Comments, whitespace, quoting and mapping key order do not change it; types, values and list order do. It decides when a
-review of the claims is out of date. The merge gate (scripts/ci_paper_gate.py) keeps its own copy, and a test holds the
+Comments, whitespace, quoting, mapping key order and the order of the top-level claims do not change it; types, values and
+the order of every other list do.
+It decides when a review of the claims is out of date. The merge gate (scripts/ci_paper_gate.py) keeps its own copy, and a test holds the
 two equal. This module imports only PyYAML so that the desk feed can use it."""
 
 from __future__ import annotations
@@ -46,11 +47,28 @@ def _canonical(obj: Any) -> str:
     raise ClaimsHashError(f"cannot canonicalise a {type(obj).__name__}")
 
 
-def claims_content_sha256(raw: bytes) -> str:
-    """The content hash of claims.yaml bytes. Raises ClaimsHashError when they do not parse."""
+def _claims_sort_key(entry: Any) -> tuple[str, str]:
+    """The canonical text of an entry's claim_id, then of the whole entry. An entry that is not a mapping or has no
+    claim_id sorts after the rest. Text compares with text, so the sort never mixes types."""
+    cid = _canonical(entry["claim_id"]) if isinstance(entry, dict) and "claim_id" in entry else "~"
+    return cid, _canonical(entry)
+
+
+def _claims_sorted(doc: Any) -> Any:
+    """`doc` with its top-level `claims` list in claim_id order, so reordering the claims is not a content change. A
+    document whose `claims` is missing or not a list is left as it is. Any list gets an order, and a missing, non-string
+    or repeated claim_id, or an entry that is not a mapping, never raises."""
+    if not isinstance(doc, dict) or not isinstance(doc.get("claims"), list):
+        return doc
+    return {**doc, "claims": sorted(doc["claims"], key=_claims_sort_key)}
+
+
+def claims_content_sha256(raw: bytes, sort: bool = True) -> str:
+    """The content hash of claims.yaml bytes. Raises ClaimsHashError when they do not parse. With `sort` false the claims
+    keep their order, which is the hash the gate computed before the claims were sorted by claim_id."""
     try:
         doc = yaml.load(raw.decode("utf-8"), Loader=BoundedSafeLoader)
-        return hashlib.sha256(_canonical(doc).encode("utf-8")).hexdigest()
+        return hashlib.sha256(_canonical(_claims_sorted(doc) if sort else doc).encode("utf-8")).hexdigest()
     except ClaimsHashError:
         raise
     except Exception as exc:

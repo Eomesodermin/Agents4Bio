@@ -107,7 +107,7 @@ CASES = {
     "quoting": (_quoted, False),
     "key reorder": (_key_reordered, False),
     "value change": (_value_changed, True),
-    "claim order": (_list_reordered, True),
+    "claim order": (_list_reordered, False),
     "claim added": (_claim_added, True),
     "string to number": (_type_changed, True),
     "new top-level key": (_extra_key, True),

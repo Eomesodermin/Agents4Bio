@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime
+import functools
 import hashlib
 import json
 import os
@@ -270,14 +271,14 @@ def _semantic_problems(
             sample_pool = claim_ids_of(claims_doc)
     except ReviewError as exc:
         return [*problems, str(exc)]
-    if not stale and doc["claims_sha256"] != hashlib.sha256(claims_raw).hexdigest():
-        problems.append("claims_sha256 does not match the claims.yaml in the folder")
     if not stale and "claims_content_sha256" in doc:
         try:
             if doc["claims_content_sha256"] != claims_content_sha256(claims_raw):
                 problems.append("claims_content_sha256 does not match the content of the claims.yaml in the folder")
         except ClaimsHashError as exc:
             problems.append(f"claims_content_sha256 cannot be checked: {exc}")
+    elif not stale and doc["claims_sha256"] != hashlib.sha256(claims_raw).hexdigest():
+        problems.append("claims_sha256 does not match the claims.yaml in the folder")
 
     known_ids = {i for i in (contributor_id, data_id) if i is not None}
     if login is not None and prov["reviewer"].lower() == login.lower():
@@ -331,7 +332,7 @@ def contributor_claim_agreement(
     """Verdict counts per contributor over every review file under `papers_root`.
 
     Contributors are keyed by the casefolded provenance.contributor login, as `site.contributor_points` groups them.
-    A review whose claims_sha256 no longer matches the folder is judged against the claims.yaml version it reviewed,
+    A review whose claims content (claims_content_sha256, else claims_sha256) no longer matches the folder is judged against the claims.yaml version it reviewed,
     recovered from git history (`claims_versions_from_git`), so a later edit of claims.yaml does not erase it. When that
     version cannot be found the review is left out of the counts and appended to `stale_reviews` as {"path", "reason"}
     with the specific reason (`NOT_IN_HISTORY`, `ANCHOR_MISMATCH` or `NOT_SCANNED`); this never raises. A review of a paper that names no contributor is left out the
@@ -361,22 +362,22 @@ def contributor_claim_agreement(
             paper_dir = path.parent.parent
             claims_raw, claims_doc = _load_yaml(paper_dir / "claims.yaml", MAX_CLAIMS_YAML_BYTES)
             old: tuple[bytes, Any] | None = None
-            if doc["claims_sha256"] != hashlib.sha256(claims_raw).hexdigest():
+            key = _review_key(doc)
+            if not _key_is_current(key, claims_raw):
                 if history is None:
                     history = history_cache.get(paper_dir) if history_cache is not None else None
                     if history is None:
                         history = _FolderHistory(paper_dir, _stale_reviews(paper_dir, claims_raw))
                         if history_cache is not None:
                             history_cache[paper_dir] = history
-                old = history.get(doc["claims_sha256"])
+                old = history.get(key)
                 if old is not None:
                     try:
                         claim_ids_of(old[1])
                     except ReviewError:
                         old = None
                 if old is None:
-                    skipped.append({"path": str(path), "reason": history.missing_reason(
-                        doc["claims_sha256"], NOT_IN_HISTORY)})
+                    skipped.append({"path": str(path), "reason": history.missing_reason(key, NOT_IN_HISTORY)})
                     continue
                 claims_doc = old[1]
             real_ids = set(claim_ids_of(claims_doc))
@@ -398,7 +399,7 @@ def contributor_claim_agreement(
             if login is None:
                 skipped.append({"path": str(path), "reason": "paper.yaml names no contributor"})
                 continue
-            problems = _semantic_problems(paper_dir, path, doc, None, check_data=not data_changed, claims_override=old,
+            problems = _semantic_problems(paper_dir, path, _judged_doc(doc, old), None, check_data=not data_changed, claims_override=old,
                                           data_usable=usable)
             if problems:
                 raise ReviewError(f"{path}: " + "; ".join(problems))
@@ -434,6 +435,7 @@ DATA_UNUSABLE = "data.yaml cannot be read, so its evidence is ignored"
 MAX_HISTORY_VERSIONS = 100
 NOT_SCANNED = "reviewed claims version is past the history scan limit (the review's add commit did not hold it)"
 CLAIMS_SHA_LINE_RE = re.compile(rb"^claims_sha256:\s*['\"]?([0-9a-f]{64})", re.MULTILINE)
+CLAIMS_CONTENT_SHA_LINE_RE = re.compile(rb"^claims_content_sha256:\s*['\"]?([0-9a-f]{64})", re.MULTILINE)
 
 
 def _discard(stream: Any, count: int) -> None:
@@ -529,6 +531,63 @@ def _parse_claims(raw: bytes) -> Any:
         return None
 
 
+def _content_sha_or_none(raw: bytes) -> str | None:
+    try:
+        return claims_content_sha256(raw)
+    except ClaimsHashError:
+        return None
+
+
+_cached_content_sha = functools.lru_cache(maxsize=32)(_content_sha_or_none)
+
+
+def _unsorted_sha_or_none(raw: bytes) -> str | None:
+    try:
+        return claims_content_sha256(raw, sort=False)
+    except ClaimsHashError:
+        return None
+
+
+_cached_unsorted_sha = functools.lru_cache(maxsize=32)(_unsorted_sha_or_none)
+
+
+def _has_content(raw: bytes, content: str) -> bool:
+    """Whether the claims bytes have the content hash `content`, by the sorted rule or by the rule used before the claims
+    were sorted by claim_id (reviews landed under it carry that hash)."""
+    return _cached_content_sha(raw) == content or _cached_unsorted_sha(raw) == content
+
+
+def _review_key(doc: dict[str, Any]) -> str:
+    """How a review names the claims version it reviewed: its `claims_sha256` alone when it has no
+    `claims_content_sha256`, else `<claims_sha256>:<claims_content_sha256>`."""
+    content = doc.get("claims_content_sha256")
+    return doc["claims_sha256"] if content is None else f"{doc['claims_sha256']}:{content}"
+
+
+def _key_is_current(key: str, claims_raw: bytes) -> bool:
+    """Whether a review key names these claims: by content hash when the key has one, else by the sha256 of the bytes.
+    Claims that cannot be hashed are compared on the raw hash, so the review still reaches `_semantic_problems`, which
+    names the problem."""
+    raw_sha, _, content = key.partition(":")
+    current = _cached_content_sha(claims_raw) if content else None
+    if current is not None:
+        return current == content
+    return raw_sha == hashlib.sha256(claims_raw).hexdigest()
+
+
+def _judged_doc(doc: dict[str, Any], old: tuple[bytes, Any] | None) -> dict[str, Any]:
+    """The review to hand to `_semantic_problems` with an earlier claims version `old`: the review itself, or, when `old` matches
+    its `claims_content_sha256` only by the rule used before the claims were sorted, a copy that names `old` by its own bytes
+    (no content hash, `claims_sha256` set to their sha256). The content hash was already matched to those bytes."""
+    if old is None or "claims_content_sha256" not in doc or _cached_content_sha(old[0]) == doc["claims_content_sha256"]:
+        return doc
+    if _cached_unsorted_sha(old[0]) != doc["claims_content_sha256"]:
+        return doc
+    judged = {k: v for k, v in doc.items() if k != "claims_content_sha256"}
+    judged["claims_sha256"] = hashlib.sha256(old[0]).hexdigest()
+    return judged
+
+
 def claims_versions_from_git(
     paper_dir: Path, wanted: set[str]
 ) -> tuple[dict[str, tuple[bytes, Any]], bool]:
@@ -611,15 +670,19 @@ def _followed_adds(paper_dir: Path, name: str) -> list[tuple[str, str]]:
 def claims_at_review_adds(
     paper_dir: Path, stale: dict[str, str]
 ) -> tuple[dict[str, tuple[bytes, Any]], set[str]]:
-    """For each stale review file name in `stale` ({file name: claims_sha256}), the claims.yaml of an add commit of that file.
+    """For each stale review file name in `stale` ({file name: review key}, see `_review_key`), the claims.yaml of an add
+    commit of that file.
 
-    The gate requires a review's claims_sha256 to equal main's claims.yaml at check and at merge, so the claims.yaml in
-    the review's add commit is the version it reviewed, however long the claims history has grown since. Every commit
-    that added the file counts (a file deleted and restored, or added again by an owner, has several), and the version is
-    kept when its sha256 equals the review's claims_sha256. One `git log --diff-filter=A` over the folder's reviews/ lists
+    The gate requires a review's claims_content_sha256 to equal the content hash of main's claims.yaml at check and at
+    merge, so the claims.yaml in the review's add commit has the content the review reviewed, however long the claims
+    history has grown since. Every commit that added the file counts (a file deleted and restored, or added again by an
+    owner, has several), and the version is kept when its content hash equals the review's claims_content_sha256, by the
+    sorted rule or by the rule used before claims were sorted by claim_id (how a review landed before the sort is found).
+    A review with a content hash never selects a version by its raw hash. A review with no claims_content_sha256 is
+    compared on claims_sha256 alone. One `git log --diff-filter=A` over the folder's reviews/ lists
     the add commits of all files, and one `git cat-file --batch` reads the claims.yaml blobs. A review that no add
     commit of that walk resolves is looked up once with `--follow -M100%`, which crosses an exact folder move, and read
-    in a second batch. Returns ({sha256: (raw, doc)}, hashes whose add commits held no matching version). A review with
+    in a second batch. Returns ({key: (raw, doc)}, keys whose add commits held no matching version). A review with
     no add commit in this clone is neither found nor mismatched, and is left to the fallback scan.
     """
     paper_dir = Path(paper_dir)
@@ -641,12 +704,14 @@ def claims_at_review_adds(
             return
 
         def on_blob(index: int, raw: bytes | None) -> bool:
-            digest = digests[index]
-            tried.add(digest)
-            if digest not in found and raw is not None and hashlib.sha256(raw).hexdigest() == digest:
-                doc = _parse_claims(raw)
-                if doc is not None:
-                    found[digest] = (raw, doc)
+            key = digests[index]
+            tried.add(key)
+            if key not in found and raw is not None:
+                raw_sha, _, content = key.partition(":")
+                if _has_content(raw, content) if content else hashlib.sha256(raw).hexdigest() == raw_sha:
+                    doc = _parse_claims(raw)
+                    if doc is not None:
+                        found[key] = (raw, doc)
             return False
 
         _cat_file_batch(paper_dir, specs, on_blob)
@@ -664,8 +729,10 @@ ANCHOR_MISMATCH = "reviewed claims version is not in the review's add commit and
 class _FolderHistory:
     """The claims.yaml versions of one paper folder that its stale reviews reviewed; nothing else is parsed or kept.
 
-    Each review is anchored at its own add commit (`claims_at_review_adds`). Only the hashes that could not be anchored
-    go to the bounded fallback scan (`claims_versions_from_git`).
+    Each review is anchored at its own add commit (`claims_at_review_adds`). Only the keys that could not be anchored
+    go to the bounded fallback scan (`claims_versions_from_git`), which finds a version by its raw hash; for a review with
+    a content hash the version is kept only when its content hash equals the review's (`_has_content`), so the raw hash
+    never picks a version with other content, and only versions the raw hash names are content-hashed.
     """
 
     def __init__(self, paper_dir: Path, stale: dict[str, str]) -> None:
@@ -678,10 +745,15 @@ class _FolderHistory:
 
     def _scan(self) -> None:
         rest = self.asked - set(self.found)
-        found, self.truncated = claims_versions_from_git(self.paper_dir, rest)
-        self.found.update(found)
+        found, self.truncated = claims_versions_from_git(self.paper_dir, {k.partition(":")[0] for k in rest})
+        for key in rest:
+            raw_sha, _, content = key.partition(":")
+            hit = found.get(raw_sha)
+            if hit is not None and (not content or _has_content(hit[0], content)):
+                self.found[key] = hit
 
     def get(self, claims_sha256: str) -> tuple[bytes, Any] | None:
+        """The version a review key names (a bare claims_sha256 or `<claims_sha256>:<claims_content_sha256>`)."""
         if claims_sha256 not in self.asked:
             self.asked.add(claims_sha256)
             self._scan()
@@ -696,18 +768,23 @@ class _FolderHistory:
 
 
 def _stale_reviews(paper_dir: Path, current_claims: bytes) -> dict[str, str]:
-    """{file name: claims_sha256} for the folder's review files whose hash differs from the current claims.yaml."""
-    current = hashlib.sha256(current_claims).hexdigest()
+    """{file name: review key} for the folder's review files that are not of the current claims.yaml: by content hash when
+    the file has a claims_content_sha256, else by claims_sha256."""
     out: dict[str, str] = {}
     for path in (Path(paper_dir) / "reviews").glob("*.yaml"):
         try:
             if path.is_symlink() or path.stat().st_size > MAX_REVIEW_YAML_BYTES:
                 continue
-            match = CLAIMS_SHA_LINE_RE.search(path.read_bytes())
+            data = path.read_bytes()
         except OSError:
             continue
-        if match and match.group(1).decode("ascii") != current:
-            out[path.name] = match.group(1).decode("ascii")
+        match = CLAIMS_SHA_LINE_RE.search(data)
+        if match is None:
+            continue
+        content = CLAIMS_CONTENT_SHA_LINE_RE.search(data)
+        key = match.group(1).decode("ascii") + (f":{content.group(1).decode('ascii')}" if content else "")
+        if not _key_is_current(key, current_claims):
+            out[path.name] = key
     return out
 
 
@@ -740,9 +817,9 @@ def review_tally(
     """Per reviewer, keyed by casefolded login: `reviews` that earn points, `planted` checks given and `caught`.
 
     A review earns a point unit when its paper had no planted claim or it marked the planted claim `conflicts`, and it
-    counts once in `planted`/`caught` when the paper had a plant. A review whose claims_sha256 no longer matches the
-    folder is judged the same way against the claims.yaml version it reviewed, recovered from git history
-    (`claims_versions_from_git`). When that version cannot be found it earns nothing, is not counted in
+    counts once in `planted`/`caught` when the paper had a plant. A review whose claims content (its claims_content_sha256,
+    else its claims_sha256) no longer matches the folder is judged the same way against the claims.yaml version it
+    reviewed, recovered from git history (its add commit, then `claims_versions_from_git`). When that version cannot be found it earns nothing, is not counted in
     `planted`/`caught`, and is appended to `stale_reviews` with reason `NOT_IN_HISTORY`, or `NOT_SCANNED` when the version
     lies past the MAX_HISTORY_VERSIONS scan limit; this never raises, so an export without history still finishes. Every review must pass `_semantic_problems` (on a paper with no contributor, only
     the login comparison is skipped) or ReviewError is raised.
@@ -781,7 +858,8 @@ def review_tally(
             if login is None:
                 raise ReviewError(f"{path}: provenance.reviewer is empty")
             claims_raw, claims_doc = _load_yaml(paper_dir / "claims.yaml", MAX_CLAIMS_YAML_BYTES)
-            fresh = doc["claims_sha256"] == hashlib.sha256(claims_raw).hexdigest()
+            key = _review_key(doc)
+            fresh = _key_is_current(key, claims_raw)
             if fresh:
                 claim_ids_of(claims_doc)
             _, paper = _load_yaml(paper_dir / "paper.yaml", MAX_PAPER_YAML_BYTES)
@@ -799,20 +877,20 @@ def review_tally(
                         history = _FolderHistory(paper_dir, _stale_reviews(paper_dir, claims_raw))
                         if history_cache is not None:
                             history_cache[paper_dir] = history
-                old = history.get(doc["claims_sha256"])
+                old = history.get(key)
                 if old is not None:
                     try:
                         claim_ids_of(old[1])
                     except ReviewError:
                         old = None
                 if old is None:
-                    skipped.append({"path": str(path), "reason": history.missing_reason(doc["claims_sha256"], NOT_IN_HISTORY)})
+                    skipped.append({"path": str(path), "reason": history.missing_reason(key, NOT_IN_HISTORY)})
             judged = claims_doc if fresh else (old[1] if old is not None else None)
             usable = _data_usable(paper_dir, set(claim_ids_of(judged)) if judged is not None else set())
             if not usable:
                 data_changed.append({"path": str(path), "reason": DATA_UNUSABLE})
             data_problems: list[str] = []
-            problems = _semantic_problems(paper_dir, path, doc, None, stale=not fresh and old is None,
+            problems = _semantic_problems(paper_dir, path, _judged_doc(doc, old), None, stale=not fresh and old is None,
                                           allow_no_login=True, claims_override=old, data_usable=usable,
                                           data_problems=data_problems)
             if problems:

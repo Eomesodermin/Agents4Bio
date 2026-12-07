@@ -596,7 +596,7 @@ def test_review_file_colliding_in_case_with_an_existing_one_is_refused(tmp_path:
 
 def test_stale_claims_hash_fails_with_a_regenerate_message(tmp_path: Path) -> None:
     repo, pulls = _main_repo(tmp_path)
-    api, remote, head = _open_review_pr(tmp_path, repo, pulls, BOB, raw=_review_bytes(repo / FOLDER, BOB, claims_sha="0" * 64))
+    api, remote, head = _open_review_pr(tmp_path, repo, pulls, BOB, raw=_review_bytes(repo / FOLDER, BOB, claims_content_sha256="0" * 64))
     out = _check(api, repo, remote, head)
     _refused(out, "fail", STALE_MESSAGE)
 
@@ -738,7 +738,7 @@ def test_merge_rechecks_identity_slots_and_duplicates_on_the_checked_out_main(tm
 
 def test_merge_checks_the_blob_identity_without_a_prior_check(tmp_path: Path) -> None:
     repo, pulls = _main_repo(tmp_path)
-    for n, kwargs in enumerate(({"reviewer_id": 123456}, {"reviewer": "someone-else"}, {"claims_sha": "1" * 64}), start=50):
+    for n, kwargs in enumerate(({"reviewer_id": 123456}, {"reviewer": "someone-else"}, {"claims_content_sha256": "1" * 64}), start=50):
         api, remote, head = _open_review_pr(
             tmp_path / str(n), repo, pulls, BOB, number=n, raw=_review_bytes(repo / FOLDER, BOB, **kwargs),
         )
@@ -982,7 +982,7 @@ def test_flagged_review_that_passes_every_content_check_still_flags(tmp_path: Pa
 def test_bad_review_gets_the_dedicated_message_before_the_export_dry_run(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     repo, pulls = _main_repo(tmp_path)
     seen = _stub_real_stage(monkeypatch, repo)
-    raw = _review_bytes(repo / FOLDER, BOB, claims_sha="0" * 64)
+    raw = _review_bytes(repo / FOLDER, BOB, claims_content_sha256="0" * 64)
     api, remote, head = _open_review_pr(tmp_path, repo, pulls, BOB, raw=raw)
     summary = _summary(gate.run_check(api, repo, 40, "pull_request_target", expected_sha=head, remote_url=remote, allow_local_remote=True))
     assert summary["verdict"] == "fail"
@@ -1068,7 +1068,7 @@ def test_a_reviewed_claims_version_missing_from_history_is_named_and_left_out(tm
     _merge_review_to_main(repo, pulls, BOB)
     shutil.copytree(repo / "papers", tmp_path / "no_git" / "papers")
     path = tmp_path / "no_git" / FOLDER / "claims.yaml"
-    path.write_bytes(path.read_bytes() + b"# edited, and this copy has no history\n")
+    path.write_bytes(path.read_bytes() + b"edited: and this copy has no history\n")
     stale: list[dict[str, str]] = []
     assert reviews.contributor_claim_agreement(tmp_path / "no_git" / "papers", stale_reviews=stale) == {}
     assert [Path(s["path"]).name for s in stale] == ["bob-reviewer.yaml"]
@@ -1216,10 +1216,11 @@ def test_history_lookup_parses_only_the_wanted_version_and_uses_two_git_processe
     assert len(parses) == 2 and len(spawned) == 2  # the working file, then the one old version
 
 
-def _commit_claims_edits(repo: Path, count: int) -> None:
+def _commit_claims_edits(repo: Path, count: int, *, content: bool = False) -> None:
+    """`count` committed edits of claims.yaml: comment-only, or with `content` a new top-level key each time."""
     path = repo / FOLDER / "claims.yaml"
     for i in range(count):
-        path.write_bytes(path.read_bytes() + f"# edit {i}\n".encode())
+        path.write_bytes(path.read_bytes() + (f"reworded_{i}: {i}\n" if content else f"# edit {i}\n").encode())
         _git(repo, "commit", "-aqm", f"edit {i}")
 
 
@@ -1227,7 +1228,7 @@ def _review_added_after_edits(repo: Path, pulls: dict[str, Any], user: dict[str,
     """A review of the current claims is generated, the claims are edited `edits` times, then the review file is added
     (as an owner push would), so the claims.yaml in its add commit is not the version it reviewed."""
     raw = _conflicts_review_bytes(repo / FOLDER, user)
-    _commit_claims_edits(repo, edits)
+    _commit_claims_edits(repo, edits, content=True)
     path = repo / FOLDER / "reviews" / f"{user['login']}.yaml"
     path.parent.mkdir(exist_ok=True)
     path.write_bytes(raw)
@@ -1244,7 +1245,7 @@ def test_over_a_hundred_comment_only_claims_edits_leave_the_record_and_the_point
     before_tally = reviews.review_tally(repo / "papers")
     assert before_agreement[ALICE["login"]]["conflicts"] >= 20
     assert before_tally["bob-reviewer"]["reviews"] == 1 and before_tally["carol-reviewer"]["reviews"] == 1
-    _commit_claims_edits(repo, reviews.MAX_HISTORY_VERSIONS + 20)
+    _commit_claims_edits(repo, reviews.MAX_HISTORY_VERSIONS + 20, content=True)
     stale: list[dict[str, str]] = []
     assert reviews.contributor_claim_agreement(repo / "papers", stale_reviews=stale) == before_agreement
     assert reviews.review_tally(repo / "papers", stale_reviews=stale) == before_tally
@@ -1259,7 +1260,7 @@ def test_anchoring_costs_one_log_per_review_and_one_cat_file_whatever_the_histor
     repo, pulls = _main_repo(tmp_path)
     _land_conflicts_review(repo, pulls, BOB)
     _land_conflicts_review(repo, pulls, CAROL)
-    _commit_claims_edits(repo, 30)
+    _commit_claims_edits(repo, 30, content=True)
     stale = reviews._stale_reviews(repo / FOLDER, (repo / FOLDER / "claims.yaml").read_bytes())
     assert sorted(stale) == ["bob-reviewer.yaml", "carol-reviewer.yaml"]
     parses: list[int] = []
@@ -1298,6 +1299,7 @@ def test_a_review_of_a_version_that_exists_nowhere_in_history_gets_its_own_reaso
     path = repo / FOLDER / "reviews" / "bob-reviewer.yaml"
     doc = yaml.safe_load(path.read_text())
     doc["claims_sha256"] = "b" * 64
+    doc["claims_content_sha256"] = "b" * 64
     path.write_text(yaml.safe_dump(doc, sort_keys=False))
     _git(repo, "commit", "-aqm", "Hand-edited review")
     stale: list[dict[str, str]] = []
@@ -1333,7 +1335,7 @@ def test_history_of_one_paper_is_dropped_before_the_next_paper_is_tallied(
                                     for c in reviews.review_task(pmcid, user["id"], claims)]}
             (folder / "reviews" / f"{user['login']}.yaml").write_text(yaml.safe_dump(rev, sort_keys=False))
         path = folder / "claims.yaml"
-        path.write_bytes(path.read_bytes() + b"# edit\n")
+        path.write_bytes(path.read_bytes() + b"edit: 1\n")
     _git(repo, "add", "-A")
     _git(repo, "commit", "-qm", "reviews then edits")
     made: list[weakref.ref] = []

@@ -57,7 +57,7 @@ def test_a_review_deleted_and_restored_is_anchored_at_its_first_add_even_past_th
     _land_conflicts_review(repo, pulls, BOB)
     path = repo / FOLDER / "reviews" / "bob-reviewer.yaml"
     raw = path.read_bytes()
-    _commit_claims_edits(repo, 6)
+    _commit_claims_edits(repo, 6, content=True)
     _git(repo, "rm", "-q", str(path))
     _git(repo, "commit", "-qm", "Delete the review")
     path.parent.mkdir(exist_ok=True)
