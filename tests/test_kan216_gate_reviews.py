@@ -1513,7 +1513,10 @@ def test_a_plain_folder_has_no_history_and_a_broken_git_link_raises(tmp_path: Pa
     assert reviews.claims_versions_from_git(plain, {hashes[0]}) == ({}, False)
     (folder / ".git").rename(tmp_path / "moved.git")
     (folder / ".git").write_text(f"gitdir: {tmp_path / 'missing.git'}\n", encoding="utf-8")
-    with pytest.raises(reviews.HistoryUnavailable, match="not a git repository"):
+    with pytest.raises(
+        reviews.HistoryUnavailable,
+        match=r"git log failed:.*(not a git repository|does not point to a valid repository)",
+    ):
         reviews.claims_versions_from_git(folder, {hashes[0]})
 
 
