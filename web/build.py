@@ -3316,10 +3316,9 @@ def _render_walkthrough_cinema(fig2_src: str = "assets/pmc9556320_fig2.png") -> 
         <aside class="wt-sticky-col" aria-label="Live biological map and claim popup">
           <div class="wt-graph-card">
             <div class="wt-card-head">
-              <h3>Growing biological map (PMC9556320)</h3>
-              <span class="wt-card-sub">Click any node or edge target</span>
+              <h3>Claims on the map</h3>
             </div>
-            <svg class="map-svg wt-graph-svg" viewBox="0 0 600 356" role="img" aria-label="Growing biological map from STEP 5 PMC9556320">
+            <svg class="map-svg wt-graph-svg" viewBox="0 0 600 250" role="img" aria-label="Map of the five claims taken from PMC9556320">
               <defs>
                 <marker id="wt-arrow-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                   <path d="M 0 1 L 9 5 L 0 9 z" style="fill:var(--coral-accent)"/>
@@ -3331,65 +3330,21 @@ def _render_walkthrough_cinema(fig2_src: str = "assets/pmc9556320_fig2.png") -> 
                   <path d="M 0 1 L 9 5 L 0 9 z" style="fill:var(--null-fg)"/>
                 </marker>
               </defs>
-
-              <!-- Edges from Semaglutide 2.4 mg hub (right edge x=186, y=178) to 5 target nodes (left edge x=326) -->
-              <path class="map-edge-reveal is-drawn is-active-edge" data-map-part="m-bw" data-wt-edge="1" d="M 186 154 C 248 154, 256 41, 326 41" fill="none" style="stroke:var(--coral-accent)" stroke-width="2.4" marker-end="url(#wt-arrow-coral)"/>
-              <path class="map-edge-reveal" data-map-part="m-sbp" data-wt-edge="2" d="M 186 166 C 248 166, 256 109, 326 109" fill="none" style="stroke:var(--wt-teal)" stroke-width="2.2" marker-end="url(#wt-arrow-teal)"/>
-              <path class="map-edge-reveal" data-map-part="m-fig2b" data-wt-edge="3" d="M 186 178 C 250 178, 256 177, 326 177" fill="none" style="stroke:var(--wt-teal)" stroke-width="2.2" marker-end="url(#wt-arrow-teal)"/>
-              <path class="map-edge-reveal" data-map-part="m-crp" data-wt-edge="4" d="M 186 190 C 248 190, 256 245, 326 245" fill="none" style="stroke:var(--coral-accent)" stroke-width="2.2" marker-end="url(#wt-arrow-coral)"/>
-              <path class="map-edge-reveal" data-map-part="m-hdl" data-wt-edge="5" d="M 186 202 C 248 202, 256 313, 326 313" fill="none" style="stroke:var(--null-fg)" stroke-width="2.0" stroke-dasharray="6,4" marker-end="url(#wt-arrow-null)"/>
-
-              <!-- Hub node: Semaglutide 2.4 mg -->
-              <g class="map-node-reveal is-drawn" data-map-part="m-root">
-                <rect x="14" y="128" width="172" height="100" rx="12" style="fill:var(--bg-surface);stroke:var(--wt-teal)" stroke-width="2"/>
-                <circle cx="34" cy="154" r="6" style="fill:var(--accent-soft);stroke:var(--wt-teal)" stroke-width="1.6"/>
-                <text x="48" y="159" font-size="15.5" font-weight="600" style="fill:var(--ink-primary)">Semaglutide</text>
-                <text x="28" y="182" font-size="13" style="fill:var(--ink-secondary)">2.4 mg &middot; 104 wk</text>
-                <text x="28" y="204" font-size="13" style="fill:var(--wt-teal)">CHEBI:190448</text>
-              </g>
-
-              <!-- Node 1: Body weight -->
-              <g class="map-node-reveal wt-graph-node is-drawn is-active-node" data-map-part="m-bw" data-wt-node="1" data-wt-trigger="1" role="button" tabindex="0">
-                <rect x="326" y="14" width="258" height="54" rx="10" style="fill:var(--coral-bg);stroke:var(--coral-accent)" stroke-width="1.8"/>
-                <text x="340" y="37" font-size="15.5" font-weight="600" style="fill:var(--ink-primary)">Body weight (EFO:0004338)</text>
-                <text x="340" y="57" font-size="13" font-weight="600" style="fill:var(--coral-fg)">decreases &minus;12.6 pp &middot; P &lt; 0.0001</text>
-              </g>
-
-              <!-- Node 2: Systolic BP -->
-              <g class="map-node-reveal wt-graph-node" data-map-part="m-sbp" data-wt-node="2" data-wt-trigger="2" role="button" tabindex="0">
-                <rect x="326" y="82" width="258" height="54" rx="10" style="fill:var(--pos-bg);stroke:var(--wt-teal)" stroke-width="1.6"/>
-                <text x="340" y="105" font-size="15.5" font-weight="600" style="fill:var(--ink-primary)">Systolic blood pressure</text>
-                <text x="340" y="125" font-size="13" font-weight="600" style="fill:var(--wt-teal)">decreases &minus;4.2 mmHg &middot; P = 0.01</text>
-              </g>
-
-              <!-- Node 3: >=5% weight loss (Figure 2b) -->
-              <g class="map-node-reveal wt-graph-node" data-map-part="m-fig2b" data-wt-node="3" data-wt-trigger="3" role="button" tabindex="0">
-                <rect x="326" y="150" width="258" height="54" rx="10" style="fill:var(--fig-bg);stroke:var(--wt-teal)" stroke-width="1.6"/>
-                <text x="340" y="173" font-size="15.5" font-weight="600" style="fill:var(--ink-primary)">&ge;5% weight loss (Fig. 2b)</text>
-                <text x="340" y="193" font-size="13" font-weight="600" style="fill:var(--fig-fg)">77.1% vs 34.4% &middot; OR 5.0, P &lt; 0.0001</text>
-              </g>
-
-              <!-- Node 4: C-reactive protein (Table 2 TSV) -->
-              <g class="map-node-reveal wt-graph-node" data-map-part="m-crp" data-wt-node="4" data-wt-trigger="4" role="button" tabindex="0">
-                <rect x="326" y="218" width="258" height="54" rx="10" style="fill:var(--coral-bg);stroke:var(--coral-accent)" stroke-width="1.6"/>
-                <text x="340" y="241" font-size="15.5" font-weight="600" style="fill:var(--ink-primary)">C-reactive protein (CRP)</text>
-                <text x="340" y="261" font-size="13" font-weight="600" style="fill:var(--coral-fg)">decreases &minus;53.1% (Table 2 TSV)</text>
-              </g>
-
-              <!-- Node 5: HDL cholesterol (Null) -->
-              <g class="map-node-reveal wt-graph-node" data-map-part="m-hdl" data-wt-node="5" data-wt-trigger="5" role="button" tabindex="0">
-                <rect x="326" y="286" width="258" height="54" rx="10" style="fill:var(--null-bg);stroke:var(--null-fg)" stroke-width="1.5" stroke-dasharray="5,4"/>
-                <text x="340" y="309" font-size="15.5" font-weight="600" style="fill:var(--ink-primary)">HDL cholesterol</text>
-                <text x="340" y="329" font-size="13" style="fill:var(--null-fg)">no clear effect &middot; +1.3%, CI crosses 0</text>
-              </g>
+              <path class="map-edge-reveal is-drawn is-active-edge" data-map-part="m-bw" data-wt-edge="1" d="M 184 110 C 248 110, 252 26, 310 26" fill="none" style="stroke:var(--coral-accent)" stroke-width="2" marker-end="url(#wt-arrow-coral)"/>
+              <path class="map-edge-reveal" data-map-part="m-sbp" data-wt-edge="2" d="M 184 116 C 248 116, 252 74, 310 74" fill="none" style="stroke:var(--wt-teal)" stroke-width="2" marker-end="url(#wt-arrow-teal)"/>
+              <path class="map-edge-reveal" data-map-part="m-fig2b" data-wt-edge="3" d="M 184 122 C 248 122, 252 122, 310 122" fill="none" style="stroke:var(--wt-teal)" stroke-width="2" marker-end="url(#wt-arrow-teal)"/>
+              <path class="map-edge-reveal" data-map-part="m-crp" data-wt-edge="4" d="M 184 128 C 248 128, 252 170, 310 170" fill="none" style="stroke:var(--coral-accent)" stroke-width="2" marker-end="url(#wt-arrow-coral)"/>
+              <path class="map-edge-reveal" data-map-part="m-hdl" data-wt-edge="5" d="M 184 134 C 248 134, 252 218, 310 218" fill="none" style="stroke:var(--null-fg)" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#wt-arrow-null)"/>
+              <g class="map-node-reveal is-drawn wt-hub" data-map-part="m-root"><rect x="12" y="97" width="172" height="50" rx="25"/><text x="98" y="128" font-size="17" font-weight="500" text-anchor="middle">Semaglutide 2.4 mg</text></g>
+              <g class="map-node-reveal wt-graph-node is-drawn is-active-node" data-map-part="m-bw" data-wt-node="1" data-wt-trigger="1" role="button" tabindex="0" aria-label="Body weight"><rect x="312" y="8" width="272" height="36" rx="18" style="stroke:var(--coral-accent)" stroke-width="1.5"/><text x="332" y="32" font-size="17" font-weight="500" style="fill:var(--ink-primary)">Body weight</text><text x="564" y="32" font-size="18" text-anchor="end" style="fill:var(--coral-accent)">&#8595;</text></g>
+              <g class="map-node-reveal wt-graph-node" data-map-part="m-sbp" data-wt-node="2" data-wt-trigger="2" role="button" tabindex="0" aria-label="Systolic blood pressure"><rect x="312" y="56" width="272" height="36" rx="18" style="stroke:var(--wt-teal)" stroke-width="1.5"/><text x="332" y="80" font-size="17" font-weight="500" style="fill:var(--ink-primary)">Systolic blood pressure</text><text x="564" y="80" font-size="18" text-anchor="end" style="fill:var(--wt-teal)">&#8595;</text></g>
+              <g class="map-node-reveal wt-graph-node" data-map-part="m-fig2b" data-wt-node="3" data-wt-trigger="3" role="button" tabindex="0" aria-label="&ge;5% weight loss"><rect x="312" y="104" width="272" height="36" rx="18" style="stroke:var(--wt-teal)" stroke-width="1.5"/><text x="332" y="128" font-size="17" font-weight="500" style="fill:var(--ink-primary)">&ge;5% weight loss</text><text x="564" y="128" font-size="18" text-anchor="end" style="fill:var(--wt-teal)">&#8593;</text></g>
+              <g class="map-node-reveal wt-graph-node" data-map-part="m-crp" data-wt-node="4" data-wt-trigger="4" role="button" tabindex="0" aria-label="C-reactive protein"><rect x="312" y="152" width="272" height="36" rx="18" style="stroke:var(--coral-accent)" stroke-width="1.5"/><text x="332" y="176" font-size="17" font-weight="500" style="fill:var(--ink-primary)">C-reactive protein</text><text x="564" y="176" font-size="18" text-anchor="end" style="fill:var(--coral-accent)">&#8595;</text></g>
+              <g class="map-node-reveal wt-graph-node" data-map-part="m-hdl" data-wt-node="5" data-wt-trigger="5" role="button" tabindex="0" aria-label="HDL cholesterol"><rect x="312" y="200" width="272" height="36" rx="18" style="stroke:var(--null-fg)" stroke-width="1.5" stroke-dasharray="5,4"/><text x="332" y="224" font-size="17" font-weight="500" style="fill:var(--ink-primary)">HDL cholesterol</text><text x="564" y="224" font-size="18" text-anchor="end" style="fill:var(--null-fg)">&asymp;</text></g>
             </svg>
           </div>
 
           <div class="wt-anatomy-card" data-wt-anatomy-card data-wt-tone="coral" aria-live="polite">
-            <div class="wt-popup-kicker">
-              <span class="wt-popup-dot" aria-hidden="true"></span>
-              <span>Claim Popup &middot; Synced with graph &amp; paper</span>
-            </div>
             <div class="wt-anatomy-pane" data-wt-anatomy="1" data-wt-tone="coral">
               <div class="wt-anatomy-top">
                 <span class="wt-badge wt-badge-coral">Claim 1 of 5 &middot; Co-primary endpoint</span>
@@ -3398,6 +3353,7 @@ def _render_walkthrough_cinema(fig2_src: str = "assets/pmc9556320_fig2.png") -> 
               <p class="wt-anatomy-summary">
                 <strong>Semaglutide 2.4 mg</strong> decreases <strong>Body weight</strong> by &minus;12.6 percentage points vs placebo at week 104 (&minus;15.2% vs &minus;2.6%; 95% CI &minus;15.3 to &ndash;9.8, P &lt; 0.0001).
               </p>
+              <details class="wt-claim-more"><summary>Fields</summary>
               <dl class="wt-anatomy-pills">
                 <div><dt>Subject</dt><dd>Semaglutide 2.4 mg (<span class="code-id">CHEBI:190448</span>)</dd></div>
                 <div><dt>Direction</dt><dd>decreases (<span class="code-id">EFO:0004338</span>)</dd></div>
@@ -3405,8 +3361,9 @@ def _render_walkthrough_cinema(fig2_src: str = "assets/pmc9556320_fig2.png") -> 
                 <div><dt>Source</dt><dd>Text &middot; Results prose</dd></div>
                 <div><dt>Population</dt><dd>Adults with overweight/obesity (n = 304, 104 wk)</dd></div>
               </dl>
+              </details>
               <details class="wt-yaml-peek">
-                <summary>Peek at structured YAML fields</summary>
+                <summary>YAML record</summary>
                 <pre class="wt-yaml-mini">{e(yaml_1)}</pre>
               </details>
             </div>
@@ -3419,6 +3376,7 @@ def _render_walkthrough_cinema(fig2_src: str = "assets/pmc9556320_fig2.png") -> 
               <p class="wt-anatomy-summary">
                 <strong>Semaglutide 2.4 mg</strong> decreases <strong>Systolic blood pressure</strong> by &minus;4.2 mmHg vs placebo (&minus;5.7 vs &minus;1.6 mmHg; 95% CI &minus;7.3 to &ndash;1.0, P = 0.01).
               </p>
+              <details class="wt-claim-more"><summary>Fields</summary>
               <dl class="wt-anatomy-pills">
                 <div><dt>Subject</dt><dd>Semaglutide 2.4 mg (<span class="code-id">CHEBI:190448</span>)</dd></div>
                 <div><dt>Direction</dt><dd>decreases</dd></div>
@@ -3426,8 +3384,9 @@ def _render_walkthrough_cinema(fig2_src: str = "assets/pmc9556320_fig2.png") -> 
                 <div><dt>Source</dt><dd>Text &middot; Results prose</dd></div>
                 <div><dt>Population</dt><dd>Adults with overweight/obesity (n = 304, 104 wk)</dd></div>
               </dl>
+              </details>
               <details class="wt-yaml-peek">
-                <summary>Peek at structured YAML fields</summary>
+                <summary>YAML record</summary>
                 <pre class="wt-yaml-mini">{e(yaml_2)}</pre>
               </details>
             </div>
@@ -3440,6 +3399,7 @@ def _render_walkthrough_cinema(fig2_src: str = "assets/pmc9556320_fig2.png") -> 
               <p class="wt-anatomy-summary">
                 Reading Figure 2b directly captures exact responder proportions: <strong>77.1%</strong> on semaglutide reached &ge;5% weight loss vs <strong>34.4%</strong> on placebo (OR 5.0, 95% CI 3.0 to 8.4, P &lt; 0.0001, n = 144 vs 128).
               </p>
+              <details class="wt-claim-more"><summary>Fields</summary>
               <dl class="wt-anatomy-pills">
                 <div><dt>Subject</dt><dd>Semaglutide 2.4 mg (<span class="code-id">CHEBI:190448</span>)</dd></div>
                 <div><dt>Direction</dt><dd>increases</dd></div>
@@ -3447,8 +3407,9 @@ def _render_walkthrough_cinema(fig2_src: str = "assets/pmc9556320_fig2.png") -> 
                 <div><dt>Source</dt><dd>Figure 2b (n = 144 vs n = 128)</dd></div>
                 <div><dt>Population</dt><dd>Adults with overweight/obesity (104 wk)</dd></div>
               </dl>
+              </details>
               <details class="wt-yaml-peek">
-                <summary>Peek at structured YAML fields</summary>
+                <summary>YAML record</summary>
                 <pre class="wt-yaml-mini">{e(yaml_3)}</pre>
               </details>
             </div>
@@ -3461,6 +3422,7 @@ def _render_walkthrough_cinema(fig2_src: str = "assets/pmc9556320_fig2.png") -> 
               <p class="wt-anatomy-summary">
                 Opening <span class="code-id">step5_table2_endpoints.tsv</span> pulls <strong>C-reactive protein (CRP)</strong>: &minus;56.7% with semaglutide vs &minus;7.8% with placebo (relative difference &minus;53.1%).
               </p>
+              <details class="wt-claim-more"><summary>Fields</summary>
               <dl class="wt-anatomy-pills">
                 <div><dt>Subject</dt><dd>Semaglutide 2.4 mg (<span class="code-id">CHEBI:190448</span>)</dd></div>
                 <div><dt>Direction</dt><dd>decreases</dd></div>
@@ -3468,8 +3430,9 @@ def _render_walkthrough_cinema(fig2_src: str = "assets/pmc9556320_fig2.png") -> 
                 <div><dt>Source</dt><dd>Table 2 TSV (<span class="code-id">step5_table2_endpoints.tsv</span>)</dd></div>
                 <div><dt>Population</dt><dd>Adults with overweight/obesity (104 wk)</dd></div>
               </dl>
+              </details>
               <details class="wt-yaml-peek">
-                <summary>Peek at structured YAML fields</summary>
+                <summary>YAML record</summary>
                 <pre class="wt-yaml-mini">{e(yaml_4)}</pre>
               </details>
             </div>
@@ -3482,6 +3445,7 @@ def _render_walkthrough_cinema(fig2_src: str = "assets/pmc9556320_fig2.png") -> 
               <p class="wt-anatomy-summary">
                 <strong>HDL cholesterol</strong> rose +9.6% vs +8.1% with placebo (difference +1.3%, 95% CI &minus;3.9 to +6.9, crossing zero). Null results are kept on the map with a dashed edge.
               </p>
+              <details class="wt-claim-more"><summary>Fields</summary>
               <dl class="wt-anatomy-pills">
                 <div><dt>Subject</dt><dd>Semaglutide 2.4 mg (<span class="code-id">CHEBI:190448</span>)</dd></div>
                 <div><dt>Direction</dt><dd>no clear effect (null)</dd></div>
@@ -3489,8 +3453,9 @@ def _render_walkthrough_cinema(fig2_src: str = "assets/pmc9556320_fig2.png") -> 
                 <div><dt>Source</dt><dd>Table 2 TSV (<span class="code-id">step5_table2_endpoints.tsv</span>)</dd></div>
                 <div><dt>Population</dt><dd>Adults with overweight/obesity (104 wk)</dd></div>
               </dl>
+              </details>
               <details class="wt-yaml-peek">
-                <summary>Peek at structured YAML fields</summary>
+                <summary>YAML record</summary>
                 <pre class="wt-yaml-mini">{e(yaml_5)}</pre>
               </details>
             </div>
@@ -3636,9 +3601,9 @@ def _render_shell(
   </header>"""
 
     if with_hero_graph:
-        top_stage = f"""<div class="hero-backdrop-wrap hero-band">
+        top_stage = f"""{header_block}
+  <div class="hero-backdrop-wrap hero-band">
     <canvas class="hero-graph-bg" data-hero-canvas aria-hidden="true"></canvas>
-    {header_block}
     <div class="container">
       {hero_html}
     </div>
@@ -3999,8 +3964,12 @@ def _render_points_table_block(
     max_rows: int | None = None,
     rules_id: str | None = None,
     figure_counts_by_cf: dict[str, int] | None = None,
+    with_notes: bool = True,
 ) -> str:
-    """Render the one-sentence points rule, unverified caveat, and contributor table (or empty notice with no table)."""
+    """Render the one-sentence points rule, unverified caveat, and contributor table (or empty notice with no table).
+
+    with_notes=False leaves out the points rule, the "Showing top N" line and the maintainer-omitted line.
+    """
     id_attr = f' id="{e(rules_id)}"' if rules_id else ""
     if points_doc is None:
         return f"""
@@ -4026,7 +3995,7 @@ def _render_points_table_block(
         f'Each data rerun receipt counts for {w_rerun:,} {_plural(w_rerun, "point")}. '
         f'Claims are not yet verified, so points count entries, not correctness.'
         f'</p>'
-    )
+    ) if with_notes else ""
 
     left_out_n = int(points_doc["counts"]["entries_left_out"])
     if left_out_n > 0:
@@ -4046,7 +4015,7 @@ def _render_points_table_block(
     maintainer_note = (
         '\n    <p class="muted" style="margin-top:var(--s-2);font-size:var(--text-sm);">'
         "Project maintainer entries are omitted from the leaderboard.</p>"
-        if excluded_n > 0
+        if excluded_n > 0 and with_notes
         else ""
     )
     if not all_rows:
@@ -4064,7 +4033,7 @@ def _render_points_table_block(
 
     rows = all_rows[:max_rows] if max_rows is not None else all_rows
     truncated_note = ""
-    if max_rows is not None and len(all_rows) > max_rows:
+    if with_notes and max_rows is not None and len(all_rows) > max_rows:
         truncated_note = (
             f'\n    <p class="muted" style="margin-top:var(--s-2);font-size:var(--text-sm);">'
             f"Showing top {len(rows):,} of {len(all_rows):,} contributors.</p>"
@@ -4755,7 +4724,7 @@ def _render_home_body(
           <h2>Top contributors</h2>
           <a href="{e(points_href)}" style="font-size:var(--text-sm);">Full leaderboard &rarr;</a>
         </div>
-        {_render_points_table_block(export['points'], prefix="", contributor_slugs=contributor_slugs, max_rows=5, figure_counts_by_cf=figure_counts_by_cf)}
+        {_render_points_table_block(export['points'], prefix="", contributor_slugs=contributor_slugs, max_rows=5, figure_counts_by_cf=figure_counts_by_cf, with_notes=False)}
         """
 
     sa_html = ""

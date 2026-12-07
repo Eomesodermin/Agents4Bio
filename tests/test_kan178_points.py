@@ -320,18 +320,25 @@ def test_points_counts_casefold_merge_padding_ordering_and_v01_left_out(
     ]
     left_out_sentence = "1 legacy entry is left out of this count."
     for sec, expected_rows in ((points_sec, expected_table_cells), (home_contrib_sec, expected_table_cells[:5])):
-        rule_idx = sec.index(
+        rule_sentence = (
             "Each paper entry counts for 10 points plus 1 point per claim entered "
             "(capped at 100 claim points per paper)."
         )
-        unverified_idx = sec.index("Claims are not yet verified, so points count entries, not correctness.")
+        unverified_sentence = "Claims are not yet verified, so points count entries, not correctness."
         table_idx = sec.index("<table")
         table_end_idx = sec.index("</table>")
         left_out_idx = sec.index(left_out_sentence)
-        assert rule_idx < unverified_idx < table_idx < table_end_idx < left_out_idx
+        if sec is points_sec:
+            rule_idx = sec.index(rule_sentence)
+            unverified_idx = sec.index(unverified_sentence)
+            assert rule_idx < unverified_idx < table_idx < table_end_idx < left_out_idx
+        else:
+            assert rule_sentence not in sec
+            assert unverified_sentence not in sec
+            assert table_idx < table_end_idx < left_out_idx
         assert _extract_table_rows(sec) == expected_rows
         assert "fake_acct_v01_only" not in sec
-    assert "Showing top 5 of 6 contributors." in home_contrib_sec
+    assert "Showing top 5 of 6 contributors." not in home_contrib_sec
 
 
 def test_reserved_label_and_non_printable_names_are_refused(reg: Registry) -> None:
@@ -453,9 +460,11 @@ def test_empty_v02_cases_and_plural_left_out_entries_counted(
 
     assert "<table" not in points_page
     assert "<table" not in home_contrib_sec
+    unverified_sentence = "Claims are not yet verified, so points count entries, not correctness."
+    assert unverified_sentence in points_page
+    assert unverified_sentence not in home_contrib_sec
     for fragment in (points_page, home_contrib_sec):
         assert "No paper entries are in the repository yet, so there are no contributor points to show." in fragment
-        assert "Claims are not yet verified, so points count entries, not correctness." in fragment
         assert "2 legacy entries are left out of this count." in fragment
 
 

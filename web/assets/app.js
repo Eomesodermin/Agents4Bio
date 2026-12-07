@@ -57,586 +57,395 @@
   }
   syncThemeToggles();
 
-  // 1. Calm Interactive Biological Pathway Network behind Hero Only (paused when hidden/offscreen, static under reduced-motion)
+  // 1. Hero network: a quiet 3D network of linked modules. It turns only when dragged; now and then a short chain of
+  //    edges lights up. Pinch or Ctrl/Cmd-scroll zooms; moving the pointer links nearby nodes that are close in 3D.
   document.querySelectorAll('[data-hero-canvas]').forEach(function (canvas) {
     var ctx = canvas.getContext && canvas.getContext('2d');
     if (!ctx) return;
-
-    var wrap = canvas.parentElement;
-    var band = (canvas.closest && canvas.closest('.hero-band')) || wrap;
+    var band = (canvas.closest && canvas.closest('.hero-band')) || canvas.parentElement;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var width = 0;
     var height = 0;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var rafId = 0;
-    var lastTime = 0;
-    var lastAmbientAt = 0;
-    var inView = true;
-
-    var MAX_PULSES = 14;
-    var PROXIMITY_RADIUS = 190;
-    var AMBIENT_INTERVAL_MS = 6500;
-    var NODE_COOLDOWN_MS = 850;
-
+    var scale = 1;
     var nodes = [];
     var edges = [];
-    var pulses = [];
-    var closestActiveHubIdx = -1;
-
-    var pointer = {
-      active: false,
-      down: false,
-      x: 0,
-      y: 0,
-      lastX: 0,
-      lastY: 0
-    };
-
-    var seed = 48162;
-    function rand() {
-      seed = (seed * 1664525 + 1013904223) % 4294967296;
-      return seed / 4294967296;
-    }
+    var linked = {};
+    var made = [];
+    var proj = [];
+    var yaw = 0.5;
+    var pitch = -0.3;
+    var spin = 0;
+    var zoom = 1;
+    var zoomTarget = 1;
+    var tilt = 0;
+    var fading = false;
+    var glows = [];
+    var nextGlowAt = 0;
+    var glowNode = -1;
+    var GLOW_MS = 1800;
+    var MAX_MADE = 260;
+    var pointer = { x: 0, y: 0, lastX: -1e4, lastY: -1e4 };
+    var drag = null;
+    var inView = true;
+    var rafId = 0;
+    var lastT = 0;
 
     function clamp(v, lo, hi) {
       return v < lo ? lo : (v > hi ? hi : v);
     }
 
-    function lerp(a, b, t) {
-      return a + (b - a) * t;
+    var seed = 20261207;
+    function rand() {
+      seed = (seed + 0x6D2B79F5) | 0;
+      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    function gauss() {
+      var u = rand() || 1e-9;
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rand());
+    }
+    function pairKey(a, b) {
+      return a < b ? a + '-' + b : b + '-' + a;
+    }
+    function link(a, b, born) {
+      var k = pairKey(a, b);
+      if (a === b || linked[k]) return null;
+      linked[k] = true;
+      var e = { a: a, b: b, born: born || 0 };
+      edges.push(e);
+      nodes[a].deg++;
+      nodes[b].deg++;
+      return e;
+    }
+    function dist3(a, b) {
+      var A = nodes[a];
+      var B = nodes[b];
+      return Math.sqrt((A.x - B.x) * (A.x - B.x) + (A.y - B.y) * (A.y - B.y) + (A.z - B.z) * (A.z - B.z));
     }
 
-    function inCenterZone(nx, ny) {
-      return nx > 0.32 && nx < 0.68 && ny > 0.22 && ny < 0.72;
-    }
-
-    function makeNode(nx, ny, hub, coral) {
-      return {
-        hx: nx,
-        hy: ny,
-        x: nx * (width || 1200),
-        y: ny * (height || 420),
-        vx: 0,
-        vy: 0,
-        phaseX: rand() * Math.PI * 2,
-        phaseY: rand() * Math.PI * 2,
-        freqX: 0.10 + rand() * 0.08,
-        freqY: 0.10 + rand() * 0.08,
-        ampX: 1.5 + rand() * 1.5,
-        ampY: 1.5 + rand() * 1.5,
-        r: hub ? (2.8 + rand() * 0.7) : (1.5 + rand() * 1.1),
-        baseAlpha: coral ? 0.30 : (hub ? (0.31 + rand() * 0.05) : (0.24 + rand() * 0.08)),
-        hub: !!hub,
-        coral: !!coral,
-        glow: 0,
-        pulseGlow: 0,
-        cooldownUntil: 0,
-        edges: []
-      };
-    }
-
-    function addEdge(a, b, backbone) {
-      if (a === b) return;
-      for (var i = 0; i < nodes[a].edges.length; i++) {
-        var existing = edges[nodes[a].edges[i]];
-        if ((existing.a === a && existing.b === b) || (existing.a === b && existing.b === a)) {
-          return;
-        }
+    function build(count) {
+      var K = 9;
+      var modules = [];
+      for (var c = 0; c < K; c++) {
+        var inc = Math.acos(1 - 2 * (c + 0.5) / K);
+        var az = Math.PI * (1 + Math.sqrt(5)) * c;
+        var rr = 0.6 + rand() * 0.2;
+        modules.push({
+          x: rr * Math.sin(inc) * Math.cos(az), y: rr * Math.cos(inc) * 0.8, z: rr * Math.sin(inc) * Math.sin(az),
+          sd: 0.11 + rand() * 0.05, members: []
+        });
       }
-      var na = nodes[a];
-      var nb = nodes[b];
-      var midX = (na.hx + nb.hx) * 0.5;
-      var midY = (na.hy + nb.hy) * 0.5;
-      var centerSoft = inCenterZone(midX, midY);
-      var baseAlpha = backbone
-        ? (centerSoft ? 0.10 + rand() * 0.02 : 0.13 + rand() * 0.03)
-        : (centerSoft ? 0.09 + rand() * 0.02 : 0.11 + rand() * 0.04);
-      var idx = edges.length;
-      edges.push({
-        a: a,
-        b: b,
-        backbone: !!backbone,
-        baseAlpha: clamp(baseAlpha, 0.09, 0.16),
-        glow: 0
-      });
-      na.edges.push(idx);
-      nb.edges.push(idx);
-    }
-
-    function initTopology() {
-      nodes = [];
-      edges = [];
-      pulses = [];
-      closestActiveHubIdx = -1;
-
-      // 8 framing hubs distributed across left, top/bottom, and right flanks (3 understated warm-coral focal hubs)
-      var hubAnchors = [
-        [0.09, 0.24, true],
-        [0.15, 0.68, false],
-        [0.24, 0.42, false],
-        [0.44, 0.13, false],
-        [0.56, 0.86, true],
-        [0.76, 0.26, false],
-        [0.85, 0.66, true],
-        [0.92, 0.36, false]
-      ];
-      var hubIndices = [];
-      for (var h = 0; h < hubAnchors.length; h++) {
-        var hx = clamp(hubAnchors[h][0] + (rand() - 0.5) * 0.03, 0.05, 0.95);
-        var hy = clamp(hubAnchors[h][1] + (rand() - 0.5) * 0.04, 0.10, 0.90);
-        hubIndices.push(nodes.length);
-        nodes.push(makeNode(hx, hy, true, hubAnchors[h][2]));
+      for (var i = 0; i < count; i++) {
+        var m = modules[i % K];
+        nodes.push({
+          x: m.x + gauss() * m.sd, y: m.y + gauss() * m.sd, z: m.z + gauss() * m.sd,
+          deg: 0, r: 1, hub: false, warm: rand() < 0.06
+        });
+        m.members.push(i);
       }
-
-      // 38 satellite nodes across [0.04, 0.96], sparser in dead center [0.32, 0.68] x [0.22, 0.72]
-      for (var s = 0; s < 38; s++) {
-        var parentIdx = hubIndices[s % hubIndices.length];
-        var parent = nodes[parentIdx];
-        var ang = rand() * Math.PI * 2;
-        var rad = 0.045 + rand() * 0.115;
-        var sx = clamp(parent.hx + Math.cos(ang) * rad, 0.04, 0.96);
-        var sy = clamp(parent.hy + Math.sin(ang) * rad * 1.15, 0.08, 0.92);
-        if (inCenterZone(sx, sy) && (s % 6 !== 0)) {
-          if (s % 2 === 0) {
-            sx = sx < 0.5 ? clamp(0.28 - rand() * 0.08, 0.04, 0.31) : clamp(0.72 + rand() * 0.08, 0.69, 0.96);
-          } else {
-            sy = sy < 0.47 ? clamp(0.16 - rand() * 0.06, 0.08, 0.21) : clamp(0.78 + rand() * 0.08, 0.73, 0.92);
+      // Inside each module, each node links to one or two earlier nodes, chosen by degree and closeness,
+      // which gives hubs with short spokes.
+      modules.forEach(function (mod) {
+        var mem = mod.members.slice().sort(function (p, q) {
+          var np = nodes[p], nq = nodes[q];
+          return ((np.x - mod.x) * (np.x - mod.x) + (np.y - mod.y) * (np.y - mod.y) + (np.z - mod.z) * (np.z - mod.z)) -
+            ((nq.x - mod.x) * (nq.x - mod.x) + (nq.y - mod.y) * (nq.y - mod.y) + (nq.z - mod.z) * (nq.z - mod.z));
+        });
+        for (var k = 1; k < mem.length; k++) {
+          var picks = rand() < 0.5 ? 2 : 1;
+          for (var pk = 0; pk < picks; pk++) {
+            var weights = [];
+            var total = 0;
+            for (var j = 0; j < k; j++) {
+              var wt = Math.pow(nodes[mem[j]].deg + 1, 1.3) / Math.pow(dist3(mem[k], mem[j]) + 0.05, 3);
+              weights.push(wt);
+              total += wt;
+            }
+            var r = rand() * total;
+            var idx = 0;
+            while (idx < k - 1 && r > weights[idx]) { r -= weights[idx]; idx++; }
+            link(mem[k], mem[idx]);
           }
         }
-        nodes.push(makeNode(sx, sy, false, false));
-      }
-
-      // Connect each hub to its 2 nearest hubs (delicate pathway backbone)
-      for (var i = 0; i < hubIndices.length; i++) {
-        var hi = hubIndices[i];
-        var dists = [];
-        for (var j = 0; j < hubIndices.length; j++) {
-          if (i === j) continue;
-          var hj = hubIndices[j];
-          var dx = nodes[hi].hx - nodes[hj].hx;
-          var dy = (nodes[hi].hy - nodes[hj].hy) * 0.6;
-          dists.push({ idx: hj, d: dx * dx + dy * dy });
-        }
-        dists.sort(function (u, v) { return u.d - v.d; });
-        addEdge(hi, dists[0].idx, true);
-        addEdge(hi, dists[1].idx, true);
-      }
-
-      // Connect each satellite node to nearest neighbors
-      for (var k = hubIndices.length; k < nodes.length; k++) {
-        var nk = nodes[k];
-        var near = [];
-        for (var m = 0; m < nodes.length; m++) {
-          if (m === k) continue;
-          var nm = nodes[m];
-          var ndx = nk.hx - nm.hx;
-          var ndy = (nk.hy - nm.hy) * 0.6;
-          near.push({ idx: m, d: ndx * ndx + ndy * ndy, hub: nm.hub });
-        }
-        near.sort(function (u, v) { return u.d - v.d; });
-        addEdge(k, near[0].idx, near[0].hub);
-        addEdge(k, near[1].idx, false);
-        if (near[2].d < 0.022) addEdge(k, near[2].idx, false);
-      }
-    }
-
-    function spawnPulse(edgeIdx, fromNodeIdx, generation, preferCoral) {
-      if (pulses.length >= MAX_PULSES) return;
-      var edge = edges[edgeIdx];
-      if (!edge) return;
-      var dir = (edge.a === fromNodeIdx) ? 1 : -1;
-      pulses.push({
-        edgeIdx: edgeIdx,
-        dir: dir,
-        t: 0,
-        speed: 0.45 + rand() * 0.20,
-        generation: generation,
-        coral: !!preferCoral
+      });
+      // Each module joins its two nearest modules through their closest pair of nodes.
+      modules.forEach(function (mod, ma) {
+        var others = [];
+        modules.forEach(function (o, mb) {
+          if (mb !== ma) others.push([(o.x - mod.x) * (o.x - mod.x) + (o.y - mod.y) * (o.y - mod.y) + (o.z - mod.z) * (o.z - mod.z), mb]);
+        });
+        others.sort(function (p, q) { return p[0] - q[0]; });
+        others.slice(0, 2).forEach(function (pair) {
+          var best = null;
+          var bestD = 1e9;
+          mod.members.forEach(function (u) {
+            modules[pair[1]].members.forEach(function (v) {
+              var d = dist3(u, v);
+              if (d < bestD) { bestD = d; best = [u, v]; }
+            });
+          });
+          if (best) link(best[0], best[1]);
+        });
+      });
+      nodes.forEach(function (n) {
+        n.r = Math.min(4.6, 0.9 + 0.55 * Math.sqrt(n.deg));
+        n.hub = n.deg >= 7;
       });
     }
 
-    function triggerNodePulses(nodeIdx, now, maxOut, generation) {
-      var nd = nodes[nodeIdx];
-      if (!nd || nd.edges.length === 0) return;
-      if (now < nd.cooldownUntil) return;
-      nd.cooldownUntil = now + NODE_COOLDOWN_MS;
-      nd.pulseGlow = 0.85;
-      var count = Math.min(maxOut, nd.edges.length);
-      var startOffset = Math.floor(rand() * nd.edges.length);
-      for (var i = 0; i < count; i++) {
-        var eIdx = nd.edges[(startOffset + i) % nd.edges.length];
-        spawnPulse(eIdx, nodeIdx, generation, nd.coral);
-      }
-    }
-
-    function spawnAmbientPulse(now) {
-      if (edges.length === 0) return;
-      var hubNodeIdx = Math.floor(rand() * 8);
-      var nd = nodes[hubNodeIdx];
-      if (!nd || nd.edges.length === 0) return;
-      var eIdx = nd.edges[Math.floor(rand() * nd.edges.length)];
-      nd.pulseGlow = Math.max(nd.pulseGlow, 0.45);
-      spawnPulse(eIdx, hubNodeIdx, 1, nd.coral);
-      lastAmbientAt = now;
-    }
-
-    function syncNodePixels() {
+    function project() {
+      var cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      var D = 2.8;
+      var sc = scale * zoom;
+      var ox = width / 2;
+      var oy = height / 2;
       for (var i = 0; i < nodes.length; i++) {
-        nodes[i].x = nodes[i].hx * width;
-        nodes[i].y = nodes[i].hy * height;
-        nodes[i].vx = 0;
-        nodes[i].vy = 0;
+        var n = nodes[i];
+        var x = n.x * cyw - n.z * syw;
+        var z = n.x * syw + n.z * cyw;
+        var y = n.y * cp - z * sp;
+        z = n.y * sp + z * cp;
+        var s = D / (D + z);
+        var p = proj[i] || (proj[i] = {});
+        p.x = ox + x * sc * s;
+        p.y = oy + y * sc * s;
+        p.s = s;
+        p.d = clamp((1.2 - z) / 2.4, 0, 1);
       }
+    }
+
+    function nearest(x, y, radius, limit) {
+      var found = [];
+      var r2 = radius * radius;
+      for (var i = 0; i < proj.length; i++) {
+        var dx = proj[i].x - x;
+        var dy = proj[i].y - y;
+        var d2 = dx * dx + dy * dy;
+        if (d2 < r2) found.push({ i: i, d: Math.sqrt(d2) });
+      }
+      found.sort(function (p, q) { return p.d - q.d; });
+      return found.slice(0, limit);
+    }
+
+    function palette() {
+      return getEffectiveTheme() === 'dark'
+        ? { edge: '69, 162, 158', node: '69, 162, 158', hub: '102, 252, 241', warm: '244, 122, 93', edgeA: 0.24, nodeA: 0.6 }
+        : { edge: '69, 162, 158', node: '30, 122, 118', hub: '15, 118, 110', warm: '232, 93, 74', edgeA: 0.22, nodeA: 0.5 };
+    }
+
+    function maybeLink(now) {
+      var dx = pointer.x - pointer.lastX;
+      var dy = pointer.y - pointer.lastY;
+      if (dx * dx + dy * dy < 22 * 22) return;
+      pointer.lastX = pointer.x;
+      pointer.lastY = pointer.y;
+      var near = nearest(pointer.x, pointer.y, 110, 6);
+      var best = null;
+      var bestD = 0.3;
+      for (var u = 0; u < near.length; u++) {
+        for (var v = u + 1; v < near.length; v++) {
+          if (linked[pairKey(near[u].i, near[v].i)]) continue;
+          var d = dist3(near[u].i, near[v].i);
+          if (d < bestD) { bestD = d; best = [near[u].i, near[v].i]; }
+        }
+      }
+      if (!best) return;
+      var e = link(best[0], best[1], now);
+      made.push(e);
+      if (made.length > MAX_MADE) {
+        var old = made.shift();
+        edges.splice(edges.indexOf(old), 1);
+        delete linked[pairKey(old.a, old.b)];
+      }
+    }
+
+    function lightEdges(now) {
+      if (prefersReduced || !edges.length || now < nextGlowAt) return;
+      nextGlowAt = now + 600 + Math.random() * 900;
+      if (glows.length >= 4) return;
+      var pick = null;
+      if (glowNode >= 0 && Math.random() < 0.6) {
+        var touching = edges.filter(function (e) { return e.a === glowNode || e.b === glowNode; });
+        if (touching.length) pick = touching[Math.floor(Math.random() * touching.length)];
+      }
+      if (!pick) {
+        pick = edges[Math.floor(Math.random() * edges.length)];
+        glowNode = pick.a;
+      }
+      glowNode = pick.a === glowNode ? pick.b : pick.a;
+      glows.push({ e: pick, t0: now });
+    }
+
+    function step(dt, now) {
+      lightEdges(now);
+      while (glows.length && now - glows[0].t0 > GLOW_MS) glows.shift();
+      if (!drag) {
+        yaw += spin * dt;
+        pitch = clamp(pitch + tilt * dt, -1.1, 1.1);
+        var decay = Math.pow(0.95, dt / 16);
+        spin *= decay;
+        tilt *= decay;
+      }
+      zoom += (zoomTarget - zoom) * Math.min(1, dt / 110);
+    }
+
+    function draw(now) {
+      if (!width || !height) return;
+      project();
+      var pal = palette();
+      ctx.clearRect(0, 0, width, height);
+      ctx.lineCap = 'round';
+      fading = false;
+
+      for (var i = 0; i < edges.length; i++) {
+        var e = edges[i];
+        var pa = proj[e.a];
+        var pb = proj[e.b];
+        var depth = (pa.d + pb.d) / 2;
+        var alpha = pal.edgeA * (0.2 + 0.8 * depth);
+        var rgb = pal.edge;
+        ctx.lineWidth = 0.9;
+        if (e.born) {
+          var age = (now - e.born) / 700;
+          if (age < 1) {
+            fading = true;
+            rgb = pal.warm;
+            alpha = 0.55 * (1 - age) + alpha * age;
+            ctx.lineWidth = 1.3 - 0.4 * age;
+          } else {
+            e.born = 0;
+          }
+        }
+        ctx.strokeStyle = 'rgba(' + rgb + ', ' + alpha.toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.moveTo(pa.x, pa.y);
+        ctx.lineTo(pb.x, pb.y);
+        ctx.stroke();
+      }
+
+      ctx.lineWidth = 1.3;
+      for (var g = 0; g < glows.length; g++) {
+        var ga = proj[glows[g].e.a];
+        var gb = proj[glows[g].e.b];
+        var lit = Math.sin(Math.PI * Math.min(1, (now - glows[g].t0) / GLOW_MS));
+        ctx.strokeStyle = 'rgba(' + pal.warm + ', ' + (0.5 * lit * (0.3 + 0.35 * (ga.d + gb.d))).toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.moveTo(ga.x, ga.y);
+        ctx.lineTo(gb.x, gb.y);
+        ctx.stroke();
+      }
+
+      for (var j = 0; j < nodes.length; j++) {
+        var n = nodes[j];
+        var q = proj[j];
+        var col = n.warm ? pal.warm : (n.hub ? pal.hub : pal.node);
+        var a2 = pal.nodeA * (0.2 + 0.8 * q.d);
+        var rad = n.r * (0.5 + 0.6 * q.s);
+        ctx.fillStyle = 'rgba(' + col + ', ' + a2.toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.arc(q.x, q.y, rad, 0, Math.PI * 2);
+        ctx.fill();
+        if (n.hub) {
+          ctx.strokeStyle = 'rgba(' + col + ', ' + (a2 * 0.45).toFixed(3) + ')';
+          ctx.lineWidth = 0.9;
+          ctx.beginPath();
+          ctx.arc(q.x, q.y, rad + 3.5, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+    }
+
+    function frame(now) {
+      rafId = 0;
+      var dt = lastT ? Math.min(64, now - lastT) : 16;
+      lastT = now;
+      step(dt, now);
+      draw(now);
+      var moving = !prefersReduced || drag || Math.abs(spin) > 1e-6 || Math.abs(tilt) > 1e-6 || fading || Math.abs(zoomTarget - zoom) > 0.001;
+      if (moving && inView && !document.hidden) rafId = requestAnimationFrame(frame);
+      else lastT = 0;
+    }
+    function kick() {
+      if (!rafId) rafId = requestAnimationFrame(frame);
     }
 
     function resize() {
-      if (!wrap) return;
-      var rect = wrap.getBoundingClientRect();
-      width = Math.max(320, Math.floor(rect.width));
-      height = Math.max(220, Math.floor(rect.height));
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
+      var r = band.getBoundingClientRect();
+      width = Math.max(1, Math.round(r.width));
+      height = Math.max(1, Math.round(r.height));
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      syncNodePixels();
-      drawFrame();
+      scale = Math.max(width * 0.5, height * 0.72);
+      if (!nodes.length) build(Math.round(clamp(width * height / 2700, 140, 420)));
+      kick();
     }
 
-    function colorMix(t, coralBias, isDark) {
-      // Light: slate-teal (30,122,118) -> deep teal (15,118,110) -> muted coral (232,93,74)
-      // Dark: muted teal (69,162,158) -> aqua (102,252,241) -> coral (244,122,93)
-      var r, g, b;
-      if (coralBias && t > 0.35) {
-        var v = clamp((t - 0.35) / 0.65, 0, 1);
-        r = Math.round(lerp(isDark ? 102 : 15, isDark ? 244 : 232, v * 0.85));
-        g = Math.round(lerp(isDark ? 252 : 118, isDark ? 122 : 93, v * 0.85));
-        b = Math.round(lerp(isDark ? 241 : 110, isDark ? 93 : 74, v * 0.85));
-      } else {
-        var u = clamp(t, 0, 1);
-        r = Math.round(lerp(isDark ? 69 : 30, isDark ? 102 : 15, u));
-        g = Math.round(lerp(isDark ? 162 : 122, isDark ? 252 : 118, u));
-        b = Math.round(lerp(isDark ? 158 : 118, isDark ? 241 : 110, u));
-      }
-      return r + ', ' + g + ', ' + b;
+    function setZoom(z) {
+      zoomTarget = clamp(z, 0.55, 2.8);
+      kick();
     }
+    band.addEventListener('wheel', function (e) {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      setZoom(zoomTarget * Math.exp(-e.deltaY * 0.006));
+    }, { passive: false });
 
-    function stepSimulation(dt, now) {
-      if (!width || !height) return;
-      var tSec = now * 0.001;
-
-      if (now - lastAmbientAt >= AMBIENT_INTERVAL_MS) {
-        spawnAmbientPulse(now);
-      }
-
-      var springK = 8.0;
-      var damping = Math.pow(0.008, dt);
-      var nearestHub = -1;
-      var nearestHubDist = PROXIMITY_RADIUS;
-
-      for (var i = 0; i < nodes.length; i++) {
-        var n = nodes[i];
-        var anchorX = n.hx * width + Math.sin(tSec * n.freqX + n.phaseX) * n.ampX;
-        var anchorY = n.hy * height + Math.cos(tSec * n.freqY + n.phaseY) * n.ampY;
-
-        var targetGlow = 0;
-        if (pointer.active) {
-          var dx = pointer.x - n.x;
-          var dy = pointer.y - n.y;
-          var dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < PROXIMITY_RADIUS) {
-            var prox = 1 - dist / PROXIMITY_RADIUS;
-            targetGlow = Math.pow(prox, 1.35);
-            if (n.hub && dist < nearestHubDist) {
-              nearestHubDist = dist;
-              nearestHub = i;
-            }
-            if (dist > 2) {
-              var pullStrength = pointer.down ? 7.8 : 2.55;
-              var force = pullStrength * prox;
-              n.vx += (dx / dist) * force * dt * 60 * 0.08;
-              n.vy += (dy / dist) * force * dt * 60 * 0.08;
-            }
-          }
-        }
-
-        n.glow += (targetGlow - n.glow) * clamp(dt * 7, 0.06, 0.25);
-        n.pulseGlow *= Math.pow(0.06, dt);
-
-        // Heavily-damped silky return to slowly drifting anchor
-        n.vx += (anchorX - n.x) * springK * dt;
-        n.vy += (anchorY - n.y) * springK * dt;
-        n.vx *= damping;
-        n.vy *= damping;
-        n.x += n.vx * dt * 60 * 0.14;
-        n.y += n.vy * dt * 60 * 0.14;
-      }
-
-      closestActiveHubIdx = nearestHub;
-
-      for (var e = 0; e < edges.length; e++) {
-        var edge = edges[e];
-        var eg = Math.max(nodes[edge.a].glow, nodes[edge.b].glow);
-        edge.glow += (eg - edge.glow) * clamp(dt * 8, 0.08, 0.30);
-      }
-
-      // Advance delicate slow signal droplets and allow 1 calm secondary hop
-      for (var p = pulses.length - 1; p >= 0; p--) {
-        var pulse = pulses[p];
-        pulse.t += pulse.speed * dt;
-        if (pulse.t >= 1) {
-          var finishedEdge = edges[pulse.edgeIdx];
-          var destIdx = pulse.dir === 1 ? finishedEdge.b : finishedEdge.a;
-          var destNode = nodes[destIdx];
-          if (destNode) {
-            destNode.pulseGlow = Math.max(destNode.pulseGlow, 0.65);
-            if (pulse.generation === 0 && pulses.length < MAX_PULSES) {
-              triggerNodePulses(destIdx, now, 1, 1);
-            }
-          }
-          pulses.splice(p, 1);
-        }
-      }
-    }
-
-    function drawFrame() {
-      if (!width || !height) return;
-      ctx.clearRect(0, 0, width, height);
-      var isDark = getEffectiveTheme() === 'dark';
-
-      // 1. Delicate hairline edges in calm muted slate-teal (warming gently on hover/drag)
-      for (var i = 0; i < edges.length; i++) {
-        var edge = edges[i];
-        var na = nodes[edge.a];
-        var nb = nodes[edge.b];
-        var g = edge.glow;
-        var alpha = clamp(edge.baseAlpha + g * 0.20, 0.09, 0.34);
-        var coralTouch = (edge.a === closestActiveHubIdx && na.glow > 0.25) ||
-          (edge.b === closestActiveHubIdx && nb.glow > 0.25);
-        ctx.lineWidth = (edge.backbone ? 1.25 : 0.90) + g * 0.25;
-        if (g < 0.04) {
-          if (isDark) {
-            ctx.strokeStyle = edge.backbone
-              ? 'rgba(102, 252, 241, ' + alpha.toFixed(3) + ')'
-              : 'rgba(69, 162, 158, ' + alpha.toFixed(3) + ')';
-          } else {
-            ctx.strokeStyle = edge.backbone
-              ? 'rgba(15, 118, 110, ' + alpha.toFixed(3) + ')'
-              : 'rgba(30, 122, 118, ' + alpha.toFixed(3) + ')';
-          }
-        } else {
-          ctx.strokeStyle = 'rgba(' + colorMix(g, coralTouch, isDark) + ', ' + alpha.toFixed(3) + ')';
-        }
-        ctx.beginPath();
-        ctx.moveTo(na.x, na.y);
-        ctx.lineTo(nb.x, nb.y);
-        ctx.stroke();
-      }
-
-      // 2. Delicate slow signal droplets along nearby edges
-      for (var p = 0; p < pulses.length; p++) {
-        var pulse = pulses[p];
-        var pe = edges[pulse.edgeIdx];
-        if (!pe) continue;
-        var fromN = pulse.dir === 1 ? nodes[pe.a] : nodes[pe.b];
-        var toN = pulse.dir === 1 ? nodes[pe.b] : nodes[pe.a];
-        var headT = clamp(pulse.t, 0, 1);
-        var tailT = Math.max(0, headT - 0.18);
-        var hx = lerp(fromN.x, toN.x, headT);
-        var hy = lerp(fromN.y, toN.y, headT);
-        var tx = lerp(fromN.x, toN.x, tailT);
-        var ty = lerp(fromN.y, toN.y, tailT);
-
-        var rgb = pulse.coral
-          ? (isDark ? '244, 122, 93' : '232, 93, 74')
-          : (isDark ? '102, 252, 241' : '15, 118, 110');
-        var grad = ctx.createLinearGradient(tx, ty, hx, hy);
-        grad.addColorStop(0, 'rgba(' + rgb + ', 0)');
-        grad.addColorStop(1, 'rgba(' + rgb + ', 0.42)');
-        ctx.lineWidth = 1.4;
-        ctx.strokeStyle = grad;
-        ctx.beginPath();
-        ctx.moveTo(tx, ty);
-        ctx.lineTo(hx, hy);
-        ctx.stroke();
-
-        ctx.fillStyle = 'rgba(' + rgb + ', 0.50)';
-        ctx.beginPath();
-        ctx.arc(hx, hy, 1.5, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // 3. Quiet muted nodes and soft focal hubs
-      for (var k = 0; k < nodes.length; k++) {
-        var nd = nodes[k];
-        var isClosestHub = k === closestActiveHubIdx && nd.glow > 0.18;
-        var energy = Math.max(nd.glow, nd.pulseGlow * 0.65);
-
-        if (energy > 0.08) {
-          var haloR = nd.r * (2.2 + energy * 1.4);
-          var haloRgb = (nd.coral || isClosestHub)
-            ? (isDark ? '244, 122, 93' : '232, 93, 74')
-            : (isDark ? '102, 252, 241' : '15, 118, 110');
-          var haloAlpha = clamp(energy * 0.18, 0, 0.22);
-          var radGrad = ctx.createRadialGradient(nd.x, nd.y, 0.5, nd.x, nd.y, haloR);
-          radGrad.addColorStop(0, 'rgba(' + haloRgb + ', ' + haloAlpha.toFixed(3) + ')');
-          radGrad.addColorStop(1, 'rgba(' + haloRgb + ', 0)');
-          ctx.fillStyle = radGrad;
-          ctx.beginPath();
-          ctx.arc(nd.x, nd.y, haloR, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        if (nd.hub) {
-          var ringAlpha = clamp(0.14 + energy * 0.24, 0.12, 0.42);
-          ctx.lineWidth = 0.9;
-          if (nd.coral || isClosestHub) {
-            ctx.strokeStyle = isDark
-              ? 'rgba(244, 122, 93, ' + ringAlpha.toFixed(3) + ')'
-              : 'rgba(232, 93, 74, ' + ringAlpha.toFixed(3) + ')';
-          } else {
-            ctx.strokeStyle = isDark
-              ? 'rgba(102, 252, 241, ' + ringAlpha.toFixed(3) + ')'
-              : 'rgba(15, 118, 110, ' + ringAlpha.toFixed(3) + ')';
-          }
-          ctx.beginPath();
-          ctx.arc(nd.x, nd.y, nd.r + 2.6 + energy * 0.8, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-
-        var dotAlpha = clamp(nd.baseAlpha + energy * 0.24, 0.22, 0.58);
-        if (nd.coral || isClosestHub) {
-          ctx.fillStyle = isDark
-            ? 'rgba(244, 122, 93, ' + dotAlpha.toFixed(3) + ')'
-            : 'rgba(232, 93, 74, ' + dotAlpha.toFixed(3) + ')';
-        } else if (energy > 0.12) {
-          ctx.fillStyle = 'rgba(' + colorMix(energy, false, isDark) + ', ' + dotAlpha.toFixed(3) + ')';
-        } else {
-          ctx.fillStyle = isDark
-            ? 'rgba(69, 162, 158, ' + dotAlpha.toFixed(3) + ')'
-            : 'rgba(30, 122, 118, ' + dotAlpha.toFixed(3) + ')';
-        }
-        ctx.beginPath();
-        ctx.arc(nd.x, nd.y, nd.r + energy * 0.55, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    function updatePointerCoords(e) {
+    band.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch' || e.button !== 0) return;
+      if (e.target.closest && e.target.closest('a, button, input, textarea, select, .join-widget, .agent-strip')) return;
+      drag = { x: e.clientX, y: e.clientY, t: performance.now() };
+      spin = 0;
+      tilt = 0;
+      band.classList.add('is-dragging');
+      if (band.setPointerCapture) band.setPointerCapture(e.pointerId);
+      e.preventDefault();
+      kick();
+    });
+    band.addEventListener('pointermove', function (e) {
       var rect = canvas.getBoundingClientRect();
-      pointer.lastX = pointer.x;
-      pointer.lastY = pointer.y;
+      var now = performance.now();
       pointer.x = e.clientX - rect.left;
       pointer.y = e.clientY - rect.top;
-    }
-
-    function onPointerMove(e) {
-      if (prefersReduced) return;
-      updatePointerCoords(e);
-      pointer.active = true;
-      var now = window.performance ? performance.now() : Date.now();
-      var moved = Math.hypot(pointer.x - pointer.lastX, pointer.y - pointer.lastY);
-      if (moved >= 10) {
-        var nearestIdx = -1;
-        var nearestDistSq = 105 * 105;
-        for (var i = 0; i < nodes.length; i++) {
-          var dx = nodes[i].x - pointer.x;
-          var dy = nodes[i].y - pointer.y;
-          var dSq = dx * dx + dy * dy;
-          if (dSq < nearestDistSq) {
-            nearestDistSq = dSq;
-            nearestIdx = i;
-          }
-        }
-        if (nearestIdx >= 0) {
-          triggerNodePulses(nearestIdx, now, 1, 0);
-        }
+      if (drag) {
+        var dx = e.clientX - drag.x;
+        var dy = e.clientY - drag.y;
+        var dtm = Math.max(8, now - drag.t);
+        yaw += dx * 0.006;
+        pitch = clamp(pitch + dy * 0.006, -1.1, 1.1);
+        spin = clamp(dx * 0.006 / dtm, -0.01, 0.01);
+        tilt = clamp(dy * 0.006 / dtm, -0.01, 0.01);
+        drag.x = e.clientX;
+        drag.y = e.clientY;
+        drag.t = now;
+      } else if (e.pointerType !== 'touch') {
+        maybeLink(now);
       }
-    }
-
-    function onPointerDown(e) {
-      if (prefersReduced) return;
-      if (e.target && e.target.closest && e.target.closest('a, button, input, select, textarea, label')) {
-        return;
-      }
-      updatePointerCoords(e);
-      pointer.active = true;
-      pointer.down = true;
-      var now = window.performance ? performance.now() : Date.now();
-      var near = [];
-      for (var i = 0; i < nodes.length; i++) {
-        var dx = nodes[i].x - pointer.x;
-        var dy = nodes[i].y - pointer.y;
-        var dSq = dx * dx + dy * dy;
-        if (dSq < 170 * 170) near.push({ idx: i, dSq: dSq });
-      }
-      near.sort(function (a, b) { return a.dSq - b.dSq; });
-      for (var k = 0; k < Math.min(2, near.length); k++) {
-        triggerNodePulses(near[k].idx, now, 2, 0);
-      }
-    }
-
-    function onPointerUp() {
-      pointer.down = false;
-    }
-
-    function onPointerLeave() {
-      pointer.active = false;
-      pointer.down = false;
-    }
-
-    function tick(now) {
-      rafId = 0;
-      if (prefersReduced || document.hidden || !inView) return;
-      var dt = lastTime ? Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000)) : 0.016;
-      lastTime = now;
-      stepSimulation(dt, now);
-      drawFrame();
-      rafId = window.requestAnimationFrame(tick);
-    }
-
-    function startLoop() {
-      if (prefersReduced || document.hidden || !inView || rafId) return;
-      lastTime = 0;
-      rafId = window.requestAnimationFrame(tick);
-    }
-
-    function stopLoop() {
-      if (rafId) {
-        window.cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-    }
-
-    initTopology();
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-    document.addEventListener('a4b:themechange', drawFrame);
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) stopLoop();
-      else startLoop();
+      kick();
     });
-
-    if (band) {
-      band.addEventListener('pointermove', onPointerMove, { passive: true });
-      band.addEventListener('pointerdown', onPointerDown, { passive: true });
-      band.addEventListener('pointerup', onPointerUp, { passive: true });
-      band.addEventListener('pointercancel', onPointerUp, { passive: true });
-      band.addEventListener('pointerleave', onPointerLeave, { passive: true });
-      window.addEventListener('blur', onPointerLeave, { passive: true });
+    function endDrag(e) {
+      if (!drag) return;
+      drag = null;
+      band.classList.remove('is-dragging');
+      if (band.hasPointerCapture && band.hasPointerCapture(e.pointerId)) band.releasePointerCapture(e.pointerId);
+      kick();
     }
+    band.addEventListener('pointerup', endDrag);
+    band.addEventListener('pointercancel', endDrag);
 
-    if ('IntersectionObserver' in window && wrap) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          inView = entry.isIntersecting;
-          if (inView) startLoop();
-          else stopLoop();
-        });
-      }, { threshold: 0.01 });
-      io.observe(wrap);
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(band);
+    else window.addEventListener('resize', resize);
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+        if (inView) kick();
+      }).observe(band);
     }
-
-    if (!prefersReduced) {
-      startLoop();
-    }
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) kick();
+    });
+    resize();
   });
 
   // 2. Sticky header scrolled surface separation
@@ -1364,6 +1173,15 @@
         caption.textContent = CAPTIONS[step];
       }
 
+      var sheet = stage.querySelector('.wt-paper-sheet');
+      var beat = stage.querySelector('[data-wt-beat="' + step + '"]');
+      if (sheet && beat && sheet.scrollHeight > sheet.clientHeight + 4) {
+        var sr = sheet.getBoundingClientRect();
+        var br = beat.getBoundingClientRect();
+        if (br.top < sr.top + 16 || br.bottom > sr.bottom - 16) {
+          sheet.scrollBy({ top: br.top - sr.top - 32, behavior: prefersReduced ? 'auto' : 'smooth' });
+        }
+      }
       if (scrollIntoFocus && !prefersReduced) {
         var target = stage.querySelector('[data-wt-beat="' + step + '"]');
         if (target && typeof target.scrollIntoView === 'function') {

@@ -387,7 +387,7 @@ def test_home_join_line_agent_strip_hero_graph_and_alpha_gate(
     assert 'id="worked-example"' in wt_page
     wt_without_worked_example = wt_page[: wt_page.index('id="worked-example"')]
     for page_txt in (home, wt_without_worked_example):
-        assert 'viewBox="0 0 600 356"' in page_txt
+        assert 'viewBox="0 0 600 250"' in page_txt
         assert "Semaglutide" in page_txt
         assert "Body weight" in page_txt
         assert "Systolic blood pressure" in page_txt
@@ -465,6 +465,8 @@ def test_single_file_home_and_walkthrough_specimens_v3(
         "var(--text-body)",
         "var(--text-sm)",
         "1.3125rem",
+        "1.0625rem",
+        "0.9375rem",
         "clamp(2.05rem, 4.2vw, 3.35rem)",
     }
 
@@ -489,7 +491,7 @@ def test_single_file_home_and_walkthrough_specimens_v3(
         css_font_sizes = {m.strip() for m in re.findall(r"font-size:\s*([^;\}]+)", txt)}
         assert css_font_sizes <= allowed_css_font_sizes, f"unexpected CSS font-size steps: {css_font_sizes - allowed_css_font_sizes}"
         svg_font_sizes = {float(m) for m in re.findall(r'font-size="([0-9.]+)"', txt)}
-        assert svg_font_sizes <= {13.0, 15.5}
+        assert svg_font_sizes <= {13.0, 15.5, 17.0, 18.0}
         assert all(sz >= 13.0 for sz in svg_font_sizes)
 
     home_txt = home_spec.read_text(encoding="utf-8")

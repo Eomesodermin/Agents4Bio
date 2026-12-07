@@ -151,7 +151,7 @@ def test_light_hero_header_dark_focal_elements_and_wcag_contrast() -> None:
     hero_body = hero_match.group(1)
     assert "var(--bg-page)" in hero_body
     assert "rgba(69, 162, 158," in hero_body
-    assert "border-bottom: 1px solid var(--line-hair);" in hero_body
+    assert "border-bottom" not in hero_body
 
     # Translucent white sticky header (token-driven) with hairline bottom border
     header_match = re.search(r"(?<!\.hero-backdrop-wrap )\.site-header\s*\{([^}]+)\}", site_css)
@@ -186,8 +186,8 @@ def test_light_hero_header_dark_focal_elements_and_wcag_contrast() -> None:
     assert "color: var(--palette-black);" in join_btn_m.group(1)
 
     # Light-mode animated pathway graph palette in app.js (teal edges/nodes + coral hub accents)
-    assert "rgba(30, 122, 118," in app_js
-    assert "rgba(232, 93, 74," in app_js
+    assert "'30, 122, 118'" in app_js
+    assert "'232, 93, 74'" in app_js
 
     # WCAG AA (>= 4.5:1) contrast checks on light hero/header & dark focal elements
     vals = dict(re.findall(r"(--[a-z-]+):\s*(#[0-9A-Fa-f]{6});", tokens_css))
@@ -283,7 +283,8 @@ def test_five_wording_cleanups_on_built_pages(built_option_a: tuple[Path, Path, 
     assert "Structured claim (YAML)" not in home_html
     assert "Structured claim (YAML)" in wt_html
     assert "Structured claim (YAML)" not in join_html
-    assert "Growing biological map (PMC9556320)" in home_html
+    assert "<h3>Claims on the map</h3>" in home_html
+    assert "Growing biological map (PMC9556320)" not in home_html
 
     # Diseases page still builds underneath while unlinked from Home and Map nav
     assert 'href="desk/index.html"' not in home_html

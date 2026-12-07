@@ -216,7 +216,7 @@ def test_home_top5_contributors_and_explore_portal_cards(
         assert f"fake_contrib_0{i}" in contrib_sec
     assert "fake_contrib_06" not in contrib_sec
     assert "fake_contrib_07" not in contrib_sec
-    assert "Showing top 5 of 7 contributors." in contrib_sec
+    assert "Showing top 5 of 7 contributors." not in contrib_sec
     assert '<a href="points/index.html" style="font-size:var(--text-sm);">Full leaderboard &rarr;</a>' in contrib_sec
 
     # Points page retains the full 7-contributor leaderboard
@@ -270,23 +270,17 @@ def test_hero_network_js_and_css_invariants() -> None:
         "pointerdown",
         "pointerup",
         "pointercancel",
-        "pointerleave",
-        "pulses",
-        "MAX_PULSES",
-        "PROXIMITY_RADIUS",
+        "glows",
+        "GLOW_MS",
         "IntersectionObserver",
         "visibilitychange",
         "prefers-reduced-motion",
-        "rgba(15, 118, 110,",
-        "rgba(30, 122, 118,",
-        "rgba(232, 93, 74,",
+        "'15, 118, 110'",
+        "'30, 122, 118'",
+        "'232, 93, 74'",
     ):
         assert tok in app_js, f"missing {tok!r} in web/assets/app.js"
     assert "20, 184, 166" not in app_js
-
-    max_pulses_m = re.search(r"\bMAX_PULSES\s*=\s*(\d+)\s*;", app_js)
-    assert max_pulses_m is not None
-    assert int(max_pulses_m.group(1)) <= 18
 
     # Centered Home hero with soft radial backdrop and responsive snapshot CSS (zero hex colors)
     hero_home_m = re.search(r"\.hero-opening-home\s*\{([^}]+)\}", site_css)
