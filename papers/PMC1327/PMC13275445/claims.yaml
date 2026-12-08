@@ -1,0 +1,483 @@
+schema_version: "0.3"
+paper_id: "PMC13275445"
+claims:
+  - claim_id: PMC13275445.c01
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    predicate: decreases
+    object: {kind: measured_outcome, label: absolute NK cell count in the spleen}
+    direction: decrease
+    context_id: ctx_spleen_sly1ko
+    comparison:
+      type: two_group
+      comparator: {label: "SLy1WT; p53WT littermate controls"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275445.e01]
+    magnitude: about half of control
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1A"
+      quote: "Approximately half as many NK cells were found in the spleen of 20-week-old SLy1KO; p53WT mice compared to wildtype control mice of the same age."
+
+  - claim_id: PMC13275445.c02
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    predicate: decreases
+    object: {kind: measured_outcome, label: absolute NK cell count in the lung}
+    direction: decrease
+    context_id: ctx_lung_sly1ko
+    comparison:
+      type: two_group
+      comparator: {label: "SLy1WT; p53WT littermate controls"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275445.e12]
+    magnitude: about half of control
+    rests_on: both
+    notes: The lung counts are shown in a supplementary figure; the significance mark was read from that panel as the text describes it.
+    locator:
+      section: Results
+      figure_or_table: "Supplementary Figure 2A"
+      quote: "Again, the absolute NK cell count was only about half that of comparable wildtype mice."
+
+  - claim_id: PMC13275445.c03
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    predicate: increases
+    object: {kind: measured_outcome, label: proportion of Annexin V-positive splenic NK cells}
+    direction: increase
+    context_id: ctx_spleen_sly1ko
+    comparison:
+      type: two_group
+      comparator: {label: "SLy1WT; p53WT littermate controls"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275445.e02]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1B"
+      quote: "Our data analysis showed a significantly higher proportion of apoptotic splenic NK cells in SLy1KO; p53WT mice compared to wildtype controls."
+
+  - claim_id: PMC13275445.c04
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: proportion of Annexin V-positive splenic NK cells}
+    direction: "null"
+    context_id: ctx_spleen_dko
+    comparison:
+      type: two_group
+      comparator: {label: "SLy1WT; p53KO controls"}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275445.e14]
+    rests_on: both
+    notes: The same knockout on an NK-cell-specific p53 knockout background; the authors read this as the apoptosis effect being p53-mediated.
+    locator:
+      section: Results
+      figure_or_table: "Figure 1B"
+      quote: "In contrast, no statistically significant difference was detectable in SLy1KO; p53KO mice compared to SLy1WT; p53KO controls (Figure 1B)."
+
+  - claim_id: PMC13275445.c05
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    predicate: decreases
+    object: {kind: measured_outcome, label: proportion of live (7-AAD-negative) NK cells after four hours in culture}
+    direction: decrease
+    context_id: ctx_spleen_sly1ko
+    comparison:
+      type: two_group
+      comparator: {label: "SLy1WT; p53WT littermate controls"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275445.e02]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1C"
+      quote: "SLy1KO; p53WT cells exhibited significantly lower survivability than SLy1WT; p53WT NK cells."
+
+  - claim_id: PMC13275445.c06
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    predicate: decreases
+    object:
+      kind: measured_outcome
+      label: "surface level of NKG2D, NK1.1 and NKp46 on splenic NK cells"
+      unit: gMFI
+    direction: decrease
+    context_id: ctx_spleen_sly1ko
+    comparison:
+      type: two_group
+      comparator: {label: "SLy1WT; p53WT littermate controls"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275445.e03]
+    rests_on: both
+    notes: One claim for the three activating receptors, which the paper reports together in one panel and one sentence.
+    locator:
+      section: Results
+      figure_or_table: "Figure 1D"
+      quote: "We could detect significantly reduced expression levels of all three receptors on splenic SLy1KO; p53WT NK cells compared to controls."
+
+  - claim_id: PMC13275445.c07
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    predicate: decreases
+    object: {kind: measured_outcome, label: killing of Lewis lung carcinoma target cells by splenic NK cells, unit: "% dead LLC cells"}
+    direction: decrease
+    context_id: ctx_spleen_sly1ko_exvivo
+    comparison:
+      type: two_group
+      comparator: {label: "NK cells from SLy1WT; p53WT mice"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275445.e04]
+    magnitude: about half as many dead target cells
+    rests_on: both
+    notes: Four-hour assay at an effector-to-target ratio of 25 to 1.
+    locator:
+      section: Results
+      figure_or_table: "Figure 1E"
+      quote: "After incubation with SLy1KO; p53WT NK cells, only approximately half as many dead LLC cells were detectable as after exposure to SLy1WT; p53WT NK cells."
+
+  - claim_id: PMC13275445.c08
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    predicate: increases
+    object: {kind: measured_outcome, label: cell size and granularity of splenic NK cells, unit: FSC and SSC}
+    direction: increase
+    context_id: ctx_spleen_sly1ko
+    comparison:
+      type: two_group
+      comparator: {label: "SLy1WT; p53WT littermate controls"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275445.e05]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2A"
+      quote: "Splenic SLy1KO; p53WT NK cells showed elevated FSC and SSC values compared to wildtype NK cells, indicating a larger cell size and an increased granularity."
+
+  - claim_id: PMC13275445.c09
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    predicate: increases
+    object: {kind: measured_outcome, label: beta-galactosidase activity of NK cells, unit: C12FDG gMFI}
+    direction: increase
+    context_id: ctx_spleen_sly1ko
+    comparison:
+      type: two_group
+      comparator: {label: "SLy1WT; p53WT littermate controls"}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [PMC13275445.e06]
+    rests_on: both
+    notes: The authors call this a tendency; the difference did not reach significance in spleen or lung.
+    locator:
+      section: Results
+      figure_or_table: "Figure 3B, Figure 3D"
+      quote: "Both splenic (Figure 3B) and pulmonary (Figure 3D) SLy1KO; p53WT NK cells showed a tendency towards increased C12FDG values compared to control mice."
+
+  - claim_id: PMC13275445.c10
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    predicate: increases
+    object: {kind: measured_outcome, label: surface level of KLRG1 on NK cells, unit: gMFI}
+    direction: increase
+    context_id: ctx_spleen_sly1ko
+    comparison:
+      type: two_group
+      comparator: {label: "SLy1WT; p53WT littermate controls"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275445.e07]
+    rests_on: both
+    notes: Reported for spleen and lung together in one sentence and one figure.
+    locator:
+      section: Results
+      figure_or_table: "Figure 4"
+      quote: "In both organs, the gMFI was significantly elevated in SLy1KO; p53WT NK cells depicting an accumulation of KLRG1."
+
+  - claim_id: PMC13275445.c11
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    predicate: increases
+    object: {kind: measured_outcome, label: percentage of CD51-positive splenic NK cells}
+    direction: increase
+    context_id: ctx_spleen_sly1ko
+    comparison:
+      type: two_group
+      comparator: {label: "SLy1WT; p53WT control animals"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275445.e08]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5A"
+      quote: "Interestingly, in the spleen of SLy1KO; p53WT mice the percentage of CD51+ NK cells was significantly increased compared to SLy1WT; p53WT control animals."
+
+  - claim_id: PMC13275445.c12
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    predicate: decreases
+    object: {kind: measured_outcome, label: percentage of CD27-positive CD11b-positive splenic NK cells}
+    direction: decrease
+    context_id: ctx_spleen_sly1ko
+    comparison:
+      type: two_group
+      comparator: {label: "SLy1WT; p53WT controls"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275445.e08]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5B"
+      quote: "In the spleen of SLy1KO; p53WT mice, the percentage of CD27+CD11b+ NK cells was significantly decreased compared to SLy1WT; p53WT controls."
+
+  - claim_id: PMC13275445.c13
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    predicate: decreases
+    object: {kind: measured_outcome, label: percentage of CD122-positive NK cells in the lung}
+    direction: decrease
+    context_id: ctx_lung_sly1ko
+    comparison:
+      type: two_group
+      comparator: {label: "SLy1WT; p53WT controls"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275445.e13]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5C"
+      quote: "Similar findings were observed for the lungs, as the CD122+ NK cell population in SLy1KO; p53WT mice was significantly reduced in comparison to SLy1WT; p53WT controls."
+
+  - claim_id: PMC13275445.c14
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: percentage of KI-67-positive NK cells after IL-15 stimulation}
+    direction: "null"
+    context_id: ctx_spleen_sly1ko_exvivo
+    comparison:
+      type: two_group
+      comparator: {label: "splenocytes of the other three genotypes under the same IL-15 dose"}
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275445.e09]
+    rests_on: both
+    notes: Holds at 10 ng/ml and 100 ng/ml IL-15 and at 48 h and 72 h; the NK cell population itself stayed smaller in both knockout genotypes.
+    locator:
+      section: Results
+      figure_or_table: "Figure 6A"
+      quote: "Nonetheless, we could not detect differences in the proliferation capacity, displayed by the percentage of KI67+ NK cells, between all genotypes."
+
+  - claim_id: PMC13275445.c15
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    predicate: increases
+    object: {kind: rna, id: ENSMUSG00000032409, label: Atr, taxon: NCBITaxon:10090}
+    direction: increase
+    context_id: ctx_spleen_sly1ko
+    comparison:
+      type: two_group
+      comparator: {label: "SLy1WT controls"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275445.e10]
+    rests_on: both
+    notes: Measured by qPCR relative to beta-actin on isolated splenic NK cells.
+    locator:
+      section: Results
+      figure_or_table: "Figure 7A"
+      quote: "Quantification via qPCR revealed a statistically significant upregulation of mRNA expression levels of Atr, Chek1 and Chek2 in SLy1KO NK cells compared to wildtype controls."
+
+  - claim_id: PMC13275445.c16
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    predicate: increases
+    object: {kind: rna, id: ENSMUSG00000032113, label: Chek1, taxon: NCBITaxon:10090}
+    direction: increase
+    context_id: ctx_spleen_sly1ko
+    comparison:
+      type: two_group
+      comparator: {label: "SLy1WT controls"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275445.e10]
+    rests_on: both
+    notes: Measured by qPCR relative to beta-actin on isolated splenic NK cells.
+    locator:
+      section: Results
+      figure_or_table: "Figure 7B"
+      quote: "Quantification via qPCR revealed a statistically significant upregulation of mRNA expression levels of Atr, Chek1 and Chek2 in SLy1KO NK cells compared to wildtype controls."
+
+  - claim_id: PMC13275445.c17
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    predicate: increases
+    object: {kind: rna, id: ENSMUSG00000029521, label: Chek2, taxon: NCBITaxon:10090}
+    direction: increase
+    context_id: ctx_spleen_sly1ko
+    comparison:
+      type: two_group
+      comparator: {label: "SLy1WT controls"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275445.e10]
+    rests_on: both
+    notes: Measured by qPCR relative to beta-actin on isolated splenic NK cells.
+    locator:
+      section: Results
+      figure_or_table: "Figure 7D"
+      quote: "Quantification via qPCR revealed a statistically significant upregulation of mRNA expression levels of Atr, Chek1 and Chek2 in SLy1KO NK cells compared to wildtype controls."
+
+  - claim_id: PMC13275445.c18
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    predicate: no_effect_on
+    object: {kind: rna, id: ENSMUSG00000034218, label: Atm, taxon: NCBITaxon:10090}
+    direction: "null"
+    context_id: ctx_spleen_sly1ko
+    comparison:
+      type: two_group
+      comparator: {label: "SLy1WT controls"}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275445.e10]
+    rests_on: both
+    notes: The authors describe a tendency to higher levels that the spread of the values did not support statistically.
+    locator:
+      section: Results
+      figure_or_table: "Figure 7C"
+      quote: "Concerning the expression of Atm, the results showed a tendency towards an upregulation in SLy1KO NK cells, but the values scattered too widely for statistical significance (Figure 7)."
+
+  - claim_id: PMC13275445.c19
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    predicate: increases
+    object: {kind: protein, id: ENSMUSG00000032409, label: ATR, taxon: NCBITaxon:10090}
+    direction: increase
+    context_id: ctx_spleen_sly1ko
+    comparison:
+      type: two_group
+      comparator: {label: "SLy1WT controls"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275445.e11]
+    rests_on: both
+    notes: Immunoblot signal relative to beta-actin; of the four DNA damage response proteins measured, ATR and Chk2 reached significance.
+    locator:
+      section: Results
+      figure_or_table: "Figure 8A"
+      quote: "We could reveal that all four proteins are elevated in SLy1KO NK cells compared to SLy1WT controls, with ATR and Chk2 showing a significant elevation (Figure 8)."
+
+  - claim_id: PMC13275445.c20
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    predicate: increases
+    object: {kind: protein, id: ENSMUSG00000029521, label: Chk2, taxon: NCBITaxon:10090}
+    direction: increase
+    context_id: ctx_spleen_sly1ko
+    comparison:
+      type: two_group
+      comparator: {label: "SLy1WT controls"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275445.e11]
+    rests_on: both
+    notes: Immunoblot signal relative to beta-actin.
+    locator:
+      section: Results
+      figure_or_table: "Figure 8D"
+      quote: "We could reveal that all four proteins are elevated in SLy1KO NK cells compared to SLy1WT controls, with ATR and Chk2 showing a significant elevation (Figure 8)."
+
+  - claim_id: PMC13275445.c21
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    predicate: increases
+    object: {kind: pathway_or_process, label: DNA damage response signalling in NK cells}
+    direction: increase
+    context_id: ctx_spleen_sly1ko
+    comparison:
+      type: two_group
+      comparator: {label: "SLy1WT controls"}
+    significance: not_tested
+    claim_type: interpretation
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275445.e10, PMC13275445.e11]
+    supported_by_claims: [PMC13275445.c15, PMC13275445.c16, PMC13275445.c17, PMC13275445.c19, PMC13275445.c20]
+    rests_on: text
+    locator:
+      section: Results
+      quote: "We could show here for the first time that the absence of SLy1 leads to an upregulation of mediators of the DDR pathway in NK cells, both on protein and mRNA level."
