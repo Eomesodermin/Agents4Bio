@@ -125,21 +125,29 @@ EXTREME_RANK_RE = re.compile(
 )
 
 
-def load_v01_entry(paper_dir: str | Path, repo_root: Path | None = None) -> tuple[dict[str, Any], dict[str, Any]]:
+def load_v01_entry(
+    paper_dir: str | Path,
+    repo_root: Path | None = None,
+    *,
+    skip_validation: bool = False,
+) -> tuple[dict[str, Any], dict[str, Any]]:
     """Load and schema-validate one format 0.1 entry; return ``(view_entry, paper_doc)``."""
     pdir = Path(paper_dir)
     repo = repo_root or find_repo_root()
     docs = {}
     for name, schema in ENTRY_FILES:
         path = pdir / name
+        if path.is_symlink():
+            raise ValueError(f"{path} is a symbolic link, not a regular file")
         if not path.is_file():
             raise FileNotFoundError(f"{path} is missing")
         doc = yaml.safe_load(path.read_text(encoding="utf-8"))
         if not isinstance(doc, dict):
             raise ValueError(f"{path} does not hold a YAML mapping")
-        errors = load_and_validate(doc, schema, repo)
-        if errors:
-            raise ValueError(f"{path} does not match {schema}: " + "; ".join(errors[:5]))
+        if not skip_validation:
+            errors = load_and_validate(doc, schema, repo)
+            if errors:
+                raise ValueError(f"{path} does not match {schema}: " + "; ".join(errors[:5]))
         docs[name] = doc
     paper_id = docs["paper.yaml"]["paper_id"]
     if {docs["experiments.yaml"]["paper_id"], docs["claims.yaml"]["paper_id"]} != {paper_id}:
@@ -151,13 +159,16 @@ def load_v01_entry(paper_dir: str | Path, repo_root: Path | None = None) -> tupl
             raise ValueError(f"{pdir / 'experiments.yaml'}: {key} used twice")
     links_path = pdir / "links.yaml"
     paper_links: list[dict[str, Any]] = []
+    if links_path.is_symlink():
+        raise ValueError(f"{links_path} is a symbolic link, not a regular file")
     if links_path.is_file():
         links_doc = yaml.safe_load(links_path.read_text(encoding="utf-8"))
         if not isinstance(links_doc, dict):
             raise ValueError(f"{links_path} does not hold a YAML mapping")
-        link_errors = load_and_validate(links_doc, "links.schema.json", repo)
-        if link_errors:
-            raise ValueError(f"{links_path} does not match links.schema.json: " + "; ".join(link_errors[:5]))
+        if not skip_validation:
+            link_errors = load_and_validate(links_doc, "links.schema.json", repo)
+            if link_errors:
+                raise ValueError(f"{links_path} does not match links.schema.json: " + "; ".join(link_errors[:5]))
         if links_doc["paper_id"] != paper_id:
             raise ValueError(f"{links_path}: paper_id {links_doc['paper_id']!r} differs from paper.yaml {paper_id!r}")
         paper_links = links_doc["links"]

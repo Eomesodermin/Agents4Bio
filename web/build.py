@@ -89,6 +89,11 @@ SAFE_ENTRY_REL_RE = re.compile(r"^papers/[A-Za-z0-9._/-]+$")
 SAFE_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,79}$")
 DEMO_PAPER_IDS = {"PMC0000001"}
 MAP_PREVIEW_LINK_CAP = 200
+MAP_PREVIEW_PAPERS_PER_LINK = 2
+MAP_PREVIEW_CLAIMS_PER_PAPER = 2
+MAP_PREVIEW_DATASETS_PER_PAPER = 3
+MAP_OBSERVED_EDGE_CAP = 40
+MAP_OBSERVED_CLAIMS_PER_ROW = 6
 OBSERVED_IN_DISEASE_LABEL = (
     "Measured in patients, samples or models with this disease, not an experiment on this gene."
 )
@@ -198,6 +203,22 @@ STRIKING_SIMPLE_TOKENS = """
   --brand-emerald: #10B981;
   --coral-fg: #B84227;
   --coral-bg: #FDF2EF;
+  --map-kind-gene: #1E7A76;
+  --map-kind-disease: #D9482B;
+  --map-kind-drug: #7C3AED;
+  --map-kind-outcome: #2563EB;
+  --map-kind-cell: #D97706;
+  --map-kind-other: #64748B;
+  --map-edge-claim: rgba(75, 87, 101, 0.55);
+  --map-edge-conflict: #B91C1C;
+  --dark-map-kind-gene: #5EEAD4;
+  --dark-map-kind-disease: #F47A5D;
+  --dark-map-kind-drug: #C084FC;
+  --dark-map-kind-outcome: #60A5FA;
+  --dark-map-kind-cell: #FBBF24;
+  --dark-map-kind-other: #9BA6B2;
+  --dark-map-edge-claim: rgba(136, 153, 170, 0.55);
+  --dark-map-edge-conflict: #F87171;
 
   --surface-elevation: 0 1px 3px rgba(11, 12, 16, 0.06), 0 1px 2px rgba(11, 12, 16, 0.04);
   --surface-hover-elevation: 0 8px 24px rgba(11, 12, 16, 0.09);
@@ -260,6 +281,14 @@ STRIKING_SIMPLE_TOKENS = """
   --coral-accent: var(--dark-coral-accent);
   --coral-fg: var(--dark-coral-fg);
   --coral-bg: var(--dark-coral-bg);
+  --map-kind-gene: var(--dark-map-kind-gene);
+  --map-kind-disease: var(--dark-map-kind-disease);
+  --map-kind-drug: var(--dark-map-kind-drug);
+  --map-kind-outcome: var(--dark-map-kind-outcome);
+  --map-kind-cell: var(--dark-map-kind-cell);
+  --map-kind-other: var(--dark-map-kind-other);
+  --map-edge-claim: var(--dark-map-edge-claim);
+  --map-edge-conflict: var(--dark-map-edge-conflict);
 
   --surface-elevation: var(--dark-elevation);
   --surface-hover-elevation: var(--dark-hover-elevation);
@@ -309,6 +338,14 @@ STRIKING_SIMPLE_TOKENS = """
     --coral-accent: var(--dark-coral-accent);
     --coral-fg: var(--dark-coral-fg);
     --coral-bg: var(--dark-coral-bg);
+    --map-kind-gene: var(--dark-map-kind-gene);
+    --map-kind-disease: var(--dark-map-kind-disease);
+    --map-kind-drug: var(--dark-map-kind-drug);
+    --map-kind-outcome: var(--dark-map-kind-outcome);
+    --map-kind-cell: var(--dark-map-kind-cell);
+    --map-kind-other: var(--dark-map-kind-other);
+    --map-edge-claim: var(--dark-map-edge-claim);
+    --map-edge-conflict: var(--dark-map-edge-conflict);
 
     --surface-elevation: var(--dark-elevation);
     --surface-hover-elevation: var(--dark-hover-elevation);
@@ -1905,9 +1942,17 @@ def _render_observed_disease_section(observed_edges: list[dict[str, Any]]) -> st
     if not observed_edges:
         return ""
 
+    shown_edges = observed_edges[:MAP_OBSERVED_EDGE_CAP]
     rows_html = []
-    for row in observed_edges:
-        cids_txt = ", ".join(row["claim_ids"]) if row["claim_ids"] else "linked claim"
+    for row in shown_edges:
+        claim_ids = row["claim_ids"]
+        if claim_ids:
+            shown_cids = claim_ids[:MAP_OBSERVED_CLAIMS_PER_ROW]
+            cids_txt = ", ".join(shown_cids)
+            if len(claim_ids) > MAP_OBSERVED_CLAIMS_PER_ROW:
+                cids_txt += f" (+{len(claim_ids) - MAP_OBSERVED_CLAIMS_PER_ROW:,} more in export JSON)"
+        else:
+            cids_txt = "linked claim"
         rows_html.append(
             f"""<tr>
               <td><strong>{e(row['disease_name'])}</strong> <span class="code-id muted">{e(row['disease_id'])}</span></td>
@@ -1915,6 +1960,14 @@ def _render_observed_disease_section(observed_edges: list[dict[str, Any]]) -> st
               <td class="code-id">{e(cids_txt)}</td>
               <td><span class="obs-tag">Observed in disease</span>: {e(row['plain_label'])}</td>
             </tr>"""
+        )
+
+    overflow_note = ""
+    if len(observed_edges) > MAP_OBSERVED_EDGE_CAP:
+        overflow_note = (
+            f'<p class="muted" style="font-size:var(--text-sm);margin-top:var(--s-2);">'
+            f"Showing {len(shown_edges):,} of {len(observed_edges):,} observed disease links "
+            f"(full list in the exported disease JSON files).</p>"
         )
 
     return f"""
@@ -1938,6 +1991,7 @@ def _render_observed_disease_section(observed_edges: list[dict[str, Any]]) -> st
           </tbody>
         </table>
       </div>
+      {overflow_note}
     </section>
     """
 
@@ -2857,6 +2911,133 @@ def _render_map_download_card(
     """
 
 
+def _load_map_network_module(repo_root: Path) -> Any:
+    """Load `web/map_network.py` cleanly by file path without mutating `sys.path`."""
+    mod_path = repo_root / "web" / "map_network.py"
+    if mod_path.is_symlink() or not mod_path.is_file():
+        raise FileNotFoundError(f"required map network builder missing: {mod_path}")
+    mod_key = hashlib.sha256(str(mod_path.resolve()).encode("utf-8")).hexdigest()[:12]
+    mod_name = f"_a4b_web_map_network_{mod_key}"
+    cached = sys.modules.get(mod_name)
+    if cached is not None:
+        return cached
+    spec = importlib.util.spec_from_file_location(mod_name, mod_path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"unable to load {mod_path}")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[mod_name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _render_claims_map_network_stage(
+    cm: dict[str, Any],
+    nodes_by_id: dict[str, dict[str, Any]],
+    *,
+    links: list[dict[str, Any]] | None = None,
+    graph_src: str | None = None,
+    graph_meta: dict[str, Any] | None = None,
+    site_url: str = DEFAULT_SITE_URL,
+) -> str:
+    """Render interactive Canvas network stage (with side inspector) when `graph_src` is given, else focal SVG."""
+    if not graph_src:
+        return _render_claims_map_focal_svg(cm, nodes_by_id, links=links)
+
+    meta = graph_meta or {}
+    shown_nodes = int(meta.get("shown_nodes", len(cm.get("nodes") or [])))
+    shown_links = int(meta.get("shown_links", len(cm.get("links") or [])))
+    n_clusters = int(meta.get("components", 0))
+    truncated = bool(meta.get("truncated", False))
+    total_links = int(cm["counts"]["links"])
+    has_edges = int(cm["counts"]["edge"]) > 0
+
+    edge_legend = (
+        '<span><span class="legend-swatch-edge"></span>Edge: 2+ independent papers</span>'
+        if has_edges
+        else ""
+    )
+    trunc_note = (
+        f" (top hubs shown of {int(cm['counts']['nodes']):,} nodes / {total_links:,} links)"
+        if truncated
+        else ""
+    )
+    status_init = (
+        f"{shown_nodes:,} {_plural(shown_nodes, 'node')} \u00b7 "
+        f"{shown_links:,} {_plural(shown_links, 'link')} \u00b7 "
+        f"{n_clusters:,} {_plural(n_clusters, 'cluster')}{trunc_note}"
+    )
+
+    kind_buttons = "".join(
+        f'<button type="button" class="map-kind-pill" data-map-kind-toggle="{k}" aria-pressed="true">'
+        f'<span class="map-kind-dot is-{k}"></span>{label}</button>'
+        for k, label in (
+            ("gene", "Gene"),
+            ("disease", "Disease"),
+            ("drug", "Drug / perturb."),
+            ("outcome", "Outcome"),
+            ("cell_tissue", "Cell / tissue"),
+            ("other", "Other"),
+        )
+    )
+
+    static_fallback_html = _render_claims_map_focal_svg(cm, nodes_by_id, links=links)
+
+    return f"""
+    <div class="claims-graph-stage map-network-stage" data-map-network data-graph-src="{e(graph_src)}" data-site-url="{e(_public_site_url(site_url))}">
+      <div class="map-network-header">
+        <div>
+          <h3>Interactive claims network</h3>
+          <div class="muted map-network-status" data-map-status>{e(status_init)}</div>
+        </div>
+        <div class="map-network-toolbar">
+          <div class="map-network-search-wrap">
+            <input type="search" class="search-field map-network-search" data-map-search placeholder="Find gene, disease, drug, or ID..." aria-label="Search network nodes" autocomplete="off" />
+            <div class="map-search-results" data-map-search-results hidden></div>
+          </div>
+          <div class="map-filter-chips" role="group" aria-label="Filter network nodes">
+            <button type="button" class="seg-tab" data-map-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="seg-tab" data-map-filter="resolved" aria-pressed="false">Registry-ID</button>
+            <button type="button" class="seg-tab" data-map-filter="hubs" aria-pressed="false">Multi-paper 2+</button>
+            <button type="button" class="seg-tab" data-map-filter="clusters" aria-pressed="false">Clusters 5+</button>
+          </div>
+          <div class="map-zoom-controls" role="group" aria-label="Network camera controls">
+            <button type="button" class="btn-secondary-sm" data-map-zoom="in" aria-label="Zoom in">+</button>
+            <button type="button" class="btn-secondary-sm" data-map-zoom="out" aria-label="Zoom out">&minus;</button>
+            <button type="button" class="btn-secondary-sm" data-map-zoom="fit">Fit</button>
+            <button type="button" class="btn-secondary-sm" data-map-zoom="cluster">Main cluster</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-static-fallback" data-map-static-fallback>
+        {static_fallback_html}
+      </div>
+
+      <div class="map-network-grid">
+        <div class="map-canvas-wrap">
+          <canvas data-map-canvas aria-label="Interactive biological claims network; drag to pan, scroll to zoom, click a node to inspect"></canvas>
+          <div class="map-tooltip" data-map-tooltip hidden></div>
+          <div class="map-canvas-hint muted">Drag to pan &middot; Hold Ctrl/Cmd or click canvas to zoom &middot; Click a node to inspect</div>
+        </div>
+        <aside class="map-inspector" data-map-inspector aria-live="polite">
+          <h4>Network overview</h4>
+          <p class="muted">Select a node in the interactive network to inspect connected links and papers, or browse all links below.</p>
+        </aside>
+      </div>
+
+      <noscript><p class="muted map-noscript-note">Enable JavaScript to pan and zoom the interactive network; the static focal overview above and full link ledger below work without scripts.</p></noscript>
+
+      <div class="claims-graph-legend">
+        {edge_legend}
+        <span><span class="legend-swatch-claim"></span>Single-paper claim</span>
+        <span><span class="legend-swatch-conflict"></span>Directions differ</span>
+        <span><span class="legend-swatch-obs"></span>Association (no direction)</span>
+        <span class="map-legend-kinds" role="group" aria-label="Toggle entity kinds">{kind_buttons}</span>
+      </div>
+    </div>
+    """
+
+
 def _render_claims_map_body(
     export: dict[str, Any],
     papers_href: str = "../papers/index.html",
@@ -2864,6 +3045,9 @@ def _render_claims_map_body(
     built_at: str = "",
     github_repo: str = DEFAULT_GITHUB_REPO,
     map_release_meta: dict[str, Any] | None = None,
+    site_url: str = DEFAULT_SITE_URL,
+    graph_src: str | None = None,
+    graph_meta: dict[str, Any] | None = None,
 ) -> str:
     cm = export["claims_map"]
     observed_disease_html = _render_observed_disease_section(export["observed_disease_edges"])
@@ -2918,7 +3102,14 @@ def _render_claims_map_body(
             f"</div>"
         )
 
-    focal_svg_html = _render_claims_map_focal_svg(cm, nodes_by_id, links=preview_links)
+    focal_svg_html = _render_claims_map_network_stage(
+        cm,
+        nodes_by_id,
+        links=preview_links,
+        graph_src=graph_src,
+        graph_meta=graph_meta,
+        site_url=site_url,
+    )
 
     pair_counts: dict[tuple[str, str, str], int] = {}
     for lk in preview_links:
@@ -2964,25 +3155,43 @@ def _render_claims_map_body(
         rule_txt = ind_rules.get(lk["independence_rule"], lk["independence_rule"])
 
         paper_blocks: list[str] = []
-        for p in lk["papers"]:
+        shown_papers = lk["papers"][:MAP_PREVIEW_PAPERS_PER_LINK]
+        for p in shown_papers:
             yr = f" ({p['year']})" if p["year"] is not None else ""
-            ds_txt = (
-                "datasets: " + ", ".join(p["dataset_ids"])
-                if p["dataset_ids"]
-                else "no dataset ID in this entry"
-            )
+            if p["dataset_ids"]:
+                shown_ds = p["dataset_ids"][:MAP_PREVIEW_DATASETS_PER_PAPER]
+                ds_txt = "datasets: " + ", ".join(shown_ds)
+                if len(p["dataset_ids"]) > MAP_PREVIEW_DATASETS_PER_PAPER:
+                    ds_txt += (
+                        f" (+{len(p['dataset_ids']) - MAP_PREVIEW_DATASETS_PER_PAPER:,} more, "
+                        f"see SQLite map)"
+                    )
+            else:
+                ds_txt = "no dataset ID in this entry"
             claim_items = []
-            for cl in p["claims"]:
+            for cl in p["claims"][:MAP_PREVIEW_CLAIMS_PER_PAPER]:
                 claim_items.append(
                     f'<li><span class="code-id">{e(cl["claim_id"])}</span>: '
                     f'{e(cl["predicate_label"])} &middot; <strong>{e(cl["direction_label"])}</strong> '
                     f'&middot; <span class="muted">{e(cl["significance_label"])}</span></li>'
                 )
+            if len(p["claims"]) > MAP_PREVIEW_CLAIMS_PER_PAPER:
+                extra_c = len(p["claims"]) - MAP_PREVIEW_CLAIMS_PER_PAPER
+                claim_items.append(
+                    f'<li class="muted">+ {extra_c:,} more {_plural(extra_c, "claim")} '
+                    f'in SQLite map / Papers</li>'
+                )
             paper_blocks.append(
-                f"""<div class="claim-paper-block">
-                  <div><strong class="code-id">{e(p['paper_id'])}</strong>{e(yr)} &middot; <span class="code-id muted">{e(ds_txt)}</span></div>
-                  <ul class="claim-sublist">{''.join(claim_items)}</ul>
-                </div>"""
+                f'<div class="claim-paper-block">'
+                f'<div><strong class="code-id">{e(p["paper_id"])}</strong>{e(yr)} &middot; <span class="code-id muted">{e(ds_txt)}</span></div>'
+                f'<ul class="claim-sublist">{"".join(claim_items)}</ul>'
+                f"</div>"
+            )
+        if len(lk["papers"]) > MAP_PREVIEW_PAPERS_PER_LINK:
+            paper_blocks.append(
+                f'<div class="claim-paper-more muted">Showing {MAP_PREVIEW_PAPERS_PER_LINK:,} of '
+                f'{len(lk["papers"]):,} papers (<a href="#map-download">SQLite map</a> &middot; '
+                f'<a href="{e(papers_href)}">Papers</a>)</div>'
             )
 
         src_key_note = f' <span class="code-id muted">({e(src["key"])})</span>' if src["has_registry_id"] else ""
@@ -2993,30 +3202,24 @@ def _render_claims_map_body(
             variant_html = f'<span class="claim-link-variant muted">{e(_link_variant_note(lk))}</span>'
 
         rows_html.append(
-            f"""<details class="{row_cls}" data-cmap-link data-cmap-status="{e(lk['status'])}" data-cmap-undirected="{'1' if is_undirected else '0'}">
-              <summary>
-                <span class="claim-link-main">
-                  <strong>{e(src['label'])}</strong>{src_key_note}
-                  <span class="claim-link-verb">{arrow_sym} {e(lk['predicate_family_label'])}</span>
-                  <strong>{e(tgt['label'])}</strong>{tgt_key_note}
-                  {variant_html}
-                </span>
-                <span class="claim-link-meta">
-                  {status_html}
-                  <span>&middot;</span>
-                  {undirected_meta_html}
-                  {dir_summary}
-                  <span>&middot;</span>
-                  <span>{lk['n_papers']} {_plural(lk['n_papers'], 'paper')}, {lk['n_claims']} {_plural(lk['n_claims'], 'claim')}</span>
-                </span>
-              </summary>
-              <div class="claim-link-detail">
-                <div class="muted" style="margin-bottom:var(--s-2);">
-                  {e(ctx_txt)} &middot; Independence rule: {e(rule_txt)}
-                </div>
-                {''.join(paper_blocks)}
-              </div>
-            </details>"""
+            f'<details class="{row_cls}" data-cmap-link data-cmap-status="{e(lk["status"])}" '
+            f'data-cmap-undirected="{"1" if is_undirected else "0"}">'
+            f"<summary>"
+            f'<span class="claim-link-main">'
+            f'<strong>{e(src["label"])}</strong>{src_key_note}'
+            f'<span class="claim-link-verb">{arrow_sym} {e(lk["predicate_family_label"])}</span>'
+            f'<strong>{e(tgt["label"])}</strong>{tgt_key_note}'
+            f"{variant_html}"
+            f"</span>"
+            f'<span class="claim-link-meta">'
+            f"{status_html}<span>&middot;</span>{undirected_meta_html}{dir_summary}"
+            f'<span>&middot;</span><span>{lk["n_papers"]} {_plural(lk["n_papers"], "paper")}, {lk["n_claims"]} {_plural(lk["n_claims"], "claim")}</span>'
+            f"</span>"
+            f"</summary>"
+            f'<div class="claim-link-detail">'
+            f'<div class="muted">{e(ctx_txt)} &middot; Independence rule: {e(rule_txt)}</div>'
+            f'{"".join(paper_blocks)}'
+            f"</div></details>"
         )
 
     left_out_html = ""
@@ -3515,6 +3718,7 @@ def _render_shell(
     og_title: str | None = None,
     og_image_rel: str = OG_IMAGE_REL,
     github_repo: str = DEFAULT_GITHUB_REPO,
+    extra_scripts: tuple[str, ...] = (),
 ) -> str:
     map_download_href = _map_sqlite_download_url(github_repo=github_repo)
     repo_url = f"https://github.com/{_github_repo_slug(github_repo)}"
@@ -3577,6 +3781,8 @@ def _render_shell(
             f'  <link rel="stylesheet" href="{prefix}assets/site.css" />'
         )
         foot_scripts = f'<script src="{prefix}assets/app.js"></script>'
+        if extra_scripts:
+            foot_scripts += "".join(f'\n  <script src="{prefix}assets/{e(s)}"></script>' for s in extra_scripts)
 
     def _cls(key: str) -> str:
         return ' class="is-active"' if key == active_nav else ""
@@ -5965,6 +6171,22 @@ def build_first_slice(
         for cf, items in topic_leads.get("by_contributor_cf", {}).items()
     }
 
+    map_graph_src: str | None = None
+    map_graph_meta: dict[str, Any] | None = None
+    map_extra_scripts: tuple[str, ...] = ()
+    extra_static_files: dict[str, str] = {}
+    if export["claims_map"] is not None:
+        graph_payload = _load_map_network_module(root).build_map_network_payload(export["claims_map"])
+        map_graph_src = "graph.json"
+        map_graph_meta = graph_payload["meta"]
+        map_extra_scripts = ("map_network.js",)
+        extra_static_files["map/graph.json"] = json.dumps(
+            graph_payload,
+            ensure_ascii=False,
+            separators=(",", ":"),
+            allow_nan=False,
+        )
+
     pages = {
         "index.html": _render_shell(
             "Home",
@@ -6028,6 +6250,9 @@ def build_first_slice(
                 built_at=stamp,
                 github_repo=github_repo,
                 map_release_meta=release_meta,
+                site_url=site_url,
+                graph_src=map_graph_src,
+                graph_meta=map_graph_meta,
             ),
             stamp,
             with_hero_graph=False,
@@ -6036,6 +6261,7 @@ def build_first_slice(
             site_url=site_url,
             page_rel_path="map/",
             github_repo=github_repo,
+            extra_scripts=map_extra_scripts,
         ),
         "live/index.html": _render_shell(
             "Live",
@@ -6260,7 +6486,7 @@ def build_first_slice(
         lastmod=_sitemap_lastmod(stamp),
     )
 
-    for rel, content in pages.items():
+    for rel, content in {**pages, **extra_static_files}.items():
         dest = out_path / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(content, encoding="utf-8")

@@ -21,6 +21,7 @@ import tempfile
 from typing import Any
 
 from a4b.registry import Registry, find_repo_root
+from a4b.schema_v02 import safe_yaml_load
 
 OPEN_CORE_LAYER = "open_core"
 
@@ -248,15 +249,30 @@ def _load_json_no_symlink(path: Path, label: str) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _paper_extras_from_doc(
+    doc: dict[str, Any],
+    *,
+    stored_schema_version: str | None = None,
+) -> dict[str, Any]:
+    raw_version = stored_schema_version if stored_schema_version is not None else doc.get("schema_version")
+    return {
+        "doi": doc.get("doi") if isinstance(doc.get("doi"), str) else None,
+        "pmid": str(doc["pmid"]) if doc.get("pmid") is not None else None,
+        "pmcid": doc.get("pmcid") if isinstance(doc.get("pmcid"), str) else None,
+        "schema_version": str(raw_version) if raw_version is not None else None,
+        "access_status": doc.get("access_status") if isinstance(doc.get("access_status"), str) else None,
+        "license": doc.get("license") if isinstance(doc.get("license"), str) else None,
+    }
+
+
 def _read_paper_extras(
     papers_root: Path | None,
     paper_ids: set[str],
     excluded_folders: set[str] | None = None,
 ) -> dict[str, dict[str, Any]]:
     """Read public paper metadata (doi/pmid/pmcid/schema_version/access_status/license) from `papers_root`."""
-    if papers_root is None or not papers_root.is_dir():
+    if papers_root is None or not papers_root.is_dir() or not paper_ids:
         return {}
-    import yaml
 
     excluded = excluded_folders or set()
     extras: dict[str, dict[str, Any]] = {}
@@ -266,20 +282,13 @@ def _read_paper_extras(
             continue
         if p_yaml.is_symlink() or not p_yaml.is_file():
             raise ValueError(f"paper.yaml must be a regular file, not a symlink: {p_yaml}")
-        doc = yaml.safe_load(p_yaml.read_text(encoding="utf-8"))
+        doc = safe_yaml_load(p_yaml.read_text(encoding="utf-8"))
         if not isinstance(doc, dict):
             raise ValueError(f"{p_yaml} must parse as a YAML mapping")
         pid = doc.get("paper_id")
         if not isinstance(pid, str) or pid not in paper_ids:
             continue
-        extras[pid] = {
-            "doi": doc.get("doi") if isinstance(doc.get("doi"), str) else None,
-            "pmid": str(doc["pmid"]) if doc.get("pmid") is not None else None,
-            "pmcid": doc.get("pmcid") if isinstance(doc.get("pmcid"), str) else None,
-            "schema_version": str(doc["schema_version"]) if doc.get("schema_version") is not None else None,
-            "access_status": doc.get("access_status") if isinstance(doc.get("access_status"), str) else None,
-            "license": doc.get("license") if isinstance(doc.get("license"), str) else None,
-        }
+        extras[pid] = _paper_extras_from_doc(doc)
     return extras
 
 
@@ -602,7 +611,23 @@ def build_map_sqlite_release(
         if isinstance(item, dict) and isinstance(item.get("folder"), str)
     }
     papers_root_path = Path(papers_root) if papers_root is not None else None
-    extras_by_pid = _read_paper_extras(papers_root_path, set(papers_by_id), excluded_folders=excluded_folders)
+    extras_by_pid: dict[str, dict[str, Any]] = {}
+    target_pids = set(papers_by_id)
+    if v02_entries is not None:
+        for entry in v02_entries:
+            pid = entry.get("paper_id")
+            p_doc = entry.get("paper")
+            if isinstance(pid, str) and pid in target_pids and isinstance(p_doc, dict):
+                stored_ver = entry.get("stored_schema_version")
+                extras_by_pid[pid] = _paper_extras_from_doc(
+                    p_doc,
+                    stored_schema_version=str(stored_ver) if stored_ver is not None else None,
+                )
+    remaining_pids = target_pids - set(extras_by_pid)
+    if remaining_pids:
+        extras_by_pid.update(
+            _read_paper_extras(papers_root_path, remaining_pids, excluded_folders=excluded_folders)
+        )
 
     loaded_reg = _maybe_load_registry(root, reg)
     licence_table = _open_core_sources(root)

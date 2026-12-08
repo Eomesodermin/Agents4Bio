@@ -17,10 +17,14 @@ from __future__ import annotations
 
 import collections
 import csv
+import hashlib
 import html
+import importlib.metadata
 import io
 import json
 import math
+import os
+import platform
 import re
 import shutil
 import sys
@@ -601,8 +605,12 @@ def site_data(view: dict[str, Any], combined: dict[str, Any] | None, papers: dic
     with_claims = {g["gene_id"] for g in genes if g["linked_claims"]} | {gid for s in claim_genes.values() for gid in s}
     must = [g for g in genes if g["in_open_sources"] and (g["gene_id"] in with_claims or g["gene_id"] in target_ids)]
     must += [g for g in genes if not g["in_open_sources"]]
-    fill = [g for g in genes if g["in_open_sources"] and g not in must][:max(0, MAP_GENES - len(must))]
+    must_ids = {g["gene_id"] for g in must}
+    fill = [g for g in genes if g["in_open_sources"] and g["gene_id"] not in must_ids][:max(0, MAP_GENES - len(must))]
     drawn = sorted(must + fill, key=lambda g: (g["rank"] is None, g["rank"] or 0, g["gene_id"]))
+    drawn_by_symbol: dict[str, dict[str, Any]] = {}
+    for g in drawn:
+        drawn_by_symbol.setdefault(g["symbol"], g)
     n_open = sum(g["in_open_sources"] for g in genes)
     n_rest = n_open - sum(g["in_open_sources"] for g in drawn)
     for g in drawn:
@@ -613,18 +621,23 @@ def site_data(view: dict[str, Any], combined: dict[str, Any] | None, papers: dic
     if n_rest:
         node("more", "more", f"{n_rest} more genes", {"table": "genes"}, n=n_rest)
     observed = {lk["claim_id"] for lk in links if lk["link_type"] == OBSERVED}
+    claim_edge_index: dict[tuple[str, str, bool], dict[str, Any]] = {}
     for cid in sorted(claim_genes):
         pid = x.claims[cid][0]
         pk = node(f"p:{pid}", "paper", papers[pid]["title"], {"paper_id": pid})
+        is_obs = cid in observed
         for gid in sorted(claim_genes[cid]):
-            if f"g:{gid}" in nodes:
-                same = [e for e in edges if e["source"] == pk and e["target"] == f"g:{gid}"
-                        and e.get("observed", False) == (cid in observed)]
-                if same:
-                    same[0]["claim_ids"].append(cid)
+            gk = f"g:{gid}"
+            if gk in nodes:
+                ekey = (pk, gk, is_obs)
+                existing = claim_edge_index.get(ekey)
+                if existing is not None:
+                    existing["claim_ids"].append(cid)
                 else:
-                    edge(pk, f"g:{gid}", "claim", claim_layer[cid], claim_ids=[cid],
-                         **({"observed": True} if cid in observed else {}))
+                    claim_edge_index[ekey] = edge(
+                        pk, gk, "claim", claim_layer[cid], claim_ids=[cid],
+                        **({"observed": True} if is_obs else {}),
+                    )
     regulation = []
     for r in view["parts"]["genes_regulating"]["rows"] + sa["regulation"]:
         name, has_id = (r["object_name"], True) if r["object_name"] else _term(reg, r["object_id"])
@@ -640,7 +653,7 @@ def site_data(view: dict[str, Any], combined: dict[str, Any] | None, papers: dic
             "studied_no_effect": r["studied_no_effect"], "qualifiers": x.qualifiers(r["qualifiers"]),
             "claim_ids": list(r["claim_ids"]), **x.layer(r["licence_layer"]), "_node": rk})
         for sym in r["disease_genes"]:
-            g = next((g for g in drawn if g["symbol"] == sym), None)
+            g = drawn_by_symbol.get(sym)
             if g is not None:
                 edge(f"g:{g['gene_id']}", rk, "claim", r["licence_layer"], claim_ids=list(r["claim_ids"]),
                      direction=r["direction"])
@@ -720,10 +733,12 @@ def site_data(view: dict[str, Any], combined: dict[str, Any] | None, papers: dic
 
     genes_out = [gene_out(g) for g in genes]
     drugs_out = [drug_out(d) for d in drug_list]
+    links_by_claim: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+    for lk in links:
+        links_by_claim[lk["claim_id"]].append(lk)
     for c in claims:
-        for lk in links:
-            if lk["claim_id"] == c["claim_id"]:
-                sources.use(lk["assertion"]["source"], lk["licence_layer"])
+        for lk in links_by_claim.get(c["claim_id"], ()):
+            sources.use(lk["assertion"]["source"], lk["licence_layer"])
     sa_sources = sorted({s for s, layers in sources.used.items() if SHARE_ALIKE in layers})
     for r in regulation:
         r["node"] = ids[r.pop("_node")]
@@ -774,10 +789,11 @@ def site_data(view: dict[str, Any], combined: dict[str, Any] | None, papers: dic
 
 
 def _selection_text(drawn, with_claims, target_ids, n_rest, genes) -> str:
-    n_claim = sum(1 for g in drawn if g in with_claims)
+    with_claim_ids = {g["gene_id"] for g in with_claims}
+    n_claim = sum(1 for g in drawn if g["gene_id"] in with_claim_ids)
     n_target = sum(1 for g in drawn if g["gene_id"] in target_ids and g["in_open_sources"])
     n_fill = sum(1 for g in drawn if g["in_open_sources"]) - len({g["gene_id"] for g in drawn if g["in_open_sources"] and (
-        g in with_claims or g["gene_id"] in target_ids)})
+        g["gene_id"] in with_claim_ids or g["gene_id"] in target_ids)})
     return (f"The map draws every gene with a claim from a paper read here ({n_claim}), every associated gene a listed "
             f"drug acts on ({n_target}), and then the next strongest genes ({n_fill}), up to {MAP_GENES} associated "
             f"genes, ranked by the {GENE_ORDER_BASIS}. "
@@ -855,11 +871,41 @@ def _check_apart(pos: dict[str, tuple], keys: list[str]) -> None:
     missing = set(keys) - set(pos)
     if missing:
         raise ValueError(f"layout has no place for nodes {sorted(missing)}")
-    pts = [(k, pos[k][0], pos[k][1]) for k in keys]
-    for i, (a, xa, ya) in enumerate(pts):
-        for b, xb, yb in pts[i + 1:]:
-            if math.hypot(xa - xb, ya - yb) < DMIN:
-                raise ValueError(f"layout put {a} and {b} closer than {DMIN}")
+    dmin = DMIN
+    inv = 1.0 / dmin
+    hypot = math.hypot
+    floor = math.floor
+    grid: dict[tuple[int, int], Any] = {}
+    grid_get = grid.get
+    offs = (-1, 0, 1)
+    for k in keys:
+        p = pos[k]
+        x, y = p[0], p[1]
+        gx = floor(x * inv)
+        gy = floor(y * inv)
+        for dx in offs:
+            nx = gx + dx
+            for dy in offs:
+                cell = grid_get((nx, gy + dy))
+                if cell is None:
+                    continue
+                if type(cell) is list:
+                    for other, ox, oy in cell:
+                        if hypot(x - ox, y - oy) < dmin:
+                            raise ValueError(f"layout put {other} and {k} closer than {dmin}")
+                else:
+                    other, ox, oy = cell
+                    if hypot(x - ox, y - oy) < dmin:
+                        raise ValueError(f"layout put {other} and {k} closer than {dmin}")
+        ck = (gx, gy)
+        prev = grid_get(ck)
+        item = (k, x, y)
+        if prev is None:
+            grid[ck] = item
+        elif type(prev) is list:
+            prev.append(item)
+        else:
+            grid[ck] = [prev, item]
 
 
 def layout_columns(nodes: dict[str, dict[str, Any]], edges: list[dict[str, Any]],
@@ -892,6 +938,8 @@ def layout_columns(nodes: dict[str, dict[str, Any]], edges: list[dict[str, Any]]
     for k in by_type.get("disease", []):
         pos[k] = (0.0, centre, None)
 
+    key_index = {k: i for i, k in enumerate(keys)}
+
     def want(k: str) -> float:
         ys = [pos[n][1] for n in neighbours[k] if n in pos and nodes[n]["type"] != "disease"]
         return sum(ys) / len(ys) if ys else centre
@@ -899,7 +947,7 @@ def layout_columns(nodes: dict[str, dict[str, Any]], edges: list[dict[str, Any]]
     def column(ks: list[str], col: int, floor: float | None = None) -> None:
         if not ks:
             return
-        ordered = sorted(ks, key=lambda k: (want(k), keys.index(k)))
+        ordered = sorted(ks, key=lambda k: (want(k), key_index[k]))
         placed = _spread([want(k) for k in ordered], ROW_GAP)
         shift = max(0.0, floor - placed[0]) if floor is not None else 0.0
         for k, yy in zip(ordered, placed):
@@ -2006,9 +2054,27 @@ def claims_map(rows: list[dict[str, Any]], years: dict[str, Any], left_out: list
             for dir_cids in by_dir.values():
                 if len(dir_cids) < 2:
                     continue
-                for i, p in enumerate(dir_cids):
+                if len({row[c]["paper_id"] for c in dir_cids}) < 2:
+                    continue
+                if not any(row[c]["dataset_ids"] is not None or data[c] for c in dir_cids):
+                    if best_rule is None:
+                        best_rule = "different_paper_ids"
+                    continue
+                seen_sig: set[tuple[str, bool, frozenset[str], frozenset[str]]] = set()
+                reps: list[str] = []
+                for c in dir_cids:
+                    sig = (
+                        row[c]["paper_id"],
+                        row[c]["dataset_ids"] is not None,
+                        frozenset(data_cf[c]),
+                        frozenset(seen[c]),
+                    )
+                    if sig not in seen_sig:
+                        seen_sig.add(sig)
+                        reps.append(c)
+                for i, p in enumerate(reps):
                     pid_p = row[p]["paper_id"]
-                    for q in dir_cids[i + 1:]:
+                    for q in reps[i + 1:]:
                         if pid_p == row[q]["paper_id"]:
                             continue
                         r_pq = rule_of(p, q)
@@ -2491,6 +2557,153 @@ EXCLUSIONS_CSV_FILE = "exclusions.csv"
 REVIEW_EXCLUSIONS_CSV_FILE = "review_exclusions.csv"
 EXCLUSIONS_CSV_COLUMNS = ("paper_id", "folder", "stage", "reason")
 _ENTRY_LOAD_ERRORS = (OSError, UnicodeDecodeError, yaml.YAMLError, ValueError, TypeError, KeyError)
+_ENTRY_CACHE_VERSION = "a4b-site-entry-cache-v2"
+_ENTRY_CACHE_YAML_NAMES = ("paper.yaml", "experiments.yaml", "claims.yaml", "links.yaml")
+_ENTRY_CACHE_FILE_RE = re.compile(r"^[0-9a-f]{64}\.json$")
+_ENTRY_CACHE_MODULES = (
+    "src/a4b/_common.py",
+    "src/a4b/charset.py",
+    "src/a4b/contributors.py",
+    "src/a4b/disease_view.py",
+    "src/a4b/normaliser.py",
+    "src/a4b/registry.py",
+    "src/a4b/schema_v02.py",
+    "src/a4b/schema_validator.py",
+    "src/a4b/site.py",
+    "src/a4b/yaml_bounds.py",
+)
+
+
+def _hash_tree_files(h: Any, directory: Path, suffix: str) -> None:
+    if not directory.is_dir():
+        return
+    for p in sorted(directory.rglob(f"*{suffix}"), key=lambda x: x.relative_to(directory).as_posix()):
+        if p.is_symlink():
+            raise ValueError(f"refusing symbolic link under {directory}: {p}")
+        if p.is_file():
+            rel = p.relative_to(directory).as_posix().encode("utf-8")
+            raw = p.read_bytes()
+            h.update(b"file\0" + rel + b"\0" + str(len(raw)).encode("ascii") + b"\0")
+            h.update(raw)
+
+
+def _entry_cache_env_digest(repo: Path, reg: Registry) -> str:
+    import jsonschema
+
+    h = hashlib.sha256()
+    h.update(_ENTRY_CACHE_VERSION.encode("utf-8"))
+    h.update(b"\0")
+    h.update(str(getattr(reg, "v1_snapshot_sha256", "") or "").encode("utf-8"))
+    h.update(b"\0")
+    h.update(str(getattr(reg, "version", "") or "").encode("utf-8"))
+    h.update(b"\0")
+    h.update(b"py\0" + str(sys.version).encode("utf-8") + b"\0" + str(platform.python_version()).encode("utf-8"))
+    h.update(b"\0yaml\0" + str(getattr(yaml, "__version__", "")).encode("utf-8"))
+    h.update(b"\0js\0" + str(jsonschema.__dict__.get("__version__", "")).encode("utf-8"))
+    for pkg_name in ("PyYAML", "jsonschema", "referencing"):
+        try:
+            pkg_ver = importlib.metadata.version(pkg_name)
+        except importlib.metadata.PackageNotFoundError:
+            pkg_ver = ""
+        h.update(b"\0pkg\0" + pkg_name.encode("utf-8") + b"\0" + str(pkg_ver).encode("utf-8"))
+    h.update(b"\0")
+    seed_terms = getattr(reg, "_seed", None)
+    if isinstance(seed_terms, dict):
+        h.update(json.dumps(seed_terms, sort_keys=True, separators=(",", ":"), default=str).encode("utf-8"))
+    relations = getattr(reg, "relations", None)
+    if isinstance(relations, list):
+        h.update(json.dumps(relations, sort_keys=True, separators=(",", ":"), default=str).encode("utf-8"))
+    _hash_tree_files(h, repo / "schema", ".json")
+    seed_yaml = repo / "registry" / "seed_terms.yaml"
+    if seed_yaml.is_symlink():
+        raise ValueError(f"refusing symbolic link: {seed_yaml}")
+    if seed_yaml.is_file():
+        raw = seed_yaml.read_bytes()
+        h.update(b"seed\0" + str(len(raw)).encode("ascii") + b"\0")
+        h.update(raw)
+    for rel_mod in _ENTRY_CACHE_MODULES:
+        mod_path = repo / rel_mod
+        if mod_path.is_symlink():
+            raise ValueError(f"refusing symbolic link: {mod_path}")
+        if mod_path.is_file():
+            raw = mod_path.read_bytes()
+            h.update(b"mod\0" + rel_mod.encode("utf-8") + b"\0" + str(len(raw)).encode("ascii") + b"\0")
+            h.update(raw)
+    return h.hexdigest()
+
+
+def _entry_cache_key(env_digest: str, rel_dir: str, entry_dir: Path) -> str | None:
+    if entry_dir.is_symlink():
+        return None
+    h = hashlib.sha256()
+    h.update(env_digest.encode("ascii"))
+    h.update(b"\0" + os.fsencode(rel_dir) + b"\0")
+    for fname in _ENTRY_CACHE_YAML_NAMES:
+        fpath = entry_dir / fname
+        if fpath.is_symlink():
+            return None
+        if fpath.is_file():
+            raw = fpath.read_bytes()
+            h.update(b"1\0" + fname.encode("ascii") + b"\0" + str(len(raw)).encode("ascii") + b"\0")
+            h.update(raw)
+        elif fpath.exists():
+            return None
+        else:
+            h.update(b"0\0" + fname.encode("ascii") + b"\0")
+    return h.hexdigest()
+
+
+def _read_entry_cache(cache_path: Path, cache_file: Path, expected_key: str) -> str | None:
+    """Return cached entry format kind ('v02' or 'v01') only for an intact validation receipt; never returns content."""
+    shard_dir = cache_file.parent
+    if cache_path.is_symlink() or shard_dir.is_symlink() or cache_file.is_symlink() or not cache_file.is_file():
+        return None
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+    try:
+        fd = os.open(cache_file, flags)
+        with os.fdopen(fd, "r", encoding="utf-8") as fh:
+            payload = json.load(fh)
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return None
+    if not isinstance(payload, dict):
+        return None
+    if (
+        payload.get("version") != _ENTRY_CACHE_VERSION
+        or payload.get("key") != expected_key
+        or payload.get("status") != "valid"
+    ):
+        return None
+    kind = payload.get("kind")
+    if kind in ("v02", "v01"):
+        return kind
+    return None
+
+
+def _write_entry_cache(cache_path: Path, cache_file: Path, key: str, kind: str) -> None:
+    if cache_path.is_symlink():
+        raise ValueError(f"cache_dir must not be a symbolic link: {cache_path}")
+    shard_dir = cache_file.parent
+    if shard_dir.is_symlink():
+        raise ValueError(f"refusing symbolic link cache subdirectory {shard_dir}")
+    shard_dir.mkdir(parents=True, exist_ok=True)
+    if cache_file.is_symlink():
+        raise ValueError(f"refusing symbolic link cache file {cache_file}")
+    serializable = {
+        "version": _ENTRY_CACHE_VERSION,
+        "key": key,
+        "kind": kind,
+        "status": "valid",
+    }
+    encoded = json.dumps(serializable, ensure_ascii=True, separators=(",", ":"), allow_nan=False)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{key[:8]}_", suffix=".tmp", dir=shard_dir)
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(encoded)
+        os.replace(tmp_path, cache_file)
+    except Exception:
+        tmp_path.unlink(missing_ok=True)
+        raise
 
 
 def _paper_id_from_doc(doc: Any, fallback: str) -> str:
@@ -2513,6 +2726,7 @@ def _load_site_entries(
     papers_root: Path,
     reg: Registry,
     preloaded_papers: dict[Path, Any] | None = None,
+    cache_dir: str | Path | None = None,
 ) -> dict[str, Any]:
     """Load stored entries under ``papers_root`` with per-entry validation isolation.
 
@@ -2528,6 +2742,16 @@ def _load_site_entries(
         raise FileNotFoundError(f"no paper.yaml under {papers_root}")
 
     repo = find_repo_root()
+    cache_path: Path | None = None
+    env_digest: str | None = None
+    used_cache_keys: set[str] = set()
+    if cache_dir is not None:
+        cache_path = Path(cache_dir)
+        if cache_path.is_symlink():
+            raise ValueError(f"cache_dir must not be a symbolic link: {cache_path}")
+        cache_path.mkdir(parents=True, exist_ok=True)
+        env_digest = _entry_cache_env_digest(repo, reg)
+
     view_entries: list[dict[str, Any]] = []
     paper_docs: dict[str, dict[str, Any]] = {}
     v02_entries: list[dict[str, Any]] = []
@@ -2538,6 +2762,15 @@ def _load_site_entries(
 
     for entry_dir in entry_dirs:
         rel_dir = entry_dir.relative_to(papers_root).as_posix() if entry_dir != papers_root else entry_dir.name
+        cache_key: str | None = None
+        cache_file: Path | None = None
+        cached_kind: str | None = None
+        if cache_path is not None and env_digest is not None:
+            cache_key = _entry_cache_key(env_digest, rel_dir, entry_dir)
+            if cache_key is not None:
+                cache_file = cache_path / cache_key[:2] / f"{cache_key}.json"
+                cached_kind = _read_entry_cache(cache_path, cache_file, cache_key)
+
         paper_yaml = entry_dir / "paper.yaml"
         paper_doc: Any = _UNSET
         if not paper_yaml.is_symlink() and paper_yaml.is_file():
@@ -2551,6 +2784,7 @@ def _load_site_entries(
                     paper_doc = _UNSET
         paper_id = _paper_id_from_doc(paper_doc, entry_dir.name)
         stage = "load"
+        entry_cache_pending: tuple[Path, str, str] | None = None
         try:
             if paper_yaml.is_symlink():
                 raise ValueError(f"{paper_yaml} is a symbolic link, not a regular file")
@@ -2562,21 +2796,29 @@ def _load_site_entries(
                 fpath = entry_dir / f"{name}.yaml"
                 if fpath.is_symlink():
                     raise ValueError(f"{fpath} is a symbolic link, not a regular file")
-            if version in CURRENT_VERSIONS:
-                read_doc = read_entry(entry_dir, reg, repo, paper_doc=paper_doc)
+            is_v02 = version in CURRENT_VERSIONS
+            skip_validation = (cached_kind == "v02" and is_v02) or (cached_kind == "v01" and not is_v02)
+            if is_v02:
+                read_doc = read_entry(entry_dir, reg, repo, paper_doc=paper_doc, skip_validation=skip_validation)
                 _entry_contributor_key({"dir": str(entry_dir), "paper_id": read_doc["paper_id"], "paper": read_doc["paper"]})
                 view_doc = view_from_entry(read_doc)
                 view_entries.append(view_doc)
                 v02_entries.append(read_doc)
                 paper_docs[read_doc["paper_id"]] = read_doc["paper"]
+                loaded_kind = "v02"
             else:
-                view_doc, paper_doc = load_v01_entry(entry_dir, repo)
-                _entry_contributor_key({"dir": str(entry_dir), "paper_id": view_doc["paper_id"], "paper": paper_doc})
+                view_doc, loaded_paper_doc = load_v01_entry(entry_dir, repo, skip_validation=skip_validation)
+                _entry_contributor_key({"dir": str(entry_dir), "paper_id": view_doc["paper_id"], "paper": loaded_paper_doc})
                 view_entries.append(view_doc)
-                paper_docs[view_doc["paper_id"]] = paper_doc
+                paper_docs[view_doc["paper_id"]] = loaded_paper_doc
                 left_out += [{"paper_id": view_doc["paper_id"], "claim_id": c["claim_id"], "reason": V01_LEFT_OUT}
                              for c in view_doc["claims"]]
                 n_v01 += 1
+                loaded_kind = "v01"
+            if skip_validation and cache_key is not None:
+                used_cache_keys.add(cache_key)
+            elif cache_file is not None and cache_key is not None:
+                entry_cache_pending = (cache_file, cache_key, loaded_kind)
         except _ENTRY_LOAD_ERRORS as exc:
             if first_exc is None:
                 first_exc = exc
@@ -2586,12 +2828,30 @@ def _load_site_entries(
                 "stage": stage,
                 "reason": str(exc) or type(exc).__name__,
             })
+        if cache_path is not None and entry_cache_pending is not None:
+            pending_file, pending_key, pending_kind = entry_cache_pending
+            try:
+                _write_entry_cache(cache_path, pending_file, pending_key, pending_kind)
+                used_cache_keys.add(pending_key)
+            except (OSError, ValueError, UnicodeEncodeError) as exc:
+                sys.stderr.write(
+                    f"warning: skipping entry cache write for {paper_id}: {type(exc).__name__}\n"
+                )
 
     if not view_entries:
         if len(excluded_entries) == 1 and first_exc is not None:
             raise first_exc
         summary = "; ".join(f"{x['paper_id']} ({x['reason']})" for x in excluded_entries)
         raise ValueError(f"all {len(excluded_entries)} stored entries under {papers_root} failed validation: {summary}")
+
+    if cache_path is not None and used_cache_keys:
+        for shard in cache_path.iterdir():
+            if shard.is_symlink() or not shard.is_dir() or len(shard.name) != 2:
+                continue
+            for item in shard.iterdir():
+                if not item.is_symlink() and item.is_file() and _ENTRY_CACHE_FILE_RE.fullmatch(item.name):
+                    if item.stem not in used_cache_keys:
+                        item.unlink(missing_ok=True)
 
     check_unique_paper_ids([e["paper_id"] for e in view_entries], papers_root)
     return {
@@ -2673,7 +2933,8 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
                      github_repo: str = "Harlan144/Agents4Bio",
                      release_tag: str = "map-latest",
                      repo_root: str | Path | None = None,
-                     only_dirs: set[Path] | None = None) -> dict[str, Any]:
+                     only_dirs: set[Path] | None = None,
+                     cache_dir: str | Path | None = None) -> dict[str, Any]:
     """Write one JSON file of site_data per disease, claims_map.json, points.json, exclusions.csv and index.json
     listing them, into out_dir. Nothing is written unless every disease passes the checks.
 
@@ -2688,7 +2949,7 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
         raise FileNotFoundError(f"papers root {papers_path} not found")
     preloaded_papers = _refuse_demo(papers_path)
     reg = reg or Registry.load()
-    loaded = _load_site_entries(papers_path, reg, preloaded_papers=preloaded_papers)
+    loaded = _load_site_entries(papers_path, reg, preloaded_papers=preloaded_papers, cache_dir=cache_dir)
     pages = list(disease_data(
         disease_ids, papers_path, views_dir, include_share_alike, reg, _loaded=loaded, _demo_checked=True
     ))

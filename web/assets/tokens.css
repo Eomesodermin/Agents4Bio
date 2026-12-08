@@ -84,6 +84,22 @@
   --brand-emerald: #10B981;
   --coral-fg: #B84227;
   --coral-bg: #FDF2EF;
+  --map-kind-gene: #1E7A76;
+  --map-kind-disease: #D9482B;
+  --map-kind-drug: #7C3AED;
+  --map-kind-outcome: #2563EB;
+  --map-kind-cell: #D97706;
+  --map-kind-other: #64748B;
+  --map-edge-claim: rgba(75, 87, 101, 0.55);
+  --map-edge-conflict: #B91C1C;
+  --dark-map-kind-gene: #5EEAD4;
+  --dark-map-kind-disease: #F47A5D;
+  --dark-map-kind-drug: #C084FC;
+  --dark-map-kind-outcome: #60A5FA;
+  --dark-map-kind-cell: #FBBF24;
+  --dark-map-kind-other: #9BA6B2;
+  --dark-map-edge-claim: rgba(136, 153, 170, 0.55);
+  --dark-map-edge-conflict: #F87171;
 
   --surface-elevation: 0 1px 3px rgba(11, 12, 16, 0.06), 0 1px 2px rgba(11, 12, 16, 0.04);
   --surface-hover-elevation: 0 8px 24px rgba(11, 12, 16, 0.09);
@@ -157,6 +173,14 @@
   --coral-accent: var(--dark-coral-accent);
   --coral-fg: var(--dark-coral-fg);
   --coral-bg: var(--dark-coral-bg);
+  --map-kind-gene: var(--dark-map-kind-gene);
+  --map-kind-disease: var(--dark-map-kind-disease);
+  --map-kind-drug: var(--dark-map-kind-drug);
+  --map-kind-outcome: var(--dark-map-kind-outcome);
+  --map-kind-cell: var(--dark-map-kind-cell);
+  --map-kind-other: var(--dark-map-kind-other);
+  --map-edge-claim: var(--dark-map-edge-claim);
+  --map-edge-conflict: var(--dark-map-edge-conflict);
 
   --surface-elevation: var(--dark-elevation);
   --surface-hover-elevation: var(--dark-hover-elevation);
@@ -206,6 +230,14 @@
     --coral-accent: var(--dark-coral-accent);
     --coral-fg: var(--dark-coral-fg);
     --coral-bg: var(--dark-coral-bg);
+    --map-kind-gene: var(--dark-map-kind-gene);
+    --map-kind-disease: var(--dark-map-kind-disease);
+    --map-kind-drug: var(--dark-map-kind-drug);
+    --map-kind-outcome: var(--dark-map-kind-outcome);
+    --map-kind-cell: var(--dark-map-kind-cell);
+    --map-kind-other: var(--dark-map-kind-other);
+    --map-edge-claim: var(--dark-map-edge-claim);
+    --map-edge-conflict: var(--dark-map-edge-conflict);
 
     --surface-elevation: var(--dark-elevation);
     --surface-hover-elevation: var(--dark-hover-elevation);

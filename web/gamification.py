@@ -1381,7 +1381,7 @@ def render_contributor_insights_section(
     blocks = []
     if insights_rec.get("tensions"):
         blocks.append(
-            f'<div class="insights-group"><h3>Directions differ across papers ({t_cnt:,})</h3>'
+            f'<div class="insights-group"><h3>Directions differ (declared, not reviewed) ({t_cnt:,})</h3>'
             f'<ul class="insights-list">{_render_insight_items(insights_rec["tensions"])}</ul></div>'
         )
     if insights_rec.get("corroborated"):
@@ -1431,7 +1431,7 @@ def render_notable_cross_paper_section(global_insights: dict[str, Any] | None) -
     blocks = []
     if global_insights.get("tensions"):
         blocks.append(
-            f'<div class="insights-group"><h3>Directions differ across papers ({t_cnt:,})</h3>'
+            f'<div class="insights-group"><h3>Directions differ (declared, not reviewed) ({t_cnt:,})</h3>'
             f'<ul class="insights-list">{_render_insight_items(global_insights["tensions"], max_items=5)}</ul></div>'
         )
     if global_insights.get("corroborated"):

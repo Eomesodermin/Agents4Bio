@@ -169,7 +169,7 @@ def test_cross_paper_insights_classification_escaping_and_peers() -> None:
     assert 'id="cross-paper-insights"' in prof_html
     assert "Cross-paper link overlap" in prof_html
     assert "declared claims, not yet reviewed" in prof_html
-    assert "Directions differ across papers (1)" in prof_html
+    assert "Directions differ (declared, not reviewed) (1)" in prof_html
     assert "Mapped by 2+ papers (3)" in prof_html
     assert "Single-paper links (1)" in prof_html
     assert "<script>" not in prof_html
@@ -356,7 +356,7 @@ def test_cross_paper_insights_render_on_profile_and_points_only(tmp_path: Path) 
     alice_html = (site_dir / "contributors" / "insight_alice" / "index.html").read_text(encoding="utf-8")
     assert 'id="cross-paper-insights"' in alice_html
     assert "Cross-paper link overlap" in alice_html
-    assert "Directions differ across papers (1)" in alice_html
+    assert "Directions differ (declared, not reviewed) (1)" in alice_html
     assert "Mapped by 2+ papers (2)" in alice_html
     assert "Single-paper links (1)" in alice_html
     assert 'class="contrib-rank-badge is-domain-lead">Domain Lead:' in alice_html

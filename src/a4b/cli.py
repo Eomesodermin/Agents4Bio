@@ -220,6 +220,7 @@ def main(argv: list[str] | None = None) -> int:
     p_ex.add_argument("--release-dir", default=None, help="Optional output folder for a4b_map.sqlite release bundle")
     p_ex.add_argument("--github-repo", default="Harlan144/Agents4Bio", help="GitHub OWNER/REPO for release download URL")
     p_ex.add_argument("--release-tag", default="map-latest", help="GitHub release tag for a4b_map.sqlite")
+    p_ex.add_argument("--cache-dir", default=None, help="Optional content-addressed directory for cached validated entries")
 
     p_ms = sub.add_parser("build-map-sqlite", help="Build a4b_map.sqlite release bundle from exported site data")
     p_ms.add_argument("--export-dir", required=True, help="folder written by export-site-data")
@@ -573,6 +574,7 @@ def _dispatch(args: argparse.Namespace) -> int:
             release_dir=args.release_dir,
             github_repo=args.github_repo,
             release_tag=args.release_tag,
+            cache_dir=args.cache_dir,
         )
         print(json.dumps(summary, indent=2))
         return 0

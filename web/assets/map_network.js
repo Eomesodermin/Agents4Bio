@@ -1,0 +1,1101 @@
+/* Agents for Biology - Interactive 2D Claims Network Canvas & Side Inspector (Zero Dependencies) */
+(function () {
+  'use strict';
+
+  var CONTROL_RE = /[\u0000-\u001F\u007F-\u009F\u00AD\u200B-\u200F\u2028-\u202E\u2060-\u2069\u061C\uFEFF]+/g;
+  var KIND_LABELS = {
+    gene: 'Gene',
+    disease: 'Disease',
+    drug_or_perturbation: 'Drug / perturbation',
+    measured_outcome: 'Measured outcome',
+    cell_type: 'Cell type',
+    tissue: 'Tissue',
+    gene_set: 'Gene set',
+    other: 'Other'
+  };
+  var KIND_GROUPS = {
+    gene: 'gene',
+    disease: 'disease',
+    drug_or_perturbation: 'drug',
+    measured_outcome: 'outcome',
+    cell_type: 'cell_tissue',
+    tissue: 'cell_tissue',
+    gene_set: 'other',
+    other: 'other'
+  };
+  var DIR_META = [
+    { text: '+ increase', cls: 'is-pos' },
+    { text: '- decrease', cls: 'is-neg' },
+    { text: '0 no change', cls: 'is-null' },
+    { text: 'mixed / other', cls: 'is-mixed' }
+  ];
+
+  function isDarkTheme() {
+    var explicit = document.documentElement && document.documentElement.dataset ? document.documentElement.dataset.theme : '';
+    if (explicit === 'dark') return true;
+    if (explicit === 'light') return false;
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+
+  function themePalette(dark) {
+    if (dark) {
+      return {
+        bg: '#151B22',
+        grid: 'rgba(197, 198, 199, 0.06)',
+        edgeStrong: '#66FCF1',
+        edgeQuiet: 'rgba(136, 153, 170, 0.34)',
+        edgeHighlight: '#66FCF1',
+        edgeConflict: '#F87171',
+        ring: '#F2F5F7',
+        halo: 'rgba(102, 252, 241, 0.28)',
+        label: '#F2F5F7',
+        labelMuted: '#9BA6B2',
+        labelHalo: 'rgba(21, 27, 34, 0.90)',
+        kinds: {
+          gene: '#5EEAD4',
+          disease: '#F47A5D',
+          drug: '#C084FC',
+          outcome: '#60A5FA',
+          cell_tissue: '#FBBF24',
+          other: '#9BA6B2'
+        }
+      };
+    }
+    return {
+      bg: '#F1F5F8',
+      grid: 'rgba(17, 24, 32, 0.05)',
+      edgeStrong: '#1E7A76',
+      edgeQuiet: 'rgba(75, 87, 101, 0.28)',
+      edgeHighlight: '#145B58',
+      edgeConflict: '#B91C1C',
+      ring: '#111820',
+      halo: 'rgba(30, 122, 118, 0.22)',
+      label: '#111820',
+      labelMuted: '#4B5765',
+      labelHalo: 'rgba(241, 245, 248, 0.92)',
+      kinds: {
+        gene: '#1E7A76',
+        disease: '#D9482B',
+        drug: '#7C3AED',
+        outcome: '#2563EB',
+        cell_tissue: '#D97706',
+        other: '#64748B'
+      }
+    };
+  }
+
+  function cleanTopic(raw) {
+    if (typeof raw !== 'string') return '';
+    var cleaned = raw.replace(CONTROL_RE, ' ').replace(/\s+/g, ' ').trim();
+    if (!cleaned) return '';
+    return Array.from(cleaned).slice(0, 120).join('').trim();
+  }
+
+  function shellSingleQuote(text) {
+    return "'" + String(text).replace(/'/g, "'\"'\"'") + "'";
+  }
+
+  function buildAgentPrompt(siteUrl, label) {
+    var base = String(siteUrl || 'https://agents4bio.com').replace(/\/+$/, '');
+    var topic = cleanTopic(label) || 'biological claims';
+    return 'Read ' + base + '/join.txt and follow it. To choose papers, run: a4b find-papers -- ' + shellSingleQuote(topic);
+  }
+
+  function clearEl(el) {
+    while (el && el.firstChild) {
+      el.removeChild(el.firstChild);
+    }
+  }
+
+  function mk(tag, cls, text) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text !== undefined && text !== null) el.textContent = String(text);
+    return el;
+  }
+
+  function formatCount(n, singular, plural) {
+    return n.toLocaleString() + ' ' + (n === 1 ? singular : (plural || singular + 's'));
+  }
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : (v > hi ? hi : v);
+  }
+
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function initStage(stage) {
+    var canvas = stage.querySelector('[data-map-canvas]');
+    var inspector = stage.querySelector('[data-map-inspector]');
+    var searchInput = stage.querySelector('[data-map-search]');
+    var searchResults = stage.querySelector('[data-map-search-results]');
+    var statusEl = stage.querySelector('[data-map-status]');
+    var tooltip = stage.querySelector('[data-map-tooltip]');
+    var filterBtns = Array.prototype.slice.call(stage.querySelectorAll('[data-map-filter]'));
+    var kindBtns = Array.prototype.slice.call(stage.querySelectorAll('[data-map-kind-toggle]'));
+    var zoomBtns = Array.prototype.slice.call(stage.querySelectorAll('[data-map-zoom]'));
+    var staticFallback = stage.querySelector('[data-map-static-fallback]');
+    var graphSrc = stage.getAttribute('data-graph-src') || 'graph.json';
+    var siteUrl = stage.getAttribute('data-site-url') || 'https://agents4bio.com';
+    var canvasActive = false;
+
+    var state = {
+      loaded: false,
+      meta: null,
+      nodes: [],
+      links: [],
+      adj: [],
+      compSizes: {},
+      filterMode: 'all',
+      hiddenGroups: {},
+      visibleMask: [],
+      selectedIdx: -1,
+      hoverIdx: -1,
+      neighborSet: {},
+      camX: 0,
+      camY: 0,
+      zoom: 1,
+      width: 640,
+      height: 520,
+      dpr: 1,
+      boundMinX: -100,
+      boundMaxX: 100,
+      boundMinY: -100,
+      boundMaxY: 100,
+      animRaf: 0,
+      drawPending: false
+    };
+
+    var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+
+    function nodeGroup(nd) {
+      return KIND_GROUPS[nd.kind] || 'other';
+    }
+
+    function nodeColor(nd, palette) {
+      return palette.kinds[nodeGroup(nd)] || palette.kinds.other;
+    }
+
+    function nodeRadius(nd) {
+      return 3.2 + Math.min(9.8, 2.4 * Math.log(1 + Math.max(1, nd.deg)) + 1.2 * Math.log(1 + Math.max(1, nd.nPapers)));
+    }
+
+    function recomputeVisibility() {
+      var mask = new Array(state.nodes.length);
+      var visibleCount = 0;
+      for (var i = 0; i < state.nodes.length; i++) {
+        var nd = state.nodes[i];
+        var ok = !state.hiddenGroups[nodeGroup(nd)];
+        if (ok && state.filterMode === 'resolved') ok = !!nd.hasReg;
+        else if (ok && state.filterMode === 'hubs') ok = nd.nPapers >= 2;
+        else if (ok && state.filterMode === 'clusters') ok = (state.compSizes[nd.comp] || 0) >= 5;
+        mask[i] = ok;
+        if (ok) visibleCount++;
+      }
+      state.visibleMask = mask;
+      if (state.selectedIdx >= 0 && !mask[state.selectedIdx]) {
+        selectNode(-1, { skipFocus: true });
+      }
+      updateStatusLine(visibleCount);
+    }
+
+    function updateStatusLine(visibleCount) {
+      if (!statusEl) return;
+      if (!state.loaded) {
+        statusEl.textContent = 'Loading network\u2026';
+        return;
+      }
+      if (!state.nodes.length) {
+        statusEl.textContent = '0 nodes \u00b7 0 links (no connected links yet)';
+        return;
+      }
+      var nShown = visibleCount !== undefined ? visibleCount : state.nodes.length;
+      var visLinks = 0;
+      for (var i = 0; i < state.links.length; i++) {
+        var lk = state.links[i];
+        if (state.visibleMask[lk.src] && state.visibleMask[lk.tgt]) visLinks++;
+      }
+      var visComps = Object.create(null);
+      for (var j = 0; j < state.nodes.length; j++) {
+        if (state.visibleMask[j]) visComps[state.nodes[j].comp] = true;
+      }
+      var nComps = Object.keys(visComps).length;
+      var line =
+        formatCount(nShown, 'node') +
+        ' visible \u00b7 ' +
+        formatCount(visLinks, 'link') +
+        ' \u00b7 ' +
+        formatCount(nComps, 'cluster');
+      if (state.meta && state.meta.truncated) {
+        var totN = Number(state.meta.total_nodes || state.nodes.length);
+        var totL = Number(state.meta.total_links || state.links.length);
+        line +=
+          ' (' +
+          state.nodes.length.toLocaleString() +
+          ' of ' +
+          totN.toLocaleString() +
+          ' nodes, ' +
+          state.links.length.toLocaleString() +
+          ' of ' +
+          totL.toLocaleString() +
+          ' links shown)';
+      }
+      statusEl.textContent = line;
+    }
+
+    function computeBounds(indices) {
+      if (!indices.length) {
+        return { minX: -100, maxX: 100, minY: -100, maxY: 100 };
+      }
+      var minX = Infinity;
+      var maxX = -Infinity;
+      var minY = Infinity;
+      var maxY = -Infinity;
+      for (var i = 0; i < indices.length; i++) {
+        var nd = state.nodes[indices[i]];
+        if (nd.x < minX) minX = nd.x;
+        if (nd.x > maxX) maxX = nd.x;
+        if (nd.y < minY) minY = nd.y;
+        if (nd.y > maxY) maxY = nd.y;
+      }
+      return { minX: minX, maxX: maxX, minY: minY, maxY: maxY };
+    }
+
+    function fitIndices(indices, immediate) {
+      var b = computeBounds(indices);
+      var spanX = Math.max(80, b.maxX - b.minX + 80);
+      var spanY = Math.max(80, b.maxY - b.minY + 80);
+      var zx = (state.width * 0.88) / spanX;
+      var zy = (state.height * 0.86) / spanY;
+      var targetZoom = clamp(Math.min(zx, zy), 0.14, 4.5);
+      var targetX = 0.5 * (b.minX + b.maxX);
+      var targetY = 0.5 * (b.minY + b.maxY);
+      animateCamera(targetX, targetY, targetZoom, immediate);
+    }
+
+    function fitAll(immediate) {
+      var idxs = [];
+      for (var i = 0; i < state.nodes.length; i++) {
+        if (state.visibleMask[i]) idxs.push(i);
+      }
+      if (!idxs.length) {
+        for (var j = 0; j < state.nodes.length; j++) idxs.push(j);
+      }
+      fitIndices(idxs, immediate);
+    }
+
+    function fitLargestCluster() {
+      var bestComp = 0;
+      var bestSize = -1;
+      Object.keys(state.compSizes).forEach(function (cid) {
+        var sz = state.compSizes[cid];
+        if (sz > bestSize) {
+          bestSize = sz;
+          bestComp = Number(cid);
+        }
+      });
+      var idxs = [];
+      for (var i = 0; i < state.nodes.length; i++) {
+        if (state.nodes[i].comp === bestComp && state.visibleMask[i]) idxs.push(i);
+      }
+      if (!idxs.length) {
+        for (var j = 0; j < state.nodes.length; j++) {
+          if (state.nodes[j].comp === bestComp) idxs.push(j);
+        }
+      }
+      fitIndices(idxs, false);
+    }
+
+    function animateCamera(tx, ty, tzoom, immediate) {
+      if (state.animRaf && typeof cancelAnimationFrame === 'function') {
+        cancelAnimationFrame(state.animRaf);
+        state.animRaf = 0;
+      }
+      if (immediate || prefersReducedMotion() || typeof requestAnimationFrame !== 'function') {
+        state.camX = tx;
+        state.camY = ty;
+        state.zoom = clamp(tzoom, 0.12, 10);
+        scheduleDraw();
+        return;
+      }
+      var sx = state.camX;
+      var sy = state.camY;
+      var sz = state.zoom;
+      var start = Date.now();
+      var dur = 260;
+      function step() {
+        var elapsed = Date.now() - start;
+        var p = elapsed >= dur ? 1 : (1 - Math.pow(1 - elapsed / dur, 3));
+        state.camX = sx + (tx - sx) * p;
+        state.camY = sy + (ty - sy) * p;
+        state.zoom = sz + (clamp(tzoom, 0.12, 10) - sz) * p;
+        draw();
+        if (p < 1) {
+          state.animRaf = requestAnimationFrame(step);
+        } else {
+          state.animRaf = 0;
+        }
+      }
+      state.animRaf = requestAnimationFrame(step);
+    }
+
+    function worldToScreen(wx, wy) {
+      return {
+        x: (wx - state.camX) * state.zoom + state.width * 0.5,
+        y: (wy - state.camY) * state.zoom + state.height * 0.5
+      };
+    }
+
+    function screenToWorld(sx, sy) {
+      return {
+        x: (sx - state.width * 0.5) / state.zoom + state.camX,
+        y: (sy - state.height * 0.5) / state.zoom + state.camY
+      };
+    }
+
+    function scheduleDraw() {
+      if (!ctx || state.drawPending) return;
+      if (typeof requestAnimationFrame !== 'function') {
+        draw();
+        return;
+      }
+      state.drawPending = true;
+      requestAnimationFrame(function () {
+        state.drawPending = false;
+        draw();
+      });
+    }
+
+    function resizeCanvas() {
+      if (!canvas) return;
+      var wrap = canvas.parentElement;
+      var w = (wrap && wrap.clientWidth) ? wrap.clientWidth : 640;
+      var h = (wrap && wrap.clientHeight) ? wrap.clientHeight : 520;
+      if (w < 120) w = 640;
+      if (h < 180) h = 520;
+      state.width = w;
+      state.height = h;
+      state.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(w * state.dpr);
+      canvas.height = Math.round(h * state.dpr);
+      if (canvas.style) {
+        canvas.style.width = w + 'px';
+        canvas.style.height = h + 'px';
+      }
+      scheduleDraw();
+    }
+
+    function drawArrowhead(x1, y1, x2, y2, nodeR, size) {
+      var dx = x2 - x1;
+      var dy = y2 - y1;
+      var len = Math.hypot(dx, dy);
+      if (len < nodeR + size + 4) return;
+      var ux = dx / len;
+      var uy = dy / len;
+      var tipX = x2 - ux * (nodeR + 2);
+      var tipY = y2 - uy * (nodeR + 2);
+      var baseX = tipX - ux * size;
+      var baseY = tipY - uy * size;
+      var px = -uy * (size * 0.52);
+      var py = ux * (size * 0.52);
+      ctx.beginPath();
+      ctx.moveTo(tipX, tipY);
+      ctx.lineTo(baseX + px, baseY + py);
+      ctx.lineTo(baseX - px, baseY - py);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function draw() {
+      if (!ctx) return;
+      var dark = isDarkTheme();
+      var palette = themePalette(dark);
+      var w = state.width;
+      var h = state.height;
+
+      ctx.save();
+      ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+      ctx.fillStyle = palette.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      if (!state.nodes.length) {
+        ctx.restore();
+        return;
+      }
+
+      var hasSel = state.selectedIdx >= 0;
+      var mask = state.visibleMask;
+      var showArrowsAll = state.zoom >= 1.15;
+
+      // Pass 1: Background edges
+      ctx.lineCap = 'round';
+      for (var i = 0; i < state.links.length; i++) {
+        var lk = state.links[i];
+        if (!mask[lk.src] || !mask[lk.tgt]) continue;
+        var isSelEdge = hasSel && (lk.src === state.selectedIdx || lk.tgt === state.selectedIdx);
+        if (isSelEdge) continue;
+
+        var n1 = state.nodes[lk.src];
+        var n2 = state.nodes[lk.tgt];
+        var p1 = worldToScreen(n1.x, n1.y);
+        var p2 = worldToScreen(n2.x, n2.y);
+        if (Math.max(p1.x, p2.x) < -40 || Math.min(p1.x, p2.x) > w + 40 || Math.max(p1.y, p2.y) < -40 || Math.min(p1.y, p2.y) > h + 40) {
+          continue;
+        }
+        ctx.globalAlpha = hasSel ? 0.14 : (lk.status === 1 ? 0.85 : 0.55);
+        ctx.lineWidth = lk.status === 1 ? clamp(1.8 * Math.sqrt(state.zoom), 1.4, 3.0) : clamp(0.9 * Math.sqrt(state.zoom), 0.7, 1.5);
+        if (lk.agree === 0) {
+          ctx.strokeStyle = palette.edgeConflict;
+        } else if (lk.status === 1) {
+          ctx.strokeStyle = palette.edgeStrong;
+        } else {
+          ctx.strokeStyle = palette.edgeQuiet;
+        }
+        if (ctx.setLineDash) {
+          ctx.setLineDash(lk.directed === 0 ? [5, 4] : []);
+        }
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+
+        if (showArrowsAll && lk.directed === 1 && !hasSel) {
+          ctx.fillStyle = ctx.strokeStyle;
+          drawArrowhead(p1.x, p1.y, p2.x, p2.y, nodeRadius(n2) * clamp(Math.sqrt(state.zoom), 0.75, 1.5), 5.5);
+        }
+      }
+
+      // Pass 2: Highlighted 1-hop edges for selected node
+      if (hasSel) {
+        for (var j = 0; j < state.links.length; j++) {
+          var hl = state.links[j];
+          if (!mask[hl.src] || !mask[hl.tgt]) continue;
+          if (hl.src !== state.selectedIdx && hl.tgt !== state.selectedIdx) continue;
+          var sn1 = state.nodes[hl.src];
+          var sn2 = state.nodes[hl.tgt];
+          var sp1 = worldToScreen(sn1.x, sn1.y);
+          var sp2 = worldToScreen(sn2.x, sn2.y);
+          ctx.globalAlpha = 0.95;
+          ctx.lineWidth = hl.status === 1 ? 2.8 : 1.7;
+          ctx.strokeStyle = hl.agree === 0 ? palette.edgeConflict : palette.edgeHighlight;
+          if (ctx.setLineDash) {
+            ctx.setLineDash(hl.directed === 0 ? [5, 4] : []);
+          }
+          ctx.beginPath();
+          ctx.moveTo(sp1.x, sp1.y);
+          ctx.lineTo(sp2.x, sp2.y);
+          ctx.stroke();
+
+          if (hl.directed === 1) {
+            ctx.fillStyle = ctx.strokeStyle;
+            drawArrowhead(sp1.x, sp1.y, sp2.x, sp2.y, nodeRadius(sn2) * clamp(Math.sqrt(state.zoom), 0.75, 1.6), 7);
+          }
+        }
+      }
+      if (ctx.setLineDash) ctx.setLineDash([]);
+
+      // Pass 3: Nodes
+      var radiusScale = clamp(Math.pow(state.zoom, 0.35), 0.75, 1.65);
+      for (var k = 0; k < state.nodes.length; k++) {
+        if (!mask[k]) continue;
+        var nd = state.nodes[k];
+        var pt = worldToScreen(nd.x, nd.y);
+        if (pt.x < -30 || pt.x > w + 30 || pt.y < -30 || pt.y > h + 30) continue;
+
+        var isSel = k === state.selectedIdx;
+        var isHover = k === state.hoverIdx;
+        var isNeighbor = hasSel && !!state.neighborSet[k];
+        var r = nodeRadius(nd) * radiusScale;
+
+        ctx.globalAlpha = hasSel && !isSel && !isNeighbor ? 0.14 : 0.96;
+
+        if (nd.nPapers >= 2 || isSel) {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, r + 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = palette.halo;
+          ctx.fill();
+        }
+
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = nodeColor(nd, palette);
+        ctx.fill();
+
+        if (isSel || isHover || isNeighbor) {
+          ctx.lineWidth = isSel ? 2.4 : 1.6;
+          ctx.strokeStyle = palette.ring;
+          ctx.stroke();
+        }
+      }
+
+      // Pass 4: Collision-free progressive labels
+      var labelBudget = state.zoom < 0.65 ? 18 : (state.zoom < 1.3 ? 38 : (state.zoom < 2.2 ? 75 : 140));
+      var placedBoxes = [];
+      var labelsDrawn = 0;
+
+      function tryLabel(idx, priority) {
+        var nd = state.nodes[idx];
+        var pt = worldToScreen(nd.x, nd.y);
+        if (pt.x < 10 || pt.x > w - 10 || pt.y < 14 || pt.y > h - 10) return false;
+        var r = nodeRadius(nd) * radiusScale;
+        var fontSize = idx === state.selectedIdx ? 12.5 : (nd.nPapers >= 2 ? 11.5 : 10.5);
+        ctx.font = (idx === state.selectedIdx || nd.nPapers >= 2 ? '600 ' : '500 ') + fontSize + 'px Inter, system-ui, sans-serif';
+        var txt = nd.label.length > 26 ? nd.label.slice(0, 24) + '\u2026' : nd.label;
+        var tw = ctx.measureText ? ctx.measureText(txt).width : txt.length * 6.5;
+        var lx = pt.x + r + 5;
+        var ly = pt.y + fontSize * 0.34;
+        if (lx + tw > w - 8) {
+          lx = pt.x - r - 5 - tw;
+        }
+        var box = { x1: lx - 3, y1: ly - fontSize, x2: lx + tw + 3, y2: ly + 3 };
+        if (!priority) {
+          for (var b = 0; b < placedBoxes.length; b++) {
+            var pb = placedBoxes[b];
+            if (!(box.x2 < pb.x1 || box.x1 > pb.x2 || box.y2 < pb.y1 || box.y1 > pb.y2)) {
+              return false;
+            }
+          }
+        }
+        placedBoxes.push(box);
+        ctx.globalAlpha = 1;
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = palette.labelHalo;
+        ctx.strokeText(txt, lx, ly);
+        ctx.fillStyle = priority ? palette.label : palette.labelMuted;
+        ctx.fillText(txt, lx, ly);
+        return true;
+      }
+
+      if (hasSel && mask[state.selectedIdx]) {
+        tryLabel(state.selectedIdx, true);
+        Object.keys(state.neighborSet).forEach(function (nidStr) {
+          var nIdx = Number(nidStr);
+          if (mask[nIdx] && labelsDrawn < 40) {
+            if (tryLabel(nIdx, false)) labelsDrawn++;
+          }
+        });
+      }
+      if (state.hoverIdx >= 0 && state.hoverIdx !== state.selectedIdx && mask[state.hoverIdx]) {
+        tryLabel(state.hoverIdx, true);
+      }
+
+      // Nodes are pre-sorted by nPapers desc, deg desc, so scanning 0..N puts hubs first
+      for (var m = 0; m < state.nodes.length && labelsDrawn < labelBudget; m++) {
+        if (!mask[m] || m === state.selectedIdx || m === state.hoverIdx) continue;
+        if (hasSel && !state.neighborSet[m]) continue;
+        if (state.zoom < 0.9 && state.nodes[m].nPapers < 2 && state.nodes[m].deg < 3 && labelsDrawn >= 10) {
+          continue;
+        }
+        if (tryLabel(m, false)) labelsDrawn++;
+      }
+
+      ctx.restore();
+    }
+
+    function findNodeAtScreen(sx, sy) {
+      var radiusScale = clamp(Math.pow(state.zoom, 0.35), 0.75, 1.65);
+      var bestIdx = -1;
+      var bestDist = Infinity;
+      for (var i = 0; i < state.nodes.length; i++) {
+        if (!state.visibleMask[i]) continue;
+        var nd = state.nodes[i];
+        var pt = worldToScreen(nd.x, nd.y);
+        var hitR = Math.max(10, nodeRadius(nd) * radiusScale + 5);
+        var d = Math.hypot(sx - pt.x, sy - pt.y);
+        if (d <= hitR && d < bestDist) {
+          bestDist = d;
+          bestIdx = i;
+        }
+      }
+      return bestIdx;
+    }
+
+    function updateTooltip(idx, sx, sy) {
+      if (!tooltip) return;
+      if (idx < 0 || !state.nodes[idx]) {
+        tooltip.hidden = true;
+        return;
+      }
+      var nd = state.nodes[idx];
+      clearEl(tooltip);
+      tooltip.appendChild(mk('strong', null, nd.label));
+      var metaParts = [KIND_LABELS[nd.kind] || nd.kind];
+      if (nd.hasReg && nd.key) metaParts.push(nd.key);
+      metaParts.push(formatCount(nd.nPapers, 'paper') + ' \u00b7 ' + formatCount(nd.nClaims, 'claim'));
+      tooltip.appendChild(mk('div', 'muted', metaParts.join(' \u00b7 ')));
+      if (tooltip.style) {
+        tooltip.style.left = Math.min(state.width - 210, Math.max(8, sx + 14)) + 'px';
+        tooltip.style.top = Math.max(8, sy - 10) + 'px';
+      }
+      tooltip.hidden = false;
+    }
+
+    function selectNode(idx, opts) {
+      var o = opts || {};
+      state.selectedIdx = idx;
+      state.neighborSet = {};
+      if (idx >= 0 && state.adj[idx]) {
+        state.adj[idx].forEach(function (item) {
+          state.neighborSet[item.other] = true;
+        });
+        if (o.fly && state.nodes[idx]) {
+          var nd = state.nodes[idx];
+          animateCamera(nd.x, nd.y, Math.max(state.zoom, 1.65), !!o.immediate);
+        }
+      }
+      renderInspector();
+      scheduleDraw();
+    }
+
+    function filterLedgerBelow(term) {
+      var ledgerInput = document.getElementById('claims-map-filter');
+      if (!ledgerInput) return;
+      ledgerInput.value = term;
+      if (typeof Event === 'function' && typeof ledgerInput.dispatchEvent === 'function') {
+        ledgerInput.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      if (typeof ledgerInput.scrollIntoView === 'function') {
+        ledgerInput.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+      }
+      if (typeof ledgerInput.focus === 'function') {
+        ledgerInput.focus();
+      }
+    }
+
+    function copyTextWithFeedback(btn, text) {
+      var prev = btn.textContent;
+      function showTemp(label) {
+        btn.textContent = label;
+        setTimeout(function () { btn.textContent = prev; }, 1600);
+      }
+      if (navigator && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        Promise.resolve(navigator.clipboard.writeText(text)).then(
+          function () { showTemp('Copied!'); },
+          function () { showTemp('Copy failed'); }
+        );
+      } else {
+        showTemp('Copy manually');
+      }
+    }
+
+    function renderInspector() {
+      if (!inspector) return;
+      clearEl(inspector);
+
+      if (!state.nodes.length) {
+        inspector.appendChild(mk('h4', null, 'Network overview'));
+        inspector.appendChild(mk('p', 'muted', 'No connected claim links loaded yet.'));
+        return;
+      }
+
+      if (state.selectedIdx < 0 || !state.nodes[state.selectedIdx]) {
+        inspector.appendChild(mk('h4', null, 'Network overview'));
+        inspector.appendChild(
+          mk(
+            'p',
+            'map-inspector-sub muted',
+            'Click any node or search by gene, disease, drug, or ID to inspect its connections and papers.'
+          )
+        );
+
+        var stats = mk('div', 'map-inspector-stats');
+        var multiNodes = 0;
+        var edgeLinks = 0;
+        for (var i = 0; i < state.nodes.length; i++) if (state.nodes[i].nPapers >= 2) multiNodes++;
+        for (var j = 0; j < state.links.length; j++) if (state.links[j].status === 1) edgeLinks++;
+        if (state.meta && state.meta.truncated) {
+          var totNodes = Number(state.meta.total_nodes || state.nodes.length);
+          var totLinks = Number(state.meta.total_links || state.links.length);
+          stats.appendChild(mk('span', 'map-stat-pill', state.nodes.length.toLocaleString() + ' of ' + totNodes.toLocaleString() + ' nodes'));
+          stats.appendChild(mk('span', 'map-stat-pill', state.links.length.toLocaleString() + ' of ' + totLinks.toLocaleString() + ' links'));
+        } else {
+          stats.appendChild(mk('span', 'map-stat-pill', formatCount(state.nodes.length, 'node')));
+          stats.appendChild(mk('span', 'map-stat-pill', formatCount(state.links.length, 'link')));
+        }
+        if (edgeLinks > 0) stats.appendChild(mk('span', 'map-stat-pill is-edge', formatCount(edgeLinks, '2+ paper edge')));
+        if (multiNodes > 0) stats.appendChild(mk('span', 'map-stat-pill', formatCount(multiNodes, 'multi-paper entity')));
+        inspector.appendChild(stats);
+
+        inspector.appendChild(mk('div', 'map-inspector-label', 'Top connected hubs'));
+        var hubList = mk('div', 'map-hub-list');
+        var added = 0;
+        for (var h = 0; h < state.nodes.length && added < 8; h++) {
+          if (!state.visibleMask[h]) continue;
+          (function (hubIdx) {
+            var nd = state.nodes[hubIdx];
+            var btn = mk('button', 'map-hub-item');
+            btn.setAttribute('type', 'button');
+            btn.setAttribute('data-map-hub-btn', String(hubIdx));
+            btn.appendChild(mk('span', 'map-hub-name', nd.label));
+            btn.appendChild(
+              mk('span', 'map-hub-meta muted', formatCount(nd.nPapers, 'paper') + ' \u00b7 ' + formatCount(nd.deg, 'link'))
+            );
+            btn.addEventListener('click', function () {
+              selectNode(hubIdx, { fly: true });
+            });
+            hubList.appendChild(btn);
+          })(h);
+          added++;
+        }
+        inspector.appendChild(hubList);
+        return;
+      }
+
+      var sel = state.nodes[state.selectedIdx];
+      var head = mk('div', 'map-inspector-head');
+      head.appendChild(mk('h4', null, sel.label));
+      var clearBtn = mk('button', 'btn-secondary-sm', 'Clear');
+      clearBtn.setAttribute('type', 'button');
+      clearBtn.setAttribute('data-map-clear', '1');
+      clearBtn.addEventListener('click', function () {
+        selectNode(-1);
+      });
+      head.appendChild(clearBtn);
+      inspector.appendChild(head);
+
+      var badges = mk('div', 'map-inspector-stats');
+      badges.appendChild(mk('span', 'map-stat-pill', KIND_LABELS[sel.kind] || sel.kind));
+      if (sel.hasReg && sel.key) badges.appendChild(mk('span', 'map-stat-pill code-id', sel.key));
+      badges.appendChild(mk('span', 'map-stat-pill', formatCount(sel.nPapers, 'paper')));
+      badges.appendChild(mk('span', 'map-stat-pill', formatCount(sel.nClaims, 'claim')));
+      inspector.appendChild(badges);
+
+      var actions = mk('div', 'map-inspector-actions');
+      var filterBtn = mk('button', 'btn-secondary-sm', 'Filter ledger below');
+      filterBtn.setAttribute('type', 'button');
+      filterBtn.setAttribute('data-map-filter-ledger', '1');
+      filterBtn.addEventListener('click', function () {
+        filterLedgerBelow(sel.label);
+      });
+      actions.appendChild(filterBtn);
+
+      if (sel.hasReg) {
+        var promptTxt = buildAgentPrompt(siteUrl, sel.label);
+        var promptBtn = mk('button', 'btn-secondary-sm', 'Copy agent prompt');
+        promptBtn.setAttribute('type', 'button');
+        promptBtn.setAttribute('data-map-copy-prompt', '1');
+        promptBtn.setAttribute('data-last-prompt', promptTxt);
+        promptBtn.addEventListener('click', function () {
+          copyTextWithFeedback(promptBtn, promptTxt);
+        });
+        actions.appendChild(promptBtn);
+        inspector.appendChild(actions);
+        inspector.appendChild(mk('code', 'map-prompt-preview', promptTxt));
+      } else {
+        inspector.appendChild(actions);
+      }
+
+      var conns = (state.adj[state.selectedIdx] || []).slice();
+      conns.sort(function (a, b) {
+        if (a.link.status !== b.link.status) return b.link.status - a.link.status;
+        if (a.link.nPapers !== b.link.nPapers) return b.link.nPapers - a.link.nPapers;
+        return b.link.nClaims - a.link.nClaims;
+      });
+      inspector.appendChild(mk('div', 'map-inspector-label', 'Connected links (' + conns.length + ')'));
+
+      var list = mk('div', 'map-inspector-links');
+      var cap = Math.min(conns.length, 25);
+      for (var c = 0; c < cap; c++) {
+        (function (item) {
+          var lk = item.link;
+          var other = state.nodes[item.other];
+          var card = mk('div', 'map-conn-card' + (lk.status === 1 ? ' is-edge' : ''));
+          var top = mk('div', 'map-conn-top');
+          var arrow = lk.directed ? (item.isOut ? ' \u2192 ' : ' \u2190 ') : ' \u2194 ';
+          top.appendChild(mk('span', 'map-conn-verb muted', (item.isOut ? sel.label : other.label) + arrow));
+          var jumpBtn = mk('button', 'map-conn-jump', other.label);
+          jumpBtn.setAttribute('type', 'button');
+          jumpBtn.addEventListener('click', function () {
+            selectNode(item.other, { fly: true });
+          });
+          top.appendChild(mk('span', 'muted', lk.verb + ' \u00b7 '));
+          top.appendChild(jumpBtn);
+          card.appendChild(top);
+
+          var meta = mk('div', 'map-conn-meta');
+          if (lk.status === 1) {
+            meta.appendChild(mk('span', 'map-stat-pill is-edge', 'Edge (' + lk.nPapers + 'p)'));
+          }
+          var dm = DIR_META[lk.dirCode] || DIR_META[3];
+          meta.appendChild(mk('span', 'map-dir-tag ' + dm.cls, lk.agree ? dm.text : 'x directions differ'));
+          meta.appendChild(mk('span', 'muted', formatCount(lk.nClaims, 'claim')));
+          card.appendChild(meta);
+
+          if (lk.samplePapers && lk.samplePapers.length) {
+            var papersLine = lk.samplePapers.join(', ');
+            if (lk.nPapers > lk.samplePapers.length) {
+              papersLine += ' (+' + (lk.nPapers - lk.samplePapers.length).toLocaleString() + ' more)';
+            }
+            card.appendChild(mk('div', 'code-id muted map-conn-papers', papersLine));
+          }
+          list.appendChild(card);
+        })(conns[c]);
+      }
+      if (conns.length > cap) {
+        list.appendChild(
+          mk('div', 'muted map-conn-more', '+ ' + (conns.length - cap) + ' more links (see full SQLite map or ledger below)')
+        );
+      }
+      inspector.appendChild(list);
+    }
+
+    function updateSearchDropdown() {
+      if (!searchInput || !searchResults) return;
+      var q = (searchInput.value || '').trim().toLowerCase();
+      clearEl(searchResults);
+      if (!q) {
+        searchResults.hidden = true;
+        return;
+      }
+      var matches = [];
+      var totalMatches = 0;
+      for (var i = 0; i < state.nodes.length; i++) {
+        var nd = state.nodes[i];
+        if (!state.visibleMask[i]) continue;
+        if (nd.label.toLowerCase().indexOf(q) >= 0 || (nd.key && nd.key.toLowerCase().indexOf(q) >= 0)) {
+          totalMatches++;
+          if (matches.length < 8) matches.push(i);
+        }
+      }
+      if (!matches.length) {
+        searchResults.appendChild(mk('div', 'map-search-empty muted', 'No matching nodes in current filter'));
+        searchResults.hidden = false;
+        return;
+      }
+      matches.forEach(function (mIdx) {
+        var nd = state.nodes[mIdx];
+        var item = mk('button', 'map-search-item');
+        item.setAttribute('type', 'button');
+        item.appendChild(mk('span', 'map-search-label', nd.label));
+        item.appendChild(mk('span', 'muted', (KIND_LABELS[nd.kind] || nd.kind) + ' \u00b7 ' + nd.nPapers + 'p'));
+        item.addEventListener('click', function () {
+          searchResults.hidden = true;
+          selectNode(mIdx, { fly: true });
+        });
+        searchResults.appendChild(item);
+      });
+      if (totalMatches > matches.length) {
+        searchResults.appendChild(
+          mk('div', 'map-search-more muted', 'Showing ' + matches.length + ' of ' + totalMatches.toLocaleString() + ' matches')
+        );
+      }
+      searchResults.hidden = false;
+    }
+
+    function wireInteractions() {
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.filterMode = btn.getAttribute('data-map-filter') || 'all';
+          filterBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          recomputeVisibility();
+          renderInspector();
+          scheduleDraw();
+        });
+      });
+
+      kindBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var grp = btn.getAttribute('data-map-kind-toggle') || 'other';
+          var nowHidden = !state.hiddenGroups[grp];
+          state.hiddenGroups[grp] = nowHidden;
+          btn.setAttribute('aria-pressed', nowHidden ? 'false' : 'true');
+          if (btn.classList) btn.classList.toggle('is-muted', nowHidden);
+          recomputeVisibility();
+          renderInspector();
+          scheduleDraw();
+        });
+      });
+
+      zoomBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var act = btn.getAttribute('data-map-zoom');
+          if (act === 'in') animateCamera(state.camX, state.camY, state.zoom * 1.4, false);
+          else if (act === 'out') animateCamera(state.camX, state.camY, state.zoom / 1.4, false);
+          else if (act === 'fit') fitAll(false);
+          else if (act === 'cluster') fitLargestCluster();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', updateSearchDropdown);
+        searchInput.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' && searchResults) {
+            var first = searchResults.querySelector('button.map-search-item');
+            if (first) first.click();
+          } else if (ev.key === 'Escape' && searchResults) {
+            searchResults.hidden = true;
+          }
+        });
+      }
+
+      if (canvas) {
+        var dragging = false;
+        var moved = false;
+        var downX = 0;
+        var downY = 0;
+        var startCamX = 0;
+        var startCamY = 0;
+
+        canvas.addEventListener('pointerdown', function (ev) {
+          canvasActive = true;
+          dragging = true;
+          moved = false;
+          downX = ev.clientX;
+          downY = ev.clientY;
+          startCamX = state.camX;
+          startCamY = state.camY;
+          if (canvas.setPointerCapture && ev.pointerId !== undefined) {
+            try { canvas.setPointerCapture(ev.pointerId); } catch (err) {}
+          }
+        });
+
+        canvas.addEventListener('pointermove', function (ev) {
+          var rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : { left: 0, top: 0 };
+          var sx = ev.clientX - rect.left;
+          var sy = ev.clientY - rect.top;
+          if (dragging) {
+            var dx = ev.clientX - downX;
+            var dy = ev.clientY - downY;
+            if (Math.hypot(dx, dy) > 4) moved = true;
+            state.camX = startCamX - dx / state.zoom;
+            state.camY = startCamY - dy / state.zoom;
+            updateTooltip(-1, sx, sy);
+            scheduleDraw();
+            return;
+          }
+          var hit = findNodeAtScreen(sx, sy);
+          if (hit !== state.hoverIdx) {
+            state.hoverIdx = hit;
+            if (canvas.style) canvas.style.cursor = hit >= 0 ? 'pointer' : 'grab';
+            scheduleDraw();
+          }
+          updateTooltip(hit, sx, sy);
+        });
+
+        canvas.addEventListener('pointerup', function (ev) {
+          if (!dragging) return;
+          dragging = false;
+          if (!moved) {
+            var rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : { left: 0, top: 0 };
+            var hit = findNodeAtScreen(ev.clientX - rect.left, ev.clientY - rect.top);
+            selectNode(hit);
+          }
+        });
+
+        canvas.addEventListener('pointerleave', function () {
+          state.hoverIdx = -1;
+          updateTooltip(-1, 0, 0);
+          scheduleDraw();
+        });
+
+        canvas.addEventListener('wheel', function (ev) {
+          if (!(ev.ctrlKey || ev.metaKey || canvasActive)) return;
+          ev.preventDefault();
+          var rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : { left: 0, top: 0 };
+          var sx = ev.clientX - rect.left;
+          var sy = ev.clientY - rect.top;
+          var before = screenToWorld(sx, sy);
+          var factor = ev.deltaY < 0 ? 1.15 : (1 / 1.15);
+          state.zoom = clamp(state.zoom * factor, 0.12, 10);
+          var after = screenToWorld(sx, sy);
+          state.camX += before.x - after.x;
+          state.camY += before.y - after.y;
+          scheduleDraw();
+        }, { passive: false });
+
+        document.addEventListener('pointerdown', function (ev) {
+          if (!ev || ev.target !== canvas) canvasActive = false;
+        });
+      }
+
+      document.addEventListener('a4b:themechange', function () {
+        scheduleDraw();
+      });
+
+      if (typeof ResizeObserver === 'function' && canvas && canvas.parentElement) {
+        new ResizeObserver(resizeCanvas).observe(canvas.parentElement);
+      } else if (typeof window.addEventListener === 'function') {
+        window.addEventListener('resize', resizeCanvas);
+      }
+    }
+
+    function loadPayload(data) {
+      if (!data || !Array.isArray(data.nodes) || !Array.isArray(data.links)) {
+        throw new Error('Invalid graph payload');
+      }
+      state.loaded = true;
+      state.meta = data.meta && typeof data.meta === 'object' ? data.meta : null;
+      if (staticFallback) {
+        staticFallback.hidden = true;
+      }
+      state.nodes = data.nodes.map(function (row) {
+        return {
+          idx: row[0],
+          label: String(row[1] || ''),
+          kind: String(row[2] || 'other'),
+          key: String(row[3] || ''),
+          hasReg: !!row[4],
+          nPapers: Number(row[5] || 0),
+          nClaims: Number(row[6] || 0),
+          deg: Number(row[7] || 0),
+          comp: Number(row[8] || 0),
+          x: Number(row[9] || 0),
+          y: Number(row[10] || 0)
+        };
+      });
+      state.compSizes = {};
+      for (var i = 0; i < state.nodes.length; i++) {
+        var cid = state.nodes[i].comp;
+        state.compSizes[cid] = (state.compSizes[cid] || 0) + 1;
+      }
+      state.adj = state.nodes.map(function () { return []; });
+      state.links = data.links.map(function (row) {
+        var lk = {
+          src: Number(row[0]),
+          tgt: Number(row[1]),
+          status: Number(row[2] || 0),
+          directed: Number(row[3] || 0),
+          dirCode: Number(row[4] !== undefined ? row[4] : 3),
+          agree: Number(row[5] !== undefined ? row[5] : 1),
+          nPapers: Number(row[6] || 0),
+          nClaims: Number(row[7] || 0),
+          verb: String(row[8] || ''),
+          rule: String(row[9] || 'papers'),
+          samplePapers: Array.isArray(row[10]) ? row[10] : []
+        };
+        if (state.adj[lk.src] && state.adj[lk.tgt]) {
+          state.adj[lk.src].push({ other: lk.tgt, link: lk, isOut: true });
+          if (lk.src !== lk.tgt) {
+            state.adj[lk.tgt].push({ other: lk.src, link: lk, isOut: false });
+          }
+        }
+        return lk;
+      });
+      resizeCanvas();
+      recomputeVisibility();
+      fitAll(true);
+      renderInspector();
+      scheduleDraw();
+    }
+
+    wireInteractions();
+    if (typeof fetch === 'function') {
+      fetch(graphSrc)
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(loadPayload)
+        .catch(function () {
+          if (statusEl) statusEl.textContent = 'Interactive graph unavailable (open over HTTP(S) or use links below).';
+          renderInspector();
+        });
+    }
+  }
+
+  document.querySelectorAll('[data-map-network]').forEach(initStage);
+})();

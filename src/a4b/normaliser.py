@@ -99,20 +99,24 @@ def load_entry(
     reg: Any = None,
     repo_root: Path | None = None,
     paper_doc: Any = _UNSET,
+    *,
+    skip_validation: bool = False,
 ) -> dict[str, Any]:
     """The files of one version 0.2 or 0.3 entry, upgraded in memory to 0.3 when stored as 0.2,
-    after the full check of a4b.schema_v02. Raises on a missing file, on mixed schema_version across
-    files, on a path that is not a regular file (a folder, a broken link), links.yaml included,
-    or on any error of the check."""
+    after the full check of a4b.schema_v02 (unless ``skip_validation=True``). Raises on a missing
+    file, on mixed schema_version across files, on a path that is not a regular file (a folder,
+    a broken link, or a symbolic link), links.yaml included, or on any error of the check."""
     pdir = Path(paper_dir)
     docs = {}
     for name in ENTRY_FILES:
         path = pdir / f"{name}.yaml"
+        if path.is_symlink():
+            raise ValueError(f"{path} is a symbolic link, so it is not a regular file")
         if path.is_file():
             docs[name] = paper_doc if (name == "paper" and paper_doc is not _UNSET) else safe_yaml_load(
                 path.read_text(encoding="utf-8")
             )
-        elif path.exists() or path.is_symlink():
+        elif path.exists():
             raise ValueError(f"{path} is not a regular file")
         elif name != "links":
             raise FileNotFoundError(f"{path} is missing")
@@ -122,9 +126,11 @@ def load_entry(
     orig_version = docs["paper"].get("schema_version") if isinstance(docs.get("paper"), dict) else None
     if orig_version == "0.2":
         docs = upgrade_v02_to_v03(docs)
-    errors = validate_entry_docs(docs, repo_root, reg=reg)
-    if errors:
-        raise ValueError(f"{pdir} is not a valid version {orig_version} entry ({len(errors)} errors): " + "; ".join(errors[:5]))
+    if not skip_validation:
+        errors = validate_entry_docs(docs, repo_root, reg=reg)
+        if errors:
+            raise ValueError(f"{pdir} is not a valid version {orig_version} entry ({len(errors)} errors): " + "; ".join(errors[:5]))
+    docs["_stored_schema_version"] = str(orig_version) if orig_version is not None else None
     return docs
 
 
@@ -327,9 +333,11 @@ def read_entry(
     reg: Any = None,
     repo_root: Path | None = None,
     paper_doc: Any = _UNSET,
+    *,
+    skip_validation: bool = False,
 ) -> dict[str, Any]:
     """One checked version 0.2 entry with, for each claim, its normal form, its key and what was changed."""
-    docs = load_entry(paper_dir, reg, repo_root, paper_doc=paper_doc)
+    docs = load_entry(paper_dir, reg, repo_root, paper_doc=paper_doc, skip_validation=skip_validation)
     paper_id = docs["paper"]["paper_id"]
     models = {m["model_id"]: m for m in docs["experiments"]["models"]}
     contexts = {c["context_id"]: c for c in docs["experiments"]["contexts"]}
@@ -347,7 +355,8 @@ def read_entry(
         claims.append({"claim_id": qualified_id(paper_id, stored["claim_id"]), "stored": stored, "normal": normal,
                        "key": claim_key(normal, signatures[normal["context_id"]]), "changes": changes})
     links = [{**lk, "claim_id": qualified_id(paper_id, lk["claim_id"])} for lk in docs.get("links", {}).get("links", [])]
-    return {"paper_id": paper_id, "dir": str(paper_dir), "paper": docs["paper"], "models": models,
+    return {"paper_id": paper_id, "dir": str(paper_dir), "paper": docs["paper"],
+            "stored_schema_version": docs.get("_stored_schema_version"), "models": models,
             "contexts": contexts, "experiments": docs["experiments"]["experiments"], "claims": claims,
             "method_performance_claims": method_performance_claims, "links": links}
 
