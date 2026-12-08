@@ -1,0 +1,245 @@
+schema_version: '0.3'
+paper_id: PMC7402624
+models: []
+contexts:
+- context_id: ctx_cohort
+  taxon: NCBITaxon:9606
+  strain_or_population: 149 hospitalised adults with confirmed SARS-CoV-2 infection, 46 non-hospitalised recovered donors and 70 healthy donors, with flow cytometry on 125, 36 and 60 of them
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: median 60 years in patients, 29 in recovered donors and 41 in healthy donors
+  disease_state:
+    kind: disease
+    id: MONDO:0100096
+    label: COVID-19
+- context_id: ctx_stim
+  taxon: NCBITaxon:9606
+  strain_or_population: peripheral blood mononuclear cells from 8 COVID-19 patients whose blood tested negative for SARS-CoV-2 RNA, and healthy donor controls
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: not reported
+  disease_state:
+    kind: disease
+    id: MONDO:0100096
+    label: COVID-19
+experiments:
+- experiment_id: PMC7402624.e01
+  locator: Figure 1B, Figure 1C, Supplementary Figure S1B, Supplementary Figure S1C, Supplementary Table S1, Supplementary Table S2
+  assay: UNRESOLVED:clinical laboratory measurement
+  design: prospective_cohort
+  context_id: ctx_cohort
+  reported_n: 149
+  reported_unit: patient
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: tables S1 to S4
+- experiment_id: PMC7402624.e02
+  locator: Figure 1D, Figure 1E, Figure 1F, Figure 1G, Figure 1H, Supplementary Figure S1D, Supplementary Figure S1E
+  assay: OBI:0000916
+  design: case_control
+  context_id: ctx_cohort
+  reported_n: 125 patients, 36 recovered donors and 60 healthy donors
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: cytobank308353
+  datasets:
+  - dataset_id: cytobank308353
+    repository: Cytobank
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: the B cell flow cytometry data, also deposited to the Human Pancreas Analysis Program database
+  - dataset_id: cytobank308354
+    repository: Cytobank
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: the non-naive CD4 T cell flow cytometry data
+  - dataset_id: cytobank308357
+    repository: Cytobank
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: the non-naive CD8 T cell flow cytometry data
+- experiment_id: PMC7402624.e03
+  locator: Figure 2A, Figure 2B, Figure 2C, Figure 2D, Figure 2E, Figure 2F, Supplementary Figure S2A, Supplementary Figure S2B, Supplementary Figure S2C, Supplementary Figure S2D, Supplementary Figure S2E
+  assay: OBI:0000916
+  design: case_control
+  context_id: ctx_cohort
+  reported_n: 118 patients, 60 recovered donors and 36 healthy donors
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: cytobank308353
+  datasets:
+  - dataset_id: cytobank308353
+    repository: Cytobank
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: the B cell flow cytometry data, also deposited to the Human Pancreas Analysis Program database
+  - dataset_id: cytobank308354
+    repository: Cytobank
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: the non-naive CD4 T cell flow cytometry data
+  - dataset_id: cytobank308357
+    repository: Cytobank
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: the non-naive CD8 T cell flow cytometry data
+- experiment_id: PMC7402624.e04
+  locator: Figure 2G, Figure 2H, Figure 2I, Figure 2J, Supplementary Figure S2F
+  assay: OBI:0000916
+  design: case_control
+  context_id: ctx_cohort
+  reported_n: 118 patients, 60 recovered donors and 36 healthy donors
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: cytobank308353
+- experiment_id: PMC7402624.e05
+  locator: Figure 3A, Figure 3B, Figure 3C, Figure 3D, Figure 3E, Figure 3F, Figure 3G, Figure 3H, Figure 3I, Figure 3J, Supplementary Figure S3
+  assay: OBI:0000916
+  design: case_control
+  context_id: ctx_cohort
+  reported_n: 118 patients, 60 recovered donors and 36 healthy donors
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: cytobank308353
+  datasets:
+  - dataset_id: cytobank308353
+    repository: Cytobank
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: the B cell flow cytometry data, also deposited to the Human Pancreas Analysis Program database
+  - dataset_id: cytobank308354
+    repository: Cytobank
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: the non-naive CD4 T cell flow cytometry data
+  - dataset_id: cytobank308357
+    repository: Cytobank
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: the non-naive CD8 T cell flow cytometry data
+- experiment_id: PMC7402624.e06
+  locator: Supplementary Figure S4A, Supplementary Figure S4B, Supplementary Figure S4C, Supplementary Figure S4D, Supplementary Figure S4E
+  assay: OBI:0001632
+  design: case_control
+  context_id: ctx_stim
+  variable:
+    action: treatment
+    entity:
+      kind: exposure
+      label: polyclonal stimulation of PBMCs with anti-CD3 and anti-CD28
+    delivery:
+      mode: in_culture
+  reported_n: 8
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7402624.e07
+  locator: Supplementary Figure S4F, Supplementary Figure S4G, Supplementary Figure S4H
+  assay: OBI:0000916
+  design: case_control
+  context_id: ctx_stim
+  variable:
+    action: treatment
+    entity:
+      kind: exposure
+      label: polyclonal stimulation of PBMCs with anti-CD3 and anti-CD28
+    delivery:
+      mode: in_culture
+  reported_n: 8
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7402624.e08
+  locator: Figure 4A, Figure 4B, Figure 4C, Figure 4D, Figure 4E, Figure 4J, Figure 4K, Figure 4L, Figure 4M, Figure 4N, Figure 4O, Figure 4P, Supplementary Figure S5J, Supplementary Figure S5K
+  assay: OBI:0000916
+  design: case_control
+  context_id: ctx_cohort
+  reported_n: 125 patients, 36 recovered donors and 60 healthy donors
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: cytobank308353
+  datasets:
+  - dataset_id: cytobank308353
+    repository: Cytobank
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: the B cell flow cytometry data, also deposited to the Human Pancreas Analysis Program database
+  - dataset_id: cytobank308354
+    repository: Cytobank
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: the non-naive CD4 T cell flow cytometry data
+  - dataset_id: cytobank308357
+    repository: Cytobank
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: the non-naive CD8 T cell flow cytometry data
+- experiment_id: PMC7402624.e09
+  locator: Figure 4F, Figure 4G, Figure 4H, Figure 4I, Supplementary Figure S5B, Supplementary Figure S5C, Supplementary Figure S5D, Supplementary Figure S5E, Supplementary Figure S5F, Supplementary Figure S5G, Supplementary Figure S5H, Supplementary Figure S5I
+  assay: UNRESOLVED:SARS-CoV-2 spike antibody assay with flow cytometry of matched cells
+  design: prospective_cohort
+  context_id: ctx_cohort
+  reported_n: 111 to 115 patients
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7402624.e10
+  locator: Figure 5A, Figure 5B, Figure 5C, Figure 5D, Figure 5E, Figure 5F, Supplementary Figure S6A, Supplementary Figure S6B, Supplementary Figure S6C
+  assay: OBI:0000916
+  design: prospective_cohort
+  context_id: ctx_cohort
+  reported_n: patients still hospitalised at day 7
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: cytobank308353
+- experiment_id: PMC7402624.e11
+  locator: Figure 5G, Supplementary Figure S6D, Supplementary Figure S6E, Supplementary Figure S6F
+  assay: OBI:0000916
+  design: prospective_cohort
+  context_id: ctx_cohort
+  reported_n: patients still hospitalised at day 7
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7402624.e12
+  locator: Figure 6A, Figure 6B, Figure 6C, Figure 6D, Figure 6E, Figure 6F, Figure 6G, Figure 6H, Figure 6I, Figure 6J, Figure 6K, Supplementary Figure S7, Supplementary Figure S8, Supplementary Figure S9, Supplementary Figure S10
+  assay: OBI:0000916
+  design: prospective_cohort
+  context_id: ctx_cohort
+  reported_n: 125 patients, 36 recovered donors and 60 healthy donors
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: cytobank308353
