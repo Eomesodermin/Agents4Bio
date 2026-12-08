@@ -1,0 +1,422 @@
+schema_version: '0.3'
+paper_id: PMC5141367
+models:
+- model_id: m_tumour
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: other
+    entity:
+      kind: other
+      label: subcutaneous melanoma transplant
+      description: HCMel12 mouse melanoma cells injected subcutaneously, with daily injection of serum albumin, netrin-4 or its laminin-binding mutant once tumours were macroscopically detectable
+    detail: syngeneic transplant into C57BL/6 mice
+  delivery:
+    mode: site_delivered
+    site:
+    - kind: anatomy
+      id: UBERON:0002097
+      label: skin
+  models_disease:
+  - disease:
+      kind: disease
+      id: MONDO:0005105
+      label: melanoma
+    quote: HCMel12 mouse melanoma cells were injected in mice and, upon macroscopic detection; tumour growth was monitored and daily injection of either a control protein (mouse serum albumin), Net4 or its laminin-binding mutant was administered (Fig.
+contexts:
+- context_id: ctx_cf
+  taxon: NCBITaxon:10090
+  strain_or_population: recombinant mouse netrin-4 and laminin gamma 1 fragments, with human and rat receptor ectodomains in the receptor-binding assays
+  anatomy: []
+  cell_type: []
+  model_system: cell_free
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_cf_lm
+  taxon: NCBITaxon:10090
+  strain_or_population: mouse laminin 111 polymerised in vitro, with recombinant human laminin alpha 1 and beta 1 short-arm fragments
+  anatomy: []
+  cell_type: []
+  model_system: cell_free
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_sc
+  taxon: NCBITaxon:10116
+  strain_or_population: rat Schwann cells at passages 22 to 29, incubated with laminin 111, collagen IV and nidogen-1
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0002573
+    label: Schwann cell
+  model_system: animal_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not reported
+  disease_state: null
+- context_id: ctx_ob
+  taxon: NCBITaxon:10116
+  strain_or_population: olfactory bulb explants from Sprague Dawley rat embryos, cultured in collagen I
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002264
+    label: olfactory bulb
+  cell_type:
+  - kind: cell_type
+    id: CL:0000540
+    label: neuron
+  model_system: animal_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: embryonic day 15
+  disease_state: null
+- context_id: ctx_ec
+  taxon: NCBITaxon:9606
+  strain_or_population: human dermal microvascular, umbilical vein and dermal lymphatic endothelial cells seeded on Matrigel
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0002138
+    label: endothelial cell of lymphatic vessel
+  - kind: cell_type
+    id: CL:0000071
+    label: blood vessel endothelial cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_ec_col
+  taxon: NCBITaxon:9606
+  strain_or_population: human endothelial cells sprouting in a laminin-free collagen I matrix
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000071
+    label: blood vessel endothelial cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_coc
+  taxon: NCBITaxon:9606
+  strain_or_population: human umbilical vein endothelial cells co-cultured with mouse perivascular cells in a collagen I matrix
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000115
+    label: endothelial cell
+  - kind: cell_type
+    id: CL:0000669
+    label: pericyte
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_b16
+  taxon: NCBITaxon:10090
+  strain_or_population: mouse melanoma B16-F1 cells forming tube-like structures on Matrigel
+  anatomy: []
+  cell_type: []
+  cell_line:
+    kind: cell_line
+    label: B16-F1
+  model_system: animal_cell_line
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_cam
+  taxon: NCBITaxon:9031
+  strain_or_population: ex ovo chick chorioallantoic membranes with established capillary networks
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002045
+    label: chorioallantoic membrane
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: ex ovo, treated 48 hours before imaging
+  disease_state: null
+- context_id: ctx_tum
+  model_id: m_tumour
+  taxon: NCBITaxon:10090
+  strain_or_population: mice bearing subcutaneous HCMel12 melanomas
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002097
+    label: skin
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0005105
+    label: melanoma
+experiments:
+- experiment_id: PMC5141367.e01
+  locator: Figure 1a, Figure 1b, Figure 1c, Figure 1d, Table 1, Supplementary Figure 1, Supplementary Figure 2
+  assay: OBI:0000912
+  design: controlled_laboratory_experiment
+  context_id: ctx_cf
+  reported_n: 1
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5141367.e02
+  locator: Figure 2a, Supplementary Figure 3, Supplementary Figure 4
+  assay: UNRESOLVED:solid-phase binding assay and biolayer interferometry
+  design: controlled_laboratory_experiment
+  context_id: ctx_cf
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: netrin-4 or netrin-1 applied to immobilised receptor ectodomains
+    delivery:
+      mode: in_culture
+  reported_n: 3
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5141367.e03
+  locator: Figure 2d, Figure 2h, Supplementary Figure 6, Supplementary Figure 11
+  assay: UNRESOLVED:microscale thermophoresis binding assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_cf
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: netrin-4 variants, chimeric fragments and agrin fusions titrated against the laminin gamma 1 short arm
+    delivery:
+      mode: in_culture
+  reported_n: 3
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5141367.e04
+  locator: Figure 2b, Figure 2c, Supplementary Figure 5, Supplementary Table 1
+  assay: UNRESOLVED:dynamic light scattering, analytical ultracentrifugation, small-angle X-ray scattering and rotary shadowing
+  design: controlled_laboratory_experiment
+  context_id: ctx_cf
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: full-length netrin-4 alone or mixed with the laminin gamma 1 short arm
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5141367.e05
+  locator: Figure 3a, Figure 3b, Figure 3g, Supplementary Figure 7a
+  assay: OBI:0001146
+  design: controlled_laboratory_experiment
+  context_id: ctx_cf_lm
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: netrin-4, its laminin-binding mutant, or laminin beta 1 and gamma 1 short-arm fragments added before polymerisation
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5141367.e06
+  locator: Figure 3c, Figure 3d, Figure 3e, Supplementary Figure 7b
+  assay: OBI:0001146
+  design: controlled_laboratory_experiment
+  context_id: ctx_cf_lm
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: netrin-4 or its laminin-binding mutant added to already polymerised laminin
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5141367.e07
+  locator: Figure 3f
+  assay: UNRESOLVED:atomic force microscopy stiffness measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx_cf_lm
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: netrin-4 added to a polymerised Matrigel matrix
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5141367.e08
+  locator: Figure 4a, Figure 4b, Figure 4c
+  assay: EFO:0022944
+  design: controlled_laboratory_experiment
+  context_id: ctx_sc
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: full-length netrin-4 or its laminin-binding mutant, at molar ratios to laminin 111 of 1 to 0.4, 1 to 1.8, 1 to 7 and 1 to 28
+    delivery:
+      mode: in_culture
+  reported_n: 5
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5141367.e09
+  locator: Figure 5a, Figure 5b, Figure 5c
+  assay: OBI:0003750
+  design: controlled_laboratory_experiment
+  context_id: ctx_ob
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: netrin-4, netrin-4 with the laminin gamma 1 short-arm fragment, or the laminin-binding mutant, at 28 nanomolar for 24 hours
+    delivery:
+      mode: in_culture
+  reported_n: 5
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5141367.e10
+  locator: Figure 6a, Figure 6b, Supplementary Figure 8, Supplementary Figure 9, Supplementary Figure 11c
+  assay: UNRESOLVED:endothelial tube-like structure formation assay on Matrigel
+  design: controlled_laboratory_experiment
+  context_id: ctx_ec
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: netrin-4 at 0, 200 or 1,000 nanomolar, its laminin-binding mutants, chimeric fragments, agrin fusions, or netrin-4 pre-incubated with the laminin gamma 1 short-arm fragment
+    delivery:
+      mode: in_culture
+  reported_n: 5
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5141367.e11
+  locator: Figure 6c
+  assay: UNRESOLVED:endothelial sprouting assay in collagen I
+  design: controlled_laboratory_experiment
+  context_id: ctx_ec_col
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant netrin-4, full-length or lacking the C-terminal domain
+    delivery:
+      mode: in_culture
+  reported_n: 5
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5141367.e12
+  locator: Supplementary Figure 10a, Supplementary Figure 10b
+  assay: UNRESOLVED:tube-like structure formation assay on Matrigel
+  design: controlled_laboratory_experiment
+  context_id: ctx_b16
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: netrin-4 or its laminin-binding mutant
+    delivery:
+      mode: in_culture
+  reported_n: 5
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5141367.e13
+  locator: Figure 6d, Figure 6e
+  assay: EFO:0022944
+  design: controlled_laboratory_experiment
+  context_id: ctx_coc
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: full-length netrin-4 or its laminin-binding mutant, replaced every 48 hours over 6 days
+    delivery:
+      mode: in_culture
+  reported_n: 5
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5141367.e14
+  locator: Figure 7a, Figure 7b, Figure 8a
+  assay: UNRESOLVED:chick chorioallantoic membrane angiogenesis assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_cam
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: full-length netrin-4 or its laminin-binding mutant, 48 hours before FITC-dextran injection
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0002045
+        label: chorioallantoic membrane
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5141367.e15
+  locator: Figure 8b
+  assay: UNRESOLVED:transmission electron microscopy of the vascular basement membrane
+  design: controlled_laboratory_experiment
+  context_id: ctx_cam
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: full-length netrin-4 or its laminin-binding mutant
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5141367.e16
+  locator: Figure 7c, Figure 7d, Figure 7e
+  assay: UNRESOLVED:subcutaneous tumour growth measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx_tum
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: daily injection of mouse serum albumin, netrin-4 or its laminin-binding mutant
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
