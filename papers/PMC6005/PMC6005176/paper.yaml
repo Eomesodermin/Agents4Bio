@@ -1,0 +1,17 @@
+schema_version: "0.3"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC6005176"
+kind: research
+pmid: "29942304"
+pmcid: "PMC6005176"
+doi: "10.3389/fimmu.2018.01264"
+title: "PU.1 Is Required for the Developmental Progression of Multipotent Progenitors to Common Lymphoid Progenitors"
+year: 2018
+journal: "Frontiers in immunology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "claude"
