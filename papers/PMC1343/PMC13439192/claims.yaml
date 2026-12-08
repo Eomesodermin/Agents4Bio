@@ -1,0 +1,441 @@
+schema_version: "0.3"
+paper_id: "PMC13439192"
+claims:
+  - claim_id: PMC13439192.c01
+    subject: {kind: measured_outcome, label: autophagy gene signature score}
+    predicate: not_associated_with
+    object:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell subset identity
+    direction: "null"
+    context_id: ctx_pbmc_citeseq
+    comparison:
+      type: multi_level
+      comparator: {label: "CD56bright, CD56dim cytotoxic and CD56dim memory NK cells"}
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC13439192.e02]
+    rests_on: both
+    notes: Reanalysis of a public CITE-seq dataset of eight healthy donors; no test statistic is reported with the score.
+    locator:
+      section: Results
+      figure_or_table: "Figure 1d"
+      quote: "However, no differences were observed in the autophagy score among the three NK cell subsets (Fig. 1d)."
+
+  - claim_id: PMC13439192.c02
+    subject:
+      action: treatment
+      entity: {kind: chemical, label: interleukin-15}
+    predicate: decreases
+    object: {kind: measured_outcome, label: LC3-II to LC3-I conversion ratio}
+    direction: decrease
+    context_id: ctx_nk_hd
+    comparison:
+      type: two_group
+      comparator: {label: "NK cells cultured without IL-15 for 24 h"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13439192.e03]
+    rests_on: both
+    notes: Immunoblot of chloroquine-treated cells, so the ratio reports autophagic flux.
+    locator:
+      section: Results
+      figure_or_table: "Figure 2b"
+      quote: "Moreover, IL15 stimulation reduces the conversion rates from LC3-I to LC3-II and enhances the activating phosphorylation of mTOR, an inhibitory factor of autophagy induction [16] (Fig. 2b, c)."
+
+  - claim_id: PMC13439192.c03
+    subject:
+      action: treatment
+      entity: {kind: chemical, label: interleukin-15}
+    predicate: increases
+    object:
+      kind: protein
+      id: ENSG00000198793
+      label: mTOR
+      form:
+        modifications:
+          - {type: phosphorylation}
+    direction: increase
+    context_id: ctx_nk_hd
+    comparison:
+      type: two_group
+      comparator: {label: "NK cells cultured without IL-15 for 24 h"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13439192.e03]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2c"
+      quote: "Moreover, IL15 stimulation reduces the conversion rates from LC3-I to LC3-II and enhances the activating phosphorylation of mTOR, an inhibitory factor of autophagy induction [16] (Fig. 2b, c)."
+
+  - claim_id: PMC13439192.c04
+    subject:
+      action: treatment
+      entity: {kind: chemical, label: rapamycin}
+    predicate: increases
+    object: {kind: measured_outcome, label: LC3-II to LC3-I ratio in IL-15-stimulated NK cells}
+    direction: increase
+    context_id: ctx_nk_hd
+    comparison:
+      type: two_group
+      comparator: {label: "IL-15-stimulated NK cells without rapamycin"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13439192.e04]
+    rests_on: both
+    notes: The authors describe the IL-15-driven drop in the ratio as partially prevented by mTOR inhibition, which is the direction entered here.
+    locator:
+      section: Results
+      figure_or_table: "Figure 2e"
+      quote: "In addition, the decrease of the LC3-II/LC3-I ratio mediated by IL15 was partially prevented (Fig. 2e)."
+
+  - claim_id: PMC13439192.c05
+    subject:
+      action: treatment
+      entity: {kind: chemical, label: interleukin-15}
+    predicate: increases
+    object: {kind: rna, id: ENSG00000171791, label: Bcl-2}
+    direction: increase
+    context_id: ctx_nk_hd
+    comparison:
+      type: two_group
+      comparator: {label: "NK cells cultured without IL-15 for 24 h"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13439192.e03]
+    rests_on: both
+    notes: From the autophagy gene array in Figure 2a, where only comparisons at p of 0.05 or below are shown.
+    locator:
+      section: Results
+      figure_or_table: "Figure 2a"
+      quote: "Similarly, we observed that IL-15 stimulation increases expression of Bcl-2 in NK cells (Fig. 2a and Fig. S3)."
+
+  - claim_id: PMC13439192.c06
+    subject:
+      action: treatment
+      entity: {kind: protein, label: anti-NKG2D monoclonal antibody}
+    predicate: decreases
+    object: {kind: measured_outcome, label: autophagic vacuole content of NK cells, unit: CYTO-ID MFI}
+    direction: decrease
+    context_id: ctx_nk_hd
+    comparison:
+      type: two_group
+      comparator: {label: "unstimulated NK cells at the same time point"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13439192.e06]
+    rests_on: both
+    notes: The drop is transient; the signal returns to baseline at the later time points of the same panel.
+    locator:
+      section: Results
+      figure_or_table: "Figure 3c"
+      quote: "Quantitative analysis revealed that receptor engagement induced a rapid and transient reduction in autophagic vacuoles, consistent with an acute suppression of autophagic activity during the effector phase of NK cell activation."
+
+  - claim_id: PMC13439192.c07
+    subject:
+      action: treatment
+      entity: {kind: protein, label: anti-NKG2D monoclonal antibody}
+    predicate: increases
+    object:
+      kind: measured_outcome
+      label: "transcript levels of ULK1, AMBRA1, BECN1, ATG16L1, LC3 and GABARAP"
+    direction: increase
+    context_id: ctx_nk_hd
+    comparison:
+      type: two_group
+      comparator: {label: "unstimulated NK cells"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13439192.e06]
+    rests_on: both
+    notes: One claim for the six core autophagy transcripts the sentence and the panel report together; entered with a loss in that the genes are not separated.
+    locator:
+      section: Results
+      figure_or_table: "Figure 3d"
+      quote: "In line with these functional observations, transcriptional analysis performed after degranulation showed increased expression of several core autophagy genes ULK1, AMBRA1, BECN1, ATG16L1, LC3 and GABARAP transcripts (Fig. 3d)."
+
+  - claim_id: PMC13439192.c08
+    subject:
+      action: treatment
+      entity: {kind: exposure, label: malignant pleural effusion from lung cancer patients}
+    predicate: decreases
+    object: {kind: measured_outcome, label: expression of autophagy-related genes in NK cells}
+    direction: decrease
+    context_id: ctx_nk_hd
+    comparison:
+      type: two_group
+      comparator: {label: "resting NK cells from the same donor"}
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13439192.e07]
+    rests_on: both
+    notes: The panel is a donor-centred z-score heatmap without a reported test.
+    locator:
+      section: Results
+      figure_or_table: "Figure 3e"
+      quote: "After 24 h of incubation, NK cells showed decreased expression of several genes involved in autophagy, suggesting that prolonged exposure to the TME reduces NK cell autophagy potential (Fig. 3e)."
+
+  - claim_id: PMC13439192.c09
+    subject:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000126581, label: BECN1}
+    predicate: increases
+    object: {kind: pathway_or_process, label: autophagy}
+    direction: increase
+    context_id: ctx_atg_nk
+    comparison:
+      type: two_group
+      comparator: {label: "NK cells transduced with the empty vector"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13439192.e08]
+    rests_on: both
+    notes: The paper treats NK cells overexpressing BECN1, ATG5 or TFEB as one group (ATG-NK cells); this claim covers that group, with BECN1 named as the perturbation.
+    locator:
+      section: Results
+      figure_or_table: "Figure 4c, Figure 4d"
+      quote: "The increased presence of LC3 puncta and CYTO-ID staining confirmed higher autophagy levels in ATG-NK cells compared to NK cells (Fig. 4c and d)."
+
+  - claim_id: PMC13439192.c10
+    subject:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000126581, label: BECN1}
+    predicate: increases
+    object: {kind: measured_outcome, label: killing of Nalm-18 leukaemia target cells, unit: "% propidium iodide-positive target cells"}
+    direction: increase
+    context_id: ctx_atg_nk
+    comparison:
+      type: two_group
+      comparator: {label: "NK cells transduced with the empty vector"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13439192.e09]
+    rests_on: both
+    notes: Measured under cytokine withdrawal; the advantage was lost in the presence of IL-15 (supplementary figure).
+    locator:
+      section: Results
+      figure_or_table: "Figure 4e"
+      quote: "Subsequently, ATG-NK cells showed improved cytolytic activity against the acute lymphoblastic leukemia cell line Nalm-18 under cytokine-deprived conditions (Fig. 4e)."
+
+  - claim_id: PMC13439192.c11
+    subject:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000126581, label: BECN1}
+    predicate: decreases
+    object: {kind: measured_outcome, label: area of pancreatic patient-derived tumour organoids after co-culture}
+    direction: decrease
+    context_id: ctx_atg_nk
+    comparison:
+      type: two_group
+      comparator: {label: "mock-transduced NK cells"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13439192.e10]
+    rests_on: both
+    notes: Three-dimensional co-culture over 72 h with organoids from four donors.
+    locator:
+      section: Results
+      figure_or_table: "Figure 4f"
+      quote: "After 3 days of coculture, ATG-NK cells exhibited a higher ability to inhibit PDO growth than mock-NK cells, suggesting the role of ATG in NK cell cytotoxic activity and migration (Fig. 4f)."
+
+  - claim_id: PMC13439192.c12
+    subject:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000126581, label: BECN1}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: mitochondrial mass, unit: MitoTracker MFI}
+    direction: "null"
+    context_id: ctx_atg_nk
+    comparison:
+      type: two_group
+      comparator: {label: "NK cells transduced with the empty vector"}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13439192.e11]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 4g"
+      quote: "Although NK and ATG-NK cells showed similar mitochondrial mass, TMRM levels were higher in ATG-NK cells, indicating increased mitochondrial membrane potential (Fig. 4g)."
+
+  - claim_id: PMC13439192.c13
+    subject:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000126581, label: BECN1}
+    predicate: increases
+    object: {kind: measured_outcome, label: mitochondrial membrane potential, unit: TMRM MFI}
+    direction: increase
+    context_id: ctx_atg_nk
+    comparison:
+      type: two_group
+      comparator: {label: "NK cells transduced with the empty vector"}
+    significance: nominal
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13439192.e11]
+    rests_on: both
+    notes: In the panel only the ATG5 arm carries an asterisk; the TFEB and BECN1 arms are labelled with a p value of 0.05, so the result is entered as nominal.
+    locator:
+      section: Results
+      figure_or_table: "Figure 4g"
+      quote: "Although NK and ATG-NK cells showed similar mitochondrial mass, TMRM levels were higher in ATG-NK cells, indicating increased mitochondrial membrane potential (Fig. 4g)."
+
+  - claim_id: PMC13439192.c14
+    subject:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000126581, label: BECN1}
+    predicate: increases
+    object: {kind: measured_outcome, label: oxygen consumption rate of NK cells}
+    direction: increase
+    context_id: ctx_atg_nk
+    comparison:
+      type: two_group
+      comparator: {label: "untransduced NK cells"}
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13439192.e11]
+    rests_on: text
+    notes: Basal and maximal respiration, spare respiratory capacity and ATP-linked respiration; the quantification is in a supplementary figure, and the main-text curve shows one donor.
+    locator:
+      section: Results
+      quote: "The BECN1-overexpressing NK cells (BECN1-NK) exhibited higher basal and maximal OCR, spare respiratory capacity, and ATP production-linked respiration compared to untransduced NK cells (Fig. S9)."
+
+  - claim_id: PMC13439192.c15
+    subject:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000126581, label: BECN1}
+    predicate: increases
+    object: {kind: measured_outcome, label: granzyme B and perforin protein levels in NK cells}
+    direction: increase
+    context_id: ctx_atg_nk
+    comparison:
+      type: two_group
+      comparator: {label: "mock-transduced NK cells"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13439192.e12]
+    rests_on: both
+    notes: Measured after 24 h of IL-15 withdrawal; the same comparison in IL-15-stimulated cells showed no increase.
+    locator:
+      section: Results
+      figure_or_table: "Figure 5a"
+      quote: "According to their enhanced cytotoxic activity, ATG-NK cells exhibited higher levels of granzyme B (GZMB) and perforin (PRF) compared to control NK cells (Fig. 5a)."
+
+  - claim_id: PMC13439192.c16
+    subject:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000126581, label: BECN1}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: granzyme B and perforin transcript levels in NK cells}
+    direction: "null"
+    context_id: ctx_atg_nk
+    comparison:
+      type: two_group
+      comparator: {label: "mock-transduced NK cells"}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13439192.e12]
+    rests_on: both
+    notes: The one exception the paper names is granzyme B in BECN1-overexpressing cells; the authors read the overall result as a post-transcriptional mechanism.
+    locator:
+      section: Results
+      figure_or_table: "Figure 5b"
+      quote: "We observed similar levels of GZM B and PRF transcripts, except for GZM B in NK cells overexpressing BECN1 (Fig. 5b)."
+
+  - claim_id: PMC13439192.c17
+    subject:
+      action: treatment
+      entity: {kind: chemical, label: interleukin-15}
+    predicate: decreases
+    object: {kind: measured_outcome, label: lysosomal mass of NK cells, unit: LysoTracker MFI}
+    direction: decrease
+    context_id: ctx_nk_hd
+    comparison:
+      type: two_group
+      comparator: {label: "NK cells starved of IL-15 for 8 h"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13439192.e13]
+    rests_on: both
+    notes: The paper states the rise in lysosomal mass on IL-15 withdrawal; the claim is written as the effect of IL-15 itself, in the opposite direction. Lysosomal pH and degradative activity were unchanged.
+    locator:
+      section: Results
+      figure_or_table: "Figure 5d, Figure 5e"
+      quote: "However, Lamp1 and LysoTracker staining revealed a significant increase in lysosomal mass during the first 8 h of IL15 starvation (Fig. 5d, e), with no changes in pH or lysosomal activity as shown by Lysosensor staining and the colorimetric DQ-BSA assay."
+
+  - claim_id: PMC13439192.c18
+    subject:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000126581, label: BECN1}
+    predicate: increases
+    object: {kind: measured_outcome, label: lysosomal mass of NK cells at rest and during degranulation, unit: LysoTracker MFI}
+    direction: increase
+    context_id: ctx_atg_nk
+    comparison:
+      type: two_group
+      comparator: {label: "control NK cells transduced with the empty vector"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13439192.e14]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5g"
+      quote: "Furthermore, ATG-NK cells exhibited higher LysoTracker staining intensity than control NK cells under both resting and degranulation conditions."
+
+  - claim_id: PMC13439192.c19
+    subject: {kind: pathway_or_process, label: autophagy}
+    predicate: increases
+    object: {kind: measured_outcome, label: storage of lytic granules in resting NK cells}
+    direction: increase
+    context_id: ctx_atg_nk
+    comparison:
+      type: two_group
+      comparator: {label: "NK cells with unmodified autophagy"}
+    significance: not_tested
+    claim_type: interpretation
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [PMC13439192.e12, PMC13439192.e14]
+    supported_by_claims: [PMC13439192.c10, PMC13439192.c15, PMC13439192.c16, PMC13439192.c18]
+    rests_on: text
+    locator:
+      section: Results
+      quote: "These findings suggest that autophagy plays a role in the production of lytic granules during steady-states, which may provide an advantage during cytotoxic activity."
