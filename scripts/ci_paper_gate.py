@@ -2428,7 +2428,7 @@ def _stage_and_check_entry(
                     cp_out = {}
 
                 if cp_out.get("result") == "not checked":
-                    reason = cp_out.get("reason") or "Europe PMC could not be reached"
+                    reason = cp_out.get("reason") or "the paper text could not be fetched"
                     return {"not_checked": True, "docs": docs}, [f"not checked: {reason}"]
                 if cp.returncode != 0 or cp_out.get("result") != "passed":
                     errs = [f"{e.get('kind', 'ERR')}: {e.get('message', '')}" for e in (cp_out.get("errors") or [])]
@@ -2448,7 +2448,7 @@ def _stage_and_check_entry(
                     return None, [f"text_source must be 'fetched', got {cp_out.get('text_source')!r}"]
                 if cp_out.get("identity") != "checked against the article's own identifiers":
                     return None, [f"paper identity was not verified: {cp_out.get('identity')!r}"]
-                if cp_out.get("licence") != "checked against Europe PMC":
+                if cp_out.get("licence") not in ("checked against Europe PMC", "checked against the PMC mirror"):
                     return None, [f"paper licence was not verified: {cp_out.get('licence')!r}"]
 
             # Stage data.yaml, reproductions/*.yaml and reviews/*.yaml after check-paper
@@ -2907,7 +2907,7 @@ def _check_review_on_staged_copy(
         try:
             problems = check_review(folder, folder / review_rel, contributor_id=contributor_id, verify_quotes=True)
         except NoFullText as exc:
-            return [f"Europe PMC has no full text for {cls.pmcid}, so the quotes cannot be verified: {exc}"], False
+            return [f"No full text is available for {cls.pmcid} (PMC mirror or Europe PMC), so the quotes cannot be verified: {exc}"], False
         except PaperTextError as exc:
             return [f"not checked: quotes could not be verified ({exc})"], True
     return problems, False

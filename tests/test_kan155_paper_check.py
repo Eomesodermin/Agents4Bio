@@ -175,7 +175,7 @@ def test_fetch_is_cached_and_the_second_call_makes_no_request(tmp_path: Path, mo
     assert (first_source, second_source) == ("fetched", "cache")
     assert calls == [f"https://www.ebi.ac.uk/europepmc/webservices/rest/{PMCID}/fullTextXML"]
     assert paper_text.cache_path(PMCID, cache).read_text(encoding="utf-8") == first
-    assert sorted(p.name for p in cache.iterdir()) == [f"{PMCID}.ids.json", f"{PMCID}.txt"]
+    assert sorted(p.name for p in cache.iterdir()) == [f"{PMCID}.ids.json", f"{PMCID}.source", f"{PMCID}.txt"]
 
 
 class _Resp:
@@ -589,10 +589,10 @@ def test_text_from_the_cache_and_from_a_fetch(tmp_path: Path, monkeypatch: pytes
     cache.mkdir()
     monkeypatch.setenv(paper_text.CACHE_ENV, str(cache))
     entry = make_entry(tmp_path, _set_paper_id(PMCID, PMCID))
-    monkeypatch.setattr(paper_check_v02, "fetch_open_access_article", lambda pmcid, cache_dir: (PAPER_TEXT, "fetched", {"pmcid": PMCID}))
+    monkeypatch.setattr(paper_check_v02, "fetch_open_access_record", lambda pmcid, cache_dir: paper_text.ArticleRecord(PAPER_TEXT, "fetched", {"pmcid": PMCID}, "europepmc", [], None))
     fetched = check_entry(entry)
     assert (fetched["result"], fetched["text_source"]) == ("passed", "fetched")
-    monkeypatch.setattr(paper_check_v02, "fetch_open_access_article", lambda pmcid, cache_dir: (PAPER_TEXT, "cache", {"pmcid": PMCID}))
+    monkeypatch.setattr(paper_check_v02, "fetch_open_access_record", lambda pmcid, cache_dir: paper_text.ArticleRecord(PAPER_TEXT, "cache", {"pmcid": PMCID}, "europepmc", [], None))
     cached = check_entry(entry)
     assert (cached["result"], cached["text_source"]) == ("passed", "cache")
 
@@ -1013,7 +1013,7 @@ def test_the_temporary_file_cannot_be_a_planted_link(tmp_path: Path, monkeypatch
     cached = paper_text.cache_path(PMCID, cache)
     cached_ids = paper_text.ids_path(PMCID, cache)
     assert cached.read_text(encoding="utf-8") == text and not cached.is_symlink() and not cached_ids.is_symlink()
-    assert sorted(p.name for p in cache.iterdir()) == sorted([f"{PMCID}.tmp", f"{PMCID}.txt.tmp", f"{PMCID}.txt", f"{PMCID}.ids.json"])
+    assert sorted(p.name for p in cache.iterdir()) == sorted([f"{PMCID}.tmp", f"{PMCID}.txt.tmp", f"{PMCID}.txt", f"{PMCID}.ids.json", f"{PMCID}.source"])
 
 
 def test_the_temporary_file_is_removed_when_the_fetch_fails(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -1363,6 +1363,7 @@ def test_a_cached_text_of_another_paper_is_refused(tmp_path: Path, monkeypatch: 
     cache.mkdir()
     paper_text.cache_path("PMC0000002", cache).write_text(PAPER_TEXT, encoding="utf-8")
     paper_text.ids_path("PMC0000002", cache).write_text(json.dumps({"pmcid": "PMC0000002", "pmid": "99999"}), encoding="utf-8")
+    paper_text.source_path("PMC0000002", cache).write_text(paper_text.EPMC_SOURCE, encoding="utf-8")
     monkeypatch.setenv(paper_text.CACHE_ENV, str(cache))
     for paper_id in ("PMCA", "PMID12345"):
         out = check_entry(make_entry(tmp_path / paper_id, _set_paper_id(paper_id, "PMC0000002")))
@@ -1383,7 +1384,7 @@ def test_an_article_that_states_no_identifier_to_compare_is_not_checked(tmp_path
 def test_a_matching_article_passes_and_says_its_identity_was_checked(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
     _serve(monkeypatch, _article())
     assert main([str(make_entry(tmp_path, _set_paper_id(PMCID, PMCID)))]) == 0
-    assert _lines(capsys) == ["RESULT: passed (text from fetched; paper identity checked against the article's own identifiers)"]
+    assert _lines(capsys) == ["RESULT: passed (text from fetched, europepmc; paper identity checked against the article's own identifiers)"]
 
 
 def test_a_text_file_says_the_paper_identity_was_not_checked(tmp_path: Path, text_file: Path, capsys: pytest.CaptureFixture[str]) -> None:

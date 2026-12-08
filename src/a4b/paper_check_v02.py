@@ -37,7 +37,10 @@ from a4b.yaml_bounds import MAX_INT_TEXT, AliasUsed, BoundedSafeLoader, IntTooLo
 from a4b.paper_search import (
     QUOTE_STORE_LICENCES, REUSE_LICENCES, SearchError, cc_licence_name, fetch_epmc_licence, reuse_licence,
 )
-from a4b.paper_text import PaperTextError, default_cache_dir, fetch_open_access_article, fetch_open_access_bundle
+from a4b.paper_text import (
+    ArticleRecord, PaperTextError, default_cache_dir, fetch_open_access_article, fetch_open_access_bundle,
+    fetch_open_access_record,
+)
 from a4b.schema_v02 import (
     ENTRY_FILES, check_uniform_schema_version, entry_marks, upgrade_v02_to_v03, validate_entry_docs,
 )
@@ -235,15 +238,19 @@ def _licence_problems(paper: dict[str, Any]) -> list[str]:
     ]
 
 
-def verify_epmc_licence(paper: dict[str, Any], epmc_licence: str | None, xml_cc_urls: list[str]) -> list[str]:
-    """Compare the entry's stated access_status and license against Europe PMC's own record and XML CC URLs."""
+def verify_epmc_licence(
+    paper: dict[str, Any], epmc_licence: str | None, xml_cc_urls: list[str], origin: str = "Europe PMC",
+) -> list[str]:
+    """Compare the entry's stated access_status and license against the licence record of `origin` (Europe PMC's
+    search record, or the PMC mirror's JSON `license_code`) and the CC URLs of the fetched article XML. A missing or
+    unrecognised record refuses."""
     if paper["access_status"] != OPEN_ACCESS:
         return []
     epmc_family = reuse_licence(epmc_licence)
     if epmc_family is None:
         names = ", ".join(name.upper() for name in QUOTE_STORE_LICENCES)
         return [
-            f"paper.yaml: Europe PMC reports licence {epmc_licence!r}, which is not in {names}; "
+            f"paper.yaml: {origin} reports licence {epmc_licence!r}, which is not in {names}; "
             "enter this paper as free_to_read_no_reuse (hash-only) instead of open_access_reuse"
         ]
     veto_urls = [
@@ -259,7 +266,7 @@ def verify_epmc_licence(paper: dict[str, Any], epmc_licence: str | None, xml_cc_
     if entry_family != epmc_family:
         return [
             f"paper.yaml: entry license {paper.get('license')!r} (family {entry_family!r}) does not match "
-            f"Europe PMC licence {epmc_licence!r} (family {epmc_family!r})"
+            f"{origin} licence {epmc_licence!r} (family {epmc_family!r})"
         ]
     return []
 
@@ -471,26 +478,24 @@ def _read_text_file(path: Path) -> str:
 
 def _get_text(
     entry: dict[str, Any], text: str | None, fetch: bool, verify_licence: bool = False,
-) -> tuple[str | None, str, str | None, dict[str, str] | None, list[str]]:
-    """(text, where it came from, why there is none, identifiers the article states, xml CC URLs)."""
+) -> tuple[str | None, str, str | None, ArticleRecord | None]:
+    """(text, where it came from, why there is none, the fetched article with its source, identifiers and licence
+    inputs). The article is None when the text is given or not fetched."""
     if text is not None:
-        return text, "file", None, None, []
+        return text, "file", None, None
     paper = entry["paper"]
     if paper["access_status"] == CLOSED_ACCESS:
-        return None, "none", f"the paper is {paper['access_status']}, so its text is not fetched; pass --text FILE", None, []
+        return None, "none", f"the paper is {paper['access_status']}, so its text is not fetched; pass --text FILE", None
     if not fetch:
-        return None, "none", "--no-fetch was given and there is no --text FILE", None, []
+        return None, "none", "--no-fetch was given and there is no --text FILE", None
     pmcid = paper.get("pmcid")
     if not pmcid:
-        return None, "none", "paper.yaml has no pmcid, so there is nothing to fetch; pass --text FILE", None, []
+        return None, "none", "paper.yaml has no pmcid, so there is nothing to fetch; pass --text FILE", None
     try:
-        if verify_licence:
-            fetched, source, ids, cc_urls = fetch_open_access_bundle(pmcid)
-            return fetched, source, None, ids, cc_urls
-        fetched, source, ids = fetch_open_access_article(pmcid, default_cache_dir())
+        record = fetch_open_access_bundle(pmcid) if verify_licence else fetch_open_access_record(pmcid, default_cache_dir())
     except PaperTextError as exc:
-        return None, "none", f"the text could not be fetched: {exc}", None, []
-    return fetched, source, None, ids, []
+        return None, "none", f"the text could not be fetched: {exc}", None
+    return record.text, record.where, None, record
 
 
 def _extract_fig_table_refs(text: str) -> set[tuple[str, int]]:
@@ -624,7 +629,8 @@ def check_entry(
 ) -> dict[str, Any]:
     out: dict[str, Any] = {
         "result": "refused", "errors": [], "marks": [], "reason": None,
-        "counts": {"text": 0, "figure": 0, "both": 0}, "text_source": "none", "identity": "not checked: no text",
+        "counts": {"text": 0, "figure": 0, "both": 0}, "text_source": "none", "paper_source": "none",
+        "identity": "not checked: no text",
         "licence": "not checked", "statements_read_from_figure": 0,
     }
 
@@ -647,9 +653,11 @@ def check_entry(
         bool(statement.get("read_from_figure"))
         for disc in entry["claims"].get("discrepancies") or [] for statement in disc["statements"]
     )
-    text, out["text_source"], out["reason"], ids, xml_cc_urls = _get_text(
-        entry, given_text, fetch, verify_licence=verify_licence,
-    )
+    text, out["text_source"], out["reason"], record = _get_text(entry, given_text, fetch, verify_licence=verify_licence)
+    ids = record.ids if record else None
+    xml_cc_urls = record.cc_urls if record else []
+    if record:
+        out["paper_source"] = record.source
     if text is not None and ids is None:
         out["identity"] = "not checked: a --text file states no identifiers to compare"
     elif text is not None:
@@ -666,6 +674,11 @@ def check_entry(
         if ids is None:
             why = "licence cannot be verified when --text FILE is used"
             out["licence"], out["reason"], text = f"not checked: {why}", why, None
+        elif record.source.startswith("pmc-mirror:"):
+            lic_problems = verify_epmc_licence(entry["paper"], record.licence_code, xml_cc_urls, origin="the PMC mirror")
+            for problem in lic_problems:
+                error("LICENCE", problem)
+            out["licence"] = "mismatch" if lic_problems else "checked against the PMC mirror"
         else:
             try:
                 epmc_lic = fetch_epmc_licence(entry["paper"]["pmcid"])
@@ -746,7 +759,8 @@ def _print_result(out: dict[str, Any], as_json: bool) -> None:
     elif out["result"] == "refused":
         _say(f"RESULT: refused ({len(out['errors'])} problem(s))")
     else:
-        _say(f"RESULT: passed (text from {out['text_source']}; paper identity {out['identity']})")
+        source = "" if out["paper_source"] == "none" else f", {out['paper_source']}"
+        _say(f"RESULT: passed (text from {out['text_source']}{source}; paper identity {out['identity']})")
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -200,7 +200,7 @@ def test_a_located_entry_passes_against_the_fetched_text(monkeypatch, capsys, tm
     assert "quote" not in (entry / "claims.yaml").read_text(encoding="utf-8")
     assert cli.main(["check-paper", str(entry)]) == 0
     assert capsys.readouterr().out.splitlines()[-1] == (
-        "RESULT: passed (text from fetched; paper identity checked against the article's own identifiers)"
+        "RESULT: passed (text from fetched, europepmc; paper identity checked against the article's own identifiers)"
     )
 
 

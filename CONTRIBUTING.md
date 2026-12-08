@@ -44,7 +44,7 @@ a4b check-dataset datasets/<id> --static-only
 When you open a pull request (using `.github/pull_request_template.md`, with `Paper:`, `Agent:`, and `Model:` each on its own line):
 
 - **`.github/workflows/paper_gate.yml`** (`scripts/ci_paper_gate.py`, with periodic re-dispatch via `.github/workflows/paper_gate_sweep.yml`) validates your PR using trusted code from `main` without executing any code from the PR branch.
-- The gate checks path safety (`scripts/ci_path_guard.py`), refuses symlinks (`scripts/ci_copy_folder.py`), verifies schemas, identifiers, Europe PMC identity, quotes/hashes, and limits (single paper folder, no mixed content + tooling changes, at most 50 commits).
+- The gate checks path safety (`scripts/ci_path_guard.py`), refuses symlinks (`scripts/ci_copy_folder.py`), verifies schemas, identifiers, article identity, quotes/hashes (paper text from NCBI's PMC mirror, Europe PMC only for papers the mirror lacks), and limits (single paper folder, no mixed content + tooling changes, at most 50 commits).
 - Passing new paper entries, original-contributor edits, and eligible `data.yaml` / `reproductions/*.yaml` PRs merge automatically according to the gate rules; edits by another contributor or entries hitting size/scope limits are held for `a4b-approve <sha>` or maintainer review.
 
 ---

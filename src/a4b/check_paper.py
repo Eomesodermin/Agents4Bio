@@ -202,7 +202,7 @@ def _version(paper: dict[str, Any]) -> str | None:
 def _refuse(problems: list[str], as_json: bool) -> int:
     out = {
         "result": "refused", "errors": [{"kind": "FORMAT", "message": p} for p in problems], "marks": [],
-        "reason": None, "counts": {"text": 0, "figure": 0, "both": 0}, "text_source": "none",
+        "reason": None, "counts": {"text": 0, "figure": 0, "both": 0}, "text_source": "none", "paper_source": "none",
         "identity": "not checked: no text", "licence": "not checked", "statements_read_from_figure": 0,
     }
     paper_check_v02._print_result(out, as_json)
@@ -273,7 +273,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("paper_dir")
     parser.add_argument("--text", default=None, help="format 0.2: the paper's text, as a file; used instead of a fetch")
     parser.add_argument("--no-fetch", action="store_true", help="format 0.2: do not fetch the paper's text")
-    parser.add_argument("--verify-licence", action="store_true", help="format 0.2: verify licence against Europe PMC and article XML")
+    parser.add_argument("--verify-licence", action="store_true", help="format 0.2: verify licence against the article XML and record from the PMC open-data mirror, or Europe PMC when the mirror does not hold the paper")
     parser.add_argument("--json", action="store_true", help="format 0.2: print one JSON object")
     parser.add_argument("--trusted-text-dir", default=None, help="format 0.1: folder of reference texts")
     parser.add_argument(

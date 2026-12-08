@@ -195,7 +195,7 @@ def check_review(
 
     paper.yaml and claims.yaml hold the contributor's login but no numeric id, so the id comparison uses
     `contributor_id` (the gate looks it up) or data.yaml's provenance.contributor_id; the login comparison always runs.
-    With `verify_quotes`, every quote must appear in `paper_text`, fetched from Europe PMC when not given.
+    With `verify_quotes`, every quote must appear in `paper_text`, fetched (PMC mirror, else Europe PMC) when not given.
     """
     paper_dir, review_path = Path(paper_dir), Path(review_path)
     if char_problems := review_character_problems(review_path):

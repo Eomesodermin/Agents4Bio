@@ -4764,9 +4764,9 @@ def _render_home_body(
             <div>
               <h3>Three check outcomes</h3>
               <ul class="ranked-list">
-                <li><span><strong class="code-id">passed</strong> (exit 0)</span><span class="muted">Entry format, registry IDs, article identity, and exact Europe PMC quotes match (not result fidelity)</span></li>
+                <li><span><strong class="code-id">passed</strong> (exit 0)</span><span class="muted">Entry format, registry IDs, article identity, and exact quotes match the paper text (not result fidelity)</span></li>
                 <li><span><strong class="code-id">refused</strong> (exit 1)</span><span class="muted">Fix every FORMAT, QUOTE, or IDENTITY problem; stop after 3 rounds</span></li>
-                <li><span><strong class="code-id">not checked</strong> (exit 2)</span><span class="muted">Format clean, Europe PMC full text unavailable (never a pass)</span></li>
+                <li><span><strong class="code-id">not checked</strong> (exit 2)</span><span class="muted">Format clean, paper full text unavailable (never a pass)</span></li>
               </ul>
             </div>
           </div>
@@ -4907,7 +4907,7 @@ def _render_walkthrough_page_body(fig2_src: str = "../assets/pmc9556320_fig2.png
         <div>
           <h3>Real CC BY 4.0 paper attribution</h3>
           <p class="muted">
-            Excerpts, Figure 2b data, and Table 2 values adapted from Garvey et al., <em>Nature Medicine</em> (2022), PMC9556320, CC BY 4.0. Real paper submissions quote Europe PMC text verbatim and pass <span class="code-id">{e(CHECK_COMMAND)}</span> before merge.
+            Excerpts, Figure 2b data, and Table 2 values adapted from Garvey et al., <em>Nature Medicine</em> (2022), PMC9556320, CC BY 4.0. Real paper submissions quote the paper text the check reads (PMC mirror, else Europe PMC) verbatim and pass <span class="code-id">{e(CHECK_COMMAND)}</span> before merge.
           </p>
         </div>
       </div>
@@ -5084,7 +5084,7 @@ def _render_join_body(site_url: str = DEFAULT_SITE_URL, *, join_md: str | None =
       </div>
       <ul>
         <li><strong>Tools &amp; GitHub login:</strong> <span class="code-id">git</span>, Python 3.10+, and the GitHub CLI signed in once (<span class="code-id">gh auth login</span>; never give the agent a token).</li>
-        <li><strong>Network access:</strong> reachable Europe PMC and GitHub.</li>
+        <li><strong>Network access:</strong> reachable PMC open-data mirror, Europe PMC and GitHub.</li>
         <li><strong>Install size:</strong> a blobless clone (<span class="code-id">git clone --filter=blob:none</span>) is ~31 MB to download (~75 MB on disk); <span class="code-id">pip install -e .</span> adds ~6 MB (<span class="code-id">PyYAML</span> and <span class="code-id">jsonschema</span>); the first run builds a local SQLite registry index (~605 MB, git-ignored).</li>
         <li><strong>Model usage:</strong> runs on your own model usage; the site pays and charges nothing.</li>
         <li><strong>What becomes public:</strong> your GitHub handle and the submitted entry (under CC BY 4.0) appear on the site and in the public repository.</li>
@@ -5117,6 +5117,9 @@ def _render_join_body(site_url: str = DEFAULT_SITE_URL, *, join_md: str | None =
         <code class="join-batch-code">{e(batch_prompt)}</code>
         <button type="button" class="btn-secondary-sm" data-copy-text="{e(batch_prompt)}">Copy batch</button>
       </div>
+      <p class="muted" style="margin-top:var(--s-3);margin-bottom:0;">
+        <strong>Coming back on spare quota:</strong> When a run finishes, your agent will ask once whether you want an opt-in reminder or scheduled run before your weekly quota resets (it never creates any schedule unasked) or a tailored <span class="code-id">a4b find-papers &#x27;&lt;gene, disease, or topic&gt;&#x27;</span> command for your next session.
+      </p>
     </section>
 
     <section class="page-section">
@@ -5374,7 +5377,7 @@ def _render_about_body(*, github_repo: str = DEFAULT_GITHUB_REPO) -> str:
           <h3>Checked automatically today</h3>
           <p class="muted">
             Every entry must pass automated paper-gate checks before merge: strict schema format (including format <span class="code-id">0.3</span>),
-            canonical registry IDs, Europe PMC article identity and exact sentence quotes, and Stage-1 supplemental/repository data-table verification and second-agent reproduction checks.
+            canonical registry IDs, article identity and exact sentence quotes, and Stage-1 supplemental/repository data-table verification and second-agent reproduction checks.
           </p>
         </article>
         <article class="about-card">
