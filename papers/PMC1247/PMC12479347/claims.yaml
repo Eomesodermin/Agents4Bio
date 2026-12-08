@@ -1,0 +1,2247 @@
+schema_version: '0.3'
+paper_id: PMC12479347
+claims:
+- claim_id: PMC12479347.c01
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: sublethal total body irradiation at 550 cGy
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: thymus cellularity
+  direction: decrease
+  context_id: ctx_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated mice at day 0
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1a
+    quote: Following acute damage, such as that caused by pre-HCT cytoreductive conditioning (modeled by sublethal total body irradiation (SL-TBI), 550 cGy), thymus cellularity precipitously declines8,22 (Fig. 1a).
+- claim_id: PMC12479347.c02
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: acute thymic injury by irradiation, dexamethasone, cyclophosphamide or lipopolysaccharide
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cleaved caspase-1 in the thymus
+    measures:
+      kind: protein
+      id: ENSMUSG00000025888
+      label: Casp1
+  direction: increase
+  context_id: ctx_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated mice at day 0
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e01
+  rests_on: text
+  notes: One claim for the authors' collective statement across the four damage models.
+  locator:
+    section: Results
+    figure_or_table: Figure 1a, Extended Data Figure 1a
+    quote: 'Cleavage of Cas-1 occurred not only following ionizing radiation but also after all other stimuli causing acute thymus injury: corticosteroid-induced stress, cytoreductive chemotherapy and lipopolysaccharide (LPS) treatment (Fig. 1a and Extended Data Fig. 1a), all of which have been shown to induce acute thymic involution23.'
+- claim_id: PMC12479347.c03
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: acute thymic injury by irradiation, dexamethasone, cyclophosphamide or lipopolysaccharide
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: active IL-1beta in the thymus
+    measures:
+      kind: protein
+      label: IL-1beta
+  direction: increase
+  context_id: ctx_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated mice at day 0
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1b
+    quote: Accordingly, increased cl-Cas-1 levels corresponded with increased activation of IL-1β and IL-18 within the thymus following each of these acute damage models (Fig. 1b), and the levels of active IL-18 did not increase in mice lacking the catalytic domain of Cas-1 (Fig. 1c).
+- claim_id: PMC12479347.c04
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: acute thymic injury by irradiation, dexamethasone, cyclophosphamide or lipopolysaccharide
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: active IL-18 in the thymus
+    measures:
+      kind: protein
+      id: ENSMUSG00000039217
+      label: IL-18
+  direction: increase
+  context_id: ctx_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated mice at day 0
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1b
+    quote: Accordingly, increased cl-Cas-1 levels corresponded with increased activation of IL-1β and IL-18 within the thymus following each of these acute damage models (Fig. 1b), and the levels of active IL-18 did not increase in mice lacking the catalytic domain of Cas-1 (Fig. 1c).
+- claim_id: PMC12479347.c05
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000025888
+      label: Casp1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: active IL-18 in the thymus after irradiation
+    measures:
+      kind: protein
+      id: ENSMUSG00000039217
+      label: IL-18
+  direction: decrease
+  context_id: ctx_casp1
+  comparison:
+    type: two_group
+    comparator:
+      label: irradiated wild-type littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e03
+  rests_on: text
+  notes: The authors report that active IL-18 did not rise in these mice, which is how they tie the rise to caspase-1.
+  locator:
+    section: Results
+    figure_or_table: Figure 1c
+    quote: Accordingly, increased cl-Cas-1 levels corresponded with increased activation of IL-1β and IL-18 within the thymus following each of these acute damage models (Fig. 1b), and the levels of active IL-18 did not increase in mice lacking the catalytic domain of Cas-1 (Fig. 1c).
+- claim_id: PMC12479347.c06
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: pre-transplantation cytoreductive conditioning
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSMUSG00000070427
+    label: IL-18BP
+  direction: increase
+  context_id: ctx_hct
+  comparison:
+    type: two_group
+    comparator:
+      label: unconditioned mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e04
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1d
+    quote: IL-18 binding protein (IL-18BP), an endogenous antagonist of IL-18, was also upregulated following HCT conditioning (Fig. 1d), possibly in response to the upregulation of activated IL-18 (ref. 24).
+- claim_id: PMC12479347.c07
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: sublethal total body irradiation at 550 cGy
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: ratio of active IL-18 to IL-18 binding protein in the thymus
+  direction: increase
+  context_id: ctx_hct
+  comparison:
+    type: two_group
+    comparator:
+      label: unirradiated mice at day 0
+    time:
+      value: 3
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e04
+  rests_on: text
+  notes: The authors read the rising ratio as more free IL-18 despite the early rise in the binding protein.
+  locator:
+    section: Results
+    figure_or_table: Figure 1e
+    quote: Despite an early upregulation of IL-18BP, the ratio of IL-18 to IL-18BP increased by day 3 following SL-TBI, suggesting higher levels of free IL-18 (Fig. 1e).
+- claim_id: PMC12479347.c08
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026072
+      label: Il1r1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: thymus cellularity
+  direction: 'null'
+  context_id: ctx_il1r1
+  comparison:
+    type: two_group
+    comparator:
+      label: irradiated wild-type littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e37
+  - PMC12479347.e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1f
+    quote: While Il1r1−/− mice showed no changes in thymus cellularity, suggesting a minimal role in IL-1 signaling, mice deficient in either IL-18 itself or its primary receptor, IL-18R1, exhibited improved thymus regeneration relative to wild-type (WT) controls (Fig. 1f).
+- claim_id: PMC12479347.c09
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000039217
+      label: Il18
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: thymus cellularity during regeneration after irradiation
+  direction: increase
+  context_id: ctx_il18
+  comparison:
+    type: two_group
+    comparator:
+      label: irradiated wild-type littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e38
+  - PMC12479347.e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1f
+    quote: While Il1r1−/− mice showed no changes in thymus cellularity, suggesting a minimal role in IL-1 signaling, mice deficient in either IL-18 itself or its primary receptor, IL-18R1, exhibited improved thymus regeneration relative to wild-type (WT) controls (Fig. 1f).
+- claim_id: PMC12479347.c10
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026070
+      label: Il18r1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: thymus cellularity during regeneration after irradiation
+  direction: increase
+  context_id: ctx_il18r1
+  comparison:
+    type: two_group
+    comparator:
+      label: irradiated wild-type littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e39
+  - PMC12479347.e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1f
+    quote: While Il1r1−/− mice showed no changes in thymus cellularity, suggesting a minimal role in IL-1 signaling, mice deficient in either IL-18 itself or its primary receptor, IL-18R1, exhibited improved thymus regeneration relative to wild-type (WT) controls (Fig. 1f).
+- claim_id: PMC12479347.c11
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000025888
+      label: Casp1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: thymus cellularity during regeneration after irradiation
+  direction: increase
+  context_id: ctx_casp1
+  comparison:
+    type: two_group
+    comparator:
+      label: irradiated wild-type littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1g
+    quote: Mice lacking the catalytic domain of Cas-1 also showed increased thymus regeneration (Fig. 1g)16,17.
+- claim_id: PMC12479347.c12
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant IL-18
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: thymus cellularity during regeneration after irradiation
+  direction: decrease
+  context_id: ctx_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: irradiated mice given vehicle
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: exposure
+        label: sublethal total body irradiation at 550 cGy
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e07
+  rests_on: text
+  notes: Given on day 3, the nadir of thymus cellularity; the authors describe the result as delayed reconstitution.
+  locator:
+    section: Results
+    figure_or_table: Figure 1h
+    quote: Administration of recombinant IL-18 (rIL-18) 3 days following SL-TBI—the point at which organ cellularity reaches a nadir and regenerative processes begin to take effect—delayed thymic reconstitution (Fig. 1h).
+- claim_id: PMC12479347.c13
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000039217
+      label: Il18
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: baseline thymus cellularity
+  direction: increase
+  context_id: ctx_il18
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated wild-type controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e40
+  - PMC12479347.e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 1b
+    quote: Mice lacking IL-18 but not IL-18R1 demonstrated higher cellularity than WT controls at baseline (Extended Data Fig. 1b), but all strains showed similar degrees of thymus involution 3 days after SL-TBI (Extended Data Fig. 1b).
+- claim_id: PMC12479347.c14
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026070
+      label: Il18r1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: baseline thymus cellularity
+  direction: 'null'
+  context_id: ctx_il18r1
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated wild-type controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e41
+  - PMC12479347.e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 1b
+    quote: Mice lacking IL-18 but not IL-18R1 demonstrated higher cellularity than WT controls at baseline (Extended Data Fig. 1b), but all strains showed similar degrees of thymus involution 3 days after SL-TBI (Extended Data Fig. 1b).
+- claim_id: PMC12479347.c15
+  subject:
+    kind: other
+    label: deficiency in IL-18, IL-18R1 or IL-1R1
+    description: the three knockout strains the authors compared for the degree of involution
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: degree of thymus involution 3 days after irradiation
+  direction: 'null'
+  context_id: ctx_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: irradiated wild-type littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e08
+  rests_on: text
+  notes: The authors state that all strains involuted to a similar degree, so the entry keeps this as the null it is reported as.
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 1b
+    quote: Mice lacking IL-18 but not IL-18R1 demonstrated higher cellularity than WT controls at baseline (Extended Data Fig. 1b), but all strains showed similar degrees of thymus involution 3 days after SL-TBI (Extended Data Fig. 1b).
+- claim_id: PMC12479347.c16
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000039217
+      label: Il18
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: circulating cortisol level
+  direction: 'null'
+  context_id: ctx_il18
+  comparison:
+    type: two_group
+    comparator:
+      label: irradiated wild-type littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e40
+  - PMC12479347.e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 1c
+    quote: Notably, mice deficient in IL-18 showed no changes in cortisol levels, suggesting a glucocorticoid-independent mechanism of action (Extended Data Fig. 1c).
+- claim_id: PMC12479347.c17
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: anti-IL-18 monoclonal antibody
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: thymus cellularity 50 days after haematopoietic cell transplantation
+  direction: increase
+  context_id: ctx_hct
+  comparison:
+    type: two_group
+    comparator:
+      label: transplanted mice given a control antibody
+    time:
+      value: 50
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e09
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1i
+    quote: Mice receiving anti-IL-18 mAb treatment showed greater thymus cellularity 50 days after HCT (Fig. 1i).
+- claim_id: PMC12479347.c18
+  subject:
+    kind: gene
+    id: ENSMUSG00000039217
+    label: Il18
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: mesothelial cells, capsular fibroblasts, type 1 classical dendritic cells and macrophages of the thymus
+  direction: present
+  context_id: ctx_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: the other thymic populations of the single-cell data set
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2b
+    quote: Using this comprehensive gene expression dataset, Il18 expression was isolated to nonhematopoietic mesothelial cells (MECs) and capsular fibroblasts, as well as type 1 classical dendritic cells (cDC1s) and macrophages (Fig. 2b and Extended Data Fig. 2c).
+- claim_id: PMC12479347.c19
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: sublethal total body irradiation at 550 cGy
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cleaved caspase-1 in thymic dendritic cells, macrophages, fibroblasts and mesothelial cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000025888
+      label: Casp1
+  direction: increase
+  context_id: ctx_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: the same populations in unirradiated mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2c
+    quote: An increased amount of cl-Cas-1 was detected within cDC1s, macrophages, fibroblasts and MECs early after SL-TBI, but there was no change in cl-Cas-1 expression within TECs or endothelial cells (Fig. 2c and Extended Data Fig. 3).
+- claim_id: PMC12479347.c20
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: sublethal total body irradiation at 550 cGy
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: cleaved caspase-1 in thymic epithelial and endothelial cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000025888
+      label: Casp1
+  direction: 'null'
+  context_id: ctx_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: the same populations in unirradiated mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2c
+    quote: An increased amount of cl-Cas-1 was detected within cDC1s, macrophages, fibroblasts and MECs early after SL-TBI, but there was no change in cl-Cas-1 expression within TECs or endothelial cells (Fig. 2c and Extended Data Fig. 3).
+- claim_id: PMC12479347.c21
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000039217
+      label: Il18
+    detail: deleted in conventional dendritic cells with Zbtb46-Cre
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: active IL-18 in the thymus one day after irradiation
+    measures:
+      kind: protein
+      id: ENSMUSG00000039217
+      label: IL-18
+  direction: decrease
+  context_id: ctx_il18_cdc
+  comparison:
+    type: two_group
+    comparator:
+      label: irradiated wild-type mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e11
+  rests_on: text
+  notes: The authors report a significant rise in wild-type but not in these mice.
+  locator:
+    section: Results
+    figure_or_table: Figure 2d
+    quote: WT but not Il18ΔcDC mice showed significantly increased levels of IL-18 on day 1 after TBI (Fig. 2d).
+- claim_id: PMC12479347.c22
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000039217
+      label: Il18
+    detail: Il18 knockout recipients of wild-type bone marrow, leaving the deletion in radioresistant stromal cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: active IL-18 in the thymus after irradiation
+    measures:
+      kind: protein
+      id: ENSMUSG00000039217
+      label: IL-18
+  direction: decrease
+  context_id: ctx_il18
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type recipients of wild-type bone marrow
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2e
+    quote: Similarly to mice deficient in IL-18 in cDCs, these chimeric mice demonstrated an increase in IL-18 levels in WT recipients but not in Il18−/− recipients (Fig. 2e).
+- claim_id: PMC12479347.c23
+  subject:
+    kind: protein
+    id: ENSMUSG00000026070
+    label: IL-18R
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0002293
+    label: epithelial cell of thymus
+  direction: present
+  context_id: ctx_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: NK1.1-positive thymic populations
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e42
+  - PMC12479347.e13
+  rests_on: text
+  notes: The authors report the protein as minimal on these cells despite the gene being expressed, which is why they rule them out as the IL-18 target.
+  locator:
+    section: Results
+    figure_or_table: Figure 3b, Figure 3c
+    quote: Il18r1 expression in TECs was notable given the role of these cells as master regulators of thymus function30; however, there was minimal IL-18R protein expression in TECs (Fig. 3b,c and Extended Data Figs. 3 and 4).
+- claim_id: PMC12479347.c24
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026070
+      label: Il18r1
+    detail: deleted in thymic epithelial cells with Foxn1-cre
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: thymus cellularity during regeneration after irradiation
+  direction: 'null'
+  context_id: ctx_il18r1_tec
+  comparison:
+    type: two_group
+    comparator:
+      label: irradiated wild-type littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e13
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3d
+    quote: Moreover, the deletion of Il18r1 in TECs using the Foxn1-cre line (Il18r1ΔTEC) did not alter regeneration (Fig. 3d).
+- claim_id: PMC12479347.c25
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026070
+      label: Il18r1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: competitive seeding of the thymus by donor cells 2 weeks after transplantation
+  direction: 'null'
+  context_id: ctx_il18r1
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type donor cells in the same recipients
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e14
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3h
+    quote: At 2 weeks following transplantation, a time point representing early thymus recovery, Il18r1−/− cells had no competitive advantage in seeding the thymus (Fig. 3h).
+- claim_id: PMC12479347.c26
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026070
+      label: Il18r1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: donor-derived haematopoietic and T cell reconstitution over 120 days
+  direction: 'null'
+  context_id: ctx_il18r1
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type donor cells in the same recipients
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e14
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3i
+    quote: Measuring the longitudinal contribution of donor-derived hematopoiesis by peripheral blood monitoring over 120 days, we found similar reconstitution in overall hematopoietic cells and T cells from WT and Il18r1−/− donor populations (Fig. 3i).
+- claim_id: PMC12479347.c27
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant IL-18
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: thymocyte differentiation in OP9-DLL1 coculture
+  direction: increase
+  context_id: ctx_coculture
+  comparison:
+    type: two_group
+    comparator:
+      label: cocultures without recombinant IL-18
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e15
+  rests_on: text
+  notes: The sentence names differentiation first and proliferation second; both are entered because they measure different things.
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 5a-c
+    quote: Despite having little impact in vivo, IL-18 increased thymocyte differentiation and proliferation in coculture studies of ex vivo bone marrow-derived hematopoietic precursors and the OP9-DLL1 system (Extended Data Fig. 5a–c), consistent with prior literature34.
+- claim_id: PMC12479347.c28
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant IL-18
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: thymocyte proliferation in OP9-DLL1 coculture
+  direction: increase
+  context_id: ctx_coculture
+  comparison:
+    type: two_group
+    comparator:
+      label: cocultures without recombinant IL-18
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e15
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 5a-c
+    quote: Despite having little impact in vivo, IL-18 increased thymocyte differentiation and proliferation in coculture studies of ex vivo bone marrow-derived hematopoietic precursors and the OP9-DLL1 system (Extended Data Fig. 5a–c), consistent with prior literature34.
+- claim_id: PMC12479347.c29
+  subject:
+    kind: protein
+    id: ENSMUSG00000026070
+    label: IL-18R
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: NK1.1-positive thymic cells, including NKT, NK and ILC1 cells
+  direction: present
+  context_id: ctx_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: thymocytes and thymic epithelial cells
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e42
+  - PMC12479347.e13
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3b, Figure 3c
+    quote: Consistent with this, protein expression suggested that NK1.1+ populations, including NKT, NK and ILC1 cells, strongly expressed IL-18R at baseline within the thymus (Fig. 3b,c).
+- claim_id: PMC12479347.c30
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: myeloablative conditioning and haematopoietic cell transplantation
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: absolute number of recipient thymic NK cells
+  direction: 'null'
+  context_id: ctx_hct
+  comparison:
+    type: two_group
+    comparator:
+      label: recipient NK cell numbers before transplantation
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e16
+  rests_on: text
+  notes: The authors report that NK cells kept their number and even expanded transiently, while NKT cells fell in absolute number.
+  locator:
+    section: Results
+    figure_or_table: Figure 4c, Figure 4d
+    quote: Although recipient IL-18R+ NKT and NK cells were both more resistant to damage compared to the more abundant thymocyte populations, resulting in an increase in their relative frequency within the organ in the days following transplantation, NKT cells decreased in absolute number while NK cells maintained their number and even transiently expanded early after HCT (Fig. 4b–d).
+- claim_id: PMC12479347.c31
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: myeloablative conditioning and haematopoietic cell transplantation
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: absolute number of recipient thymic NKT cells
+  direction: decrease
+  context_id: ctx_hct
+  comparison:
+    type: two_group
+    comparator:
+      label: recipient NKT cell numbers before transplantation
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e16
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4c, Figure 4d
+    quote: Although recipient IL-18R+ NKT and NK cells were both more resistant to damage compared to the more abundant thymocyte populations, resulting in an increase in their relative frequency within the organ in the days following transplantation, NKT cells decreased in absolute number while NK cells maintained their number and even transiently expanded early after HCT (Fig. 4b–d).
+- claim_id: PMC12479347.c32
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: sublethal total body irradiation at 550 cGy
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of NKp46-positive cells in the thymic cortex and medulla
+  direction: increase
+  context_id: ctx_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: thymuses of unirradiated mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e43
+  - PMC12479347.e16
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4e
+    quote: These findings were confirmed by imaging studies that showed an increased frequency of NKp46+ cells in the thymus early after damage in both the cortex and medulla (Fig. 4e).
+- claim_id: PMC12479347.c33
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: anti-NK1.1 monoclonal antibody
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: thymus cellularity during regeneration after irradiation
+  direction: increase
+  context_id: ctx_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: irradiated mice given a control antibody
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: exposure
+        label: sublethal total body irradiation at 550 cGy
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e17
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4f
+    quote: Mice depleted of NK1.1+ cells exhibited increased thymus cellularity compared to controls (Fig. 4f).
+- claim_id: PMC12479347.c34
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: anti-NK1.1 monoclonal antibody
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: thymus cellularity during regeneration after irradiation
+  direction: 'null'
+  context_id: ctx_il18
+  comparison:
+    type: two_group
+    comparator:
+      label: Il18 or Il18r1 knockout mice given a control antibody
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: exposure
+        label: sublethal total body irradiation at 550 cGy
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e18
+  rests_on: text
+  notes: The depletion no longer helped in mice lacking IL-18 or its receptor, which is how the authors tie the NK cell effect to IL-18.
+  locator:
+    section: Results
+    figure_or_table: Figure 4g
+    quote: Notably, the improved regeneration observed upon anti-NK1.1 mAb treatment in WT thymuses was not recapitulated when the treatment was performed in Il18−/− or Il18r1−/− mice, suggesting that NK1.1+ cell control of thymus recovery is dependent on IL-18 (Fig. 4g).
+- claim_id: PMC12479347.c35
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000028076
+      label: Cd1d1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: thymus cellularity during regeneration after irradiation
+  direction: 'null'
+  context_id: ctx_cd1d
+  comparison:
+    type: two_group
+    comparator:
+      label: irradiated wild-type littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e19
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4h
+    quote: Cd1d−/− mice exhibited similar thymus cellularity to controls for up to 35 days following injury (Fig. 4h and Extended Data Fig. 5e), indicating that IL-18R+ NKT cells, while more abundant than IL-18R+ NK/ILC1 cells, do not mediate the suppression of regeneration.
+- claim_id: PMC12479347.c36
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026070
+      label: Il18r1
+    detail: deleted in T and NKT cells with Lck-cre
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: thymus cellularity during regeneration after irradiation
+  direction: 'null'
+  context_id: ctx_il18r1_t
+  comparison:
+    type: two_group
+    comparator:
+      label: irradiated wild-type littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e20
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4i
+    quote: Consistent with this, mice in which Il18r1 was deleted from early in thymocyte development using an Lck-cre driver (Il18r1ΔT/NKT), leading to deletion in NKT and T cells but not in NK/ILC1 cells, showed no difference in thymic repair after TBI (Fig. 4i and Extended Data Fig. 5f).
+- claim_id: PMC12479347.c37
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026070
+      label: Il18r1
+    detail: deleted in NKp46-expressing NK and ILC1 cells with Ncr1-cre
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: thymus cellularity during regeneration after irradiation
+  direction: increase
+  context_id: ctx_il18r1_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: irradiated wild-type mice given the same recombinant IL-18
+  conditions:
+  - role: only_in
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        label: recombinant IL-18
+      detail: given on day 3 after irradiation
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e21
+  rests_on: text
+  notes: The authors see the gain only when exogenous IL-18 is given, and offer the higher baseline NK cell number of these mice as the explanation.
+  locator:
+    section: Results
+    figure_or_table: Figure 4j
+    quote: In contrast, mice generated with a specific deletion of Il18r1 in NK/ILC1 cells using the Ncr1-cre strain (Il18r1ΔNK/ILC1), restricting the deletion to NKp46-expressing cells37, exhibited an increase in thymus regeneration, but notably only with the introduction of exogenous rIL-18 on day 3 following TBI (Fig. 4j and Extended Data Fig. 5f).
+- claim_id: PMC12479347.c38
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: pre-transplantation cytoreductive conditioning
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: IFN-gamma expression in thymic TCR-negative NK1.1-positive cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000055170
+      label: IFN-gamma
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: the same cells in unconditioned mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e22
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5b
+    quote: Protein analysis of thymic T cell receptor (TCR)−NK1.1+ cells (which encompass both NK cells and ILC1s) 3 days following HCT conditioning supported this transcriptome analysis, showing increased expression of IFNγ, granzyme B and perforin (Fig. 5b).
+- claim_id: PMC12479347.c39
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: pre-transplantation cytoreductive conditioning
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: global thymic level of IFN-gamma
+    measures:
+      kind: protein
+      id: ENSMUSG00000055170
+      label: IFN-gamma
+  direction: increase
+  context_id: ctx_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: thymuses of unconditioned mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e23
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5c
+    quote: Consistent with this, there were increases in the global thymic levels of IFNγ, granzyme B and perforin early after HCT conditioning (Fig. 5c).
+- claim_id: PMC12479347.c40
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: pre-transplantation cytoreductive conditioning
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: granzyme B expression in thymic TCR-negative NK1.1-positive cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000015437
+      label: granzyme B
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: the same cells in unconditioned mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e22
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5b
+    quote: Protein analysis of thymic T cell receptor (TCR)−NK1.1+ cells (which encompass both NK cells and ILC1s) 3 days following HCT conditioning supported this transcriptome analysis, showing increased expression of IFNγ, granzyme B and perforin (Fig. 5b).
+- claim_id: PMC12479347.c41
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: pre-transplantation cytoreductive conditioning
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: global thymic level of granzyme B
+    measures:
+      kind: protein
+      id: ENSMUSG00000015437
+      label: granzyme B
+  direction: increase
+  context_id: ctx_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: thymuses of unconditioned mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e23
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5c
+    quote: Consistent with this, there were increases in the global thymic levels of IFNγ, granzyme B and perforin early after HCT conditioning (Fig. 5c).
+- claim_id: PMC12479347.c42
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: pre-transplantation cytoreductive conditioning
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: perforin expression in thymic TCR-negative NK1.1-positive cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000037202
+      label: perforin
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: the same cells in unconditioned mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e22
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5b
+    quote: Protein analysis of thymic T cell receptor (TCR)−NK1.1+ cells (which encompass both NK cells and ILC1s) 3 days following HCT conditioning supported this transcriptome analysis, showing increased expression of IFNγ, granzyme B and perforin (Fig. 5b).
+- claim_id: PMC12479347.c43
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: pre-transplantation cytoreductive conditioning
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: global thymic level of perforin
+    measures:
+      kind: protein
+      id: ENSMUSG00000037202
+      label: perforin
+  direction: increase
+  context_id: ctx_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: thymuses of unconditioned mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e23
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5c
+    quote: Consistent with this, there were increases in the global thymic levels of IFNγ, granzyme B and perforin early after HCT conditioning (Fig. 5c).
+- claim_id: PMC12479347.c44
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: sublethal total body irradiation at 550 cGy
+  predicate: increases
+  object:
+    kind: other
+    label: the granzyme-expressing thymic populations
+    description: NK cells, ILC1s, NKT cells and T cells, all of which the authors report as increased
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: the same populations before damage
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e24
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5d
+    quote: Notably, there was an increase in all granzyme-expressing cells, including NK, ILC1, NKT and T cells (Fig. 5d).
+- claim_id: PMC12479347.c45
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: sublethal total body irradiation at 550 cGy
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cytotoxicity of thymic NK cells against RMA-S target cells
+  direction: increase
+  context_id: ctx_coculture
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells sorted from undamaged thymuses
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e25
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5f
+    quote: This approach revealed higher rates of RMA-S target cell death in cocultures with NK cells isolated from damaged thymuses (Fig. 5f).
+- claim_id: PMC12479347.c46
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: sublethal total body irradiation at 550 cGy
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of thymic NK cells
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: thymic NK cell numbers before irradiation
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e24
+  rests_on: text
+  notes: The authors state that among the IL-18R-expressing populations only NK cells rose in number.
+  locator:
+    section: Results
+    figure_or_table: Figure 6a, Figure 6b
+    quote: Only NK cells increased in number after damage (Fig. 6a,b).
+- claim_id: PMC12479347.c47
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026070
+      label: Il18r1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of thymic NK cells 3 days after irradiation
+  direction: 'null'
+  context_id: ctx_il18r1
+  comparison:
+    type: two_group
+    comparator:
+      label: irradiated wild-type littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e44
+  - PMC12479347.e24
+  rests_on: text
+  notes: The authors read this as the expansion of NK cells being independent of IL-18, unlike their effector programme.
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 6b
+    quote: Both IL-18Rlo–neg and IL-18Rhi NK cells increased following damage, and mice deficient in IL-18R demonstrated similarly increased NK cell numbers on day 3 after SL-TBI (Extended Data Fig. 6b), suggesting a possible IL-18-independent mechanism for NK cell expansion.
+- claim_id: PMC12479347.c48
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: sublethal total body irradiation at 550 cGy
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of thymic ILC1s
+  direction: 'null'
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: thymic ILC1 numbers before irradiation
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e24
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6a, Figure 6b
+    quote: ILC1s were largely resistant to damage on day 3, with no difference observed between IL-18Rhi and IL-18Rlo–neg cells (Fig. 6a,b).
+- claim_id: PMC12479347.c49
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: sublethal total body irradiation at 550 cGy
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of IL-18R-negative thymic NKT cells
+  direction: decrease
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: IL-18R-positive NKT cells of the same mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e24
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6a, Figure 6b
+    quote: In contrast, only IL-18R+ NKT cells were resistant to damage, as IL-18R− NKT cells were depleted (Fig. 6a,b).
+- claim_id: PMC12479347.c50
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: sublethal total body irradiation at 550 cGy
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of extrathymically derived NK cells in the thymus
+  direction: increase
+  context_id: ctx_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: parabiotic pairs before irradiation
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e26
+  rests_on: text
+  notes: A parabiosis experiment the authors take from another study; they note that the congenic definition undercounts the recruited cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 6c
+    quote: Parabiosis experiments performed as part of another study12 showed that, while almost all thymic NK cells were resident at baseline, there was an influx of newly recruited NK cells after damage (Fig. 6c and Extended Data Fig. 6c,d).
+- claim_id: PMC12479347.c51
+  subject:
+    kind: measured_outcome
+    label: IFN-gamma expression in thymic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000055170
+      label: IFN-gamma
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: IL-18R-positive thymic NK cells
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: IL-18R low or negative thymic NK cells of the same mice
+    time:
+      value: 3
+      unit: day
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e27
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6d
+    quote: Consistent with its putative role in broadly activating effector functions in NK cells, the expression of IFNγ, perforin and NKG2D was significantly higher on day 3 in IL-18R+ than in IL-18Rlo–neg NK cells (Fig. 6d and Extended Data Fig. 6e).
+- claim_id: PMC12479347.c52
+  subject:
+    kind: measured_outcome
+    label: perforin expression in thymic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000037202
+      label: perforin
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: IL-18R-positive thymic NK cells
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: IL-18R low or negative thymic NK cells of the same mice
+    time:
+      value: 3
+      unit: day
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e27
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6d
+    quote: Consistent with its putative role in broadly activating effector functions in NK cells, the expression of IFNγ, perforin and NKG2D was significantly higher on day 3 in IL-18R+ than in IL-18Rlo–neg NK cells (Fig. 6d and Extended Data Fig. 6e).
+- claim_id: PMC12479347.c53
+  subject:
+    kind: measured_outcome
+    label: NKG2D expression in thymic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000030149
+      label: NKG2D
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: IL-18R-positive thymic NK cells
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: IL-18R low or negative thymic NK cells of the same mice
+    time:
+      value: 3
+      unit: day
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e27
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6d
+    quote: Consistent with its putative role in broadly activating effector functions in NK cells, the expression of IFNγ, perforin and NKG2D was significantly higher on day 3 in IL-18R+ than in IL-18Rlo–neg NK cells (Fig. 6d and Extended Data Fig. 6e).
+- claim_id: PMC12479347.c54
+  subject:
+    kind: measured_outcome
+    label: granzyme B expression in thymic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000015437
+      label: granzyme B
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: IL-18R-positive thymic NK cells
+  direction: decrease
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: IL-18R low or negative thymic NK cells of the same mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e27
+  rests_on: text
+  notes: The authors point out that this runs the other way from the other effector molecules.
+  locator:
+    section: Results
+    figure_or_table: Figure 6d
+    quote: Notably, in contrast to this IL-18 dependence, we found that granzyme B expression was lower in IL-18R+ NK cells (Fig. 6d).
+- claim_id: PMC12479347.c55
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026070
+      label: Il18r1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: perforin expression in thymic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000037202
+      label: perforin
+  direction: decrease
+  context_id: ctx_il18r1
+  comparison:
+    type: two_group
+    comparator:
+      label: irradiated wild-type littermate controls
+    time:
+      value: 3
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e28
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6e
+    quote: Similarly, we found that the expression of perforin was reduced on day 3 in Il18r1−/− NK cells, and reduced levels of perforin and IFNγ in Il18r1ΔNK/ILC1 thymuses were observed at the same time point (Fig. 6e,f).
+- claim_id: PMC12479347.c56
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026070
+      label: Il18r1
+    detail: deleted in NKp46-expressing NK and ILC1 cells with Ncr1-cre
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: perforin level in the thymus
+    measures:
+      kind: protein
+      id: ENSMUSG00000037202
+      label: perforin
+  direction: decrease
+  context_id: ctx_il18r1_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: irradiated wild-type littermate controls
+    time:
+      value: 3
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e45
+  - PMC12479347.e28
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6f
+    quote: Similarly, we found that the expression of perforin was reduced on day 3 in Il18r1−/− NK cells, and reduced levels of perforin and IFNγ in Il18r1ΔNK/ILC1 thymuses were observed at the same time point (Fig. 6e,f).
+- claim_id: PMC12479347.c57
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026070
+      label: Il18r1
+    detail: deleted in NKp46-expressing NK and ILC1 cells with Ncr1-cre
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: IFN-gamma level in the thymus
+    measures:
+      kind: protein
+      id: ENSMUSG00000055170
+      label: IFN-gamma
+  direction: decrease
+  context_id: ctx_il18r1_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: irradiated wild-type littermate controls
+    time:
+      value: 3
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e45
+  - PMC12479347.e28
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6f
+    quote: Similarly, we found that the expression of perforin was reduced on day 3 in Il18r1−/− NK cells, and reduced levels of perforin and IFNγ in Il18r1ΔNK/ILC1 thymuses were observed at the same time point (Fig. 6e,f).
+- claim_id: PMC12479347.c58
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant IL-18
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: thymus size 2 days after administration
+  direction: 'null'
+  context_id: ctx_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: undamaged mice given vehicle
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e29
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 6f-i
+    quote: Thymus size was unaffected 2 days after administration; however, exogenous rIL-18 administration increased the expression of the effector molecules perforin and IFNγ in NK cells.
+- claim_id: PMC12479347.c59
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant IL-18
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: perforin expression in thymic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000037202
+      label: perforin
+  direction: increase
+  context_id: ctx_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: undamaged mice given vehicle
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e29
+  rests_on: text
+  notes: Given to mice with no damaging stimulus, which is how the authors separate IL-18 from the damage itself.
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 6f-i
+    quote: Thymus size was unaffected 2 days after administration; however, exogenous rIL-18 administration increased the expression of the effector molecules perforin and IFNγ in NK cells.
+- claim_id: PMC12479347.c60
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant IL-18
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: IFN-gamma expression in thymic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000055170
+      label: IFN-gamma
+  direction: increase
+  context_id: ctx_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: undamaged mice given vehicle
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e29
+  rests_on: text
+  notes: Given to mice with no damaging stimulus, which is how the authors separate IL-18 from the damage itself.
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 6f-i
+    quote: Thymus size was unaffected 2 days after administration; however, exogenous rIL-18 administration increased the expression of the effector molecules perforin and IFNγ in NK cells.
+- claim_id: PMC12479347.c61
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant IL-18
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cytotoxicity of thymic NK cells against RMA-S target cells
+  direction: increase
+  context_id: ctx_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells of undamaged mice given vehicle
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e29
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 6f-i
+    quote: Functionally, these NK cells showed increased cytotoxicity in RMA-S cocultures (Extended Data Fig. 6f–i).
+- claim_id: PMC12479347.c62
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020009
+      label: Ifngr1
+    detail: deleted in thymic epithelial cells with Foxn1-cre
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: thymus cellularity during regeneration after irradiation
+  direction: 'null'
+  context_id: ctx_ifngr1_tec
+  comparison:
+    type: two_group
+    comparator:
+      label: irradiated wild-type littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e30
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6h
+    quote: To address this, we generated mice with a TEC-specific deletion of Ifngr1; however, the absence of IFNγR in TECs (Ifngr1ΔTEC) did not identify any difference in thymic regenerative capacity, suggesting that IFNγ does not signal TECs to dampen regeneration (Fig. 6h).
+- claim_id: PMC12479347.c63
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020009
+      label: Ifngr1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: thymus cellularity during regeneration after irradiation
+  direction: 'null'
+  context_id: ctx_ifngr
+  comparison:
+    type: two_group
+    comparator:
+      label: irradiated wild-type littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e31
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6i
+    quote: To assess whether IFNγ could be affecting other cells, we examined regeneration in mice with a germline deletion of Ifngr (Ifngr−/−), which similarly did not alter regenerative capacity (Fig. 6i).
+- claim_id: PMC12479347.c64
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037202
+      label: Prf1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: thymus cellularity during regeneration after irradiation
+  direction: increase
+  context_id: ctx_prf1
+  comparison:
+    type: two_group
+    comparator:
+      label: irradiated wild-type littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e32
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6j
+    quote: Mice lacking perforin (Prf−/−) or granzyme B (Gzmb−/−) showed significantly improved thymus regeneration compared to WT control mice (Fig. 6j).
+- claim_id: PMC12479347.c65
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000015437
+      label: Gzmb
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: thymus cellularity during regeneration after irradiation
+  direction: increase
+  context_id: ctx_gzmb
+  comparison:
+    type: two_group
+    comparator:
+      label: irradiated wild-type littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e33
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6j
+    quote: Mice lacking perforin (Prf−/−) or granzyme B (Gzmb−/−) showed significantly improved thymus regeneration compared to WT control mice (Fig. 6j).
+- claim_id: PMC12479347.c66
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: sublethal total body irradiation at 550 cGy
+  predicate: decreases
+  object:
+    kind: gene_set
+    label: the MHC class I genes of thymic epithelial cells
+    defined_as: H2-D1, H2-K1 and B2m
+  direction: decrease
+  context_id: ctx_tec
+  comparison:
+    type: two_group
+    comparator:
+      label: thymic epithelial cells of unirradiated mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e46
+  - PMC12479347.e10
+  rests_on: text
+  notes: The authors note that the fall was almost exclusive to the epithelial subsets.
+  locator:
+    section: Results
+    figure_or_table: Figure 7a
+    quote: Analysis of scRNAseq data identified decreased expression of MHC-I-encoding genes (H2-D1, H2-K1, B2m) that was almost exclusive to TEC subsets following SL-TBI (Fig. 7a).
+- claim_id: PMC12479347.c67
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: sublethal total body irradiation at 550 cGy
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: surface H-2Kb on thymic epithelial cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000061232
+      label: H-2Kb
+  direction: decrease
+  context_id: ctx_tec
+  comparison:
+    type: two_group
+    comparator:
+      label: thymic epithelial cells of unirradiated mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e34
+  rests_on: text
+  notes: All epithelial subsets except tuft cells; endothelial, mesothelial and fibroblast populations did not change.
+  locator:
+    section: Results
+    figure_or_table: Figure 7b
+    quote: Accordingly, H-2Kb expression was decreased within all TEC subsets (except tuft cells) but not in other stromal populations of endothelial, mesothelial or fibroblast cells following conditioning (Fig. 7b).
+- claim_id: PMC12479347.c68
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: sublethal total body irradiation at 550 cGy
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: surface H-2Kb on CD45-positive thymic cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000061232
+      label: H-2Kb
+  direction: increase
+  context_id: ctx_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: CD45-positive thymic cells of unirradiated mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e47
+  - PMC12479347.e34
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7b
+    quote: H-2Kb increased within CD45+ cells, driven by most thymocyte subsets and myeloid cells (Fig. 7b and Extended Data Fig. 7a).
+- claim_id: PMC12479347.c69
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: sublethal total body irradiation at 550 cGy
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: RAE-1 expression on thymic epithelial cells
+  direction: increase
+  context_id: ctx_tec
+  comparison:
+    type: two_group
+    comparator:
+      label: thymic epithelial cells of unirradiated mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e34
+  rests_on: text
+  notes: RAE-1 is the activating ligand of NKG2D; the registry has no single identifier for the family, so the label stands alone.
+  locator:
+    section: Results
+    figure_or_table: Figure 7c
+    quote: The expression of the NKG2D-activating ligand RAE-1 (ref. 42) was also upregulated in TECs after damage (Fig. 7c).
+- claim_id: PMC12479347.c70
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: coculture with activated NK cells
+      description: NK cells activated by damage, added to sorted thymic epithelial cells
+    detail: added to epithelial cells sorted on day 3 after irradiation
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: viability of cortical thymic epithelial cells
+  direction: decrease
+  context_id: ctx_tec_co
+  comparison:
+    type: two_group
+    comparator:
+      label: the same epithelial cells cultured without NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e35
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7d
+    quote: Consistent with this hypothesis, there were significantly fewer viable cTECs and mTECs (isolated on day 3 after SL-TBI) when cocultured with activated NK cells (Fig. 7d).
+- claim_id: PMC12479347.c71
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: coculture with activated NK cells
+      description: NK cells activated by damage, added to sorted thymic epithelial cells
+    detail: added to epithelial cells sorted on day 3 after irradiation
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: viability of medullary thymic epithelial cells
+  direction: decrease
+  context_id: ctx_tec_co
+  comparison:
+    type: two_group
+    comparator:
+      label: the same epithelial cells cultured without NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e35
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7d
+    quote: Consistent with this hypothesis, there were significantly fewer viable cTECs and mTECs (isolated on day 3 after SL-TBI) when cocultured with activated NK cells (Fig. 7d).
+- claim_id: PMC12479347.c72
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: coculture with activated NK cells
+      description: NK cells activated by damage, added to sorted thymic cells
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: viability of CD45-negative non-epithelial thymic cells
+  direction: 'null'
+  context_id: ctx_tec_co
+  comparison:
+    type: two_group
+    comparator:
+      label: the same cells cultured without NK cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e35
+  rests_on: text
+  notes: The authors write that the NK cells had less effect on these cells, which is the contrast that makes the epithelial result specific.
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 7b
+    quote: In contrast, the addition of NK cells had less effect on the viability of CD45− non-TEC cells (Extended Data Fig. 7b).
+- claim_id: PMC12479347.c73
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026070
+      label: Il18r1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: viability of cortical and medullary thymic epithelial cells after irradiation
+  direction: increase
+  context_id: ctx_il18r1
+  comparison:
+    type: two_group
+    comparator:
+      label: irradiated wild-type littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e36
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7e
+    quote: Mice deficient in IL-18R had similar TEC numbers and viability at baseline compared to WT controls; however, there was significantly increased viability in both cTECs and mTECs following damage, which translated into increased cell numbers early after damage (Fig. 7e,f and Extended Data Fig. 7c).
+- claim_id: PMC12479347.c74
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026070
+      label: Il18r1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of cortical and medullary thymic epithelial cells early after irradiation
+  direction: increase
+  context_id: ctx_il18r1
+  comparison:
+    type: two_group
+    comparator:
+      label: irradiated wild-type littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e36
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7f
+    quote: Mice deficient in IL-18R had similar TEC numbers and viability at baseline compared to WT controls; however, there was significantly increased viability in both cTECs and mTECs following damage, which translated into increased cell numbers early after damage (Fig. 7e,f and Extended Data Fig. 7c).
+- claim_id: PMC12479347.c75
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026070
+      label: Il18r1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: baseline number and viability of thymic epithelial cells
+  direction: 'null'
+  context_id: ctx_il18r1
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated wild-type controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12479347.e36
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 7c
+    quote: Mice deficient in IL-18R had similar TEC numbers and viability at baseline compared to WT controls; however, there was significantly increased viability in both cTECs and mTECs following damage, which translated into increased cell numbers early after damage (Fig. 7e,f and Extended Data Fig. 7c).
