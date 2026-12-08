@@ -1,0 +1,276 @@
+schema_version: '0.3'
+paper_id: PMC6005176
+models:
+- model_id: m_spi1_mx
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+    detail: Spi1fl/- MxCre+, exon 5 deleted after two polyIC injections
+  delivery:
+    mode: conditional
+    driver:
+      label: MxCre, induced with polyinosinic-polycytidylic acid
+  models_disease: []
+- model_id: m_spi1_rag1cre
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+    detail: Spi1fl/- Rag1Cre knockin, deletion from the lymphoid progenitor stage
+  delivery:
+    mode: conditional
+    driver:
+      label: Rag1Cre
+      cell_type:
+      - kind: cell_type
+        id: CL:0000051
+        label: common lymphoid progenitor
+  models_disease: []
+- model_id: m_spi1_creert2
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+    detail: Spi1fl/fl Rosa26-CreERT2, deletion induced in culture with 4-hydroxytamoxifen
+  delivery:
+    mode: conditional
+    driver:
+      label: Rosa26-CreERT2, induced with 4-hydroxytamoxifen in culture
+  models_disease: []
+contexts:
+- context_id: ctx_bm_gfp
+  taxon: NCBITaxon:10090
+  strain_or_population: Spi1gfp/gfp PU.1/GFP reporter mice
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002371
+    label: bone marrow
+  cell_type:
+  - kind: cell_type
+    id: CL:0000837
+    label: hematopoietic multipotent progenitor cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_bm_mx
+  model_id: m_spi1_mx
+  taxon: NCBITaxon:10090
+  strain_or_population: Spi1fl/-MxCre+Rag1gfp/+ mice and Spi1fl/-MxCre-Rag1gfp/+ littermate controls, 14 days after polyIC
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002371
+    label: bone marrow
+  cell_type:
+  - kind: cell_type
+    id: CL:0000837
+    label: hematopoietic multipotent progenitor cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_bm_mx_late
+  model_id: m_spi1_mx
+  taxon: NCBITaxon:10090
+  strain_or_population: Spi1fl/-MxCre+Rag1gfp/+ mice and Spi1fl/-MxCre-Rag1gfp/+ littermate controls, 28 and 42 days after polyIC
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002371
+    label: bone marrow
+  cell_type:
+  - kind: cell_type
+    id: CL:0000837
+    label: hematopoietic multipotent progenitor cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_bm_rag1cre
+  model_id: m_spi1_rag1cre
+  taxon: NCBITaxon:10090
+  strain_or_population: Spi1fl/-Rag1cre mice and Spi1fl/- Cre-negative controls
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002371
+    label: bone marrow
+  cell_type:
+  - kind: cell_type
+    id: CL:0000051
+    label: common lymphoid progenitor
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_lsk_array
+  model_id: m_spi1_mx
+  taxon: NCBITaxon:10090
+  strain_or_population: Lin-Sca-1+c-Kit+ cells sorted from Spi1fl/flMxCre+ and Spi1+/+MxCre+ mice 14 days after polyIC, three pools of 15 to 20 mice each
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002371
+    label: bone marrow
+  cell_type:
+  - kind: cell_type
+    id: CL:0000837
+    label: hematopoietic multipotent progenitor cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_elp_qpcr
+  model_id: m_spi1_mx
+  taxon: NCBITaxon:10090
+  strain_or_population: Rag1/GFP+ LSK cells sorted from Spi1flflMxCre+Rag1gfp/+ and Spi1+/+MxCre-Rag1gfp/+ mice 14 days after polyIC
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002371
+    label: bone marrow
+  cell_type:
+  - kind: cell_type
+    id: CL:0000936
+    label: early lymphoid progenitor
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_clonogenic
+  model_id: m_spi1_creert2
+  taxon: NCBITaxon:10090
+  strain_or_population: LSK cells, LMPPs and CLPs sorted from Spi1fl/flCreERT2 and Spi1+/+CreERT2 mice and cultured in limiting dilution on OP9 stroma with IL-7 and Flt3L
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002371
+    label: bone marrow
+  cell_type:
+  - kind: cell_type
+    id: CL:0000837
+    label: hematopoietic multipotent progenitor cell
+  model_system: animal_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+experiments:
+- experiment_id: PMC6005176.e01
+  locator: Supplementary Figure S1A-C
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx_bm_gfp
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6005176.e02
+  locator: Figure 1A-F
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_bm_mx
+  reported_n: 14
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6005176.e03
+  locator: Figure 2A-F
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_bm_mx
+  reported_n: 14
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6005176.e04
+  locator: Figure 3A-C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_bm_mx_late
+  reported_n: 8
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6005176.e05
+  locator: Figure 4B-D, Supplementary Figure S4A-D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_bm_rag1cre
+  reported_n: 13
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6005176.e06
+  locator: Figure 4E
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_bm_rag1cre
+  reported_n: 2
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6005176.e07
+  locator: Figure 4F
+  assay: UNRESOLVED:limiting dilution clonogenic assay on OP9 stroma
+  design: controlled_laboratory_experiment
+  context_id: ctx_clonogenic
+  reported_n: 2
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6005176.e08
+  locator: Figure 5A
+  assay: OBI:0001985
+  design: controlled_laboratory_experiment
+  context_id: ctx_lsk_array
+  reported_n: 3
+  reported_unit: population
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE89642
+  datasets:
+  - dataset_id: GSE89642
+    repository: GEO
+    use: deposited
+    described_as: oligonucleotide microarray profiling of LSK cells from PU.1 conditionally deleted and wild-type mice
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC6005176.e09
+  locator: Figure 5D
+  assay: OBI:0001985
+  design: in_silico_reanalysis
+  context_id: ctx_lsk_array
+  reported_n: 3
+  reported_unit: population
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE89642
+  datasets:
+  - dataset_id: GSE89642
+    repository: GEO
+    use: deposited
+    described_as: oligonucleotide microarray profiling of LSK cells from PU.1 conditionally deleted and wild-type mice
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC6005176.e10
+  locator: Figure 5E
+  assay: UNRESOLVED:quantitative real-time RT-PCR
+  design: controlled_laboratory_experiment
+  context_id: ctx_elp_qpcr
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
