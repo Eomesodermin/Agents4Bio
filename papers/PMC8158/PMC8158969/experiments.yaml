@@ -1,0 +1,353 @@
+schema_version: '0.3'
+paper_id: PMC8158969
+models: []
+contexts:
+- context_id: ctx_naive
+  taxon: NCBITaxon:9606
+  strain_or_population: healthy SARS-CoV-2 naive adults who received two doses of a SARS-CoV-2 mRNA vaccine
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state: healthy
+- context_id: ctx_rec
+  taxon: NCBITaxon:9606
+  strain_or_population: healthy adults recovered from SARS-CoV-2 infection 65 to 275 days before vaccination, who received two doses of a SARS-CoV-2 mRNA vaccine
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0100096
+    label: COVID-19
+- context_id: ctx_naive_b
+  taxon: NCBITaxon:9606
+  strain_or_population: memory B cells of healthy SARS-CoV-2 naive adults who received two doses of a SARS-CoV-2 mRNA vaccine
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000787
+    label: memory B cell
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state: healthy
+- context_id: ctx_rec_b
+  taxon: NCBITaxon:9606
+  strain_or_population: memory B cells of adults recovered from SARS-CoV-2 infection who received two doses of a SARS-CoV-2 mRNA vaccine
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000787
+    label: memory B cell
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0100096
+    label: COVID-19
+- context_id: ctx_rd
+  taxon: NCBITaxon:9606
+  strain_or_population: non-vaccinated donors recovered from SARS-CoV-2 infection
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000787
+    label: memory B cell
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0100096
+    label: COVID-19
+experiments:
+- experiment_id: PMC8158969.e01
+  locator: Figure 1B
+  assay: OBI:0000661
+  design: prospective_cohort
+  context_id: ctx_naive
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, first dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the first of two doses
+    delivery:
+      mode: systemic
+  reported_n: 44
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8158969.e02
+  locator: Figure 1B
+  assay: OBI:0000661
+  design: prospective_cohort
+  context_id: ctx_rec
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, first dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the first of two doses
+    delivery:
+      mode: systemic
+  reported_n: 11
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8158969.e03
+  locator: Figure 1C, Figure 1D
+  assay: OBI:0003796
+  design: prospective_cohort
+  context_id: ctx_naive
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, first dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the first of two doses
+    delivery:
+      mode: systemic
+  reported_n: 44
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8158969.e04
+  locator: Figure 1C, Figure 1D
+  assay: OBI:0003796
+  design: prospective_cohort
+  context_id: ctx_rec
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, first dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the first of two doses
+    delivery:
+      mode: systemic
+  reported_n: 11
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8158969.e05
+  locator: Figure 1E
+  assay: OBI:0003796
+  design: prospective_cohort
+  context_id: ctx_naive
+  reported_n: 44
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8158969.e06
+  locator: Figure S2A, Figure S2B
+  assay: OBI:0000916
+  design: prospective_cohort
+  context_id: ctx_naive_b
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, first dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the first of two doses
+    delivery:
+      mode: systemic
+  reported_n: 44
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8158969.e07
+  locator: Figure 2A, Figure 2B
+  assay: OBI:0000916
+  design: prospective_cohort
+  context_id: ctx_naive_b
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, first dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the first of two doses
+    delivery:
+      mode: systemic
+  reported_n: 44
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8158969.e08
+  locator: Figure 2A, Figure 2B
+  assay: OBI:0000916
+  design: prospective_cohort
+  context_id: ctx_rec_b
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, first dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the first of two doses
+    delivery:
+      mode: systemic
+  reported_n: 11
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8158969.e09
+  locator: Figure 2C, Figure 2D
+  assay: OBI:0000916
+  design: prospective_cohort
+  context_id: ctx_naive_b
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, first dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the first of two doses
+    delivery:
+      mode: systemic
+  reported_n: 44
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8158969.e10
+  locator: Figure 2C, Figure 2D
+  assay: OBI:0000916
+  design: prospective_cohort
+  context_id: ctx_rec_b
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, first dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the first of two doses
+    delivery:
+      mode: systemic
+  reported_n: 11
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8158969.e11
+  locator: Figure 2E, Figure 2F, Figure 2G, Figure S3
+  assay: EFO:0008896
+  design: prospective_cohort
+  context_id: ctx_rec_b
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, first dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the first of two doses
+    delivery:
+      mode: systemic
+  reported_n: 5
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8158969.e12
+  locator: Figure 3A, Figure 3B, Figure 3C, Figure 3D, Figure S4
+  assay: OBI:0000661
+  design: prospective_cohort
+  context_id: ctx_naive
+  reported_n: 44
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8158969.e13
+  locator: Figure 3E
+  assay: OBI:0000661
+  design: prospective_cohort
+  context_id: ctx_naive
+  reported_n: 44
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8158969.e14
+  locator: Figure 3F
+  assay: OBI:0000661
+  design: prospective_cohort
+  context_id: ctx_naive
+  reported_n: 44
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8158969.e15
+  locator: Figure 4C, Figure 4D, Figure S5A, Figure S5B
+  assay: OBI:0000661
+  design: prospective_cohort
+  context_id: ctx_naive
+  reported_n: 44
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8158969.e16
+  locator: Figure 3A, Figure 3B, Figure 3C, Figure 3D, Figure S4
+  assay: OBI:0000661
+  design: prospective_cohort
+  context_id: ctx_naive_b
+  reported_n: 44
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8158969.e17
+  locator: Figure 3E
+  assay: OBI:0000661
+  design: prospective_cohort
+  context_id: ctx_naive_b
+  reported_n: 44
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8158969.e18
+  locator: Figure 4C, Figure 4D, Figure S5A, Figure S5B
+  assay: OBI:0000661
+  design: prospective_cohort
+  context_id: ctx_rec
+  reported_n: 44
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8158969.e19
+  locator: Figure 4C, Figure 4D, Figure S5A, Figure S5B
+  assay: OBI:0000661
+  design: prospective_cohort
+  context_id: ctx_rec_b
+  reported_n: 44
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

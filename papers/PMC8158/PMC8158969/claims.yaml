@@ -1,0 +1,1238 @@
+schema_version: '0.3'
+paper_id: PMC8158969
+claims:
+- claim_id: PMC8158969.c01
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, first dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the first of two doses
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: anti-spike and anti-RBD IgG concentration in serum
+  direction: increase
+  context_id: ctx_naive
+  comparison:
+    type: two_group
+    comparator:
+      label: the same individuals at pre-vaccine baseline
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e01
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: Unpaired or paired Wilcoxon test with Holm correction for multiple comparisons; the text gives no value.
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: Primary vaccination induced a significant increase in SARS-CoV-2-specific antibodies, that was further enhanced by the booster dose (Fig.
+- claim_id: PMC8158969.c02
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, second dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the booster dose
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: anti-spike and anti-RBD IgG concentration in serum
+  direction: increase
+  context_id: ctx_naive
+  comparison:
+    type: two_group
+    comparator:
+      label: the same individuals before the second dose
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e01
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: Unpaired or paired Wilcoxon test with Holm correction for multiple comparisons; the text gives no value.
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: Primary vaccination induced a significant increase in SARS-CoV-2-specific antibodies, that was further enhanced by the booster dose (Fig.
+- claim_id: PMC8158969.c03
+  subject:
+    kind: gene_set
+    label: anti-spike and anti-RBD IgG at pre-vaccine baseline
+    defined_as: the two baseline antibody measurements
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: serum of SARS-CoV-2 recovered individuals
+  direction: increase
+  context_id: ctx_rec
+  comparison:
+    type: two_group
+    comparator:
+      label: serum of SARS-CoV-2 naive individuals, in whom these antibodies were undetectable
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: In contrast, all SARS-CoV-2 recovered individuals had detectable levels of anti-spike and anti-RBD IgG at baseline, and these antibody responses were significantly increased after the first dose of vaccine (Fig.
+- claim_id: PMC8158969.c04
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, first dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the first of two doses
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: anti-spike and anti-RBD IgG concentration in serum
+  direction: increase
+  context_id: ctx_rec
+  comparison:
+    type: two_group
+    comparator:
+      label: the same individuals at pre-vaccine baseline
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e02
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: Unpaired or paired Wilcoxon test with Holm correction for multiple comparisons; the text gives no value.
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: In contrast, all SARS-CoV-2 recovered individuals had detectable levels of anti-spike and anti-RBD IgG at baseline, and these antibody responses were significantly increased after the first dose of vaccine (Fig.
+- claim_id: PMC8158969.c05
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, second dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the booster dose
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: anti-spike and anti-RBD IgG concentration in serum
+  direction: 'null'
+  context_id: ctx_rec
+  comparison:
+    type: two_group
+    comparator:
+      label: the same individuals before the second dose
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: However, in SARS-CoV-2 recovered subjects, there was no additional increase in antibody levels following the second vaccine dose (Fig.
+- claim_id: PMC8158969.c06
+  subject:
+    kind: other
+    label: prior SARS-CoV-2 infection
+    description: whether the vaccinee had recovered from SARS-CoV-2 infection before vaccination
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: anti-RBD IgG concentration in serum 1 week after the second dose
+  direction: 'null'
+  context_id: ctx_naive
+  comparison:
+    type: two_group
+    comparator:
+      label: serum of SARS-CoV-2 recovered individuals
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: Notably, the levels of anti-RBD IgG were similar in the SARS-CoV-2 naïve and SARS-CoV-2 recovered individuals at 1 week post-boost (timepoint 4) (Fig.
+- claim_id: PMC8158969.c07
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, first dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the first of two doses
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: neutralisation titre against pseudotyped virus bearing the D614G spike protein
+  direction: increase
+  context_id: ctx_naive
+  comparison:
+    type: two_group
+    comparator:
+      label: the same individuals at pre-vaccine baseline
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e03
+  rests_on: text
+  notes: The authors describe a moderate response, with about half of participants developing detectable neutralising antibodies two weeks after the first dose.
+  locator:
+    section: Results
+    figure_or_table: Figure 1C, Figure 1D
+    quote: SARS-CoV-2 naïve individuals had a moderate response to primary immunization with ~50% of participants developing detectable levels of neutralizing antibodies against D614G two weeks post-primary (Fig.
+- claim_id: PMC8158969.c08
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, first dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the first of two doses
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: neutralisation titre against pseudotyped virus bearing the B.1.351 spike protein
+  direction: 'null'
+  context_id: ctx_naive
+  comparison:
+    type: two_group
+    comparator:
+      label: the same individuals at pre-vaccine baseline
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e03
+  reported_stats:
+    numerator: 4
+    denominator: 25
+  rests_on: text
+  notes: Four of twenty-five individuals developed titres above the limit of detection over this period.
+  locator:
+    section: Results
+    figure_or_table: Figure 1C, Figure 1D
+    quote: In contrast, primary immunization was largely ineffective to induce functional antibodies against the B.1.351 variant with only 4/25 individuals developing neutralizing titers above limit of detection over the same time frame (Fig.
+- claim_id: PMC8158969.c09
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, second dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the booster dose
+  predicate: increases
+  object:
+    kind: gene_set
+    label: neutralisation titres against the D614G and B.1.351 spike proteins
+    defined_as: the two pseudovirus neutralisation readouts
+  direction: increase
+  context_id: ctx_naive
+  comparison:
+    type: two_group
+    comparator:
+      label: the same individuals before the second dose
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e03
+  reported_stats:
+    threshold_p: 0.05
+    numerator: 26
+    denominator: 27
+  rests_on: text
+  notes: All participants achieved neutralisation against D614G and 26 of 27 achieved detectable neutralisation against B.1.351 seven days after the boost. Unpaired or paired Wilcoxon test with Holm correction for multiple comparisons; the text gives no value.
+  locator:
+    section: Results
+    figure_or_table: Figure 1C, Figure 1D
+    quote: Neutralizing titers were significantly increased after the second dose in SARS-CoV-2 naïve individuals, with all participants achieving neutralization against D614G and 26/27 achieving detectable neutralization against B.1.351 at 7 days post-boost (Fig.
+- claim_id: PMC8158969.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, first dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the first of two doses
+  predicate: increases
+  object:
+    kind: gene_set
+    label: neutralisation titres against the D614G and B.1.351 spike proteins
+    defined_as: the two pseudovirus neutralisation readouts
+  direction: increase
+  context_id: ctx_rec
+  comparison:
+    type: two_group
+    comparator:
+      label: the same individuals at pre-vaccine baseline
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e04
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: Consistent with anti-spike and anti-RBD antibody levels, SARS-CoV-2 experienced individuals had a robust increase in neutralizing antibodies following primary immunization, with no further increase in neutralization titers against D614G and B.1.351 after the second dose (Fig.
+- claim_id: PMC8158969.c11
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, second dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the booster dose
+  predicate: no_effect_on
+  object:
+    kind: gene_set
+    label: neutralisation titres against the D614G and B.1.351 spike proteins
+    defined_as: the two pseudovirus neutralisation readouts
+  direction: 'null'
+  context_id: ctx_rec
+  comparison:
+    type: two_group
+    comparator:
+      label: the same individuals before the second dose
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e04
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: Consistent with anti-spike and anti-RBD antibody levels, SARS-CoV-2 experienced individuals had a robust increase in neutralizing antibodies following primary immunization, with no further increase in neutralization titers against D614G and B.1.351 after the second dose (Fig.
+- claim_id: PMC8158969.c12
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, first dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the first of two doses
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: difference in neutralisation titre between the D614G and B.1.351 spike proteins
+  direction: decrease
+  context_id: ctx_rec
+  comparison:
+    type: two_group
+    comparator:
+      label: the same individuals at pre-vaccine baseline
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e04
+  rests_on: text
+  notes: The authors report this as an apparent resolution of the baseline difference, with no test named.
+  locator:
+    section: Results
+    figure_or_table: Figure 1D
+    quote: Interestingly, the first dose of vaccine also appeared to resolve baseline differences in neutralization between D614G and B.1.351 in this group (Fig.
+- claim_id: PMC8158969.c13
+  subject:
+    kind: measured_outcome
+    label: pre-boost anti-spike IgG concentration
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: neutralisation titre against the D614G spike protein
+  direction: increase
+  context_id: ctx_naive
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e05
+  rests_on: text
+  notes: Described as only a moderate correlation, with further dropoff for B.1.351. Spearman rank correlation; the text gives no coefficient or p value.
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: Before the second dose, anti-spike antibodies were only moderately correlated with neutralizing titers against D614G, with further dropoff for the B.1.351 variant (Fig.
+- claim_id: PMC8158969.c14
+  subject:
+    kind: measured_outcome
+    label: pre-boost anti-RBD IgG concentration
+  predicate: positively_associated_with
+  object:
+    kind: gene_set
+    label: neutralisation titres against the D614G and B.1.351 spike proteins
+    defined_as: the two pseudovirus neutralisation readouts
+  direction: increase
+  context_id: ctx_naive
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e05
+  rests_on: text
+  notes: The authors report anti-RBD as more predictive than anti-spike before the boost. Spearman rank correlation; the text gives no coefficient or p value.
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: Pre-boost anti-RBD antibodies were more predictive of neutralization titers against D614G and B.1.351 (Fig.
+- claim_id: PMC8158969.c15
+  subject:
+    kind: gene_set
+    label: post-boost anti-spike and anti-RBD IgG concentrations
+    defined_as: the two post-boost antibody measurements
+  predicate: positively_associated_with
+  object:
+    kind: gene_set
+    label: neutralisation titres against the D614G and B.1.351 spike proteins
+    defined_as: the two pseudovirus neutralisation readouts
+  direction: increase
+  context_id: ctx_naive
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e05
+  rests_on: text
+  notes: Reported as a stronger correlation than before the boost. Spearman rank correlation; the text gives no coefficient or p value.
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: Both anti-spike and anti-RBD antibodies correlated more strongly with neutralizing titers against D614G and B.1.351 after the second dose (Fig.
+- claim_id: PMC8158969.c16
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, first dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the first of two doses
+  predicate: no_effect_on
+  object:
+    kind: gene_set
+    label: frequencies of naive, non-naive and memory B cells
+    defined_as: the three bulk B cell populations measured
+  direction: 'null'
+  context_id: ctx_naive_b
+  comparison:
+    type: two_group
+    comparator:
+      label: the same individuals at other timepoints and the SARS-CoV-2 recovered group
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure S2B
+    quote: 'Analysis of bulk B cell populations revealed no change in the frequency of naïve, non-naïve, or memory B cells across the timecourse of vaccination, or between SARS-CoV-2 naïve and recovered individuals (figure S2B), highlighting the stability of the overall B cell compartment.
+
+
+      Despite a stable frequency of total memory B cells, there were marked changes in SARS-CoV-2 antigen-specific B cell populations in response to vaccination.'
+- claim_id: PMC8158969.c17
+  subject:
+    kind: measured_outcome
+    label: frequency of spike-specific cells among memory B cells at pre-vaccine baseline
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: memory B cells of SARS-CoV-2 recovered individuals
+  direction: increase
+  context_id: ctx_rec_b
+  comparison:
+    type: two_group
+    comparator:
+      label: memory B cells of SARS-CoV-2 naive individuals
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e08
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: The authors give a range of about 0.15 to 0.8 per cent of total memory B cells. Unpaired or paired Wilcoxon test with Holm correction for multiple comparisons; the text gives no value.
+  locator:
+    section: Results
+    figure_or_table: Figure 2A, Figure 2B
+    quote: Consistent with the antibody data, SARS-CoV-2 naïve individuals had minimal spike-specific memory B cells at baseline, whereas SARS-CoV-2 recovered individuals had a significant population of spike-specific memory B cells ranging from ~0.15-0.8% of total memory B cells (Fig.
+- claim_id: PMC8158969.c18
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, first dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the first of two doses
+  predicate: increases
+  object:
+    kind: gene_set
+    label: frequencies of spike-specific and RBD-specific memory B cells
+    defined_as: the two antigen-specific memory B cell readouts
+  direction: increase
+  context_id: ctx_naive_b
+  comparison:
+    type: two_group
+    comparator:
+      label: the same individuals at pre-vaccine baseline
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e07
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: Unpaired or paired Wilcoxon test with Holm correction for multiple comparisons; the text gives no value.
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: After primary immunization, SARS-CoV-2 naïve individuals had a significant increase in spike-specific and RBD-specific memory B cells over baseline (Fig.
+- claim_id: PMC8158969.c19
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, second dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the booster dose
+  predicate: increases
+  object:
+    kind: gene_set
+    label: frequencies of spike-specific and RBD-specific memory B cells
+    defined_as: the two antigen-specific memory B cell readouts
+  direction: increase
+  context_id: ctx_naive_b
+  comparison:
+    type: two_group
+    comparator:
+      label: the same individuals before the second dose
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e07
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: The authors note the levels approached those of non-vaccinated recovered donors. Unpaired or paired Wilcoxon test with Holm correction for multiple comparisons; the text gives no value.
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: These memory B cells were also significantly boosted after adminstration of the second vaccine dose, approaching the levels of memory B cells observed in non-vaccinated SARS-CoV-2 recovered donors (Fig.
+- claim_id: PMC8158969.c20
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, first dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the first of two doses
+  predicate: increases
+  object:
+    kind: gene_set
+    label: frequencies of spike-specific and RBD-specific memory B cells
+    defined_as: the two antigen-specific memory B cell readouts
+  direction: increase
+  context_id: ctx_rec_b
+  comparison:
+    type: two_group
+    comparator:
+      label: the same individuals at pre-vaccine baseline
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: In contrast, SARS-CoV-2 recovered individuals had a robust expansion of spike- and RBD-specific memory B cells following primary immunization, but had no additional boosting after the second vaccine dose (Fig.
+- claim_id: PMC8158969.c21
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, second dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the booster dose
+  predicate: no_effect_on
+  object:
+    kind: gene_set
+    label: frequencies of spike-specific and RBD-specific memory B cells
+    defined_as: the two antigen-specific memory B cell readouts
+  direction: 'null'
+  context_id: ctx_rec_b
+  comparison:
+    type: two_group
+    comparator:
+      label: the same individuals before the second dose
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: In contrast, SARS-CoV-2 recovered individuals had a robust expansion of spike- and RBD-specific memory B cells following primary immunization, but had no additional boosting after the second vaccine dose (Fig.
+- claim_id: PMC8158969.c22
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, first dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the first of two doses
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequency of influenza haemagglutinin-specific memory B cells
+  direction: 'null'
+  context_id: ctx_naive_b
+  comparison:
+    type: two_group
+    comparator:
+      label: the same individuals at pre-vaccine baseline
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e07
+  rests_on: text
+  notes: Used by the authors as a specificity control for the memory B cell assay.
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: The frequency of these antigen-unrelated memory B cells remained stable throughout the mRNA vaccination timecourse (Fig.
+- claim_id: PMC8158969.c23
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, second dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the booster dose
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of IgG-positive cells among spike-specific memory B cells
+  direction: increase
+  context_id: ctx_naive_b
+  comparison:
+    type: two_group
+    comparator:
+      label: the same individuals before the second dose
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e09
+  rests_on: text
+  notes: About 25 to 30 per cent were IgG-positive 15 days after the first dose, rising above 50 per cent after the second.
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: The frequency of IgG+ memory B cells increased to >50% following the second dose of vaccine in these subjects (Fig.
+- claim_id: PMC8158969.c24
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, first dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the first of two doses
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of IgG-positive cells among spike-specific memory B cells
+  direction: increase
+  context_id: ctx_rec_b
+  comparison:
+    type: two_group
+    comparator:
+      label: the same individuals at pre-vaccine baseline
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e10
+  rests_on: text
+  notes: From about 60 to 70 per cent before vaccination to about 75 per cent after the first dose.
+  locator:
+    section: Results
+    figure_or_table: Figure 2C, Figure 2D
+    quote: Although the frequency of IgG+ memory B cells increased slightly to ~75% following the first dose of vaccine, further increases were not observed after the second immunization (Fig.
+- claim_id: PMC8158969.c25
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, second dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the booster dose
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequency of IgG-positive cells among spike-specific memory B cells
+  direction: 'null'
+  context_id: ctx_rec_b
+  comparison:
+    type: two_group
+    comparator:
+      label: the same individuals before the second dose
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2C, Figure 2D
+    quote: Although the frequency of IgG+ memory B cells increased slightly to ~75% following the first dose of vaccine, further increases were not observed after the second immunization (Fig.
+- claim_id: PMC8158969.c26
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, second dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the booster dose
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: fraction of spike-specific memory B cells that recognise the receptor binding domain
+  direction: increase
+  context_id: ctx_naive_b
+  comparison:
+    type: two_group
+    comparator:
+      label: the same individuals at earlier timepoints
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e09
+  rests_on: text
+  notes: The authors report that this fraction became equivalent to that of recovered individuals after the second dose.
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: In SARS-CoV-2 naïve subjects, the fraction of the overall spike-specific memory B cell response that was focused on RBD increased over time, becoming equivalent to that observed in SARS-CoV-2 recovered individuals after the second vaccine dose (Fig.
+- claim_id: PMC8158969.c27
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, first dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the first of two doses
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: fraction of spike-specific memory B cells that recognise the receptor binding domain
+  direction: 'null'
+  context_id: ctx_rec_b
+  comparison:
+    type: two_group
+    comparator:
+      label: the same individuals at pre-vaccine baseline
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: In addition, the fraction of spike-specific memory B cells that recognized RBD remained stable over time in SARS-CoV-2 recovered individuals.
+- claim_id: PMC8158969.c28
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, first dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the first of two doses
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: somatic hypermutation of spike-binding memory B cell clones
+  direction: 'null'
+  context_id: ctx_rec_b
+  comparison:
+    type: two_group
+    comparator:
+      label: the same individuals at pre-vaccine baseline
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e11
+  rests_on: text
+  notes: A modest shift was seen in some individuals but with no clear pattern across the five donors sequenced.
+  locator:
+    section: Results
+    figure_or_table: Figure 2E
+    quote: Mutational analysis of total spike-binding memory clones revealed a modest shift toward higher SHM at the post-primary and post-boost timepoint in some individuals (Fig.
+- claim_id: PMC8158969.c29
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, first dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the first of two doses
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: somatic hypermutation of pre-existing spike-binding memory B cell clones
+  direction: 'null'
+  context_id: ctx_rec_b
+  comparison:
+    type: two_group
+    comparator:
+      label: the same clones at pre-vaccine baseline
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e11
+  rests_on: text
+  notes: High-copy clones shared between baseline and at least one later timepoint; one subject was excluded for having only one qualifying clone.
+  locator:
+    section: Results
+    figure_or_table: Figure 2F
+    quote: SHM levels in the overlapping clones did not increase after vaccination (Fig.
+- claim_id: PMC8158969.c30
+  subject:
+    kind: other
+    label: sex
+    description: self-reported sex of the vaccinee
+  predicate: not_associated_with
+  object:
+    kind: gene_set
+    label: antibody and memory B cell responses to vaccination
+    defined_as: the antibody and antigen-specific memory B cell readouts of this study
+  direction: 'null'
+  context_id: ctx_naive
+  comparison:
+    type: two_group
+    comparator:
+      label: vaccinees of the other sex
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3A, Figure 3B
+    quote: In our cohort of SARS-CoV-2 naïve vaccinees, there were no associations between sex and antibody or memory B cell responses (Fig.
+- claim_id: PMC8158969.c31
+  subject:
+    kind: other
+    label: age
+    description: age of the vaccinee in years
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: pre-boost anti-spike IgG concentration
+  direction: 'null'
+  context_id: ctx_naive
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e12
+  rests_on: text
+  notes: Spearman rank correlation; the text gives no coefficient or p value.
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: While there was no association between age and anti-spike IgG after the first immunization (i.e., pre-boost), there was a trend toward a negative relationship between age and pre-boost RBD-specific IgG (Fig.
+- claim_id: PMC8158969.c32
+  subject:
+    kind: other
+    label: age
+    description: age of the vaccinee in years
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: pre-boost anti-RBD IgG concentration
+  direction: decrease
+  context_id: ctx_naive
+  comparison:
+    type: continuous
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e12
+  rests_on: text
+  notes: Reported as a trend only. Spearman rank correlation; the text gives no coefficient or p value.
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: While there was no association between age and anti-spike IgG after the first immunization (i.e., pre-boost), there was a trend toward a negative relationship between age and pre-boost RBD-specific IgG (Fig.
+- claim_id: PMC8158969.c33
+  subject:
+    kind: other
+    label: age
+    description: age of the vaccinee in years
+  predicate: negatively_associated_with
+  object:
+    kind: gene_set
+    label: post-boost anti-spike and anti-RBD IgG concentrations
+    defined_as: the two post-boost antibody measurements
+  direction: decrease
+  context_id: ctx_naive
+  comparison:
+    type: continuous
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e12
+  rests_on: text
+  notes: Spearman rank correlation; the text gives no coefficient or p value.
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: Antibody for both spike and RBD had a similarly negative, but statistically insignificant, correlation with age after the second vaccine dose (Fig.
+- claim_id: PMC8158969.c34
+  subject:
+    kind: other
+    label: age
+    description: age of the vaccinee in years
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: post-boost frequency of antigen-specific memory B cells
+  direction: decrease
+  context_id: ctx_naive_b
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e16
+  - PMC8158969.e12
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: Spearman rank correlation; the text gives no coefficient or p value.
+  locator:
+    section: Results
+    figure_or_table: Figure 3D
+    quote: However, there was a clear negative correlation between the post-boost frequency of antigen-specific memory B cells and age (Fig.
+- claim_id: PMC8158969.c35
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SARS-CoV-2 mRNA vaccine, second dose
+      description: Pfizer BNT162b2 or Moderna mRNA-1273, the booster dose
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of SARS-CoV-2-specific memory B cells
+  direction: increase
+  context_id: ctx_naive_b
+  comparison:
+    type: two_group
+    comparator:
+      label: the same individuals at pre-vaccine baseline
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e16
+  - PMC8158969.e12
+  rests_on: text
+  notes: The authors report the increase in every age group despite the negative association with age.
+  locator:
+    section: Results
+    figure_or_table: Figure 3C, Figure 3D
+    quote: Although this relationship represented weaker induction of memory B cells with older age, all age groups still displayed an increase in the frequency of SARS-CoV-2 specific memory B cells compared to pre-vaccine baseline (Fig.
+- claim_id: PMC8158969.c36
+  subject:
+    kind: other
+    label: sex or age
+    description: self-reported sex and age of the vaccinee
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: frequency of total memory B cells
+  direction: 'null'
+  context_id: ctx_naive_b
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e16
+  - PMC8158969.e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure S4
+    quote: There was also no change in the frequency of total memory B cells by sex or age, indicating the antigen-specific nature of this effect (figure S4).
+- claim_id: PMC8158969.c37
+  subject:
+    kind: gene_set
+    label: post-boost anti-spike and anti-RBD IgG concentrations
+    defined_as: the two post-boost antibody measurements
+  predicate: differs_between
+  object:
+    kind: phenotype
+    label: vaccinees with self-reported systemic side effects after the second dose
+  direction: increase
+  context_id: ctx_naive
+  comparison:
+    type: two_group
+    comparator:
+      label: vaccinees with no or only local symptoms
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e13
+  rests_on: text
+  notes: Reported as a trend only.
+  locator:
+    section: Results
+    figure_or_table: Figure 3E
+    quote: In SARS-CoV-2 naïve vaccinees with systemic side-effects following the second dose, there was a trend toward an increase in antibody responses at the post-boost timepoint (Fig.
+- claim_id: PMC8158969.c38
+  subject:
+    kind: phenotype
+    label: self-reported systemic side effects after the second vaccine dose
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: post-boost frequency of antigen-specific memory B cells
+  direction: 'null'
+  context_id: ctx_naive_b
+  comparison:
+    type: two_group
+    comparator:
+      label: vaccinees with no or only local symptoms
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e17
+  - PMC8158969.e13
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3E
+    quote: Such a trend was not observed for the memory B cell response (Fig.
+- claim_id: PMC8158969.c39
+  subject:
+    kind: gene_set
+    label: anti-spike and anti-RBD IgG concentrations 7 days after the booster immunisation
+    defined_as: the two post-boost antibody measurements
+  predicate: differs_between
+  object:
+    kind: phenotype
+    label: vaccinees with self-reported systemic side effects after the second dose
+  direction: increase
+  context_id: ctx_naive
+  comparison:
+    type: two_group
+    comparator:
+      label: vaccinees with no or only local symptoms
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e14
+  reported_stats:
+    p_value: 0.051
+  rests_on: text
+  notes: A multivariable linear regression controlling for sex and age (rule 21); the authors call it a statistical trend.
+  locator:
+    section: Results
+    figure_or_table: Figure 3F
+    quote: This multivariate analysis similarly revealed a positive association of systemic side effects with anti-spike and anti-RBD antibody levels 7 days after the booster immunization (Fig.
+- claim_id: PMC8158969.c40
+  subject:
+    kind: gene_set
+    label: post-boost anti-spike and anti-RBD IgG concentrations
+    defined_as: the two post-boost antibody measurements
+  predicate: not_associated_with
+  object:
+    kind: gene_set
+    label: post-boost frequencies of spike-specific and RBD-specific memory B cells
+    defined_as: the two post-boost memory B cell measurements
+  direction: 'null'
+  context_id: ctx_naive
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e15
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: Despite strong induction of both spike- and RBD-specific antibody and memory B cells in these subjects, there was no association between the levels of post-boost antibodies and B cell memory (Fig.
+- claim_id: PMC8158969.c41
+  subject:
+    kind: gene_set
+    label: pre-vaccine baseline antibody levels
+    defined_as: the baseline anti-spike and anti-RBD IgG measurements
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: baseline frequency of antigen-specific memory B cells
+  direction: 'null'
+  context_id: ctx_rec
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e18
+  - PMC8158969.e15
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure S5A
+    quote: Similarly, pre-vaccine baseline antibody levels did not correlate with baseline memory B cell frequencies in SARS-CoV-2 recovered individuals (figure S5A).
+- claim_id: PMC8158969.c42
+  subject:
+    kind: measured_outcome
+    label: baseline SARS-CoV-2-specific antibody level
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: anti-spike IgG concentration after the first vaccine dose
+  direction: increase
+  context_id: ctx_rec
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e18
+  - PMC8158969.e15
+  rests_on: text
+  notes: Spearman rank correlation; the text gives no coefficient or p value.
+  locator:
+    section: Results
+    figure_or_table: Figure S5B
+    quote: Interestingly, the baseline levels of SARS-CoV-2-specific antibody correlated with the level of anti-spike, but not anti-RBD antibody achieved after primary vaccine in SARS-CoV-2 recovered donors (figure S5B).
+- claim_id: PMC8158969.c43
+  subject:
+    kind: measured_outcome
+    label: baseline SARS-CoV-2-specific antibody level
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: anti-RBD IgG concentration after the first vaccine dose
+  direction: 'null'
+  context_id: ctx_rec
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e18
+  - PMC8158969.e15
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure S5B
+    quote: Interestingly, the baseline levels of SARS-CoV-2-specific antibody correlated with the level of anti-spike, but not anti-RBD antibody achieved after primary vaccine in SARS-CoV-2 recovered donors (figure S5B).
+- claim_id: PMC8158969.c44
+  subject:
+    kind: measured_outcome
+    label: baseline frequency of antigen-specific memory B cells
+  predicate: positively_associated_with
+  object:
+    kind: gene_set
+    label: anti-spike and anti-RBD IgG concentrations after the first vaccine dose
+    defined_as: the two post-primary antibody measurements
+  direction: increase
+  context_id: ctx_rec_b
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8158969.e19
+  - PMC8158969.e15
+  rests_on: text
+  notes: Described as a strong correlation for both spike and RBD. Spearman rank correlation; the text gives no coefficient or p value.
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: However, the baseline frequency of antigen-specific memory B cells strongly correlated with post-primary vaccination antibody levels for both spike and RBD (Fig.
