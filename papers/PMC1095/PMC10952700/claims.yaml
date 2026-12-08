@@ -1,0 +1,943 @@
+schema_version: '0.3'
+paper_id: PMC10952700
+claims:
+- claim_id: PMC10952700.c01
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: germline deletion of exon 12, abolishing surface CD45 on all cell types
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of IFN-gamma-producing NK cells after IL-15 stimulation
+    measures:
+      kind: protein
+      id: ENSMUSG00000055170
+      label: IFN-gamma
+  direction: increase
+  context_id: ctx_ko_spl
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e01
+  rests_on: text
+  notes: The authors describe this as slightly more IFN-gamma.
+  locator:
+    section: Results
+    figure_or_table: Figure 1a
+    quote: Cd45 −/− NK cells produced slightly more IFNγ in response to IL‐15 treatment, compared with wild‐type NK cells.
+- claim_id: PMC10952700.c02
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: germline deletion of exon 12, abolishing surface CD45 on all cell types
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequency of IFN-gamma-producing NK cells after IL-12 and IL-18 stimulation
+    measures:
+      kind: protein
+      id: ENSMUSG00000055170
+      label: IFN-gamma
+  direction: 'null'
+  context_id: ctx_ko_spl
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1a
+    quote: No differences were observed with IL‐12 and IL‐18 treatment (Figure 1a and Supplementary figure 2a).
+- claim_id: PMC10952700.c03
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: germline deletion of exon 12, abolishing surface CD45 on all cell types
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: CD107a expression on IL-15-treated NK cells
+  direction: 'null'
+  context_id: ctx_ko_spl
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e01
+  rests_on: text
+  notes: The authors report this as data not shown.
+  locator:
+    section: Results
+    figure_or_table: Figure 1a
+    quote: Degranulation, as measured by CD107a expression, was not different in IL‐15 treated Cd45 −/− NK cells (data not shown).
+- claim_id: PMC10952700.c04
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: germline deletion of exon 12, abolishing surface CD45 on all cell types
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of NK cell divisions after 8 days in IL-15
+  direction: decrease
+  context_id: ctx_cult
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type littermate controls
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e02
+  reported_stats:
+    mean_divisions_knockout: 5.8
+    mean_divisions_wild_type: 6.3
+  rests_on: text
+  notes: At 50 ng per ml for 8 days; wild-type cells divided on average 6.3 times.
+  locator:
+    section: Results
+    figure_or_table: Figure 1b
+    quote: In contrast, Cd45 −/− NK cells were not able to reach division 7, and instead divided ~5.8 times, with most cells achieving fewer divisions (Figure 1b).
+- claim_id: PMC10952700.c05
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: germline deletion of exon 12, abolishing surface CD45 on all cell types
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: normalised NK cell cohort number after 8 days in IL-15
+  direction: decrease
+  context_id: ctx_cult
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type littermate controls
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e02
+  reported_stats:
+    mean_knockout: 0.226
+    sd_knockout: 0.043
+    mean_wild_type: 0.917
+  rests_on: text
+  notes: Relative to the initial number of cells that undergo division.
+  locator:
+    section: Results
+    figure_or_table: Figure 1b
+    quote: The normalized Cd45 −/− NK cell cohort number (relative to initial number of cells that undergo division) was also decreased (0.226 ± 0.043 versus 0.917 ± 0 0.0367; Cd45 −/− versus wild‐type).
+- claim_id: PMC10952700.c06
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: germline deletion of exon 12, abolishing surface CD45 on all cell types
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: total number of NK cells after 5 and 8 days in IL-15
+  direction: decrease
+  context_id: ctx_cult
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type littermate controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e02
+  reported_stats:
+    threshold_p: 0.05
+    fold_change: 4.6
+  rests_on: text
+  notes: About 4.6-fold fewer at 50 ng per ml IL-15. Two-way ANOVA with Sidak's multiple comparisons test; the text gives no value.
+  locator:
+    section: Results
+    figure_or_table: Figure 1c, Figure 1d
+    quote: At days 5 and 8, the total numbers of Cd45 −/− NK cells were significantly reduced compared with wild‐type NK cells (~4.6‐fold in 50 ng mL−1 IL‐15; Figure 1c, d).
+- claim_id: PMC10952700.c07
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: germline deletion of exon 12, abolishing surface CD45 on all cell types
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: reconstitution of the splenic non-T, non-NK cell compartment
+  direction: 'null'
+  context_id: ctx_chim
+  comparison:
+    type: two_group
+    comparator:
+      label: CD45.1 donor cells in the same chimeras
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e03
+  rests_on: text
+  notes: Equal reconstitution by the two donors, used as the baseline for the chimera comparisons.
+  locator:
+    section: Results
+    figure_or_table: Figure 1e
+    quote: Considering the lack of mature T cells and expansion of the NK cell compartment in Cd45 −/− BM chimeras, 8 , 9 , 10 reconstitution was assessed in the splenic CD3−NK1.1− population (non‐T/NK cells), which showed equal reconstitution by Cd45 −/− and CD45.1 donor cells (Figure 1e and Supplementary figure 1d).
+- claim_id: PMC10952700.c08
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: germline deletion of exon 12, abolishing surface CD45 on all cell types
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: contribution to the reconstituted splenic T cell compartment
+  direction: decrease
+  context_id: ctx_chim
+  comparison:
+    type: two_group
+    comparator:
+      label: CD45.1 donor cells in the same chimeras
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e03
+  rests_on: text
+  notes: Fewer than 10 per cent of T cells were of Cd45-deficient origin.
+  locator:
+    section: Results
+    figure_or_table: Figure 1f
+    quote: As expected, less than 10% of reconstituted T cells (CD3+) were of Cd45 −/− donor origin (Figure 1f).
+- claim_id: PMC10952700.c09
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: germline deletion of exon 12, abolishing surface CD45 on all cell types
+  predicate: increases
+  object:
+    kind: gene_set
+    label: contribution to the splenic NK cell compartment and Cd45-deficient NK cell number
+    defined_as: the proportion of NK cells of knockout donor origin and their absolute number
+  direction: increase
+  context_id: ctx_chim
+  comparison:
+    type: two_group
+    comparator:
+      label: CD45.1 donor cells in the same chimeras
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e03
+  rests_on: text
+  notes: More than 60 per cent of the NK cell compartment in every host genotype.
+  locator:
+    section: Results
+    figure_or_table: Figure 1g, Figure 1h
+    quote: Lastly, the NK cell compartment in all recipients was dominated by Cd45 −/− donor cells (> 60%), with a corresponding increase in Cd45 −/− NK cell number (Figure 1g, h).
+- claim_id: PMC10952700.c10
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: IL-15
+    detail: host IL-15 transgene against IL-15 wild-type hosts
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of donor NK cells
+  direction: increase
+  context_id: ctx_chim_tg
+  comparison:
+    type: two_group
+    comparator:
+      label: the same donors in IL-15 wild-type hosts
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e04
+  reported_stats:
+    fold_change_wild_type_donor: 1.2
+    fold_change_knockout_donor: 1.6
+  rests_on: text
+  notes: The authors report that knockout donor NK cells were not selectively enhanced by IL-15.
+  locator:
+    section: Results
+    figure_or_table: Figure 1h
+    quote: Both wild‐type and Cd45 −/− NK donor cell numbers were increased in IL‐15 TgT/+ host mice, but Cd45 −/− NK donor cells were not selectively enhanced by IL‐15 (1.2‐fold for Cd45 +/+ ; 1.6‐fold for Cd45 −/− ; Figure 1h).
+- claim_id: PMC10952700.c11
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: germline deletion of exon 12, abolishing surface CD45 on all cell types
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of M2 stage NK cells, defined as CD11b-positive KLRG1-positive
+  direction: increase
+  context_id: ctx_chim_tg
+  comparison:
+    type: two_group
+    comparator:
+      label: CD45.1 donor NK cells in the same chimeras
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e04
+  rests_on: text
+  notes: Seen in all hosts and independent of IL-15 levels.
+  locator:
+    section: Results
+    figure_or_table: Figure 1i
+    quote: The reconstituted Cd45 −/− NK cells skewed towards an M2 (KLRG1+CD11b+) maturation profile 26 (Supplementary figure 2e) in all hosts.
+- claim_id: PMC10952700.c12
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: germline deletion of exon 12, abolishing surface CD45 on all cell types
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD122 surface level on donor NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000068227
+      label: CD122
+  direction: increase
+  context_id: ctx_chim_tg
+  comparison:
+    type: two_group
+    comparator:
+      label: CD45.1 donor NK cells in the same chimeras
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e04
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1j
+    quote: Similarly, Cd45 −/− cells displayed slightly elevated levels of the IL‐15 receptor beta subunit (IL‐2Rβ; CD122), with no significant difference in CD122 levels in mice bearing an IL‐15 transgene (Figure 1j).
+- claim_id: PMC10952700.c13
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: IL-15
+    detail: host IL-15 transgene
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: CD122 surface level on donor NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000068227
+      label: CD122
+  direction: 'null'
+  context_id: ctx_chim_tg
+  comparison:
+    type: two_group
+    comparator:
+      label: donor NK cells in IL-15 wild-type hosts
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e04
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1j
+    quote: Similarly, Cd45 −/− cells displayed slightly elevated levels of the IL‐15 receptor beta subunit (IL‐2Rβ; CD122), with no significant difference in CD122 levels in mice bearing an IL‐15 transgene (Figure 1j).
+- claim_id: PMC10952700.c14
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: germline deletion of exon 12, abolishing surface CD45 on all cell types
+  predicate: decreases
+  object:
+    kind: gene_set
+    label: expansion and division of adoptively transferred NK cells
+    defined_as: the number of transferred cells recovered and the number of divisions they completed
+  direction: decrease
+  context_id: ctx_tr_rag1
+  comparison:
+    type: two_group
+    comparator:
+      label: co-transferred CD45.1 wild-type NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e05
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: Two-way ANOVA with Sidak's multiple comparisons test; the text gives no value.
+  locator:
+    section: Results
+    figure_or_table: Figure 2a, Figure 2b
+    quote: In contrast to the bone marrow chimeras (Figure 1g, h), the expansion of adoptively transferred Cd45 −/− NK cells was significantly impaired in Rag‐2 −/− γ c −/− and Rag‐1 −/− hosts, with fewer Cd45 −/− cells undergoing less cell divisions, than adoptively transferred CD45.1 NK cells (Figure 2a–c).
+- claim_id: PMC10952700.c15
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: germline deletion of exon 12, abolishing surface CD45 on all cell types
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: contribution to the NK cell compartment of spleen and lung after adoptive transfer
+  direction: decrease
+  context_id: ctx_tr_gc
+  comparison:
+    type: two_group
+    comparator:
+      label: co-transferred CD45.1 wild-type NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e06
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: 33 per cent against 66 per cent in Rag2 and Il2rg double-deficient hosts. Two-way ANOVA with Sidak's multiple comparisons test; the text gives no value.
+  locator:
+    section: Results
+    figure_or_table: Figure 2c
+    quote: This was consistent with a reduced contribution by transferred Cd45 −/− cells to the NK cell compartment in spleen and lung, compared with CD45.1/Ly5.1 NK cells (for example, 33% versus 66% respectively, in Rag‐2 −/− γ c −/− ; Figure 2b, c).
+- claim_id: PMC10952700.c16
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: germline deletion of exon 12, abolishing surface CD45 on all cell types
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: contribution to the NK cell compartment of NK cell-deficient hosts
+  direction: decrease
+  context_id: ctx_tr_mcl1
+  comparison:
+    type: two_group
+    comparator:
+      label: co-transferred wild-type NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e07
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: Two-way ANOVA with Sidak's multiple comparisons test; the text gives no value.
+  locator:
+    section: Results
+    figure_or_table: Figure 2d
+    quote: Again, the relative contribution of Cd45 −/− cells to the NK cell compartment was significantly less than that observed for wild‐type NK cells (Figure 2d).
+- claim_id: PMC10952700.c17
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: conditional deletion of exon 14 from the immature stage of NK cell development
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of splenic NK cells
+  direction: 'null'
+  context_id: ctx_nkko_spl
+  comparison:
+    type: multi_level
+    comparator:
+      label: Cd45fl/fl Ncr1+/+ and Cd45+/+ Ncr1iCre/+ control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e09
+  rests_on: text
+  notes: The authors read this as showing that the expansion in the global knockout arises before NKp46 is expressed.
+  locator:
+    section: Results
+    figure_or_table: Figure 3c, Figure 3d
+    quote: NK cell numbers in the spleen of Cd45 fl/fl Ncr1 iCre/+ mice were comparable to Cd45 fl/fl Ncr1 +/+ and Cd45 +/+ Ncr1 iCre/+ control mice, and within a normal range (Figure 3c, d).
+- claim_id: PMC10952700.c18
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: conditional deletion of exon 14 from the immature stage of NK cell development
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of M2 stage splenic NK cells, defined as CD11b-positive KLRG1-positive
+  direction: increase
+  context_id: ctx_nkko_spl
+  comparison:
+    type: multi_level
+    comparator:
+      label: Cd45fl/fl Ncr1+/+ and Cd45+/+ Ncr1iCre/+ control mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e09
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: Two-way ANOVA with Sidak's multiple comparisons test; the text gives no value.
+  locator:
+    section: Results
+    figure_or_table: Figure 3d
+    quote: Interestingly, NK cell maturation does appear to be intrinsically regulated by CD45, as the maturation profile of splenic NK cells from Cd45 fl/fl Ncr1 iCre/+ mice remained skewed to the more mature M2 population (Figure 3d), consistent with previous observations (Figure 1i).
+- claim_id: PMC10952700.c19
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: conditional deletion of exon 14 from the immature stage of NK cell development
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CD45 surface level on NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000026395
+      label: CD45
+  direction: decrease
+  context_id: ctx_nkko_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd45+/+ Ncr1iCre/+ control mice
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e08
+  rests_on: text
+  notes: A CD45-negative NK population was present throughout NK cell maturation in these mice.
+  locator:
+    section: Results
+    figure_or_table: Figure 3a
+    quote: Lack of CD45 surface expression on Cd45 fl/fl Ncr1 iCre/+ NK cells was confirmed by flow cytometry (Figure 3a).
+- claim_id: PMC10952700.c20
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: conditional deletion of exon 14 from the immature stage of NK cell development
+  predicate: no_effect_on
+  object:
+    kind: gene_set
+    label: CD45 surface expression in the lymphocyte and myeloid compartments, and T, B and NK cell development
+    defined_as: the compartments and developmental readouts checked in the conditional knockout
+  direction: 'null'
+  context_id: ctx_nkko_spl
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd45+/+ Ncr1iCre/+ control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 3, Supplementary Figure 7
+    quote: Surface expression of CD45 remained unaltered in the lymphocyte (Supplementary figure 3) and myeloid (Supplementary figure 4) compartments.
+- claim_id: PMC10952700.c21
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: germline deletion of exon 12, abolishing surface CD45 on all cell types
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of viable bone marrow cells
+  direction: decrease
+  context_id: ctx_ko_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4b
+    quote: Notably, the absolute number of viable bone marrow cells in Cd45 −/− mice was decreased compared with control mice (Figure 4b).
+- claim_id: PMC10952700.c22
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: germline deletion of exon 12, abolishing surface CD45 on all cell types
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: abundance of the uncharacterised lineage-negative 2B4-intermediate CD27-intermediate bone marrow population
+  direction: decrease
+  context_id: ctx_ko_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e11
+  rests_on: text
+  notes: Reported as absent from knockout bone marrow.
+  locator:
+    section: Results
+    figure_or_table: Figure 4a
+    quote: In addition, a Lin−2B4medCD27med population (not previously characterized), was absent in Cd45 −/− bone marrow (Figure 4a).
+- claim_id: PMC10952700.c23
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: germline deletion of exon 12, abolishing surface CD45 on all cell types
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of common lymphoid progenitors in bone marrow
+  direction: increase
+  context_id: ctx_ko_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e11
+  rests_on: text
+  notes: Described as marginally increased.
+  locator:
+    section: Results
+    figure_or_table: Figure 4c
+    quote: The common lymphoid progenitor (CLP; Lin−2B4+CD27+ cKit−CD127+ Flt3+) population, which gives rise to the pre‐NKP and rNKP populations, was marginally increased in bone marrow from Cd45 −/− mice (Figure 4c).
+- claim_id: PMC10952700.c24
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: germline deletion of exon 12, abolishing surface CD45 on all cell types
+  predicate: decreases
+  object:
+    kind: gene_set
+    label: numbers of pre-NKP and restricted NK progenitor populations
+    defined_as: the two NK progenitor populations defined by CD122 expression within the lineage-negative NKP gate
+  direction: decrease
+  context_id: ctx_ko_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type littermate controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e11
+  reported_stats:
+    threshold_p: 0.05
+    fold_change_pre_nkp: 4.0
+    fold_change_rnkp: 3.0
+    approximate: true
+  rests_on: text
+  notes: Two-way ANOVA with Sidak's multiple comparisons test; the text gives no value.
+  locator:
+    section: Results
+    figure_or_table: Figure 4c, Figure 4d
+    quote: Lastly, a ~ 4 and ~ 3‐fold decrease in pre‐NKP and rNKP populations, respectively, was observed in Cd45 −/− bone marrow (Figure 4c, d).
+- claim_id: PMC10952700.c25
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: germline deletion of exon 12, abolishing surface CD45 on all cell types
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of viable lineage-negative bone marrow cells
+  direction: increase
+  context_id: ctx_ko_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5c
+    quote: Again, despite a decrease in the total number of viable bone marrow cells in Cd45 −/− mice (Figure 5b), the Lin− population was increased (Figure 5c).
+- claim_id: PMC10952700.c26
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: germline deletion of exon 12, abolishing surface CD45 on all cell types
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of common lymphoid progenitors, by both gating strategies
+  direction: increase
+  context_id: ctx_ko_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5d
+    quote: 'CLPs were characterized by two gating methods (CLP: Lin−Sca1medcKitmedIL‐7R+; CLP2: Lin−FSClocKitmedIL‐7R+) 38 and enumerated; both methods confirmed an increased number of CLPs in Cd45 −/− mice (Figure 5d ).'
+- claim_id: PMC10952700.c27
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: germline deletion of exon 12, abolishing surface CD45 on all cell types
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequency and number of myeloid and erythroid progenitors
+  direction: 'null'
+  context_id: ctx_ko_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5e
+    quote: No differences in population frequency or enumeration were observed within the myeloid progenitor compartment (Lin−Sca1−cKit+; Figure 5e).
+- claim_id: PMC10952700.c28
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: germline deletion of exon 12, abolishing surface CD45 on all cell types
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of lineage-negative Sca1-positive cKit-positive cells
+  direction: increase
+  context_id: ctx_ko_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e12
+  rests_on: text
+  notes: Described as marginally increased.
+  locator:
+    section: Results
+    figure_or_table: Figure 5f
+    quote: The Lin−Sca1+cKit+ (LSK) population, which contains the hematopoietic stem cells, was marginally increased in Cd45 −/− mice (Figure 5f).
+- claim_id: PMC10952700.c29
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: germline deletion of exon 12, abolishing surface CD45 on all cell types
+  predicate: increases
+  object:
+    kind: gene_set
+    label: numbers of long-term haematopoietic stem cells, HPC-1 cells and haematopoietic stem and progenitor cells
+    defined_as: the three LSK stem cell populations enumerated by flow cytometry and counting beads
+  direction: increase
+  context_id: ctx_ko_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type littermate controls
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e12
+  reported_stats:
+    fold_change: 2.0
+    approximate: true
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5g, Figure 5h, Figure 5i
+    quote: 'A ~2‐fold increase was observed in the following LSK stem cell populations: long‐term hematopoietic stem cells (LT‐HSC; CD41− CD34−LSKs), restricted hematopoietic progenitor 1 cells HPC‐1 (CD48+CD150−LSKs) and hematopoietic stem and progenitor cells (HSPC; CD135−FSCmid; Figure 5g–i).'
+- claim_id: PMC10952700.c30
+  subject:
+    kind: gene
+    id: ENSMUSG00000026395
+    label: Ptprc
+  predicate: required_for
+  object:
+    kind: measured_outcome
+    label: restriction of progenitor and stem cell numbers in bone marrow
+  direction: increase
+  context_id: ctx_ko_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10952700.e12
+  rests_on: text
+  notes: The authors' conclusion from the stem and progenitor enumeration.
+  locator:
+    section: Results
+    figure_or_table: Figure 5g, Figure 5h, Figure 5i
+    quote: Although the differences in the HSC compartment of Cd45 −/− mice appeared modest, they were consistent with CD45 acting to restrict progenitor and stem cell populations.

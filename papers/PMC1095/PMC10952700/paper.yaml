@@ -1,0 +1,17 @@
+schema_version: "0.3"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC10952700"
+kind: research
+pmid: "37855066"
+pmcid: "PMC10952700"
+doi: "10.1111/imcb.12701"
+title: "CD45 limits early Natural Killer cell development"
+year: 2024
+journal: "Immunology and cell biology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

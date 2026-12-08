@@ -1,0 +1,369 @@
+schema_version: '0.3'
+paper_id: PMC10952700
+models:
+- model_id: m_cd45
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: germline deletion of exon 12, abolishing surface CD45 on all cell types
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_cd45_nk
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: conditional deletion of exon 14 from the immature stage of NK cell development
+  delivery:
+    mode: conditional
+    driver:
+      label: Ncr1-iCre, deleting Cd45 in NKp46-expressing cells
+      cell_type:
+      - kind: cell_type
+        id: CL:0000623
+        label: natural killer cell
+  models_disease: []
+- model_id: m_chim
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: germline deletion of exon 12, abolishing surface CD45 on all cell types
+  - action: other
+    entity:
+      kind: other
+      label: competitive mixed bone marrow transplant
+      description: a 1:1 mix of Cd45-deficient and CD45.1 bone marrow transplanted into lethally irradiated hosts differing in IL-15 gene dose
+    detail: hosts were IL-15 wild-type, IL-15 transgenic or IL-15-deficient CD45.2 mice
+  delivery:
+    mode: site_delivered
+    site:
+    - kind: anatomy
+      id: UBERON:0002371
+      label: bone marrow
+  models_disease: []
+- model_id: m_transfer
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026395
+      label: Ptprc
+    detail: germline deletion of exon 12, abolishing surface CD45 on all cell types
+  - action: other
+    entity:
+      kind: other
+      label: competitive adoptive NK cell transfer
+      description: a 1:1 mix of purified Cd45-deficient and wild-type splenic NK cells, labelled with CellTrace Violet and injected intravenously
+    detail: hosts were Rag1-deficient, Rag2 and Il2rg double-deficient, or NK cell-deficient Mcl1fl/fl Ncr1iCre/+ mice
+  delivery:
+    mode: site_delivered
+    site:
+    - kind: anatomy
+      id: UBERON:0000178
+      label: blood
+  models_disease: []
+contexts:
+- context_id: ctx_ko_spl
+  model_id: m_cd45
+  taxon: NCBITaxon:10090
+  strain_or_population: splenic NK cells of Cd45-deficient mice and wild-type littermates
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 8 weeks
+  disease_state: null
+- context_id: ctx_cult
+  model_id: m_cd45
+  taxon: NCBITaxon:10090
+  strain_or_population: splenic NK cells purified from Cd45-deficient and wild-type mice and cultured with recombinant human IL-15 for up to 8 days
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: animal_primary_ex_vivo
+  sex: mixed
+  age_or_stage: 6 to 8 weeks
+  disease_state: null
+- context_id: ctx_chim
+  model_id: m_chim
+  taxon: NCBITaxon:10090
+  strain_or_population: spleens of lethally irradiated CD45.2 hosts reconstituted with a 1:1 mix of Cd45-deficient and CD45.1 bone marrow
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 8 weeks
+  disease_state: null
+- context_id: ctx_chim_tg
+  model_id: m_chim
+  taxon: NCBITaxon:10090
+  strain_or_population: spleens of IL-15 transgenic hosts reconstituted with a 1:1 mix of Cd45-deficient and CD45.1 bone marrow
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 8 weeks
+  disease_state: null
+- context_id: ctx_tr_rag1
+  model_id: m_transfer
+  taxon: NCBITaxon:10090
+  strain_or_population: spleens of Rag1-deficient hosts given a 1:1 mix of Cd45-deficient and CD45.1 splenic NK cells
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 8 weeks
+  disease_state: null
+- context_id: ctx_tr_gc
+  model_id: m_transfer
+  taxon: NCBITaxon:10090
+  strain_or_population: spleens and lungs of Rag2 and Il2rg double-deficient hosts given a 1:1 mix of Cd45-deficient and CD45.1 splenic NK cells
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 8 weeks
+  disease_state: null
+- context_id: ctx_tr_mcl1
+  model_id: m_transfer
+  taxon: NCBITaxon:10090
+  strain_or_population: blood and spleens of NK cell-deficient Mcl1fl/fl Ncr1iCre/+ hosts given a 1:1 mix of Cd45-deficient and wild-type splenic NK cells
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 8 weeks
+  disease_state: null
+- context_id: ctx_nkko_spl
+  model_id: m_cd45_nk
+  taxon: NCBITaxon:10090
+  strain_or_population: splenic NK cells of Cd45fl/fl Ncr1iCre/+ mice and Cre-negative or floxed-negative littermate controls
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 8 weeks
+  disease_state: null
+- context_id: ctx_nkko_bm
+  model_id: m_cd45_nk
+  taxon: NCBITaxon:10090
+  strain_or_population: bone marrow NK cells of Cd45fl/fl Ncr1iCre/+ mice and control mice
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002371
+    label: bone marrow
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 8 weeks
+  disease_state: null
+- context_id: ctx_ko_bm
+  model_id: m_cd45
+  taxon: NCBITaxon:10090
+  strain_or_population: bone marrow of Cd45-deficient mice and wild-type littermates
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002371
+    label: bone marrow
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 8 weeks
+  disease_state: null
+experiments:
+- experiment_id: PMC10952700.e01
+  locator: Figure 1a, Supplementary Figure 2a
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_spl
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: IL-15, or IL-12 together with IL-18
+    detail: 4 hours of stimulation ex vivo
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10952700.e02
+  locator: Figure 1b, Figure 1c, Figure 1d, Supplementary Figure 2b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cult
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: IL-15
+    detail: recombinant human IL-15 at 0, 1, 5, 10 or 50 ng per ml for up to 8 days
+    delivery:
+      mode: in_culture
+  reported_n: 6
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10952700.e03
+  locator: Figure 1e, Figure 1f, Figure 1g, Figure 1h, Supplementary Figure 1d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_chim
+  reported_n: 5
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10952700.e04
+  locator: Figure 1i, Figure 1j, Supplementary Figure 2e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_chim_tg
+  reported_n: 3
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10952700.e05
+  locator: Figure 2a, Figure 2b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tr_rag1
+  reported_n: 3
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10952700.e06
+  locator: Figure 2c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tr_gc
+  reported_n: 3
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10952700.e07
+  locator: Figure 2d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tr_mcl1
+  reported_n: 11
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10952700.e08
+  locator: Figure 3a, Figure 3b, Figure 3e, Supplementary Figure 1
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nkko_bm
+  reported_n: 8
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10952700.e09
+  locator: Figure 3c, Figure 3d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nkko_spl
+  reported_n: 4 to 6
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10952700.e10
+  locator: Supplementary Figure 3, Supplementary Figure 4, Supplementary Figure 5, Supplementary Figure 6, Supplementary Figure 7
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nkko_spl
+  reported_n: 4 to 6
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10952700.e11
+  locator: Figure 4a, Figure 4b, Figure 4c, Figure 4d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_bm
+  reported_n: 6
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10952700.e12
+  locator: Figure 5a, Figure 5b, Figure 5c, Figure 5d, Figure 5e, Figure 5f, Figure 5g, Figure 5h, Figure 5i
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_bm
+  reported_n: 8
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
