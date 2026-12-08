@@ -1,0 +1,17 @@
+schema_version: "0.3"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC5141367"
+kind: research
+pmid: "27901020"
+pmcid: "PMC5141367"
+doi: "10.1038/ncomms13515"
+title: "Structural decoding of netrin-4 reveals a regulatory function towards mature basement membranes"
+year: 2016
+journal: "Nature communications"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "claude"
