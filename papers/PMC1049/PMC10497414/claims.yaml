@@ -1,0 +1,1043 @@
+schema_version: '0.3'
+paper_id: PMC10497414
+claims:
+- claim_id: PMC10497414.c01
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-IgG1+
+      description: an anti-CD123 antibody derived from clone 7G3, engineered for enhanced antibody-dependent cell cytotoxicity
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: specific lysis of primary AML blasts by healthy donor NK cells
+  direction: increase
+  context_id: ctx_prim
+  comparison:
+    type: two_group
+    comparator:
+      label: the isotype control molecule
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e01
+  reported_stats:
+    numerator: 3
+    denominator: 7
+  rests_on: text
+  notes: Active against blasts from three of seven patients, which the authors use to define responder and non-responder groups.
+  locator:
+    section: Results
+    figure_or_table: Figure 1a
+    quote: The anti-CD123 antibody (CD123-IgG1+) mediated the killing of blasts from about half the samples from patients (AML no.
+- claim_id: PMC10497414.c02
+  subject:
+    kind: measured_outcome
+    label: CD123 cell-surface level on primary AML blasts
+    measures:
+      kind: protein
+      id: ENSG00000185291
+      label: CD123
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: killing of primary AML blasts by CD123-IgG1+
+  direction: 'null'
+  context_id: ctx_prim
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1b
+    quote: The difference between these two groups cannot be accounted for by simple differences in the expression of CD123, as samples from patients with similar CD123 levels were distributed between the two groups (Fig.
+- claim_id: PMC10497414.c03
+  subject:
+    kind: gene_set
+    label: CD32 and CD64 cell-surface expression
+    defined_as: the Fc gamma receptors measured on the blasts of each group
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: primary AML blasts of CD123-IgG1+ non-responders
+  direction: increase
+  context_id: ctx_prim
+  comparison:
+    type: two_group
+    comparator:
+      label: primary AML blasts of CD123-IgG1+ responders, which expressed neither receptor
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1b
+    quote: One notable difference between the two groups was the absence of FcγR expression on the AML blasts of CD123-IgG1+-responders and its presence in CD123-IgG1+-nonresponders, whose cells expressed CD32 (a and/or b isoforms) and/or CD64 (Fig.
+- claim_id: PMC10497414.c04
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-IgG1+
+      description: an anti-CD123 antibody derived from clone 7G3, engineered for enhanced antibody-dependent cell cytotoxicity
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: specific lysis of MOLM-13 cells by healthy donor NK cells
+  direction: increase
+  context_id: ctx_line
+  comparison:
+    type: two_group
+    comparator:
+      label: the isotype control molecule
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1c
+    quote: CD123-IgG1+ was active against MOLM-13 cells (CD32low, CD64-/low) and completely inactive against THP-1 cells (CD32+; CD64+) cells.
+- claim_id: PMC10497414.c05
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-IgG1+
+      description: an anti-CD123 antibody derived from clone 7G3, engineered for enhanced antibody-dependent cell cytotoxicity
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: specific lysis of THP-1 cells by healthy donor NK cells
+  direction: 'null'
+  context_id: ctx_line
+  comparison:
+    type: two_group
+    comparator:
+      label: the isotype control molecule
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e02
+  rests_on: text
+  notes: THP-1 cells express both CD32 and CD64; MOLM-13 cells have much lower levels of both.
+  locator:
+    section: Results
+    figure_or_table: Figure 1c
+    quote: CD123-IgG1+ was active against MOLM-13 cells (CD32low, CD64-/low) and completely inactive against THP-1 cells (CD32+; CD64+) cells.
+- claim_id: PMC10497414.c06
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000150337
+      label: FCGR1A
+    detail: knocked down in THP-1 cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: specific lysis of THP-1 cells by CD123-IgG1+ and healthy donor NK cells
+  direction: increase
+  context_id: ctx_thp1
+  comparison:
+    type: two_group
+    comparator:
+      label: THP-1 subclones that still express CD64
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e03
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1c
+    quote: We found that CD64 played a dominant role in resistance to ADCC, as CD123-IgG1+ killing activity was restored only in the absence of CD64 expression.
+- claim_id: PMC10497414.c07
+  subject:
+    kind: protein
+    id: ENSG00000150337
+    label: CD64
+  predicate: required_for
+  object:
+    kind: measured_outcome
+    label: resistance of AML cells to anti-CD123 antibody-dependent cell cytotoxicity
+  direction: increase
+  context_id: ctx_thp1
+  comparison:
+    type: two_group
+    comparator:
+      label: THP-1 subclones lacking CD64
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e03
+  rests_on: text
+  notes: The authors' interpretation is cis capture of the antibody Fc by CD64 on the target cell.
+  locator:
+    section: Results
+    figure_or_table: Figure 1c
+    quote: We found that CD64 played a dominant role in resistance to ADCC, as CD123-IgG1+ killing activity was restored only in the absence of CD64 expression.
+- claim_id: PMC10497414.c08
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: NKp46-Fc null-CD123
+      description: a bifunctional NK cell engager targeting CD123 and engaging NKp46 only, built with an Fc silenced for FcgammaR binding
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: specific lysis of MOLM-13 cells by healthy donor NK cells
+  direction: increase
+  context_id: ctx_line
+  comparison:
+    type: two_group
+    comparator:
+      label: the isotype control molecule
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e04
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2b
+    quote: As already described for other target antigens and cancers29, a bifunctional NKp46-NKCE targeting CD123 (NKp46-Fc null-CD123) had strong antitumor effects against the MOLM-13 AML cell line in vitro (Fig.
+- claim_id: PMC10497414.c09
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell activation and specific lysis of MOLM-13 cells
+  direction: increase
+  context_id: ctx_line
+  comparison:
+    type: two_group
+    comparator:
+      label: the bifunctional NKp46-Fc null-CD123 molecule
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e04
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2b
+    quote: The coengagement of NKp46 and CD16a with trifunctional NKCEs potentiated NK cell activation (Fig.
+- claim_id: PMC10497414.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: specific lysis of MOLM-13 cells by healthy donor NK cells
+    unit: per cent
+  direction: increase
+  context_id: ctx_line
+  comparison:
+    type: two_group
+    comparator:
+      label: the isotype control molecule
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e04
+  reported_stats:
+    ec50_pM: 4.2
+    ci:
+      low: 2.9
+      high: 6.3
+      level: 95
+    max_specific_lysis_percent: 71
+    sd: 5
+  rests_on: text
+  notes: Geometric mean EC50 of 4.2 pM with a 95 per cent confidence interval of 2.9 to 6.3 pM, and mean observed maximum specific lysis of 71 plus or minus 5 per cent.
+  locator:
+    section: Results
+    figure_or_table: Figure 2c
+    quote: 'CD123-NKCE demonstrating potent killing activity (geometric mean half-maximum effective concentration (EC50) of 4.2 (95% confidence interval (CI): 2.9, 6.3) pM, and mean observed maximum specific lysis of 71 ± 5%) and good consistency between NK cells from healthy donors (Fig.'
+- claim_id: PMC10497414.c11
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+  predicate: increases
+  object:
+    kind: gene_set
+    label: CD69, CD107a, TNF-alpha, IFN-gamma and MIP-1-beta expression by NK cells
+    defined_as: the five NK cell activation and effector readouts measured by flow cytometry
+  direction: increase
+  context_id: ctx_line
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells cultured without target cells
+  conditions:
+  - role: only_in
+    entity:
+      kind: cell_line
+      label: MOLM-13
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e05
+  rests_on: text
+  notes: Dose-dependent and seen only in the presence of CD123-expressing target cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 2d
+    quote: Moreover, we confirmed that CD123-NKCE activated NK cells and promoted the expression of the activation marker CD69, degranulation marker CD107a, TNFα, IFN-γ and MIP-1β effector cytokines/chemokines in a dose-dependent manner, exclusively in the presence of target cells expressing CD123 (Fig.
+- claim_id: PMC10497414.c12
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+  predicate: no_effect_on
+  object:
+    kind: gene_set
+    label: CD69, CD107a, TNF-alpha, IFN-gamma and MIP-1-beta expression by NK cells
+    defined_as: the five NK cell activation and effector readouts measured by flow cytometry
+  direction: 'null'
+  context_id: ctx_line
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells cultured alone
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e05
+  rests_on: text
+  notes: The authors report activation exclusively in the presence of target cells, so NK cells alone were unaffected.
+  locator:
+    section: Results
+    figure_or_table: Figure 2d
+    quote: Moreover, we confirmed that CD123-NKCE activated NK cells and promoted the expression of the activation marker CD69, degranulation marker CD107a, TNFα, IFN-γ and MIP-1β effector cytokines/chemokines in a dose-dependent manner, exclusively in the presence of target cells expressing CD123 (Fig.
+- claim_id: PMC10497414.c13
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: specific lysis of CD64-positive THP-1 cells by healthy donor NK cells
+  direction: increase
+  context_id: ctx_thp1
+  comparison:
+    type: two_group
+    comparator:
+      label: the isotype control molecule
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3a
+    quote: Unlike anti-CD123 antibody, both bifunctional and trifunctional NKp46 engager molecules mediated strong killing of CD64-positive THP-1 cells (Fig.
+- claim_id: PMC10497414.c14
+  subject:
+    kind: measured_outcome
+    label: CD64 cell-surface level on target cells
+    measures:
+      kind: protein
+      id: ENSG00000150337
+      label: CD64
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: specific lysis of target cells by CD123-NKCE
+  direction: 'null'
+  context_id: ctx_thp1
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2c, Figure 3a
+    quote: We observed that trifunctional CD123-NKCE was equally potent against the parental THP-1 cells, THP-1 subclones and MOLM-13 cells, regardless of CD64 expression status on target cells (Figs.
+- claim_id: PMC10497414.c15
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: specific lysis of primary AML blasts by healthy donor NK cells
+  direction: increase
+  context_id: ctx_prim
+  comparison:
+    type: two_group
+    comparator:
+      label: the bifunctional NKp46-Fc null-CD123 molecule
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e16
+  - PMC10497414.e06
+  rests_on: text
+  notes: The trifunctional molecule was consistently more potent than the bifunctional one on both a CD64-negative and a CD64-positive sample.
+  locator:
+    section: Results
+    figure_or_table: Figure 3b
+    quote: 'We observed that bifunctional and trifunctional NKCE were active on both CD64-negative and CD64-positive AML samples, and that CD123-NKCE was consistently more potent than the bifunctional molecule.
+
+
+      Moreover, trifunctional NKCE molecules also displayed killing activity against all primary AML cells (Fig.'
+- claim_id: PMC10497414.c16
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: specific lysis of primary AML blasts by healthy donor NK cells
+  direction: increase
+  context_id: ctx_prim
+  comparison:
+    type: two_group
+    comparator:
+      label: the isotype control molecule
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e07
+  rests_on: text
+  notes: Including the CD64-positive samples against which the anti-CD123 antibody was completely inactive.
+  locator:
+    section: Results
+    figure_or_table: Figure 3c
+    quote: Moreover, trifunctional NKCE molecules also displayed killing activity against all primary AML cells (Fig.
+- claim_id: PMC10497414.c17
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: maximum specific lysis of CD64-negative primary AML blasts
+  direction: increase
+  context_id: ctx_prim
+  comparison:
+    type: two_group
+    comparator:
+      label: CD123-IgG1+ on the same samples
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e07
+  reported_stats:
+    p_value: 0.0195
+  rests_on: text
+  notes: Two-sided Wilcoxon matched-pairs signed rank test.
+  locator:
+    section: Results
+    figure_or_table: Figure 3d
+    quote: 'We observed that CD123-NKCE molecule was significantly superior to CD123-IgG1+ on CD64-negative samples on which the IgG1 was nevertheless active (*P = 0.0195), and highly superior to CD123-IgG1+ on CD64-positive samples on which the latter was inactive (**P = 0.0039).
+
+
+      The superiority of CD123-NKCE was confirmed on a large panels of AML cell lines (Extended Data Fig.'
+- claim_id: PMC10497414.c18
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: maximum specific lysis of CD64-positive primary AML blasts
+  direction: increase
+  context_id: ctx_prim
+  comparison:
+    type: two_group
+    comparator:
+      label: CD123-IgG1+ on the same samples, which was inactive
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e07
+  reported_stats:
+    p_value: 0.0039
+  rests_on: text
+  notes: Two-sided Wilcoxon matched-pairs signed rank test.
+  locator:
+    section: Results
+    figure_or_table: Figure 3d
+    quote: 'We observed that CD123-NKCE molecule was significantly superior to CD123-IgG1+ on CD64-negative samples on which the IgG1 was nevertheless active (*P = 0.0195), and highly superior to CD123-IgG1+ on CD64-positive samples on which the latter was inactive (**P = 0.0039).
+
+
+      The superiority of CD123-NKCE was confirmed on a large panels of AML cell lines (Extended Data Fig.'
+- claim_id: PMC10497414.c19
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: NKp46-Fc null-CD123
+      description: a bifunctional NK cell engager targeting CD123 and engaging NKp46 only, built with an Fc silenced for FcgammaR binding
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: maximum specific lysis of CD64-negative or CD64-low AML cell lines
+  direction: 'null'
+  context_id: ctx_line
+  comparison:
+    type: two_group
+    comparator:
+      label: CD123-IgG1+ on the same cell lines
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e08
+  rests_on: text
+  notes: Maximum killing activity was comparable between the antibody and the bifunctional engager on these lines.
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 1b, Extended Data Figure 1c
+    quote: For all the CD64-negative or low cell lines (that is, KG-1a, M-07e, EOL-1, Kasumi-1, F36-P, Kasumi-6, MOLM-13 and GDM-1) the Δ maximum killing activity was comparable between CD123-IgG1+ and NKp46-Fc null-CD123 molecule (Extended Data Fig.
+- claim_id: PMC10497414.c20
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: maximum specific lysis of CD64-positive AML cell lines
+  direction: increase
+  context_id: ctx_line
+  comparison:
+    type: two_group
+    comparator:
+      label: CD123-IgG1+ on the same cell lines
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e08
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: text
+  notes: CD123-IgG1+ was completely inactive on four of the CD64-positive lines and of limited activity on two others.
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 1b, Extended Data Figure 1c
+    quote: NKCE molecule was consistently active on all CD64-positive AML cell lines (that is NB-4, OCI-AML2, MV4-11, OCI-AML3, THP-1 and SKM-1) whatever the CD64 density of expression, with maximum killing activity globally comparable to those observed for CD64-negative or low cell lines.
+- claim_id: PMC10497414.c21
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: autologous NK cell activation against the patient's own blasts
+  direction: increase
+  context_id: ctx_auto
+  comparison:
+    type: two_group
+    comparator:
+      label: CD123-IgG1+ on the same samples
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e09
+  rests_on: text
+  notes: Seen in all three patients regardless of CD64 expression, while CD123-IgG1+ was active only against the CD64-negative sample.
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 2a, Extended Data Figure 2b
+    quote: An autologous NK cell activation assay performed with additional samples from patients with AML, two CD64-positive (AML nos.
+- claim_id: PMC10497414.c22
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: surrogate CD123-NKCE
+      description: a trifunctional molecule targeting the 29A1.4 epitope of mouse NKp46 and human CD123
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: survival of mice bearing disseminated MOLM-13 tumours
+  direction: increase
+  context_id: ctx_mouse
+  comparison:
+    type: survival
+    comparator:
+      label: CD123-IgG1+ at the same doses
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e10
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: 40 and 60 per cent of mice rescued at 0.25 and 0.5 mg per kg, against none in the antibody groups; a log-rank test was used.
+  locator:
+    section: Results
+    figure_or_table: Figure 4b
+    quote: The surrogate CD123-NKCE was more effective than the comparator anti-CD123 antibody over a range of doses, with 40 and 60% of mice rescued from death at doses of 0.25 and 0.5 mg antibody per kilogram body weight, versus no mice rescued at these doses in the CD123-IgG1+-treated groups.
+- claim_id: PMC10497414.c23
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: surrogate CD123-NKCE
+      description: a trifunctional molecule targeting the 29A1.4 epitope of mouse NKp46 and human CD123
+    detail: 5 mg per kg
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: survival of mice bearing disseminated MOLM-13 tumours
+  direction: increase
+  context_id: ctx_mouse
+  comparison:
+    type: survival
+    comparator:
+      label: CD123-IgG1+ at 5 mg per kg
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e10
+  reported_stats:
+    percent_rescued: 45
+    percent_increase_in_lifespan: 135
+  rests_on: text
+  notes: Against 35 per cent of mice rescued and a 70 per cent increase in lifespan in the antibody group.
+  locator:
+    section: Results
+    figure_or_table: Figure 4b
+    quote: CD123-NKCE was also more effective than CD123-IgG1+ at the highest dose (5 mg kg−1), with 45% of mice rescued and a 135% increase in lifespan in the NKCE group, versus 35% of mice rescued and an increase in lifespan of 70% in the antibody group (Fig.
+- claim_id: PMC10497414.c24
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  predicate: required_for
+  object:
+    kind: measured_outcome
+    label: antitumour efficacy of surrogate CD123-NKCE
+  direction: increase
+  context_id: ctx_mouse
+  comparison:
+    type: survival
+    comparator:
+      label: mice treated with the engager without NK cell depletion
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4c, Figure 4d
+    quote: The depletion of mouse NK cells by treatment with anti-asialoGM1 antibodies totally abolished CD123-NKCE efficacy in that model (Fig.
+- claim_id: PMC10497414.c25
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+  predicate: decreases
+  object:
+    kind: gene_set
+    label: IL-1-beta, TNF-alpha, IFN-gamma and IL-6 release by healthy donor PBMCs
+    defined_as: the four cytokines measured after 20 hours of culture
+  direction: decrease
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: CD123-TCE at a concentration 42 times lower
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5a
+    quote: CD123-NKCE induced much lower levels of cytokine release than CD123-TCE, even at concentrations that were 42 times higher (Fig.
+- claim_id: PMC10497414.c26
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of CD123-positive basophils in healthy donor PBMCs
+  direction: decrease
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: the isotype control engager
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e13
+  reported_stats:
+    median_maximum_depletion_percent: 37
+    ec50_pM: 38
+    ci:
+      low: 13
+      high: 408
+      level: 95
+  rests_on: text
+  notes: Median maximum depletion of 37 per cent with a range of 31 to 50, and a median EC50 of 38 pM calculated from six of ten donors.
+  locator:
+    section: Results
+    figure_or_table: Figure 5b, Figure 5c
+    quote: The treatment of PBMCs with CD123-NKCE promoted a dose-dependent partial depletion of CD123+ basophils with a median maximum depletion of 37% (31; 50), and a median EC50 value of 38 pM (95% CI (13; 408)), calculated with six of ten donor samples (Fig.
+- claim_id: PMC10497414.c27
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+    detail: up to 10 micrograms per ml, equal to 68 nM
+  predicate: no_effect_on
+  object:
+    kind: gene_set
+    label: proinflammatory cytokine release by healthy donor PBMCs
+    defined_as: the four cytokines measured after 20 hours of culture
+  direction: 'null'
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated PBMCs
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5a
+    quote: 'Thus, effective NK cell activation and recruitment by CD123-NKCE were associated with a pharmacodynamics effect of CD123+ cell depletion in human PBMCs, but without marked proinflammatory cytokine release at up to 10 µg ml−1 dose (68 nM), suggesting that NKCEs have a better benefit/risk profile than TCEs for the treatment of AML.
+
+
+      We further performed dedicated pharmacokinetic, pharmacodynamics and toxicology studies in nonhuman primates (NHPs).'
+- claim_id: PMC10497414.c28
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+    detail: a single infusion at 3 mg per kg or 3 micrograms per kg
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of CD123-positive cells in blood
+  direction: decrease
+  context_id: ctx_nhp
+  comparison:
+    type: time_course
+    comparator:
+      label: the same animals before dosing
+    time:
+      min: 0
+      max: 10
+      unit: days after infusion
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e14
+  rests_on: text
+  notes: Complete depletion for more than 10 days at both doses.
+  locator:
+    section: Results
+    figure_or_table: Figure 6a, Figure 6b
+    quote: Treatment with CD123-NKCE promoted a sustained and complete depletion of CD123+ cells in the blood of all monkeys, for more than 10 days, at both the 3 mg kg−1 and 3 µg kg−1 doses (Fig.
+- claim_id: PMC10497414.c29
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+    detail: a single infusion at 3 mg per kg or 3 micrograms per kg
+  predicate: no_effect_on
+  object:
+    kind: gene_set
+    label: plasma IL-6 and IL-10 concentrations
+    defined_as: the two proinflammatory cytokines measured in monkey plasma
+  direction: 'null'
+  context_id: ctx_nhp
+  comparison:
+    type: two_group
+    comparator:
+      label: the same animals before dosing
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e14
+  rests_on: text
+  notes: Only very small amounts, below 50 pg per ml, were released, with no associated clinical signs.
+  locator:
+    section: Results
+    figure_or_table: Figure 6c, Extended Data Figure 3a
+    quote: Treatment with CD123-NKCE promoted a sustained and complete depletion of CD123+ cells in the blood of all monkeys, for more than 10 days, at both the 3 mg kg−1 and 3 µg kg−1 doses (Fig.
+- claim_id: PMC10497414.c30
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+    detail: a single infusion at 0.5 micrograms per kg
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of CD123-positive cells in blood
+  direction: decrease
+  context_id: ctx_nhp
+  comparison:
+    type: two_group
+    comparator:
+      label: the same animal before dosing
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e14
+  rests_on: text
+  notes: Transient and partial only; the authors take 3 micrograms per kg as the lowest effective dose in this species.
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 3b
+    quote: A transient and partial depletion of CD123+ cells was observed in the monkey treated at the lowest dose (0.5 µg kg−1, Extended Data Fig.
+- claim_id: PMC10497414.c31
+  subject:
+    kind: other
+    label: antidrug antibody response
+    description: antibodies against CD123-NKCE raised by the treated monkeys
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: plasma CD123-NKCE concentration 7 to 10 days after dosing
+  direction: decrease
+  context_id: ctx_nhp
+  comparison:
+    type: two_group
+    comparator:
+      label: earlier timepoints in the same animals
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e14
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 3c, Extended Data Figure 3d
+    quote: The pharmacokinetic profiles of the two monkeys treated at 3 mg kg−1 demonstrated a sharp drop in plasma concentrations from 7 to 10 days after dosing due to antidrug antibody (ADA) response (Extended Data Fig.
+- claim_id: PMC10497414.c32
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+    detail: 3 or 0.1 mg per kg weekly for 4 weeks
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: plasma IL-6 concentration after each administration
+  direction: increase
+  context_id: ctx_nhp
+  comparison:
+    type: two_group
+    comparator:
+      label: predose values in the same animals
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e17
+  - PMC10497414.e15
+  reported_stats:
+    maximum_pg_per_ml_low_dose: 23
+    maximum_pg_per_ml_high_dose: 160
+  rests_on: text
+  notes: Transient and minimal, with maxima of 23 and 160 pg per ml at 0.1 and 3 mg per kg per administration.
+  locator:
+    section: Results
+    figure_or_table: Extended Data Table 4
+    quote: Transient minimal increases in IL-6 concentration were observed after each weekly administration, for both doses (Extended Data Table 4; maximum levels of 23 and 160 pg ml−1 for 0.1 and 3 mg kg−1 per administration, respectively).
+- claim_id: PMC10497414.c33
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+    detail: 3 or 0.1 mg per kg weekly
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of CD123-positive cells in bone marrow on day 9
+  direction: decrease
+  context_id: ctx_nhp_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: predose bone marrow of the same animals
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e15
+  rests_on: text
+  notes: Complete depletion at both doses, 24 hours after the second administration.
+  locator:
+    section: Results
+    figure_or_table: Extended Data Table 5
+    quote: 'Moreover, all monkeys presented a complete depletion of CD123-positive cells from the bone marrow on day 9 (24 h after the second administration), for both doses (Extended Data Table 5), with a restoration of CD123-positive populations 1 week after the last administration.
+
+
+      No clinical signs, changes in body weight or body temperature and no effects on electrocardiogram potentially attributable to treatment with CD123-NKCE were observed, whatever the dose.'
+- claim_id: PMC10497414.c34
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+    detail: 3 or 0.1 mg per kg weekly for 4 weeks
+  predicate: no_effect_on
+  object:
+    kind: gene_set
+    label: clinical signs, body weight, body temperature, electrocardiogram, haematology, coagulation, clinical chemistry and urinary parameters
+    defined_as: the safety readouts of the repeat-dose toxicity study
+  direction: 'null'
+  context_id: ctx_nhp
+  comparison:
+    type: two_group
+    comparator:
+      label: vehicle-treated animals
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10497414.e17
+  - PMC10497414.e15
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Extended Data Table 2
+    quote: No clinical signs, changes in body weight or body temperature and no effects on electrocardiogram potentially attributable to treatment with CD123-NKCE were observed, whatever the dose.

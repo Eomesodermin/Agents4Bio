@@ -1,0 +1,469 @@
+schema_version: '0.3'
+paper_id: PMC10497414
+models:
+- model_id: m_thp1_kd
+  taxon: NCBITaxon:9606
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000150337
+      label: FCGR1A
+    detail: knocked down in THP-1 subclones, alone or together with CD32a and CD32b
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_xeno
+  taxon: NCBITaxon:9606
+  perturbations:
+  - action: other
+    entity:
+      kind: cell_line
+      label: MOLM-13
+    detail: injected intravenously into mice to establish a disseminated CD123-positive tumour
+  delivery:
+    mode: site_delivered
+    site:
+    - kind: anatomy
+      id: UBERON:0000178
+      label: blood
+  models_disease:
+  - disease:
+      kind: disease
+      id: MONDO:0018874
+      label: acute myeloid leukemia
+    quote: We then assessed the in vivo efficacy of trifunctional CD123-NKCE in a xenogeneic disseminated AML tumor model induced by the intravenous (i.v.) injection of MOLM-13 tumor cells.
+contexts:
+- context_id: ctx_prim
+  taxon: NCBITaxon:9606
+  strain_or_population: primary blasts from patients with acute myeloid leukaemia, killed by purified resting NK cells from healthy donors
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002371
+    label: bone marrow
+  cell_type:
+  - kind: cell_type
+    label: myeloid leukaemia blast cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0018874
+    label: acute myeloid leukemia
+- context_id: ctx_auto
+  taxon: NCBITaxon:9606
+  strain_or_population: blasts and autologous NK cells from the same patients with acute myeloid leukaemia
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    label: myeloid leukaemia blast cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0018874
+    label: acute myeloid leukemia
+- context_id: ctx_line
+  taxon: NCBITaxon:9606
+  strain_or_population: acute myeloid leukaemia cell lines used as targets for purified resting NK cells from healthy donors
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    label: myeloid leukaemia blast cell
+  cell_line:
+    kind: cell_line
+    label: MOLM-13 and THP-1, and a panel of further AML cell lines
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_thp1
+  model_id: m_thp1_kd
+  taxon: NCBITaxon:9606
+  strain_or_population: THP-1 subclones with CD32a, CD32b or CD64 knocked down
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    label: myeloid leukaemia blast cell
+  cell_line:
+    kind: cell_line
+    label: THP-1
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_pbmc
+  taxon: NCBITaxon:9606
+  strain_or_population: peripheral blood mononuclear cells of healthy donors
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: healthy
+- context_id: ctx_mouse
+  model_id: m_xeno
+  taxon: NCBITaxon:9606
+  strain_or_population: mice engrafted intravenously with MOLM-13 cells
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    label: myeloid leukaemia blast cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+  host_taxon: NCBITaxon:10090
+- context_id: ctx_nhp
+  taxon: NCBITaxon:9541
+  strain_or_population: male cynomolgus monkeys given CD123-NKCE by a one-hour intravenous infusion
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_nhp_bm
+  taxon: NCBITaxon:9541
+  strain_or_population: cynomolgus monkeys given CD123-NKCE weekly for 4 weeks
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002371
+    label: bone marrow
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+experiments:
+- experiment_id: PMC10497414.e01
+  locator: Figure 1a, Figure 1b
+  assay: OBI:0001643
+  design: controlled_laboratory_experiment
+  context_id: ctx_prim
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-IgG1+
+      description: an anti-CD123 antibody derived from clone 7G3, engineered for enhanced antibody-dependent cell cytotoxicity
+    delivery:
+      mode: in_culture
+  reported_n: 7
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10497414.e02
+  locator: Figure 1c
+  assay: OBI:0001643
+  design: controlled_laboratory_experiment
+  context_id: ctx_line
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-IgG1+
+      description: an anti-CD123 antibody derived from clone 7G3, engineered for enhanced antibody-dependent cell cytotoxicity
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10497414.e03
+  locator: Figure 1c
+  assay: OBI:0001643
+  design: controlled_laboratory_experiment
+  context_id: ctx_thp1
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-IgG1+
+      description: an anti-CD123 antibody derived from clone 7G3, engineered for enhanced antibody-dependent cell cytotoxicity
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10497414.e04
+  locator: Figure 2b, Figure 2c
+  assay: OBI:0001643
+  design: controlled_laboratory_experiment
+  context_id: ctx_line
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+    detail: against the bifunctional NKp46-Fc null-CD123 and an Fc-only comparator
+    delivery:
+      mode: in_culture
+  reported_n: 5
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10497414.e05
+  locator: Figure 2d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_line
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+    delivery:
+      mode: in_culture
+  reported_n: 3
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10497414.e06
+  locator: Figure 3a, Figure 3b
+  assay: OBI:0001643
+  design: controlled_laboratory_experiment
+  context_id: ctx_thp1
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+    delivery:
+      mode: in_culture
+  reported_n: 3
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10497414.e07
+  locator: Figure 3c, Figure 3d
+  assay: OBI:0001643
+  design: controlled_laboratory_experiment
+  context_id: ctx_prim
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+    detail: against CD123-IgG1+ and isotype controls
+    delivery:
+      mode: in_culture
+  reported_n: 10
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10497414.e08
+  locator: Extended Data Figure 1a, Extended Data Figure 1b, Extended Data Figure 1c
+  assay: OBI:0001643
+  design: controlled_laboratory_experiment
+  context_id: ctx_line
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+    detail: against CD123-IgG1+ on fourteen AML cell lines
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10497414.e09
+  locator: Extended Data Figure 2a, Extended Data Figure 2b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_auto
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+    detail: against CD123-IgG1+ in an autologous NK cell activation assay
+    delivery:
+      mode: in_culture
+  reported_n: 3
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10497414.e10
+  locator: Figure 4a, Figure 4b
+  assay: OBI:0000070
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: surrogate CD123-NKCE
+      description: a trifunctional molecule targeting the 29A1.4 epitope of mouse NKp46 and human CD123
+    detail: 0.25, 0.5 or 5 mg per kg given the day after tumour cell injection, against CD123-IgG1+ or vehicle
+    delivery:
+      mode: systemic
+  reported_n: 10 to 20
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10497414.e11
+  locator: Figure 4c, Figure 4d
+  assay: OBI:0000070
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-asialo GM1 antibody
+      description: an antibody given to deplete mouse NK cells before and after engraftment
+    detail: given on day minus 1 and day 5, with 0.5 mg per kg surrogate CD123-NKCE
+    delivery:
+      mode: systemic
+  reported_n: 10
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10497414.e12
+  locator: Figure 5a
+  assay: OBI:0000661
+  design: controlled_laboratory_experiment
+  context_id: ctx_pbmc
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+    detail: 0.1 to 10 micrograms per ml for 20 hours, against CD123-TCE at 0.1 micrograms per ml
+    delivery:
+      mode: in_culture
+  reported_n: 10
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10497414.e13
+  locator: Figure 5b, Figure 5c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_pbmc
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+    detail: 0.001 to 10 micrograms per ml
+    delivery:
+      mode: in_culture
+  reported_n: 10
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10497414.e14
+  locator: Figure 6a, Figure 6b, Figure 6c, Extended Data Figure 3a, Extended Data Figure 3b, Extended Data Figure 3c, Extended Data Figure 3d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nhp
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+    detail: a single one-hour intravenous infusion at 3 mg per kg, 3 micrograms per kg or 0.5 micrograms per kg
+    delivery:
+      mode: systemic
+  reported_n: 5
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10497414.e15
+  locator: Figure 6d, Figure 6e, Figure 6f, Extended Data Table 2, Extended Data Table 3, Extended Data Table 4, Extended Data Table 5
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nhp_bm
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+    detail: 3 or 0.1 mg per kg weekly for 4 weeks
+    delivery:
+      mode: systemic
+  reported_n: 8
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10497414.e16
+  locator: Figure 3a, Figure 3b
+  assay: OBI:0001643
+  design: controlled_laboratory_experiment
+  context_id: ctx_prim
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+    delivery:
+      mode: in_culture
+  reported_n: 3
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10497414.e17
+  locator: Figure 6d, Figure 6e, Figure 6f, Extended Data Table 2, Extended Data Table 3, Extended Data Table 4, Extended Data Table 5
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nhp
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CD123-NKCE
+      description: a trifunctional NK cell engager targeting CD123 on AML cells and coengaging NKp46 and CD16a on NK cells
+    detail: 3 or 0.1 mg per kg weekly for 4 weeks
+    delivery:
+      mode: systemic
+  reported_n: 8
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
