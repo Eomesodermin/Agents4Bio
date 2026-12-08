@@ -1,0 +1,132 @@
+schema_version: "0.3"
+paper_id: "PMC13702113"
+models: []
+contexts:
+  - context_id: ctx_nk_hd
+    taxon: NCBITaxon:9606
+    anatomy:
+      - {kind: anatomy, id: UBERON:0000178, label: blood}
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+    model_system: human_primary_ex_vivo
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: null
+experiments:
+  - experiment_id: PMC13702113.e01
+    locator: "Figure 1A, Figure 1B"
+    assay: "UNRESOLVED:Trypan blue exclusion live cell count"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk_hd
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: cannabidiol}
+      detail: 1 to 100 micromolar cannabidiol for up to 48 h, against a vehicle control
+      delivery: {mode: in_culture}
+    reported_n: 4
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13702113.e02
+    locator: "Figure 1C"
+    assay: "UNRESOLVED:resazurin metabolic activity assay"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk_hd
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: cannabidiol}
+      detail: 1 to 100 micromolar cannabidiol for up to 48 h, against a vehicle control
+      delivery: {mode: in_culture}
+    reported_n: 4
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13702113.e03
+    locator: "Figure 1D"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk_hd
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: cannabidiol}
+      detail: 0 to 100 micromolar cannabidiol for 24 h, annexin V and propidium iodide staining
+      delivery: {mode: in_culture}
+    reported_n: 3
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13702113.e04
+    locator: "Figure 2"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk_hd
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: rimonabant or AM630}
+      detail: 20 min pre-incubation with the CB1 antagonist rimonabant or the CB2 antagonist AM630 before 60 micromolar cannabidiol for 24 h
+      delivery: {mode: in_culture}
+    reported_n: 3
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13702113.e05
+    locator: "Figure 3A"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk_hd
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: cyclosporine A}
+      detail: cyclosporine A, an inhibitor of mitochondrial permeability transition pore formation, added with cannabidiol
+      delivery: {mode: in_culture}
+    reported_n: 3
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13702113.e06
+    locator: "Figure 3B, Figure 3C"
+    assay: "UNRESOLVED:TMRE spectrofluorometry of mitochondrial membrane potential"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk_hd
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: cannabidiol}
+      detail: 5 to 60 micromolar cannabidiol added during a time-series recording, with or without cyclosporine A
+      delivery: {mode: in_culture}
+    reported_n: 3
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13702113.e07
+    locator: "Figure 3D, Figure 3E"
+    assay: "UNRESOLVED:TMRE confocal imaging of mitochondrial membrane potential"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk_hd
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: cannabidiol}
+      detail: 5 to 60 micromolar cannabidiol for 24 h, with or without cyclosporine A
+      delivery: {mode: in_culture}
+    reported_n: 3
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13702113.e08
+    locator: "Figure 4A, Figure 4B"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk_hd
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: cannabidiol}
+      detail: NK cells pretreated for 24 h with 0.5 to 25 micromolar cannabidiol, washed, then co-cultured with Jurkat cells for 4 h
+      delivery: {mode: in_culture}
+    reported_n: 11
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13702113.e09
+    locator: "Figure 5B, Figure 5C"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk_hd
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: cannabidiol}
+      detail: NK cells pretreated for 24 h with 0.5 to 25 micromolar cannabidiol, washed, then co-cultured with Jurkat target cells for 24 h
+      delivery: {mode: in_culture}
+    reported_n: 5
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
