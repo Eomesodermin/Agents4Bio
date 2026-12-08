@@ -234,7 +234,7 @@ def test_grouped_nav_active_states_and_app_js_safety(built_kan228_site: tuple[Pa
 
         for attr_val in re.findall(r'(?:src|href)="([^"]+)"', html_txt):
             if not attr_val.startswith(("https://", "mailto:")):
-                clean_rel = attr_val.split("#", 1)[0]
+                clean_rel = attr_val.split("#", 1)[0].split("?", 1)[0]
                 if clean_rel:
                     assert ((site_dir / rel).parent / clean_rel).resolve().is_file(), f"broken {attr_val!r} in {rel}"
 

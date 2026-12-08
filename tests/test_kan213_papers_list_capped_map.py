@@ -260,7 +260,7 @@ def test_papers_list_page_rows_links_search_table_surface_and_indexing(
     # Every relative href/src on papers/index.html resolves to a real file
     for attr_val in re.findall(r'(?:src|href)="([^"]+)"', papers_html):
         if not attr_val.startswith("https://"):
-            clean_rel = attr_val.split("#", 1)[0]
+            clean_rel = attr_val.split("#", 1)[0].split("?", 1)[0]
             if clean_rel:
                 assert (papers_html_path.parent / clean_rel).resolve().is_file(), f"broken {attr_val!r}"
 

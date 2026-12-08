@@ -188,6 +188,7 @@ def test_built_site_is_indexable_with_valid_robots_canonical_and_sitemap(
     expected_urls = {
         "https://agents4bio.com/",
         "https://agents4bio.com/papers/",
+        "https://agents4bio.com/paper/",
         "https://agents4bio.com/map/",
         "https://agents4bio.com/live/",
         "https://agents4bio.com/walkthrough/",

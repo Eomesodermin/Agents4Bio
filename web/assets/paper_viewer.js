@@ -1,0 +1,417 @@
+/* Agents for Biology - Client Paper Viewer (DOM-only, zero dependencies) */
+(function () {
+  'use strict';
+
+  var PMCID_RE = /^PMC[0-9]{1,12}$/;
+  var CONTROL_WS_RE = /[\u0000-\u0020\u007f-\u009f]/;
+
+  function utf8Bytes(str) {
+    if (typeof TextEncoder === 'function') {
+      return new TextEncoder().encode(str);
+    }
+    var out = [];
+    for (var i = 0; i < str.length; i++) {
+      var code = str.charCodeAt(i);
+      if (code < 0x80) {
+        out.push(code);
+      } else if (code < 0x800) {
+        out.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
+      } else if (code >= 0xd800 && code <= 0xdbff && i + 1 < str.length) {
+        var next = str.charCodeAt(i + 1);
+        if (next >= 0xdc00 && next <= 0xdfff) {
+          var cp = 0x10000 + ((code - 0xd800) << 10) + (next - 0xdc00);
+          out.push(
+            0xf0 | (cp >> 18),
+            0x80 | ((cp >> 12) & 0x3f),
+            0x80 | ((cp >> 6) & 0x3f),
+            0x80 | (cp & 0x3f)
+          );
+          i++;
+          continue;
+        }
+        out.push(0xef, 0xbf, 0xbd);
+      } else {
+        out.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
+      }
+    }
+    return out;
+  }
+
+  function paperShardKey(paperId) {
+    var bytes = utf8Bytes(String(paperId || ''));
+    var h = 0x811c9dc5;
+    for (var i = 0; i < bytes.length; i++) {
+      h = Math.imul(h ^ bytes[i], 0x01000193) >>> 0;
+    }
+    return ('0' + (h & 0xff).toString(16)).slice(-2);
+  }
+
+  function validExternalUrl(url, prefix) {
+    if (typeof url !== 'string') return '';
+    var trimmed = url.trim();
+    if (trimmed.indexOf(prefix) !== 0) return '';
+    if (CONTROL_WS_RE.test(trimmed)) return '';
+    return trimmed;
+  }
+
+  function extractPaperId() {
+    var raw = '';
+    try {
+      var params = new URLSearchParams(window.location.search || '');
+      raw = params.get('id') || '';
+    } catch (err) {
+      raw = '';
+    }
+    if (!raw && window.location.hash) {
+      var hash = window.location.hash.replace(/^#/, '');
+      if (hash.indexOf('id=') === 0) {
+        try {
+          raw = new URLSearchParams(hash).get('id') || '';
+        } catch (err2) {
+          raw = hash.slice(3);
+        }
+      } else {
+        raw = hash;
+      }
+    }
+    var trimmed = String(raw).trim();
+    return PMCID_RE.test(trimmed) ? trimmed : '';
+  }
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function clearNode(node) {
+    while (node.firstChild) {
+      node.removeChild(node.firstChild);
+    }
+  }
+
+  function renderNotice(root, title, message, papersHref) {
+    clearNode(root);
+    var box = el('div', 'progress-surface paper-viewer-notice');
+    box.appendChild(el('strong', '', title));
+    box.appendChild(document.createTextNode(' ' + message + ' '));
+    var link = el('a', '', 'Browse all entered papers \u2192');
+    link.setAttribute('href', papersHref);
+    box.appendChild(link);
+    root.appendChild(box);
+  }
+
+  function directionBadgeMeta(dir) {
+    switch (dir) {
+      case 'increase':
+        return { text: '+ increase', cls: 'direction-pill dir-increase' };
+      case 'decrease':
+        return { text: '- decrease', cls: 'direction-pill dir-decrease' };
+      case 'null':
+        return { text: '0 no change', cls: 'direction-pill dir-neutral' };
+      case 'bidirectional':
+        return { text: '\u00b1 bidirectional', cls: 'direction-pill dir-neutral' };
+      case 'present':
+        return { text: 'present', cls: 'direction-pill dir-increase' };
+      default:
+        return { text: String(dir || 'not stated').replace(/_/g, ' '), cls: 'direction-pill dir-neutral' };
+    }
+  }
+
+  function depthBadgeClass(depth) {
+    var d = String(depth || 'Text');
+    if (d.indexOf('(Reproduced)') !== -1) return 'depth-badge is-data-reproduced';
+    if (d.indexOf('+ Data') !== -1) return 'depth-badge is-data';
+    if (d.indexOf('Figures') !== -1) return 'depth-badge is-figures';
+    return 'depth-badge is-text';
+  }
+
+  function copyText(text, btn) {
+    var orig = btn.textContent;
+    function markCopied() {
+      btn.textContent = 'Copied!';
+      btn.classList.add('is-copied');
+      window.setTimeout(function () {
+        btn.textContent = orig;
+        btn.classList.remove('is-copied');
+      }, 1800);
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(text).then(markCopied, function () {});
+      return;
+    }
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', 'readonly');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      markCopied();
+    } catch (err) {}
+  }
+
+  function renderPaper(root, rec, opts) {
+    clearNode(root);
+    document.title = rec.paper_id + (rec.title ? ' - ' + rec.title : '') + ' | Agents for Biology';
+
+    if (rec.retracted === true) {
+      var retractBanner = el('div', 'paper-viewer-retracted-banner');
+      retractBanner.appendChild(el('strong', '', 'Retracted paper: '));
+      retractBanner.appendChild(
+        document.createTextNode('This paper has been retracted. Extracted claims are preserved for record-keeping only.')
+      );
+      root.appendChild(retractBanner);
+    }
+
+    var headerCard = el('article', 'paper-viewer-header');
+    var topMeta = el('div', 'paper-viewer-meta-row');
+    topMeta.appendChild(el('span', 'code-id paper-viewer-pmcid', rec.paper_id));
+    if (rec.retracted === true) {
+      topMeta.appendChild(el('span', 'status-pill status-refused', 'x Retracted'));
+    }
+    if (rec.depth) {
+      topMeta.appendChild(el('span', depthBadgeClass(rec.depth), rec.depth));
+    }
+    if (rec.journal) {
+      topMeta.appendChild(el('span', 'muted', rec.journal));
+    }
+    if (rec.year !== null && rec.year !== undefined) {
+      topMeta.appendChild(el('span', 'muted', String(rec.year)));
+    }
+    if (rec.license) {
+      topMeta.appendChild(el('span', 'status-pill status-pending', rec.license));
+    }
+    if (rec.access_status === 'free_to_read_no_reuse') {
+      topMeta.appendChild(el('span', 'status-pill status-refused', 'No-reuse licence'));
+    }
+    headerCard.appendChild(topMeta);
+
+    headerCard.appendChild(el('h2', 'paper-viewer-title', rec.title || rec.paper_id));
+
+    if (rec.authors) {
+      headerCard.appendChild(el('p', 'paper-viewer-authors muted', rec.authors));
+    }
+
+    var provParts = [];
+    if (rec.contributor) provParts.push('Contributor: ' + rec.contributor);
+    if (rec.agent) provParts.push('Agent: ' + rec.agent);
+    if (rec.model) provParts.push('Model: ' + rec.model);
+    if (rec.doi) provParts.push('DOI: ' + rec.doi);
+    if (provParts.length) {
+      headerCard.appendChild(el('p', 'paper-viewer-provenance muted', provParts.join(' \u00b7 ')));
+    }
+
+    var actions = el('div', 'paper-viewer-actions');
+    var shareBase = String(opts.siteUrl || 'https://agents4bio.com').replace(/\/+$/, '');
+    var shareUrl = shareBase + '/paper/?id=' + encodeURIComponent(rec.paper_id);
+    var copyBtn = el('button', 'btn-secondary-sm', 'Copy share link');
+    copyBtn.type = 'button';
+    copyBtn.addEventListener('click', function () {
+      copyText(shareUrl, copyBtn);
+    });
+    actions.appendChild(copyBtn);
+
+    var mapLink = el('a', 'btn-primary', 'View on Claims map');
+    mapLink.setAttribute('href', opts.mapHref + '?q=' + encodeURIComponent(rec.paper_id));
+    actions.appendChild(mapLink);
+
+    var epmcUrl = validExternalUrl(rec.epmc_url, 'https://europepmc.org/');
+    if (epmcUrl) {
+      var epmcLink = el('a', 'btn-secondary-sm', 'Europe PMC');
+      epmcLink.setAttribute('href', epmcUrl);
+      epmcLink.setAttribute('target', '_blank');
+      epmcLink.setAttribute('rel', 'noopener noreferrer');
+      actions.appendChild(epmcLink);
+    }
+
+    var ghUrl = validExternalUrl(rec.github_url, 'https://github.com/');
+    if (ghUrl) {
+      var ghLink = el('a', 'btn-secondary-sm', 'Source YAML on GitHub');
+      ghLink.setAttribute('href', ghUrl);
+      ghLink.setAttribute('target', '_blank');
+      ghLink.setAttribute('rel', 'noopener noreferrer');
+      actions.appendChild(ghLink);
+    }
+    headerCard.appendChild(actions);
+    root.appendChild(headerCard);
+
+    var revBox = el('div', 'progress-surface paper-viewer-reviews');
+    if (rec.reviews && rec.reviews.count > 0) {
+      var nRev = rec.reviews.count;
+      var revText = nRev + (nRev === 1 ? ' counted review' : ' counted reviews');
+      if (Array.isArray(rec.reviews.reviewers) && rec.reviews.reviewers.length) {
+        revText += ' by ' + rec.reviews.reviewers.join(', ');
+      }
+      revBox.appendChild(el('strong', '', 'Reviews: '));
+      revBox.appendChild(document.createTextNode(revText + ' '));
+      if (rec.reviews.claims_reviews_differ > 0) {
+        var diffCount = rec.reviews.claims_reviews_differ;
+        revBox.appendChild(
+          el(
+            'span',
+            'status-pill status-pending',
+            'Reviews differ on ' + diffCount + (diffCount === 1 ? ' claim' : ' claims')
+          )
+        );
+      }
+    } else {
+      revBox.appendChild(el('strong', '', 'Review status: '));
+      revBox.appendChild(el('span', 'status-pill status-pending', 'Declared, not yet reviewed'));
+    }
+    root.appendChild(revBox);
+
+    var claims = Array.isArray(rec.claims) ? rec.claims : [];
+    var claimsSection = el('section', 'paper-viewer-claims-section');
+    var toolbar = el('div', 'search-toolbar');
+    var countEl = el('span', 'muted paper-viewer-count', claims.length + ' of ' + claims.length + (claims.length === 1 ? ' claim' : ' claims'));
+    var searchInput = el('input', 'search-field');
+    searchInput.type = 'search';
+    searchInput.setAttribute('placeholder', 'Filter claims by entity, context, certainty, or locator...');
+    searchInput.setAttribute('aria-label', 'Filter claims in this paper');
+    toolbar.appendChild(countEl);
+    toolbar.appendChild(searchInput);
+    claimsSection.appendChild(toolbar);
+
+    if (!claims.length) {
+      claimsSection.appendChild(el('div', 'progress-surface', 'No extracted claims recorded for this paper.'));
+      root.appendChild(claimsSection);
+      return;
+    }
+
+    var list = el('div', 'paper-viewer-claims-list');
+    var cards = [];
+    for (var i = 0; i < claims.length; i++) {
+      var cl = claims[i];
+      var card = el('article', 'paper-viewer-claim');
+      var head = el('div', 'paper-viewer-claim-head');
+      if (cl.id) {
+        head.appendChild(el('span', 'code-id paper-viewer-claim-id', cl.id));
+      }
+      var dirMeta = directionBadgeMeta(cl.direction);
+      head.appendChild(el('span', dirMeta.cls, dirMeta.text));
+      if (cl.significance && cl.significance !== 'not_reported') {
+        head.appendChild(el('span', 'status-pill status-pending', String(cl.significance).replace(/_/g, ' ')));
+      }
+      if (cl.author_certainty) {
+        head.appendChild(
+          el('span', 'status-pill status-pending', 'Certainty: ' + String(cl.author_certainty).replace(/_/g, ' '))
+        );
+      }
+      if (cl.claim_type) {
+        head.appendChild(el('span', 'muted paper-viewer-claim-type', String(cl.claim_type).replace(/_/g, ' ')));
+      }
+      card.appendChild(head);
+
+      card.appendChild(el('p', 'paper-viewer-sentence', cl.sentence || ''));
+
+      var detailParts = [];
+      if (cl.context) detailParts.push(cl.context);
+      if (cl.qualifiers) detailParts.push('Qualifiers: ' + cl.qualifiers);
+      if (cl.locator) detailParts.push('Location: ' + cl.locator);
+      if (cl.stats) detailParts.push('Stats: ' + cl.stats);
+      if (detailParts.length || (cl.locator && epmcUrl)) {
+        var metaP = el('p', 'paper-viewer-claim-meta muted');
+        if (detailParts.length) {
+          metaP.appendChild(document.createTextNode(detailParts.join(' \u00b7 ')));
+        }
+        if (cl.locator && epmcUrl) {
+          if (detailParts.length) {
+            metaP.appendChild(document.createTextNode(' \u00b7 '));
+          }
+          var locEpmc = el('a', '', 'Europe PMC');
+          locEpmc.setAttribute('href', epmcUrl);
+          locEpmc.setAttribute('target', '_blank');
+          locEpmc.setAttribute('rel', 'noopener noreferrer');
+          metaP.appendChild(locEpmc);
+        }
+        card.appendChild(metaP);
+      }
+
+      var searchText = [
+        cl.id || '',
+        cl.sentence || '',
+        cl.direction || '',
+        cl.significance || '',
+        cl.claim_type || '',
+        cl.author_certainty || '',
+        cl.qualifiers || '',
+        cl.context || '',
+        cl.locator || '',
+        cl.stats || ''
+      ].join(' ').toLowerCase();
+
+      cards.push({ node: card, searchText: searchText });
+      list.appendChild(card);
+    }
+
+    claimsSection.appendChild(list);
+    root.appendChild(claimsSection);
+
+    searchInput.addEventListener('input', function () {
+      var q = String(searchInput.value || '').trim().toLowerCase();
+      var visible = 0;
+      for (var k = 0; k < cards.length; k++) {
+        var match = !q || cards[k].searchText.indexOf(q) !== -1;
+        cards[k].node.hidden = !match;
+        if (match) visible++;
+      }
+      countEl.textContent = visible + ' of ' + claims.length + (claims.length === 1 ? ' claim' : ' claims');
+    });
+  }
+
+  function init() {
+    var root = document.querySelector('[data-paper-viewer]');
+    if (!root) return;
+
+    var shardsBase = root.getAttribute('data-shards-base') || '../papers/shards/';
+    var mapHref = root.getAttribute('data-map-href') || '../map/index.html';
+    var papersHref = root.getAttribute('data-papers-href') || '../papers/index.html';
+    var siteUrl = root.getAttribute('data-site-url') || 'https://agents4bio.com';
+
+    var paperId = extractPaperId();
+    if (!paperId) {
+      renderNotice(
+        root,
+        'No valid paper ID selected.',
+        'Open this page with a valid PMCID such as ?id=PMC10348954.',
+        papersHref
+      );
+      return;
+    }
+
+    var shardUrl = shardsBase.replace(/\/+$/, '') + '/' + paperShardKey(paperId) + '.json';
+    fetch(shardUrl)
+      .then(function (res) {
+        if (res.status === 404) {
+          return null;
+        }
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!data || !data.papers || !Object.prototype.hasOwnProperty.call(data.papers, paperId)) {
+          renderNotice(root, 'Paper not found.', 'No entry for ' + paperId + ' was found in this site build.', papersHref);
+          return;
+        }
+        renderPaper(root, data.papers[paperId], {
+          mapHref: mapHref,
+          papersHref: papersHref,
+          siteUrl: siteUrl
+        });
+      })
+      .catch(function () {
+        renderNotice(root, 'Unable to load paper record.', 'Could not load shard data for ' + paperId + '.', papersHref);
+      });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

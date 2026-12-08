@@ -88,6 +88,7 @@ GITHUB_LOGIN_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$")
 SAFE_ENTRY_REL_RE = re.compile(r"^papers/[A-Za-z0-9._/-]+$")
 SAFE_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,79}$")
 SAFE_REVIEW_FILE_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?\.yaml$")
+SAFE_PMCID_RE = re.compile(r"^PMC[0-9]{1,12}$")
 VERDICT_LABELS = {"agrees": "agrees", "different_form": "different form", "conflicts": "conflicts",
                   "cannot_check": "cannot check"}
 DEMO_PAPER_IDS = {"PMC0000001"}
@@ -2594,6 +2595,36 @@ def _load_papers_metadata(
     }
 
 
+def _merge_unreadable_entries(
+    papers_meta: dict[str, Any],
+    export: dict[str, Any],
+    extra_entries: list[dict[str, str]],
+) -> None:
+    """Merge shard-builder unreadable-entry records into `papers_meta` without duplicates."""
+    if not extra_entries:
+        return
+    global_list = papers_meta["unreadable_entries"]
+    seen_global = {(it["paper_id"], it["file"], it["reason"]) for it in global_list}
+    contrib_by_pid: dict[str, str] = {}
+    for p in export.get("papers") or []:
+        if isinstance(p, dict) and p.get("paper_id") and isinstance(p.get("contributor"), str) and p["contributor"].strip():
+            norm_pid = re.sub(r"\s+", " ", str(p["paper_id"])).strip()
+            contrib_by_pid[norm_pid] = p["contributor"].strip()
+    by_cf = papers_meta.get("by_contributor_cf", {})
+    for item in extra_entries:
+        key = (item["paper_id"], item["file"], item["reason"])
+        if key not in seen_global:
+            seen_global.add(key)
+            global_list.append(item)
+        cname = contrib_by_pid.get(item["paper_id"])
+        if cname:
+            cb = by_cf.get(cname.casefold())
+            if cb is not None:
+                cb_list = cb["unreadable_entries"]
+                if key not in {(it["paper_id"], it["file"], it["reason"]) for it in cb_list}:
+                    cb_list.append(item)
+
+
 def _render_unreadable_metadata_notice(unreadable_entries: list[dict[str, str]] | None) -> str:
     """Render an explicit warning notice when any paper's `claims.yaml` or `paper.yaml` failed to parse."""
     if not unreadable_entries:
@@ -3254,6 +3285,25 @@ def _load_map_network_module(repo_root: Path) -> Any:
         raise FileNotFoundError(f"required map network builder missing: {mod_path}")
     mod_key = hashlib.sha256(str(mod_path.resolve()).encode("utf-8")).hexdigest()[:12]
     mod_name = f"_a4b_web_map_network_{mod_key}"
+    cached = sys.modules.get(mod_name)
+    if cached is not None:
+        return cached
+    spec = importlib.util.spec_from_file_location(mod_name, mod_path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"unable to load {mod_path}")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[mod_name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _load_paper_pages_module(repo_root: Path) -> Any:
+    """Load `web/paper_pages.py` cleanly by file path without mutating `sys.path`."""
+    mod_path = repo_root / "web" / "paper_pages.py"
+    if mod_path.is_symlink() or not mod_path.is_file():
+        raise FileNotFoundError(f"required paper pages builder missing: {mod_path}")
+    mod_key = hashlib.sha256(str(mod_path.resolve()).encode("utf-8")).hexdigest()[:12]
+    mod_name = f"_a4b_web_paper_pages_{mod_key}"
     cached = sys.modules.get(mod_name)
     if cached is not None:
         return cached
@@ -5007,6 +5057,27 @@ def _render_contributor_hero(
     """
 
 
+def _paper_title_html(
+    pid: str,
+    title: str,
+    paper_url: str | None,
+    *,
+    viewer_rel_prefix: str,
+    viewer_paper_ids: set[str] | frozenset[str] | None,
+) -> str:
+    """Link a paper's title to the built viewer only when its PMCID exists in the built shards."""
+    if (
+        viewer_paper_ids is not None
+        and pid in viewer_paper_ids
+        and SAFE_PMCID_RE.fullmatch(str(pid))
+        and pid not in DEMO_PAPER_IDS
+    ):
+        return f'<a href="{viewer_rel_prefix}paper/index.html?id={e(pid)}">{e(title)}</a>'
+    if paper_url:
+        return f'<a href="{e(paper_url)}" target="_blank" rel="noopener noreferrer">{e(title)}</a>'
+    return e(title)
+
+
 def _render_contributor_body(
     contributor: str,
     n_papers: int,
@@ -5024,6 +5095,7 @@ def _render_contributor_body(
     git_available: bool = False,
     footprint_html: str = "",
     insights_rec: dict[str, Any] | None = None,
+    viewer_paper_ids: set[str] | frozenset[str] | None = None,
 ) -> str:
     clean_repo = github_repo.strip() if GITHUB_REPO_RE.fullmatch((github_repo or "").strip()) else ""
     n_fig_papers = _count_figure_papers(contrib_meta["depth_counts"]) if contrib_meta else 0
@@ -5087,10 +5159,12 @@ def _render_contributor_body(
         for item in timeline_entries:
             pid = item["paper_id"]
             paper_url = _safe_https_url(item.get("url"))
-            title_html = (
-                f'<a href="{e(paper_url)}" target="_blank" rel="noopener noreferrer">{e(item["title"])}</a>'
-                if paper_url
-                else e(item["title"])
+            title_html = _paper_title_html(
+                pid,
+                item["title"],
+                paper_url,
+                viewer_rel_prefix="../../",
+                viewer_paper_ids=viewer_paper_ids,
             )
             year_txt = str(item["year"]) if item.get("year") is not None else "Year not stated"
             claims_cnt = int(item["claims"])
@@ -5136,10 +5210,12 @@ def _render_contributor_body(
                 if paper_url
                 else e(pid)
             )
-            title_html = (
-                f'<a href="{e(paper_url)}" target="_blank" rel="noopener noreferrer">{e(entry["title"])}</a>'
-                if paper_url
-                else e(entry["title"])
+            title_html = _paper_title_html(
+                pid,
+                entry["title"],
+                paper_url,
+                viewer_rel_prefix="../../",
+                viewer_paper_ids=viewer_paper_ids,
             )
             retracted_html = ' <span class="status-pill status-refused">x Retracted</span>' if entry.get("retracted") else ""
             year_txt = str(entry["year"]) if entry.get("year") is not None else "Not stated"
@@ -5306,6 +5382,7 @@ def _render_papers_body(
     contributor_slugs: dict[str, str] | None = None,
     map_release_meta: dict[str, Any] | None = None,
     papers_meta: dict[str, Any] | None = None,
+    viewer_paper_ids: set[str] | frozenset[str] | None = None,
 ) -> str:
     papers = sorted(
         export["papers"],
@@ -5337,10 +5414,12 @@ def _render_papers_body(
                 if paper_url
                 else e(pid)
             )
-            title_html = (
-                f'<a href="{e(paper_url)}" target="_blank" rel="noopener noreferrer">{e(p["title"])}</a>'
-                if paper_url
-                else e(p["title"])
+            title_html = _paper_title_html(
+                pid,
+                p["title"],
+                paper_url,
+                viewer_rel_prefix="../",
+                viewer_paper_ids=viewer_paper_ids,
             )
             retracted_html = ' <span class="status-pill status-refused">x Retracted</span>' if p.get("retracted") else ""
 
@@ -5970,6 +6049,7 @@ def _render_live_body(
     contributor_slugs: dict[str, str] | None = None,
     papers_meta: dict[str, Any] | None = None,
     timeline: dict[str, Any] | None = None,
+    viewer_paper_ids: set[str] | frozenset[str] | None = None,
 ) -> str:
     clean_repo = github_repo.strip() if GITHUB_REPO_RE.fullmatch((github_repo or "").strip()) else ""
     initial_notice = (
@@ -6006,10 +6086,12 @@ def _render_live_body(
                 if paper_url
                 else e(pid)
             )
-            title_html = (
-                f'<a href="{e(paper_url)}" target="_blank" rel="noopener noreferrer">{e(p["title"])}</a>'
-                if paper_url
-                else e(p["title"])
+            title_html = _paper_title_html(
+                pid,
+                p["title"],
+                paper_url,
+                viewer_rel_prefix="../",
+                viewer_paper_ids=viewer_paper_ids,
             )
             contrib_html = _contributor_link_html(
                 p.get("contributor"),
@@ -6595,6 +6677,23 @@ def build_first_slice(
     map_links_meta: dict[str, Any] | None = None
     map_extra_scripts: tuple[str, ...] = ()
     extra_static_files: dict[str, str] = {}
+    paper_pages = _load_paper_pages_module(root)
+    shard_unreadable: list[dict[str, str]] = []
+    shards_files = paper_pages.build_paper_shards(
+        export,
+        resolved_papers_dir,
+        github_repo=github_repo,
+        papers_meta=papers_meta,
+        format_context_fn=_format_context_summary,
+        unreadable_out=shard_unreadable,
+    )
+    _merge_unreadable_entries(papers_meta, export, shard_unreadable)
+    paper_pages.validate_paper_shards(shards_files, export=export)
+    for shard_rel in shards_files:
+        if not paper_pages.SHARD_KEY_RE.fullmatch(shard_rel):
+            raise ValueError(f"invalid paper shard output key {shard_rel!r}")
+    extra_static_files.update(shards_files)
+    viewer_paper_ids = paper_pages.shard_paper_ids(shards_files)
     if export["claims_map"] is not None:
         map_mod = _load_map_network_module(root)
         graph_payload = map_mod.build_map_network_payload(export["claims_map"])
@@ -6668,6 +6767,7 @@ def build_first_slice(
                 contributor_slugs=contributor_slugs,
                 map_release_meta=release_meta,
                 papers_meta=papers_meta,
+                viewer_paper_ids=viewer_paper_ids,
             ),
             stamp,
             with_hero_graph=False,
@@ -6676,6 +6776,21 @@ def build_first_slice(
             site_url=site_url,
             page_rel_path="papers/",
             github_repo=github_repo,
+        ),
+        "paper/index.html": _render_shell(
+            "Paper details",
+            "papers",
+            1,
+            paper_pages.render_paper_viewer_hero(site_url=site_url),
+            paper_pages.render_paper_viewer_body(site_url=site_url),
+            stamp,
+            with_hero_graph=False,
+            enable_alpha_service=enable_alpha_service,
+            brand_icon_svg=brand_icon_svg,
+            site_url=site_url,
+            page_rel_path="paper/",
+            github_repo=github_repo,
+            extra_scripts=("paper_viewer.js",),
         ),
         "map/index.html": _render_shell(
             "Claims map",
@@ -6715,6 +6830,7 @@ def build_first_slice(
                 contributor_slugs=contributor_slugs,
                 papers_meta=papers_meta,
                 timeline=timeline,
+                viewer_paper_ids=viewer_paper_ids,
             ),
             stamp,
             with_hero_graph=False,
@@ -6908,6 +7024,7 @@ def build_first_slice(
                 git_available=git_ts_available,
                 footprint_html=footprint_html,
                 insights_rec=cross_paper_insights["by_contributor_cf"].get(handle.casefold()),
+                viewer_paper_ids=viewer_paper_ids,
             ),
             stamp,
             with_hero_graph=False,
@@ -6926,8 +7043,14 @@ def build_first_slice(
         lastmod=_sitemap_lastmod(stamp),
     )
 
+    overlap = set(pages) & set(extra_static_files)
+    if overlap:
+        raise ValueError(f"extra_static_files collides with built pages: {sorted(overlap)}")
+    resolved_out = out_path.resolve()
     for rel, content in {**pages, **extra_static_files}.items():
-        dest = out_path / rel
+        dest = (out_path / rel).resolve()
+        if not dest.is_relative_to(resolved_out) or dest == resolved_out:
+            raise ValueError(f"refusing to write output path outside site root: {rel!r}")
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(content, encoding="utf-8")
 

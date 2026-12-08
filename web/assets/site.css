@@ -3645,3 +3645,116 @@ details.claim-link-row > summary::-webkit-details-marker {
     margin-left: 0;
   }
 }
+
+/* Paper Viewer Page */
+.paper-viewer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.paper-viewer-header {
+  background: var(--bg-surface);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--r-card);
+  padding: var(--s-3);
+  box-shadow: var(--surface-elevation);
+}
+.paper-viewer-meta-row,
+.paper-viewer-claim-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1);
+}
+.paper-viewer-pmcid,
+.paper-viewer-claim-id {
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+.paper-viewer-title {
+  margin: var(--s-2) 0 var(--s-1) 0;
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+.paper-viewer-authors,
+.paper-viewer-provenance,
+.paper-viewer-claim-meta {
+  margin: var(--s-1) 0 0 0;
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+.paper-viewer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1);
+  margin-top: var(--s-2);
+}
+.paper-viewer-reviews {
+  font-size: var(--text-sm);
+}
+.paper-viewer-claims-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.paper-viewer-claim {
+  background: var(--bg-surface);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--r-card);
+  padding: var(--s-2) var(--s-3);
+}
+.paper-viewer-claim-type {
+  font-size: var(--text-sm);
+}
+.paper-viewer-sentence {
+  margin: var(--s-1) 0 0 0;
+  font-size: var(--text-body);
+  color: var(--ink-primary);
+  overflow-wrap: anywhere;
+}
+.paper-viewer-retracted-banner {
+  background: var(--neg-bg);
+  color: var(--neg-fg);
+  border: 1px dashed var(--neg-fg);
+  border-radius: var(--r-card);
+  padding: var(--s-2) var(--s-3);
+  font-size: var(--text-sm);
+}
+.direction-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  background: var(--bg-inset);
+  color: var(--ink-primary);
+  border: 1px solid var(--line-strong);
+}
+.direction-pill.dir-increase {
+  border-style: solid;
+}
+.direction-pill.dir-decrease {
+  border-style: dashed;
+}
+.direction-pill.dir-neutral {
+  border-style: dotted;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 720px) {
+  .paper-viewer-header,
+  .paper-viewer-claim {
+    padding: var(--s-2);
+  }
+  .paper-viewer-actions .btn-primary,
+  .paper-viewer-actions .btn-secondary-sm {
+    width: 100%;
+    justify-content: center;
+  }
+}

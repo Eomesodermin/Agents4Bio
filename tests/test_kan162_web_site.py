@@ -129,7 +129,7 @@ def _assert_offline_and_valid_links(site_dir: Path, html_rels: tuple[str, ...]) 
                 assert f'src="{attr_val}"' not in html_txt
             else:
                 assert not attr_val.startswith(("http://", "javascript:", "data:"))
-                clean_rel = attr_val.split("#", 1)[0]
+                clean_rel = attr_val.split("#", 1)[0].split("?", 1)[0]
                 if clean_rel:
                     target = (page_path.parent / clean_rel).resolve()
                     assert target.is_file(), f"broken link {attr_val!r} in {rel}"
@@ -562,7 +562,16 @@ def test_real_paper_quotes_never_reach_any_output_file(
     tmp_path: Path, views_sa: Path, reg: Registry
 ) -> None:
     sentinel = "UNIQUE_REAL_PAPER_QUOTE_SENTINEL_DO_NOT_SHOW_8841"
-    exp_dir = _export_open(tmp_path, views_sa, reg)
+    yaml_sentinel = "UNIQUE_YAML_QUOTE_SENTINEL_DO_NOT_SHOW_9912"
+
+    def _plant_yaml_quote(entry_dir: Path) -> None:
+        c_path = entry_dir / "claims.yaml"
+        c_doc = yaml.safe_load(c_path.read_text(encoding="utf-8"))
+        assert c_doc["claims"], "fixture entry must contain claims"
+        c_doc["claims"][0].setdefault("locator", {})["quote"] = yaml_sentinel
+        c_path.write_text(yaml.safe_dump(c_doc, sort_keys=False), encoding="utf-8")
+
+    exp_dir = _export_open(tmp_path, views_sa, reg, edit_papers=_plant_yaml_quote)
     d_path = exp_dir / "MONDO_9999001.json"
     d_doc = json.loads(d_path.read_text(encoding="utf-8"))
     assert d_doc["claims"], "fixture export must contain claims"
@@ -576,11 +585,23 @@ def test_real_paper_quotes_never_reach_any_output_file(
         assert "quote_withheld" not in c
 
     site_dir = tmp_path / "dist_no_quotes"
-    web_build.build_first_slice(exp_dir, site_dir, repo_root=REPO_ROOT)
+    web_build.build_first_slice(exp_dir, site_dir, repo_root=REPO_ROOT, papers_root=tmp_path / "papers")
 
     for p in site_dir.rglob("*"):
         if p.is_file() and p.suffix not in {".woff2", ".png"}:
-            assert sentinel not in p.read_text(encoding="utf-8")
+            txt = p.read_text(encoding="utf-8")
+            assert sentinel not in txt, f"export sentinel leaked into {p}"
+            assert yaml_sentinel not in txt, f"claims.yaml quote sentinel leaked into {p}"
+
+    shard_files = list((site_dir / "papers" / "shards").glob("*.json"))
+    assert len(shard_files) >= 2
+    for sf in shard_files:
+        if sf.name == "manifest.json":
+            continue
+        s_doc = json.loads(sf.read_text(encoding="utf-8"))
+        for rec in s_doc["papers"].values():
+            for cl in rec["claims"]:
+                assert "quote" not in cl
 
 
 def test_forbidden_phrases_and_rejected_palettes_absent_everywhere(

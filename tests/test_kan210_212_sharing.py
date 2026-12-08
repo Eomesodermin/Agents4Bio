@@ -246,7 +246,7 @@ def test_kan210_link_previews_and_kan212_sharing_and_contributor_pages(
         # All relative href/src links on every page must resolve cleanly
         for attr_val in re.findall(r'(?:src|href)="([^"]+)"', html_txt):
             if not attr_val.startswith(("https://", "mailto:")):
-                clean_rel = attr_val.split("#", 1)[0]
+                clean_rel = attr_val.split("#", 1)[0].split("?", 1)[0]
                 if clean_rel:
                     assert ((site_dir / rel).parent / clean_rel).resolve().is_file(), f"broken {attr_val!r} in {rel}"
 
