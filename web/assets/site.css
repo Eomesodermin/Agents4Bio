@@ -1552,7 +1552,7 @@ ul, ol {
   width: max-content;
 }
 .agent-strip-track.is-marquee {
-  animation: agent-marquee 38s linear infinite;
+  animation: agent-marquee 48s linear infinite;
 }
 .agent-strip-viewport:hover .agent-strip-track.is-marquee,
 .agent-strip-viewport:focus-within .agent-strip-track.is-marquee {
