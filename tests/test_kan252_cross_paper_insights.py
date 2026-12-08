@@ -361,11 +361,11 @@ def test_cross_paper_insights_render_on_profile_and_points_only(tmp_path: Path) 
     assert "Single-paper links (1)" in alice_html
     assert 'class="contrib-rank-badge is-domain-lead">Domain Lead:' in alice_html
     assert "Domain Lead:" in alice_html.split('class="contrib-badge-preview"', 1)[1].split("</span>", 1)[0]
-    assert re.search(r'<article class="award-card is-earned">.*?Domain Lead.*?</article>', alice_html, re.S) is not None
+    assert re.search(r'<article class="award-card is-earned">(?:(?!</article>).)*?Domain Lead(?:(?!</article>).)*?</article>', alice_html, re.S) is not None
 
     bob_html = (site_dir / "contributors" / "insight_bob" / "index.html").read_text(encoding="utf-8")
     assert "is-domain-lead" not in bob_html
-    assert re.search(r'<article class="award-card is-locked">.*?Domain Lead.*?</article>', bob_html, re.S) is not None
+    assert re.search(r'<article class="award-card is-locked">(?:(?!</article>).)*?Domain Lead(?:(?!</article>).)*?</article>', bob_html, re.S) is not None
 
     # Hostile Domain Lead label is HTML-escaped in hero pill/award and CommonMark-escaped (including < and >) in badge
     hostile_hero = web_build._render_contributor_hero(

@@ -64,7 +64,8 @@ python.org, with Homebrew (`brew install python@3.12`) or with conda, and use it
 The first command that reads the registry (`a4b lookup`, `a4b lookup-taxon` or `a4b check-paper`) builds an index of
 it (about 600 MB on disk, about 130 MB of RAM) in registry/build/ (git ignores it), once, in 1 to 2 minutes. To
 share one built index across clones or worktrees on the same registry version, set `A4B_REGISTRY_INDEX` to a private
-folder outside any repository.
+folder outside any repository. You can also run `a4b fetch-registry-index` before your first read to download a
+checksum-checked prebuilt copy from the latest release (falling back to a local build if unavailable).
 
 ## 2. Find a paper
 

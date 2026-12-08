@@ -385,6 +385,18 @@ def main(argv: list[str] | None = None) -> int:
     p_cb.add_argument("blind_claims_path", help="Path to blind second-pass claims.yaml")
     p_cb.add_argument("--json", action="store_true", help="Print JSON output")
 
+    p_fri = sub.add_parser("fetch-registry-index", help="Download a checksum-checked prebuilt registry SQLite index or build locally")
+    p_fri.add_argument("--repo", default="Harlan144/Agents4Bio", help="GitHub OWNER/REPO publishing registry releases")
+    p_fri.add_argument("--tag", default="registry-index-latest", help="GitHub release tag to fetch from")
+    p_fri.add_argument("--no-fallback", action="store_true", help="Fail instead of rebuilding locally if remote fetch fails")
+    p_fri.add_argument("--json", action="store_true", help="Print JSON output")
+
+    p_brr = sub.add_parser("build-registry-release", help="Build prebuilt registry_v1.sqlite.gz release bundle")
+    p_brr.add_argument("--out-dir", required=True, help="Output folder for the release bundle")
+    p_brr.add_argument("--built-at", default=None, help="Optional UTC ISO-8601 build stamp")
+    p_brr.add_argument("--build-commit", default=None, help="Optional source commit SHA")
+    p_brr.add_argument("--json", action="store_true", help="Print JSON output")
+
     args = parser.parse_args(argv)
 
     try:
@@ -810,6 +822,43 @@ def _dispatch(args: argparse.Namespace) -> int:
             print(f"compare-blind failed: {exc}", file=sys.stderr)
             return 1
         print(json.dumps(result, indent=2, default=str, allow_nan=False) if args.json else render_comparison(result))
+        return 0
+
+    if args.cmd == "fetch-registry-index":
+        import http.client
+        from a4b.registry_release import RegistryReleaseError, download_registry_index
+
+        try:
+            result = download_registry_index(
+                github_repo=args.repo,
+                release_tag=args.tag,
+                fallback_build=not args.no_fallback,
+            )
+        except (RegistryReleaseError, http.client.HTTPException, OSError, RuntimeError) as exc:
+            print(f"fetch-registry-index failed: {exc}", file=sys.stderr)
+            return 2
+        if args.json:
+            print(json.dumps(result, indent=2))
+        else:
+            print(f"registry index {result['status']}: {result['index_path']}")
+        return 0
+
+    if args.cmd == "build-registry-release":
+        from a4b.registry_release import RegistryReleaseError, build_registry_release_bundle
+
+        try:
+            result = build_registry_release_bundle(
+                args.out_dir,
+                built_at=args.built_at,
+                build_commit=args.build_commit,
+            )
+        except (RegistryReleaseError, OSError, RuntimeError) as exc:
+            print(f"build-registry-release failed: {exc}", file=sys.stderr)
+            return 2
+        if args.json:
+            print(json.dumps(result, indent=2))
+        else:
+            print(f"built {result['archive_path']} ({result['gz_size_bytes']} bytes, sha256={result['gz_sha256']})")
         return 0
 
     return 1

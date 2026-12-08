@@ -183,7 +183,7 @@ def test_topic_gene_and_disease_lead_curators_and_escaping(tmp_path: Path) -> No
     tie_html = (site_dir / "contributors" / "tie_more_claims" / "index.html").read_text(encoding="utf-8")
     assert "is-domain-lead" not in tie_html
     assert "Domain Lead:" not in tie_html.split('class="contrib-badge-preview"', 1)[1].split("</span>", 1)[0]
-    assert re.search(r'<article class="award-card is-locked">.*?Domain Lead.*?</article>', tie_html, re.S) is not None
+    assert re.search(r'<article class="award-card is-locked">(?:(?!</article>).)*?Domain Lead(?:(?!</article>).)*?</article>', tie_html, re.S) is not None
 
     # Contributor profile shows led topics + copy-paste command
     alice_html = (site_dir / "contributors" / "alice_lead" / "index.html").read_text(encoding="utf-8")

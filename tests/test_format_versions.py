@@ -59,25 +59,38 @@ def guarded(test: Callable[..., None]) -> Callable[..., None]:
     return run
 
 
-def walk_papers() -> tuple[list[Path], list[str]]:
+ENTRY_SUBFOLDERS = frozenset({"reviews", "reproductions"})
+
+
+def walk_papers(
+    papers_root: Path | None = None,
+    *,
+    repo_root: Path = REPO_ROOT,
+) -> tuple[list[Path], list[str]]:
     """The entry folders under papers/, and each folder under it that cannot be read, or that holds no paper.yaml
-    and holds a file or nothing at all."""
-    root = REPO_ROOT / "papers"
+    and holds a file or nothing at all (except reviews/ and reproductions/ directly inside an entry folder)."""
+    root = repo_root / "papers" if papers_root is None else papers_root
     if not root.is_dir():
         return [], ["papers/ is not a folder"]
     entries: list[Path] = []
+    entry_set: set[Path] = set()
     problems: list[str] = []
 
     def unreadable(err: OSError) -> None:
-        problems.append(f"{Path(err.filename).relative_to(REPO_ROOT).as_posix()} cannot be read: {err.strerror}")
+        problems.append(f"{Path(err.filename).relative_to(repo_root).as_posix()} cannot be read: {err.strerror}")
 
     for folder, dirs, files in os.walk(root, onerror=unreadable):
         dirs.sort()
         here = Path(folder)
         if "paper.yaml" in files:
             entries.append(here)
+            entry_set.add(here)
+        elif here.name in ENTRY_SUBFOLDERS and here.parent in entry_set:
+            if dirs:
+                problems.append(f"{here.relative_to(repo_root).as_posix()} holds unexpected subfolders: {', '.join(dirs)}")
+                dirs[:] = []
         elif here != root and (files or not dirs):
-            problems.append(f"{here.relative_to(REPO_ROOT).as_posix()} holds no paper.yaml")
+            problems.append(f"{here.relative_to(repo_root).as_posix()} holds no paper.yaml")
     return entries, problems
 
 
@@ -294,6 +307,35 @@ def test_check_paper_sends_an_entry_with_no_version_to_the_v01_check(
 def test_every_folder_under_papers_is_a_stored_entry() -> None:
     assert STORED, "no paper.yaml under papers/"
     assert NOT_ENTRIES == [], "every folder under papers/ is a readable entry folder with its paper.yaml, or a shard"
+
+
+@pytest.mark.parametrize("subfolder", ["reviews", "reproductions"])
+@guarded
+def test_walk_papers_accepts_reviews_and_reproductions_only_inside_entries(tmp_path: Path, subfolder: str) -> None:
+    papers_root = tmp_path / "papers"
+    entry_dir = papers_root / "PMC1176" / "PMC11768510"
+    sub_dir = entry_dir / subfolder
+    sub_dir.mkdir(parents=True)
+    (entry_dir / "paper.yaml").write_text("schema_version: '0.2'\n", encoding="utf-8")
+    (sub_dir / "alice.yaml").write_text("note: ok\n", encoding="utf-8")
+
+    entries, problems = walk_papers(papers_root, repo_root=tmp_path)
+    assert entries == [entry_dir]
+    assert problems == []
+
+    orphan_dir = papers_root / "PMC1176" / subfolder
+    orphan_dir.mkdir(parents=True)
+    (orphan_dir / "orphan.yaml").write_text("note: bad\n", encoding="utf-8")
+
+    _, orphan_problems = walk_papers(papers_root, repo_root=tmp_path)
+    assert orphan_problems == [f"papers/PMC1176/{subfolder} holds no paper.yaml"]
+
+    nested_dir = sub_dir / "nested"
+    nested_dir.mkdir()
+    (nested_dir / "paper.yaml").write_text("schema_version: '0.2'\n", encoding="utf-8")
+    entries_with_nested, nested_problems = walk_papers(papers_root, repo_root=tmp_path)
+    assert entries_with_nested == [entry_dir]
+    assert f"papers/PMC1176/PMC11768510/{subfolder} holds unexpected subfolders: nested" in nested_problems
 
 
 @pytest.mark.parametrize("entry", STORED, ids=[p.relative_to(REPO_ROOT).as_posix() for p in STORED])

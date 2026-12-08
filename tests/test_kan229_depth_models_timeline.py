@@ -250,7 +250,7 @@ def test_depth_badges_no_data_badge_and_figure_reader_award(
     assert "1 Text + Figures &middot; 1 Text" in alice_html
     assert '<span class="depth-badge is-figures">Text + Figures</span>' in alice_html
     assert '<span class="depth-badge is-text">Text</span>' in alice_html
-    fig_locked_m = re.search(r'<article class="award-card is-locked">.*?Close Reader.*?</article>', alice_html, re.S)
+    fig_locked_m = re.search(r'<article class="award-card is-locked">(?:(?!</article>).)*?Close Reader(?:(?!</article>).)*?</article>', alice_html, re.S)
     assert fig_locked_m is not None
     assert "4 more Text + Figures papers" in fig_locked_m.group(0)
     assert any(a["key"] == "figure_reader" and a["earned"] for a in web_build._contributor_awards(5, 100, n_figure_papers=5))

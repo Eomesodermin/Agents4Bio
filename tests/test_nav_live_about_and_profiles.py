@@ -386,11 +386,11 @@ def test_contributor_profiles_avatars_awards_milestones_and_timeline(
     assert "1 / 10 papers to unlock Surveyor" in one_html
     assert "9 more papers" in one_html
     assert "Earned awards (1 of 9)" in one_html
-    first_entry_card = re.search(r'<article class="award-card is-earned">.*?First Pin.*?</article>', one_html, re.S)
+    first_entry_card = re.search(r'<article class="award-card is-earned">(?:(?!</article>).)*?First Pin(?:(?!</article>).)*?</article>', one_html, re.S)
     assert first_entry_card is not None
     for locked_title in ("Surveyor", "Cartographer", "Atlas Architect", "Close Reader", "250 Points", "1,000 Points", "Top 3", "Domain Lead"):
         locked_m = re.search(
-            rf'<article class="award-card is-locked">.*?{re.escape(locked_title)}.*?</article>',
+            rf'<article class="award-card is-locked">(?:(?!</article>).)*?{re.escape(locked_title)}(?:(?!</article>).)*?</article>',
             one_html,
             re.S,
         )

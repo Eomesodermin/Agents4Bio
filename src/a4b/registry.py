@@ -318,7 +318,13 @@ def _check_index_trust(index: Path) -> None:
         _check_path_trust(index, follow_symlinks=False)
 
 
-def _open_v1(registry_dir: Path, seed: Path, taxonomy_dir: Path | None = None) -> tuple[sqlite3.Connection, str]:
+REQUIRED_INDEX_TABLES = frozenset({"meta", "terms", "keys", "taxa", "taxon_keys", "orthologs", "ortholog_files"})
+
+
+def compute_v1_index_plan(
+    registry_dir: Path, seed: Path, taxonomy_dir: Path | None = None
+) -> dict[str, Any]:
+    """Validate registry manifest/files and compute the expected index path and SHA-256 format digest."""
     manifest_path = registry_dir / V1_MANIFEST
     for p in (manifest_path, seed):
         if p.is_symlink():
@@ -383,6 +389,49 @@ def _open_v1(registry_dir: Path, seed: Path, taxonomy_dir: Path | None = None) -
     sha = shas[manifest["snapshot"]["file"]]
     digest = ":".join([*(shas[n] for n in sorted(shas)), f"format{INDEX_FORMAT}"])
     index = _resolve_index_path(registry_dir, external_taxonomy)
+    return {
+        "manifest": manifest,
+        "files": files,
+        "shas": shas,
+        "snapshot_sha": sha,
+        "digest": digest,
+        "index_path": index,
+        "external_taxonomy": external_taxonomy,
+    }
+
+
+def verify_index_file(index_path: Path, expected_digest: str) -> bool:
+    """Return True if ``index_path`` is a valid, uncorrupted SQLite v1 index matching ``expected_digest``."""
+    if index_path.is_symlink() or not index_path.is_file():
+        return False
+    conn: sqlite3.Connection | None = None
+    try:
+        conn = sqlite3.connect(f"file:{index_path}?mode=ro", uri=True, check_same_thread=False)
+        qc = conn.execute("PRAGMA quick_check").fetchone()
+        if not qc or qc[0] != "ok":
+            return False
+        tables = {
+            row[0]
+            for row in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
+        }
+        if not REQUIRED_INDEX_TABLES.issubset(tables):
+            return False
+        row = conn.execute("SELECT v FROM meta WHERE k='snapshot_sha256_format'").fetchone()
+        return bool(row and row[0] == expected_digest)
+    except Exception:
+        return False
+    finally:
+        if conn is not None:
+            conn.close()
+
+
+def _open_v1(registry_dir: Path, seed: Path, taxonomy_dir: Path | None = None) -> tuple[sqlite3.Connection, str]:
+    plan = compute_v1_index_plan(registry_dir, seed, taxonomy_dir=taxonomy_dir)
+    files = plan["files"]
+    shas = plan["shas"]
+    sha = plan["snapshot_sha"]
+    digest = plan["digest"]
+    index = plan["index_path"]
     if index.is_symlink():
         raise RuntimeError(f"{index} is a symlink; refusing to read it")
     if index.is_dir():
