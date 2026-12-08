@@ -1,0 +1,17 @@
+schema_version: "0.3"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC12179582"
+kind: research
+pmid: "40538191"
+pmcid: "PMC12179582"
+doi: "10.1002/eji.202551885"
+title: "NKG7 is a Stable Marker of Cytotoxicity Across Immune Contexts and Within the Tumor Microenvironment"
+year: 2025
+journal: "European Journal of Immunology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "claude"
