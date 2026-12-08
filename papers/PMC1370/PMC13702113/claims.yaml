@@ -1,0 +1,300 @@
+schema_version: "0.3"
+paper_id: "PMC13702113"
+claims:
+  - claim_id: PMC13702113.c01
+    subject:
+      action: treatment
+      entity: {kind: chemical, label: cannabidiol}
+    predicate: decreases
+    object: {kind: measured_outcome, label: number of living NK cells}
+    direction: decrease
+    context_id: ctx_nk_hd
+    comparison:
+      type: two_group
+      comparator: {label: "vehicle-treated NK cells"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13702113.e01]
+    magnitude: half-maximal effect near 77 micromolar at 24 h and 48 h
+    rests_on: text
+    notes: The reduction is described at 30 to 100 micromolar and as both concentration- and time-dependent.
+    locator:
+      section: Results
+      figure_or_table: "Figure 1A, Figure 1B"
+      quote: "As expected, CBD treatment in high concentrations (30–100 µM) resulted in a gradual concentration- and time-dependent reduction in the number of NK living cells (Figure 1A), with an apparent IC50 = 77 µM at 24 and 48 h of incubation (Figure 1B)."
+
+  - claim_id: PMC13702113.c02
+    subject:
+      action: treatment
+      entity: {kind: chemical, label: cannabidiol}
+    predicate: decreases
+    object: {kind: measured_outcome, label: metabolic activity of NK cells, unit: resorufin fluorescence}
+    direction: decrease
+    context_id: ctx_nk_hd
+    comparison:
+      type: two_group
+      comparator: {label: "vehicle-treated NK cells"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13702113.e02]
+    rests_on: text
+    locator:
+      section: Results
+      figure_or_table: "Figure 1C"
+      quote: "We observed a significant decrease in metabolic activity in CBD-treated cell populations (Figure 1C), with a higher proportion of apoptotic and necrotic cells (Figure 1D)."
+
+  - claim_id: PMC13702113.c03
+    subject:
+      action: treatment
+      entity: {kind: chemical, label: cannabidiol}
+    predicate: increases
+    object: {kind: measured_outcome, label: proportion of apoptotic and necrotic NK cells}
+    direction: increase
+    context_id: ctx_nk_hd
+    comparison:
+      type: two_group
+      comparator: {label: "vehicle-treated NK cells"}
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13702113.e03]
+    rests_on: text
+    notes: The authors note that the untreated control already carries a high annexin V signal, which they attribute to shear stress during flow cytometry.
+    locator:
+      section: Results
+      figure_or_table: "Figure 1D"
+      quote: "We observed a significant decrease in metabolic activity in CBD-treated cell populations (Figure 1C), with a higher proportion of apoptotic and necrotic cells (Figure 1D)."
+
+  - claim_id: PMC13702113.c04
+    subject:
+      action: treatment
+      entity: {kind: chemical, label: rimonabant}
+    predicate: decreases
+    object: {kind: measured_outcome, label: cannabidiol-induced death of NK cells}
+    direction: decrease
+    context_id: ctx_nk_hd
+    comparison:
+      type: two_group
+      comparator: {label: "NK cells given 60 micromolar cannabidiol without an antagonist"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13702113.e04]
+    rests_on: text
+    notes: Rimonabant is the CB1 receptor antagonist; the reversal is described as partial.
+    locator:
+      section: Results
+      figure_or_table: "Figure 2"
+      quote: "After 24 h of incubation with CBD, we observed that the CB1 receptor antagonist rimonabant [25] was able to partially reverse the cytotoxic effect of CBD, in contrast to the CB2 receptor antagonist/inverse agonist AM630 [26] (Figure 2)."
+
+  - claim_id: PMC13702113.c05
+    subject:
+      action: treatment
+      entity: {kind: chemical, label: AM630}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: cannabidiol-induced death of NK cells}
+    direction: "null"
+    context_id: ctx_nk_hd
+    comparison:
+      type: two_group
+      comparator: {label: "NK cells given 60 micromolar cannabidiol without an antagonist"}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13702113.e04]
+    rests_on: text
+    notes: AM630 is the CB2 receptor antagonist and inverse agonist.
+    locator:
+      section: Results
+      figure_or_table: "Figure 2"
+      quote: "After 24 h of incubation with CBD, we observed that the CB1 receptor antagonist rimonabant [25] was able to partially reverse the cytotoxic effect of CBD, in contrast to the CB2 receptor antagonist/inverse agonist AM630 [26] (Figure 2)."
+
+  - claim_id: PMC13702113.c06
+    subject:
+      action: treatment
+      entity: {kind: chemical, label: cyclosporine A}
+    predicate: decreases
+    object: {kind: measured_outcome, label: cannabidiol-induced death of NK cells}
+    direction: decrease
+    context_id: ctx_nk_hd
+    comparison:
+      type: two_group
+      comparator: {label: "NK cells given cannabidiol without cyclosporine A"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13702113.e05]
+    rests_on: text
+    notes: Cyclosporine A blocks mitochondrial permeability transition pore formation, which is the mechanism the authors propose.
+    locator:
+      section: Results
+      figure_or_table: "Figure 3A"
+      quote: "In the present study we have shown that CsA protected freshly isolated human NK cells against CBD cytotoxicity (Figure 3A)."
+
+  - claim_id: PMC13702113.c07
+    subject:
+      action: treatment
+      entity: {kind: chemical, label: cannabidiol}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: mitochondrial membrane potential of NK cells}
+    direction: "null"
+    context_id: ctx_nk_hd
+    comparison:
+      type: two_group
+      comparator: {label: "untreated NK cells in the same recording"}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13702113.e06]
+    rests_on: text
+    notes: At 5 and 10 micromolar, measured as TMRE fluorescence in a time-series recording.
+    locator:
+      section: Results
+      figure_or_table: "Figure 3B"
+      quote: "The sddition of 5 or 10 µM CBD did not induce a significant loss of ΔΨm in primary NK cells (Figure 3B, green trace)."
+
+  - claim_id: PMC13702113.c08
+    subject:
+      action: treatment
+      entity: {kind: chemical, label: cannabidiol}
+    predicate: decreases
+    object: {kind: measured_outcome, label: mitochondrial membrane potential of NK cells}
+    direction: decrease
+    context_id: ctx_nk_hd
+    comparison:
+      type: two_group
+      comparator: {label: "untreated NK cells in the same recording"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13702113.e06]
+    rests_on: text
+    notes: At 60 micromolar; 25 micromolar gave a rapid drop that partly recovered.
+    locator:
+      section: Results
+      figure_or_table: "Figure 3B"
+      quote: "At 60 µM CBD the ΔΨm loss was significant and sustained over time."
+
+  - claim_id: PMC13702113.c09
+    subject:
+      action: treatment
+      entity: {kind: chemical, label: cyclosporine A}
+    predicate: decreases
+    object: {kind: measured_outcome, label: cannabidiol-induced mitochondrial depolarization of NK cells}
+    direction: decrease
+    context_id: ctx_nk_hd
+    comparison:
+      type: two_group
+      comparator: {label: "NK cells given cannabidiol without cyclosporine A"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13702113.e06]
+    rests_on: text
+    locator:
+      section: Results
+      figure_or_table: "Figure 3B, Figure 3C"
+      quote: "CBD-induced mitochondrial depolarization was substantially mitigated by the presence of CsA, a well-known inhibitor of mPTP formation (Figure 3B,C, yellow trace and bars)."
+
+  - claim_id: PMC13702113.c10
+    subject:
+      action: treatment
+      entity: {kind: chemical, label: cannabidiol}
+    predicate: increases
+    object: {kind: measured_outcome, label: TMRE retention by NK cells after 24 h}
+    direction: increase
+    context_id: ctx_nk_hd
+    comparison:
+      type: two_group
+      comparator: {label: "untreated NK cells after 24 h"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13702113.e07]
+    rests_on: text
+    notes: At 5 micromolar, the opposite direction to the loss at 60 micromolar in the same experiment; the authors read it as mitochondrial hyperpolarization.
+    locator:
+      section: Results
+      figure_or_table: "Figure 3E"
+      quote: "Of note, 5 µM CBD treatment over 24 h resulted in significantly increased TMRE retention (apparent hyperpolarization), which may be interpreted as an enhancement of the mitochondrial energization."
+
+  - claim_id: PMC13702113.c11
+    subject:
+      action: treatment
+      entity: {kind: chemical, label: cannabidiol}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: degranulation of NK cells against Jurkat target cells, unit: "% CD107a-positive cells"}
+    direction: "null"
+    context_id: ctx_nk_hd
+    comparison:
+      type: two_group
+      comparator: {label: "NK cells pretreated with vehicle"}
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13702113.e08]
+    rests_on: text
+    notes: Pretreatment at 0.5 to 25 micromolar; the result is reported per donor, holding in 10 of 11, with wide differences in baseline degranulation between donors.
+    locator:
+      section: Results
+      figure_or_table: "Figure 4A, Figure 4B"
+      quote: "It was observed that preincubation with non-toxic concentrations of CBD (0.5–25 μM) did not alter NK-cell degranulation during a 4-h stimulation period in the majority of donors (10 out of 11 individual donors) (Figure 4A,B)."
+
+  - claim_id: PMC13702113.c12
+    subject:
+      action: treatment
+      entity: {kind: chemical, label: cannabidiol}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: killing of Jurkat target cells by NK cells}
+    direction: "null"
+    context_id: ctx_nk_hd
+    comparison:
+      type: two_group
+      comparator: {label: "NK cells pretreated with vehicle"}
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13702113.e09]
+    rests_on: text
+    notes: Pretreatment at 0.5 to 5 micromolar; reported per donor, holding in four of five, with one donor losing 40% of killing.
+    locator:
+      section: Results
+      figure_or_table: "Figure 5B"
+      quote: "The pretreatment of NK cells with low CBD concentrations (0.5–5 µM) did not diminish their cytotoxicity toward target cells in most of the donors (four of five) (Figure 5B)."
+
+  - claim_id: PMC13702113.c13
+    subject:
+      action: treatment
+      entity: {kind: chemical, label: cannabidiol}
+    predicate: decreases
+    object: {kind: measured_outcome, label: killing of Jurkat target cells by NK cells}
+    direction: decrease
+    context_id: ctx_nk_hd
+    comparison:
+      type: two_group
+      comparator: {label: "NK cells pretreated with vehicle"}
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13702113.e09]
+    rests_on: text
+    notes: Pretreatment at 10 to 25 micromolar; reported per donor, with four of six donors affected and two unchanged across the whole range.
+    locator:
+      section: Results
+      figure_or_table: "Figure 5C"
+      quote: "Higher concentrations of CBD (10–25 μM) had an inhibitory effect in a majority of donors, the extent of which varied considerably (Figure 5C)."
