@@ -1,0 +1,877 @@
+schema_version: '0.3'
+paper_id: PMC6005176
+claims:
+- claim_id: PMC6005176.c01
+  subject:
+    kind: protein
+    id: ENSMUSG00000002111
+    label: PU.1
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: lymphoid-primed multipotent progenitor
+  direction: increase
+  context_id: ctx_bm_gfp
+  comparison:
+    type: multi_level
+    comparator:
+      label: the other multipotent progenitor populations with lymphoid potential
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e01
+  rests_on: text
+  notes: The readout is the fluorescence of a PU.1/GFP knockin reporter, which the authors state reflects PU.1 protein. The supplementary panels were not opened, so the claim rests on the sentence.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure S1A-C
+    quote: Flow cytometric analysis revealed robust PU.1/GFP expression in all multipotent progenitors (MPPs) with lymphoid potential, with expression peaking in LMPPs (Figures S1A–C in Supplementary Material).
+- claim_id: PMC6005176.c02
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proportion of lineage-negative progenitors in the bone marrow
+  direction: increase
+  context_id: ctx_bm_mx
+  comparison:
+    type: two_group
+    comparator:
+      label: Spi1fl/-MxCre- littermate controls given the same polyIC treatment
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e02
+  rests_on: text
+  notes: The same sentence reports a modest reduction in overall bone marrow cellularity; that reduction is entered as its own claim.
+  locator:
+    section: Results
+    figure_or_table: Figure 1A,B
+    quote: At this time point, PU.1 inactivation resulted in a modest reduction in overall BM cellularity, but a markedly increased proportion of these cells were Lin− progenitors (Figures 1A,B).
+- claim_id: PMC6005176.c03
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: total bone marrow cellularity
+  direction: decrease
+  context_id: ctx_bm_mx
+  comparison:
+    type: two_group
+    comparator:
+      label: Spi1fl/-MxCre- littermate controls given the same polyIC treatment
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e02
+  rests_on: text
+  notes: The authors call the reduction modest and give no statistic in the sentence; the panel was not opened.
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: At this time point, PU.1 inactivation resulted in a modest reduction in overall BM cellularity, but a markedly increased proportion of these cells were Lin− progenitors (Figures 1A,B).
+- claim_id: PMC6005176.c04
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proportion of Sca-1-negative c-Kit-positive myeloid progenitors in the lineage-negative compartment
+  direction: increase
+  context_id: ctx_bm_mx
+  comparison:
+    type: two_group
+    comparator:
+      label: Spi1fl/-MxCre- littermate controls given the same polyIC treatment
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1C,D
+    quote: The increased Lin− compartment in Spi1fl/−MxCre+Rag1gfp/+ mice was due to an increase in the proportion of Sca-1−c-Kit+ myeloid progenitors as we have previously shown [Figures 1C,D (35)].
+- claim_id: PMC6005176.c05
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: proportion of LSK cells in lineage-negative bone marrow
+  direction: decrease
+  context_id: ctx_bm_mx
+  comparison:
+    type: two_group
+    comparator:
+      label: Spi1fl/-MxCre- littermate controls given the same polyIC treatment
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e02
+  rests_on: text
+  notes: The authors call the reduction highly significant and print no p value in the sentence; the legend gives an unpaired t-test.
+  locator:
+    section: Results
+    figure_or_table: Figure 1D,E
+    quote: This analysis also revealed a highly significant reduction in the proportion of LSK cells without PU.1 (Figures 1D,E).
+- claim_id: PMC6005176.c06
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: absolute number of LSK cells in the bone marrow
+  direction: decrease
+  context_id: ctx_bm_mx
+  comparison:
+    type: two_group
+    comparator:
+      label: Spi1fl/-MxCre- littermate controls given the same polyIC treatment
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e02
+  reported_stats:
+    fold_change: 0.5
+  rests_on: text
+  notes: A twofold reduction, stated in the text as a fold change with no test beside it.
+  locator:
+    section: Results
+    figure_or_table: Figure 1F
+    quote: However, when absolute cellularity was determined, it became apparent that loss of PU.1 resulted in a twofold reduction in LSK cells (Figure 1F).
+- claim_id: PMC6005176.c07
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: proportion of Rag1/GFP-positive early lymphoid progenitors within the LSK gate
+  direction: decrease
+  context_id: ctx_bm_mx
+  comparison:
+    type: two_group
+    comparator:
+      label: Spi1fl/-MxCre- littermate controls given the same polyIC treatment
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e03
+  rests_on: text
+  notes: The sentence reports the proportion and the frequency together; by rule 34 the readout named first, the proportion, is entered.
+  locator:
+    section: Results
+    figure_or_table: Figure 2A-C
+    quote: Analysis of the ELP fraction of the LSK revealed that PU.1 inactivation resulted in a significant decrease in the proportion and frequency of ELPs (Figures 2A–C).
+- claim_id: PMC6005176.c08
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of Rag1/GFP-positive common lymphoid progenitors in the bone marrow
+  direction: decrease
+  context_id: ctx_bm_mx
+  comparison:
+    type: two_group
+    comparator:
+      label: Spi1fl/-MxCre- littermate controls given the same polyIC treatment
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e03
+  rests_on: text
+  notes: The authors describe an absence of these cells and read it as PU.1 being essential for their formation; the sentence gives no statistic.
+  locator:
+    section: Results
+    figure_or_table: Figure 2D-F
+    quote: By contrast, analysis of the Rag1/GFP+ CLP fraction showed an absence of CLPs in the BM, indicating that PU.1 was essential for the formation of these cells (Figures 2D–F).
+- claim_id: PMC6005176.c09
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: decreases
+  object:
+    kind: other
+    label: the LSK, early lymphoid progenitor and Rag1/GFP-positive common lymphoid progenitor populations of the bone marrow
+    description: the three progenitor populations of Figures 1 and 2, measured again 28 and 42 days after polyIC
+  direction: decrease
+  context_id: ctx_bm_mx_late
+  comparison:
+    type: two_group
+    comparator:
+      label: Spi1fl/-MxCre- littermate controls given the same polyIC treatment
+    time:
+      min: 28
+      max: 42
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e04
+  rests_on: text
+  notes: One claim for the authors' collective statement that the day 28 and day 42 results matched the day 14 results; the panels were not opened.
+  locator:
+    section: Results
+    figure_or_table: Figure 3A-C
+    quote: Although the experiments described in Figures 1 and 2 were conducted 14 days after the initial polyIC treatment, we believe that this represented the steady-state situation as analysis of the frequency of the LSK, ELP, and CLP populations at days 28 and 42 after polyIC exposure produced very similar results (Figures 3A–C).
+- claim_id: PMC6005176.c10
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: no_effect_on
+  object:
+    kind: other
+    label: the proportion and absolute number of LSK cells and of lymphoid-primed multipotent progenitors in the bone marrow
+    description: two populations, each read as a proportion and as an absolute number, in Supplementary Figures S4A to S4D
+  direction: 'null'
+  context_id: ctx_bm_rag1cre
+  comparison:
+    type: two_group
+    comparator:
+      label: Cre-negative Spi1fl/- littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e05
+  rests_on: text
+  notes: Deletion driven by Rag1Cre starts at the lymphoid progenitor stage, so the authors expect these earlier populations to be unaffected.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure S4A-D
+    quote: In keeping with the onset of Spi1 inactivation at the CLP stage, the proportion and absolute number of LSK cells and LMPPs in the BM of Spi1fl/−Rag1cre/+ and control Spi1fl/−Rag1+/+ mice was equivalent (Figures S4A–D in Supplementary Material).
+- claim_id: PMC6005176.c11
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: total number of common lymphoid progenitors in the bone marrow
+  direction: increase
+  context_id: ctx_bm_rag1cre
+  comparison:
+    type: two_group
+    comparator:
+      label: Cre-negative Spi1fl/- littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4B-D
+    quote: Closer examination of the CLP compartment revealed a statistically significant increase in total CLPs in the absence of PU.1, which resulted from a similarly increased proportion and frequency of ALPs (Figures 4B–D).
+- claim_id: PMC6005176.c12
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proportion of all-lymphocyte progenitors within the common lymphoid progenitor compartment
+  direction: increase
+  context_id: ctx_bm_rag1cre
+  comparison:
+    type: two_group
+    comparator:
+      label: Cre-negative Spi1fl/- littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e05
+  rests_on: text
+  notes: The sentence gives the proportion and the frequency of ALPs together without a statistic of their own; by rule 34 the readout named first is entered.
+  locator:
+    section: Results
+    figure_or_table: Figure 4B-D
+    quote: Closer examination of the CLP compartment revealed a statistically significant increase in total CLPs in the absence of PU.1, which resulted from a similarly increased proportion and frequency of ALPs (Figures 4B–D).
+- claim_id: PMC6005176.c13
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: no_effect_on
+  object:
+    kind: other
+    label: the frequency of biased lymphocyte progenitors and of committed pro-B and pre-B cells
+    description: the biased lymphocyte progenitor fraction of the common lymphoid progenitor compartment and the pro-B and pre-B stages, the latter shown as data not shown
+  direction: 'null'
+  context_id: ctx_bm_rag1cre
+  comparison:
+    type: two_group
+    comparator:
+      label: Cre-negative Spi1fl/- littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4B-D
+    quote: The frequency of BLPs, the earliest B cell progenitor and lineage committed pro and pre-B cells were equivalent between the genotypes suggesting that PU.1 activity appears largely dispensable for the differentiation of CLPs into mature lymphoid lineages in vivo (Figures 4B–D and data not shown).
+- claim_id: PMC6005176.c14
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: surface IL-7R fluorescence intensity on all-lymphocyte and biased lymphocyte progenitors
+    measures:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7r
+  direction: 'null'
+  context_id: ctx_bm_rag1cre
+  comparison:
+    type: two_group
+    comparator:
+      label: Cre-negative Spi1fl/- littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4E
+    quote: The fluorescence intensity of the IL-7R was similar between the genotypes suggesting that PU.1 was not required for Il7r expression at the ALP or BLP stages of development (Figure 4E).
+- claim_id: PMC6005176.c15
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: B cell clonogenic frequency of LSK cells in limiting dilution culture
+  direction: decrease
+  context_id: ctx_clonogenic
+  comparison:
+    type: two_group
+    comparator:
+      label: LSK cells of Spi1+/+CreERT2 mice treated with the same 4-hydroxytamoxifen
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e07
+  reported_stats:
+    fold_change: 11.9
+  rests_on: text
+  notes: The authors write this fold reduction against the label HSCs for the sorted LSK fraction.
+  locator:
+    section: Results
+    figure_or_table: Figure 4F
+    quote: LSK cells and LMPPs from Spi1fl/flCreERT2 mice showed marked reduction in B cell clonogenic potential (11.9-fold reduction for HSCs and 14.7-fold reduction for LMPPs) compared to controls.
+- claim_id: PMC6005176.c16
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: B cell clonogenic frequency of lymphoid-primed multipotent progenitors in limiting dilution culture
+  direction: decrease
+  context_id: ctx_clonogenic
+  comparison:
+    type: two_group
+    comparator:
+      label: lymphoid-primed multipotent progenitors of Spi1+/+CreERT2 mice treated with the same 4-hydroxytamoxifen
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e07
+  reported_stats:
+    fold_change: 14.7
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4F
+    quote: LSK cells and LMPPs from Spi1fl/flCreERT2 mice showed marked reduction in B cell clonogenic potential (11.9-fold reduction for HSCs and 14.7-fold reduction for LMPPs) compared to controls.
+- claim_id: PMC6005176.c17
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: B cell clonogenic frequency of common lymphoid progenitors in limiting dilution culture
+  direction: decrease
+  context_id: ctx_clonogenic
+  comparison:
+    type: two_group
+    comparator:
+      label: common lymphoid progenitors of Spi1+/+CreERT2 mice treated with the same 4-hydroxytamoxifen
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e07
+  reported_stats:
+    fold_change: 3
+  rests_on: text
+  notes: The authors read the smaller reduction as common lymphoid progenitors being much less sensitive to the loss of PU.1.
+  locator:
+    section: Results
+    figure_or_table: Figure 4F
+    quote: By contrast, CLPs from the same mice were much less sensitive to PU.1 loss (threefold reduction compared to controls) a finding in agreement with a previous study (32).
+- claim_id: PMC6005176.c18
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSMUSG00000024621
+    label: Csf1r
+  direction: decrease
+  context_id: ctx_lsk_array
+  comparison:
+    type: two_group
+    comparator:
+      label: Spi1+/+MxCre+ wild-type cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e08
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One of the genes the authors name among the 881 that required PU.1 for full expression, at a false discovery rate below 0.05.
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: Analysis of this data revealed 1,971 differentially expressed transcripts, including 1,090 whose expression increased in the absence of PU.1, such as the transcription factors Gfi1 and Cebpe, and 881 genes that required PU.1 for full expression including the known targets Csf1r, Il7r, and Mef2c (FDR < 0.05, Figure 5A).
+- claim_id: PMC6005176.c19
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSMUSG00000003882
+    label: Il7r
+  direction: decrease
+  context_id: ctx_lsk_array
+  comparison:
+    type: two_group
+    comparator:
+      label: Spi1+/+MxCre+ wild-type cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e08
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One of the genes the authors name among the 881 that required PU.1 for full expression, at a false discovery rate below 0.05.
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: Analysis of this data revealed 1,971 differentially expressed transcripts, including 1,090 whose expression increased in the absence of PU.1, such as the transcription factors Gfi1 and Cebpe, and 881 genes that required PU.1 for full expression including the known targets Csf1r, Il7r, and Mef2c (FDR < 0.05, Figure 5A).
+- claim_id: PMC6005176.c20
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSMUSG00000005583
+    label: Mef2c
+  direction: decrease
+  context_id: ctx_lsk_array
+  comparison:
+    type: two_group
+    comparator:
+      label: Spi1+/+MxCre+ wild-type cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e08
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One of the genes the authors name among the 881 that required PU.1 for full expression, at a false discovery rate below 0.05.
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: Analysis of this data revealed 1,971 differentially expressed transcripts, including 1,090 whose expression increased in the absence of PU.1, such as the transcription factors Gfi1 and Cebpe, and 881 genes that required PU.1 for full expression including the known targets Csf1r, Il7r, and Mef2c (FDR < 0.05, Figure 5A).
+- claim_id: PMC6005176.c21
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSMUSG00000029275
+    label: Gfi1
+  direction: increase
+  context_id: ctx_lsk_array
+  comparison:
+    type: two_group
+    comparator:
+      label: Spi1+/+MxCre+ wild-type cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e08
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One of the transcription factors the authors name among the 1,090 transcripts higher without PU.1, at a false discovery rate below 0.05.
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: Analysis of this data revealed 1,971 differentially expressed transcripts, including 1,090 whose expression increased in the absence of PU.1, such as the transcription factors Gfi1 and Cebpe, and 881 genes that required PU.1 for full expression including the known targets Csf1r, Il7r, and Mef2c (FDR < 0.05, Figure 5A).
+- claim_id: PMC6005176.c22
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSMUSG00000052435
+    label: Cebpe
+  direction: increase
+  context_id: ctx_lsk_array
+  comparison:
+    type: two_group
+    comparator:
+      label: Spi1+/+MxCre+ wild-type cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e08
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One of the transcription factors the authors name among the 1,090 transcripts higher without PU.1, at a false discovery rate below 0.05.
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: Analysis of this data revealed 1,971 differentially expressed transcripts, including 1,090 whose expression increased in the absence of PU.1, such as the transcription factors Gfi1 and Cebpe, and 881 genes that required PU.1 for full expression including the known targets Csf1r, Il7r, and Mef2c (FDR < 0.05, Figure 5A).
+- claim_id: PMC6005176.c23
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: no_effect_on
+  object:
+    kind: gene
+    id: ENSMUSG00000057098
+    label: Ebf1
+  direction: 'null'
+  context_id: ctx_lsk_array
+  comparison:
+    type: two_group
+    comparator:
+      label: Spi1+/+MxCre+ wild-type cells
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e08
+  rests_on: text
+  notes: A known PU.1 target in pro-B cells that the authors report as not differentially expressed in LSK cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: Ebf1, another target of PU.1 in pro-B cells (52), was not differentially expressed between the wild type and PU.1-deficient hematopoietic progenitors.
+- claim_id: PMC6005176.c24
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSMUSG00000002111
+    label: Spi1
+  direction: decrease
+  context_id: ctx_lsk_array
+  comparison:
+    type: two_group
+    comparator:
+      label: Spi1+/+MxCre+ wild-type cells
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e08
+  reported_stats:
+    percent_decrease_at_least: 80
+  rests_on: text
+  notes: The probe covers the floxed exon 5; the authors give this as confirmation that the deletion worked.
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: We confirmed the efficient inactivation of Spi1 as the signal detected from the oligonucleotide probe corresponding to the floxed Spi1 exon 5 decreased >80% in each sample (Figure 5A).
+- claim_id: PMC6005176.c25
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: decreases
+  object:
+    kind: other
+    label: the multipotent progenitor, B cell and dendritic cell lineage gene signatures of LSK cells
+    description: the haemosphere.org lineage signatures tested against the expression changes after Spi1 deletion in the barcode plot
+  direction: decrease
+  context_id: ctx_lsk_array
+  comparison:
+    type: two_group
+    comparator:
+      label: Spi1+/+MxCre+ wild-type cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e09
+  rests_on: text
+  notes: The authors state the loss of three lineage signatures in one sentence and give no statistic for them; the panel was not opened.
+  locator:
+    section: Results
+    figure_or_table: Figure 5D
+    quote: Most importantly, signatures of MPPs, B cell, and DC lineages were lost in the absence of PU.1 (Figure 5D).
+- claim_id: PMC6005176.c26
+  subject:
+    kind: gene_set
+    label: the genes whose full expression required PU.1 in LSK cells
+    defined_as: the 881 transcripts of the microarray comparison whose expression was lower in Spi1-deleted LSK cells at a false discovery rate below 0.05
+  predicate: enriched_in
+  object:
+    kind: gene_set
+    label: neutrophil lineage associated transcripts
+    defined_as: the neutrophil lineage signature of haemosphere.org used in the gene set test
+  direction: present
+  context_id: ctx_lsk_array
+  comparison:
+    type: two_group
+    comparator:
+      label: the genes tested on the array as a whole
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e09
+  rests_on: text
+  notes: The authors read this enrichment as reflecting the aberrant c-Kit-intermediate population of PU.1-deficient LSK cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 5A,D
+    quote: This conclusion was further supported by cell lineage-specific gene set testing showing that repressed genes were enriched for the neutrophil lineage associated transcripts (Figures 5A,D), most likely representing the aberrant c-Kitint population observed in the PU.1-deficient LSK cells [Figures 1C,D and (35)].
+- claim_id: PMC6005176.c27
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: decreases
+  object:
+    kind: gene_set
+    label: the eight B cell lineage genes confirmed by quantitative RT-PCR
+    defined_as: Dntt, Cd79a, Oct2, Pcp4l1, Pf4, Tek, Slc22a18 and Aqp1
+  direction: decrease
+  context_id: ctx_elp_qpcr
+  comparison:
+    type: two_group
+    comparator:
+      label: Rag1/GFP-positive LSK cells of Spi1+/+MxCre-Rag1gfp/+ control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e10
+  rests_on: text
+  notes: One claim for the authors' collective statement; the per-gene panels were not opened, so no per-gene statistic was read.
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    quote: In agreement with the gene expression studies, we confirmed eight downregulated genes for the B cell lineage (Dntt, Cd79a, Oct2, Pcp4l1, Pf4, Tek, Slc22a18, and Aqp1) and two upregulated genes (Slpi, Nmes1) for neutrophil lineage in PU.1-deficient ELPs (Figure 5E).
+- claim_id: PMC6005176.c28
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: increases
+  object:
+    kind: gene_set
+    label: the two neutrophil lineage genes confirmed by quantitative RT-PCR
+    defined_as: Slpi and Nmes1
+  direction: increase
+  context_id: ctx_elp_qpcr
+  comparison:
+    type: two_group
+    comparator:
+      label: Rag1/GFP-positive LSK cells of Spi1+/+MxCre-Rag1gfp/+ control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    quote: In agreement with the gene expression studies, we confirmed eight downregulated genes for the B cell lineage (Dntt, Cd79a, Oct2, Pcp4l1, Pf4, Tek, Slc22a18, and Aqp1) and two upregulated genes (Slpi, Nmes1) for neutrophil lineage in PU.1-deficient ELPs (Figure 5E).
+- claim_id: PMC6005176.c29
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000002111
+      label: Spi1
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSMUSG00000024621
+    label: Csf1r
+  direction: decrease
+  context_id: ctx_elp_qpcr
+  comparison:
+    type: two_group
+    comparator:
+      label: Rag1/GFP-positive LSK cells of Spi1+/+MxCre-Rag1gfp/+ control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6005176.e10
+  rests_on: text
+  notes: The messenger RNA readout in early lymphoid progenitors, separate from the microarray claim in LSK cells; the authors give it as confirmation of the deletion.
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    quote: The efficient deletion of Spi1 was confirmed by the absence of Flt3 on the cell surface (Figure S5 in Supplementary Material), and again by the reduced mRNA for Csf1r (encoded for MCSF-R) whose expression is regulated by PU.1 (53) (Figure 5E).
