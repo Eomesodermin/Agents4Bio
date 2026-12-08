@@ -1,0 +1,17 @@
+schema_version: "0.3"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC11291284"
+kind: research
+pmid: "38956379"
+pmcid: "PMC11291284"
+doi: "10.1038/s41590-024-01884-z"
+title: "Pan-cancer profiling of tumor-infiltrating natural killer cells through transcriptional reference mapping"
+year: 2024
+journal: "Nature immunology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

@@ -1,0 +1,1067 @@
+schema_version: '0.3'
+paper_id: PMC11291284
+claims:
+- claim_id: PMC11291284.c01
+  subject:
+    kind: gene_set
+    label: the transcriptome of adaptive NK cells
+    defined_as: all genes measured in the sorted adaptive NK cell subset
+  predicate: differs_between
+  object:
+    kind: other
+    label: the sorted NK cell subsets of the differentiation scheme
+    description: CD56bright, early, intermediate and late CD56dim and adaptive sorted subsets
+  direction: increase
+  context_id: ctx_pb
+  comparison:
+    type: multi_level
+    comparator:
+      label: the remaining CD56dim subsets, which overlap transcriptionally
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e01
+  rests_on: text
+  notes: The remaining CD56dim subsets still ordered themselves along the previously defined maturation scheme.
+  locator:
+    section: Results
+    figure_or_table: Figure 1c
+    quote: Transcriptionally, the adaptive NK cell subset was the most distinct because the remaining CD56dim subsets exhibited a high degree of transcriptional overlap, while still ordering themselves along the previously defined maturation scheme (Fig.
+- claim_id: PMC11291284.c02
+  subject:
+    kind: gene_set
+    label: the transcriptome of self-KIR-positive and non-self-KIR-positive CD56dim NK cells
+    defined_as: all genes measured in the two sorted KIR-positive subsets
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: KIR specificity for self or non-self HLA class I
+    description: whether the sorted KIR-positive CD56dim cells carried KIRs for self or for non-self HLA class I
+  direction: 'null'
+  context_id: ctx_pb
+  comparison:
+    type: two_group
+    comparator:
+      label: each other
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e01
+  rests_on: text
+  notes: The two subsets were merged for subsequent analysis because of this.
+  locator:
+    section: Results
+    figure_or_table: Figure 1c
+    quote: As previously observed in bulk RNA-seq data23, the transcriptomes of self and nonself KIR+ NK cells were highly similar even at the single-cell level and thus merged for subsequent analysis (Fig.
+- claim_id: PMC11291284.c03
+  subject:
+    kind: other
+    label: cytomegalovirus seropositivity
+    description: serological evidence of past cytomegalovirus infection in the blood donors
+  predicate: associated_with
+  object:
+    kind: measured_outcome
+    label: an adaptive NK cell expansion identified by the annotation model
+  direction: not_stated
+  context_id: ctx_pb
+  comparison:
+    type: two_group
+    comparator:
+      label: donors without an adaptive expansion
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1i
+    quote: Having confirmed the validity of our five NK cell subsets, M1 was utilized to identify donors with an adaptive NK cell expansion, which were all confirmed to be CMV seropositive (Fig.
+- claim_id: PMC11291284.c04
+  subject:
+    kind: other
+    label: CD56-bright NK cells
+    description: NK cells annotated as CD56bright by the transcriptional reference map, or CD56brightCD16- by flow cytometry
+  predicate: precedes
+  object:
+    kind: other
+    label: adaptive CD56dim NK cells
+    description: the terminally differentiated CD62L-NKG2C+CD57+KIR+CD56dim subset
+  direction: present
+  context_id: ctx_pb
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e02
+  rests_on: text
+  notes: Inferred from RNA velocity without a predefined starting cell, and consistent with the Palantir pseudotime.
+  locator:
+    section: Results
+    figure_or_table: Figure 2b
+    quote: The resulting vector field and extrapolated pseudotime confirmed a trajectory starting within the CD56bright NK cell subset and terminating in the adaptive subset (Fig.
+- claim_id: PMC11291284.c05
+  subject:
+    kind: other
+    label: early CD56dim NK cells
+    description: the CD56dim subset immediately following CD56bright cells in the differentiation scheme
+  predicate: precedes
+  object:
+    kind: other
+    label: the remaining CD56dim NK cell populations
+    description: the intermediate, late and adaptive CD56dim populations
+  direction: present
+  context_id: ctx_pb
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e02
+  rests_on: text
+  notes: Holds in donors with and without an adaptive expansion; adaptive donors then progress to the adaptive state and conventional donors to intermediate and late CD56dim.
+  locator:
+    section: Results
+    figure_or_table: Figure 2c, Figure 2d
+    quote: In both types of donors, early CD56dim NK cells formed the connecting link between CD56bright and the remaining CD56dim populations (Fig.
+- claim_id: PMC11291284.c06
+  subject:
+    kind: gene_set
+    label: the BHLHE40, IRF8 and DDIT3 regulons against the MAF, BATF and PRDM1 regulons
+    defined_as: the regulons whose expression over pseudotime differs substantially between the conventional and the adaptive fate
+  predicate: differs_between
+  object:
+    kind: other
+    label: the conventional and the adaptive NK cell fate
+    description: 'the two terminal fates identified by Palantir: the late CD56dim fate and the adaptive fate'
+  direction: increase
+  context_id: ctx_pb
+  comparison:
+    type: two_group
+    comparator:
+      label: each other
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e03
+  rests_on: text
+  notes: BHLHE40, IRF8 and DDIT3 mark the conventional fate; MAF, BATF and PRDM1 the adaptive fate.
+  locator:
+    section: Results
+    figure_or_table: Figure 2g
+    quote: Regulon expression substantially differing between the conventional and adaptive fate includes conventional fate-associated BHLHE40 (ref.
+- claim_id: PMC11291284.c07
+  subject:
+    kind: gene_set
+    label: trend 1 genes, including MYC, LEF1, RUNX2, RBPJ, RXRA, HOXA9 and HOXA10
+    defined_as: the genes clustered into the first of five pseudotime expression trends by generalised additive models
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD56bright and CD56dim NK cells
+    description: the two main differentiation stages of the blood NK cell repertoire
+  direction: decrease
+  context_id: ctx_pb
+  comparison:
+    type: two_group
+    comparator:
+      label: CD56bright NK cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e03
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2e, Figure 2f
+    quote: Trend 1 is dominated by genes that are downregulated with differentiation from CD56bright to CD56dim cells, including previously reported TFs (MYC, LEF1, RUNX2)11, RBPJ30 involved in Notch signaling, the retinoic acid receptor (RXRA) and TFs regulating ID2 expression (HOXA9, HOXA10)31 (Fig.
+- claim_id: PMC11291284.c08
+  subject:
+    kind: gene_set
+    label: the atlas-derived tissue-residency signature PSMA2, SLC5A3, CCL4L2, CLN3, SCGB1A1 and AREG
+    defined_as: the top six genes differentially expressed by both CD56bright and CD56dim NK cells across tissue types against the matching blood subset
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD56-bright NK cells
+    description: NK cells annotated as CD56bright by the transcriptional reference map, or CD56brightCD16- by flow cytometry
+  direction: increase
+  context_id: ctx_tr
+  comparison:
+    type: two_group
+    comparator:
+      label: CD56dim NK cells of the same origin
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e04
+  rests_on: text
+  notes: Holds in both normal tissue and tumours; the atlas-derived signature gave a more distinct signal than the literature-derived one.
+  locator:
+    section: Results
+    figure_or_table: Figure 3e, Extended Data Figure 5g
+    quote: CD56bright NK cells scored generally higher for a TR signature compared with CD56dim NK cells in both normal tissue and tumors, with a more distinct TR signal (compared with PB-NK) achieved with the atlas-TR signature (Fig.
+- claim_id: PMC11291284.c09
+  subject:
+    kind: gene_set
+    label: the literature-derived tissue-residency signature
+    defined_as: tissue-residency genes extrapolated from tissue-resident T cell signatures, including CD69, ITGAE, ITGA1, CXCR6, ZNF683 and IKZF3
+  predicate: differs_between
+  object:
+    kind: other
+    label: tissue-derived and blood-derived NK cells
+    description: NK cells annotated in the six healthy tissues against NK cells of healthy blood
+  direction: increase
+  context_id: ctx_tr
+  comparison:
+    type: two_group
+    comparator:
+      label: blood-derived NK cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e04
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3e
+    quote: Literature-derived tissue-residency genes (for example, CD69, ITGAE, ITGA1, CXCR6, ZNF683 and IKZF3), originally extrapolated from tissue-resident T cell signatures58–61, were more highly expressed in tissue-derived NK cells, particularly in CD56bright NK cells62.
+- claim_id: PMC11291284.c10
+  subject:
+    kind: gene_set
+    label: the tissue-residency signature score
+    defined_as: the literature-derived and atlas-derived tissue-residency gene sets scored with AUCell
+  predicate: differs_between
+  object:
+    kind: other
+    label: NK cells annotated in healthy brain tissue
+    description: the NK cells of the healthy brain dataset included in the reference map
+  direction: decrease
+  context_id: ctx_tr
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells of the other healthy tissues
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e04
+  rests_on: text
+  notes: The authors state they cannot exclude blood contamination in these samples, and treat this dataset as a caveat.
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 5g
+    quote: NK cells annotated in a healthy brain scored very low for tissue residency and thus we cannot exclude blood contamination in these samples (Extended Data Fig.
+- claim_id: PMC11291284.c11
+  subject:
+    kind: gene_set
+    label: IL7R expression
+    defined_as: the interleukin-7 receptor gene used to separate innate lymphoid cells from NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: ILC2- and ILC3-annotated cells against CD56bright- and CD56dim-annotated NK cells
+    description: the innate lymphoid cell annotations against the NK cell annotations of the same datasets
+  direction: increase
+  context_id: ctx_tink
+  comparison:
+    type: two_group
+    comparator:
+      label: CD56bright- and CD56dim-annotated NK cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e05
+  rests_on: text
+  notes: The authors use this to exclude ILC1 contamination; no ILC1s were identified in either the tissue or the tumour datasets.
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 5c, Extended Data Figure 5d
+    quote: We could not identify ILC1s in both the tissue and the tumor datasets, but, importantly, ILC2- and ILC3-annotated cells scored highly for IL7R expression compared with CD56bright- and CD56dim-annotated NK cells, excluding contamination by ILC1s (Extended Data Fig.
+- claim_id: PMC11291284.c12
+  subject:
+    kind: gene_set
+    label: differentiation stage against tissue or tumour of origin
+    defined_as: the subset annotation of NK cells against the tissue or tumour they came from
+  predicate: differs_between
+  object:
+    kind: other
+    label: the clustering of NK cells in the pan-cancer atlas
+    description: how blood, tissue and tumour NK cells group together in the integrated atlas
+  direction: increase
+  context_id: ctx_tink
+  comparison:
+    type: two_group
+    comparator:
+      label: tissue origin
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e05
+  rests_on: text
+  notes: Skin- and melanoma-derived NK cells are the exception, clustering with their tissue of origin.
+  locator:
+    section: Results
+    figure_or_table: Figure 3g, Figure 3h
+    quote: Thus, differentiation stage had a greater influence on the NK cell transcriptome compared with tissue origin.
+- claim_id: PMC11291284.c13
+  subject:
+    kind: other
+    label: CD56-dim NK cells
+    description: NK cells annotated as CD56dim by the transcriptional reference map, or CD56dim by flow cytometry
+  predicate: differs_between
+  object:
+    kind: other
+    label: tumour and healthy tissue samples at the pan-cancer level
+    description: all tumour samples of the atlas against all healthy tissue samples
+  direction: decrease
+  context_id: ctx_tink
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy tissue samples
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e06
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: Two-sample Student's t-test with Bonferroni's correction; the text gives stars, not values. Classic monocytes, dendritic cells, NK T cells and several T cell subsets also decreased.
+  locator:
+    section: Results
+    figure_or_table: Figure 4a
+    quote: b,d) identified an increased proportion of plasma cells and naive B cells, as well as a decreased proportion of CD56dim NK cells, classic monocytes, dendritic cells, NK T cells, and effector memory/effector T helper cells (helper TEM/EFF), effector memory/effector memory re-expressing CD45RA cytotoxic T cells (cytotoxic TEM/EMRA) and resident memory cytotoxic T cells (cytotoxic TRM) in the pan-cancer datasets (Fig.
+- claim_id: PMC11291284.c14
+  subject:
+    kind: other
+    label: plasma cells and naive B cells
+    description: the two immune subsets whose proportion rose in tumours
+  predicate: differs_between
+  object:
+    kind: other
+    label: tumour and healthy tissue samples at the pan-cancer level
+    description: all tumour samples of the atlas against all healthy tissue samples
+  direction: increase
+  context_id: ctx_tink
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy tissue samples
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e06
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: Two-sample Student's t-test with Bonferroni's correction.
+  locator:
+    section: Results
+    figure_or_table: Figure 4a
+    quote: b,d) identified an increased proportion of plasma cells and naive B cells, as well as a decreased proportion of CD56dim NK cells, classic monocytes, dendritic cells, NK T cells, and effector memory/effector T helper cells (helper TEM/EFF), effector memory/effector memory re-expressing CD45RA cytotoxic T cells (cytotoxic TEM/EMRA) and resident memory cytotoxic T cells (cytotoxic TRM) in the pan-cancer datasets (Fig.
+- claim_id: PMC11291284.c15
+  subject:
+    kind: other
+    label: CD56-bright NK cells
+    description: NK cells annotated as CD56bright by the transcriptional reference map, or CD56brightCD16- by flow cytometry
+  predicate: differs_between
+  object:
+    kind: other
+    label: breast cancer against the other tumour types
+    description: breast cancer samples against the other six tumour types and healthy tissue
+  direction: increase
+  context_id: ctx_tink
+  comparison:
+    type: multi_level
+    comparator:
+      label: the other tumour types and healthy tissue
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e06
+  rests_on: text
+  notes: CD56dim NK cells were enriched in melanoma but decreased in non-small cell lung cancer and breast cancer.
+  locator:
+    section: Results
+    figure_or_table: Figure 4a, Figure 4b, Figure 4c
+    quote: The fraction of CD56bright NK cells out of total immune cells was enriched in BRAC, whereas CD56dim NK cells were enriched in SKCM, but decreased in NSCLC and BRAC (Fig.
+- claim_id: PMC11291284.c16
+  subject:
+    kind: measured_outcome
+    label: the CD56bright to CD56dim NK cell ratio
+  predicate: differs_between
+  object:
+    kind: other
+    label: tumour against healthy blood or tissue
+    description: each tumour type against healthy blood and the matching healthy tissue
+  direction: increase
+  context_id: ctx_tink
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy blood or the matching healthy tissue
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e06
+  rests_on: text
+  notes: Seen for most tumour types, and independently validated by flow cytometry in a non-small cell lung cancer cohort.
+  locator:
+    section: Results
+    figure_or_table: Figure 4d, Figure 4e
+    quote: Skewing of the CD56bright:CD56dim ratio between healthy blood or tissue and tumor was observed for most tumor types (Fig.
+- claim_id: PMC11291284.c17
+  subject:
+    kind: other
+    label: intermediate CD56dim NK cells
+    description: the CD56dim subset between the early and late stages of the differentiation scheme
+  predicate: differs_between
+  object:
+    kind: other
+    label: tumour-infiltrating against reference NK cells
+    description: tumour-infiltrating NK cells against the reference NK cells of healthy blood and tissue
+  direction: decrease
+  context_id: ctx_tink
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells of healthy blood and tissue
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4d, Figure 4e
+    quote: In line with this, we observed a general decrease in the intermediate CD56dim population within the TiNK cells (Fig.
+- claim_id: PMC11291284.c18
+  subject:
+    kind: other
+    label: CD56-bright NK cells
+    description: NK cells annotated as CD56bright by the transcriptional reference map, or CD56brightCD16- by flow cytometry
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients with non-small cell lung cancer against healthy blood donors
+    description: central tumour samples from the lung cancer cohort against the healthy blood cohort
+  direction: increase
+  context_id: ctx_flow
+  comparison:
+    type: two_group
+    comparator:
+      label: 19 healthy blood donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e09
+  reported_stats:
+    p_value_at_most: 0.0001
+  rests_on: text
+  notes: Two-tailed Mann-Whitney U-test on central tumour samples from 25 patients.
+  locator:
+    section: Results
+    figure_or_table: Figure 4f
+    quote: d,e), including non-small cell lung cancer (NSCLC), which was independently validated by flow cytometry in an NSCLC cohort (Fig.
+- claim_id: PMC11291284.c19
+  subject:
+    kind: other
+    label: early and intermediate CD56dim NK cells
+    description: the two least differentiated CD56dim subsets, annotated by surface protein
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients with non-small cell lung cancer against healthy blood donors
+    description: central tumour samples from the lung cancer cohort against the healthy blood cohort
+  direction: decrease
+  context_id: ctx_flow
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy blood controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e09
+  rests_on: text
+  notes: The late CD56dim subset increased modestly in the same comparison.
+  locator:
+    section: Results
+    figure_or_table: Figure 4g
+    quote: Protein-based annotation of the CD56dim population in the NSCLC cohort also identified a decrease of the early and intermediate CD56dim subset and a modest increase of the late CD56dim subsets in the NSCLC cohort compared with healthy blood controls (Fig.
+- claim_id: PMC11291284.c20
+  subject:
+    kind: other
+    label: the stressed CD56bright NK cell state
+    description: neighbourhood group 1 of the pan-cancer atlas, annotated as a stressed CD56bright state
+  predicate: differs_between
+  object:
+    kind: other
+    label: solid tumours
+    description: 'the seven solid tumour types of the pan-cancer atlas: prostate, lung, melanoma, pancreas, breast, glioblastoma and osteosarcoma'
+  direction: increase
+  context_id: ctx_tink
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy blood and tissue
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e07
+  reported_stats:
+    threshold_q: 0.1
+  rests_on: text
+  notes: Differential abundance of Milo neighbourhoods at a false discovery rate of 0.1; enriched in all seven tumour types.
+  locator:
+    section: Results
+    figure_or_table: Figure 5i, Figure 5m, Figure 5o
+    quote: Furthermore, a low NK cell cytotoxicity score, exemplified by reduced effector and activating signaling molecules, was suggestive of reduced functionality in this stressed CD56bright cellular state, which was uniquely enriched across all seven tumor types (Fig.
+- claim_id: PMC11291284.c21
+  subject:
+    kind: other
+    label: the typical CD56bright NK cell state
+    description: neighbourhood group 2 of the pan-cancer atlas
+  predicate: differs_between
+  object:
+    kind: other
+    label: solid tumours
+    description: 'the seven solid tumour types of the pan-cancer atlas: prostate, lung, melanoma, pancreas, breast, glioblastoma and osteosarcoma'
+  direction: increase
+  context_id: ctx_tink
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy tissue
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e07
+  reported_stats:
+    threshold_q: 0.1
+  rests_on: text
+  notes: Enriched in five of the seven tumour types.
+  locator:
+    section: Results
+    figure_or_table: Figure 5n, Figure 5o
+    quote: In line with increased infiltration of CD56bright cells in the TME, the typical CD56bright cellular state was also enriched in five of seven tumor types compared with healthy tissue, with both CD56bright groups exhibiting higher expression of immunomodulatory molecules, including XCL1, XCL2 and IFNG (Fig.
+- claim_id: PMC11291284.c22
+  subject:
+    kind: gene_set
+    label: the ATF3 and MAFF regulons and numerous heat shock proteins
+    defined_as: the regulons and genes up in neighbourhood group 1 against group 2
+  predicate: differs_between
+  object:
+    kind: other
+    label: the stressed against the typical CD56bright state
+    description: neighbourhood group 1 against neighbourhood group 2
+  direction: increase
+  context_id: ctx_tink
+  comparison:
+    type: two_group
+    comparator:
+      label: the typical CD56bright state
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e07
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: edgeR on counts aggregated per sample, with a log fold-change cutoff of 0.5; the volcano plots give the adjusted P values.
+  locator:
+    section: Results
+    figure_or_table: Figure 5e, Figure 5g, Extended Data Figure 7f
+    quote: Comparing the stressed with the typical CD56bright state (group 1 versus group 2) identified increased expression of the cellular stress response ATF3 regulon, the hypoxia-induced MAFF regulon and numerous heat shock proteins (Fig.
+- claim_id: PMC11291284.c23
+  subject:
+    kind: gene_set
+    label: the gene signature of the stressed CD56bright state
+    defined_as: the genes marking neighbourhood group 1 of the pan-cancer atlas
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: TGF-beta signalling, hypoxia, reactive oxygen species, glycolysis, cholesterol homeostasis, fatty acid metabolism and mTORC1 signalling
+  direction: increase
+  context_id: ctx_tink
+  comparison:
+    type: multi_level
+    comparator:
+      label: the other five NK cell states
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5g, Figure 5j, Figure 5k, Figure 5l
+    quote: The stressed CD56bright cell state scored highly for immunosuppressive pathways (transforming growth factor (TGF)-β signaling, hypoxia, reactive oxygen species (ROS)) and exhibited increased metabolic activation (glycolysis, cholesterol homeostasis, fatty acid metabolism and mTORC1 (mammalian target of rapamycin complex 1)) (Fig.
+- claim_id: PMC11291284.c24
+  subject:
+    kind: gene_set
+    label: the NK cell cytotoxicity signature
+    defined_as: effector and activating signalling molecules scored with AUCell
+  predicate: differs_between
+  object:
+    kind: other
+    label: the stressed CD56bright NK cell state
+    description: neighbourhood group 1 of the pan-cancer atlas, annotated as a stressed CD56bright state
+  direction: decrease
+  context_id: ctx_tink
+  comparison:
+    type: multi_level
+    comparator:
+      label: the other NK cell states
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e07
+  rests_on: text
+  notes: The authors read the low score as suggestive of reduced functionality rather than as a measured function.
+  locator:
+    section: Results
+    figure_or_table: Figure 5i, Figure 5m
+    quote: Furthermore, a low NK cell cytotoxicity score, exemplified by reduced effector and activating signaling molecules, was suggestive of reduced functionality in this stressed CD56bright cellular state, which was uniquely enriched across all seven tumor types (Fig.
+- claim_id: PMC11291284.c25
+  subject:
+    kind: other
+    label: the effector CD56dim NK cell state
+    description: neighbourhood group 3 of the pan-cancer atlas
+  predicate: differs_between
+  object:
+    kind: other
+    label: osteosarcoma and pancreatic cancer against healthy tissue
+    description: the two tumour types in which the effector state was enriched, against healthy tissue
+  direction: increase
+  context_id: ctx_tink
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy tissue
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e07
+  reported_stats:
+    threshold_q: 0.1
+  rests_on: text
+  notes: The most frequently enriched CD56dim state across tumour types.
+  locator:
+    section: Results
+    figure_or_table: Figure 5h, Extended Data Figure 7g
+    quote: Of the CD56dim states, the effector state was most frequently enriched across tumor types (SARC, PAAD), characterized by an enrichment for apical junction, actin and cytoskeleton-related genes as well as effector molecules (Fig.
+- claim_id: PMC11291284.c26
+  subject:
+    kind: gene_set
+    label: the signature of the effector CD56dim state
+    defined_as: the genes marking neighbourhood group 3
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: NK cell cytotoxicity and oxidative phosphorylation
+  direction: increase
+  context_id: ctx_tink
+  comparison:
+    type: multi_level
+    comparator:
+      label: the other NK cell states
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e07
+  rests_on: text
+  notes: The same state scored low for immune suppression.
+  locator:
+    section: Results
+    figure_or_table: Figure 5i, Figure 5k, Figure 5l, Figure 5m
+    quote: This state, phenotypically enriched for intermediate and late CD56dim NK cell subsets, scored highly for NK cytotoxicity and oxidative phosphorylation and, importantly, low for immune suppression (Fig.
+- claim_id: PMC11291284.c27
+  subject:
+    kind: gene_set
+    label: the adaptive-associated genes CD52, IL32, GZMH and CD3E
+    defined_as: genes previously associated with adaptive NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: the adaptive CD56dim NK cell state
+    description: neighbourhood group 4 of the pan-cancer atlas
+  direction: increase
+  context_id: ctx_tink
+  comparison:
+    type: multi_level
+    comparator:
+      label: the other CD56dim states
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5c, Extended Data Figure 7c
+    quote: The adaptive CD56dim state was uniquely enriched for adaptive NK cells, in line with adaptive-associated genes (CD52, IL32, GZMH, CD3E) being upregulated in this state (Fig.
+- claim_id: PMC11291284.c28
+  subject:
+    kind: gene_set
+    label: the signature of the activated CD56dim state
+    defined_as: the genes marking neighbourhood group 5
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: hypoxia, nutrient transport and the mTORC1 to MYC axis
+  direction: increase
+  context_id: ctx_tink
+  comparison:
+    type: multi_level
+    comparator:
+      label: the other NK cell states
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5i, Figure 5k, Extended Data Figure 7d, Extended Data Figure 7h
+    quote: The activated CD56dim state was distinguished by increased hypoxia, upregulated nutrient transporters and the mTORC1–Myc axis (Fig.
+- claim_id: PMC11291284.c29
+  subject:
+    kind: gene_set
+    label: the signature of the typical CD56dim state
+    defined_as: the genes marking neighbourhood group 6
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: interferon, tumour necrosis factor and JAK-STAT signalling
+  direction: increase
+  context_id: ctx_tink
+  comparison:
+    type: multi_level
+    comparator:
+      label: the other NK cell states
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e07
+  rests_on: text
+  notes: The same state showed a low stress score and a high cytotoxicity score.
+  locator:
+    section: Results
+    figure_or_table: Figure 5i, Figure 5j, Figure 5m, Extended Data Figure 7e, Extended Data Figure 7i
+    quote: Last, the PB-enriched typical CD56dim state exhibited a low stress score and a high cytotoxicity score and was associated with IFN, tumor necrosis factor (TNF) and JAK/STAT signaling (Fig.
+- claim_id: PMC11291284.c30
+  subject:
+    kind: other
+    label: the six NK cell states
+    description: the six neighbourhood groups annotated as cellular states in the pan-cancer atlas
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: tumour origin
+    description: whether a cell came from a tumour rather than from healthy blood or tissue
+  direction: 'null'
+  context_id: ctx_tink
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy blood and tissue samples
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e07
+  rests_on: text
+  notes: No state is exclusive to tumours; the states differ in frequency, not in presence. This bounds every enrichment claim above.
+  locator:
+    section: Results
+    figure_or_table: Figure 5o
+    quote: Notably, although we observed enrichment of individual cellular states in the TME, including the two CD56bright and the effector CD56dim states, all states were represented in healthy blood and tissue samples, albeit at different frequencies.
+- claim_id: PMC11291284.c31
+  subject:
+    kind: gene_set
+    label: CD44, CXCR4, CD74 and KLRC1 expression
+    defined_as: the receptors through which incoming tumour microenvironment signalling converged on groups 1 and 2
+  predicate: differs_between
+  object:
+    kind: other
+    label: the CD56bright states against the CD56dim states
+    description: neighbourhood groups 1 and 2 against groups 3 to 6
+  direction: increase
+  context_id: ctx_tink
+  comparison:
+    type: two_group
+    comparator:
+      label: the CD56dim NK cell states
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e08
+  rests_on: text
+  notes: CellChat inference; the incoming COLLAGEN, MIF, LAMININ and MHC-I pathways came from fibroblasts, endothelial cells, tumour cells and macrophages.
+  locator:
+    section: Results
+    figure_or_table: Figure 6a, Figure 6b, Figure 6c, Figure 6d
+    quote: Hence, group 1 and 2 cellular states were more receptive to TME-induced immunosuppressive signals via upregulated expression of CD44, CXCR4, CD74 and KLRC1.Fig.
+- claim_id: PMC11291284.c32
+  subject:
+    kind: gene_set
+    label: GZMA expression
+    defined_as: granzyme A, the ligand of the protease-activated receptor pathway
+  predicate: differs_between
+  object:
+    kind: other
+    label: the effector CD56dim NK cell state
+    description: neighbourhood group 3 of the pan-cancer atlas
+  direction: increase
+  context_id: ctx_tink
+  comparison:
+    type: multi_level
+    comparator:
+      label: the other NK cell states
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6g
+    quote: Release of granzyme A, highly expressed at the transcriptional level by the effector NK cell state (group 3), can induce apoptosis of F2R-expressing cells in the TME, such as fibroblasts (Fig.
+- claim_id: PMC11291284.c33
+  subject:
+    kind: other
+    label: granzyme A in CD56dim NK cells
+    description: the frequency of granzyme A-positive CD56dim NK cells and the intensity of their staining
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients with non-small cell lung cancer against healthy blood donors
+    description: central tumour samples from the lung cancer cohort against the healthy blood cohort
+  direction: decrease
+  context_id: ctx_flow
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy blood controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e10
+  rests_on: text
+  notes: Two-tailed Mann-Whitney U-test for frequency and Wilcoxon's test for intensity; the figure legend gives the values, the text does not. The authors read the reduction as hinting at release of granzyme A within the tumour.
+  locator:
+    section: Results
+    figure_or_table: Figure 6h, Figure 6i
+    quote: Granzyme A expression was reduced in both frequency and intensity in CD56dim NK cells from central tumor samples from patients with NSCLC compared with healthy blood controls, hinting at a release of granzyme A by NK cells within the tumor (Fig.
+- claim_id: PMC11291284.c34
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: interferon-gamma pre-treatment of A549 target cells, which upregulates HLA-E
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: degranulation and granzyme B release by CD56bright and CD56dim NK cells
+  direction: decrease
+  context_id: ctx_kill
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated A549 target cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e11
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: Two-way ANOVA with Sidak's multiple-comparison test at a 1 to 1 effector to target ratio for 4 hours; the figure legend gives the values.
+  locator:
+    section: Results
+    figure_or_table: Figure 6j, Figure 6k
+    quote: Inhibitory signaling via the HLA-E axis significantly inhibits degranulation and granzyme B release of both CD56bright and CD56dim NK cells, as demonstrated by co-culturing NK cells with A549 (NSCLC) targets cells pre-stimulated with IFN-γ to upregulate HLA-E expression (Fig.
+- claim_id: PMC11291284.c35
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: an anti-NKG2A antibody blocking the NKG2A to HLA-E axis
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: degranulation and granzyme B release by NK cells
+  direction: increase
+  context_id: ctx_kill
+  comparison:
+    type: two_group
+    comparator:
+      label: the same co-culture without the antibody
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: exposure
+        label: A549 target cells pre-stimulated with interferon-gamma
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e11
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: Two-way ANOVA with Sidak's multiple-comparison test.
+  locator:
+    section: Results
+    figure_or_table: Figure 6j, Figure 6k
+    quote: Blockade of the NKG2A–HLA-E axis, using an anti-NKG2A antibody, resulted in significant recovery of function, both degranulation and granzyme B release (Fig.
+- claim_id: PMC11291284.c36
+  subject:
+    kind: gene_set
+    label: the NK cell cytotoxicity gene set
+    defined_as: cytotoxicity-associated genes scored in the deconvoluted spatial sections
+  predicate: differs_between
+  object:
+    kind: other
+    label: the effector and typical CD56dim states against the other states
+    description: neighbourhood groups 3 and 6 against the remaining states, in the deconvoluted spatial sections
+  direction: increase
+  context_id: ctx_spatial
+  comparison:
+    type: multi_level
+    comparator:
+      label: the other NK cell states in the same sections
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e12
+  rests_on: text
+  notes: Melanoma sections deconvoluted with Tangram; this reproduces the single-cell result in an independent data type.
+  locator:
+    section: Results
+    figure_or_table: Figure 7e
+    quote: i,m), the effector (group 3) and typical (group 6) CD56dim states scored highly for genes associated with NK cell cytotoxicity.
+- claim_id: PMC11291284.c37
+  subject:
+    kind: gene_set
+    label: stress response, reactive oxygen species and hypoxia gene sets
+    defined_as: stress and immunosuppression-related gene sets scored in the deconvoluted spatial sections
+  predicate: differs_between
+  object:
+    kind: other
+    label: the stressed CD56bright NK cell state
+    description: neighbourhood group 1 of the pan-cancer atlas, annotated as a stressed CD56bright state
+  direction: increase
+  context_id: ctx_spatial
+  comparison:
+    type: multi_level
+    comparator:
+      label: the other NK cell states in the same sections
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7f, Figure 7g
+    quote: Similarly, stress response-related genes, as well as immunosuppressive-related genes (ROS, hypoxia) scored highest in the stressed CD56bright (group 1) state (Fig.
+- claim_id: PMC11291284.c38
+  subject:
+    kind: measured_outcome
+    label: the ratio of the effector CD56dim to the stressed CD56bright state signature
+  predicate: predicts
+  object:
+    kind: measured_outcome
+    label: overall survival of patients with osteosarcoma or melanoma
+  direction: increase
+  context_id: ctx_tcga
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with a low ratio
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11291284.e13
+  rests_on: text
+  notes: Cox proportional hazards model on bulk RNA-seq deconvoluted with BayesPrism, with log-rank P values; the text gives no value. Not predictive in the other five tumour types.
+  locator:
+    section: Results
+    figure_or_table: Figure 7h
+    quote: A higher ratio of effector CD56dim:stressed CD56bright NK state signatures was predictive of improved survival in SARC and SKCM (Fig.
