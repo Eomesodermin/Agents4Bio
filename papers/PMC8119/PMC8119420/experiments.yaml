@@ -1,0 +1,547 @@
+schema_version: '0.3'
+paper_id: PMC8119420
+models:
+- model_id: m_egr2_gfp
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: other
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+    detail: GFP knock-in reporter allele at the Egr2 locus
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_egr2_gfp_b16
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: other
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+    detail: GFP knock-in reporter allele at the Egr2 locus
+  - action: other
+    entity:
+      kind: cell_line
+      label: B16-OVA
+    detail: 2 x 10^5 B16-OVA cells, B16-F10 melanoma cells transgenic for ovalbumin, injected subcutaneously and analysed 14 days later
+  delivery:
+    mode: germline
+  models_disease:
+  - disease:
+      kind: disease
+      id: MONDO:0005105
+      label: melanoma
+    quote: Egr2-GFP mice were injected s.c. with 2 × 105 B16-OVA cells, and at day 14 post-injection TILs were isolated from tumours for analysis.
+- model_id: m_egr2_cko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  delivery:
+    mode: conditional
+    driver:
+      label: Cd4-cre, deleting Egr2 within all T cells
+      cell_type:
+      - kind: cell_type
+        id: CL:0000625
+        label: CD8-positive, alpha-beta T cell
+  models_disease: []
+- model_id: m_egr2_cd8cko_b16
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  - action: other
+    entity:
+      kind: cell_line
+      label: B16-OVA
+    detail: 2 x 10^5 B16-OVA cells, B16-F10 melanoma cells transgenic for ovalbumin, injected subcutaneously and analysed 14 days later
+  delivery:
+    mode: conditional
+    driver:
+      label: Cd8-cre (E8I-cre), deleting Egr2 selectively within peripheral CD8+ T cells
+      cell_type:
+      - kind: cell_type
+        id: CL:0000625
+        label: CD8-positive, alpha-beta T cell
+  models_disease:
+  - disease:
+      kind: disease
+      id: MONDO:0005105
+      label: melanoma
+    quote: To exclude the impact of Egr2 loss in CD4+ T cells, we crossed Egr2 floxed mice to a Cd8-cre transgene to delete Egr2 selectively within peripheral CD8+ T cells (CD8 cKO)32 and inoculated the mice with B16-OVA cells.
+- model_id: m_p14
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: other
+    entity:
+      kind: other
+      label: P14 TCR transgene
+      description: a transgenic T cell receptor specific for the H-2Db GP33-41 epitope of LCMV
+    detail: CD45.1+ P14 transgenic CD8+ T cells transferred into recipient mice
+  delivery:
+    mode: germline
+  models_disease: []
+contexts:
+- context_id: ctx_cl13
+  taxon: NCBITaxon:10090
+  strain_or_population: C57BL/6 mice infected with LCMV Clone 13
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000625
+    label: CD8-positive, alpha-beta T cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:1014995
+    label: lymphocytic choriomeningitis virus infection, non-human animal
+- context_id: ctx_arm
+  taxon: NCBITaxon:10090
+  strain_or_population: C57BL/6 mice infected with LCMV Armstrong
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000625
+    label: CD8-positive, alpha-beta T cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:1014995
+    label: lymphocytic choriomeningitis virus infection, non-human animal
+- context_id: ctx_gfp
+  model_id: m_egr2_gfp
+  taxon: NCBITaxon:10090
+  strain_or_population: Egr2-GFP reporter mice infected with LCMV Clone 13
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000625
+    label: CD8-positive, alpha-beta T cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:1014995
+    label: lymphocytic choriomeningitis virus infection, non-human animal
+- context_id: ctx_gfp_b16
+  model_id: m_egr2_gfp_b16
+  taxon: NCBITaxon:10090
+  strain_or_population: Egr2-GFP reporter mice carrying subcutaneous B16-OVA tumours
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002097
+    label: skin of body
+  cell_type:
+  - kind: cell_type
+    id: CL:0000625
+    label: CD8-positive, alpha-beta T cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_p14
+  model_id: m_p14
+  taxon: NCBITaxon:10090
+  strain_or_population: CD45.1+ P14 transgenic CD8+ T cells transferred between LCMV-infected recipients
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000625
+    label: CD8-positive, alpha-beta T cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:1014995
+    label: lymphocytic choriomeningitis virus infection, non-human animal
+- context_id: ctx_cko
+  model_id: m_egr2_cko
+  taxon: NCBITaxon:10090
+  strain_or_population: Cd4-cre+ Egr2f/f mice depleted of CD4+ T cells and infected with LCMV Clone 13
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0011025
+    label: exhausted T cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:1014995
+    label: lymphocytic choriomeningitis virus infection, non-human animal
+- context_id: ctx_cko_arm
+  model_id: m_egr2_cko
+  taxon: NCBITaxon:10090
+  strain_or_population: Cd4-cre+ Egr2f/f mice infected with LCMV Armstrong
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000625
+    label: CD8-positive, alpha-beta T cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:1014995
+    label: lymphocytic choriomeningitis virus infection, non-human animal
+- context_id: ctx_cd8cko_b16
+  model_id: m_egr2_cd8cko_b16
+  taxon: NCBITaxon:10090
+  strain_or_population: Cd8-cre+ Egr2f/f mice carrying subcutaneous B16-OVA tumours
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002097
+    label: skin of body
+  cell_type:
+  - kind: cell_type
+    id: CL:0011025
+    label: exhausted T cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+experiments:
+- experiment_id: PMC8119420.e01
+  locator: Figure 1a
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_arm
+  variable:
+    action: treatment
+    entity:
+      kind: exposure
+      label: infection with LCMV Armstrong
+    delivery:
+      mode: systemic
+  reported_n: 11 to 15
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8119420.e02
+  locator: Figure 1a
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cl13
+  variable:
+    action: treatment
+    entity:
+      kind: exposure
+      label: infection with LCMV Clone 13
+    delivery:
+      mode: systemic
+  reported_n: 11 to 15
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8119420.e03
+  locator: Figure 1b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cl13
+  reported_n: 5 to 6
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8119420.e04
+  locator: Figure 1c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_gfp
+  reported_n: 6
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8119420.e05
+  locator: Figure 1d, Figure 1e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_gfp_b16
+  reported_n: 9
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8119420.e06
+  locator: Supplementary Figure 1b, Supplementary Figure 1c, Supplementary Figure 1d
+  assay: EFO:0008896
+  design: controlled_laboratory_experiment
+  context_id: ctx_gfp
+  reported_n: 4
+  reported_unit: population
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - dataset_id: GSE134710
+    repository: NCBI GEO
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: The RNAseq, scRNAseq, ATACseq and ChIP-seq sequencing datasets generated during the current study associated with Figs. 3, 5 and 6, and Supplementary Fig. 1
+- experiment_id: PMC8119420.e07
+  locator: Figure 2a, Figure 2b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_p14
+  variable:
+    action: treatment
+    entity:
+      kind: exposure
+      label: transfer of LCMV-Armstrong-derived P14 cells into LCMV-Cl13 or LCMV-Arm infected recipients
+    delivery:
+      mode: systemic
+  reported_n: 13 to 15
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8119420.e08
+  locator: Figure 2c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_p14
+  variable:
+    action: treatment
+    entity:
+      kind: exposure
+      label: transfer of LCMV-Cl13-derived P14 cells into LCMV-Arm or LCMV-Cl13 infected recipients
+    delivery:
+      mode: systemic
+  reported_n: 9 to 10
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8119420.e09
+  locator: Figure 2d, Figure 2e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_p14
+  variable:
+    action: treatment
+    entity:
+      kind: exposure
+      label: transfer of LCMV-Cl13-derived P14 cells into recipients infected with wild-type Cl13 or the GP V35A mutant Cl13
+    delivery:
+      mode: systemic
+  reported_n: 15 to 18
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8119420.e10
+  locator: Supplementary Figure 2a, Supplementary Figure 2b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cko
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8119420.e11
+  locator: Figure 3a, Figure 3b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cko
+  reported_n: 7 to 13
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8119420.e12
+  locator: Supplementary Figure 2c, Supplementary Figure 2d, Supplementary Figure 2e, Supplementary Figure 2f
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cko
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8119420.e13
+  locator: Figure 3c, Figure 3d
+  assay: EFO:0008896
+  design: controlled_laboratory_experiment
+  context_id: ctx_cko
+  reported_n: 2
+  reported_unit: population
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - dataset_id: GSE134710
+    repository: NCBI GEO
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: The RNAseq, scRNAseq, ATACseq and ChIP-seq sequencing datasets generated during the current study associated with Figs. 3, 5 and 6, and Supplementary Fig. 1
+- experiment_id: PMC8119420.e14
+  locator: Supplementary Figure 3a, Supplementary Figure 3b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cko
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8119420.e15
+  locator: Figure 3e, Figure 3f
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cko
+  reported_n: 7 to 13
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8119420.e16
+  locator: Supplementary Figure 4
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cko_arm
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8119420.e17
+  locator: Figure 3g, Supplementary Figure 3c, Supplementary Figure 3d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cd8cko_b16
+  reported_n: 7 to 8
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8119420.e18
+  locator: Figure 4a, Figure 4b, Figure 4c, Figure 4d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cko
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: PD-L1
+    detail: 200 micrograms anti-PD-L1 antibody or isotype control given every 3 days from day 28 to day 42 after infection
+    delivery:
+      mode: systemic
+  reported_n: 7 to 9
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8119420.e19
+  locator: Figure 5a, Figure 5b, Figure 5c, Figure 5d, Figure 5e
+  assay: EFO:0008913
+  design: controlled_laboratory_experiment
+  context_id: ctx_cko
+  reported_n: 3
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - dataset_id: GSE134710
+    repository: NCBI GEO
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: The RNAseq, scRNAseq, ATACseq and ChIP-seq sequencing datasets generated during the current study associated with Figs. 3, 5 and 6, and Supplementary Fig. 1
+- experiment_id: PMC8119420.e20
+  locator: Supplementary Figure 5b, Supplementary Figure 5c, Figure 5f, Figure 5g
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cko
+  reported_n: 6 to 22
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8119420.e21
+  locator: Figure 6a, Figure 6d, Supplementary Figure 6a, Supplementary Figure 6b
+  assay: EFO:0007045
+  design: controlled_laboratory_experiment
+  context_id: ctx_cko
+  reported_n: 2
+  reported_unit: population
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - dataset_id: GSE134710
+    repository: NCBI GEO
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: The RNAseq, scRNAseq, ATACseq and ChIP-seq sequencing datasets generated during the current study associated with Figs. 3, 5 and 6, and Supplementary Fig. 1
+- experiment_id: PMC8119420.e22
+  locator: Figure 6b, Figure 6c, Figure 6f, Supplementary Figure 6d, Supplementary Figure 6e
+  assay: EFO:0002692
+  design: controlled_laboratory_experiment
+  context_id: ctx_cl13
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - dataset_id: GSE134710
+    repository: NCBI GEO
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: The RNAseq, scRNAseq, ATACseq and ChIP-seq sequencing datasets generated during the current study associated with Figs. 3, 5 and 6, and Supplementary Fig. 1
+- experiment_id: PMC8119420.e23
+  locator: Supplementary Figure 7b, Supplementary Figure 7c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cko
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
