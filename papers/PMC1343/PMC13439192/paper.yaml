@@ -1,0 +1,17 @@
+schema_version: "0.3"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13439192"
+kind: research
+pmid: "42225621"
+pmcid: "PMC13439192"
+doi: "10.1038/s41419-026-08937-1"
+title: "Autophagy supports the storage of lytic granules in human NK cells"
+year: 2026
+journal: "Cell Death & Disease"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "claude"
