@@ -1,0 +1,1458 @@
+schema_version: '0.3'
+paper_id: PMC8093261
+claims:
+- claim_id: PMC8093261.c01
+  subject:
+    kind: gene
+    id: ENSG00000111796
+    label: KLRB1
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: hNK_Bm4 bone marrow NK cell subset
+  direction: decrease
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the other three bone marrow NK cell subsets
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e01
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One of the genes the authors name as lower in the hNK_Bm4 subset; the volcano plot marks differential expression at p below 0.05.
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: We found that compared with the other human bone marrow NK cell subsets, hNK_Bm4 cells had lower expression levels of the KLRB1 and CD7 genes, encoding activating receptors; KLRC1 (encoding NKG2A) and SIGLEC7, encoding inhibitory receptors; IL2RB, encoding the IL-2/IL-15Rβ (CD122) surface receptor essential for the development and differentiation of NK cells;35 and FCER1G (FcRγ) (Fig. 1E).
+- claim_id: PMC8093261.c02
+  subject:
+    kind: gene
+    id: ENSG00000173762
+    label: CD7
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: hNK_Bm4 bone marrow NK cell subset
+  direction: decrease
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the other three bone marrow NK cell subsets
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e01
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One of the genes the authors name as lower in the hNK_Bm4 subset; the volcano plot marks differential expression at p below 0.05.
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: We found that compared with the other human bone marrow NK cell subsets, hNK_Bm4 cells had lower expression levels of the KLRB1 and CD7 genes, encoding activating receptors; KLRC1 (encoding NKG2A) and SIGLEC7, encoding inhibitory receptors; IL2RB, encoding the IL-2/IL-15Rβ (CD122) surface receptor essential for the development and differentiation of NK cells;35 and FCER1G (FcRγ) (Fig. 1E).
+- claim_id: PMC8093261.c03
+  subject:
+    kind: gene
+    id: ENSG00000134545
+    label: KLRC1
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: hNK_Bm4 bone marrow NK cell subset
+  direction: decrease
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the other three bone marrow NK cell subsets
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e01
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One of the genes the authors name as lower in the hNK_Bm4 subset; the volcano plot marks differential expression at p below 0.05.
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: We found that compared with the other human bone marrow NK cell subsets, hNK_Bm4 cells had lower expression levels of the KLRB1 and CD7 genes, encoding activating receptors; KLRC1 (encoding NKG2A) and SIGLEC7, encoding inhibitory receptors; IL2RB, encoding the IL-2/IL-15Rβ (CD122) surface receptor essential for the development and differentiation of NK cells;35 and FCER1G (FcRγ) (Fig. 1E).
+- claim_id: PMC8093261.c04
+  subject:
+    kind: gene
+    id: ENSG00000168995
+    label: SIGLEC7
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: hNK_Bm4 bone marrow NK cell subset
+  direction: decrease
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the other three bone marrow NK cell subsets
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e01
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One of the genes the authors name as lower in the hNK_Bm4 subset; the volcano plot marks differential expression at p below 0.05.
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: We found that compared with the other human bone marrow NK cell subsets, hNK_Bm4 cells had lower expression levels of the KLRB1 and CD7 genes, encoding activating receptors; KLRC1 (encoding NKG2A) and SIGLEC7, encoding inhibitory receptors; IL2RB, encoding the IL-2/IL-15Rβ (CD122) surface receptor essential for the development and differentiation of NK cells;35 and FCER1G (FcRγ) (Fig. 1E).
+- claim_id: PMC8093261.c05
+  subject:
+    kind: gene
+    id: ENSG00000100385
+    label: IL2RB
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: hNK_Bm4 bone marrow NK cell subset
+  direction: decrease
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the other three bone marrow NK cell subsets
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e01
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One of the genes the authors name as lower in the hNK_Bm4 subset; the volcano plot marks differential expression at p below 0.05.
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: We found that compared with the other human bone marrow NK cell subsets, hNK_Bm4 cells had lower expression levels of the KLRB1 and CD7 genes, encoding activating receptors; KLRC1 (encoding NKG2A) and SIGLEC7, encoding inhibitory receptors; IL2RB, encoding the IL-2/IL-15Rβ (CD122) surface receptor essential for the development and differentiation of NK cells;35 and FCER1G (FcRγ) (Fig. 1E).
+- claim_id: PMC8093261.c06
+  subject:
+    kind: gene
+    id: ENSG00000158869
+    label: FCER1G
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: hNK_Bm4 bone marrow NK cell subset
+  direction: decrease
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the other three bone marrow NK cell subsets
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e01
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One of the genes the authors name as lower in the hNK_Bm4 subset; the volcano plot marks differential expression at p below 0.05.
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: We found that compared with the other human bone marrow NK cell subsets, hNK_Bm4 cells had lower expression levels of the KLRB1 and CD7 genes, encoding activating receptors; KLRC1 (encoding NKG2A) and SIGLEC7, encoding inhibitory receptors; IL2RB, encoding the IL-2/IL-15Rβ (CD122) surface receptor essential for the development and differentiation of NK cells;35 and FCER1G (FcRγ) (Fig. 1E).
+- claim_id: PMC8093261.c07
+  subject:
+    kind: gene
+    id: ENSG00000271503
+    label: CCL5
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: hNK_Bm4 bone marrow NK cell subset
+  direction: increase
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the other three bone marrow NK cell subsets
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e01
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: By contrast, hNK_Bm4 cells had higher expression levels of genes encoding NK cell-associated effector proteins (CCL5, GZMM, and GZMH)9,10 and ZEB2, encoding a transcriptional regulator involved in terminal NK cell maturation.36
+- claim_id: PMC8093261.c08
+  subject:
+    kind: gene
+    id: ENSG00000197540
+    label: GZMM
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: hNK_Bm4 bone marrow NK cell subset
+  direction: increase
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the other three bone marrow NK cell subsets
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e01
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: By contrast, hNK_Bm4 cells had higher expression levels of genes encoding NK cell-associated effector proteins (CCL5, GZMM, and GZMH)9,10 and ZEB2, encoding a transcriptional regulator involved in terminal NK cell maturation.36
+- claim_id: PMC8093261.c09
+  subject:
+    kind: gene
+    id: ENSG00000100450
+    label: GZMH
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: hNK_Bm4 bone marrow NK cell subset
+  direction: increase
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the other three bone marrow NK cell subsets
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e01
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: By contrast, hNK_Bm4 cells had higher expression levels of genes encoding NK cell-associated effector proteins (CCL5, GZMM, and GZMH)9,10 and ZEB2, encoding a transcriptional regulator involved in terminal NK cell maturation.36
+- claim_id: PMC8093261.c10
+  subject:
+    kind: gene
+    id: ENSG00000169554
+    label: ZEB2
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: hNK_Bm4 bone marrow NK cell subset
+  direction: increase
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the other three bone marrow NK cell subsets
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e01
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: By contrast, hNK_Bm4 cells had higher expression levels of genes encoding NK cell-associated effector proteins (CCL5, GZMM, and GZMH)9,10 and ZEB2, encoding a transcriptional regulator involved in terminal NK cell maturation.36
+- claim_id: PMC8093261.c11
+  subject:
+    kind: gene_set
+    label: the transcriptomic signature of the hNK_Bm4 subset
+    defined_as: the 139 genes differentially expressed between hNK_Bm4 cells and the other three bone marrow NK cell subsets, 51 of them higher in hNK_Bm4
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: positive regulation of interferon gamma production
+  direction: present
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the whole gene set tested in the hypergeometric test
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e02
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: A Gene Ontology term the authors name for this subset; the panel gives Benjamini-Hochberg corrected p values and was not opened.
+  locator:
+    section: Results
+    figure_or_table: Figure 1F
+    quote: GO term analysis revealed that the transcriptome of hNK_Bm4 cells was specifically enriched in NK cell effector functions, such as positive regulation of interferon (IFN)-γ production, NK cell-mediated cytotoxicity and granzyme-mediated apoptotic signaling (Fig. 1F).
+- claim_id: PMC8093261.c12
+  subject:
+    kind: gene_set
+    label: the transcriptomic signature of the hNK_Bm4 subset
+    defined_as: the 139 genes differentially expressed between hNK_Bm4 cells and the other three bone marrow NK cell subsets, 51 of them higher in hNK_Bm4
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: natural killer cell mediated cytotoxicity
+  direction: present
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the whole gene set tested in the hypergeometric test
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e02
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: A Gene Ontology term the authors name for this subset; the panel gives Benjamini-Hochberg corrected p values and was not opened.
+  locator:
+    section: Results
+    figure_or_table: Figure 1F
+    quote: GO term analysis revealed that the transcriptome of hNK_Bm4 cells was specifically enriched in NK cell effector functions, such as positive regulation of interferon (IFN)-γ production, NK cell-mediated cytotoxicity and granzyme-mediated apoptotic signaling (Fig. 1F).
+- claim_id: PMC8093261.c13
+  subject:
+    kind: gene_set
+    label: the transcriptomic signature of the hNK_Bm4 subset
+    defined_as: the 139 genes differentially expressed between hNK_Bm4 cells and the other three bone marrow NK cell subsets, 51 of them higher in hNK_Bm4
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: granzyme-mediated apoptotic signaling
+  direction: present
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the whole gene set tested in the hypergeometric test
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e02
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: A Gene Ontology term the authors name for this subset; the panel gives Benjamini-Hochberg corrected p values and was not opened.
+  locator:
+    section: Results
+    figure_or_table: Figure 1F
+    quote: GO term analysis revealed that the transcriptome of hNK_Bm4 cells was specifically enriched in NK cell effector functions, such as positive regulation of interferon (IFN)-γ production, NK cell-mediated cytotoxicity and granzyme-mediated apoptotic signaling (Fig. 1F).
+- claim_id: PMC8093261.c14
+  subject:
+    kind: gene_set
+    label: the transcriptomic signature of the hNK_Bm4 subset
+    defined_as: the 139 genes differentially expressed between hNK_Bm4 cells and the other three bone marrow NK cell subsets, 51 of them higher in hNK_Bm4
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: class II major histocompatibility complex presentation, T cell costimulation and the regulation of T cell activation and proliferation
+  direction: present
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the whole gene set tested in the hypergeometric test
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e02
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One claim for the group of related terms the authors report in one sentence.
+  locator:
+    section: Results
+    figure_or_table: Figure 1F
+    quote: The hNK_Bm4 subset also displayed upregulation of several genes relating to the class II major histocompatibility complex (MHC), T cell costimulation, and the regulation of T cell activation and proliferation (Fig. 1F).
+- claim_id: PMC8093261.c15
+  subject:
+    kind: gene_set
+    label: the cytotoxicity and egress genes of the hNK_Bm1 signature
+    defined_as: FGFBP2, GZMB, GZMH, PRF1, FCGR3A and S1PR5
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: hNK_Bm1 bone marrow NK cell subset
+  direction: increase
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the hNK_Bm2 and hNK_Bm3 subsets
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e01
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One claim for the authors' collective statement about the top genes of this subset; the per-gene values are in a supplementary table that was not opened.
+  locator:
+    section: Results
+    figure_or_table: Figure 2E
+    quote: hNK_Bm1 cells displayed upregulation of genes associated with cytotoxic factors (FGFBP2, GZMB, GZMH, and PRF1) and overexpressed FCGR3A (encoding CD16), which is characteristic of the CD56dim NK cell subset;38–40 moreover, these cells overexpressed S1PR5, which encodes a sphingosine 1-phosphate receptor promoting NK cell egress from the lymph nodes and bone marrow45 (Fig. 2E).
+- claim_id: PMC8093261.c16
+  subject:
+    kind: gene_set
+    label: the soluble factor and receptor genes of the hNK_Bm2 signature
+    defined_as: CCL3, CCL4, XCL1, XCL2, GZMK, CCL3L1, AREG, CD160, CD69 and CXCR6
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: hNK_Bm2 bone marrow NK cell subset
+  direction: increase
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the hNK_Bm1 and hNK_Bm3 subsets
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e01
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2E
+    quote: The hNK_Bm2 subset transcriptome displayed enrichment with genes encoding soluble factors associated with NK cell effector functions (CCL3, CCL4, XCL1, XCL2, GZMK, and CCL3L1), amphiregulin (AREG), the activating receptor encoded by CD160, the activation marker encoded by CD69, and the chemokine receptor encoded by CXCR6, which is involved in ILC egress from the bone marrow46 (Fig. 2E).
+- claim_id: PMC8093261.c17
+  subject:
+    kind: gene_set
+    label: the adhesion and homing genes of the hNK_Bm3 signature
+    defined_as: LTB, SELL and CD44, alongside the GZMK, XCL1, XCL2 and AREG it shares with hNK_Bm2
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: hNK_Bm3 bone marrow NK cell subset
+  direction: increase
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the hNK_Bm1 and hNK_Bm2 subsets
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e01
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2E
+    quote: Like hNK_Bm2 cells, the hNK_Bm3 subset displayed higher expression levels of GZMK, XCL1, XCL2, and AREG, but these cells also displayed upregulation of the LTB, SELL (encoding CD62L) and CD44 genes encoding adhesion molecules associated with homing and anchorage in the bone marrow47,48 (Fig. 2E).
+- claim_id: PMC8093261.c18
+  subject:
+    kind: gene_set
+    label: the transcriptomic signature of the hNK_Bm1 subset
+    defined_as: the hNK_Bm1 part of the 255 genes that separate the three bone marrow NK cell subsets
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: Fc gamma receptor signaling pathway
+  direction: present
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the whole gene set tested in the hypergeometric test
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e02
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2F
+    quote: Biological process enrichment analysis revealed specific enrichment of the hNK_Bm1 subset transcriptome in the FcγR signaling pathway, the granzyme-mediated apoptotic signaling pathway and cytolysis (Fig. 2F).
+- claim_id: PMC8093261.c19
+  subject:
+    kind: gene_set
+    label: the transcriptomic signature of the hNK_Bm1 subset
+    defined_as: the hNK_Bm1 part of the 255 genes that separate the three bone marrow NK cell subsets
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: granzyme-mediated apoptotic signaling pathway
+  direction: present
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the whole gene set tested in the hypergeometric test
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e02
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2F
+    quote: Biological process enrichment analysis revealed specific enrichment of the hNK_Bm1 subset transcriptome in the FcγR signaling pathway, the granzyme-mediated apoptotic signaling pathway and cytolysis (Fig. 2F).
+- claim_id: PMC8093261.c20
+  subject:
+    kind: gene_set
+    label: the transcriptomic signature of the hNK_Bm1 subset
+    defined_as: the hNK_Bm1 part of the 255 genes that separate the three bone marrow NK cell subsets
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: cytolysis
+  direction: present
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the whole gene set tested in the hypergeometric test
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e02
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2F
+    quote: Biological process enrichment analysis revealed specific enrichment of the hNK_Bm1 subset transcriptome in the FcγR signaling pathway, the granzyme-mediated apoptotic signaling pathway and cytolysis (Fig. 2F).
+- claim_id: PMC8093261.c21
+  subject:
+    kind: gene_set
+    label: the transcriptomic signatures of the hNK_Bm2 and hNK_Bm3 subsets
+    defined_as: the hNK_Bm2 and hNK_Bm3 parts of the 255 genes that separate the three bone marrow NK cell subsets
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: chemokine and cytokine responses, cytokine production and cytokine-mediated signaling
+  direction: present
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the whole gene set tested in the hypergeometric test
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e02
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One claim for the group of cytokine-related terms the authors report for both subsets together.
+  locator:
+    section: Results
+    figure_or_table: Figure 2F
+    quote: By contrast, the transcriptomes of both the hNK_Bm2 and hNK_Bm3 subsets displayed enrichment in chemokine and cytokine responses, cytokine production and cytokine-mediated signaling.
+- claim_id: PMC8093261.c22
+  subject:
+    kind: gene_set
+    label: the transcriptomic signature of the hNK_Bm3 subset
+    defined_as: the hNK_Bm3 part of the 255 genes that separate the three bone marrow NK cell subsets
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: interleukin 2 production
+  direction: present
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the whole gene set tested in the hypergeometric test
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e02
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2F
+    quote: The hNK_Bm2 subset transcriptome was more strongly enriched in responses, and the hNK_Bm3 subset transcriptome was more specifically enriched in IL-2 production.
+- claim_id: PMC8093261.c23
+  subject:
+    kind: gene
+    id: ENSG00000134545
+    label: KLRC1
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: the hNK_Bm2 and hNK_Bm3 bone marrow NK cell subsets
+  direction: increase
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the hNK_Bm1 subset
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e03
+  rests_on: text
+  notes: A feature plot of relative expression; the authors state the direction and give no test here.
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: KLRC1 was expressed at higher levels in the hNK_Bm2 and hNK_Bm3 subsets, whereas expression of the KIR2DL3 and KIR3DL1 killer cell immunoglobulin-like receptor (KIR) genes was restricted to the hNK_Bm1 subset (Fig. 4A–C).
+- claim_id: PMC8093261.c24
+  subject:
+    kind: gene
+    id: ENSG00000243772
+    label: KIR2DL3
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: hNK_Bm1 bone marrow NK cell subset
+  direction: increase
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the hNK_Bm2 and hNK_Bm3 subsets
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e03
+  rests_on: text
+  notes: The authors describe the expression of this killer immunoglobulin-like receptor gene as restricted to hNK_Bm1.
+  locator:
+    section: Results
+    figure_or_table: Figure 4A, Figure 4B
+    quote: KLRC1 was expressed at higher levels in the hNK_Bm2 and hNK_Bm3 subsets, whereas expression of the KIR2DL3 and KIR3DL1 killer cell immunoglobulin-like receptor (KIR) genes was restricted to the hNK_Bm1 subset (Fig. 4A–C).
+- claim_id: PMC8093261.c25
+  subject:
+    kind: gene
+    id: ENSG00000167633
+    label: KIR3DL1
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: hNK_Bm1 bone marrow NK cell subset
+  direction: increase
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the hNK_Bm2 and hNK_Bm3 subsets
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e03
+  rests_on: text
+  notes: The authors describe the expression of this killer immunoglobulin-like receptor gene as restricted to hNK_Bm1.
+  locator:
+    section: Results
+    figure_or_table: Figure 4A, Figure 4B
+    quote: KLRC1 was expressed at higher levels in the hNK_Bm2 and hNK_Bm3 subsets, whereas expression of the KIR2DL3 and KIR3DL1 killer cell immunoglobulin-like receptor (KIR) genes was restricted to the hNK_Bm1 subset (Fig. 4A–C).
+- claim_id: PMC8093261.c26
+  subject:
+    kind: measured_outcome
+    label: module score for the NK cell precursor gene signature
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: hNK_Bm3 bone marrow NK cell subset
+  direction: increase
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the hNK_Bm1, hNK_Bm2 and hNK_Bm4 subsets
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e04
+  rests_on: text
+  notes: The precursor signature comes from a public data set of sorted NK cell progenitors and mature NK cells that the authors reanalysed.
+  locator:
+    section: Results
+    figure_or_table: Figure 4E
+    quote: These analyses revealed that the hNK_Bm3 subset displayed specific enrichment for the NKP signature, whereas the hNK_Bm1 and hNK_Bm4 subsets were enriched for the mature NK cell profile (Fig. 4E, F).
+- claim_id: PMC8093261.c27
+  subject:
+    kind: measured_outcome
+    label: module score for the mature NK cell gene signature
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: the hNK_Bm1 and hNK_Bm4 bone marrow NK cell subsets
+  direction: increase
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the hNK_Bm2 and hNK_Bm3 subsets
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e04
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4F
+    quote: These analyses revealed that the hNK_Bm3 subset displayed specific enrichment for the NKP signature, whereas the hNK_Bm1 and hNK_Bm4 subsets were enriched for the mature NK cell profile (Fig. 4E, F).
+- claim_id: PMC8093261.c28
+  subject:
+    kind: measured_outcome
+    label: module score for the mature NK cell gene signature
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: hNK_Bm3 bone marrow NK cell subset
+  direction: decrease
+  context_id: ctx_bm_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the other bone marrow NK cell subsets
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e04
+  rests_on: text
+  notes: The authors read this as hNK_Bm3 being the least mature subset and take it as the start of their trajectory.
+  locator:
+    section: Results
+    figure_or_table: Figure 4G
+    quote: Violin plots of the NK gene signature module scores also showed that the hNK_Bm3 subset was the least mature (Fig. 4G).
+- claim_id: PMC8093261.c29
+  subject:
+    kind: protein
+    id: ENSG00000117281
+    label: CD160
+  predicate: not_associated_with
+  object:
+    kind: protein
+    id: ENSG00000169442
+    label: CD52
+  direction: 'null'
+  context_id: ctx_flow_h
+  comparison:
+    type: continuous
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e05
+  rests_on: text
+  notes: The authors report the two surface proteins as mutually exclusive on CD56bright cells, which is how they separate the hNK_Bm2 and hNK_Bm3 subsets by flow cytometry.
+  locator:
+    section: Results
+    figure_or_table: Figure 3D
+    quote: Flow cytometric analysis of bone marrow NK cells revealed that the expression of CD160 and CD52 (CAMPATH-1) on the surface of CD56bright cells was mutually exclusive, further discriminating between hNK_Bm2 and hNK_Bm3, respectively, as previously reported for hNK_Sp2 and hNK_Sp3 in the spleen12 (Fig. 3D).
+- claim_id: PMC8093261.c30
+  subject:
+    kind: measured_outcome
+    label: surface protein level of perforin
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD56dim-like bone marrow NK cells
+  direction: increase
+  context_id: ctx_flow_h
+  comparison:
+    type: two_group
+    comparator:
+      label: CD56bright CD160-positive CD52-negative and CD56bright CD160-negative CD52-positive NK cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e05
+  rests_on: text
+  notes: Friedman's test with Dunn's post hoc correction is named in the legend; the sentence gives no value and the panel was not opened.
+  locator:
+    section: Results
+    figure_or_table: Figure 3F, Figure 3G
+    quote: The protein levels of perforin, KIR2DL2/2DL3 and KIR2DL1/2DS1 were higher in CD56dim-like cells than in CD56bright-like CD160+ CD52− NK cells and CD56bright CD160− CD52+ NK cells, confirming our transcriptomic data (Fig. 3F, G).
+- claim_id: PMC8093261.c31
+  subject:
+    kind: measured_outcome
+    label: surface protein level of KIR2DL2 and KIR2DL3
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD56dim-like bone marrow NK cells
+  direction: increase
+  context_id: ctx_flow_h
+  comparison:
+    type: two_group
+    comparator:
+      label: CD56bright CD160-positive CD52-negative and CD56bright CD160-negative CD52-positive NK cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e05
+  rests_on: text
+  notes: Friedman's test with Dunn's post hoc correction is named in the legend; the sentence gives no value and the panel was not opened.
+  locator:
+    section: Results
+    figure_or_table: Figure 3F, Figure 3G
+    quote: The protein levels of perforin, KIR2DL2/2DL3 and KIR2DL1/2DS1 were higher in CD56dim-like cells than in CD56bright-like CD160+ CD52− NK cells and CD56bright CD160− CD52+ NK cells, confirming our transcriptomic data (Fig. 3F, G).
+- claim_id: PMC8093261.c32
+  subject:
+    kind: measured_outcome
+    label: surface protein level of KIR2DL1 and KIR2DS1
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD56dim-like bone marrow NK cells
+  direction: increase
+  context_id: ctx_flow_h
+  comparison:
+    type: two_group
+    comparator:
+      label: CD56bright CD160-positive CD52-negative and CD56bright CD160-negative CD52-positive NK cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e05
+  rests_on: text
+  notes: Friedman's test with Dunn's post hoc correction is named in the legend; the sentence gives no value and the panel was not opened.
+  locator:
+    section: Results
+    figure_or_table: Figure 3F, Figure 3G
+    quote: The protein levels of perforin, KIR2DL2/2DL3 and KIR2DL1/2DS1 were higher in CD56dim-like cells than in CD56bright-like CD160+ CD52− NK cells and CD56bright CD160− CD52+ NK cells, confirming our transcriptomic data (Fig. 3F, G).
+- claim_id: PMC8093261.c33
+  subject:
+    kind: measured_outcome
+    label: surface protein level of CD122
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD56bright CD160-positive CD52-negative bone marrow NK cells
+  direction: increase
+  context_id: ctx_flow_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the CD56dim-like and CD56bright CD160-negative CD52-positive subsets
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3F, Figure 3G
+    quote: The hNK_Bm2 subset was characterized by higher levels of CD122, CD27, and CD69, whereas hNK_Bm3 cells had higher levels of CD127 (Fig. 3F, G).
+- claim_id: PMC8093261.c34
+  subject:
+    kind: measured_outcome
+    label: surface protein level of CD27
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD56bright CD160-positive CD52-negative bone marrow NK cells
+  direction: increase
+  context_id: ctx_flow_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the CD56dim-like and CD56bright CD160-negative CD52-positive subsets
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3F, Figure 3G
+    quote: The hNK_Bm2 subset was characterized by higher levels of CD122, CD27, and CD69, whereas hNK_Bm3 cells had higher levels of CD127 (Fig. 3F, G).
+- claim_id: PMC8093261.c35
+  subject:
+    kind: measured_outcome
+    label: surface protein level of CD69
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD56bright CD160-positive CD52-negative bone marrow NK cells
+  direction: increase
+  context_id: ctx_flow_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the CD56dim-like and CD56bright CD160-negative CD52-positive subsets
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3F, Figure 3G
+    quote: The hNK_Bm2 subset was characterized by higher levels of CD122, CD27, and CD69, whereas hNK_Bm3 cells had higher levels of CD127 (Fig. 3F, G).
+- claim_id: PMC8093261.c36
+  subject:
+    kind: measured_outcome
+    label: surface protein level of CD127
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD56bright CD160-negative CD52-positive bone marrow NK cells
+  direction: increase
+  context_id: ctx_flow_h
+  comparison:
+    type: two_group
+    comparator:
+      label: the CD56dim-like and CD56bright CD160-positive CD52-negative subsets
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3F, Figure 3G
+    quote: The hNK_Bm2 subset was characterized by higher levels of CD122, CD27, and CD69, whereas hNK_Bm3 cells had higher levels of CD127 (Fig. 3F, G).
+- claim_id: PMC8093261.c37
+  subject:
+    kind: gene_set
+    label: the interferon-induced genes higher in AML bone marrow NK cells
+    defined_as: IFI44L, IFI6, IFIT3 and IFI44
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0018874
+    label: acute myeloid leukemia
+  direction: increase
+  context_id: ctx_bm_aml
+  comparison:
+    type: two_group
+    comparator:
+      label: bone marrow NK cells of healthy donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e06
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One of the groups the authors name within the 197 genes that differ between healthy and AML bone marrow NK cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    quote: Bone marrow NK cells from AML patients had higher expression levels of interferon-induced genes (IFI44L, IFI6, IFIT3, and IFI44), HLA molecule-encoding genes (HLA-DPB1, HLA-DPA1, HLA-DRB5, and HLA-DRB1), ZEB2, and KLF2, which encode transcription factors controlling NK cell maturation36 and survival,53 respectively.
+- claim_id: PMC8093261.c38
+  subject:
+    kind: gene_set
+    label: the class II HLA genes higher in AML bone marrow NK cells
+    defined_as: HLA-DPB1, HLA-DPA1, HLA-DRB5 and HLA-DRB1
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0018874
+    label: acute myeloid leukemia
+  direction: increase
+  context_id: ctx_bm_aml
+  comparison:
+    type: two_group
+    comparator:
+      label: bone marrow NK cells of healthy donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e06
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    quote: Bone marrow NK cells from AML patients had higher expression levels of interferon-induced genes (IFI44L, IFI6, IFIT3, and IFI44), HLA molecule-encoding genes (HLA-DPB1, HLA-DPA1, HLA-DRB5, and HLA-DRB1), ZEB2, and KLF2, which encode transcription factors controlling NK cell maturation36 and survival,53 respectively.
+- claim_id: PMC8093261.c39
+  subject:
+    kind: gene
+    id: ENSG00000169554
+    label: ZEB2
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0018874
+    label: acute myeloid leukemia
+  direction: increase
+  context_id: ctx_bm_aml
+  comparison:
+    type: two_group
+    comparator:
+      label: bone marrow NK cells of healthy donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e06
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: A transcription factor the authors name on its own in this comparison.
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    quote: Bone marrow NK cells from AML patients had higher expression levels of interferon-induced genes (IFI44L, IFI6, IFIT3, and IFI44), HLA molecule-encoding genes (HLA-DPB1, HLA-DPA1, HLA-DRB5, and HLA-DRB1), ZEB2, and KLF2, which encode transcription factors controlling NK cell maturation36 and survival,53 respectively.
+- claim_id: PMC8093261.c40
+  subject:
+    kind: gene
+    id: ENSG00000127528
+    label: KLF2
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0018874
+    label: acute myeloid leukemia
+  direction: increase
+  context_id: ctx_bm_aml
+  comparison:
+    type: two_group
+    comparator:
+      label: bone marrow NK cells of healthy donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e06
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: A transcription factor the authors name on its own in this comparison.
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    quote: Bone marrow NK cells from AML patients had higher expression levels of interferon-induced genes (IFI44L, IFI6, IFIT3, and IFI44), HLA molecule-encoding genes (HLA-DPB1, HLA-DPA1, HLA-DRB5, and HLA-DRB1), ZEB2, and KLF2, which encode transcription factors controlling NK cell maturation36 and survival,53 respectively.
+- claim_id: PMC8093261.c41
+  subject:
+    kind: gene_set
+    label: the effector and receptor genes lower in AML bone marrow NK cells
+    defined_as: CCL3, CCL4, GZMM, FCGR3A, KLRB1, KLRC1, CD300A, FCER1G, KIR2DL3, KIR2DL1 and CD160
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0018874
+    label: acute myeloid leukemia
+  direction: decrease
+  context_id: ctx_bm_aml
+  comparison:
+    type: two_group
+    comparator:
+      label: bone marrow NK cells of healthy donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e06
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    quote: By contrast, NK cells from the bone marrow of healthy donors displayed higher expression levels of genes encoding NK cell effector molecules (CCL3, CCL4 and GZMM) and genes encoding surface receptors (CD16 (FCGR3A), CD161 (KLRB1), NKG2A (KLRC1), CD300A, FcγR (FCER1G), KIR2DL3, KIR2DL1, and CD160) (Fig. 5E and Supplementary Fig. S6 and Table S1E).
+- claim_id: PMC8093261.c42
+  subject:
+    kind: gene_set
+    label: the effector signalling genes lower in AML bone marrow NK cells
+    defined_as: DOCK2, EVL, LCK, RAP1B, LAT, JAK1, CORO1A, FGR, PTPN6 and ITGB2
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0018874
+    label: acute myeloid leukemia
+  direction: decrease
+  context_id: ctx_bm_aml
+  comparison:
+    type: two_group
+    comparator:
+      label: bone marrow NK cells of healthy donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e06
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    quote: In addition, bone marrow NK cells from healthy donors displayed stronger expression of genes involved in regulating NK cell effector functions (DOCK2, EVL, LCK, RAP1B, LAT, JAK1, CORO1A, and FGR54–61), PTPN6 (encoding SHIP-1), and ITGB2, which has been reported to promote the NK cell response62,63 (Fig. 5E and Supplementary Fig. S7 and Tab
+- claim_id: PMC8093261.c43
+  subject:
+    kind: measured_outcome
+    label: surface protein level of CD160 on bone marrow NK cells
+    measures:
+      kind: protein
+      id: ENSG00000117281
+      label: CD160
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0018874
+    label: acute myeloid leukemia
+  direction: decrease
+  context_id: ctx_bm_aml
+  comparison:
+    type: two_group
+    comparator:
+      label: bone marrow NK cells of healthy donors
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e08
+  rests_on: text
+  notes: The flow cytometry confirmation of the transcriptomic result for this gene.
+  locator:
+    section: Results
+    figure_or_table: Figure 5F
+    quote: The higher level of CD160 expression in bone marrow NK cells from healthy donors than in bone marrow cells from donors with donors with AML was confirmed by flow cytometric assessment of protein levels (Fig. 5F).
+- claim_id: PMC8093261.c44
+  subject:
+    kind: measured_outcome
+    label: CD160 expression level in acute myeloid leukaemia
+    measures:
+      kind: gene
+      id: ENSG00000117281
+      label: CD160
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival
+  direction: increase
+  context_id: ctx_tcga
+  comparison:
+    type: survival
+    comparator:
+      label: patients with low CD160 expression
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e09
+  rests_on: text
+  notes: A reanalysis of The Cancer Genome Atlas; the authors read it as CD160 being an antitumour biomarker and give no statistic in the sentence.
+  locator:
+    section: Results
+    figure_or_table: Figure 5G
+    quote: The survival rates of patients with CD160high AML were much higher than those of patients with CD160low cancer, suggesting that CD160 is an antitumor biomarker in AML (Fig. 5G).
+- claim_id: PMC8093261.c45
+  subject:
+    kind: gene_set
+    label: the genes higher in AML bone marrow NK cells
+    defined_as: the 107 of the 197 differentially expressed genes that were higher in NK cells of donors with acute myeloid leukaemia
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: response to cytokine
+  direction: present
+  context_id: ctx_bm_aml
+  comparison:
+    type: two_group
+    comparator:
+      label: the whole gene set tested in the hypergeometric test
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e07
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: Biological process enrichment analysis revealed enrichment in the GO terms “response to cytokine” and “type I interferon signaling pathways” in bone marrow NK cells from AML patients (Fig. 6A) relative to bone marrow NK cells isolated from healthy individuals.
+- claim_id: PMC8093261.c46
+  subject:
+    kind: gene_set
+    label: the genes higher in AML bone marrow NK cells
+    defined_as: the 107 of the 197 differentially expressed genes that were higher in NK cells of donors with acute myeloid leukaemia
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: type I interferon signaling pathway
+  direction: present
+  context_id: ctx_bm_aml
+  comparison:
+    type: two_group
+    comparator:
+      label: the whole gene set tested in the hypergeometric test
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e07
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: Biological process enrichment analysis revealed enrichment in the GO terms “response to cytokine” and “type I interferon signaling pathways” in bone marrow NK cells from AML patients (Fig. 6A) relative to bone marrow NK cells isolated from healthy individuals.
+- claim_id: PMC8093261.c47
+  subject:
+    kind: gene_set
+    label: the genes higher in healthy bone marrow NK cells
+    defined_as: the 90 of the 197 differentially expressed genes that were higher in NK cells of healthy donors
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: natural killer cell mediated cytotoxicity
+  direction: present
+  context_id: ctx_bm_aml
+  comparison:
+    type: two_group
+    comparator:
+      label: the whole gene set tested in the hypergeometric test
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e07
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: By contrast, NK cells purified from healthy bone marrow displayed enrichment in the GO terms “NK cell-mediated cytotoxicity”, “FcγR signaling pathway”, “exocytosis”, “response to IL-12” and “IL-15-mediated signaling pathways”.
+- claim_id: PMC8093261.c48
+  subject:
+    kind: gene_set
+    label: the genes higher in healthy bone marrow NK cells
+    defined_as: the 90 of the 197 differentially expressed genes that were higher in NK cells of healthy donors
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: Fc gamma receptor signaling pathway
+  direction: present
+  context_id: ctx_bm_aml
+  comparison:
+    type: two_group
+    comparator:
+      label: the whole gene set tested in the hypergeometric test
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e07
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: By contrast, NK cells purified from healthy bone marrow displayed enrichment in the GO terms “NK cell-mediated cytotoxicity”, “FcγR signaling pathway”, “exocytosis”, “response to IL-12” and “IL-15-mediated signaling pathways”.
+- claim_id: PMC8093261.c49
+  subject:
+    kind: gene_set
+    label: the genes higher in healthy bone marrow NK cells
+    defined_as: the 90 of the 197 differentially expressed genes that were higher in NK cells of healthy donors
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: exocytosis
+  direction: present
+  context_id: ctx_bm_aml
+  comparison:
+    type: two_group
+    comparator:
+      label: the whole gene set tested in the hypergeometric test
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e07
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: By contrast, NK cells purified from healthy bone marrow displayed enrichment in the GO terms “NK cell-mediated cytotoxicity”, “FcγR signaling pathway”, “exocytosis”, “response to IL-12” and “IL-15-mediated signaling pathways”.
+- claim_id: PMC8093261.c50
+  subject:
+    kind: gene_set
+    label: the genes higher in healthy bone marrow NK cells
+    defined_as: the 90 of the 197 differentially expressed genes that were higher in NK cells of healthy donors
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: response to interleukin 12
+  direction: present
+  context_id: ctx_bm_aml
+  comparison:
+    type: two_group
+    comparator:
+      label: the whole gene set tested in the hypergeometric test
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e07
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: By contrast, NK cells purified from healthy bone marrow displayed enrichment in the GO terms “NK cell-mediated cytotoxicity”, “FcγR signaling pathway”, “exocytosis”, “response to IL-12” and “IL-15-mediated signaling pathways”.
+- claim_id: PMC8093261.c51
+  subject:
+    kind: gene_set
+    label: the genes higher in healthy bone marrow NK cells
+    defined_as: the 90 of the 197 differentially expressed genes that were higher in NK cells of healthy donors
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: interleukin 15 mediated signaling pathway
+  direction: present
+  context_id: ctx_bm_aml
+  comparison:
+    type: two_group
+    comparator:
+      label: the whole gene set tested in the hypergeometric test
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e07
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: By contrast, NK cells purified from healthy bone marrow displayed enrichment in the GO terms “NK cell-mediated cytotoxicity”, “FcγR signaling pathway”, “exocytosis”, “response to IL-12” and “IL-15-mediated signaling pathways”.
+- claim_id: PMC8093261.c52
+  subject:
+    kind: measured_outcome
+    label: frequency of interferon gamma producing NK cells after stimulation with phorbol myristate acetate and ionomycin
+    measures:
+      kind: protein
+      id: ENSG00000111537
+      label: IFN-gamma
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0018874
+    label: acute myeloid leukemia
+  direction: decrease
+  context_id: ctx_flow_both
+  comparison:
+    type: two_group
+    comparator:
+      label: stimulated bone marrow NK cells of healthy donors
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8093261.e10
+  rests_on: text
+  notes: Five donors per group; the legend names Friedman's test with Dunn's correction and the sentence gives no value.
+  locator:
+    section: Results
+    figure_or_table: Figure 6B
+    quote: Indeed, upon simulation with phorbol myristate acetate and ionomycin, higher frequencies of IFN-γ-producing NK cells were detected in healthy donors than in AML patients, consistent with the above findings (Fig. 6B).
