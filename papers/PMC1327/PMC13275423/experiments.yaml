@@ -1,0 +1,154 @@
+schema_version: "0.3"
+paper_id: "PMC13275423"
+models: []
+contexts:
+  - context_id: ctx_nk_pbmc
+    taxon: NCBITaxon:9606
+    anatomy:
+      - {kind: anatomy, id: UBERON:0000178, label: blood}
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: CD3-negative CD56-positive natural killer cell}
+    model_system: human_primary_ex_vivo
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: null
+    strain_or_population: "NK cells analysed within peripheral blood mononuclear cell cultures from anonymous donors"
+  - context_id: ctx_nk_pure
+    taxon: NCBITaxon:9606
+    anatomy:
+      - {kind: anatomy, id: UBERON:0000178, label: blood}
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+    model_system: human_primary_ex_vivo
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: null
+    strain_or_population: "NK cells purified from peripheral blood mononuclear cells to more than 90 per cent purity"
+  - context_id: ctx_mono_pbmc
+    taxon: NCBITaxon:9606
+    anatomy:
+      - {kind: anatomy, id: UBERON:0000178, label: blood}
+    cell_type:
+      - {kind: cell_type, id: CL:0000576, label: monocyte}
+    model_system: human_primary_ex_vivo
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: null
+    strain_or_population: "monocytes analysed within peripheral blood mononuclear cell cultures from anonymous donors"
+  - context_id: ctx_tcell_pbmc
+    taxon: NCBITaxon:9606
+    anatomy:
+      - {kind: anatomy, id: UBERON:0000178, label: blood}
+    cell_type:
+      - {kind: cell_type, id: CL:0000084, label: CD3-positive T cell}
+    model_system: human_primary_ex_vivo
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: null
+    strain_or_population: "CD3-positive cells analysed within peripheral blood mononuclear cell cultures from anonymous donors"
+experiments:
+  - experiment_id: PMC13275423.e01
+    locator: "Figure 2A, Figure 2B, Figure 2C"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk_pbmc
+    variable:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+      detail: recombinant CD99HIgG fusion protein added to IL-2-stimulated PBMC culture, against purified human IgG as the control protein
+      dose: {value: 10, unit: microgram per millilitre}
+      time: {min: 1, max: 3, unit: day}
+      delivery: {mode: in_culture}
+    reported_n: 4
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13275423.e02
+    locator: "Figure 3A, Figure 3B"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk_pbmc
+    variable:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+      detail: recombinant CD99HIgG fusion protein added to IL-2-stimulated PBMC culture, against purified human IgG and a no-protein condition; NK cell clusters defined by UMAP and FlowSOM on DNAM-1, CD16, NKG2D, NKp30, NKp44 and NKp46
+      dose: {value: 10, unit: microgram per millilitre}
+      time: {min: 1, max: 3, unit: day}
+      delivery: {mode: in_culture}
+    reported_n: 4
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13275423.e03
+    locator: "Figure 4A, Figure 4B, Figure 4C"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk_pbmc
+    variable:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+      detail: recombinant CD99HIgG fusion protein added to IL-2-stimulated PBMC culture, against purified human IgG as the control protein
+      dose: {value: 10, unit: microgram per millilitre}
+      time: {min: 1, max: 3, unit: day}
+      delivery: {mode: in_culture}
+    reported_n: 4
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13275423.e04
+    locator: "Figure 5A, Figure 5B"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk_pure
+    variable:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+      detail: recombinant CD99HIgG fusion protein added to IL-2-stimulated purified NK cell culture, against purified human IgG as the control protein
+      dose: {value: 10, unit: microgram per millilitre}
+      time: {min: 1, max: 3, unit: day}
+      delivery: {mode: in_culture}
+    reported_n: 6
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13275423.e05
+    locator: "Supplementary Figure 4A, Supplementary Figure 4B"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk_pbmc
+    variable:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+      detail: recombinant CD99HIgG fusion protein added for 6 h to PBMCs stimulated overnight with IL-2, against purified human IgG and a no-protein condition, with brefeldin A and monensin for intracellular cytokine staining
+      dose: {value: 10, unit: microgram per millilitre}
+      time: {value: 6, unit: hour}
+      delivery: {mode: in_culture}
+    reported_n: "not reported"
+    reported_unit: not_reported
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13275423.e06
+    locator: "Supplementary Figure 4A, Supplementary Figure 4B"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_mono_pbmc
+    variable:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+      detail: recombinant CD99HIgG fusion protein added for 6 h to PBMCs stimulated overnight with IL-2, against purified human IgG and a no-protein condition, with brefeldin A and monensin for intracellular cytokine staining
+      dose: {value: 10, unit: microgram per millilitre}
+      time: {value: 6, unit: hour}
+      delivery: {mode: in_culture}
+    reported_n: "not reported"
+    reported_unit: not_reported
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13275423.e07
+    locator: "Supplementary Figure 4A, Supplementary Figure 4B"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_tcell_pbmc
+    variable:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+      detail: recombinant CD99HIgG fusion protein added for 6 h to PBMCs stimulated overnight with IL-2, against purified human IgG and a no-protein condition, with brefeldin A and monensin for intracellular cytokine staining
+      dose: {value: 10, unit: microgram per millilitre}
+      time: {value: 6, unit: hour}
+      delivery: {mode: in_culture}
+    reported_n: "not reported"
+    reported_unit: not_reported
+    data_availability: {kind: not_deposited, accession_or_file: null}

@@ -1,0 +1,17 @@
+schema_version: "0.3"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13275423"
+kind: research
+pmid: "42327754"
+pmcid: "PMC13275423"
+doi: "10.3389/fimmu.2026.1840402"
+title: "Interaction of CD99 and its ligands regulates immunoregulatory pathways in NK cells"
+year: 2026
+journal: "Frontiers in Immunology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
