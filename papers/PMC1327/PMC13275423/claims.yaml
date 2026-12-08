@@ -1,0 +1,700 @@
+schema_version: "0.3"
+paper_id: "PMC13275423"
+claims:
+  - claim_id: PMC13275423.c01
+    subject:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+    predicate: decreases
+    object: {kind: protein, id: ENSG00000213809, label: NKG2D}
+    direction: decrease
+    context_id: ctx_nk_pbmc
+    comparison:
+      type: two_group
+      comparator: {label: "control human IgG treated PBMC culture"}
+      time: {value: 1, unit: day}
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity: {kind: protein, id: ENSG00000109471, label: IL-2}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275423.e01]
+    reported_stats:
+      p_value: 0.0211
+      threshold_p: 0.05
+    rests_on: both
+    notes: The readout is the geometric mean fluorescence intensity of NKG2D on CD3-negative CD56-positive NK cells gated from PBMCs.
+    locator:
+      section: Results
+      figure_or_table: "Figure 2B"
+      quote: "Among these receptors, the GeoMFI of NKG2D was significantly decreased on both D1 and D3 (p = 0.0211 and p = 0.0193) compared with HIgG control, whereas one of NCRs, NKp30 showed significant downregulation only in D3 (p = 0.0089)."
+
+  - claim_id: PMC13275423.c02
+    subject:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+    predicate: decreases
+    object: {kind: protein, id: ENSG00000213809, label: NKG2D}
+    direction: decrease
+    context_id: ctx_nk_pbmc
+    comparison:
+      type: two_group
+      comparator: {label: "control human IgG treated PBMC culture"}
+      time: {value: 3, unit: day}
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity: {kind: protein, id: ENSG00000109471, label: IL-2}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275423.e01]
+    reported_stats:
+      p_value: 0.0193
+      threshold_p: 0.05
+    rests_on: both
+    notes: The readout is the geometric mean fluorescence intensity of NKG2D on CD3-negative CD56-positive NK cells gated from PBMCs.
+    locator:
+      section: Results
+      figure_or_table: "Figure 2B"
+      quote: "Among these receptors, the GeoMFI of NKG2D was significantly decreased on both D1 and D3 (p = 0.0211 and p = 0.0193) compared with HIgG control, whereas one of NCRs, NKp30 showed significant downregulation only in D3 (p = 0.0089)."
+
+  - claim_id: PMC13275423.c03
+    subject:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+    predicate: decreases
+    object: {kind: protein, id: ENSG00000204475, label: NKp30}
+    direction: decrease
+    context_id: ctx_nk_pbmc
+    comparison:
+      type: two_group
+      comparator: {label: "control human IgG treated PBMC culture"}
+      time: {value: 3, unit: day}
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity: {kind: protein, id: ENSG00000109471, label: IL-2}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275423.e01]
+    reported_stats:
+      p_value: 0.0089
+      threshold_p: 0.05
+    rests_on: both
+    notes: The readout is the geometric mean fluorescence intensity of NKp30. The same sentence reports no significant change at day 1.
+    locator:
+      section: Results
+      figure_or_table: "Figure 2B"
+      quote: "Among these receptors, the GeoMFI of NKG2D was significantly decreased on both D1 and D3 (p = 0.0211 and p = 0.0193) compared with HIgG control, whereas one of NCRs, NKp30 showed significant downregulation only in D3 (p = 0.0089)."
+
+  - claim_id: PMC13275423.c04
+    subject:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+    predicate: no_effect_on
+    object:
+      kind: gene_set
+      label: "DNAM-1, CD16, NKp44 and NKp46"
+      defined_as: "the receptors of Figure 2B whose geometric mean fluorescence intensity showed no significant difference between CD99HIgG and control HIgG at either day: DNAM-1, CD16, NKp44 and NKp46, and NKp30 at day 1"
+    direction: "null"
+    context_id: ctx_nk_pbmc
+    comparison:
+      type: two_group
+      comparator: {label: "control human IgG treated PBMC culture"}
+      time: {min: 1, max: 3, unit: day}
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity: {kind: protein, id: ENSG00000109471, label: IL-2}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275423.e01]
+    reported_stats:
+      threshold_p: 0.05
+    rests_on: both
+    notes: One null claim for the receptors the authors group as remaining, by rule 31. The authors state that most tested receptors were downregulated in the presence of CD99HIgG, particularly on day 3, so the null is a null of the test and not of the stated trend.
+    locator:
+      section: Results
+      figure_or_table: "Figure 2B"
+      quote: "However, the remaining receptors showed no statistically significant differences between CD99HIgG and the control HIgG (Figure 2B)."
+
+  - claim_id: PMC13275423.c05
+    subject:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+    predicate: decreases
+    object:
+      kind: measured_outcome
+      label: percentage of NKG2D-positive NK cells
+      measures: {kind: protein, id: ENSG00000213809, label: NKG2D}
+    direction: decrease
+    context_id: ctx_nk_pbmc
+    comparison:
+      type: two_group
+      comparator: {label: "control human IgG treated PBMC culture"}
+      time: {value: 1, unit: day}
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity: {kind: protein, id: ENSG00000109471, label: IL-2}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275423.e01]
+    reported_stats:
+      p_value: 0.0057
+      threshold_p: 0.05
+    rests_on: both
+    notes: The percentage of positive cells is a second readout of the same panel and a different quantity from the geometric mean fluorescence intensity of claim c01.
+    locator:
+      section: Results
+      figure_or_table: "Figure 2C"
+      quote: "CD99HIgG treatment significantly reduced the frequencies of NKG2D+ NK cells on D1 in comparison with control HIgG (p = 0.0057), as illustrated in Figure 2C."
+
+  - claim_id: PMC13275423.c06
+    subject:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+    predicate: no_effect_on
+    object:
+      kind: gene_set
+      label: "DNAM-1, CD16, NKp30, NKp44 and NKp46"
+      defined_as: "the receptors of Figure 2C whose percentage of positive NK cells showed no significant difference between CD99HIgG and control HIgG: DNAM-1, CD16, NKp30, NKp44 and NKp46, and NKG2D other than at day 1"
+    direction: "null"
+    context_id: ctx_nk_pbmc
+    comparison:
+      type: two_group
+      comparator: {label: "control human IgG treated PBMC culture"}
+      time: {min: 1, max: 3, unit: day}
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity: {kind: protein, id: ENSG00000109471, label: IL-2}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275423.e01]
+    reported_stats:
+      threshold_p: 0.05
+    rests_on: both
+    notes: One null claim for the receptors the authors group as remaining, by rule 31. The percentage of positive cells is a different readout from the geometric mean fluorescence intensity of claim c04.
+    locator:
+      section: Results
+      figure_or_table: "Figure 2C"
+      quote: "The percent positive of remaining receptors did not show any significant difference."
+
+  - claim_id: PMC13275423.c07
+    subject:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+    predicate: decreases
+    object:
+      kind: other
+      label: NCR High NK cell clusters
+      description: "the two NK cell clusters classified as NCR High by FlowSOM and Cluster Explorer on DNAM-1, CD16, NKG2D, NKp30, NKp44 and NKp46, measured as relative abundance among NK cells"
+    direction: decrease
+    context_id: ctx_nk_pbmc
+    comparison:
+      type: two_group
+      comparator: {label: "control human IgG treated PBMC culture"}
+      time: {value: 1, unit: day}
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity: {kind: protein, id: ENSG00000109471, label: IL-2}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275423.e02]
+    reported_stats:
+      threshold_p: 0.05
+    rests_on: both
+    notes: The legend gives repeated-measures one-way ANOVA with Tukey's multiple comparisons and marks the comparison between CD99HIgG and HIgG with stars, with no printed p value, so the result is quantitative only in its threshold.
+    locator:
+      section: Results
+      figure_or_table: "Figure 3B"
+      quote: "In both D1 and D3, there was significantly reduced of two NCR High clusters in the presence of CD99HIgG compared to control HIgG."
+
+  - claim_id: PMC13275423.c08
+    subject:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+    predicate: decreases
+    object:
+      kind: other
+      label: NCR High NK cell clusters
+      description: "the two NK cell clusters classified as NCR High by FlowSOM and Cluster Explorer on DNAM-1, CD16, NKG2D, NKp30, NKp44 and NKp46, measured as relative abundance among NK cells"
+    direction: decrease
+    context_id: ctx_nk_pbmc
+    comparison:
+      type: two_group
+      comparator: {label: "control human IgG treated PBMC culture"}
+      time: {value: 3, unit: day}
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity: {kind: protein, id: ENSG00000109471, label: IL-2}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275423.e02]
+    reported_stats:
+      threshold_p: 0.05
+    rests_on: both
+    notes: The same sentence reports the result at day 1 and at day 3, entered as one claim per time point.
+    locator:
+      section: Results
+      figure_or_table: "Figure 3B"
+      quote: "In both D1 and D3, there was significantly reduced of two NCR High clusters in the presence of CD99HIgG compared to control HIgG."
+
+  - claim_id: PMC13275423.c09
+    subject:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+    predicate: no_effect_on
+    object:
+      kind: gene_set
+      label: "CD27, CD137, CD69 and CD25"
+      defined_as: "the four co-stimulatory and activation-associated molecules of Figure 4: CD27, CD137, CD69 and CD25, read as geometric mean fluorescence intensity"
+    direction: "null"
+    context_id: ctx_nk_pbmc
+    comparison:
+      type: two_group
+      comparator: {label: "control human IgG treated PBMC culture"}
+      time: {min: 1, max: 3, unit: day}
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity: {kind: protein, id: ENSG00000109471, label: IL-2}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275423.e03]
+    reported_stats:
+      threshold_p: 0.05
+    rests_on: both
+    notes: The authors state that all four molecules tended to increase at day 1, and that neither the geometric mean fluorescence intensity nor the percentage of positive cells differed significantly at either day. The stated trend is not entered with a direction because the sentence reports it as a tendency with no test below the threshold.
+    locator:
+      section: Results
+      figure_or_table: "Figure 4B"
+      quote: "Although, all tested molecules tended to increase in the presence of CD99HIgG at D1, no statistically significant differences were observed in either GeoMFI or percentage of positive cells at D1 and D3 (Figures 4B, C)."
+
+  - claim_id: PMC13275423.c10
+    subject:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+    predicate: no_effect_on
+    object:
+      kind: gene_set
+      label: "CD27, CD137, CD69 and CD25"
+      defined_as: "the four co-stimulatory and activation-associated molecules of Figure 4: CD27, CD137, CD69 and CD25, read as percentage of positive NK cells"
+    direction: "null"
+    context_id: ctx_nk_pbmc
+    comparison:
+      type: two_group
+      comparator: {label: "control human IgG treated PBMC culture"}
+      time: {min: 1, max: 3, unit: day}
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity: {kind: protein, id: ENSG00000109471, label: IL-2}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275423.e03]
+    reported_stats:
+      threshold_p: 0.05
+    rests_on: both
+    notes: One claim per measure, by rule 31. This is the percentage of positive cells, where claim c09 is the geometric mean fluorescence intensity.
+    locator:
+      section: Results
+      figure_or_table: "Figure 4C"
+      quote: "Although, all tested molecules tended to increase in the presence of CD99HIgG at D1, no statistically significant differences were observed in either GeoMFI or percentage of positive cells at D1 and D3 (Figures 4B, C)."
+
+  - claim_id: PMC13275423.c11
+    subject:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+    predicate: decreases
+    object: {kind: protein, id: ENSG00000189430, label: NKp46}
+    direction: decrease
+    context_id: ctx_nk_pure
+    comparison:
+      type: two_group
+      comparator: {label: "control human IgG treated purified NK cell culture"}
+      time: {value: 3, unit: day}
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity: {kind: protein, id: ENSG00000109471, label: IL-2}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275423.e04]
+    reported_stats:
+      p_value: 0.0275
+      threshold_p: 0.05
+    rests_on: both
+    notes: Purified NK cells, geometric mean fluorescence intensity of NKp46.
+    locator:
+      section: Results
+      figure_or_table: "Figure 5A"
+      quote: "In the presence of CD99HIgG, the GeoMFI of NKp46 was significantly reduced on D3 compared with the control HIgG (p = 0.0275), whereas the percentage of NKp46+ NK cells showed a downward trend but not statistically significant (Figure 5A)."
+
+  - claim_id: PMC13275423.c12
+    subject:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+    predicate: decreases
+    object:
+      kind: measured_outcome
+      label: percentage of NKp46-positive NK cells
+      measures: {kind: protein, id: ENSG00000189430, label: NKp46}
+    direction: decrease
+    context_id: ctx_nk_pure
+    comparison:
+      type: two_group
+      comparator: {label: "control human IgG treated purified NK cell culture"}
+      time: {value: 3, unit: day}
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity: {kind: protein, id: ENSG00000109471, label: IL-2}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [PMC13275423.e04]
+    reported_stats:
+      threshold_p: 0.05
+    rests_on: both
+    notes: A trend the authors state in the text and mark as not significant, entered with its direction by rule 6.
+    locator:
+      section: Results
+      figure_or_table: "Figure 5A"
+      quote: "In the presence of CD99HIgG, the GeoMFI of NKp46 was significantly reduced on D3 compared with the control HIgG (p = 0.0275), whereas the percentage of NKp46+ NK cells showed a downward trend but not statistically significant (Figure 5A)."
+
+  - claim_id: PMC13275423.c13
+    subject:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+    predicate: increases
+    object: {kind: protein, id: ENSG00000134460, label: CD25}
+    direction: increase
+    context_id: ctx_nk_pure
+    comparison:
+      type: two_group
+      comparator: {label: "control human IgG treated purified NK cell culture"}
+      time: {value: 1, unit: day}
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity: {kind: protein, id: ENSG00000109471, label: IL-2}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275423.e04]
+    reported_stats:
+      p_value: 0.0309
+      threshold_p: 0.05
+    rests_on: both
+    notes: Geometric mean fluorescence intensity of CD25 on purified NK cells. The sentence gives two p values, the first for the geometric mean fluorescence intensity and the second for the percentage of positive cells.
+    locator:
+      section: Results
+      figure_or_table: "Figure 5B"
+      quote: "In contrast, both GeoMFI and percentage of NK cells expressing CD25 were significantly increased following CD99HIgG treatment on D1 (p = 0.0309 and p = 0.0084)."
+
+  - claim_id: PMC13275423.c14
+    subject:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+    predicate: increases
+    object:
+      kind: measured_outcome
+      label: percentage of CD25-positive NK cells
+      measures: {kind: protein, id: ENSG00000134460, label: CD25}
+    direction: increase
+    context_id: ctx_nk_pure
+    comparison:
+      type: two_group
+      comparator: {label: "control human IgG treated purified NK cell culture"}
+      time: {value: 1, unit: day}
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity: {kind: protein, id: ENSG00000109471, label: IL-2}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275423.e04]
+    reported_stats:
+      p_value: 0.0084
+      threshold_p: 0.05
+    rests_on: both
+    notes: The percentage of positive cells is a different quantity from the geometric mean fluorescence intensity of claim c13, and the sentence gives it the second of the two p values.
+    locator:
+      section: Results
+      figure_or_table: "Figure 5B"
+      quote: "In contrast, both GeoMFI and percentage of NK cells expressing CD25 were significantly increased following CD99HIgG treatment on D1 (p = 0.0309 and p = 0.0084)."
+
+  - claim_id: PMC13275423.c15
+    subject:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+    predicate: increases
+    object: {kind: protein, id: ENSG00000110848, label: CD69}
+    direction: increase
+    context_id: ctx_nk_pure
+    comparison:
+      type: two_group
+      comparator: {label: "control human IgG treated purified NK cell culture"}
+      time: {value: 3, unit: day}
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity: {kind: protein, id: ENSG00000109471, label: IL-2}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275423.e04]
+    reported_stats:
+      p_value: 0.0282
+      threshold_p: 0.05
+    rests_on: both
+    notes: The sentence says CD69 expression without naming the readout. Figure 5B gives both the geometric mean fluorescence intensity and the percentage of positive cells, and only one p value is reported, so one claim is entered on the molecule.
+    locator:
+      section: Results
+      figure_or_table: "Figure 5B"
+      quote: "In addition, a significant increase of CD69 expression was also observed in D3 (p = 0.0282) (Figure 5B)."
+
+  - claim_id: PMC13275423.c16
+    subject:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+    predicate: no_effect_on
+    object:
+      kind: gene_set
+      label: "DNAM-1, CD16, NKG2D, NKp30, NKp44, CD137 and CD27"
+      defined_as: "the molecules of Figure 5 other than NKp46, CD25 and CD69, which showed no significant difference between CD99HIgG and control HIgG in purified NK cells: DNAM-1, CD16, NKG2D, NKp30, NKp44, CD137 and CD27"
+    direction: "null"
+    context_id: ctx_nk_pure
+    comparison:
+      type: two_group
+      comparator: {label: "control human IgG treated purified NK cell culture"}
+      time: {min: 1, max: 3, unit: day}
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity: {kind: protein, id: ENSG00000109471, label: IL-2}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275423.e04]
+    reported_stats:
+      threshold_p: 0.05
+    rests_on: both
+    notes: One null claim for the molecules the authors group as other tested molecules, by rule 31. The authors state in the Discussion that NKp30 and NKp44 showed a downward trend without reaching significance.
+    locator:
+      section: Results
+      figure_or_table: "Figure 5A, Figure 5B"
+      quote: "No statistically significant differences were observed in the expression of other tested molecules."
+
+  - claim_id: PMC13275423.c17
+    subject:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+    predicate: no_effect_on
+    object:
+      kind: gene_set
+      label: "IL-6, TNF-alpha and IFN-gamma"
+      defined_as: "the three cytokines measured by intracellular staining in NK cells in Supplementary Figure 4: IL-6, TNF-alpha and IFN-gamma"
+    direction: "null"
+    context_id: ctx_nk_pbmc
+    comparison:
+      type: two_group
+      comparator: {label: "control human IgG treated PBMC culture"}
+      time: {value: 6, unit: hour}
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity: {kind: protein, id: ENSG00000109471, label: IL-2}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275423.e05]
+    reported_stats:
+      threshold_p: 0.05
+    rests_on: text
+    notes: The three cytokines are named in the Methods and in the Discussion, and the Results sentence states the null for cytokine production in NK cells as a whole. The panels are supplementary and were not read.
+    locator:
+      section: Results
+      figure_or_table: "Supplementary Figure 4A, Supplementary Figure 4B"
+      quote: "As seen in Supplementary Figures 4A, 4B, CD99HIgG treatment did not significantly affect cytokine production in NK cells."
+
+  - claim_id: PMC13275423.c18
+    subject:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+    predicate: increases
+    object: {kind: protein, id: ENSG00000136244, label: IL-6}
+    direction: increase
+    context_id: ctx_mono_pbmc
+    comparison:
+      type: two_group
+      comparator: {label: "control human IgG treated PBMC culture"}
+      time: {value: 6, unit: hour}
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity: {kind: protein, id: ENSG00000109471, label: IL-2}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275423.e06]
+    reported_stats:
+      threshold_p: 0.05
+    rests_on: text
+    notes: Intracellular IL-6 in monocytes within the PBMC culture. The sentence calls the upregulation significant and gives no p value, and the supplementary panel was not read.
+    locator:
+      section: Results
+      figure_or_table: "Supplementary Figure 4B"
+      quote: "However, in monocytes, there was significant upregulation of IL-6 and TNF-α expression, while the percentage of IL-6 positive cells showed a decreasing trend that did not reach statistical significance (Supplementary Figure 4B)."
+
+  - claim_id: PMC13275423.c19
+    subject:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+    predicate: increases
+    object: {kind: protein, id: ENSG00000232810, label: TNF-alpha}
+    direction: increase
+    context_id: ctx_mono_pbmc
+    comparison:
+      type: two_group
+      comparator: {label: "control human IgG treated PBMC culture"}
+      time: {value: 6, unit: hour}
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity: {kind: protein, id: ENSG00000109471, label: IL-2}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275423.e06]
+    reported_stats:
+      threshold_p: 0.05
+    rests_on: text
+    notes: Intracellular TNF-alpha in monocytes within the PBMC culture. The sentence calls the upregulation significant and gives no p value.
+    locator:
+      section: Results
+      figure_or_table: "Supplementary Figure 4B"
+      quote: "However, in monocytes, there was significant upregulation of IL-6 and TNF-α expression, while the percentage of IL-6 positive cells showed a decreasing trend that did not reach statistical significance (Supplementary Figure 4B)."
+
+  - claim_id: PMC13275423.c20
+    subject:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+    predicate: decreases
+    object:
+      kind: measured_outcome
+      label: percentage of IL-6-positive monocytes
+      measures: {kind: protein, id: ENSG00000136244, label: IL-6}
+    direction: decrease
+    context_id: ctx_mono_pbmc
+    comparison:
+      type: two_group
+      comparator: {label: "control human IgG treated PBMC culture"}
+      time: {value: 6, unit: hour}
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity: {kind: protein, id: ENSG00000109471, label: IL-2}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: suggested
+    backed_by: [PMC13275423.e06]
+    reported_stats:
+      threshold_p: 0.05
+    rests_on: text
+    notes: A trend the authors state in the text and mark as not significant, entered with its direction by rule 6. It runs opposite to the increase in IL-6 geometric mean fluorescence intensity of claim c18, which the authors do not reconcile.
+    locator:
+      section: Results
+      figure_or_table: "Supplementary Figure 4B"
+      quote: "However, in monocytes, there was significant upregulation of IL-6 and TNF-α expression, while the percentage of IL-6 positive cells showed a decreasing trend that did not reach statistical significance (Supplementary Figure 4B)."
+
+  - claim_id: PMC13275423.c21
+    subject:
+      action: treatment
+      entity: {kind: protein, label: recombinant CD99 fusion protein CD99HIgG}
+    predicate: no_effect_on
+    object:
+      kind: gene_set
+      label: "IL-6, TNF-alpha and IFN-gamma"
+      defined_as: "the three cytokines measured by intracellular staining in CD3-positive cells in Supplementary Figure 4: IL-6, TNF-alpha and IFN-gamma"
+    direction: "null"
+    context_id: ctx_tcell_pbmc
+    comparison:
+      type: two_group
+      comparator: {label: "control human IgG treated PBMC culture"}
+      time: {value: 6, unit: hour}
+    conditions:
+      - role: under
+        entity:
+          action: treatment
+          entity: {kind: protein, id: ENSG00000109471, label: IL-2}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13275423.e07]
+    reported_stats:
+      threshold_p: 0.05
+    rests_on: text
+    notes: The sentence states that the result in CD3-positive cells was similar to the null in NK cells of claim c17.
+    locator:
+      section: Results
+      figure_or_table: "Supplementary Figure 4A, Supplementary Figure 4B"
+      quote: "Similar results were obtained from CD3+ cells."
