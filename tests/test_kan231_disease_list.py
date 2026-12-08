@@ -144,12 +144,12 @@ def test_gate_dry_run_refuses_on_bad_list(
 
 
 def test_workflows_do_not_hard_wire_the_disease() -> None:
-    for name in ("pages.yml", "health_check.yml"):
+    for name in ("pages.yml", "health_check.yml", "refresh_ot_slice.yml"):
         assert not LITERAL.search((WORKFLOWS / name).read_text(encoding="utf-8")), name
     refresh = (WORKFLOWS / "refresh_ot_slice.yml").read_text(encoding="utf-8")
-    assert len(LITERAL.findall(refresh)) <= 1
-    assert "OT_DISEASE: MONDO_0001734" in refresh
-    assert 'a4b diseases | grep -Fx -- "$OT_DISEASE"' in refresh
+    assert "a4b sync-diseases" in refresh
+    assert "--verify-bundle" in refresh
+    assert "--sync-bundle" in refresh
 
 
 def test_site_code_has_no_hard_wired_disease() -> None:

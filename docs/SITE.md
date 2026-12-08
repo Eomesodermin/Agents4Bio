@@ -188,8 +188,7 @@ carry `noindex, nofollow` and `robots.txt` disallows crawlers.
 
 ## Adding a disease
 
-1. Add its stored views folder `imports/open_targets_open_core/<PREFIX_0000000>/` (four files and a manifest).
-2. Add the ID, in folder form, as a line in `imports/open_targets_open_core/diseases.txt`.
-3. The list must match the folders exactly; the paper gate, `pages.yml` and the health check refuse otherwise.
-4. All listed diseases must come from the same Open Targets release. The weekly refresh workflow refreshes one disease
-   (its `OT_DISEASE` value), so a further disease needs its own refresh entry.
+1. Weekly refreshes select `MONDO:` diseases present in at least 2 distinct papers under `papers/` (`OT_MIN_PAPERS=2`, via claim subjects/objects, `context.disease`, `models_disease`, perturbation entities, or `contexts[].disease_state`).
+2. Existing listed views under `imports/open_targets_open_core/diseases.txt` are always kept; new qualifying diseases are added up to `OT_MAX_DISEASES=25`, ranked by distinct paper count descending then disease ID ascending (any cut candidates are logged and recorded).
+3. Each listed disease has a stored views folder `imports/open_targets_open_core/<MONDO_0000000>/` (four files and a manifest) matching `diseases.txt` 1-to-1; the paper gate, `pages.yml` and the health check refuse otherwise.
+4. All listed diseases must come from the same Open Targets release. If an existing listed disease fails during refresh, the workflow fails; if a newly qualifying disease fails, it is skipped and recorded in `exclusions.tsv`.

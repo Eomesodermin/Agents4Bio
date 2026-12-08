@@ -211,6 +211,16 @@ def main(argv: list[str] | None = None) -> int:
     p_ls.add_argument("--root", default=".", help="repository root")
     p_ls.add_argument("--curie", action="store_true", help="print CURIEs (MONDO:0000000) instead of folder IDs")
 
+    p_sd = sub.add_parser("sync-diseases", help="Select disease views from papers/ claims map and optionally update diseases.txt")
+    p_sd.add_argument("--root", default=".", help="repository root")
+    p_sd.add_argument("--papers-root", default=None, help="papers directory (default: <root>/papers)")
+    p_sd.add_argument("--min-papers", type=int, default=2, help="minimum distinct papers in claims map (default: 2)")
+    p_sd.add_argument("--max-diseases", type=int, default=25, help="maximum disease views to keep (default: 25)")
+    p_sd.add_argument("--no-keep-existing", action="store_true", help="select purely by claims-map paper count")
+    p_sd.add_argument("--write", action="store_true", help="verify view folders exist and write generated diseases.txt")
+    p_sd.add_argument("--only-folders", action="store_true", help="print selected folder IDs one per line")
+    p_sd.add_argument("--json", action="store_true", help="print JSON summary")
+
     p_ex = sub.add_parser("export-site-data", help="Write the checked page data for each disease as JSON")
     p_ex.add_argument("disease_ids", nargs="*", help="disease CURIEs; default: the listed diseases")
     p_ex.add_argument("--papers-root", required=True, help="folder holding paper entries (paper.yaml and its files)")
@@ -561,6 +571,39 @@ def _dispatch(args: argparse.Namespace) -> int:
         except ValueError as exc:
             print(f"error: {exc}", file=sys.stderr)
             return 1
+        return 0
+
+    if args.cmd == "sync-diseases":
+        from a4b import diseases as disease_list
+
+        try:
+            result = disease_list.select_target_diseases(
+                args.root,
+                min_papers=args.min_papers,
+                max_diseases=args.max_diseases,
+                keep_existing=not args.no_keep_existing,
+                papers_root=args.papers_root,
+                allow_unlisted=args.write,
+            )
+            if args.write:
+                list_path = disease_list.write_diseases_txt(args.root, result["selected"])
+                result["written_to"] = str(list_path)
+        except (ValueError, FileNotFoundError) as exc:
+            print(f"sync-diseases failed: {exc}", file=sys.stderr)
+            return 1
+        if result.get("cut"):
+            print(
+                f"sync-diseases: {len(result['cut'])} qualifying candidate(s) cut by --max-diseases={args.max_diseases}: "
+                + ", ".join(result["cut"]),
+                file=sys.stderr,
+            )
+        if args.only_folders:
+            print("\n".join(result["selected"]))
+        elif args.json:
+            print(json.dumps(result, indent=2))
+        else:
+            added_str = ", ".join(result["added"]) if result["added"] else "none"
+            print(f"selected {len(result['selected'])} disease view(s): {', '.join(result['selected'])} (added: {added_str})")
         return 0
 
     if args.cmd == "export-site-data":

@@ -424,19 +424,45 @@ def test_refresh_ot_slice_workflow_security_and_pr_invariants() -> None:
             if "run" in step:
                 assert "${{" not in step["run"], f"{jname}: raw GitHub expression inside run block"
 
+    assert wf["env"]["OT_MIN_PAPERS"] == "2"
+    assert wf["env"]["OT_MAX_DISEASES"] == "25"
+    assert "needs.build.outputs.release" not in raw
+    assert "needs.build.outputs.diseases" not in raw
+    assert "needs.build.outputs.added" not in raw
+
+    pr_sync_step = next(s for s in pr_job["steps"] if s.get("id") == "sync")
+    assert '--github-output "$GITHUB_OUTPUT"' in pr_sync_step["run"]
+    pr_step = pr_job["steps"][-1]
+    assert pr_step["env"]["OT_RELEASE"] == "${{ steps.sync.outputs.release }}"
+    assert pr_step["env"]["OT_DISEASES"] == "${{ steps.sync.outputs.diseases }}"
+    assert pr_step["env"]["OT_ADDED"] == "${{ steps.sync.outputs.added }}"
+    assert pr_step["env"]["OT_UPDATED"] == "${{ steps.sync.outputs.updated }}"
+    assert 'if ! [[ "$OT_RELEASE" =~ ^' in pr_step["run"]
+    assert 'if ! [[ "$OT_DISEASES" =~ ^' in pr_step["run"]
+    assert 'if ! [[ "$OT_ADDED" =~ ^' in pr_step["run"]
+    assert 'if ! [[ "$OT_UPDATED" =~ ^' in pr_step["run"]
+    assert 'if ! [[ "$OT_EXCLUDED" =~ ^' in pr_step["run"]
+
     build_run = "\n".join(s.get("run", "") for s in build_job["steps"])
     pr_run = "\n".join(s.get("run", "") for s in pr_job["steps"])
     assert "pip install" in build_run
     assert "pip install" not in pr_run and "pip " not in pr_run, "open-pr write job must not run pip install"
-    assert "scripts/fetch_open_targets_slice.py \"$OT_DISEASE\"" in build_run
-    assert "a4b compile-edges --tables-dir _ot_work/tables --out-dir _ot_work/views --combine open_core" in build_run
+    assert "a4b diseases --root . > _ot_work/existing.txt" in build_run
+    assert "a4b sync-diseases --root ." in build_run
+    assert 'scripts/fetch_open_targets_slice.py "$OT_DISEASE"' in build_run
+    assert "a4b compile-edges --tables-dir" in build_run and "--combine open_core" in build_run
     assert "a4b ot-export-open-core-views" in build_run
-    assert 'scripts/verify_ot_slice.py "imports/open_targets_open_core/$OT_DISEASE"' in build_run
-    assert "--sync-from" in build_run and "--sync-from _open_core_bundle" in pr_run
-    assert "scripts/verify_ot_slice.py _open_core_bundle --disease-id \"$OT_DISEASE\" --mode views" in pr_run
-    assert 'scripts/check_path_leaks.py "imports/open_targets_open_core/$OT_DISEASE"' in pr_run
+    assert "python -I scripts/verify_ot_slice.py _ot_bundle --verify-bundle" in build_run
+    assert "python -I scripts/verify_ot_slice.py imports/open_targets_open_core --sync-bundle _ot_bundle" in build_run
+    assert "python -I scripts/verify_ot_slice.py _open_core_bundle --verify-bundle" in pr_run
+    assert "python -I scripts/verify_ot_slice.py imports/open_targets_open_core --sync-bundle _open_core_bundle" in pr_run
+    assert "exclusions.tsv" in build_run
+    assert "scripts/check_path_leaks.py imports/open_targets_open_core" in pr_run
     assert "core.hooksPath=/dev/null" in pr_run
-    assert 'git -c core.hooksPath=/dev/null add "imports/open_targets_open_core/$OT_DISEASE"' in pr_run
+    assert "git -c core.hooksPath=/dev/null add imports/open_targets_open_core" in pr_run
+    assert r'newly added: \`${ADDED_NOTE}\`' in pr_run
+    assert r'updated: \`${UPDATED_NOTE}\`' in pr_run
+    assert r'excluded/cut: \`${EXCLUDED_NOTE}\`' in pr_run
     assert "gh pr create" in pr_run
     assert "gh pr edit" in pr_run
     assert "HEAD:refs/heads/${BRANCH}" in pr_run
