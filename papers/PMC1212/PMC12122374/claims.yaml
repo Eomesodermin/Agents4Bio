@@ -1,0 +1,1027 @@
+schema_version: '0.3'
+paper_id: PMC12122374
+claims:
+- claim_id: PMC12122374.c01
+  subject:
+    kind: protein
+    label: the CD19-BBz chimeric antigen receptor
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  direction: present
+  context_id: ctx_vitro
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e01
+  reported_stats:
+    mean_percent_car_positive: 54.95
+  rests_on: text
+  notes: Across 10 independent cord blood units, measured by flow cytometry.
+  locator:
+    section: Results
+    figure_or_table: Figure 1b
+    quote: On average, 54.95% of NK cells express CD19-CAR.
+- claim_id: PMC12122374.c02
+  subject:
+    kind: measured_outcome
+    label: the number of CAR-NK cells in culture
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: secreted IL-15 in the culture supernatant
+    measures:
+      kind: protein
+      label: IL-15
+  direction: increase
+  context_id: ctx_vitro
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 1c
+    quote: The levels of secreted IL-15 in the supernatant of CD19-BBz CAR-NK cell cultures were associated with the number of CAR-NK cells (Extended Data Fig.
+- claim_id: PMC12122374.c03
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD19-BBz CAR-NK cells
+      description: cord blood-derived NK cells transduced with a baboon envelope pseudotyped lentivirus encoding an FMC63 anti-CD19 scFv with 4-1BB and CD3zeta endo-domains and a secreted IL-15 transgene
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: viability of Raji and JeKo-1 lymphoma cells
+  direction: decrease
+  context_id: ctx_vitro
+  comparison:
+    type: two_group
+    comparator:
+      label: untransduced NK cells from the same cord blood units
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e02
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: Two-way repeated measures ANOVA with Bonferroni post-test across effector to target ratios; the text gives no value.
+  locator:
+    section: Results
+    figure_or_table: Figure 1c, Extended Data Figure 1d
+    quote: We found that CD19-BBz CAR-NK cells were highly more effective compared to un-transfected NK cells in killing Raji and Jeko-1 lymphoma cells (Fig.
+- claim_id: PMC12122374.c04
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD19-BBz CAR-NK cells
+      description: cord blood-derived NK cells transduced with a baboon envelope pseudotyped lentivirus encoding an FMC63 anti-CD19 scFv with 4-1BB and CD3zeta endo-domains and a secreted IL-15 transgene
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: tumour burden measured by bioluminescence
+  direction: decrease
+  context_id: ctx_mouse
+  comparison:
+    type: multi_level
+    comparator:
+      label: untransduced NK cells or claudin18.2-BBz CAR-NK cells
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e03
+  reported_stats:
+    tumour_free_mice: 5
+    mice_per_group: 7
+  rests_on: text
+  notes: Five of seven treated mice were tumour-free for at least 46 days.
+  locator:
+    section: Results
+    figure_or_table: Figure 1d, Figure 1e
+    quote: Consistent with their higher potency in vitro, CD19-BBz CAR-NK cells were most effective in killing tumor cells.
+- claim_id: PMC12122374.c05
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD19-BBz CAR-NK cells
+      description: cord blood-derived NK cells transduced with a baboon envelope pseudotyped lentivirus encoding an FMC63 anti-CD19 scFv with 4-1BB and CD3zeta endo-domains and a secreted IL-15 transgene
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: overall survival of tumour-bearing mice
+  direction: increase
+  context_id: ctx_mouse
+  comparison:
+    type: survival
+    comparator:
+      label: untransduced NK cells or claudin18.2-BBz CAR-NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e03
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: Kaplan-Meier with the log-rank test; the text gives no value.
+  locator:
+    section: Results
+    figure_or_table: Figure 1f
+    quote: Five out of seven mice treated with CD19-BBz CAR-NK cells became tumor-free for at least 46 days after treatment, which resulted in significantly improved survival compared to non-modified NK cell or 18.2-BBz CAR-NK treatment (Fig.
+- claim_id: PMC12122374.c06
+  subject:
+    kind: other
+    label: CD19-BBz CAR-NK cells
+    description: cord blood-derived NK cells transduced with a baboon envelope pseudotyped lentivirus encoding an FMC63 anti-CD19 scFv with 4-1BB and CD3zeta endo-domains and a secreted IL-15 transgene
+  predicate: localizes_to
+  object:
+    kind: anatomy
+    id: UBERON:0002371
+    label: bone marrow
+  direction: present
+  context_id: ctx_mouse
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e04
+  reported_stats:
+    percent_car_positive_bone_marrow: 94.38
+    percent_car_positive_blood: 92.07
+    percent_car_positive_spleen: 95.05
+  rests_on: text
+  notes: At day 46 after infusion, in bone marrow, blood and spleen; the percentages are of CAR-positive cells within tumour-negative human grafts.
+  locator:
+    section: Results
+    figure_or_table: Figure 1g
+    quote: We next assessed the persistence and infiltration of CD19-BBz CAR-NK cells in vivo by analyzing the bone marrow, blood, and spleen of each mouse for the quantities of these cells at day 46 after infusion and observed that CAR+ NK cells were detectable in all samples (Fig.
+- claim_id: PMC12122374.c07
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD19-BBz CAR-NK cells
+      description: cord blood-derived NK cells transduced with a baboon envelope pseudotyped lentivirus encoding an FMC63 anti-CD19 scFv with 4-1BB and CD3zeta endo-domains and a secreted IL-15 transgene
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: plasma IL-15 at day 22
+    measures:
+      kind: protein
+      label: IL-15
+      taxon: NCBITaxon:9606
+  direction: increase
+  context_id: ctx_mouse
+  comparison:
+    type: two_group
+    comparator:
+      label: untransduced NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e04
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One-way ANOVA; the text gives no value. Both CAR products carry the IL-15 transgene.
+  locator:
+    section: Results
+    figure_or_table: Figure 1h
+    quote: Both CD19-BBz CAR-NK and 18.2-BBz CAR-NK cells were capable of secreting higher levels of IL-15 at day 22, compared to un-transfected NK control (Fig.
+- claim_id: PMC12122374.c08
+  subject:
+    kind: other
+    label: three weekly doses of CD19-BBz CAR-NK cells
+    description: the trial regimen of 2, 3 and 4 million CAR-positive NK cells per kilogram on days 0, 7 and 14 after lymphodepletion
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: dose-limiting toxicity
+  direction: 'null'
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: the pre-specified dose-limiting toxicity criteria of the protocol
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e05
+  rests_on: text
+  notes: The maximum tolerated dose was not reached, which is the trial's primary safety end point.
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: It is worth noting that there were no dose-limiting toxicities (DLTs), and the maximum tolerated dose (MTD) was not reached in this study.
+- claim_id: PMC12122374.c09
+  subject:
+    kind: other
+    label: three weekly doses of CD19-BBz CAR-NK cells
+    description: the trial regimen of 2, 3 and 4 million CAR-positive NK cells per kilogram on days 0, 7 and 14 after lymphodepletion
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: cytokine release syndrome and neurotoxicity
+  direction: 'null'
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: the graded adverse event criteria
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e05
+  reported_stats:
+    patients_with_crs: 0
+    patients_with_icans: 0
+    patients_treated: 8
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: Consistent with a previous report24, we observed no cases of CRS or neurotoxicity in any of the nine patients.
+- claim_id: PMC12122374.c10
+  subject:
+    kind: other
+    label: three weekly doses of CD19-BBz CAR-NK cells
+    description: the trial regimen of 2, 3 and 4 million CAR-positive NK cells per kilogram on days 0, 7 and 14 after lymphodepletion
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: graft-versus-host disease
+  direction: 'null'
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: the graded adverse event criteria
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e05
+  rests_on: text
+  notes: Despite human leukocyte antigen mismatches between patients and the cord blood CAR-NK donors.
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: Moreover, we did not observe the occurrence of GvHD, even though there were mismatches in human leukocyte antigen between patients and CAR-NK donors (Supplementary Table 1).
+- claim_id: PMC12122374.c11
+  subject:
+    kind: other
+    label: three weekly doses of CD19-BBz CAR-NK cells
+    description: the trial regimen of 2, 3 and 4 million CAR-positive NK cells per kilogram on days 0, 7 and 14 after lymphodepletion
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: grade 3 or 4 leukopenia
+  direction: increase
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: baseline before lymphodepletion and infusion
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e05
+  reported_stats:
+    patients_affected: 8
+    patients_treated: 8
+  rests_on: text
+  notes: Haematologic toxicity was the most common adverse event related to the therapy.
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: The most common adverse events related to CAR-NK therapy were hematologic toxicities, and all patients experienced grade 3–4 leukopenia.
+- claim_id: PMC12122374.c12
+  subject:
+    kind: other
+    label: three weekly doses of CD19-BBz CAR-NK cells
+    description: the trial regimen of 2, 3 and 4 million CAR-positive NK cells per kilogram on days 0, 7 and 14 after lymphodepletion
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: grade 3 febrile neutropenia and grade 3 thrombocytopenia
+  direction: increase
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: baseline before lymphodepletion and infusion
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e05
+  reported_stats:
+    patients_with_febrile_neutropenia: 3
+    patients_with_thrombocytopenia: 4
+    patients_treated: 8
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: Grade 3 febrile neutropenia was observed in 3 (37.5%) patients, while 4 (50%) had grade 3 thrombocytopenia.
+- claim_id: PMC12122374.c13
+  subject:
+    kind: other
+    label: three weekly doses of CD19-BBz CAR-NK cells
+    description: the trial regimen of 2, 3 and 4 million CAR-positive NK cells per kilogram on days 0, 7 and 14 after lymphodepletion
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: prolonged or delayed cytopenia
+  direction: 'null'
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: the prolonged cytopenia commonly observed after CAR T-cell therapy
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 2
+    quote: It is worth noting that no patients experienced prolonged or delayed cytopenia, which is commonly observed in CAR T-cell therapies26 (Extended Data Fig.
+- claim_id: PMC12122374.c14
+  subject:
+    kind: other
+    label: three weekly doses of CD19-BBz CAR-NK cells
+    description: the trial regimen of 2, 3 and 4 million CAR-positive NK cells per kilogram on days 0, 7 and 14 after lymphodepletion
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: objective response at day 30
+  direction: increase
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: the patients' refractory disease at enrolment
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e06
+  reported_stats:
+    overall_response_rate_percent: 62.5
+    responders: 5
+    complete_responders: 4
+    patients_treated: 8
+  rests_on: text
+  notes: Four patients (50 per cent) achieved a complete response and two had progressive disease by day 30.
+  locator:
+    section: Results
+    figure_or_table: Figure 3a
+    quote: The overall response rate (ORR) was 62.5% (5 of 8), with 4 patients (50%) achieving a CR.
+- claim_id: PMC12122374.c15
+  subject:
+    kind: other
+    label: three weekly doses of CD19-BBz CAR-NK cells
+    description: the trial regimen of 2, 3 and 4 million CAR-positive NK cells per kilogram on days 0, 7 and 14 after lymphodepletion
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: progression-free survival
+  direction: increase
+  context_id: ctx_trial
+  comparison:
+    type: survival
+    comparator:
+      label: the patients' refractory disease at enrolment
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e06
+  reported_stats:
+    median_progression_free_survival_months: 9.5
+    median_follow_up_months: 25
+  rests_on: text
+  notes: Median overall survival was not reached; of the five responders, three died of progressive disease and two kept durable responses.
+  locator:
+    section: Results
+    figure_or_table: Figure 3b, Figure 3c
+    quote: The median progression-free survival (PFS) was 9.5 months (Fig.
+- claim_id: PMC12122374.c16
+  subject:
+    kind: other
+    label: the CAR-NK cell dose and the percentage of CAR-positive cells in the product
+    description: the assigned dose level and the transduction level of each patient's infusion product
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: clinical response at day 30
+  direction: 'null'
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: each other across the eight patients
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 3
+    quote: It is worth noting that neither CAR-NK cell dose nor percentages of CAR+ cells in the therapeutic products were associated with the clinical responses (Supplementary Table 2 and Extended Data Fig.
+- claim_id: PMC12122374.c17
+  subject:
+    kind: other
+    label: three weekly doses of CD19-BBz CAR-NK cells
+    description: the trial regimen of 2, 3 and 4 million CAR-positive NK cells per kilogram on days 0, 7 and 14 after lymphodepletion
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CAR-positive NK cell counts in peripheral blood
+  direction: increase
+  context_id: ctx_trial
+  comparison:
+    type: time_course
+    comparator:
+      label: pre-infusion counts
+    time:
+      min: 4
+      max: 7
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e07
+  rests_on: text
+  notes: The counts varied between patients.
+  locator:
+    section: Results
+    figure_or_table: Figure 4a
+    quote: The patients exhibited the highest numbers at 4 to 7 days after CAR-NK treatment, although the counts of CAR-NK cells varied (Fig.
+- claim_id: PMC12122374.c18
+  subject:
+    kind: measured_outcome
+    label: proliferation and persistence of CAR-NK cells, measured as CAR copies by digital droplet PCR
+  predicate: associated_with
+  object:
+    kind: measured_outcome
+    label: clinical response
+  direction: not_stated
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with no response, in whom CAR copies were undetectable two weeks after infusion
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e07
+  rests_on: text
+  notes: One complete responder had detectable CAR copies at 15 months and one partial responder a high level at day 180.
+  locator:
+    section: Results
+    figure_or_table: Figure 4b, Extended Data Figure 4
+    quote: CAR-NK cell proliferation and longer persistence were observed in patients having a positive response.
+- claim_id: PMC12122374.c19
+  subject:
+    kind: other
+    label: three weekly doses of CD19-BBz CAR-NK cells
+    description: the trial regimen of 2, 3 and 4 million CAR-positive NK cells per kilogram on days 0, 7 and 14 after lymphodepletion
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: serum levels of 24 of 34 measured cytokines
+  direction: 'null'
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: basal levels within 4 weeks after infusion
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e08
+  rests_on: text
+  notes: Eotaxin, IL-18, IL-1RA, IL-7, IP-10, MCP-1, MIP1alpha, MIP1beta, CCL5 and SDF-1alpha were slightly elevated in a few patients.
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 5a, Extended Data Figure 5b
+    quote: However, 24 of 34 cytokines remained at basal levels within 4 weeks after CAR-NK infusion (Extended Data Fig.
+- claim_id: PMC12122374.c20
+  subject:
+    kind: other
+    label: three weekly doses of CD19-BBz CAR-NK cells
+    description: the trial regimen of 2, 3 and 4 million CAR-positive NK cells per kilogram on days 0, 7 and 14 after lymphodepletion
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: C-reactive protein, ferritin and D-dimer
+  direction: 'null'
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: pre-infusion levels
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 5c
+    quote: No notable changes were observed in markers of inflammation and coagulopathy including C-reactive protein, ferritin, and D-dimer (Extended Data Fig.
+- claim_id: PMC12122374.c21
+  subject:
+    kind: other
+    label: the NK4 subcluster
+    description: the least differentiated, proliferative NK subcluster of the infusion products
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients who achieved a complete response
+    description: the four trial patients in complete response at the day 30 assessment, and the products infused into them
+  direction: increase
+  context_id: ctx_prod
+  comparison:
+    type: two_group
+    comparator:
+      label: products linked to progressive disease, which held more NK0 cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e09
+  rests_on: text
+  notes: Seven products in all, so this rests on two products per outcome group plus three cryopreserved ones.
+  locator:
+    section: Results
+    figure_or_table: Figure 5c, Extended Data Figure 6a
+    quote: The CAR-NK products for patients with CR had a higher proportion of cells featured in the NK4 subcluster, whereas those linked to PD contained more cells belonging to the NK0 subcluster (Fig.
+- claim_id: PMC12122374.c22
+  subject:
+    kind: other
+    label: the NK3 subcluster, with high expression of mitochondrial genes
+    description: the subcluster that expanded after cryopreservation
+  predicate: differs_between
+  object:
+    kind: other
+    label: cryopreserved and revived products against freshly collected products
+    description: the three revived products against the four fresh ones
+  direction: increase
+  context_id: ctx_prod
+  comparison:
+    type: two_group
+    comparator:
+      label: freshly collected products
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e09
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: The NK1, NK2 and NK4 proportions all fell after cryopreservation.
+  locator:
+    section: Results
+    figure_or_table: Figure 5b, Figure 5c, Extended Data Figure 6b
+    quote: Interestingly, after cryopreservation, the proportion of NK3 subcluster with high expression of mitochondrial related genes significantly increased (Fig.
+- claim_id: PMC12122374.c23
+  subject:
+    kind: gene_set
+    label: the differentiation potential score
+    defined_as: differentiation potential computed with CytoTRACE v2
+  predicate: differs_between
+  object:
+    kind: other
+    label: the six NK subclusters of the infusion products
+    description: subclusters NK0 to NK5 identified in 89,658 NK cells from seven products
+  direction: decrease
+  context_id: ctx_prod
+  comparison:
+    type: multi_level
+    comparator:
+      label: the NK0 subcluster, which is the most differentiated
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e09
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5d
+    quote: By scoring differentiation potentials, we found that the NK4 subcluster was the least differentiated, followed by NK1 and NK2 subclusters, and the NK0 subcluster is most differentiated/mature (Fig.
+- claim_id: PMC12122374.c24
+  subject:
+    kind: gene_set
+    label: NF-kappaB signalling genes against MHC class II genes
+    defined_as: the gene sets separating subclusters NK4 and NK0 in the enrichment analysis
+  predicate: differs_between
+  object:
+    kind: other
+    label: the NK4 against the NK0 subcluster
+    description: the least and the most differentiated subclusters of the products
+  direction: decrease
+  context_id: ctx_prod
+  comparison:
+    type: two_group
+    comparator:
+      label: the NK0 subcluster, which shows the opposite trend
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e09
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5f, Extended Data Figure 6d, Extended Data Figure 6e
+    quote: We further conducted gene and pathway enrichment analysis using multiple algorithms and demonstrated that NK4 had low expressions of NF-κB signaling genes and elevated expressions of MHC class II genes, while NK0 had the opposite trend (Fig.
+- claim_id: PMC12122374.c25
+  subject:
+    kind: other
+    label: the NK5 subcluster, which expresses T-cell-related genes
+    description: the subcluster of the products carrying T cell transcripts
+  predicate: associated_with
+  object:
+    kind: other
+    label: the sex of the cord blood donor
+    description: the donor sex recorded for each infusion product
+  direction: not_stated
+  context_id: ctx_prod
+  comparison:
+    type: two_group
+    comparator:
+      label: therapeutic efficacy
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e09
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: Its proportion was not correlated with therapeutic efficacy.
+  locator:
+    section: Results
+    figure_or_table: Figure 5c, Extended Data Figure 6c
+    quote: Moreover, the NK5 subcluster expresses T-cell-related genes, and its proportion is significantly correlated with gender, but not with therapeutic efficacy (Fig.
+- claim_id: PMC12122374.c26
+  subject:
+    kind: gene_set
+    label: ribosome, antigen presentation and glycolysis gene sets
+    defined_as: the KEGG terms enriched among genes up in products linked to complete response
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: ribosome, antigen presentation and glycolysis signalling
+  direction: increase
+  context_id: ctx_prod
+  comparison:
+    type: two_group
+    comparator:
+      label: products linked to progressive disease
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e09
+  rests_on: text
+  notes: The authors name this the immune potential gene set. Cytotoxic pathways and ubiquitination were enriched in the products linked to progressive disease.
+  locator:
+    section: Results
+    figure_or_table: Figure 5g
+    quote: g), Kyoto Encyclopedia of Genes and Genomes (KEGG) enrichment analysis indicated that ribosomes, antigen presentation, and glycolysis signals were enriched in CR-linked products, which we considered as the “immune potential” gene set.
+- claim_id: PMC12122374.c27
+  subject:
+    kind: gene_set
+    label: exhaustion and cytotoxicity gene sets
+    defined_as: gene sets related to exhaustion, cytotoxicity and immune potential collected from the differentially expressed genes
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients with progressive disease
+    description: the two trial patients with progressive disease by day 30, and the products infused into them
+  direction: increase
+  context_id: ctx_prod
+  comparison:
+    type: two_group
+    comparator:
+      label: products linked to complete response
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e09
+  rests_on: text
+  notes: The authors read the coexistence of premature activation and exhaustion as the likely reason these products failed; exhaustion was the more marked of the two.
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 7a
+    quote: a) and found that both high exhaustion and cytotoxicity were featured in the PD group, with exhaustion being particularly significant (Extended Data Fig.
+- claim_id: PMC12122374.c28
+  subject:
+    kind: measured_outcome
+    label: in vitro tumour killing activity of the infusion product
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: clinical response
+  direction: 'null'
+  context_id: ctx_prod
+  comparison:
+    type: two_group
+    comparator:
+      label: products linked to complete response
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e10
+  rests_on: text
+  notes: Products linked to progressive disease had slightly higher killing activity, which is why the authors treat the in vitro assay as not predictive.
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 7c
+    quote: c), suggesting in vitro tumor killing activities could not directly predict treatment efficacy, further supporting the notion that high exhaustion level is perhaps one of the main reasons why such CAR-NK products are ineffective (Extended Data Fig.
+- claim_id: PMC12122374.c29
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: cryopreservation and revival of the CAR-NK product
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: cytotoxic activity and the immune potential score of the product
+  direction: decrease
+  context_id: ctx_prod
+  comparison:
+    type: two_group
+    comparator:
+      label: freshly collected products
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e10
+  rests_on: text
+  notes: Shown both transcriptionally and in killing assays; the weighted gene co-expression analysis led the authors to call the damage substantial and permanent.
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 7d, Extended Data Figure 7b
+    quote: The cryopreserved/frozen CAR-NK (fCAR-NK) group does have lower cytotoxicity and immune potential based on transcriptomic analyses, and in vitro tumor-killing assays also showed their reduced cytotoxic abilities (Extended Data Fig.
+- claim_id: PMC12122374.c30
+  subject:
+    kind: other
+    label: CD8-positive T cells
+    description: the predominant population among regenerated T lymphocytes in patient blood
+  predicate: differs_between
+  object:
+    kind: other
+    label: the regenerated T lymphocyte compartment one week after administration
+    description: the T cells detected in patient PBMCs by single-cell RNA sequencing
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: CD4-positive T cells, which were a minor population
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6a, Figure 6b
+    quote: Among regenerated T lymphocytes, CD8-T-cell populations were the predominate populations, and CD4-T cells represented a minor population (Fig.
+- claim_id: PMC12122374.c31
+  subject:
+    kind: other
+    label: antigen-presenting and cytotoxic cell populations
+    description: monocytes and dendritic cells, and CD8 T and NK cells, as grouped by the authors
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients who achieved a complete response
+    description: the four trial patients in complete response at the day 30 assessment, and the products infused into them
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with progressive disease
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e11
+  rests_on: text
+  notes: Three patients with complete response against two with progressive disease, so this rests on five patients.
+  locator:
+    section: Results
+    figure_or_table: Figure 6a, Figure 6b, Extended Data Figure 8b, Extended Data Figure 8c
+    quote: There were marked differences in the proportions of antigen-presenting related cells and cytotoxic cells between patients with CR and patients with PD (Fig.
+- claim_id: PMC12122374.c32
+  subject:
+    kind: gene_set
+    label: the CBLB-ubiquitination gene set
+    defined_as: the ubiquitination gene set centred on the ubiquitin E3 ligase CBLB
+  predicate: positively_associated_with
+  object:
+    kind: gene_set
+    label: antigen presentation, cytotoxicity and immunosuppression gene sets
+    defined_as: the gene sets scored per subcluster by gene set variation analysis
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: continuous
+    comparator:
+      label: the other pathway sets tested
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e11
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: Pearson correlation across subclusters of the five samples; glycolysis and lipid metabolism were not significantly altered in CD4 and most CD8 T cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 6e
+    quote: Through cell type-specific correlation analyses, ubiquitination seems to have a broader impact, that is, CBLB-ubiquitination is significantly correlated with not only antigen presentation but also cytotoxicity and immunosuppression, whereas glycolysis and lipid metabolism were not significantly altered in CD4- and the majority of CD8-T cells (Fig.
+- claim_id: PMC12122374.c33
+  subject:
+    kind: gene
+    label: CBLB
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients who achieved a complete response
+    description: the four trial patients in complete response at the day 30 assessment, and the products infused into them
+  direction: decrease
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with progressive disease
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e12
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: Two-sided Student's t-test on PBMCs from additional patients, 5 against 4; the text gives no value.
+  locator:
+    section: Results
+    figure_or_table: Figure 6f
+    quote: To confirm the role of ubiquitination on efficacy, we collected PBMCs from additional patients with CR and patients with PD and found that the ubiquitin E3 ligase, CBLB, was expressed at significantly lower levels in PBMCs of patients with CR versus patients with PD (Fig.
+- claim_id: PMC12122374.c34
+  subject:
+    kind: gene_set
+    label: TGF-beta signalling
+    defined_as: the TGF-beta ligand-receptor interactions inferred by CellChat
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients with progressive disease
+    description: the two trial patients with progressive disease by day 30, and the products infused into them
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with complete response
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e11
+  rests_on: text
+  notes: The authors read this as a suppressed immune state in the patients with progressive disease.
+  locator:
+    section: Results
+    figure_or_table: Figure 6g
+    quote: In cell–cell ligand–receptor communication (Cell Chat) analysis, we found that the TGFβ signaling, typically associated with immune suppression and exhaustion30,31, was markedly enhanced in immune systems of patients with PD (Fig.
+- claim_id: PMC12122374.c35
+  subject:
+    kind: gene_set
+    label: MHC class II antigen presentation signalling between NK cells and monocytes
+    defined_as: the MHC-II ligand-receptor interactions inferred by CellChat
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients who achieved a complete response
+    description: the four trial patients in complete response at the day 30 assessment, and the products infused into them
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with progressive disease
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6h
+    quote: Nonetheless, the antigen presentation signals between NK cells and monocytes are substantially enhanced in patients with CR (Fig.
+- claim_id: PMC12122374.c36
+  subject:
+    kind: other
+    label: residual donor CAR-NK cells, identified as XIST-positive cells
+    description: female donor cells distinguished from the male recipients' cells by XIST expression
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients who achieved a complete response
+    description: the four trial patients in complete response at the day 30 assessment, and the products infused into them
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: the one patient with progressive disease in the pair
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12122374.e11
+  rests_on: text
+  notes: One pair of samples only, patients CR3 and PD2, which the authors state as the limit of this observation.
+  locator:
+    section: Results
+    figure_or_table: Extended Data Figure 9c, Extended Data Figure 9d
+    quote: It appeared that the number and proportion of CAR-NK products in the patient with CR were higher than those in PD (Extended Data Fig.
