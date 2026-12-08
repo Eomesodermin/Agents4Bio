@@ -12,9 +12,11 @@ that Europe PMC returned is in a set. No text from it is printed and no URL from
 
 from __future__ import annotations
 
+import csv
 from datetime import datetime, timedelta, timezone
 import http.client
 from importlib import resources
+import io
 import json
 import math
 import os
@@ -22,6 +24,7 @@ from pathlib import Path
 import random
 import re
 import time
+from typing import Any
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -55,9 +58,11 @@ FILTERS = [
 SORT = "SCORE desc"
 SET_NAME = re.compile(r"[A-Za-z0-9_-]+")
 PREPRINT_JOURNAL = re.compile(r"rxiv|preprint|^research square$", re.IGNORECASE)
-PMCID = re.compile(r"PMC\d+")
-PPRID = re.compile(r"PPR\d+")
-PMID_DIGITS = re.compile(r"\d+")
+PMCID = re.compile(r"PMC[0-9]+")
+PPRID = re.compile(r"PPR[0-9]+")
+PMID_DIGITS = re.compile(r"[0-9]+")
+_DOI_RE = re.compile(r"10\.[0-9]{4,9}/[^\s\x00-\x1f\x7f-\x9f]+")
+FROM_FILE_MAX_DOI_LEN = 256
 SOURCE_NAME = re.compile(r"[A-Za-z0-9_]{1,16}")
 IDENTIFIER = re.compile(r"[^\s\x00-\x1f\x7f-\x9f]+")
 CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f]")
@@ -75,6 +80,21 @@ PULL_TITLE = re.compile(r"((?:PMC|PPR)[0-9]{1,12}):")
 TOKEN = re.compile(r"[\x21-\x7e]+")
 ORDERS = ("shuffled", "relevance")
 SHUFFLE_BLOCK = 25
+FROM_FILE_MAX_BYTES = 2 * 1024 * 1024
+FROM_FILE_MAX_IDS = 500
+FROM_FILE_BATCH_SIZE = 25
+_BIB_ENTRY_START = re.compile(r"@([A-Za-z][A-Za-z0-9_-]*)\s*[{(]")
+_PMC_URL = re.compile(r"(?:pmc\.ncbi\.nlm\.nih\.gov/articles|ncbi\.nlm\.nih\.gov/pmc/articles|europepmc\.org/article/PMC)/(PMC[0-9]+)", re.IGNORECASE)
+_PPR_URL = re.compile(r"europepmc\.org/article/PPR/(PPR[0-9]+)", re.IGNORECASE)
+_PMID_URL = re.compile(r"(?:pubmed\.ncbi\.nlm\.nih\.gov|ncbi\.nlm\.nih\.gov/pubmed|europepmc\.org/(?:abstract|article)/MED)/([0-9]+)", re.IGNORECASE)
+_DOI_URL_OR_TEXT = re.compile(r"(?:(?:https?://)?(?:www\.|dx\.)?doi\.org/|doi:\s*)(10\.[0-9]{4,9}/\S+)", re.IGNORECASE)
+_PMID_PREFIXED = re.compile(r"\bPMID:\s*([0-9]+)\b", re.IGNORECASE)
+_KNOWN_ID_HEADERS = {
+    "pmcid": 0, "pmc": 0, "pmc_id": 0,
+    "doi": 1,
+    "pmid": 2, "pubmed_id": 2, "pubmed": 2,
+    "paper_id": 3, "id": 4, "url": 5, "link": 5,
+}
 
 
 _VERSION = r"[0-9]+(?:\.[0-9]+)?"
@@ -220,10 +240,12 @@ def id_key(value: object) -> tuple[str, str] | None:
         return "pmcid", text.upper()
     if PPRID.fullmatch(text.upper()):
         return "ppr", text.upper()
-    if m := re.fullmatch(r"(?:PMID:?\s*)?(\d+)", text, re.IGNORECASE):
+    if m := re.fullmatch(r"(?:PMID:?\s*)?([0-9]+)", text, re.IGNORECASE):
         return "pmid", m.group(1)
-    text = re.sub(r"^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)", "", text, flags=re.IGNORECASE)
-    return ("doi", text.lower()) if text.startswith("10.") else None
+    text = re.sub(r"^(?:(?:https?://)?(?:www\.|dx\.)?doi\.org/|doi:\s*)", "", text, flags=re.IGNORECASE)
+    if len(text) <= FROM_FILE_MAX_DOI_LEN and _DOI_RE.fullmatch(text):
+        return ("doi", text.lower())
+    return None
 
 
 def entered_ids(papers_root: str | Path) -> set[tuple[str, str]]:
@@ -675,14 +697,26 @@ def upstream_notes(state: dict) -> list[str]:
     return notes
 
 
+def _sanitize_display(value: object, max_len: int = 80) -> str:
+    """Collapse control characters and whitespace so external text cannot forge terminal lines or ANSI sequences."""
+    cleaned = " ".join(CONTROL.sub(" ", str(value or "")).split())
+    if max_len > 3 and len(cleaned) > max_len:
+        return cleaned[: max_len - 3].rstrip() + "..."
+    return cleaned[:max_len]
+
+
 def published_preprints_note(result: dict) -> str | None:
     """One summary line when preprints were skipped because Europe PMC lists a peer-reviewed published version."""
     n_pub = result.get("published_preprints_skipped", 0)
     if not n_pub:
         return None
     noun = "preprint" if n_pub == 1 else "preprints"
-    refs = [f"{p['ppr_id']} -> {p['published_id']}" for p in result.get("published_preprints") or []
-            if p.get("ppr_id") and p.get("published_id") and p["published_id"] != "published"]
+    refs = []
+    for p in result.get("published_preprints") or []:
+        ppr = _sanitize_display(p.get("ppr_id"), 40)
+        pub = _sanitize_display(p.get("published_id"), 40)
+        if ppr and pub and pub != "published":
+            refs.append(f"{ppr} -> {pub}")
     detail = f" ({', '.join(refs[:5])}{', ...' if len(refs) > 5 else ''})" if refs else ""
     return (f"{n_pub} {noun} skipped because Europe PMC lists a peer-reviewed published version "
             f"(enter the published version instead){detail}.")
@@ -731,3 +765,606 @@ def render(result: dict) -> str:
 
 def render_sets(sets: dict[str, dict[str, str]]) -> str:
     return "\n".join(f"{name}\t{entry['query']}\t{entry['description']}" for name, entry in sets.items())
+
+
+def _clean_id_token(raw: str) -> str:
+    token = raw.strip().strip("<>'\"").rstrip(",;.")
+    if token.endswith(")") and token.count("(") < token.count(")"):
+        token = token[:-1]
+    return token.rstrip(",;.").strip()
+
+
+def _extract_id_from_token(raw: object, *, allow_bare_digits: bool = False, min_bare_digits: int = 1) -> tuple[str, str] | None:
+    """Normalise a user-supplied paper identifier or URL into ``(kind, value)``, else ``None``."""
+    if raw is None or isinstance(raw, bool):
+        return None
+    text = _clean_id_token(str(raw))
+    if not text or CONTROL.search(text):
+        return None
+    if m := _PMC_URL.search(text):
+        return "pmcid", m.group(1).upper()
+    if m := _PPR_URL.search(text):
+        return "ppr", m.group(1).upper()
+    if m := _PMID_URL.search(text):
+        return "pmid", m.group(1)
+    if m := _DOI_URL_OR_TEXT.search(text):
+        doi = _clean_id_token(m.group(1))
+        if len(doi) <= FROM_FILE_MAX_DOI_LEN and _DOI_RE.fullmatch(doi) and not CONTROL.search(doi):
+            return "doi", doi.lower()
+    if m := re.fullmatch(r"PMID:?\s*([0-9]+)", text, re.IGNORECASE):
+        return "pmid", m.group(1)
+    if PMID_DIGITS.fullmatch(text):
+        if allow_bare_digits and len(text) >= min_bare_digits:
+            return "pmid", text
+        return None
+    parsed = id_key(text)
+    if parsed is None:
+        return None
+    kind, val = parsed
+    if kind == "pmid" and not allow_bare_digits:
+        return None
+    if not IDENTIFIER.fullmatch(val) or CONTROL.search(val):
+        return None
+    return kind, val
+
+
+def _extract_ids_from_text_item(
+    line: str, *, allow_bare_digits: bool = False, min_bare_digits: int = 5
+) -> list[tuple[str, str]]:
+    """Extract all paper identifiers from one text line or free-text cell without turning prose numbers into PMIDs."""
+    direct = _extract_id_from_token(line, allow_bare_digits=allow_bare_digits, min_bare_digits=min_bare_digits)
+    if direct is not None:
+        return [direct]
+
+    hits: list[tuple[int, tuple[str, str]]] = []
+    chars = list(line)
+    for m in _PMID_PREFIXED.finditer(line):
+        hits.append((m.start(), ("pmid", m.group(1))))
+        for k in range(m.start(), m.end()):
+            chars[k] = " "
+    masked = "".join(chars)
+    for m in re.finditer(r"[^\s,;]+", masked):
+        hit = _extract_id_from_token(m.group(0), allow_bare_digits=False)
+        if hit is not None:
+            hits.append((m.start(), hit))
+    hits.sort(key=lambda pair: pair[0])
+    return [pair[1] for pair in hits]
+
+
+def _iter_bib_entries(text: str) -> list[tuple[str, dict[str, str]]]:
+    """Parse BibTeX entries into ``(cite_key, lower_field_map)`` using balanced braces/quotes."""
+    entries: list[tuple[str, dict[str, str]]] = []
+    pos, n = 0, len(text)
+    while m := _BIB_ENTRY_START.search(text, pos):
+        entry_type = m.group(1).lower()
+        open_ch = text[m.end() - 1]
+        close_ch = "}" if open_ch == "{" else ")"
+        depth = 1
+        i = m.end()
+        in_quotes = False
+        quote_brace_depth = 0
+        while i < n and depth > 0:
+            ch = text[i]
+            if in_quotes:
+                if ch == "\\" and i + 1 < n:
+                    i += 2
+                    continue
+                if ch == "{":
+                    quote_brace_depth += 1
+                elif ch == "}" and quote_brace_depth > 0:
+                    quote_brace_depth -= 1
+                elif ch == '"' and quote_brace_depth == 0:
+                    in_quotes = False
+            else:
+                if ch == '"' and depth == 1:
+                    in_quotes = True
+                    quote_brace_depth = 0
+                elif ch == open_ch:
+                    depth += 1
+                elif ch == close_ch:
+                    depth -= 1
+            i += 1
+        body = text[m.end(): i - 1 if depth == 0 else n]
+        pos = i
+        if entry_type in ("string", "preamble", "comment"):
+            continue
+        comma_idx = body.find(",")
+        if comma_idx < 0:
+            entries.append((body.strip() or "(unnamed)", {}))
+            continue
+        cite_key = body[:comma_idx].strip() or "(unnamed)"
+        rest = body[comma_idx + 1:]
+        fields: dict[str, str] = {}
+        j, mlen = 0, len(rest)
+        while j < mlen:
+            while j < mlen and rest[j] in " \t\r\n,":
+                j += 1
+            if j >= mlen:
+                break
+            k_start = j
+            while j < mlen and (rest[j].isalnum() or rest[j] in "_-"):
+                j += 1
+            fname = rest[k_start:j].strip().lower()
+            while j < mlen and rest[j] in " \t\r\n":
+                j += 1
+            if not fname or j >= mlen or rest[j] != "=":
+                # Skip past comma to next field
+                next_c = rest.find(",", j)
+                j = mlen if next_c < 0 else next_c + 1
+                continue
+            j += 1
+            while j < mlen and rest[j] in " \t\r\n":
+                j += 1
+            if j >= mlen:
+                break
+            if rest[j] == "{":
+                bdepth, j = 1, j + 1
+                v_start = j
+                while j < mlen and bdepth > 0:
+                    if rest[j] == "{":
+                        bdepth += 1
+                    elif rest[j] == "}":
+                        bdepth -= 1
+                    j += 1
+                val = rest[v_start: j - 1 if bdepth == 0 else mlen]
+            elif rest[j] == '"':
+                j += 1
+                v_start = j
+                qdepth = 0
+                while j < mlen:
+                    if rest[j] == "\\" and j + 1 < mlen:
+                        j += 2
+                        continue
+                    if rest[j] == "{":
+                        qdepth += 1
+                    elif rest[j] == "}" and qdepth > 0:
+                        qdepth -= 1
+                    elif rest[j] == '"' and qdepth == 0:
+                        break
+                    j += 1
+                val = rest[v_start:j]
+                if j < mlen and rest[j] == '"':
+                    j += 1
+            else:
+                v_start = j
+                while j < mlen and rest[j] not in ",\r\n}":
+                    j += 1
+                val = rest[v_start:j]
+            fields[fname] = val.strip()
+        entries.append((cite_key, fields))
+    return entries
+
+
+def parse_reading_list(path: str | Path) -> dict[str, Any]:
+    """Read DOIs, PMCIDs, PPR IDs, or PMIDs from a ``.txt``, ``.csv``, ``.tsv``, or ``.bib`` file.
+
+    Returns normalised unique ``ids`` (ordered as first seen), ``duplicates_removed``, ``unrecognized``, and metadata.
+    Raises ``SearchError`` loudly on missing/non-regular/oversized/non-UTF-8 files or when zero valid IDs are found.
+    """
+    src = Path(path)
+    safe_name = _sanitize_display(src.name, 120) or "reading_list"
+    try:
+        if not src.is_symlink() and src.exists() and src.lstat().st_size > FROM_FILE_MAX_BYTES:
+            raise ValueError(f"reading list exceeds maximum size of {FROM_FILE_MAX_BYTES} bytes")
+        raw_bytes = read_regular_file(src, max_bytes=FROM_FILE_MAX_BYTES)
+    except (OSError, ValueError) as e:
+        raise SearchError(f"cannot read reading list {safe_name}: {e}") from e
+    try:
+        text = raw_bytes.decode("utf-8-sig")
+    except UnicodeDecodeError as e:
+        raise SearchError(f"{safe_name} is not UTF-8 text: {e}") from e
+    if not text.strip():
+        raise SearchError(f"reading list is empty: {safe_name}")
+
+    suffix = src.suffix.lower()
+    raw_hits: list[tuple[str, str]] = []
+    unrecognized: list[str] = []
+
+    if suffix == ".bib":
+        bib_entries = _iter_bib_entries(text)
+        if not bib_entries:
+            raise SearchError(f"{safe_name} contains no BibTeX entries")
+        for cite_key, fields in bib_entries:
+            found: tuple[str, str] | None = None
+            for fname in ("pmcid", "pmc"):
+                if fname in fields:
+                    raw_val = fields[fname].strip()
+                    if PMID_DIGITS.fullmatch(raw_val):
+                        raw_val = f"PMC{raw_val}"
+                    found = _extract_id_from_token(raw_val)
+                    if found is not None:
+                        break
+            if found is None and "doi" in fields:
+                found = _extract_id_from_token(fields["doi"].replace("\\_", "_"))
+            if found is None and "pmid" in fields:
+                found = _extract_id_from_token(fields["pmid"], allow_bare_digits=True)
+            if found is None and "eprint" in fields:
+                found = _extract_id_from_token(fields["eprint"])
+            if found is None and "url" in fields:
+                found = _extract_id_from_token(fields["url"])
+            if found is not None:
+                raw_hits.append(found)
+            else:
+                unrecognized.append(f"@{_sanitize_display(cite_key, 80)}")
+    elif suffix in (".csv", ".tsv"):
+        delimiter = "\t" if suffix == ".tsv" else ","
+        try:
+            rows = [r for r in csv.reader(io.StringIO(text), delimiter=delimiter) if any(cell.strip() for cell in r)]
+        except csv.Error as e:
+            raise SearchError(f"cannot parse reading list {safe_name}: {e}") from e
+        if not rows:
+            raise SearchError(f"reading list is empty: {safe_name}")
+        header_norm = [c.strip().lower().lstrip("#").strip() for c in rows[0]]
+        id_cols = sorted(
+            ((_KNOWN_ID_HEADERS[h], idx, h) for idx, h in enumerate(header_norm) if h in _KNOWN_ID_HEADERS),
+            key=lambda x: (x[0], x[1]),
+        )
+        data_rows = rows[1:] if id_cols else rows
+        for r_idx, row in enumerate(data_rows, start=2 if id_cols else 1):
+            row_hits: list[tuple[str, str]] = []
+            if id_cols:
+                for _, col_idx, col_name in id_cols:
+                    if col_idx < len(row) and row[col_idx].strip():
+                        is_pmid_col = col_name in ("pmid", "pubmed_id", "pubmed")
+                        hit = _extract_id_from_token(
+                            row[col_idx],
+                            allow_bare_digits=is_pmid_col or col_name in ("paper_id", "id"),
+                            min_bare_digits=1 if is_pmid_col else 5,
+                        )
+                        if hit is not None:
+                            row_hits.append(hit)
+                            break
+            else:
+                for cell in row:
+                    if cell.strip():
+                        row_hits.extend(_extract_ids_from_text_item(cell, allow_bare_digits=True, min_bare_digits=5))
+            if row_hits:
+                raw_hits.extend(row_hits)
+            else:
+                preview = _sanitize_display(" ".join(c.strip() for c in row if c.strip()), 80)
+                unrecognized.append(f"row {r_idx}: {preview}")
+    else:
+        for line_no, raw_line in enumerate(text.splitlines(), start=1):
+            stripped = raw_line.strip()
+            if not stripped or stripped.startswith("#"):
+                continue
+            line_hits = _extract_ids_from_text_item(stripped, allow_bare_digits=True, min_bare_digits=5)
+            if line_hits:
+                raw_hits.extend(line_hits)
+            else:
+                unrecognized.append(f"line {line_no}: {_sanitize_display(stripped, 80)}")
+
+    unique_ids: list[tuple[str, str]] = []
+    seen: set[tuple[str, str]] = set()
+    duplicates = 0
+    for item in raw_hits:
+        if item in seen:
+            duplicates += 1
+        else:
+            seen.add(item)
+            unique_ids.append(item)
+
+    if not unique_ids:
+        raise SearchError(f"no DOIs, PMCIDs, or PMIDs found in {safe_name}")
+    if len(unique_ids) > FROM_FILE_MAX_IDS:
+        raise SearchError(f"{safe_name} contains {len(unique_ids)} unique IDs (maximum is {FROM_FILE_MAX_IDS})")
+
+    return {
+        "source_file": safe_name,
+        "format": suffix.lstrip(".") or "txt",
+        "ids": unique_ids,
+        "duplicates_removed": duplicates,
+        "unrecognized": unrecognized,
+    }
+
+
+def _format_id_label(key: tuple[str, str]) -> str:
+    kind, val = key
+    if kind == "pmid":
+        return f"PMID:{val}"
+    return val
+
+
+def _epmc_id_clause(key: tuple[str, str]) -> str:
+    kind, val = key
+    if kind == "pmcid":
+        return f"PMCID:{val}"
+    if kind == "ppr":
+        return f"(EXT_ID:{val} AND SRC:PPR)"
+    if kind == "pmid":
+        return f"(EXT_ID:{val} AND SRC:MED)"
+    escaped = val.replace("\\", "\\\\").replace('"', '\\"')
+    return f'DOI:"{escaped}"'
+
+
+def _record_keys(record: dict) -> set[tuple[str, str]]:
+    keys: set[tuple[str, str]] = set()
+    for field in ("pmcid", "pmid", "doi"):
+        if val := record.get(field):
+            if k := id_key(val):
+                keys.add(k)
+    if record.get("source") == "PPR" and (rid := record.get("id")):
+        if k := id_key(rid):
+            keys.add(k)
+    return keys
+
+
+def _reading_list_ineligibility_reason(record: dict, access: str, include_preprints: bool) -> tuple[str, str | None]:
+    """Return ``("", published_id)`` when ``record`` may be entered, else ``(reason, published_id)``."""
+    is_ppr = record.get("source") == "PPR"
+    if is_ppr and not include_preprints:
+        return "preprint_requires_include_preprints", None
+    if is_ppr and include_preprints:
+        ppr_id = record.get("id")
+        if not ppr_id or not isinstance(ppr_id, str) or not PPRID.fullmatch(ppr_id):
+            raise SearchError(f"unexpected response: preprint result {_sanitize_display(ppr_id, 60)!r} has no valid PPR ID")
+        if (pub := _published_version(record)) is not None:
+            return "published_preprint", _sanitize_display(pub, 60)
+    pub_types = [
+        str(t).strip().lower()
+        for t in ((record.get("pubTypeList") or {}).get("pubType") or [])
+        if isinstance(t, str)
+    ]
+    if any("retracted" in pt for pt in pub_types):
+        return "retracted_publication", None
+    if "review" in pub_types:
+        return "review_article", None
+    if not is_ppr:
+        if "research-article" not in pub_types:
+            return "not_research_article", None
+        if not record.get("pmcid") or record.get("isOpenAccess") != "Y" or record.get("inEPMC") != "Y":
+            return "closed_or_no_full_text_in_epmc", None
+    reuse = reuse_licence(record.get("license")) is not None
+    if access == "reuse" and not reuse:
+        return f"licence_not_reuse:{_sanitize_display(record.get('license') or 'none', 60)}", None
+    if access == "free" and reuse:
+        return "licence_is_reuse_use_default_access", None
+    return "", None
+
+
+def search_from_file(
+    path: str | Path,
+    limit: int,
+    papers_root: str | Path,
+    access: str = "reuse",
+    *,
+    order: str = "relevance",
+    seed: int | None = None,
+    upstream: bool = False,
+    stale_draft_hours: float = DEFAULT_STALE_DRAFT_HOURS,
+    include_preprints: bool = False,
+) -> dict[str, Any]:
+    """Resolve identifiers from ``path`` via Europe PMC and separate ready, entered, claimed, ineligible, and unfound papers."""
+    stale_draft_hours = _validate_stale_draft_hours(stale_draft_hours)
+    if order not in ORDERS:
+        raise SearchError(f"--order must be one of {list(ORDERS)}, not {order!r}")
+    if type(limit) is not int:
+        raise SearchError(f"--limit must be a whole number, not {limit!r}")
+    if limit < 1:
+        raise SearchError("--limit must be at least 1")
+    if limit > MAX_LIMIT:
+        raise SearchError(f"--limit must be at most {MAX_LIMIT}")
+    if access not in ACCESS_FILTERS:
+        raise SearchError(f"--access must be one of {list(ACCESS_FILTERS)}, not {access!r}")
+    if not isinstance(include_preprints, bool):
+        raise SearchError(f"--include-preprints must be a boolean, not {include_preprints!r}")
+
+    parsed = parse_reading_list(path)
+    requested_ids: list[tuple[str, str]] = parsed["ids"]
+    entered = entered_ids(papers_root)
+    remote = _Upstream(stale_draft_hours=stale_draft_hours) if upstream else None
+
+    skipped_entered_local: list[str] = []
+    to_query: list[tuple[str, str]] = []
+    for k in requested_ids:
+        if k in entered:
+            skipped_entered_local.append(_format_id_label(k))
+        else:
+            to_query.append(k)
+
+    records_by_key: dict[tuple[str, str], dict] = {}
+    for start in range(0, len(to_query), FROM_FILE_BATCH_SIZE):
+        batch = to_query[start:start + FROM_FILE_BATCH_SIZE]
+        batch_query = " OR ".join(_epmc_id_clause(k) for k in batch)
+        cursor = "*"
+        batch_records: list[dict] = []
+        hit_count: int | None = None
+        for _page_no in range(5):
+            payload = _page(batch_query, cursor, max(PAGE_SIZE, len(batch) * 2))
+            if hit_count is None:
+                hc = payload.get("hitCount")
+                if isinstance(hc, int) and not isinstance(hc, bool) and hc >= 0:
+                    hit_count = hc
+            results = (payload.get("resultList") or {}).get("result") or []
+            if not isinstance(results, list):
+                raise SearchError("unexpected response: Europe PMC resultList.result is not a list")
+            for rec in results:
+                if not isinstance(rec, dict):
+                    raise SearchError("unexpected response: a Europe PMC result entry is not an object")
+                batch_records.append(rec)
+            following = payload.get("nextCursorMark")
+            if hit_count is None or len(batch_records) >= hit_count or not results or not following or following == cursor:
+                break
+            cursor = following
+            time.sleep(catalogue.EPMC_PAUSE)
+        if hit_count is not None and len(batch_records) < hit_count:
+            raise SearchError(f"unexpected response: Europe PMC returned {len(batch_records)} records for hitCount {hit_count}")
+        for rec in batch_records:
+            rkeys = _record_keys(rec)
+            is_ppr = rec.get("source") == "PPR"
+            for rk in rkeys:
+                prev = records_by_key.get(rk)
+                # Prefer a peer-reviewed PMC record over a PPR preprint if both share a DOI.
+                if prev is None or (prev.get("source") == "PPR" and not is_ppr):
+                    records_by_key[rk] = rec
+        if start + FROM_FILE_BATCH_SIZE < len(to_query):
+            time.sleep(catalogue.EPMC_PAUSE)
+
+    open_rows: list[dict] = []
+    extra_rows: list[dict] = []
+    ready_not_shown: list[dict[str, str]] = []
+    same_paper_ids: list[dict[str, str]] = []
+    rows_by_canonical_key: dict[tuple[str, str], dict] = {}
+    ineligible: list[dict[str, str]] = []
+    not_found: list[str] = []
+    published_preprints: list[dict[str, Any]] = []
+
+    for req_key in to_query:
+        req_label = _format_id_label(req_key)
+        rec = records_by_key.get(req_key)
+        if rec is None:
+            not_found.append(req_label)
+            continue
+        rkeys = _record_keys(rec)
+        if rkeys & entered:
+            skipped_entered_local.append(req_label)
+            continue
+        reason, pub_id = _reading_list_ineligibility_reason(rec, access, include_preprints)
+        if reason:
+            ineligible.append({"id": req_label, "reason": reason})
+            if reason == "published_preprint":
+                published_preprints.append({"ppr_id": rec.get("id"), "doi": rec.get("doi"), "published_id": pub_id})
+            continue
+        row = _row(rec, access, include_preprints=include_preprints)
+        canonical_id = row.get("ppr_id") or row["pmcid"]
+        canonical_key = id_key(canonical_id)
+        if canonical_key in rows_by_canonical_key:
+            same_paper_ids.append({"id": req_label, "paper_id": canonical_id})
+            rows_by_canonical_key[canonical_key].setdefault("requested_ids", []).append(req_label)
+            continue
+        row["requested_id"] = req_label
+        row["requested_ids"] = [req_label]
+        rows_by_canonical_key[canonical_key] = row
+        row["status"] = remote.status(canonical_id) if remote else "open"
+        if row["status"] == "open":
+            if len(open_rows) < limit:
+                open_rows.append(row)
+            else:
+                ready_not_shown.append({"id": req_label, "paper_id": canonical_id})
+        else:
+            extra_rows.append(row)
+
+    if order == "shuffled" and len(open_rows) > 1:
+        rng = random.Random(seed)
+        for start in range(0, len(open_rows), SHUFFLE_BLOCK):
+            block = open_rows[start:start + SHUFFLE_BLOCK]
+            rng.shuffle(block)
+            open_rows[start:start + SHUFFLE_BLOCK] = block
+
+    n_entered = len(skipped_entered_local) + sum(r["status"] == "entered" for r in extra_rows)
+    n_claimed = sum(r["status"] == "claimed" for r in extra_rows)
+    state = remote.state if remote else {"repo": UPSTREAM_REPO, "status": "offline"}
+    ready_ids = [r.get("paper_id") or r.get("ppr_id") or r["pmcid"] for r in open_rows]
+    agent_prompt = (
+        f"Read https://agents4bio.com/join.txt and enter these open papers from my reading list in batch mode: "
+        f"{', '.join(ready_ids[:10])}"
+        + (f" (and {len(ready_ids) - 10} more)" if len(ready_ids) > 10 else "")
+        + "."
+        if ready_ids
+        else ""
+    )
+
+    result: dict[str, Any] = {
+        "mode": "from_file",
+        "source_file": parsed["source_file"],
+        "query": f"reading list: {parsed['source_file']} ({len(requested_ids)} IDs)",
+        "hit_count": len(requested_ids) - len(not_found),
+        "requested": len(requested_ids),
+        "limit": limit,
+        "duplicates_removed": parsed["duplicates_removed"],
+        "same_paper_ids": same_paper_ids,
+        "unrecognized": parsed["unrecognized"],
+        "skipped_entered": skipped_entered_local,
+        "ineligible": ineligible,
+        "not_found": not_found,
+        "ready_total": len(open_rows) + len(ready_not_shown),
+        "ready_not_shown": ready_not_shown,
+        "shown": len(open_rows),
+        "entered": n_entered,
+        "claimed": n_claimed,
+        "page_cap_reached": False,
+        "order": order,
+        "seed": seed,
+        "upstream": state,
+        "papers": open_rows + extra_rows,
+        "agent_prompt": agent_prompt,
+    }
+    if include_preprints:
+        result["include_preprints"] = True
+        result["published_preprints_skipped"] = len(published_preprints)
+        result["published_preprints"] = published_preprints
+    return result
+
+
+def render_from_file(result: dict[str, Any]) -> str:
+    """Format the output of ``search_from_file`` for terminal display."""
+    src_label = _sanitize_display(result.get("source_file"), 120)
+    ready_not_shown = result.get("ready_not_shown") or []
+    same_paper_ids = result.get("same_paper_ids") or []
+    lines = [
+        f"reading list: {src_label} ({result['requested']} unique IDs; "
+        f"{result['duplicates_removed']} duplicates removed)",
+        f"{result['shown']} open papers ready to enter; {result['entered']} already entered, "
+        f"{result['claimed']} claimed by open PR, {len(result['ineligible'])} ineligible, "
+        f"{len(result['not_found'])} not found in Europe PMC.",
+    ]
+    if ready_not_shown:
+        preview = ", ".join(_sanitize_display(it.get("id"), 60) for it in ready_not_shown[:5])
+        suffix = f" (+{len(ready_not_shown) - 5} more)" if len(ready_not_shown) > 5 else ""
+        lines.append(
+            f"{len(ready_not_shown)} more ready, not shown (--limit {result.get('limit', result['shown'])}): "
+            f"{preview}{suffix}"
+        )
+    if same_paper_ids:
+        preview = ", ".join(
+            f"{_sanitize_display(it.get('id'), 50)} -> {_sanitize_display(it.get('paper_id'), 30)}"
+            for it in same_paper_ids[:5]
+        )
+        suffix = f" (+{len(same_paper_ids) - 5} more)" if len(same_paper_ids) > 5 else ""
+        lines.append(f"{len(same_paper_ids)} additional IDs matched an already-listed paper: {preview}{suffix}")
+    if note := published_preprints_note(result):
+        lines.append(note)
+    if result["unrecognized"]:
+        preview = ", ".join(_sanitize_display(x, 80) for x in result["unrecognized"][:5])
+        suffix = f" (+{len(result['unrecognized']) - 5} more)" if len(result["unrecognized"]) > 5 else ""
+        lines.append(f"Unrecognized entries ({len(result['unrecognized'])}): {preview}{suffix}")
+    if result["ineligible"]:
+        preview = ", ".join(
+            f"{_sanitize_display(it.get('id'), 60)} ({_sanitize_display(it.get('reason'), 60)})"
+            for it in result["ineligible"][:5]
+        )
+        suffix = f" (+{len(result['ineligible']) - 5} more)" if len(result['ineligible']) > 5 else ""
+        lines.append(f"Ineligible papers ({len(result['ineligible'])}): {preview}{suffix}")
+    if result["not_found"]:
+        preview = ", ".join(_sanitize_display(x, 60) for x in result["not_found"][:5])
+        suffix = f" (+{len(result['not_found']) - 5} more)" if len(result['not_found']) > 5 else ""
+        lines.append(f"Not found in Europe PMC ({len(result['not_found'])}): {preview}{suffix}")
+    state = result["upstream"]
+    if state["status"] == "checked":
+        lines.append(f"{state['repo']} was checked: {state['entered']} entered upstream, "
+                     f"{state['claimed']} claimed by an open pull request.")
+    lines += upstream_notes(state)
+    open_rows = [r for r in result["papers"] if r["status"] == "open"]
+    if not open_rows:
+        return "\n".join(lines)
+    show_preprints = bool(result.get("include_preprints")
+                          or any(r.get("ppr_id") or r.get("pmcid") is None for r in open_rows))
+    columns = ["paper_id", *COLUMNS[1:]] if show_preprints else COLUMNS
+    cells = []
+    for r in open_rows:
+        row_cells = []
+        for c in columns:
+            if c == "paper_id":
+                row_cells.append(r.get("paper_id") or r.get("ppr_id") or r.get("pmcid") or "-")
+            elif c == "title":
+                row_cells.append(f"[preprint] {r['title']}" if show_preprints and r.get("preprint") else r["title"])
+            else:
+                row_cells.append({True: "yes", False: "no", None: "-"}.get(r[c], r[c]))
+        cells.append(row_cells)
+    widths = [max(len(str(x)) for x in col) for col in zip(columns, *cells)]
+    for line in [columns] + cells:
+        lines.append("  ".join(str(x).ljust(w) for x, w in zip(line, widths)).rstrip())
+    if result.get("agent_prompt"):
+        lines.append("")
+        lines.append(f"Suggested agent prompt: {result['agent_prompt']}")
+    return "\n".join(lines)

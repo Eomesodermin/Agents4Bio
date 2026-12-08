@@ -18,7 +18,8 @@ from a4b.ast_guard import lint_adapter_ast
 from a4b.figures import FigureError, FigureRefused, fetch_figures
 from a4b.paper_check_v02 import _Parser
 from a4b.paper_search import (ACCESS_FILTERS, DEFAULT_STALE_DRAFT_HOURS, MAX_LIMIT, ORDERS, UPSTREAM_REPO, SearchError,
-                              load_sets, published_preprints_note, render, render_sets, search, upstream_notes)
+                              load_sets, published_preprints_note, render, render_from_file, render_sets, search,
+                              search_from_file, upstream_notes)
 from a4b.registry import Registry
 from a4b.schema_v02 import id_pattern
 from a4b.verify import generate_verification_pack
@@ -238,6 +239,8 @@ def main(argv: list[str] | None = None) -> int:
     fp_what.add_argument("topic", nargs="?", default=None, help="topic words, in Europe PMC search syntax")
     fp_what.add_argument("--set", default=None, metavar="NAME", help="run the query of a priority set")
     fp_what.add_argument("--list-sets", action="store_true", help="list the priority sets and stop")
+    fp_what.add_argument("--from-file", default=None, metavar="PATH",
+                         help="read DOIs, PMCIDs, or PMIDs from a .txt, .csv, .tsv, or .bib reading list")
     p_fp.add_argument("--limit", type=int, default=25,
                       help=f"open papers to show, 1 to {MAX_LIMIT}; papers already entered are skipped and do not count")
     p_fp.add_argument("--access", choices=list(ACCESS_FILTERS), default="reuse",
@@ -590,15 +593,21 @@ def _dispatch(args: argparse.Namespace) -> int:
                 sets = load_sets()
                 print(json.dumps(sets, indent=2) if args.json else render_sets(sets))
                 return 0
-            topic = args.topic
-            if args.set is not None:
-                sets = load_sets()
-                if args.set not in sets:
-                    raise SearchError(f"no priority set named {args.set!r}; known sets: {sorted(sets)}")
-                topic = sets[args.set]["query"]
-            result = search(topic, args.limit, args.papers_root, args.access, order=args.order, seed=args.seed,
-                            upstream=not args.offline, stale_draft_hours=args.stale_draft_hours,
-                            include_preprints=args.include_preprints)
+            if args.from_file is not None:
+                result = search_from_file(args.from_file, args.limit, args.papers_root, args.access, order=args.order,
+                                          seed=args.seed, upstream=not args.offline,
+                                          stale_draft_hours=args.stale_draft_hours,
+                                          include_preprints=args.include_preprints)
+            else:
+                topic = args.topic
+                if args.set is not None:
+                    sets = load_sets()
+                    if args.set not in sets:
+                        raise SearchError(f"no priority set named {args.set!r}; known sets: {sorted(sets)}")
+                    topic = sets[args.set]["query"]
+                result = search(topic, args.limit, args.papers_root, args.access, order=args.order, seed=args.seed,
+                                upstream=not args.offline, stale_draft_hours=args.stale_draft_hours,
+                                include_preprints=args.include_preprints)
         except SearchError as e:
             print(f"find-papers failed: {e}", file=sys.stderr)
             return 2
@@ -606,7 +615,10 @@ def _dispatch(args: argparse.Namespace) -> int:
             print(f"find-papers: {note}", file=sys.stderr)
         if pub_note := published_preprints_note(result):
             print(f"find-papers: {pub_note}", file=sys.stderr)
-        print(json.dumps(result, indent=2) if args.json else render(result))
+        output = json.dumps(result, indent=2) if args.json else (
+            render_from_file(result) if result.get("mode") == "from_file" else render(result)
+        )
+        print(output)
         return 0
 
     if args.cmd in ("next", "beat", "release"):

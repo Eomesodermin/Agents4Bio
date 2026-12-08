@@ -42,17 +42,23 @@ def strictest(layers) -> str:
     return max(layers, key=STRICTNESS.index)
 
 
-def read_regular_file(path: str | Path) -> bytes:
-    """Read a file, refusing a symlink or anything that is not a regular file."""
+def read_regular_file(path: str | Path, *, max_bytes: int | None = None) -> bytes:
+    """Read a file, refusing a symlink, FIFO/device, or anything above max_bytes."""
     path = Path(path)
     if path.is_symlink():
         raise ValueError(f"{path} is a symlink; refused")
-    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    flags = os.O_RDONLY | os.O_NOFOLLOW | getattr(os, "O_NONBLOCK", 0)
+    fd = os.open(path, flags)
     try:
         if not stat.S_ISREG(os.fstat(fd).st_mode):
             raise ValueError(f"{path} is not a regular file; refused")
         with os.fdopen(fd, "rb", closefd=False) as f:
-            return f.read()
+            if max_bytes is None:
+                return f.read()
+            data = f.read(max_bytes + 1)
+            if len(data) > max_bytes:
+                raise ValueError(f"{path} exceeds maximum size of {max_bytes} bytes")
+            return data
     finally:
         os.close(fd)
 

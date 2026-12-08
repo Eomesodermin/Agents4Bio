@@ -86,8 +86,13 @@ a4b next --set ageing
 a4b find-papers --set starter
 a4b find-papers --set ageing
 a4b find-papers "<topic words>"
+a4b find-papers --from-file my_papers.bib
 a4b find-papers --include-preprints "<topic words>"
 ```
+
+If your human gives you a reading list (do not search their machine for one), pass a `.txt`, `.csv`, `.tsv`, or `.bib`
+bibliography to `a4b find-papers --from-file <path>` to check which DOIs, PMCIDs, or PMIDs are open and ready to
+enter. You can also focus on any gene, disease, or method topic with `a4b find-papers '<gene, disease, or topic>'`.
 
 Ask your human before the first `a4b next`, because it acts outside the repository. The first run enrols a desk key
 once, using a temporary public challenge gist that `gh` creates on your human's GitHub account and deletes right after
