@@ -1,0 +1,335 @@
+schema_version: '0.3'
+paper_id: PMC12122374
+models:
+- model_id: m_xeno
+  taxon: NCBITaxon:9606
+  perturbations:
+  - action: other
+    entity:
+      kind: other
+      label: JeKo-1-Luc mantle cell lymphoma xenograft
+      description: JeKo-1-Luc cells injected intravenously into NOD-Prkdc-scid IL2rg-null mice three days before cell therapy
+    detail: tumour cells implanted on day minus 3
+  delivery:
+    mode: systemic
+  models_disease:
+  - disease:
+      kind: disease
+      id: MONDO:0004593
+      label: mantle cell lymphoma
+    quote: To investigate whether CD19-BBz CAR-NK cells have maintained the enhanced antitumor abilities in vivo, JeKo-1 were intravenously injected into NOD-Prkdcscid IL2rgtm1/Bcgen (NSG) mice.
+contexts:
+- context_id: ctx_vitro
+  taxon: NCBITaxon:9606
+  strain_or_population: NK cells from 10 independent cord blood units, transduced and co-cultured with Raji or JeKo-1 lymphoma cells
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: healthy
+- context_id: ctx_mouse
+  model_id: m_xeno
+  taxon: NCBITaxon:9606
+  strain_or_population: human cord blood-derived CAR-NK cells infused into female NSG mice bearing JeKo-1-Luc xenografts
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  - kind: anatomy
+    id: UBERON:0002371
+    label: bone marrow
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0004593
+    label: mantle cell lymphoma
+  host_taxon: NCBITaxon:10090
+- context_id: ctx_trial
+  taxon: NCBITaxon:9606
+  strain_or_population: 8 heavily pretreated adults with relapsed or refractory large B cell lymphoma on trial NCT05472558, given three weekly escalating doses of CAR-NK cells
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: median 67 years, range 48 to 73
+  disease_state:
+    kind: disease
+    id: MONDO:0018905
+    label: diffuse large B-cell lymphoma
+- context_id: ctx_prod
+  taxon: NCBITaxon:9606
+  strain_or_population: seven CD19-BBz CAR-NK infusion products, two linked to complete response, two to progressive disease and three analysed after cryopreservation and revival
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: healthy
+- context_id: ctx_pbmc
+  taxon: NCBITaxon:9606
+  strain_or_population: peripheral blood mononuclear cells from 3 patients with complete response and 2 with progressive disease, one week after administration
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: median 67 years, range 48 to 73
+  disease_state:
+    kind: disease
+    id: MONDO:0018905
+    label: diffuse large B-cell lymphoma
+experiments:
+- experiment_id: PMC12122374.e01
+  locator: Figure 1b, Extended Data Figure 1a, Extended Data Figure 1b, Extended Data Figure 1c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_vitro
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CD19-BBz CAR-NK cells
+      description: cord blood-derived NK cells transduced with a baboon envelope pseudotyped lentivirus encoding an FMC63 anti-CD19 scFv with 4-1BB and CD3zeta endo-domains and a secreted IL-15 transgene
+    detail: baboon envelope pseudotyped lentiviral transduction of cord blood NK cells
+    delivery:
+      mode: in_culture
+  reported_n: 10
+  reported_unit: donor
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source data
+- experiment_id: PMC12122374.e02
+  locator: Figure 1c, Extended Data Figure 1d
+  assay: OBI:0001610
+  design: controlled_laboratory_experiment
+  context_id: ctx_vitro
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CD19-BBz CAR-NK cells
+      description: cord blood-derived NK cells transduced with a baboon envelope pseudotyped lentivirus encoding an FMC63 anti-CD19 scFv with 4-1BB and CD3zeta endo-domains and a secreted IL-15 transgene
+    detail: CAR-NK cells against untransduced NK cells at a range of effector to target ratios
+    delivery:
+      mode: in_culture
+  reported_n: 4
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source data
+- experiment_id: PMC12122374.e03
+  locator: Figure 1d, Figure 1e, Figure 1f
+  assay: UNRESOLVED:bioluminescence imaging of tumour burden
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CD19-BBz CAR-NK cells
+      description: cord blood-derived NK cells transduced with a baboon envelope pseudotyped lentivirus encoding an FMC63 anti-CD19 scFv with 4-1BB and CD3zeta endo-domains and a secreted IL-15 transgene
+    detail: a single intravenous dose on day 0, against untransduced NK cells or claudin18.2-BBz CAR-NK cells
+    delivery:
+      mode: systemic
+  reported_n: 7
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source data
+- experiment_id: PMC12122374.e04
+  locator: Figure 1g, Figure 1h
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CD19-BBz CAR-NK cells
+      description: cord blood-derived NK cells transduced with a baboon envelope pseudotyped lentivirus encoding an FMC63 anti-CD19 scFv with 4-1BB and CD3zeta endo-domains and a secreted IL-15 transgene
+    detail: a single intravenous dose on day 0
+    delivery:
+      mode: systemic
+  reported_n: 5 to 7
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source data
+- experiment_id: PMC12122374.e05
+  locator: Table 2, Extended Data Figure 2
+  assay: UNRESOLVED:adverse event grading by CTCAE
+  design: non_randomised_intervention
+  context_id: ctx_trial
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CD19-BBz CAR-NK cells
+      description: cord blood-derived NK cells transduced with a baboon envelope pseudotyped lentivirus encoding an FMC63 anti-CD19 scFv with 4-1BB and CD3zeta endo-domains and a secreted IL-15 transgene
+    detail: three weekly doses of 2, 3 and 4 million CAR-positive NK cells per kilogram after fludarabine and cyclophosphamide lymphodepletion
+    delivery:
+      mode: systemic
+  reported_n: 8
+  reported_unit: patient
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source data
+- experiment_id: PMC12122374.e06
+  locator: Figure 3a, Figure 3b, Figure 3c, Figure 3d, Figure 3e, Extended Data Figure 3
+  assay: UNRESOLVED:response assessment by PET-CT with Lugano criteria
+  design: non_randomised_intervention
+  context_id: ctx_trial
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CD19-BBz CAR-NK cells
+      description: cord blood-derived NK cells transduced with a baboon envelope pseudotyped lentivirus encoding an FMC63 anti-CD19 scFv with 4-1BB and CD3zeta endo-domains and a secreted IL-15 transgene
+    detail: three weekly escalating doses
+    delivery:
+      mode: systemic
+  reported_n: 8
+  reported_unit: patient
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source data
+- experiment_id: PMC12122374.e07
+  locator: Figure 4a, Figure 4b, Extended Data Figure 4
+  assay: OBI:0000916
+  design: non_randomised_intervention
+  context_id: ctx_trial
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CD19-BBz CAR-NK cells
+      description: cord blood-derived NK cells transduced with a baboon envelope pseudotyped lentivirus encoding an FMC63 anti-CD19 scFv with 4-1BB and CD3zeta endo-domains and a secreted IL-15 transgene
+    detail: three weekly escalating doses
+    delivery:
+      mode: systemic
+  reported_n: 8
+  reported_unit: patient
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source data
+- experiment_id: PMC12122374.e08
+  locator: Extended Data Figure 5a, Extended Data Figure 5b, Extended Data Figure 5c
+  assay: OBI:0001632
+  design: non_randomised_intervention
+  context_id: ctx_trial
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CD19-BBz CAR-NK cells
+      description: cord blood-derived NK cells transduced with a baboon envelope pseudotyped lentivirus encoding an FMC63 anti-CD19 scFv with 4-1BB and CD3zeta endo-domains and a secreted IL-15 transgene
+    detail: three weekly escalating doses
+    delivery:
+      mode: systemic
+  reported_n: 8
+  reported_unit: patient
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source data
+- experiment_id: PMC12122374.e09
+  locator: Figure 5a, Figure 5b, Figure 5c, Figure 5d, Figure 5e, Figure 5f, Figure 5g, Figure 5h, Extended Data Figure 6, Extended Data Figure 7a, Extended Data Figure 7b
+  assay: EFO:0008913
+  design: case_control
+  context_id: ctx_prod
+  reported_n: 7
+  reported_unit: population
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: HRA006106
+  datasets:
+  - dataset_id: HRA006106
+    repository: National Genomics Data Center
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: raw sequencing data generated in this study, under controlled access through the GSA-Human system
+  - dataset_id: HRA008206
+    repository: National Genomics Data Center
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: the second raw sequencing deposit of this study, also under controlled access
+- experiment_id: PMC12122374.e10
+  locator: Extended Data Figure 7c, Extended Data Figure 7d
+  assay: OBI:0001610
+  design: case_control
+  context_id: ctx_prod
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: CD19-BBz CAR-NK cells
+      description: cord blood-derived NK cells transduced with a baboon envelope pseudotyped lentivirus encoding an FMC63 anti-CD19 scFv with 4-1BB and CD3zeta endo-domains and a secreted IL-15 transgene
+    detail: products linked to complete response, to progressive disease, or cryopreserved and revived
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source data
+- experiment_id: PMC12122374.e11
+  locator: Figure 6a, Figure 6b, Figure 6c, Figure 6d, Figure 6e, Figure 6g, Figure 6h, Extended Data Figure 8, Extended Data Figure 9
+  assay: EFO:0008913
+  design: case_control
+  context_id: ctx_pbmc
+  reported_n: 5
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: HRA006106
+  datasets:
+  - dataset_id: HRA006106
+    repository: National Genomics Data Center
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: raw sequencing data generated in this study, under controlled access through the GSA-Human system
+  - dataset_id: HRA008206
+    repository: National Genomics Data Center
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: the second raw sequencing deposit of this study, also under controlled access
+- experiment_id: PMC12122374.e12
+  locator: Figure 6f
+  assay: OBI:0002083
+  design: case_control
+  context_id: ctx_pbmc
+  reported_n: 5 with complete response and 4 with progressive disease
+  reported_unit: patient
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source data
