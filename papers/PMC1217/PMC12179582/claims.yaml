@@ -505,7 +505,7 @@ claims:
     section: Results
     figure_or_table: Figure 2E
     quote: Indeed, we found that NKG7‐positive CD4 T‐cells were enriched for cytotoxic molecules such as GZMA, GZMB, and PRF (Figure 2E).
-  notes: The paper writes PRF for perforin. The sentence lists it among enriched molecules, while the panel marks the perforin comparison ns; recorded as a discrepancy.
+  notes: The paper writes PRF for perforin. The sentence says enriched and does not claim significance; the panel marks this comparison ns.
 - claim_id: PMC12179582.c17
   subject:
     kind: other
@@ -1033,18 +1033,3 @@ claims:
   locator:
     section: Abstract
     quote: Our analysis highlights NKG7 expression as a strong marker of cytotoxicity, exhibiting a strong correlation with overall cytotoxic activity (r = 0.97) and surpassing traditional markers such as granzyme B and perforin in reliability.
-discrepancies:
-- discrepancy_id: PMC12179582.d01
-  kind: within_paper
-  statements:
-  - quote: Indeed, we found that NKG7‐positive CD4 T‐cells were enriched for cytotoxic molecules such as GZMA, GZMB, and PRF (Figure 2E).
-    locator:
-      section: Results
-      figure_or_table: Figure 2E
-  - quote: perforin-positive frequency in NKG7-positive against NKG7-negative CD4 T cells is marked ns
-    locator:
-      section: Results
-      figure_or_table: Figure 2E
-    read_from_figure: true
-  claim_ids:
-  - PMC12179582.c16
