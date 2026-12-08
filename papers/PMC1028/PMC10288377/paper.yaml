@@ -1,0 +1,17 @@
+schema_version: "0.3"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC10288377"
+kind: research
+pmid: "37347489"
+pmcid: "PMC10288377"
+doi: "10.1001/jamaoncol.2023.1822"
+title: "Integrating On-Treatment Modified Glasgow Prognostic Score and Imaging to Predict Response and Outcomes in Metastatic Renal Cell Carcinoma"
+year: 2023
+journal: "JAMA oncology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "claude"
