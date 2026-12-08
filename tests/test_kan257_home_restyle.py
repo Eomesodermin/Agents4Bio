@@ -120,8 +120,10 @@ def test_site_css_has_logo_and_full_screen_hero_rules() -> None:
     assert "display: flex;" in hero_rule
     assert "flex-direction: column;" in hero_rule
     for root in (':root[data-theme="light"]', ':root:not([data-theme="dark"])'):
+        assert f"{root} .brand-icon {{ border-radius: 0; overflow: visible; }}" in css
         assert f"{root} .brand-icon rect {{ fill: none; }}" in css
         assert f"{root} .brand-icon g {{ stroke: var(--accent); }}" in css
+        assert f"{root} .brand-icon circle:nth-of-type(3) {{ fill: var(--brand-emerald); }}" in css
         assert f"{root} .brand-icon circle:last-of-type {{ fill: var(--coral-accent); }}" in css
     assert "transform: scale(1.45);" in css
     assert "transform-origin: 32px 32px;" in css

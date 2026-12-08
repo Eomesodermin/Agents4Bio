@@ -177,6 +177,7 @@ STRIKING_SIMPLE_TOKENS = """
   --warn-bg: #F3F5F7;
   --wt-teal: #0F766E;
   --coral-accent: #D95F43;
+  --brand-emerald: #10B981;
   --coral-fg: #B84227;
   --coral-bg: #FDF2EF;
 

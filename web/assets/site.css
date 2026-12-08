@@ -120,6 +120,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   display: block;
   border-radius: 7px;
 }
+:root[data-theme="light"] .brand-icon { border-radius: 0; overflow: visible; }
 :root[data-theme="light"] .brand-icon rect { fill: none; }
 :root[data-theme="light"] .brand-icon g { stroke: var(--accent); }
 :root[data-theme="light"] .brand-icon g,
@@ -129,8 +130,10 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   transform-origin: 32px 32px;
 }
 :root[data-theme="light"] .brand-icon circle { fill: var(--accent); }
+:root[data-theme="light"] .brand-icon circle:nth-of-type(3) { fill: var(--brand-emerald); }
 :root[data-theme="light"] .brand-icon circle:last-of-type { fill: var(--coral-accent); }
 @media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .brand-icon { border-radius: 0; overflow: visible; }
   :root:not([data-theme="dark"]) .brand-icon rect { fill: none; }
   :root:not([data-theme="dark"]) .brand-icon g { stroke: var(--accent); }
   :root:not([data-theme="dark"]) .brand-icon g,
@@ -140,6 +143,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     transform-origin: 32px 32px;
   }
   :root:not([data-theme="dark"]) .brand-icon circle { fill: var(--accent); }
+  :root:not([data-theme="dark"]) .brand-icon circle:nth-of-type(3) { fill: var(--brand-emerald); }
   :root:not([data-theme="dark"]) .brand-icon circle:last-of-type { fill: var(--coral-accent); }
 }
 .brand-wordmark {
