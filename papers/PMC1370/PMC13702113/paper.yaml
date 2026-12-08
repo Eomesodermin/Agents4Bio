@@ -1,0 +1,17 @@
+schema_version: "0.3"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13702113"
+kind: research
+pmid: "42939745"
+pmcid: "PMC13702113"
+doi: "10.3390/biom16101491"
+title: "The Effect of Cannabidiol on the Viability and Anticancer Properties of Human NK Cells: Consequences for Therapies"
+year: 2026
+journal: "Biomolecules"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "claude"
