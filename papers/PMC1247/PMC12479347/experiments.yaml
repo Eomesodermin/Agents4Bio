@@ -1,0 +1,951 @@
+schema_version: '0.3'
+paper_id: PMC12479347
+models:
+- model_id: m_il18
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000039217
+      label: Il18
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_il18r1
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026070
+      label: Il18r1
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_il1r1
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026072
+      label: Il1r1
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_casp1
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000025888
+      label: Casp1
+    detail: mice lacking the catalytic domain of caspase-1
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_cd1d
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000028076
+      label: Cd1d1
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_prf1
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037202
+      label: Prf1
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_gzmb
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000015437
+      label: Gzmb
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_ifngr
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020009
+      label: Ifngr1
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_il18_cdc
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000039217
+      label: Il18
+  delivery:
+    mode: conditional
+    driver:
+      label: Zbtb46-Cre, deleting in conventional dendritic cells
+      cell_type:
+      - kind: cell_type
+        id: CL:0000990
+        label: conventional dendritic cell
+  models_disease: []
+- model_id: m_il18r1_tec
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026070
+      label: Il18r1
+  delivery:
+    mode: conditional
+    driver:
+      label: Foxn1-cre, deleting in thymic epithelial cells
+      cell_type:
+      - kind: cell_type
+        id: CL:0002293
+        label: epithelial cell of thymus
+  models_disease: []
+- model_id: m_il18r1_t
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026070
+      label: Il18r1
+  delivery:
+    mode: conditional
+    driver:
+      label: Lck-cre, deleting in T and NKT cells but not NK or ILC1 cells
+  models_disease: []
+- model_id: m_il18r1_nk
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026070
+      label: Il18r1
+  delivery:
+    mode: conditional
+    driver:
+      label: Ncr1-cre, deleting in NKp46-expressing NK and ILC1 cells
+      cell_type:
+      - kind: cell_type
+        id: CL:0000623
+        label: natural killer cell
+  models_disease: []
+- model_id: m_ifngr1_tec
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020009
+      label: Ifngr1
+  delivery:
+    mode: conditional
+    driver:
+      label: Foxn1-cre, deleting in thymic epithelial cells
+      cell_type:
+      - kind: cell_type
+        id: CL:0002293
+        label: epithelial cell of thymus
+  models_disease: []
+contexts:
+- context_id: ctx_wt
+  taxon: NCBITaxon:10090
+  strain_or_population: wild-type C57BL/6 mice given sublethal total body irradiation, dexamethasone, cyclophosphamide or lipopolysaccharide
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002370
+    label: thymus
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 1 to 2 months
+  disease_state: null
+- context_id: ctx_casp1
+  model_id: m_casp1
+  taxon: NCBITaxon:10090
+  strain_or_population: mice lacking the catalytic domain of caspase-1, irradiated
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002370
+    label: thymus
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 1 to 2 months
+  disease_state: null
+- context_id: ctx_il18
+  model_id: m_il18
+  taxon: NCBITaxon:10090
+  strain_or_population: Il18 germline knockout mice, irradiated
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002370
+    label: thymus
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 1 to 2 months
+  disease_state: null
+- context_id: ctx_il18r1
+  model_id: m_il18r1
+  taxon: NCBITaxon:10090
+  strain_or_population: Il18r1 germline knockout mice, irradiated
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002370
+    label: thymus
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 1 to 2 months
+  disease_state: null
+- context_id: ctx_il1r1
+  model_id: m_il1r1
+  taxon: NCBITaxon:10090
+  strain_or_population: Il1r1 germline knockout mice, irradiated
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002370
+    label: thymus
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 1 to 2 months
+  disease_state: null
+- context_id: ctx_cd1d
+  model_id: m_cd1d
+  taxon: NCBITaxon:10090
+  strain_or_population: Cd1d knockout mice lacking NKT cells, irradiated
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002370
+    label: thymus
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 1 to 2 months
+  disease_state: null
+- context_id: ctx_prf1
+  model_id: m_prf1
+  taxon: NCBITaxon:10090
+  strain_or_population: perforin knockout mice, irradiated
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002370
+    label: thymus
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 1 to 2 months
+  disease_state: null
+- context_id: ctx_gzmb
+  model_id: m_gzmb
+  taxon: NCBITaxon:10090
+  strain_or_population: granzyme B knockout mice, irradiated
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002370
+    label: thymus
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 1 to 2 months
+  disease_state: null
+- context_id: ctx_ifngr
+  model_id: m_ifngr
+  taxon: NCBITaxon:10090
+  strain_or_population: Ifngr germline knockout mice, irradiated
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002370
+    label: thymus
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 1 to 2 months
+  disease_state: null
+- context_id: ctx_il18_cdc
+  model_id: m_il18_cdc
+  taxon: NCBITaxon:10090
+  strain_or_population: mice with Il18 deleted in conventional dendritic cells, irradiated
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002370
+    label: thymus
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 1 to 2 months
+  disease_state: null
+- context_id: ctx_il18r1_tec
+  model_id: m_il18r1_tec
+  taxon: NCBITaxon:10090
+  strain_or_population: mice with Il18r1 deleted in thymic epithelial cells, irradiated
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002370
+    label: thymus
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 1 to 2 months
+  disease_state: null
+- context_id: ctx_il18r1_t
+  model_id: m_il18r1_t
+  taxon: NCBITaxon:10090
+  strain_or_population: mice with Il18r1 deleted in T and NKT cells, irradiated
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002370
+    label: thymus
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 1 to 2 months
+  disease_state: null
+- context_id: ctx_il18r1_nk
+  model_id: m_il18r1_nk
+  taxon: NCBITaxon:10090
+  strain_or_population: mice with Il18r1 deleted in NKp46-expressing NK and ILC1 cells, irradiated
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002370
+    label: thymus
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 1 to 2 months
+  disease_state: null
+- context_id: ctx_ifngr1_tec
+  model_id: m_ifngr1_tec
+  taxon: NCBITaxon:10090
+  strain_or_population: mice with Ifngr1 deleted in thymic epithelial cells, irradiated
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002370
+    label: thymus
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 1 to 2 months
+  disease_state: null
+- context_id: ctx_hct
+  taxon: NCBITaxon:10090
+  strain_or_population: wild-type recipients of allogeneic haematopoietic cell transplantation after myeloablative conditioning
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002370
+    label: thymus
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 1 to 2 months
+  disease_state: null
+- context_id: ctx_nk
+  taxon: NCBITaxon:10090
+  strain_or_population: thymic NK and ILC1 cells of wild-type mice before and after irradiation
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002370
+    label: thymus
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 1 to 2 months
+  disease_state: null
+- context_id: ctx_tec
+  taxon: NCBITaxon:10090
+  strain_or_population: cortical and medullary thymic epithelial cells of wild-type mice before and after irradiation
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002370
+    label: thymus
+  cell_type:
+  - kind: cell_type
+    id: CL:0002293
+    label: epithelial cell of thymus
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 1 to 2 months
+  disease_state: null
+- context_id: ctx_coculture
+  taxon: NCBITaxon:10090
+  strain_or_population: IL-18R-positive thymic NK cells sorted from undamaged or irradiated mice and cocultured with RMA-S target cells
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002370
+    label: thymus
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: animal_primary_ex_vivo
+  sex: female
+  age_or_stage: 1 to 2 months
+  disease_state: null
+- context_id: ctx_tec_co
+  taxon: NCBITaxon:10090
+  strain_or_population: cortical and medullary thymic epithelial cells sorted on day 3 after irradiation and cocultured with activated NK cells
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002370
+    label: thymus
+  cell_type:
+  - kind: cell_type
+    id: CL:0002293
+    label: epithelial cell of thymus
+  model_system: animal_primary_ex_vivo
+  sex: female
+  age_or_stage: 1 to 2 months
+  disease_state: null
+experiments:
+- experiment_id: PMC12479347.e01
+  locator: Figure 1a, Extended Data Figure 1a
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt
+  reported_n: 15
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e02
+  locator: Figure 1b
+  assay: OBI:0000661
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt
+  reported_n: 9
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e03
+  locator: Figure 1c
+  assay: OBI:0000661
+  design: controlled_laboratory_experiment
+  context_id: ctx_casp1
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e04
+  locator: Figure 1d, Figure 1e
+  assay: OBI:0000661
+  design: controlled_laboratory_experiment
+  context_id: ctx_hct
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e05
+  locator: Figure 1f
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e06
+  locator: Figure 1g
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_casp1
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e07
+  locator: Figure 1h
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant IL-18
+    detail: given 3 days after irradiation
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e08
+  locator: Extended Data Figure 1b, Extended Data Figure 1c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e09
+  locator: Figure 1i
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_hct
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: anti-IL-18 monoclonal antibody
+    detail: given for 2 to 3 weeks after transplantation
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e10
+  locator: Figure 2b, Figure 2c, Figure 3a, Figure 5a, Figure 6g, Figure 7a
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_wt
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e11
+  locator: Figure 2d
+  assay: OBI:0000661
+  design: controlled_laboratory_experiment
+  context_id: ctx_il18_cdc
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e12
+  locator: Figure 2e
+  assay: OBI:0000661
+  design: controlled_laboratory_experiment
+  context_id: ctx_il18
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e13
+  locator: Figure 3b, Figure 3c, Figure 3d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_il18r1_tec
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e14
+  locator: Figure 3g-k
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_il18r1
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e15
+  locator: Extended Data Figure 5a-c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_coculture
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant IL-18
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e16
+  locator: Figure 4b-e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_hct
+  reported_n: 7
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e17
+  locator: Figure 4f, Figure 4g
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: anti-NK1.1 monoclonal antibody
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e18
+  locator: Figure 4g
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_il18
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: anti-NK1.1 monoclonal antibody
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e19
+  locator: Figure 4h, Extended Data Figure 5e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cd1d
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e20
+  locator: Figure 4i
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_il18r1_t
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e21
+  locator: Figure 4j
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_il18r1_nk
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant IL-18
+    detail: given 3 days after irradiation
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e22
+  locator: Figure 5b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk
+  reported_n: 9
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e23
+  locator: Figure 5c
+  assay: OBI:0000661
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt
+  reported_n: 8
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e24
+  locator: Figure 5d, Figure 6a, Figure 6b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk
+  reported_n: 10
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e25
+  locator: Figure 5f
+  assay: UNRESOLVED:RMA-S target cell killing coculture assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_coculture
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e26
+  locator: Figure 6c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt
+  reported_n: 8
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e27
+  locator: Figure 6d, Extended Data Figure 6e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk
+  reported_n: 8
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e28
+  locator: Figure 6e, Figure 6f
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_il18r1
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e29
+  locator: Extended Data Figure 6f-i
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant IL-18
+    detail: given to undamaged mice, assessed 2 days later
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e30
+  locator: Figure 6h
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ifngr1_tec
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e31
+  locator: Figure 6i
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ifngr
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e32
+  locator: Figure 6j
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_prf1
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e33
+  locator: Figure 6j
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_gzmb
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e34
+  locator: Figure 7b, Figure 7c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tec
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e35
+  locator: Figure 7d, Extended Data Figure 7b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tec_co
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e36
+  locator: Figure 7e, Figure 7f, Extended Data Figure 7c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_il18r1
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e37
+  locator: Figure 1f
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_il1r1
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e38
+  locator: Figure 1f
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_il18
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e39
+  locator: Figure 1f
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_il18r1
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e40
+  locator: Extended Data Figure 1b, Extended Data Figure 1c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_il18
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e41
+  locator: Extended Data Figure 1b, Extended Data Figure 1c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_il18r1
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e42
+  locator: Figure 3b, Figure 3c, Figure 3d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e43
+  locator: Figure 4b-e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt
+  reported_n: 7
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e44
+  locator: Figure 5d, Figure 6a, Figure 6b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_il18r1
+  reported_n: 10
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e45
+  locator: Figure 6e, Figure 6f
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_il18r1_nk
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e46
+  locator: Figure 2b, Figure 2c, Figure 3a, Figure 5a, Figure 6g, Figure 7a
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_tec
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12479347.e47
+  locator: Figure 7b, Figure 7c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
