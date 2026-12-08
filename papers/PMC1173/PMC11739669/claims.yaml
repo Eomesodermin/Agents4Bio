@@ -1,0 +1,486 @@
+schema_version: '0.3'
+paper_id: PMC11739669
+claims:
+- claim_id: PMC11739669.c01
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  subject:
+    kind: other
+    label: retention of the ISG transcriptional state after TCR stimulation
+    description: stimulated cells of a clonotype that fall in the ISG cluster
+  predicate: occurs_in
+  object:
+    kind: other
+    label: clonotypes confined to the unstimulated ISG cluster
+    description: 26 clonotypes whose unstimulated cells were all in the ISG cluster
+  direction: present
+  context_id: ctx_hnscc_til
+  significance: not_tested
+  claim_type: quantitative_result
+  backed_by:
+  - PMC11739669.e01
+  reported_stats:
+    percent_of_cells: 78
+    approximate: true
+    read_from_figure: true
+  rests_on: both
+  notes: 'Percentages read off the bar plot: about 78% ISG, 12% GZMK and 9% Stimulated-1 after stimulation.'
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: Following TCR stimulation, the majority of ISG T‐cells retained their transcriptional identity (Figure 3C).
+- claim_id: PMC11739669.c02
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  subject:
+    kind: other
+    label: adoption of the Stimulated-1 transcriptional state after TCR stimulation
+    description: stimulated cells of a clonotype that fall in the Stimulated-1 effector cluster
+  predicate: occurs_in
+  object:
+    kind: other
+    label: clonotypes confined to the unstimulated GZMK cluster
+    description: 53 clonotypes whose unstimulated cells were all in the GZMK cluster
+  direction: present
+  context_id: ctx_hnscc_til
+  significance: not_tested
+  claim_type: quantitative_result
+  backed_by:
+  - PMC11739669.e01
+  reported_stats:
+    percent_of_cells: 56
+    approximate: true
+    read_from_figure: true
+  rests_on: both
+  notes: The text says over 50%; the bar plot reads about 56% Stimulated-1, 40% GZMK and under 3% ISG.
+  locator:
+    section: Results
+    figure_or_table: Figure 3D
+    quote: In contrast, over 50% of unstimulated GZMK T‐cells adopted a Stim‐1 transcriptional identity following stimulation (Figure 3D), while the remaining proportion retained their GZMK identity.
+- claim_id: PMC11739669.c03
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  subject:
+    kind: other
+    label: adoption of the ISG transcriptional state after TCR stimulation
+    description: stimulated cells of a clonotype that fall in the ISG cluster
+  predicate: occurs_in
+  object:
+    kind: other
+    label: clonotypes confined to the unstimulated GZMK cluster
+    description: 53 clonotypes whose unstimulated cells were all in the GZMK cluster
+  direction: present
+  context_id: ctx_hnscc_til
+  significance: not_tested
+  claim_type: qualitative_result
+  backed_by:
+  - PMC11739669.e01
+  rests_on: both
+  notes: The paper describes this adoption as minimal.
+  locator:
+    section: Results
+    figure_or_table: Figure 3D
+    quote: Interestingly, there was minimal adoption of an ISG signature following stimulation of GZMK clones.
+- claim_id: PMC11739669.c04
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  subject:
+    kind: other
+    label: unstimulated ISG and GZMK cluster clonotypes
+    description: TCR clonotypes found in the ISG and GZMK clusters before stimulation
+  predicate: precedes
+  object:
+    kind: other
+    label: Stimulated-1 cluster
+    description: effector-like cluster that appears only after TCR stimulation
+  direction: present
+  context_id: ctx_hnscc_til
+  significance: not_tested
+  claim_type: qualitative_result
+  backed_by:
+  - PMC11739669.e01
+  rests_on: text
+  notes: Inferred from shared TCR clonotypes between unstimulated and stimulated samples.
+  locator:
+    section: Results
+    figure_or_table: Figure 2F
+    quote: We observed that cells from the Stim‐1 cluster largely overlapped with unstimulated ISG and GZMK clusters (Figure 2F).
+- claim_id: PMC11739669.c05
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  subject:
+    kind: other
+    label: unstimulated TEX-1 cluster clonotypes
+    description: TCR clonotypes of the terminally exhausted TEX-1 cluster before stimulation
+  predicate: precedes
+  object:
+    kind: other
+    label: Stimulated-exhausted cluster
+    description: exhausted cluster that appears only after TCR stimulation (StimEX)
+  direction: present
+  context_id: ctx_hnscc_til
+  significance: not_tested
+  claim_type: qualitative_result
+  backed_by:
+  - PMC11739669.e01
+  rests_on: text
+  notes: Inferred from shared TCR clonotypes between unstimulated and stimulated samples.
+  locator:
+    section: Results
+    figure_or_table: Figure 2G
+    quote: In contrast, clones from the StimEX cluster were predominantly found to overlap with the unstimulated TEX‐1 cluster with a minimal contribution from other unstimulated clusters (Figure 2G).
+- claim_id: PMC11739669.c06
+  asserted_strength: causal
+  author_certainty: demonstrated
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-CD3/CD28 beads
+      description: beads coated with antibodies to CD3 and CD28 used for TCR stimulation
+    time:
+      value: 5
+      unit: h
+  predicate: increases
+  object:
+    kind: pathway_or_process
+    label: T cell activation gene signature
+  direction: increase
+  context_id: ctx_hnscc_til
+  conditions:
+  - role: only_in
+    entity:
+      kind: other
+      label: transcriptionally terminally exhausted CD8 TILs
+      description: TCF7-negative TOX-positive PD-1-positive CD8 tumour-infiltrating T cells
+  comparison:
+    type: two_group
+    comparator:
+      label: unstimulated cells of the same clonotypes
+  significance: not_tested
+  claim_type: qualitative_result
+  backed_by:
+  - PMC11739669.e01
+  rests_on: text
+  notes: Seen in a subset of exhausted cells; the paper traces it through clonotypes shared between the TEX-1 and StimEX clusters.
+  locator:
+    section: Results
+    figure_or_table: Figure 2B-C
+    quote: Interestingly, this analysis also revealed that TCR stimulation was capable of inducing a gene signature associated with T‐cell activation in a subset of transcriptionally terminally exhausted T‐cells (TCF7‐TOX+PD1+) (Figures 1E and 2B,C)
+- claim_id: PMC11739669.c07
+  asserted_strength: associational
+  author_certainty: demonstrated
+  subject:
+    kind: measured_outcome
+    label: type I interferon signature score
+    measures:
+      kind: pathway_or_process
+      label: type I interferon response
+  predicate: differs_between
+  object:
+    kind: other
+    label: ISG cluster of CD8 TILs
+    description: cluster of CD8 tumour-infiltrating T cells with high expression of interferon-stimulated genes
+  direction: increase
+  context_id: ctx_hnscc_til
+  comparison:
+    type: two_group
+    comparator:
+      label: all other CD8 TIL clusters
+  significance: not_tested
+  claim_type: qualitative_result
+  backed_by:
+  - PMC11739669.e01
+  rests_on: both
+  notes: UCell scores; the paper names no test for this comparison.
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: Results showed the ISG cluster had enrichment for a type I, but not a type II interferon gene signature.
+- claim_id: PMC11739669.c08
+  asserted_strength: associational
+  author_certainty: demonstrated
+  subject:
+    kind: measured_outcome
+    label: type II interferon signature score
+    measures:
+      kind: pathway_or_process
+      label: type II interferon response
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: ISG cluster of CD8 TILs
+    description: cluster of CD8 tumour-infiltrating T cells with high expression of interferon-stimulated genes
+  direction: 'null'
+  context_id: ctx_hnscc_til
+  comparison:
+    type: two_group
+    comparator:
+      label: all other CD8 TIL clusters
+  significance: not_tested
+  claim_type: qualitative_result
+  backed_by:
+  - PMC11739669.e01
+  rests_on: both
+  notes: UCell scores; the paper names no test for this comparison.
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: Results showed the ISG cluster had enrichment for a type I, but not a type II interferon gene signature.
+- claim_id: PMC11739669.c09
+  asserted_strength: associational
+  author_certainty: demonstrated
+  subject:
+    kind: gene_set
+    label: genes higher in the ISG cluster
+    defined_as: genes up-regulated in the ISG cluster compared with all other CD8 TIL clusters (Wilcoxon test in Seurat)
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: translation
+  direction: present
+  context_id: ctx_hnscc_til
+  comparison:
+    type: two_group
+    comparator:
+      label: GO Biological Process 2021 background in enrichR
+  significance: not_reported
+  claim_type: qualitative_result
+  backed_by:
+  - PMC11739669.e01
+  rests_on: both
+  notes: The colour scale for adjusted p values has no numbers, so no value can be read.
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: This analysis revealed a broad increase in translation‐related terms and type I IFN signaling responses (Figure 4D).
+- claim_id: PMC11739669.c10
+  asserted_strength: associational
+  author_certainty: demonstrated
+  subject:
+    kind: gene_set
+    label: genes higher in the ISG cluster
+    defined_as: genes up-regulated in the ISG cluster compared with all other CD8 TIL clusters (Wilcoxon test in Seurat)
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: type I interferon signaling pathway
+  direction: present
+  context_id: ctx_hnscc_til
+  comparison:
+    type: two_group
+    comparator:
+      label: GO Biological Process 2021 background in enrichR
+  significance: not_reported
+  claim_type: qualitative_result
+  backed_by:
+  - PMC11739669.e01
+  rests_on: both
+  notes: The colour scale for adjusted p values has no numbers, so no value can be read.
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: This analysis revealed a broad increase in translation‐related terms and type I IFN signaling responses (Figure 4D).
+- claim_id: PMC11739669.c11
+  asserted_strength: associational
+  author_certainty: demonstrated
+  subject:
+    kind: gene_set
+    label: genes lower in the ISG cluster
+    defined_as: genes down-regulated in the ISG cluster compared with all other CD8 TIL clusters (Wilcoxon test in Seurat)
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: regulation of transcription
+  direction: present
+  context_id: ctx_hnscc_til
+  comparison:
+    type: two_group
+    comparator:
+      label: GO Biological Process 2021 background in enrichR
+  significance: not_reported
+  claim_type: qualitative_result
+  backed_by:
+  - PMC11739669.e01
+  rests_on: both
+  notes: The colour scale for adjusted p values has no numbers, so no value can be read.
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: Interestingly, downregulated genes were enriched for GO terms associated with transcriptional regulation.
+- claim_id: PMC11739669.c12
+  asserted_strength: associational
+  author_certainty: demonstrated
+  subject:
+    kind: measured_outcome
+    label: frequency of ISG-signature CD8 T cells
+    unit: percent
+    measures:
+      kind: other
+      label: ISG cluster of CD8 TILs
+      description: cluster of CD8 tumour-infiltrating T cells with high expression of interferon-stimulated genes
+  predicate: differs_between
+  object:
+    kind: other
+    label: tumour tissue
+    description: tumour tissue samples in the uTILity dataset
+  direction: increase
+  context_id: ctx_utility
+  comparison:
+    type: two_group
+    comparator:
+      label: normal tissue
+  significance: significant
+  claim_type: quantitative_result
+  backed_by:
+  - PMC11739669.e02
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+    stars: 1
+    n_tumour_donors: 60
+    n_normal_donors: 32
+  rests_on: both
+  notes: Frequency per donor of cells in the ISG cluster; two-tailed t-test.
+  locator:
+    section: Results
+    figure_or_table: Figure 5B
+    quote: Here, we found ISG cells to be significantly increased in tumor tissues, relative to normal tissue (Figure 5B).
+- claim_id: PMC11739669.c13
+  asserted_strength: associational
+  author_certainty: demonstrated
+  subject:
+    kind: measured_outcome
+    label: type I interferon signature score
+    measures:
+      kind: pathway_or_process
+      label: type I interferon response
+  predicate: differs_between
+  object:
+    kind: other
+    label: ISG cluster of CD8 T cells in ovarian and esophageal tumours
+    description: uTILity CD8 T cells in the ISG cluster from ovarian and esophageal tumour samples
+  direction: increase
+  context_id: ctx_utility
+  comparison:
+    type: two_group
+    comparator:
+      label: all other CD8 T cell clusters
+  significance: not_tested
+  claim_type: qualitative_result
+  backed_by:
+  - PMC11739669.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure S2B
+    quote: As expected ISG cells were solely enriched for type I but not type II IFN genes (Figure S2B).
+- claim_id: PMC11739669.c14
+  asserted_strength: associational
+  author_certainty: demonstrated
+  subject:
+    kind: measured_outcome
+    label: type II interferon signature score
+    measures:
+      kind: pathway_or_process
+      label: type II interferon response
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: ISG cluster of CD8 T cells in ovarian and esophageal tumours
+    description: uTILity CD8 T cells in the ISG cluster from ovarian and esophageal tumour samples
+  direction: 'null'
+  context_id: ctx_utility
+  comparison:
+    type: two_group
+    comparator:
+      label: all other CD8 T cell clusters
+  significance: not_tested
+  claim_type: qualitative_result
+  backed_by:
+  - PMC11739669.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure S2B
+    quote: As expected ISG cells were solely enriched for type I but not type II IFN genes (Figure S2B).
+- claim_id: PMC11739669.c15
+  asserted_strength: associational
+  author_certainty: demonstrated
+  subject:
+    kind: measured_outcome
+    label: frequency of ISG-signature CD8 T cells
+    unit: percent
+    measures:
+      kind: other
+      label: ISG cluster of CD8 TILs
+      description: cluster of CD8 tumour-infiltrating T cells with high expression of interferon-stimulated genes
+  predicate: differs_between
+  object:
+    kind: disease
+    label: COVID-19
+    id: MONDO:0100096
+  direction: increase
+  context_id: ctx_combat
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control samples
+  significance: not_reported
+  claim_type: qualitative_result
+  backed_by:
+  - PMC11739669.e03
+  rests_on: text
+  notes: Blood CD8 T cells; the legend names a two-tailed t-test, and the supplementary panel was not read.
+  locator:
+    section: Results
+    figure_or_table: Figure S2D
+    quote: Indeed, in both conditions we observed a population of CD8+ T‐cells enriched for our ISG signature (Figure S2C) with a higher frequency in disease compared with healthy control samples (Figure S2D), suggesting that the ISG cluster phenotype is not restricted to tumor immunity.
+- claim_id: PMC11739669.c16
+  asserted_strength: associational
+  author_certainty: demonstrated
+  subject:
+    kind: measured_outcome
+    label: frequency of ISG-signature CD8 T cells
+    unit: percent
+    measures:
+      kind: other
+      label: ISG cluster of CD8 TILs
+      description: cluster of CD8 tumour-infiltrating T cells with high expression of interferon-stimulated genes
+  predicate: differs_between
+  object:
+    kind: disease
+    label: influenza
+    id: MONDO:0005812
+  direction: increase
+  context_id: ctx_combat
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control samples
+  significance: not_reported
+  claim_type: qualitative_result
+  backed_by:
+  - PMC11739669.e03
+  rests_on: text
+  notes: Blood CD8 T cells; the legend names a two-tailed t-test, and the supplementary panel was not read.
+  locator:
+    section: Results
+    figure_or_table: Figure S2D
+    quote: Indeed, in both conditions we observed a population of CD8+ T‐cells enriched for our ISG signature (Figure S2C) with a higher frequency in disease compared with healthy control samples (Figure S2D), suggesting that the ISG cluster phenotype is not restricted to tumor immunity.
+discrepancies:
+- discrepancy_id: PMC11739669.d01
+  kind: within_paper
+  statements:
+  - quote: Genes identified as significantly (adjusted p.value < 0.5) up‐ or downregulated were then passed to the enrichR package (version 3.1) to identify enriched terms using the GO_Biological_Process_2021 database [46].
+    locator:
+      section: Materials and Methods
+  - quote: The results were then filtered to include only significantly (adjusted p‐value < 0.05) upregulated (average log2 fold change > 0.5) genes.
+    locator:
+      section: Supporting information
+      figure_or_table: Table S4
+  claim_ids:
+  - PMC11739669.c09
+  - PMC11739669.c10
+  - PMC11739669.c11
