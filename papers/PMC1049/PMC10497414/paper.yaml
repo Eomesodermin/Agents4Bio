@@ -1,0 +1,17 @@
+schema_version: "0.3"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC10497414"
+kind: research
+pmid: "36635380"
+pmcid: "PMC10497414"
+doi: "10.1038/s41587-022-01626-2"
+title: "Control of acute myeloid leukemia by a trifunctional NKp46-CD16a-NK cell engager targeting CD123"
+year: 2023
+journal: "Nature biotechnology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "claude"
