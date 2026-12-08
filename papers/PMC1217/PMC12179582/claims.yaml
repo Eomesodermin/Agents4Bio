@@ -1,0 +1,1050 @@
+schema_version: '0.3'
+paper_id: PMC12179582
+claims:
+- claim_id: PMC12179582.c01
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity score
+    measures:
+      kind: pathway_or_process
+      label: cytotoxicity
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  direction: increase
+  context_id: ctx_pbmc_atlas
+  comparison:
+    type: continuous
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e01
+  reported_stats:
+    pearson_r: 0.97
+  rests_on: both
+  notes: Score is a Seurat module score of GZMA, GZMB, GZMH, GZMK, GZMM, GNLY, PRF1 and NKG7 with the gene on the other axis left out; expression was aggregated per cell subset before correlating.
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: The analysis revealed that NKG7 expression had the strongest correlation (r = 0.97) with cytotoxicity score (Figure 2A).
+- claim_id: PMC12179582.c02
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity score
+    measures:
+      kind: pathway_or_process
+      label: cytotoxicity
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: PRF1
+    id: ENSG00000180644
+  direction: increase
+  context_id: ctx_pbmc_atlas
+  comparison:
+    type: continuous
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e01
+  reported_stats:
+    pearson_r: 0.95
+  rests_on: both
+  notes: Score is a Seurat module score of GZMA, GZMB, GZMH, GZMK, GZMM, GNLY, PRF1 and NKG7 with the gene on the other axis left out; expression was aggregated per cell subset before correlating.
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: PRF1, GNLY, and GZMA (r = 0.95, r = 0.95, r = 0.94; respectively) all had similar correlation values with cytotoxicity score.
+- claim_id: PMC12179582.c03
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity score
+    measures:
+      kind: pathway_or_process
+      label: cytotoxicity
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: GNLY
+    id: ENSG00000115523
+  direction: increase
+  context_id: ctx_pbmc_atlas
+  comparison:
+    type: continuous
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e01
+  reported_stats:
+    pearson_r: 0.95
+  rests_on: both
+  notes: Score is a Seurat module score of GZMA, GZMB, GZMH, GZMK, GZMM, GNLY, PRF1 and NKG7 with the gene on the other axis left out; expression was aggregated per cell subset before correlating.
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: PRF1, GNLY, and GZMA (r = 0.95, r = 0.95, r = 0.94; respectively) all had similar correlation values with cytotoxicity score.
+- claim_id: PMC12179582.c04
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity score
+    measures:
+      kind: pathway_or_process
+      label: cytotoxicity
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: GZMA
+    id: ENSG00000145649
+  direction: increase
+  context_id: ctx_pbmc_atlas
+  comparison:
+    type: continuous
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e01
+  reported_stats:
+    pearson_r: 0.94
+  rests_on: both
+  notes: Score is a Seurat module score of GZMA, GZMB, GZMH, GZMK, GZMM, GNLY, PRF1 and NKG7 with the gene on the other axis left out; expression was aggregated per cell subset before correlating.
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: PRF1, GNLY, and GZMA (r = 0.95, r = 0.95, r = 0.94; respectively) all had similar correlation values with cytotoxicity score.
+- claim_id: PMC12179582.c05
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity score
+    measures:
+      kind: pathway_or_process
+      label: cytotoxicity
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: GZMB
+    id: ENSG00000100453
+  direction: increase
+  context_id: ctx_pbmc_atlas
+  comparison:
+    type: continuous
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e01
+  reported_stats:
+    pearson_r: 0.66
+  rests_on: both
+  notes: Score is a Seurat module score of GZMA, GZMB, GZMH, GZMK, GZMM, GNLY, PRF1 and NKG7 with the gene on the other axis left out; expression was aggregated per cell subset before correlating.
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: Interestingly, GZMB had the second lowest correlation score (r = 0.66), which was driven by the unique and singular expression of GZMB in pDCs.
+- claim_id: PMC12179582.c06
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity score
+    measures:
+      kind: pathway_or_process
+      label: cytotoxicity
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: GZMM
+    id: ENSG00000197540
+  direction: increase
+  context_id: ctx_pbmc_atlas
+  comparison:
+    type: continuous
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e01
+  reported_stats:
+    pearson_r: 0.91
+  rests_on: figure
+  notes: Score is a Seurat module score of GZMA, GZMB, GZMH, GZMK, GZMM, GNLY, PRF1 and NKG7 with the gene on the other axis left out; expression was aggregated per cell subset before correlating.
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+- claim_id: PMC12179582.c07
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity score
+    measures:
+      kind: pathway_or_process
+      label: cytotoxicity
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: GZMH
+    id: ENSG00000100450
+  direction: increase
+  context_id: ctx_pbmc_atlas
+  comparison:
+    type: continuous
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e01
+  reported_stats:
+    pearson_r: 0.87
+  rests_on: figure
+  notes: Score is a Seurat module score of GZMA, GZMB, GZMH, GZMK, GZMM, GNLY, PRF1 and NKG7 with the gene on the other axis left out; expression was aggregated per cell subset before correlating.
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+- claim_id: PMC12179582.c08
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity score
+    measures:
+      kind: pathway_or_process
+      label: cytotoxicity
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: GZMK
+    id: ENSG00000113088
+  direction: increase
+  context_id: ctx_pbmc_atlas
+  comparison:
+    type: continuous
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e01
+  reported_stats:
+    pearson_r: 0.42
+  rests_on: figure
+  notes: Score is a Seurat module score of GZMA, GZMB, GZMH, GZMK, GZMM, GNLY, PRF1 and NKG7 with the gene on the other axis left out; expression was aggregated per cell subset before correlating.
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+- claim_id: PMC12179582.c09
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity score
+    measures:
+      kind: pathway_or_process
+      label: cytotoxicity
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: GZMB
+    id: ENSG00000100453
+  direction: increase
+  context_id: ctx_pbmc_atlas
+  comparison:
+    type: continuous
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e01
+  reported_stats:
+    pearson_r: 0.9
+  rests_on: text
+  notes: Score is a Seurat module score of GZMA, GZMB, GZMH, GZMK, GZMM, GNLY, PRF1 and NKG7 with the gene on the other axis left out; expression was aggregated per cell subset before correlating. Plasmacytoid dendritic cells were excluded from this correlation.
+  locator:
+    section: Results
+    figure_or_table: Figure S1B
+    quote: Excluding pDC cells from analysis resulted in a correlation score of r = 0.9 for GZMB (Figure S1B).
+- claim_id: PMC12179582.c10
+  subject:
+    kind: rna
+    label: GZMB
+    id: ENSG00000100453
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: plasmacytoid dendritic cell
+    id: CL:0000784
+  direction: present
+  context_id: ctx_pbmc_atlas
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e01
+  rests_on: both
+  notes: The paper reports that pDCs express GZMB and none of the other seven cytotoxicity genes scored.
+  locator:
+    section: Results
+    figure_or_table: Figure 1D
+    quote: Of note, pDCs displayed high expression of GZMB but no other cytotoxic molecule.
+- claim_id: PMC12179582.c11
+  subject:
+    kind: protein
+    label: NKG7
+    id: ENSG00000105374
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD16-positive, CD56-dim natural killer cell, human
+    id: CL:0000939
+  direction: increase
+  context_id: ctx_pbmc_flow
+  comparison:
+    type: two_group
+    comparator:
+      kind: cell_type
+      label: CD16-negative, CD56-bright natural killer cell, human
+      id: CL:0000938
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e02
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+    stars: 1
+  rests_on: both
+  notes: Per-cell NKG7 level measured as geometric mean fluorescence with the 2G9 antibody; Welch's t-test.
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: However, on a per‐cell basis, CD56Dim NK cells exhibited significantly higher NKG7 expression levels compared with CD56Bright cells (Figure 2B).
+- claim_id: PMC12179582.c12
+  subject:
+    kind: measured_outcome
+    label: frequency of NKG7-positive cells
+    unit: percent
+    measures:
+      kind: protein
+      label: NKG7
+      id: ENSG00000105374
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: effector memory CD8-positive, alpha-beta T cell
+    id: CL:0000913
+  direction: increase
+  context_id: ctx_pbmc_flow
+  comparison:
+    type: two_group
+    comparator:
+      kind: cell_type
+      label: naive thymus-derived CD8-positive, alpha-beta T cell
+      id: CL:0000900
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e02
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+    stars: 1
+  rests_on: both
+  notes: The sentence states a rise with differentiation from naive through central memory to effector memory; the panel marks only effector memory against naive, so the claim is entered for that pair.
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: In line with transcriptomic data, the frequency of NKG7 expression in CD8 T‐cells increased with differentiation state (Figure 2C).
+- claim_id: PMC12179582.c13
+  subject:
+    kind: measured_outcome
+    label: frequency of NKG7-positive cells
+    unit: percent
+    measures:
+      kind: protein
+      label: NKG7
+      id: ENSG00000105374
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: effector memory CD4-positive, alpha-beta T cell
+    id: CL:0000905
+  direction: increase
+  context_id: ctx_pbmc_flow
+  comparison:
+    type: two_group
+    comparator:
+      label: naive and central memory CD4 T cells
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e02
+  reported_stats:
+    percent_positive: 12
+    approximate: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: However, this increase did not reach statistical significance, as only a small proportion (∼12%) of CD4‐EM cells were positive for NKG7.
+- claim_id: PMC12179582.c14
+  subject:
+    kind: measured_outcome
+    label: frequency of GZMA-positive cells
+    unit: percent
+    measures:
+      kind: protein
+      label: GZMA
+      id: ENSG00000145649
+  predicate: differs_between
+  object:
+    kind: other
+    label: NKG7-positive CD4 T cells
+    description: CD4 T cells from healthy donor blood gated as positive for NKG7 with the 2G9 antibody
+  direction: increase
+  context_id: ctx_pbmc_flow
+  comparison:
+    type: two_group
+    comparator:
+      label: NKG7-negative CD4 T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e02
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+    stars: 4
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2E
+    quote: Indeed, we found that NKG7‐positive CD4 T‐cells were enriched for cytotoxic molecules such as GZMA, GZMB, and PRF (Figure 2E).
+- claim_id: PMC12179582.c15
+  subject:
+    kind: measured_outcome
+    label: frequency of GZMB-positive cells
+    unit: percent
+    measures:
+      kind: protein
+      label: GZMB
+      id: ENSG00000100453
+  predicate: differs_between
+  object:
+    kind: other
+    label: NKG7-positive CD4 T cells
+    description: CD4 T cells from healthy donor blood gated as positive for NKG7 with the 2G9 antibody
+  direction: increase
+  context_id: ctx_pbmc_flow
+  comparison:
+    type: two_group
+    comparator:
+      label: NKG7-negative CD4 T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e02
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+    stars: 1
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2E
+    quote: Indeed, we found that NKG7‐positive CD4 T‐cells were enriched for cytotoxic molecules such as GZMA, GZMB, and PRF (Figure 2E).
+- claim_id: PMC12179582.c16
+  subject:
+    kind: measured_outcome
+    label: frequency of PRF1-positive cells
+    unit: percent
+    measures:
+      kind: protein
+      label: PRF1
+      id: ENSG00000180644
+  predicate: differs_between
+  object:
+    kind: other
+    label: NKG7-positive CD4 T cells
+    description: CD4 T cells from healthy donor blood gated as positive for NKG7 with the 2G9 antibody
+  direction: increase
+  context_id: ctx_pbmc_flow
+  comparison:
+    type: two_group
+    comparator:
+      label: NKG7-negative CD4 T cells
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e02
+  reported_stats:
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2E
+    quote: Indeed, we found that NKG7‐positive CD4 T‐cells were enriched for cytotoxic molecules such as GZMA, GZMB, and PRF (Figure 2E).
+  notes: The paper writes PRF for perforin. The sentence lists it among enriched molecules, while the panel marks the perforin comparison ns; recorded as a discrepancy.
+- claim_id: PMC12179582.c17
+  subject:
+    kind: other
+    label: anti-TIA1 antibody clone 2G9A10F5
+    description: monoclonal antibody raised against TIA1, used in the paper to detect NKG7
+  predicate: binds
+  object:
+    kind: protein
+    label: NKG7
+    id: ENSG00000105374
+  direction: present
+  context_id: ctx_hek293t
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e03
+  rests_on: text
+  notes: Tested on lysates of HEK293T cells overexpressing tagged NKG7 or tagged TIA1.
+  locator:
+    section: Results
+    figure_or_table: Figure S1D
+    quote: Western blot analysis confirmed that 2G9 is cross‐reactive for NKG7 and TIA‐1 (Figure S1D).
+- claim_id: PMC12179582.c18
+  subject:
+    kind: other
+    label: anti-TIA1 antibody clone 2G9A10F5
+    description: monoclonal antibody raised against TIA1, used in the paper to detect NKG7
+  predicate: binds
+  object:
+    kind: protein
+    label: TIA1
+    id: ENSG00000116001
+  direction: present
+  context_id: ctx_hek293t
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e03
+  rests_on: text
+  notes: Tested on lysates of HEK293T cells overexpressing tagged NKG7 or tagged TIA1.
+  locator:
+    section: Results
+    figure_or_table: Figure S1D
+    quote: Western blot analysis confirmed that 2G9 is cross‐reactive for NKG7 and TIA‐1 (Figure S1D).
+- claim_id: PMC12179582.c19
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity score
+    measures:
+      kind: pathway_or_process
+      label: cytotoxicity
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  direction: increase
+  context_id: ctx_tabula_sapiens
+  comparison:
+    type: continuous
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e04
+  reported_stats:
+    pearson_r: 0.93
+  rests_on: both
+  notes: Score is a module score of the eight cytotoxicity genes with the gene on the other axis left out; each point is NK or CD8 T cells from one organ.
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: As such, this robust expression of NKG7 extended across all tissues of the Tabula Sapiens dataset and NKG7 gene expression was found to be strongly correlated (r = 0.93) with the cytotoxicity signature within NK and CD8+ T cells from various tissues (Figure 3B).
+- claim_id: PMC12179582.c20
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity score
+    measures:
+      kind: pathway_or_process
+      label: cytotoxicity
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: GZMB
+    id: ENSG00000100453
+  direction: increase
+  context_id: ctx_tabula_sapiens
+  comparison:
+    type: continuous
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e04
+  reported_stats:
+    pearson_r: 0.72
+  rests_on: text
+  notes: Score is a module score of the eight cytotoxicity genes with the gene on the other axis left out; each point is NK or CD8 T cells from one organ. The paper says this result is not shown.
+  locator:
+    section: Results
+    quote: In contrast, GZMB showed a poorer correlation with cytotoxicity‐associated transcripts across tissues with a Pearson r = 0.72 (data not shown).
+- claim_id: PMC12179582.c21
+  subject:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  direction: present
+  context_id: ctx_tabula_sapiens
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e04
+  rests_on: both
+  notes: Expression was consistent across NK cells from blood, bone marrow, lymph node, salivary gland, spleen and thymus.
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: This revealed that NKG7 is consistently expressed across NK cells from various tissue locations (Figure 3A).
+- claim_id: PMC12179582.c22
+  subject:
+    kind: other
+    label: co-expression of GZMA, GZMK, GNLY, PRF1 and NKG7
+    description: single cells with transcripts for all five of GZMA, GZMK, GNLY, PRF1 and NKG7
+  predicate: occurs_in
+  object:
+    kind: cell_type
+    label: CD16-negative, CD56-bright natural killer cell, human
+    id: CL:0000938
+  direction: present
+  context_id: ctx_pbmc_atlas
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: We observed that a considerable proportion (∼27%) of proinflammatory NK‐Bright cells co‐expressed GZMA, GZMK, GNLY, PRF1, and NKG7 (Figure 4).
+  reported_stats:
+    percent_of_cells: 27
+    approximate: true
+- claim_id: PMC12179582.c23
+  subject:
+    kind: other
+    label: GZMK as the only cytotoxic transcript
+    description: single cells expressing GZMK and none of the other seven cytotoxicity genes
+  predicate: occurs_in
+  object:
+    kind: other
+    label: double-negative T cells
+    description: CD4-negative CD8-negative T cells (dnT)
+  direction: present
+  context_id: ctx_pbmc_atlas
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: Interestingly, circa 20% of dnT cells were observed to exhibit solitary expression of GZMK, while a small subset of dnT cells co‐expressed GZMK with either GZMA, GZMM, or both.
+  reported_stats:
+    percent_of_cells: 20
+    approximate: true
+- claim_id: PMC12179582.c24
+  subject:
+    kind: other
+    label: cytotoxic co-expression patterns without PRF1
+    description: co-expression patterns among the five most abundant that do not include PRF1
+  predicate: occurs_in
+  object:
+    kind: other
+    label: CD8 effector memory T cells and CD4 cytotoxic T cells
+    description: CD8-EM and CD4-CTL subsets of healthy donor PBMCs
+  direction: present
+  context_id: ctx_pbmc_atlas
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: Notably, three of the top five most abundant CD8‐EM and CD4‐CTL patterns did not contain PRF1.
+  reported_stats:
+    numerator: 3
+    denominator: 5
+  notes: Counted among the five most abundant co-expression patterns of each subset.
+- claim_id: PMC12179582.c25
+  subject:
+    kind: other
+    label: NKG7-negative cytotoxic phenotypes
+    description: co-expression patterns that lack NKG7
+  predicate: occurs_in
+  object:
+    kind: cell_type
+    label: effector memory CD8-positive, alpha-beta T cell
+    id: CL:0000913
+  direction: present
+  context_id: ctx_pbmc_atlas
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: Additionally, among cytotoxic populations (NK‐Bright, NK‐Dim, CD8‐EM, and CD4‐CTL), NKG7‐negative phenotypes were only observed at low frequency within the CD8‐EM subset.
+  notes: Among NK-Bright, NK-Dim, CD8-EM and CD4-CTL cells, the paper reports NKG7-negative patterns only in CD8-EM, at low frequency.
+- claim_id: PMC12179582.c26
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity score
+    measures:
+      kind: pathway_or_process
+      label: cytotoxicity
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  direction: increase
+  context_id: ctx_tica
+  comparison:
+    type: continuous
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e05
+  reported_stats:
+    pearson_r: 0.94
+  rests_on: both
+  notes: Score is a module score of the eight cytotoxicity genes with the gene on the other axis left out; the panel plots aggregated tumor-infiltrating immune cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 5D
+    quote: Indeed, NKG7 is the strongest correlate of cytotoxicity across tumor‐infiltrating immune cells.
+- claim_id: PMC12179582.c27
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity score
+    measures:
+      kind: pathway_or_process
+      label: cytotoxicity
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: GZMH
+    id: ENSG00000100450
+  direction: increase
+  context_id: ctx_tica
+  comparison:
+    type: continuous
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e05
+  reported_stats:
+    pearson_r: 0.92
+  rests_on: both
+  notes: Score is a module score of the eight cytotoxicity genes with the gene on the other axis left out; the panel plots aggregated tumor-infiltrating immune cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 5D
+    quote: Surprisingly, GZMH showed the second highest correlation with cytotoxicity while GZMB scored poorly.
+- claim_id: PMC12179582.c28
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity score
+    measures:
+      kind: pathway_or_process
+      label: cytotoxicity
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: GZMB
+    id: ENSG00000100453
+  direction: increase
+  context_id: ctx_tica
+  comparison:
+    type: continuous
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e05
+  reported_stats:
+    pearson_r: 0.66
+  rests_on: both
+  notes: Score is a module score of the eight cytotoxicity genes with the gene on the other axis left out; the panel plots aggregated tumor-infiltrating immune cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 5D
+    quote: Surprisingly, GZMH showed the second highest correlation with cytotoxicity while GZMB scored poorly.
+- claim_id: PMC12179582.c29
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity score
+    measures:
+      kind: pathway_or_process
+      label: cytotoxicity
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: GZMA
+    id: ENSG00000145649
+  direction: increase
+  context_id: ctx_tica
+  comparison:
+    type: continuous
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e05
+  reported_stats:
+    pearson_r: 0.92
+  rests_on: figure
+  notes: Score is a module score of the eight cytotoxicity genes with the gene on the other axis left out; the panel plots aggregated tumor-infiltrating immune cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 5D
+- claim_id: PMC12179582.c30
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity score
+    measures:
+      kind: pathway_or_process
+      label: cytotoxicity
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: GNLY
+    id: ENSG00000115523
+  direction: increase
+  context_id: ctx_tica
+  comparison:
+    type: continuous
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e05
+  reported_stats:
+    pearson_r: 0.86
+  rests_on: figure
+  notes: Score is a module score of the eight cytotoxicity genes with the gene on the other axis left out; the panel plots aggregated tumor-infiltrating immune cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 5D
+- claim_id: PMC12179582.c31
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity score
+    measures:
+      kind: pathway_or_process
+      label: cytotoxicity
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: PRF1
+    id: ENSG00000180644
+  direction: increase
+  context_id: ctx_tica
+  comparison:
+    type: continuous
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e05
+  reported_stats:
+    pearson_r: 0.82
+  rests_on: figure
+  notes: Score is a module score of the eight cytotoxicity genes with the gene on the other axis left out; the panel plots aggregated tumor-infiltrating immune cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 5D
+- claim_id: PMC12179582.c32
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity score
+    measures:
+      kind: pathway_or_process
+      label: cytotoxicity
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: GZMM
+    id: ENSG00000197540
+  direction: increase
+  context_id: ctx_tica
+  comparison:
+    type: continuous
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e05
+  reported_stats:
+    pearson_r: 0.81
+  rests_on: figure
+  notes: Score is a module score of the eight cytotoxicity genes with the gene on the other axis left out; the panel plots aggregated tumor-infiltrating immune cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 5D
+- claim_id: PMC12179582.c33
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity score
+    measures:
+      kind: pathway_or_process
+      label: cytotoxicity
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: GZMK
+    id: ENSG00000113088
+  direction: increase
+  context_id: ctx_tica
+  comparison:
+    type: continuous
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e05
+  reported_stats:
+    pearson_r: 0.72
+  rests_on: figure
+  notes: Score is a module score of the eight cytotoxicity genes with the gene on the other axis left out; the panel plots aggregated tumor-infiltrating immune cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 5D
+- claim_id: PMC12179582.c34
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity score
+    measures:
+      kind: pathway_or_process
+      label: cytotoxicity
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  direction: increase
+  context_id: ctx_nk_atlas
+  comparison:
+    type: continuous
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e06
+  reported_stats:
+    pearson_r: 0.71
+  rests_on: both
+  notes: Score is a module score of the eight cytotoxicity genes with NKG7 left out; each point is one NK subset of the atlas.
+  locator:
+    section: Results
+    figure_or_table: Figure 5F
+    quote: As such, NKG7 gene expression positively correlated with the overall cytotoxicity signature in tumor‐infiltrating NK cells (Figure 5F).
+- claim_id: PMC12179582.c35
+  subject:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  predicate: marker_of
+  object:
+    kind: pathway_or_process
+    label: cytotoxicity
+  direction: present
+  context_id: ctx_pbmc_atlas
+  claim_type: interpretation
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12179582.e01
+  - PMC12179582.e04
+  - PMC12179582.e05
+  - PMC12179582.e06
+  supported_by_claims:
+  - PMC12179582.c01
+  - PMC12179582.c19
+  - PMC12179582.c26
+  - PMC12179582.c34
+  rests_on: text
+  locator:
+    section: Abstract
+    quote: Our analysis highlights NKG7 expression as a strong marker of cytotoxicity, exhibiting a strong correlation with overall cytotoxic activity (r = 0.97) and surpassing traditional markers such as granzyme B and perforin in reliability.
+discrepancies:
+- discrepancy_id: PMC12179582.d01
+  kind: within_paper
+  statements:
+  - quote: Indeed, we found that NKG7‐positive CD4 T‐cells were enriched for cytotoxic molecules such as GZMA, GZMB, and PRF (Figure 2E).
+    locator:
+      section: Results
+      figure_or_table: Figure 2E
+  - quote: perforin-positive frequency in NKG7-positive against NKG7-negative CD4 T cells is marked ns
+    locator:
+      section: Results
+      figure_or_table: Figure 2E
+    read_from_figure: true
+  claim_ids:
+  - PMC12179582.c16
