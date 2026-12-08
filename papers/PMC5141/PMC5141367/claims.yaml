@@ -1,0 +1,1138 @@
+schema_version: '0.3'
+paper_id: PMC5141367
+claims:
+- claim_id: PMC5141367.c01
+  subject:
+    kind: protein
+    id: ENSMUSG00000020019
+    label: netrin-4
+  predicate: binds
+  object:
+    kind: protein
+    id: ENSMUSG00000026478
+    label: laminin gamma 1 chain
+  direction: present
+  context_id: ctx_cf
+  comparison:
+    type: two_group
+    comparator:
+      label: netrin-1, which does not bind laminin 111
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e03
+  reported_stats:
+    dissociation_constant_nM: 2.0
+  rests_on: text
+  notes: A 1:1 heterodimeric complex; the same affinity for full-length netrin-4 and for netrin-4 lacking domain C.
+  locator:
+    section: Results
+    figure_or_table: Figure 2d
+    quote: The comparison of Net4-ΔC and Net4-FL binding to laminin γ1 indicated equal affinities in the range of KD=2 nM, validating the exclusion of domain C of Net4 in complex formation (Fig.
+- claim_id: PMC5141367.c02
+  subject:
+    kind: protein
+    id: ENSMUSG00000020019
+    label: netrin-4
+  predicate: binds
+  object:
+    kind: protein
+    id: ENSMUSG00000026478
+    label: laminin gamma 1 chain
+  direction: present
+  context_id: ctx_cf
+  comparison:
+    type: two_group
+    comparator:
+      label: full-length netrin-4 alone, which is a mixture of monomer and dimer
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e04
+  reported_stats:
+    hydrodynamic_radius_nm: 5.77
+    sd_hydrodynamic_radius_nm: 0.02
+    sedimentation_coefficient_S: 5.15
+    sd_sedimentation_coefficient_S: 0.01
+    complex_mass_kDa: 116
+  rests_on: text
+  notes: An equimolar heterodimer of netrin-4 and the laminin gamma 1 short arm.
+  locator:
+    section: Results
+    figure_or_table: Figure 2b, Figure 2c, Supplementary Figure 5
+    quote: The hydrodynamic radius (rH) from dynamic light scattering (5.77±0.02 nm) and the sedimentation coefficient from analytical ultracentrifugation (AUC, 5.15±0.01 S) confirm unambiguously the existence of an equimolar heterodimeric complex with a molecular mass of 116 kDa.
+- claim_id: PMC5141367.c03
+  subject:
+    kind: protein
+    id: ENSMUSG00000020019
+    label: netrin-4
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: the proposed netrin-1 receptors DCC, neogenin, UNC5A to UNC5D, A2b, DSCAM and integrins
+    description: the receptor ectodomains that netrin-4 was tested against in solid-phase and biolayer interferometry assays
+  direction: 'null'
+  context_id: ctx_cf
+  comparison:
+    type: two_group
+    comparator:
+      label: netrin-1, which interacts with DCC and UNC5B in the nanomolar range
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e02
+  rests_on: text
+  notes: The authors note they cannot exclude a complex including netrin-4 and netrin-1 receptors in some specific setting.
+  locator:
+    section: Results
+    figure_or_table: Figure 2a, Supplementary Figure 3
+    quote: While Net1 interacts in the nanomolar range with DCC and UNC5B, Net4 does not show any interaction with any of the proposed Net1 receptors including DCC/neogenin, UNC5 and integrins (Fig.
+- claim_id: PMC5141367.c04
+  subject:
+    kind: protein
+    id: ENSMUSG00000020902
+    label: netrin-1
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: laminin 111
+    description: the laminin heterotrimer of the alpha 1, beta 1 and gamma 1 chains
+  direction: 'null'
+  context_id: ctx_cf
+  comparison:
+    type: two_group
+    comparator:
+      label: netrin-4, which binds laminin gamma 1 at 2 nanomolar
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e03
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2e, Figure 2f, Figure 2g, Figure 2h
+    quote: Moreover, comparing the structure of Net4 and Net1 reveals that the laminin-binding epitopes are not conserved within Net1 (Fig.
+- claim_id: PMC5141367.c05
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: netrin-4 lacking the unique loop b, KAPGA
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: affinity for the laminin gamma 1 short arm
+  direction: decrease
+  context_id: ctx_cf
+  comparison:
+    type: two_group
+    comparator:
+      label: netrin-4 lacking only the C-terminal domain, at 2 nanomolar
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e03
+  reported_stats:
+    dissociation_constant_nM: 50.0
+    fold_change: 25.0
+    approximate: true
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 6a, Supplementary Figure 6b
+    quote: A structure-guided deletion of the unique Net4 loop b (KAPGA) resulted in a 25-fold reduction of KD from 2 nM (Net4-ΔC) to ∼50 nM (Net4-ΔCΔKAPGA) (Supplementary Fig.
+- claim_id: PMC5141367.c06
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: netrin-4 carrying the laminin-binding mutations E195A and R199A
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: affinity for the laminin gamma 1 short arm
+  direction: decrease
+  context_id: ctx_cf
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type netrin-4, at 2 nanomolar
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e03
+  reported_stats:
+    dissociation_constant_nM: 66.0
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 6c
+    quote: Mutation of these two residues results in a decreased KD from 2 to 66 nM (Supplementary Fig.
+- claim_id: PMC5141367.c07
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: netrin-4 carrying E195A and R199A together with deletion of loop b
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: binding to the laminin gamma 1 short arm
+  direction: decrease
+  context_id: ctx_cf
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type netrin-4
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e03
+  rests_on: text
+  notes: Binding was abolished in every assay performed.
+  locator:
+    section: Results
+    figure_or_table: Figure 2d, Supplementary Figure 6a, Supplementary Figure 6b
+    quote: In addition, mutation of E195 as well as R199 together with deletion of loop b (Net4-ΔCE195A,R199A,ΔKAPGA) completely abolishes binding in all performed binding assays (Fig.
+- claim_id: PMC5141367.c08
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: deletion of the netrin-4 C-terminal domain
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: affinity for the laminin gamma 1 short arm
+  direction: 'null'
+  context_id: ctx_cf
+  comparison:
+    type: two_group
+    comparator:
+      label: full-length netrin-4
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e03
+  rests_on: text
+  notes: Equal affinities in the range of 2 nanomolar, which the authors read as excluding domain C from the complex.
+  locator:
+    section: Results
+    figure_or_table: Figure 2d
+    quote: The comparison of Net4-ΔC and Net4-FL binding to laminin γ1 indicated equal affinities in the range of KD=2 nM, validating the exclusion of domain C of Net4 in complex formation (Fig.
+- claim_id: PMC5141367.c09
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSMUSG00000026478
+      label: laminin gamma 1 chain
+    detail: the laminin gamma 1 short arm mixed with full-length netrin-4
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: the dimeric fraction of full-length netrin-4
+  direction: decrease
+  context_id: ctx_cf
+  comparison:
+    type: two_group
+    comparator:
+      label: full-length netrin-4 alone, which gives a monomer and a dimer peak
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e04
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 5e
+    quote: These experiments provide evidence that full-length Net4 (Net4-FL) exists as a mixture of monomer and dimer in solution and that laminin γ1 is capable of destabilizing the Net4-FL dimer.
+- claim_id: PMC5141367.c10
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: the agrin-netrin-4 fusion protein
+  predicate: binds
+  object:
+    kind: other
+    label: laminin 111 lacking the N-terminal domains of the laminin gamma 1 chain
+    description: the Lm111 construct missing gamma 1 LN-LEa1-4, used to test binding away from the gamma 1 LN domain
+  direction: present
+  context_id: ctx_cf
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type netrin-4, which does not bind it
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e03
+  rests_on: text
+  notes: The N-terminal agrin domain supplies binding away from the laminin gamma 1 LN domain.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 11b
+    quote: a), whereas Agrin-Net4-ΔC and the laminin-binding mutant fused to the N-terminal agrin domain (Agrin-Net4-ΔCE195A,R199A) interact in the nanomolar range with Lm111Δγ1LN-LEa1-4 (Supplementary Fig.
+- claim_id: PMC5141367.c11
+  subject:
+    kind: protein
+    id: ENSMUSG00000020019
+    label: netrin-4
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: laminin 111 lacking the N-terminal domains of the laminin gamma 1 chain
+    description: the Lm111 construct missing gamma 1 LN-LEa1-4, used to test binding away from the gamma 1 LN domain
+  direction: 'null'
+  context_id: ctx_cf
+  comparison:
+    type: two_group
+    comparator:
+      label: the agrin-netrin-4 fusion, which binds it in the nanomolar range
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e03
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 11a
+    quote: As expected, Net4 does not bind to Lm111Δγ1LN-LEa1-4 (Supplementary Fig.
+- claim_id: PMC5141367.c12
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant netrin-4, full-length or lacking the C-terminal domain
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: laminin polymerisation
+  direction: decrease
+  context_id: ctx_cf_lm
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated polymerising laminin
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3b
+    quote: Interestingly, Net4-ΔC as well as the laminin-binding mutant Net4-ΔCE195A,R199A blocked laminin polymerization to the same extent as the N-terminal fragments of laminin β1 and γ1 (Fig.
+- claim_id: PMC5141367.c13
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: netrin-4 carrying the laminin-binding mutations E195A and R199A
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: laminin polymerisation
+  direction: decrease
+  context_id: ctx_cf_lm
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated polymerising laminin
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e05
+  rests_on: text
+  notes: The mutant blocks polymerisation to the same extent as netrin-4 and as the laminin beta 1 and gamma 1 short arms, which the authors attribute to residual LN domain binding.
+  locator:
+    section: Results
+    figure_or_table: Figure 3b
+    quote: Interestingly, Net4-ΔC as well as the laminin-binding mutant Net4-ΔCE195A,R199A blocked laminin polymerization to the same extent as the N-terminal fragments of laminin β1 and γ1 (Fig.
+- claim_id: PMC5141367.c14
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant netrin-4, full-length or lacking the C-terminal domain
+  predicate: decreases
+  object:
+    kind: other
+    label: pre-existing laminin 111 networks and the ternary node complex of the laminin alpha 1, beta 1 and gamma 1 chains
+    description: laminin polymerised in vitro before the protein under test was added
+  direction: decrease
+  context_id: ctx_cf_lm
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated polymerised laminin
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e06
+  rests_on: text
+  notes: Shown by a network disruption assay, size-exclusion chromatography and atomic force microscopy; the authors stress it is non-enzymatic.
+  locator:
+    section: Results
+    figure_or_table: Figure 3c, Figure 3d, Figure 3e
+    quote: Net4 is able to disrupt pre-existing laminin 111 networks and the ternary node complex formed by the laminin α1, β1 and γ1 chain (Fig.
+- claim_id: PMC5141367.c15
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: netrin-4 carrying the laminin-binding mutations E195A and R199A
+  predicate: no_effect_on
+  object:
+    kind: other
+    label: pre-existing laminin 111 networks and the ternary node complex of the laminin alpha 1, beta 1 and gamma 1 chains
+    description: laminin polymerised in vitro before the protein under test was added
+  direction: 'null'
+  context_id: ctx_cf_lm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type netrin-4, which disrupts them
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3c, Figure 3d, Figure 3f
+    quote: However, the laminin-binding mutant Net4-ΔCE195A,R199A is only able to block laminin polymerization but not to disrupt pre-existing laminin networks (Fig.
+- claim_id: PMC5141367.c16
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant netrin-4, full-length or lacking the C-terminal domain
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: stiffness of a polymerised Matrigel matrix
+  direction: decrease
+  context_id: ctx_cf_lm
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated Matrigel
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3f
+    quote: Moreover, Net4 treatment dramatically weakens the stiffness of the Matrigel matrix (Fig.
+- claim_id: PMC5141367.c17
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant netrin-4, full-length or lacking the C-terminal domain
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: deposition of laminin and collagen IV on the Schwann cell surface
+    measures:
+      kind: protein
+      label: collagen IV
+  direction: decrease
+  context_id: ctx_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: cells given laminin 111, collagen IV and nidogen-1 alone
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4a, Figure 4b
+    quote: After addition of wild-type Net4 (Net4-FL) together with BM components, we could neither detect laminin nor collagen IV deposition by immunofluorescence, whereas treatment with Net4-FLE195A,R199A showed strong laminin as well as collagen IV staining as observed in the control situation (Fig.
+- claim_id: PMC5141367.c18
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: netrin-4 carrying the laminin-binding mutations E195A and R199A
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: deposition of laminin and collagen IV on the Schwann cell surface
+    measures:
+      kind: protein
+      label: collagen IV
+  direction: 'null'
+  context_id: ctx_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: cells given laminin 111, collagen IV and nidogen-1 alone
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4a, Figure 4b
+    quote: After addition of wild-type Net4 (Net4-FL) together with BM components, we could neither detect laminin nor collagen IV deposition by immunofluorescence, whereas treatment with Net4-FLE195A,R199A showed strong laminin as well as collagen IV staining as observed in the control situation (Fig.
+- claim_id: PMC5141367.c19
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant netrin-4, full-length or lacking the C-terminal domain
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: laminin and collagen IV levels on the cell surface
+    measures:
+      kind: protein
+      label: collagen IV
+  direction: decrease
+  context_id: ctx_sc
+  comparison:
+    type: dose_response
+    comparator:
+      label: the laminin-binding mutant at the same ratios
+    dose:
+      min: 0.4
+      max: 28
+      unit: molar ratio of netrin-4 to laminin 111
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e08
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: Significant at ratios of 1 to 7 and 1 to 28; the laminin-binding mutant had no influence at any ratio.
+  locator:
+    section: Results
+    figure_or_table: Figure 4c
+    quote: Net4 significantly decreased laminin as well as collagen IV levels on the cell surface at ratios 1:7 and 1:28, whereas the laminin-binding mutant (Net4-FLE195A,R199A) had no influence on laminin and collagen IV staining intensities (Fig.
+- claim_id: PMC5141367.c20
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant netrin-4, full-length or lacking the C-terminal domain
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: neurite outgrowth from olfactory bulb explants
+  direction: increase
+  context_id: ctx_ob
+  comparison:
+    type: two_group
+    comparator:
+      label: explants cultured in collagen I without netrin-4
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e09
+  rests_on: text
+  notes: The authors read this as netrin-4 disrupting the basement membrane that axons must branch through, rather than acting as a guidance cue.
+  locator:
+    section: Results
+    figure_or_table: Figure 5b, Figure 5c
+    quote: b, while wild-type Net4 presence is associated with neurite outgrowth, the combination of Net4 with the N-terminal laminin γ1 fragment as well as the laminin-binding mutant was unable to promote axon outgrowth (Fig.
+- claim_id: PMC5141367.c21
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant netrin-4, full-length or lacking the C-terminal domain
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: neurite outgrowth from olfactory bulb explants
+  direction: 'null'
+  context_id: ctx_ob
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated explants
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        label: the N-terminal laminin gamma 1 fragment
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e09
+  rests_on: text
+  notes: Adding the laminin gamma 1 short arm removes the outgrowth-promoting effect of netrin-4.
+  locator:
+    section: Results
+    figure_or_table: Figure 5b, Figure 5c
+    quote: b, while wild-type Net4 presence is associated with neurite outgrowth, the combination of Net4 with the N-terminal laminin γ1 fragment as well as the laminin-binding mutant was unable to promote axon outgrowth (Fig.
+- claim_id: PMC5141367.c22
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: netrin-4 carrying the laminin-binding mutations E195A and R199A
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: neurite outgrowth from olfactory bulb explants
+  direction: 'null'
+  context_id: ctx_ob
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated explants
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e09
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5b, Figure 5c
+    quote: b, while wild-type Net4 presence is associated with neurite outgrowth, the combination of Net4 with the N-terminal laminin γ1 fragment as well as the laminin-binding mutant was unable to promote axon outgrowth (Fig.
+- claim_id: PMC5141367.c23
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant netrin-4, full-length or lacking the C-terminal domain
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: endothelial tube-like structure formation on Matrigel
+  direction: decrease
+  context_id: ctx_ec
+  comparison:
+    type: dose_response
+    comparator:
+      label: untreated endothelial cells on Matrigel
+    dose:
+      min: 0
+      max: 1000
+      unit: nanomolar
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e10
+  rests_on: text
+  notes: Networks still formed at 200 nanomolar and were abolished at 1,000 nanomolar.
+  locator:
+    section: Results
+    figure_or_table: Figure 6a, Supplementary Figure 8a, Supplementary Figure 8b
+    quote: Upon addition of 200 nM Net4 (Net4-ΔC), endothelial cells were able to form networks, whereas treatment with 1,000 nM Net4 completely abolished tube-like structure formation (Fig.
+- claim_id: PMC5141367.c24
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant netrin-4, full-length or lacking the C-terminal domain
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of endothelial cell cluster interconnections
+  direction: decrease
+  context_id: ctx_ec
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated endothelial cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e10
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: The text gives no test for this comparison.
+  locator:
+    section: Results
+    figure_or_table: Figure 6a
+    quote: Net4 significantly decreased cell cluster interconnections (tube number), whereas tube numbers in γ1LN-LEa1-4- and Net4 laminin-binding mutants-treated endothelial cells were equal to untreated endothelial cells (Fig.
+- claim_id: PMC5141367.c25
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: netrin-4 carrying the laminin-binding mutations E195A and R199A
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of endothelial cell cluster interconnections
+  direction: 'null'
+  context_id: ctx_ec
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated endothelial cells
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e10
+  rests_on: text
+  notes: Holds for the single mutants E195A and R199A, the KAPGA deletion and the double mutant.
+  locator:
+    section: Results
+    figure_or_table: Figure 6a, Supplementary Figure 9a, Supplementary Figure 9b
+    quote: Net4 significantly decreased cell cluster interconnections (tube number), whereas tube numbers in γ1LN-LEa1-4- and Net4 laminin-binding mutants-treated endothelial cells were equal to untreated endothelial cells (Fig.
+- claim_id: PMC5141367.c26
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: the laminin gamma 1 short-arm fragment
+    detail: pre-incubated with netrin-4 before treatment
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of endothelial tubes
+  direction: 'null'
+  context_id: ctx_ec
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated endothelial cells
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e10
+  rests_on: text
+  notes: The authors read this as the laminin gamma 1 fragment competing with netrin-4 for the gamma 1 chain of the laminin 111 heterotrimer.
+  locator:
+    section: Results
+    figure_or_table: Figure 6b
+    quote: Analysis of endothelial tube numbers showed no difference between untreated, treatment with γ1LN-LEa1-4, and combined treatment of γ1LN-LEa1-4 together with Net4 (Fig.
+- claim_id: PMC5141367.c27
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant netrin-4, full-length or lacking the C-terminal domain
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: tube-like structure formation by macrovascular and lymphatic endothelial cells
+  direction: decrease
+  context_id: ctx_ec
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated cells of the same type
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e10
+  rests_on: text
+  notes: The authors read the result across cell types as a cell-type independent, matrix-mediated effect.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 8d
+    quote: Upon Net4 treatment, tube-like structure formation in microvascular (HDMEC), macrovascular (HUVEC) and lymphatic (HDLEC) endothelial cell lines was inhibited compared with control (Supplementary Fig.
+- claim_id: PMC5141367.c28
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: the chimeric fragments carrying the netrin-4 laminin-binding domains on a laminin gamma 1 backbone
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: endothelial tube-like structure formation
+  direction: decrease
+  context_id: ctx_ec
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated endothelial cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e10
+  rests_on: text
+  notes: Chimeras 2 and 3 inhibited; chimera 1, which carries the laminin gamma 1 LN-LEa1 domains, did not.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 8f
+    quote: 'Both chimeric fragments (chimera 2: Net4LN-LE1-2—γ1LEa3-4 and chimera 3: Net4LN-LE1—γ1LEa2-4) inhibited endothelial tube-like structure formation in the same way as Net4-ΔC, whereas the chimeric fragment (chimera 1: γ1LN-LEa1—Net4LE2-31/2) did not show any alteration of endothelial tube-like networks at the concentrations tested (Supplementary Fig.'
+- claim_id: PMC5141367.c29
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant netrin-4, full-length or lacking the C-terminal domain
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: endothelial cell sprouting in a laminin-free collagen I matrix
+  direction: 'null'
+  context_id: ctx_ec_col
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated cells in the same matrix
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6c
+    quote: 'Furthermore, we analyzed the effect of netrin-4 on endothelial cells in a laminin-free matrix is in agreement with the presented model: addition of netrin-4 had no effect on endothelial cell sprouting in a collagen I matrix (Fig.'
+- claim_id: PMC5141367.c30
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant netrin-4, full-length or lacking the C-terminal domain
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: tube-like structure formation by melanoma cells
+  direction: decrease
+  context_id: ctx_b16
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated B16-F1 cells on Matrigel
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 10a, Supplementary Figure 10b
+    quote: Here, Net4 could also block the formation of tube-like structures in a laminin-binding-dependent manner (Supplementary Fig.
+- claim_id: PMC5141367.c31
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant netrin-4, full-length or lacking the C-terminal domain
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: endothelial tube formation in an endothelial and perivascular cell co-culture
+  direction: decrease
+  context_id: ctx_coc
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated co-cultures in collagen I
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e13
+  rests_on: text
+  notes: The laminin-binding mutant had no effect.
+  locator:
+    section: Results
+    figure_or_table: Figure 6d
+    quote: Treatment of the co-culture with Net4 completely abolished tube formation, whereas the laminin-binding mutant showed no effect (Fig.
+- claim_id: PMC5141367.c32
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant netrin-4, full-length or lacking the C-terminal domain
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: laminin and collagen IV along endothelial tubes
+    measures:
+      kind: protein
+      label: collagen IV
+  direction: decrease
+  context_id: ctx_coc
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated co-cultures
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e13
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6e
+    quote: Staining of endothelial tubes highlight that laminin as well as collagen IV is not present along the tubes in the Net4 treated set up (Fig.
+- claim_id: PMC5141367.c33
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant netrin-4, full-length or lacking the C-terminal domain
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: vascularised area of the chorioallantoic membrane
+  direction: decrease
+  context_id: ctx_cam
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated membranes
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e14
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: The text gives no test for this comparison.
+  locator:
+    section: Results
+    figure_or_table: Figure 7a
+    quote: Upon addition of Net4, the capillary network dramatically changed as the observed vascularized area was significantly decreased (Fig.
+- claim_id: PMC5141367.c34
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: netrin-4 carrying the laminin-binding mutations E195A and R199A
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: vascularised area of the chorioallantoic membrane
+  direction: 'null'
+  context_id: ctx_cam
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated membranes
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e14
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7a
+    quote: Treating the CAMs with the laminin-binding mutant Net4-FLE195A,R199A had no significant effect.
+- claim_id: PMC5141367.c35
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant netrin-4, full-length or lacking the C-terminal domain
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: capillary density of the chorioallantoic membrane
+  direction: decrease
+  context_id: ctx_cam
+  comparison:
+    type: multi_level
+    comparator:
+      label: untreated membranes and membranes given the laminin-binding mutant
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e14
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7b
+    quote: Histological staining (haematoxylin, eosin; H&E) of CAMs to detect the capillary density of untreated and Net4-FLE195A,R199A-treated CAMs displayed a dense capillary lining, whereas Net4-treated CAMs revealed fewer and more rounded capillaries (Fig.
+- claim_id: PMC5141367.c36
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant netrin-4, full-length or lacking the C-terminal domain
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: diameters of large vessels and small capillaries
+  direction: decrease
+  context_id: ctx_cam
+  comparison:
+    type: two_group
+    comparator:
+      label: membranes given the laminin-binding mutant
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e14
+  reported_stats:
+    large_vessel_diameter_um_treated_min: 28
+    large_vessel_diameter_um_treated_max: 37
+    large_vessel_diameter_um_control_min: 45
+    large_vessel_diameter_um_control_max: 60
+  rests_on: text
+  notes: Small capillaries of 3 to 6 micrometres were not present after netrin-4 treatment.
+  locator:
+    section: Results
+    figure_or_table: Figure 8a
+    quote: The altered vessel hierarchy in Net4-treated CAMs is clearly demonstrated by decreased diameters as large vessels (1., 28–37 μm) as well as small capillaries (2., 10–20 μm and 3., 7–10 μm) exhibit reduced calibers (Fig.
+- claim_id: PMC5141367.c37
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant netrin-4, full-length or lacking the C-terminal domain
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: pericyte attachment to the endothelium and the vascular basement membrane along endothelial cells and pericytes
+  direction: decrease
+  context_id: ctx_cam
+  comparison:
+    type: two_group
+    comparator:
+      label: membranes given the laminin-binding mutant, which kept a continuous vascular basement membrane
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e15
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 8b
+    quote: Upon Net4 treatment, the vBM almost disappeared on endothelial cell surfaces as well as along pericytes (Fig.
+- claim_id: PMC5141367.c38
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant netrin-4, full-length or lacking the C-terminal domain
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: size of subcutaneous melanomas
+  direction: decrease
+  context_id: ctx_tum
+  comparison:
+    type: two_group
+    comparator:
+      label: animals given a control protein, mouse serum albumin
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e16
+  reported_stats:
+    percent_reduction: 50
+  rests_on: text
+  notes: The text gives no test for this comparison.
+  locator:
+    section: Results
+    figure_or_table: Figure 7d, Figure 7e
+    quote: The size of tumours treated with Net4 was reduced by 50% of the size in comparison to the control-treated animals.
+- claim_id: PMC5141367.c39
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: netrin-4 carrying the laminin-binding mutations E195A and R199A
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: growth of subcutaneous melanomas
+  direction: 'null'
+  context_id: ctx_tum
+  comparison:
+    type: two_group
+    comparator:
+      label: animals given a control protein, mouse serum albumin
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5141367.e16
+  rests_on: text
+  notes: The authors read this as the laminin interaction being required for the tumour-suppressive activity of netrin-4.
+  locator:
+    section: Results
+    figure_or_table: Figure 7d, Figure 7e
+    quote: Moreover, our data establish that the interaction of Net4 with laminin is essential for its tumour-suppressive activity as the Net4 mutant (Net4-FLE195A,R199A), affected in laminin binding, had no impact on tumour growth (Fig.
