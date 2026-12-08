@@ -1,0 +1,380 @@
+schema_version: "0.3"
+paper_id: "PMC13702272"
+claims:
+  - claim_id: PMC13702272.c01
+    subject: {kind: measured_outcome, label: percentage of CD56-positive CD16-positive CD3-negative NK cells}
+    predicate: differs_between
+    object:
+      kind: anatomy
+      id: UBERON:0000178
+      label: peripheral blood of ovarian cancer patients
+    direction: increase
+    context_id: ctx_pb_oc
+    comparison:
+      type: two_group
+      comparator: {label: "paired peritoneal fluid of the same patients"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC13702272.e01, PMC13702272.e02]
+    reported_stats:
+      p_value: 0.001323
+      p_adjusted: 0.0053
+    magnitude: median 10.05 per cent against 4.50 per cent
+    rests_on: text
+    notes: Wilcoxon paired test with Benjamini-Hochberg adjustment.
+    locator:
+      section: Results
+      figure_or_table: "Figure 3A"
+      quote: "We observed the highest frequency of CD56+CD16+CD3− cells in the PB of OC patients than in PF (p = 0.001323; BH-adjusted p = 0.0053; median 10.05% vs. 4.50%; 95% CI [−9470, −1440]), significantly higher than in the PB of the control group (p = 0.000113; BH-adjusted p = 0.000791; median 10.05% vs. 2,87%; 95% CI [−10.92, 2.53]), and higher than among OC infiltrating cells; however, the difference did not reach statistical significance (p = 0.441269; BH-adjusted p = 0.5884; median 10.05% vs. 4.57%; 95% CI [−18.25, 6.80]) (Figure 3A)."
+
+  - claim_id: PMC13702272.c02
+    subject: {kind: measured_outcome, label: percentage of CD56-positive CD16-positive CD3-negative NK cells}
+    predicate: differs_between
+    object:
+      kind: disease
+      id: MONDO:0008170
+      label: ovarian cancer
+    direction: increase
+    context_id: ctx_pb_oc
+    comparison:
+      type: two_group
+      comparator: {label: "peripheral blood of healthy female donors"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC13702272.e01]
+    reported_stats:
+      p_value: 0.000113
+      p_adjusted: 0.000791
+    magnitude: median 10.05 per cent against 2.87 per cent
+    rests_on: text
+    notes: The control group was premenopausal while the patient group was mixed, and the authors flag age and BMI differences between the groups.
+    locator:
+      section: Results
+      figure_or_table: "Figure 3A"
+      quote: "We observed the highest frequency of CD56+CD16+CD3− cells in the PB of OC patients than in PF (p = 0.001323; BH-adjusted p = 0.0053; median 10.05% vs. 4.50%; 95% CI [−9470, −1440]), significantly higher than in the PB of the control group (p = 0.000113; BH-adjusted p = 0.000791; median 10.05% vs. 2,87%; 95% CI [−10.92, 2.53]), and higher than among OC infiltrating cells; however, the difference did not reach statistical significance (p = 0.441269; BH-adjusted p = 0.5884; median 10.05% vs. 4.57%; 95% CI [−18.25, 6.80]) (Figure 3A)."
+
+  - claim_id: PMC13702272.c03
+    subject: {kind: measured_outcome, label: percentage of PD-1-positive NK cells}
+    predicate: differs_between
+    object:
+      kind: anatomy
+      id: UBERON:0000992
+      label: ovarian tumour tissue
+    direction: increase
+    context_id: ctx_tt_oc
+    comparison:
+      type: two_group
+      comparator: {label: "paired peripheral blood of the same patients"}
+    significance: nominal
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC13702272.e03, PMC13702272.e01]
+    reported_stats:
+      p_value: 0.028403
+      p_adjusted: 0.0757
+    magnitude: median 47.22 per cent against 26.57 per cent
+    rests_on: text
+    notes: The unadjusted p value is below 0.05 but the Benjamini-Hochberg adjusted value is not, so the result is entered as nominal.
+    locator:
+      section: Results
+      figure_or_table: "Figure 3B"
+      quote: "We detected the highest percentage of PD-1+CD56+CD16+CD3− cells among the tumor-infiltrating cells, which was significantly higher than that in PB (p = 0.028403; BH-adjusted p = 0.0757; median 47.22% vs. 26.57%; 95% CI [−7960, 35.69]) and higher than that in PF (median 47.22% vs. 32.50%; 95% CI [−24.100, 35.36]); nevertheless, the differences were not statistically significant (p = 0.092893; BH-adjusted p = 0.148629) (Figure 3B)."
+
+  - claim_id: PMC13702272.c04
+    subject: {kind: measured_outcome, label: percentage of TIGIT-positive NK cells}
+    predicate: differs_between
+    object:
+      kind: anatomy
+      id: UBERON:0001268
+      label: peritoneal fluid of ovarian cancer patients
+    direction: increase
+    context_id: ctx_pf_oc
+    comparison:
+      type: two_group
+      comparator: {label: "paired peripheral blood of the same patients"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC13702272.e02, PMC13702272.e01]
+    reported_stats:
+      p_value: 0.000416
+      p_adjusted: 0.00333
+    magnitude: median 89.18 per cent against 75.86 per cent
+    rests_on: text
+    locator:
+      section: Results
+      figure_or_table: "Figure 3C"
+      quote: "We established the highest frequency of TIGIT+CD56+CD16+CD3− cells in the PF of OC patients, and the value was significantly higher than that in the PB (p = 0.000416; BH-adjusted p = 0.00333; median 89.18% vs. 75.86%, 95% CI [2580, 18.77]) and higher in comparison to TT (p-value and BH-adjusted p values total 0.8887; median 89.18% vs. 64.19%; 95% CI [−39.13, 39.82]) and control group (p = 0.595640; BH-adjusted p = 0.6949; median 89.18% vs. 86.38%; 95% CI [−26.11, 1.84])."
+
+  - claim_id: PMC13702272.c05
+    subject: {kind: measured_outcome, label: percentage of DNAM-1-positive NK cells}
+    predicate: differs_between
+    object:
+      kind: anatomy
+      id: UBERON:0001268
+      label: peritoneal fluid of ovarian cancer patients
+    direction: increase
+    context_id: ctx_pf_oc
+    comparison:
+      type: two_group
+      comparator: {label: "paired peripheral blood of the same patients"}
+    significance: nominal
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC13702272.e02, PMC13702272.e01]
+    reported_stats:
+      p_value: 0.033945
+      p_adjusted: 0.0679
+    magnitude: median 70.34 per cent against 58.29 per cent
+    rests_on: text
+    notes: The sentence calls the difference significant, but its adjusted p value is above 0.05, so the claim is entered as nominal.
+    locator:
+      section: Results
+      figure_or_table: "Figure 3D"
+      quote: "Moreover, we found a significantly higher percentage of DNAM-1+CD56+CD16+CD3− cells in the PF than in the PB of OC patients (median 70.34% vs. 58.29%; p = 0.033945; BH-adjusted p = 0.0679; 95% CI [−9.41, 27.94]) and higher than in the TT (p = 0.483840; BH-adjusted p = 0.553; median PF vs. TT totals 70.34% vs. 54.62%, 95% CI [−29.62, 29.03]) and the PB of healthy donors (median 70.34% vs. 54.99%; 95% CI [−29.08, 7.82]); however, the differences were not statistically significant (p = 0.08081; BH-adjusted p = 0.9428) (Figure 3D)."
+
+  - claim_id: PMC13702272.c06
+    subject:
+      kind: measured_outcome
+      label: concentration of soluble PD-1
+      unit: pg/mL
+      measures: {kind: protein, id: ENSG00000188389, label: PD-1}
+    predicate: differs_between
+    object:
+      kind: anatomy
+      id: UBERON:0001268
+      label: peritoneal fluid of ovarian cancer patients
+    direction: increase
+    context_id: ctx_pf_oc
+    comparison:
+      type: two_group
+      comparator: {label: "paired plasma of the same patients"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC13702272.e05, PMC13702272.e04]
+    reported_stats:
+      p_value: 0.000001
+      p_adjusted: 0.000008
+    magnitude: median 109.54 against 43.80 pg/mL
+    rests_on: text
+    locator:
+      section: Results
+      figure_or_table: "Figure 4A"
+      quote: "We observed the highest level of sPD-1 in PF, which was significantly higher than that in the plasma of OC patients (p = 0.000001; BH-adjusted p = 0.000008; median 109.54 pg/mL vs. 43.80 pg/mL; 95% CI [37.44, 76.96])."
+
+  - claim_id: PMC13702272.c07
+    subject:
+      kind: measured_outcome
+      label: concentration of soluble PD-1
+      unit: pg/mL
+      measures: {kind: protein, id: ENSG00000188389, label: PD-1}
+    predicate: differs_between
+    object:
+      kind: disease
+      id: MONDO:0008170
+      label: ovarian cancer
+    direction: increase
+    context_id: ctx_pb_oc
+    comparison:
+      type: two_group
+      comparator: {label: "plasma of healthy female donors"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC13702272.e04]
+    reported_stats:
+      p_value: 0.00022
+      p_adjusted: 0.00088
+    magnitude: median 43.80 against 24.97 pg/mL
+    rests_on: text
+    locator:
+      section: Results
+      figure_or_table: "Figure 4A"
+      quote: "We also detected a significantly higher level of sPD-1 in the plasma of OC patients than in that of the control group (p = 0.00022; BH-adjusted p = 0.00088; median 43.80 pg/mL vs. 24.97 pg/mL; 95% CI [−14.21, 20.88]) (Figure 4A)."
+
+  - claim_id: PMC13702272.c08
+    subject:
+      kind: measured_outcome
+      label: concentration of soluble TIGIT
+      measures: {kind: protein, id: ENSG00000181847, label: TIGIT}
+    predicate: differs_between
+    object:
+      kind: disease
+      id: MONDO:0008170
+      label: ovarian cancer
+    direction: increase
+    context_id: ctx_pb_oc
+    comparison:
+      type: two_group
+      comparator: {label: "plasma of healthy female donors"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: suggested
+    backed_by: [PMC13702272.e04]
+    reported_stats:
+      p_value: 0.01546
+      p_adjusted: 0.04123
+    rests_on: text
+    notes: The authors call these values exploratory, because samples outside the assay range were dropped and the units quoted in the sentence do not match the assay range given in the methods.
+    locator:
+      section: Results
+      figure_or_table: "Figure 4"
+      quote: "Moreover, we detected the highest concentration of sTIGIT in the plasma of the OC, which was significantly higher than that in the plasma of the control group (p = 0.01546; BH-adjusted p = 0.04123; median 4.58 pg/mL vs. 1.44 pg/mL; 95% CI [−10.99, −0.58]) and higher than that in the PF (median 4.58 pg/mL vs. 1.56 pg/mL)."
+
+  - claim_id: PMC13702272.c09
+    subject:
+      kind: measured_outcome
+      label: concentration of soluble DNAM-1
+      unit: pg/mL
+      measures: {kind: protein, id: ENSG00000150637, label: DNAM-1}
+    predicate: not_associated_with
+    object:
+      kind: disease
+      id: MONDO:0008170
+      label: ovarian cancer
+    direction: "null"
+    context_id: ctx_pb_oc
+    comparison:
+      type: two_group
+      comparator: {label: "plasma of healthy female donors"}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC13702272.e04]
+    reported_stats:
+      p_value: 0.522217
+      p_adjusted: 0.5968
+    magnitude: median 215.65 against 177.74 pg/mL
+    rests_on: text
+    locator:
+      section: Results
+      figure_or_table: "Figure 4B"
+      quote: "The results revealed the highest concentration of sDNAM-1 in the plasma of healthy blood donors, which was higher than that in the plasma (p = 0.522217; BH-adjusted p = 0.5968; median 215.65 pg/mL vs. 177.74 pg/mL; 95% CI [−29.45, −10.57]) and PF (p = 0.13628; BH-adjusted p = 0.218048; median 215.65 pg/mL vs. 61.29 pg/mL; 95% CI [−34.20, 21.22]) of OC patients."
+
+  - claim_id: PMC13702272.c10
+    subject: {kind: measured_outcome, label: percentage of CD56-positive CD16-positive CD3-negative NK cells in peripheral blood}
+    predicate: differs_between
+    object: {kind: other, label: advanced-stage ovarian cancer, description: "patients with FIGO stage III or IV disease"}
+    direction: increase
+    context_id: ctx_pb_oc
+    comparison:
+      type: two_group
+      comparator: {label: "peripheral blood of healthy female donors"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC13702272.e06]
+    reported_stats:
+      p_value: 0.00016
+      p_adjusted: 0.00367
+    rests_on: text
+    notes: The same panel showed no significant difference between advanced and early stage patients.
+    locator:
+      section: Results
+      figure_or_table: "Figure 5A"
+      quote: "We found that the percentage of CD56+CD16+CD3− cells in the PB of OC patients was significantly higher in advanced FIGO stages (III–IV) than in the PB of the control group (p = 0.00016; BH-adjusted p = 0.00367; 95% CI [−10.24, −3.33]) (Figure 5A), and it was lower in advanced FIGO stages (III/IV) than in early FIGO stages (I/II)."
+
+  - claim_id: PMC13702272.c11
+    subject: {kind: measured_outcome, label: percentage of CD56-positive CD16-positive CD3-negative NK cells in peripheral blood}
+    predicate: differs_between
+    object: {kind: other, label: grade III ovarian cancer, description: "patients whose tumours were graded III on the Silverberg system"}
+    direction: increase
+    context_id: ctx_pb_oc
+    comparison:
+      type: two_group
+      comparator: {label: "peripheral blood of healthy female donors"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC13702272.e06]
+    reported_stats:
+      p_value: 0.00345
+      p_adjusted: 0.01554
+    rests_on: text
+    notes: The grade II comparison in the same sentence did not survive adjustment.
+    locator:
+      section: Results
+      figure_or_table: "Figure 5C"
+      quote: "There was a significantly lower percentage of CD56+CD16+CD3− cells in the PB of the control group than in group of patients with grade II disease (p = 0.003292; BH-adjusted p = 0.07431; 95% CI [−15.03, −2.16]) (Figure 5C) and those with grade III disease (p = 0.00345; BH-adjusted p = 0.01554; 95% CI [−9.70, −3.27]) (Figure 5C)."
+
+  - claim_id: PMC13702272.c12
+    subject: {kind: measured_outcome, label: percentage of CD56-positive CD16-positive CD3-negative NK cells in peripheral blood}
+    predicate: differs_between
+    object: {kind: other, label: type II ovarian tumours, description: "tumours classed as type II in the Kurman and Shih system"}
+    direction: increase
+    context_id: ctx_pb_oc
+    comparison:
+      type: two_group
+      comparator: {label: "peripheral blood of healthy female donors"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC13702272.e06]
+    reported_stats:
+      p_adjusted: 0.03621
+    rests_on: text
+    notes: The unadjusted p value is written as 0.0016.09 in the article, so only the adjusted value is entered here.
+    locator:
+      section: Results
+      figure_or_table: "Figure 5D"
+      quote: "We detected the lowest percentage of CD56+CD16+CD3− cells in the PB of control group in comparison to patients with type II tumors according to Kurman and Shih (p = 0.0016.09; BH-adjusted p = 0.03621; 95% CI [−10.07, −3.62]) (Figure 5D), and patients with type I tumors (p = 0.000483; BH-adjusted p = 0.21742; 95% CI [−12.87, −2.16]) (Figure 5D)."
+
+  - claim_id: PMC13702272.c13
+    subject: {kind: measured_outcome, label: percentage of CD56-positive CD16-positive CD3-negative NK cells in peritoneal fluid}
+    predicate: positively_associated_with
+    object: {kind: measured_outcome, label: age of the patient, unit: years}
+    direction: increase
+    context_id: ctx_pf_oc
+    comparison:
+      type: continuous
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC13702272.e07]
+    reported_stats:
+      spearman_rho: 0.471
+      p_value: 0.009853
+    rests_on: text
+    notes: Spearman rank correlation; the confidence interval printed in the article spans zero, which the text does not explain.
+    locator:
+      section: Results
+      figure_or_table: "Figure 6A"
+      quote: "We detected a positive relationship between the percentage of CD56+CD16+CD3− cells in the PF and the age of OC patients (Spearman’s R = 0.471; t(N − 2) = 2.777, p = 0.009853; 95% CI [−0.149, 0.487]) (Figure 6A)."
+
+  - claim_id: PMC13702272.c14
+    subject: {kind: measured_outcome, label: percentage of CD56-positive CD16-positive CD3-negative NK cells in peritoneal fluid}
+    predicate: negatively_associated_with
+    object: {kind: measured_outcome, label: body mass index of the patient, unit: kg/m2}
+    direction: decrease
+    context_id: ctx_pf_oc
+    comparison:
+      type: continuous
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC13702272.e07]
+    reported_stats:
+      spearman_rho: -0.437
+      p_value: 0.015802
+    rests_on: text
+    locator:
+      section: Results
+      figure_or_table: "Figure 6B"
+      quote: "Conversely, there was a negative association between the percentage of CD56+CD16+CD3− cells in the PF and BMI in OC patients (Spearman’s R = −0.437; t(N − 2) = −2.569, p = 0.015802; 95% CI [−0.629, 0.03]) (Figure 6B)."
