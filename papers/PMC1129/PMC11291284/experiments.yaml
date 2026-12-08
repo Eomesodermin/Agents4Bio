@@ -1,0 +1,365 @@
+schema_version: '0.3'
+paper_id: PMC11291284
+models: []
+contexts:
+- context_id: ctx_pb
+  taxon: NCBITaxon:9606
+  strain_or_population: total and sorted NK cells from 12 healthy blood donors across four laboratories, 2 of them sequenced as sorted subsets
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: healthy
+- context_id: ctx_tr
+  taxon: NCBITaxon:9606
+  strain_or_population: tissue-resident NK cells from 136 healthy donors across prostate, lung, pancreas, skin, breast and brain
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002367
+    label: prostate gland
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  - kind: anatomy
+    id: UBERON:0001264
+    label: pancreas
+  - kind: anatomy
+    id: UBERON:0002097
+    label: skin of body
+  - kind: anatomy
+    id: UBERON:0000310
+    label: breast
+  - kind: anatomy
+    id: UBERON:0000955
+    label: brain
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: healthy
+- context_id: ctx_tink
+  taxon: NCBITaxon:9606
+  strain_or_population: tumour-infiltrating NK cells from 427 patients with prostate, lung, skin, pancreatic or breast cancer, glioblastoma or osteosarcoma
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002367
+    label: prostate gland
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  - kind: anatomy
+    id: UBERON:0001264
+    label: pancreas
+  - kind: anatomy
+    id: UBERON:0002097
+    label: skin of body
+  - kind: anatomy
+    id: UBERON:0000310
+    label: breast
+  - kind: anatomy
+    id: UBERON:0000955
+    label: brain
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0004992
+    label: cancer
+- context_id: ctx_flow
+  taxon: NCBITaxon:9606
+  strain_or_population: 19 healthy blood donors and central tumour samples from 25 patients with non-small cell lung cancer
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0005233
+    label: non-small cell lung carcinoma
+- context_id: ctx_kill
+  taxon: NCBITaxon:9606
+  strain_or_population: healthy donor NK cells co-cultured with A549 non-small cell lung cancer target cells
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  cell_line:
+    kind: cell_line
+    label: A549
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: healthy
+- context_id: ctx_spatial
+  taxon: NCBITaxon:9606
+  strain_or_population: spatial RNA-seq tissue sections from melanoma, non-small cell lung cancer and glioblastoma
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002097
+    label: skin of body
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  - kind: anatomy
+    id: UBERON:0000955
+    label: brain
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0004992
+    label: cancer
+- context_id: ctx_tcga
+  taxon: NCBITaxon:9606
+  strain_or_population: bulk tumour RNA-seq with survival data from The Cancer Genome Atlas and TARGET
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002367
+    label: prostate gland
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  - kind: anatomy
+    id: UBERON:0001264
+    label: pancreas
+  - kind: anatomy
+    id: UBERON:0002097
+    label: skin of body
+  - kind: anatomy
+    id: UBERON:0000310
+    label: breast
+  - kind: anatomy
+    id: UBERON:0000955
+    label: brain
+  cell_type: []
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0004992
+    label: cancer
+experiments:
+- experiment_id: PMC11291284.e01
+  locator: Figure 1a, Figure 1b, Figure 1c, Figure 1d, Figure 1e, Figure 1f, Figure 1g, Figure 1h, Figure 1i, Extended Data Figure 1
+  assay: EFO:0008913
+  design: controlled_laboratory_experiment
+  context_id: ctx_pb
+  reported_n: 12
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE245690
+  datasets:
+  - dataset_id: GSE245690
+    repository: Gene Expression Omnibus
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: the gene expression data generated for this paper
+  - dataset_id: EGAS50000000014
+    repository: European Genome-Phenome Archive
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: the raw sequencing data generated for this paper
+  - dataset_id: zenodo8434223
+    repository: Zenodo
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: the processed data and the trained models, deposited under the digital object identifier 10.5281/zenodo.8434223
+  - dataset_id: UNRESOLVED
+    repository: not stated
+    use: reused
+    source_kind: repository
+    locatable: false
+    described_as: the publicly available single-cell datasets of healthy blood, healthy tissues and solid tumours, listed with their sources in Supplementary Tables 1, 2 and 3
+- experiment_id: PMC11291284.e02
+  locator: Figure 2a, Figure 2b, Figure 2c, Figure 2d, Extended Data Figure 2
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_pb
+  reported_n: 12
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE245690
+- experiment_id: PMC11291284.e03
+  locator: Figure 2e, Figure 2f, Figure 2g
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_pb
+  reported_n: 12
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: zenodo8434223
+- experiment_id: PMC11291284.e04
+  locator: Figure 3a, Figure 3b, Figure 3e, Figure 3f, Figure 3g, Figure 3h, Extended Data Figure 3, Extended Data Figure 5
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_tr
+  reported_n: 136
+  reported_unit: donor
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: Supplementary Table 2
+  datasets:
+  - dataset_id: UNRESOLVED
+    repository: not stated
+    use: reused
+    source_kind: repository
+    locatable: false
+    described_as: the publicly available single-cell datasets of healthy blood, healthy tissues and solid tumours, listed with their sources in Supplementary Tables 1, 2 and 3
+- experiment_id: PMC11291284.e05
+  locator: Figure 3c, Figure 3d, Figure 3f, Figure 3g, Figure 3h, Extended Data Figure 4, Extended Data Figure 5
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_tink
+  reported_n: 427
+  reported_unit: patient
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: Supplementary Tables 3 and 4
+  datasets:
+  - dataset_id: UNRESOLVED
+    repository: not stated
+    use: reused
+    source_kind: repository
+    locatable: false
+    described_as: the publicly available single-cell datasets of healthy blood, healthy tissues and solid tumours, listed with their sources in Supplementary Tables 1, 2 and 3
+- experiment_id: PMC11291284.e06
+  locator: Figure 4a, Figure 4b, Figure 4c, Figure 4d, Figure 4e
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_tink
+  reported_n: 427
+  reported_unit: patient
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: Supplementary Tables 3 and 4
+- experiment_id: PMC11291284.e07
+  locator: Figure 5a, Figure 5b, Figure 5c, Figure 5d, Figure 5e, Figure 5f, Figure 5g, Figure 5h, Figure 5i, Figure 5j, Figure 5k, Figure 5l, Figure 5m, Figure 5n, Figure 5o, Extended Data Figure 7
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_tink
+  reported_n: 427
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: zenodo8434223
+- experiment_id: PMC11291284.e08
+  locator: Figure 6a, Figure 6b, Figure 6c, Figure 6d, Figure 6e, Figure 6f, Figure 6g, Extended Data Figure 8
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_tink
+  reported_n: 427
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: zenodo8434223
+- experiment_id: PMC11291284.e09
+  locator: Figure 4f, Figure 4g, Extended Data Figure 6
+  assay: OBI:0000916
+  design: case_control
+  context_id: ctx_flow
+  reported_n: 19 healthy donors and 25 patients
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC11291284.e10
+  locator: Figure 6h, Figure 6i
+  assay: OBI:0000916
+  design: case_control
+  context_id: ctx_flow
+  reported_n: 6 to 11 per group
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC11291284.e11
+  locator: Figure 6j, Figure 6k, Extended Data Figure 9
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_kill
+  variable:
+    action: treatment
+    entity:
+      kind: exposure
+      label: interferon-gamma pre-treatment of A549 target cells for 24 hours, with or without an anti-NKG2A antibody
+    delivery:
+      mode: in_culture
+  reported_n: 5
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC11291284.e12
+  locator: Figure 7a, Figure 7b, Figure 7c, Figure 7d, Figure 7e, Figure 7f, Figure 7g
+  assay: EFO:0008994
+  design: in_silico_reanalysis
+  context_id: ctx_spatial
+  reported_n: not reported
+  reported_unit: patient
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: Supplementary Table 5
+- experiment_id: PMC11291284.e13
+  locator: Figure 7h, Extended Data Figure 10
+  assay: EFO:0002770
+  design: retrospective_cohort
+  context_id: ctx_tcga
+  reported_n: not reported
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: TCGA
+  datasets:
+  - dataset_id: TCGA
+    repository: The Cancer Genome Atlas
+    use: reused
+    source_kind: consortium
+    locatable: false
+    described_as: the bulk RNA-seq deconvoluted with BayesPrism, with curated survival data from Xena
+  - dataset_id: TARGET
+    repository: TARGET
+    use: reused
+    source_kind: consortium
+    locatable: false
+    described_as: the paediatric bulk RNA-seq used for the osteosarcoma survival analysis
