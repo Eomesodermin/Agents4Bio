@@ -1,0 +1,101 @@
+schema_version: "0.3"
+paper_id: "PMC13702272"
+models: []
+contexts:
+  - context_id: ctx_pb_oc
+    taxon: NCBITaxon:9606
+    anatomy:
+      - {kind: anatomy, id: UBERON:0000178, label: blood}
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+    model_system: human_in_vivo
+    sex: female
+    age_or_stage: adult
+    disease_state: {kind: disease, id: MONDO:0008170, label: ovarian cancer}
+  - context_id: ctx_pf_oc
+    taxon: NCBITaxon:9606
+    anatomy:
+      - {kind: anatomy, id: UBERON:0001268, label: peritoneal fluid}
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+    model_system: human_in_vivo
+    sex: female
+    age_or_stage: adult
+    disease_state: {kind: disease, id: MONDO:0008170, label: ovarian cancer}
+  - context_id: ctx_tt_oc
+    taxon: NCBITaxon:9606
+    anatomy:
+      - {kind: anatomy, id: UBERON:0000992, label: ovary}
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+    model_system: human_in_vivo
+    sex: female
+    age_or_stage: adult
+    disease_state: {kind: disease, id: MONDO:0008170, label: ovarian cancer}
+  - context_id: ctx_pb_hd
+    taxon: NCBITaxon:9606
+    anatomy:
+      - {kind: anatomy, id: UBERON:0000178, label: blood}
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+    model_system: human_in_vivo
+    sex: female
+    age_or_stage: premenopausal adult
+    disease_state: null
+experiments:
+  - experiment_id: PMC13702272.e01
+    locator: "Figure 3"
+    assay: "OBI:0000916"
+    design: cross_sectional
+    context_id: ctx_pb_oc
+    reported_n: 56
+    reported_unit: patient
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13702272.e02
+    locator: "Figure 3"
+    assay: "OBI:0000916"
+    design: cross_sectional
+    context_id: ctx_pf_oc
+    reported_n: 56
+    reported_unit: patient
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13702272.e03
+    locator: "Figure 3"
+    assay: "OBI:0000916"
+    design: cross_sectional
+    context_id: ctx_tt_oc
+    reported_n: 56
+    reported_unit: patient
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13702272.e04
+    locator: "Figure 4"
+    assay: "OBI:0000661"
+    design: cross_sectional
+    context_id: ctx_pb_oc
+    reported_n: 56
+    reported_unit: patient
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13702272.e05
+    locator: "Figure 4"
+    assay: "OBI:0000661"
+    design: cross_sectional
+    context_id: ctx_pf_oc
+    reported_n: 56
+    reported_unit: patient
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13702272.e06
+    locator: "Figure 5, Figure 6"
+    assay: "OBI:0000916"
+    design: cross_sectional
+    context_id: ctx_pb_oc
+    reported_n: 56
+    reported_unit: patient
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13702272.e07
+    locator: "Figure 6"
+    assay: "OBI:0000916"
+    design: cross_sectional
+    context_id: ctx_pf_oc
+    reported_n: 28
+    reported_unit: patient
+    data_availability: {kind: not_deposited, accession_or_file: null}
