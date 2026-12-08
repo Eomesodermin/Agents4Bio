@@ -335,14 +335,14 @@ def test_live_and_about_pages_and_points_rules_anchor(
     assert '<span class="rank-pill is-top3">#3</span>' in points_html
     assert '<span class="rank-pill">#4</span>' in points_html
     assert 'class="contrib-avatar-svg"' in points_html
-    assert "4 awards" in points_html
+    assert "2 awards" in points_html
     assert "1 award" in points_html
 
 
 def test_contributor_profiles_avatars_awards_milestones_and_timeline(
     built_kan228_site: tuple[Path, Path, Path],
 ) -> None:
-    _, site_dir, _ = built_kan228_site
+    exp_dir, site_dir, _ = built_kan228_site
 
     # Deterministic SVG avatar across repeated calls and distinct across handles
     svg_a1 = web_build._contributor_avatar_svg("FakeMulti5")
@@ -353,19 +353,19 @@ def test_contributor_profiles_avatars_awards_milestones_and_timeline(
     assert "<svg " in svg_a1 and ">FA</text>" in svg_a1
     assert "<svg " in svg_b and ">FT</text>" in svg_b
 
-    # Rank 1: FakeMulti5 (5 papers, 120 claims, 170 points)
+    # Rank 1: FakeMulti5 (5 papers, 120 claims, 170 points -> First Pin + Top 3)
     multi_html = (site_dir / "contributors" / "fakemulti5" / "index.html").read_text(encoding="utf-8")
     assert 'class="contrib-avatar-svg"' in multi_html
     assert "Rank #1 of 4" in multi_html
     assert 'href="https://github.com/FakeMulti5"' in multi_html
-    assert "5 / 10 papers to unlock Corpus Builder" in multi_html
+    assert "5 / 10 papers to unlock Surveyor" in multi_html
     assert "5 more papers" in multi_html
-    assert "Earned awards (4 of 8)" in multi_html
+    assert "Earned awards (2 of 9)" in multi_html
     assert "Century Claims" not in multi_html
     assert "Deep Extractor" not in multi_html
-    assert "Point Century" in multi_html
-    assert "Pathway Pioneer" in multi_html
-    assert "High Scorer" in multi_html
+    assert "250 Points" in multi_html
+    assert "Atlas Architect" in multi_html
+    assert "1,000 Points" in multi_html
     assert "Activity &amp; papers timeline" in multi_html
 
     # Timeline sorted newest publication year first (2026 -> 2025 -> 2024 -> 2023 -> 2021)
@@ -380,15 +380,15 @@ def test_contributor_profiles_avatars_awards_milestones_and_timeline(
     dryrun_html = (site_dir / "contributors" / "dryrun_bot" / "index.html").read_text(encoding="utf-8")
     assert "https://github.com/dryrun_bot" not in dryrun_html
 
-    # Rank 4: FakeOnePaper (1 paper, 3 claims, 13 points -> First Entry ONLY)
+    # Rank 4: FakeOnePaper (1 paper, 3 claims, 13 points -> First Pin ONLY)
     one_html = (site_dir / "contributors" / "fakeonepaper" / "index.html").read_text(encoding="utf-8")
     assert "Rank #4 of 4" in one_html
-    assert "1 / 5 papers to unlock Field Mapper" in one_html
-    assert "4 more papers" in one_html
-    assert "Earned awards (1 of 8)" in one_html
-    first_entry_card = re.search(r'<article class="award-card is-earned">.*?First Entry.*?</article>', one_html, re.S)
+    assert "1 / 10 papers to unlock Surveyor" in one_html
+    assert "9 more papers" in one_html
+    assert "Earned awards (1 of 9)" in one_html
+    first_entry_card = re.search(r'<article class="award-card is-earned">.*?First Pin.*?</article>', one_html, re.S)
     assert first_entry_card is not None
-    for locked_title in ("Field Mapper", "Corpus Builder", "Pathway Pioneer", "Figure Reader", "Point Century", "High Scorer", "Top 3"):
+    for locked_title in ("Surveyor", "Cartographer", "Atlas Architect", "Close Reader", "250 Points", "1,000 Points", "Top 3", "Domain Lead"):
         locked_m = re.search(
             rf'<article class="award-card is-locked">.*?{re.escape(locked_title)}.*?</article>',
             one_html,
@@ -397,30 +397,38 @@ def test_contributor_profiles_avatars_awards_milestones_and_timeline(
         assert locked_m is not None, f"expected {locked_title} to be locked for 1-paper rank-4 contributor"
 
     # Direct award helper check: paper-count and capped-points only (zero raw-claim awards)
-    titles = [aw["title"] for aw in web_build._contributor_awards(25, 500, 1, n_figure_papers=1)]
+    titles = [aw["title"] for aw in web_build._contributor_awards(50, 1000, 1, n_figure_papers=5, led_domains=["TSC2"])]
     assert titles == [
-        "First Entry",
-        "Field Mapper",
-        "Corpus Builder",
-        "Pathway Pioneer",
-        "Figure Reader",
-        "Point Century",
-        "High Scorer",
+        "First Pin",
+        "Surveyor",
+        "Cartographer",
+        "Atlas Architect",
+        "Close Reader",
+        "250 Points",
+        "1,000 Points",
         "Top 3",
+        "Domain Lead",
     ]
-    assert all(aw["earned"] for aw in web_build._contributor_awards(25, 500, 1, n_figure_papers=1))
-    # 1 paper with 90 points earns First Entry only (not Point Century)
-    one_90 = {aw["title"]: aw["earned"] for aw in web_build._contributor_awards(1, 90, 4)}
-    assert one_90 == {
-        "First Entry": True,
-        "Field Mapper": False,
-        "Corpus Builder": False,
-        "Pathway Pioneer": False,
-        "Figure Reader": False,
-        "Point Century": False,
-        "High Scorer": False,
+    assert all(aw["earned"] for aw in web_build._contributor_awards(50, 1000, 1, n_figure_papers=5, led_domains=["TSC2"]))
+    # 5 papers with 240 points and 4 figure papers still keeps Surveyor, Close Reader, and 250 Points locked
+    mid_check = {aw["title"]: aw["earned"] for aw in web_build._contributor_awards(5, 240, 4, n_figure_papers=4)}
+    assert mid_check == {
+        "First Pin": True,
+        "Surveyor": False,
+        "Cartographer": False,
+        "Atlas Architect": False,
+        "Close Reader": False,
+        "250 Points": False,
+        "1,000 Points": False,
         "Top 3": False,
+        "Domain Lead": False,
     }
+    # Leaderboard award count includes Domain Lead when passed via led_domains_by_cf (F6)
+    pts_tbl_with_lead = web_build._render_points_table_block(
+        json.loads((exp_dir / "points.json").read_text(encoding="utf-8")),
+        led_domains_by_cf={"fakeonepaper": ["TSC2"]},
+    )
+    assert "2 awards" in pts_tbl_with_lead
 
 
 def test_maintainer_excluded_from_leaderboard_but_profile_kept(

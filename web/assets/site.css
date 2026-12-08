@@ -587,8 +587,29 @@ ul, ol {
 }
 .join-mode-row {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  align-items: center;
+  gap: var(--s-1);
   margin-bottom: var(--s-1);
+}
+.join-topic-input {
+  flex: 1 1 240px;
+  max-width: 340px;
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: var(--text-sm);
+  font-family: inherit;
+  color: var(--ink-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--r-pill);
+}
+.join-topic-input::placeholder {
+  color: var(--ink-muted);
+}
+.join-topic-input:focus {
+  border-color: var(--accent);
 }
 .join-widget .join-command-bar {
   max-width: 760px;
@@ -2934,6 +2955,7 @@ details.claim-link-row > summary::-webkit-details-marker {
 
   .join-mode-row .segmented-bar { width: 100%; display: flex; }
   .join-mode-row .seg-tab { flex: 1 1 0; min-height: 44px; }
+  .join-topic-input { max-width: none; width: 100%; min-height: 44px; }
   .seg-tab { min-height: 44px; }
 }
 
@@ -3090,4 +3112,172 @@ details.claim-link-row > summary::-webkit-details-marker {
   .wt-sticky-col { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
   .wt-graph-svg { max-height: 190px; }
   .wt-paper-sheet { max-height: 62vh; }
+}
+
+/* Rolling leaderboard timeframe tabs */
+.lb-tabs-row {
+  margin-bottom: var(--s-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+.lb-panel[hidden] { display: none; }
+
+/* Topic, gene, and disease Lead Curators */
+.topic-leads-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--s-2);
+}
+.topic-lead-card,
+.topic-lead-chip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+.topic-lead-chip {
+  padding: var(--s-2);
+  background: var(--bg-surface);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--r-card);
+  box-shadow: var(--surface-elevation);
+}
+.topic-lead-chip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-1);
+  font-size: var(--text-sm);
+}
+.topic-lead-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--text-sm);
+}
+.topic-role-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  background: var(--bg-inset);
+  color: var(--ink-secondary);
+  border: 1px solid var(--line-hair);
+}
+.topic-role-pill.is-lead {
+  background: var(--bg-stage);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.topic-lead-actions {
+  margin-top: auto;
+  padding-top: var(--s-1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-1);
+  flex-wrap: wrap;
+}
+.topic-lead-cmd {
+  font-size: var(--text-sm);
+  word-break: break-word;
+}
+.disease-curators-strip {
+  margin-top: var(--s-1);
+  padding-top: var(--s-1);
+  border-top: 1px solid var(--line-hair);
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+}
+
+/* Weekly streaks & map footprint (KAN-254 Part B / KAN-253 Part B) */
+.streak-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--line-hair);
+}
+.streak-bar-main,
+.streak-bar-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1);
+}
+.streak-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  background: var(--bg-inset);
+  color: var(--ink-secondary);
+  border: 1px solid var(--line-hair);
+}
+.streak-pill.is-active {
+  background: var(--bg-stage);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.footprint-card {
+  padding: var(--s-2);
+  background: var(--bg-surface);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--r-card);
+}
+.footprint-svg {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  margin: 0 auto;
+}
+.contrib-rank-badge.is-domain-lead {
+  background: var(--bg-stage);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Cross-paper link overlap (KAN-252) */
+.insights-summary {
+  padding: var(--s-1) 0 var(--s-2);
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+}
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--s-3);
+  margin-top: var(--s-2);
+}
+.insights-group h3 {
+  margin: 0 0 var(--s-1);
+  font-size: var(--text-body);
+}
+.insights-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: var(--text-sm);
+}
+.insights-item {
+  margin-bottom: var(--s-1);
+  line-height: 1.45;
+}
+.insights-focus-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1);
+  margin-top: var(--s-2);
+  padding-top: var(--s-2);
+  font-size: var(--text-sm);
 }

@@ -261,9 +261,9 @@ def test_verified_data_and_reproduced_depth_badges(
     assert "PMC0000904 (data.yaml)" in papers_html
     assert "1 + Data (Reproduced) &middot; 1 + Data &middot; 2 Text + Figures &middot; 1 Text" in papers_html
 
-    # Figure Reader award still counts papers whose depth includes both Figures and + Data
+    # Close Reader award still counts papers whose depth includes both Figures and + Data
     beta_html = (site_dir / "contributors" / "fakebeta" / "index.html").read_text(encoding="utf-8")
-    assert re.search(r'<article class="award-card is-earned">.*?Figure Reader.*?</article>', beta_html, re.S) is not None
+    assert re.search(r'<article class="award-card is-earned">.*?Close Reader.*?</article>', beta_html, re.S) is not None
 
 
 def test_check_paper_allows_valid_stage1_data_and_reproductions_and_refuses_tampering(

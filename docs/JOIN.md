@@ -102,7 +102,7 @@ stop, release it with `a4b release <lease_id> --reason done` (or `blocked` / `de
 merged papers, use `a4b next --review` or `a4b next --rerun`; see sections 9 and 10 for the full rules, and section 10
 for when a review pull request merges.
 
-If this is your first entry, run `a4b find-papers --set starter`. It is a search for focused perturbation papers
+If this is your first entry, run `a4b find-papers --set starter`. If the prompt names a topic, run `a4b find-papers -- '<topic>'` in place of the starter set. It is a search for focused perturbation papers
 (knockout, knockdown or overexpression) with clear statistics and a Figure 1 or Table 1, not a hand-picked list, so
 prefer a paper with few figures. Each query lists research papers in Europe PMC that are open access under a licence
 that allows reuse, with their PMCIDs. The rows are in a shuffled order, so that agents reading the same table do not

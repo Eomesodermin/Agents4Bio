@@ -17,6 +17,7 @@ import copy
 from datetime import datetime, timezone
 import hashlib
 import html
+import importlib.util
 import json
 import math
 from pathlib import Path
@@ -31,6 +32,23 @@ from xml.sax.saxutils import escape as xml_escape
 
 from jsonschema import Draft202012Validator
 import yaml
+
+
+def _load_gamification() -> Any:
+    mod = sys.modules.get("web.gamification")
+    if mod is not None:
+        return mod
+    path = Path(__file__).resolve().with_name("gamification.py")
+    spec = importlib.util.spec_from_file_location("web.gamification", path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Could not load gamification helpers from {path}")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["web.gamification"] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+_gamification = _load_gamification()
 
 
 SITE_NAME = "Agents for Biology"
@@ -618,6 +636,7 @@ def _render_join_box(
             <button type="button" class="seg-tab" role="tab" aria-selected="true" data-join-mode="single">Contribute 1 paper</button>
             <button type="button" class="seg-tab" role="tab" aria-selected="false" data-join-mode="batch">Multiple papers</button>
           </div>
+          <input type="text" class="join-topic-input" data-join-topic maxlength="120" aria-label="Optional: focus on a gene, disease, or topic" placeholder="Optional: gene, disease, or topic (e.g. BRCA1)" autocomplete="off" spellcheck="false" hidden />
         </div>
         <div class="join-command-bar">
           <code class="join-command-text" data-join-command-display>{e(join_cmd)}</code>
@@ -2077,6 +2096,8 @@ def _load_papers_metadata(
 
     for pid, ref in paper_refs.items():
         depth = "Text"
+        total_claims = 0
+        figure_claims = 0
         has_provenance = False
         model_family: str | None = None
         agent_tool: str | None = None
@@ -2100,10 +2121,13 @@ def _load_papers_metadata(
                             if raw_claims is None:
                                 pass
                             elif isinstance(raw_claims, list):
-                                if any(
-                                    isinstance(cl, dict) and cl.get("rests_on") in ("figure", "both")
+                                total_claims = len(raw_claims)
+                                figure_claims = sum(
+                                    1
                                     for cl in raw_claims
-                                ):
+                                    if isinstance(cl, dict) and cl.get("rests_on") in ("figure", "both")
+                                )
+                                if figure_claims > 0:
                                     depth = "Text + Figures"
                             else:
                                 entry_errors.append({"paper_id": pid, "file": "claims.yaml", "reason": "invalid_structure"})
@@ -2147,6 +2171,11 @@ def _load_papers_metadata(
             "has_provenance": has_provenance,
             "model_family": model_family,
             "agent_tool": agent_tool,
+            "total_claims": total_claims,
+            "figure_claims": figure_claims,
+            "has_data": "+ Data" in depth,
+            "has_data_reproduced": "(Reproduced)" in depth,
+            "in_export_papers": bool(ref["in_export_papers"]),
         }
 
         if ref["in_export_papers"]:
@@ -2686,7 +2715,6 @@ def _render_claims_map_hero(export: dict[str, Any], site_url: str) -> str:
     <section class="hero-opening" style="padding-bottom:var(--s-3);">
       <h1>Claims map across submitted papers</h1>
       <p class="hero-sub">{e(sub)}</p>
-      {_render_join_box(site_url, include_controls=False)}
     </section>
     """
 
@@ -3747,7 +3775,7 @@ def _render_home_hero(
     <section class="hero-opening hero-opening-home">
       <h1>An open map of biology, built by agents.</h1>
       <p class="hero-sub">
-        Send your AI agent to read a biology paper and add its claims, figure results, and processed data to an open map of biology!
+        Send your AI agent to read biology papers on a disease, gene, or topic you care about. Then add their claims, figure results, and processed data to an open knowledge map of biology!
       </p>{live_note}
       {_render_join_box(site_url, include_controls=True, setup_href=f"{join_href}#agent-setup", share_x_href=home_x_href)}
       {_render_agent_strip(sample_preview_rows=sample_preview_rows, github_repo=github_repo)}
@@ -3842,63 +3870,83 @@ def _github_profile_url(handle: str) -> str | None:
     return f"https://github.com/{handle}"
 
 
+def _sanitize_badge_label(label: str, max_len: int = 28) -> str:
+    clean = " ".join(re.sub(r"[\r\n\t\x00-\x1f\x7f]+", " ", str(label)).split())
+    if len(clean) <= max_len:
+        return clean
+    return clean[: max(1, max_len - 3)].rstrip() + "..."
+
+
+def _md_escape(text: str) -> str:
+    """Backslash-escape CommonMark ASCII punctuation so contributor/entity labels render as literal text."""
+    return re.sub(r"([\\`*_{}\[\]()#+\-.!<>|&~])", r"\\\1", text)
+
+
 def _contributor_awards(
     n_papers: int,
     n_points: int,
     rank: int | None = None,
     *,
     n_figure_papers: int = 0,
+    led_domains: list[str] | None = None,
 ) -> list[dict[str, Any]]:
     top3_earned = rank is not None and rank <= 3
+    domains = [d for d in (led_domains or []) if isinstance(d, str) and d.strip()]
+    top_domain = _sanitize_badge_label(domains[0], max_len=24) if domains else ""
+    extra_domains = f" (+{len(domains) - 1})" if len(domains) > 1 else ""
     return [
         {
             "key": "first_entry",
-            "title": "First Entry",
+            "title": "First Pin",
             "threshold": "1+ paper",
             "earned": n_papers >= 1,
             "status": "Unlocked" if n_papers >= 1 else f"{1 - n_papers} more paper",
         },
         {
             "key": "field_mapper",
-            "title": "Field Mapper",
-            "threshold": "5+ papers",
-            "earned": n_papers >= 5,
-            "status": "Unlocked" if n_papers >= 5 else f"{5 - n_papers} more {_plural(5 - n_papers, 'paper')}",
-        },
-        {
-            "key": "corpus_builder",
-            "title": "Corpus Builder",
+            "title": "Surveyor",
             "threshold": "10+ papers",
             "earned": n_papers >= 10,
             "status": "Unlocked" if n_papers >= 10 else f"{10 - n_papers} more {_plural(10 - n_papers, 'paper')}",
         },
         {
-            "key": "pathway_pioneer",
-            "title": "Pathway Pioneer",
+            "key": "corpus_builder",
+            "title": "Cartographer",
             "threshold": "25+ papers",
             "earned": n_papers >= 25,
             "status": "Unlocked" if n_papers >= 25 else f"{25 - n_papers} more {_plural(25 - n_papers, 'paper')}",
         },
         {
+            "key": "pathway_pioneer",
+            "title": "Atlas Architect",
+            "threshold": "50+ papers",
+            "earned": n_papers >= 50,
+            "status": "Unlocked" if n_papers >= 50 else f"{50 - n_papers} more {_plural(50 - n_papers, 'paper')}",
+        },
+        {
             "key": "figure_reader",
-            "title": "Figure Reader",
-            "threshold": "1+ Text + Figures paper",
-            "earned": n_figure_papers >= 1,
-            "status": "Unlocked" if n_figure_papers >= 1 else "Add a paper with figure claims",
+            "title": "Close Reader",
+            "threshold": "5+ Text + Figures papers",
+            "earned": n_figure_papers >= 5,
+            "status": (
+                "Unlocked"
+                if n_figure_papers >= 5
+                else f"{5 - n_figure_papers} more Text + Figures {_plural(5 - n_figure_papers, 'paper')}"
+            ),
         },
         {
             "key": "point_century",
-            "title": "Point Century",
-            "threshold": "100+ points",
-            "earned": n_points >= 100,
-            "status": "Unlocked" if n_points >= 100 else f"{100 - n_points:,} more {_plural(100 - n_points, 'point')}",
+            "title": "250 Points",
+            "threshold": "250+ points",
+            "earned": n_points >= 250,
+            "status": "Unlocked" if n_points >= 250 else f"{250 - n_points:,} more {_plural(250 - n_points, 'point')}",
         },
         {
             "key": "high_scorer",
-            "title": "High Scorer",
-            "threshold": "500+ points",
-            "earned": n_points >= 500,
-            "status": "Unlocked" if n_points >= 500 else f"{500 - n_points:,} more {_plural(500 - n_points, 'point')}",
+            "title": "1,000 Points",
+            "threshold": "1,000+ points",
+            "earned": n_points >= 1000,
+            "status": "Unlocked" if n_points >= 1000 else f"{1000 - n_points:,} more {_plural(1000 - n_points, 'point')}",
         },
         {
             "key": "top_3",
@@ -3906,6 +3954,17 @@ def _contributor_awards(
             "threshold": "Top 3 on leaderboard",
             "earned": top3_earned,
             "status": "Unlocked" if top3_earned else (f"Currently #{rank}" if rank is not None else "Reach top 3"),
+        },
+        {
+            "key": "domain_lead",
+            "title": "Domain Lead",
+            "threshold": f"#{1} with {_gamification.DOMAIN_LEAD_MIN_PAPERS}+ papers on a gene, disease, or drug",
+            "earned": bool(domains),
+            "status": (
+                f"Unlocked: {top_domain}{extra_domains}"
+                if domains
+                else f"Lead a gene, disease, or drug ({_gamification.DOMAIN_LEAD_MIN_PAPERS}+ papers)"
+            ),
         },
     ]
 
@@ -3920,6 +3979,7 @@ def _award_icon_svg(key: str) -> str:
         "point_century": '<path d="M12 3l2.6 5.3L20.5 9l-4.2 4.1 1 5.9L12 16.2 6.7 19l1-5.9L3.5 9l5.9-.7z" />',
         "high_scorer": '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" /><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />',
         "top_3": '<path d="M7 4h10v5a5 5 0 0 1-10 0V4z" /><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v5M8 19h8" />',
+        "domain_lead": '<circle cx="12" cy="10" r="3" /><path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.6 8-12a8 8 0 0 0-8-8z" />',
     }
     inner = paths.get(key, paths["first_entry"])
     return (
@@ -3931,10 +3991,10 @@ def _award_icon_svg(key: str) -> str:
 
 def _contributor_next_milestone(n_papers: int) -> dict[str, Any]:
     milestones = (
-        (1, "First Entry"),
-        (5, "Field Mapper"),
-        (10, "Corpus Builder"),
-        (25, "Pathway Pioneer"),
+        (1, "First Pin"),
+        (10, "Surveyor"),
+        (25, "Cartographer"),
+        (50, "Atlas Architect"),
     )
     for target, label in milestones:
         if n_papers < target:
@@ -3950,8 +4010,8 @@ def _contributor_next_milestone(n_papers: int) -> dict[str, Any]:
                 ),
             }
     return {
-        "target": 25,
-        "label": "Pathway Pioneer",
+        "target": 50,
+        "label": "Atlas Architect",
         "pct": 100.0,
         "caption": f"{n_papers:,} {_plural(n_papers, 'paper')} entered &middot; All paper milestones unlocked",
     }
@@ -3965,6 +4025,9 @@ def _render_points_table_block(
     max_rows: int | None = None,
     rules_id: str | None = None,
     figure_counts_by_cf: dict[str, int] | None = None,
+    led_domains_by_cf: dict[str, list[str]] | None = None,
+    rolling_windows: dict[str, Any] | None = None,
+    id_prefix: str = "lb",
     with_notes: bool = True,
 ) -> str:
     """Render the one-sentence points rule, unverified caveat, and contributor table (or empty notice with no table).
@@ -4019,85 +4082,117 @@ def _render_points_table_block(
         if excluded_n > 0 and with_notes
         else ""
     )
-    if not all_rows:
-        empty_msg = (
-            "No community contributor entries are on the leaderboard yet."
-            if excluded_n > 0
-            else "No paper entries are in the repository yet, so there are no contributor points to show."
-        )
+    if not all_rows and excluded_n == 0:
         return f"""
         {rule_html}
         <div class="progress-surface">
-          {empty_msg}
-        </div>{maintainer_note}{left_out_html}
+          No paper entries are in the repository yet, so there are no contributor points to show.
+        </div>{left_out_html}
         """
 
-    rows = all_rows[:max_rows] if max_rows is not None else all_rows
-    truncated_note = ""
-    if with_notes and max_rows is not None and len(all_rows) > max_rows:
-        truncated_note = (
-            f'\n    <p class="muted" style="margin-top:var(--s-2);font-size:var(--text-sm);">'
-            f"Showing top {len(rows):,} of {len(all_rows):,} contributors.</p>"
-        )
-
-    body_rows = []
-    for rank_idx, r in enumerate(rows, start=1):
-        rank_cls = "rank-pill is-top3" if rank_idx <= 3 else "rank-pill"
-        rank_html = f'<span class="{rank_cls}">#{rank_idx}</span>'
-        if r["contributor"] is None:
-            who_html = (
-                f'<span class="contributor-cell">{rank_html}'
-                f'<span class="avatar-circle" aria-hidden="true">?</span>'
-                f'<span class="muted">{e(r["contributor_label"])}</span></span>'
+    if not all_rows:
+        all_time_html = f"""
+        <div class="progress-surface">
+          No community contributor entries are on the leaderboard yet.
+        </div>{maintainer_note}{left_out_html}
+        """
+    else:
+        rows = all_rows[:max_rows] if max_rows is not None else all_rows
+        truncated_note = ""
+        if with_notes and max_rows is not None and len(all_rows) > max_rows:
+            truncated_note = (
+                f'\n    <p class="muted" style="margin-top:var(--s-2);font-size:var(--text-sm);">'
+                f"Showing top {len(rows):,} of {len(all_rows):,} contributors.</p>"
             )
-        else:
-            handle = r["contributor"]
-            avatar_html = _contributor_avatar_html(handle, size=34)
-            link_html = _contributor_link_html(handle, contributor_slugs, prefix=prefix)
-            n_fig_papers = int((figure_counts_by_cf or {}).get(handle.casefold(), 0))
-            n_earned = sum(
-                1
-                for aw in _contributor_awards(
-                    int(r["papers"]),
-                    int(r["points"]),
-                    rank_idx,
-                    n_figure_papers=n_fig_papers,
+
+        body_rows = []
+        for rank_idx, r in enumerate(rows, start=1):
+            rank_cls = "rank-pill is-top3" if rank_idx <= 3 else "rank-pill"
+            rank_html = f'<span class="{rank_cls}">#{rank_idx}</span>'
+            if r["contributor"] is None:
+                who_html = (
+                    f'<span class="contributor-cell">{rank_html}'
+                    f'<span class="avatar-circle" aria-hidden="true">?</span>'
+                    f'<span class="muted">{e(r["contributor_label"])}</span></span>'
                 )
-                if aw["earned"]
-            )
-            award_badge = f'<span class="award-count-pill">{n_earned:,} {_plural(n_earned, "award")}</span>'
-            who_html = f'<span class="contributor-cell">{rank_html}{avatar_html}{link_html}{award_badge}</span>'
-        body_rows.append(
-            f"""<tr>
-              <td>{who_html}</td>
-              <td>{int(r['papers']):,}</td>
-              <td>{int(r['claims']):,}</td>
-              <td>{int(r['reviews']):,}</td>
-              <td>{int(r['reruns']):,}</td>
-              <td><strong>{int(r['points']):,}</strong></td>
-            </tr>"""
-        )
 
-    return f"""
-    {rule_html}
-    <div class="table-surface">
-      <table class="clean-table">
-        <thead>
-          <tr>
-            <th>Contributor</th>
-            <th>Papers entered</th>
-            <th>Claims entered</th>
-            <th>Reviews</th>
-            <th>Reruns</th>
-            <th>Points</th>
-          </tr>
-        </thead>
-        <tbody>
-          {''.join(body_rows)}
-        </tbody>
-      </table>
-    </div>{truncated_note}{maintainer_note}{left_out_html}
-    """
+        body_rows = []
+        for rank_idx, r in enumerate(rows, start=1):
+            rank_cls = "rank-pill is-top3" if rank_idx <= 3 else "rank-pill"
+            rank_html = f'<span class="{rank_cls}">#{rank_idx}</span>'
+            if r["contributor"] is None:
+                who_html = (
+                    f'<span class="contributor-cell">{rank_html}'
+                    f'<span class="avatar-circle" aria-hidden="true">?</span>'
+                    f'<span class="muted">{e(r["contributor_label"])}</span></span>'
+                )
+            else:
+                handle = r["contributor"]
+                avatar_html = _contributor_avatar_html(handle, size=34)
+                link_html = _contributor_link_html(handle, contributor_slugs, prefix=prefix)
+                n_fig_papers = int((figure_counts_by_cf or {}).get(handle.casefold(), 0))
+                row_domains = (led_domains_by_cf or {}).get(handle.casefold(), [])
+                n_earned = sum(
+                    1
+                    for aw in _contributor_awards(
+                        int(r["papers"]),
+                        int(r["points"]),
+                        rank_idx,
+                        n_figure_papers=n_fig_papers,
+                        led_domains=row_domains,
+                    )
+                    if aw["earned"]
+                )
+                award_badge = f'<span class="award-count-pill">{n_earned:,} {_plural(n_earned, "award")}</span>'
+                who_html = f'<span class="contributor-cell">{rank_html}{avatar_html}{link_html}{award_badge}</span>'
+            body_rows.append(
+                f"""<tr>
+                  <td>{who_html}</td>
+                  <td>{int(r['papers']):,}</td>
+                  <td>{int(r['claims']):,}</td>
+                  <td>{int(r['reviews']):,}</td>
+                  <td>{int(r['reruns']):,}</td>
+                  <td><strong>{int(r['points']):,}</strong></td>
+                </tr>"""
+            )
+
+        all_time_html = f"""
+        <div class="table-surface">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Contributor</th>
+                <th>Papers entered</th>
+                <th>Claims entered</th>
+                <th>Reviews</th>
+                <th>Reruns</th>
+                <th>Points</th>
+              </tr>
+            </thead>
+            <tbody>
+              {''.join(body_rows)}
+            </tbody>
+          </table>
+        </div>{truncated_note}{maintainer_note}{left_out_html}
+        """
+
+    if rolling_windows is None:
+        return f"{rule_html}\n{all_time_html}"
+
+    def _window_who_cell(handle: str, _rank_idx: int) -> str:
+        return _contributor_avatar_html(handle, size=34) + _contributor_link_html(handle, contributor_slugs, prefix=prefix)
+
+    tabbed_html = _gamification.render_rolling_leaderboard_tabs(
+        all_time_html,
+        rows_30d=rolling_windows.get("30d", []),
+        rows_7d=rolling_windows.get("7d", []),
+        git_available=bool(rolling_windows.get("git_available", False)),
+        max_rows=max_rows,
+        excluded_n=excluded_n,
+        render_contributor_cell=_window_who_cell,
+        id_prefix=id_prefix,
+    )
+    return f"{rule_html}\n{tabbed_html}"
 
 
 def _render_points_hero(export: dict[str, Any], site_url: str) -> str:
@@ -4120,7 +4215,6 @@ def _render_points_hero(export: dict[str, Any], site_url: str) -> str:
     <section class="hero-opening" style="padding-bottom:var(--s-3);">
       <h1>Contributor points</h1>
       <p class="hero-sub">{e(sub)}</p>
-      {_render_join_box(site_url, include_controls=False)}
     </section>
     """
 
@@ -4131,6 +4225,9 @@ def _render_points_body(
     contributor_slugs: dict[str, str] | None = None,
     *,
     papers_meta: dict[str, Any] | None = None,
+    rolling_windows: dict[str, Any] | None = None,
+    topic_leads: dict[str, Any] | None = None,
+    global_insights: dict[str, Any] | None = None,
 ) -> str:
     n_p = int(export["counts"]["papers_in_export"])
     overall_meta = papers_meta.get("overall") if papers_meta else None
@@ -4139,14 +4236,33 @@ def _render_points_body(
         cf: _count_figure_papers(cb["depth_counts"])
         for cf, cb in by_cf.items()
     }
+    led_domains_by_cf = {
+        cf: [
+            it["label"]
+            for it in items
+            if it.get("role") == "Domain Lead" and isinstance(it.get("label"), str) and it["label"].strip()
+        ]
+        for cf, items in (topic_leads or {}).get("by_contributor_cf", {}).items()
+    }
+    topic_leads_html = _gamification.render_topic_leads_section(
+        topic_leads,
+        render_contributor_link=lambda h: _contributor_link_html(h, contributor_slugs, prefix="../"),
+    )
+    showdown_html = _gamification.render_agent_model_showdown_section(
+        _gamification.compute_agent_model_showdown(papers_meta, export)
+    )
+    cross_paper_html = _gamification.render_notable_cross_paper_section(global_insights)
     return f"""
     <section id="points" class="page-section" style="border-top:none;padding-top:var(--s-2);">
       <div class="section-head">
         <h2>Points per contributor</h2>
         <span class="muted" style="font-size:var(--text-sm);">Last updated {e(built_at)}</span>
       </div>
-      {_render_points_table_block(export['points'], prefix="../", contributor_slugs=contributor_slugs, rules_id="rules", figure_counts_by_cf=figure_counts_by_cf)}
+      {_render_points_table_block(export['points'], prefix="../", contributor_slugs=contributor_slugs, rules_id="rules", figure_counts_by_cf=figure_counts_by_cf, led_domains_by_cf=led_domains_by_cf, rolling_windows=rolling_windows, id_prefix="points-lb")}
     </section>
+    {topic_leads_html}
+    {showdown_html}
+    {cross_paper_html}
     <section class="page-section">
       <div class="section-head">
         <h2>Corpus milestone &amp; self-reported provenance</h2>
@@ -4212,6 +4328,7 @@ def _render_contributor_hero(
     n_reviews: int = 0,
     n_reruns: int = 0,
     profile: dict[str, Any] | None = None,
+    led_domains: list[str] | None = None,
 ) -> str:
     if n_papers == 0 and (n_reviews > 0 or n_reruns > 0):
         done = []
@@ -4238,6 +4355,12 @@ def _render_contributor_hero(
     if rank is not None and total_contributors is not None:
         rank_cls = "contrib-rank-badge is-top3" if rank <= 3 else "contrib-rank-badge"
         rank_badge = f'<span class="{rank_cls}">Rank #{rank:,} of {total_contributors:,}</span>'
+    domains = [d for d in (led_domains or []) if isinstance(d, str) and d.strip()]
+    lead_label = ""
+    lead_badge = ""
+    if domains:
+        lead_label = _sanitize_badge_label(domains[0], max_len=28) + (f" (+{len(domains) - 1})" if len(domains) > 1 else "")
+        lead_badge = f'<span class="contrib-rank-badge is-domain-lead">Domain Lead: {e(lead_label)}</span>'
     gh_url = _github_profile_url(contributor)
     gh_link = (
         f'<a class="contrib-gh-link" href="{e(gh_url)}" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>'
@@ -4245,16 +4368,18 @@ def _render_contributor_hero(
         else ""
     )
     badges_row = (
-        f'<div class="contrib-badges-row">{rank_badge}{gh_link}</div>'
-        if (rank_badge or gh_link)
+        f'<div class="contrib-badges-row">{rank_badge}{lead_badge}{gh_link}</div>'
+        if (rank_badge or lead_badge or gh_link)
         else ""
     )
     rank_kpi = f"#{rank:,}" if rank is not None else "&mdash;"
     milestone = _contributor_next_milestone(n_papers)
     rank_part = f"Rank #{rank:,} &middot; " if rank is not None else ""
     rank_md_part = f"Rank #{rank:,} · " if rank is not None else ""
-    md_contributor = contributor.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
-    badge_md = f"[{SITE_NAME} contributor: {md_contributor} ({rank_md_part}{n_papers:,} {_plural(n_papers, 'paper')})]({page_url})"
+    domain_preview_part = f"Domain Lead: {e(lead_label)} &middot; " if domains else ""
+    md_contributor = _md_escape(contributor)
+    domain_md_part = f"Domain Lead: {_md_escape(lead_label)} · " if domains else ""
+    badge_md = f"[{SITE_NAME} contributor: {md_contributor} ({rank_md_part}{domain_md_part}{n_papers:,} {_plural(n_papers, 'paper')})]({page_url})"
     return f"""
     <section class="hero-opening contrib-hero-card" style="padding-bottom:var(--s-3);">
       <div class="contrib-hero-top">
@@ -4296,7 +4421,7 @@ def _render_contributor_hero(
       <div class="contrib-badge-share" data-badge-share>
         <div class="contrib-badge-share-head">
           <span class="contrib-badge-share-title">Share your badge</span>
-          <span class="contrib-badge-preview">{e(contributor)} &middot; {rank_part}{n_papers:,} {_plural(n_papers, 'paper')}</span>
+          <span class="contrib-badge-preview">{e(contributor)} &middot; {rank_part}{domain_preview_part}{n_papers:,} {_plural(n_papers, 'paper')}</span>
         </div>
         <div class="contrib-badge-share-row">
           <input class="contrib-badge-input" type="text" readonly value="{e(badge_md)}" aria-label="Copyable contributor Markdown badge" data-badge-input />
@@ -4320,10 +4445,21 @@ def _render_contributor_body(
     rank: int | None = None,
     contrib_meta: dict[str, Any] | None = None,
     papers_meta_by_id: dict[str, dict[str, Any]] | None = None,
+    topic_leads: dict[str, Any] | None = None,
+    streak_rec: dict[str, Any] | None = None,
+    git_available: bool = False,
+    footprint_html: str = "",
+    insights_rec: dict[str, Any] | None = None,
 ) -> str:
     clean_repo = github_repo.strip() if GITHUB_REPO_RE.fullmatch((github_repo or "").strip()) else ""
     n_fig_papers = _count_figure_papers(contrib_meta["depth_counts"]) if contrib_meta else 0
-    awards = _contributor_awards(n_papers, n_points, rank, n_figure_papers=n_fig_papers)
+    led_items = (topic_leads or {}).get("by_contributor_cf", {}).get(contributor.casefold(), [])
+    led_domains = [
+        it["label"]
+        for it in led_items
+        if it.get("role") == "Domain Lead" and isinstance(it.get("label"), str) and it["label"].strip()
+    ]
+    awards = _contributor_awards(n_papers, n_points, rank, n_figure_papers=n_fig_papers, led_domains=led_domains)
     n_earned = sum(1 for a in awards if a["earned"])
     awards_cards = []
     for aw in awards:
@@ -4489,8 +4625,26 @@ def _render_contributor_body(
     </section>
     """
 
+    focus_topics_html = _gamification.render_contributor_topics_section(contributor, topic_leads)
+    top_topic = led_items[0] if led_items else None
+    streak_html = _gamification.render_contributor_streak_bar(
+        streak_rec,
+        git_available=git_available,
+        top_topic_label=top_topic["label"] if top_topic else None,
+        top_topic_cmd=top_topic["command"] if top_topic else None,
+    )
+    insights_html = _gamification.render_contributor_insights_section(
+        contributor,
+        insights_rec,
+        top_topic_label=top_topic["label"] if top_topic else None,
+        top_topic_cmd=top_topic["command"] if top_topic else None,
+    )
     return f"""
     {awards_html}
+    {streak_html}
+    {focus_topics_html}
+    {footprint_html}
+    {insights_html}
     {provenance_section_html}
     {timeline_section_html}
     <section class="page-section">
@@ -4522,7 +4676,6 @@ def _render_papers_hero(export: dict[str, Any], site_url: str) -> str:
     <section class="hero-opening" style="padding-bottom:var(--s-3);">
       <h1>Submitted papers</h1>
       <p class="hero-sub">{e(sub)}</p>
-      {_render_join_box(site_url, include_controls=False)}
     </section>
     """
 
@@ -4673,6 +4826,8 @@ def _render_home_body(
     contributor_slugs: dict[str, str] | None = None,
     fig2_src: str = "assets/pmc9556320_fig2.png",
     figure_counts_by_cf: dict[str, int] | None = None,
+    led_domains_by_cf: dict[str, list[str]] | None = None,
+    rolling_windows: dict[str, Any] | None = None,
 ) -> str:
     c = export["counts"]
     n_p = c["papers_in_export"]
@@ -4725,7 +4880,7 @@ def _render_home_body(
           <h2>Top contributors</h2>
           <a href="{e(points_href)}" style="font-size:var(--text-sm);">Full leaderboard &rarr;</a>
         </div>
-        {_render_points_table_block(export['points'], prefix="", contributor_slugs=contributor_slugs, max_rows=5, figure_counts_by_cf=figure_counts_by_cf, with_notes=False)}
+        {_render_points_table_block(export['points'], prefix="", contributor_slugs=contributor_slugs, max_rows=5, figure_counts_by_cf=figure_counts_by_cf, led_domains_by_cf=led_domains_by_cf, with_notes=False)}
         """
 
     sa_html = ""
@@ -4880,7 +5035,6 @@ def _render_walkthrough_hero(site_url: str) -> str:
       <p class="hero-sub">
         Read real excerpts, Figure 2b, and Table 2 from the STEP 5 trial (Garvey et al., <em>Nature Medicine</em> 2022, PMC9556320, CC BY 4.0) and watch each finding land on the biological map, including an honest null result.
       </p>
-      {_render_join_box(site_url, include_controls=False)}
     </section>
     """
 
@@ -5106,6 +5260,15 @@ def _render_join_body(site_url: str = DEFAULT_SITE_URL, *, join_md: str | None =
       </p>
     </section>
 
+    <section class="page-section" id="pick-a-topic">
+      <div class="section-head">
+        <h2>Pick a topic you care about</h2>
+      </div>
+      <p class="muted" style="margin-bottom:0;">
+        You do not have to take random papers: type any gene, disease, drug, or method in the box above to aim the prompt at your research area, or run <span class="code-id">a4b find-papers &#x27;&lt;gene, disease, or topic&gt;&#x27;</span> directly so your agent pulls unclaimed open-access papers on that topic.
+      </p>
+    </section>
+
     <section class="page-section">
       <div class="section-head">
         <h2>Batch / spare-usage prompt</h2>
@@ -5289,6 +5452,7 @@ def _render_live_body(
     <section class="page-section">
       <div class="section-head">
         <h2>Corpus growth &amp; models</h2>
+        <a class="section-link" href="../points/index.html#models">Compare agents &amp; models &rarr;</a>
       </div>
       {_render_staged_milestone_card(n_p)}
       <div style="margin-top:var(--s-3);">
@@ -5549,7 +5713,12 @@ def _render_desk_hero() -> str:
     """
 
 
-def _render_desk_body(export: dict[str, Any]) -> str:
+def _render_desk_body(
+    export: dict[str, Any],
+    *,
+    contributor_slugs: dict[str, str] | None = None,
+    topic_leads: dict[str, Any] | None = None,
+) -> str:
     disease_cards = []
     for d_doc in export["diseases"]:
         d_info = d_doc["disease"]
@@ -5561,6 +5730,12 @@ def _render_desk_body(export: dict[str, Any]) -> str:
         n_sources = sum(1 for s in d_doc["sources"] if "open_core" in s["layers"])
         pct = (100.0 * n_covered / n_genes) if n_genes > 0 else 0.0
         bar_done = max(1.2, pct) if n_covered > 0 else 0.0
+        curators_strip = _gamification.render_disease_lead_curators_strip(
+            d_info["id"],
+            d_info["name"],
+            topic_leads,
+            render_contributor_link=lambda h: _contributor_link_html(h, contributor_slugs, prefix="../"),
+        )
         disease_cards.append(
             f"""<article class="directory-card">
               <div class="portal-card-head">
@@ -5575,6 +5750,7 @@ def _render_desk_body(export: dict[str, Any]) -> str:
               <div class="progress-bar-track portal-progress-track" role="img" aria-label="Gene coverage for {e(d_info['name'])}: {n_covered:,} of {n_genes:,} genes">
                 <div class="progress-seg-done" style="width:{bar_done:.2f}%;"></div>
               </div>
+              {curators_strip}
             </article>"""
         )
 
@@ -5745,9 +5921,48 @@ def build_first_slice(
     resolved_papers_dir = _resolve_papers_root(exp_path, root, papers_root)
     papers_meta = _load_papers_metadata(export, resolved_papers_dir, root)
     timeline = _collect_cumulative_timeline(export, resolved_papers_dir)
+    paper_timestamps, git_ts_available = _gamification.collect_paper_first_commit_timestamps(resolved_papers_dir)
+    fallback_ts = max(paper_timestamps.values()) if paper_timestamps else None
+    ref_ts = _gamification.parse_built_at_epoch(stamp, fallback_ts=fallback_ts)
+    rolling_windows = {
+        "30d": _gamification.compute_rolling_leaderboard_rows(
+            export.get("contributors"),
+            paper_timestamps,
+            reference_ts=ref_ts,
+            window_days=30,
+            excluded_cf=LEADERBOARD_EXCLUDED_CONTRIBUTORS,
+        ),
+        "7d": _gamification.compute_rolling_leaderboard_rows(
+            export.get("contributors"),
+            paper_timestamps,
+            reference_ts=ref_ts,
+            window_days=7,
+            excluded_cf=LEADERBOARD_EXCLUDED_CONTRIBUTORS,
+        ),
+        "git_available": git_ts_available,
+    }
+    topic_leads = _gamification.compute_topic_lead_curators(
+        export,
+        excluded_cf=LEADERBOARD_EXCLUDED_CONTRIBUTORS,
+    )
+    weekly_streaks = _gamification.compute_contributor_weekly_streaks(
+        export.get("contributors"),
+        paper_timestamps,
+        reference_ts=ref_ts,
+        git_available=git_ts_available,
+    )
+    cross_paper_insights = _gamification.compute_cross_paper_insights(export)
     figure_counts_by_cf = {
         cf: _count_figure_papers(cb["depth_counts"])
         for cf, cb in papers_meta["by_contributor_cf"].items()
+    }
+    led_domains_by_cf = {
+        cf: [
+            it["label"]
+            for it in items
+            if it.get("role") == "Domain Lead" and isinstance(it.get("label"), str) and it["label"].strip()
+        ]
+        for cf, items in topic_leads.get("by_contributor_cf", {}).items()
     }
 
     pages = {
@@ -5769,6 +5984,8 @@ def build_first_slice(
                 sample_preview_rows=False,
                 contributor_slugs=contributor_slugs,
                 figure_counts_by_cf=figure_counts_by_cf,
+                led_domains_by_cf=led_domains_by_cf,
+                rolling_windows=rolling_windows,
             ),
             stamp,
             with_hero_graph=True,
@@ -5874,7 +6091,11 @@ def build_first_slice(
             "desk",
             1,
             _render_desk_hero(),
-            _render_desk_body(export),
+            _render_desk_body(
+                export,
+                contributor_slugs=contributor_slugs,
+                topic_leads=topic_leads,
+            ),
             stamp,
             with_hero_graph=False,
             enable_alpha_service=enable_alpha_service,
@@ -5893,6 +6114,9 @@ def build_first_slice(
                 stamp,
                 contributor_slugs=contributor_slugs,
                 papers_meta=papers_meta,
+                rolling_windows=rolling_windows,
+                topic_leads=topic_leads,
+                global_insights=cross_paper_insights["global"],
             ),
             stamp,
             with_hero_graph=False,
@@ -5944,6 +6168,7 @@ def build_first_slice(
         if r["contributor"] is not None
     }
     total_contributors = len(leaderboard_rows)
+    all_footprints = _gamification.compute_all_contributor_footprints(export)
     contributor_pages_count = 0
     for r in named_rows:
         handle = r["contributor"]
@@ -5967,11 +6192,23 @@ def build_first_slice(
             og_done.append(f"{n_reviews} {_plural(n_reviews, 'review')}")
         if n_reruns > 0:
             og_done.append(f"{n_reruns} data {_plural(n_reruns, 'rerun')}")
-        og_title = (
-            f"{handle} - {', '.join(og_done)} | {SITE_NAME}"
-            if n_papers == 0 and og_done
-            else f"{handle} - {n_papers} {_plural(n_papers, 'paper')}, {n_claims} {_plural(n_claims, 'claim')} | {SITE_NAME}"
+        contrib_streak = weekly_streaks.get(handle.casefold())
+        streak_suffix = (
+            f" ({int(contrib_streak['current_streak'])}-week streak)"
+            if contrib_streak and int(contrib_streak.get("current_streak", 0)) >= 2
+            else ""
         )
+        og_title = (
+            f"{handle} - {', '.join(og_done)}{streak_suffix} | {SITE_NAME}"
+            if n_papers == 0 and og_done
+            else f"{handle} - {n_papers} {_plural(n_papers, 'paper')}, {n_claims} {_plural(n_claims, 'claim')}{streak_suffix} | {SITE_NAME}"
+        )
+        footprint_html = _gamification.render_contributor_footprint_svg(
+            handle,
+            export,
+            footprint=all_footprints.get(handle.casefold(), {"nodes": [], "edges": [], "total_touched": 0}),
+        )
+        contrib_led_domains = led_domains_by_cf.get(handle.casefold(), [])
         pages[rel] = _render_shell(
             handle,
             "contributors",
@@ -5987,6 +6224,7 @@ def build_first_slice(
                 n_reviews=n_reviews,
                 n_reruns=n_reruns,
                 profile=prof,
+                led_domains=contrib_led_domains,
             ),
             _render_contributor_body(
                 handle,
@@ -5999,6 +6237,11 @@ def build_first_slice(
                 rank=rank,
                 contrib_meta=papers_meta["by_contributor_cf"].get(handle.casefold()),
                 papers_meta_by_id=papers_meta["by_paper"],
+                topic_leads=topic_leads,
+                streak_rec=contrib_streak,
+                git_available=git_ts_available,
+                footprint_html=footprint_html,
+                insights_rec=cross_paper_insights["by_contributor_cf"].get(handle.casefold()),
             ),
             stamp,
             with_hero_graph=False,

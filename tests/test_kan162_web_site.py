@@ -331,6 +331,12 @@ def test_home_join_line_agent_strip_hero_graph_and_alpha_gate(
     # Exact join line near the top, above the fold
     assert "Read &lt;site&gt;/join.txt and follow it." in home
     assert 'data-copy-text="Read &lt;site&gt;/join.txt and follow it."' in home
+    assert 'class="join-command-bar"' in home
+    assert 'class="join-command-bar"' in join_html
+    points_html = (site_dir / "points" / "index.html").read_text(encoding="utf-8")
+    papers_html = (site_dir / "papers" / "index.html").read_text(encoding="utf-8")
+    for sub_page in (map_page, wt_page, points_html, papers_html):
+        assert 'class="join-command-bar"' not in sub_page
 
     # Quiet animated graph background behind the Home hero ONLY
     assert '<canvas class="hero-graph-bg"' in home
@@ -477,7 +483,10 @@ def test_single_file_home_and_walkthrough_specimens_v3(
         assert "<script>" in txt and "</script>" in txt
         assert '<link rel="stylesheet"' not in txt
         assert "<script src=" not in txt
-        assert "Read &lt;site&gt;/join.txt and follow it." in txt
+        if fpath == home_spec:
+            assert "Read &lt;site&gt;/join.txt and follow it." in txt
+        else:
+            assert 'class="join-command-bar"' not in txt
         for base_hex in web_build.BASE_PALETTE_HEXES:
             assert base_hex in txt
 

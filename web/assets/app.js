@@ -551,29 +551,61 @@
 
   document.querySelectorAll('[data-join-widget]').forEach(function (widget) {
     var modeTabs = Array.prototype.slice.call(widget.querySelectorAll('[data-join-mode]'));
+    var topicInput = widget.querySelector('[data-join-topic]');
     var displayEl = widget.querySelector('[data-join-command-display]');
     var copyBtn = widget.querySelector('[data-join-copy-btn]');
     var batchFallback = widget.querySelector('[data-join-batch-fallback]');
     if (!modeTabs.length || !displayEl || !copyBtn) return;
 
-    function setJoinMode(mode) {
-      var isBatch = mode === 'batch';
+    var activeMode = 'single';
+
+    function cleanTopic(raw) {
+      var cleaned = String(raw || '')
+        .replace(/[\r\n\t\x00-\x1f\x7f-\x9f]+/g, ' ')
+        .replace(/[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]+/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      var cps = Array.from(cleaned).filter(function (ch) {
+        var cp = ch.charCodeAt(0);
+        return ch.length > 1 || cp < 0xd800 || cp > 0xdfff;
+      });
+      return cps.slice(0, 120).join('').trim();
+    }
+
+    function shellSingleQuote(str) {
+      return "'" + String(str).replace(/'/g, "'\\''") + "'";
+    }
+
+    function renderJoinPrompt() {
+      var isBatch = activeMode === 'batch';
       modeTabs.forEach(function (tb) {
-        var active = tb.getAttribute('data-join-mode') === mode;
+        var active = tb.getAttribute('data-join-mode') === activeMode;
         tb.setAttribute('aria-selected', active ? 'true' : 'false');
       });
-      var nextDisplay = copyBtn.getAttribute(isBatch ? 'data-display-batch' : 'data-display-single');
-      var nextPrompt = copyBtn.getAttribute(isBatch ? 'data-copy-batch' : 'data-copy-single');
-      if (nextDisplay !== null) displayEl.textContent = nextDisplay;
-      if (nextPrompt !== null) copyBtn.setAttribute('data-copy-prompt', nextPrompt);
+      var baseDisplay = copyBtn.getAttribute(isBatch ? 'data-display-batch' : 'data-display-single') || '';
+      var basePrompt = copyBtn.getAttribute(isBatch ? 'data-copy-batch' : 'data-copy-single') || baseDisplay;
+      var topic = topicInput ? cleanTopic(topicInput.value) : '';
+      var suffix = topic ? (' To choose papers, run: a4b find-papers -- ' + shellSingleQuote(topic)) : '';
+      var nextDisplay = baseDisplay + suffix;
+      var nextPrompt = basePrompt + suffix;
+      displayEl.textContent = nextDisplay;
+      copyBtn.setAttribute('data-copy-prompt', nextPrompt);
+      copyBtn.setAttribute('data-copy-text', nextPrompt);
       if (batchFallback) batchFallback.hidden = isBatch;
     }
 
     modeTabs.forEach(function (tb) {
       tb.addEventListener('click', function () {
-        setJoinMode(tb.getAttribute('data-join-mode') || 'single');
+        activeMode = tb.getAttribute('data-join-mode') || 'single';
+        renderJoinPrompt();
       });
     });
+
+    if (topicInput) {
+      topicInput.hidden = false;
+      topicInput.removeAttribute('hidden');
+      topicInput.addEventListener('input', renderJoinPrompt);
+    }
   });
 
   // 4. Slim Horizontal Scrolling Strip of Agents at Work (parses PR template: Paper: PMC<id>, Agent: <tool>, Model: <model>, title PMC<id>: <short title>)
@@ -1316,5 +1348,29 @@
     if (img.complete && img.naturalWidth === 0) {
       hideBrokenAvatar();
     }
+  });
+
+  // 10. Rolling leaderboard timeframe switcher (All-Time / 30d / 7d)
+  document.querySelectorAll('[data-lb-tablist]').forEach(function (tablist) {
+    var container = tablist.parentNode ? tablist.parentNode.parentNode : null;
+    if (!container) return;
+    var tabs = tablist.querySelectorAll('[data-lb-tab]');
+    var panels = container.querySelectorAll(':scope > [data-lb-panel]');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var target = tab.getAttribute('data-lb-tab');
+        tabs.forEach(function (other) {
+          other.setAttribute('aria-selected', other === tab ? 'true' : 'false');
+        });
+        panels.forEach(function (panel) {
+          var active = panel.getAttribute('data-lb-panel') === target;
+          if (active) {
+            panel.removeAttribute('hidden');
+          } else {
+            panel.setAttribute('hidden', '');
+          }
+        });
+      });
+    });
   });
 })();

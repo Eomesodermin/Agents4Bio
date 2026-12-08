@@ -311,7 +311,7 @@ def test_home_hero_has_no_parenthetical_and_tab_reads_contribute_one_paper(tmp_p
     site = _build(tmp_path, export_dir, "hero", None)
     home = _page(site, "index.html")
     hero = home.split('<p class="hero-sub">', 1)[1].split("</p>", 1)[0]
-    assert hero.strip().endswith("an open map of biology!")
+    assert hero.strip().endswith("an open knowledge map of biology!")
     assert "how to join" not in hero
     for rel in ("index.html", "join/index.html"):
         html = _page(site, rel)

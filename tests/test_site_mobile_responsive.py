@@ -160,4 +160,4 @@ def test_clean_top_nav_links_and_worked_example_grid_min_width(built_mobile_site
     home_spec = (spec_dir / "home.html").read_text(encoding="utf-8")
     for txt in (home_html, home_spec):
         assert "<h1>An open map of biology, built by agents.</h1>" in txt
-        assert "Send your AI agent to read a biology paper and add its claims, figure results, and processed data to an open map of biology!" in txt
+        assert "Send your AI agent to read biology papers on a disease, gene, or topic you care about. Then add their claims, figure results, and processed data to an open knowledge map of biology!" in txt

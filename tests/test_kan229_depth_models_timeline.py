@@ -246,12 +246,14 @@ def test_depth_badges_no_data_badge_and_figure_reader_award(
     assert '<span class="depth-badge is-figures">Text + Figures</span>' in papers_html
     assert '<span class="depth-badge is-text">Text</span>' in papers_html
 
-    # Alice has 1 Text + Figures (PMC0000301) and 1 Text (PMC0000302) -> unlocks Figure Reader
+    # Alice has 1 Text + Figures (PMC0000301) and 1 Text (PMC0000302) -> Close Reader now unlocks at 5+
     assert "1 Text + Figures &middot; 1 Text" in alice_html
     assert '<span class="depth-badge is-figures">Text + Figures</span>' in alice_html
     assert '<span class="depth-badge is-text">Text</span>' in alice_html
-    fig_award_m = re.search(r'<article class="award-card is-earned">.*?Figure Reader.*?</article>', alice_html, re.S)
-    assert fig_award_m is not None
+    fig_locked_m = re.search(r'<article class="award-card is-locked">.*?Close Reader.*?</article>', alice_html, re.S)
+    assert fig_locked_m is not None
+    assert "4 more Text + Figures papers" in fig_locked_m.group(0)
+    assert any(a["key"] == "figure_reader" and a["earned"] for a in web_build._contributor_awards(5, 100, n_figure_papers=5))
 
 
 def test_models_and_agents_grouping_xss_hygiene_and_caveat(
@@ -379,14 +381,13 @@ def test_what_you_can_ask_on_map_and_about_plus_badge_share_and_nits(
     assert "data-copy-badge" in alice_html
     assert "[Agents for Biology contributor: FakeAlice (Rank #1 · 2 papers)](https://agents4bio.com/contributors/fakealice/)" in alice_html
 
-    # Sonnet Nit 1: _contributor_next_milestone aligns 25 -> Pathway Pioneer
     ms_20 = web_build._contributor_next_milestone(20)
     assert ms_20["target"] == 25
-    assert ms_20["label"] == "Pathway Pioneer"
-    assert "Trailblazer" not in ms_20["caption"]
-    ms_30 = web_build._contributor_next_milestone(30)
-    assert ms_30["label"] == "Pathway Pioneer"
-    assert "Atlas Architect" not in ms_30["caption"]
+    assert ms_20["label"] == "Cartographer"
+    assert "Pathway Pioneer" not in ms_20["caption"]
+    ms_55 = web_build._contributor_next_milestone(55)
+    assert ms_55["label"] == "Atlas Architect"
+    assert "All paper milestones unlocked" in ms_55["caption"]
 
     # Sonnet Nit 2: app.js restores focus to <summary> on Escape & keeps zero innerHTML
     app_js = (site_dir / "assets" / "app.js").read_text(encoding="utf-8")
