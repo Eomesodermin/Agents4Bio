@@ -1,0 +1,229 @@
+schema_version: "0.3"
+paper_id: "PMC13275445"
+models:
+  - model_id: m_sly1ko
+    taxon: NCBITaxon:10090
+    perturbations:
+      - action: knockout
+        entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    delivery: {mode: germline}
+    models_disease: []
+  - model_id: m_sly1ko_p53ko
+    taxon: NCBITaxon:10090
+    perturbations:
+      - action: knockout
+        entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+      - action: knockout
+        entity: {kind: gene, id: ENSMUSG00000059552, label: p53}
+    delivery:
+      mode: conditional
+      driver:
+        label: Ncr1-Cre
+        cell_type: [{kind: cell_type, id: CL:0000623, label: natural killer cell}]
+    models_disease: []
+contexts:
+  - context_id: ctx_spleen_sly1ko
+    model_id: m_sly1ko
+    taxon: NCBITaxon:10090
+    strain_or_population: C57BL/6N
+    anatomy:
+      - {kind: anatomy, id: UBERON:0002106, label: spleen}
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+    model_system: animal_in_vivo
+    sex: mixed
+    age_or_stage: 20 weeks
+    disease_state: null
+  - context_id: ctx_spleen_dko
+    model_id: m_sly1ko_p53ko
+    taxon: NCBITaxon:10090
+    strain_or_population: C57BL/6N
+    anatomy:
+      - {kind: anatomy, id: UBERON:0002106, label: spleen}
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+    model_system: animal_in_vivo
+    sex: mixed
+    age_or_stage: 20 weeks
+    disease_state: null
+  - context_id: ctx_lung_sly1ko
+    model_id: m_sly1ko
+    taxon: NCBITaxon:10090
+    strain_or_population: C57BL/6N
+    anatomy:
+      - {kind: anatomy, id: UBERON:0002048, label: lung}
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+    model_system: animal_in_vivo
+    sex: mixed
+    age_or_stage: 20 weeks
+    disease_state: null
+  - context_id: ctx_spleen_sly1ko_exvivo
+    model_id: m_sly1ko
+    taxon: NCBITaxon:10090
+    strain_or_population: C57BL/6N
+    anatomy:
+      - {kind: anatomy, id: UBERON:0002106, label: spleen}
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+    model_system: animal_primary_ex_vivo
+    sex: mixed
+    age_or_stage: 8 to 20 weeks
+    disease_state: null
+experiments:
+  - experiment_id: PMC13275445.e01
+    locator: "Figure 1A, Supplementary Figure 2A"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_spleen_sly1ko
+    variable:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    reported_n: 4
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13275445.e02
+    locator: "Figure 1B, Figure 1C"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_spleen_sly1ko
+    variable:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    reported_n: 6
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13275445.e03
+    locator: "Figure 1D"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_spleen_sly1ko
+    variable:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    reported_n: 6
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13275445.e04
+    locator: "Figure 1E, Supplementary Figure 2B"
+    assay: "OBI:0000903"
+    design: controlled_laboratory_experiment
+    context_id: ctx_spleen_sly1ko_exvivo
+    variable:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    reported_n: 6
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13275445.e05
+    locator: "Figure 2A, Figure 2B, Supplementary Figure 3"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_spleen_sly1ko
+    variable:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    reported_n: 6
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13275445.e06
+    locator: "Figure 3"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_spleen_sly1ko
+    variable:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    reported_n: 5
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13275445.e07
+    locator: "Figure 4"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_spleen_sly1ko
+    variable:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    reported_n: 6
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13275445.e08
+    locator: "Figure 5"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_spleen_sly1ko
+    variable:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    reported_n: 7
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13275445.e09
+    locator: "Figure 6"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_spleen_sly1ko_exvivo
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: interleukin-15}
+      detail: splenocytes cultured with 10 ng/ml or 100 ng/ml IL-15 for 48 h or 72 h, with unstimulated controls
+      delivery: {mode: in_culture}
+    reported_n: 4
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13275445.e10
+    locator: "Figure 7, Supplementary Figure 4"
+    assay: "UNRESOLVED:quantitative PCR"
+    design: controlled_laboratory_experiment
+    context_id: ctx_spleen_sly1ko
+    variable:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    reported_n: 4
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13275445.e11
+    locator: "Figure 8"
+    assay: "OBI:0000854"
+    design: controlled_laboratory_experiment
+    context_id: ctx_spleen_sly1ko
+    variable:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    reported_n: 4
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13275445.e12
+    locator: "Supplementary Figure 2A"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_lung_sly1ko
+    variable:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    reported_n: 4
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13275445.e13
+    locator: "Figure 5C"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_lung_sly1ko
+    variable:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    reported_n: 7
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13275445.e14
+    locator: "Figure 1B"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_spleen_dko
+    variable:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000031101, label: SLy1}
+    reported_n: 6
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
