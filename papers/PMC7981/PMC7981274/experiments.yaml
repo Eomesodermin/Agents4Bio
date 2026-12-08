@@ -1,0 +1,681 @@
+schema_version: '0.3'
+paper_id: PMC7981274
+models:
+- model_id: m_ifnar1
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  delivery:
+    mode: germline
+  models_disease:
+  - disease:
+      kind: disease
+      id: MONDO:0005445
+      label: visceral leishmaniasis
+    quote: Experimental infection of C57BL/6 mice with L. donovani results in development of organ-specific pathology that shares features of fulminant disease manifested in humans (Stanley and Engwerda, 2007).
+- model_id: m_ifnar1_dc
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  delivery:
+    mode: conditional
+    driver:
+      label: Cd11c-Cre, deleting Ifnar1 in dendritic cells
+      cell_type:
+      - kind: cell_type
+        id: CL:0000990
+        label: conventional dendritic cell
+  models_disease: []
+- model_id: m_ccr2
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000049103
+      label: Ccr2
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_chimera
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+    detail: in 10 per cent of the engrafted bone marrow, alongside 90 per cent wild-type bone marrow in a lethally irradiated congenic CD45.1 host
+  delivery:
+    mode: site_delivered
+    site:
+    - kind: anatomy
+      id: UBERON:0002371
+      label: bone marrow
+  models_disease: []
+contexts:
+- context_id: ctx_vl_cd4
+  taxon: NCBITaxon:9606
+  strain_or_population: visceral leishmaniasis patients in India
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0005445
+    label: visceral leishmaniasis
+- context_id: ctx_vl_pbmc
+  taxon: NCBITaxon:9606
+  strain_or_population: visceral leishmaniasis patients before and after drug treatment, and endemic controls
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0005445
+    label: visceral leishmaniasis
+- context_id: ctx_wba
+  taxon: NCBITaxon:9606
+  strain_or_population: whole blood from visceral leishmaniasis patients in an antigen-specific whole-blood assay
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0005445
+    label: visceral leishmaniasis
+- context_id: ctx_wt_spl
+  taxon: NCBITaxon:10090
+  strain_or_population: C57BL/6 wild-type mice infected with Leishmania donovani
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0005445
+    label: visceral leishmaniasis
+- context_id: ctx_wt_liv
+  taxon: NCBITaxon:10090
+  strain_or_population: C57BL/6 wild-type mice infected with Leishmania donovani
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002107
+    label: liver
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0005445
+    label: visceral leishmaniasis
+- context_id: ctx_ko_spl
+  model_id: m_ifnar1
+  taxon: NCBITaxon:10090
+  strain_or_population: Ifnar1-deficient mice infected with Leishmania donovani
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_ko_liv
+  model_id: m_ifnar1
+  taxon: NCBITaxon:10090
+  strain_or_population: Ifnar1-deficient mice infected with Leishmania donovani
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002107
+    label: liver
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_ko_blood
+  model_id: m_ifnar1
+  taxon: NCBITaxon:10090
+  strain_or_population: Ifnar1-deficient mice infected with Leishmania donovani
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_splenocyte
+  model_id: m_ifnar1
+  taxon: NCBITaxon:10090
+  strain_or_population: splenocytes of Ifnar1-deficient and wild-type mice, restimulated with parasite antigen on day 14 after infection
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type: []
+  model_system: animal_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_chim
+  model_id: m_chimera
+  taxon: NCBITaxon:10090
+  strain_or_population: mixed bone marrow chimeric mice infected with Leishmania donovani
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_dcko
+  model_id: m_ifnar1_dc
+  taxon: NCBITaxon:10090
+  strain_or_population: mice with Ifnar1-deficient dendritic cells, infected with Leishmania donovani
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_ccr2
+  model_id: m_ccr2
+  taxon: NCBITaxon:10090
+  strain_or_population: Ccr2-deficient mice infected with Leishmania donovani
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002107
+    label: liver
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_macro
+  model_id: m_ifnar1
+  taxon: NCBITaxon:10090
+  strain_or_population: peritoneal macrophages of Ifnar1-deficient and wild-type mice, infected in culture
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002358
+    label: peritoneal cavity
+  cell_type: []
+  model_system: animal_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_tx_liv
+  taxon: NCBITaxon:10090
+  strain_or_population: C57BL/6 wild-type mice with an established Leishmania donovani infection, treated from day 14
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002107
+    label: liver
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0005445
+    label: visceral leishmaniasis
+- context_id: ctx_tx_spl
+  taxon: NCBITaxon:10090
+  strain_or_population: C57BL/6 wild-type mice with an established Leishmania donovani infection, treated from day 14
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0005445
+    label: visceral leishmaniasis
+- context_id: ctx_tx_ko
+  model_id: m_ifnar1
+  taxon: NCBITaxon:10090
+  strain_or_population: Ifnar1-deficient mice with an established Leishmania donovani infection, treated with ruxolitinib
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002107
+    label: liver
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+experiments:
+- experiment_id: PMC7981274.e01
+  locator: Figure 1A, Figure 1B
+  assay: EFO:0008896
+  design: case_control
+  context_id: ctx_vl_cd4
+  reported_n: not reported
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - dataset_id: EGAS00001004152
+    repository: European Genome-phenome Archive
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: Peripheral blood CD4+ T cells isolated from L. donovani-infected patients, RNA-seq data
+- experiment_id: PMC7981274.e02
+  locator: Figure 1C, Figure 1D
+  assay: OBI:0000070
+  design: in_silico_reanalysis
+  context_id: ctx_vl_cd4
+  reported_n: not reported
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - dataset_id: EGAS00001004152
+    repository: European Genome-phenome Archive
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: Peripheral blood CD4+ T cells isolated from L. donovani-infected patients, RNA-seq data
+- experiment_id: PMC7981274.e03
+  locator: Figure 2A, Figure 2B, Figure 2C
+  assay: OBI:0002740
+  design: case_control
+  context_id: ctx_vl_pbmc
+  reported_n: not reported
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7981274.e04
+  locator: Figure 2D
+  assay: OBI:0000661
+  design: controlled_laboratory_experiment
+  context_id: ctx_wba
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000142166
+      label: IFN-alpha receptor 1
+    detail: antibody blockade of type I IFN signalling in the whole-blood assay
+    delivery:
+      mode: in_culture
+  reported_n: 17
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7981274.e05
+  locator: Figure 7E
+  assay: OBI:0000661
+  design: controlled_laboratory_experiment
+  context_id: ctx_wba
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:66919
+      label: ruxolitinib
+    detail: added to the whole-blood assay before and 5 days after Ambisome treatment
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7981274.e06
+  locator: Figure 3A, Figure 3B
+  assay: OBI:0000070
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_liv
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7981274.e07
+  locator: Figure 3C
+  assay: OBI:0000661
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_blood
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7981274.e08
+  locator: Figure S1
+  assay: OBI:0002740
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_spl
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7981274.e09
+  locator: Figure 3D
+  assay: OBI:0000661
+  design: controlled_laboratory_experiment
+  context_id: ctx_splenocyte
+  variable:
+    action: treatment
+    entity:
+      kind: exposure
+      label: Leishmania donovani parasite antigen
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7981274.e10
+  locator: Figure 4A, Figure 4B, Figure S2, Figure S3
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_spl
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7981274.e11
+  locator: Figure 5A, Figure 5B
+  assay: OBI:0000070
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_liv
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: depleting anti-CD4 antibody or neutralising anti-IFN-gamma antibody
+      description: antibody depletion of CD4+ T cells or blockade of IFN-gamma activity during infection
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7981274.e12
+  locator: Figure 5C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_spl
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7981274.e13
+  locator: Figure 6A, Figure 6B, Figure 6C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_chim
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7981274.e14
+  locator: Figure S4A, Figure S4B, Figure S4C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_spl
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7981274.e15
+  locator: Figure S5A, Figure S5B, Figure S5C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_spl
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7981274.e16
+  locator: Figure 6D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_dcko
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7981274.e17
+  locator: Figure S6A, Figure S6B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ccr2
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7981274.e18
+  locator: Figure S6C, Figure S6D
+  assay: OBI:0000070
+  design: controlled_laboratory_experiment
+  context_id: ctx_macro
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7981274.e19
+  locator: Figure 7A
+  assay: OBI:0000070
+  design: controlled_laboratory_experiment
+  context_id: ctx_tx_liv
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSMUSG00000022967
+      label: IFN-alpha receptor 1
+    detail: a single dose of anti-IFN-alpha-R1 monoclonal antibody, with or without a suboptimal dose of Ambisome, from day 14
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7981274.e20
+  locator: Figure 7B
+  assay: OBI:0000070
+  design: controlled_laboratory_experiment
+  context_id: ctx_tx_liv
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:66919
+      label: ruxolitinib
+    detail: with or without a suboptimal dose of Ambisome, from day 14 after infection
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7981274.e21
+  locator: Figure 7C, Figure 7D, Figure S7
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tx_ko
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:66919
+      label: ruxolitinib
+    detail: from day 14 after infection
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7981274.e22
+  locator: Figure 3A, Figure 3B
+  assay: OBI:0000070
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_spl
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7981274.e23
+  locator: Figure S1
+  assay: OBI:0002740
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_liv
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7981274.e24
+  locator: Figure 4A, Figure 4B, Figure S2, Figure S3
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_liv
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7981274.e25
+  locator: Figure 5A, Figure 5B
+  assay: OBI:0000070
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt_liv
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: depleting anti-CD4 antibody or neutralising anti-IFN-gamma antibody
+      description: antibody depletion of CD4+ T cells or blockade of IFN-gamma activity during infection
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7981274.e26
+  locator: Figure 5A, Figure 5B
+  assay: OBI:0000070
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_spl
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: depleting anti-CD4 antibody or neutralising anti-IFN-gamma antibody
+      description: antibody depletion of CD4+ T cells or blockade of IFN-gamma activity during infection
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7981274.e27
+  locator: Figure 7B
+  assay: OBI:0000070
+  design: controlled_laboratory_experiment
+  context_id: ctx_tx_spl
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:66919
+      label: ruxolitinib
+    detail: with or without a suboptimal dose of Ambisome, from day 14 after infection
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7981274.e28
+  locator: Figure 7C, Figure 7D, Figure S7
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tx_liv
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:66919
+      label: ruxolitinib
+    detail: from day 14 after infection
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

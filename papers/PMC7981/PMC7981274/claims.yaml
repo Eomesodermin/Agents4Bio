@@ -1,0 +1,2068 @@
+schema_version: '0.3'
+paper_id: PMC7981274
+claims:
+- claim_id: PMC7981274.c01
+  subject:
+    kind: gene
+    id: ENSG00000136634
+    label: IL10
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD4+ T cells of visceral leishmaniasis patients
+  direction: increase
+  context_id: ctx_vl_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: CD4+ T cells of endemic controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e01
+  rests_on: text
+  notes: One of the top 50 differentially upregulated genes the authors name.
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: The top 50 differentially upregulated genes in CD4+ T cells from VL patients, relative to ECs, included many identified in our recent focused analysis of 130 immune-related genes (Chauhan et al., 2019; Edwards et al., 2018), such as IL10, IFNG, HAVCR2 (encoding TIM3), and CTLA4, as well as many previously unreported genes (Figure 1B).
+- claim_id: PMC7981274.c02
+  subject:
+    kind: gene
+    id: ENSG00000111537
+    label: IFNG
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD4+ T cells of visceral leishmaniasis patients
+  direction: increase
+  context_id: ctx_vl_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: CD4+ T cells of endemic controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e01
+  rests_on: text
+  notes: One of the top 50 differentially upregulated genes the authors name.
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: The top 50 differentially upregulated genes in CD4+ T cells from VL patients, relative to ECs, included many identified in our recent focused analysis of 130 immune-related genes (Chauhan et al., 2019; Edwards et al., 2018), such as IL10, IFNG, HAVCR2 (encoding TIM3), and CTLA4, as well as many previously unreported genes (Figure 1B).
+- claim_id: PMC7981274.c03
+  subject:
+    kind: gene
+    id: ENSG00000135077
+    label: HAVCR2
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD4+ T cells of visceral leishmaniasis patients
+  direction: increase
+  context_id: ctx_vl_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: CD4+ T cells of endemic controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e01
+  rests_on: text
+  notes: One of the top 50 differentially upregulated genes the authors name.
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: The top 50 differentially upregulated genes in CD4+ T cells from VL patients, relative to ECs, included many identified in our recent focused analysis of 130 immune-related genes (Chauhan et al., 2019; Edwards et al., 2018), such as IL10, IFNG, HAVCR2 (encoding TIM3), and CTLA4, as well as many previously unreported genes (Figure 1B).
+- claim_id: PMC7981274.c04
+  subject:
+    kind: gene
+    id: ENSG00000163599
+    label: CTLA4
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD4+ T cells of visceral leishmaniasis patients
+  direction: increase
+  context_id: ctx_vl_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: CD4+ T cells of endemic controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e01
+  rests_on: text
+  notes: One of the top 50 differentially upregulated genes the authors name.
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: The top 50 differentially upregulated genes in CD4+ T cells from VL patients, relative to ECs, included many identified in our recent focused analysis of 130 immune-related genes (Chauhan et al., 2019; Edwards et al., 2018), such as IL10, IFNG, HAVCR2 (encoding TIM3), and CTLA4, as well as many previously unreported genes (Figure 1B).
+- claim_id: PMC7981274.c05
+  subject:
+    kind: gene
+    id: ENSG00000163464
+    label: CXCR1
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD4+ T cells of visceral leishmaniasis patients
+  direction: decrease
+  context_id: ctx_vl_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: CD4+ T cells of endemic controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e01
+  rests_on: text
+  notes: One of the downregulated genes the authors name; IL8 is entered as CXCL8.
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: 'Notable downregulated genes in VL patient CD4+ T cells included CXCR1, CXCR2, IL8, IL1B, CCL20, and CCR6 (Figure 1B).
+
+
+      Pathways analysis identified canonical molecules related to both IFNγ and type I IFN signaling pathways (Figure 1C), and IFNα and IFNβ were recognized as major upstream regulators of CD4+ T cells from VL patients relative to ECs (Figure 1D).'
+- claim_id: PMC7981274.c06
+  subject:
+    kind: gene
+    id: ENSG00000180871
+    label: CXCR2
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD4+ T cells of visceral leishmaniasis patients
+  direction: decrease
+  context_id: ctx_vl_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: CD4+ T cells of endemic controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e01
+  rests_on: text
+  notes: One of the downregulated genes the authors name; IL8 is entered as CXCL8.
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: 'Notable downregulated genes in VL patient CD4+ T cells included CXCR1, CXCR2, IL8, IL1B, CCL20, and CCR6 (Figure 1B).
+
+
+      Pathways analysis identified canonical molecules related to both IFNγ and type I IFN signaling pathways (Figure 1C), and IFNα and IFNβ were recognized as major upstream regulators of CD4+ T cells from VL patients relative to ECs (Figure 1D).'
+- claim_id: PMC7981274.c07
+  subject:
+    kind: gene
+    id: ENSG00000169429
+    label: IL8
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD4+ T cells of visceral leishmaniasis patients
+  direction: decrease
+  context_id: ctx_vl_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: CD4+ T cells of endemic controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e01
+  rests_on: text
+  notes: One of the downregulated genes the authors name; IL8 is entered as CXCL8.
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: 'Notable downregulated genes in VL patient CD4+ T cells included CXCR1, CXCR2, IL8, IL1B, CCL20, and CCR6 (Figure 1B).
+
+
+      Pathways analysis identified canonical molecules related to both IFNγ and type I IFN signaling pathways (Figure 1C), and IFNα and IFNβ were recognized as major upstream regulators of CD4+ T cells from VL patients relative to ECs (Figure 1D).'
+- claim_id: PMC7981274.c08
+  subject:
+    kind: gene
+    id: ENSG00000125538
+    label: IL1B
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD4+ T cells of visceral leishmaniasis patients
+  direction: decrease
+  context_id: ctx_vl_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: CD4+ T cells of endemic controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e01
+  rests_on: text
+  notes: One of the downregulated genes the authors name; IL8 is entered as CXCL8.
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: 'Notable downregulated genes in VL patient CD4+ T cells included CXCR1, CXCR2, IL8, IL1B, CCL20, and CCR6 (Figure 1B).
+
+
+      Pathways analysis identified canonical molecules related to both IFNγ and type I IFN signaling pathways (Figure 1C), and IFNα and IFNβ were recognized as major upstream regulators of CD4+ T cells from VL patients relative to ECs (Figure 1D).'
+- claim_id: PMC7981274.c09
+  subject:
+    kind: gene
+    id: ENSG00000115009
+    label: CCL20
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD4+ T cells of visceral leishmaniasis patients
+  direction: decrease
+  context_id: ctx_vl_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: CD4+ T cells of endemic controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e01
+  rests_on: text
+  notes: One of the downregulated genes the authors name; IL8 is entered as CXCL8.
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: 'Notable downregulated genes in VL patient CD4+ T cells included CXCR1, CXCR2, IL8, IL1B, CCL20, and CCR6 (Figure 1B).
+
+
+      Pathways analysis identified canonical molecules related to both IFNγ and type I IFN signaling pathways (Figure 1C), and IFNα and IFNβ were recognized as major upstream regulators of CD4+ T cells from VL patients relative to ECs (Figure 1D).'
+- claim_id: PMC7981274.c10
+  subject:
+    kind: gene
+    id: ENSG00000112486
+    label: CCR6
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD4+ T cells of visceral leishmaniasis patients
+  direction: decrease
+  context_id: ctx_vl_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: CD4+ T cells of endemic controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e01
+  rests_on: text
+  notes: One of the downregulated genes the authors name; IL8 is entered as CXCL8.
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: 'Notable downregulated genes in VL patient CD4+ T cells included CXCR1, CXCR2, IL8, IL1B, CCL20, and CCR6 (Figure 1B).
+
+
+      Pathways analysis identified canonical molecules related to both IFNγ and type I IFN signaling pathways (Figure 1C), and IFNα and IFNβ were recognized as major upstream regulators of CD4+ T cells from VL patients relative to ECs (Figure 1D).'
+- claim_id: PMC7981274.c11
+  subject:
+    kind: protein
+    label: IFN-alpha
+  predicate: associated_with
+  object:
+    kind: gene_set
+    label: the transcriptional profile of CD4+ T cells of visceral leishmaniasis patients
+    defined_as: the genes differentially expressed in patient CD4+ T cells relative to endemic controls
+  direction: not_stated
+  context_id: ctx_vl_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: CD4+ T cells of endemic controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e02
+  rests_on: text
+  notes: An upstream regulator analysis of the differential expression result, not a measurement of the cytokine.
+  locator:
+    section: Results
+    figure_or_table: Figure 1D
+    quote: Pathways analysis identified canonical molecules related to both IFNγ and type I IFN signaling pathways (Figure 1C), and IFNα and IFNβ were recognized as major upstream regulators of CD4+ T cells from VL patients relative to ECs (Figure 1D).
+- claim_id: PMC7981274.c12
+  subject:
+    kind: protein
+    label: IFN-beta
+  predicate: associated_with
+  object:
+    kind: gene_set
+    label: the transcriptional profile of CD4+ T cells of visceral leishmaniasis patients
+    defined_as: the genes differentially expressed in patient CD4+ T cells relative to endemic controls
+  direction: not_stated
+  context_id: ctx_vl_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: CD4+ T cells of endemic controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e02
+  rests_on: text
+  notes: An upstream regulator analysis of the differential expression result, not a measurement of the cytokine.
+  locator:
+    section: Results
+    figure_or_table: Figure 1D
+    quote: Pathways analysis identified canonical molecules related to both IFNγ and type I IFN signaling pathways (Figure 1C), and IFNα and IFNβ were recognized as major upstream regulators of CD4+ T cells from VL patients relative to ECs (Figure 1D).
+- claim_id: PMC7981274.c13
+  subject:
+    kind: gene
+    id: ENSG00000197919
+    label: IFNA1
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: peripheral blood mononuclear cells of visceral leishmaniasis patients before drug treatment
+  direction: increase
+  context_id: ctx_vl_pbmc
+  comparison:
+    type: multi_level
+    comparator:
+      label: the same patients after drug treatment, and endemic controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e03
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2A, Figure 2B
+    quote: Examination of mRNA isolated from peripheral blood mononuclear cells (PBMCs) from VL patients before and after drug treatment, and ECs showed increased IFNA1, IFNB1, IFNAR1, and IFNAR2 transcripts in VL patient cells before drug treatment relative to post-treatment and EC samples (Figures 2A and 2B).
+- claim_id: PMC7981274.c14
+  subject:
+    kind: gene
+    id: ENSG00000171855
+    label: IFNB1
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: peripheral blood mononuclear cells of visceral leishmaniasis patients before drug treatment
+  direction: increase
+  context_id: ctx_vl_pbmc
+  comparison:
+    type: multi_level
+    comparator:
+      label: the same patients after drug treatment, and endemic controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e03
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2A, Figure 2B
+    quote: Examination of mRNA isolated from peripheral blood mononuclear cells (PBMCs) from VL patients before and after drug treatment, and ECs showed increased IFNA1, IFNB1, IFNAR1, and IFNAR2 transcripts in VL patient cells before drug treatment relative to post-treatment and EC samples (Figures 2A and 2B).
+- claim_id: PMC7981274.c15
+  subject:
+    kind: gene
+    id: ENSG00000142166
+    label: IFNAR1
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: peripheral blood mononuclear cells of visceral leishmaniasis patients before drug treatment
+  direction: increase
+  context_id: ctx_vl_pbmc
+  comparison:
+    type: multi_level
+    comparator:
+      label: the same patients after drug treatment, and endemic controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e03
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2A, Figure 2B
+    quote: Examination of mRNA isolated from peripheral blood mononuclear cells (PBMCs) from VL patients before and after drug treatment, and ECs showed increased IFNA1, IFNB1, IFNAR1, and IFNAR2 transcripts in VL patient cells before drug treatment relative to post-treatment and EC samples (Figures 2A and 2B).
+- claim_id: PMC7981274.c16
+  subject:
+    kind: gene
+    id: ENSG00000159110
+    label: IFNAR2
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: peripheral blood mononuclear cells of visceral leishmaniasis patients before drug treatment
+  direction: increase
+  context_id: ctx_vl_pbmc
+  comparison:
+    type: multi_level
+    comparator:
+      label: the same patients after drug treatment, and endemic controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e03
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2A, Figure 2B
+    quote: Examination of mRNA isolated from peripheral blood mononuclear cells (PBMCs) from VL patients before and after drug treatment, and ECs showed increased IFNA1, IFNB1, IFNAR1, and IFNAR2 transcripts in VL patient cells before drug treatment relative to post-treatment and EC samples (Figures 2A and 2B).
+- claim_id: PMC7981274.c17
+  subject:
+    kind: gene
+    id: ENSG00000197919
+    label: IFNA1
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD1c-positive dendritic cells
+  direction: increase
+  context_id: ctx_vl_pbmc
+  comparison:
+    type: multi_level
+    comparator:
+      label: CD19-positive B cells and CD14-positive monocytes
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e03
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: Furthermore, expression of IFNA1 and IFNB1 was highest in CD1c+ DCs relative to B cells (CD19+) and monocytes (CD14+) (Figure 2C), other likely cellular sources of these cytokines in experimental leishmaniasis (Rossi et al., 2017; Silva-Barrios et al., 2016).
+- claim_id: PMC7981274.c18
+  subject:
+    kind: gene
+    id: ENSG00000171855
+    label: IFNB1
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD1c-positive dendritic cells
+  direction: increase
+  context_id: ctx_vl_pbmc
+  comparison:
+    type: multi_level
+    comparator:
+      label: CD19-positive B cells and CD14-positive monocytes
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e03
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: Furthermore, expression of IFNA1 and IFNB1 was highest in CD1c+ DCs relative to B cells (CD19+) and monocytes (CD14+) (Figure 2C), other likely cellular sources of these cytokines in experimental leishmaniasis (Rossi et al., 2017; Silva-Barrios et al., 2016).
+- claim_id: PMC7981274.c19
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000142166
+      label: IFN-alpha receptor 1
+    detail: antibody blockade of type I IFN signalling
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: antigen-specific IFN-gamma production in the whole-blood assay
+    measures:
+      kind: protein
+      id: ENSG00000111537
+      label: IFN-gamma
+  direction: increase
+  context_id: ctx_wba
+  comparison:
+    type: two_group
+    comparator:
+      label: the same blood samples without blockade
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e04
+  reported_stats:
+    numerator: 17
+    denominator: 17
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: Critically, when type I IFN signaling was blocked in an antigen-specific whole-blood assay (WBA) using samples from VL patients, we found increased IFNγ production in all 17 VL patient samples tested (Figure 2D).
+- claim_id: PMC7981274.c20
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: blocking antibody to MHC class II
+      description: an antibody that blocks MHC class II-mediated activation of CD4+ T cells
+    detail: added to the whole-blood assay together with type I IFN blockade
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: the increase in antigen-specific IFN-gamma production caused by type I IFN blockade
+    measures:
+      kind: protein
+      id: ENSG00000111537
+      label: IFN-gamma
+  direction: decrease
+  context_id: ctx_wba
+  comparison:
+    type: two_group
+    comparator:
+      label: type I IFN blockade alone
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e04
+  reported_stats:
+    numerator: 15
+    denominator: 17
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: This increased IFNγ production was inhibited by blocking major histocompatibility complex (MHC) class II-mediated activation of CD4+ T cells in 15 of the 17 VL patient samples tested (Figure 2D).
+- claim_id: PMC7981274.c21
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:66919
+      label: ruxolitinib
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: parasite-specific IFN-gamma production in patient blood 5 days after Ambisome treatment
+    measures:
+      kind: protein
+      id: ENSG00000111537
+      label: IFN-gamma
+  direction: increase
+  context_id: ctx_wba
+  comparison:
+    type: two_group
+    comparator:
+      label: the same blood samples without ruxolitinib
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e05
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7E
+    quote: We again observed increased parasite-specific IFNγ production by blood cells following addition of ruxolitinib, relative to controls, both pre- and post-drug treatment (Figure 7E).
+- claim_id: PMC7981274.c22
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:66919
+      label: ruxolitinib
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: parasite-specific IFN-gamma production in patient blood before drug treatment
+    measures:
+      kind: protein
+      id: ENSG00000111537
+      label: IFN-gamma
+  direction: increase
+  context_id: ctx_wba
+  comparison:
+    type: two_group
+    comparator:
+      label: the same blood samples without ruxolitinib
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7E
+    quote: However, this increase only reached statistical significance 5 days after drug treatment.
+- claim_id: PMC7981274.c23
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: parasite burden in the liver
+    measures:
+      kind: organism
+      label: Leishmania donovani
+  direction: decrease
+  context_id: ctx_ko_liv
+  comparison:
+    type: time_course
+    comparator:
+      label: infected wild-type C57BL/6 control mice
+    time:
+      min: 7
+      max: 56
+      unit: days after infection
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e06
+  reported_stats:
+    threshold_p: 0.05
+    fold_change: 3.0
+  rests_on: text
+  notes: The text gives around 3-fold fewer parasites in the liver on day 14, when the difference was greatest.
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: Strikingly, Ifnar1−/− mice exhibited significantly reduced parasite burdens in the liver and spleen over the course of infection compared with WT mice (Figure 3A).
+- claim_id: PMC7981274.c24
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: parasite burden in the spleen
+    measures:
+      kind: organism
+      label: Leishmania donovani
+  direction: decrease
+  context_id: ctx_ko_spl
+  comparison:
+    type: time_course
+    comparator:
+      label: infected wild-type C57BL/6 control mice
+    time:
+      min: 7
+      max: 56
+      unit: days after infection
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e22
+  - PMC7981274.e06
+  reported_stats:
+    threshold_p: 0.05
+    fold_change: 20.0
+  rests_on: text
+  notes: Around 20-fold lower by day 56; the text notes that splenic differences were not consistently seen before day 28.
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: However, control of parasite growth in the spleens of Ifnar1−/− mice was significantly better and, by day 56 p.i., was around 20-fold lower than in WT mice.
+- claim_id: PMC7981274.c25
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: hepatosplenomegaly at later time points
+  direction: decrease
+  context_id: ctx_ko_spl
+  comparison:
+    type: two_group
+    comparator:
+      label: infected wild-type C57BL/6 control mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e22
+  - PMC7981274.e06
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: The latter observation was associated with a significant reduction in hepatosplenomegaly at later time points in mice lacking type I IFN signaling pathways (Figure 3B).
+- claim_id: PMC7981274.c26
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: increases
+  object:
+    kind: gene_set
+    label: serum IFN-gamma and TNF levels on day 14 after infection
+    defined_as: the two serum cytokines the authors report as elevated
+  direction: increase
+  context_id: ctx_ko_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: infected wild-type C57BL/6 control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: Elevated levels of IFNγ and TNF were found in Ifnar1−/− mice on day 14 p.i.
+- claim_id: PMC7981274.c27
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: serum TNF level on days 28 and 56 after infection
+    measures:
+      kind: protein
+      id: ENSMUSG00000024401
+      label: TNF
+  direction: decrease
+  context_id: ctx_ko_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: infected wild-type C57BL/6 control mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e07
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: Elevated levels of IFNγ and TNF were found in Ifnar1−/− mice on day 14 p.i.
+- claim_id: PMC7981274.c28
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: serum IL-10 level
+    measures:
+      kind: protein
+      id: ENSMUSG00000016529
+      label: IL-10
+  direction: 'null'
+  context_id: ctx_ko_blood
+  comparison:
+    type: time_course
+    comparator:
+      label: infected wild-type C57BL/6 control mice
+    time:
+      min: 7
+      max: 56
+      unit: days after infection
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: No differences in serum IL-10 levels were found throughout the course of infection.
+- claim_id: PMC7981274.c29
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: increases
+  object:
+    kind: gene_set
+    label: Ifng and Tnf mRNA levels in the liver on day 14 after infection
+    defined_as: the two transcripts the authors report as increased
+  direction: increase
+  context_id: ctx_ko_liv
+  comparison:
+    type: two_group
+    comparator:
+      label: infected wild-type C57BL/6 control mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e23
+  - PMC7981274.e08
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: The authors report few differences in the spleen and little change in Il10 mRNA.
+  locator:
+    section: Results
+    figure_or_table: Figure S1
+    quote: We also measured Ifng, Tnf, and Il10 mRNA levels in the spleen and liver of L.
+- claim_id: PMC7981274.c30
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: Il10 mRNA level in the spleen and liver
+    measures:
+      kind: gene
+      id: ENSMUSG00000016529
+      label: Il10
+  direction: 'null'
+  context_id: ctx_ko_spl
+  comparison:
+    type: two_group
+    comparator:
+      label: infected wild-type C57BL/6 control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure S1
+    quote: Little change in Il10 mRNA was measured.
+- claim_id: PMC7981274.c31
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: increases
+  object:
+    kind: gene_set
+    label: IFN-gamma and TNF production by antigen-stimulated splenocytes
+    defined_as: the two cytokines measured after antigen restimulation
+  direction: increase
+  context_id: ctx_splenocyte
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type splenocytes stimulated in the same way
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e09
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3D
+    quote: In support of a role of type I IFN signaling in suppressing pro-inflammatory cytokine production, we stimulated splenocytes isolated from Ifnar1−/− and WT mice on day 14 p.i.
+- claim_id: PMC7981274.c32
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: IL-10 production by antigen-stimulated splenocytes
+    measures:
+      kind: protein
+      id: ENSMUSG00000016529
+      label: IL-10
+  direction: 'null'
+  context_id: ctx_splenocyte
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type splenocytes stimulated in the same way
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e09
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3D
+    quote: In support of a role of type I IFN signaling in suppressing pro-inflammatory cytokine production, we stimulated splenocytes isolated from Ifnar1−/− and WT mice on day 14 p.i.
+- claim_id: PMC7981274.c33
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of antigen-specific CD4+ T cells and Th1 cells in the spleen and liver
+  direction: increase
+  context_id: ctx_ko_spl
+  comparison:
+    type: two_group
+    comparator:
+      label: infected wild-type C57BL/6 control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: Supporting our results above, we found increased numbers of antigen-specific CD4+ T cells and Th1 cells in the spleen and liver of Ifnar1−/− mice compared with WT mice (Figure 4B).
+- claim_id: PMC7981274.c34
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of antigen-specific IL-10-producing Th1 cells
+  direction: 'null'
+  context_id: ctx_ko_spl
+  comparison:
+    type: two_group
+    comparator:
+      label: infected wild-type C57BL/6 control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: Interestingly, we found no increase in the number of antigen-specific IL-10-producing Th1 (Tr1) cells, a major regulatory CD4+ T cell subset in VL (Montes de Oca et al., 2016a; Nylén and Sacks, 2007; Stäger et al., 2006) (Figure 4B).
+- claim_id: PMC7981274.c35
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: ratio of antigen-specific Th1 to Tr1 cells
+  direction: increase
+  context_id: ctx_ko_spl
+  comparison:
+    type: two_group
+    comparator:
+      label: infected wild-type C57BL/6 control mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e10
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: However, the ratio of antigen-specific Th1:Tr1 cells was always significantly greater in Ifnar1−/− mice compared with WT mice (Figure 4B).
+- claim_id: PMC7981274.c36
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequency of antigen-specific and polyclonal Th1 cells
+  direction: 'null'
+  context_id: ctx_ko_spl
+  comparison:
+    type: two_group
+    comparator:
+      label: infected wild-type C57BL/6 control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure S2
+    quote: The frequency of antigen-specific and polyclonal Th1 cells was not increased in Ifnar1−/− mice compared with WT mice (Figure S2).
+- claim_id: PMC7981274.c37
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of Tr1 cells
+  direction: decrease
+  context_id: ctx_ko_spl
+  comparison:
+    type: two_group
+    comparator:
+      label: infected wild-type C57BL/6 control mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e10
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure S2
+    quote: However, Tr1 cell frequencies were always reduced, again making the ratio of Th1:Tr1 cells significantly greater in Ifnar1−/− mice compared with WT mice (Figure S2).
+- claim_id: PMC7981274.c38
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of FoxP3-positive CD4+ regulatory T cells in the liver
+  direction: decrease
+  context_id: ctx_ko_liv
+  comparison:
+    type: two_group
+    comparator:
+      label: infected wild-type C57BL/6 control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e24
+  - PMC7981274.e10
+  rests_on: text
+  notes: The authors report that changes in the spleen were less consistent.
+  locator:
+    section: Results
+    figure_or_table: Figure S2
+    quote: We also found decreased frequencies of antigen-specific and polyclonal FoxP3+ CD4+ regulatory T (Treg) cells in the livers of Ifnar1−/− mice compared with WT mice, but changes in the spleen were less consistent (Figure S2).
+- claim_id: PMC7981274.c39
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of CD8+ T cells in the spleen and liver
+  direction: increase
+  context_id: ctx_ko_spl
+  comparison:
+    type: two_group
+    comparator:
+      label: infected wild-type C57BL/6 control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure S3
+    quote: We further examined CD8+ T cells, and despite increased numbers in the spleen and liver of Ifnar1−/− mice compared with WT mice, their frequency was diminished, as was the frequency of IFNγ-producing CD8+ T cells (Figure S3).
+- claim_id: PMC7981274.c40
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: decreases
+  object:
+    kind: gene_set
+    label: frequency of CD8+ T cells and of IFN-gamma-producing CD8+ T cells
+    defined_as: the two CD8 readouts the authors report as diminished
+  direction: decrease
+  context_id: ctx_ko_spl
+  comparison:
+    type: two_group
+    comparator:
+      label: infected wild-type C57BL/6 control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure S3
+    quote: We further examined CD8+ T cells, and despite increased numbers in the spleen and liver of Ifnar1−/− mice compared with WT mice, their frequency was diminished, as was the frequency of IFNγ-producing CD8+ T cells (Figure S3).
+- claim_id: PMC7981274.c41
+  subject:
+    kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  predicate: required_for
+  object:
+    kind: measured_outcome
+    label: control of hepatic parasite growth in the absence of type I IFN signalling
+    measures:
+      kind: organism
+      label: Leishmania donovani
+  direction: decrease
+  context_id: ctx_ko_liv
+  comparison:
+    type: two_group
+    comparator:
+      label: Ifnar1-deficient mice given the control treatment
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: With both treatments, we found increased hepatic parasite growth in Ifnar1−/− mice relative to control animals (Figure 5), demonstrating a critical role of CD4+ T cells (Figure 5A) and IFNγ (Figure 5B) in improved control of parasite growth in the absence of type I IFN signals.
+- claim_id: PMC7981274.c42
+  subject:
+    kind: protein
+    id: ENSMUSG00000055170
+    label: IFN-gamma
+  predicate: required_for
+  object:
+    kind: measured_outcome
+    label: control of hepatic parasite growth in the absence of type I IFN signalling
+    measures:
+      kind: organism
+      label: Leishmania donovani
+  direction: decrease
+  context_id: ctx_ko_liv
+  comparison:
+    type: two_group
+    comparator:
+      label: Ifnar1-deficient mice given the control treatment
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5B
+    quote: With both treatments, we found increased hepatic parasite growth in Ifnar1−/− mice relative to control animals (Figure 5), demonstrating a critical role of CD4+ T cells (Figure 5A) and IFNγ (Figure 5B) in improved control of parasite growth in the absence of type I IFN signals.
+- claim_id: PMC7981274.c43
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD4+ T cell depletion or IFN-gamma blockade
+      description: antibody depletion of CD4+ T cells or blockade of IFN-gamma activity
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: hepatic parasite growth in wild-type mice
+    measures:
+      kind: organism
+      label: Leishmania donovani
+  direction: 'null'
+  context_id: ctx_wt_liv
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated wild-type mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e25
+  - PMC7981274.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5A, Figure 5B
+    quote: No differences were found in hepatic parasite growth in WT mice, regardless of treatment, in agreement with previous studies showing that the differences from such treatment do not become apparent until 4 weeks after infection (Bunn et al., 2014; Engwerda et al., 1998; Murray et al., 1992).
+- claim_id: PMC7981274.c44
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: CD4+ T cell depletion or IFN-gamma blockade
+      description: antibody depletion of CD4+ T cells or blockade of IFN-gamma activity
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: splenic parasite growth
+    measures:
+      kind: organism
+      label: Leishmania donovani
+  direction: 'null'
+  context_id: ctx_ko_spl
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated mice of the same genotype
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e26
+  - PMC7981274.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5A, Figure 5B
+    quote: 'In addition, no effect on splenic parasite growth was observed, possibly reflecting the relatively slow and heterogeneous parasite growth in this tissue site (Engwerda and Kaye, 2000; Kaye et al., 2004).
+
+
+      One potential consequence of increased inflammation following L.'
+- claim_id: PMC7981274.c45
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of marginal zone macrophages in the spleen on day 14 after infection
+  direction: decrease
+  context_id: ctx_ko_spl
+  comparison:
+    type: two_group
+    comparator:
+      label: infected wild-type C57BL/6 control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5C
+    quote: In the absence of type I IFN signaling, there was a dramatic loss of marginal zone (MZ) macrophages from the spleen on day 14 p.i., a process mediated by IFNγ and TNF production (Engwerda et al., 2002; Montes de Oca et al., 2016a).
+- claim_id: PMC7981274.c46
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: concentration of marginal zone macrophages in splenic tissue before infection
+  direction: increase
+  context_id: ctx_ko_spl
+  comparison:
+    type: two_group
+    comparator:
+      label: uninfected wild-type control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5C
+    quote: Interestingly, this was despite Ifnar1−/− mice starting with a greater concentration of MZ macrophages in splenic tissue prior to infection compared with control WT mice (Figure 5C).
+- claim_id: PMC7981274.c47
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: no_effect_on
+  object:
+    kind: gene_set
+    label: frequencies of recently antigen-exposed CD4+ T cells, Th1 cells and Tr1 cells
+    defined_as: the three CD4+ T cell readouts measured in the chimeras
+  direction: 'null'
+  context_id: ctx_chim
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type CD4+ T cells in the same chimeric mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e13
+  rests_on: text
+  notes: The authors read this as showing that type I IFNs do not signal directly to CD4+ T cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 6C
+    quote: 'We found no change in the frequency of Ifnar1−/− (CD45.2) CD4+ T cells recently exposed to antigen (CD11ahi CD49dhi; Butler et al., 2011), Th1 cells, or Tr1 cells compared with corresponding cell populations of control C57BL/6 WT (CD45.1 and CD45.2) origin (Figure 6C), indicating that type I IFNs were not signaling directly to CD4+ T cells to enhance their pro-inflammatory activity.
+
+
+      We showed previously, in a mouse malaria model, that DCs are a primary target for mediating the suppressive activity of type I IFNs on CD4+ T cell responses (Haque et al., 2014).'
+- claim_id: PMC7981274.c48
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: no_effect_on
+  object:
+    kind: gene_set
+    label: dendritic cell number, frequency and CD86 expression 5 hours after infection
+    defined_as: the dendritic cell readouts measured 5 hours after infection
+  direction: 'null'
+  context_id: ctx_ko_spl
+  comparison:
+    type: two_group
+    comparator:
+      label: infected wild-type C57BL/6 control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e14
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure S4A, Figure S4B
+    quote: However, we found limited changes in DC number and frequency as well as activation status (assessed by CD86 expression) in Ifnar1−/− mice compared with WT mice (Figures S4A and S4B).
+- claim_id: PMC7981274.c49
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: Il10 mRNA level in splenic dendritic cells 5 hours after infection
+    measures:
+      kind: gene
+      id: ENSMUSG00000016529
+      label: Il10
+  direction: increase
+  context_id: ctx_ko_spl
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type dendritic cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e14
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure S4C
+    quote: In addition, although IL-12 and IL-10 mRNA levels were elevated in Ifnar1−/− DCs compared with WT DCs, this only reached statistical significance for Il10 mRNA levels (Figure S4C).
+- claim_id: PMC7981274.c50
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: Il12 mRNA level in splenic dendritic cells 5 hours after infection
+    measures:
+      kind: gene
+      id: ENSMUSG00000004296
+      label: Il12b
+  direction: increase
+  context_id: ctx_ko_spl
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type dendritic cells
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e14
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure S4C
+    quote: In addition, although IL-12 and IL-10 mRNA levels were elevated in Ifnar1−/− DCs compared with WT DCs, this only reached statistical significance for Il10 mRNA levels (Figure S4C).
+- claim_id: PMC7981274.c51
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: increases
+  object:
+    kind: gene_set
+    label: dendritic cell and monocyte numbers in the spleen and liver on day 14 after infection
+    defined_as: the two myeloid populations counted on day 14
+  direction: increase
+  context_id: ctx_ko_spl
+  comparison:
+    type: two_group
+    comparator:
+      label: infected wild-type C57BL/6 control mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e15
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure S5A, Figure S5B, Figure S5C
+    quote: We found significantly increased DC and monocyte numbers in both organs in Ifnar1−/− mice compared with WT mice (Figures S5A-S5C).
+- claim_id: PMC7981274.c52
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of MHC class II-expressing activated monocytes
+  direction: increase
+  context_id: ctx_ko_spl
+  comparison:
+    type: two_group
+    comparator:
+      label: infected wild-type C57BL/6 control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e15
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure S5C
+    quote: Furthermore, the number of activated monocytes, as indicated by MHC class II expression, was also increased in these mice compared with controls (Figure S5C).
+- claim_id: PMC7981274.c53
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequencies of dendritic cells and monocytes on day 14 after infection
+  direction: 'null'
+  context_id: ctx_ko_spl
+  comparison:
+    type: two_group
+    comparator:
+      label: infected wild-type C57BL/6 control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e15
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure S5A, Figure S5B, Figure S5C
+    quote: However, these differences were no longer apparent when frequencies of cells were examined, presumably because of the more rapid expansion of lymphocyte subsets in L.
+- claim_id: PMC7981274.c54
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+    detail: in dendritic cells, using Cd11c-Cre
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: Th1 cell response to infection
+  direction: increase
+  context_id: ctx_dcko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cre-negative littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e16
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6D
+    quote: Indeed, increased Th1 cell responses were found in L. donovani-infected mice with Ifnar1-deficient DCs relative to littermate controls (Figure 6D).
+- claim_id: PMC7981274.c55
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+    detail: in dendritic cells, using Cd11c-Cre
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: parasite burden
+    measures:
+      kind: organism
+      label: Leishmania donovani
+  direction: 'null'
+  context_id: ctx_dcko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cre-negative littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e16
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6D
+    quote: However, there was no improvement in parasite control in these mice (Figure 6D), possibly indicating involvement of other Ifnar1-expressing cells in control of parasite growth.
+- claim_id: PMC7981274.c56
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000049103
+      label: Ccr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: monocyte recruitment into the inflamed liver
+  direction: decrease
+  context_id: ctx_ccr2
+  comparison:
+    type: two_group
+    comparator:
+      label: infected wild-type C57BL/6 control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e17
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure S6A, Figure S6B
+    quote: As expected, monocyte recruitment into inflamed tissue, such as the liver, during VL was impeded in these animals (Figures S6A and S6B).
+- claim_id: PMC7981274.c57
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000049103
+      label: Ccr2
+  predicate: decreases
+  object:
+    kind: gene_set
+    label: number of recruited CD4+ T cells and frequency of Th1 cells in the liver
+    defined_as: the two hepatic T cell readouts measured in Ccr2-deficient mice
+  direction: decrease
+  context_id: ctx_ccr2
+  comparison:
+    type: two_group
+    comparator:
+      label: infected wild-type C57BL/6 control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e17
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure S6B
+    quote: Associated with defective hepatic monocyte recruitment in Ccr2−/− mice were reduced numbers of recruited CD4+ T cells and frequency of Th1 cells compared with WT control mice and increased parasite burden (Figure S6B).
+- claim_id: PMC7981274.c58
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000049103
+      label: Ccr2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: hepatic parasite burden
+    measures:
+      kind: organism
+      label: Leishmania donovani
+  direction: increase
+  context_id: ctx_ccr2
+  comparison:
+    type: two_group
+    comparator:
+      label: infected wild-type C57BL/6 control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e17
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure S6B
+    quote: Associated with defective hepatic monocyte recruitment in Ccr2−/− mice were reduced numbers of recruited CD4+ T cells and frequency of Th1 cells compared with WT control mice and increased parasite burden (Figure S6B).
+- claim_id: PMC7981274.c59
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: ability of peritoneal macrophages to control parasite growth in culture
+    measures:
+      kind: organism
+      label: Leishmania donovani
+  direction: 'null'
+  context_id: ctx_macro
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type peritoneal macrophages
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e18
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure S6C, Figure S6D
+    quote: We found no intrinsic defect in the ability of Ifnar1−/− peritoneal macrophages to control L.
+- claim_id: PMC7981274.c60
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:2682
+      label: Ambisome
+    detail: a single suboptimal dose on day 14 after infection
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: parasite growth on day 28 after infection
+    measures:
+      kind: organism
+      label: Leishmania donovani
+  direction: decrease
+  context_id: ctx_tx_liv
+  comparison:
+    type: two_group
+    comparator:
+      label: vehicle control-treated mice
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e19
+  reported_stats:
+    approximate: true
+    percent_better_control: 50
+  rests_on: text
+  notes: The authors report approximately 50 per cent better control of parasite growth than vehicle control.
+  locator:
+    section: Results
+    figure_or_table: Figure 7A
+    quote: Mice that received an optimal dose of Ambisome efficiently controlled parasites, whereas the suboptimal dose of Ambisome had approximately 50% better control of parasite growth on day 28 p.i.
+- claim_id: PMC7981274.c61
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSMUSG00000022967
+      label: IFN-alpha receptor 1
+    detail: anti-IFN-alpha-R1 monoclonal antibody alone, from day 14
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: parasite growth
+    measures:
+      kind: organism
+      label: Leishmania donovani
+  direction: 'null'
+  context_id: ctx_tx_liv
+  comparison:
+    type: two_group
+    comparator:
+      label: vehicle control-treated mice
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e19
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7A
+    quote: No significant reduction in parasite growth was found in mice treated with anti-IFNαR1 mAb alone.
+- claim_id: PMC7981274.c62
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSMUSG00000022967
+      label: IFN-alpha receptor 1
+    detail: anti-IFN-alpha-R1 monoclonal antibody together with a suboptimal dose of Ambisome
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: parasite burden in the liver and spleen
+    measures:
+      kind: organism
+      label: Leishmania donovani
+  direction: decrease
+  context_id: ctx_tx_liv
+  comparison:
+    type: two_group
+    comparator:
+      label: mice receiving either treatment alone
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:2682
+        label: Ambisome
+      detail: a suboptimal dose
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e19
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7A
+    quote: 'However, mice that received both sub-optimal Ambisome and the anti-IFNαR1 mAb had significantly better parasite control in the liver and spleen compared with mice receiving monotherapy, indicating an additive effect of type I IFN blockade and anti-parasitic drug treatment.
+
+
+      We next turned our attention to identifying a small-molecule inhibitor of type I IFN signaling that might be more suitable for treating a neglected tropical disease in a field setting.'
+- claim_id: PMC7981274.c63
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:66919
+      label: ruxolitinib
+    detail: from day 14 after infection
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: parasite growth in the liver
+    measures:
+      kind: organism
+      label: Leishmania donovani
+  direction: decrease
+  context_id: ctx_tx_liv
+  comparison:
+    type: two_group
+    comparator:
+      label: vehicle control-treated mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e20
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7B
+    quote: Remarkably, mice treated with ruxolitinib alone had significantly improved control of parasite growth in the liver and in both liver and spleen when combined with the suboptimal dose of Ambisome compared with vehicle control-treated mice (Figure 7B).
+- claim_id: PMC7981274.c64
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:66919
+      label: ruxolitinib
+    detail: together with a suboptimal dose of Ambisome, from day 14
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: parasite growth in the liver and spleen
+    measures:
+      kind: organism
+      label: Leishmania donovani
+  direction: decrease
+  context_id: ctx_tx_spl
+  comparison:
+    type: two_group
+    comparator:
+      label: vehicle control-treated mice
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:2682
+        label: Ambisome
+      detail: a suboptimal dose
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e27
+  - PMC7981274.e20
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7B
+    quote: Remarkably, mice treated with ruxolitinib alone had significantly improved control of parasite growth in the liver and in both liver and spleen when combined with the suboptimal dose of Ambisome compared with vehicle control-treated mice (Figure 7B).
+- claim_id: PMC7981274.c65
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:66919
+      label: ruxolitinib
+    detail: from day 14 after infection
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: parasite growth in the liver and spleen
+    measures:
+      kind: organism
+      label: Leishmania donovani
+  direction: 'null'
+  context_id: ctx_tx_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: control-treated wild-type mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e21
+  rests_on: text
+  notes: The authors read the loss of the ruxolitinib effect in Ifnar1-deficient mice as showing that the drug acts through type I IFN signalling.
+  locator:
+    section: Results
+    figure_or_table: Figure 7C
+    quote: In contrast to improved control of parasite growth in B6 WT mice treated with ruxolitinib, there was no improvement in the liver or spleen of ruxolitinib-treated Ifnar1−/− mice compared with control-treated WT mice.
+- claim_id: PMC7981274.c66
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:66919
+      label: ruxolitinib
+    detail: from day 14 after infection
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of parasite-specific Th1 cells in the liver and spleen
+  direction: increase
+  context_id: ctx_tx_liv
+  comparison:
+    type: two_group
+    comparator:
+      label: vehicle control-treated wild-type mice
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e28
+  - PMC7981274.e21
+  reported_stats:
+    fold_change: 2.0
+    approximate: true
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7D
+    quote: This was associated with an approximately 2-fold increase in the number of parasite-specific Th1 cells in the livers and spleens of ruxolitinib-treated B6 WT mice but no increase in ruxolitinib-treated Ifnar1−/− mice relative to vehicle control-treated WT mice (Figure 7D).
+- claim_id: PMC7981274.c67
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:66919
+      label: ruxolitinib
+    detail: from day 14 after infection
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of parasite-specific Th1 cells in the liver and spleen
+  direction: 'null'
+  context_id: ctx_tx_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: vehicle control-treated wild-type mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7981274.e21
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7D
+    quote: This was associated with an approximately 2-fold increase in the number of parasite-specific Th1 cells in the livers and spleens of ruxolitinib-treated B6 WT mice but no increase in ruxolitinib-treated Ifnar1−/− mice relative to vehicle control-treated WT mice (Figure 7D).
