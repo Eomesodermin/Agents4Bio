@@ -1,0 +1,284 @@
+schema_version: "0.3"
+paper_id: "PMC13664779"
+claims:
+  - claim_id: PMC13664779.c01
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000040511, label: CD155}
+    predicate: decreases
+    object: {kind: measured_outcome, label: growth of subcutaneous B16F10 melanoma tumours}
+    direction: decrease
+    context_id: ctx_tumour_mouse
+    comparison:
+      type: two_group
+      comparator: {label: "wild-type B16F10 tumours in the same host strain"}
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13664779.e01]
+    rests_on: text
+    notes: The knockout is in the tumour cells; the host mice lack CD155 themselves. The authors describe the reduction as slight and state no test for it in the text.
+    locator:
+      section: Results
+      figure_or_table: "Figure 1B, Figure 1C"
+      quote: "Loss of CD155 in melanoma cells slightly reduced tumour growth compared with B16F10-WT cells in CD155−/− mice (Figure 1B,C)."
+
+  - claim_id: PMC13664779.c02
+    subject:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000040511, label: CD155}
+    predicate: increases
+    object: {kind: measured_outcome, label: frequency of CD45-positive cells infiltrating the tumour}
+    direction: increase
+    context_id: ctx_tumour_mouse
+    comparison:
+      type: two_group
+      comparator: {label: "wild-type B16F10 tumours"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13664779.e02]
+    rests_on: text
+    locator:
+      section: Results
+      figure_or_table: "Figure 1E"
+      quote: "Consistent with the slightly reduced tumour growth, flow cytometric analysis revealed a significant increase in the frequency of CD45+ cells infiltrating CD155KO tumours compared with WT tumours (Figure 1E; see Figure S2 for gating strategy)."
+
+  - claim_id: PMC13664779.c03
+    subject: {kind: protein, id: ENSMUSG00000040511, label: CD155}
+    predicate: expressed_in
+    object: {kind: cell_type, id: CL:0000623, label: natural killer cell}
+    direction: present
+    context_id: ctx_tumour_nk_mouse
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC13664779.e03]
+    rests_on: text
+    notes: The host mice are CD155-deficient, so surface CD155 on infiltrating immune cells must come from the tumour cells. CD4 T cells were the one population without it.
+    locator:
+      section: Results
+      figure_or_table: "Figure 1G, Figure 1H"
+      quote: "Tumour-derived CD155 was detected on most immune cell populations, including macrophages (CD11b+F4/80+), dendritic cells (DCs; CD11c+MHCII+), monocytic and granulocytic myeloid cells (CD11b+Ly6C+Ly6G−, CD11b+Ly6C+Ly6G+ and CD11b+Ly6C+Ly6Ghi), B cells (CD19+) (Figure S3), CD8 (CD3+CD8+) T cells and NK cells (NK1.1+) (Figure 1G,H) but not on CD4 (CD3+CD4+) T cells (Figure S3; see Figure S2 for gating strategy)."
+
+  - claim_id: PMC13664779.c04
+    subject: {kind: protein, id: ENSMUSG00000040511, label: CD155}
+    predicate: decreases
+    object: {kind: protein, id: ENSMUSG00000034028, label: DNAM-1}
+    direction: decrease
+    context_id: ctx_tumour_nk_mouse
+    comparison:
+      type: two_group
+      comparator: {label: "NK cells infiltrating CD155-knockout tumours"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13664779.e03]
+    rests_on: text
+    notes: Tumour-cell CD155 is the variable; the comparison is NK cells from wild-type against CD155-knockout tumours. The same sentence reports the effect in CD8 T cells, which this entry does not claim separately.
+    locator:
+      section: Results
+      figure_or_table: "Figure 1I, Figure 1J"
+      quote: "DNAM-1, but not TIGIT, was significantly downregulated on both CD8+ T cells and NK cells infiltrating WT tumours compared with CD155KO tumours (Figure 1I,J and Figure S6)."
+
+  - claim_id: PMC13664779.c05
+    subject: {kind: protein, id: ENSMUSG00000040511, label: CD155}
+    predicate: no_effect_on
+    object: {kind: protein, id: ENSMUSG00000071552, label: TIGIT}
+    direction: "null"
+    context_id: ctx_tumour_nk_mouse
+    comparison:
+      type: two_group
+      comparator: {label: "NK cells infiltrating CD155-knockout tumours"}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13664779.e03]
+    rests_on: text
+    locator:
+      section: Results
+      figure_or_table: "Figure S6"
+      quote: "In contrast to DNAM-1, TIGIT expression was not altered in tumour-infiltrating immune cells (Figure S6) but was significantly higher in CD8+ T and NK cells from the spleens of CD155KO- compared with WT tumour-bearing mice (Figure S9B,D)."
+
+  - claim_id: PMC13664779.c06
+    subject: {kind: protein, id: ENSMUSG00000040511, label: CD155}
+    predicate: component_of
+    object: {kind: cellular_component, label: melanoma-derived extracellular vesicle}
+    direction: present
+    context_id: ctx_b16_ev
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC13664779.e04]
+    rests_on: text
+    notes: Immunoblot of vesicles pelleted at 20,000 g and at 100,000 g, with the vesicle markers flotillin-1, CD9 and CD81 in both fractions.
+    locator:
+      section: Results
+      figure_or_table: "Figure 2C"
+      quote: "Collectively, these data indicate that CD155 is enclosed within both 20k and 100k EV subsets derived from B16F10 melanoma cells."
+
+  - claim_id: PMC13664779.c07
+    subject:
+      action: treatment
+      entity: {kind: other, label: wild-type B16F10-derived extracellular vesicles, description: "vesicles pelleted at 20,000 g from CD155-expressing B16F10 melanoma cells"}
+    predicate: increases
+    object: {kind: measured_outcome, label: percentage of CD155-positive NK cells}
+    direction: increase
+    context_id: ctx_nk_mouse_exvivo
+    comparison:
+      type: two_group
+      comparator: {label: "vesicles from CD155-knockout B16F10 cells"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13664779.e05]
+    magnitude: 14.3 plus or minus 2.1 per cent CD155-positive cells
+    rests_on: text
+    notes: The NK cells come from CD155-deficient mice, so the surface CD155 is vesicle-derived. Uptake of the labelled vesicles themselves was independent of CD155.
+    locator:
+      section: Results
+      figure_or_table: "Figure 3C, Figure 3D"
+      quote: "However, acquisition of CD155 by CD155−/− NK cells was detected only after incubation with B16F10-WT EVs, particularly B16F10-WT 20k EVs (Figure 3C,D)."
+
+  - claim_id: PMC13664779.c08
+    subject:
+      action: treatment
+      entity: {kind: other, label: wild-type B16F10-derived extracellular vesicles, description: "vesicles pelleted at 20,000 g or 100,000 g from CD155-expressing B16F10 melanoma cells"}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: percentage of DNAM-1-positive and TIGIT-positive murine NK cells}
+    direction: "null"
+    context_id: ctx_nk_mouse_exvivo
+    comparison:
+      type: two_group
+      comparator: {label: "vesicles from CD155-knockout B16F10 cells"}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13664779.e05]
+    rests_on: text
+    notes: The authors later attribute this to the lower CD155 transfer in the murine system than in the human one.
+    locator:
+      section: Results
+      figure_or_table: "Figure S11"
+      quote: "Notably, no significant differences were observed in the frequencies of DNAM1+ cells (Figure S11A) or TIGIT+ cells (Figure S11B)."
+
+  - claim_id: PMC13664779.c09
+    subject: {kind: protein, id: ENSG00000073008, label: CD155}
+    predicate: component_of
+    object: {kind: cellular_component, label: melanoma-derived extracellular vesicle}
+    direction: present
+    context_id: ctx_human_melanoma_ev
+    comparison:
+      type: two_group
+      comparator: {label: "whole-cell lysates of the same melanoma cell lines"}
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC13664779.e06]
+    rests_on: text
+    notes: Immunoblot across B16F10, A375 and SK-MEL-2; single-molecule imaging put about 30 per cent of the 20,000 g vesicles and 10 to 20 per cent of the 100,000 g vesicles as CD155-positive.
+    locator:
+      section: Results
+      figure_or_table: "Figure 4D"
+      quote: "In addition, CD155 was highly enriched in EVs compared with cell lysates across all cell lines tested (B16F10, A375, and SK-MEL-2) (Figure 2C and Figure 4D)."
+
+  - claim_id: PMC13664779.c10
+    subject:
+      action: treatment
+      entity: {kind: other, label: A375-derived extracellular vesicles, description: "vesicles pelleted at 20,000 g from the A375 human melanoma cell line"}
+    predicate: increases
+    object: {kind: measured_outcome, label: CD155 surface expression on NK-92MI cells}
+    direction: increase
+    context_id: ctx_nk92mi
+    comparison:
+      type: two_group
+      comparator: {label: "NK cells incubated with the 100,000 g vesicle fraction"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13664779.e07]
+    magnitude: 59.2 plus or minus 8.9 per cent CD155-positive cells
+    rests_on: text
+    locator:
+      section: Results
+      figure_or_table: "Figure 5A"
+      quote: "Remarkably, CD155 expression increased strongly on NK cells incubated with A375 20k EVs, whereas only a modest increase was observed after incubation with 100k EVs (Figure 5A)."
+
+  - claim_id: PMC13664779.c11
+    subject:
+      action: treatment
+      entity: {kind: other, label: A375-derived extracellular vesicles, description: "vesicles pelleted at 20,000 g from the A375 human melanoma cell line"}
+    predicate: decreases
+    object: {kind: protein, id: ENSG00000150637, label: DNAM-1}
+    direction: decrease
+    context_id: ctx_nk92mi
+    comparison:
+      type: two_group
+      comparator: {label: "NK cells not given melanoma vesicles"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13664779.e07]
+    rests_on: text
+    notes: Measured on the CD155-positive cells, that is, those that took up vesicle CD155.
+    locator:
+      section: Results
+      figure_or_table: "Figure 5C, Figure 5D"
+      quote: "In contrast, DNAM-1 surface expression was significantly reduced on CD155+ NK cells after incubation with 20k EVs (Figure 5C,D)."
+
+  - claim_id: PMC13664779.c12
+    subject:
+      action: treatment
+      entity: {kind: other, label: A375-derived extracellular vesicles, description: "vesicles from the A375 human melanoma cell line"}
+    predicate: no_effect_on
+    object: {kind: protein, id: ENSG00000181847, label: TIGIT}
+    direction: "null"
+    context_id: ctx_nk92mi
+    comparison:
+      type: two_group
+      comparator: {label: "NK cells not given melanoma vesicles"}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13664779.e07]
+    rests_on: text
+    locator:
+      section: Results
+      figure_or_table: "Figure 5B"
+      quote: "Consistent with the murine data, TIGIT expression was unchanged after incubation with CD155-containing EVs (Figure 5B)."
+
+  - claim_id: PMC13664779.c13
+    subject:
+      action: treatment
+      entity: {kind: other, label: A375-derived extracellular vesicles, description: "vesicles from the A375 human melanoma cell line"}
+    predicate: decreases
+    object: {kind: protein, id: ENSG00000150637, label: DNAM-1}
+    direction: decrease
+    context_id: ctx_nk92mi
+    comparison:
+      type: two_group
+      comparator: {label: "NK cells not given melanoma vesicles"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13664779.e07]
+    magnitude: slight
+    rests_on: text
+    notes: On the CD155-negative cells of the same culture; the authors offer receptor engagement before transfer, or crosstalk between the two populations, as possible reasons.
+    locator:
+      section: Results
+      figure_or_table: "Figure 5E, Figure 5F"
+      quote: "Finally, we also observed a slight but significant reduction in DNAM-1 surface expression in CD155− NK cells after exposure to A375-derived EVs (Figure 5E,F)."

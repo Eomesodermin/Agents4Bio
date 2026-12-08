@@ -1,0 +1,147 @@
+schema_version: "0.3"
+paper_id: "PMC13664779"
+models:
+  - model_id: m_b16_cd155ko
+    taxon: NCBITaxon:10090
+    perturbations:
+      - action: knockout
+        entity: {kind: gene, id: ENSMUSG00000040511, label: CD155}
+    delivery: {mode: in_culture}
+    models_disease:
+      - disease: {kind: disease, id: MONDO:0005105, label: melanoma}
+        quote: "Since CD155 plays an important role in immune suppression in melanoma, we used B16F10 melanoma cells to investigate the contribution of tumour cell-derived CD155 to immunoregulation within the tumour microenvironment."
+contexts:
+  - context_id: ctx_tumour_mouse
+    model_id: m_b16_cd155ko
+    taxon: NCBITaxon:10090
+    anatomy: []
+    cell_type: []
+    model_system: animal_in_vivo
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: {kind: disease, id: MONDO:0005105, label: melanoma}
+  - context_id: ctx_tumour_nk_mouse
+    model_id: m_b16_cd155ko
+    taxon: NCBITaxon:10090
+    anatomy: []
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+    model_system: animal_in_vivo
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: {kind: disease, id: MONDO:0005105, label: melanoma}
+  - context_id: ctx_b16_ev
+    model_id: m_b16_cd155ko
+    taxon: NCBITaxon:10090
+    anatomy: []
+    cell_type: []
+    model_system: animal_cell_line
+    sex: not_reported
+    age_or_stage: not_reported
+    cell_line: {kind: cell_line, label: B16F10}
+  - context_id: ctx_nk_mouse_exvivo
+    taxon: NCBITaxon:10090
+    anatomy:
+      - {kind: anatomy, id: UBERON:0002106, label: spleen}
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+    model_system: animal_primary_ex_vivo
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: null
+  - context_id: ctx_human_melanoma_ev
+    taxon: NCBITaxon:9606
+    anatomy: []
+    cell_type: []
+    model_system: human_cell_line
+    sex: not_reported
+    age_or_stage: not_reported
+    cell_line: {kind: cell_line, label: A375 and SK-MEL-2}
+  - context_id: ctx_nk92mi
+    taxon: NCBITaxon:9606
+    anatomy: []
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+    model_system: human_cell_line
+    sex: not_reported
+    age_or_stage: not_reported
+    cell_line: {kind: cell_line, label: NK-92MI}
+experiments:
+  - experiment_id: PMC13664779.e01
+    locator: "Figure 1B, Figure 1C"
+    assay: "UNRESOLVED:subcutaneous tumour growth measurement"
+    design: controlled_laboratory_experiment
+    context_id: ctx_tumour_mouse
+    variable:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000040511, label: CD155}
+    reported_n: 5
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13664779.e02
+    locator: "Figure 1E, Figure 1G, Figure 1H"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_tumour_mouse
+    variable:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000040511, label: CD155}
+    reported_n: 5
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13664779.e03
+    locator: "Figure 1I, Figure 1J"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_tumour_nk_mouse
+    variable:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000040511, label: CD155}
+    reported_n: 5
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13664779.e04
+    locator: "Figure 2A, Figure 2B, Figure 2C"
+    assay: "OBI:0000854"
+    design: controlled_laboratory_experiment
+    context_id: ctx_b16_ev
+    variable:
+      action: knockout
+      entity: {kind: gene, id: ENSMUSG00000040511, label: CD155}
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13664779.e05
+    locator: "Figure 3B, Figure 3C, Figure 3D"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk_mouse_exvivo
+    variable:
+      action: treatment
+      entity: {kind: other, label: B16F10-derived extracellular vesicles, description: "20k or 100k extracellular vesicle fractions from wild-type or CD155-knockout B16F10 melanoma cells, labelled with DiD"}
+      detail: 24 h incubation of CD155-deficient primary NK cells with the labelled vesicles
+      delivery: {mode: in_culture}
+    reported_n: 3
+    reported_unit: animal
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13664779.e06
+    locator: "Figure 4A-4F"
+    assay: "OBI:0000854"
+    design: controlled_laboratory_experiment
+    context_id: ctx_human_melanoma_ev
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13664779.e07
+    locator: "Figure 5A-5F"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk92mi
+    variable:
+      action: treatment
+      entity: {kind: other, label: A375-derived extracellular vesicles, description: "20k or 100k extracellular vesicle fractions from the A375 human melanoma cell line"}
+      detail: 24 h incubation of NK-92MI cells with the vesicles in extracellular-vesicle-depleted medium
+      delivery: {mode: in_culture}
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
