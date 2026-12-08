@@ -1,0 +1,377 @@
+schema_version: "0.3"
+paper_id: "PMC13749396"
+claims:
+  - claim_id: PMC13749396.c01
+    subject: {kind: measured_outcome, label: percentage of CD45-positive CD56-positive NK cells in the culture}
+    predicate: not_associated_with
+    object:
+      kind: other
+      label: iPSC-derived NK cell culture
+      description: NK cells differentiated from human induced pluripotent stem cells under feeder-free conditions
+    direction: "null"
+    context_id: ctx_ink_ctrl
+    comparison:
+      type: two_group
+      comparator: {label: "primary peripheral blood NK cells from healthy donors"}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC13749396.e01]
+    rests_on: both
+    notes: Three iPSC line differentiations against three healthy donors, two-tailed Mann-Whitney test.
+    locator:
+      section: Results
+      figure_or_table: "Figure 1B"
+      quote: "The frequency of CD45+CD56+ NK cells was comparable between iNK and pNK cultures (Figure 1B)."
+
+  - claim_id: PMC13749396.c02
+    subject:
+      kind: measured_outcome
+      label: "percentage of NK cells expressing CD16, CD94, KIRs and CD57"
+    predicate: differs_between
+    object:
+      kind: other
+      label: iPSC-derived NK cell culture
+      description: NK cells differentiated from human induced pluripotent stem cells under feeder-free conditions
+    direction: decrease
+    context_id: ctx_ink_ctrl
+    comparison:
+      type: two_group
+      comparator: {label: "primary peripheral blood NK cells from healthy donors"}
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC13749396.e01]
+    rests_on: both
+    notes: One claim for the four maturation markers the sentence groups; the heatmap shows mean frequencies without a test.
+    locator:
+      section: Results
+      figure_or_table: "Figure 1C"
+      quote: "Compared with pNK cells, iNK cells expressed lower levels of CD16, CD94, KIRs and CD57, together with differences in activating receptors including NKp44, NKG2D and DNAM-1, consistent with an incompletely mature phenotype (Figure 1C)."
+
+  - claim_id: PMC13749396.c03
+    subject: {kind: measured_outcome, label: transcriptional profile of NK cells}
+    predicate: differs_between
+    object:
+      kind: other
+      label: iPSC-derived NK cell culture
+      description: NK cells differentiated from human induced pluripotent stem cells under feeder-free conditions
+    direction: not_stated
+    context_id: ctx_ink_ctrl
+    comparison:
+      type: two_group
+      comparator: {label: "primary peripheral blood NK cells from healthy donors"}
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [PMC13749396.e02]
+    rests_on: both
+    notes: One differentiation and one donor, so the authors themselves read the single-cell comparison as descriptive.
+    locator:
+      section: Results
+      figure_or_table: "Figure 1D, Figure 1E"
+      quote: "UMAP analysis revealed that iNK and pNK cells occupied distinct transcriptional spaces (Figure 1D; Supplementary Figure S1A–C), while unsupervised clustering identified 10 transcriptionally distinct populations (Figure 1E)."
+
+  - claim_id: PMC13749396.c04
+    subject:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000073861, label: T-BET}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: percentage of CD45-positive CD56-positive cells during NK lineage commitment}
+    direction: "null"
+    context_id: ctx_ink_tbet
+    comparison:
+      type: two_group
+      comparator: {label: "iNK CTRL cells carrying the mCherry-only construct"}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13749396.e04]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3A"
+      quote: "However, no significant differences were observed between iNK CTRL and iNK T-BET/OE cells at any time point, indicating that T-BET overexpression does not affect early NK cell commitment (Figure 3A)."
+
+  - claim_id: PMC13749396.c05
+    subject:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000073861, label: T-BET}
+    predicate: increases
+    object: {kind: measured_outcome, label: percentage of CD94-positive cells}
+    direction: increase
+    context_id: ctx_ink_tbet
+    comparison:
+      type: two_group
+      comparator: {label: "iNK CTRL cells carrying the mCherry-only construct"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13749396.e04]
+    magnitude: 86% versus 42% at the late NK stage
+    rests_on: both
+    notes: NKp46 was unchanged in the same sentence and is entered as its own claim.
+    locator:
+      section: Results
+      figure_or_table: "Figure 3B"
+      quote: "While NKp46 expression remained unaffected across conditions and time points (Figure 3D), T-BET overexpression significantly increased the percentages of CD94+ cells over time (Figures 3B,C; Supplementary Figure S3D)."
+
+  - claim_id: PMC13749396.c06
+    subject:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000073861, label: T-BET}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: percentage of NKp46-positive cells}
+    direction: "null"
+    context_id: ctx_ink_tbet
+    comparison:
+      type: two_group
+      comparator: {label: "iNK CTRL cells carrying the mCherry-only construct"}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13749396.e04]
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3D"
+      quote: "While NKp46 expression remained unaffected across conditions and time points (Figure 3D), T-BET overexpression significantly increased the percentages of CD94+ cells over time (Figures 3B,C; Supplementary Figure S3D)."
+
+  - claim_id: PMC13749396.c07
+    subject:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000073861, label: T-BET}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: percentage of CD16-positive cells}
+    direction: "null"
+    context_id: ctx_ink_tbet
+    comparison:
+      type: two_group
+      comparator: {label: "iNK CTRL cells carrying the mCherry-only construct"}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13749396.e04]
+    rests_on: both
+    notes: The figure marks one significant pairwise difference at week 3, which the authors call a transient increase; the overall condition effect was not significant.
+    locator:
+      section: Results
+      figure_or_table: "Figure 3E"
+      quote: "CD16 expression remained low both in iNK CTRL and iNK T-BET/OE cells across all time points, with no significant effect of T-BET overexpression despite a transient increase at week 3 (Figures 3E,F; Supplementary Figure S3D)."
+
+  - claim_id: PMC13749396.c08
+    subject:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000073861, label: T-BET}
+    predicate: increases
+    object:
+      kind: measured_outcome
+      label: "percentage of cells expressing KIR2DL1/S1, KIR3DL1/S1 or KIR2DL2/3"
+    direction: increase
+    context_id: ctx_ink_tbet
+    comparison:
+      type: two_group
+      comparator: {label: "iNK CTRL cells carrying the mCherry-only construct"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13749396.e04]
+    rests_on: both
+    notes: One claim for the three KIR stainings the sentence and the panels report together; entered with a loss in that the three receptors are not separated.
+    locator:
+      section: Results
+      figure_or_table: "Figure 3G, Figure 3H, Figure 3I"
+      quote: "In contrast, T-BET overexpression strongly induced the expression of multiple KIRs (KIR2DL1/S1, KIR3DL1/S1, KIR2DL2/3) as early as week 3 of NK lineage commitment, whereas these receptors were minimally expressed in iNK CTRL cells (Figures 3G–J; Supplementary Figure S3D)."
+
+  - claim_id: PMC13749396.c09
+    subject:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000073861, label: T-BET}
+    predicate: increases
+    object: {kind: rna, id: ENSG00000277632, label: CCL3}
+    direction: increase
+    context_id: ctx_ink_tbet
+    comparison:
+      type: two_group
+      comparator: {label: "iNK CTRL cells carrying the mCherry-only construct"}
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13749396.e05]
+    rests_on: both
+    notes: From one single-cell experiment per condition; the authors state that this comparison is descriptive rather than a replicated population-level effect.
+    locator:
+      section: Results
+      figure_or_table: "Figure 4B, Figure 4C"
+      quote: "Pro-inflammatory chemokines (CCL3, CCL4, CCL5) as well as granzyme A (GZMA) expression were increased, with moderate to strong log2 fold changes."
+
+  - claim_id: PMC13749396.c10
+    subject:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000073861, label: T-BET}
+    predicate: increases
+    object: {kind: rna, id: ENSG00000271503, label: CCL5}
+    direction: increase
+    context_id: ctx_ink_tbet
+    comparison:
+      type: two_group
+      comparator: {label: "iNK CTRL cells carrying the mCherry-only construct"}
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13749396.e05]
+    rests_on: both
+    notes: From one single-cell experiment per condition; descriptive rather than a replicated population-level effect.
+    locator:
+      section: Results
+      figure_or_table: "Figure 4B, Figure 4C"
+      quote: "Pro-inflammatory chemokines (CCL3, CCL4, CCL5) as well as granzyme A (GZMA) expression were increased, with moderate to strong log2 fold changes."
+
+  - claim_id: PMC13749396.c11
+    subject:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000073861, label: T-BET}
+    predicate: increases
+    object: {kind: rna, id: ENSG00000145649, label: GZMA}
+    direction: increase
+    context_id: ctx_ink_tbet
+    comparison:
+      type: two_group
+      comparator: {label: "iNK CTRL cells carrying the mCherry-only construct"}
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13749396.e05]
+    rests_on: both
+    notes: From one single-cell experiment per condition; descriptive rather than a replicated population-level effect.
+    locator:
+      section: Results
+      figure_or_table: "Figure 4B, Figure 4C"
+      quote: "Pro-inflammatory chemokines (CCL3, CCL4, CCL5) as well as granzyme A (GZMA) expression were increased, with moderate to strong log2 fold changes."
+
+  - claim_id: PMC13749396.c12
+    subject:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000073861, label: T-BET}
+    predicate: no_effect_on
+    object:
+      kind: measured_outcome
+      label: "single-cell expression of the terminal cytotoxic genes GZMB, PRF1 and GNLY"
+    direction: "null"
+    context_id: ctx_ink_tbet
+    comparison:
+      type: two_group
+      comparator: {label: "iNK CTRL cells carrying the mCherry-only construct"}
+    significance: not_tested
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13749396.e05]
+    rests_on: both
+    notes: One claim for the three cytotoxic genes the sentence groups; log2 fold changes below about 0.5 in a single experiment per condition.
+    locator:
+      section: Results
+      figure_or_table: "Figure 4B"
+      quote: "In contrast, genes associated with terminal cytotoxic function, including GZMB, PRF1 and GNLY, showed minimal changes upon T-BET overexpression, with low log2 fold changes (log2FC < ∼0.5) (Figure 4B)."
+
+  - claim_id: PMC13749396.c13
+    subject:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000073861, label: T-BET}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: degranulation of NK cells against tumour targets, unit: "% CD107a-positive cells"}
+    direction: "null"
+    context_id: ctx_ink_tbet
+    comparison:
+      type: two_group
+      comparator: {label: "iNK CTRL cells carrying the mCherry-only construct"}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13749396.e06]
+    rests_on: both
+    notes: Measured at a 1 to 1 effector-to-target ratio against K562, Raji, rituximab-coated Raji and Daudi cells.
+    locator:
+      section: Results
+      figure_or_table: "Figure 5A"
+      quote: "Degranulation capacity, measured by CD107a surface expression at a 1:1 effector-to-target ratio, was comparable between iNK CTRL and iNK T-BET/OE cells across all target conditions (Figure 5A), indicating that T-BET overexpression did not significantly improve cytotoxic function under the conditions tested."
+
+  - claim_id: PMC13749396.c14
+    subject:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000073861, label: T-BET}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: specific lysis of K562 target cells, unit: "%"}
+    direction: "null"
+    context_id: ctx_ink_tbet
+    comparison:
+      type: two_group
+      comparator: {label: "iNK CTRL cells carrying the mCherry-only construct"}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13749396.e07]
+    rests_on: both
+    notes: Chromium-51 release at effector-to-target ratios from 0.3 to 1 up to 10 to 1; the authors note that small effects cannot be excluded given the variability.
+    locator:
+      section: Results
+      figure_or_table: "Figure 5B"
+      quote: "A two-way repeated-measures ANOVA revealed a significant effect of E:T ratio, but no effect of condition or interaction, indicating that T-BET overexpression did not significantly improve cytotoxic function under the conditions tested."
+
+  - claim_id: PMC13749396.c15
+    subject:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000073861, label: T-BET}
+    predicate: increases
+    object: {kind: measured_outcome, label: percentage of IFN-gamma-positive NK cells after target cell stimulation}
+    direction: increase
+    context_id: ctx_ink_tbet
+    comparison:
+      type: two_group
+      comparator: {label: "iNK CTRL cells carrying the mCherry-only construct"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13749396.e08]
+    rests_on: both
+    notes: Significant after Raji, rituximab-coated Raji and Daudi stimulation; the increase after K562 stimulation did not reach significance.
+    locator:
+      section: Results
+      figure_or_table: "Figure 5C"
+      quote: "Interestingly, T-BET overexpression increased the frequency of IFNγ-positive iNK cells following stimulation with Raji, rituximab-coated Raji, and Daudi cells."
+
+  - claim_id: PMC13749396.c16
+    subject:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000073861, label: T-BET}
+    predicate: increases
+    object: {kind: pathway_or_process, label: inflammatory effector programme of NK cells}
+    direction: increase
+    context_id: ctx_ink_tbet
+    comparison:
+      type: two_group
+      comparator: {label: "iNK CTRL cells carrying the mCherry-only construct"}
+    significance: not_tested
+    claim_type: interpretation
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC13749396.e05, PMC13749396.e06, PMC13749396.e07, PMC13749396.e08]
+    supported_by_claims: [PMC13749396.c09, PMC13749396.c10, PMC13749396.c11, PMC13749396.c12, PMC13749396.c13, PMC13749396.c14, PMC13749396.c15]
+    rests_on: text
+    locator:
+      section: Results
+      quote: "Taken together, these results demonstrate that T-BET overexpression does not significantly enhance degranulation or killing capacity under the conditions tested, but selectively amplifies inflammatory cytokine (IFNγ) production."
