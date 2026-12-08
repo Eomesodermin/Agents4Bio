@@ -11,7 +11,7 @@ import re
 import subprocess
 import threading
 from pathlib import Path, PurePosixPath
-from typing import Any
+from typing import Any, NamedTuple
 
 import yaml
 
@@ -345,9 +345,52 @@ def contributor_claim_agreement(
     instead of raising ReviewError; a git failure (HistoryUnavailable) still raises. With `history_cache`, the claims
     history of each folder is read once and reused by later calls that share the dict, which then holds the parsed
     versions that were asked for.
+    A `conflicts` verdict on a claim the reviews differ on (`review_disagreement`) does not count against the contributor
+    while they differ: it is counted under `conflicts_reviews_differ`, not `conflicts`.
     """
+    accepted = _accepted_reviews(papers_root, stale_reviews=stale_reviews, only_dirs=only_dirs,
+                                 data_changed_reviews=data_changed_reviews, invalid_reviews=invalid_reviews,
+                                 history_cache=history_cache)
+    return _contributor_counts(accepted, _claims_reviews_differ(_review_groups(accepted)))
+
+
+class _Accepted(NamedTuple):
+    """A review the claim agreement counts: its file, paper folder, the paper's contributor login, the review as it is
+    now without its quotes and notes (`_counted_fields`), the claim ids of the claims version it is judged against, the
+    claim ids data.yaml backs, and whether that version is the current claims.yaml."""
+
+    path: Path
+    paper_dir: Path
+    contributor: str
+    doc: dict[str, Any]
+    real_ids: set[str]
+    backed: set[str]
+    current: bool
+
+
+def _counted_fields(doc: dict[str, Any]) -> dict[str, Any]:
+    """The parts of a review the counts and marks read: its paper id, claims hashes, reviewer, reviewer id and verdicts."""
+    return {
+        **{k: doc[k] for k in ("paper_id", "claims_sha256", "claims_content_sha256") if k in doc},
+        "provenance": {k: doc["provenance"][k] for k in ("reviewer", "reviewer_id")},
+        "verdicts": [{k: v[k] for k in ("claim_id", "verdict", "overclaim", "data_supports") if k in v}
+                     for v in doc["verdicts"]],
+    }
+
+
+def _accepted_reviews(
+    papers_root: Path,
+    *,
+    stale_reviews: list[dict[str, str]] | None,
+    only_dirs: set[Path] | None,
+    data_changed_reviews: list[dict[str, str]] | None,
+    invalid_reviews: list[dict[str, str]] | None,
+    history_cache: dict[Path, "_FolderHistory"] | None,
+) -> list[_Accepted]:
+    """The reviews `contributor_claim_agreement` counts, in file path order; stale, invalid and no-contributor reviews
+    are left out and listed as its docstring says."""
     skipped = stale_reviews if stale_reviews is not None else []
-    out: dict[str, dict[str, Any]] = {}
+    accepted: list[_Accepted] = []
     history: _FolderHistory | None = None
     for path in sorted(Path(papers_root).glob("*/*/reviews/*.yaml")):
         if only_dirs is not None and path.parent.parent.resolve() not in only_dirs:
@@ -403,27 +446,182 @@ def contributor_claim_agreement(
                                           data_usable=usable)
             if problems:
                 raise ReviewError(f"{path}: " + "; ".join(problems))
-            row = out.setdefault(login.casefold(), {"login": login, "checked": 0, "agrees": 0, "different_form": 0,
-                                                    "overclaim": 0, "conflicts": 0, "cannot_check": 0,
-                                                    "data_checked": 0, "data_unsupported": 0})
-            for v in doc["verdicts"]:
-                if v["claim_id"] not in real_ids:
-                    continue
-                row[v["verdict"]] += 1
-                if v["verdict"] != "cannot_check":
-                    row["checked"] += 1
-                if v.get("overclaim"):
-                    row["overclaim"] += 1
-                if v["claim_id"] in backed and v.get("data_supports") in ("yes", "no"):
-                    row["data_checked"] += 1
-                    row["data_unsupported"] += v["data_supports"] == "no"
+            accepted.append(_Accepted(path, paper_dir, login, _counted_fields(doc), real_ids, set(backed), old is None))
         except HistoryUnavailable:
             raise
         except ReviewError as exc:
             if invalid_reviews is None:
                 raise
             invalid_reviews.append({"path": str(path), "reason": str(exc)})
+    return accepted
+
+
+SUPPORT_VERDICTS = ("agrees", "different_form")
+REVIEW_AGREEMENT_MIN_SHARED = 10
+
+
+def _claims_key(doc: dict[str, Any]) -> tuple[str, str]:
+    """What two reviews must share to be compared: their claims_content_sha256, else (a review without one) their
+    claims_sha256."""
+    content = doc.get("claims_content_sha256")
+    return ("content", content) if content is not None else ("raw", doc["claims_sha256"])
+
+
+def _review_groups(accepted: list[_Accepted]) -> dict[tuple[Path, tuple[str, str]], list[_Accepted]]:
+    """The accepted reviews of each paper folder grouped by the claims they reviewed (`_claims_key`), in path order."""
+    groups: dict[tuple[Path, tuple[str, str]], list[_Accepted]] = {}
+    for review in accepted:
+        groups.setdefault((review.paper_dir, _claims_key(review.doc)), []).append(review)
+    return groups
+
+
+def _directions(doc: dict[str, Any], real_ids: set[str]) -> dict[str, str]:
+    """{claim id: "support" or "conflicts"} for the verdicts of `doc` on `real_ids`; `cannot_check` is left out."""
+    return {v["claim_id"]: "support" if v["verdict"] in SUPPORT_VERDICTS else "conflicts"
+            for v in doc["verdicts"] if v["claim_id"] in real_ids and v["verdict"] != "cannot_check"}
+
+
+def _claims_reviews_differ(
+    groups: dict[tuple[Path, tuple[str, str]], list[_Accepted]]
+) -> set[tuple[tuple[Path, tuple[str, str]], str]]:
+    """(group, claim id) for each claim on which one review of the group supports and another conflicts."""
+    differ: set[tuple[tuple[Path, tuple[str, str]], str]] = set()
+    for group, members in groups.items():
+        if len(members) < 2:
+            continue
+        seen: dict[str, set[str]] = {}
+        for review in members:
+            for cid, direction in _directions(review.doc, review.real_ids).items():
+                seen.setdefault(cid, set()).add(direction)
+        differ.update((group, cid) for cid, directions in seen.items() if len(directions) == 2)
+    return differ
+
+
+def _contributor_counts(
+    accepted: list[_Accepted], differ: set[tuple[tuple[Path, tuple[str, str]], str]]
+) -> dict[str, dict[str, Any]]:
+    out: dict[str, dict[str, Any]] = {}
+    for review in accepted:
+        login, real_ids, backed = review.contributor, review.real_ids, review.backed
+        group = (review.paper_dir, _claims_key(review.doc))
+        row = out.setdefault(login.casefold(), {"login": login, "checked": 0, "agrees": 0, "different_form": 0,
+                                                "overclaim": 0, "conflicts": 0, "conflicts_reviews_differ": 0,
+                                                "cannot_check": 0, "data_checked": 0, "data_unsupported": 0})
+        for v in review.doc["verdicts"]:
+            if v["claim_id"] not in real_ids:
+                continue
+            if v["verdict"] == "conflicts" and (group, v["claim_id"]) in differ:
+                row["conflicts_reviews_differ"] += 1
+            else:
+                row[v["verdict"]] += 1
+            if v["verdict"] != "cannot_check":
+                row["checked"] += 1
+            if v.get("overclaim"):
+                row["overclaim"] += 1
+            if v["claim_id"] in backed and v.get("data_supports") in ("yes", "no"):
+                row["data_checked"] += 1
+                row["data_unsupported"] += v["data_supports"] == "no"
     return dict(sorted(out.items()))
+
+
+def _first_filing(filings: "_FirstFilings", review: _Accepted) -> dict[str, Any] | None:
+    """The version of a review its reviewer is credited with, by the rules `review_tally` scores points on: the first
+    filing; the file itself when the folder is in no repository or git does not track the file; None when the first
+    filing cannot be read, was added in a merge commit, was filed by another account, or reviewed another paper or other
+    claims (`_claims_key`) than the review as it is now."""
+    if filings.docs is None or review.path not in filings.docs:
+        return review.doc
+    filed = filings.docs[review.path]
+    if filed is None or filed["provenance"]["reviewer_id"] != review.doc["provenance"]["reviewer_id"]:
+        return None
+    if filed["paper_id"] != review.doc["paper_id"] or _claims_key(filed) != _claims_key(review.doc):
+        return None
+    return filed
+
+
+def _reviewer_agreement(
+    papers_root: Path, groups: dict[tuple[Path, tuple[str, str]], list[_Accepted]]
+) -> dict[str, dict[str, Any]]:
+    """Per reviewer (casefolded login), over every other review of the same claims: `shared` claims both first filings
+    gave a verdict other than `cannot_check`, and `agreed`, how many of those agree in direction (both support or both
+    conflicts). One `_FirstFilings` is read, and only when some paper has two reviews of the same claims."""
+    multi = [members for members in groups.values() if len(members) > 1]
+    if not multi:
+        return {}
+    filings = _FirstFilings(Path(papers_root), [review.path for members in multi for review in members])
+    out: dict[str, dict[str, Any]] = {}
+    for members in multi:
+        filed = [(review, _first_filing(filings, review)) for review in members]
+        directions = [(review, _directions(doc, review.real_ids)) for review, doc in filed if doc is not None]
+        for review, mine in directions:
+            for other, theirs in directions:
+                if other is review or not (shared := mine.keys() & theirs.keys()):
+                    continue
+                login = review.doc["provenance"]["reviewer"]
+                row = out.setdefault(login.casefold(), {"login": login, "shared": 0, "agreed": 0})
+                row["shared"] += len(shared)
+                row["agreed"] += sum(mine[cid] == theirs[cid] for cid in shared)
+    return dict(sorted(out.items()))
+
+
+def review_disagreement(
+    papers_root: Path,
+    *,
+    stale_reviews: list[dict[str, str]] | None = None,
+    only_dirs: set[Path] | None = None,
+    data_changed_reviews: list[dict[str, str]] | None = None,
+    invalid_reviews: list[dict[str, str]] | None = None,
+    history_cache: dict[Path, "_FolderHistory"] | None = None,
+) -> dict[str, Any]:
+    """Where two reviews of the same claims differ (KAN-248), from one scan of the review files.
+
+    The reviews are those `contributor_claim_agreement` counts, with the same arguments; a stale, invalid or
+    no-contributor review takes part in nothing. Two reviews of one paper folder are compared only when they reviewed the
+    same claims: equal claims_content_sha256, or equal claims_sha256 for reviews without one. Only claims of the
+    reviewed version count, so a planted claim never does. `agrees` and `different_form` support a claim, `conflicts`
+    is against it and `cannot_check` is left out; the reviews differ on a claim when one supports it and another
+    conflicts.
+
+    Returns {"papers": {paper folder: {"paper_id", "reviews": [{"reviewer", "file"}], "claims": [{"claim_id",
+    "current", "reviews_differ", "reviews": [{"reviewer", "verdict", "file"}]}], "claims_reviews_differ"}},
+    "contributors": what `contributor_claim_agreement` returns, "reviewers": `_reviewer_agreement`}.
+    The marks and the contributor counts read each review as it is now. The reviewer counts read first filings, so
+    amending a review cannot raise them; a review whose first filing earns nothing in `review_tally` takes no part.
+    `current` is whether the claims reviewed are the folder's current claims.yaml content. Claims are sorted by current
+    first, then claim id; reviews by file name.
+    """
+    accepted = _accepted_reviews(papers_root, stale_reviews=stale_reviews, only_dirs=only_dirs,
+                                 data_changed_reviews=data_changed_reviews, invalid_reviews=invalid_reviews,
+                                 history_cache=history_cache)
+    groups = _review_groups(accepted)
+    differ = _claims_reviews_differ(groups)
+    papers: dict[Path, dict[str, Any]] = {}
+    for group, members in groups.items():
+        paper_dir = group[0]
+        paper = papers.setdefault(paper_dir, {"paper_id": paper_dir.name, "reviews": [], "claims": [],
+                                              "claims_reviews_differ": 0})
+        by_claim: dict[str, list[dict[str, str]]] = {}
+        for review in members:
+            reviewer = review.doc["provenance"]["reviewer"]
+            paper["reviews"].append({"reviewer": reviewer, "file": review.path.name})
+            for v in review.doc["verdicts"]:
+                if v["claim_id"] in review.real_ids:
+                    by_claim.setdefault(v["claim_id"], []).append(
+                        {"reviewer": reviewer, "verdict": v["verdict"], "file": review.path.name})
+        for cid, verdicts in by_claim.items():
+            paper["claims"].append({"claim_id": cid, "current": members[0].current,
+                                    "reviews_differ": (group, cid) in differ, "reviews": verdicts})
+    for paper in papers.values():
+        paper["reviews"].sort(key=lambda r: r["file"])
+        paper["claims"].sort(key=lambda c: (not c["current"], c["claim_id"]))
+        for claim in paper["claims"]:
+            claim["reviews"].sort(key=lambda r: r["file"])
+        paper["claims_reviews_differ"] = sum(c["reviews_differ"] for c in paper["claims"])
+    return {
+        "papers": dict(sorted(papers.items())),
+        "contributors": _contributor_counts(accepted, differ),
+        "reviewers": _reviewer_agreement(Path(papers_root), groups),
+    }
 
 
 GIT_HISTORY_TIMEOUT_S = 60
@@ -805,6 +1003,136 @@ def claims_doc_at(paper_dir: Path, claims_sha256: str) -> dict | None:
     return hit[1] if hit is not None and isinstance(hit[1], dict) else None
 
 
+FIRST_FILING_UNREADABLE = "first filing of the review cannot be read from git, so the review earns nothing"
+FIRST_FILING_OTHER_ACCOUNT = (
+    "first filing of the review was filed by another account (its provenance.reviewer_id differs), so the review earns nothing"
+)
+FIRST_FILING_NOT_IN_GIT = (
+    "the folder is in no git repository, so the review has no first filing to read and is scored on the file as it is now"
+)
+FIRST_FILING_MERGE_COMMIT = "first filing of the review reached main in a merge commit, so the review earns nothing"
+
+_NAME_STATUS_RE = re.compile(r"(A|M|D|R100)\t([A-Za-z0-9_./-]+)(?:\t([A-Za-z0-9_./-]+))?")
+
+
+def review_file_changes(where: Path) -> list[tuple[str, str, str, str, bool]] | None:
+    """Every change to a review file on main's first-parent line, newest first, as (commit, status, path, old path,
+    merge), from one `git log --first-parent -m -M100% --name-status --format='@%H %P'` over every reviews/*.yaml of the
+    repository that holds `where`.
+
+    A merge commit is compared with its first parent only, so the commit that brought a file to main is its add however
+    many versions its branch held; `merge` is True for a commit with two or more parents. An exact move (100% similarity)
+    has status R100 and the path it came from; A, M and D have an empty old path. Paths are from the top of the
+    repository. scripts/ci_paper_gate.py counts amendments with the same walk and the same rule (`trace_review_files`),
+    and a test holds the two equal. None when `where` is in no repository.
+    """
+    out = _git_stdout(where, "log", "--first-parent", "-m", "-M100%", "--name-status", "--format=@%H %P", "--",
+                      ":(top,glob)**/reviews/*.yaml")
+    if out is None:
+        return None
+    changes: list[tuple[str, str, str, str, bool]] = []
+    commit, merge = "", False
+    for line in out.decode("ascii", "replace").splitlines():
+        if line.startswith("@"):
+            commit, _, parents = line[1:].partition(" ")
+            merge = len(parents.split()) > 1
+            continue
+        match = _NAME_STATUS_RE.fullmatch(line)
+        if match and re.fullmatch(r"[0-9a-f]{40,64}", commit):
+            status, first, second = match.groups()
+            changes.append((commit, status, second, first, merge) if second else (commit, status, first, "", merge))
+    return changes
+
+
+def trace_review_files(
+    changes: list[tuple[str, str, str, str, bool]], paths: set[str]
+) -> dict[str, tuple[list[tuple[str, str]], int]]:
+    """For each review file now at a path in `paths`, its add commits [(commit, its path in that commit), ...] newest
+    first and the number of commits that modified it, read from `review_file_changes`.
+
+    The walk goes from the newest change back: an exact move switches to the path the file came from, so its history
+    before the move counts; a deletion is passed over, so a file deleted and added again keeps its earlier adds and
+    modifications. The earliest add is the first filing.
+    """
+    adds: dict[str, list[tuple[str, str]]] = {p: [] for p in paths}
+    modified = dict.fromkeys(paths, 0)
+    at: dict[str, list[str]] = {p: [p] for p in paths}
+    for commit, status, path, old, _ in changes:
+        files = at.get(path)
+        if not files:
+            continue
+        if status == "R100":
+            del at[path]
+            at.setdefault(old, []).extend(files)
+        elif status == "A":
+            for name in files:
+                adds[name].append((commit, path))
+        elif status == "M":
+            for name in files:
+                modified[name] += 1
+    return {p: (adds[p], modified[p]) for p in paths}
+
+
+class _FirstFilings:
+    """The first filing of each review file a tally scores: the file as it was at its earliest add commit on main's
+    first-parent line, followed back across exact moves (`review_file_changes`, `trace_review_files`).
+
+    A reviewer's points and planted-check counts are judged on this version, so a later correction of the review never
+    changes what it earned. It is built once per tally, for every folder, from one `git rev-parse`, one `git ls-files`,
+    one history walk and one `git cat-file --batch`. In a shallow clone no first filing is read (the boundary commit
+    shows every file as just added), so each tracked file has `docs[path]` None.
+    `docs` is None when `papers_root` is in no repository, so nothing can have been committed. A file git does not track
+    (not in `docs`) has no first filing yet, as with the gate's staged copy of a new review. For a tracked file
+    `docs[path]` is None when its first filing cannot be read or does not pass the review schema, and also when the
+    commit that added it is a merge commit; such a file is in `merged`, and its first filing is not read.
+    """
+
+    def __init__(self, papers_root: Path, paths: list[Path]) -> None:
+        self.merged: set[Path] = set()
+        info = _git_stdout(papers_root, "rev-parse", "--is-shallow-repository", "--show-prefix")
+        if info is None:
+            self.docs: dict[Path, dict[str, Any] | None] | None = None
+            return
+        shallow, prefix = (info.decode("utf-8", "replace").splitlines() + ["", ""])[:2]
+        listing = _git_stdout(papers_root, "ls-files", "-z", "--full-name", "--", ":(glob)*/*/reviews/*.yaml") or b""
+        tracked = set(listing.decode("utf-8", "replace").split("\0"))
+        rel = {path: prefix + path.relative_to(papers_root).as_posix() for path in paths}
+        rel = {path: name for path, name in rel.items() if name in tracked}
+        docs: dict[Path, dict[str, Any] | None] = dict.fromkeys(rel)
+        self.docs = docs
+        if shallow == "true" or not rel:
+            return
+        changes = review_file_changes(papers_root) or []
+        merges = {change[0] for change in changes if change[4]}
+        traced = trace_review_files(changes, set(rel.values()))
+        specs: list[str] = []
+        keys: list[Path] = []
+        for path, name in rel.items():
+            adds = traced[name][0]
+            if adds and adds[-1][0] in merges:
+                self.merged.add(path)
+            elif adds:
+                commit, first = adds[-1]
+                specs.append(f"{commit}:{first}")
+                keys.append(path)
+        if not specs:
+            return
+        schema = _schema()
+
+        def on_blob(index: int, raw: bytes | None) -> bool:
+            if raw is None or len(raw) > MAX_REVIEW_YAML_BYTES:
+                return False
+            try:
+                doc = _safe_load_no_aliases(raw.decode("utf-8"))
+            except (ValueError, UnicodeDecodeError, yaml.YAMLError, RecursionError):
+                return False
+            if isinstance(doc, dict) and not _validate_json_schema(doc, schema):
+                docs[keys[index]] = doc
+            return False
+
+        _cat_file_batch(papers_root, specs, on_blob)
+
+
 def review_tally(
     papers_root: Path,
     *,
@@ -827,6 +1155,14 @@ def review_tally(
     changed after the review) is counted as usual, skipping only that check, and is appended to
     `data_changed_reviews` with reason `DATA_CHANGED`. When data.yaml cannot be read at all (it is then excluded from the
     export), it is ignored for the review, which is counted and appended with reason `DATA_UNUSABLE`.
+    A review is scored on its first filing, the file as it was at its earliest add commit on main's first-parent line,
+    followed back across exact moves (`_FirstFilings`), so correcting a review never changes what it earned; the review as
+    it is now is what the paper's agreement counts use. When that first filing cannot be read the review earns nothing, is
+    not counted in `planted`/`caught`, and is appended to `stale_reviews` with reason `FIRST_FILING_UNREADABLE`; the same
+    holds with reason `FIRST_FILING_OTHER_ACCOUNT` when the first filing's provenance.reviewer_id is not the file's, and
+    with reason `FIRST_FILING_MERGE_COMMIT` when the commit that added it to main's line is a merge commit. A
+    review file git does not track is scored on the file itself, since nothing has been committed. So is a review in a
+    folder in no repository, which is also appended to `stale_reviews` with reason `FIRST_FILING_NOT_IN_GIT`.
     A reviewer with nothing to show gets no row.
     With `only_dirs`, reviews of other paper folders (resolved paths) are ignored.
     With `invalid_reviews` given, a review that fails validation is appended to it as {"path", "reason"} and left out
@@ -839,10 +1175,11 @@ def review_tally(
     schema = _schema()
     out: dict[str, dict[str, Any]] = {}
     history: _FolderHistory | None = None
-    for path in sorted(Path(papers_root).glob("*/*/reviews/*.yaml")):
+    filings: _FirstFilings | None = None
+    paths = [path for path in sorted(Path(papers_root).glob("*/*/reviews/*.yaml"))
+             if only_dirs is None or path.parent.parent.resolve() in only_dirs]
+    for path in paths:
         paper_dir = path.parent.parent
-        if only_dirs is not None and paper_dir.resolve() not in only_dirs:
-            continue
         if history is not None and history.paper_dir != paper_dir:
             history = None
         try:
@@ -898,14 +1235,29 @@ def review_tally(
             if data_problems:
                 data_changed.append({"path": str(path), "reason": DATA_CHANGED})
             earns, planted, caught = True, 0, 0
-            if judged is None:
+            filed: dict[str, Any] | None = doc
+            if judged is not None:
+                if filings is None:
+                    filings = _FirstFilings(Path(papers_root), paths)
+                if filings.docs is None:
+                    skipped.append({"path": str(path), "reason": FIRST_FILING_NOT_IN_GIT})
+                elif path in filings.docs:
+                    filed = filings.docs[path]
+                    if path in filings.merged:
+                        skipped.append({"path": str(path), "reason": FIRST_FILING_MERGE_COMMIT})
+                    elif filed is None:
+                        skipped.append({"path": str(path), "reason": FIRST_FILING_UNREADABLE})
+                    elif filed["provenance"]["reviewer_id"] != prov["reviewer_id"]:
+                        filed = None
+                        skipped.append({"path": str(path), "reason": FIRST_FILING_OTHER_ACCOUNT})
+            if judged is None or filed is None:
                 earns = False
             else:
-                plant = planted_check(paper_dir.name, prov["reviewer_id"], judged["claims"])
+                plant = planted_check(paper_dir.name, filed["provenance"]["reviewer_id"], judged["claims"])
                 if plant is not None:
                     planted = 1
                     caught = int(any(v["claim_id"] == plant["claim_id"] and v["verdict"] == "conflicts"
-                                     for v in doc["verdicts"]))
+                                     for v in filed["verdicts"]))
                     earns = bool(caught)
             if earns or planted:
                 row = out.setdefault(login.casefold(), {"login": login, "reviews": 0, "planted": 0, "caught": 0})

@@ -419,7 +419,14 @@ columns and cited rows. Add `data_supports`: `yes` if those columns and rows sup
 Some review tasks include a deliberately altered claim to check that reviews are careful. Judge it like any other
 claim. The site shows how many of these each reviewer caught.
 
-Only `conflicts` counts against the contributor. The file records the hash of the `claims.yaml` bytes you read
+Only `conflicts` counts against the contributor, and not while the reviews differ. Where two reviews of the same claims
+content disagree on a claim (one says `agrees` or `different_form`, the other `conflicts`; `cannot_check` is left out),
+the Papers page marks the claim "Reviews differ" and the contributor's profile shows that `conflicts` as not counted
+while the reviews differ. The mark reads each review as it is now. Each reviewer's agreement with the other review, on
+the claims both checked, is read from both first filings, so a correction never changes it. The profile shows it once
+10 claims are shared.
+
+The file records the hash of the `claims.yaml` bytes you read
 (`claims_sha256`) and a hash of its parsed content (`claims_content_sha256`); `a4b review-template` writes both. If the
 contributor changes the content of the entry later, the review still counts against the version with the content you
 read, which is found in git by its content hash, and only its slot is freed. A comment, whitespace, quoting or key-order edit does not change the content and frees nothing. Neither
@@ -435,8 +442,27 @@ and your numeric id as GitHub reports them for the pull request, never values yo
 on main with `access_status: open_access_reuse`, because a review stores quotes. You cannot review a paper you
 added, or one whose `data.yaml` you added, even after renaming your account. A paper has 2 review slots for reviews of its current claims, and one account
 may fill one. A review of an older version of the claims (one whose content has since changed) frees its slot, but its reviewer cannot file again, and a paper holds at most 20 review files. Every quote must appear in the paper's text from the PMC open-data mirror, or Europe PMC when the mirror does not hold the paper. If the contributor edited the entry after you
-ran `a4b review-template`, the pull request fails and you run it again. The content hash must match the `claims.yaml` on main. A change to a review that is already on
-main, or a deletion or rename of one, goes to owner review.
+ran `a4b review-template`, the pull request fails and you run it again. The content hash must match the `claims.yaml` on main. A deletion or rename of a review that is already on
+main goes to owner review. A change by anyone but its reviewer fails (see "Correcting your own review").
+
+**Correcting your own review.** If you read the paper's figures or tables again and find a verdict was wrong, open a
+pull request that changes your own review file and nothing else. It merges through the gate without the owner when
+every check a new review passes still holds. The pull request author's numeric id must equal `provenance.reviewer_id`
+in the file on main and in your new file. `provenance.reviewer` and `provenance.reviewer_id` stay as they are, so a
+renamed account can still correct its review. `schema_version`, `paper_id`, `claims_sha256`, `claims_content_sha256`
+and the set of claim ids stay as they are. Everything inside a verdict may change (verdict, `quote`, `where`, `note`,
+`data_supports`, `overclaim`), and so may `provenance.model` and `provenance.reviewed_at`. Both hashes must equal the current `claims.yaml` on main,
+so a review of an older version cannot be corrected. A comment edit of `claims.yaml` changes its bytes and so ends the
+right to correct a review, even though the review still counts. A review takes at most 2 corrections, counted from the
+commits on main that changed the file after it was added, so one pull request with several commits counts once. An
+owner's edit of your review is such a commit too, so it uses up one of your 2 corrections. The third correction fails.
+Your credit comes from the first filing: points, planted checks given and planted checks caught are read from the file
+as it was when it was first added to main, so a correction never changes what the review earned. An owner's move of the
+paper folder that changes nothing else keeps both the first filing and the count. If the first filing was made by another
+account, the review earns nothing. A review that reached main in a merge commit earns nothing and is named for the owner,
+and its corrections are refused until the owner looks. The
+contributor's conflicts count and what the site shows use the review as it is now. A correction never merges from an
+`a4b-approve` comment, and goes to the owner while the review switch is off. A change by any other account fails.
 
 **Rules and credit.** One review per paper per account. The review must cover exactly the sample that `a4b review-sample`
 gives you. Points are paper 10, claim 1, review 5 and data rerun receipt 8. A review that missed its planted

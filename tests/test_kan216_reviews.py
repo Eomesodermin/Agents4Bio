@@ -221,7 +221,8 @@ def test_agreement_counts_over_a_small_tree(tmp_path: Path) -> None:
     out = contributor_claim_agreement(tmp_path, stale_reviews=skipped)
     assert list(out) == ["fake-author", "other-author", "third-author"]
     assert out["fake-author"] == {"login": "fake-author", "checked": 19, "agrees": 16, "different_form": 2, "overclaim": 1,
-                        "conflicts": 1, "cannot_check": 1, "data_checked": 0, "data_unsupported": 0}
+                        "conflicts": 1, "conflicts_reviews_differ": 0, "cannot_check": 1, "data_checked": 0,
+                        "data_unsupported": 0}
     assert out["other-author"]["checked"] == 10 and out["other-author"]["agrees"] == 10
     assert out["third-author"]["login"] == "Third-Author" and out["third-author"]["checked"] == 10
     assert sorted(Path(s["path"]).parent.parent.name for s in skipped) == ["PMC9000004", "PMC9000006"]

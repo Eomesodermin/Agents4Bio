@@ -47,6 +47,7 @@ MAX_REPRODUCTION_FILES = 3
 MAX_REVIEW_YAML_BYTES = 32_768
 REVIEW_SLOTS = 2
 REVIEW_MAX_FILES = 20
+REVIEW_MAX_AMENDMENTS = 2
 MAX_PAPER_YAML_LINE_CHARS = 1_000
 MAX_PR_BODY_CHARS = 65_536
 MAX_YAML_DEPTH = 12
@@ -144,7 +145,7 @@ def compute_body_hash(body: str | None) -> str:
 
 @dataclass
 class FileClassification:
-    kind: str  # "new" | "edit" | "new_with_data" | "data_add" | "data_edit" | "reproduction_add" | "review_add" | "tooling" | "flag" | "fail"
+    kind: str  # "new" | "edit" | "new_with_data" | "data_add" | "data_edit" | "reproduction_add" | "review_add" | "review_amend" | "tooling" | "flag" | "fail"
     pmcid: str = ""
     shard: str = ""
     folder: str = ""
@@ -764,8 +765,8 @@ def classify_pr_files(
                 )
         if status in ("removed", "renamed"):
             flag_reasons.append(f"file {path} has status {status!r}; deletions and renames need owner")
-        elif rel_name.startswith("reviews/") and status != "added":
-            flag_reasons.append(f"review file {path} has status {status!r}; reviews are append-only and a change needs owner")
+        elif rel_name.startswith("reviews/") and status not in ("added", "modified"):
+            flag_reasons.append(f"review file {path} has status {status!r}; a change of that kind needs owner")
         folders.add((shard, pmcid))
         by_name[rel_name] = f
 
@@ -775,6 +776,12 @@ def classify_pr_files(
     shard, pmcid = next(iter(folders))
     rel_folder = f"papers/{shard}/{pmcid}"
 
+    if len(files) > 1 and any(name.startswith("reviews/") and f.get("status") == "modified" for name, f in by_name.items()):
+        return FileClassification(
+            "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
+            reasons=["a review amendment (review_amend rule) must change that one review file and nothing else"],
+        )
+
     if flag_reasons:
         return FileClassification("flag", pmcid=pmcid, shard=shard, folder=rel_folder, reasons=flag_reasons)
 
@@ -783,7 +790,7 @@ def classify_pr_files(
             "flag", pmcid=pmcid, shard=shard, folder=rel_folder,
             reasons=["reproduction receipts need owner review"],
         )
-    if any(name.startswith("reviews/") for name in by_name) and not REVIEW_AUTO_MERGE:
+    if any(name.startswith("reviews/") for name in by_name) and not REVIEW_AUTO_MERGE and statuses != {"modified"}:
         return FileClassification(
             "flag", pmcid=pmcid, shard=shard, folder=rel_folder,
             reasons=["claim reviews need owner review"],
@@ -882,6 +889,21 @@ def classify_pr_files(
         )
 
     if statuses == {"modified"}:
+        if len(keys) == 1 and next(iter(keys)).startswith("reviews/"):
+            review_rel = next(iter(keys))
+            review_path = folder_dir / review_rel
+            if not core_on_main:
+                return FileClassification(
+                    "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
+                    reasons=[f"{rel_folder} core files do not exist on main; a review needs a merged paper"],
+                )
+            if (folder_dir / "reviews").is_symlink() or review_path.is_symlink() or not review_path.is_file():
+                return FileClassification(
+                    "fail", pmcid=pmcid, shard=shard, folder=rel_folder,
+                    reasons=[f"review amendment target {rel_folder}/{review_rel} is not a regular file on main"],
+                )
+            return FileClassification("review_amend", pmcid=pmcid, shard=shard, folder=rel_folder, files_by_name=by_name)
+
         if keys == {"data.yaml"}:
             if not core_on_main or not data_path_main.is_file():
                 return FileClassification(
@@ -1521,13 +1543,13 @@ def check_soft_limits(
             reasons.append(
                 f"{repro_rel} has a string or key of {max_len} chars, above the {MAX_STRING_CHARS}-char limit"
             )
-    if kind == "review_add":
+    if kind in ("review_add", "review_amend"):
         if classification is None or not classification.files_by_name:
             raise GateError("missing review file classification in check_soft_limits")
         review_rel = next(iter(classification.files_by_name))
         review_doc = (docs.get("reviews") or {}).get(review_rel)
         if review_doc is None:
-            raise GateError(f"missing parsed {review_rel} document for review_add")
+            raise GateError(f"missing parsed {review_rel} document for {kind}")
         max_len = _max_string_len(review_doc)
         if max_len > MAX_STRING_CHARS:
             reasons.append(
@@ -2812,9 +2834,11 @@ def _cross_check_review_identity(raw_bytes: bytes, parsed_doc: Any, *, label: st
 
 
 def _review_main_side(
-    api: GitHubAPI, repo_root: Path, cls: FileClassification, author_login: str, author_id: int,
+    api: GitHubAPI, repo_root: Path, cls: FileClassification, author_login: str, author_id: int, *, amend: bool = False,
 ) -> tuple[str, list[str], int | None]:
-    """Rules that read main: access status, no self-review, one review per account. Returns (ok|flag|fail, reasons, paper contributor id)."""
+    """Rules that read main: access status, no self-review, one review per account. Returns (ok|flag|fail, reasons, paper contributor id).
+
+    With `amend`, no review file is added, so the slot, file cap, one-review-per-account and collision rules are skipped."""
     folder_dir = repo_root / cls.folder
     paper_text = (folder_dir / "paper.yaml").read_text(encoding="utf-8", errors="replace")
     fails: list[str] = []
@@ -2855,7 +2879,7 @@ def _review_main_side(
     review_dir = folder_dir / "reviews"
     if review_dir.is_symlink() or (review_dir.exists() and not review_dir.is_dir()):
         fails.append("reviews on main must be a regular directory")
-    elif review_dir.is_dir():
+    elif review_dir.is_dir() and not amend:
         existing = sorted(p for p in review_dir.iterdir() if p.name.endswith(".yaml"))
         if len(existing) >= REVIEW_MAX_FILES:
             fails.append(f"{cls.folder}/reviews already has {len(existing)} review files; no paper takes more than {REVIEW_MAX_FILES}")
@@ -2888,6 +2912,154 @@ def _review_main_side(
     if flags:
         return "flag", flags, owner_id
     return "ok", [], owner_id
+
+
+_REVIEW_CHANGE_RE = re.compile(r"(A|M|D|R100)\t([A-Za-z0-9_./-]+)(?:\t([A-Za-z0-9_./-]+))?")
+
+
+def _review_amendment_count(repo_root: Path, rel_path: str, merges: list[str] | None = None) -> int:
+    """How many commits on main's first-parent line changed the review file now at `rel_path` after it was added: a squash
+    commit counts once and a merge commit counts once however many commits its branch held. The file is followed back
+    across exact moves (100% similarity), and a deletion and re-add keeps the earlier changes. This is the walk and the
+    rule of a4b.reviews.review_file_changes and trace_review_files, which find the first filing that scores the review;
+    the gate keeps its own copy (merge runs with the standard library only) and a test holds the two equal. With `merges`
+    given, each merge commit (two or more parents) among the changes followed for the file (A, M and R100) is appended
+    to it: a merge on main's line can hide changes from this count. Anything from a pull request is never read."""
+    shallow = _git(repo_root, "rev-parse", "--is-shallow-repository", check=False)
+    if shallow.returncode == 0 and shallow.stdout.decode("ascii", errors="replace").strip() == "true":
+        raise GateError("main history unavailable (shallow checkout), so the amendments of a review cannot be counted")
+    proc = _git(
+        repo_root, "log", "--first-parent", "-m", "-M100%", "--name-status", "--format=@%H %P", "HEAD", "--",
+        ":(top,glob)**/reviews/*.yaml", check=False,
+    )
+    if proc.returncode != 0:
+        raise GateError(f"git log failed while counting the amendments of {rel_path}: {proc.stderr.decode('utf-8', errors='replace').strip()[:300]}")
+    path, count, commit, merge = rel_path, 0, "", False
+    for line in proc.stdout.decode("ascii", errors="replace").splitlines():
+        if line.startswith("@"):
+            commit, _, parents = line[1:].partition(" ")
+            merge = len(parents.split()) > 1
+            continue
+        match = _REVIEW_CHANGE_RE.fullmatch(line)
+        if not match or not re.fullmatch(r"[0-9a-f]{40,64}", commit):
+            continue
+        status, first, second = match.groups()
+        if (second or first) != path:
+            continue
+        if merge and status != "D" and merges is not None:
+            merges.append(commit)
+        if status == "R100":
+            path = first
+        elif status == "M":
+            count += 1
+    return count
+
+
+def _amendment_main_side(repo_root: Path, cls: FileClassification, author_id: int) -> tuple[str, list[str]]:
+    """Review amendment rules that read only main: same reviewer, the REVIEW_AUTO_MERGE switch, no merge commit in the
+    review's history, the amendment limit and freshness. Returns (ok|flag|fail, reasons), checked in that order."""
+    review_rel = next(iter(cls.files_by_name))
+    review_path = repo_root / cls.folder / review_rel
+    try:
+        if review_path.stat().st_size > MAX_REVIEW_YAML_BYTES:
+            return "fail", [f"main {cls.folder}/{review_rel} is larger than {MAX_REVIEW_YAML_BYTES} bytes"]
+        ident = extract_review_identity_stdlib(review_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, GateError) as exc:
+        return "fail", [f"main {cls.folder}/{review_rel} cannot be read: {exc}"]
+    if ident["reviewer_id"] != author_id:
+        return "fail", [f"only the reviewer may amend a review: {review_rel} was filed by another account"]
+    if not REVIEW_AUTO_MERGE:
+        return "flag", ["claim reviews need owner review"]
+    merges: list[str] = []
+    count = _review_amendment_count(repo_root, f"{cls.folder}/{review_rel}", merges)
+    if merges:
+        return "fail", [
+            f"the history of {review_rel} on main holds a merge commit ({merges[0][:12]}), so its amendments cannot be "
+            "counted; the owner must look"
+        ]
+    if count >= REVIEW_MAX_AMENDMENTS:
+        return "fail", [
+            f"{review_rel} has already been amended {count} times; a review takes at most {REVIEW_MAX_AMENDMENTS} amendments"
+        ]
+    try:
+        claims_raw = (repo_root / cls.folder / "claims.yaml").read_bytes()
+        content = _main_content_sha(claims_raw)
+    except (OSError, GateError) as exc:
+        return "fail", [f"claims.yaml on main cannot be hashed ({exc})"]
+    if ident["claims_sha256"] != hashlib.sha256(claims_raw).hexdigest() or ident["claims_content_sha256"] != content:
+        return "fail", [
+            "the entry changed after the review: this review is of an older version of the claims, so it cannot be amended; "
+            "file a new review if a slot is free"
+        ]
+    return "ok", []
+
+
+def _amendment_identity_problems(old_text: str, new_text: str, *, label: str, pmcid: str, author_id: int) -> list[str]:
+    """What a review amendment may not change: the file's schema version, paper, both claims hashes and the reviewer."""
+    try:
+        old, new = extract_review_identity_stdlib(old_text), extract_review_identity_stdlib(new_text)
+    except GateError as exc:
+        return [f"{label} stdlib parser refused YAML: {exc}"]
+    problems: list[str] = []
+    if new["reviewer_id"] != author_id:
+        problems.append(f"only the reviewer may amend a review: {label} provenance.reviewer_id {new['reviewer_id']!r} is not the pull request author id {author_id}")
+    if new["paper_id"] != pmcid:
+        problems.append(f"{label} paper_id {new['paper_id']!r} must equal {pmcid!r}")
+    for key in ("paper_id", "reviewer", "reviewer_id", "claims_sha256", "claims_content_sha256"):
+        if new[key] != old[key]:
+            problems.append(f"an amendment cannot change {key}: {label} has {new[key]!r}, the landed review has {old[key]!r}")
+    old_schema, new_schema = _top_level_scalar(old_text, "schema_version"), _top_level_scalar(new_text, "schema_version")
+    if new_schema != old_schema:
+        problems.append(f"an amendment cannot change schema_version: {label} has {new_schema!r}, the landed review has {old_schema!r}")
+    return problems
+
+
+def _amendment_content_problems(
+    cls: FileClassification, raw_blobs: dict[str, bytes], repo_root: Path, author_id: int, bound_id: int | None,
+) -> tuple[list[str], bool]:
+    """Parse the amended review safely, hold it to the landed one, then run every check a new review passes."""
+    import yaml
+    from a4b.paper_check_v02 import _NoAliasLoader
+
+    review_rel = next(iter(cls.files_by_name))
+    raw = raw_blobs[review_rel]
+    try:
+        doc = yaml.load(raw.decode("utf-8"), Loader=_NoAliasLoader)
+        old_text = (repo_root / cls.folder / review_rel).read_text(encoding="utf-8")
+        old_doc = yaml.load(old_text, Loader=_NoAliasLoader)
+    except Exception as exc:
+        return [f"{review_rel}: YAML parse error ({type(exc).__name__}: {exc})"], False
+    if yaml_max_depth(doc) > MAX_YAML_DEPTH:
+        return [f"{review_rel}: YAML nesting depth exceeds {MAX_YAML_DEPTH}"], False
+    problems = _cross_check_review_identity(raw, doc, label=review_rel)
+    if problems:
+        return problems, False
+    problems = _amendment_identity_problems(old_text, raw.decode("utf-8"), label=review_rel, pmcid=cls.pmcid, author_id=author_id)
+    claims_raw = raw_blobs["claims.yaml"]
+    try:
+        content = _main_content_sha(claims_raw)
+    except GateError as exc:
+        problems.append(f"cannot check the claims hashes: {exc}")
+    else:
+        if doc["claims_sha256"] != hashlib.sha256(claims_raw).hexdigest() or doc["claims_content_sha256"] != content:
+            problems.append("the entry changed after the review: the claims hashes no longer match the claims.yaml on main")
+
+    def claim_ids(d: Any) -> set[str] | None:
+        verdicts = d.get("verdicts") if isinstance(d, dict) else None
+        if not isinstance(verdicts, list) or not all(isinstance(v, dict) and isinstance(v.get("claim_id"), str) for v in verdicts):
+            return None
+        return {v["claim_id"] for v in verdicts}
+
+    new_ids, old_ids = claim_ids(doc), claim_ids(old_doc)
+    if new_ids is None:
+        problems.append(f"{review_rel}: verdicts must be a list of mappings that each name a claim_id")
+    elif old_ids is not None and new_ids != old_ids:
+        problems.append(
+            f"an amendment cannot change the set of claim ids: added {sorted(new_ids - old_ids)}, removed {sorted(old_ids - new_ids)}"
+        )
+    if problems:
+        return problems, False
+    return _check_review_on_staged_copy(cls, raw_blobs, bound_id)
 
 
 def _check_review_on_staged_copy(
@@ -3096,6 +3268,17 @@ def run_check(
             return result(main_verdict, cls.pmcid, main_reasons, mode=cls.kind)
         main_review_flags = main_reasons if main_verdict == "flag" else []
 
+    if cls.kind == "review_amend":
+        amend_verdict, amend_reasons = _amendment_main_side(repo_root, cls, author_id)
+        if amend_verdict != "ok":
+            return result(amend_verdict, cls.pmcid, amend_reasons, mode=cls.kind)
+        main_verdict, main_reasons, review_bound_id = _review_main_side(
+            api, repo_root, cls, author_login, author_id, amend=True,
+        )
+        if main_verdict == "fail":
+            return result(main_verdict, cls.pmcid, main_reasons, mode=cls.kind)
+        main_review_flags = main_reasons if main_verdict == "flag" else []
+
     clone_url = remote_url or f"https://github.com/{api.repo}.git"
     raw_blobs, fetch_problems = fetch_and_verify_blobs(
         clone_url, pr_number, head_sha, cls, repo_root, allow_local_remote=allow_local_remote,
@@ -3132,6 +3315,13 @@ def run_check(
         review_problems, review_not_checked = _review_content_problems(
             cls, raw_blobs, author_login, author_id, review_bound_id
         )
+        if review_problems:
+            return result("fail", cls.pmcid, review_problems, mode=cls.kind, not_checked=review_not_checked)
+        claims_blob = raw_blobs["claims.yaml"]
+        checked_claims.append(f"{hashlib.sha256(claims_blob).hexdigest()}:{claims_content_sha256(claims_blob)}")
+
+    if cls.kind == "review_amend":
+        review_problems, review_not_checked = _amendment_content_problems(cls, raw_blobs, repo_root, author_id, review_bound_id)
         if review_problems:
             return result("fail", cls.pmcid, review_problems, mode=cls.kind, not_checked=review_not_checked)
         claims_blob = raw_blobs["claims.yaml"]
@@ -3327,7 +3517,7 @@ def run_check(
                 f"access_status changes from open_access_reuse to {paper_doc.get('access_status')!r} on a paper whose reviews store quotes; owner review"
             )
 
-    if cls.kind == "review_add":
+    if cls.kind in ("review_add", "review_amend"):
         if paper_doc.get("access_status") != "open_access_reuse" and not any("access_status" in r for r in main_review_flags):
             review_flag_reasons.append(
                 f"access_status is {paper_doc.get('access_status')!r}; only open_access_reuse papers take reviews"
@@ -3434,9 +3624,9 @@ def _verify_for_merge(
     changed_files_count = int(pr.get("changed_files") or 0)
     files = api.list_pr_files(pr_number)
     cls = classify_pr_files(files, changed_files_count, repo_root)
-    if cls.kind not in ("new", "edit", "new_with_data", "data_add", "data_edit", "reproduction_add", "review_add"):
+    if cls.kind not in ("new", "edit", "new_with_data", "data_add", "data_edit", "reproduction_add", "review_add", "review_amend"):
         raise GateError(f"merge refused: classification is {cls.kind!r} ({'; '.join(cls.reasons)})")
-    if event == "issue_comment" and cls.kind in ("new_with_data", "data_add", "reproduction_add", "review_add"):
+    if event == "issue_comment" and cls.kind in ("new_with_data", "data_add", "reproduction_add", "review_add", "review_amend"):
         raise GateError(f"merge refused: {cls.kind} is never merged from an issue_comment event")
     body_problems = check_body_rules(pr.get("body"), cls.pmcid)
     if body_problems:
@@ -3606,6 +3796,22 @@ def _verify_for_merge(
                 raise GateError(f"merge refused: duplicate contributor_id {author_id} across reproductions/")
         title = f"Add data reproduction for {cls.pmcid} by {author_login.lower()} (#{pr_number})"
         message = f"Automated trusted paper gate merge for {cls.pmcid} reproduction (PR #{pr_number})."
+    elif cls.kind == "review_amend":
+        review_rel = next(iter(cls.files_by_name))
+        amend_verdict, amend_reasons = _amendment_main_side(repo_root, cls, author_id)
+        if amend_verdict != "ok":
+            raise GateError(f"merge refused: {'; '.join(amend_reasons)}")
+        main_verdict, main_reasons, _ = _review_main_side(api, repo_root, cls, author_login, author_id, amend=True)
+        if main_verdict != "ok":
+            raise GateError(f"merge refused: {'; '.join(main_reasons)}")
+        r_probs = _amendment_identity_problems(
+            (repo_root / cls.folder / review_rel).read_text(encoding="utf-8"), raw_blobs[review_rel].decode("utf-8"),
+            label=review_rel, pmcid=cls.pmcid, author_id=author_id,
+        )
+        if r_probs:
+            raise GateError(f"merge refused: {'; '.join(r_probs)}")
+        title = f"Amend claim review for {cls.pmcid} by {author_login.lower()} (#{pr_number})"
+        message = f"Automated trusted paper gate merge for {cls.pmcid} claim review amendment (PR #{pr_number})."
     else:  # cls.kind == "review_add"
         review_rel = next(iter(cls.files_by_name))
         if Path(review_rel).stem != author_login.lower():

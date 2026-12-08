@@ -87,6 +87,9 @@ GITHUB_USERNAME_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$")
 GITHUB_LOGIN_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$")
 SAFE_ENTRY_REL_RE = re.compile(r"^papers/[A-Za-z0-9._/-]+$")
 SAFE_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,79}$")
+SAFE_REVIEW_FILE_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?\.yaml$")
+VERDICT_LABELS = {"agrees": "agrees", "different_form": "different form", "conflicts": "conflicts",
+                  "cannot_check": "cannot check"}
 DEMO_PAPER_IDS = {"PMC0000001"}
 MAP_PREVIEW_LINK_CAP = 200
 MAP_PREVIEW_PAPERS_PER_LINK = 2
@@ -1053,11 +1056,14 @@ _PROFILE_COUNT_FIELDS = (
     "points",
     "planted_checks",
     "planted_caught",
+    "review_shared_claims",
+    "review_agreed_claims",
     "checked",
     "agrees",
     "different_form",
     "overclaim",
     "conflicts",
+    "conflicts_reviews_differ",
     "cannot_check",
     "data_checked",
     "data_agreed",
@@ -1106,9 +1112,15 @@ def _validate_contributors_doc(doc: Any, repo_root: Path, label: str = "contribu
                 f"{label} contributors[{idx}].planted_caught ({prof['planted_caught']}) exceeds "
                 f"planted_checks ({prof['planted_checks']})"
             )
-        if prof["checked"] != prof["agrees"] + prof["different_form"] + prof["conflicts"]:
+        if prof["checked"] != prof["agrees"] + prof["different_form"] + prof["conflicts"] + prof["conflicts_reviews_differ"]:
             raise ValueError(
-                f"{label} contributors[{idx}].checked ({prof['checked']}) disagrees with agrees + different_form + conflicts"
+                f"{label} contributors[{idx}].checked ({prof['checked']}) disagrees with agrees + different_form + conflicts "
+                "+ conflicts_reviews_differ"
+            )
+        if prof["review_agreed_claims"] > prof["review_shared_claims"]:
+            raise ValueError(
+                f"{label} contributors[{idx}].review_agreed_claims ({prof['review_agreed_claims']}) exceeds "
+                f"review_shared_claims ({prof['review_shared_claims']})"
             )
         if prof["overclaim"] > prof["different_form"]:
             raise ValueError(
@@ -1125,6 +1137,50 @@ def _validate_contributors_doc(doc: Any, repo_root: Path, label: str = "contribu
                 raise ValueError(f"{label} contains demo paper {pid!r}, which must never reach the site")
             if entry["entry_rel"] is not None and _safe_entry_rel(entry["entry_rel"]) is None:
                 raise ValueError(f"{label} contains unsafe entry_rel {entry['entry_rel']!r}")
+    return doc
+
+
+def _validate_paper_reviews_doc(doc: Any, repo_root: Path, label: str = "reviews.json") -> dict[str, Any]:
+    validator = _sub_schema_validator(repo_root, "paperReviews")
+    errs = sorted(validator.iter_errors(doc), key=lambda err: list(err.absolute_path))
+    if errs:
+        first_err = errs[0]
+        loc = ".".join(str(p) for p in first_err.absolute_path) or "<root>"
+        raise ValueError(f"{label} failed paperReviews schema at {loc}: {first_err.message}")
+    _ensure_src_on_path(repo_root)
+    from a4b.reviews import SUPPORT_VERDICTS
+
+    seen: set[str] = set()
+    for idx, paper in enumerate(doc["papers"]):
+        pid = str(paper["paper_id"])
+        if pid in DEMO_PAPER_IDS or pid.startswith("PMC_DEMO"):
+            raise ValueError(f"{label} contains demo paper {pid!r}, which must never reach the site")
+        if pid in seen:
+            raise ValueError(f"{label} contains duplicate paper {pid!r}")
+        seen.add(pid)
+        paper_files = {r["file"] for r in paper["reviews"]}
+        for claim in paper["claims"]:
+            claim_files = [r["file"] for r in claim["reviews"]]
+            if len(set(claim_files)) != len(claim_files):
+                raise ValueError(
+                    f"{label} papers[{idx}] claim {claim['claim_id']!r} has more than one verdict from one review file"
+                )
+            if not set(claim_files) <= paper_files:
+                raise ValueError(
+                    f"{label} papers[{idx}] claim {claim['claim_id']!r} has a verdict from a file the paper's reviews "
+                    "do not list"
+                )
+            verdicts = {r["verdict"] for r in claim["reviews"]}
+            differ = bool(verdicts & set(SUPPORT_VERDICTS)) and "conflicts" in verdicts
+            if claim["reviews_differ"] != differ:
+                raise ValueError(
+                    f"{label} papers[{idx}] claim {claim['claim_id']!r}: reviews_differ is {claim['reviews_differ']} "
+                    "but its verdicts say otherwise"
+                )
+        if paper["claims_reviews_differ"] != sum(c["reviews_differ"] for c in paper["claims"]):
+            raise ValueError(
+                f"{label} papers[{idx}].claims_reviews_differ ({paper['claims_reviews_differ']}) disagrees with its claims"
+            )
     return doc
 
 
@@ -1435,6 +1491,18 @@ def load_checked_export(
         expected_files.add(contrib_fname)
         contributors_doc = _validate_contributors_doc(_load_json_strict(contrib_path), repo_root, contrib_fname)
 
+    paper_reviews: dict[str, dict[str, Any]] | None = None
+    if "reviews" in index_doc and index_doc["reviews"] is not None:
+        rev_fname = index_doc["reviews"]
+        if not isinstance(rev_fname, str) or not PLAIN_JSON_FILE_RE.fullmatch(rev_fname) or rev_fname == "index.json":
+            raise ValueError(f"index.json reviews {rev_fname!r} is not a safe plain .json filename")
+        rev_path = (export_dir / rev_fname).resolve()
+        if rev_path.parent != export_dir.resolve() or (export_dir / rev_fname).is_symlink():
+            raise ValueError(f"index.json reviews {rev_fname!r} must stay inside export_dir without symlinks")
+        expected_files.add(rev_fname)
+        rev_doc = _validate_paper_reviews_doc(_load_json_strict(rev_path), repo_root, rev_fname)
+        paper_reviews = {p["paper_id"]: p for p in rev_doc["papers"]}
+
     actual_json_files = {p.name for p in export_dir.glob("*.json")}
     unlisted = sorted(actual_json_files - expected_files)
     if unlisted:
@@ -1549,6 +1617,7 @@ def load_checked_export(
         "claims_map": claims_map_doc,
         "points": points_doc,
         "contributors": contributors_doc,
+        "paper_reviews": paper_reviews,
         "excluded_entries": excluded_entries,
         "observed_disease_edges": observed_edges,
         "counts": {
@@ -4486,15 +4555,18 @@ def _render_contributor_checks_box(profile: dict[str, Any] | None) -> str:
         return ""
     _ensure_src_on_path(Path(__file__).resolve().parents[1])
     from a4b.data_tables import AGREEMENT_MIN_CHECKS
-    from a4b.reviews import REVIEW_MIN_CHECKED
+    from a4b.reviews import REVIEW_AGREEMENT_MIN_SHARED, REVIEW_MIN_CHECKED
 
     checked = int(profile["checked"])
     conflicts = int(profile["conflicts"])
+    conflicts_differ = int(profile["conflicts_reviews_differ"])
     overclaim = int(profile["overclaim"])
     if int(profile["papers"]) == 0:
         claim_line = None
     elif checked >= REVIEW_MIN_CHECKED:
         claim_line = f"Claims checked by other agents: {checked}. Conflicts found: {conflicts}."
+        if conflicts_differ > 0:
+            claim_line += f" Not counted while the reviews differ: {conflicts_differ}."
         if overclaim > 0:
             claim_line += f" Stated more strongly than the paper: {overclaim}."
     else:
@@ -4504,6 +4576,10 @@ def _render_contributor_checks_box(profile: dict[str, Any] | None) -> str:
     planted = int(profile["planted_checks"])
     if planted > 0:
         lines.append(f"Planted checks caught: {int(profile['planted_caught'])} of {planted}.")
+    shared = int(profile["review_shared_claims"])
+    if shared >= REVIEW_AGREEMENT_MIN_SHARED:
+        agreed = int(profile["review_agreed_claims"])
+        lines.append(f"Agreement with the other review on shared claims: {agreed} of {shared} ({agreed / shared:.0%}).")
     data_comparable = int(profile["data_agreed"]) + int(profile["data_disagreed"])
     if data_comparable >= AGREEMENT_MIN_CHECKS:
         data_disagreed = int(profile["data_disagreed"])
@@ -4867,6 +4943,50 @@ def _render_contributor_body(
     """
 
 
+def _render_paper_reviews_cell(
+    reviews: dict[str, Any] | None,
+    *,
+    clean_repo: str,
+    contributor_slugs: dict[str, str] | None,
+) -> str:
+    """The Reviews cell of one paper row: how many counted reviews, how many claims they differ on, and, folded, each
+    claim with every review's verdict."""
+    if reviews is None:
+        return '<span class="muted">None counted</span>'
+    n_reviews = len(reviews["reviews"])
+    n_differ = int(reviews["claims_reviews_differ"])
+    differ_html = (
+        f' <span class="status-pill status-pending">Reviews differ on {n_differ:,} {_plural(n_differ, "claim")}</span>'
+        if n_differ
+        else ""
+    )
+    entry_rel = _safe_entry_rel(reviews.get("entry_rel"))
+    files: list[str] = []
+    for review in reviews["reviews"]:
+        name = review["file"]
+        if clean_repo and entry_rel and SAFE_REVIEW_FILE_RE.fullmatch(name):
+            href = f"https://github.com/{clean_repo}/blob/main/{entry_rel}/reviews/{name}"
+            files.append(f'<a href="{e(href)}" target="_blank" rel="noopener noreferrer">{e(name)}</a>')
+        else:
+            files.append(f'<span class="code-id">{e(name)}</span>')
+    items: list[str] = []
+    for claim in reviews["claims"]:
+        earlier = ' <span class="muted">(earlier claims)</span>' if not claim["current"] else ""
+        mark = ' <span class="status-pill status-pending">Reviews differ</span>' if claim["reviews_differ"] else ""
+        verdicts = "; ".join(
+            f"{_contributor_link_html(r['reviewer'], contributor_slugs, prefix='../')} "
+            f"{e(VERDICT_LABELS.get(r['verdict'], r['verdict']))}"
+            for r in claim["reviews"]
+        )
+        items.append(f'<li><span class="code-id">{e(claim["claim_id"])}</span>{earlier}{mark}: {verdicts}</li>')
+    return (
+        f'<details data-paper-reviews><summary>{n_reviews:,} {_plural(n_reviews, "review")}{differ_html}</summary>'
+        f'<p class="muted" style="margin:var(--s-1) 0 0 0;font-size:var(--text-sm);">Review files: {", ".join(files)}</p>'
+        f'<ul style="margin:var(--s-1) 0 0 0;padding-left:1.1em;font-size:var(--text-sm);">{"".join(items)}</ul>'
+        "</details>"
+    )
+
+
 def _render_papers_hero(export: dict[str, Any], site_url: str) -> str:
     c = export["counts"]
     n_p = int(c["papers_in_export"])
@@ -4901,6 +5021,7 @@ def _render_papers_body(
     )
     clean_repo = github_repo.strip() if GITHUB_REPO_RE.fullmatch((github_repo or "").strip()) else ""
     by_paper = papers_meta.get("by_paper", {}) if papers_meta else {}
+    reviews_by_paper = export.get("paper_reviews") or {}
     overall_depth = papers_meta.get("overall", {}).get("depth_counts") if papers_meta else None
     depth_summary_html = (
         f" &middot; {_depth_summary_text(overall_depth)}"
@@ -4959,6 +5080,9 @@ def _render_papers_body(
                 entry_html = '<span class="muted">Not stated</span>'
 
             depth = by_paper.get(pid, {}).get("depth", "Text")
+            reviews_html = _render_paper_reviews_cell(
+                reviews_by_paper.get(pid), clean_repo=clean_repo, contributor_slugs=contributor_slugs
+            )
             rows_html.append(
                 f"""<tr>
                   <td class="code-id"><strong>{pid_html}</strong>{retracted_html}</td>
@@ -4966,6 +5090,7 @@ def _render_papers_body(
                   <td>{journal_year_html}</td>
                   <td>{_render_depth_badge(depth)}</td>
                   <td>{int(p['claims_in_paper']):,}</td>
+                  <td>{reviews_html}</td>
                   <td>{contrib_html}</td>
                   <td class="code-id">{entry_html}</td>
                 </tr>"""
@@ -4985,6 +5110,7 @@ def _render_papers_body(
                 <th>Journal &amp; year</th>
                 <th>Depth</th>
                 <th>Claims</th>
+                <th>Reviews</th>
                 <th>Contributor</th>
                 <th>Entry</th>
               </tr>

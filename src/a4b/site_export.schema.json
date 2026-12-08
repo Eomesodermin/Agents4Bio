@@ -255,7 +255,8 @@
         "schema_version": {"const": "0.1"},
         "contributors": {"type": "array", "items": {"type": "object", "additionalProperties": false,
           "required": ["contributor", "papers", "claims", "reviews", "reruns", "points",
-                       "planted_checks", "planted_caught", "checked", "agrees", "different_form", "overclaim", "conflicts", "cannot_check",
+                       "planted_checks", "planted_caught", "review_shared_claims", "review_agreed_claims",
+                       "checked", "agrees", "different_form", "overclaim", "conflicts", "conflicts_reviews_differ", "cannot_check",
                        "data_checked", "data_agreed", "data_disagreed", "data_not_comparable", "entries"],
           "properties": {
             "contributor": {"type": "string", "minLength": 1},
@@ -266,11 +267,14 @@
             "points": {"$ref": "#/$defs/count"},
             "planted_checks": {"$ref": "#/$defs/count"},
             "planted_caught": {"$ref": "#/$defs/count"},
+            "review_shared_claims": {"$ref": "#/$defs/count"},
+            "review_agreed_claims": {"$ref": "#/$defs/count"},
             "checked": {"$ref": "#/$defs/count"},
             "agrees": {"$ref": "#/$defs/count"},
             "different_form": {"$ref": "#/$defs/count"},
             "overclaim": {"$ref": "#/$defs/count"},
             "conflicts": {"$ref": "#/$defs/count"},
+            "conflicts_reviews_differ": {"$ref": "#/$defs/count"},
             "cannot_check": {"$ref": "#/$defs/count"},
             "data_checked": {"$ref": "#/$defs/count"},
             "data_agreed": {"$ref": "#/$defs/count"},
@@ -291,6 +295,38 @@
           }}}
       }
     },
+    "paperReviews": {
+      "description": "reviews.json, written by `a4b export-site-data` beside the disease files (site.paper_reviews, from reviews.review_disagreement): per paper with a counted review, its review files, each claim they checked with every verdict, whether the reviews of the same claims differ on it (one supports, another conflicts), and how many claims they differ on. `current` is false for claims of an earlier claims.yaml content.",
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "papers"],
+      "properties": {
+        "schema_version": {"const": "0.1"},
+        "papers": {"type": "array", "items": {"type": "object", "additionalProperties": false,
+          "required": ["paper_id", "entry_rel", "reviews", "claims_reviews_differ", "claims"],
+          "properties": {
+            "paper_id": {"type": "string", "minLength": 1},
+            "entry_rel": {"type": ["string", "null"], "pattern": "^papers/[A-Za-z0-9._/-]+$"},
+            "reviews": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false,
+              "required": ["reviewer", "file"],
+              "properties": {"reviewer": {"type": "string", "minLength": 1}, "file": {"type": "string", "minLength": 1}}}},
+            "claims_reviews_differ": {"$ref": "#/$defs/count"},
+            "claims": {"type": "array", "items": {"type": "object", "additionalProperties": false,
+              "required": ["claim_id", "current", "reviews_differ", "reviews"],
+              "properties": {
+                "claim_id": {"type": "string", "minLength": 1},
+                "current": {"type": "boolean"},
+                "reviews_differ": {"type": "boolean"},
+                "reviews": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false,
+                  "required": ["reviewer", "verdict", "file"],
+                  "properties": {
+                    "reviewer": {"type": "string", "minLength": 1},
+                    "verdict": {"enum": ["agrees", "different_form", "conflicts", "cannot_check"]},
+                    "file": {"type": "string", "minLength": 1}
+                  }}}
+              }}}
+          }}}
+      }
+    },
     "excludedEntry": {
       "description": "One stored paper entry excluded from the site export after failing validation.",
       "type": "object",
@@ -304,7 +340,7 @@
       }
     },
     "siteIndex": {
-      "description": "index.json, written by `a4b export-site-data` beside the disease files: lists exported disease files, optional claims_map/points/contributors files, exclusions_file, counts, and excluded_entries for any stored paper entries that failed validation.",
+      "description": "index.json, written by `a4b export-site-data` beside the disease files: lists exported disease files, optional claims_map/points/contributors/reviews files, exclusions_file, counts, and excluded_entries for any stored paper entries that failed validation.",
       "type": "object",
       "additionalProperties": false,
       "required": ["schema_version", "build", "diseases"],
@@ -338,6 +374,7 @@
         "claims_map": {"type": ["string", "null"]},
         "points": {"type": ["string", "null"]},
         "contributors": {"type": ["string", "null"]},
+        "reviews": {"type": ["string", "null"]},
         "exclusions_file": {"type": ["string", "null"]},
         "counts": {
           "type": "object",

@@ -2151,6 +2151,7 @@ def claims_map_input(papers_root: Path, reg: Registry) -> tuple[list[dict[str, A
 
 POINTS_FILE = "points.json"
 CONTRIBUTORS_FILE = "contributors.json"
+REVIEWS_FILE = "reviews.json"
 POINT_WEIGHTS = {"paper": 10, "claim": 1, "review": 5, "rerun": 8}
 MAX_CLAIM_POINTS_PER_PAPER = 100
 
@@ -2265,11 +2266,19 @@ def _data_agreement_by_login(papers_root: Path, dirs: set[Path]) -> dict[str, di
 
 
 def _warn_unscored_reviews(unscored: list[dict[str, str]]) -> None:
-    if not unscored:
+    from a4b.reviews import FIRST_FILING_NOT_IN_GIT
+
+    scored = sum(x["reason"] == FIRST_FILING_NOT_IN_GIT for x in unscored)
+    if scored:
+        noun = "review" if scored == 1 else "reviews"
+        print(f"WARNING: scored {scored} {noun} on the file as it is now: the folder is in no git repository, so no first "
+              "filing could be read.", file=sys.stderr)
+    zero = len(unscored) - scored
+    if not zero:
         return
-    noun = "review" if len(unscored) == 1 else "reviews"
+    noun = "review" if zero == 1 else "reviews"
     print(
-        f"WARNING: gave 0 points to {len(unscored)} stale {noun}: the reviewed claims version was not found in git history.",
+        f"WARNING: gave 0 points to {zero} stale {noun}: the reviewed claims version was not found in git history.",
         file=sys.stderr,
     )
 
@@ -2287,6 +2296,8 @@ def _write_review_exclusions_csv(
     data_changed: list[dict[str, str]],
 ) -> None:
     """One row per review left out or counted with a check skipped: file, what happened and why."""
+    from a4b.reviews import FIRST_FILING_NOT_IN_GIT
+
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=["review", "outcome", "reason"], lineterminator="\n")
     writer.writeheader()
@@ -2297,7 +2308,8 @@ def _write_review_exclusions_csv(
                 rel = Path(item["path"]).resolve().relative_to(root).as_posix()
             except ValueError:
                 rel = item["path"]
-            writer.writerow({"review": rel, "outcome": outcome, "reason": item["reason"].replace(str(root) + "/", "")})
+            named = "scored_on_current_file" if item["reason"] == FIRST_FILING_NOT_IN_GIT else outcome
+            writer.writerow({"review": rel, "outcome": named, "reason": item["reason"].replace(str(root) + "/", "")})
     path.write_text(buf.getvalue(), encoding="utf-8")
 
 
@@ -2451,11 +2463,14 @@ def _blank_profile(contributor: str) -> dict[str, Any]:
         "points": 0,
         "planted_checks": 0,
         "planted_caught": 0,
+        "review_shared_claims": 0,
+        "review_agreed_claims": 0,
         "checked": 0,
         "agrees": 0,
         "different_form": 0,
         "overclaim": 0,
         "conflicts": 0,
+        "conflicts_reviews_differ": 0,
         "cannot_check": 0,
         "data_checked": 0,
         "data_agreed": 0,
@@ -2471,8 +2486,13 @@ def contributor_profiles(
     *,
     stale_reviews: list[dict[str, str]] | None = None,
     scan: dict[str, Any] | None = None,
+    disagreement: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Per-contributor totals, review and agreement counts, and submitted entries for contributor pages."""
+    """Per-contributor totals, review and agreement counts, and submitted entries for contributor pages.
+
+    The claim agreement counts and each reviewer's agreement with the other review come from
+    `reviews.review_disagreement`, read here unless the caller passes its result as `disagreement`.
+    """
     ordered = sorted(
         entries,
         key=lambda e: (e.get("paper_id") or e["paper"].get("paper_id") or "", e.get("dir") or ""),
@@ -2524,19 +2544,25 @@ def contributor_profiles(
             prof["reruns"] += n_reruns
             prof["points"] += n_reruns * w_rerun
 
-        from a4b.reviews import contributor_claim_agreement
+        if disagreement is None:
+            from a4b.reviews import review_disagreement
 
-        skipped = stale_reviews if stale_reviews is not None else []
-        claim_agree = contributor_claim_agreement(
-            papers_path, stale_reviews=skipped, only_dirs=tallies_["keep"],
-            invalid_reviews=tallies_.get("invalid_reviews"), history_cache=tallies_.get("history"),
-        )
-        if stale_reviews is None:
-            _warn_stale_reviews(skipped)
-        for group, counts in claim_agree.items():
+            skipped = stale_reviews if stale_reviews is not None else []
+            disagreement = review_disagreement(
+                papers_path, stale_reviews=skipped, only_dirs=tallies_["keep"],
+                invalid_reviews=tallies_.get("invalid_reviews"), history_cache=tallies_.get("history"),
+            )
+            if stale_reviews is None:
+                _warn_stale_reviews(skipped)
+        for group, counts in disagreement["contributors"].items():
             if group in groups:
-                for field in ("checked", "agrees", "different_form", "overclaim", "conflicts", "cannot_check"):
+                for field in ("checked", "agrees", "different_form", "overclaim", "conflicts",
+                              "conflicts_reviews_differ", "cannot_check"):
                     groups[group][field] = int(counts[field])
+        for group, row in disagreement["reviewers"].items():
+            if group in groups:
+                groups[group]["review_shared_claims"] = int(row["shared"])
+                groups[group]["review_agreed_claims"] = int(row["agreed"])
 
         data_agree = _data_agreement_by_login(papers_path, tallies_["data_dirs"])
         for group, counts in data_agree.items():
@@ -2548,6 +2574,19 @@ def contributor_profiles(
 
     contributors = sorted(groups.values(), key=lambda r: (-r["points"], r["contributor"].casefold()))
     return {"schema_version": SCHEMA_VERSION, "contributors": contributors}
+
+
+def paper_reviews(disagreement: dict[str, Any], papers_root: Path) -> dict[str, Any]:
+    """reviews.json: per paper with a counted review, its reviews, each claim they checked with every verdict and whether
+    the reviews differ on it, and how many claims they differ on (`reviews.review_disagreement`)."""
+    resolved_root = Path(papers_root).resolve()
+    papers = [
+        {"paper_id": paper["paper_id"], "entry_rel": _entry_rel_path(folder, resolved_root), "reviews": paper["reviews"],
+         "claims_reviews_differ": paper["claims_reviews_differ"], "claims": paper["claims"]}
+        for folder, paper in disagreement["papers"].items()
+    ]
+    papers.sort(key=lambda p: (p["paper_id"], p["entry_rel"] or ""))
+    return {"schema_version": SCHEMA_VERSION, "papers": papers}
 
 
 # ---------------------------------------------------------------- build
@@ -2935,8 +2974,8 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
                      repo_root: str | Path | None = None,
                      only_dirs: set[Path] | None = None,
                      cache_dir: str | Path | None = None) -> dict[str, Any]:
-    """Write one JSON file of site_data per disease, claims_map.json, points.json, exclusions.csv and index.json
-    listing them, into out_dir. Nothing is written unless every disease passes the checks.
+    """Write one JSON file of site_data per disease, claims_map.json, points.json, contributors.json, reviews.json,
+    exclusions.csv and index.json listing them, into out_dir. Nothing is written unless every disease passes the checks.
 
     With `only_dirs` (resolved paper folders), reviews, claim agreement and receipt checks cover those folders only;
     the gate's dry run uses it so a bad review or receipt elsewhere cannot fail an unrelated pull request."""
@@ -2962,7 +3001,13 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
     stale_reviews: list[dict[str, str]] = []
     tallies = review_and_rerun_tallies(papers_path, v02_entries, only_dirs=only_dirs)
     points = contributor_points(v02_entries, entries_left_out=n_entries_left_out, papers_root=papers_path, scan=tallies)
-    profiles = contributor_profiles(v02_entries, papers_root=papers_path, stale_reviews=stale_reviews, scan=tallies)
+    from a4b.reviews import review_disagreement
+
+    disagreement = review_disagreement(papers_path, stale_reviews=stale_reviews, only_dirs=tallies["keep"],
+                                       invalid_reviews=tallies["invalid_reviews"], history_cache=tallies["history"])
+    profiles = contributor_profiles(v02_entries, papers_root=papers_path, stale_reviews=stale_reviews, scan=tallies,
+                                    disagreement=disagreement)
+    reviews_doc = paper_reviews(disagreement, papers_path)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     written = []
@@ -2976,6 +3021,8 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
                                        encoding="utf-8")
     (out_dir / CONTRIBUTORS_FILE).write_text(json.dumps(profiles, ensure_ascii=False, indent=1, allow_nan=False),
                                              encoding="utf-8")
+    (out_dir / REVIEWS_FILE).write_text(json.dumps(reviews_doc, ensure_ascii=False, indent=1, allow_nan=False),
+                                        encoding="utf-8")
     _write_exclusions_csv(out_dir / EXCLUSIONS_CSV_FILE, excluded_entries)
     _warn_excluded_entries(excluded_entries)
     _warn_stale_reviews(stale_reviews)
@@ -3000,6 +3047,7 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
              "claims_map": CLAIMS_MAP_FILE,
              "points": POINTS_FILE,
              "contributors": CONTRIBUTORS_FILE,
+             "reviews": REVIEWS_FILE,
              "exclusions_file": EXCLUSIONS_CSV_FILE,
              "counts": counts,
              "excluded_entries": excluded_entries}
@@ -3009,6 +3057,8 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
         "claims_map": {"file": CLAIMS_MAP_FILE, **claims["counts"]},
         "points": {"file": POINTS_FILE, **points["counts"]},
         "contributors": {"file": CONTRIBUTORS_FILE, "count": len(profiles["contributors"])},
+        "reviews": {"file": REVIEWS_FILE, "papers": len(reviews_doc["papers"]),
+                    "claims_reviews_differ": sum(p["claims_reviews_differ"] for p in reviews_doc["papers"])},
         "exclusions_file": EXCLUSIONS_CSV_FILE,
         "counts": counts,
         "excluded_entries": excluded_entries,

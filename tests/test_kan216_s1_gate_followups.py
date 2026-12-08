@@ -158,7 +158,9 @@ def test_a_shallow_clone_without_stale_reviews_still_reads(tmp_path: Path) -> No
     _land_conflicts_review(repo, pulls, BOB)
     clone = tmp_path / "shallow"
     subprocess.run(["git", "clone", "-q", "--depth", "1", f"file://{repo}", str(clone)], check=True, capture_output=True)
-    assert reviews.review_tally(clone / "papers")["bob-reviewer"]["reviews"] == 1
+    unscored: list[dict[str, str]] = []
+    assert reviews.review_tally(clone / "papers", stale_reviews=unscored) == {}
+    assert [u["reason"] for u in unscored] == [reviews.FIRST_FILING_UNREADABLE]
 
 
 def test_a_broken_git_link_above_a_symlinked_folder_is_a_broken_checkout_not_a_plain_folder(tmp_path: Path) -> None:

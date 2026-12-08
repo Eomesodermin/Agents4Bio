@@ -280,7 +280,7 @@ def test_review_path_attacks_are_refused(tmp_path: Path) -> None:
 def test_modified_deleted_or_renamed_review_is_flagged_never_merged(tmp_path: Path) -> None:
     repo, pulls = _main_repo(tmp_path)
     _merge_review_to_main(repo, pulls, BOB)
-    for status in ("modified", "removed", "changed", "copied"):
+    for status in ("removed", "changed", "copied"):
         cls = _classify(repo, [_file("reviews/bob-reviewer.yaml", status)])
         assert cls.kind == "flag" and any("append-only" in r or "owner" in r for r in cls.reasons), (status, cls)
     renamed = _file("reviews/dave-reviewer.yaml", "renamed", previous_filename=f"{FOLDER}/reviews/bob-reviewer.yaml")
@@ -294,12 +294,13 @@ def test_modified_deleted_or_renamed_review_is_flagged_never_merged(tmp_path: Pa
     assert _classify(repo, [cross_folder]).kind == "fail"
 
 
-def test_modified_review_pull_request_is_flagged_by_the_gate_and_refused_at_merge(tmp_path: Path) -> None:
+def test_modified_review_pull_request_is_flagged_by_the_gate_and_refused_at_merge(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(gate, "REVIEW_AUTO_MERGE", False)
     repo, pulls = _main_repo(tmp_path)
     _merge_review_to_main(repo, pulls, BOB)
     api, remote, head = _open_review_pr(tmp_path, repo, pulls, BOB, raw=_review_bytes(repo / FOLDER, BOB, model="other"), status="modified")
     assert _summary(_check(api, repo, remote, head))["verdict"] == "flag"
-    with pytest.raises(gate.GateError, match="classification is 'flag'"):
+    with pytest.raises(gate.GateError, match="owner review"):
         _merge(api, repo, remote, head)
 
 
