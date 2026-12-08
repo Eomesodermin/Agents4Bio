@@ -141,7 +141,7 @@ def test_about_page_has_no_em_or_double_dashes(built_polish_site: Path) -> None:
 def test_join_page_controls_and_full_procedure_markdown_xss_safe(built_polish_site: Path) -> None:
     home_html = (built_polish_site / "index.html").read_text(encoding="utf-8")
     assert ">Copy prompt</button>" in home_html
-    assert "Paste into an AI chat (ChatGPT, Claude, Antigravity, Cursor, etc.) that can access your computer." in home_html
+    assert "Paste into a coding agent (Claude Code, Codex, Cursor, Antigravity). One-time setup (WSL2 on Windows)." in home_html
     assert 'href="join/index.html#agent-setup">See the setup guide</a>' in home_html
 
     join_html = (built_polish_site / "join" / "index.html").read_text(encoding="utf-8")

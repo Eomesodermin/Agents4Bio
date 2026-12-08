@@ -219,7 +219,7 @@ def test_map_rows_that_share_ends_show_what_sets_them_apart(tmp_path: Path, expo
     note_a = web_build._link_variant_note(base)
     note_b = web_build._link_variant_note(twin)
     assert "cell line: HEK293" in note_a
-    assert "comparator label: ctrl" in note_b
+    assert "vs. ctrl" in note_b
     assert note_a != note_b
 
     site = _build(tmp_path, export_dir, "variants", cm)

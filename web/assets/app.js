@@ -1027,40 +1027,252 @@
     var cmapEmptyEl = cmapRoot.querySelector('[data-cmap-empty]');
     var cmapRows = Array.prototype.slice.call(cmapRoot.querySelectorAll('[data-cmap-link]'));
     var cmapTabs = Array.prototype.slice.call(cmapRoot.querySelectorAll('[data-cmap-tab]'));
+    var cmapDynamic = cmapRoot.querySelector('[data-cmap-dynamic]');
+    var linksSrc = cmapRoot.getAttribute('data-links-src') || '';
+    var htmlLinksTruncated = cmapRoot.getAttribute('data-links-truncated') === '1';
+    var htmlIndexedLinksAttr = Number(cmapRoot.getAttribute('data-indexed-links'));
+    var htmlIndexedLinks = (isFinite(htmlIndexedLinksAttr) && htmlIndexedLinksAttr > 0) ? Math.floor(htmlIndexedLinksAttr) : 0;
+    var papersHrefAttr = cmapEmptyEl ? (cmapEmptyEl.getAttribute('data-papers-href') || '../papers/index.html') : '../papers/index.html';
+    var downloadHrefAttr = cmapEmptyEl ? (cmapEmptyEl.getAttribute('data-download-href') || '#map-download') : '#map-download';
+    var fullLinksData = null;
+    var fullLinksLoading = false;
+    var fullLinksFailed = false;
+    var dynamicRenderLimit = 200;
     var activeKind = 'all';
 
-    function renderCmapEmptyNotice(shown) {
+    function pluralWord(n, singular) {
+      return n === 1 ? singular : singular + 's';
+    }
+
+    function mkEl(tag, cls, text) {
+      var el = document.createElement(tag);
+      if (cls) el.className = cls;
+      if (text !== undefined && text !== null) el.textContent = String(text);
+      return el;
+    }
+
+    function linkMatchesKind(rec, kind) {
+      if (kind === 'all') return true;
+      if (kind === 'edge') return rec.st === 'edge';
+      if (kind === 'claim') return rec.st === 'claim';
+      if (kind === 'undirected') return rec.u === 1;
+      return true;
+    }
+
+    function getIndexCounts(fallbackTotal) {
+      var meta = (fullLinksData && fullLinksData.meta && typeof fullLinksData.meta === 'object') ? fullLinksData.meta : null;
+      var loadedLen = (fullLinksData && Array.isArray(fullLinksData.links)) ? fullLinksData.links.length : 0;
+      var total = (meta && typeof meta.total_links === 'number' && isFinite(meta.total_links) && meta.total_links >= 0)
+        ? Math.floor(meta.total_links)
+        : (loadedLen || fallbackTotal);
+      var indexed = (meta && typeof meta.indexed_links === 'number' && isFinite(meta.indexed_links) && meta.indexed_links >= 0)
+        ? Math.floor(meta.indexed_links)
+        : (loadedLen || htmlIndexedLinks || fallbackTotal);
+      var truncated = meta ? (meta.truncated === true) : htmlLinksTruncated;
+      if (truncated && indexed >= total && loadedLen > 0 && loadedLen < total) {
+        indexed = loadedLen;
+      }
+      return { total: total, indexed: indexed, truncated: truncated };
+    }
+
+    function appendEmptyMapLinks(container) {
+      var papersLink = document.createElement('a');
+      papersLink.href = papersHrefAttr;
+      papersLink.textContent = 'Browse all papers \u2192';
+      container.appendChild(papersLink);
+      container.appendChild(document.createTextNode(' or download '));
+      var dlLink = document.createElement('a');
+      dlLink.href = downloadHrefAttr;
+      dlLink.className = 'code-id';
+      dlLink.textContent = 'a4b_map.sqlite';
+      container.appendChild(dlLink);
+      container.appendChild(document.createTextNode(' above.'));
+    }
+
+    function buildSearchText(rec) {
+      var isEdge = rec.st === 'edge';
+      var isUndir = rec.u === 1;
+      var statusText = isEdge
+        ? ('+ edge (' + rec.np + ' ' + pluralWord(rec.np, 'paper') + ', 2+ independent)')
+        : 'single-paper claim';
+      var dirText = '';
+      if (!rec.da) {
+        dirText = 'x directions disagree';
+      } else if (rec.d === 'increase') {
+        dirText = '+ increase';
+      } else if (rec.d === 'decrease') {
+        dirText = '- decrease';
+      } else if (rec.d === 'null') {
+        dirText = '0 no change';
+      } else {
+        dirText = String(rec.d || '').replace(/_/g, ' ');
+      }
+      var bits = [
+        rec.s,
+        rec.sk,
+        rec.t,
+        rec.tk,
+        rec.p,
+        rec.ctx,
+        rec.var,
+        statusText,
+        isUndir ? 'association (no direction)' : '',
+        dirText,
+        rec.np + ' ' + pluralWord(rec.np, 'paper') + ', ' + rec.nc + ' ' + pluralWord(rec.nc, 'claim'),
+        rec.rule ? ('independence rule: ' + rec.rule) : 'independence rule:'
+      ];
+      if (Array.isArray(rec.pids)) {
+        for (var i = 0; i < rec.pids.length; i++) bits.push(rec.pids[i]);
+      }
+      if (Array.isArray(rec.papers)) {
+        for (var j = 0; j < rec.papers.length; j++) {
+          var p = rec.papers[j];
+          bits.push(p.id || '');
+          if (p.y !== null && p.y !== undefined) bits.push('(' + p.y + ')');
+          if (Array.isArray(p.ds) && p.ds.length) {
+            bits.push('datasets: ' + p.ds.join(', '));
+          } else {
+            bits.push('no dataset id in this entry');
+          }
+          if (Array.isArray(p.c)) {
+            for (var k = 0; k < p.c.length; k++) bits.push((p.c[k] || []).join(' '));
+          }
+        }
+      }
+      return bits.join(' ').toLowerCase();
+    }
+
+    function buildDynamicRow(rec) {
+      var isEdge = rec.st === 'edge';
+      var isUndir = rec.u === 1;
+      var details = mkEl('details', 'claim-link-row ' + (isEdge ? 'is-edge' : 'is-claim'));
+      details.setAttribute('data-cmap-status', rec.st || 'claim');
+      details.setAttribute('data-cmap-undirected', isUndir ? '1' : '0');
+
+      var summary = document.createElement('summary');
+      var main = mkEl('span', 'claim-link-main');
+      main.appendChild(mkEl('strong', '', rec.s));
+      if (rec.sk) main.appendChild(mkEl('span', 'code-id muted', ' (' + rec.sk + ')'));
+      main.appendChild(mkEl('span', 'claim-link-verb', (rec.dir ? '\u2192 ' : '\u2194 ') + rec.p));
+      main.appendChild(mkEl('strong', '', rec.t));
+      if (rec.tk) main.appendChild(mkEl('span', 'code-id muted', ' (' + rec.tk + ')'));
+      if (rec.var) main.appendChild(mkEl('span', 'claim-link-variant muted', rec.var));
+      summary.appendChild(main);
+
+      var meta = mkEl('span', 'claim-link-meta');
+      if (isEdge) {
+        meta.appendChild(mkEl('span', 'status-pill status-passed', '+ Edge (' + rec.np + ' ' + pluralWord(rec.np, 'paper') + ', 2+ independent)'));
+      } else {
+        meta.appendChild(mkEl('span', 'claim-kind-single', 'Single-paper claim'));
+      }
+      meta.appendChild(mkEl('span', '', '\u00b7'));
+      if (isUndir) {
+        meta.appendChild(mkEl('span', 'obs-tag', 'association (no direction)'));
+        meta.appendChild(mkEl('span', '', '\u00b7'));
+      }
+      if (!rec.da) {
+        meta.appendChild(mkEl('span', 'status-pill status-refused', 'x Directions disagree'));
+      } else if (rec.d === 'increase') {
+        var inc = mkEl('span', '', '+ increase');
+        inc.style.color = 'var(--pos-fg)';
+        meta.appendChild(inc);
+      } else if (rec.d === 'decrease') {
+        var dec = mkEl('span', '', '- decrease');
+        dec.style.color = 'var(--neg-fg)';
+        meta.appendChild(dec);
+      } else if (rec.d === 'null') {
+        meta.appendChild(mkEl('span', 'muted', '0 no change'));
+      } else {
+        meta.appendChild(mkEl('span', 'muted', String(rec.d || '').replace(/_/g, ' ')));
+      }
+      meta.appendChild(mkEl('span', '', '\u00b7'));
+      meta.appendChild(mkEl('span', '', rec.np + ' ' + pluralWord(rec.np, 'paper') + ', ' + rec.nc + ' ' + pluralWord(rec.nc, 'claim')));
+      summary.appendChild(meta);
+      details.appendChild(summary);
+
+      var detailBox = mkEl('div', 'claim-link-detail');
+      detailBox.appendChild(mkEl('div', 'muted', (rec.ctx || '') + ' \u00b7 Independence rule: ' + (rec.rule || '')));
+      (rec.papers || []).forEach(function (p) {
+        var pb = mkEl('div', 'claim-paper-block');
+        var hdr = document.createElement('div');
+        hdr.appendChild(mkEl('strong', 'code-id', p.id));
+        if (p.y !== null && p.y !== undefined) hdr.appendChild(document.createTextNode(' (' + p.y + ')'));
+        hdr.appendChild(document.createTextNode(' \u00b7 '));
+        var dsTxt = 'no dataset ID in this entry';
+        if (Array.isArray(p.ds) && p.ds.length) {
+          dsTxt = 'datasets: ' + p.ds.join(', ');
+          if (p.more_ds > 0) dsTxt += ' (+' + p.more_ds.toLocaleString() + ' more, see SQLite map)';
+        }
+        hdr.appendChild(mkEl('span', 'code-id muted', dsTxt));
+        pb.appendChild(hdr);
+
+        var ul = mkEl('ul', 'claim-sublist');
+        (p.c || []).forEach(function (cl) {
+          var li = document.createElement('li');
+          li.appendChild(mkEl('span', 'code-id', cl[0]));
+          li.appendChild(document.createTextNode(': ' + cl[1] + ' \u00b7 '));
+          li.appendChild(mkEl('strong', '', cl[2]));
+          li.appendChild(document.createTextNode(' \u00b7 '));
+          li.appendChild(mkEl('span', 'muted', cl[3]));
+          ul.appendChild(li);
+        });
+        if (p.more_c > 0) {
+          ul.appendChild(mkEl('li', 'muted', '+ ' + p.more_c.toLocaleString() + ' more ' + pluralWord(p.more_c, 'claim') + ' in SQLite map / Papers'));
+        }
+        pb.appendChild(ul);
+        detailBox.appendChild(pb);
+      });
+      if (rec.more_p > 0) {
+        var moreDiv = mkEl('div', 'claim-paper-more muted');
+        moreDiv.appendChild(document.createTextNode('+ ' + rec.more_p.toLocaleString() + ' more papers ('));
+        var dlA = document.createElement('a');
+        dlA.href = downloadHrefAttr;
+        dlA.textContent = 'SQLite map';
+        moreDiv.appendChild(dlA);
+        moreDiv.appendChild(document.createTextNode(' \u00b7 '));
+        var pA = document.createElement('a');
+        pA.href = papersHrefAttr;
+        pA.textContent = 'Papers';
+        moreDiv.appendChild(pA);
+        moreDiv.appendChild(document.createTextNode(')'));
+        detailBox.appendChild(moreDiv);
+      }
+      details.appendChild(detailBox);
+      return details;
+    }
+
+    function renderCmapEmptyNotice(shown, searchedFull) {
       if (!cmapEmptyEl) return;
-      if (shown > 0 || cmapRows.length === 0) {
+      var hasStatic = cmapRows.length > 0;
+      if (shown > 0 || (!hasStatic && !searchedFull)) {
         cmapEmptyEl.hidden = true;
         return;
       }
       var totalLinks = Number(cmapEmptyEl.getAttribute('data-total-links')) || cmapRows.length;
       var previewCap = Number(cmapEmptyEl.getAttribute('data-preview-cap')) || cmapRows.length;
-      var papersHref = cmapEmptyEl.getAttribute('data-papers-href') || '../papers/index.html';
-      var downloadHref = cmapEmptyEl.getAttribute('data-download-href') || '#map-download';
-
       while (cmapEmptyEl.firstChild) cmapEmptyEl.removeChild(cmapEmptyEl.firstChild);
-      if (totalLinks > previewCap) {
+
+      if (searchedFull) {
+        var counts = getIndexCounts(totalLinks);
+        if (counts.truncated) {
+          cmapEmptyEl.appendChild(
+            document.createTextNode(
+              'No matching links in the first ' + counts.indexed.toLocaleString() + ' of ' + counts.total.toLocaleString() + ' links. '
+            )
+          );
+          appendEmptyMapLinks(cmapEmptyEl);
+        } else {
+          cmapEmptyEl.appendChild(
+            document.createTextNode('No matching links across all ' + counts.indexed.toLocaleString() + ' indexed links.')
+          );
+        }
+      } else if (totalLinks > previewCap) {
         cmapEmptyEl.appendChild(
           document.createTextNode(
             'No match in the ' + previewCap + '-link preview (' + totalLinks.toLocaleString() + ' total links). '
           )
         );
-        var papersLink = document.createElement('a');
-        papersLink.href = papersHref;
-        papersLink.textContent = 'Browse all papers \u2192';
-        cmapEmptyEl.appendChild(papersLink);
-
-        cmapEmptyEl.appendChild(document.createTextNode(' or download '));
-
-        var dlLink = document.createElement('a');
-        dlLink.href = downloadHref;
-        dlLink.className = 'code-id';
-        dlLink.textContent = 'a4b_map.sqlite';
-        cmapEmptyEl.appendChild(dlLink);
-
-        cmapEmptyEl.appendChild(document.createTextNode(' above.'));
+        appendEmptyMapLinks(cmapEmptyEl);
       } else {
         cmapEmptyEl.appendChild(
           document.createTextNode('No matching links in the ' + previewCap + ' shown links.')
@@ -1069,8 +1281,91 @@
       cmapEmptyEl.hidden = false;
     }
 
+    function ensureFullLinksLoaded() {
+      if (!linksSrc || fullLinksData || fullLinksLoading || fullLinksFailed) {
+        return;
+      }
+      if (typeof fetch !== 'function') {
+        fullLinksFailed = true;
+        return;
+      }
+      fullLinksLoading = true;
+      fetch(linksSrc)
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          fullLinksLoading = false;
+          if (!data || !Array.isArray(data.links)) {
+            fullLinksFailed = true;
+            syncClaimsMap();
+            return;
+          }
+          data.links.forEach(function (rec) {
+            rec._hay = buildSearchText(rec);
+          });
+          fullLinksData = data;
+          syncClaimsMap();
+        })
+        .catch(function () {
+          fullLinksLoading = false;
+          fullLinksFailed = true;
+          syncClaimsMap();
+        });
+    }
+
     function syncClaimsMap() {
-      var q = cmapFilterInput ? (cmapFilterInput.value || '').trim().toLowerCase() : '';
+      var qRaw = cmapFilterInput ? (cmapFilterInput.value || '').trim() : '';
+      var q = qRaw.toLowerCase();
+      var useFull = !!(fullLinksData && cmapDynamic && (q !== '' || activeKind !== 'all'));
+
+      if ((q !== '' || activeKind !== 'all') && linksSrc && !fullLinksData && !fullLinksFailed) {
+        ensureFullLinksLoaded();
+      }
+
+      if (useFull) {
+        cmapRows.forEach(function (row) { row.hidden = true; });
+        while (cmapDynamic.firstChild) cmapDynamic.removeChild(cmapDynamic.firstChild);
+        var matches = [];
+        var allLinks = fullLinksData.links;
+        for (var i = 0; i < allLinks.length; i++) {
+          var rec = allLinks[i];
+          if (!linkMatchesKind(rec, activeKind)) continue;
+          if (q && rec._hay.indexOf(q) < 0) continue;
+          matches.push(rec);
+        }
+        var showN = Math.min(matches.length, dynamicRenderLimit);
+        for (var j = 0; j < showN; j++) {
+          cmapDynamic.appendChild(buildDynamicRow(matches[j]));
+        }
+        if (matches.length > showN) {
+          var moreBtn = mkEl('button', 'btn-secondary-sm', 'Show ' + Math.min(200, matches.length - showN) + ' more matching links (' + (matches.length - showN).toLocaleString() + ' remaining)');
+          moreBtn.setAttribute('type', 'button');
+          moreBtn.style.marginTop = 'var(--s-2)';
+          moreBtn.addEventListener('click', function () {
+            dynamicRenderLimit += 200;
+            syncClaimsMap();
+          });
+          cmapDynamic.appendChild(moreBtn);
+        }
+        cmapDynamic.hidden = false;
+        if (cmapCountEl) {
+          var counts = getIndexCounts(allLinks.length);
+          if (counts.truncated) {
+            cmapCountEl.textContent = showN.toLocaleString() + ' of ' + matches.length.toLocaleString() + ' matching links (searched first ' + counts.indexed.toLocaleString() + ' of ' + counts.total.toLocaleString() + ' links)';
+          } else {
+            cmapCountEl.textContent = showN.toLocaleString() + ' of ' + matches.length.toLocaleString() + ' matching links (' + counts.total.toLocaleString() + ' total in map)';
+          }
+        }
+        renderCmapEmptyNotice(matches.length, true);
+        return;
+      }
+
+      if (cmapDynamic) {
+        cmapDynamic.hidden = true;
+        while (cmapDynamic.firstChild) cmapDynamic.removeChild(cmapDynamic.firstChild);
+      }
       var shown = 0;
       cmapRows.forEach(function (row) {
         var st = row.getAttribute('data-cmap-status') || 'claim';
@@ -1085,13 +1380,32 @@
         if (visible) shown++;
       });
       if (cmapCountEl) {
-        cmapCountEl.textContent = shown + ' of ' + cmapRows.length + ' links shown';
+        var totalMeta = cmapEmptyEl ? Number(cmapEmptyEl.getAttribute('data-total-links')) || cmapRows.length : cmapRows.length;
+        if (linksSrc && fullLinksFailed) {
+          if (q === '' && activeKind === 'all') {
+            cmapCountEl.textContent = shown + ' of ' + cmapRows.length + ' preview links shown (full index unavailable; filter searches preview only)';
+          } else {
+            cmapCountEl.textContent = shown + ' of ' + cmapRows.length + ' preview links shown (full index unavailable; searched ' + cmapRows.length + '-link preview only)';
+          }
+        } else if (q === '' && activeKind === 'all' && linksSrc && totalMeta > cmapRows.length) {
+          var clearCounts = getIndexCounts(totalMeta);
+          if (clearCounts.truncated) {
+            cmapCountEl.textContent = shown + ' of ' + cmapRows.length + ' preview links shown (filter searches first ' + clearCounts.indexed.toLocaleString() + ' of ' + clearCounts.total.toLocaleString() + ' links)';
+          } else {
+            cmapCountEl.textContent = shown + ' of ' + cmapRows.length + ' preview links shown (filter searches all ' + totalMeta.toLocaleString() + ')';
+          }
+        } else if ((q !== '' || activeKind !== 'all') && linksSrc && fullLinksLoading) {
+          cmapCountEl.textContent = shown + ' of ' + cmapRows.length + ' preview links shown (loading full index...)';
+        } else {
+          cmapCountEl.textContent = shown + ' of ' + cmapRows.length + ' links shown';
+        }
       }
-      renderCmapEmptyNotice(shown);
+      renderCmapEmptyNotice(shown, false);
     }
 
     cmapTabs.forEach(function (btn) {
       btn.addEventListener('click', function () {
+        dynamicRenderLimit = 200;
         activeKind = btn.getAttribute('data-cmap-tab') || 'all';
         cmapTabs.forEach(function (b) {
           b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
@@ -1101,19 +1415,31 @@
     });
 
     if (cmapFilterInput) {
-      cmapFilterInput.addEventListener('input', syncClaimsMap);
+      cmapFilterInput.addEventListener('input', function () {
+        dynamicRenderLimit = 200;
+        syncClaimsMap();
+      });
     }
 
     cmapRoot.querySelectorAll('[data-cmap-node-label]').forEach(function (nd) {
       nd.addEventListener('click', function () {
         var label = nd.getAttribute('data-cmap-node-label') || '';
         if (cmapFilterInput) {
+          dynamicRenderLimit = 200;
           cmapFilterInput.value = label;
           syncClaimsMap();
           cmapFilterInput.focus();
         }
       });
     });
+
+    if (cmapFilterInput && typeof URLSearchParams === 'function') {
+      var urlQ = new URLSearchParams(window.location.search || '').get('q');
+      if (urlQ && urlQ.trim()) {
+        cmapFilterInput.value = urlQ.trim();
+        syncClaimsMap();
+      }
+    }
   }
 
   // 8. KAN-221 Real-Paper Walkthrough Choreography (scroll-driven + tap/click, DOM-only)

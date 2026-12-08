@@ -268,3 +268,12 @@ def test_removed_folder_fails_in_verify_and_copy(tmp_path: Path) -> None:
 
 def test_workflow_states_it_is_advisory() -> None:
     assert WORKFLOW.read_text().startswith("# Advisory only")
+
+
+def test_ci_tests_step_emits_error_annotations_on_failure() -> None:
+    ci = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+    step = ci["jobs"]["tests"]["steps"][-1]
+    script = step.get("run", "")
+    assert "pytest" in script and "-n auto" in script
+    assert "::error" in script
+    assert "sys.exit(rc)" in script

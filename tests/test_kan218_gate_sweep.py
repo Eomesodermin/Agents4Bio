@@ -109,6 +109,7 @@ class FakeSweepAPI:
         files_by_pr: dict[int, list[dict[str, Any]]] | None = None,
         active_runs: Any = None,
         dispatch_runs: Any = None,
+        sweep_runs: Any = None,
         error_prs: dict[int, Exception] | None = None,
     ) -> None:
         self.prs = prs or []
@@ -116,6 +117,7 @@ class FakeSweepAPI:
         self.files_by_pr = files_by_pr or {}
         self.active_runs = [] if active_runs is None else active_runs
         self.dispatch_runs = [] if dispatch_runs is None else dispatch_runs
+        self.sweep_runs = [] if sweep_runs is None else sweep_runs
         self.error_prs = error_prs or {}
         self.dispatched: list[tuple[int, str, str]] = []
         self.dispatched_authors: list[str] = []
@@ -141,6 +143,9 @@ class FakeSweepAPI:
 
     def list_dispatch_workflow_runs(self, since: datetime) -> Any:
         return self.dispatch_runs
+
+    def list_sweep_runs(self) -> Any:
+        return list(self.sweep_runs)
 
     def dispatch_paper_gate(
         self, pr_number: int, head_sha: str, body_hash: str = "", ref: str = "main", author_key: str = ""
@@ -975,6 +980,15 @@ def test_dispatch_payload_carries_validated_author_key(monkeypatch: pytest.Monke
 
 def test_sweep_main_exits_nonzero_when_a_pr_errors(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
     """S23: per-PR errors are isolated but still fail the step."""
+    fake = FakeSweepAPI(prs=[_pr(1, SHA_1)], error_prs={1: sweep.SweepError("boom")})
+    monkeypatch.setattr(sweep, "SweepGitHubAPI", lambda repo, token=None: fake)
+    assert sweep.main(["--repo", "Harlan144/Agents4Bio", "--dry-run"]) == 1
+    assert "boom" in capsys.readouterr().out
+
+
+def test_sweep_main_handles_github_run_id_env(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    """Regression: FakeSweepAPI supports list_sweep_runs when GITHUB_RUN_ID is set on GitHub Actions."""
+    monkeypatch.setenv("GITHUB_RUN_ID", "48085955805")
     fake = FakeSweepAPI(prs=[_pr(1, SHA_1)], error_prs={1: sweep.SweepError("boom")})
     monkeypatch.setattr(sweep, "SweepGitHubAPI", lambda repo, token=None: fake)
     assert sweep.main(["--repo", "Harlan144/Agents4Bio", "--dry-run"]) == 1

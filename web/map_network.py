@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import collections
 import heapq
+import json
 import math
 from typing import Any
 
@@ -11,6 +12,12 @@ MAP_NETWORK_SCHEMA_VERSION = 1
 MAP_NETWORK_MAX_NODES = 1500
 MAP_NETWORK_MAX_LINKS = 4000
 MAP_NETWORK_SAMPLE_PAPERS = 3
+MAP_SEARCH_INDEX_CAP = 20000
+MAP_SEARCH_PAPERS_PER_LINK = 10
+MAP_SEARCH_DATASETS_PER_PAPER = 3
+MAP_SEARCH_CLAIMS_PER_PAPER = 5
+MAP_NETWORK_MAX_BYTES = 20_000_000
+MAP_LINKS_MAX_BYTES = 50_000_000
 
 _GOLDEN_ANGLE = math.pi * (3.0 - math.sqrt(5.0))
 _DIR_CODES = {
@@ -358,6 +365,7 @@ def build_map_network_payload(
             },
             "nodes": [],
             "links": [],
+            "papers": [],
         }
 
     selected_ids = _select_connected_nodes(connected_ids, nodes_by_id, deg_full, edge_nodes, raw_links, max_nodes)
@@ -478,6 +486,22 @@ def build_map_network_payload(
             ]
         )
 
+    paper_nodes: dict[str, set[int]] = {}
+    for lk in raw_links:
+        u = idx_by_id.get(str(lk["source"]))
+        v = idx_by_id.get(str(lk["target"]))
+        if u is None and v is None:
+            continue
+        for p in lk.get("papers") or []:
+            pid = str(p.get("paper_id") or "")
+            if pid:
+                pset = paper_nodes.setdefault(pid, set())
+                if u is not None:
+                    pset.add(u)
+                if v is not None:
+                    pset.add(v)
+    paper_rows = [[pid, sorted(paper_nodes[pid])] for pid in sorted(paper_nodes)]
+
     return {
         "v": MAP_NETWORK_SCHEMA_VERSION,
         "meta": {
@@ -492,4 +516,316 @@ def build_map_network_payload(
         },
         "nodes": node_rows,
         "links": link_rows,
+        "papers": paper_rows,
     }
+
+
+def build_map_links_payload(
+    claims_map: dict[str, Any],
+    *,
+    format_context: Any,
+    format_variant: Any,
+    ind_rules: dict[str, str],
+    sort_key_fn: Any,
+    max_links: int = MAP_SEARCH_INDEX_CAP,
+) -> dict[str, Any]:
+    """Build compact JSON payload of all claims-map links (up to `max_links`) for full client-side search."""
+    if max_links <= 0:
+        raise ValueError("max_links must be positive")
+    raw_nodes = claims_map.get("nodes") or []
+    raw_links = claims_map.get("links") or []
+    nodes_by_id = {str(nd["id"]): nd for nd in raw_nodes}
+
+    ordered = sorted(raw_links, key=lambda lk: sort_key_fn(lk, nodes_by_id))
+    selected = ordered[:max_links]
+
+    pair_counts: dict[tuple[str, str, str], int] = {}
+    for lk in selected:
+        pk = (str(lk["source"]), str(lk.get("predicate_family") or ""), str(lk["target"]))
+        pair_counts[pk] = pair_counts.get(pk, 0) + 1
+
+    rows: list[dict[str, Any]] = []
+    for lk in selected:
+        src = nodes_by_id[str(lk["source"])]
+        tgt = nodes_by_id[str(lk["target"])]
+        directed = bool(lk.get("directed"))
+        agree = bool(lk.get("directions_agree", True))
+        dirs = lk.get("directions") or []
+        d0 = str(dirs[0]) if agree and dirs else ""
+        pk = (str(lk["source"]), str(lk.get("predicate_family") or ""), str(lk["target"]))
+        var_txt = str(format_variant(lk)) if pair_counts[pk] > 1 else ""
+
+        papers_all = lk.get("papers") or []
+        paper_items: list[dict[str, Any]] = []
+        for p in papers_all[:MAP_SEARCH_PAPERS_PER_LINK]:
+            ds_all = [str(x) for x in (p.get("dataset_ids") or [])]
+            cl_all = p.get("claims") or []
+            cl_items = [
+                [
+                    str(cl.get("claim_id") or ""),
+                    str(cl.get("predicate_label") or ""),
+                    str(cl.get("direction_label") or ""),
+                    str(cl.get("significance_label") or ""),
+                ]
+                for cl in cl_all[:MAP_SEARCH_CLAIMS_PER_PAPER]
+            ]
+            paper_items.append(
+                {
+                    "id": str(p.get("paper_id") or ""),
+                    "y": p.get("year"),
+                    "ds": ds_all[:MAP_SEARCH_DATASETS_PER_PAPER],
+                    "more_ds": max(0, len(ds_all) - MAP_SEARCH_DATASETS_PER_PAPER),
+                    "c": cl_items,
+                    "more_c": max(0, len(cl_all) - MAP_SEARCH_CLAIMS_PER_PAPER),
+                }
+            )
+
+        rec: dict[str, Any] = {
+            "s": str(src.get("label") or ""),
+            "sk": str(src.get("key") or "") if src.get("has_registry_id") else "",
+            "t": str(tgt.get("label") or ""),
+            "tk": str(tgt.get("key") or "") if tgt.get("has_registry_id") else "",
+            "p": str(lk.get("predicate_family_label") or lk.get("predicate_family") or ""),
+            "dir": directed,
+            "st": "edge" if lk.get("status") == "edge" else "claim",
+            "u": 0 if directed else 1,
+            "da": agree,
+            "d": d0,
+            "np": int(lk.get("n_papers") or 0),
+            "nc": int(lk.get("n_claims") or 0),
+            "ctx": str(format_context(lk.get("context") or {})),
+            "var": var_txt,
+            "rule": str(ind_rules.get(str(lk.get("independence_rule") or ""), lk.get("independence_rule") or "")),
+            "papers": paper_items,
+            "more_p": max(0, len(papers_all) - MAP_SEARCH_PAPERS_PER_LINK),
+        }
+        if len(papers_all) > MAP_SEARCH_PAPERS_PER_LINK:
+            rec["pids"] = [str(p.get("paper_id") or "") for p in papers_all if p.get("paper_id")]
+        rows.append(rec)
+
+    return {
+        "v": MAP_NETWORK_SCHEMA_VERSION,
+        "meta": {
+            "total_links": len(raw_links),
+            "indexed_links": len(rows),
+            "truncated": len(raw_links) > max_links,
+        },
+        "links": rows,
+    }
+
+
+def _is_int(val: Any) -> bool:
+    return isinstance(val, int) and not isinstance(val, bool)
+
+
+def _is_finite_num(val: Any) -> bool:
+    return isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(val)
+
+
+def _check_exact_keys(obj: Any, expected: set[str], label: str) -> None:
+    if not isinstance(obj, dict):
+        raise ValueError(f"{label} must be an object")
+    got = set(obj.keys())
+    if got != expected:
+        missing = sorted(expected - got)
+        extra = sorted(got - expected)
+        raise ValueError(f"{label} keys mismatch (missing={missing}, extra={extra})")
+
+
+def _check_serialized_size(payload: Any, max_bytes: int, label: str) -> bytes:
+    if not _is_int(max_bytes) or max_bytes <= 0:
+        raise ValueError(f"{label} max_bytes must be positive")
+    raw = json.dumps(
+        payload,
+        ensure_ascii=False,
+        separators=(",", ":"),
+        allow_nan=False,
+    ).encode("utf-8")
+    if len(raw) > max_bytes:
+        raise ValueError(f"{label} exceeds max_bytes ({len(raw)} > {max_bytes})")
+    return raw
+
+
+def validate_map_network_payload(
+    payload: Any,
+    *,
+    max_bytes: int = MAP_NETWORK_MAX_BYTES,
+) -> None:
+    """Validate `map/graph.json` schema, types, bounds, node index ranges, and byte size."""
+    _check_exact_keys(payload, {"v", "meta", "nodes", "links", "papers"}, "map/graph.json")
+    if not _is_int(payload["v"]) or payload["v"] != MAP_NETWORK_SCHEMA_VERSION:
+        raise ValueError(f"map/graph.json unsupported version: {payload['v']!r}")
+
+    meta = payload["meta"]
+    meta_int_keys = {
+        "total_nodes",
+        "total_links",
+        "shown_nodes",
+        "shown_links",
+        "components",
+        "multi_paper_nodes",
+        "edges_2plus",
+    }
+    _check_exact_keys(meta, meta_int_keys | {"truncated"}, "map/graph.json meta")
+    for k in meta_int_keys:
+        if not _is_int(meta[k]) or meta[k] < 0:
+            raise ValueError(f"map/graph.json meta[{k!r}] must be a non-negative int")
+    if not isinstance(meta["truncated"], bool):
+        raise ValueError("map/graph.json meta['truncated'] must be bool")
+
+    nodes = payload["nodes"]
+    links = payload["links"]
+    papers = payload["papers"]
+    if not isinstance(nodes, list) or not isinstance(links, list) or not isinstance(papers, list):
+        raise ValueError("map/graph.json nodes, links, and papers must be lists")
+    if meta["shown_nodes"] != len(nodes) or meta["shown_links"] != len(links):
+        raise ValueError("map/graph.json meta counts do not match nodes/links length")
+
+    n_nodes = len(nodes)
+    for i, row in enumerate(nodes):
+        if not isinstance(row, list) or len(row) != 11:
+            raise ValueError(f"map/graph.json nodes[{i}] must be a 11-element list")
+        if not _is_int(row[0]) or row[0] != i:
+            raise ValueError(f"map/graph.json nodes[{i}][0] must equal {i}")
+        if not isinstance(row[1], str) or not isinstance(row[2], str) or not isinstance(row[3], str):
+            raise ValueError(f"map/graph.json nodes[{i}] label/kind/key must be strings")
+        if not _is_int(row[4]) or row[4] not in (0, 1):
+            raise ValueError(f"map/graph.json nodes[{i}][4] must be 0 or 1")
+        for idx in (5, 6, 7, 8):
+            if not _is_int(row[idx]) or row[idx] < 0:
+                raise ValueError(f"map/graph.json nodes[{i}][{idx}] must be non-negative int")
+        if not _is_finite_num(row[9]) or not _is_finite_num(row[10]):
+            raise ValueError(f"map/graph.json nodes[{i}] coordinates must be finite numbers")
+
+    for i, row in enumerate(links):
+        if not isinstance(row, list) or len(row) != 11:
+            raise ValueError(f"map/graph.json links[{i}] must be a 11-element list")
+        for end_col in (0, 1):
+            if not _is_int(row[end_col]) or not (0 <= row[end_col] < n_nodes):
+                raise ValueError(f"map/graph.json links[{i}][{end_col}] node index out of range")
+        if not _is_int(row[2]) or row[2] not in (0, 1):
+            raise ValueError(f"map/graph.json links[{i}][2] status must be 0 or 1")
+        if not _is_int(row[3]) or row[3] not in (0, 1):
+            raise ValueError(f"map/graph.json links[{i}][3] directed must be 0 or 1")
+        if not _is_int(row[4]) or row[4] not in (0, 1, 2, 3):
+            raise ValueError(f"map/graph.json links[{i}][4] direction code must be 0..3")
+        if not _is_int(row[5]) or row[5] not in (0, 1):
+            raise ValueError(f"map/graph.json links[{i}][5] agree must be 0 or 1")
+        for cnt_col in (6, 7):
+            if not _is_int(row[cnt_col]) or row[cnt_col] < 0:
+                raise ValueError(f"map/graph.json links[{i}][{cnt_col}] must be non-negative int")
+        if not isinstance(row[8], str):
+            raise ValueError(f"map/graph.json links[{i}][8] predicate must be str")
+        if not isinstance(row[9], str) or row[9] not in ("datasets", "papers"):
+            raise ValueError(f"map/graph.json links[{i}][9] invalid rule: {row[9]!r}")
+        if not isinstance(row[10], list) or not all(isinstance(p, str) for p in row[10]):
+            raise ValueError(f"map/graph.json links[{i}][10] sample_papers must be list[str]")
+
+    for i, row in enumerate(papers):
+        if not isinstance(row, list) or len(row) != 2:
+            raise ValueError(f"map/graph.json papers[{i}] must be a 2-element list")
+        if not isinstance(row[0], str) or not row[0]:
+            raise ValueError(f"map/graph.json papers[{i}][0] must be non-empty str")
+        if not isinstance(row[1], list) or not row[1]:
+            raise ValueError(f"map/graph.json papers[{i}][1] must be non-empty list[int]")
+        for nidx in row[1]:
+            if not _is_int(nidx) or not (0 <= nidx < n_nodes):
+                raise ValueError(f"map/graph.json papers[{i}][1] node index {nidx!r} out of range")
+
+    _check_serialized_size(payload, max_bytes, "map/graph.json")
+
+
+_LINK_ROW_REQUIRED_KEYS = {
+    "s",
+    "sk",
+    "t",
+    "tk",
+    "p",
+    "dir",
+    "st",
+    "u",
+    "da",
+    "d",
+    "np",
+    "nc",
+    "ctx",
+    "var",
+    "rule",
+    "papers",
+    "more_p",
+}
+_LINK_ROW_ALLOWED_KEYS = _LINK_ROW_REQUIRED_KEYS | {"pids"}
+_LINK_PAPER_KEYS = {"id", "y", "ds", "more_ds", "c", "more_c"}
+
+
+def validate_map_links_payload(
+    payload: Any,
+    *,
+    max_bytes: int = MAP_LINKS_MAX_BYTES,
+) -> None:
+    """Validate `map/links.json` schema, types, row shapes, bounds, and byte size."""
+    _check_exact_keys(payload, {"v", "meta", "links"}, "map/links.json")
+    if not _is_int(payload["v"]) or payload["v"] != MAP_NETWORK_SCHEMA_VERSION:
+        raise ValueError(f"map/links.json unsupported version: {payload['v']!r}")
+
+    meta = payload["meta"]
+    _check_exact_keys(meta, {"total_links", "indexed_links", "truncated"}, "map/links.json meta")
+    if not _is_int(meta["total_links"]) or meta["total_links"] < 0:
+        raise ValueError("map/links.json meta['total_links'] must be non-negative int")
+    if not _is_int(meta["indexed_links"]) or meta["indexed_links"] < 0:
+        raise ValueError("map/links.json meta['indexed_links'] must be non-negative int")
+    if not isinstance(meta["truncated"], bool):
+        raise ValueError("map/links.json meta['truncated'] must be bool")
+
+    links = payload["links"]
+    if not isinstance(links, list):
+        raise ValueError("map/links.json links must be a list")
+    if meta["indexed_links"] != len(links):
+        raise ValueError("map/links.json meta['indexed_links'] does not match links length")
+
+    for i, rec in enumerate(links):
+        if not isinstance(rec, dict):
+            raise ValueError(f"map/links.json links[{i}] must be an object")
+        got = set(rec.keys())
+        missing = sorted(_LINK_ROW_REQUIRED_KEYS - got)
+        extra = sorted(got - _LINK_ROW_ALLOWED_KEYS)
+        if missing or extra:
+            raise ValueError(f"map/links.json links[{i}] keys mismatch (missing={missing}, extra={extra})")
+        for sk in ("s", "sk", "t", "tk", "p", "d", "ctx", "var", "rule"):
+            if not isinstance(rec[sk], str):
+                raise ValueError(f"map/links.json links[{i}][{sk!r}] must be str")
+        if not isinstance(rec["dir"], bool) or not isinstance(rec["da"], bool):
+            raise ValueError(f"map/links.json links[{i}] dir/da must be bool")
+        if rec["st"] not in ("edge", "claim"):
+            raise ValueError(f"map/links.json links[{i}]['st'] invalid: {rec['st']!r}")
+        if not _is_int(rec["u"]) or rec["u"] not in (0, 1):
+            raise ValueError(f"map/links.json links[{i}]['u'] must be 0 or 1")
+        for ik in ("np", "nc", "more_p"):
+            if not _is_int(rec[ik]) or rec[ik] < 0:
+                raise ValueError(f"map/links.json links[{i}][{ik!r}] must be non-negative int")
+        papers = rec["papers"]
+        if not isinstance(papers, list) or len(papers) > MAP_SEARCH_PAPERS_PER_LINK:
+            raise ValueError(f"map/links.json links[{i}]['papers'] must be a bounded list")
+        for j, pap in enumerate(papers):
+            _check_exact_keys(pap, _LINK_PAPER_KEYS, f"map/links.json links[{i}].papers[{j}]")
+            if not isinstance(pap["id"], str):
+                raise ValueError(f"map/links.json links[{i}].papers[{j}]['id'] must be str")
+            if pap["y"] is not None and not _is_int(pap["y"]):
+                raise ValueError(f"map/links.json links[{i}].papers[{j}]['y'] must be int or None")
+            if not isinstance(pap["ds"], list) or len(pap["ds"]) > MAP_SEARCH_DATASETS_PER_PAPER or not all(isinstance(x, str) for x in pap["ds"]):
+                raise ValueError(f"map/links.json links[{i}].papers[{j}]['ds'] must be bounded list[str]")
+            for pik in ("more_ds", "more_c"):
+                if not _is_int(pap[pik]) or pap[pik] < 0:
+                    raise ValueError(f"map/links.json links[{i}].papers[{j}][{pik!r}] must be non-negative int")
+            claims = pap["c"]
+            if not isinstance(claims, list) or len(claims) > MAP_SEARCH_CLAIMS_PER_PAPER:
+                raise ValueError(f"map/links.json links[{i}].papers[{j}]['c'] must be bounded list")
+            for k, cl in enumerate(claims):
+                if not isinstance(cl, list) or len(cl) != 4 or not all(isinstance(x, str) for x in cl):
+                    raise ValueError(f"map/links.json links[{i}].papers[{j}].c[{k}] must be 4-str list")
+        if "pids" in rec:
+            pids = rec["pids"]
+            if not isinstance(pids, list) or not all(isinstance(x, str) for x in pids):
+                raise ValueError(f"map/links.json links[{i}]['pids'] must be list[str]")
+
+    _check_serialized_size(payload, max_bytes, "map/links.json")

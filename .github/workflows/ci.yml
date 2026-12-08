@@ -51,7 +51,28 @@ jobs:
           else
             a4b fetch-registry-index --repo "$GH_REPO"
           fi
-      - run: python -m pytest tests -q -p no:cacheprovider -n auto
+      - name: Run test suite
+        run: |
+          python - -m pytest tests -q -p no:cacheprovider -n auto --tb=short <<'PY'
+          import subprocess, sys
+          proc = subprocess.Popen([sys.executable, *sys.argv[1:]], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+          failures, tail = [], []
+          assert proc.stdout is not None
+          for line in proc.stdout:
+              sys.stdout.write(line)
+              sys.stdout.flush()
+              s = line.strip()
+              if s:
+                  tail = (tail + [s])[-10:]
+                  if s.startswith(("FAILED ", "ERROR ")):
+                      failures.append(s)
+          rc = proc.wait()
+          if rc != 0:
+              for msg in (failures or tail)[:10]:
+                  esc = msg.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+                  print(f"::error title=pytest failure::{esc}")
+              sys.exit(rc)
+          PY
 
   leak-guard:
     if: github.event_name == 'pull_request'

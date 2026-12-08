@@ -92,6 +92,7 @@ VERDICT_LABELS = {"agrees": "agrees", "different_form": "different form", "confl
                   "cannot_check": "cannot check"}
 DEMO_PAPER_IDS = {"PMC0000001"}
 MAP_PREVIEW_LINK_CAP = 200
+MAP_SEARCH_INDEX_CAP = 20000
 MAP_PREVIEW_PAPERS_PER_LINK = 2
 MAP_PREVIEW_CLAIMS_PER_PAPER = 2
 MAP_PREVIEW_DATASETS_PER_PAPER = 3
@@ -660,7 +661,7 @@ def _render_join_box(
         setup_suffix = x_suffix
     paste_hint = (
         '<p class="join-paste-hint">'
-        "Paste into an AI chat (ChatGPT, Claude, Antigravity, Cursor, etc.) that can access your computer."
+        "Paste into a coding agent (Claude Code, Codex, Cursor, Antigravity). One-time setup (WSL2 on Windows)."
         f"{setup_suffix}</p>"
     )
     if not include_controls:
@@ -1680,21 +1681,68 @@ def _is_observational_link(lk: dict[str, Any]) -> bool:
     return not bool(lk["directed"])
 
 
-def _format_context_summary(ctx: dict[str, Any]) -> str:
+_COMMON_TAXON_LABELS = {
+    "NCBITaxon:9606": "human",
+    "NCBITaxon:10090": "mouse",
+    "NCBITaxon:10116": "rat",
+    "NCBITaxon:4896": "S. pombe",
+    "NCBITaxon:4932": "S. cerevisiae",
+    "NCBITaxon:7227": "D. melanogaster",
+    "NCBITaxon:6239": "C. elegans",
+    "NCBITaxon:7955": "zebrafish",
+    "NCBITaxon:562": "E. coli",
+}
+
+
+def _resolve_ctx_label(val: Any, labels: dict[str, str] | None = None) -> str:
+    s = str(val or "").strip()
+    if not s:
+        return ""
+    if s.startswith("UNRESOLVED:"):
+        raw = s.split(":", 1)[1].strip()
+        return f"{raw} (unresolved)" if raw else "(unresolved)"
+    if s in _COMMON_TAXON_LABELS:
+        return _COMMON_TAXON_LABELS[s]
+    if labels and s in labels:
+        return labels[s]
+    return s
+
+
+def _format_model_perturbation(item: Any, labels: dict[str, str] | None = None) -> str:
+    if isinstance(item, (list, tuple)):
+        action = str(item[0] if len(item) > 0 and item[0] is not None else "").replace("_", " ").strip()
+        entity = _resolve_ctx_label(item[1] if len(item) > 1 else "", labels)
+        detail = str(item[2] if len(item) > 2 and item[2] is not None else "").strip()
+        head = " ".join(part for part in (entity, action) if part)
+        return f"{head} ({detail})" if head and detail else (head or detail)
+    return _resolve_ctx_label(item, labels)
+
+
+def _format_context_summary(ctx: dict[str, Any], labels: dict[str, str] | None = None) -> str:
     parts: list[str] = []
     for key, label in (
         ("disease", "disease"),
         ("anatomy", "anatomy"),
         ("cell_type", "cell type"),
         ("cell_line", "cell line"),
-        ("model", "model"),
-        ("taxon", "taxon"),
+        ("model", ""),
+        ("taxon", ""),
+        ("host_taxon", "host"),
     ):
         val = ctx.get(key)
-        if isinstance(val, list) and val:
-            parts.append(f"{label}: {', '.join(str(x) for x in val)}")
-        elif isinstance(val, str) and val:
-            parts.append(f"{label}: {val}")
+        if key == "model" and isinstance(val, list) and val:
+            formatted = [p for p in (_format_model_perturbation(x, labels) for x in val) if p]
+            if formatted:
+                parts.append(", ".join(formatted))
+        elif isinstance(val, list) and val:
+            items = [p for p in (_resolve_ctx_label(x, labels) for x in val) if p]
+            if items:
+                txt = ", ".join(items)
+                parts.append(f"{label}: {txt}" if label else txt)
+        elif isinstance(val, str) and val.strip():
+            txt = _resolve_ctx_label(val, labels)
+            if txt:
+                parts.append(f"{label}: {txt}" if label else txt)
     return " \u00b7 ".join(parts) if parts else "context: general"
 
 
@@ -1738,11 +1786,143 @@ def _multi_paper_clause(n_edges: int) -> str:
     return f"{n_edges:,} multi-paper {_plural(n_edges, 'edge')}" if n_edges > 0 else ""
 
 
+def _parse_pipeline_json(val: Any) -> Any:
+    """Decode JSON strings emitted by the claim-key pipeline without parsing contributor free text."""
+    if not isinstance(val, str):
+        return val
+    s = val.strip()
+    if not s.startswith(("{", "[")):
+        return val
+    try:
+        return json.loads(s)
+    except (ValueError, RecursionError):
+        return val
+
+
+def _extract_entity_label(obj: Any, labels: dict[str, str] | None = None) -> str:
+    if not isinstance(obj, dict):
+        return _resolve_ctx_label(obj, labels)
+    if "entity" in obj and isinstance(obj["entity"], dict) and not (obj.get("label") or obj.get("id")):
+        return _extract_entity_label(obj["entity"], labels)
+    eid = str(obj.get("id") or "").strip()
+    if eid:
+        resolved = _resolve_ctx_label(eid, labels)
+        if resolved != eid or not obj.get("label"):
+            return resolved
+    return _resolve_ctx_label(obj.get("label") or eid or "", labels)
+
+
+def _format_quantity(qty: Any) -> str:
+    if isinstance(qty, dict):
+        if qty.get("label"):
+            return str(qty["label"]).strip()
+        unit = str(qty.get("unit") or "").strip()
+        qmin = qty.get("min")
+        qmax = qty.get("max")
+        if qmin is not None and qmax is not None:
+            return f"{qmin}-{qmax} {unit}".strip()
+        val = qty.get("value")
+        if val is not None and val != "":
+            return f"{val} {unit}".strip()
+        return unit
+    return str(qty).strip() if qty is not None else ""
+
+
+def _format_time(qty: Any) -> str:
+    q = _format_quantity(qty)
+    return f"at {q}" if q else ""
+
+
+def _format_form(form: Any) -> str:
+    if not isinstance(form, dict):
+        return str(form).strip() if form is not None else ""
+    bits: list[str] = []
+    mods = form.get("modifications")
+    if isinstance(mods, list):
+        for mod in mods:
+            if not isinstance(mod, dict):
+                continue
+            mtype = str(mod.get("type") or "").replace("_", " ").strip()
+            res = str(mod.get("residue") or "").strip()
+            pos = mod.get("position")
+            site = f"{res}{pos}" if res and pos is not None else (res or (str(pos) if pos is not None else ""))
+            mtxt = " ".join(x for x in (mtype, site) if x)
+            if mtxt:
+                bits.append(mtxt)
+    iso = str(form.get("isoform") or "").strip()
+    if iso:
+        bits.append(iso)
+    if form.get("relative_to_total"):
+        bits.append("relative to total")
+    return ", ".join(bits)
+
+
+def _format_entity_details(
+    ent: dict[str, Any],
+    labels: dict[str, str] | None = None,
+    *,
+    include_description: bool = True,
+) -> list[str]:
+    bits: list[str] = []
+    if ent.get("form"):
+        form_txt = _format_form(ent["form"])
+        if form_txt:
+            bits.append(form_txt)
+    if ent.get("taxon"):
+        taxon_txt = _resolve_ctx_label(ent["taxon"], labels)
+        if taxon_txt:
+            bits.append(taxon_txt)
+    if ent.get("unit"):
+        unit_txt = str(ent["unit"]).strip()
+        if unit_txt:
+            bits.append(f"unit: {unit_txt}")
+    if include_description and ent.get("description"):
+        desc_txt = str(ent["description"]).strip()
+        if desc_txt:
+            bits.append(desc_txt)
+    return bits
+
+
+def _format_participant_label(
+    obj: Any,
+    labels: dict[str, str] | None = None,
+    *,
+    include_treatment_action: bool = True,
+) -> str:
+    if not isinstance(obj, dict):
+        return _resolve_ctx_label(obj, labels)
+    if "action" in obj:
+        action = str(obj.get("action") or "").replace("_", " ").strip()
+        ent = obj.get("entity")
+        ent_lbl = _extract_entity_label(ent, labels)
+        if action and (include_treatment_action or action != "treatment") and ent_lbl:
+            head = f"{action} of {ent_lbl}"
+        else:
+            head = ent_lbl or action
+        extras: list[str] = []
+        if obj.get("dose"):
+            dose_txt = _format_quantity(obj["dose"])
+            if dose_txt:
+                extras.append(dose_txt)
+        if obj.get("time"):
+            time_txt = _format_time(obj["time"])
+            if time_txt:
+                extras.append(time_txt)
+        if obj.get("detail") is not None and str(obj["detail"]).strip():
+            extras.append(str(obj["detail"]).strip())
+        if isinstance(ent, dict):
+            extras += _format_entity_details(ent, labels, include_description=False)
+        return f"{head} ({', '.join(extras)})" if head and extras else (head or ", ".join(extras))
+    head = _extract_entity_label(obj, labels)
+    extras = _format_entity_details(obj, labels, include_description=False)
+    return f"{head} ({', '.join(extras)})" if head and extras else (head or ", ".join(extras))
+
+
 def _flatten_leaves(obj: Any, prefix: str = "") -> list[str]:
     if isinstance(obj, dict):
         out: list[str] = []
         for k in sorted(obj):
-            if k == "node":
+            if k in ("node", "description"):
                 continue
             out += _flatten_leaves(obj[k], str(k) if not prefix else f"{prefix} {k}")
         return out
@@ -1756,16 +1936,103 @@ def _flatten_leaves(obj: Any, prefix: str = "") -> list[str]:
     return [f"{prefix}: {obj}" if prefix else str(obj)]
 
 
-def _link_variant_note(lk: dict[str, Any]) -> str:
+def _format_end_qualifiers(end_obj: Any, labels: dict[str, str] | None = None) -> list[str]:
+    if not isinstance(end_obj, dict):
+        return []
+    parts: list[str] = []
+    if end_obj.get("dose"):
+        dose_txt = _format_quantity(end_obj["dose"])
+        if dose_txt:
+            parts.append(dose_txt)
+    if end_obj.get("time"):
+        time_txt = _format_time(end_obj["time"])
+        if time_txt:
+            parts.append(time_txt)
+    if end_obj.get("detail") is not None and str(end_obj["detail"]).strip():
+        parts.append(f"detail: {str(end_obj['detail']).strip()}")
+    ent_src = end_obj.get("entity") if "action" in end_obj else end_obj
+    if isinstance(ent_src, dict):
+        parts += _format_entity_details(ent_src, labels, include_description=True)
+        for k in sorted(ent_src):
+            if k in ("node", "id", "kind", "label", "measures", "source", "defined_as", "form", "taxon", "unit", "description"):
+                continue
+            if ent_src is end_obj and k in ("action", "dose", "time", "detail", "entity"):
+                continue
+            parts += _flatten_leaves(ent_src[k], str(k).replace("_", " "))
+    skip_top = {"node", "id", "kind", "label", "entity", "dose", "time", "detail", "action", "form", "taxon", "unit", "description"}
+    for k in sorted(end_obj):
+        if k not in skip_top:
+            parts += _flatten_leaves(end_obj[k], str(k).replace("_", " "))
+    return parts
+
+
+def _format_comparison_note(
+    comp: Any,
+    labels: dict[str, str] | None = None,
+    *,
+    seen_doses: set[str] | None = None,
+) -> list[str]:
+    if not comp:
+        return []
+    if not isinstance(comp, dict):
+        return [str(comp)]
+    parts: list[str] = []
+    comp_type = str(comp.get("type") or "").strip()
+    if comp_type and comp_type != "two_group":
+        parts.append(comp_type.replace("_", " "))
+    if comp.get("dose"):
+        dose_txt = _format_quantity(comp["dose"])
+        if dose_txt and (not seen_doses or dose_txt not in seen_doses):
+            parts.append(dose_txt)
+    if comp.get("time"):
+        time_txt = _format_time(comp["time"])
+        if time_txt:
+            parts.append(time_txt)
+    comparator = comp.get("comparator")
+    if isinstance(comparator, dict):
+        comp_lbl = _format_participant_label(comparator, labels, include_treatment_action=True)
+        if comp_lbl:
+            parts.append(f"vs. {comp_lbl}")
+    elif comparator:
+        parts.append(f"vs. {_resolve_ctx_label(comparator, labels)}")
+    adj = comp.get("adjusted_for")
+    if isinstance(adj, list) and adj:
+        adj_lbls = [lbl for lbl in (_format_participant_label(x, labels, include_treatment_action=True) for x in adj) if lbl]
+        if adj_lbls:
+            parts.append(f"adjusted for {', '.join(adj_lbls)}")
+    return parts
+
+
+def _format_condition_note(cond: Any, labels: dict[str, str] | None = None) -> str:
+    if not isinstance(cond, dict):
+        return _resolve_ctx_label(cond, labels)
+    role = str(cond.get("role") or "").replace("_", " ").strip()
+    ent_txt = _format_participant_label(cond.get("entity"), labels, include_treatment_action=False)
+    return " ".join(b for b in (role, ent_txt) if b)
+
+
+def _link_variant_note(lk: dict[str, Any], labels: dict[str, str] | None = None) -> str:
     """What sets a link apart from others between the same two things: context, end qualifiers, comparison, conditions."""
     parts: list[str] = []
-    ctx = _format_context_summary(lk["context"])
+    ctx = _format_context_summary(lk["context"], labels=labels)
     parts.append(ctx if ctx != "context: general" else "no cell line, anatomy or model recorded")
     key = json.loads(lk["key"])
-    for end in key[1]:
-        parts += _flatten_leaves(json.loads(end))
-    parts += _flatten_leaves(key[3])
-    parts += _flatten_leaves(key[4])
+    end_objs = [_parse_pipeline_json(end) for end in key[1]]
+    seen_doses: set[str] = set()
+    for end_obj in end_objs:
+        if isinstance(end_obj, dict) and end_obj.get("dose"):
+            dose_txt = _format_quantity(end_obj["dose"])
+            if dose_txt:
+                seen_doses.add(dose_txt)
+        parts += _format_end_qualifiers(end_obj, labels=labels)
+    comp = key[3]
+    if isinstance(comp, dict) and isinstance(comp.get("adjusted_for"), list):
+        comp = {**comp, "adjusted_for": [_parse_pipeline_json(x) for x in comp["adjusted_for"]]}
+    parts += _format_comparison_note(comp, labels=labels, seen_doses=seen_doses)
+    for raw_cond in key[4]:
+        cond_txt = _format_condition_note(_parse_pipeline_json(raw_cond), labels=labels)
+        if cond_txt:
+            parts.append(cond_txt)
     return _shorten(" \u00b7 ".join(parts), 600)
 
 
@@ -3060,7 +3327,7 @@ def _render_claims_map_network_stage(
         </div>
         <div class="map-network-toolbar">
           <div class="map-network-search-wrap">
-            <input type="search" class="search-field map-network-search" data-map-search placeholder="Find gene, disease, drug, or ID..." aria-label="Search network nodes" autocomplete="off" />
+            <input type="search" class="search-field map-network-search" data-map-search placeholder="Search gene, disease, drug, CURIE, or PMCID..." aria-label="Search network nodes or papers" autocomplete="off" />
             <div class="map-search-results" data-map-search-results hidden></div>
           </div>
           <div class="map-filter-chips" role="group" aria-label="Filter network nodes">
@@ -3117,6 +3384,8 @@ def _render_claims_map_body(
     site_url: str = DEFAULT_SITE_URL,
     graph_src: str | None = None,
     graph_meta: dict[str, Any] | None = None,
+    links_src: str | None = None,
+    links_meta: dict[str, Any] | None = None,
 ) -> str:
     cm = export["claims_map"]
     observed_disease_html = _render_observed_disease_section(export["observed_disease_edges"])
@@ -3146,6 +3415,15 @@ def _render_claims_map_body(
 
     cnt = cm["counts"]
     nodes_by_id = {n["id"]: n for n in cm["nodes"]}
+    context_labels: dict[str, str] = {}
+    for n in cm["nodes"]:
+        if not n.get("has_registry_id"):
+            continue
+        lbl = str(n.get("label") or "").strip()
+        if lbl:
+            context_labels[str(n["id"])] = lbl
+            if n.get("key"):
+                context_labels[str(n["key"])] = lbl
     ind_rules = cm["independence_rules"]
 
     total_links = len(cm["links"])
@@ -3220,7 +3498,7 @@ def _render_claims_map_body(
             else:
                 dir_summary = f'<span class="muted">{e(d0.replace("_", " "))}</span>'
 
-        ctx_txt = _format_context_summary(lk["context"])
+        ctx_txt = _format_context_summary(lk["context"], labels=context_labels)
         rule_txt = ind_rules.get(lk["independence_rule"], lk["independence_rule"])
 
         paper_blocks: list[str] = []
@@ -3268,7 +3546,7 @@ def _render_claims_map_body(
 
         variant_html = ""
         if pair_counts[(lk["source"], lk["predicate_family"], lk["target"])] > 1:
-            variant_html = f'<span class="claim-link-variant muted">{e(_link_variant_note(lk))}</span>'
+            variant_html = f'<span class="claim-link-variant muted">{e(_link_variant_note(lk, labels=context_labels))}</span>'
 
         rows_html.append(
             f'<details class="{row_cls}" data-cmap-link data-cmap-status="{e(lk["status"])}" '
@@ -3329,8 +3607,21 @@ def _render_claims_map_body(
             f"Edges: 2+ papers ({preview_edges:,})</button>"
         )
 
+    if links_meta is not None:
+        links_truncated = bool(links_meta.get("truncated", False))
+        indexed_links = int(links_meta.get("indexed_links", min(total_links, MAP_SEARCH_INDEX_CAP)))
+    else:
+        links_truncated = total_links > MAP_SEARCH_INDEX_CAP
+        indexed_links = min(total_links, MAP_SEARCH_INDEX_CAP)
+    links_src_attr = (
+        f' data-links-src="{e(links_src)}"'
+        f' data-links-truncated="{"1" if links_truncated else "0"}"'
+        f' data-indexed-links="{indexed_links}"'
+        if links_src
+        else ""
+    )
     return f"""
-    <section class="page-section" style="border-top:none;padding-top:var(--s-2);" data-claims-map>
+    <section class="page-section" style="border-top:none;padding-top:var(--s-2);" data-claims-map{links_src_attr} data-total-links="{total_links}">
       <div class="metrics-row" style="margin-bottom:var(--s-4);">
         <div class="metric-item">
           <div class="metric-value">{cnt['links']:,}</div>
@@ -3366,6 +3657,7 @@ def _render_claims_map_body(
 
       <div class="claims-ledger">
         {''.join(rows_html)}
+        <div class="claims-ledger-dynamic" data-cmap-dynamic hidden></div>
       </div>
       <div id="claims-map-empty" class="progress-surface map-empty-notice" data-cmap-empty data-total-links="{total_links}" data-preview-cap="{len(preview_links)}" data-papers-href="{e(papers_href)}" data-download-href="#map-download" hidden></div>
       {left_out_html}
@@ -5555,11 +5847,11 @@ def _render_join_body(site_url: str = DEFAULT_SITE_URL, *, join_md: str | None =
         <h2>What is a coding agent? How can I set this up?</h2>
       </div>
       <p>
-        A coding agent is an AI chat running on your computer (such as ChatGPT / Codex, Claude Code, Antigravity, or Cursor) that can read files and run commands for you. You do not need to write code yourself: once you paste the prompt above, the agent checks your setup and walks you through everything step by step.
+        A coding agent is an AI coding tool running on your computer (such as Claude Code, Codex, Cursor, or Antigravity) that can read files and run commands for you. You do not need to write code yourself: once you paste the prompt above, the agent checks your setup and walks you through everything step by step.
       </p>
       <ol>
         <li><strong>Create a free GitHub account:</strong> sign up at <a href="https://github.com" target="_blank" rel="noopener noreferrer">github.com</a> if you do not have one yet.</li>
-        <li><strong>Open an AI coding tool on your computer:</strong> start Claude Code, Codex, Antigravity, or Cursor in a folder where you want to work.</li>
+        <li><strong>Open a coding agent on your computer:</strong> start Claude Code, Codex, Cursor, or Antigravity in a folder where you want to work.</li>
         <li><strong>Paste the prompt above:</strong> ask it to help you sign in to GitHub (<span class="code-id">gh auth login</span>) if needed, download the repository, and pick whether to contribute one paper, a batch, a review, or a data check.</li>
       </ol>
     </section>
@@ -5569,9 +5861,9 @@ def _render_join_body(site_url: str = DEFAULT_SITE_URL, *, join_md: str | None =
         <h2>Before you start</h2>
       </div>
       <ul>
-        <li><strong>Tools &amp; GitHub login:</strong> <span class="code-id">git</span>, Python 3.10+, and the GitHub CLI signed in once (<span class="code-id">gh auth login</span>; never give the agent a token).</li>
+        <li><strong>Tools &amp; GitHub login:</strong> <span class="code-id">git</span>, Python 3.10+, and the GitHub CLI signed in once (<span class="code-id">gh auth login</span>; never give the agent a token). On Windows, run inside WSL2.</li>
         <li><strong>Network access:</strong> reachable PMC open-data mirror, Europe PMC and GitHub.</li>
-        <li><strong>Install size:</strong> a blobless clone (<span class="code-id">git clone --filter=blob:none</span>) is ~31 MB to download (~75 MB on disk); <span class="code-id">pip install -e .</span> adds ~6 MB (<span class="code-id">PyYAML</span> and <span class="code-id">jsonschema</span>); the first run builds a local SQLite registry index (~605 MB, git-ignored).</li>
+        <li><strong>Install size:</strong> a blobless clone (<span class="code-id">git clone --filter=blob:none</span>) is ~31 MB to download (~75 MB on disk); <span class="code-id">pip install -e .</span> adds ~6 MB (<span class="code-id">PyYAML</span> and <span class="code-id">jsonschema</span>); <span class="code-id">a4b fetch-registry-index</span> downloads the prebuilt SQLite registry index (~605 MB unpacked, git-ignored), or builds it if unavailable.</li>
         <li><strong>Model usage:</strong> runs on your own model usage; the site pays and charges nothing.</li>
         <li><strong>What becomes public:</strong> your GitHub handle and the submitted entry (under CC BY 4.0) appear on the site and in the public repository.</li>
       </ul>
@@ -6298,16 +6590,36 @@ def build_first_slice(
     }
 
     map_graph_src: str | None = None
+    map_links_src: str | None = None
     map_graph_meta: dict[str, Any] | None = None
+    map_links_meta: dict[str, Any] | None = None
     map_extra_scripts: tuple[str, ...] = ()
     extra_static_files: dict[str, str] = {}
     if export["claims_map"] is not None:
-        graph_payload = _load_map_network_module(root).build_map_network_payload(export["claims_map"])
+        map_mod = _load_map_network_module(root)
+        graph_payload = map_mod.build_map_network_payload(export["claims_map"])
+        map_mod.validate_map_network_payload(graph_payload)
         map_graph_src = "graph.json"
         map_graph_meta = graph_payload["meta"]
         map_extra_scripts = ("map_network.js",)
         extra_static_files["map/graph.json"] = json.dumps(
             graph_payload,
+            ensure_ascii=False,
+            separators=(",", ":"),
+            allow_nan=False,
+        )
+        links_payload = map_mod.build_map_links_payload(
+            export["claims_map"],
+            format_context=_format_context_summary,
+            format_variant=_link_variant_note,
+            ind_rules=export["claims_map"].get("independence_rules") or {},
+            sort_key_fn=_map_link_sort_key,
+        )
+        map_mod.validate_map_links_payload(links_payload)
+        map_links_src = "links.json"
+        map_links_meta = links_payload["meta"]
+        extra_static_files["map/links.json"] = json.dumps(
+            links_payload,
             ensure_ascii=False,
             separators=(",", ":"),
             allow_nan=False,
@@ -6379,6 +6691,8 @@ def build_first_slice(
                 site_url=site_url,
                 graph_src=map_graph_src,
                 graph_meta=map_graph_meta,
+                links_src=map_links_src,
+                links_meta=map_links_meta,
             ),
             stamp,
             with_hero_graph=False,

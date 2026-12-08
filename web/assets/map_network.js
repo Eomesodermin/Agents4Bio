@@ -146,6 +146,7 @@
       meta: null,
       nodes: [],
       links: [],
+      papers: [],
       adj: [],
       compSizes: {},
       filterMode: 'all',
@@ -841,6 +842,21 @@
       inspector.appendChild(list);
     }
 
+    function pickPaperTargetNode(nodesList) {
+      var bestIdx = -1;
+      var bestScore = -1;
+      for (var i = 0; i < nodesList.length; i++) {
+        var idx = Number(nodesList[i]);
+        if (!state.visibleMask[idx] || !state.nodes[idx]) continue;
+        var sc = (state.nodes[idx].nPapers * 1000) + state.nodes[idx].deg;
+        if (sc > bestScore) {
+          bestScore = sc;
+          bestIdx = idx;
+        }
+      }
+      return bestIdx;
+    }
+
     function updateSearchDropdown() {
       if (!searchInput || !searchResults) return;
       var q = (searchInput.value || '').trim().toLowerCase();
@@ -848,6 +864,16 @@
       if (!q) {
         searchResults.hidden = true;
         return;
+      }
+      var paperMatches = [];
+      for (var p = 0; p < state.papers.length; p++) {
+        var pap = state.papers[p];
+        if (pap.id.toLowerCase().indexOf(q) >= 0) {
+          var targetNode = pickPaperTargetNode(pap.nodes);
+          if (targetNode >= 0) {
+            paperMatches.push({ paper: pap, nodeIdx: targetNode });
+          }
+        }
       }
       var matches = [];
       var totalMatches = 0;
@@ -859,11 +885,23 @@
           if (matches.length < 8) matches.push(i);
         }
       }
-      if (!matches.length) {
-        searchResults.appendChild(mk('div', 'map-search-empty muted', 'No matching nodes in current filter'));
+      if (!matches.length && !paperMatches.length) {
+        searchResults.appendChild(mk('div', 'map-search-empty muted', 'No matching nodes or papers in current filter'));
         searchResults.hidden = false;
         return;
       }
+      paperMatches.slice(0, 4).forEach(function (pm) {
+        var pItem = mk('button', 'map-search-item');
+        pItem.setAttribute('type', 'button');
+        pItem.appendChild(mk('span', 'map-search-label code-id', pm.paper.id));
+        pItem.appendChild(mk('span', 'muted', 'Paper \u00b7 ' + formatCount(pm.paper.nodes.length, 'node')));
+        pItem.addEventListener('click', function () {
+          searchResults.hidden = true;
+          selectNode(pm.nodeIdx, { fly: true });
+          filterLedgerBelow(pm.paper.id);
+        });
+        searchResults.appendChild(pItem);
+      });
       matches.forEach(function (mIdx) {
         var nd = state.nodes[mIdx];
         var item = mk('button', 'map-search-item');
@@ -1075,6 +1113,14 @@
         }
         return lk;
       });
+      state.papers = Array.isArray(data.papers)
+        ? data.papers.map(function (row) {
+            return {
+              id: String(row[0] || ''),
+              nodes: Array.isArray(row[1]) ? row[1] : []
+            };
+          }).filter(function (p) { return !!p.id; })
+        : [];
       resizeCanvas();
       recomputeVisibility();
       fitAll(true);
