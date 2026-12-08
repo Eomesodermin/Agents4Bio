@@ -457,6 +457,25 @@ def test_refresh_ot_slice_workflow_security_and_pr_invariants() -> None:
     assert "python -I scripts/verify_ot_slice.py _open_core_bundle --verify-bundle" in pr_run
     assert "python -I scripts/verify_ot_slice.py imports/open_targets_open_core --sync-bundle _open_core_bundle" in pr_run
     assert "exclusions.tsv" in build_run
+    # W04: failing on an already-listed existing disease must fail hard (exit 1)
+    assert 'if grep -Fxq "$OT_DISEASE" _ot_work/existing.txt; then' in build_run
+    assert 'Existing listed disease ${OT_DISEASE} failed (${FAIL_REASON}); failing hard' in build_run
+    fetch_fail_block = build_run.split('if grep -Fxq "$OT_DISEASE" _ot_work/existing.txt; then', 1)[1].split("fi", 1)[0]
+    assert "exit 1" in fetch_fail_block
+    # W04b: failing on a newly qualifying disease records it in _ot_work/exclusions.tsv and exports excluded outputs
+    assert "printf '%s\\t%s\\n' \"$OT_DISEASE\" \"$FAIL_REASON\" >> _ot_work/exclusions.tsv" in build_run
+    assert 'Skipping newly qualifying disease ${OT_DISEASE} (${FAIL_REASON}); recorded in _ot_work/exclusions.tsv' in build_run
+    assert 'printf \'excluded=%s\\n\' "$EXCLUDED_ENTRIES" >> "$GITHUB_OUTPUT"' in build_run
+    assert 'printf \'excluded_count=%s\\n\' "$EXCLUDED_COUNT" >> "$GITHUB_OUTPUT"' in build_run
+    # W08: artifact upload path and name pinned to imports/open_targets_open_core/
+    upload_step = next(s for s in build_job["steps"] if str(s.get("uses", "")).startswith("actions/upload-artifact@"))
+    assert upload_step["if"] == "steps.sync.outputs.changed == 'true'"
+    assert upload_step["with"]["name"] == "open-core-views-bundle"
+    assert upload_step["with"]["path"] == "imports/open_targets_open_core/"
+    assert upload_step["with"]["if-no-files-found"] == "error"
+    download_step = next(s for s in pr_job["steps"] if str(s.get("uses", "")).startswith("actions/download-artifact@"))
+    assert download_step["with"]["name"] == "open-core-views-bundle"
+    assert download_step["with"]["path"] == "_open_core_bundle"
     assert "scripts/check_path_leaks.py imports/open_targets_open_core" in pr_run
     assert "core.hooksPath=/dev/null" in pr_run
     assert "git -c core.hooksPath=/dev/null add imports/open_targets_open_core" in pr_run

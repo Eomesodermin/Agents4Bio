@@ -168,8 +168,9 @@ def test_worked_example_from_cc_by_seed_and_check_caveat(built_site: tuple[Path,
         plain_txt = html.unescape(html_txt)
         assert 'id="worked-example"' in html_txt
         assert "PMC9556320.c01" in html_txt
-        assert "CHEBI:190448" in html_txt
-        assert "EFO:0004338" in html_txt
+        assert "CHEBI:167574" in html_txt
+        assert "CHEBI:190448" not in html_txt
+        assert "EFO:0004338" not in html_txt
         assert "0.0001" in html_txt
         assert quote in plain_txt
         assert "RESULT: passed" in html_txt
@@ -178,7 +179,8 @@ def test_worked_example_from_cc_by_seed_and_check_caveat(built_site: tuple[Path,
 
     # Full claim fields are present on Walkthrough while Home and Join omit the worked-example card
     assert "claim_type: quantitative_result" in wt_html
-    assert "rests_on: text" in wt_html
+    assert "backed_by: [PMC9556320.e01]" in wt_html
+    assert "rests_on: both" in wt_html
     assert "worked-example-yaml" not in home
     assert "worked-example-yaml" not in join_html
     for non_wt_html in (home, home_spec, join_html):

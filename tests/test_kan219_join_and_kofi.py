@@ -118,7 +118,7 @@ def test_walkthrough_retains_worked_example(built_site: tuple[Path, Path]) -> No
         assert "worked-example-yaml" in wt_html
         assert "PMC9556320.c01" in wt_html
         assert "claim_type: quantitative_result" in wt_html
-        assert "rests_on: text" in wt_html
+        assert "rests_on: both" in wt_html
 
 
 def test_site_footer_includes_kofi_link_across_pages(built_site: tuple[Path, Path]) -> None:

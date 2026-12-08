@@ -138,6 +138,23 @@ def test_link_variant_note_renders_clean_prose_for_sirolimus_context_and_conditi
     for raw in ("['", "']", '{"', '"}', "description", "type: two_group"):
         assert raw not in note
 
+    # U13: nested entity wrapper {"entity": {"action": ..., "entity": {"label": "YES medium", ...}}}
+    nested_entity = {
+        "entity": {
+            "action": "treatment",
+            "entity": {"description": "rich yeast extract medium (YES)", "kind": "other", "label": "YES medium"},
+        }
+    }
+    assert web_build._extract_entity_label(nested_entity) == "YES medium"
+    assert web_build._extract_entity_label({"entity": {"entity": {"id": "HGNC:12363"}}}, labels={"HGNC:12363": "TSC2"}) == "TSC2"
+    nested_lk = _make_link(
+        comparison={"type": "two_group", "comparator": nested_entity},
+        conditions=[{"entity": nested_entity, "role": "under"}],
+    )
+    nested_note = web_build._link_variant_note(nested_lk)
+    assert "vs. YES medium" in nested_note
+    assert "under YES medium" in nested_note
+
 
 def test_link_variant_note_renders_detail_literally_without_json_parsing() -> None:
     deep_detail = "[" * 999 + "]" * 999

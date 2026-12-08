@@ -688,19 +688,33 @@ def _render_join_box(
       </div>"""
 
 
-def _render_worked_example(detail_href: str | None = None, *, full_schema: bool = False) -> str:
+def _render_worked_example(
+    detail_href: str | None = None,
+    *,
+    full_schema: bool = False,
+    has_pmc9556320_shard: bool = False,
+    rel_prefix: str = "",
+) -> str:
     quote_txt = (
         "Based on the treatment policy estimand, the estimated mean (s.e.) change in body weight from "
         "baseline to week 104 was \u201315.2% (0.9) with semaglutide and \u20132.6% (1.1) with placebo "
         "(co-primary endpoint; estimated treatment difference (ETD) \u201312.6 percentage points, "
         "95% confidence interval (CI) \u201315.3 to \u20139.8, P < 0.0001)."
     )
+    live_links_html = ""
+    if has_pmc9556320_shard:
+        paper_href = f"{rel_prefix}paper/index.html?id=PMC9556320"
+        map_q_href = f"{rel_prefix}map/index.html?q=PMC9556320"
+        live_links_html = (
+            f' &middot; <a href="{e(paper_href)}">View full 23-claim paper record</a>'
+            f' &middot; <a href="{e(map_q_href)}">Search PMC9556320 on Claims map</a>'
+        )
     if full_schema:
         yaml_lines = [
             "- claim_id: PMC9556320.c01",
-            '  subject: {kind: chemical, id: "CHEBI:190448", label: semaglutide}',
+            '  subject: {kind: chemical, id: "CHEBI:167574", label: semaglutide}',
             "  predicate: decreases",
-            '  object: {kind: measured_outcome, id: "EFO:0004338", label: body weight}',
+            '  object: {kind: measured_outcome, label: body weight, unit: "%"}',
             "  direction: decrease",
             '  magnitude: "-12.6 percentage points"',
             "  context_id: ctx_step5_obesity_104w",
@@ -709,20 +723,23 @@ def _render_worked_example(detail_href: str | None = None, *, full_schema: bool 
             "  claim_type: quantitative_result",
             "  asserted_strength: causal",
             "  author_certainty: demonstrated",
-            "  backed_by: [EXP.e01]",
+            "  backed_by: [PMC9556320.e01]",
             "  reported_stats: {p_value: {value: 0.0001, relation: below}, ci: {low: -15.3, high: -9.8, level: 95}}",
-            "  rests_on: text",
+            "  rests_on: both",
             "  locator:",
             "    section: Results",
             f'    quote: "{quote_txt}"',
         ]
-        detail_note = "Full claim record adapted from Garvey et al., Nature Medicine (2022), PMC9556320, CC BY 4.0."
+        detail_note = (
+            f"Full claim record adapted from Garvey et al., Nature Medicine (2022), PMC9556320, CC BY 4.0."
+            f"{live_links_html}"
+        )
     else:
         yaml_lines = [
             "- claim_id: PMC9556320.c01",
-            '  subject: {kind: chemical, id: "CHEBI:190448", label: semaglutide}',
+            '  subject: {kind: chemical, id: "CHEBI:167574", label: semaglutide}',
             "  predicate: decreases",
-            '  object: {kind: measured_outcome, id: "EFO:0004338", label: body weight}',
+            '  object: {kind: measured_outcome, label: body weight, unit: "%"}',
             "  direction: decrease",
             '  magnitude: "-12.6 percentage points"',
             "  comparison: {type: two_group, comparator: {label: placebo}}",
@@ -734,6 +751,7 @@ def _render_worked_example(detail_href: str | None = None, *, full_schema: bool 
         wt_link = f'<a href="{e(detail_href)}">Walkthrough page</a>' if detail_href else "Walkthrough page"
         detail_note = (
             f"Core claim fields adapted from Garvey et al., Nature Medicine (2022), PMC9556320, CC BY 4.0 (see {wt_link} for all fields)."
+            f"{live_links_html}"
         )
 
     yaml_snippet = "\n".join(yaml_lines)
@@ -3760,13 +3778,18 @@ def _render_agent_strip(sample_preview_rows: bool, github_repo: str) -> str:
     """
 
 
-def _render_walkthrough_cinema(fig2_src: str = "assets/pmc9556320_fig2.png") -> str:
+def _render_walkthrough_cinema(
+    fig2_src: str = "assets/pmc9556320_fig2.png",
+    *,
+    has_pmc9556320_shard: bool = False,
+    rel_prefix: str = "",
+) -> str:
     """Interactive real-paper reader for Garvey et al., Nature Medicine (2022), PMC9556320, CC BY 4.0."""
     yaml_1 = "\n".join([
         "claim_id: PMC9556320.c01",
-        'subject: {kind: chemical, id: "CHEBI:190448", label: semaglutide}',
+        'subject: {kind: chemical, id: "CHEBI:167574", label: semaglutide}',
         "predicate: decreases",
-        'object: {kind: measured_outcome, id: "EFO:0004338", label: body weight}',
+        'object: {kind: measured_outcome, label: body weight, unit: "%"}',
         "direction: decrease",
         'magnitude: "-12.6 percentage points"',
         "comparison: {type: two_group, comparator: {label: placebo}}",
@@ -3774,49 +3797,59 @@ def _render_walkthrough_cinema(fig2_src: str = "assets/pmc9556320_fig2.png") -> 
         'locator: {section: Results, quote: "...ETD \u201312.6 percentage points... P < 0.0001."}',
     ])
     yaml_2 = "\n".join([
-        "claim_id: PMC9556320.c02",
-        'subject: {kind: chemical, id: "CHEBI:190448", label: semaglutide}',
+        "claim_id: PMC9556320.c07",
+        'subject: {kind: chemical, id: "CHEBI:167574", label: semaglutide}',
         "predicate: decreases",
-        "object: {kind: measured_outcome, label: systolic blood pressure}",
+        "object: {kind: measured_outcome, label: systolic blood pressure, unit: mmHg}",
         "direction: decrease",
         'magnitude: "-4.2 mmHg"',
         "comparison: {type: two_group, comparator: {label: placebo}}",
-        "reported_stats: {p_value: 0.01, ci: {low: -7.3, high: -1.0, level: 95}}",
+        "reported_stats: {p_value: {value: 0.0102, relation: equal}, ci: {low: -7.3, high: -1.0, level: 95}}",
         'locator: {section: Results, quote: "...systolic blood pressure... ETD \u20134.2 mmHg... P = 0.01."}',
     ])
     yaml_3 = "\n".join([
-        "claim_id: PMC9556320.c03",
-        'subject: {kind: chemical, id: "CHEBI:190448", label: semaglutide}',
+        "claim_id: PMC9556320.c02",
+        'subject: {kind: chemical, id: "CHEBI:167574", label: semaglutide}',
         "predicate: increases",
-        'object: {kind: measured_outcome, label: ">=5% weight loss"}',
+        'object: {kind: measured_outcome, label: ">=5% weight loss", unit: "% of participants"}',
         "direction: increase",
         'magnitude: "77.1% vs 34.4% (OR 5.0)"',
         "comparison: {type: two_group, comparator: {label: placebo}}",
-        "reported_stats: {p_value: {value: 0.0001, relation: below}, odds_ratio: 5.0, ci: {low: 3.0, high: 8.4, level: 95}, n_semaglutide: 144, n_placebo: 128, read_from_figure: true}",
-        'locator: {section: Results, figure_or_table: "Figure 2b"}',
+        "reported_stats: {p_value: {value: 0.0001, relation: below}, odds_ratio: 5.0, ci: {low: 3.0, high: 8.4, level: 95}, n_semaglutide: 144, n_placebo: 128}",
+        'locator: {section: Results, figure_or_table: "Fig. 2b; Table 2"}',
     ])
     yaml_4 = "\n".join([
-        "claim_id: PMC9556320.c04",
-        'subject: {kind: chemical, id: "CHEBI:190448", label: semaglutide}',
+        "claim_id: PMC9556320.c12",
+        'subject: {kind: chemical, id: "CHEBI:167574", label: semaglutide}',
         "predicate: decreases",
-        "object: {kind: measured_outcome, label: C-reactive protein}",
+        'object: {kind: protein, id: "ENSG00000132693", label: C-reactive protein}',
         "direction: decrease",
         'magnitude: "-53.1% relative treatment difference"',
         "comparison: {type: two_group, comparator: {label: placebo}}",
         "reported_stats: {ci: {low: -63.2, high: -40.0, level: 95}}",
-        'locator: {section: Results, figure_or_table: "Table 2 (step5_table2_endpoints.tsv)"}',
+        'locator: {section: Results, figure_or_table: "Table 2"}',
     ])
     yaml_5 = "\n".join([
-        "claim_id: PMC9556320.c05",
-        'subject: {kind: chemical, id: "CHEBI:190448", label: semaglutide}',
+        "claim_id: PMC9556320.c16",
+        'subject: {kind: chemical, id: "CHEBI:167574", label: semaglutide}',
         "predicate: no_effect_on",
-        "object: {kind: measured_outcome, label: HDL cholesterol}",
+        'object: {kind: chemical, id: "CHEBI:47775", label: HDL cholesterol}',
         'direction: "null"',
-        'magnitude: "+1.3% (95% CI crosses 0)"',
+        'magnitude: "+1.3% relative treatment difference (95% CI -3.9 to 6.9)"',
         "comparison: {type: two_group, comparator: {label: placebo}}",
         "reported_stats: {ci: {low: -3.9, high: 6.9, level: 95}}",
-        'locator: {section: Results, figure_or_table: "Table 2 (step5_table2_endpoints.tsv)"}',
+        'locator: {section: Results, figure_or_table: "Table 2"}',
     ])
+    live_links_html = ""
+    if has_pmc9556320_shard:
+        paper_href = f"{rel_prefix}paper/index.html?id=PMC9556320"
+        map_q_href = f"{rel_prefix}map/index.html?q=PMC9556320"
+        live_links_html = (
+            '\n                &middot;\n'
+            f'                <a href="{e(paper_href)}">View full 23-claim paper record</a>\n'
+            '                &middot;\n'
+            f'                <a href="{e(map_q_href)}">Search PMC9556320 on Claims map</a>'
+        )
 
     return f"""
     <div id="walkthrough" class="wt-cinema wt-reader" data-walkthrough>
@@ -3852,7 +3885,7 @@ def _render_walkthrough_cinema(fig2_src: str = "assets/pmc9556320_fig2.png") -> 
               <div class="wt-nm-links-row">
                 <a href="https://doi.org/10.1038/s41591-022-02026-4" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s41591-022-02026-4</a>
                 &middot;
-                <a href="https://europepmc.org/article/PMC/PMC9556320" target="_blank" rel="noopener noreferrer">Europe PMC (PMC9556320)</a>
+                <a href="https://europepmc.org/article/PMC/PMC9556320" target="_blank" rel="noopener noreferrer">Europe PMC (PMC9556320)</a>{live_links_html}
               </div>
             </header>
             <h3 class="wt-paper-title">Two-year effects of semaglutide in adults with overweight or obesity: the STEP 5 trial</h3>
@@ -3998,8 +4031,8 @@ def _render_walkthrough_cinema(fig2_src: str = "assets/pmc9556320_fig2.png") -> 
               </p>
               <details class="wt-claim-more"><summary>Fields</summary>
               <dl class="wt-anatomy-pills">
-                <div><dt>Subject</dt><dd>Semaglutide 2.4 mg (<span class="code-id">CHEBI:190448</span>)</dd></div>
-                <div><dt>Direction</dt><dd>decreases (<span class="code-id">EFO:0004338</span>)</dd></div>
+                <div><dt>Subject</dt><dd>Semaglutide 2.4 mg (<span class="code-id">CHEBI:167574</span>)</dd></div>
+                <div><dt>Direction</dt><dd>decreases</dd></div>
                 <div><dt>Effect &amp; stats</dt><dd>&minus;12.6 pp vs placebo, P &lt; 0.0001</dd></div>
                 <div><dt>Source</dt><dd>Text &middot; Results prose</dd></div>
                 <div><dt>Population</dt><dd>Adults with overweight/obesity (n = 304, 104 wk)</dd></div>
@@ -4021,7 +4054,7 @@ def _render_walkthrough_cinema(fig2_src: str = "assets/pmc9556320_fig2.png") -> 
               </p>
               <details class="wt-claim-more"><summary>Fields</summary>
               <dl class="wt-anatomy-pills">
-                <div><dt>Subject</dt><dd>Semaglutide 2.4 mg (<span class="code-id">CHEBI:190448</span>)</dd></div>
+                <div><dt>Subject</dt><dd>Semaglutide 2.4 mg (<span class="code-id">CHEBI:167574</span>)</dd></div>
                 <div><dt>Direction</dt><dd>decreases</dd></div>
                 <div><dt>Effect &amp; stats</dt><dd>&minus;4.2 mmHg, 95% CI &minus;7.3 to &minus;1.0, P = 0.01</dd></div>
                 <div><dt>Source</dt><dd>Text &middot; Results prose</dd></div>
@@ -4044,7 +4077,7 @@ def _render_walkthrough_cinema(fig2_src: str = "assets/pmc9556320_fig2.png") -> 
               </p>
               <details class="wt-claim-more"><summary>Fields</summary>
               <dl class="wt-anatomy-pills">
-                <div><dt>Subject</dt><dd>Semaglutide 2.4 mg (<span class="code-id">CHEBI:190448</span>)</dd></div>
+                <div><dt>Subject</dt><dd>Semaglutide 2.4 mg (<span class="code-id">CHEBI:167574</span>)</dd></div>
                 <div><dt>Direction</dt><dd>increases</dd></div>
                 <div><dt>Effect &amp; stats</dt><dd>77.1% vs 34.4% (OR 5.0, 95% CI 3.0 to 8.4, P &lt; 0.0001, n = 144 vs 128)</dd></div>
                 <div><dt>Source</dt><dd>Figure 2b (n = 144 vs n = 128)</dd></div>
@@ -4067,7 +4100,7 @@ def _render_walkthrough_cinema(fig2_src: str = "assets/pmc9556320_fig2.png") -> 
               </p>
               <details class="wt-claim-more"><summary>Fields</summary>
               <dl class="wt-anatomy-pills">
-                <div><dt>Subject</dt><dd>Semaglutide 2.4 mg (<span class="code-id">CHEBI:190448</span>)</dd></div>
+                <div><dt>Subject</dt><dd>Semaglutide 2.4 mg (<span class="code-id">CHEBI:167574</span>)</dd></div>
                 <div><dt>Direction</dt><dd>decreases</dd></div>
                 <div><dt>Effect &amp; stats</dt><dd>&minus;53.1% (95% CI &minus;63.2 to &minus;40.0)</dd></div>
                 <div><dt>Source</dt><dd>Table 2 TSV (<span class="code-id">step5_table2_endpoints.tsv</span>)</dd></div>
@@ -4090,7 +4123,7 @@ def _render_walkthrough_cinema(fig2_src: str = "assets/pmc9556320_fig2.png") -> 
               </p>
               <details class="wt-claim-more"><summary>Fields</summary>
               <dl class="wt-anatomy-pills">
-                <div><dt>Subject</dt><dd>Semaglutide 2.4 mg (<span class="code-id">CHEBI:190448</span>)</dd></div>
+                <div><dt>Subject</dt><dd>Semaglutide 2.4 mg (<span class="code-id">CHEBI:167574</span>)</dd></div>
                 <div><dt>Direction</dt><dd>no clear effect (null)</dd></div>
                 <div><dt>Effect &amp; stats</dt><dd>+1.3% (95% CI &minus;3.9 to +6.9, crosses 0)</dd></div>
                 <div><dt>Source</dt><dd>Table 2 TSV (<span class="code-id">step5_table2_endpoints.tsv</span>)</dd></div>
@@ -5531,6 +5564,8 @@ def _render_home_body(
     figure_counts_by_cf: dict[str, int] | None = None,
     led_domains_by_cf: dict[str, list[str]] | None = None,
     rolling_windows: dict[str, Any] | None = None,
+    has_pmc9556320_shard: bool = False,
+    rel_prefix: str = "",
 ) -> str:
     c = export["counts"]
     n_p = c["papers_in_export"]
@@ -5705,7 +5740,7 @@ def _render_home_body(
         <h2>Watch one agent turn a paper into the map</h2>
         <a href="{e(map_href)}" style="font-size:var(--text-sm);">Browse live Claims map &rarr;</a>
       </div>
-      {_render_walkthrough_cinema(fig2_src=fig2_src)}
+      {_render_walkthrough_cinema(fig2_src=fig2_src, has_pmc9556320_shard=has_pmc9556320_shard, rel_prefix=rel_prefix)}
     </section>
 
     <!-- 3. Live Snapshot: Top 5 Contributors + Portal Cards -->
@@ -5742,13 +5777,18 @@ def _render_walkthrough_hero(site_url: str) -> str:
     """
 
 
-def _render_walkthrough_page_body(fig2_src: str = "../assets/pmc9556320_fig2.png") -> str:
+def _render_walkthrough_page_body(
+    fig2_src: str = "../assets/pmc9556320_fig2.png",
+    *,
+    has_pmc9556320_shard: bool = False,
+    rel_prefix: str = "../",
+) -> str:
     return f"""
     <section class="page-section" style="border-top:none;padding-top:var(--s-2);">
-      {_render_walkthrough_cinema(fig2_src=fig2_src)}
+      {_render_walkthrough_cinema(fig2_src=fig2_src, has_pmc9556320_shard=has_pmc9556320_shard, rel_prefix=rel_prefix)}
     </section>
     <section class="page-section">
-      {_render_worked_example(full_schema=True)}
+      {_render_worked_example(full_schema=True, has_pmc9556320_shard=has_pmc9556320_shard, rel_prefix=rel_prefix)}
     </section>
     <section class="page-section">
       <div class="section-head">
@@ -6694,6 +6734,7 @@ def build_first_slice(
             raise ValueError(f"invalid paper shard output key {shard_rel!r}")
     extra_static_files.update(shards_files)
     viewer_paper_ids = paper_pages.shard_paper_ids(shards_files)
+    has_pmc9556320_shard = "PMC9556320" in viewer_paper_ids
     if export["claims_map"] is not None:
         map_mod = _load_map_network_module(root)
         graph_payload = map_mod.build_map_network_payload(export["claims_map"])
@@ -6745,6 +6786,8 @@ def build_first_slice(
                 figure_counts_by_cf=figure_counts_by_cf,
                 led_domains_by_cf=led_domains_by_cf,
                 rolling_windows=rolling_windows,
+                has_pmc9556320_shard=has_pmc9556320_shard,
+                rel_prefix="",
             ),
             stamp,
             with_hero_graph=True,
@@ -6845,7 +6888,11 @@ def build_first_slice(
             "walkthrough",
             1,
             _render_walkthrough_hero(site_url=site_url),
-            _render_walkthrough_page_body(fig2_src="../assets/pmc9556320_fig2.png"),
+            _render_walkthrough_page_body(
+                fig2_src="../assets/pmc9556320_fig2.png",
+                has_pmc9556320_shard=has_pmc9556320_shard,
+                rel_prefix="../",
+            ),
             stamp,
             with_hero_graph=False,
             enable_alpha_service=enable_alpha_service,
@@ -7159,7 +7206,7 @@ def build_single_file_specimens(
         "walkthrough",
         0,
         _render_walkthrough_hero(site_url=site_url),
-        _render_walkthrough_page_body(fig2_src=fig2_data_uri),
+        _render_walkthrough_page_body(fig2_src=fig2_data_uri, has_pmc9556320_shard=False, rel_prefix=""),
         stamp,
         with_hero_graph=False,
         single_file_css=combined_css,

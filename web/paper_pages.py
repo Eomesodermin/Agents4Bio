@@ -583,6 +583,8 @@ def validate_paper_shards(
                 raise ValueError(f"{key} record {pid!r} has invalid keys")
             if rec["paper_id"] != pid:
                 raise ValueError(f"{key} record {pid!r} paper_id mismatch {rec['paper_id']!r}")
+            if _safe_entry_rel(rec["entry_rel"]) is None:
+                raise ValueError(f"{key} record {pid!r} has unsafe entry_rel {rec['entry_rel']!r}")
             if not isinstance(rec["title"], str):
                 raise ValueError(f"{key} record {pid!r} title must be a string")
             if not isinstance(rec["retracted"], bool):

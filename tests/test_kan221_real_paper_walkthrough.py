@@ -9,6 +9,7 @@ import socket
 import sys
 
 import pytest
+import yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
@@ -123,9 +124,15 @@ def test_real_paper_walkthrough_content_and_attribution(built_kan221_site: tuple
         'data-wt-anatomy="5"',
         "wt-yaml-peek",
         'stroke-dasharray="6,4"',
-        "CHEBI:190448",
-        "EFO:0004338",
+        "CHEBI:167574",
         "PMC9556320.c01",
+        "PMC9556320.c07",
+        "PMC9556320.c02",
+        "PMC9556320.c12",
+        "PMC9556320.c16",
+        "ENSG00000132693",
+        "CHEBI:47775",
+        "0.0102",
     )
 
     quote_1 = (
@@ -166,8 +173,147 @@ def test_real_paper_walkthrough_content_and_attribution(built_kan221_site: tuple
             "&ge;15% weight-loss",
             "wt-fig2b-svg",
             "wt-passage",
+            "CHEBI:190448",
+            "EFO:0004338",
         ):
             assert stale not in raw, f"stale placeholder token {stale!r} still present in {page}"
+    for no_shard_page in (site_dir / "index.html", site_dir / "walkthrough" / "index.html", spec_dir / "home.html", spec_dir / "walkthrough.html"):
+        raw = no_shard_page.read_text(encoding="utf-8")
+        assert "paper/index.html?id=PMC9556320" not in raw
+        assert "map/index.html?q=PMC9556320" not in raw
+
+
+def test_walkthrough_emits_live_pmc9556320_links_only_when_shard_present(tmp_path: Path) -> None:
+    tables_dir = tmp_path / "tables"
+    views_dir = tmp_path / "views"
+    papers_root = tmp_path / "papers"
+    exp_dir = tmp_path / "export"
+    site_dir = tmp_path / "dist"
+    spec_dir = tmp_path / "specimens"
+
+    build_open_targets_tables(OT_FIXTURE, tables_dir)
+    compile_edge_views(tables_dir, views_dir, combine=["open_core", "share_alike"])
+    stage_synth_kan129_papers(tmp_path, licence="CC-BY-4.0")
+
+    pmc_dir = papers_root / "PMC9556" / "PMC9556320"
+    pmc_dir.mkdir(parents=True, exist_ok=True)
+    head = {"schema_version": "0.3", "paper_id": "PMC9556320"}
+    (pmc_dir / "paper.yaml").write_text(
+        yaml.safe_dump(
+            {
+                **head,
+                "registry_version": "2026.12.ensembl-verified-v0.2",
+                "kind": "research",
+                "pmcid": "PMC9556320",
+                "doi": "10.1038/s41591-022-02026-4",
+                "title": "Two-year effects of semaglutide in adults with overweight or obesity: the STEP 5 trial",
+                "year": 2022,
+                "journal": "Nature Medicine",
+                "access_status": "open_access_reuse",
+                "license": "CC-BY-4.0",
+                "retracted": False,
+                "provenance": {"contributor": "fake_alice", "agent": "fake-agent", "model": "fake-model-1"},
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+    (pmc_dir / "experiments.yaml").write_text(
+        yaml.safe_dump(
+            {
+                **head,
+                "models": [],
+                "contexts": [
+                    {
+                        "context_id": "ctx1",
+                        "taxon": "NCBITaxon:9606",
+                        "anatomy": [],
+                        "cell_type": [],
+                        "model_system": "human_in_vivo",
+                        "sex": "mixed",
+                        "age_or_stage": "adults",
+                    }
+                ],
+                "experiments": [
+                    {
+                        "experiment_id": "PMC9556320.e01",
+                        "locator": "Results",
+                        "assay": "UNRESOLVED:anthropometry",
+                        "design": "randomised_controlled_trial",
+                        "context_id": "ctx1",
+                        "reported_n": 304,
+                        "reported_unit": "patient",
+                        "data_availability": {"kind": "not_deposited", "accession_or_file": None},
+                    }
+                ],
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+    (pmc_dir / "claims.yaml").write_text(
+        yaml.safe_dump(
+            {
+                **head,
+                "claims": [
+                    {
+                        "claim_id": "PMC9556320.c01",
+                        "subject": {
+                            "action": "treatment",
+                            "entity": {"kind": "chemical", "id": "CHEBI:167574", "label": "semaglutide"},
+                        },
+                        "predicate": "decreases",
+                        "object": {"kind": "measured_outcome", "label": "body weight"},
+                        "direction": "decrease",
+                        "comparison": {"type": "two_group", "comparator": {"label": "placebo"}},
+                        "context_id": "ctx1",
+                        "significance": "significant",
+                        "claim_type": "quantitative_result",
+                        "asserted_strength": "causal",
+                        "author_certainty": "demonstrated",
+                        "backed_by": ["PMC9556320.e01"],
+                        "reported_stats": {"p_value": {"value": 0.0001, "relation": "below"}},
+                        "rests_on": "both",
+                        "locator": {"section": "Results", "quote": "FAKE quote."},
+                    }
+                ],
+                "citations": [],
+            },
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+
+    reg = with_synth_ot_registry(Registry.load(REPO_ROOT))
+    export_site_data([DISEASE], papers_root, views_dir, exp_dir, include_share_alike=False, reg=reg)
+    web_build.build_first_slice(exp_dir, site_dir, repo_root=REPO_ROOT, site_url="https://example.org", papers_root=papers_root)
+    web_build.build_single_file_specimens(exp_dir, spec_dir, repo_root=REPO_ROOT, site_url="https://example.org")
+
+    home_raw = (site_dir / "index.html").read_text(encoding="utf-8")
+    assert 'href="paper/index.html?id=PMC9556320"' in home_raw
+    assert 'href="map/index.html?q=PMC9556320"' in home_raw
+    assert "View full 23-claim paper record" in home_raw
+    assert "Search PMC9556320 on Claims map" in home_raw
+
+    wt_raw = (site_dir / "walkthrough" / "index.html").read_text(encoding="utf-8")
+    assert 'href="../paper/index.html?id=PMC9556320"' in wt_raw
+    assert 'href="../map/index.html?q=PMC9556320"' in wt_raw
+    assert 'href="paper/index.html?id=PMC9556320"' not in wt_raw
+    assert 'href="map/index.html?q=PMC9556320"' not in wt_raw
+    assert "View full 23-claim paper record" in wt_raw
+    assert "Search PMC9556320 on Claims map" in wt_raw
+
+    # Root/join worked-example renderer omits ../ when rel_prefix=""
+    root_ex = web_build._render_worked_example(has_pmc9556320_shard=True, rel_prefix="")
+    assert 'href="paper/index.html?id=PMC9556320"' in root_ex
+    assert 'href="map/index.html?q=PMC9556320"' in root_ex
+    assert 'href="../' not in root_ex
+
+    # Single-file specimens never emit dead /paper/?id=PMC9556320 links
+    for spec_path in (spec_dir / "home.html", spec_dir / "walkthrough.html"):
+        spec_raw = spec_path.read_text(encoding="utf-8")
+        assert "paper/index.html?id=PMC9556320" not in spec_raw
+        assert "map/index.html?q=PMC9556320" not in spec_raw
 
 
 def test_walkthrough_responsive_css_and_scroll_choreography() -> None:

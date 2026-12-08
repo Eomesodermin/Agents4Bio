@@ -984,3 +984,57 @@ def test_paper_viewer_js_node_f2_f4_o1_and_security(tmp_path: Path) -> None:
         for href in r5["final"]["links"]:
             assert not href.startswith(("javascript:", "https://github.com.evil.example"))
         assert html_lib.escape("<script>alert(8)</script>") not in r5["final"]["text"]  # textContent is unescaped raw text in DOM
+
+
+def test_validate_paper_shards_refuses_q02_x06_x07_x09(tmp_path: Path) -> None:
+    """Explicit unit tests for q02 (quote key), x06 (outside export), x07 (excluded), and x09 (escaping entry_rel)."""
+    papers_root = tmp_path / "papers"
+    _write_v03_entry(papers_root, "PMC0000991")
+    export = _listing_export(papers_root, "PMC0000991")
+    good = paper_pages.build_paper_shards(
+        export,
+        papers_root,
+        github_repo="example-org/Agents4Bio",
+        papers_meta={"by_paper": {}},
+    )
+    shard_key = f"papers/shards/{paper_pages.paper_shard_key('PMC0000991')}.json"
+    base_doc = json.loads(good[shard_key])
+    base_rec = base_doc["papers"]["PMC0000991"]
+
+    # q02: a shard claim containing a planted "quote" key must be refused
+    q02_doc = json.loads(good[shard_key])
+    q02_doc["papers"]["PMC0000991"]["claims"][0]["quote"] = "PLANTED_QUOTE"
+    with pytest.raises(ValueError, match="forbidden 'quote' key"):
+        paper_pages.validate_paper_shards({**good, shard_key: json.dumps(q02_doc)}, export=export)
+
+    # x06: a shard record whose paper_id is outside export["papers"] must be refused
+    x06_pid = "PMC0000992"
+    x06_key = f"papers/shards/{paper_pages.paper_shard_key(x06_pid)}.json"
+    x06_rec = {**base_rec, "paper_id": x06_pid, "entry_rel": f"papers/PMC0000/{x06_pid}"}
+    x06_manifest = json.dumps({"v": 1, "hash": "fnv1a_256", "paper_count": 1, "shard_count": 1})
+    with pytest.raises(ValueError, match="not in export allow-list"):
+        paper_pages.validate_paper_shards(
+            {"papers/shards/manifest.json": x06_manifest, x06_key: json.dumps({"v": 1, "papers": {x06_pid: x06_rec}})},
+            export=export,
+        )
+
+    # x07: a shard record whose paper_id is in excluded_entries must be refused
+    excl_export = {
+        **export,
+        "excluded_entries": [{"paper_id": "PMC0000991", "folder": "papers/PMC0000/PMC0000991", "reason": "excluded"}],
+    }
+    with pytest.raises(ValueError, match="excluded paper"):
+        paper_pages.validate_paper_shards(good, export=excl_export)
+
+    # x09: a paper whose entry_rel escapes papers_root (e.g., ../escape) must be refused
+    x09_doc = json.loads(good[shard_key])
+    x09_doc["papers"]["PMC0000991"]["entry_rel"] = "../escape"
+    with pytest.raises(ValueError, match="entry_rel"):
+        paper_pages.validate_paper_shards({**good, shard_key: json.dumps(x09_doc)}, export=export)
+    with pytest.raises(ValueError, match="entry_rel"):
+        paper_pages.build_paper_shards(
+            {"papers": [{"paper_id": "PMC0000991", "entry_rel": "../escape"}], "excluded_entries": []},
+            papers_root,
+            github_repo="example-org/Agents4Bio",
+            papers_meta={"by_paper": {}},
+        )
