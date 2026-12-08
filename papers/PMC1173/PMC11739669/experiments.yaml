@@ -1,0 +1,98 @@
+schema_version: '0.3'
+paper_id: PMC11739669
+models: []
+contexts:
+- taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    label: CD8-positive, alpha-beta T cell
+    id: CL:0000625
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: adult, treatment-naive primary tumour
+  context_id: ctx_hnscc_til
+  strain_or_population: HPV-negative patients
+  disease_state:
+    kind: disease
+    label: oral cavity squamous cell carcinoma
+    id: MONDO:0004958
+- taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    label: CD8-positive, alpha-beta T cell
+    id: CL:0000625
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  context_id: ctx_utility
+  disease_state: null
+- taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    label: blood
+    id: UBERON:0000178
+  cell_type:
+  - kind: cell_type
+    label: CD8-positive, alpha-beta T cell
+    id: CL:0000625
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  context_id: ctx_combat
+  disease_state: null
+experiments:
+- experiment_id: PMC11739669.e01
+  locator: Figures 1 to 4
+  assay: EFO:0008913
+  design: controlled_laboratory_experiment
+  context_id: ctx_hnscc_til
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-CD3/CD28 beads
+      description: beads coated with antibodies to CD3 and CD28 used for TCR stimulation
+    time:
+      value: 5
+      unit: h
+    delivery:
+      mode: in_culture
+  reported_n: 8
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC11739669.e02
+  locator: Figure 5A-C, Figure S2B
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_utility
+  reported_n: 67
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - use: reused
+    described_as: pan-cancer uTILity single-cell dataset, CD8 T cells from tumour and normal tissue
+    source_kind: atlas
+    locatable: false
+- experiment_id: PMC11739669.e03
+  locator: Figure S2C-D
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_combat
+  reported_n: 80 samples
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - dataset_id: zenodo_6120249
+    repository: Zenodo
+    use: reused
+    described_as: COVID-19 and influenza blood single-cell dataset of the COMBAT consortium (10.5281/zenodo.6120249)
+    source_kind: repository
+    locatable: true
