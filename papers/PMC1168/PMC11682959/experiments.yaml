@@ -1,0 +1,370 @@
+schema_version: '0.3'
+paper_id: PMC11682959
+models: []
+contexts:
+- context_id: ctx_sf
+  taxon: NCBITaxon:9606
+  strain_or_population: coded anonymous donor semen samples, sperm removed by centrifugation
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0006530
+    label: seminal fluid
+  cell_type: []
+  model_system: human_in_vivo
+  sex: male
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_pbmc
+  taxon: NCBITaxon:9606
+  strain_or_population: peripheral blood mononuclear cells of healthy donors, stimulated with tetanus toxoid
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:2000001
+    label: peripheral blood mononuclear cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_cd4_pbmc
+  taxon: NCBITaxon:9606
+  strain_or_population: CD4-positive T cells within tetanus-stimulated peripheral blood mononuclear cell cultures of healthy donors
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_cd4_pure
+  taxon: NCBITaxon:9606
+  strain_or_population: CD4-positive T cells purified to over 96 per cent by negative selection and stimulated with anti-CD3/CD28 beads
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_jurkat
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  cell_line:
+    kind: cell_line
+    label: Jurkat human CD4-positive T-cell leukaemia line
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_raji
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  cell_line:
+    kind: cell_line
+    label: Raji human B-cell lymphoma line
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_nk
+  taxon: NCBITaxon:9606
+  strain_or_population: untouched natural killer cells purified from fresh peripheral blood mononuclear cells and expanded with IL-15
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+experiments:
+- experiment_id: PMC11682959.e01
+  locator: Figure 1
+  assay: OBI:0000661
+  design: cross_sectional
+  context_id: ctx_sf
+  reported_n: 25
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC11682959.e02
+  locator: Supplementary Figure 1
+  assay: OBI:0001700
+  design: cross_sectional
+  context_id: ctx_sf
+  reported_n: not reported
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC11682959.e03
+  locator: Supplementary Figure 1
+  assay: OBI:0001700
+  design: controlled_laboratory_experiment
+  context_id: ctx_sf
+  variable:
+    action: other
+    entity:
+      kind: protein
+      id: ENSG00000169442
+      label: CD52
+    detail: immunodepletion of CD52 from seminal fluid with alemtuzumab coupled to agarose beads
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC11682959.e04
+  locator: Figure 2A
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cd4_pbmc
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: seminal fluid
+      description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
+    detail: individual seminal fluid samples serially diluted into a 7 day CFSE dye dilution culture of tetanus-stimulated PBMCs
+    delivery:
+      mode: in_culture
+  reported_n: 26
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC11682959.e05
+  locator: Figure 2B
+  assay: OBI:0600031
+  design: controlled_laboratory_experiment
+  context_id: ctx_pbmc
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: seminal fluid
+      description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
+    detail: individual seminal fluid samples added to an 18 hour interferon gamma ELISpot of tetanus-stimulated PBMCs
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC11682959.e06
+  locator: Figure 3A
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cd4_pbmc
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: CF1D12 monoclonal antibody to the bioactive glycan of CD52
+    detail: 10 micrograms per millilitre, against an IgG3 isotype control
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC11682959.e07
+  locator: Figure 3B
+  assay: OBI:0000669
+  design: controlled_laboratory_experiment
+  context_id: ctx_jurkat
+  variable:
+    action: other
+    entity:
+      kind: protein
+      id: ENSG00000169442
+      label: CD52
+    detail: immunodepletion of CD52 from seminal fluid with alemtuzumab coupled to agarose beads
+    delivery:
+      mode: in_culture
+  reported_n: 3
+  reported_unit: well
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC11682959.e08
+  locator: Figure 3C
+  assay: OBI:0600031
+  design: controlled_laboratory_experiment
+  context_id: ctx_pbmc
+  variable:
+    action: other
+    entity:
+      kind: protein
+      id: ENSG00000169442
+      label: CD52
+    detail: immunodepletion of CD52 from seminal fluid with alemtuzumab coupled to agarose beads
+    delivery:
+      mode: in_culture
+  reported_n: 3
+  reported_unit: well
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC11682959.e09
+  locator: Supplementary Figure 3
+  assay: OBI:0600031
+  design: controlled_laboratory_experiment
+  context_id: ctx_pbmc
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: seminal fluid
+      description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
+    detail: the soluble supernatant and the reconstituted prostasome pellet of ultracentrifuged seminal fluid, against uncentrifuged seminal fluid
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC11682959.e10
+  locator: Supplementary Figure 4
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx_raji
+  reported_n: not reported
+  reported_unit: well
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC11682959.e11
+  locator: Supplementary Figure 5
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx_jurkat
+  reported_n: not reported
+  reported_unit: well
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC11682959.e12
+  locator: Figure 4A
+  assay: OBI:0000669
+  design: controlled_laboratory_experiment
+  context_id: ctx_raji
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: antibody to Siglec-7, Siglec-9 or Siglec-10
+    detail: 10 micrograms per millilitre, added to 9 day cultures together with CD52-Fc or seminal fluid
+    delivery:
+      mode: in_culture
+  reported_n: 3
+  reported_unit: well
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC11682959.e13
+  locator: Figure 4B
+  assay: OBI:0600031
+  design: controlled_laboratory_experiment
+  context_id: ctx_pbmc
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: antibody to Siglec-7, Siglec-9 or Siglec-10
+    detail: 10 micrograms per millilitre, added with seminal fluid to a tetanus-stimulated interferon gamma ELISpot
+    delivery:
+      mode: in_culture
+  reported_n: 3
+  reported_unit: well
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC11682959.e14
+  locator: Figure 5
+  assay: OBI:0600031
+  design: controlled_laboratory_experiment
+  context_id: ctx_cd4_pure
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: seminal fluid
+      description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
+    detail: seminal fluid at a final dilution of 1 in 20 added to purified CD4-positive T cells stimulated with anti-CD3/CD28 beads
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC11682959.e15
+  locator: Figure 6
+  assay: OBI:0600031
+  design: controlled_laboratory_experiment
+  context_id: ctx_pbmc
+  variable:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+    detail: depletion of CD56-positive cells from PBMCs by flow sorting, confirmed complete after sorting
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC11682959.e16
+  locator: Figure 7
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: seminal fluid
+      description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
+    detail: seminal fluid at a 1 in 10 dilution, depleted or not depleted of CD52, added to IL-15 expansion cultures of purified NK cells for 96 hours
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

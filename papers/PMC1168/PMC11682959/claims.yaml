@@ -1,0 +1,803 @@
+schema_version: '0.3'
+paper_id: PMC11682959
+claims:
+- claim_id: PMC11682959.c01
+  subject:
+    kind: protein
+    id: ENSG00000169442
+    label: CD52
+  predicate: expressed_in
+  object:
+    kind: anatomy
+    id: UBERON:0006530
+    label: seminal fluid
+  direction: present
+  context_id: ctx_sf
+  comparison:
+    type: two_group
+    comparator:
+      label: assay wells with no seminal fluid
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11682959.e01
+  reported_stats:
+    equivalent_cd52_fc_concentration_microgram_per_millilitre: 1260
+  rests_on: text
+  notes: The authors stress that absolute quantitation is not possible; the figure is a concentration they read off a recombinant CD52-Fc standard curve, after correcting for the 3 per cent of that construct that is CD52.
+  locator:
+    section: Results
+    figure_or_table: Figure 1
+    quote: By ELISA, we detected CD52 in seminal fluid out to 1:10,000 dilution ( Figure 1 ).
+- claim_id: PMC11682959.c02
+  subject:
+    kind: protein
+    id: ENSG00000169442
+    label: CD52
+  predicate: binds
+  object:
+    kind: protein
+    id: ENSG00000189403
+    label: HMGB1
+  direction: present
+  context_id: ctx_sf
+  comparison:
+    type: two_group
+    comparator:
+      label: blots of seminal fluid immunoprecipitated with a control antibody
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11682959.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 1
+    quote: Immunoprecipitation with anti-CD52 antibody, alemtuzumab, followed by blotting with anti-HMGB1 antibody demonstrated that HMGB1 is present and bound to CD52 in seminal fluid ( Supplementary Figure 1 ).
+- claim_id: PMC11682959.c03
+  subject:
+    action: other
+    entity:
+      kind: protein
+      id: ENSG00000169442
+      label: CD52
+    detail: immunodepletion of CD52 from seminal fluid with alemtuzumab coupled to agarose beads
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: immunoreactive HMGB1 detected in seminal fluid
+    measures:
+      kind: protein
+      id: ENSG00000189403
+      label: HMGB1
+  direction: decrease
+  context_id: ctx_sf
+  comparison:
+    type: two_group
+    comparator:
+      label: seminal fluid that was not depleted of CD52
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11682959.e03
+  rests_on: text
+  notes: The authors read the complete loss of detectable HMGB1 as CD52 being in relative excess over HMGB1 in seminal fluid.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 1
+    quote: Immunoreactive HMGB1 was not detected after depleting CD52 from seminal fluid, indicating that CD52 is in relative excess and able to bind all available HMGB1.
+- claim_id: PMC11682959.c04
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: seminal fluid
+      description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: division index of CD4-positive T cells responding to tetanus toxoid
+  direction: decrease
+  context_id: ctx_cd4_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: tetanus-stimulated PBMC cultures with no seminal fluid
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11682959.e04
+  rests_on: text
+  notes: Suppression was seen with samples diluted out to 1 in 200 or more; the sentence gives no statistic and the panel was not opened.
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: Multiple individual seminal fluid samples diluted out to 1:200 or more suppressed proliferation of CD4+ T cells in response to tetanus, determined by dilution of CFSE dye labelled PBMCs ( Figure 2A ) and suppression of IFN-γ production by PBMCs in response to tetanus, determined by ELISpot assay ( Figure 2B ).
+- claim_id: PMC11682959.c05
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: seminal fluid
+      description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of interferon gamma ELISpots formed by PBMCs responding to tetanus toxoid
+    measures:
+      kind: protein
+      id: ENSG00000111537
+      label: IFN-gamma
+  direction: decrease
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: tetanus-stimulated PBMC cultures with no seminal fluid
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11682959.e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Multiple individual seminal fluid samples diluted out to 1:200 or more suppressed proliferation of CD4+ T cells in response to tetanus, determined by dilution of CFSE dye labelled PBMCs ( Figure 2A ) and suppression of IFN-γ production by PBMCs in response to tetanus, determined by ELISpot assay ( Figure 2B ).
+- claim_id: PMC11682959.c06
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: CF1D12 monoclonal antibody to the bioactive glycan of CD52
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: division index of CD4-positive T cells responding to tetanus toxoid
+  direction: increase
+  context_id: ctx_cd4_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: the IgG3 isotype control antibody with the same seminal fluid
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: seminal fluid
+        description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11682959.e06
+  rests_on: text
+  notes: Both arms carry seminal fluid, so by rule 32 the antibody is the subject and the seminal fluid is a condition; the authors describe the suppression as abolished.
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: In the presence of CF1D12, suppression by seminal fluid of CD4+ T-cell proliferation in PBMCs in response to tetanus was abolished ( Figure 3A ).
+- claim_id: PMC11682959.c07
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: CF1D12 monoclonal antibody to the bioactive glycan of CD52
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: division index of CD4-positive T cells responding to tetanus toxoid
+  direction: increase
+  context_id: ctx_cd4_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: the IgG3 isotype control antibody, both without seminal fluid
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11682959.e06
+  rests_on: text
+  notes: Without seminal fluid; the authors attribute this to the antibody blocking soluble CD52 that activated T cells release.
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: In the absence of seminal fluid, CF1D12 alone increased CD4+ T-cell proliferation in response to tetanus, which we attribute to blocking by CF1D12 of soluble CD52 released upon T-cell activation (20).
+- claim_id: PMC11682959.c08
+  subject:
+    action: other
+    entity:
+      kind: protein
+      id: ENSG00000169442
+      label: CD52
+    detail: immunodepletion of CD52 from seminal fluid with alemtuzumab coupled to agarose beads
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proliferation of Jurkat CD4-positive T-cell leukaemia cells measured by tritiated thymidine uptake
+  direction: increase
+  context_id: ctx_jurkat
+  comparison:
+    type: two_group
+    comparator:
+      label: seminal fluid passed over agarose-bound control immunoglobulin
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: seminal fluid
+        description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11682959.e07
+  rests_on: text
+  notes: The depletion is of CD52 from the seminal fluid both arms receive, so it is the subject by rule 32; the authors state that suppression was not observed after depletion.
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: Suppression by seminal fluid of proliferation of Jurkat human CD4+ T-cell leukaemia cells ( Figure 3B ) or the IFN-γ response of PBMCs to tetanus ( Figure 3C ) was not observed after depletion of CD52.
+- claim_id: PMC11682959.c09
+  subject:
+    action: other
+    entity:
+      kind: protein
+      id: ENSG00000169442
+      label: CD52
+    detail: immunodepletion of CD52 from seminal fluid with alemtuzumab coupled to agarose beads
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of interferon gamma ELISpots formed by PBMCs responding to tetanus toxoid
+    measures:
+      kind: protein
+      id: ENSG00000111537
+      label: IFN-gamma
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: seminal fluid passed over agarose-bound control immunoglobulin
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: seminal fluid
+        description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11682959.e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: Suppression by seminal fluid of proliferation of Jurkat human CD4+ T-cell leukaemia cells ( Figure 3B ) or the IFN-γ response of PBMCs to tetanus ( Figure 3C ) was not observed after depletion of CD52.
+- claim_id: PMC11682959.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: the soluble supernatant of ultracentrifuged seminal fluid
+      description: the seminal fluid fraction left in the supernatant after ultracentrifugation, which removes prostasomes
+    detail: the supernatant left after ultracentrifugation, which depletes prostasomes
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of interferon gamma ELISpots formed by PBMCs responding to tetanus toxoid
+    measures:
+      kind: protein
+      id: ENSG00000111537
+      label: IFN-gamma
+  direction: decrease
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: the reconstituted prostasome pellet of the same samples
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11682959.e09
+  rests_on: text
+  notes: The authors compare the two fractions with the uncentrifuged fluid and place most of the suppressive activity in the supernatant, so the prostasome pellet is the comparator here.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 3
+    quote: Compared to the original non-centrifuged seminal fluid, suppressive activity was present predominantly in the supernatant ( Supplementary Figure 3 ).
+- claim_id: PMC11682959.c11
+  subject:
+    kind: other
+    label: Siglec-7 and Siglec-9
+    description: the two Siglec receptors the authors found on the Raji line beyond those primary B cells carry
+  predicate: expressed_in
+  object:
+    kind: cell_line
+    label: Raji human B-cell lymphoma line
+  direction: present
+  context_id: ctx_raji
+  comparison:
+    type: two_group
+    comparator:
+      label: isotype control staining
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11682959.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 4
+    quote: While primary human B cells express Siglecs-2, -5, -6 and -10 (27) we found that the Raji human B-cell lymphoma line also expressed Siglecs 7 and 9 ( Supplementary Figure 4 ).
+- claim_id: PMC11682959.c12
+  subject:
+    kind: protein
+    id: ENSG00000168995
+    label: Siglec-7
+  predicate: expressed_in
+  object:
+    kind: cell_line
+    label: Jurkat human CD4-positive T-cell leukaemia line
+  direction: present
+  context_id: ctx_jurkat
+  comparison:
+    type: two_group
+    comparator:
+      label: isotype control staining
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11682959.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 5
+    quote: Suppression by seminal fluid of the Jurkat CD4+ T-cell leukaemia line (see Figure 3B ) can be attributed to its expression of Siglec-7 ( Supplementary Figure 5 ).
+- claim_id: PMC11682959.c13
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: recombinant CD52-Fc dimer
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: proliferation of Raji B-lymphoma cells measured by tritiated thymidine uptake
+  direction: decrease
+  context_id: ctx_raji
+  comparison:
+    type: two_group
+    comparator:
+      label: Raji cultures with neither CD52-Fc nor seminal fluid
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11682959.e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: In the presence of either CD52-Fc or seminal fluid, proliferation of Raji cells was almost totally suppressed ( Figure 4A ).
+- claim_id: PMC11682959.c14
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: seminal fluid
+      description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: proliferation of Raji B-lymphoma cells measured by tritiated thymidine uptake
+  direction: decrease
+  context_id: ctx_raji
+  comparison:
+    type: two_group
+    comparator:
+      label: Raji cultures with neither CD52-Fc nor seminal fluid
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11682959.e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: In the presence of either CD52-Fc or seminal fluid, proliferation of Raji cells was almost totally suppressed ( Figure 4A ).
+- claim_id: PMC11682959.c15
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: antibody to Siglec-10
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proliferation of Raji B-lymphoma cells measured by tritiated thymidine uptake
+  direction: increase
+  context_id: ctx_raji
+  comparison:
+    type: two_group
+    comparator:
+      label: Raji cultures given CD52-Fc without a Siglec antibody
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        label: recombinant CD52-Fc dimer
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11682959.e12
+  rests_on: text
+  notes: The authors state that antibody to Siglec-10 prevented the suppression by CD52-Fc.
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: Suppression by CD52-Fc was prevented by antibody to Siglec-10, whereas suppression by seminal fluid was prevented by antibody to Siglec-7, but not by antibody to Siglec-9, which is 84% identical to Siglec-7 (28).
+- claim_id: PMC11682959.c16
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: antibody to Siglec-7
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proliferation of Raji B-lymphoma cells measured by tritiated thymidine uptake
+  direction: increase
+  context_id: ctx_raji
+  comparison:
+    type: two_group
+    comparator:
+      label: Raji cultures given seminal fluid without a Siglec antibody
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: seminal fluid
+        description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11682959.e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: Suppression by CD52-Fc was prevented by antibody to Siglec-10, whereas suppression by seminal fluid was prevented by antibody to Siglec-7, but not by antibody to Siglec-9, which is 84% identical to Siglec-7 (28).
+- claim_id: PMC11682959.c17
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: antibody to Siglec-9
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: proliferation of Raji B-lymphoma cells measured by tritiated thymidine uptake
+  direction: 'null'
+  context_id: ctx_raji
+  comparison:
+    type: two_group
+    comparator:
+      label: Raji cultures given seminal fluid without a Siglec antibody
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: seminal fluid
+        description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11682959.e12
+  rests_on: text
+  notes: The authors note that Siglec-9 is 84 per cent identical to Siglec-7 and still did not relieve the suppression.
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: Suppression by CD52-Fc was prevented by antibody to Siglec-10, whereas suppression by seminal fluid was prevented by antibody to Siglec-7, but not by antibody to Siglec-9, which is 84% identical to Siglec-7 (28).
+- claim_id: PMC11682959.c18
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: antibody to Siglec-7
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of interferon gamma ELISpots formed by PBMCs responding to tetanus toxoid
+    measures:
+      kind: protein
+      id: ENSG00000111537
+      label: IFN-gamma
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: PBMC cultures given seminal fluid without a Siglec antibody
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: seminal fluid
+        description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11682959.e13
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: Suppression by seminal fluid of the IFN- γ response to tetanus in PBMCs was also prevented by anti-Siglec-7, but not by anti-Siglec-9 or -10antibody ( Figure 4B ).
+- claim_id: PMC11682959.c19
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: antibody to Siglec-9 or to Siglec-10
+      description: the two Siglec antibodies the authors report together as not relieving the suppression
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of interferon gamma ELISpots formed by PBMCs responding to tetanus toxoid
+    measures:
+      kind: protein
+      id: ENSG00000111537
+      label: IFN-gamma
+  direction: 'null'
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: PBMC cultures given seminal fluid without a Siglec antibody
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: seminal fluid
+        description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11682959.e13
+  rests_on: text
+  notes: One claim for the two antibodies the authors report together as not preventing the suppression.
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: Suppression by seminal fluid of the IFN- γ response to tetanus in PBMCs was also prevented by anti-Siglec-7, but not by anti-Siglec-9 or -10antibody ( Figure 4B ).
+- claim_id: PMC11682959.c20
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: seminal fluid
+      description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of interferon gamma ELISpots formed by purified CD4-positive T cells stimulated through the T-cell receptor
+    measures:
+      kind: protein
+      id: ENSG00000111537
+      label: IFN-gamma
+  direction: 'null'
+  context_id: ctx_cd4_pure
+  comparison:
+    type: two_group
+    comparator:
+      label: purified CD4-positive T cells stimulated without seminal fluid
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11682959.e14
+  rests_on: text
+  notes: The authors use this null to argue that the suppression seen in PBMCs is not a direct effect on CD4-positive T cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 5
+    quote: We confirmed that seminal fluid had no direct effect on purified primary CD4+ T cells stimulated though the T-cell receptor by plate-bound anti-CD3/28 antibodies ( Figure 5 ).
+- claim_id: PMC11682959.c21
+  subject:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+    detail: depletion of CD56-positive cells by flow sorting
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of interferon gamma ELISpots formed by PBMCs responding to tetanus toxoid
+    measures:
+      kind: protein
+      id: ENSG00000111537
+      label: IFN-gamma
+  direction: decrease
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: PBMCs from the same donors that were not depleted of CD56-positive cells
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11682959.e15
+  reported_stats:
+    percent_decrease: 80
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6
+    quote: Consistent with a major contribution of NK cells to IFN-γ production, their depletion resulted in an 80% decrease in IFN-γ expression by PBMCs in response to tetanus, without changing the T-cell response to anti-CD3/28 ( Figure 6 ).
+- claim_id: PMC11682959.c22
+  subject:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+    detail: depletion of CD56-positive cells by flow sorting
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of interferon gamma ELISpots formed by PBMCs responding to anti-CD3/CD28 beads
+    measures:
+      kind: protein
+      id: ENSG00000111537
+      label: IFN-gamma
+  direction: 'null'
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: PBMCs from the same donors that were not depleted of CD56-positive cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11682959.e15
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6
+    quote: Consistent with a major contribution of NK cells to IFN-γ production, their depletion resulted in an 80% decrease in IFN-γ expression by PBMCs in response to tetanus, without changing the T-cell response to anti-CD3/28 ( Figure 6 ).
+- claim_id: PMC11682959.c23
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: seminal fluid
+      description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of viable natural killer cells after 96 hours of IL-15 driven expansion
+  direction: decrease
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: expansion medium with no seminal fluid
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000164136
+        label: IL-15
+      dose:
+        value: 20
+        unit: nanogram per millilitre
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11682959.e16
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7
+    quote: Seminal fluid markedly decreased NK cell proliferation, but seminal fluid depleted of CD52 had no effect ( Figure 7 ).
+- claim_id: PMC11682959.c24
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: seminal fluid
+      description: donor seminal fluid, cleared of sperm, added to the culture at the stated dilution
+    detail: seminal fluid depleted of CD52 with alemtuzumab-coupled beads
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of viable natural killer cells after 96 hours of IL-15 driven expansion
+  direction: 'null'
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: expansion medium with no seminal fluid
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000164136
+        label: IL-15
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11682959.e16
+  rests_on: text
+  notes: The authors read the pair of results in Figure 7 as showing that the effect of seminal fluid on NK cell expansion is carried by CD52.
+  locator:
+    section: Results
+    figure_or_table: Figure 7
+    quote: Seminal fluid markedly decreased NK cell proliferation, but seminal fluid depleted of CD52 had no effect ( Figure 7 ).
