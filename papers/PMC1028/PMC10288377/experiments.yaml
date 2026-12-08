@@ -1,0 +1,140 @@
+schema_version: '0.3'
+paper_id: PMC10288377
+models: []
+contexts:
+- context_id: ctx_151
+  taxon: NCBITaxon:9606
+  strain_or_population: the 915 patients with metastatic renal cell carcinoma of the phase 3 IMmotion151 trial, first-line atezolizumab plus bevacizumab or sunitinib
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002113
+    label: kidney
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0005086
+    label: metastatic renal cell carcinoma
+- context_id: ctx_151_dc
+  taxon: NCBITaxon:9606
+  strain_or_population: the disease control subgroup of IMmotion151, patients with complete or partial remission or stable disease at first staging
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002113
+    label: kidney
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0005086
+    label: metastatic renal cell carcinoma
+- context_id: ctx_150
+  taxon: NCBITaxon:9606
+  strain_or_population: the 305 patients of the phase 2 IMmotion150 trial, 199 of them with an evaluable week 6 on-treatment mGPS
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002113
+    label: kidney
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0005086
+    label: metastatic renal cell carcinoma
+experiments:
+- experiment_id: PMC10288377.e01
+  locator: Figure 1A and 1B
+  assay: UNRESOLVED:serum C-reactive protein and albumin measurement
+  design: retrospective_cohort
+  context_id: ctx_151
+  reported_n: 691
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - use: reused
+    described_as: individual patient data of the IMmotion151 and IMmotion150 trials, made available by Roche
+    source_kind: consortium
+    locatable: false
+- experiment_id: PMC10288377.e02
+  locator: Supplementary eFigure 2
+  assay: UNRESOLVED:serum C-reactive protein and albumin measurement
+  design: retrospective_cohort
+  context_id: ctx_151
+  reported_n: 41
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - use: reused
+    described_as: individual patient data of the IMmotion151 and IMmotion150 trials, made available by Roche
+    source_kind: consortium
+    locatable: false
+- experiment_id: PMC10288377.e03
+  locator: Figure 2A, Supplementary eTable 2
+  assay: UNRESOLVED:RECIST 1.1 radiologic response assessment
+  design: retrospective_cohort
+  context_id: ctx_151
+  reported_n: 611
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - use: reused
+    described_as: individual patient data of the IMmotion151 and IMmotion150 trials, made available by Roche
+    source_kind: consortium
+    locatable: false
+- experiment_id: PMC10288377.e04
+  locator: Supplementary eFigure 4
+  assay: UNRESOLVED:serum C-reactive protein and albumin measurement
+  design: retrospective_cohort
+  context_id: ctx_151
+  reported_n: 691
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - use: reused
+    described_as: individual patient data of the IMmotion151 and IMmotion150 trials, made available by Roche
+    source_kind: consortium
+    locatable: false
+- experiment_id: PMC10288377.e05
+  locator: Table
+  assay: UNRESOLVED:serum C-reactive protein and albumin measurement
+  design: retrospective_cohort
+  context_id: ctx_151_dc
+  reported_n: 506
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - use: reused
+    described_as: individual patient data of the IMmotion151 and IMmotion150 trials, made available by Roche
+    source_kind: consortium
+    locatable: false
+- experiment_id: PMC10288377.e06
+  locator: Figure 3
+  assay: UNRESOLVED:serum C-reactive protein and albumin measurement
+  design: retrospective_cohort
+  context_id: ctx_150
+  reported_n: 199
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - use: reused
+    described_as: individual patient data of the IMmotion151 and IMmotion150 trials, made available by Roche
+    source_kind: consortium
+    locatable: false

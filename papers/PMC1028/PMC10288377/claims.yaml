@@ -1,0 +1,869 @@
+schema_version: '0.3'
+paper_id: PMC10288377
+claims:
+- claim_id: PMC10288377.c01
+  subject:
+    kind: measured_outcome
+    label: on-treatment modified Glasgow prognostic score at first radiologic staging
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival
+  direction: decrease
+  context_id: ctx_151
+  comparison:
+    type: survival
+    comparator:
+      label: patients of the same baseline intermediate-risk group whose on-treatment mGPS stayed intermediate or worsened
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10288377.e01
+  reported_stats:
+    twelve_month_survival_percent_low_risk: 92.8
+    twelve_month_survival_percent_intermediate: 74.7
+    twelve_month_survival_percent_high_risk: 50.3
+  rests_on: text
+  notes: The baseline intermediate-risk subgroup of 222 patients, split by where the on-treatment score moved. The authors call the prognostic information significant and give the log-rank test in the Methods; the panel was not opened.
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: For example, of 222 patients with an intermediate-risk mGPS at baseline, 83 (37.4%) improved to on-treatment mGPS low-risk and had a 12-month OS of 92.8%.
+- claim_id: PMC10288377.c02
+  subject:
+    kind: measured_outcome
+    label: on-treatment modified Glasgow prognostic score at first radiologic staging
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: progression-free survival
+  direction: decrease
+  context_id: ctx_151
+  comparison:
+    type: survival
+    comparator:
+      label: patients of the same baseline intermediate-risk group whose on-treatment mGPS improved to low risk
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10288377.e01
+  reported_stats:
+    twelve_month_pfs_percent_high_risk: 13.6
+    twelve_month_pfs_percent_low_risk: 57.3
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: Furthermore, patients who were in the intermediate-risk mGPS group at baseline and deteriorated to high risk had a 12-month PFS of only 13.6%, whereas improvement to low risk resulted in an approximately 4-fold higher 12-month PFS rate of 57.3%.
+- claim_id: PMC10288377.c03
+  subject:
+    kind: measured_outcome
+    label: on-treatment modified Glasgow prognostic score at first radiologic staging
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival
+  direction: decrease
+  context_id: ctx_151
+  comparison:
+    type: survival
+    comparator:
+      label: patients of the same baseline low-risk group whose on-treatment mGPS stayed low
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10288377.e01
+  rests_on: text
+  notes: The baseline low-risk subgroup; the authors state the result for the low- and intermediate-risk subgroups together and give no rate for this one in the text.
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: The on-treatment mGPS provides significant prognostic information for the mGPS low- and intermediate-risk subgroups (Figure 1A and B).
+- claim_id: PMC10288377.c04
+  subject:
+    kind: measured_outcome
+    label: on-treatment modified Glasgow prognostic score at first radiologic staging
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: progression-free survival
+  direction: decrease
+  context_id: ctx_151
+  comparison:
+    type: survival
+    comparator:
+      label: patients of the same baseline low-risk group whose on-treatment mGPS stayed low
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10288377.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: The on-treatment mGPS provides significant prognostic information for the mGPS low- and intermediate-risk subgroups (Figure 1A and B).
+- claim_id: PMC10288377.c05
+  subject:
+    kind: measured_outcome
+    label: on-treatment modified Glasgow prognostic score at first radiologic staging
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival
+  direction: decrease
+  context_id: ctx_151
+  comparison:
+    type: survival
+    comparator:
+      label: patients of the same baseline high-risk group whose on-treatment mGPS improved
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10288377.e02
+  rests_on: text
+  notes: The authors state the direction of the trend and that it did not reach significance in this subgroup of 41 patients, so it is entered under rule 6.
+  locator:
+    section: Results
+    figure_or_table: Supplementary eFigure 2
+    quote: There was a similar trend without reaching statistical significance for the high-risk mGPS group, which consists of only 41 patients (eFigure 2 in Supplement 1).
+- claim_id: PMC10288377.c06
+  subject:
+    kind: measured_outcome
+    label: response category at first staging by Independent Review Committee RECIST
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival
+  direction: 'null'
+  context_id: ctx_151
+  comparison:
+    type: survival
+    comparator:
+      label: patients in complete or partial remission at first staging
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10288377.e03
+  reported_stats:
+    twelve_month_survival_percent_stable_disease: 91.2
+    twelve_month_survival_percent_remission: 96.6
+  rests_on: text
+  notes: Stable disease against complete or partial remission in the whole discovery cohort; the authors present the two as comparable and give no test here.
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: This limitation was also reflected in the IMmotion151 discovery cohort, in which patients with SD demonstrated a comparable 12-month OS of 91.2% to patients with therapy response (complete remission [CR] or PR) and 12-month OS of 96.6% (Figure 2A).
+- claim_id: PMC10288377.c07
+  subject:
+    kind: measured_outcome
+    label: response category at first staging by Independent Review Committee RECIST
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival
+  direction: decrease
+  context_id: ctx_151
+  comparison:
+    type: survival
+    comparator:
+      label: patients in complete or partial remission at first staging
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10288377.e03
+  reported_stats:
+    hazard_ratio: 9.21
+    ci:
+      low: 5.0
+      high: 17.0
+      level: 95
+    p_value:
+      value: 0.001
+      relation: below
+    twelve_month_survival_percent: 66.5
+  rests_on: text
+  notes: Progressive disease against complete or partial remission at first staging.
+  locator:
+    section: Results
+    figure_or_table: Supplementary eTable 2
+    quote: The small subgroup of patients with progressive disease (PD) at first staging (105 [17.2%]) exhibited a 12-month OS of only 66.5% (hazard ratio [HR] for death for PD vs complete or partial remission (CR/PR), 9.21; 95% CI, 5.00-17.00; P < .001) (eTable 2 in Supplement 1).
+- claim_id: PMC10288377.c08
+  subject:
+    kind: measured_outcome
+    label: on-treatment modified Glasgow prognostic score at first radiologic staging
+  predicate: predicts
+  object:
+    kind: measured_outcome
+    label: overall survival
+  direction: present
+  context_id: ctx_151
+  comparison:
+    type: survival
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10288377.e04
+  reported_stats:
+    c_index: 0.685
+    ci:
+      low: 0.638
+      high: 0.732
+      level: 95
+  rests_on: text
+  notes: The whole discovery cohort. The authors add that the score stayed prognostic at weeks 12, 24 and 35.
+  locator:
+    section: Results
+    figure_or_table: Supplementary eFigure 4
+    quote: In the entire IMmotion151 cohort, on-treatment mGPS showed prognostic value with a similar C-index for OS (0.685; 95% CI, 0.638-0.732) as IRC-RECIST at first staging (0.690; 95% CI, 0.647-0.733).
+- claim_id: PMC10288377.c09
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: on-treatment modified Glasgow prognostic score at first staging
+  task:
+    label: prognosis of overall survival in first-line treated metastatic renal cell carcinoma
+    outcome_ref:
+      kind: measured_outcome
+      label: overall survival
+  comparator:
+    kind: method
+    label: Independent Review Committee RECIST response category at first staging
+  comparison_outcome: equivalent
+  metrics:
+  - name: C-index
+    higher_is_better: true
+    method_value: 0.685
+    comparator_value: 0.69
+    uncertainty:
+      ci:
+        low: 0.638
+        high: 0.732
+        level: 95
+  significance: not_tested
+  evaluation_split: authors_own_data
+  split_notes: Both scores were read on the same IMmotion151 patients, with no held-out split.
+  is_authors_own_method: false
+  context_id: ctx_151
+  backed_by:
+  - PMC10288377.e04
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary eFigure 4
+    quote: In the entire IMmotion151 cohort, on-treatment mGPS showed prognostic value with a similar C-index for OS (0.685; 95% CI, 0.638-0.732) as IRC-RECIST at first staging (0.690; 95% CI, 0.647-0.733).
+  notes: The authors call the two C-indices similar in the whole cohort; the confidence interval given is the one for the mGPS.
+- claim_id: PMC10288377.c10
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: on-treatment modified Glasgow prognostic score at first staging
+  task:
+    label: prognosis of overall survival in the disease control subgroup of first-line treated metastatic renal cell carcinoma
+    outcome_ref:
+      kind: measured_outcome
+      label: overall survival
+  comparator:
+    kind: method
+    label: Independent Review Committee RECIST response category at first staging
+  comparison_outcome: outperforms
+  metrics:
+  - name: C-index
+    higher_is_better: true
+    method_value: 0.651
+    comparator_value: 0.574
+    uncertainty:
+      ci:
+        low: 0.588
+        high: 0.714
+        level: 95
+  significance: not_tested
+  evaluation_split: authors_own_data
+  split_notes: Both scores were read on the same disease control patients of IMmotion151, with no held-out split.
+  is_authors_own_method: false
+  context_id: ctx_151_dc
+  backed_by:
+  - PMC10288377.e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table
+    quote: In the DC subgroup, on-treatment mGPS exhibited superior prognostic information vs IRC-RECIST (HR for death, 2.71 [95% CI, 1.65-4.45] for the intermediate-risk mGPS group and 7.54 [95% CI, 3.88-14.7] for the high-risk mGPS group compared with the low-risk mGPS group [P < .001 for both] vs 2.05 [95% CI, 1.13-3.74; P = .01] for the SD subgroup compared with the PR/CR subgroup by IRC-RECIST; C-index, 0.651 [95% CI, 0.588-0.714] for the on-treatment mGPS vs 0.574 [95% CI, 0.528-0.619] for IRC-RECIST) (Table).
+  notes: The authors read the higher C-index and the hazard ratios together as the score carrying more prognostic information than imaging in this subgroup.
+- claim_id: PMC10288377.c11
+  subject:
+    kind: measured_outcome
+    label: on-treatment modified Glasgow prognostic score at first radiologic staging
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival
+  direction: decrease
+  context_id: ctx_151_dc
+  comparison:
+    type: survival
+    comparator:
+      label: patients of the disease control subgroup with an on-treatment mGPS of 0
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10288377.e05
+  reported_stats:
+    hazard_ratio: 2.71
+    ci:
+      low: 1.65
+      high: 4.45
+      level: 95
+    p_value:
+      value: 0.001
+      relation: below
+  rests_on: both
+  notes: Univariate Cox regression, an on-treatment mGPS of 1 against 0 in the disease control subgroup.
+  locator:
+    section: Results
+    figure_or_table: Table
+    quote: In the DC subgroup, on-treatment mGPS exhibited superior prognostic information vs IRC-RECIST (HR for death, 2.71 [95% CI, 1.65-4.45] for the intermediate-risk mGPS group and 7.54 [95% CI, 3.88-14.7] for the high-risk mGPS group compared with the low-risk mGPS group [P < .001 for both] vs 2.05 [95% CI, 1.13-3.74; P = .01] for the SD subgroup compared with the PR/CR subgroup by IRC-RECIST; C-index, 0.651 [95% CI, 0.588-0.714] for the on-treatment mGPS vs 0.574 [95% CI, 0.528-0.619] for IRC-RECIST) (Table).
+- claim_id: PMC10288377.c12
+  subject:
+    kind: measured_outcome
+    label: on-treatment modified Glasgow prognostic score at first radiologic staging
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival
+  direction: decrease
+  context_id: ctx_151_dc
+  comparison:
+    type: survival
+    comparator:
+      label: patients of the disease control subgroup with an on-treatment mGPS of 0
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10288377.e05
+  reported_stats:
+    hazard_ratio: 7.54
+    ci:
+      low: 3.88
+      high: 14.7
+      level: 95
+    p_value:
+      value: 0.001
+      relation: below
+  rests_on: both
+  notes: Univariate Cox regression, an on-treatment mGPS of 2 against 0 in the disease control subgroup.
+  locator:
+    section: Results
+    figure_or_table: Table
+    quote: In the DC subgroup, on-treatment mGPS exhibited superior prognostic information vs IRC-RECIST (HR for death, 2.71 [95% CI, 1.65-4.45] for the intermediate-risk mGPS group and 7.54 [95% CI, 3.88-14.7] for the high-risk mGPS group compared with the low-risk mGPS group [P < .001 for both] vs 2.05 [95% CI, 1.13-3.74; P = .01] for the SD subgroup compared with the PR/CR subgroup by IRC-RECIST; C-index, 0.651 [95% CI, 0.588-0.714] for the on-treatment mGPS vs 0.574 [95% CI, 0.528-0.619] for IRC-RECIST) (Table).
+- claim_id: PMC10288377.c13
+  subject:
+    kind: measured_outcome
+    label: on-treatment modified Glasgow prognostic score at first radiologic staging
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: progression-free survival
+  direction: decrease
+  context_id: ctx_151_dc
+  comparison:
+    type: survival
+    comparator:
+      label: patients of the disease control subgroup with an on-treatment mGPS of 0
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10288377.e05
+  reported_stats:
+    hazard_ratio: 1.69
+    ci:
+      low: 1.3
+      high: 2.19
+      level: 95
+    p_value:
+      value: 0.001
+      relation: below
+  rests_on: figure
+  notes: Univariate Cox regression for progression-free survival, an on-treatment mGPS of 1 against 0; this row appears only in the Table.
+  locator:
+    section: Results
+    figure_or_table: Table
+- claim_id: PMC10288377.c14
+  subject:
+    kind: measured_outcome
+    label: on-treatment modified Glasgow prognostic score at first radiologic staging
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: progression-free survival
+  direction: decrease
+  context_id: ctx_151_dc
+  comparison:
+    type: survival
+    comparator:
+      label: patients of the disease control subgroup with an on-treatment mGPS of 0
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10288377.e05
+  reported_stats:
+    hazard_ratio: 3.24
+    ci:
+      low: 2.03
+      high: 5.17
+      level: 95
+    p_value:
+      value: 0.001
+      relation: below
+  rests_on: figure
+  notes: Univariate Cox regression for progression-free survival, an on-treatment mGPS of 2 against 0; this row appears only in the Table.
+  locator:
+    section: Results
+    figure_or_table: Table
+- claim_id: PMC10288377.c15
+  subject:
+    kind: measured_outcome
+    label: response category at first staging by Independent Review Committee RECIST
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival
+  direction: decrease
+  context_id: ctx_151_dc
+  comparison:
+    type: survival
+    comparator:
+      label: patients of the disease control subgroup in complete or partial remission
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10288377.e05
+  reported_stats:
+    hazard_ratio: 2.05
+    ci:
+      low: 1.13
+      high: 3.74
+      level: 95
+    p_value: 0.02
+  rests_on: both
+  notes: Univariate Cox regression, stable disease against complete or partial remission. The text writes this p value as .01 and the Table as .02; the Table value is entered and the difference is recorded under discrepancies.
+  locator:
+    section: Results
+    figure_or_table: Table
+    quote: In the DC subgroup, on-treatment mGPS exhibited superior prognostic information vs IRC-RECIST (HR for death, 2.71 [95% CI, 1.65-4.45] for the intermediate-risk mGPS group and 7.54 [95% CI, 3.88-14.7] for the high-risk mGPS group compared with the low-risk mGPS group [P < .001 for both] vs 2.05 [95% CI, 1.13-3.74; P = .01] for the SD subgroup compared with the PR/CR subgroup by IRC-RECIST; C-index, 0.651 [95% CI, 0.588-0.714] for the on-treatment mGPS vs 0.574 [95% CI, 0.528-0.619] for IRC-RECIST) (Table).
+- claim_id: PMC10288377.c16
+  subject:
+    kind: measured_outcome
+    label: response category at first staging by Independent Review Committee RECIST
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: progression-free survival
+  direction: decrease
+  context_id: ctx_151_dc
+  comparison:
+    type: survival
+    comparator:
+      label: patients of the disease control subgroup in complete or partial remission
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10288377.e05
+  reported_stats:
+    hazard_ratio: 1.38
+    ci:
+      low: 1.05
+      high: 1.8
+      level: 95
+    p_value: 0.02
+  rests_on: figure
+  notes: Univariate Cox regression for progression-free survival; this row appears only in the Table.
+  locator:
+    section: Results
+    figure_or_table: Table
+- claim_id: PMC10288377.c17
+  subject:
+    kind: measured_outcome
+    label: on-treatment modified Glasgow prognostic score at first radiologic staging
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival
+  direction: decrease
+  context_id: ctx_151_dc
+  comparison:
+    type: survival
+    comparator:
+      label: patients of the disease control subgroup with an on-treatment mGPS of 0
+    adjusted_for:
+    - label: response category at first staging by Independent Review Committee RECIST
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10288377.e05
+  reported_stats:
+    hazard_ratio: 2.56
+    ci:
+      low: 1.55
+      high: 4.22
+      level: 95
+    p_value:
+      value: 0.001
+      relation: below
+  rests_on: both
+  notes: Multivariate Cox regression, an on-treatment mGPS of 1 against 0, adjusted for the imaging response; by rule 21 this is a separate claim from the univariate one.
+  locator:
+    section: Results
+    figure_or_table: Table
+    quote: Furthermore, in multivariate Cox proportional hazards regression, on-treatment mGPS showed strong and independent prognostic value, whereas the IRC-RECIST did not robustly predict outcome in the DC group (HR, 1.63; 95% CI, 0.89-3.00; P = .11 for SD vs CR/PR) (Table).
+- claim_id: PMC10288377.c18
+  subject:
+    kind: measured_outcome
+    label: on-treatment modified Glasgow prognostic score at first radiologic staging
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival
+  direction: decrease
+  context_id: ctx_151_dc
+  comparison:
+    type: survival
+    comparator:
+      label: patients of the disease control subgroup with an on-treatment mGPS of 0
+    adjusted_for:
+    - label: response category at first staging by Independent Review Committee RECIST
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10288377.e05
+  reported_stats:
+    hazard_ratio: 6.83
+    ci:
+      low: 3.48
+      high: 13.4
+      level: 95
+    p_value:
+      value: 0.001
+      relation: below
+  rests_on: both
+  notes: Multivariate Cox regression, an on-treatment mGPS of 2 against 0, adjusted for the imaging response; by rule 21 this is a separate claim from the univariate one.
+  locator:
+    section: Results
+    figure_or_table: Table
+    quote: Furthermore, in multivariate Cox proportional hazards regression, on-treatment mGPS showed strong and independent prognostic value, whereas the IRC-RECIST did not robustly predict outcome in the DC group (HR, 1.63; 95% CI, 0.89-3.00; P = .11 for SD vs CR/PR) (Table).
+- claim_id: PMC10288377.c19
+  subject:
+    kind: measured_outcome
+    label: on-treatment modified Glasgow prognostic score at first radiologic staging
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: progression-free survival
+  direction: decrease
+  context_id: ctx_151_dc
+  comparison:
+    type: survival
+    comparator:
+      label: patients of the disease control subgroup with an on-treatment mGPS of 0
+    adjusted_for:
+    - label: response category at first staging by Independent Review Committee RECIST
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10288377.e05
+  reported_stats:
+    hazard_ratio: 1.64
+    ci:
+      low: 1.26
+      high: 2.14
+      level: 95
+    p_value:
+      value: 0.001
+      relation: below
+  rests_on: figure
+  notes: Multivariate Cox regression for progression-free survival, an on-treatment mGPS of 1 against 0, adjusted for the imaging response.
+  locator:
+    section: Results
+    figure_or_table: Table
+- claim_id: PMC10288377.c20
+  subject:
+    kind: measured_outcome
+    label: on-treatment modified Glasgow prognostic score at first radiologic staging
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: progression-free survival
+  direction: decrease
+  context_id: ctx_151_dc
+  comparison:
+    type: survival
+    comparator:
+      label: patients of the disease control subgroup with an on-treatment mGPS of 0
+    adjusted_for:
+    - label: response category at first staging by Independent Review Committee RECIST
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10288377.e05
+  reported_stats:
+    hazard_ratio: 3.05
+    ci:
+      low: 1.9
+      high: 4.9
+      level: 95
+    p_value:
+      value: 0.001
+      relation: below
+  rests_on: figure
+  notes: Multivariate Cox regression for progression-free survival, an on-treatment mGPS of 2 against 0, adjusted for the imaging response.
+  locator:
+    section: Results
+    figure_or_table: Table
+- claim_id: PMC10288377.c21
+  subject:
+    kind: measured_outcome
+    label: response category at first staging by Independent Review Committee RECIST
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival
+  direction: 'null'
+  context_id: ctx_151_dc
+  comparison:
+    type: survival
+    comparator:
+      label: patients of the disease control subgroup in complete or partial remission
+    adjusted_for:
+    - label: on-treatment modified Glasgow prognostic score at first staging
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10288377.e05
+  reported_stats:
+    hazard_ratio: 1.63
+    ci:
+      low: 0.89
+      high: 3.0
+      level: 95
+    p_value: 0.11
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table
+    quote: Furthermore, in multivariate Cox proportional hazards regression, on-treatment mGPS showed strong and independent prognostic value, whereas the IRC-RECIST did not robustly predict outcome in the DC group (HR, 1.63; 95% CI, 0.89-3.00; P = .11 for SD vs CR/PR) (Table).
+- claim_id: PMC10288377.c22
+  subject:
+    kind: measured_outcome
+    label: response category at first staging by Independent Review Committee RECIST
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: progression-free survival
+  direction: 'null'
+  context_id: ctx_151_dc
+  comparison:
+    type: survival
+    comparator:
+      label: patients of the disease control subgroup in complete or partial remission
+    adjusted_for:
+    - label: on-treatment modified Glasgow prognostic score at first staging
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10288377.e05
+  reported_stats:
+    hazard_ratio: 1.23
+    ci:
+      low: 0.94
+      high: 1.62
+      level: 95
+    p_value: 0.14
+  rests_on: figure
+  notes: This row appears only in the Table.
+  locator:
+    section: Results
+    figure_or_table: Table
+- claim_id: PMC10288377.c23
+  subject:
+    kind: measured_outcome
+    label: high-risk on-treatment mGPS within the disease control subgroup
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival
+  direction: 'null'
+  context_id: ctx_151_dc
+  comparison:
+    type: survival
+    comparator:
+      label: patients with progressive disease at initial staging
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10288377.e05
+  reported_stats:
+    median_survival_months_high_risk_disease_control: 17.1
+    median_survival_months_progressive_disease: 16.1
+    twelve_month_survival_percent_high_risk_disease_control: 71.6
+    twelve_month_survival_percent_progressive_disease: 66.5
+  rests_on: text
+  notes: The authors present the two groups as having comparable survival, which is the point of the comparison; 26 patients, 5.1 per cent of the disease control subgroup.
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: Importantly, on-treatment mGPS allowed for the identification of a high-risk group within the DC subgroup that has comparable OS to patients with PD at initial staging (median OS, 17.1 vs 16.1 months; 12-month OS, 71.6% vs 66.5%) (Figure 2).
+- claim_id: PMC10288377.c24
+  subject:
+    kind: measured_outcome
+    label: on-treatment modified Glasgow prognostic score measured 6 weeks after the start of treatment
+  predicate: predicts
+  object:
+    kind: measured_outcome
+    label: overall survival
+  direction: present
+  context_id: ctx_150
+  comparison:
+    type: survival
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10288377.e06
+  rests_on: text
+  notes: The validation cohort, where the score could be read at a median of 43 days, well before the first radiologic staging at a median of 85 days.
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: Thus, in addition to confirming our results from the IMmotion151 cohort, we were able to demonstrate that on-treatment mGPS allowed outcome prediction as early as 6 weeks (median, 43 days) after therapy initiation, which is a substantial time before the first radiologic staging (median, 85 days) (Figure 3).
+- claim_id: PMC10288377.c25
+  subject:
+    kind: measured_outcome
+    label: on-treatment modified Glasgow prognostic score measured 6 weeks after the start of treatment
+  predicate: predicts
+  object:
+    kind: measured_outcome
+    label: overall survival
+  direction: present
+  context_id: ctx_150
+  comparison:
+    type: survival
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10288377.e06
+  rests_on: text
+  notes: The same week 6 score read within the disease control subgroup of the validation cohort, as the figure legend states.
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: Patients with progressive disease (PD) according to the Response Evaluation Criteria in Solid Tumors assessed by the Independent Review Committee (IRC-RECIST) have unfavorable overall survival (OS), whereas OS is indistinguishable in the stable disease (SD) and complete remission or partial remission (CR/PR) subgroups.
+- claim_id: PMC10288377.c26
+  subject:
+    kind: measured_outcome
+    label: response category at first staging by Independent Review Committee RECIST
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival
+  direction: decrease
+  context_id: ctx_150
+  comparison:
+    type: survival
+    comparator:
+      label: patients in complete or partial remission at first staging
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10288377.e06
+  rests_on: text
+  notes: Progressive disease in the validation cohort; the legend states the direction and gives no statistic.
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: Patients with progressive disease (PD) according to the Response Evaluation Criteria in Solid Tumors assessed by the Independent Review Committee (IRC-RECIST) have unfavorable overall survival (OS), whereas OS is indistinguishable in the stable disease (SD) and complete remission or partial remission (CR/PR) subgroups.
+- claim_id: PMC10288377.c27
+  subject:
+    kind: measured_outcome
+    label: response category at first staging by Independent Review Committee RECIST
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival
+  direction: 'null'
+  context_id: ctx_150
+  comparison:
+    type: survival
+    comparator:
+      label: patients in complete or partial remission at first staging
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10288377.e06
+  rests_on: text
+  notes: Stable disease against complete or partial remission in the validation cohort, which the legend calls indistinguishable.
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: Patients with progressive disease (PD) according to the Response Evaluation Criteria in Solid Tumors assessed by the Independent Review Committee (IRC-RECIST) have unfavorable overall survival (OS), whereas OS is indistinguishable in the stable disease (SD) and complete remission or partial remission (CR/PR) subgroups.
+discrepancies:
+- discrepancy_id: PMC10288377.d01
+  kind: within_paper
+  statements:
+  - quote: In the DC subgroup, on-treatment mGPS exhibited superior prognostic information vs IRC-RECIST (HR for death, 2.71 [95% CI, 1.65-4.45] for the intermediate-risk mGPS group and 7.54 [95% CI, 3.88-14.7] for the high-risk mGPS group compared with the low-risk mGPS group [P < .001 for both] vs 2.05 [95% CI, 1.13-3.74; P = .01] for the SD subgroup compared with the PR/CR subgroup by IRC-RECIST; C-index, 0.651 [95% CI, 0.588-0.714] for the on-treatment mGPS vs 0.574 [95% CI, 0.528-0.619] for IRC-RECIST) (Table).
+    locator:
+      section: Results
+  - quote: The univariate overall survival row for stable disease carries the p value .02 beside the hazard ratio 2.05 (1.13-3.74).
+    read_from_figure: true
+    locator:
+      section: Results
+      figure_or_table: Table
+  claim_ids:
+  - PMC10288377.c15
