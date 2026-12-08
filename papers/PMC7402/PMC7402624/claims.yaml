@@ -1,0 +1,1100 @@
+schema_version: '0.3'
+paper_id: PMC7402624
+claims:
+- claim_id: PMC7402624.c01
+  subject:
+    kind: other
+    label: hospitalised COVID-19 patients
+    description: the 149 adults with confirmed SARS-CoV-2 infection enrolled on admission, 125 of them with flow cytometry data
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: 'clinical markers of inflammation: C-reactive protein, lactate dehydrogenase, D-dimer and ferritin'
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: the clinical normal ranges
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e01
+  reported_stats:
+    percent_with_elevated_crp_at_least: 90
+    percent_with_elevated_ferritin: 75
+  rests_on: text
+  notes: Reported as proportions above the clinical reference range, not as a tested comparison.
+  locator:
+    section: Results
+    figure_or_table: Figure 1B, Supplementary Figure S1B
+    quote: C-reactive protein (CRP) was elevated in more than 90% of individuals and lactate dehydrogenase and D-dimer were increased in the majority, whereas ferritin was above normal in ~75% of COVID-19 patients (Fig.
+- claim_id: PMC7402624.c02
+  subject:
+    kind: other
+    label: hospitalised COVID-19 patients
+    description: the 149 adults with confirmed SARS-CoV-2 infection enrolled on admission, 125 of them with flow cytometry data
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: absolute lymphocyte count
+  direction: decrease
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: the clinical threshold for lymphopenia of 1,000 cells per microlitre
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e01
+  rests_on: text
+  notes: White blood cell counts were mostly normal.
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: Furthermore, approximately half of the COVID-19 patients were clinically lymphopenic (absolute lymphocyte count <1000/μl; Fig.
+- claim_id: PMC7402624.c03
+  subject:
+    kind: other
+    label: hospitalised COVID-19 patients
+    description: the 149 adults with confirmed SARS-CoV-2 infection enrolled on admission, 125 of them with flow cytometry data
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: monocyte, eosinophil and basophil counts
+  direction: 'null'
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: the clinical normal ranges
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1B, Supplementary Figure S1B
+    quote: By contrast, monocyte, eosinophil, and basophil counts were mostly normal (Fig.
+- claim_id: PMC7402624.c04
+  subject:
+    kind: other
+    label: hospitalised COVID-19 patients
+    description: the 149 adults with confirmed SARS-CoV-2 infection enrolled on admission, 125 of them with flow cytometry data
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: frequencies of B cells and CD3 T cells among PBMCs
+  direction: decrease
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors and recovered donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e02
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: Unpaired Wilcoxon test with Benjamini-Hochberg correction; the text reports stars, not values. The relative frequency of non-B, non-T cells rose correspondingly, which the authors attribute to the loss of lymphocytes rather than to an expansion.
+  locator:
+    section: Results
+    figure_or_table: Figure 1D, Figure 1E
+    quote: B cell and CD3 T cell frequencies were decreased in COVID-19 patients compared with HDs or RDs, reflecting clinical lymphopenia, whereas the relative frequency of non-B and non-T cells was correspondingly elevated (Fig.
+- claim_id: PMC7402624.c05
+  subject:
+    kind: other
+    label: hospitalised COVID-19 patients
+    description: the 149 adults with confirmed SARS-CoV-2 infection enrolled on admission, 125 of them with flow cytometry data
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: the ratio of CD4 to CD8 T cells
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors and recovered donors
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e02
+  reported_stats:
+    threshold_p: 0.05
+    cd8_below_normal: 49
+    cd4_below_normal: 38
+    patients_with_counts: 61
+  rests_on: text
+  notes: Both CD4 and CD8 counts fell below the clinical reference range, more often for CD8 (49 of 61) than for CD4 (38 of 61). Unpaired Wilcoxon test with Benjamini-Hochberg correction; the text reports stars, not values.
+  locator:
+    section: Results
+    figure_or_table: Figure 1F, Figure 1G, Supplementary Figure S1D, Supplementary Figure S1E
+    quote: Examining only CD3 T cells revealed preferential loss of CD8 T cells compared with CD4 T cells (Fig.
+- claim_id: PMC7402624.c06
+  subject:
+    kind: measured_outcome
+    label: white blood cell count
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: frequencies of CD4 and CD8 T cells
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: continuous
+    comparator:
+      label: B cell frequencies, which showed no such association
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1H
+    quote: Lower WBC counts were associated preferentially with lower frequencies of CD4 and CD8 T cells and increased non-T, non-B cells, but not with B cells (Fig.
+- claim_id: PMC7402624.c07
+  subject:
+    kind: measured_outcome
+    label: frequencies of CD4 and CD8 T cells
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: ferritin, D-dimer and high-sensitivity C-reactive protein
+  direction: decrease
+  context_id: ctx_cohort
+  comparison:
+    type: continuous
+    comparator:
+      label: B cell frequencies, which were not associated with these markers
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1H
+    quote: These lower T cell counts were associated with clinical markers of inflammation, including ferritin, D-dimer, and high-sensitivity CRP (hsCRP) (Fig.
+- claim_id: PMC7402624.c08
+  subject:
+    kind: gene_set
+    label: the 193 immune parameters of the flow cytometry panel
+    defined_as: all immune features measured by high-dimensional flow cytometry and listed in tables S5 and S6
+  predicate: differs_between
+  object:
+    kind: other
+    label: hospitalised COVID-19 patients
+    description: the 149 adults with confirmed SARS-CoV-2 infection enrolled on admission, 125 of them with flow cytometry data
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors and recovered donors
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e03
+  rests_on: text
+  notes: Recovered and healthy donors largely overlapped in the same analysis.
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: COVID-19 patients were clearly separated from RDs and HDs in PCA space, whereas RDs and HDs largely overlapped (Fig.
+- claim_id: PMC7402624.c09
+  subject:
+    kind: other
+    label: hospitalised COVID-19 patients
+    description: the 149 adults with confirmed SARS-CoV-2 infection enrolled on admission, 125 of them with flow cytometry data
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: frequencies of CD8 EM2, EMRA and EM1 subsets
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e03
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: EM2 and EMRA rose and EM1 fell. Unpaired Wilcoxon test with Benjamini-Hochberg correction; the text reports stars, not values.
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: Among the CD8 T cell populations, there was an increase in the EM2 and EMRA populations and a decrease in EM1 (Fig.
+- claim_id: PMC7402624.c10
+  subject:
+    kind: other
+    label: hospitalised COVID-19 patients
+    description: the 149 adults with confirmed SARS-CoV-2 infection enrolled on admission, 125 of them with flow cytometry data
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: frequency of CD39-positive CD8 T cells
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e03
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: Unpaired Wilcoxon test with Benjamini-Hochberg correction; the text reports stars, not values.
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: Furthermore, the frequency of CD39+ cells was increased in COVID-19 patients compared with HDs (Fig.
+- claim_id: PMC7402624.c11
+  subject:
+    kind: other
+    label: hospitalised COVID-19 patients
+    description: the 149 adults with confirmed SARS-CoV-2 infection enrolled on admission, 125 of them with flow cytometry data
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: frequency of PD-1-positive cells among total CD8 T cells
+  direction: 'null'
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e03
+  rests_on: text
+  notes: It was increased in the central memory and EM1 subsets, so the null holds only for the total population.
+  locator:
+    section: Results
+    figure_or_table: Figure 2D, Supplementary Figure S2A
+    quote: Although the frequency of PD-1+ cells was not different in the total CD8 population (Fig.
+- claim_id: PMC7402624.c12
+  subject:
+    kind: other
+    label: hospitalised COVID-19 patients
+    description: the 149 adults with confirmed SARS-CoV-2 infection enrolled on admission, 125 of them with flow cytometry data
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: frequencies of KI67-positive and HLA-DR-positive CD38-positive non-naive CD8 T cells
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors and recovered donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e03
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: Unpaired Wilcoxon test with Benjamini-Hochberg correction; the text reports stars, not values. The increase held across all non-naive subsets.
+  locator:
+    section: Results
+    figure_or_table: Figure 2E, Figure 2F, Supplementary Figure S2B, Supplementary Figure S2C
+    quote: There was a significant increase in KI67+ and also HLA-DR+CD38+ non-naïve CD8 T cells in COVID-19 patients relative to HDs or RDs (Fig.
+- claim_id: PMC7402624.c13
+  subject:
+    kind: other
+    label: hospitalised COVID-19 patients
+    description: the 149 adults with confirmed SARS-CoV-2 infection enrolled on admission, 125 of them with flow cytometry data
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: CD8 T cell activation, measured as KI67 or CD38 with HLA-DR
+  direction: 'null'
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e03
+  reported_stats:
+    percent_of_patients_without_activation: 20
+  rests_on: text
+  notes: 'This bounds the activation claim above: about a fifth of patients had no detectable CD8 activation in blood.'
+  locator:
+    section: Results
+    figure_or_table: Figure 2E, Figure 2F
+    quote: Although CD8 T cell activation was common, ~20% of patients had no increase in KI67+ or CD38+HLA-DR+ CD8 T cells above the level found in HDs (Fig.
+- claim_id: PMC7402624.c14
+  subject:
+    kind: measured_outcome
+    label: frequency of KI67-positive CD8 T cells
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: frequency of CD38-positive HLA-DR-positive CD8 T cells
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: continuous
+    comparator:
+      label: each other across patients
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e03
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure S2D
+    quote: The frequency of KI67+ CD8 T cells correlated with the frequency of CD38+HLA-DR+ CD8 T cells (fig.
+- claim_id: PMC7402624.c15
+  subject:
+    kind: other
+    label: concomitant infection with another microbe
+    description: coinfection recorded in the clinical metadata
+  predicate: associated_with
+  object:
+    kind: measured_outcome
+    label: frequency of CD38-positive HLA-DR-positive T cells
+  direction: not_stated
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: patients without coinfection
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e03
+  rests_on: text
+  notes: Preexisting immunosuppression and steroid treatment did not affect it.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure S2E
+    quote: However, the frequency of CD38+HLA-DR+ T cells, but not KI67+ CD8 T cells, was elevated in COVID-19 patients who had concomitant infection with another microbe but was not affected by preexisting immunosuppression or treatment with steroids (fig.
+- claim_id: PMC7402624.c16
+  subject:
+    kind: measured_outcome
+    label: CD8 T cell subset frequencies
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: high-sensitivity C-reactive protein and D-dimer
+  direction: 'null'
+  context_id: ctx_cohort
+  comparison:
+    type: continuous
+    comparator:
+      label: each other across patients
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e03
+  rests_on: text
+  notes: The frequency of KI67-positive CD8 T cells was associated with IL-6 and ferritin levels, so the null is specific to these two markers.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure S2E
+    quote: Moreover, these changes in CD8 T cell subsets in COVID-19 patients did not show clear correlations with individual metrics of clinical disease such as hsCRP or D-dimer (fig.
+- claim_id: PMC7402624.c17
+  subject:
+    kind: other
+    label: hospitalised COVID-19 patients
+    description: the 149 adults with confirmed SARS-CoV-2 infection enrolled on admission, 125 of them with flow cytometry data
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: abundance of activated, proliferating CD27-positive HLA-DR-positive CD38-positive KI67-positive PD-1-positive CD8 clusters, and of EMRA-like CX3CR1-positive clusters
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e04
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: FlowSOM clusters 1, 2, 5, 12 and 14 rose; the Eomes-positive EM1-like cluster 6 and the T-bet-high CX3CR1-positive cluster 11 fell. Unpaired Wilcoxon test with Benjamini-Hochberg correction; the text reports stars, not values.
+  locator:
+    section: Results
+    figure_or_table: Figure 2I, Figure 2J, Supplementary Figure S2F
+    quote: This approach identified an increase in cells in several clusters, including clusters 1, 2, and 5 in COVID-19 patients, reflecting CD45RA+CD27−CCR7− EMRA-like populations that expressed CX3CR1 and varying levels of T-bet (Fig.
+- claim_id: PMC7402624.c18
+  subject:
+    kind: other
+    label: hospitalised COVID-19 patients
+    description: the 149 adults with confirmed SARS-CoV-2 infection enrolled on admission, 125 of them with flow cytometry data
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: abundance of activated CD4 clusters expressing HLA-DR, CD38, PD-1, KI67 and CD95, and of CXCR5-positive circulating T follicular helper clusters
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors and recovered donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e05
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: Clusters 13, 14 and 15 rose and the circulating T follicular helper clusters 2 and 3 fell. Unpaired Wilcoxon test with Benjamini-Hochberg correction; the text reports stars, not values.
+  locator:
+    section: Results
+    figure_or_table: Figure 3I, Figure 3J, Supplementary Figure S3G
+    quote: This analysis identified an increase in clusters 13 and 14 (representing populations that express HLA-DR, CD38, PD1, KI67 and CD95) as well as cluster 15 (containing Tbet+CX3CR1+ effector-like CD4 T cells) in COVID-19 patients compared with HDs and RDs (Fig.
+- claim_id: PMC7402624.c19
+  subject:
+    kind: other
+    label: hospitalised COVID-19 patients
+    description: the 149 adults with confirmed SARS-CoV-2 infection enrolled on admission, 125 of them with flow cytometry data
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: plasma CXCL10, CXCL9, CCL2 and IL-1RA
+  direction: increase
+  context_id: ctx_stim
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donor controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e06
+  reported_stats:
+    threshold_p: 0.05
+    fold_change_cxcl10: 15
+    approximate: true
+  rests_on: text
+  notes: Only eight patient samples could be studied because of biosafety restrictions, and only half of them had the high CXCL10. Eotaxin and CCL5 were decreased.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure S4B
+    quote: Half of these COVID-19 patients had plasma CXCL10 concentrations that were ~15 times as high as those of HD controls, whereas the remainder showed only a limited increase (fig.
+- claim_id: PMC7402624.c20
+  subject:
+    kind: other
+    label: hospitalised COVID-19 patients
+    description: the 149 adults with confirmed SARS-CoV-2 infection enrolled on admission, 125 of them with flow cytometry data
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: plasma IL-6 in this subgroup
+  direction: 'null'
+  context_id: ctx_stim
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donor controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e06
+  rests_on: text
+  notes: The authors contrast this with the elevated IL-6 measured clinically in a different subset, and attribute the difference to when the clinical measurement was ordered.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure S4B
+    quote: IL-6 was not elevated in this group of patients, in contrast to the subset of individuals tested clinically (fig.
+- claim_id: PMC7402624.c21
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: polyclonal stimulation with anti-CD3 and anti-CD28
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CCL2, CXCL10, eotaxin and IL-1RA in the culture supernatant
+  direction: increase
+  context_id: ctx_stim
+  comparison:
+    type: two_group
+    comparator:
+      label: stimulated PBMCs from healthy donors
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure S4C, Supplementary Figure S4D
+    quote: After stimulation in vitro, PBMCs from COVID-19 patients produced more CCL2, CXCL10, eotaxin, and IL-1RA than those from HDs (fig.
+- claim_id: PMC7402624.c22
+  subject:
+    kind: other
+    label: hospitalised COVID-19 patients
+    description: the 149 adults with confirmed SARS-CoV-2 infection enrolled on admission, 125 of them with flow cytometry data
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: the proportion of CD8 T cells producing interferon-gamma after polyclonal stimulation
+  direction: 'null'
+  context_id: ctx_stim
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donor controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e07
+  rests_on: text
+  notes: The authors read this as showing the cells were still responsive to T cell receptor cross-linking; it held in patients with both high and low KI67.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure S4F, Supplementary Figure S4G, Supplementary Figure S4H
+    quote: After stimulation with αCD3 and αCD28, similar proportions of CD8 T cells from COVID-19 patients and HD controls produced IFNγ, which suggests that PBMCs from COVID-19 patients were responsive to T cell receptor cross-linking (fig.
+- claim_id: PMC7402624.c23
+  subject:
+    kind: measured_outcome
+    label: frequency of plasmablasts
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: frequency of activated circulating T follicular helper cells
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: continuous
+    comparator:
+      label: total circulating T follicular helper cells, with which there was no correlation
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e09
+  rests_on: text
+  notes: The authors call the correlation weak, and name patients who break it in both directions.
+  locator:
+    section: Results
+    figure_or_table: Figure 4F, Supplementary Figure S5B, Supplementary Figure S5C
+    quote: Comparing the frequency of PBs to the frequency of total cTFH cells or activated cTFH cells, however, revealed a weak correlation only with activated cTFH cells (Fig.
+- claim_id: PMC7402624.c24
+  subject:
+    kind: measured_outcome
+    label: anti-SARS-CoV-2 spike antibody levels
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: frequency of plasmablasts
+  direction: 'null'
+  context_id: ctx_cohort
+  comparison:
+    type: continuous
+    comparator:
+      label: each other across patients
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e09
+  reported_stats:
+    igg_positive: 79
+    igg_tested: 111
+    igm_positive: 77
+    igm_tested: 115
+  rests_on: text
+  notes: About 70 per cent of patients made anti-spike antibodies. The authors read the missing correlation as plasmablasts directed at other antigens or driven by inflammation.
+  locator:
+    section: Results
+    figure_or_table: Figure 4G, Supplementary Figure S5F
+    quote: Although ~70% of the COVID-19 patients analyzed in our study made antibodies against SARS-CoV-2 spike protein [79 of 111 IgG; 77 of 115 IgM (44)], antibody levels did not correlate with PB frequencies (Fig.
+- claim_id: PMC7402624.c25
+  subject:
+    kind: measured_outcome
+    label: frequency of activated circulating T follicular helper cells
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: anti-SARS-CoV-2 IgG and IgM levels
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: continuous
+    comparator:
+      label: total circulating T follicular helper cells, which did not correlate
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e09
+  rests_on: text
+  notes: The authors read this as at least some circulating T follicular helper cells giving SARS-CoV-2-specific help.
+  locator:
+    section: Results
+    figure_or_table: Figure 4H, Figure 4I, Supplementary Figure S5H, Supplementary Figure S5I
+    quote: Notably, anti–SARS-CoV-2 IgG and IgM levels correlated with the activated, but not total, cTFH response, which suggests that at least a proportion of cTFH cells were providing SARS-CoV-2–specific help to B cells (Fig.
+- claim_id: PMC7402624.c26
+  subject:
+    kind: other
+    label: hospitalised COVID-19 patients
+    description: the 149 adults with confirmed SARS-CoV-2 infection enrolled on admission, 125 of them with flow cytometry data
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: CXCR5 and IgD expression on B cells, and the frequency of CD27-positive CD38-positive CD138-positive KI67-positive plasmablasts
+  direction: decrease
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors and recovered donors
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e08
+  rests_on: text
+  notes: CXCR5 and IgD were lost while the plasmablast population rose; KI67 and CD95 on those plasmablasts suggest recent generation.
+  locator:
+    section: Results
+    figure_or_table: Figure 4J
+    quote: The COVID-19 patient B cell phenotype was dominated by the loss of CXCR5 and IgD compared with B cells from HDs and RDs (Fig.
+- claim_id: PMC7402624.c27
+  subject:
+    kind: other
+    label: hospitalised COVID-19 patients
+    description: the 149 adults with confirmed SARS-CoV-2 infection enrolled on admission, 125 of them with flow cytometry data
+  predicate: differs_between
+  object:
+    kind: other
+    label: the three Earth mover's distance groups of the B cell response
+    description: groups of participants clustered by the similarity of their B cell distributions in the tSNE map
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: multi_level
+    comparator:
+      label: healthy donors and recovered donors
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e08
+  reported_stats:
+    percent_of_patients_clustering_with_controls: 25
+  rests_on: text
+  notes: Two immunotypes of the B cell response, plus about a quarter of patients who clustered with the controls and so had little B cell response.
+  locator:
+    section: Results
+    figure_or_table: Figure 4K, Figure 4L
+    quote: The majority of COVID-19 patients fell into two distinct groups (EMD groups 1 and 3; Fig.
+- claim_id: PMC7402624.c28
+  subject:
+    kind: other
+    label: hospitalised COVID-19 patients
+    description: the 149 adults with confirmed SARS-CoV-2 infection enrolled on admission, 125 of them with flow cytometry data
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: abundance of naive and switched memory B cell clusters, and of T-bet-positive memory B cell and plasmablast clusters
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors and recovered donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e08
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: Naive (cluster 10) and switched memory (cluster 2) clusters fell; T-bet-positive memory B cell clusters 1 and 6 and the plasmablast cluster 5 rose. Unpaired Wilcoxon test with Benjamini-Hochberg correction; the text reports stars, not values.
+  locator:
+    section: Results
+    figure_or_table: Figure 4O, Figure 4P, Supplementary Figure S5K
+    quote: EMD group 2, containing mostly HDs and RDs, was enriched for naïve B cells (IgD+CD27−, cluster 10) and CXCR5+IgD−CD27+ switched memory cells (cluster 2), and indeed, clusters 2 and 10 were statistically reduced in COVID-19 patients (Fig.
+- claim_id: PMC7402624.c29
+  subject:
+    kind: other
+    label: hospitalised COVID-19 patients
+    description: the 149 adults with confirmed SARS-CoV-2 infection enrolled on admission, 125 of them with flow cytometry data
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: frequencies of HLA-DR-positive CD38-positive and KI67-positive non-naive CD4 T cells and KI67-positive non-naive CD8 T cells
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: time_course
+    comparator:
+      label: the same patients at day 0
+    time:
+      min: 0
+      max: 7
+      unit: day
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e10
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: Paired Wilcoxon test; the text gives no value. The major phenotypically defined subsets, plasmablasts included, did not change over the same week.
+  locator:
+    section: Results
+    figure_or_table: Figure 5B, Figure 5C
+    quote: D), the frequencies of HLA-DR+CD38+ and KI67+ non-naïve CD4 (Fig.
+- claim_id: PMC7402624.c30
+  subject:
+    kind: other
+    label: hospitalised COVID-19 patients
+    description: the 149 adults with confirmed SARS-CoV-2 infection enrolled on admission, 125 of them with flow cytometry data
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: frequencies of the major CD4, CD8 and B cell subsets, plasmablasts included
+  direction: 'null'
+  context_id: ctx_cohort
+  comparison:
+    type: time_course
+    comparator:
+      label: the same patients at day 0
+    time:
+      min: 0
+      max: 7
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5D
+    quote: Although there were no obvious temporal changes in major phenotypically defined CD4 and CD8 T cell or B cell subsets, including PBs (Fig.
+- claim_id: PMC7402624.c31
+  subject:
+    kind: other
+    label: hospitalised COVID-19 patients
+    description: the 149 adults with confirmed SARS-CoV-2 infection enrolled on admission, 125 of them with flow cytometry data
+  predicate: differs_between
+  object:
+    kind: other
+    label: the trajectory of activated T cell populations between day 0 and day 7
+    description: whether a patient's population increased, stayed stable or decreased beyond the variation seen in healthy individuals
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: multi_level
+    comparator:
+      label: the range of variation over time in healthy individuals from a published dataset
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e10
+  reported_stats:
+    percent_cd4_increase: 50
+    percent_cd4_stable: 30
+    percent_cd4_decrease: 20
+    percent_cd8_ki67_increase: 30
+    percent_cd8_ki67_stable: 70
+    approximate: true
+  rests_on: text
+  notes: No patient's KI67-positive CD8 response decreased, and even the stable patients sat near 10 per cent against about 1 per cent in controls.
+  locator:
+    section: Results
+    figure_or_table: Figure 5E, Supplementary Figure S6A, Supplementary Figure S6B
+    quote: With this approach, ~50% of patients had an increase in HLA-DR+CD38+ non-naïve CD4 T cells over time, whereas these cells were stable in ~30% of patients and decreased in the remaining ~20% (Fig.
+- claim_id: PMC7402624.c32
+  subject:
+    kind: other
+    label: hospitalised COVID-19 patients
+    description: the 149 adults with confirmed SARS-CoV-2 infection enrolled on admission, 125 of them with flow cytometry data
+  predicate: differs_between
+  object:
+    kind: measured_outcome
+    label: sustained plasmablast responses
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: patients without a sustained response
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e10
+  reported_stats:
+    percent_with_sustained_plasmablasts: 42
+    approximate: true
+  rests_on: text
+  notes: Above 10 per cent of B cells in many of those patients.
+  locator:
+    section: Results
+    figure_or_table: Figure 5F
+    quote: Approximately 42% of patients had sustained PB responses, at high levels (>10% of B cells) in many cases (Fig.
+- claim_id: PMC7402624.c33
+  subject:
+    kind: measured_outcome
+    label: the change in responding CD4 and CD8 T cell populations between day 0 and day 7
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: polymorphonuclear leukocyte and white blood cell counts, and APACHE III score
+  direction: decrease
+  context_id: ctx_cohort
+  comparison:
+    type: continuous
+    comparator:
+      label: each other across patients
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e11
+  rests_on: text
+  notes: Stable HLA-DR-positive CD38-positive CD4 responses instead correlated with coagulation complications and ferritin, and rising KI67-positive T cells with rising anti-SARS-CoV-2 antibody.
+  locator:
+    section: Results
+    figure_or_table: Figure 5G
+    quote: Decreases in all populations of responding CD4 and CD8 T cells (HLA-DR+CD38+, KI67+, and activated cTFH) between D0 and D7 were positively correlated with PMN and WBC counts, suggesting a relationship between T cell activation and lymphopenia.
+- claim_id: PMC7402624.c34
+  subject:
+    kind: other
+    label: treatment with remdesivir or hydroxychloroquine
+    description: the two antiviral treatments recorded in the clinical metadata
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: the change in immune features between day 0 and day 7
+  direction: 'null'
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated patients
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e11
+  rests_on: text
+  notes: This is an observational cohort, so treatment was not assigned.
+  locator:
+    section: Results
+    figure_or_table: Figure 5G
+    quote: Finally, neither remdesivir nor HCQ treatment correlated with any of these immune features (Fig.
+- claim_id: PMC7402624.c35
+  subject:
+    kind: measured_outcome
+    label: UMAP component 1 of the immune landscape
+  predicate: predicts
+  object:
+    kind: measured_outcome
+    label: COVID-19 disease severity on the NIH ordinal scale
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: continuous
+    comparator:
+      label: healthy donors and recovered donors, who sat at the low end of component 1
+    adjusted_for:
+    - label: age
+    - label: sex
+    - label: race
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e12
+  reported_stats:
+    p_value: 5.5e-05
+  rests_on: text
+  notes: Component 1 distils about 200 flow cytometry features; it remained an independent predictor of severity after adjustment. Recovered donors sat subtly between healthy donors and patients.
+  locator:
+    section: Results
+    figure_or_table: Figure 6E, Figure 6F
+    quote: The contribution of component 1 clearly increased in a stepwise manner with increasing disease severity (Fig.
+- claim_id: PMC7402624.c36
+  subject:
+    kind: measured_outcome
+    label: UMAP component 1 of the immune landscape
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: ferritin, high-sensitivity C-reactive protein, IL-6, coinfection, APACHE III score, acute kidney disease and mortality
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: continuous
+    comparator:
+      label: UMAP component 2, which lacked these correlations
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6I
+    quote: UMAP component 1 correlated with several clinical measurements of inflammation (e.g., ferritin, hsCRP, IL-6), coinfection, organ failure (APACHE III), and acute kidney disease and renal insufficiency (Fig.
+- claim_id: PMC7402624.c37
+  subject:
+    kind: measured_outcome
+    label: UMAP component 1 of the immune landscape
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: D-dimer level
+  direction: 'null'
+  context_id: ctx_cohort
+  comparison:
+    type: continuous
+    comparator:
+      label: coagulation complication, which did correlate
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6I
+    quote: However, although D-dimer level was elevated, this feature did not correlate with UMAP component 1, whereas coagulation complication did (Fig.
+- claim_id: PMC7402624.c38
+  subject:
+    kind: measured_outcome
+    label: UMAP component 2 of the immune landscape
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: eosinophil count, non-steroidal anti-inflammatory drug use and subsequent remdesivir treatment
+  direction: decrease
+  context_id: ctx_cohort
+  comparison:
+    type: continuous
+    comparator:
+      label: UMAP component 1
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6I
+    quote: By contrast, component 2 lacked positive correlation to many of these clinical features of disease and was negatively correlated to eosinophil count, nonsteroidal anti-inflammatory drug (NSAID) use, and subsequent treatment with remdesivir (Fig.
+- claim_id: PMC7402624.c39
+  subject:
+    kind: other
+    label: immunotype 3
+    description: the 20 patients whose activated and responding B and T cell populations resembled those of healthy and recovered donors
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: COVID-19 disease severity on the NIH ordinal scale
+  direction: decrease
+  context_id: ctx_cohort
+  comparison:
+    type: continuous
+    comparator:
+      label: immunotypes 1 and 2
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7402624.e12
+  rests_on: text
+  notes: These patients were still hospitalised with COVID-19, which the authors stress.
+  locator:
+    section: Results
+    figure_or_table: Figure 6J, Figure 6K, Supplementary Figure S10
+    quote: Immunotype 3 was negatively associated with UMAP components 1 and 2 and negatively associated with disease severity, which suggests that a less robust immune response during COVID-19 was associated with less severe pathology (Fig.
