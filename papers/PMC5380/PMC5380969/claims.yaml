@@ -1,0 +1,2456 @@
+schema_version: '0.3'
+paper_id: PMC5380969
+claims:
+- claim_id: PMC5380969.c01
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency among CD45-positive CD3-negative CD19-negative cells in the small intestinal lamina propria
+  direction: increase
+  context_id: ctx_ko_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  conditions:
+  - role: only_in
+    entity:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e01
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1b
+    quote: Compared to wild-type (WT) control, NK cells and ILC1 were significantly increased in frequency among CD45+CD3−CD19− cells in the lymphocyte gate (Fig.
+- claim_id: PMC5380969.c02
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency among CD45-positive CD3-negative CD19-negative cells in the small intestinal lamina propria
+  direction: increase
+  context_id: ctx_ko_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  conditions:
+  - role: only_in
+    entity:
+      kind: cell_type
+      id: CL:0001067
+      label: group 1 innate lymphoid cell
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e01
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1b
+    quote: Compared to wild-type (WT) control, NK cells and ILC1 were significantly increased in frequency among CD45+CD3−CD19− cells in the lymphocyte gate (Fig.
+- claim_id: PMC5380969.c03
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of ILC2 among CD45-positive CD3-negative CD19-negative cells in the small intestinal lamina propria
+  direction: decrease
+  context_id: ctx_ko_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e01
+  reported_stats:
+    threshold_p: 0.05
+    fold_change: 3.3
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1b
+    quote: Meanwhile, ILC2 and NKp46+ ILC3 were significantly reduced in frequency by 3.3- and 3.5-fold, respectively.
+- claim_id: PMC5380969.c04
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of NKp46-positive ILC3 among CD45-positive CD3-negative CD19-negative cells in the small intestinal lamina propria
+  direction: decrease
+  context_id: ctx_ko_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e01
+  reported_stats:
+    threshold_p: 0.05
+    fold_change: 3.5
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1b
+    quote: Meanwhile, ILC2 and NKp46+ ILC3 were significantly reduced in frequency by 3.3- and 3.5-fold, respectively.
+- claim_id: PMC5380969.c05
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: no_effect_on
+  object:
+    kind: gene_set
+    label: frequencies of double negative ILC3 and CCR6-positive ILC3 in the small intestinal lamina propria
+    defined_as: the two ILC3 subsets the authors report as unchanged in frequency
+  direction: 'null'
+  context_id: ctx_ko_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1b
+    quote: The frequencies of DN ILC3 and CCR6+ ILC3 subsets were unchanged (Fig.
+- claim_id: PMC5380969.c06
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: total number of ILC2, double negative ILC3, NKp46-positive ILC3 and CCR6-positive ILC3 in the small intestinal lamina propria
+  direction: decrease
+  context_id: ctx_ko_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e01
+  rests_on: text
+  notes: The authors state that the numbers of all small intestinal lamina propria ILC subsets except NK cells and ILC1 were reduced.
+  locator:
+    section: Results
+    figure_or_table: Figure 1c
+    quote: Consistent with prior reports618192021, the total numbers of all siLP ILC subsets except NK cells and ILC1 were reduced (Fig.
+- claim_id: PMC5380969.c07
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of NK cells among colonic ILCs
+  direction: increase
+  context_id: ctx_ko_colon
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e02
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1e
+    quote: In Il7ra−/− colon, we found a significant increased frequency of NK cells compared to WT control and a decreased frequency of ILC2 by 16.8-fold.
+- claim_id: PMC5380969.c08
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of ILC2 among colonic ILCs
+  direction: decrease
+  context_id: ctx_ko_colon
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e02
+  reported_stats:
+    threshold_p: 0.05
+    fold_change: 16.8
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1e
+    quote: In Il7ra−/− colon, we found a significant increased frequency of NK cells compared to WT control and a decreased frequency of ILC2 by 16.8-fold.
+- claim_id: PMC5380969.c09
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of double negative ILC3 among colonic ILCs
+  direction: decrease
+  context_id: ctx_ko_colon
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e02
+  reported_stats:
+    threshold_p: 0.05
+    fold_change: 2.1
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1e
+    quote: DN ILC3 were decreased by 2.1-fold in Il7ra−/− mice.
+- claim_id: PMC5380969.c10
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: no_effect_on
+  object:
+    kind: gene_set
+    label: frequencies of colonic ILC1, NKp46-positive ILC3 and CCR6-positive ILC3
+    defined_as: the three colonic ILC subsets the authors report as unchanged in frequency
+  direction: 'null'
+  context_id: ctx_ko_colon
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1e
+    quote: There was no difference in the frequency of ILC1 or NKp46+ and CCR6+ ILC3 (Fig.
+- claim_id: PMC5380969.c11
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: total number of all ILC subsets in the colon
+  direction: decrease
+  context_id: ctx_ko_colon
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1f
+    quote: All ILCs were reduced in total number in the Il7ra−/− colon.
+- claim_id: PMC5380969.c12
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of ILC2 among lung ILCs
+  direction: decrease
+  context_id: ctx_ko_lung
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e03
+  reported_stats:
+    fold_change: 9.4
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1g, Figure 1h
+    quote: In the lung and gonadal adipose tissue, the frequency of Il7ra−/− ILC2 was reduced by 9.4-fold (Fig.
+- claim_id: PMC5380969.c13
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: total number of ILC2 in the lung
+  direction: decrease
+  context_id: ctx_ko_lung
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e03
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1i
+    quote: In the lung and gonadal adipose tissue, the frequency of Il7ra−/− ILC2 was reduced by 9.4-fold (Fig.
+- claim_id: PMC5380969.c14
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of ILC2 among gonadal adipose tissue ILCs
+  direction: decrease
+  context_id: ctx_ko_fat
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e04
+  reported_stats:
+    fold_change: 52.2
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1j, Figure 1k
+    quote: In the lung and gonadal adipose tissue, the frequency of Il7ra−/− ILC2 was reduced by 9.4-fold (Fig.
+- claim_id: PMC5380969.c15
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: total number of ILC2 in gonadal adipose tissue
+  direction: decrease
+  context_id: ctx_ko_fat
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e04
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1l
+    quote: In the lung and gonadal adipose tissue, the frequency of Il7ra−/− ILC2 was reduced by 9.4-fold (Fig.
+- claim_id: PMC5380969.c16
+  subject:
+    kind: protein
+    id: ENSMUSG00000003882
+    label: IL-7R alpha
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: ILC1, ILC2 and ILC3 of the small intestinal lamina propria, colon, lung and adipose tissue
+  direction: present
+  context_id: ctx_wt_silp
+  comparison:
+    type: multi_level
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e05
+  rests_on: text
+  notes: Reported as CD127 expression.
+  locator:
+    section: Results
+    figure_or_table: Figure 2a
+    quote: We found that all ILC1, ILC2, and ILC3 expressed CD127.
+- claim_id: PMC5380969.c17
+  subject:
+    kind: protein
+    id: ENSMUSG00000003882
+    label: IL-7R alpha
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: colonic NK cells
+  direction: increase
+  context_id: ctx_wt_silp
+  comparison:
+    type: multi_level
+    comparator:
+      label: NK cells of the small intestinal lamina propria, which were intermediate, and splenic NK cells, which were lowest
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2a, Figure 2b
+    quote: In contrast, we noted that the percentage of cells that expressed CD127 was different among NK cells, with colon expressing most, siLP expressing intermediate, and spleen NK cells expressing least amounts of CD127 (Fig.
+- claim_id: PMC5380969.c18
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequencies of ILC2 and of each ILC3 subset in the neonatal small intestinal lamina propria
+  direction: decrease
+  context_id: ctx_ko_silp_neo
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type neonates
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3a, Figure 3b
+    quote: In comparison to WT neonates, the frequencies of Il7ra−/− ILC2 and each ILC3 subset were decreased, while ILC1 frequency was increased and NK cell frequency was unchanged (Fig.
+- claim_id: PMC5380969.c19
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of ILC1 in the neonatal small intestinal lamina propria
+  direction: increase
+  context_id: ctx_ko_silp_neo
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type neonates
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3b
+    quote: In comparison to WT neonates, the frequencies of Il7ra−/− ILC2 and each ILC3 subset were decreased, while ILC1 frequency was increased and NK cell frequency was unchanged (Fig.
+- claim_id: PMC5380969.c20
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequency of NK cells in the neonatal small intestinal lamina propria
+  direction: 'null'
+  context_id: ctx_ko_silp_neo
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type neonates
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3b
+    quote: In comparison to WT neonates, the frequencies of Il7ra−/− ILC2 and each ILC3 subset were decreased, while ILC1 frequency was increased and NK cell frequency was unchanged (Fig.
+- claim_id: PMC5380969.c21
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: total numbers of ILC2 and ILC3 in the neonatal small intestinal lamina propria
+  direction: decrease
+  context_id: ctx_ko_silp_neo
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type neonates
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3c
+    quote: This corresponded to reduced total numbers of ILC2 and ILC3, but unchanged NK cells and ILC1 (Fig.
+- claim_id: PMC5380969.c22
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: total numbers of NK cells and ILC1 in the neonatal small intestinal lamina propria
+  direction: 'null'
+  context_id: ctx_ko_silp_neo
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type neonates
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3c
+    quote: This corresponded to reduced total numbers of ILC2 and ILC3, but unchanged NK cells and ILC1 (Fig.
+- claim_id: PMC5380969.c23
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequencies of NK cells, ILC2, double negative ILC3 and NKp46-positive ILC3 in the neonatal colon
+  direction: decrease
+  context_id: ctx_ko_colon_neo
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type neonates
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3e
+    quote: Compared to WT neonates, the frequencies of NK cells, ILC2, DN ILC3 and NKp46+ ILC3 in Il7ra−/− neonates were decreased, while CCR6+ ILC3 frequency was increased and ILC1 was unchanged (Fig.
+- claim_id: PMC5380969.c24
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of CCR6-positive ILC3 in the neonatal colon
+  direction: increase
+  context_id: ctx_ko_colon_neo
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type neonates
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3e
+    quote: Compared to WT neonates, the frequencies of NK cells, ILC2, DN ILC3 and NKp46+ ILC3 in Il7ra−/− neonates were decreased, while CCR6+ ILC3 frequency was increased and ILC1 was unchanged (Fig.
+- claim_id: PMC5380969.c25
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequency of ILC1 in the neonatal colon
+  direction: 'null'
+  context_id: ctx_ko_colon_neo
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type neonates
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3e
+    quote: Compared to WT neonates, the frequencies of NK cells, ILC2, DN ILC3 and NKp46+ ILC3 in Il7ra−/− neonates were decreased, while CCR6+ ILC3 frequency was increased and ILC1 was unchanged (Fig.
+- claim_id: PMC5380969.c26
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: total numbers of ILC2, double negative ILC3 and NKp46-positive ILC3 in the neonatal colon
+  direction: decrease
+  context_id: ctx_ko_colon_neo
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type neonates
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e07
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3f
+    quote: ILC2, DN ILC3 and NKp46+ ILC3 were also decreased in total number in Il7ra−/− mice, while NK cells, ILC1 and CCR6+ ILC3 were not significantly different (Fig.
+- claim_id: PMC5380969.c27
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: total numbers of NK cells, ILC1 and CCR6-positive ILC3 in the neonatal colon
+  direction: 'null'
+  context_id: ctx_ko_colon_neo
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type neonates
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3f
+    quote: ILC2, DN ILC3 and NKp46+ ILC3 were also decreased in total number in Il7ra−/− mice, while NK cells, ILC1 and CCR6+ ILC3 were not significantly different (Fig.
+- claim_id: PMC5380969.c28
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of ST2-positive KLRG1-positive cells among GATA3-high ILC2 of the small intestinal lamina propria
+  direction: decrease
+  context_id: ctx_ko_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e08
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4b
+    quote: ST2+ KLRG1+ ILC2 were significantly reduced in frequency in Il7ra−/− mice, while ST2−KLRG1− ILC2 were significantly increased (Fig.
+- claim_id: PMC5380969.c29
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of ST2-negative KLRG1-negative cells among GATA3-high ILC2 of the small intestinal lamina propria
+  direction: increase
+  context_id: ctx_ko_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e08
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4b
+    quote: ST2+ KLRG1+ ILC2 were significantly reduced in frequency in Il7ra−/− mice, while ST2−KLRG1− ILC2 were significantly increased (Fig.
+- claim_id: PMC5380969.c30
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequency of ST2-negative KLRG1-positive cells among GATA3-high ILC2 of the small intestinal lamina propria
+  direction: 'null'
+  context_id: ctx_ko_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4b
+    quote: In both genotypes, the majority of cells were ST2−KLRG1+ ILC2, which had equal frequency (Fig.
+- claim_id: PMC5380969.c31
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: ST2 protein level on GATA3-high ILC2 of neonatal mice
+    measures:
+      kind: protein
+      id: ENSMUSG00000026069
+      label: ST2
+  direction: decrease
+  context_id: ctx_ko_silp_neo
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type neonates
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e22
+  - PMC5380969.e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4a, Figure 4c
+    quote: Neonatal Il7ra−/− GATA3hi ILC2 also expressed less ST2 than WT mice (Fig.
+- claim_id: PMC5380969.c32
+  subject:
+    kind: protein
+    id: ENSMUSG00000015966
+    label: IL-25R
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: all ILC2 subsets of the small intestinal lamina propria
+  direction: present
+  context_id: ctx_ko_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: ILC3, used as a negative control
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4d
+    quote: All ILC2 subsets expressed cell-surface IL-25R while negative control ILC3 did not (Fig.
+- claim_id: PMC5380969.c33
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: IL-25R level on ILC2 subsets
+    measures:
+      kind: protein
+      id: ENSMUSG00000015966
+      label: IL-25R
+  direction: 'null'
+  context_id: ctx_ko_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4d
+    quote: IL-25R expression was not different between subsets or genotypes (Fig.
+- claim_id: PMC5380969.c34
+  subject:
+    kind: protein
+    id: ENSMUSG00000028150
+    label: ROR gamma t
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CCR6-positive ILC3 of the small intestinal lamina propria
+  direction: increase
+  context_id: ctx_ko_silp
+  comparison:
+    type: multi_level
+    comparator:
+      label: the ILC2 subsets of either genotype, none of which expressed ROR gamma t
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e08
+  rests_on: text
+  notes: The authors use this to argue that the residual ST2-negative ILC2 are not the previously described inflammatory ILC2.
+  locator:
+    section: Results
+    figure_or_table: Figure 4e
+    quote: We measured expression of RORγt in ILC2 subsets compared to positive control CCR6+ ILC3 and negative control ST2+KLRG1+ ILC2 and found that no ILC2 subset expressed RORγt in WT or Il7ra−/− mice (Fig.
+- claim_id: PMC5380969.c35
+  subject:
+    kind: gene_set
+    label: frequencies of IL-5-producing and IL-13-producing cells
+    defined_as: the two cytokine readouts measured after culture
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: wild-type ST2-positive KLRG1-positive ILC2
+  direction: increase
+  context_id: ctx_cult
+  comparison:
+    type: multi_level
+    comparator:
+      label: Il7ra-deficient ST2-positive KLRG1-positive ILC2 and wild-type ST2-negative KLRG1-positive ILC2, which were indistinguishable from each other
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e09
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4f, Figure 4g, Figure 4h, Figure 4i
+    quote: The ILC2 subset that produced the most cytokines across all conditions was WT ST2+ KLRG1+ ILC2; Il7ra−/− ST2+KLRG1+ ILC2 and WT ST2− KLRG1+ ILC2 were indistinguishable from each other (Fig.
+- claim_id: PMC5380969.c36
+  subject:
+    kind: protein
+    id: ENSMUSG00000020383
+    label: IL-13
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: wild-type ST2-positive KLRG1-positive ILC2
+  direction: increase
+  context_id: ctx_cult
+  comparison:
+    type: multi_level
+    comparator:
+      label: the other ILC2 subsets of either genotype
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e09
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4f, Figure 4g
+    quote: Only WT ST2+ KLRG1+ ILC2 were able to substantially produce IL-13 (Fig.
+- claim_id: PMC5380969.c37
+  subject:
+    kind: gene_set
+    label: frequencies of IL-5-producing and IL-13-producing cells
+    defined_as: the two cytokine readouts measured after culture
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: Il7ra-deficient ST2-negative KLRG1-positive ILC2
+  direction: decrease
+  context_id: ctx_cult_ko
+  comparison:
+    type: multi_level
+    comparator:
+      label: the other ILC2 subsets of either genotype
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e23
+  - PMC5380969.e09
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4f, Figure 4g, Figure 4h, Figure 4i
+    quote: Il7ra−/− ST2−KLRG1+ ILC2 produced IL-5 and IL-13 at the lowest frequency (Fig.
+- claim_id: PMC5380969.c38
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequency of IL-22-producing cells among ILC3 subsets
+    measures:
+      kind: protein
+      id: ENSMUSG00000074695
+      label: IL-22
+  direction: 'null'
+  context_id: ctx_cult
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5a, Figure 5b
+    quote: We found that there was no significant difference in IL-22 production between any ILC3 subset in Il7ra−/− and WT mice (Fig.
+- claim_id: PMC5380969.c39
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of IL-17a-producing cells among double negative and CCR6-positive ILC3
+    measures:
+      kind: protein
+      id: ENSMUSG00000025929
+      label: IL-17A
+  direction: decrease
+  context_id: ctx_cult
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e10
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5c, Figure 5d
+    quote: In comparison, significantly fewer DN and CCR6+ ILC3 produced IL-17a (Fig.
+- claim_id: PMC5380969.c40
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequency of IL-17a-producing cells among NKp46-positive ILC3
+    measures:
+      kind: protein
+      id: ENSMUSG00000025929
+      label: IL-17A
+  direction: 'null'
+  context_id: ctx_cult
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5c, Figure 5d
+    quote: NKp46+ ILC3 in WT mice produce little IL-17a26 and there was no significant difference between genotypes (Fig.
+- claim_id: PMC5380969.c41
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031304
+      label: Il2rg
+    detail: in Rag2-deficient mice, which lack all ILCs
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: weight loss from day 4 to day 6 after infection
+  direction: increase
+  context_id: ctx_inf
+  comparison:
+    type: two_group
+    comparator:
+      label: Rag1 and Il7ra double-deficient mice or Rag1-deficient mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e11
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5e
+    quote: From day 4 post-infection through day 6, Rag2−/−Il2rg−/− lost significantly more weight than either Rag1−/−Il7ra−/− or Rag1−/− mice; there was never a difference between weight loss in Rag1−/−Il7ra−/− and Rag1−/− mice (Fig.
+- claim_id: PMC5380969.c42
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: weight loss after infection
+  direction: 'null'
+  context_id: ctx_inf
+  comparison:
+    type: two_group
+    comparator:
+      label: Rag1-deficient mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e11
+  rests_on: text
+  notes: Il7ra deletion on the Rag1-deficient background.
+  locator:
+    section: Results
+    figure_or_table: Figure 5e
+    quote: there was never a difference between weight loss in Rag1−/−Il7ra−/− and Rag1−/− mice (Fig.
+- claim_id: PMC5380969.c43
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031304
+      label: Il2rg
+    detail: in Rag2-deficient mice, which lack all ILCs
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: survival after infection
+  direction: decrease
+  context_id: ctx_inf
+  comparison:
+    type: survival
+    comparator:
+      label: ILC3-sufficient Rag1-deficient mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e11
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5f
+    quote: This corresponded to a highly significant difference in survival between ILC3-sufficient Rag1−/− and ILC3-depleted Rag2−/−Il2rg−/− mice (Fig.
+- claim_id: PMC5380969.c44
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: survival after infection
+  direction: decrease
+  context_id: ctx_inf
+  comparison:
+    type: survival
+    comparator:
+      label: Rag1-deficient mice and Rag2 and Il2rg double-deficient mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e11
+  rests_on: text
+  notes: The authors report intermediate survival, which they read as partial protection by IL-7R-independent ILC3.
+  locator:
+    section: Results
+    figure_or_table: Figure 5f
+    quote: Meanwhile, Rag1−/−Il7ra−/− exhibited intermediate survival (Fig.
+- claim_id: PMC5380969.c45
+  subject:
+    kind: gene
+    id: ENSMUSG00000057329
+    label: Bcl2
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CCR6-positive ILC3 of the small intestinal lamina propria
+  direction: increase
+  context_id: ctx_wt_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: NKp46-positive ILC3
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e12
+  reported_stats:
+    p_value: 0.011
+    fold_change: 1.965
+  rests_on: text
+  notes: Student's t-test.
+  locator:
+    section: Results
+    figure_or_table: Figure 6b
+    quote: We found that CCR6+ ILC3 expressed the anti-apoptotic transcript Bcl2 at higher levels than NKp46+ ILC3 (1.965-fold, P=0.011, Student's t-test; Fig.
+- claim_id: PMC5380969.c46
+  subject:
+    kind: protein
+    id: ENSMUSG00000057329
+    label: Bcl-2
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CCR6-positive ILC3 of the small intestinal lamina propria
+  direction: increase
+  context_id: ctx_wt_silp
+  comparison:
+    type: multi_level
+    comparator:
+      label: NKp46-positive and double negative ILC3
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e24
+  - PMC5380969.e13
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6c
+    quote: Validating our array data, we found that WT CCR6+ ILC3 highly expressed Bcl-2, while NKp46+ and DN ILC3 expressed lower levels (Fig.
+- claim_id: PMC5380969.c47
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: Bcl-2 protein level in double negative and CCR6-positive ILC3
+    measures:
+      kind: protein
+      id: ENSMUSG00000057329
+      label: Bcl-2
+  direction: increase
+  context_id: ctx_ko_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e13
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6d
+    quote: Bcl-2 expression was significantly higher in both Il7ra−/− DN ILC3 and CCR6+ ILC3 compared to WT control, but not in any other siLP ILCs (Fig.
+- claim_id: PMC5380969.c48
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: Bcl-2 protein level in the other ILC subsets of the small intestinal lamina propria
+    measures:
+      kind: protein
+      id: ENSMUSG00000057329
+      label: Bcl-2
+  direction: 'null'
+  context_id: ctx_ko_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e13
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6d
+    quote: Bcl-2 expression was significantly higher in both Il7ra−/− DN ILC3 and CCR6+ ILC3 compared to WT control, but not in any other siLP ILCs (Fig.
+- claim_id: PMC5380969.c49
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: Ki67 level in CCR6-positive ILC3
+    measures:
+      kind: protein
+      id: ENSMUSG00000031004
+      label: Ki67
+  direction: 'null'
+  context_id: ctx_ko_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e13
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6e
+    quote: Unlike Bcl-2 expression, Ki67 expression was not altered by IL-7R deficiency in CCR6+ ILC3.
+- claim_id: PMC5380969.c50
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: Ki67 level in ILC1 and NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000031004
+      label: Ki67
+  direction: increase
+  context_id: ctx_ko_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e13
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6e
+    quote: Instead, more Ki67 was expressed in Il7ra−/− ILC1 and NK cells than WT cells, consistent with their relative abundance within Il7ra−/− ILC.
+- claim_id: PMC5380969.c51
+  subject:
+    kind: gene
+    id: ENSMUSG00000031712
+    label: Il15
+  predicate: differs_between
+  object:
+    kind: anatomy
+    label: small intestine, colon and lung
+  direction: increase
+  context_id: ctx_wt_silp
+  comparison:
+    type: multi_level
+    comparator:
+      label: the other common gamma chain cytokines in the same tissues
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e14
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 1A, Supplementary Figure 1B, Supplementary Figure 1C
+    quote: In a screen of all γc cytokines across small intestine, colon, and lung, we noted that tissue Il15 levels were consistently high compared with other γc cytokines, particularly in the GI tract (Supplementary Fig.
+- claim_id: PMC5380969.c52
+  subject:
+    kind: protein
+    id: ENSMUSG00000068227
+    label: CD122
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: all ILC subsets of the small intestinal lamina propria and colon
+  direction: present
+  context_id: ctx_ko_silp
+  comparison:
+    type: multi_level
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e15
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7a, Figure 7b
+    quote: All ILCs expressed CD122, with highest expression in NK cells, followed by ILC1, ILC3, and lowest expression in ILC2 (Fig.
+- claim_id: PMC5380969.c53
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD122 level on ILC2 and ILC3 of the small intestinal lamina propria
+    measures:
+      kind: protein
+      id: ENSMUSG00000068227
+      label: CD122
+  direction: increase
+  context_id: ctx_ko_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e15
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7a
+    quote: siLP Il7ra−/− ILC2 and ILC3 expressed CD122 at higher levels than WT; there was no difference between genotypes in the colon (Fig.
+- claim_id: PMC5380969.c54
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: CD122 level on colonic ILCs
+    measures:
+      kind: protein
+      id: ENSMUSG00000068227
+      label: CD122
+  direction: 'null'
+  context_id: ctx_ko_colon
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e25
+  - PMC5380969.e15
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7b
+    quote: siLP Il7ra−/− ILC2 and ILC3 expressed CD122 at higher levels than WT; there was no difference between genotypes in the colon (Fig.
+- claim_id: PMC5380969.c55
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: IL-15
+    detail: 20 or 50 ng per ml for 2 days
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: percentage of surviving NK cells and ILC1 after 2 days of culture
+  direction: increase
+  context_id: ctx_cult
+  comparison:
+    type: two_group
+    comparator:
+      label: medium alone
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e16
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: The authors report this for cells of both wild-type and Il7ra-deficient mice.
+  locator:
+    section: Results
+    figure_or_table: Figure 7c, Figure 7d, Figure 7e
+    quote: We found that IL-15 significantly increased the percentage of surviving NK/ILC1 (Fig.
+- claim_id: PMC5380969.c56
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: IL-15
+    detail: 20 or 50 ng per ml for 2 days
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: percentage of surviving ILC2 after 2 days of culture
+  direction: increase
+  context_id: ctx_cult
+  comparison:
+    type: two_group
+    comparator:
+      label: medium alone
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e16
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: The authors report this for cells of both wild-type and Il7ra-deficient mice.
+  locator:
+    section: Results
+    figure_or_table: Figure 7c, Figure 7d, Figure 7e
+    quote: We found that IL-15 significantly increased the percentage of surviving NK/ILC1 (Fig.
+- claim_id: PMC5380969.c57
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: IL-15
+    detail: 20 or 50 ng per ml for 2 days
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: percentage of surviving CCR6-negative ILC3 after 2 days of culture
+  direction: increase
+  context_id: ctx_cult
+  comparison:
+    type: two_group
+    comparator:
+      label: medium alone
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e16
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: The authors report this for cells of both wild-type and Il7ra-deficient mice.
+  locator:
+    section: Results
+    figure_or_table: Figure 7c, Figure 7d, Figure 7e
+    quote: We found that IL-15 significantly increased the percentage of surviving NK/ILC1 (Fig.
+- claim_id: PMC5380969.c58
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: IL-7
+    detail: 20 ng per ml for 2 days
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: percentage of surviving ILCs after 2 days of culture
+  direction: increase
+  context_id: ctx_cult
+  comparison:
+    type: two_group
+    comparator:
+      label: medium alone
+  conditions:
+  - role: only_in
+    entity:
+      kind: organism
+      label: wild-type mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e16
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: IL-7 significantly increased the survival only of wild-type ILCs.
+  locator:
+    section: Results
+    figure_or_table: Figure 7c, Figure 7d, Figure 7e
+    quote: We found that IL-15 significantly increased the percentage of surviving NK/ILC1 (Fig.
+- claim_id: PMC5380969.c59
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: IL-15
+    detail: 50 ng per ml against 20 ng per ml
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: percentage of surviving ILCs after 2 days of culture
+  direction: increase
+  context_id: ctx_cult
+  comparison:
+    type: two_group
+    comparator:
+      label: low dose IL-15 at 20 ng per ml
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e16
+  rests_on: text
+  notes: The exception was wild-type ILC2, where the difference was not statistically significant.
+  locator:
+    section: Results
+    figure_or_table: Figure 7c, Figure 7d, Figure 7e
+    quote: High dose IL-15 better supported ILC survival than low dose except for WT ILC2, which was not statistically significant (Fig.
+- claim_id: PMC5380969.c60
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: percentage of ILCs surviving in IL-15
+  direction: 'null'
+  context_id: ctx_cult
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e16
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7c, Figure 7d, Figure 7e
+    quote: We detected no difference in the ability of IL-15 to sustain ILC survival between genotypes (Fig.
+- claim_id: PMC5380969.c61
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: percentage of CCR6-positive ILC3 surviving in low dose IL-15
+  direction: increase
+  context_id: ctx_cult_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e26
+  - PMC5380969.e16
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7f
+    quote: The exception was CCR6+ ILC3, from which Il7ra−/− cells survived significantly better in low dose IL-15 than WT cells (Fig.
+- claim_id: PMC5380969.c62
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: IL-15
+    detail: against IL-7 or medium alone
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: percentage of surviving CCR6-positive ILC3
+  direction: 'null'
+  context_id: ctx_cult
+  comparison:
+    type: two_group
+    comparator:
+      label: medium alone
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e16
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7f
+    quote: 'In general, CCR6+ ILC3 were resistant to γc cytokine depletion, and exhibited high survival in medium, with no significant differences in either genotype between culture conditions (Fig 7f).
+
+
+      Although IL-15 sustained ILC in vitro, it was not equivalent to IL-7.'
+- claim_id: PMC5380969.c63
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: IL-15
+    detail: against IL-7
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: percentage of surviving NK cells and ILC1
+  direction: increase
+  context_id: ctx_cult
+  comparison:
+    type: two_group
+    comparator:
+      label: IL-7
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e16
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7c
+    quote: WT NK/ILC1 survived significantly better in IL-15 than IL-7 (Fig.
+- claim_id: PMC5380969.c64
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: IL-15
+    detail: against IL-7
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cell size of NK cells and ILC1 after culture
+  direction: increase
+  context_id: ctx_cult
+  comparison:
+    type: two_group
+    comparator:
+      label: IL-7
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e17
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7g
+    quote: WT NK/ILC1 survived significantly better in IL-15 than IL-7 (Fig.
+- claim_id: PMC5380969.c65
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: IL-7
+    detail: against IL-15
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cell size of ILC2, CCR6-negative ILC3 and CCR6-positive ILC3 after culture
+  direction: increase
+  context_id: ctx_cult
+  comparison:
+    type: two_group
+    comparator:
+      label: IL-15
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e17
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7h, Figure 7i, Figure 7j
+    quote: In contrast, WT ILC2, CCR6− ILC3 and CCR6+ ILC3 grew larger in size in IL-7 than in IL-15 (Fig.
+- claim_id: PMC5380969.c66
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: IL-15
+    detail: against medium alone
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cell size of CCR6-positive ILC3 after culture
+  direction: increase
+  context_id: ctx_cult
+  comparison:
+    type: two_group
+    comparator:
+      label: medium alone
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e17
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7j
+    quote: For WT and Il7ra−/− CCR6+ ILC3, which showed no significant difference in survival between any culture conditions, IL-15 also supported larger cells than medium alone (Fig.
+- claim_id: PMC5380969.c67
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031712
+      label: Il15
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of colonic ILC1
+  direction: decrease
+  context_id: ctx_il15_colon
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e27
+  - PMC5380969.e18
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 8c
+    quote: Between WT and Il15−/− mice, colon ILC1 were significantly reduced in frequency and siLP NK cells and ILC1 had reduced total numbers (Fig.
+- claim_id: PMC5380969.c68
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031712
+      label: Il15
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: total numbers of NK cells and ILC1 in the small intestinal lamina propria
+  direction: decrease
+  context_id: ctx_il15_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e28
+  - PMC5380969.e18
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 8b
+    quote: Between WT and Il15−/− mice, colon ILC1 were significantly reduced in frequency and siLP NK cells and ILC1 had reduced total numbers (Fig.
+- claim_id: PMC5380969.c69
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031712
+      label: Il15
+    detail: on the Il7ra-deficient background
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: total numbers of all ILC subsets in the small intestinal lamina propria
+  direction: decrease
+  context_id: ctx_dko_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e18
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 8a, Figure 8b, Supplementary Figure 2A
+    quote: Between WT and Il7ra−/−Il15−/− mice, colon ILC1 were also significantly reduced in frequency, and all ILCs were significantly reduced in total numbers (Fig.
+- claim_id: PMC5380969.c70
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031712
+      label: Il15
+    detail: on the Il7ra-deficient background
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequencies and total numbers of ILC subsets in the small intestinal lamina propria and colon
+  direction: 'null'
+  context_id: ctx_dko_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: Rag2 and Il2rg double-deficient mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e18
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 8a, Figure 8b, Figure 8c, Figure 8d
+    quote: There were no differences between Il7ra−/−Il15−/− and Rag2−/−Il2rg−/− mice (Fig.
+- claim_id: PMC5380969.c71
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031712
+      label: Il15
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency and total number of restricted NK cell progenitors in the bone marrow
+  direction: decrease
+  context_id: ctx_dko_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e20
+  rests_on: text
+  notes: Equally reduced in Il15-deficient, Il7ra and Il15 double-deficient, and Rag2 and Il2rg double-deficient mice.
+  locator:
+    section: Results
+    figure_or_table: Figure 8i, Figure 8j
+    quote: These cells were equally reduced in frequency (Fig.
+- claim_id: PMC5380969.c72
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequency and total number of restricted NK cell progenitors in the bone marrow
+  direction: 'null'
+  context_id: ctx_ko_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e29
+  - PMC5380969.e20
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 8i, Figure 8j
+    quote: These cells were equally reduced in frequency (Fig.
+- claim_id: PMC5380969.c73
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031712
+      label: Il15
+    detail: on the Il7ra-deficient background
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of ILC2 in the small intestinal lamina propria
+  direction: decrease
+  context_id: ctx_dko_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: Il7ra-deficient mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e18
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 8a
+    quote: In Il7ra−/−Il15−/− and Rag2−/−Il2rg−/− siLP, ILC2 frequencies were significantly reduced when compared with Il7ra−/− mice (Fig.
+- claim_id: PMC5380969.c74
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031712
+      label: Il15
+    detail: on the Il7ra-deficient background
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: total number of ILC2 in the small intestinal lamina propria
+  direction: decrease
+  context_id: ctx_dko_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: Il7ra-deficient mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e18
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: Significant in a separate set of experiments comparing only wild-type, Il7ra-deficient and double-deficient mice; a trend in the main comparison.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 2B
+    quote: This resulted in a reproducible trend towards reduced total numbers of ILC2, that was significant between Il7ra−/− and Il7ra−/−Il15−/− mice in a separate set of experiments comparing only WT, Il7ra−/−, and Il7ra−/−Il15−/−genotypes (Supplementary Fig.
+- claim_id: PMC5380969.c75
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031712
+      label: Il15
+    detail: on the Il7ra-deficient background
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequency and total number of ILC2 in the colon, lung and gonadal adipose tissue
+  direction: 'null'
+  context_id: ctx_dko_colon
+  comparison:
+    type: two_group
+    comparator:
+      label: Il7ra-deficient mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e30
+  - PMC5380969.e19
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 8e, Figure 8f, Figure 8g
+    quote: In colon, lung, and adipose tissue where ILC2 were already minor populations in Il7ra−/− mice, we noted no further reductions in frequency or total number in Il7ra−/−Il15−/− mice (Fig.
+- claim_id: PMC5380969.c76
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031712
+      label: Il15
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: generation of ILC2 in any organ examined
+  direction: 'null'
+  context_id: ctx_il15_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e31
+  - PMC5380969.e19
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 8a, Figure 8e, Figure 8g
+    quote: 'There were no differences between WT and Il15−/− generation of ILC2 in any organ.
+
+
+      To determine whether IL-15 supported ILC2 in the bone marrow or the periphery, we next assessed ILC2P across all genotypes.'
+- claim_id: PMC5380969.c77
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency and total number of ILC2 progenitors in the bone marrow
+  direction: decrease
+  context_id: ctx_ko_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type and Il15-deficient mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e29
+  - PMC5380969.e20
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 8k, Figure 8l
+    quote: We found that ILC2P frequency and total number were significantly reduced in Il7ra−/− mice compared to WT and Il15−/−, but there was no further reduction in Il7ra−/−, Il7ra−/−Il15−/− or Rag2−/−Il2rg−/− genotypes (Fig.
+- claim_id: PMC5380969.c78
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031712
+      label: Il15
+    detail: on the Il7ra-deficient background
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequency and total number of ILC2 progenitors in the bone marrow
+  direction: 'null'
+  context_id: ctx_dko_bm
+  comparison:
+    type: two_group
+    comparator:
+      label: Il7ra-deficient mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e20
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 8k, Figure 8l
+    quote: We found that ILC2P frequency and total number were significantly reduced in Il7ra−/− mice compared to WT and Il15−/−, but there was no further reduction in Il7ra−/−, Il7ra−/−Il15−/− or Rag2−/−Il2rg−/− genotypes (Fig.
+- claim_id: PMC5380969.c79
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031712
+      label: Il15
+    detail: on the Il7ra-deficient background
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency and number of CCR6-positive ILC3 in the small intestinal lamina propria
+  direction: decrease
+  context_id: ctx_dko_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type and Il7ra-deficient mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e18
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: CCR6-positive ILC3 remained the most abundant subset in the double-deficient mice.
+  locator:
+    section: Results
+    figure_or_table: Figure 8a, Figure 8b, Supplementary Figure 2A
+    quote: Interestingly, we noted that CCR6+ ILC3 were also the most abundant population in Il7ra−/−Il15−/− and Rag2−/−Il2rg−/− mice, though significantly reduced in frequency and number compared with WT and Il7ra−/− mice (Fig.
+- claim_id: PMC5380969.c80
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031712
+      label: Il15
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: Bcl-2 protein level in ILC3
+    measures:
+      kind: protein
+      id: ENSMUSG00000057329
+      label: Bcl-2
+  direction: 'null'
+  context_id: ctx_il15_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e32
+  - PMC5380969.e21
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 2C
+    quote: There were no differences in Bcl-2 expression between Il15−/− and WT ILC3.
+- claim_id: PMC5380969.c81
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031712
+      label: Il15
+    detail: on the Il7ra-deficient background
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: Bcl-2 protein level in double negative and CCR6-positive ILC3
+    measures:
+      kind: protein
+      id: ENSMUSG00000057329
+      label: Bcl-2
+  direction: increase
+  context_id: ctx_dko_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e21
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 2C
+    quote: As in Il7ra−/− mice, we found that Bcl-2 expression was also higher than WT in Il7ra−/−Il15−/− DN and CCR6+ ILC3, but not in NKp46+ ILC3 (Supplementary Fig.
+- claim_id: PMC5380969.c82
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031712
+      label: Il15
+    detail: on the Il7ra-deficient background
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: Bcl-2 protein level in CCR6-positive ILC3
+    measures:
+      kind: protein
+      id: ENSMUSG00000057329
+      label: Bcl-2
+  direction: increase
+  context_id: ctx_dko_silp
+  comparison:
+    type: two_group
+    comparator:
+      label: Il7ra-deficient mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5380969.e21
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 2C
+    quote: DN Bcl-2 expression was comparable between Il7ra−/− and Il7ra−/−Il15−/− mice, but was more highly expressed by Il7ra−/−Il15−/− CCR6+ ILC3 than Il7ra−/− CCR6+ ILC3.

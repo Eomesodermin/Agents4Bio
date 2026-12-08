@@ -1,0 +1,752 @@
+schema_version: '0.3'
+paper_id: PMC5380969
+models:
+- model_id: m_il7ra
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_il15
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031712
+      label: Il15
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_dko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031712
+      label: Il15
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_rag1
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000061311
+      label: Rag1
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_rag1_il7ra
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000061311
+      label: Rag1
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7ra
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_gc
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000032864
+      label: Rag2
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031304
+      label: Il2rg
+  delivery:
+    mode: germline
+  models_disease: []
+contexts:
+- context_id: ctx_wt_silp
+  taxon: NCBITaxon:10090
+  strain_or_population: wild-type C57BL/6 mice
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001238
+    label: lamina propria of small intestine
+  cell_type:
+  - kind: cell_type
+    id: CL:0001065
+    label: innate lymphoid cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_ko_silp
+  model_id: m_il7ra
+  taxon: NCBITaxon:10090
+  strain_or_population: Il7ra-deficient mice
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001238
+    label: lamina propria of small intestine
+  cell_type:
+  - kind: cell_type
+    id: CL:0001065
+    label: innate lymphoid cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_ko_colon
+  model_id: m_il7ra
+  taxon: NCBITaxon:10090
+  strain_or_population: Il7ra-deficient mice
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001155
+    label: colon
+  cell_type:
+  - kind: cell_type
+    id: CL:0001065
+    label: innate lymphoid cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_ko_lung
+  model_id: m_il7ra
+  taxon: NCBITaxon:10090
+  strain_or_population: Il7ra-deficient mice
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type:
+  - kind: cell_type
+    id: CL:0001065
+    label: innate lymphoid cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_ko_fat
+  model_id: m_il7ra
+  taxon: NCBITaxon:10090
+  strain_or_population: Il7ra-deficient mice
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0003428
+    label: gonadal fat pad
+  cell_type:
+  - kind: cell_type
+    id: CL:0001065
+    label: innate lymphoid cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_ko_silp_neo
+  model_id: m_il7ra
+  taxon: NCBITaxon:10090
+  strain_or_population: neonatal Il7ra-deficient mice
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001238
+    label: lamina propria of small intestine
+  cell_type:
+  - kind: cell_type
+    id: CL:0001065
+    label: innate lymphoid cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: day of birth
+  disease_state: null
+- context_id: ctx_ko_colon_neo
+  model_id: m_il7ra
+  taxon: NCBITaxon:10090
+  strain_or_population: neonatal Il7ra-deficient mice
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001155
+    label: colon
+  cell_type:
+  - kind: cell_type
+    id: CL:0001065
+    label: innate lymphoid cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: day of birth
+  disease_state: null
+- context_id: ctx_wt_silp_neo
+  taxon: NCBITaxon:10090
+  strain_or_population: wild-type neonatal mice
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001238
+    label: lamina propria of small intestine
+  cell_type:
+  - kind: cell_type
+    id: CL:0001065
+    label: innate lymphoid cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: day of birth
+  disease_state: null
+- context_id: ctx_cult
+  taxon: NCBITaxon:10090
+  strain_or_population: innate lymphoid cells sorted from the small intestinal lamina propria of wild-type and Il7ra-deficient mice and cultured for 2 days
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001238
+    label: lamina propria of small intestine
+  cell_type:
+  - kind: cell_type
+    id: CL:0001065
+    label: innate lymphoid cell
+  model_system: animal_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_cult_ko
+  model_id: m_il7ra
+  taxon: NCBITaxon:10090
+  strain_or_population: innate lymphoid cells sorted from the small intestinal lamina propria of Il7ra-deficient mice and cultured for 2 days
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001238
+    label: lamina propria of small intestine
+  cell_type:
+  - kind: cell_type
+    id: CL:0001065
+    label: innate lymphoid cell
+  model_system: animal_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_il15_silp
+  model_id: m_il15
+  taxon: NCBITaxon:10090
+  strain_or_population: Il15-deficient mice
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001238
+    label: lamina propria of small intestine
+  cell_type:
+  - kind: cell_type
+    id: CL:0001065
+    label: innate lymphoid cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_il15_colon
+  model_id: m_il15
+  taxon: NCBITaxon:10090
+  strain_or_population: Il15-deficient mice
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001155
+    label: colon
+  cell_type:
+  - kind: cell_type
+    id: CL:0001065
+    label: innate lymphoid cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_dko_silp
+  model_id: m_dko
+  taxon: NCBITaxon:10090
+  strain_or_population: mice deficient for both Il7ra and Il15
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001238
+    label: lamina propria of small intestine
+  cell_type:
+  - kind: cell_type
+    id: CL:0001065
+    label: innate lymphoid cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_dko_colon
+  model_id: m_dko
+  taxon: NCBITaxon:10090
+  strain_or_population: mice deficient for both Il7ra and Il15
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001155
+    label: colon
+  cell_type:
+  - kind: cell_type
+    id: CL:0001065
+    label: innate lymphoid cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_dko_bm
+  model_id: m_dko
+  taxon: NCBITaxon:10090
+  strain_or_population: mice deficient for both Il7ra and Il15
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002371
+    label: bone marrow
+  cell_type:
+  - kind: cell_type
+    id: CL:0001065
+    label: innate lymphoid cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_ko_bm
+  model_id: m_il7ra
+  taxon: NCBITaxon:10090
+  strain_or_population: Il7ra-deficient mice
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002371
+    label: bone marrow
+  cell_type:
+  - kind: cell_type
+    id: CL:0001065
+    label: innate lymphoid cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_gc_silp
+  model_id: m_gc
+  taxon: NCBITaxon:10090
+  strain_or_population: Rag2 and Il2rg double-deficient mice
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001238
+    label: lamina propria of small intestine
+  cell_type:
+  - kind: cell_type
+    id: CL:0001065
+    label: innate lymphoid cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_inf
+  model_id: m_rag1_il7ra
+  taxon: NCBITaxon:10090
+  strain_or_population: Rag1 and Il7ra double-deficient mice infected with a lethal dose of Citrobacter rodentium
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001155
+    label: colon
+  cell_type:
+  - kind: cell_type
+    id: CL:0001065
+    label: innate lymphoid cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    label: Citrobacter rodentium infection
+experiments:
+- experiment_id: PMC5380969.e01
+  locator: Figure 1a, Figure 1b, Figure 1c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_silp
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e02
+  locator: Figure 1d, Figure 1e, Figure 1f
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_colon
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e03
+  locator: Figure 1g, Figure 1h, Figure 1i
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_lung
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e04
+  locator: Figure 1j, Figure 1k, Figure 1l
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_fat
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e05
+  locator: Figure 2a, Figure 2b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt_silp
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e06
+  locator: Figure 3a, Figure 3b, Figure 3c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_silp_neo
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e07
+  locator: Figure 3d, Figure 3e, Figure 3f
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_colon_neo
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e08
+  locator: Figure 4a, Figure 4b, Figure 4c, Figure 4d, Figure 4e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_silp
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e09
+  locator: Figure 4f, Figure 4g, Figure 4h, Figure 4i
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cult
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: IL-25, IL-33 and TSLP, or PMA and ionomycin
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e10
+  locator: Figure 5a, Figure 5b, Figure 5c, Figure 5d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cult
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: IL-23 and IL-1 beta
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e11
+  locator: Figure 5e, Figure 5f
+  assay: OBI:0000070
+  design: controlled_laboratory_experiment
+  context_id: ctx_inf
+  variable:
+    action: treatment
+    entity:
+      kind: exposure
+      label: lethal dose of Citrobacter rodentium
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e12
+  locator: Figure 6a, Figure 6b
+  assay: OBI:0001985
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt_silp
+  reported_n: not reported
+  reported_unit: population
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - dataset_id: GSE92693
+    repository: NCBI GEO
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: Microarray data that support the findings of this study
+- experiment_id: PMC5380969.e13
+  locator: Figure 6c, Figure 6d, Figure 6e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_silp
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e14
+  locator: Supplementary Figure 1A, Supplementary Figure 1B, Supplementary Figure 1C
+  assay: OBI:0000661
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt_silp
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e15
+  locator: Figure 7a, Figure 7b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_silp
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e16
+  locator: Figure 7c, Figure 7d, Figure 7e, Figure 7f
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cult
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: IL-15
+    detail: 20 or 50 ng per ml, against IL-7 at 20 ng per ml or medium alone
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e17
+  locator: Figure 7g, Figure 7h, Figure 7i, Figure 7j
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cult
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: IL-15
+    detail: against IL-7 or medium alone
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e18
+  locator: Figure 8a, Figure 8b, Figure 8c, Figure 8d, Supplementary Figure 2A, Supplementary Figure 2B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_dko_silp
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e19
+  locator: Figure 8e, Figure 8f, Figure 8g, Figure 8h
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_dko_silp
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e20
+  locator: Figure 8i, Figure 8j, Figure 8k, Figure 8l
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_dko_bm
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e21
+  locator: Supplementary Figure 2C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_dko_silp
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e22
+  locator: Figure 4a, Figure 4b, Figure 4c, Figure 4d, Figure 4e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_silp_neo
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e23
+  locator: Figure 4f, Figure 4g, Figure 4h, Figure 4i
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cult_ko
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: IL-25, IL-33 and TSLP, or PMA and ionomycin
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e24
+  locator: Figure 6c, Figure 6d, Figure 6e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt_silp
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e25
+  locator: Figure 7a, Figure 7b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_colon
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e26
+  locator: Figure 7c, Figure 7d, Figure 7e, Figure 7f
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cult_ko
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: IL-15
+    detail: 20 or 50 ng per ml, against IL-7 at 20 ng per ml or medium alone
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e27
+  locator: Figure 8a, Figure 8b, Figure 8c, Figure 8d, Supplementary Figure 2A, Supplementary Figure 2B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_il15_colon
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e28
+  locator: Figure 8a, Figure 8b, Figure 8c, Figure 8d, Supplementary Figure 2A, Supplementary Figure 2B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_il15_silp
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e29
+  locator: Figure 8i, Figure 8j, Figure 8k, Figure 8l
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_bm
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e30
+  locator: Figure 8e, Figure 8f, Figure 8g, Figure 8h
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_dko_colon
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e31
+  locator: Figure 8e, Figure 8f, Figure 8g, Figure 8h
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_il15_silp
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5380969.e32
+  locator: Supplementary Figure 2C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_il15_silp
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
