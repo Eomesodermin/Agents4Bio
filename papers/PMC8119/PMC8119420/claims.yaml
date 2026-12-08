@@ -1,0 +1,2773 @@
+schema_version: '0.3'
+paper_id: PMC8119420
+claims:
+- claim_id: PMC8119420.c01
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: infection with LCMV Clone 13
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: EGR2 protein level in antigen-specific CD8+ T cells
+    measures:
+      kind: protein
+      label: EGR2
+  direction: increase
+  context_id: ctx_cl13
+  comparison:
+    type: two_group
+    comparator:
+      label: antigen-specific CD8+ T cells of LCMV-Armstrong infected mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e02
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1a
+    quote: In contrast, during chronic LCMV-Cl13 infection, EGR2 was significantly higher than in LCMV-Arm infection from day 8 p.i.
+- claim_id: PMC8119420.c02
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: infection with LCMV Armstrong
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: EGR2 protein level in antigen-specific CD8+ T cells at day 5 after infection
+    measures:
+      kind: protein
+      label: EGR2
+  direction: increase
+  context_id: ctx_arm
+  comparison:
+    type: two_group
+    comparator:
+      label: naive CD44lo CD8+ T cells of uninfected mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1a
+    quote: During acute LCMV-Arm infection, EGR2 expression initially spiked above naive CD8+ T cell levels at day 5 post-infection (p.i.) before dropping below naive levels after viral clearance from day 8 p.i.
+- claim_id: PMC8119420.c03
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: infection with LCMV Armstrong
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: EGR2 protein level in antigen-specific CD8+ T cells from day 8 after infection
+    measures:
+      kind: protein
+      label: EGR2
+  direction: decrease
+  context_id: ctx_arm
+  comparison:
+    type: two_group
+    comparator:
+      label: naive CD44lo CD8+ T cells of uninfected mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1a
+    quote: During acute LCMV-Arm infection, EGR2 expression initially spiked above naive CD8+ T cell levels at day 5 post-infection (p.i.) before dropping below naive levels after viral clearance from day 8 p.i.
+- claim_id: PMC8119420.c04
+  subject:
+    kind: protein
+    label: EGR2
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: TCF1-positive antigen-specific CD8+ T cells
+  direction: increase
+  context_id: ctx_cl13
+  comparison:
+    type: two_group
+    comparator:
+      label: TCF1-negative antigen-specific CD8+ T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e03
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: The figure legend reports exact p values of 0.0060, 0.0141, 0.0035, 0.0022 and 0.0024 for the time points with a significant difference.
+  locator:
+    section: Results
+    figure_or_table: Figure 1b
+    quote: Notably, among antigen-specific CD8+ T cells, EGR2 protein expression was limited to the TCF1+ progenitor population at all time-points examined (Fig.
+- claim_id: PMC8119420.c05
+  subject:
+    kind: gene
+    id: ENSMUSG00000037868
+    label: Egr2
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: Slamf6-positive progenitor exhausted CD8+ T cells
+  direction: increase
+  context_id: ctx_gfp
+  comparison:
+    type: two_group
+    comparator:
+      label: the other antigen-specific CD8+ T cell sub-populations, including CD101-negative transitory and CD101-positive terminally exhausted cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e04
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: Reported as Egr2-GFP reporter expression; the legend gives exact p values of <0.0001, 0.0002, 0.0002 and 0.0043.
+  locator:
+    section: Results
+    figure_or_table: Figure 1c
+    quote: We observed elevated Egr2-GFP reporter expression selectively within progenitor exhausted (Slamf6+) cells (Fig.
+- claim_id: PMC8119420.c06
+  subject:
+    kind: gene
+    id: ENSMUSG00000037868
+    label: Egr2
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: PD-1-high CD8+ tumour infiltrating lymphocytes
+  direction: increase
+  context_id: ctx_gfp_b16
+  comparison:
+    type: two_group
+    comparator:
+      label: PD-1-low CD8+ tumour infiltrating lymphocytes
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e05
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1d
+    quote: Egr2-GFP expression was restricted to PD-1hi cells (Fig.
+- claim_id: PMC8119420.c07
+  subject:
+    kind: gene
+    id: ENSMUSG00000037868
+    label: Egr2
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: Slamf6-positive PD-1-high CD8+ tumour infiltrating lymphocytes
+  direction: increase
+  context_id: ctx_gfp_b16
+  comparison:
+    type: two_group
+    comparator:
+      label: Slamf6-negative PD-1-high CD8+ tumour infiltrating lymphocytes
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e05
+  reported_stats:
+    p_value: 0.0028
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1e
+    quote: Egr2-GFP expression was restricted to PD-1hi cells (Fig.
+- claim_id: PMC8119420.c08
+  subject:
+    kind: gene_set
+    label: progenitor subset-specific genes
+    defined_as: the genes the authors name in the quoted sentence
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: Egr2-GFP-positive progenitor exhausted CD8+ T cells
+  direction: increase
+  context_id: ctx_gfp
+  comparison:
+    type: two_group
+    comparator:
+      label: Egr2-GFP-negative progenitor exhausted CD8+ T cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 1c
+    quote: GFP+ cells expressed higher levels of progenitor subset-specific genes, while GFP− cells had higher expression of genes associated with a more differentiated state (Supplementary Fig.
+- claim_id: PMC8119420.c09
+  subject:
+    kind: gene_set
+    label: genes associated with a more differentiated state
+    defined_as: the genes the authors name in the quoted sentence
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: Egr2-GFP-negative progenitor exhausted CD8+ T cells
+  direction: increase
+  context_id: ctx_gfp
+  comparison:
+    type: two_group
+    comparator:
+      label: Egr2-GFP-positive progenitor exhausted CD8+ T cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 1c
+    quote: GFP+ cells expressed higher levels of progenitor subset-specific genes, while GFP− cells had higher expression of genes associated with a more differentiated state (Supplementary Fig.
+- claim_id: PMC8119420.c10
+  subject:
+    kind: gene_set
+    label: the CD69-positive progenitor exhausted cell signature
+    defined_as: a published gene list for the quiescent CD69-positive progenitor exhausted cell subset, taken from Table S1 of the cited Beltra et al. study
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: Egr2-GFP-positive progenitor exhausted CD8+ T cells
+  direction: increase
+  context_id: ctx_gfp
+  comparison:
+    type: two_group
+    comparator:
+      label: Egr2-GFP-negative progenitor exhausted CD8+ T cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 1d
+    quote: Strikingly, there was a very strong enrichment of the CD69+ progenitor signature within GFP+ cells, and an equally strong enrichment of the CD69− signature within GFP- cells, as assessed by Gene Set Enrichment Analysis (GSEA) (Supplementary Fig.
+- claim_id: PMC8119420.c11
+  subject:
+    kind: gene_set
+    label: the CD69-negative progenitor exhausted cell signature
+    defined_as: a published gene list for the proliferative CD69-negative progenitor exhausted cell subset, taken from Table S1 of the cited Beltra et al. study
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: Egr2-GFP-negative progenitor exhausted CD8+ T cells
+  direction: increase
+  context_id: ctx_gfp
+  comparison:
+    type: two_group
+    comparator:
+      label: Egr2-GFP-positive progenitor exhausted CD8+ T cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 1d
+    quote: Strikingly, there was a very strong enrichment of the CD69+ progenitor signature within GFP+ cells, and an equally strong enrichment of the CD69− signature within GFP- cells, as assessed by Gene Set Enrichment Analysis (GSEA) (Supplementary Fig.
+- claim_id: PMC8119420.c12
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: transfer into LCMV-Cl13 infected recipients
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: EGR2 protein level in transferred P14 cells
+    measures:
+      kind: protein
+      label: EGR2
+  direction: increase
+  context_id: ctx_p14
+  comparison:
+    type: two_group
+    comparator:
+      label: P14 cells transferred into LCMV-Armstrong infected recipients
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e07
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2b
+    quote: Transfer of P14 cells from LCMV-Arm infection into LCMV-Cl13 infected hosts led to increased EGR2 expression relative to P14 cells transferred into control LCMV-Arm infected mice (Fig.
+- claim_id: PMC8119420.c13
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: transfer into LCMV-Armstrong infected recipients
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: EGR2 protein level in transferred P14 cells
+    measures:
+      kind: protein
+      label: EGR2
+  direction: decrease
+  context_id: ctx_p14
+  comparison:
+    type: two_group
+    comparator:
+      label: P14 cells transferred into LCMV-Cl13 infected recipients
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e08
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2c
+    quote: In the reciprocal experiment, the transfer of P14 cells from LCMV-Cl13 infection into LCMV-Arm infected hosts caused loss of EGR2 expression relative to cells transferred into control LCMV-Cl13 infected mice (Fig.
+- claim_id: PMC8119420.c14
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: transfer into recipients infected with the GP33-41 V35A mutant of LCMV Clone 13
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: EGR2 protein level in transferred P14 cells
+    measures:
+      kind: protein
+      label: EGR2
+  direction: decrease
+  context_id: ctx_p14
+  comparison:
+    type: two_group
+    comparator:
+      label: P14 cells transferred into wild-type LCMV-Cl13 infected recipients
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e09
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2e
+    quote: Transfer of P14 cells into V35A infected recipients led to loss of EGR2 expression relative to cells transferred into Cl13 infected control mice, despite persistent infection in both hosts30 (Fig.
+- claim_id: PMC8119420.c15
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: persistent antigen engagement
+  predicate: required_for
+  object:
+    kind: measured_outcome
+    label: EGR2 protein level in exhausted CD8+ T cells
+    measures:
+      kind: protein
+      label: EGR2
+  direction: increase
+  context_id: ctx_p14
+  comparison:
+    type: two_group
+    comparator:
+      label: P14 cells deprived of antigen in V35A infected recipients
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e09
+  rests_on: text
+  notes: The authors' conclusion from the V35A transfer experiment.
+  locator:
+    section: Results
+    figure_or_table: Figure 2e
+    quote: 'Thus, persistent antigen engagement is required to sustain EGR2 expression during chronic LCMV infection.
+
+
+      ## EGR2 regulates inhibitory receptor expression
+
+
+      To assess the role of Egr2 in the CD8+ T cell exhaustion process, we utilised Egr2 floxed mice crossed to a Cd4-cre transgene to delete the Egr2 gene within all T cells31.'
+- claim_id: PMC8119420.c16
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of GP33-41- and GP276-286-specific CD8+ T cells at day 20 after infection
+  direction: decrease
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e10
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 2a, Supplementary Figure 2b
+    quote: There was a significant decrease in the number of GP33–41 and GP276–286-specific CD8+ T cells in cKO mice at day 20 p.i.
+- claim_id: PMC8119420.c17
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: PD-1 protein level on tetramer-positive CD8+ T cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000026285
+      label: PD-1
+  direction: decrease
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e11
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3a
+    quote: Moreover, EGR2 loss diminished the expression of multiple inhibitory receptors (PD-1, 2B4 and TIM3) within tetramer+ CD8+ T cells over the course of infection, while CD160 and LAG3 were either unchanged or even elevated within cKO cells (Fig.
+- claim_id: PMC8119420.c18
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: TIM3 protein level on tetramer-positive CD8+ T cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000020399
+      label: TIM3
+  direction: decrease
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e11
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3a
+    quote: Moreover, EGR2 loss diminished the expression of multiple inhibitory receptors (PD-1, 2B4 and TIM3) within tetramer+ CD8+ T cells over the course of infection, while CD160 and LAG3 were either unchanged or even elevated within cKO cells (Fig.
+- claim_id: PMC8119420.c19
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: 2B4 protein level on tetramer-positive CD8+ T cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000004709
+      label: 2B4
+  direction: decrease
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e11
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3a
+    quote: Moreover, EGR2 loss diminished the expression of multiple inhibitory receptors (PD-1, 2B4 and TIM3) within tetramer+ CD8+ T cells over the course of infection, while CD160 and LAG3 were either unchanged or even elevated within cKO cells (Fig.
+- claim_id: PMC8119420.c20
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: increases
+  object:
+    kind: gene_set
+    label: CD160 and LAG3 protein on tetramer-positive CD8+ T cells
+    defined_as: the genes the authors name in the quoted sentence
+  direction: increase
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e11
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: The text says these two receptors were either unchanged or even elevated in knockout cells; the figure legend gives significant differences with exact p values of 0.0247 for LAG3 and 0.0004 for CD160, whose direction the text does not resolve for each receptor separately.
+  locator:
+    section: Results
+    figure_or_table: Figure 3a
+    quote: Moreover, EGR2 loss diminished the expression of multiple inhibitory receptors (PD-1, 2B4 and TIM3) within tetramer+ CD8+ T cells over the course of infection, while CD160 and LAG3 were either unchanged or even elevated within cKO cells (Fig.
+- claim_id: PMC8119420.c21
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: proportion of tetramer-positive CD8+ T cells expressing five or more inhibitory receptors
+  direction: decrease
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e11
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: The legend gives three exact p values, 0.0028, 0.0029 and 0.0212, identified only by colour, which cannot be matched to the quadrants without opening the figure.
+  locator:
+    section: Results
+    figure_or_table: Figure 3b
+    quote: This led to a reduced overall load of inhibitory receptor expression, with a significant reduction in the proportion of cKO cells expressing five or more inhibitory receptors, and a corresponding increase in cells with 2–3 inhibitory receptors (Fig.
+- claim_id: PMC8119420.c22
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proportion of tetramer-positive CD8+ T cells expressing two to three inhibitory receptors
+  direction: increase
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e11
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: See the note on the companion claim about the colour-coded p values.
+  locator:
+    section: Results
+    figure_or_table: Figure 3b
+    quote: This led to a reduced overall load of inhibitory receptor expression, with a significant reduction in the proportion of cKO cells expressing five or more inhibitory receptors, and a corresponding increase in cells with 2–3 inhibitory receptors (Fig.
+- claim_id: PMC8119420.c23
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: no_effect_on
+  object:
+    kind: gene_set
+    label: IL-2 and TNF-alpha production within virus-specific CD8+ T cells
+    defined_as: the genes the authors name in the quoted sentence
+  direction: 'null'
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 2c, Supplementary Figure 2d
+    quote: IL-2 and TNFα production within virus-specific CD8+ T cells was largely unaltered in cKO mice (Supplementary Fig.
+- claim_id: PMC8119420.c24
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: target cell killing capacity on a per cell basis
+  direction: 'null'
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e12
+  rests_on: text
+  notes: Total target killing was diminished, which the authors attribute to the smaller number of GP33-41-specific cells at this time point.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 2e
+    quote: We additionally examined cytotoxicity within WT vs cKO mice at day 20 p.i.
+- claim_id: PMC8119420.c25
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: viral control
+  direction: 'null'
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 2f
+    quote: Consistent with these observations, viral control was unchanged in this model (Supplementary Fig.
+- claim_id: PMC8119420.c26
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: Pdcd1 expression in virus-specific CD8+ T cells
+    measures:
+      kind: gene
+      id: ENSMUSG00000026285
+      label: Pdcd1
+  direction: decrease
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e13
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One of the genes the authors name; differential expression was called at a false discovery rate below 0.05.
+  locator:
+    section: Results
+    figure_or_table: Figure 3c
+    quote: We identified 415 differentially expressed genes (Supplementary Data 2; FDR < 0.05), including diminished expression of key genes associated with exhaustion (Pdcd1, Tigit, Batf, Tox, Tox2, Cd200r1, Cd200r4), coupled with an increase in progenitor exhausted cell genes (Bcl6, Satb1, Bach2, Il7r) (Fig.
+- claim_id: PMC8119420.c27
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: Tigit expression in virus-specific CD8+ T cells
+    measures:
+      kind: gene
+      id: ENSMUSG00000071552
+      label: Tigit
+  direction: decrease
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e13
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One of the genes the authors name; differential expression was called at a false discovery rate below 0.05.
+  locator:
+    section: Results
+    figure_or_table: Figure 3c
+    quote: We identified 415 differentially expressed genes (Supplementary Data 2; FDR < 0.05), including diminished expression of key genes associated with exhaustion (Pdcd1, Tigit, Batf, Tox, Tox2, Cd200r1, Cd200r4), coupled with an increase in progenitor exhausted cell genes (Bcl6, Satb1, Bach2, Il7r) (Fig.
+- claim_id: PMC8119420.c28
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: Batf expression in virus-specific CD8+ T cells
+    measures:
+      kind: gene
+      id: ENSMUSG00000034266
+      label: Batf
+  direction: decrease
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e13
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One of the genes the authors name; differential expression was called at a false discovery rate below 0.05.
+  locator:
+    section: Results
+    figure_or_table: Figure 3c
+    quote: We identified 415 differentially expressed genes (Supplementary Data 2; FDR < 0.05), including diminished expression of key genes associated with exhaustion (Pdcd1, Tigit, Batf, Tox, Tox2, Cd200r1, Cd200r4), coupled with an increase in progenitor exhausted cell genes (Bcl6, Satb1, Bach2, Il7r) (Fig.
+- claim_id: PMC8119420.c29
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: Tox expression in virus-specific CD8+ T cells
+    measures:
+      kind: gene
+      id: ENSMUSG00000041272
+      label: Tox
+  direction: decrease
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e13
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One of the genes the authors name; differential expression was called at a false discovery rate below 0.05.
+  locator:
+    section: Results
+    figure_or_table: Figure 3c
+    quote: We identified 415 differentially expressed genes (Supplementary Data 2; FDR < 0.05), including diminished expression of key genes associated with exhaustion (Pdcd1, Tigit, Batf, Tox, Tox2, Cd200r1, Cd200r4), coupled with an increase in progenitor exhausted cell genes (Bcl6, Satb1, Bach2, Il7r) (Fig.
+- claim_id: PMC8119420.c30
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: Tox2 expression in virus-specific CD8+ T cells
+    measures:
+      kind: gene
+      id: ENSMUSG00000074607
+      label: Tox2
+  direction: decrease
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e13
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One of the genes the authors name; differential expression was called at a false discovery rate below 0.05.
+  locator:
+    section: Results
+    figure_or_table: Figure 3c
+    quote: We identified 415 differentially expressed genes (Supplementary Data 2; FDR < 0.05), including diminished expression of key genes associated with exhaustion (Pdcd1, Tigit, Batf, Tox, Tox2, Cd200r1, Cd200r4), coupled with an increase in progenitor exhausted cell genes (Bcl6, Satb1, Bach2, Il7r) (Fig.
+- claim_id: PMC8119420.c31
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: Cd200r1 expression in virus-specific CD8+ T cells
+    measures:
+      kind: gene
+      id: ENSMUSG00000022667
+      label: Cd200r1
+  direction: decrease
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e13
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One of the genes the authors name; differential expression was called at a false discovery rate below 0.05.
+  locator:
+    section: Results
+    figure_or_table: Figure 3c
+    quote: We identified 415 differentially expressed genes (Supplementary Data 2; FDR < 0.05), including diminished expression of key genes associated with exhaustion (Pdcd1, Tigit, Batf, Tox, Tox2, Cd200r1, Cd200r4), coupled with an increase in progenitor exhausted cell genes (Bcl6, Satb1, Bach2, Il7r) (Fig.
+- claim_id: PMC8119420.c32
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: Cd200r4 expression in virus-specific CD8+ T cells
+    measures:
+      kind: gene
+      id: ENSMUSG00000062082
+      label: Cd200r4
+  direction: decrease
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e13
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One of the genes the authors name; differential expression was called at a false discovery rate below 0.05.
+  locator:
+    section: Results
+    figure_or_table: Figure 3c
+    quote: We identified 415 differentially expressed genes (Supplementary Data 2; FDR < 0.05), including diminished expression of key genes associated with exhaustion (Pdcd1, Tigit, Batf, Tox, Tox2, Cd200r1, Cd200r4), coupled with an increase in progenitor exhausted cell genes (Bcl6, Satb1, Bach2, Il7r) (Fig.
+- claim_id: PMC8119420.c33
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: Bcl6 expression in virus-specific CD8+ T cells
+    measures:
+      kind: gene
+      id: ENSMUSG00000022508
+      label: Bcl6
+  direction: increase
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e13
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One of the genes the authors name; differential expression was called at a false discovery rate below 0.05.
+  locator:
+    section: Results
+    figure_or_table: Figure 3c
+    quote: We identified 415 differentially expressed genes (Supplementary Data 2; FDR < 0.05), including diminished expression of key genes associated with exhaustion (Pdcd1, Tigit, Batf, Tox, Tox2, Cd200r1, Cd200r4), coupled with an increase in progenitor exhausted cell genes (Bcl6, Satb1, Bach2, Il7r) (Fig.
+- claim_id: PMC8119420.c34
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: Satb1 expression in virus-specific CD8+ T cells
+    measures:
+      kind: gene
+      id: ENSMUSG00000023927
+      label: Satb1
+  direction: increase
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e13
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One of the genes the authors name; differential expression was called at a false discovery rate below 0.05.
+  locator:
+    section: Results
+    figure_or_table: Figure 3c
+    quote: We identified 415 differentially expressed genes (Supplementary Data 2; FDR < 0.05), including diminished expression of key genes associated with exhaustion (Pdcd1, Tigit, Batf, Tox, Tox2, Cd200r1, Cd200r4), coupled with an increase in progenitor exhausted cell genes (Bcl6, Satb1, Bach2, Il7r) (Fig.
+- claim_id: PMC8119420.c35
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: Bach2 expression in virus-specific CD8+ T cells
+    measures:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  direction: increase
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e13
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One of the genes the authors name; differential expression was called at a false discovery rate below 0.05.
+  locator:
+    section: Results
+    figure_or_table: Figure 3c
+    quote: We identified 415 differentially expressed genes (Supplementary Data 2; FDR < 0.05), including diminished expression of key genes associated with exhaustion (Pdcd1, Tigit, Batf, Tox, Tox2, Cd200r1, Cd200r4), coupled with an increase in progenitor exhausted cell genes (Bcl6, Satb1, Bach2, Il7r) (Fig.
+- claim_id: PMC8119420.c36
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: Il7r expression in virus-specific CD8+ T cells
+    measures:
+      kind: gene
+      id: ENSMUSG00000003882
+      label: Il7r
+  direction: increase
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e13
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: One of the genes the authors name; differential expression was called at a false discovery rate below 0.05.
+  locator:
+    section: Results
+    figure_or_table: Figure 3c
+    quote: We identified 415 differentially expressed genes (Supplementary Data 2; FDR < 0.05), including diminished expression of key genes associated with exhaustion (Pdcd1, Tigit, Batf, Tox, Tox2, Cd200r1, Cd200r4), coupled with an increase in progenitor exhausted cell genes (Bcl6, Satb1, Bach2, Il7r) (Fig.
+- claim_id: PMC8119420.c37
+  subject:
+    kind: gene_set
+    label: a published progenitor exhausted cell signature
+    defined_as: genes selectively up within progenitor versus terminally exhausted virus-specific CD8+ T cells, taken from the publicly available dataset GSE84105
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: virus-specific CD8+ T cells of Egr2 conditional knockout mice
+  direction: increase
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e13
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3d
+    quote: Notably, cKO cells had a marked enrichment of a published progenitor exhausted cell signature, and a corresponding loss of a signature associated with terminal exhaustion11 (Fig.
+- claim_id: PMC8119420.c38
+  subject:
+    kind: gene_set
+    label: a signature associated with terminal exhaustion
+    defined_as: genes selectively up within terminally versus progenitor exhausted virus-specific CD8+ T cells, taken from the publicly available dataset GSE84105
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: virus-specific CD8+ T cells of wild-type mice
+  direction: increase
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: virus-specific CD8+ T cells of Egr2 conditional knockout mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e13
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3d
+    quote: Notably, cKO cells had a marked enrichment of a published progenitor exhausted cell signature, and a corresponding loss of a signature associated with terminal exhaustion11 (Fig.
+- claim_id: PMC8119420.c39
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: decreases
+  object:
+    kind: gene_set
+    label: CXCR5 and EOMES protein in virus-specific CD8+ T cells
+    defined_as: the genes the authors name in the quoted sentence
+  direction: decrease
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e14
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 3a, Supplementary Figure 3b
+    quote: although some key genes of progenitor exhausted cells, including Cxcr5 and Eomes, opposed this trend, which we independently confirmed at the protein level (Fig.
+- claim_id: PMC8119420.c40
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proportion of tetramer-positive cells that are TCF1-positive and TIM3-negative
+  direction: increase
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e15
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: The legend gives exact p values of <0.0001, 0.0003, 0.0041 and 0.0087 for the significant time points.
+  locator:
+    section: Results
+    figure_or_table: Figure 3e
+    quote: Nevertheless, flow cytometric analysis validated that there was indeed a pronounced increase in the proportion of TCF1+TIM3− progenitor cells from day 20 p.i.
+- claim_id: PMC8119420.c41
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of TCF1-positive virus-specific CD8+ T cells
+  direction: 'null'
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e15
+  rests_on: text
+  notes: The text calls this number largely unchanged, while the figure legend reports a significant difference for TCF1-positive cells at one time point.
+  locator:
+    section: Results
+    figure_or_table: Figure 3f
+    quote: TCF1+ cell number was largely unchanged in cKO mice, whereas TCF1− exhausted cell number was consistently decreased by 2–4 fold from day 20 p.i.
+- claim_id: PMC8119420.c42
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of TCF1-negative exhausted CD8+ T cells from day 20 after infection
+  direction: decrease
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e15
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: The text gives a consistent 2 to 4 fold decrease; the legend gives exact p values of 0.0156, 0.0015, 0.0059 and 0.0317 for TCF1-negative cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 3f
+    quote: TCF1+ cell number was largely unchanged in cKO mice, whereas TCF1− exhausted cell number was consistently decreased by 2–4 fold from day 20 p.i.
+- claim_id: PMC8119420.c43
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: no_effect_on
+  object:
+    kind: gene_set
+    label: cell numbers, effector and memory cell subsets and marker expression of LCMV-specific CD8+ T cells
+    defined_as: the genes the authors name in the quoted sentence
+  direction: 'null'
+  context_id: ctx_cko_arm
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e16
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 4
+    quote: Cell numbers, effector and memory cell subsets, and marker expression (including markers altered in exhausted cKO cells such as PD-1) were largely unchanged within LCMV-specific CD8+ T cells across the course of infection in WT and cKO mice (Supplementary Fig.
+- claim_id: PMC8119420.c44
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: tumour growth
+  direction: 'null'
+  context_id: ctx_cd8cko_b16
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd8-cre-negative wild-type littermates
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e17
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 3c, Supplementary Figure 3d
+    quote: CD8 cKO mice exhibited no change in tumour growth, or PD-1hiCD8+ TIL density, relative to WT littermates (Supplementary Fig.
+- claim_id: PMC8119420.c45
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: density of PD-1-high CD8+ tumour infiltrating lymphocytes
+  direction: 'null'
+  context_id: ctx_cd8cko_b16
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd8-cre-negative wild-type littermates
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e17
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 3c, Supplementary Figure 3d
+    quote: CD8 cKO mice exhibited no change in tumour growth, or PD-1hiCD8+ TIL density, relative to WT littermates (Supplementary Fig.
+- claim_id: PMC8119420.c46
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proportion of Slamf6-positive TCF1-positive cells among PD-1-high CD8+ tumour infiltrating lymphocytes
+  direction: increase
+  context_id: ctx_cd8cko_b16
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd8-cre-negative wild-type littermates
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e17
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3g
+    quote: However, analogous to LCMV, there was an increased proportion of progenitor exhausted TILs in CD8 cKO mice (Fig.
+- claim_id: PMC8119420.c47
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of GP33-41- and GP276-286-specific IFN-gamma-positive CD8+ T cells after PD-L1 blockade
+  direction: decrease
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSMUSG00000016496
+        label: PD-L1
+      detail: 200 micrograms anti-PD-L1 antibody every 3 days from day 28 to day 42 after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e18
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: The legend gives exact p values of 0.0001, <0.0001 and 0.0004.
+  locator:
+    section: Results
+    figure_or_table: Figure 4a
+    quote: Virus-specific CD8+ T cell expansion was dramatically blunted, and therapy failed to increase the proportion of TCF1− cells to the levels seen in WT mice after therapy (Fig.
+- claim_id: PMC8119420.c48
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proportion of TIM3-negative TCF1-positive cells among tetramer-positive CD8+ T cells after PD-L1 blockade
+  direction: increase
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e18
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: The authors state that therapy failed to increase the proportion of TCF1-negative cells to wild-type levels.
+  locator:
+    section: Results
+    figure_or_table: Figure 4b
+    quote: Virus-specific CD8+ T cell expansion was dramatically blunted, and therapy failed to increase the proportion of TCF1− cells to the levels seen in WT mice after therapy (Fig.
+- claim_id: PMC8119420.c49
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: increases
+  object:
+    kind: gene_set
+    label: proportions of TNF-alpha-positive and TNF-alpha-positive IL-2-positive cells among GP276-286-specific IFN-gamma-positive CD8+ T cells after PD-L1 blockade
+    defined_as: the genes the authors name in the quoted sentence
+  direction: increase
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e18
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: The legend gives exact p values of 0.0003, 0.0102 and 0.0048 for one graph and 0.0347 and 0.0385 for the other.
+  locator:
+    section: Results
+    figure_or_table: Figure 4c, Figure 4d
+    quote: Despite the blunted expansion, we did observe a marked rescue in cytokine polyfunctionality (i.e.
+- claim_id: PMC8119420.c50
+  subject:
+    kind: gene
+    id: ENSMUSG00000037868
+    label: Egr2
+  predicate: required_for
+  object:
+    kind: measured_outcome
+    label: therapy-induced expansion and differentiation of exhausted CD8+ T cells
+  direction: increase
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e18
+  rests_on: text
+  notes: The authors' conclusion from the PD-L1 blockade experiment.
+  locator:
+    section: Results
+    figure_or_table: Figure 4a, Figure 4b
+    quote: These data demonstrate that EGR2 is also required for therapy-induced expansion and differentiation of exhausted cells.Fig.
+- claim_id: PMC8119420.c51
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proportion of cells in the progenitor exhausted cluster
+  direction: increase
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e19
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5b, Figure 5c
+    quote: Consistent with our flow cytometry data, there was an enrichment of the progenitor cluster in cKO mice, however we also observed a more marked depletion of the terminal cluster relative to the other non-progenitor clusters (Fig.
+- claim_id: PMC8119420.c52
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: proportion of cells in the terminally exhausted cluster
+  direction: decrease
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e19
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5b, Figure 5c
+    quote: Consistent with our flow cytometry data, there was an enrichment of the progenitor cluster in cKO mice, however we also observed a more marked depletion of the terminal cluster relative to the other non-progenitor clusters (Fig.
+- claim_id: PMC8119420.c53
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: percentage and number of CD101-positive terminally differentiated exhausted CD8+ T cells
+  direction: decrease
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e20
+  rests_on: text
+  notes: The text gives an approximately 5 fold loss.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 5b, Supplementary Figure 5c
+    quote: We independently confirmed this by flow cytometry, where there was a pronounced loss in percentage and number (~5 fold) of cKO vs WT terminally differentiated CD101+ cells10, although cKO CD101- transitory exhausted cells were still decreased by ~2 fold (Supplementary Fig.
+- claim_id: PMC8119420.c54
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of CD101-negative transitory exhausted CD8+ T cells
+  direction: decrease
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e20
+  rests_on: text
+  notes: The text gives an approximately 2 fold decrease.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 5b, Supplementary Figure 5c
+    quote: We independently confirmed this by flow cytometry, where there was a pronounced loss in percentage and number (~5 fold) of cKO vs WT terminally differentiated CD101+ cells10, although cKO CD101- transitory exhausted cells were still decreased by ~2 fold (Supplementary Fig.
+- claim_id: PMC8119420.c55
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: increases
+  object:
+    kind: gene_set
+    label: Ifng, Ccl3, Ccl4 and Ccl6, and the effector-associated transcription factors Fos, Jun, Junb and Egr1
+    defined_as: the genes the authors name in the quoted sentence
+  direction: increase
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e19
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5d
+    quote: Multiple genes were differentially expressed in cKO vs WT cells in each exhausted cluster even after applying a fold change filter (Fig.
+- claim_id: PMC8119420.c56
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: decreases
+  object:
+    kind: gene_set
+    label: the progenitor cell-associated genes Cxcr5, Eomes, Sell and Il10ra
+    defined_as: the genes the authors name in the quoted sentence
+  direction: decrease
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e19
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5d
+    quote: Multiple genes were differentially expressed in cKO vs WT cells in each exhausted cluster even after applying a fold change filter (Fig.
+- claim_id: PMC8119420.c57
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: increases
+  object:
+    kind: gene_set
+    label: the effector-associated genes Fos, Jun, Junb, Ly6c2, Id2 and Gzmb, differentially expressed in all four exhausted clusters
+    defined_as: the genes the authors name in the quoted sentence
+  direction: increase
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e19
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5d
+    quote: Furthermore, a core set of genes were identified as differentially expressed in all four clusters, including induction of effector-associated genes (Fos, Jun, Junb, Ly6c2, Id2, Gzmb) and depletion of signature exhaustion genes (Pdcd1, Tigit, Tox2, Cxcr5) (Supplementary Data 3).
+- claim_id: PMC8119420.c58
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: decreases
+  object:
+    kind: gene_set
+    label: the signature exhaustion genes Pdcd1, Tigit, Tox2 and Cxcr5, differentially expressed in all four exhausted clusters
+    defined_as: the genes the authors name in the quoted sentence
+  direction: decrease
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e19
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5d
+    quote: Furthermore, a core set of genes were identified as differentially expressed in all four clusters, including induction of effector-associated genes (Fos, Jun, Junb, Ly6c2, Id2, Gzmb) and depletion of signature exhaustion genes (Pdcd1, Tigit, Tox2, Cxcr5) (Supplementary Data 3).
+- claim_id: PMC8119420.c59
+  subject:
+    kind: gene_set
+    label: a published exhaustion gene signature
+    defined_as: genes selectively upregulated in exhaustion, extracted from supplementary data of the cited Man et al. study
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: TCF1-negative virus-specific CD8+ T cells of wild-type mice
+  direction: increase
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: the same clusters in Egr2 conditional knockout mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e19
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5e
+    quote: Strikingly, GSEA of the three TCF1− clusters using previously published exhaustion and effector gene signatures3 showed that exhaustion-associated genes were depleted in cKO cells while the effector signature was enriched (Fig.
+- claim_id: PMC8119420.c60
+  subject:
+    kind: gene_set
+    label: a published effector gene signature
+    defined_as: genes selectively up in effector cells at day 8 of acute versus chronic LCMV infection, extracted from supplementary data of the cited Man et al. study
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: TCF1-negative virus-specific CD8+ T cells of Egr2 conditional knockout mice
+  direction: increase
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: the same clusters in wild-type mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e19
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5e
+    quote: Strikingly, GSEA of the three TCF1− clusters using previously published exhaustion and effector gene signatures3 showed that exhaustion-associated genes were depleted in cKO cells while the effector signature was enriched (Fig.
+- claim_id: PMC8119420.c61
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: EOMES protein level in TCF1-positive and TCF1-negative tetramer-positive CD8+ T cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000032446
+      label: EOMES
+  direction: decrease
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e20
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: The legend gives the exact p values as two ordered lists, for TCF1-positive and TCF1-negative cells, which cannot be matched to individual markers without opening the figure.
+  locator:
+    section: Results
+    figure_or_table: Figure 5f, Figure 5g
+    quote: We then confirmed a number of these differences within cKO TCF1+ and TCF1− tetramer+ cells, including diminished expression of EOMES, TIGIT and FR4 expression, and elevated expression of Ly6C, Ly6A, GzmB and CD160 (Fig.
+- claim_id: PMC8119420.c62
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: TIGIT protein level in TCF1-positive and TCF1-negative tetramer-positive CD8+ T cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000071552
+      label: TIGIT
+  direction: decrease
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e20
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: The legend gives the exact p values as two ordered lists, for TCF1-positive and TCF1-negative cells, which cannot be matched to individual markers without opening the figure.
+  locator:
+    section: Results
+    figure_or_table: Figure 5f, Figure 5g
+    quote: We then confirmed a number of these differences within cKO TCF1+ and TCF1− tetramer+ cells, including diminished expression of EOMES, TIGIT and FR4 expression, and elevated expression of Ly6C, Ly6A, GzmB and CD160 (Fig.
+- claim_id: PMC8119420.c63
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: FR4 protein level in TCF1-positive and TCF1-negative tetramer-positive CD8+ T cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000031933
+      label: FR4
+  direction: decrease
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e20
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: The legend gives the exact p values as two ordered lists, for TCF1-positive and TCF1-negative cells, which cannot be matched to individual markers without opening the figure.
+  locator:
+    section: Results
+    figure_or_table: Figure 5f, Figure 5g
+    quote: We then confirmed a number of these differences within cKO TCF1+ and TCF1− tetramer+ cells, including diminished expression of EOMES, TIGIT and FR4 expression, and elevated expression of Ly6C, Ly6A, GzmB and CD160 (Fig.
+- claim_id: PMC8119420.c64
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: Ly6C protein level in TCF1-positive and TCF1-negative tetramer-positive CD8+ T cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000022584
+      label: Ly6C
+  direction: increase
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e20
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: The legend gives the exact p values as two ordered lists, for TCF1-positive and TCF1-negative cells, which cannot be matched to individual markers without opening the figure.
+  locator:
+    section: Results
+    figure_or_table: Figure 5f, Figure 5g
+    quote: We then confirmed a number of these differences within cKO TCF1+ and TCF1− tetramer+ cells, including diminished expression of EOMES, TIGIT and FR4 expression, and elevated expression of Ly6C, Ly6A, GzmB and CD160 (Fig.
+- claim_id: PMC8119420.c65
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: Ly6A protein level in TCF1-positive and TCF1-negative tetramer-positive CD8+ T cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000075602
+      label: Ly6A
+  direction: increase
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e20
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: The legend gives the exact p values as two ordered lists, for TCF1-positive and TCF1-negative cells, which cannot be matched to individual markers without opening the figure.
+  locator:
+    section: Results
+    figure_or_table: Figure 5f, Figure 5g
+    quote: We then confirmed a number of these differences within cKO TCF1+ and TCF1− tetramer+ cells, including diminished expression of EOMES, TIGIT and FR4 expression, and elevated expression of Ly6C, Ly6A, GzmB and CD160 (Fig.
+- claim_id: PMC8119420.c66
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: GzmB protein level in TCF1-positive and TCF1-negative tetramer-positive CD8+ T cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000015437
+      label: GzmB
+  direction: increase
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e20
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: The legend gives the exact p values as two ordered lists, for TCF1-positive and TCF1-negative cells, which cannot be matched to individual markers without opening the figure.
+  locator:
+    section: Results
+    figure_or_table: Figure 5f, Figure 5g
+    quote: We then confirmed a number of these differences within cKO TCF1+ and TCF1− tetramer+ cells, including diminished expression of EOMES, TIGIT and FR4 expression, and elevated expression of Ly6C, Ly6A, GzmB and CD160 (Fig.
+- claim_id: PMC8119420.c67
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD160 protein level in TCF1-positive and TCF1-negative tetramer-positive CD8+ T cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000038304
+      label: CD160
+  direction: increase
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e20
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: The legend gives the exact p values as two ordered lists, for TCF1-positive and TCF1-negative cells, which cannot be matched to individual markers without opening the figure.
+  locator:
+    section: Results
+    figure_or_table: Figure 5f, Figure 5g
+    quote: We then confirmed a number of these differences within cKO TCF1+ and TCF1− tetramer+ cells, including diminished expression of EOMES, TIGIT and FR4 expression, and elevated expression of Ly6C, Ly6A, GzmB and CD160 (Fig.
+- claim_id: PMC8119420.c68
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: IL-10R-alpha protein level in TCF1-positive tetramer-positive CD8+ T cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000032089
+      label: IL-10R alpha
+  direction: decrease
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e20
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: The authors report this loss as selective for TCF1-positive cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 5f, Figure 5g
+    quote: Consistent with the scRNAseq data, there were also subset-specific changes; IL10Rα was selectively lost from TCF1+ cells while PD-1 was more markedly lost from TCF-1− cells (Fig.
+- claim_id: PMC8119420.c69
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: PD-1 protein level in TCF1-negative tetramer-positive CD8+ T cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000026285
+      label: PD-1
+  direction: decrease
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e20
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: text
+  notes: The authors report the loss of PD-1 as more marked in TCF1-negative cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 5f, Figure 5g
+    quote: Consistent with the scRNAseq data, there were also subset-specific changes; IL10Rα was selectively lost from TCF1+ cells while PD-1 was more markedly lost from TCF-1− cells (Fig.
+- claim_id: PMC8119420.c70
+  subject:
+    kind: gene
+    id: ENSMUSG00000037868
+    label: Egr2
+  predicate: required_for
+  object:
+    kind: measured_outcome
+    label: the chromatin accessibility landscape of virus-specific exhausted CD8+ T cells
+  direction: increase
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e21
+  rests_on: text
+  notes: The authors' conclusion from 1876 differentially open regions called at a false discovery rate below 0.01.
+  locator:
+    section: Results
+    figure_or_table: Figure 6a
+    quote: Thus, EGR2 controls the epigenetic state of exhausted CD8+ T cells.Fig.
+- claim_id: PMC8119420.c71
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: Il12rb expression in virus-specific CD8+ T cells
+    measures:
+      kind: gene
+      id: ENSMUSG00000000791
+      label: Il12rb
+  direction: increase
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e21
+  rests_on: text
+  notes: Named by the authors as Il12rb; mapped to Il12rb1. The gene is both differentially expressed and proximal to a differentially open region.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 6a
+    quote: Notably, of the 415 genes that we identified as differentially expressed in cKO vs WT cells (Fig.
+- claim_id: PMC8119420.c72
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: Cd6 expression in virus-specific CD8+ T cells
+    measures:
+      kind: gene
+      id: ENSMUSG00000024670
+      label: Cd6
+  direction: decrease
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e21
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 6b
+    quote: Notably, of the 415 genes that we identified as differentially expressed in cKO vs WT cells (Fig.
+- claim_id: PMC8119420.c73
+  subject:
+    kind: gene_set
+    label: the EGR2 binding motif
+    defined_as: the genes the authors name in the quoted sentence
+  predicate: enriched_in
+  object:
+    kind: cellular_component
+    label: EGR2 ChIP-seq peaks in exhausted CD8+ T cells
+  direction: increase
+  context_id: ctx_cl13
+  comparison:
+    type: two_group
+    comparator:
+      label: the genome-wide background
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e22
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 6d
+    quote: Unbiased de novo motif analysis identified highly significant enrichment of the EGR2 motif within these ChIP-seq peaks (Supplementary Table 2), with the identified motif closely matching the consensus EGR2 motif (Supplementary Fig.
+- claim_id: PMC8119420.c74
+  subject:
+    kind: gene_set
+    label: EGR2 binding sites
+    defined_as: the genes the authors name in the quoted sentence
+  predicate: enriched_in
+  object:
+    kind: cellular_component
+    label: promoters and 5' untranslated regions
+  direction: increase
+  context_id: ctx_cl13
+  comparison:
+    type: two_group
+    comparator:
+      label: the genome-wide background
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e22
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: text
+  notes: Chi-square test with Yates' correction.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 6e
+    quote: EGR2 binding sites were also highly significantly enriched in promoters and 5′UTRs (p < 0.0001 for both, Chi-square test with Yate’s correction)(Supplementary Fig.
+- claim_id: PMC8119420.c75
+  subject:
+    kind: protein
+    label: EGR2
+  predicate: binds
+  object:
+    kind: gene
+    id: ENSMUSG00000026285
+    label: Pdcd1
+  direction: present
+  context_id: ctx_cl13
+  comparison:
+    type: two_group
+    comparator:
+      label: the total input signal
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e22
+  rests_on: text
+  notes: Identified as an EGR2 ChIP-seq peak at a false discovery rate below 0.05 and differentially expressed in knockout cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 6c
+    quote: 78 genes were bound by EGR2 and differentially expressed within cKO cells (Fig.
+- claim_id: PMC8119420.c76
+  subject:
+    kind: protein
+    label: EGR2
+  predicate: binds
+  object:
+    kind: gene
+    id: ENSMUSG00000071552
+    label: Tigit
+  direction: present
+  context_id: ctx_cl13
+  comparison:
+    type: two_group
+    comparator:
+      label: the total input signal
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e22
+  rests_on: text
+  notes: Identified as an EGR2 ChIP-seq peak at a false discovery rate below 0.05 and differentially expressed in knockout cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 6c
+    quote: 78 genes were bound by EGR2 and differentially expressed within cKO cells (Fig.
+- claim_id: PMC8119420.c77
+  subject:
+    kind: protein
+    label: EGR2
+  predicate: binds
+  object:
+    kind: gene
+    id: ENSMUSG00000074607
+    label: Tox2
+  direction: present
+  context_id: ctx_cl13
+  comparison:
+    type: two_group
+    comparator:
+      label: the total input signal
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e22
+  rests_on: text
+  notes: Identified as an EGR2 ChIP-seq peak at a false discovery rate below 0.05 and differentially expressed in knockout cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 6c
+    quote: 78 genes were bound by EGR2 and differentially expressed within cKO cells (Fig.
+- claim_id: PMC8119420.c78
+  subject:
+    kind: protein
+    label: EGR2
+  predicate: binds
+  object:
+    kind: gene
+    id: ENSMUSG00000047880
+    label: Cxcr5
+  direction: present
+  context_id: ctx_cl13
+  comparison:
+    type: two_group
+    comparator:
+      label: the total input signal
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e22
+  rests_on: text
+  notes: Identified as an EGR2 ChIP-seq peak at a false discovery rate below 0.05 and differentially expressed in knockout cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 6c
+    quote: 78 genes were bound by EGR2 and differentially expressed within cKO cells (Fig.
+- claim_id: PMC8119420.c79
+  subject:
+    kind: protein
+    label: EGR2
+  predicate: binds
+  object:
+    kind: gene
+    id: ENSMUSG00000040270
+    label: Bach2
+  direction: present
+  context_id: ctx_cl13
+  comparison:
+    type: two_group
+    comparator:
+      label: the total input signal
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e22
+  rests_on: text
+  notes: Identified as an EGR2 ChIP-seq peak at a false discovery rate below 0.05 and differentially expressed in knockout cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 6c
+    quote: 78 genes were bound by EGR2 and differentially expressed within cKO cells (Fig.
+- claim_id: PMC8119420.c80
+  subject:
+    kind: protein
+    label: EGR2
+  predicate: binds
+  object:
+    kind: gene
+    id: ENSMUSG00000022508
+    label: Bcl6
+  direction: present
+  context_id: ctx_cl13
+  comparison:
+    type: two_group
+    comparator:
+      label: the total input signal
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e22
+  rests_on: text
+  notes: Identified as an EGR2 ChIP-seq peak at a false discovery rate below 0.05 and differentially expressed in knockout cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 6c
+    quote: 78 genes were bound by EGR2 and differentially expressed within cKO cells (Fig.
+- claim_id: PMC8119420.c81
+  subject:
+    kind: protein
+    label: EGR2
+  predicate: binds
+  object:
+    kind: gene
+    id: ENSMUSG00000000782
+    label: Tcf7
+  direction: present
+  context_id: ctx_cl13
+  comparison:
+    type: two_group
+    comparator:
+      label: the total input signal
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e22
+  rests_on: text
+  notes: Identified as an EGR2 ChIP-seq peak at a false discovery rate below 0.05 and differentially expressed in knockout cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 6c
+    quote: 78 genes were bound by EGR2 and differentially expressed within cKO cells (Fig.
+- claim_id: PMC8119420.c82
+  subject:
+    kind: protein
+    label: EGR2
+  predicate: binds
+  object:
+    kind: gene
+    id: ENSMUSG00000021250
+    label: Fos
+  direction: present
+  context_id: ctx_cl13
+  comparison:
+    type: two_group
+    comparator:
+      label: the total input signal
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e22
+  rests_on: text
+  notes: Between two and five EGR2 ChIP-seq peaks were identified within or adjacent to each of the five AP-1 genes.
+  locator:
+    section: Results
+    figure_or_table: Figure 6f
+    quote: Notably, these effects appeared due to direct repression of all 5 AP-1 genes by EGR2, as between 2-5 EGR2 ChIP-seq binding peaks per gene were identified within, or adjacent to, each of these 5 genes (Fig.
+- claim_id: PMC8119420.c83
+  subject:
+    kind: protein
+    label: EGR2
+  predicate: binds
+  object:
+    kind: gene
+    id: ENSMUSG00000003545
+    label: Fosb
+  direction: present
+  context_id: ctx_cl13
+  comparison:
+    type: two_group
+    comparator:
+      label: the total input signal
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e22
+  rests_on: text
+  notes: Between two and five EGR2 ChIP-seq peaks were identified within or adjacent to each of the five AP-1 genes.
+  locator:
+    section: Results
+    figure_or_table: Figure 6f
+    quote: Notably, these effects appeared due to direct repression of all 5 AP-1 genes by EGR2, as between 2-5 EGR2 ChIP-seq binding peaks per gene were identified within, or adjacent to, each of these 5 genes (Fig.
+- claim_id: PMC8119420.c84
+  subject:
+    kind: protein
+    label: EGR2
+  predicate: binds
+  object:
+    kind: gene
+    id: ENSMUSG00000052684
+    label: Jun
+  direction: present
+  context_id: ctx_cl13
+  comparison:
+    type: two_group
+    comparator:
+      label: the total input signal
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e22
+  rests_on: text
+  notes: Between two and five EGR2 ChIP-seq peaks were identified within or adjacent to each of the five AP-1 genes.
+  locator:
+    section: Results
+    figure_or_table: Figure 6f
+    quote: Notably, these effects appeared due to direct repression of all 5 AP-1 genes by EGR2, as between 2-5 EGR2 ChIP-seq binding peaks per gene were identified within, or adjacent to, each of these 5 genes (Fig.
+- claim_id: PMC8119420.c85
+  subject:
+    kind: protein
+    label: EGR2
+  predicate: binds
+  object:
+    kind: gene
+    id: ENSMUSG00000052837
+    label: Junb
+  direction: present
+  context_id: ctx_cl13
+  comparison:
+    type: two_group
+    comparator:
+      label: the total input signal
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e22
+  rests_on: text
+  notes: Between two and five EGR2 ChIP-seq peaks were identified within or adjacent to each of the five AP-1 genes.
+  locator:
+    section: Results
+    figure_or_table: Figure 6f
+    quote: Notably, these effects appeared due to direct repression of all 5 AP-1 genes by EGR2, as between 2-5 EGR2 ChIP-seq binding peaks per gene were identified within, or adjacent to, each of these 5 genes (Fig.
+- claim_id: PMC8119420.c86
+  subject:
+    kind: protein
+    label: EGR2
+  predicate: binds
+  object:
+    kind: gene
+    id: ENSMUSG00000071076
+    label: Jund
+  direction: present
+  context_id: ctx_cl13
+  comparison:
+    type: two_group
+    comparator:
+      label: the total input signal
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e22
+  rests_on: text
+  notes: Between two and five EGR2 ChIP-seq peaks were identified within or adjacent to each of the five AP-1 genes.
+  locator:
+    section: Results
+    figure_or_table: Figure 6f
+    quote: Notably, these effects appeared due to direct repression of all 5 AP-1 genes by EGR2, as between 2-5 EGR2 ChIP-seq binding peaks per gene were identified within, or adjacent to, each of these 5 genes (Fig.
+- claim_id: PMC8119420.c87
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: no_effect_on
+  object:
+    kind: gene_set
+    label: ERK and mTOR signalling in exhausted CD8+ T cells
+    defined_as: the genes the authors name in the quoted sentence
+  direction: 'null'
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e23
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 7b, Supplementary Figure 7c
+    quote: Consistent with this observation, Egr2 loss failed to rescue either the ERK or mTOR signalling pathways that are normally impaired by EGR2-induced target genes in anergic cells26 (Supplementary Fig.
+- claim_id: PMC8119420.c88
+  subject:
+    kind: gene_set
+    label: AP-1 family transcription factor motifs
+    defined_as: the genes the authors name in the quoted sentence
+  predicate: enriched_in
+  object:
+    kind: cellular_component
+    label: open chromatin regions specific to Egr2 conditional knockout cells
+  direction: increase
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: open chromatin regions specific to wild-type cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e21
+  rests_on: text
+  notes: Motifs were called with cutoffs of an enrichment p-value difference of at least 3 and a log2 fold enrichment of at least 0.7 in absolute value.
+  locator:
+    section: Results
+    figure_or_table: Figure 6d
+    quote: Strikingly, 8 of 10 of the most selectively enriched motifs within cKO-specific peaks were for AP-1 family transcription factors (Fig.
+- claim_id: PMC8119420.c89
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000037868
+      label: Egr2
+  predicate: increases
+  object:
+    kind: gene_set
+    label: the AP-1 factors Fos, Fosb, Jun, Junb and Jund
+    defined_as: the genes the authors name in the quoted sentence
+  direction: increase
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: Cd4-cre+ Egr2+/+ littermate controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e19
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6e
+    quote: This observation aligned with the increased expression of the AP-1 factors Fos, Fosb, Jun, Junb and Jund across multiple exhausted cell clusters (Fig.
+- claim_id: PMC8119420.c90
+  subject:
+    kind: gene_set
+    label: AP-1 family gene expression
+    defined_as: the genes the authors name in the quoted sentence
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: progenitor exhausted CD8+ T cells of Egr2 conditional knockout mice
+  direction: increase
+  context_id: ctx_cko
+  comparison:
+    type: two_group
+    comparator:
+      label: the other exhausted cell clusters of the same mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8119420.e19
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6e
+    quote: Overall AP-1 expression was highest in cKO progenitor exhausted cells (Fig.
+discrepancies:
+- discrepancy_id: d_tcf1_number
+  kind: within_paper
+  statements:
+  - quote: TCF1+ cell number was largely unchanged in cKO mice, whereas TCF1− exhausted cell number was consistently decreased by 2–4 fold from day 20 p.i.
+    locator:
+      section: Results
+      figure_or_table: Figure 3f
+  - quote: For indicated significant differences, exact p values (left to right) for TCF1+ = 0.0101, for TCF1- = 0.0156, 0.0015, 0.0059, 0.0317.
+    read_from_figure: true
+    locator:
+      section: Figure legend
+      figure_or_table: Figure 3f
+  claim_ids:
+  - PMC8119420.c41
