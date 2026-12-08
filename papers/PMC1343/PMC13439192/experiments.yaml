@@ -1,0 +1,212 @@
+schema_version: "0.3"
+paper_id: "PMC13439192"
+models:
+  - model_id: m_atg_nk
+    taxon: NCBITaxon:9606
+    perturbations:
+      - action: overexpression
+        entity: {kind: gene, id: ENSG00000126581, label: BECN1}
+      - action: overexpression
+        entity: {kind: gene, id: ENSG00000057663, label: ATG5}
+      - action: overexpression
+        entity: {kind: gene, id: ENSG00000112561, label: TFEB}
+    delivery: {mode: in_culture}
+    models_disease: []
+contexts:
+  - context_id: ctx_nk_hd
+    taxon: NCBITaxon:9606
+    anatomy:
+      - {kind: anatomy, id: UBERON:0000178, label: blood}
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+    model_system: human_primary_ex_vivo
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: null
+  - context_id: ctx_atg_nk
+    model_id: m_atg_nk
+    taxon: NCBITaxon:9606
+    anatomy:
+      - {kind: anatomy, id: UBERON:0000178, label: blood}
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+    model_system: human_primary_ex_vivo
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: null
+  - context_id: ctx_pbmc_citeseq
+    taxon: NCBITaxon:9606
+    anatomy:
+      - {kind: anatomy, id: UBERON:0000178, label: blood}
+    cell_type:
+      - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+    model_system: human_in_vivo
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: null
+experiments:
+  - experiment_id: PMC13439192.e01
+    locator: "Figure 1b"
+    assay: "UNRESOLVED:quantitative PCR"
+    design: cross_sectional
+    context_id: ctx_nk_hd
+    reported_n: 1
+    reported_unit: not_reported
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13439192.e02
+    locator: "Figure 1c, Figure 1d"
+    assay: "EFO:0008913"
+    design: in_silico_reanalysis
+    context_id: ctx_pbmc_citeseq
+    reported_n: 8
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    datasets:
+      - use: reused
+        described_as: public CITE-seq dataset of peripheral blood mononuclear cells from healthy donors
+        source_kind: atlas
+        locatable: false
+  - experiment_id: PMC13439192.e03
+    locator: "Figure 2a, Figure 2b, Figure 2c"
+    assay: "OBI:0000854"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk_hd
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: interleukin-15}
+      detail: NK cells cultured with or without IL-15 at 150 U/ml for 24 h after cytokine withdrawal
+      delivery: {mode: in_culture}
+    reported_n: 4
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13439192.e04
+    locator: "Figure 2d, Figure 2e"
+    assay: "OBI:0000854"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk_hd
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: rapamycin}
+      detail: 100 ng/ml rapamycin for 24 h, with or without IL-15
+      delivery: {mode: in_culture}
+    reported_n: 4
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13439192.e05
+    locator: "Figure 3a"
+    assay: "EFO:0008913"
+    design: in_silico_reanalysis
+    context_id: ctx_nk_hd
+    reported_n: 1
+    reported_unit: not_reported
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    datasets:
+      - use: reused
+        described_as: public single-cell RNA sequencing dataset of NK cells before and after co-culture with K562 leukaemia cells
+        source_kind: repository
+        locatable: false
+  - experiment_id: PMC13439192.e06
+    locator: "Figure 3c, Figure 3d"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk_hd
+    variable:
+      action: treatment
+      entity: {kind: protein, label: anti-NKG2D monoclonal antibody}
+      detail: NK cells seeded on plate-bound anti-NKG2D antibody and analysed at several time points
+      delivery: {mode: in_culture}
+    reported_n: 4
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13439192.e07
+    locator: "Figure 3e"
+    assay: "UNRESOLVED:quantitative PCR"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk_hd
+    variable:
+      action: treatment
+      entity: {kind: exposure, label: malignant pleural effusion from lung cancer patients}
+      detail: NK cells incubated with malignant pleural effusion for 24 h
+      delivery: {mode: in_culture}
+    reported_n: 1
+    reported_unit: not_reported
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13439192.e08
+    locator: "Figure 4c, Figure 4d"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_atg_nk
+    variable:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000126581, label: BECN1}
+    reported_n: 5
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13439192.e09
+    locator: "Figure 4e"
+    assay: "OBI:0000903"
+    design: controlled_laboratory_experiment
+    context_id: ctx_atg_nk
+    variable:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000126581, label: BECN1}
+    reported_n: 6
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13439192.e10
+    locator: "Figure 4f"
+    assay: "OBI:0000903"
+    design: controlled_laboratory_experiment
+    context_id: ctx_atg_nk
+    variable:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000126581, label: BECN1}
+    reported_n: 4
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13439192.e11
+    locator: "Figure 4g, Figure 4h"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_atg_nk
+    variable:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000126581, label: BECN1}
+    reported_n: 5
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13439192.e12
+    locator: "Figure 5a, Figure 5b"
+    assay: "OBI:0000854"
+    design: controlled_laboratory_experiment
+    context_id: ctx_atg_nk
+    variable:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000126581, label: BECN1}
+    reported_n: 6
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13439192.e13
+    locator: "Figure 5c, Figure 5d, Figure 5e, Figure 5f"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk_hd
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: interleukin-15}
+      detail: withdrawal of IL-15 for up to 24 h compared with IL-15-stimulated cells
+      delivery: {mode: in_culture}
+    reported_n: 4
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13439192.e14
+    locator: "Figure 5g"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_atg_nk
+    variable:
+      action: overexpression
+      entity: {kind: gene, id: ENSG00000126581, label: BECN1}
+    reported_n: 4
+    reported_unit: donor
+    data_availability: {kind: not_deposited, accession_or_file: null}
