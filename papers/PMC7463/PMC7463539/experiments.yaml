@@ -1,0 +1,447 @@
+schema_version: '0.3'
+paper_id: PMC7463539
+models:
+- model_id: m_b16_c57
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: other
+    entity:
+      kind: cell_line
+      label: B16-F10
+    detail: 2 x 10^5 B16-F10 melanoma cells given into the lateral tail vein of C57BL/6
+      mice
+  delivery:
+    mode: systemic
+  models_disease:
+  - disease:
+      kind: disease
+      id: MONDO:0005105
+      label: melanoma
+    quote: Heparin reduced the number of melanoma lung metastases.
+- model_id: m_b16_rag_wtnk
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000032864
+      label: Rag2
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031304
+      label: Il2rg
+    detail: the gamma c chain, absent in the Rag2-deficient gamma c-deficient recipients
+  - action: other
+    entity:
+      kind: cell_line
+      label: B16-F10
+    detail: 1 x 10^5 B16-F10 melanoma cells given into the lateral tail vein of the
+      recipients
+  - action: other
+    entity:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+    detail: 4 x 10^5 sorted NK cells of wild-type donors transferred into the recipients
+      12 h after the tumour cells
+  delivery:
+    mode: germline
+  models_disease:
+  - disease:
+      kind: disease
+      id: MONDO:0005105
+      label: melanoma
+    quote: Heparin reduced the number of melanoma lung metastases.
+- model_id: m_b16_rag_ncr1nk
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000032864
+      label: Rag2
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031304
+      label: Il2rg
+    detail: the gamma c chain, absent in the Rag2-deficient gamma c-deficient recipients
+  - action: other
+    entity:
+      kind: cell_line
+      label: B16-F10
+    detail: 1 x 10^5 B16-F10 melanoma cells given into the lateral tail vein of the
+      recipients
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000062524
+      label: Ncr1
+    detail: 4 x 10^5 sorted NK cells of NKp46-deficient donors transferred into the
+      recipients 12 h after the tumour cells
+  delivery:
+    mode: germline
+  models_disease:
+  - disease:
+      kind: disease
+      id: MONDO:0005105
+      label: melanoma
+    quote: Heparin reduced the number of melanoma lung metastases.
+contexts:
+- context_id: ctx_lung_c57
+  model_id: m_b16_c57
+  taxon: NCBITaxon:10090
+  strain_or_population: C57BL/6 mice carrying tumour cells given into the vein
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: 8 to 12 weeks old at the start of the experiments
+  disease_state: null
+- context_id: ctx_lung_rag_wtnk
+  model_id: m_b16_rag_wtnk
+  taxon: NCBITaxon:10090
+  strain_or_population: Rag2-deficient gamma c-deficient recipients given wild-type
+    NK cells
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: 8 to 12 weeks old at the start of the experiments
+  disease_state: null
+- context_id: ctx_lung_rag_ncr1nk
+  model_id: m_b16_rag_ncr1nk
+  taxon: NCBITaxon:10090
+  strain_or_population: Rag2-deficient gamma c-deficient recipients given NKp46-deficient
+    NK cells
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: 8 to 12 weeks old at the start of the experiments
+  disease_state: null
+- context_id: ctx_mouse_nk
+  taxon: NCBITaxon:10090
+  strain_or_population: NK cells taken from the spleens of C57BL/6 mice and held in
+    culture with rIL-15
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: animal_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: 8 to 12 weeks old at the start of the experiments
+  disease_state: null
+- context_id: ctx_mouse_nk_b16
+  taxon: NCBITaxon:10090
+  strain_or_population: splenic C57BL/6 NK cells put together with melanoma target
+    cells
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  cell_line:
+    kind: cell_line
+    label: B16-F10
+  model_system: animal_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: 8 to 12 weeks old at the start of the experiments
+  disease_state: null
+- context_id: ctx_mouse_nk_yac
+  taxon: NCBITaxon:10090
+  strain_or_population: splenic C57BL/6 NK cells put together with leukaemia target
+    cells
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  cell_line:
+    kind: cell_line
+    label: YAC-1
+  model_system: animal_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: 8 to 12 weeks old at the start of the experiments
+  disease_state: null
+- context_id: ctx_human_nk_a375
+  taxon: NCBITaxon:9606
+  strain_or_population: NK cells enriched from cord blood mononuclear cells and put
+    together with melanoma target cells
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0012168
+    label: umbilical cord blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  cell_line:
+    kind: cell_line
+    label: A375
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_human_nk
+  taxon: NCBITaxon:9606
+  strain_or_population: NK cells enriched from cord blood mononuclear cells and held
+    in culture with cytokines
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0012168
+    label: umbilical cord blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+experiments:
+- experiment_id: PMC7463539.e01
+  locator: Figure 1A
+  assay: UNRESOLVED:macroscopic counting of lung surface metastases
+  design: controlled_laboratory_experiment
+  context_id: ctx_lung_c57
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+    detail: unfractionated heparin in 100 microlitres of saline under the skin every
+      second day, from one day after the tumour cells, against saline alone
+    dose:
+      value: 10
+      unit: mg/kg
+    time:
+      value: 14
+      unit: days
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7463539.e02
+  locator: Figure 1B
+  assay: UNRESOLVED:macroscopic counting of lung surface metastases
+  design: controlled_laboratory_experiment
+  context_id: ctx_lung_rag_wtnk
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+    detail: unfractionated heparin under the skin every second day on the schedule
+      of Figure 1A, against saline alone
+    dose:
+      value: 10
+      unit: mg/kg
+    time:
+      value: 14
+      unit: days
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7463539.e03
+  locator: Figure 1B
+  assay: UNRESOLVED:macroscopic counting of lung surface metastases
+  design: controlled_laboratory_experiment
+  context_id: ctx_lung_rag_ncr1nk
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+    detail: unfractionated heparin under the skin every second day on the schedule
+      of Figure 1A, against saline alone
+    dose:
+      value: 10
+      unit: mg/kg
+    time:
+      value: 14
+      unit: days
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7463539.e04
+  locator: Figure 2A
+  assay: OBI:0000891
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_nk
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+    detail: heparin added to cultures of dye-labelled NK cells held with 50 ng/mL
+      rIL-15, read by flow cytometry every 24 h to 120 h
+    dose:
+      value: 100
+      unit: µg/mL
+    delivery:
+      mode: in_culture
+  reported_n: 3
+  reported_unit: well
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7463539.e05
+  locator: Figure 2B
+  assay: EFO:0022952
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_nk
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+    detail: heparin added to cultures of dye-labelled NK cells held with 50 ng/mL
+      rIL-15; survival estimated from the total cohort number over 120 h
+    dose:
+      value: 100
+      unit: µg/mL
+    delivery:
+      mode: in_culture
+  reported_n: 3
+  reported_unit: well
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7463539.e06
+  locator: Figure 3A
+  assay: OBI:0000903
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_nk_b16
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+    detail: NK cells held for 24 h with 20 ng/mL rIL-15 and heparin before a 4 h co-culture
+      with dye-loaded melanoma cells at three effector-to-target ratios
+    dose:
+      label: 10 or 100 µg/mL
+    time:
+      value: 24
+      unit: hours
+    delivery:
+      mode: in_culture
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7463539.e07
+  locator: Figure 3B
+  assay: OBI:0000903
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_nk_yac
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+    detail: NK cells held for 24 h with 20 ng/mL rIL-15 and heparin before a 4 h co-culture
+      with dye-loaded leukaemia cells at three effector-to-target ratios
+    dose:
+      label: 10 or 100 µg/mL
+    time:
+      value: 24
+      unit: hours
+    delivery:
+      mode: in_culture
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7463539.e08
+  locator: Figure 3C
+  assay: OBI:0003584
+  design: controlled_laboratory_experiment
+  context_id: ctx_human_nk_a375
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+    detail: human NK cells held for 24 h with 50 ng/mL rIL-15 and heparin before a
+      4 h co-culture with melanoma cells at four NK cells to one target cell
+    dose:
+      label: 1 or 100 µg/mL
+    time:
+      value: 24
+      unit: hours
+    delivery:
+      mode: in_culture
+  reported_n: technical replicates of two independent experiments
+  reported_unit: well
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7463539.e09
+  locator: Figure 4
+  assay: OBI:0000661
+  design: controlled_laboratory_experiment
+  context_id: ctx_human_nk
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+    detail: human NK cells held for 24 h with 50 ng/mL rIL-15 and 50 ng/mL rIL-18,
+      with or without heparin, and with or without 10 pg/mL rIL-12; the cytokine was
+      measured in the supernatant
+    dose:
+      label: 1 or 100 µg/mL
+    time:
+      value: 24
+      unit: hours
+    delivery:
+      mode: in_culture
+  reported_n: technical replicates of two independent experiments
+  reported_unit: well
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
