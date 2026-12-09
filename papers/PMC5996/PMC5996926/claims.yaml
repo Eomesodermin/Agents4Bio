@@ -1,0 +1,2072 @@
+schema_version: "0.3"
+paper_id: PMC5996926
+claims:
+- claim_id: PMC5996926.c01
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000109471
+      label: IL-2
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000111537
+    label: IFN-gamma
+  direction: increase
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated without added cytokines
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e01
+  - PMC5996926.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: In the presence of IL-2 ± IL-12, IL-6 + TGF-β, or IL-2 + TGF-β CD8+ T cells expressed IFN-γ, IL-4, or FOXP3, respectively (Figures 1B,C).
+- claim_id: PMC5996926.c02
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000113520
+    label: IL-4
+  direction: increase
+  context_id: ctx_cb_cd8
+  conditions:
+  - role: with
+    entity:
+      kind: protein
+      id: ENSG00000105329
+      label: TGF-beta
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated without added cytokines
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: In the presence of IL-2 ± IL-12, IL-6 + TGF-β, or IL-2 + TGF-β CD8+ T cells expressed IFN-γ, IL-4, or FOXP3, respectively (Figures 1B,C).
+- claim_id: PMC5996926.c03
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000109471
+      label: IL-2
+    detail: given with TGF-beta
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000049768
+    label: FOXP3
+  direction: increase
+  context_id: ctx_cb_cd8
+  conditions:
+  - role: with
+    entity:
+      kind: protein
+      id: ENSG00000105329
+      label: TGF-beta
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated without added cytokines
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: In the presence of IL-2 ± IL-12, IL-6 + TGF-β, or IL-2 + TGF-β CD8+ T cells expressed IFN-γ, IL-4, or FOXP3, respectively (Figures 1B,C).
+- claim_id: PMC5996926.c04
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000113520
+      label: IL-4
+    detail: given with IL-2
+  predicate: no_effect_on
+  object:
+    kind: protein
+    id: ENSG00000113520
+    label: IL-4
+  direction: 'null'
+  context_id: ctx_cb_cd8
+  conditions:
+  - role: with
+    entity:
+      kind: protein
+      id: ENSG00000109471
+      label: IL-2
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated without added cytokines
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e01
+  notes: The treatment is exogenous IL-4 and the readout is the cells' own IL-4 expression.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: IL-2 + IL-4 did not induce significant IL-4 expression, as for classic Th2 cells.
+- claim_id: PMC5996926.c05
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000107485
+    label: GATA-3
+  direction: decrease
+  context_id: ctx_cb_cd8
+  conditions:
+  - role: with
+    entity:
+      kind: protein
+      id: ENSG00000105329
+      label: TGF-beta
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated with IL-2 and IL-4 or with IL-2 and TGF-beta
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: Of note, IL-6 + TGF-β-induced IL-4 expression was associated with decreased expression GATA-3 and T-bet (Figure 1C).
+- claim_id: PMC5996926.c06
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000073861
+    label: T-bet
+  direction: decrease
+  context_id: ctx_cb_cd8
+  conditions:
+  - role: with
+    entity:
+      kind: protein
+      id: ENSG00000105329
+      label: TGF-beta
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated with IL-2 and IL-4 or with IL-2 and TGF-beta
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: Of note, IL-6 + TGF-β-induced IL-4 expression was associated with decreased expression GATA-3 and T-bet (Figure 1C).
+- claim_id: PMC5996926.c07
+  subject:
+    kind: protein
+    id: ENSG00000111537
+    label: IFN-gamma
+  predicate: occurs_in
+  object:
+    kind: cell_type
+    id: CL:0000625
+    label: cord blood CD8+ T cells activated through CD3 and CD28
+  direction: present
+  context_id: ctx_cb_cd8
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e02
+  reported_stats:
+    proportion: 0.11
+  notes: A median proportion the authors give for activation without added cytokines.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: After activation via the CD3 and CD28, a small proportion (median 11%) of cord blood naïve CD8+ T cells expressed IFN-γ (Figure 2A).
+- claim_id: PMC5996926.c08
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000109471
+      label: IL-2
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000111537
+    label: IFN-gamma
+  direction: increase
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated without added cytokines
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: The proportion of CD8+ T cells expressing IFN-γ increased when cells were activated in the presence of IL-2 or IL-12, separately or together, or in combination with a range of other cytokines (Figure 2A), consistent with the key roles of IL-2 and IL-12 in Tc1 differentiation.
+- claim_id: PMC5996926.c09
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000113302
+      label: IL-12
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000111537
+    label: IFN-gamma
+  direction: increase
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated without added cytokines
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: The proportion of CD8+ T cells expressing IFN-γ increased when cells were activated in the presence of IL-2 or IL-12, separately or together, or in combination with a range of other cytokines (Figure 2A), consistent with the key roles of IL-2 and IL-12 in Tc1 differentiation.
+- claim_id: PMC5996926.c10
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000113302
+      label: IL-12
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000111537
+    label: IFN-gamma
+  direction: increase
+  context_id: ctx_cb_cd8
+  conditions:
+  - role: under
+    entity:
+      kind: protein
+      id: ENSG00000109471
+      label: IL-2
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated with IL-2 and IL-4 or with IL-2 and TGF-beta and no IL-12
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e02
+  notes: The authors report that IL-12 overrides the suppression of IFN-gamma seen under these two conditions.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: The dominant effect of IL-12 on IFN-γ expression was further evident in that it overcame suppression of IL-2-induced IFN-γ expression under classical CD4+ TH2 (IL-2 + IL-4) or iTreg (IL-2 + TGF-β) conditions (Figure 2A).
+- claim_id: PMC5996926.c11
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000125538
+      label: IL-1beta
+    detail: given with or without TGF-beta
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000113520
+    label: IL-4
+  direction: increase
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated in the presence of IL-2
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: High proportions of IL-4 expression were observed when CD8+ T cells were activated in the absence of cytokines, or in the presence of IL-1β ± TGF-β, TNF-α ± TGF-β or IL-6 ± TGF-β, compared with in the presence of IL-2 (Figures 2B,D).
+- claim_id: PMC5996926.c12
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000232810
+      label: TNF-alpha
+    detail: given with or without TGF-beta
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000113520
+    label: IL-4
+  direction: increase
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated in the presence of IL-2
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: High proportions of IL-4 expression were observed when CD8+ T cells were activated in the absence of cytokines, or in the presence of IL-1β ± TGF-β, TNF-α ± TGF-β or IL-6 ± TGF-β, compared with in the presence of IL-2 (Figures 2B,D).
+- claim_id: PMC5996926.c13
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with or without TGF-beta
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000113520
+    label: IL-4
+  direction: increase
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated in the presence of IL-2
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: High proportions of IL-4 expression were observed when CD8+ T cells were activated in the absence of cytokines, or in the presence of IL-1β ± TGF-β, TNF-α ± TGF-β or IL-6 ± TGF-β, compared with in the presence of IL-2 (Figures 2B,D).
+- claim_id: PMC5996926.c14
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-CD3/CD28 microbead activation without added cytokines
+      description: activation through the T cell receptor and CD28 with no cytokine added to the culture
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000113520
+    label: IL-4
+  direction: increase
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated in the presence of IL-2
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: High proportions of IL-4 expression were observed when CD8+ T cells were activated in the absence of cytokines, or in the presence of IL-1β ± TGF-β, TNF-α ± TGF-β or IL-6 ± TGF-β, compared with in the presence of IL-2 (Figures 2B,D).
+- claim_id: PMC5996926.c15
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000113302
+      label: IL-12
+    detail: given with or without IL-2 or TGF-beta
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000113520
+    label: IL-4
+  direction: increase
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated in the presence of IL-2
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Substantial IL-4 expression was also observed when CD8+ T cells were activated by IL-12 ± IL-2 and IL-12 ± TGF-β (Figure 2B).
+- claim_id: PMC5996926.c16
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-CD3/CD28 microbead activation without added cytokines
+      description: activation through the T cell receptor and CD28 with no cytokine added to the culture
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of CD8+ T cells recovered at day 5
+    measures:
+      kind: cell_type
+      id: CL:0000625
+      label: CD8+ T cells
+  direction: decrease
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated in the presence of IL-2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: Generally, the number of cells recovered at day 5, when CD8+ T cells were activated in the absence of cytokines, or in the presence of IL-12, IL-6 + TGF-β, was significantly decreased, compared with cells recovered in the presence of IL-2 (Figure 2C).
+- claim_id: PMC5996926.c17
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000113302
+      label: IL-12
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of CD8+ T cells recovered at day 5
+    measures:
+      kind: cell_type
+      id: CL:0000625
+      label: CD8+ T cells
+  direction: decrease
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated in the presence of IL-2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: Generally, the number of cells recovered at day 5, when CD8+ T cells were activated in the absence of cytokines, or in the presence of IL-12, IL-6 + TGF-β, was significantly decreased, compared with cells recovered in the presence of IL-2 (Figure 2C).
+- claim_id: PMC5996926.c18
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of CD8+ T cells recovered at day 5
+    measures:
+      kind: cell_type
+      id: CL:0000625
+      label: CD8+ T cells
+  direction: decrease
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated in the presence of IL-2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: Generally, the number of cells recovered at day 5, when CD8+ T cells were activated in the absence of cytokines, or in the presence of IL-12, IL-6 + TGF-β, was significantly decreased, compared with cells recovered in the presence of IL-2 (Figure 2C).
+- claim_id: PMC5996926.c19
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000105329
+      label: TGF-beta
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000113520
+    label: IL-4
+  direction: increase
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated without added cytokines
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e03
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2E, Figure 2F
+    quote: Expression of IL-4 was significantly increased when cord blood CD8+ T cells were activated in the presence of TGF-β (Figures 2E,F).
+- claim_id: PMC5996926.c20
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000105329
+      label: TGF-beta
+  predicate: no_effect_on
+  object:
+    kind: protein
+    id: ENSG00000113520
+    label: IL-4
+  direction: 'null'
+  context_id: ctx_adult_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated without added cytokines
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e04
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2G
+    quote: By contrast, TGF-β alone did not increase IL-4 expression in naïve CD8+ T cells (isolated from buffy coat) from adult donors (Figure 2G).
+- claim_id: PMC5996926.c21
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000113520
+      label: IL-4
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000186810
+    label: CXCR3
+  direction: decrease
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated without added cytokines
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: Expression of CXCR3 was decreased by IL-4 (Figure 3A; left panel).
+- claim_id: PMC5996926.c22
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000105329
+      label: TGF-beta
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000183813
+    label: CCR4
+  direction: increase
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated without added cytokines
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: On the other hand, TGF-β consistently induced expression of CCR4 (Figure 3A; right panel) and alpha E integrin (CD103) (Figure 3B), irrespective of the CD8+ T cell phenotype.
+- claim_id: PMC5996926.c23
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000105329
+      label: TGF-beta
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000083457
+    label: CD103
+  direction: increase
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated without added cytokines
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: On the other hand, TGF-β consistently induced expression of CCR4 (Figure 3A; right panel) and alpha E integrin (CD103) (Figure 3B), irrespective of the CD8+ T cell phenotype.
+- claim_id: PMC5996926.c24
+  subject:
+    kind: measured_outcome
+    label: IL-2 expression after activation
+    measures:
+      kind: protein
+      id: ENSG00000109471
+      label: IL-2
+  predicate: differs_between
+  object:
+    kind: cell_type
+    id: CL:0000625
+    label: CD8+ T cells
+  direction: decrease
+  context_id: ctx_cb_tcells
+  comparison:
+    type: two_group
+    comparator:
+      kind: cell_type
+      id: CL:0000624
+      label: CD4+ T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: In contrast to CD4+ T cells, activated cord blood CD8+ T cells expressed significantly less IL-2 (Figure 4A).
+- claim_id: PMC5996926.c25
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000109471
+      label: IL-2
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000134460
+    label: CD25
+  direction: increase
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated without added cytokines
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: Expression of the IL-2 receptor alpha chain (IL-2RA) (CD25) was increased in the presence of IL-2 and/or IL-12 but not IL-6 ± TGF-β “TC2” (IL-4) conditions (Figure 4B).
+- claim_id: PMC5996926.c26
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000113302
+      label: IL-12
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000134460
+    label: CD25
+  direction: increase
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated without added cytokines
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: Expression of the IL-2 receptor alpha chain (IL-2RA) (CD25) was increased in the presence of IL-2 and/or IL-12 but not IL-6 ± TGF-β “TC2” (IL-4) conditions (Figure 4B).
+- claim_id: PMC5996926.c27
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with or without TGF-beta
+  predicate: no_effect_on
+  object:
+    kind: protein
+    id: ENSG00000134460
+    label: CD25
+  direction: 'null'
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated without added cytokines
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: Expression of the IL-2 receptor alpha chain (IL-2RA) (CD25) was increased in the presence of IL-2 and/or IL-12 but not IL-6 ± TGF-β “TC2” (IL-4) conditions (Figure 4B).
+- claim_id: PMC5996926.c28
+  subject:
+    kind: protein
+    id: ENSG00000134460
+    label: CD25
+  predicate: negatively_associated_with
+  object:
+    kind: protein
+    id: ENSG00000113520
+    label: IL-4
+  direction: decrease
+  context_id: ctx_cb_cd8
+  conditions:
+  - role: under
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: When naïve CD8+ T cells from different individuals were activated alone or under “TC2” (IL-6) conditions, the decrease in CD25 expression was associated with an increase in IL-4 and decrease in IFN-γ expression.
+- claim_id: PMC5996926.c29
+  subject:
+    kind: protein
+    id: ENSG00000134460
+    label: CD25
+  predicate: positively_associated_with
+  object:
+    kind: protein
+    id: ENSG00000111537
+    label: IFN-gamma
+  direction: increase
+  context_id: ctx_cb_cd8
+  conditions:
+  - role: under
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e07
+  notes: Under the same IL-6 conditions the authors report IFN-gamma falling as CD25 falls.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: When naïve CD8+ T cells from different individuals were activated alone or under “TC2” (IL-6) conditions, the decrease in CD25 expression was associated with an increase in IL-4 and decrease in IFN-γ expression.
+- claim_id: PMC5996926.c30
+  subject:
+    kind: protein
+    id: ENSG00000134460
+    label: CD25
+  predicate: negatively_associated_with
+  object:
+    kind: protein
+    id: ENSG00000111537
+    label: IFN-gamma
+  direction: decrease
+  context_id: ctx_cb_cd8
+  conditions:
+  - role: under
+    entity:
+      kind: protein
+      id: ENSG00000113302
+      label: IL-12
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: By contrast, under TC1 (IL-2 + IL-6, IL-12, or IL-2 + IL-12) conditions, the decrease in CD25 expression was associated with the increase in IFN-γ expression (Figure 4C).
+- claim_id: PMC5996926.c31
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: cell size
+    measures:
+      kind: cell_type
+      id: CL:0000625
+      label: CD8+ T cells
+  direction: decrease
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated in the presence of IL-2
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: In CD8+ T cells activated under “TC2” compared with IL-2/TC1 conditions all these parameters of glycolysis were decreased (Figures 5A–D).
+- claim_id: PMC5996926.c32
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: glucose uptake
+    measures:
+      kind: cell_type
+      id: CL:0000625
+      label: CD8+ T cells
+  direction: decrease
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated in the presence of IL-2
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5B
+    quote: In CD8+ T cells activated under “TC2” compared with IL-2/TC1 conditions all these parameters of glycolysis were decreased (Figures 5A–D).
+- claim_id: PMC5996926.c33
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: lactate secreted into the medium
+    measures:
+      kind: cell_type
+      id: CL:0000625
+      label: CD8+ T cells
+  direction: decrease
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated in the presence of IL-2
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e09
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5C
+    quote: In CD8+ T cells activated under “TC2” compared with IL-2/TC1 conditions all these parameters of glycolysis were decreased (Figures 5A–D).
+- claim_id: PMC5996926.c34
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000137154
+    label: ribosomal protein S6
+    form:
+      modifications:
+      - type: phosphorylation
+  direction: decrease
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated in the presence of IL-2
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5D
+    quote: In CD8+ T cells activated under “TC2” compared with IL-2/TC1 conditions all these parameters of glycolysis were decreased (Figures 5A–D).
+- claim_id: PMC5996926.c35
+  subject:
+    kind: protein
+    id: ENSG00000137154
+    label: ribosomal protein S6
+    form:
+      modifications:
+      - type: phosphorylation
+  predicate: differs_between
+  object:
+    kind: cell_type
+    id: CL:0000625
+    label: IL-4-positive CD8+ T cells
+  direction: decrease
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: IL-4-negative CD8+ T cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5D
+    quote: Notably, IL-4-positive cells had the lowest expression of phosphorylated S6 compared with IL-4-negative cells (Figure 5D).
+- claim_id: PMC5996926.c36
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: decreases
+  object:
+    kind: chemical
+    id: CHEBI:88003
+    label: fructose-6-phosphate
+  direction: decrease
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated in the presence of IL-2
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    quote: At day 4, compared with activation in the presence of IL-2, CD8+ T cells activated in the presence of IL-6 + TGF-β had decreased intermediary glycolytic (fructose-6-phosphate, 3-phosophoglycerate, phosphoenol pyruvate) and tricarboxylic acid cycle (citrate, fumarate, and malate) metabolites.
+- claim_id: PMC5996926.c37
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: decreases
+  object:
+    kind: chemical
+    id: CHEBI:132960
+    label: 3-phosphoglycerate
+  direction: decrease
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated in the presence of IL-2
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    quote: At day 4, compared with activation in the presence of IL-2, CD8+ T cells activated in the presence of IL-6 + TGF-β had decreased intermediary glycolytic (fructose-6-phosphate, 3-phosophoglycerate, phosphoenol pyruvate) and tricarboxylic acid cycle (citrate, fumarate, and malate) metabolites.
+- claim_id: PMC5996926.c38
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: decreases
+  object:
+    kind: chemical
+    id: CHEBI:18021
+    label: phosphoenol pyruvate
+  direction: decrease
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated in the presence of IL-2
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    quote: At day 4, compared with activation in the presence of IL-2, CD8+ T cells activated in the presence of IL-6 + TGF-β had decreased intermediary glycolytic (fructose-6-phosphate, 3-phosophoglycerate, phosphoenol pyruvate) and tricarboxylic acid cycle (citrate, fumarate, and malate) metabolites.
+- claim_id: PMC5996926.c39
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: decreases
+  object:
+    kind: chemical
+    id: CHEBI:133748
+    label: citrate
+  direction: decrease
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated in the presence of IL-2
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    quote: At day 4, compared with activation in the presence of IL-2, CD8+ T cells activated in the presence of IL-6 + TGF-β had decreased intermediary glycolytic (fructose-6-phosphate, 3-phosophoglycerate, phosphoenol pyruvate) and tricarboxylic acid cycle (citrate, fumarate, and malate) metabolites.
+- claim_id: PMC5996926.c40
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: decreases
+  object:
+    kind: chemical
+    id: CHEBI:29806
+    label: fumarate
+  direction: decrease
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated in the presence of IL-2
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    quote: At day 4, compared with activation in the presence of IL-2, CD8+ T cells activated in the presence of IL-6 + TGF-β had decreased intermediary glycolytic (fructose-6-phosphate, 3-phosophoglycerate, phosphoenol pyruvate) and tricarboxylic acid cycle (citrate, fumarate, and malate) metabolites.
+- claim_id: PMC5996926.c41
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: decreases
+  object:
+    kind: chemical
+    id: CHEBI:25115
+    label: malate
+  direction: decrease
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated in the presence of IL-2
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    quote: At day 4, compared with activation in the presence of IL-2, CD8+ T cells activated in the presence of IL-6 + TGF-β had decreased intermediary glycolytic (fructose-6-phosphate, 3-phosophoglycerate, phosphoenol pyruvate) and tricarboxylic acid cycle (citrate, fumarate, and malate) metabolites.
+- claim_id: PMC5996926.c42
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: increases
+  object:
+    kind: chemical
+    id: CHEBI:30768
+    label: propionic acid
+  direction: increase
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated in the presence of IL-2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    quote: Indeed, the concentrations of short-chain fatty acids (SCFAs), propionic acid, butyric acid, β-hydroxybutyric acid, and hexanoic acid were significantly increased with IL-6 + TGF-β, indicating a shift in fatty acid oxidation (Figure 5E).
+- claim_id: PMC5996926.c43
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: increases
+  object:
+    kind: chemical
+    id: CHEBI:30772
+    label: butyric acid
+  direction: increase
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated in the presence of IL-2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    quote: Indeed, the concentrations of short-chain fatty acids (SCFAs), propionic acid, butyric acid, β-hydroxybutyric acid, and hexanoic acid were significantly increased with IL-6 + TGF-β, indicating a shift in fatty acid oxidation (Figure 5E).
+- claim_id: PMC5996926.c44
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: increases
+  object:
+    kind: chemical
+    id: CHEBI:20067
+    label: beta-hydroxybutyric acid
+  direction: increase
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated in the presence of IL-2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    quote: Indeed, the concentrations of short-chain fatty acids (SCFAs), propionic acid, butyric acid, β-hydroxybutyric acid, and hexanoic acid were significantly increased with IL-6 + TGF-β, indicating a shift in fatty acid oxidation (Figure 5E).
+- claim_id: PMC5996926.c45
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: increases
+  object:
+    kind: chemical
+    id: CHEBI:30776
+    label: hexanoic acid
+  direction: increase
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated in the presence of IL-2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5E
+    quote: Indeed, the concentrations of short-chain fatty acids (SCFAs), propionic acid, butyric acid, β-hydroxybutyric acid, and hexanoic acid were significantly increased with IL-6 + TGF-β, indicating a shift in fatty acid oxidation (Figure 5E).
+- claim_id: PMC5996926.c46
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSG00000136997
+    label: MYC
+  direction: decrease
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: naive CD8+ T cells before activation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: The decreased expression of MYC (27) and HIF1A (32) is consistent with inhibition of glycolysis.
+- claim_id: PMC5996926.c47
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSG00000100644
+    label: HIF1A
+  direction: decrease
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: naive CD8+ T cells before activation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: The decreased expression of MYC (27) and HIF1A (32) is consistent with inhibition of glycolysis.
+- claim_id: PMC5996926.c48
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSG00000063438
+    label: AHRR
+  direction: increase
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: naive CD8+ T cells before activation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: For several reasons, the increased expression of AHRR, BATF3–BATF–IRF4, and the decreased expression of BACH2, could also be consistent with the “TC2” phenotype.
+- claim_id: PMC5996926.c49
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSG00000123685
+    label: BATF3
+  direction: increase
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: naive CD8+ T cells before activation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: For several reasons, the increased expression of AHRR, BATF3–BATF–IRF4, and the decreased expression of BACH2, could also be consistent with the “TC2” phenotype.
+- claim_id: PMC5996926.c50
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSG00000156127
+    label: BATF
+  direction: increase
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: naive CD8+ T cells before activation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: For several reasons, the increased expression of AHRR, BATF3–BATF–IRF4, and the decreased expression of BACH2, could also be consistent with the “TC2” phenotype.
+- claim_id: PMC5996926.c51
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSG00000137265
+    label: IRF4
+  direction: increase
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: naive CD8+ T cells before activation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: For several reasons, the increased expression of AHRR, BATF3–BATF–IRF4, and the decreased expression of BACH2, could also be consistent with the “TC2” phenotype.
+- claim_id: PMC5996926.c52
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSG00000112182
+    label: BACH2
+  direction: decrease
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: naive CD8+ T cells before activation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: For several reasons, the increased expression of AHRR, BATF3–BATF–IRF4, and the decreased expression of BACH2, could also be consistent with the “TC2” phenotype.
+- claim_id: PMC5996926.c53
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSG00000107485
+    label: GATA3
+  direction: increase
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: naive CD8+ T cells before activation
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: Although GATA3 mRNA was increased at day 4, we did not observe any increase in its protein expression by day 5 when IL-4 was expressed.
+- claim_id: PMC5996926.c54
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: no_effect_on
+  object:
+    kind: protein
+    id: ENSG00000107485
+    label: GATA-3
+  direction: 'null'
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: naive CD8+ T cells before activation
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e01
+  - PMC5996926.e11
+  notes: The authors contrast the raised transcript at day 4 with no rise in the protein by day 5.
+  rests_on: text
+  locator:
+    section: Results
+    quote: Although GATA3 mRNA was increased at day 4, we did not observe any increase in its protein expression by day 5 when IL-4 was expressed.
+- claim_id: PMC5996926.c55
+  subject:
+    kind: gene_set
+    label: genes raised in TC2-differentiating CD8+ T cells
+    defined_as: every measured gene ranked by expression in cord blood CD8+ T cells activated for 4 days with IL-6 and TGF-beta compared with the same cells before activation
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: fatty acid metabolism
+  direction: increase
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: naive CD8+ T cells before activation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure S2
+    quote: We observed significant enrichment of upregulated genes in pathways involved in fatty acid metabolism (Figure S2 in Supplementary Material).
+- claim_id: PMC5996926.c56
+  subject:
+    kind: gene_set
+    label: genes lowered in TC2-differentiating CD8+ T cells
+    defined_as: every measured gene ranked by expression in cord blood CD8+ T cells activated for 4 days with IL-6 and TGF-beta compared with the same cells before activation
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: ribosome biogenesis
+  direction: decrease
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: naive CD8+ T cells before activation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure S3
+    quote: The ribosome biogenesis pathway was, however, significantly enriched for downregulated genes (Figure S3 in Supplementary Material).
+- claim_id: PMC5996926.c57
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:132106
+      label: sodium propionate
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000113520
+    label: IL-4
+  direction: increase
+  context_id: ctx_cb_cd8
+  conditions:
+  - role: under
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated with IL-6 and no added sodium propionate
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6B
+    quote: Indeed, supplementation with the SCFAs sodium propionate (NaPo) increased IL-4 expression when naïve CD8+ T cells were activated in the presence of IL-6 (Figure 6B).
+- claim_id: PMC5996926.c58
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: mitochondrial membrane potential
+    measures:
+      kind: cell_type
+      id: CL:0000625
+      label: CD8+ T cells
+  direction: decrease
+  context_id: ctx_cb_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated in the presence of IL-2
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e13
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6C
+    quote: In fact, at day 5 CD8+ T cells activated and differentiated to “TC2” cells in the presence of IL-6 + TGF-β were smaller and had reduced mitochondrial membrane potential compared with CD8 + T cells activated with IL-2 (Figures 6C,D).
+- claim_id: PMC5996926.c59
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: QVD-Oph
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: cell death
+    measures:
+      kind: cell_type
+      id: CL:0000625
+      label: CD8+ T cells
+  direction: decrease
+  context_id: ctx_cb_cd8
+  conditions:
+  - role: under
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+  comparison:
+    type: two_group
+    comparator:
+      label: cells cultured without the caspase inhibitor
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e14
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6D
+    quote: The pan-caspase inhibitor QVD-Oph prevented cell death and, surprisingly, also completely inhibited IL-4 expression (Figure 6D).
+- claim_id: PMC5996926.c60
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: QVD-Oph
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000113520
+    label: IL-4
+  direction: decrease
+  context_id: ctx_cb_cd8
+  conditions:
+  - role: under
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+  comparison:
+    type: two_group
+    comparator:
+      label: cells cultured without the caspase inhibitor
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e14
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6D
+    quote: The pan-caspase inhibitor QVD-Oph prevented cell death and, surprisingly, also completely inhibited IL-4 expression (Figure 6D).
+- claim_id: PMC5996926.c61
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: QVD-Oph
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000111537
+    label: IFN-gamma
+  direction: increase
+  context_id: ctx_cb_cd8
+  conditions:
+  - role: under
+    entity:
+      kind: protein
+      id: ENSG00000113302
+      label: IL-12
+  comparison:
+    type: two_group
+    comparator:
+      label: cells cultured without the caspase inhibitor
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e14
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6E
+    quote: The caspase-dependent expression of IL-4 was specific as IFN-γ expression was not decreased but rather increased with IL-12 in the presence of QVD-Oph (Figure 6E).
+- claim_id: PMC5996926.c62
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000125538
+      label: IL-1beta
+    detail: given with TGF-beta and sodium propionate
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000113520
+    label: IL-4
+  direction: increase
+  context_id: ctx_child_cd8
+  conditions:
+  - role: with
+    entity:
+      kind: protein
+      id: ENSG00000105329
+      label: TGF-beta
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:132106
+        label: sodium propionate
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated without added cytokines
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e15
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7A
+    quote: We found that TGF-β and NaPo, together with IL-1β or TNF-α, promoted IL-4 expression in CD8+ T cells in vitro (Figure 7A).
+- claim_id: PMC5996926.c63
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000232810
+      label: TNF-alpha
+    detail: given with TGF-beta and sodium propionate
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000113520
+    label: IL-4
+  direction: increase
+  context_id: ctx_child_cd8
+  conditions:
+  - role: with
+    entity:
+      kind: protein
+      id: ENSG00000105329
+      label: TGF-beta
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:132106
+        label: sodium propionate
+  comparison:
+    type: two_group
+    comparator:
+      label: cells activated without added cytokines
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e15
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7A
+    quote: We found that TGF-β and NaPo, together with IL-1β or TNF-α, promoted IL-4 expression in CD8+ T cells in vitro (Figure 7A).
+- claim_id: PMC5996926.c64
+  subject:
+    kind: measured_outcome
+    label: IL-4 expression by CD8+ intraepithelial lymphocytes
+    measures:
+      kind: protein
+      id: ENSG00000113520
+      label: IL-4
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005292
+    label: colitis
+  direction: increase
+  context_id: ctx_colon_iel
+  comparison:
+    type: two_group
+    comparator:
+      label: children with no features of colitis on colonoscopy and histology
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e16
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7C
+    quote: After activation of IELs with PMA and ionomycin, expression of IL-4 was significantly increased in PIC compared with controls (Figure 7C), but IFN-γ expression was not statistically different between the groups (Figure 7D).
+- claim_id: PMC5996926.c65
+  subject:
+    kind: measured_outcome
+    label: IFN-gamma expression by CD8+ intraepithelial lymphocytes
+    measures:
+      kind: protein
+      id: ENSG00000111537
+      label: IFN-gamma
+  predicate: not_associated_with
+  object:
+    kind: disease
+    id: MONDO:0005292
+    label: colitis
+  direction: 'null'
+  context_id: ctx_colon_iel
+  comparison:
+    type: two_group
+    comparator:
+      label: children with no features of colitis on colonoscopy and histology
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e16
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7D
+    quote: After activation of IELs with PMA and ionomycin, expression of IL-4 was significantly increased in PIC compared with controls (Figure 7C), but IFN-γ expression was not statistically different between the groups (Figure 7D).
+- claim_id: PMC5996926.c66
+  subject:
+    kind: protein
+    id: ENSG00000113520
+    label: IL-4
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000625
+    label: CD8+ T cells of the colonic mucosa
+  direction: present
+  context_id: ctx_colon_iel
+  conditions:
+  - role: with
+    entity:
+      kind: protein
+      id: ENSG00000164305
+      label: activated caspase-3
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5996926.e17
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7E
+    quote: To relate IL-4 expression with caspase-dependent cell death, we performed immunofluorescence staining on formalin-fixed, paraffin-embedded sections of colonic biopsies, which revealed co-expression of IL-4 with activated caspase-3 in CD8+ T cells (Figure 7E).

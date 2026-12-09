@@ -1,0 +1,379 @@
+schema_version: "0.3"
+paper_id: PMC5996926
+models: []
+contexts:
+- context_id: ctx_cb_cd8
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0012168
+    label: umbilical cord blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000625
+    label: CD8+ T cells
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: newborn
+  disease_state: null
+- context_id: ctx_cb_tcells
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0012168
+    label: umbilical cord blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000625
+    label: CD8+ T cells
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4+ T cells
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: newborn
+  disease_state: null
+- context_id: ctx_adult_cd8
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000625
+    label: CD8+ T cells
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_child_cd8
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000625
+    label: CD8+ T cells
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: child
+  disease_state:
+    kind: disease
+    id: MONDO:0005292
+    label: colitis
+- context_id: ctx_colon_iel
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000317
+    label: colonic mucosa
+  cell_type:
+  - kind: cell_type
+    id: CL:0000625
+    label: CD8+ T cells
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: child
+  disease_state:
+    kind: disease
+    id: MONDO:0005292
+    label: colitis
+experiments:
+- experiment_id: PMC5996926.e01
+  locator: Figure 1B, Figure 1C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cb_cd8
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta after anti-CD3/CD28 activation
+    delivery:
+      mode: in_culture
+  reported_n: more than 10
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5996926.e02
+  locator: Figure 2A, Figure 2B, Figure 2C, Figure 2D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cb_cd8
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000109471
+      label: IL-2
+    detail: one arm of a panel of cytokine combinations given after anti-CD3/CD28 activation
+    delivery:
+      mode: in_culture
+  reported_n: 10
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5996926.e03
+  locator: Figure 2E, Figure 2F
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cb_cd8
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000105329
+      label: TGF-beta
+    detail: given alone after anti-CD3/CD28 activation
+    delivery:
+      mode: in_culture
+  reported_n: more than 10
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5996926.e04
+  locator: Figure 2G
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_adult_cd8
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000105329
+      label: TGF-beta
+    detail: given alone after anti-CD3/CD28 activation
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5996926.e05
+  locator: Figure 3A, Figure 3B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cb_cd8
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000105329
+      label: TGF-beta
+    detail: given with the cytokine combinations of the differentiation panel
+    delivery:
+      mode: in_culture
+  reported_n: more than 10
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5996926.e06
+  locator: Figure 4A
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx_cb_tcells
+  reported_n: not reported
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5996926.e07
+  locator: Figure 4B, Figure 4C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cb_cd8
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: one arm of a panel of cytokine combinations given after anti-CD3/CD28 activation
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5996926.e08
+  locator: Figure 5A, Figure 5B, Figure 5C, Figure 5D
+  assay: UNRESOLVED:2-NBDG glucose uptake assay by flow cytometry
+  design: controlled_laboratory_experiment
+  context_id: ctx_cb_cd8
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta after anti-CD3/CD28 activation
+    delivery:
+      mode: in_culture
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5996926.e09
+  locator: Figure 5C
+  assay: UNRESOLVED:colorimetric assay of lactate secreted into the medium
+  design: controlled_laboratory_experiment
+  context_id: ctx_cb_cd8
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta after anti-CD3/CD28 activation
+    delivery:
+      mode: in_culture
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5996926.e10
+  locator: Figure 5E
+  assay: UNRESOLVED:gas chromatography mass spectrometry of polar metabolites
+  design: controlled_laboratory_experiment
+  context_id: ctx_cb_cd8
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta after anti-CD3/CD28 activation
+    delivery:
+      mode: in_culture
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5996926.e11
+  locator: Figure 6A
+  assay: OBI:0001271
+  design: controlled_laboratory_experiment
+  context_id: ctx_cb_cd8
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta after anti-CD3/CD28 activation
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5996926.e12
+  locator: Figure 6B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cb_cd8
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:132106
+      label: sodium propionate
+    detail: added to cultures activated in the presence of IL-6
+    delivery:
+      mode: in_culture
+  reported_n: more than 10
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5996926.e13
+  locator: Figure 6C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cb_cd8
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL-6
+    detail: given with TGF-beta after anti-CD3/CD28 activation
+    delivery:
+      mode: in_culture
+  reported_n: more than 10
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5996926.e14
+  locator: Figure 6D, Figure 6E
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cb_cd8
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: QVD-Oph
+    detail: added at day 0 and supplemented at day 3
+    delivery:
+      mode: in_culture
+  reported_n: more than 10
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5996926.e15
+  locator: Figure 7A
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_child_cd8
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000105329
+      label: TGF-beta
+    detail: given with sodium propionate and either IL-1beta or TNF-alpha
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5996926.e16
+  locator: Figure 7C, Figure 7D
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx_colon_iel
+  reported_n: 18
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5996926.e17
+  locator: Figure 7E
+  assay: UNRESOLVED:immunofluorescence staining of paraffin sections
+  design: cross_sectional
+  context_id: ctx_colon_iel
+  reported_n: more than 3
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
