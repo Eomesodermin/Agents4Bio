@@ -1,0 +1,1348 @@
+schema_version: '0.3'
+paper_id: PMC6959360
+models:
+- model_id: m_bach2_rfp
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: other
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+    detail: knock-in reporter line in which an RFP reporter marks Bach2 expression
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_bach2_treg_ko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  delivery:
+    mode: conditional
+    driver:
+      label: Foxp3-cre, which removes the floxed Bach2 alleles once Foxp3 is on, so only mature regulatory T cells lose Bach2
+      cell_type:
+      - kind: cell_type
+        id: CL:0000815
+        label: regulatory T cell
+  models_disease: []
+- model_id: m_bach2_t_ko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  delivery:
+    mode: conditional
+    driver:
+      label: Cd4-cre, which removes Bach2 in T cells before the regulatory lineage is fixed
+      cell_type:
+      - kind: cell_type
+        id: CL:0000624
+        label: CD4-positive, alpha-beta T cell
+  models_disease: []
+- model_id: m_bach2_null
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_irf4_null
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000021356
+      label: Irf4
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_bach2_irf4_null
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000021356
+      label: Irf4
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_bach2_irf4_t_ko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000021356
+      label: Irf4
+  delivery:
+    mode: conditional
+    driver:
+      label: Cd4-cre, removing both floxed genes within the T cell lineage
+      cell_type:
+      - kind: cell_type
+        id: CL:0000624
+        label: CD4-positive, alpha-beta T cell
+  models_disease: []
+- model_id: m_bach2_null_blimp1_gfp
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  - action: other
+    entity:
+      kind: gene
+      id: ENSMUSG00000038151
+      label: Blimp1
+    detail: GFP knock-in reporter that reports Blimp1 expression
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_bach2_blimp1_ko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000038151
+      label: Blimp1
+  delivery:
+    mode: conditional
+    driver:
+      label: Lck-cre removes the floxed Blimp1 alleles in T cells, on a germline Bach2-null background
+      cell_type:
+      - kind: cell_type
+        id: CL:0000624
+        label: CD4-positive, alpha-beta T cell
+  models_disease: []
+- model_id: m_bach2_null_smarta
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  - action: other
+    entity:
+      kind: other
+      label: Smarta T cell receptor transgene
+      description: a transgenic receptor whose CD4 T cells see residues 61 to 80 of the lymphocytic choriomeningitis virus glycoprotein
+    detail: transgenic receptor carried in addition to the germline Bach2 deletion
+  delivery:
+    mode: germline
+  models_disease: []
+contexts:
+- context_id: ctx_rfp_treg
+  model_id: m_bach2_rfp
+  taxon: NCBITaxon:10090
+  strain_or_population: Bach2 reporter mice at steady state
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000815
+    label: regulatory T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_rfp_cd4_culture
+  model_id: m_bach2_rfp
+  taxon: NCBITaxon:10090
+  strain_or_population: naive CD4 T cells of Bach2 reporter mice put into regulatory-T-cell-inducing culture
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  model_system: animal_primary_ex_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_wt_cd4_culture
+  taxon: NCBITaxon:10090
+  strain_or_population: naive CD4 T cells of wildtype mice put into regulatory-T-cell-inducing culture
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  model_system: animal_primary_ex_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_tregko_spleen
+  model_id: m_bach2_treg_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: mice whose regulatory T cells lack Bach2, aged 6 to 8 weeks
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000815
+    label: regulatory T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_tregko_ln
+  model_id: m_bach2_treg_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: mice whose regulatory T cells lack Bach2, aged 6 to 8 weeks
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000029
+    label: lymph node
+  cell_type:
+  - kind: cell_type
+    id: CL:0000815
+    label: regulatory T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_tregko_mouse
+  model_id: m_bach2_treg_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: mice whose regulatory T cells lack Bach2, followed unchallenged
+  anatomy: []
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_tregko_conv
+  model_id: m_bach2_treg_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: conventional T cells of mice whose regulatory T cells lack Bach2
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  - kind: cell_type
+    id: CL:0000625
+    label: CD8-positive, alpha-beta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_tregko_colon
+  model_id: m_bach2_treg_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: mice whose regulatory T cells lack Bach2, unchallenged
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001155
+    label: colon
+  cell_type:
+  - kind: cell_type
+    id: CL:0000815
+    label: regulatory T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_tregko_liver
+  model_id: m_bach2_treg_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: mice whose regulatory T cells lack Bach2, unchallenged
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002107
+    label: liver
+  cell_type:
+  - kind: cell_type
+    id: CL:0000815
+    label: regulatory T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_tregko_lung
+  model_id: m_bach2_treg_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: mice whose regulatory T cells lack Bach2, unchallenged
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type:
+  - kind: cell_type
+    id: CL:0000815
+    label: regulatory T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_tko_lymphoid
+  model_id: m_bach2_t_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: mice whose T cells lose Bach2 before the regulatory lineage is fixed
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  - kind: anatomy
+    id: UBERON:0000029
+    label: lymph node
+  cell_type:
+  - kind: cell_type
+    id: CL:0000815
+    label: regulatory T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_transfer_treg
+  model_id: m_bach2_t_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: donor regulatory T cells recovered one week after transfer into hosts emptied of their own regulatory T cells
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000815
+    label: regulatory T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_transfer_conv
+  taxon: NCBITaxon:10090
+  strain_or_population: conventional T cells of hosts emptied of regulatory T cells and given donor regulatory T cells
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  - kind: cell_type
+    id: CL:0000625
+    label: CD8-positive, alpha-beta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_malaria_treg
+  model_id: m_bach2_t_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: mice whose T cells lack Bach2, carrying a blood-stage rodent malaria infection
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000815
+    label: regulatory T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0005136
+    label: malaria
+- context_id: ctx_malaria_th1
+  model_id: m_bach2_t_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: mice whose T cells lack Bach2, carrying a blood-stage rodent malaria infection
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0005136
+    label: malaria
+- context_id: ctx_tko_treg_culture
+  model_id: m_bach2_t_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: sorted regulatory T cells of Bach2-deleted mice kept in culture with anti-CD3 and IL-2
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000815
+    label: regulatory T cell
+  model_system: animal_primary_ex_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_colitis_mouse
+  model_id: m_bach2_treg_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: mice whose regulatory T cells lack Bach2, given dextran sodium sulfate in their drinking water
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001155
+    label: colon
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0005292
+    label: colitis
+- context_id: ctx_colitis_lp_treg
+  model_id: m_bach2_treg_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: mice whose regulatory T cells lack Bach2, given dextran sodium sulfate in their drinking water
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0007177
+    label: lamina propria of mucosa of colon
+  cell_type:
+  - kind: cell_type
+    id: CL:0000815
+    label: regulatory T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0005292
+    label: colitis
+- context_id: ctx_colitis_lp_mono
+  model_id: m_bach2_treg_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: mice whose regulatory T cells lack Bach2, given dextran sodium sulfate in their drinking water
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0007177
+    label: lamina propria of mucosa of colon
+  cell_type:
+  - kind: cell_type
+    id: CL:0000576
+    label: monocyte
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0005292
+    label: colitis
+- context_id: ctx_tko_colon_treg
+  model_id: m_bach2_t_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: mice whose T cells lack Bach2, unchallenged
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0007177
+    label: lamina propria of mucosa of colon
+  cell_type:
+  - kind: cell_type
+    id: CL:0000815
+    label: regulatory T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_tko_colon_conv
+  model_id: m_bach2_t_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: conventional CD4 T cells of unchallenged mice whose T cells lack Bach2
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0007177
+    label: lamina propria of mucosa of colon
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_itreg_bach2
+  model_id: m_bach2_null
+  taxon: NCBITaxon:10090
+  strain_or_population: naive CD4 T cells of Bach2-null mice put into regulatory-T-cell-inducing culture
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  model_system: animal_primary_ex_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_itreg_irf4
+  model_id: m_irf4_null
+  taxon: NCBITaxon:10090
+  strain_or_population: naive CD4 T cells of IRF4-null mice put into regulatory-T-cell-inducing culture
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  model_system: animal_primary_ex_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_itreg_dko
+  model_id: m_bach2_irf4_null
+  taxon: NCBITaxon:10090
+  strain_or_population: naive CD4 T cells lacking both Bach2 and IRF4 put into regulatory-T-cell-inducing culture
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  model_system: animal_primary_ex_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_itreg_dko_cond
+  model_id: m_bach2_irf4_t_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: naive CD4 T cells with both genes deleted in the T cell lineage, put into regulatory-T-cell-inducing culture
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  model_system: animal_primary_ex_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_itreg_blimp1_gfp
+  model_id: m_bach2_null_blimp1_gfp
+  taxon: NCBITaxon:10090
+  strain_or_population: Bach2-null CD4 T cells carrying a Blimp1 reporter, in regulatory-T-cell-inducing culture
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  model_system: animal_primary_ex_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_itreg_bach2_blimp1
+  model_id: m_bach2_blimp1_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: CD4 T cells lacking both Bach2 and Blimp1, in regulatory-T-cell-inducing culture
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  model_system: animal_primary_ex_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_smarta_culture
+  model_id: m_bach2_null_smarta
+  taxon: NCBITaxon:10090
+  strain_or_population: Bach2-null receptor-transgenic CD4 T cells cultured beside congenically marked control cells
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  model_system: animal_primary_ex_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_mln_bach2
+  model_id: m_bach2_null
+  taxon: NCBITaxon:10090
+  strain_or_population: Bach2-null mice at steady state
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002509
+    label: mesenteric lymph node
+  cell_type:
+  - kind: cell_type
+    id: CL:0000815
+    label: regulatory T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_mln_irf4
+  model_id: m_irf4_null
+  taxon: NCBITaxon:10090
+  strain_or_population: IRF4-null mice at steady state
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002509
+    label: mesenteric lymph node
+  cell_type:
+  - kind: cell_type
+    id: CL:0000815
+    label: regulatory T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_mln_dko
+  model_id: m_bach2_irf4_null
+  taxon: NCBITaxon:10090
+  strain_or_population: mice lacking both Bach2 and IRF4
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002509
+    label: mesenteric lymph node
+  cell_type:
+  - kind: cell_type
+    id: CL:0000815
+    label: regulatory T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_spleen_bach2
+  model_id: m_bach2_null
+  taxon: NCBITaxon:10090
+  strain_or_population: Bach2-null mice at steady state
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000815
+    label: regulatory T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_spleen_irf4
+  model_id: m_irf4_null
+  taxon: NCBITaxon:10090
+  strain_or_population: IRF4-null mice at steady state
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000815
+    label: regulatory T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_spleen_dko
+  model_id: m_bach2_irf4_null
+  taxon: NCBITaxon:10090
+  strain_or_population: mice lacking both Bach2 and IRF4
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000815
+    label: regulatory T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_spleen_dko_cond
+  model_id: m_bach2_irf4_t_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: mice with both genes deleted within the T cell lineage
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000815
+    label: regulatory T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state: null
+experiments:
+- experiment_id: PMC6959360.e01
+  locator: Figure 1a, Figure 1b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_rfp_treg
+  reported_n: at least 6
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e02
+  locator: Figure 1c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tregko_spleen
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e03
+  locator: Figure 1c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tregko_ln
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e04
+  locator: Figure 1d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tregko_spleen
+  reported_n: at least 6
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e05
+  locator: Figure 1e, Figure 1f
+  assay: EFO:0008896
+  design: controlled_laboratory_experiment
+  context_id: ctx_tregko_spleen
+  reported_n: not reported
+  reported_unit: population
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE126811
+  datasets:
+  - dataset_id: GSE126811
+    repository: NCBI GEO
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: the sequencing the authors generated here, held in GEO under one accession
+- experiment_id: PMC6959360.e06
+  locator: Figure 1g
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tregko_colon
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e07
+  locator: Figure 1g
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tregko_liver
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e08
+  locator: Figure 1g
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tregko_lung
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e09
+  locator: Supplementary Figure 1b
+  assay: UNRESOLVED:survival follow-up of a mouse colony
+  design: controlled_laboratory_experiment
+  context_id: ctx_tregko_mouse
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e10
+  locator: Supplementary Figure 1c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tregko_conv
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e11
+  locator: Supplementary Figure 1e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tko_lymphoid
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e12
+  locator: Figure 2a
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_transfer_treg
+  variable:
+    action: treatment
+    entity:
+      kind: exposure
+      label: adoptive transfer of sorted regulatory T cells into hosts emptied of their own
+    detail: 200,000 CD4+Foxp3+ cells given to diphtheria-toxin-treated receptor-transgenic hosts, read one week later
+    delivery:
+      mode: systemic
+  reported_n: at least 4
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e13
+  locator: Figure 2b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_transfer_conv
+  variable:
+    action: treatment
+    entity:
+      kind: exposure
+      label: adoptive transfer of sorted regulatory T cells into hosts emptied of their own
+    detail: 200,000 CD4+Foxp3+ cells given to diphtheria-toxin-treated receptor-transgenic hosts, read one week later
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e14
+  locator: Figure 2c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_malaria_th1
+  variable:
+    action: treatment
+    entity:
+      kind: exposure
+      label: infection with Plasmodium chabaudi
+    detail: 10^5 parasitised red blood cells given into the tail vein
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e15
+  locator: Figure 2c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_malaria_treg
+  variable:
+    action: treatment
+    entity:
+      kind: exposure
+      label: infection with Plasmodium chabaudi
+    detail: 10^5 parasitised red blood cells given into the tail vein
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e16
+  locator: Figure 2d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tko_treg_culture
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e17
+  locator: Figure 2e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tko_treg_culture
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e18
+  locator: Figure 3a, Figure 3b
+  assay: UNRESOLVED:body weight and colon length measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx_colitis_mouse
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: dextran sodium sulfate
+    detail: 1.5% (w/v) in the drinking water for five days, then plain water for a further two to three days
+    delivery:
+      mode: systemic
+  reported_n: 7 to 9
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e19
+  locator: Figure 3c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_colitis_lp_mono
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: dextran sodium sulfate
+    detail: 1.5% (w/v) in the drinking water for five days, then plain water for a further two to three days
+    delivery:
+      mode: systemic
+  reported_n: 4 to 6
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e20
+  locator: Figure 3d, Figure 3e
+  assay: OBI:0600020
+  design: controlled_laboratory_experiment
+  context_id: ctx_colitis_mouse
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: dextran sodium sulfate
+    detail: 1.5% (w/v) in the drinking water for five days, then plain water for a further two to three days
+    delivery:
+      mode: systemic
+  reported_n: 4 to 5
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e21
+  locator: Figure 3f, Figure 3g
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_colitis_lp_treg
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: dextran sodium sulfate
+    detail: 1.5% (w/v) in the drinking water for five days, then plain water for a further two to three days
+    delivery:
+      mode: systemic
+  reported_n: 4 to 6
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e22
+  locator: Supplementary Figure 2a, Supplementary Figure 2b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_colitis_lp_treg
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e23
+  locator: Figure 4a
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tko_colon_treg
+  reported_n: 6 to 7
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e24
+  locator: Supplementary Figure 2c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tko_colon_conv
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e25
+  locator: Figure 4b, Figure 4d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_itreg_bach2
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e26
+  locator: Figure 4c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_itreg_blimp1_gfp
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e27
+  locator: Figure 4e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_itreg_bach2_blimp1
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e28
+  locator: Supplementary Figure 3a, Supplementary Figure 3b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_itreg_bach2
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e29
+  locator: Supplementary Figure 3c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_itreg_bach2
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: antibodies blocking IL-4 and IFN-gamma
+      description: blocking antibodies added to the culture against the two cytokines named
+    detail: 10 micrograms per millilitre of each antibody in the culture medium
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e30
+  locator: Figure 5a
+  assay: OBI:0000854
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt_cd4_culture
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e31
+  locator: Figure 5b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_rfp_cd4_culture
+  reported_n: '3'
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e32
+  locator: Supplementary Figure 4a
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt_cd4_culture
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e33
+  locator: Figure 5c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_smarta_culture
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e34
+  locator: Figure 5d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_smarta_culture
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e35
+  locator: Figure 5e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tregko_ln
+  reported_n: '4'
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e36
+  locator: Figure 6a
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_itreg_bach2
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e37
+  locator: Figure 6a
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_itreg_irf4
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e38
+  locator: Figure 6a
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_itreg_dko
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e39
+  locator: Supplementary Figure 4b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_itreg_dko_cond
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e40
+  locator: Figure 6b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mln_bach2
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e41
+  locator: Figure 6b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mln_irf4
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e42
+  locator: Figure 6b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mln_dko
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e43
+  locator: Figure 6c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_spleen_bach2
+  reported_n: 4 to 14
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e44
+  locator: Figure 6c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_spleen_irf4
+  reported_n: 4 to 14
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e45
+  locator: Figure 6c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_spleen_dko
+  reported_n: 4 to 14
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e46
+  locator: Supplementary Figure 4d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_spleen_dko_cond
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC6959360.e47
+  locator: Figure 7a, Figure 7b, Figure 7c
+  assay: EFO:0008896
+  design: controlled_laboratory_experiment
+  context_id: ctx_itreg_bach2
+  reported_n: not reported
+  reported_unit: population
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE126811
+  datasets:
+  - dataset_id: GSE126811
+    repository: NCBI GEO
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: the sequencing the authors generated here, held in GEO under one accession
+- experiment_id: PMC6959360.e48
+  locator: Figure 7d, Figure 7e, Figure 7f
+  assay: EFO:0002692
+  design: controlled_laboratory_experiment
+  context_id: ctx_itreg_bach2
+  reported_n: not reported
+  reported_unit: population
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE126811
+  datasets:
+  - dataset_id: GSE126811
+    repository: NCBI GEO
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: the sequencing the authors generated here, held in GEO under one accession
+- experiment_id: PMC6959360.e49
+  locator: Supplementary Figure 6a, Figure 8a, Figure 8b, Figure 8c
+  assay: EFO:0002692
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt_cd4_culture
+  reported_n: not reported
+  reported_unit: population
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE126811
+  datasets:
+  - dataset_id: GSE126811
+    repository: NCBI GEO
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: the sequencing the authors generated here, held in GEO under one accession
+- experiment_id: PMC6959360.e50
+  locator: Figure 8d, Figure 8e, Figure 8f, Supplementary Figure 6d
+  assay: EFO:0007045
+  design: controlled_laboratory_experiment
+  context_id: ctx_itreg_bach2
+  reported_n: not reported
+  reported_unit: population
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE126811
+  datasets:
+  - dataset_id: GSE126811
+    repository: NCBI GEO
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: the sequencing the authors generated here, held in GEO under one accession
