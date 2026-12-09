@@ -1,0 +1,1951 @@
+schema_version: "0.3"
+paper_id: PMC13568510
+claims:
+- claim_id: PMC13568510.c01
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of parasitised red blood cells in peripheral blood
+    measures:
+      kind: organism
+      label: Plasmodium yoelii 17XNL
+  direction: increase
+  context_id: ctx_py_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 1B
+    quote: Higher frequencies of parasitised red blood cells (pRBCs) were observed in Nkg7-deficient mice, compared to their WT counterparts (Fig 1B).
+- claim_id: PMC13568510.c02
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: area under the blood parasitaemia curve
+    measures:
+      kind: organism
+      label: Plasmodium yoelii 17XNL
+  direction: increase
+  context_id: ctx_py_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e01
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 1C
+    quote: To assess the overall parasite burden more comprehensively, the area under the curve (AUC) was calculated from blood parasitemia data points, revealing a significant increase in parasite burden among Nkg7-deficient mice (P < 0.05; Fig 1C).
+- claim_id: PMC13568510.c03
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: body weight
+  direction: 'null'
+  context_id: ctx_py_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 2C
+    quote: We found no significant differences in body weight, development of splenomegaly or increase in spleen cell numbers between Nkg7-deficient mice and WT mice at either time point during infection (Fig 2C).
+- claim_id: PMC13568510.c04
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: spleen weight
+  direction: 'null'
+  context_id: ctx_py_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 2C
+    quote: We found no significant differences in body weight, development of splenomegaly or increase in spleen cell numbers between Nkg7-deficient mice and WT mice at either time point during infection (Fig 2C).
+- claim_id: PMC13568510.c05
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: total splenocyte number
+  direction: 'null'
+  context_id: ctx_py_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 2C
+    quote: We found no significant differences in body weight, development of splenomegaly or increase in spleen cell numbers between Nkg7-deficient mice and WT mice at either time point during infection (Fig 2C).
+- claim_id: PMC13568510.c06
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of Th1 cells among CD4+ T cells
+    measures:
+      kind: cell_type
+      id: CL:0000545
+      label: Th1 cells
+  direction: decrease
+  context_id: ctx_py_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      value: 7
+      unit: days after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e02
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 2D
+    quote: Upon treatment with PMA and ionomycin in the presence of monensin, significantly decreased frequencies of Th1 (IFNγ+ T-BET+) and Tr1 (IFNγ+ IL-10+) cells were observed in Nkg7-deficient mice at day 7 p.i., when compared to WT mice (P < 0.05; Fig 2D).
+- claim_id: PMC13568510.c07
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of Tr1 cells among CD4+ T cells
+    measures:
+      kind: cell_type
+      label: Tr1 cells (IFN-gamma and IL-10 double-positive CD4+ T cells)
+  direction: decrease
+  context_id: ctx_py_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      value: 7
+      unit: days after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e02
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 2D
+    quote: Upon treatment with PMA and ionomycin in the presence of monensin, significantly decreased frequencies of Th1 (IFNγ+ T-BET+) and Tr1 (IFNγ+ IL-10+) cells were observed in Nkg7-deficient mice at day 7 p.i., when compared to WT mice (P < 0.05; Fig 2D).
+- claim_id: PMC13568510.c08
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of Tfh cells among CD4+ T cells
+    measures:
+      kind: cell_type
+      id: CL:0002038
+      label: Tfh cells
+  direction: decrease
+  context_id: ctx_py_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      value: 14
+      unit: days after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e02
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 2D
+    quote: Additionally, significantly reduced frequencies and numbers of Tfh (PD-1+ CXCR5+) cells were noted at day 14 p.i.
+- claim_id: PMC13568510.c09
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of Tfh cells in the spleen
+    measures:
+      kind: cell_type
+      id: CL:0002038
+      label: Tfh cells
+  direction: decrease
+  context_id: ctx_py_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      value: 14
+      unit: days after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e02
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 2D
+    quote: Additionally, significantly reduced frequencies and numbers of Tfh (PD-1+ CXCR5+) cells were noted at day 14 p.i.
+- claim_id: PMC13568510.c10
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequency of regulatory T cells among CD4+ T cells
+    measures:
+      kind: cell_type
+      id: CL:0000815
+      label: regulatory T cells
+  direction: 'null'
+  context_id: ctx_py_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e03
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: S1 Fig
+    quote: These data showed no difference in the frequency or number of Treg cells between Nkg7-deficient mice and WT mice following Py17XNL infection (S1B-D Fig).
+- claim_id: PMC13568510.c11
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of regulatory T cells in the spleen
+    measures:
+      kind: cell_type
+      id: CL:0000815
+      label: regulatory T cells
+  direction: 'null'
+  context_id: ctx_py_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e03
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: S1 Fig
+    quote: These data showed no difference in the frequency or number of Treg cells between Nkg7-deficient mice and WT mice following Py17XNL infection (S1B-D Fig).
+- claim_id: PMC13568510.c12
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+    detail: germline deletion, in the whole mouse or in the transferred PbT-II cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of IFN-gamma-producing PbT-II cells
+    measures:
+      kind: cell_type
+      label: PbT-II cells, transgenic CD4+ T cells specific for a Plasmodium Hsp90 peptide
+  direction: increase
+  context_id: ctx_pbtii_pba
+  comparison:
+    type: two_group
+    comparator:
+      label: co-transferred PbT-II cells carrying Nkg7
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e04
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: S2 Fig
+    quote: After treatment with PMA and ionomycin, in the presence of monensin, despite a small, but significant increase in IFNγ+ PbT-IIΔNkg7 cells, there was a decrease in Tr1 (IFNγ+ IL-10+) cell frequencies, compared with PbT-IIWT cells from the same animals (P < 0.05; S2C Fig).
+- claim_id: PMC13568510.c13
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+    detail: germline deletion, in the whole mouse or in the transferred PbT-II cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of Tr1 cells among PbT-II cells
+    measures:
+      kind: cell_type
+      label: Tr1 cells (IFN-gamma and IL-10 double-positive CD4+ T cells)
+  direction: decrease
+  context_id: ctx_pbtii_pba
+  comparison:
+    type: two_group
+    comparator:
+      label: co-transferred PbT-II cells carrying Nkg7
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e04
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: S2 Fig
+    quote: After treatment with PMA and ionomycin, in the presence of monensin, despite a small, but significant increase in IFNγ+ PbT-IIΔNkg7 cells, there was a decrease in Tr1 (IFNγ+ IL-10+) cell frequencies, compared with PbT-IIWT cells from the same animals (P < 0.05; S2C Fig).
+- claim_id: PMC13568510.c14
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+    detail: germline deletion, in the whole mouse or in the transferred PbT-II cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of granzyme B-producing PbT-II cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000015437
+      label: granzyme B
+  direction: decrease
+  context_id: ctx_pbtii_pba
+  comparison:
+    type: two_group
+    comparator:
+      label: co-transferred PbT-II cells carrying Nkg7
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e04
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: S2 Fig
+    quote: PbT-IIΔNkg7 cells also exhibited significantly lower frequencies of granzyme B-producing cells when compared to PbT-IIWT cells (P < 0.05), but no difference in CD107a expression (S2C Fig), as previously observed for Nkg7-deficient CD8+ T cells [53].
+- claim_id: PMC13568510.c15
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+    detail: germline deletion, in the whole mouse or in the transferred PbT-II cells
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: CD107a expression by PbT-II cells
+  direction: 'null'
+  context_id: ctx_pbtii_pba
+  comparison:
+    type: two_group
+    comparator:
+      label: co-transferred PbT-II cells carrying Nkg7
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e04
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: S2 Fig
+    quote: PbT-IIΔNkg7 cells also exhibited significantly lower frequencies of granzyme B-producing cells when compared to PbT-IIWT cells (P < 0.05), but no difference in CD107a expression (S2C Fig), as previously observed for Nkg7-deficient CD8+ T cells [53].
+- claim_id: PMC13568510.c16
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+    detail: germline deletion, in the whole mouse or in the transferred PbT-II cells
+  predicate: no_effect_on
+  object:
+    kind: other
+    label: the co-inhibitory receptors measured on Tr1 cells
+    description: the panel of co-inhibitory receptors the authors stained on Tr1 cells, which they do not name individually in the text
+  direction: 'null'
+  context_id: ctx_pbtii_pba
+  comparison:
+    type: two_group
+    comparator:
+      label: co-transferred PbT-II cells carrying Nkg7
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e04
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: S2 Fig
+    quote: We next examined their functional potential by assessing expression of different co-inhibitory receptors, but no differences in the expression of these molecules by PbT-IIWT and PbT-IIΔNkg7 Tr1 cells was found (S2D Fig).
+- claim_id: PMC13568510.c17
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+    detail: germline deletion, in the whole mouse or in the transferred PbT-II cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of perforin-producing PbT-II cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000037202
+      label: perforin
+  direction: decrease
+  context_id: ctx_pbtii_pba
+  comparison:
+    type: two_group
+    comparator:
+      label: co-transferred PbT-II cells carrying Nkg7
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e04
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: S2 Fig
+    quote: However, similar to granzyme B, a significant reduction in the frequency of perforin-producing PbT-IIΔNkg7 cells was observed, when compared to the PbT-IIWT cells (P < 0.05; S2E Fig).
+- claim_id: PMC13568510.c18
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium yoelii 17XNL
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of Nkg7-reporter-positive NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: decrease
+  context_id: ctx_py_reporter
+  comparison:
+    type: two_group
+    comparator:
+      label: the same mice before infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e05
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3C
+    quote: In the naïve state, the majority of NK cells (Fig 3C) expressed GFP, but this expression significantly decreased following infection (P < 0.05), as previously reported in experimental visceral leishmaniasis [53].
+- claim_id: PMC13568510.c19
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium yoelii 17XNL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of Nkg7-reporter-positive NKT cells
+    measures:
+      kind: cell_type
+      id: CL:0000814
+      label: NKT cells
+  direction: increase
+  context_id: ctx_py_reporter
+  comparison:
+    type: two_group
+    comparator:
+      label: the same mice before infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e05
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3C
+    quote: Conversely, the frequency of GFP+ cells increased significantly in NKT, CD4+ and CD8+ T cell subsets during the infection (P < 0.05; Fig 3C).
+- claim_id: PMC13568510.c20
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium yoelii 17XNL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of Nkg7-reporter-positive CD4+ T cells
+    measures:
+      kind: cell_type
+      id: CL:0000624
+      label: CD4+ T cells
+  direction: increase
+  context_id: ctx_py_reporter
+  comparison:
+    type: two_group
+    comparator:
+      label: the same mice before infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e05
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3C
+    quote: Conversely, the frequency of GFP+ cells increased significantly in NKT, CD4+ and CD8+ T cell subsets during the infection (P < 0.05; Fig 3C).
+- claim_id: PMC13568510.c21
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium yoelii 17XNL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of Nkg7-reporter-positive CD8+ T cells
+    measures:
+      kind: cell_type
+      id: CL:0000625
+      label: CD8+ T cells
+  direction: increase
+  context_id: ctx_py_reporter
+  comparison:
+    type: two_group
+    comparator:
+      label: the same mice before infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e05
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3C
+    quote: Conversely, the frequency of GFP+ cells increased significantly in NKT, CD4+ and CD8+ T cell subsets during the infection (P < 0.05; Fig 3C).
+- claim_id: PMC13568510.c22
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium yoelii 17XNL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of Nkg7-reporter-positive Th0 cells measured without restimulation
+    measures:
+      kind: cell_type
+      id: CL:0000624
+      label: CD4+ T cells
+  direction: increase
+  context_id: ctx_py_reporter
+  comparison:
+    type: two_group
+    comparator:
+      label: the same mice before infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e05
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3E
+    quote: When analysing T cell subsets directly ex vivo, without further stimulation, a similar trend emerged with significantly increasing frequencies of GFP+ cells during the infection in CD4+ and CD8+ T cells (P < 0.05; Fig 3E), as well as in the CD4+ T cell subsets, including Th0 cells (T-BET- CXCR6-), Th1 cells (T-bet+ CXCR6+), and other CD4+ T cells (non-Tfh T-bet+ CXCR6+) (P < 0.05; Fig 3E).
+- claim_id: PMC13568510.c23
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium yoelii 17XNL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of Nkg7-reporter-positive Th1 cells measured without restimulation
+    measures:
+      kind: cell_type
+      id: CL:0000624
+      label: CD4+ T cells
+  direction: increase
+  context_id: ctx_py_reporter
+  comparison:
+    type: two_group
+    comparator:
+      label: the same mice before infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e05
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3E
+    quote: When analysing T cell subsets directly ex vivo, without further stimulation, a similar trend emerged with significantly increasing frequencies of GFP+ cells during the infection in CD4+ and CD8+ T cells (P < 0.05; Fig 3E), as well as in the CD4+ T cell subsets, including Th0 cells (T-BET- CXCR6-), Th1 cells (T-bet+ CXCR6+), and other CD4+ T cells (non-Tfh T-bet+ CXCR6+) (P < 0.05; Fig 3E).
+- claim_id: PMC13568510.c24
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium yoelii 17XNL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of Nkg7-reporter-positive the remaining CD4+ T cells measured without restimulation
+    measures:
+      kind: cell_type
+      id: CL:0000624
+      label: CD4+ T cells
+  direction: increase
+  context_id: ctx_py_reporter
+  comparison:
+    type: two_group
+    comparator:
+      label: the same mice before infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e05
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3E
+    quote: When analysing T cell subsets directly ex vivo, without further stimulation, a similar trend emerged with significantly increasing frequencies of GFP+ cells during the infection in CD4+ and CD8+ T cells (P < 0.05; Fig 3E), as well as in the CD4+ T cell subsets, including Th0 cells (T-BET- CXCR6-), Th1 cells (T-bet+ CXCR6+), and other CD4+ T cells (non-Tfh T-bet+ CXCR6+) (P < 0.05; Fig 3E).
+- claim_id: PMC13568510.c25
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium yoelii 17XNL
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequency of Nkg7-reporter-positive Tfh cells
+    measures:
+      kind: cell_type
+      id: CL:0002038
+      label: Tfh cells
+  direction: 'null'
+  context_id: ctx_py_reporter
+  comparison:
+    type: two_group
+    comparator:
+      label: the same mice before infection
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3E
+    quote: Interestingly, the frequency of GFP+ Tfh cells (PD-1+ CXCR5+) remained consistent between the naïve state and both infection time points (Fig 3E).
+- claim_id: PMC13568510.c26
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+    detail: germline deletion, in the whole mouse or in the transferred PbT-II cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: expansion of transferred PbT-II cells
+    measures:
+      kind: cell_type
+      label: PbT-II cells, transgenic CD4+ T cells specific for a Plasmodium Hsp90 peptide
+  direction: increase
+  context_id: ctx_pbtii_py
+  comparison:
+    type: two_group
+    comparator:
+      label: co-transferred PbT-II cells carrying Nkg7
+    time:
+      value: 7
+      unit: days after infection
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4B
+    quote: In this adoptive transfer model where PbT-IIWT and PbT-IIΔNkg7 cells were primed and expanded in the same host, we found greater expansion of PbT-IIΔNkg7 cells, relative to PbT-IIWT cells during the first seven days of infection (Fig 4B), suggesting a CD4+ T cell cell intrinsic role for NKG7 in cell expansion not observed in Nkg7-deficient mice (Fig 2D).
+- claim_id: PMC13568510.c27
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+    detail: germline deletion, in the whole mouse or in the transferred PbT-II cells
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequency of Th1 cells among PbT-II cells
+    measures:
+      kind: cell_type
+      id: CL:0000545
+      label: Th1 cells
+  direction: 'null'
+  context_id: ctx_pbtii_py
+  comparison:
+    type: two_group
+    comparator:
+      label: co-transferred PbT-II cells carrying Nkg7
+    time:
+      value: 7
+      unit: days after infection
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4C
+    quote: However, at day 7 p.i., following treatment with PMA and ionomycin in the presence of monensin to assess cellular potential, no discernible differences were observed in the frequencies of Th1 cells (IFNγ+ T-bet+) between the two PbT-II populations (Fig 4C).
+- claim_id: PMC13568510.c28
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+    detail: germline deletion, in the whole mouse or in the transferred PbT-II cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of Tr1 cells among PbT-II cells
+    measures:
+      kind: cell_type
+      label: Tr1 cells (IFN-gamma and IL-10 double-positive CD4+ T cells)
+  direction: decrease
+  context_id: ctx_pbtii_py
+  comparison:
+    type: two_group
+    comparator:
+      label: co-transferred PbT-II cells carrying Nkg7
+    time:
+      value: 7
+      unit: days after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e06
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4C
+    quote: We did observe a significant reduction in the frequencies of PbT-IIΔNkg7 Tr1 cells (IFNγ+ IL-10+) (P < 0.05; Fig 4C).
+- claim_id: PMC13568510.c29
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+    detail: germline deletion, in the whole mouse or in the transferred PbT-II cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of Tfh cells among PbT-II cells
+    measures:
+      kind: cell_type
+      id: CL:0002038
+      label: Tfh cells
+  direction: decrease
+  context_id: ctx_pbtii_py
+  comparison:
+    type: two_group
+    comparator:
+      label: co-transferred PbT-II cells carrying Nkg7
+    time:
+      value: 7
+      unit: days after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e06
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4C
+    quote: In unstimulated cells analysed ex vivo, a significant decrease was noted in PbT-IIΔNkg7 Tfh cell (PD-1+ CXCR5+) frequencies, as well as PbT-IIΔNkg7 Th1 (T-bet+ CXCR6+) cells (P < 0.05; Fig 4C).
+- claim_id: PMC13568510.c30
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+    detail: germline deletion, in the whole mouse or in the transferred PbT-II cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of T-bet-positive CXCR6-positive Th1 cells among PbT-II cells
+    measures:
+      kind: cell_type
+      id: CL:0000545
+      label: Th1 cells
+  direction: decrease
+  context_id: ctx_pbtii_py
+  comparison:
+    type: two_group
+    comparator:
+      label: co-transferred PbT-II cells carrying Nkg7
+    time:
+      value: 7
+      unit: days after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e06
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4C
+    quote: In unstimulated cells analysed ex vivo, a significant decrease was noted in PbT-IIΔNkg7 Tfh cell (PD-1+ CXCR5+) frequencies, as well as PbT-IIΔNkg7 Th1 (T-bet+ CXCR6+) cells (P < 0.05; Fig 4C).
+- claim_id: PMC13568510.c31
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+    detail: germline deletion, in the whole mouse or in the transferred PbT-II cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of T-bet-positive CXCR6-positive Th1 cells among PbT-II cells
+    measures:
+      kind: cell_type
+      id: CL:0000545
+      label: Th1 cells
+  direction: decrease
+  context_id: ctx_pbtii_py
+  comparison:
+    type: two_group
+    comparator:
+      label: co-transferred PbT-II cells carrying Nkg7
+    time:
+      value: 14
+      unit: days after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e06
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4D
+    quote: At day 14 p.i., in unstimulated cells, significant differences were only observed in Th1 (T-bet+ CXCR6+) cells (P < 0.05; Fig 4D).
+- claim_id: PMC13568510.c32
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+    detail: germline deletion, in the whole mouse or in the transferred PbT-II cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of transferred PbT-II cells
+    measures:
+      kind: cell_type
+      label: PbT-II cells, transgenic CD4+ T cells specific for a Plasmodium Hsp90 peptide
+  direction: decrease
+  context_id: ctx_pbtii_pba
+  comparison:
+    type: two_group
+    comparator:
+      label: co-transferred PbT-II cells carrying Nkg7
+    time:
+      label: days 4 and 5 after infection
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: S3 Fig
+    quote: (S3C Fig), although the frequency of PbT-IIΔNkg7 cells, was reduced at days 4 and 5 p.i., relative to PbT-IIWT cells.
+- claim_id: PMC13568510.c33
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+    detail: germline deletion, in the whole mouse or in the transferred PbT-II cells
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of cell divisions measured by CTV dilution
+    measures:
+      kind: cell_type
+      label: PbT-II cells, transgenic CD4+ T cells specific for a Plasmodium Hsp90 peptide
+  direction: 'null'
+  context_id: ctx_pbtii_pba
+  comparison:
+    type: two_group
+    comparator:
+      label: co-transferred PbT-II cells carrying Nkg7
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: S3 Fig
+    quote: Analysis of CTV dilution revealed limited differences between PbT-IIWT and PbT-IIΔNkg7 cells, and both populations had undergone approximately six rounds of cell division by day 3 p.i.
+- claim_id: PMC13568510.c34
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+    detail: germline deletion, in the whole mouse or in the transferred PbT-II cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of CD69-positive PbT-II cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000030156
+      label: CD69
+  direction: increase
+  context_id: ctx_pbtii_pba
+  comparison:
+    type: two_group
+    comparator:
+      label: co-transferred PbT-II cells carrying Nkg7
+    time:
+      value: 1
+      unit: day after infection
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: S3 Fig
+    quote: In addition, few differences in CD4+ T cell-specific activation markers between PbT-IIWT and PbT-IIΔNkg7 cells were seen, although an early increase in the frequencies of CD69+ and CD25+ PbT-IIΔNkg7 cells, as well as small changes in CD11a expression, relative to PbT-IIWT cells was noted one day after infection for CD69 and CD25, and throughout infection for CD11a (S3E Fig).
+- claim_id: PMC13568510.c35
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+    detail: germline deletion, in the whole mouse or in the transferred PbT-II cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of CD25-positive PbT-II cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000026770
+      label: CD25
+  direction: increase
+  context_id: ctx_pbtii_pba
+  comparison:
+    type: two_group
+    comparator:
+      label: co-transferred PbT-II cells carrying Nkg7
+    time:
+      value: 1
+      unit: day after infection
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: S3 Fig
+    quote: In addition, few differences in CD4+ T cell-specific activation markers between PbT-IIWT and PbT-IIΔNkg7 cells were seen, although an early increase in the frequencies of CD69+ and CD25+ PbT-IIΔNkg7 cells, as well as small changes in CD11a expression, relative to PbT-IIWT cells was noted one day after infection for CD69 and CD25, and throughout infection for CD11a (S3E Fig).
+- claim_id: PMC13568510.c36
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+    detail: germline deletion, in the whole mouse or in the transferred PbT-II cells
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequency of late apoptotic or dead PbT-II cells
+    measures:
+      kind: cell_type
+      label: PbT-II cells, transgenic CD4+ T cells specific for a Plasmodium Hsp90 peptide
+  direction: 'null'
+  context_id: ctx_pbtii_pba
+  comparison:
+    type: two_group
+    comparator:
+      label: co-transferred PbT-II cells carrying Nkg7
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: S3 Fig
+    quote: Apoptosis analysis of PbT-IIWT and PbT-IIΔNkg7 cells demonstrated limited differences in frequencies of early apoptotic (Annexin V+ 7-AAD-) PbT-IIΔNkg7 cells, compared to PbT-IIWT cells, and no differences in frequencies of cells that were in late apoptosis or already dead (Annexin V+ 7-AAD+) (S3F Fig).
+- claim_id: PMC13568510.c37
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000105374
+      label: NKG7
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  direction: decrease
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type NK92 cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e09
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: S4 Fig
+    quote: We readily detected NKG7 in NKG7-transfected HEK293 cells, but not in control cells, as well as NK92 wild-type cells, but not cells depleted of NKG7, where expression was significantly diminished at both mRNA and protein levels (S4 Fig).
+- claim_id: PMC13568510.c38
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000105374
+      label: NKG7
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000105374
+    label: NKG7
+  direction: decrease
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type NK92 cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e08
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: S4 Fig
+    quote: We readily detected NKG7 in NKG7-transfected HEK293 cells, but not in control cells, as well as NK92 wild-type cells, but not cells depleted of NKG7, where expression was significantly diminished at both mRNA and protein levels (S4 Fig).
+- claim_id: PMC13568510.c39
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: abundance of the NKG7-positive CD4+ T cell cluster C04
+  direction: increase
+  context_id: ctx_chmi
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 15
+      unit: days after infection
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e10
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 5E
+    quote: Examination of the differential abundance of cell clusters after infection (day 0 to day 8, day 0 to day 15, day 0 to EOS), revealed a significant increase (P < 0.05) in the abundance of the one NKG7+ CD4+ T cell cluster (C04) and one of the NKG7+ CD8+ T cell clusters (C07) when day 0 (pre-infection) was compared to day 15 (15 days p.i., 7 days post-drug treatment) (Fig 5E).
+- claim_id: PMC13568510.c40
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: abundance of the NKG7-positive CD8+ T cell cluster C07
+  direction: increase
+  context_id: ctx_chmi
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 15
+      unit: days after infection
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e10
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 5E
+    quote: Examination of the differential abundance of cell clusters after infection (day 0 to day 8, day 0 to day 15, day 0 to EOS), revealed a significant increase (P < 0.05) in the abundance of the one NKG7+ CD4+ T cell cluster (C04) and one of the NKG7+ CD8+ T cell clusters (C07) when day 0 (pre-infection) was compared to day 15 (15 days p.i., 7 days post-drug treatment) (Fig 5E).
+- claim_id: PMC13568510.c41
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD38 expression by the NKG7-positive CD4+ T cell cluster C04
+    measures:
+      kind: protein
+      id: ENSG00000004468
+      label: CD38
+  direction: increase
+  context_id: ctx_chmi
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 15
+      unit: days after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e10
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 5F
+    quote: Further analysis of samples at day 15 p.i., when T cell activation appeared to peak, revealed significantly increased expression of CD38, PD1 and HLA-DR within the NKG7+ CD4+ T cell cluster (C04) (P < 0.05; Figs 5F and S4B).
+- claim_id: PMC13568510.c42
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: PD-1 expression by the NKG7-positive CD4+ T cell cluster C04
+    measures:
+      kind: protein
+      id: ENSG00000188389
+      label: PD-1
+  direction: increase
+  context_id: ctx_chmi
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 15
+      unit: days after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e10
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 5F
+    quote: Further analysis of samples at day 15 p.i., when T cell activation appeared to peak, revealed significantly increased expression of CD38, PD1 and HLA-DR within the NKG7+ CD4+ T cell cluster (C04) (P < 0.05; Figs 5F and S4B).
+- claim_id: PMC13568510.c43
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: HLA-DR expression by the NKG7-positive CD4+ T cell cluster C04
+    measures:
+      kind: protein
+      id: ENSG00000204287
+      label: HLA-DR
+  direction: increase
+  context_id: ctx_chmi
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 15
+      unit: days after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e10
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 5F
+    quote: Further analysis of samples at day 15 p.i., when T cell activation appeared to peak, revealed significantly increased expression of CD38, PD1 and HLA-DR within the NKG7+ CD4+ T cell cluster (C04) (P < 0.05; Figs 5F and S4B).
+- claim_id: PMC13568510.c44
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: NKG7 expression by the NKG7-positive CD4+ T cell cluster C04
+    measures:
+      kind: protein
+      id: ENSG00000105374
+      label: NKG7
+  direction: decrease
+  context_id: ctx_chmi
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 15
+      unit: days after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e10
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: S5B Fig
+    quote: However, significantly decreased NKG7 expression from day 0 to day 15 was observed within this population, mirroring a decrease in CD107a expression (P < 0.05), and supporting a role for NKG7 in degranulation of effector molecules (S5B Fig).
+- claim_id: PMC13568510.c45
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CD107a expression by the NKG7-positive CD4+ T cell cluster C04
+    measures:
+      kind: protein
+      id: ENSG00000185896
+      label: CD107a
+  direction: decrease
+  context_id: ctx_chmi
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 15
+      unit: days after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e10
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: S5B Fig
+    quote: However, significantly decreased NKG7 expression from day 0 to day 15 was observed within this population, mirroring a decrease in CD107a expression (P < 0.05), and supporting a role for NKG7 in degranulation of effector molecules (S5B Fig).
+- claim_id: PMC13568510.c46
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CD107a expression by the NKG7-positive CD8+ T cell clusters
+    measures:
+      kind: protein
+      id: ENSG00000185896
+      label: CD107a
+  direction: decrease
+  context_id: ctx_chmi
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 15
+      unit: days after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e10
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 5G
+    quote: Similar to the NKG7+ CD4+ T cell cluster C04, a significantly decreased expression of CD107a from day 0 to day 15 was also observed in all NKG7+ CD8+ T cell clusters (P < 0.05; Figs 5G and S5B Fig).
+- claim_id: PMC13568510.c47
+  subject:
+    kind: measured_outcome
+    label: abundance of the NKG7-positive CD4+ T cell cluster C05
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005920
+    label: Plasmodium falciparum malaria
+  direction: increase
+  context_id: ctx_endemic_pf
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with acute Plasmodium vivax malaria
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e11
+  - PMC13568510.e12
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: S4 Fig
+    quote: By using the same analysis methods employed for CHMI samples, the two NKG7+ CD4+ T cell clusters (C05 and C20) were found to be the only clusters with significant differences in abundance when comparing the acute infections of the two different Plasmodium species, with both clusters increased during acute Pf infection relative to Pv (S4 Fig).
+- claim_id: PMC13568510.c48
+  subject:
+    kind: measured_outcome
+    label: abundance of the NKG7-positive CD4+ T cell cluster C20
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005920
+    label: Plasmodium falciparum malaria
+  direction: increase
+  context_id: ctx_endemic_pf
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with acute Plasmodium vivax malaria
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e11
+  - PMC13568510.e12
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: S4 Fig
+    quote: By using the same analysis methods employed for CHMI samples, the two NKG7+ CD4+ T cell clusters (C05 and C20) were found to be the only clusters with significant differences in abundance when comparing the acute infections of the two different Plasmodium species, with both clusters increased during acute Pf infection relative to Pv (S4 Fig).
+- claim_id: PMC13568510.c49
+  subject:
+    kind: measured_outcome
+    label: abundance of the NKG7-positive CD8+ T cell cluster C11
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005921
+    label: Plasmodium vivax malaria
+  direction: increase
+  context_id: ctx_endemic_pv
+  comparison:
+    type: two_group
+    comparator:
+      label: the same patient groups one month after anti-parasitic treatment
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e12
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: S6 Fig
+    quote: However, one of the four clusters identified as being significantly increased in frequency in acute Pv infection, compared to convalescence, was cluster 11, a NKG7+ CD8+ T cell cluster, consistent with a role for cytotoxic CD8+ T cells in immune responses to Pv malaria [47] (S6 Fig).
+- claim_id: PMC13568510.c50
+  subject:
+    kind: measured_outcome
+    label: abundance of the two NKG7-expressing NK cell clusters 7 and 8
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005920
+    label: Plasmodium falciparum malaria
+  direction: increase
+  context_id: ctx_endemic_pf
+  comparison:
+    type: two_group
+    comparator:
+      label: the same patient groups one month after anti-parasitic treatment
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e11
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: S6 Fig
+    quote: When acute Pf infection was compared to convalescence, none of the four significantly different clusters included CD4+ or CD8+ T cells (S5 Fig), although two NKG7-expressing NK cell clusters were increased (clusters 7 and 8; S6 Fig).
+- claim_id: PMC13568510.c51
+  subject:
+    kind: measured_outcome
+    label: NKG7 expression by the NKG7-positive CD4+ T cell cluster C05
+    measures:
+      kind: protein
+      id: ENSG00000105374
+      label: NKG7
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005921
+    label: Plasmodium vivax malaria
+  direction: increase
+  context_id: ctx_endemic_pv
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with acute Plasmodium falciparum malaria
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e11
+  - PMC13568510.e12
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 6D
+    quote: In both NKG7+ CD4+ T cell clusters, there was significantly higher expression of NKG7 expression in acute Pv infection, when compared to acute Pf infection (P < 0.05; Fig 6D).
+- claim_id: PMC13568510.c52
+  subject:
+    kind: measured_outcome
+    label: NKG7 expression by the NKG7-positive CD4+ T cell cluster C20
+    measures:
+      kind: protein
+      id: ENSG00000105374
+      label: NKG7
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005921
+    label: Plasmodium vivax malaria
+  direction: increase
+  context_id: ctx_endemic_pv
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with acute Plasmodium falciparum malaria
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e11
+  - PMC13568510.e12
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 6D
+    quote: In both NKG7+ CD4+ T cell clusters, there was significantly higher expression of NKG7 expression in acute Pv infection, when compared to acute Pf infection (P < 0.05; Fig 6D).
+- claim_id: PMC13568510.c53
+  subject:
+    kind: measured_outcome
+    label: NKG7 expression by the NKG7-positive CD8+ T cell cluster C18
+    measures:
+      kind: protein
+      id: ENSG00000105374
+      label: NKG7
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005921
+    label: Plasmodium vivax malaria
+  direction: increase
+  context_id: ctx_endemic_pv
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with acute Plasmodium falciparum malaria
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e11
+  - PMC13568510.e12
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 6D
+    quote: The four NKG7+ CD8+ T cell clusters also had increased NKG7 expression during acute Pv infection when compared to acute Pf infection but was only significantly increased in cluster 18 (P < 0.01; Fig 6D).
+- claim_id: PMC13568510.c54
+  subject:
+    kind: measured_outcome
+    label: HLA-DR expression by the NKG7-positive CD8+ T cell cluster C18
+    measures:
+      kind: protein
+      id: ENSG00000204287
+      label: HLA-DR
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005921
+    label: Plasmodium vivax malaria
+  direction: increase
+  context_id: ctx_endemic_pv
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with acute Plasmodium falciparum malaria
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e11
+  - PMC13568510.e12
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 6E
+    quote: Cluster 18 also had significantly higher expression of HLA-DR during Pv infection when compared to Pf infection (P < 0.05; Fig 6E) and overall had higher CD57 expression in both groups when compared to the other clusters.
+- claim_id: PMC13568510.c55
+  subject:
+    kind: measured_outcome
+    label: CD161 expression by the CD8+ T cell cluster C13
+    measures:
+      kind: protein
+      id: ENSG00000111796
+      label: CD161
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005920
+    label: Plasmodium falciparum malaria
+  direction: increase
+  context_id: ctx_endemic_pf
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with acute Plasmodium vivax malaria
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e11
+  - PMC13568510.e12
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 6E
+    quote: Cluster 13 was a non-cytotoxic cluster and had high levels of CD161 expression, which was significantly increased in acute Pf infection, when compared to acute Pv infection (P < 0.05; Fig 6E).
+- claim_id: PMC13568510.c56
+  subject:
+    kind: measured_outcome
+    label: KLRG1 expression by the CD8+ T cell cluster C13
+    measures:
+      kind: protein
+      id: ENSG00000139187
+      label: KLRG1
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005920
+    label: Plasmodium falciparum malaria
+  direction: increase
+  context_id: ctx_endemic_pf
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with acute Plasmodium vivax malaria
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13568510.e11
+  - PMC13568510.e12
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 6E
+    quote: KLRG1 expression in cluster 13 followed the same pattern when the two acute infections were compared (P < 0.05; Fig 6E).
