@@ -551,30 +551,12 @@
 
   document.querySelectorAll('[data-join-widget]').forEach(function (widget) {
     var modeTabs = Array.prototype.slice.call(widget.querySelectorAll('[data-join-mode]'));
-    var topicInput = widget.querySelector('[data-join-topic]');
     var displayEl = widget.querySelector('[data-join-command-display]');
     var copyBtn = widget.querySelector('[data-join-copy-btn]');
     var batchFallback = widget.querySelector('[data-join-batch-fallback]');
     if (!modeTabs.length || !displayEl || !copyBtn) return;
 
     var activeMode = 'single';
-
-    function cleanTopic(raw) {
-      var cleaned = String(raw || '')
-        .replace(/[\r\n\t\x00-\x1f\x7f-\x9f]+/g, ' ')
-        .replace(/[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]+/g, '')
-        .replace(/\s+/g, ' ')
-        .trim();
-      var cps = Array.from(cleaned).filter(function (ch) {
-        var cp = ch.charCodeAt(0);
-        return ch.length > 1 || cp < 0xd800 || cp > 0xdfff;
-      });
-      return cps.slice(0, 120).join('').trim();
-    }
-
-    function shellSingleQuote(str) {
-      return "'" + String(str).replace(/'/g, "'\\''") + "'";
-    }
 
     function renderJoinPrompt() {
       var isBatch = activeMode === 'batch';
@@ -584,13 +566,9 @@
       });
       var baseDisplay = copyBtn.getAttribute(isBatch ? 'data-display-batch' : 'data-display-single') || '';
       var basePrompt = copyBtn.getAttribute(isBatch ? 'data-copy-batch' : 'data-copy-single') || baseDisplay;
-      var topic = topicInput ? cleanTopic(topicInput.value) : '';
-      var suffix = topic ? (' To choose papers, run: a4b find-papers -- ' + shellSingleQuote(topic)) : '';
-      var nextDisplay = baseDisplay + suffix;
-      var nextPrompt = basePrompt + suffix;
-      displayEl.textContent = nextDisplay;
-      copyBtn.setAttribute('data-copy-prompt', nextPrompt);
-      copyBtn.setAttribute('data-copy-text', nextPrompt);
+      displayEl.textContent = baseDisplay;
+      copyBtn.setAttribute('data-copy-prompt', basePrompt);
+      copyBtn.setAttribute('data-copy-text', basePrompt);
       if (batchFallback) batchFallback.hidden = isBatch;
     }
 
@@ -600,12 +578,6 @@
         renderJoinPrompt();
       });
     });
-
-    if (topicInput) {
-      topicInput.hidden = false;
-      topicInput.removeAttribute('hidden');
-      topicInput.addEventListener('input', renderJoinPrompt);
-    }
   });
 
   // 4. Slim Horizontal Scrolling Strip of Agents at Work (parses PR template: Paper: PMC<id>, Agent: <tool>, Model: <model>, title PMC<id>: <short title>)

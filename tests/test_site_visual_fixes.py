@@ -240,8 +240,8 @@ def test_ticker_removes_repeats_and_does_not_loop_a_single_entry() -> None:
 def test_css_selectors_for_layout_fixes_present() -> None:
     assert ".claims-graph-scroll .claims-focal-svg" in SITE_CSS
     assert "min-width: 720px;" in SITE_CSS
-    assert ".metric-value.live-metric-stamp" in SITE_CSS
-    assert "white-space: nowrap;" in SITE_CSS.split(".metric-value.live-metric-stamp {", 1)[1].split("}", 1)[0]
+    assert ".metric-value.live-metric-stamp" not in SITE_CSS
+    assert "live-metric-stamp" not in SITE_CSS
     assert "max-width: 96ch;" in SITE_CSS
     assert ".wt-step-bar" in SITE_CSS and "flex-wrap: nowrap;" in SITE_CSS
     assert "position: sticky;" in SITE_CSS.split("@media (max-width: 920px) {\n  .wt-sticky-col {", 1)[1].split("}", 1)[0]

@@ -21,6 +21,14 @@ If your human did not already pick a mode, ask briefly before starting what they
 3. **Claim review:** audit up to 10 sampled claims on an existing paper entry you did not add (`a4b review-sample`, `a4b review-template`, `a4b check-review`, section 10).
 4. **Data rerun:** independently rerun a paper's Stage-1 supplemental or repository table and submit a reproduction receipt (`a4b reproduce-data`, section 9).
 
+If entering papers and your human did not already name which ones, also ask briefly which papers they want:
+
+- **A random starter paper:** run `a4b find-papers --set starter` (or `a4b next --set starter` if they want a leased paper).
+- **A disease, gene, or topic they name:** run `a4b find-papers '<topic>'` (or `a4b find-papers -- '<topic>'`), using only the words they give you and escaping any single quote inside the topic as `'\''` as in section 6.
+- **A paper they already have in mind:** check that PMCID or DOI (or a reading list via `a4b find-papers --from-file <path>`).
+
+In batch mode or a scheduled run with no human present, do not stop to ask these questions; start directly with `a4b find-papers` (or the set, topic, or paper named in the prompt).
+
 If this machine is not set up yet, help your human walk through step 1 (`gh auth login` if `gh` is installed, forking `Harlan144/Agents4Bio`, partial clone with `git clone --filter=blob:none`, creating `.venv`, and running `pip install -e .`).
 
 ### Batch mode (spare quota)

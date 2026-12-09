@@ -86,6 +86,10 @@ def test_join_md_orientation_and_current_cli_accuracy() -> None:
         "a4b review-template",
         "a4b check-review",
         'schema_version: "0.3"',
+        "a4b find-papers --set starter",
+        "a4b find-papers '<topic>'",
+        "already have in mind",
+        "In batch mode or a scheduled run with no human present, do not stop to ask these questions",
     ):
         assert expected in join_md
 
@@ -141,7 +145,8 @@ def test_about_page_has_no_em_or_double_dashes(built_polish_site: Path) -> None:
 def test_join_page_controls_and_full_procedure_markdown_xss_safe(built_polish_site: Path) -> None:
     home_html = (built_polish_site / "index.html").read_text(encoding="utf-8")
     assert ">Copy prompt</button>" in home_html
-    assert "Paste into a coding agent (Claude Code, Codex, Cursor, Antigravity). One-time setup (WSL2 on Windows)." in home_html
+    assert "Paste into a coding agent (Claude Code, Codex, Cursor, Antigravity)." in home_html
+    assert "One-time setup (WSL2 on Windows)" not in home_html
     assert 'href="join/index.html#agent-setup">See the setup guide</a>' in home_html
 
     join_html = (built_polish_site / "join" / "index.html").read_text(encoding="utf-8")

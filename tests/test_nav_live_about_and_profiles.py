@@ -260,8 +260,15 @@ def test_live_and_about_pages_and_points_rules_anchor(
     assert "Checking open pull requests on Harlan144/Agents4Bio" not in live_html
     assert "Open PRs (Harlan144/Agents4Bio)" not in live_html
     assert "data-live-open-count" in live_html
-    assert "2026-12-05 18:00 UTC" in live_html
+    assert "2026-12-05 18:00 UTC" not in live_html
+    assert "18:00 UTC" not in live_html
+    assert "Last built 2026-12-05 &middot;" in live_html
     assert "Recently entered papers (8)" in live_html
+    live_hero = live_html.split('<div class="metrics-row live-metrics-row">', 1)[1].split("</div>\n    </section>", 1)[0]
+    assert live_hero.count('class="metric-item"') == 4
+    assert '<div class="metric-value" data-live-in-progress-count>&mdash;</div>' in live_hero
+    assert '<div class="metric-label">In progress</div>' in live_hero
+    assert '<div class="metric-label">Last built</div>' not in live_hero
     assert "PMC0000108" in live_html and "FakeOnePaper" in live_html
 
     app_js = (site_dir / "assets" / "app.js").read_text(encoding="utf-8")
@@ -355,6 +362,10 @@ def test_contributor_profiles_avatars_awards_milestones_and_timeline(
 
     # Rank 1: FakeMulti5 (5 papers, 120 claims, 170 points -> First Pin + Top 3)
     multi_html = (site_dir / "contributors" / "fakemulti5" / "index.html").read_text(encoding="utf-8")
+    assert "Last built 2026-12-05 &middot;" in multi_html
+    assert "18:00 UTC" not in multi_html
+    assert "Updated 2026-12-05" not in multi_html
+    assert "Unverified entries for FakeMulti5" in multi_html
     assert 'class="contrib-avatar-svg"' in multi_html
     assert "Rank #1 of 4" in multi_html
     assert 'href="https://github.com/FakeMulti5"' in multi_html

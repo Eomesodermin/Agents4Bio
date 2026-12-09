@@ -19,8 +19,18 @@ SCRIPT = REPO_ROOT / "scripts" / "check_site_health.py"
 WORKFLOW = REPO_ROOT / ".github" / "workflows" / "health_check.yml"
 PAGES_WORKFLOW = REPO_ROOT / ".github" / "workflows" / "pages.yml"
 
+sys.path.insert(0, str(REPO_ROOT / "src"))
+sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 import check_site_health as csh  # noqa: E402
+from a4b.compiler import compile_edge_views  # noqa: E402
+from a4b.imports import build_open_targets_tables  # noqa: E402
+from a4b.registry import Registry  # noqa: E402
+from a4b.site import export_site_data  # noqa: E402
+import web.build as web_build  # noqa: E402
+from ot_synth_fixture import SYNTH_DISEASE, stage_synth_kan129_papers, with_synth_ot_registry  # noqa: E402
+
+OT_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan123_open_targets_raw"
 
 SAMPLE_JOIN_TXT = "# Join Agents for Biology\n\nRun `a4b check-paper papers/<shard>/PMC<id>`.\n"
 SAMPLE_ROBOTS_TXT = "User-agent: *\nAllow: /\n\nSitemap: https://agents4bio.com/sitemap.xml\n"
@@ -36,7 +46,8 @@ def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def _render_sample_index(
     *,
-    stamp: str | None = "2026-12-04 12:00 UTC",
+    stamp: str | None = "2026-12-04T12:00:00Z",
+    footer_date: str | None = None,
     links: tuple[str, ...] = (
         "index.html",
         "map/index.html",
@@ -50,11 +61,13 @@ def _render_sample_index(
 ) -> str:
     nav = "\n".join(f'<a href="{href}">{href}</a>' for href in links if href != "join.txt")
     footer_join = '<a href="join.txt">join.txt</a>' if "join.txt" in links else ""
-    built_span = f"Last built {stamp} &middot; " if stamp is not None else ""
+    meta_tag = f'<meta name="a4b-built-at" content="{stamp}" />' if stamp is not None else ""
+    visible_date = footer_date if footer_date is not None else (stamp[:10] if stamp is not None else None)
+    built_span = f"Last built {visible_date} &middot; " if visible_date is not None else ""
     return (
         "<!DOCTYPE html>\n"
         '<html lang="en">\n'
-        f"<head><title>{title}</title></head>\n"
+        f"<head>{meta_tag}<title>{title}</title></head>\n"
         "<body>\n"
         f"<header><span>Agents for Biology</span><nav>{nav}</nav></header>\n"
         "<main><h1>An open map of biology, built by agents.</h1></main>\n"
@@ -77,10 +90,10 @@ def _make_fetcher(responses: dict[str, tuple[int, str] | Exception]) -> csh.UrlF
 
 def test_healthy_live_site_and_built_index_match(tmp_path: Path) -> None:
     now = datetime(2026, 12, 4, 23, 0, tzinfo=timezone.utc)
-    live_html = _render_sample_index(stamp="2026-12-04 22:30 UTC")
+    live_html = _render_sample_index(stamp="2026-12-04T22:30:00Z")
     built_index = tmp_path / "_site_dist" / "index.html"
     built_index.parent.mkdir(parents=True)
-    built_index.write_text(_render_sample_index(stamp="2026-12-04 23:00 UTC"), encoding="utf-8")
+    built_index.write_text(_render_sample_index(stamp="2026-12-04T23:00:00Z"), encoding="utf-8")
 
     fetcher = _make_fetcher(
         {
@@ -99,10 +112,11 @@ def test_healthy_live_site_and_built_index_match(tmp_path: Path) -> None:
     )
     assert report["status"] == "ok"
     assert report["errors"] == []
-    assert report["live_built_at"] == "2026-12-04 22:30 UTC"
+    assert report["live_built_at"] == "2026-12-04T22:30:00Z"
     assert report["live_built_at_iso"] == "2026-12-04T22:30:00Z"
     assert report["age_hours"] == 0.5
     assert report["built_index"]["ok"] is True
+    assert report["built_index"]["built_at"] == "2026-12-04T23:00:00Z"
     assert report["built_index"]["missing_links"] == []
     assert all(ep["ok"] for ep in report["endpoints"].values())
 
@@ -120,7 +134,7 @@ def test_stale_build_stamp_over_36h_fails_and_boundary_passes() -> None:
         fetcher=_make_fetcher(
             {
                 **base_responses,
-                "https://agents4bio.com/": (200, _render_sample_index(stamp="2026-12-03 08:00 UTC")),
+                "https://agents4bio.com/": (200, _render_sample_index(stamp="2026-12-03T08:00:00Z")),
             }
         ),
     )
@@ -133,7 +147,7 @@ def test_stale_build_stamp_over_36h_fails_and_boundary_passes() -> None:
         fetcher=_make_fetcher(
             {
                 **base_responses,
-                "https://agents4bio.com/": (200, _render_sample_index(stamp="2026-12-03 07:59 UTC")),
+                "https://agents4bio.com/": (200, _render_sample_index(stamp="2026-12-03T07:59:00Z")),
             }
         ),
     )
@@ -149,7 +163,7 @@ def test_missing_stamp_and_http_500_fail_loudly(tmp_path: Path) -> None:
         now=now,
         fetcher=_make_fetcher(
             {
-                "https://agents4bio.com/": (200, _render_sample_index(stamp=None)),
+                "https://agents4bio.com/": (200, _render_sample_index(stamp=None, footer_date="2026-12-04")),
                 "https://agents4bio.com/join.txt": (200, SAMPLE_JOIN_TXT),
                 "https://agents4bio.com/robots.txt": (200, SAMPLE_ROBOTS_TXT),
             }
@@ -157,7 +171,7 @@ def test_missing_stamp_and_http_500_fail_loudly(tmp_path: Path) -> None:
     )
     assert missing_stamp["status"] == "unhealthy"
     assert missing_stamp["endpoints"]["https://agents4bio.com/"]["ok"] is False
-    assert any("Last built" in err for err in missing_stamp["errors"])
+    assert any("a4b-built-at" in err for err in missing_stamp["errors"])
 
     http_500 = csh.check_site_health(
         now=now,
@@ -177,9 +191,9 @@ def test_missing_stamp_and_http_500_fail_loudly(tmp_path: Path) -> None:
 
     # Missing key page link compared against local built _site_dist/index.html
     built_index = tmp_path / "index.html"
-    built_index.write_text(_render_sample_index(stamp="2026-12-04 19:50 UTC"), encoding="utf-8")
+    built_index.write_text(_render_sample_index(stamp="2026-12-04T19:50:00Z"), encoding="utf-8")
     missing_link_html = _render_sample_index(
-        stamp="2026-12-04 19:45 UTC",
+        stamp="2026-12-04T19:45:00Z",
         links=("index.html", "map/index.html", "join.txt"),
     )
     broken_nav = csh.check_site_health(
@@ -199,6 +213,136 @@ def test_missing_stamp_and_http_500_fail_loudly(tmp_path: Path) -> None:
     assert any("missing key page links" in err for err in broken_nav["errors"])
 
 
+def test_extract_last_built_meta_strict_parsing_and_no_footer_fallback() -> None:
+    # Accepts both attribute orders and optional self-closing slash.
+    html_rev = '<html><head><meta content="2026-12-08T21:05:00Z" name="a4b-built-at"></head></html>'
+    stamp, dt = csh.extract_last_built(html_rev)
+    assert stamp == "2026-12-08T21:05:00Z"
+    assert dt == datetime(2026, 12, 8, 21, 5, 0, tzinfo=timezone.utc)
+
+    html_self_closing = '<html><head><meta name="a4b-built-at" content="2026-12-08T21:05:30Z" /></head></html>'
+    stamp2, dt2 = csh.extract_last_built(html_self_closing)
+    assert stamp2 == "2026-12-08T21:05:30Z"
+    assert dt2 == datetime(2026, 12, 8, 21, 5, 30, tzinfo=timezone.utc)
+
+    # Absent meta tag MUST fail loudly even when date-only or legacy UTC footer text is present.
+    date_only_footer = _render_sample_index(stamp=None, footer_date="2026-12-08")
+    assert "Last built 2026-12-08" in date_only_footer
+    with pytest.raises(ValueError, match="a4b-built-at"):
+        csh.extract_last_built(date_only_footer)
+
+    legacy_footer = (
+        "<!DOCTYPE html><html><head><title>Home</title></head>"
+        "<body><footer><span>Last built 2026-12-08 21:05 UTC &middot;</span></footer></body></html>"
+    )
+    with pytest.raises(ValueError, match="a4b-built-at"):
+        csh.extract_last_built(legacy_footer)
+
+    # Commented-out meta tag must be ignored.
+    commented_only = '<html><head><!-- <meta name="a4b-built-at" content="2026-12-08T21:05:00Z" /> --></head></html>'
+    with pytest.raises(ValueError, match="a4b-built-at"):
+        csh.extract_last_built(commented_only)
+
+    # Malformed / date-only / non-UTC / impossible calendar dates / duplicates fail loudly.
+    for bad_content in (
+        "",
+        "2026-12-08",
+        "2026-12-08 21:05 UTC",
+        "2026-12-08T21:05:00",
+        "2026-12-08T21:05:00+00:00",
+        "2026-02-30T21:05:00Z",
+        "not-a-timestamp",
+    ):
+        bad_html = f'<html><head><meta name="a4b-built-at" content="{bad_content}" /></head></html>'
+        with pytest.raises(ValueError):
+            csh.extract_last_built(bad_html)
+
+    dup_html = (
+        '<html><head>'
+        '<meta name="a4b-built-at" content="2026-12-08T21:05:00Z" />'
+        '<meta name="a4b-built-at" content="2026-12-08T22:05:00Z" />'
+        "</head></html>"
+    )
+    with pytest.raises(ValueError, match="multiple"):
+        csh.extract_last_built(dup_html)
+
+
+def test_health_check_end_to_end_on_web_build_index(tmp_path: Path) -> None:
+    tables_dir = tmp_path / "tables"
+    views_dir = tmp_path / "views"
+    papers_root = tmp_path / "papers"
+    exp_dir = tmp_path / "export"
+    out_dir = tmp_path / "site_dist"
+
+    build_open_targets_tables(OT_FIXTURE, tables_dir)
+    compile_edge_views(tables_dir, views_dir, combine=["open_core"])
+    stage_synth_kan129_papers(tmp_path, licence="CC-BY-4.0")
+    reg = with_synth_ot_registry(Registry.load(REPO_ROOT))
+    export_site_data([SYNTH_DISEASE], papers_root, views_dir, exp_dir, include_share_alike=False, reg=reg)
+
+    web_build.build_first_slice(
+        exp_dir,
+        out_dir,
+        repo_root=REPO_ROOT,
+        built_at="2026-12-08 21:05 UTC",
+    )
+
+    built_index = out_dir / "index.html"
+    index_html = built_index.read_text(encoding="utf-8")
+    assert '<meta name="a4b-built-at" content="2026-12-08T21:05:00Z" />' in index_html
+    assert "Last built 2026-12-08 &middot;" in index_html
+    assert "21:05 UTC" not in index_html
+
+    stamp, built_dt = csh.extract_last_built(index_html)
+    assert stamp == "2026-12-08T21:05:00Z"
+    assert built_dt == datetime(2026, 12, 8, 21, 5, 0, tzinfo=timezone.utc)
+
+    now = datetime(2026, 12, 9, 9, 5, 0, tzinfo=timezone.utc)
+    report = csh.check_site_health(
+        site_url="https://agents4bio.com",
+        max_age_hours=36.0,
+        built_index=built_index,
+        now=now,
+        fetcher=_make_fetcher(
+            {
+                "https://agents4bio.com/": (200, index_html),
+                "https://agents4bio.com/join.txt": (200, (out_dir / "join.txt").read_text(encoding="utf-8")),
+                "https://agents4bio.com/robots.txt": (200, (out_dir / "robots.txt").read_text(encoding="utf-8")),
+            }
+        ),
+    )
+    assert report["status"] == "ok"
+    assert report["errors"] == []
+    assert report["live_built_at"] == "2026-12-08T21:05:00Z"
+    assert report["live_built_at_iso"] == "2026-12-08T21:05:00Z"
+    assert report["age_hours"] == 12.0
+    assert report["built_index"]["ok"] is True
+    assert report["built_index"]["built_at"] == "2026-12-08T21:05:00Z"
+
+    # Also verify --built-index path fails loudly when built_index lacks the meta tag.
+    bad_built = tmp_path / "bad_index.html"
+    bad_built.write_text(
+        index_html.replace('<meta name="a4b-built-at" content="2026-12-08T21:05:00Z" />', ""),
+        encoding="utf-8",
+    )
+    bad_report = csh.check_site_health(
+        site_url="https://agents4bio.com",
+        max_age_hours=36.0,
+        built_index=bad_built,
+        now=now,
+        fetcher=_make_fetcher(
+            {
+                "https://agents4bio.com/": (200, index_html),
+                "https://agents4bio.com/join.txt": (200, (out_dir / "join.txt").read_text(encoding="utf-8")),
+                "https://agents4bio.com/robots.txt": (200, (out_dir / "robots.txt").read_text(encoding="utf-8")),
+            }
+        ),
+    )
+    assert bad_report["status"] == "unhealthy"
+    assert bad_report["built_index"]["ok"] is False
+    assert any("a4b-built-at" in err for err in bad_report["errors"])
+
+
 def test_cli_outputs_json_report_and_exit_codes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     out_ok = tmp_path / "ok.json"
     monkeypatch.setattr(
@@ -206,7 +350,7 @@ def test_cli_outputs_json_report_and_exit_codes(tmp_path: Path, monkeypatch: pyt
         "_default_fetch_url",
         _make_fetcher(
             {
-                "https://agents4bio.com/": (200, _render_sample_index(stamp="2099-01-01 00:00 UTC")),
+                "https://agents4bio.com/": (200, _render_sample_index(stamp="2099-01-01T00:00:00Z")),
                 "https://agents4bio.com/join.txt": (200, SAMPLE_JOIN_TXT),
                 "https://agents4bio.com/robots.txt": (200, SAMPLE_ROBOTS_TXT),
             }

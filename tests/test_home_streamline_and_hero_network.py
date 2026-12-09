@@ -230,7 +230,10 @@ def test_home_top5_contributors_and_explore_portal_cards(
     assert "<h3>Claims map</h3>" in explore_sec
     assert 'href="papers/index.html"' in explore_sec
     assert "<h3>Papers</h3>" in explore_sec
-    assert "Last updated 2026-12-05 12:00 UTC" in explore_sec
+    assert "Last updated" not in explore_sec
+    assert "2026-12-05" not in explore_sec
+    assert "Last built 2026-12-05 &middot;" in home_html
+    assert "12:00 UTC" not in home_html
     assert 'href="desk/index.html"' not in explore_sec
     assert "<h3>Diseases</h3>" not in explore_sec
     assert "Not available yet" not in explore_sec

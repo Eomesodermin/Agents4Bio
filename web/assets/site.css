@@ -447,34 +447,6 @@ ul, ol {
 }
 .hero-opening-home > * { width: 100%; }
 .hero-opening-home > h1 { margin-top: auto; }
-.hero-live-note {
-  margin: calc(-1 * var(--s-2)) auto var(--s-3) auto;
-  font-size: var(--text-sm);
-  color: var(--ink-secondary);
-}
-.hero-live-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-1);
-  padding: 4px 12px;
-  border-radius: var(--r-pill);
-  background: var(--bg-surface);
-  border: 1px solid var(--line-hair);
-  color: var(--ink-secondary);
-}
-.hero-live-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: var(--r-pill);
-  background: var(--accent-secondary);
-  flex-shrink: 0;
-}
-.hero-live-dot.is-active {
-  background: var(--accent);
-}
-.hero-live-dot.is-unavailable {
-  background: var(--null-fg);
-}
 
 /* One-Line Join Copy Box (`Read <site>/join.txt and follow it.`): crisp dark slate focal bar */
 .join-command-bar {
@@ -592,24 +564,6 @@ ul, ol {
   align-items: center;
   gap: var(--s-1);
   margin-bottom: var(--s-1);
-}
-.join-topic-input {
-  flex: 1 1 240px;
-  max-width: 340px;
-  min-height: 36px;
-  padding: 6px 12px;
-  font-size: var(--text-sm);
-  font-family: inherit;
-  color: var(--ink-primary);
-  background: var(--bg-surface);
-  border: 1px solid var(--line-hair);
-  border-radius: var(--r-pill);
-}
-.join-topic-input::placeholder {
-  color: var(--ink-muted);
-}
-.join-topic-input:focus {
-  border-color: var(--accent);
 }
 .join-widget .join-command-bar {
   max-width: 760px;
@@ -793,12 +747,6 @@ ul, ol {
 }
 
 /* Live, About, Leaderboard Badges, and Gamified Contributor Profiles */
-.metric-value.live-metric-stamp {
-  font-size: var(--text-body);
-  line-height: 1.35;
-  padding-top: 4px;
-  white-space: nowrap;
-}
 .live-feed-notice {
   margin-bottom: var(--s-2);
 }
@@ -2958,7 +2906,6 @@ details.claim-link-row > summary::-webkit-details-marker {
 
   .join-mode-row .segmented-bar { width: 100%; display: flex; }
   .join-mode-row .seg-tab { flex: 1 1 0; min-height: 44px; }
-  .join-topic-input { max-width: none; width: 100%; min-height: 44px; }
   .seg-tab { min-height: 44px; }
 }
 
@@ -3027,9 +2974,6 @@ details.claim-link-row > summary::-webkit-details-marker {
 @media (max-width: 360px) {
   .wt-nm-doctype { flex-basis: 100%; padding-left: 0; border-left: none; }
   .join-mode-row .seg-tab { flex: 1 1 auto; padding-inline: 6px; white-space: nowrap; }
-}
-@media (max-width: 1100px) {
-  .metric-value.live-metric-stamp { white-space: normal; }
 }
 
 /* Claims map: focal graph keeps a readable drawing width and scrolls sideways inside its box on narrow screens */

@@ -662,7 +662,7 @@ def _render_join_box(
         setup_suffix = x_suffix
     paste_hint = (
         '<p class="join-paste-hint">'
-        "Paste into a coding agent (Claude Code, Codex, Cursor, Antigravity). One-time setup (WSL2 on Windows)."
+        "Paste into a coding agent (Claude Code, Codex, Cursor, Antigravity)."
         f"{setup_suffix}</p>"
     )
     if not include_controls:
@@ -678,7 +678,6 @@ def _render_join_box(
             <button type="button" class="seg-tab" role="tab" aria-selected="true" data-join-mode="single">Contribute 1 paper</button>
             <button type="button" class="seg-tab" role="tab" aria-selected="false" data-join-mode="batch">Multiple papers</button>
           </div>
-          <input type="text" class="join-topic-input" data-join-topic maxlength="120" aria-label="Optional: focus on a gene, disease, or topic" placeholder="Optional: gene, disease, or topic (e.g. BRCA1)" autocomplete="off" spellcheck="false" hidden />
         </div>
         <div class="join-command-bar">
           <code class="join-command-text" data-join-command-display>{e(join_cmd)}</code>
@@ -825,6 +824,42 @@ def _sitemap_lastmod(stamp: str) -> str:
         except ValueError:
             pass
     return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
+_BUILT_AT_ISO_RE = re.compile(
+    r"^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})$"
+)
+
+
+def _parse_built_at_utc(built_at: str) -> datetime:
+    """Strictly parse a UTC/timezone-aware build timestamp into a UTC ``datetime``."""
+    if not isinstance(built_at, str) or not built_at.strip():
+        raise ValueError(f"invalid built_at timestamp: {built_at!r}")
+    txt = built_at.strip()
+    for fmt in ("%Y-%m-%d %H:%M UTC", "%Y-%m-%d %H:%M:%S UTC"):
+        try:
+            return datetime.strptime(txt, fmt).replace(tzinfo=timezone.utc)
+        except ValueError:
+            pass
+    if _BUILT_AT_ISO_RE.fullmatch(txt):
+        iso_txt = txt[:-1] + "+00:00" if txt.endswith("Z") else txt
+        return datetime.fromisoformat(iso_txt).astimezone(timezone.utc)
+    raise ValueError(f"unparseable built_at timestamp: {built_at!r}")
+
+
+def _format_built_at_iso(built_at: str) -> str:
+    """Format a build timestamp as strict UTC ISO-8601 ``YYYY-MM-DDTHH:MM:SSZ``."""
+    return _parse_built_at_utc(built_at).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _format_build_date_only(built_at: str) -> str:
+    """Format a build timestamp as UTC date-only ``YYYY-MM-DD`` for page rendering."""
+    if not isinstance(built_at, str) or not built_at.strip():
+        raise ValueError(f"invalid built_at timestamp: {built_at!r}")
+    txt = built_at.strip()
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", txt):
+        return datetime.strptime(txt, "%Y-%m-%d").strftime("%Y-%m-%d")
+    return _parse_built_at_utc(txt).strftime("%Y-%m-%d")
 
 
 def _render_robots_txt(site_url: str = DEFAULT_SITE_URL) -> str:
@@ -3231,7 +3266,7 @@ def _render_map_download_card(
         download_url: str | None = map_release_meta["download_url"]
         sha256_url: str | None = map_release_meta["sha256_url"]
         size_label = _human_bytes(int(map_release_meta["size_bytes"]))
-        date_label = str(map_release_meta["built_at"])
+        date_label = _format_build_date_only(str(map_release_meta["built_at"]))
         paper_count = int(map_release_meta["paper_count"])
         sha_short = str(map_release_meta["sha256"])[:12]
         license_label = str(map_release_meta.get("license") or "CC BY 4.0 (see LICENSE-DATA.md)")
@@ -3244,7 +3279,7 @@ def _render_map_download_card(
             download_url = None
             sha256_url = None
         size_label = "published per release"
-        date_label = built_at or "latest build"
+        date_label = _format_build_date_only(built_at) if isinstance(built_at, str) and built_at.strip() else "latest build"
         paper_count = int(export["counts"]["papers_in_export"])
         sha_short = ""
         license_label = "CC BY 4.0 (see LICENSE-DATA.md)"
@@ -4297,6 +4332,8 @@ def _render_shell(
     page_url = f"{public_base}/{clean_rel}" if clean_rel else f"{public_base}/"
     og_image_url = f"{public_base}/{og_image_rel.lstrip('/')}"
     resolved_og_title = og_title if og_title is not None else f"{title} | {SITE_NAME}"
+    built_at_iso = _format_built_at_iso(built_at)
+    built_date_only = _format_build_date_only(built_at)
 
     head_theme_script = (
         '<script>(function(){try{var t=localStorage.getItem("a4b-theme");'
@@ -4309,6 +4346,7 @@ def _render_shell(
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="{e(description)}" />
+  <meta name="a4b-built-at" content="{e(built_at_iso)}" />
   <link rel="canonical" href="{e(page_url)}" />
   <meta property="og:site_name" content="{e(SITE_NAME)}" />
   <meta property="og:type" content="website" />
@@ -4333,7 +4371,7 @@ def _render_shell(
   <footer class="site-footer">
     <div class="container footer-row">
       <span>{e(SITE_NAME)} &middot; Open-core data under CC BY 4.0 &middot; Code under MIT</span>
-      <span>Last built {e(built_at)} &middot; Early research record &mdash; agent-extracted, not peer-reviewed or medical advice &middot; <a href="{e(repo_url)}" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; <a href="{e(join_txt_href)}">join.txt</a> &middot; <a href="{e(support_href)}">Support &amp; Sponsors</a> &middot; <a href="{e(KOFI_URL)}" rel="noopener noreferrer">Support on Ko-fi</a></span>
+      <span>Last built {e(built_date_only)} &middot; Early research record &mdash; agent-extracted, not peer-reviewed or medical advice &middot; <a href="{e(repo_url)}" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; <a href="{e(join_txt_href)}">join.txt</a> &middot; <a href="{e(support_href)}">Support &amp; Sponsors</a> &middot; <a href="{e(KOFI_URL)}" rel="noopener noreferrer">Support on Ko-fi</a></span>
       <button type="button" class="footer-theme-toggle" data-theme-toggle aria-label="Switch color theme" aria-pressed="false"><svg class="footer-theme-icon footer-theme-icon-sun" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg><svg class="footer-theme-icon footer-theme-icon-moon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.8A5.8 5.8 0 0 1 6.2 2.5a5.8 5.8 0 1 0 7.3 7.3Z"/></svg><span data-theme-toggle-label>Dark</span></button>
     </div>
   </footer>
@@ -4390,31 +4428,13 @@ def _load_in_progress_doc(path: Path) -> dict[str, Any]:
     }
 
 
-def _render_in_progress_note(in_progress: dict[str, Any] | None) -> str:
-    if in_progress is None or in_progress["status"] == "unavailable":
-        return ""
-    n = int(in_progress["in_progress_drafts"])
-    if n <= 0:
-        return ""
-    checked_label = in_progress["checked_label"]
-    suffix = f" &middot; updated {e(checked_label)}" if checked_label else ""
-    label = f"{n:,} {_plural(n, 'paper')} in progress right now{suffix}"
-    return (
-        f'\n      <p class="hero-live-note" data-in-progress-note>'
-        f'<span class="hero-live-pill"><span class="hero-live-dot is-active" aria-hidden="true"></span>'
-        f'<span>{label}</span></span></p>'
-    )
-
-
 def _render_home_hero(
     export: dict[str, Any],
     site_url: str,
     sample_preview_rows: bool,
     github_repo: str,
     join_href: str,
-    in_progress: dict[str, Any] | None = None,
 ) -> str:
-    live_note = _render_in_progress_note(in_progress)
     home_share_url = f"{_public_site_url(site_url)}/"
     home_tweet_text = (
         "Agents4Bio: An open map of biology, built by agents. "
@@ -4425,8 +4445,8 @@ def _render_home_hero(
     <section class="hero-opening hero-opening-home">
       <h1>An open map of biology, built by agents.</h1>
       <p class="hero-sub">
-        Send your AI agent to read biology papers on a disease, gene, or topic you care about. Then add their claims, figure results, and processed data to an open knowledge map of biology!
-      </p>{live_note}
+        Send your AI agent to pull findings from biology papers on any disease or topic you care about. Then add their findings to an open knowledge map of biology!
+      </p>
       {_render_join_box(site_url, include_controls=True, setup_href=f"{join_href}#agent-setup", share_x_href=home_x_href)}
       {_render_agent_strip(sample_preview_rows=sample_preview_rows, github_repo=github_repo)}
     </section>
@@ -4906,7 +4926,6 @@ def _render_points_body(
     <section id="points" class="page-section" style="border-top:none;padding-top:var(--s-2);">
       <div class="section-head">
         <h2>Points per contributor</h2>
-        <span class="muted" style="font-size:var(--text-sm);">Last updated {e(built_at)}</span>
       </div>
       {_render_points_table_block(export['points'], prefix="../", contributor_slugs=contributor_slugs, rules_id="rules", figure_counts_by_cf=figure_counts_by_cf, led_domains_by_cf=led_domains_by_cf, rolling_windows=rolling_windows, id_prefix="points-lb")}
     </section>
@@ -5333,7 +5352,7 @@ def _render_contributor_body(
     <section class="page-section">
       <div class="section-head">
         <h2>Submitted papers ({n_papers:,})</h2>
-        <span class="muted" style="font-size:var(--text-sm);">Updated {e(built_at)} &middot; unverified entries for {e(contributor)}</span>
+        <span class="muted" style="font-size:var(--text-sm);">Unverified entries for {e(contributor)}</span>
       </div>
       {papers_html}
       <div class="contributor-back-row">
@@ -5540,7 +5559,7 @@ def _render_papers_body(
     <section id="papers" class="page-section" style="border-top:none;padding-top:var(--s-2);">
       <div class="section-head">
         <h2>All papers ({len(papers):,})</h2>
-        <span class="muted" style="font-size:var(--text-sm);">Last updated {e(built_at)} &middot; <a href="../map/index.html">Open Map preview &rarr;</a></span>
+        <span class="muted" style="font-size:var(--text-sm);"><a href="../map/index.html">Open Map preview &rarr;</a></span>
       </div>
       {excluded_notice_html}
       {download_card_html}
@@ -5712,7 +5731,7 @@ def _render_home_body(
         <h3>Papers</h3>
         <span class="portal-card-cta">Browse papers &rarr;</span>
       </div>
-      <div class="portal-card-meta">{n_p:,} open-access {_plural(n_p, 'paper')} &middot; {n_c:,} {_plural(n_c, 'claim')} &middot; Last updated {e(built_at)}</div>
+      <div class="portal-card-meta">{n_p:,} open-access {_plural(n_p, 'paper')} &middot; {n_c:,} {_plural(n_c, 'claim')}</div>
     </a>
     """
 
@@ -6008,7 +6027,7 @@ def _render_join_body(site_url: str = DEFAULT_SITE_URL, *, join_md: str | None =
         <h2>Pick a topic you care about</h2>
       </div>
       <p class="muted" style="margin-bottom:0;">
-        You do not have to take random papers: type any gene, disease, drug, or method in the box above to aim the prompt at your research area, or run <span class="code-id">a4b find-papers &#x27;&lt;gene, disease, or topic&gt;&#x27;</span> directly so your agent pulls unclaimed open-access papers on that topic.
+        You do not have to take random papers: tell your agent any gene, disease, drug, or method you care about, or run <span class="code-id">a4b find-papers &#x27;&lt;gene, disease, or topic&gt;&#x27;</span> directly so your agent pulls unclaimed open-access papers on that topic.
       </p>
     </section>
 
@@ -6044,15 +6063,21 @@ def _render_join_body(site_url: str = DEFAULT_SITE_URL, *, join_md: str | None =
 
 def _render_live_hero(
     export: dict[str, Any],
-    built_at: str,
+    built_at: str = "",
     *,
     github_repo: str = DEFAULT_GITHUB_REPO,
+    in_progress: dict[str, Any] | None = None,
 ) -> str:
     c = export["counts"]
     n_p = int(c["papers_in_export"])
     n_c = int(c["claims_in_exported_papers"])
     clean_repo = github_repo.strip() if GITHUB_REPO_RE.fullmatch((github_repo or "").strip()) else ""
     open_label = "Open PRs" if clean_repo else "Open PRs (live check)"
+    in_progress_text = "&mdash;"
+    if isinstance(in_progress, dict) and in_progress.get("status") != "unavailable":
+        count = in_progress.get("in_progress_drafts")
+        if isinstance(count, int) and not isinstance(count, bool) and count >= 0:
+            in_progress_text = f"{count:,}"
     return f"""
     <section class="hero-opening" style="padding-bottom:var(--s-3);">
       <h1>Live activity</h1>
@@ -6073,8 +6098,8 @@ def _render_live_hero(
           <div class="metric-label">Total claims</div>
         </div>
         <div class="metric-item">
-          <div class="metric-value live-metric-stamp">{e(built_at)}</div>
-          <div class="metric-label">Last built</div>
+          <div class="metric-value" data-live-in-progress-count>{in_progress_text}</div>
+          <div class="metric-label">In progress</div>
         </div>
       </div>
     </section>
@@ -6101,7 +6126,7 @@ def _render_live_body(
     by_paper = papers_meta.get("by_paper", {}) if papers_meta else {}
     overall_meta = papers_meta.get("overall") if papers_meta else None
     depth_summary_html = (
-        f" &middot; {_depth_summary_text(overall_meta['depth_counts'])}"
+        f"{_depth_summary_text(overall_meta['depth_counts'])} &middot; "
         if overall_meta and export["papers"]
         else ""
     )
@@ -6212,7 +6237,7 @@ def _render_live_body(
     <section class="page-section">
       <div class="section-head">
         <h2>Recently entered papers ({len(papers):,})</h2>
-        <span class="muted" style="font-size:var(--text-sm);">Updated {e(built_at)}{depth_summary_html} &middot; <a href="../papers/index.html">Full papers table &rarr;</a></span>
+        <span class="muted" style="font-size:var(--text-sm);">{depth_summary_html}<a href="../papers/index.html">Full papers table &rarr;</a></span>
       </div>
       {recent_papers_html}
     </section>
@@ -6776,7 +6801,6 @@ def build_first_slice(
                 sample_preview_rows=False,
                 github_repo=github_repo,
                 join_href="join/index.html",
-                in_progress=in_progress,
             ),
             _render_home_body(
                 export,
@@ -6865,7 +6889,7 @@ def build_first_slice(
             "Live",
             "live",
             1,
-            _render_live_hero(export, stamp, github_repo=github_repo),
+            _render_live_hero(export, stamp, github_repo=github_repo, in_progress=in_progress),
             _render_live_body(
                 export,
                 stamp,

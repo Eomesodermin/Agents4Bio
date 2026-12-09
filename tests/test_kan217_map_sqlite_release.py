@@ -730,7 +730,11 @@ def test_map_and_papers_pages_and_docs_link_sqlite_release(
         assert "https://github.com/Harlan144/Agents4Bio/releases/download/map-latest/a4b_map.sqlite.sha256" in html_txt
         assert "CC BY 4.0" in html_txt
         assert expected_size in html_txt
-        assert meta_doc["built_at"] in html_txt
+        expected_release_date = web_build._format_build_date_only(meta_doc["built_at"])
+        assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", expected_release_date)
+        download_card = html_txt.split('id="map-download"', 1)[1].split("</section>", 1)[0]
+        assert f"built <strong>{expected_release_date}</strong>" in download_card
+        assert meta_doc["built_at"] not in download_card
         assert "1 paper" in html_txt
         assert "sqlite3 a4b_map.sqlite" in html_txt
 
@@ -743,12 +747,21 @@ def test_map_and_papers_pages_and_docs_link_sqlite_release(
 
     # B3: HTML escaping & meta validation mutants in web/build.py
     export_obj = web_build.load_checked_export(exp_dir, REPO_ROOT)
+    hostile_built_at_meta = {
+        **meta_doc,
+        "built_at": '2026-12-05T00:00:00Z<script>alert(1)</script>',
+    }
+    with pytest.raises(ValueError, match="unparseable built_at"):
+        web_build._render_map_download_card(
+            export_obj, "2026-12-05", map_release_meta=hostile_built_at_meta, github_repo="Harlan144/Agents4Bio"
+        )
+
     hostile_meta = {
         **meta_doc,
         "download_url": 'https://example.org/a4b_map.sqlite?a="x"&b=<tag>',
         "sha256_url": 'https://example.org/a4b_map.sqlite.sha256?a="x"&b=<tag>',
-        "built_at": '2026-12-05T00:00:00Z<script>alert(1)</script>',
-        "license": 'CC BY 4.0 "<img src=x>"',
+        "built_at": "2026-12-05T00:00:00Z",
+        "license": 'CC BY 4.0 "<img src=x><script>alert(1)</script>"',
     }
     card_html = web_build._render_map_download_card(
         export_obj, "2026-12-05", map_release_meta=hostile_meta, github_repo="Harlan144/Agents4Bio"

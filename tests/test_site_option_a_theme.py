@@ -261,10 +261,12 @@ def test_five_wording_cleanups_on_built_pages(built_option_a: tuple[Path, Path, 
     wt_html = (site_dir / "walkthrough" / "index.html").read_text(encoding="utf-8")
     join_html = (site_dir / "join" / "index.html").read_text(encoding="utf-8")
 
-    # Cleanup 1: "so far" and "Last updated ..."
+    # Cleanup 1: "so far" and date-only footer build stamp (no redundant "Last updated ..." in body)
     assert "Papers so far (" in home_html
-    assert "Last updated " in home_html
-    assert "Last updated " in points_html
+    assert "Last updated " not in home_html
+    assert "Last updated " not in points_html
+    assert "Last built " in home_html
+    assert "Last built " in points_html
     assert "Papers so far (" in desk_html
 
     # Cleanup 2: no redundant unverified stamps in Home, Map, Points hero subtitles

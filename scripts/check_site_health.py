@@ -1,7 +1,7 @@
 """Daily health check for the live Agents for Biology website and main build.
 
 Stdlib-only script intended to run with ``python -I`` in GitHub Actions or locally.
-Checks live endpoints, verifies the ``Last built`` timestamp freshness, optionally
+Checks live endpoints, verifies the ``a4b-built-at`` meta timestamp freshness, optionally
 compares against a locally built ``_site_dist/index.html``, writes a JSON report,
 and on failure can open or update a single ``site-health`` GitHub issue.
 """
@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime, timezone
+from html.parser import HTMLParser
 import json
 import math
 import os
@@ -32,7 +33,8 @@ MAX_ISSUE_PAGES = 20
 
 REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 NEXT_LINK_RE = re.compile(r'<([^>]+)>;\s*rel="next"')
-LAST_BUILT_RE = re.compile(r"Last built\s+(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}\s+UTC)")
+BUILT_AT_META_NAME = "a4b-built-at"
+BUILT_AT_ISO_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 TITLE_RE = re.compile(r"<title>(.*?)</title>", re.IGNORECASE | re.DOTALL)
 HREF_PAGE_RE = re.compile(r'href="((?:[A-Za-z0-9_-]+/)*(?:index\.html|join\.txt))"')
 
@@ -88,13 +90,39 @@ def _default_fetch_url(url: str, timeout: float) -> tuple[int, str]:
         raise SiteFetchError(f"response from {url} is not valid UTF-8: {exc}") from exc
 
 
+class _BuiltAtMetaParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.contents: list[str | None] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() != "meta":
+            return
+        attr_map = {k.lower(): v for k, v in attrs}
+        if (attr_map.get("name") or "").strip().lower() == BUILT_AT_META_NAME:
+            self.contents.append(attr_map.get("content"))
+
+
 def extract_last_built(html_text: str) -> tuple[str, datetime]:
-    """Extract and parse ``Last built YYYY-MM-DD HH:MM UTC`` from rendered HTML."""
-    match = LAST_BUILT_RE.search(html_text)
-    if not match:
-        raise ValueError("missing 'Last built <YYYY-MM-DD HH:MM UTC>' stamp in homepage HTML")
-    stamp = " ".join(match.group(1).split())
-    built_dt = datetime.strptime(stamp, "%Y-%m-%d %H:%M UTC").replace(tzinfo=timezone.utc)
+    """Extract and parse ``<meta name="a4b-built-at" content="YYYY-MM-DDTHH:MM:SSZ">`` from HTML."""
+    parser = _BuiltAtMetaParser()
+    parser.feed(html_text)
+    parser.close()
+    if not parser.contents:
+        raise ValueError(
+            'missing \'<meta name="a4b-built-at" content="YYYY-MM-DDTHH:MM:SSZ">\' tag in homepage HTML'
+        )
+    if len(parser.contents) > 1:
+        raise ValueError(
+            f'multiple \'<meta name="a4b-built-at">\' tags ({len(parser.contents)}) found in homepage HTML'
+        )
+    raw = parser.contents[0]
+    stamp = raw.strip() if isinstance(raw, str) else ""
+    if not BUILT_AT_ISO_RE.fullmatch(stamp):
+        raise ValueError(
+            f'malformed \'<meta name="a4b-built-at">\' content {raw!r}; expected YYYY-MM-DDTHH:MM:SSZ'
+        )
+    built_dt = datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
     return stamp, built_dt
 
 
@@ -260,7 +288,7 @@ def check_site_health(
                         errors.append(
                             f"live homepage title {live_title!r} does not match built index title {built_title!r}"
                         )
-                    if not missing and (not built_title or live_title == built_title):
+                    if built_report["built_at"] is not None and not missing and (not built_title or live_title == built_title):
                         built_report["ok"] = True
 
     return {
@@ -406,7 +434,7 @@ def format_health_issue_body(
     lines.append(f"- **Checked at:** `{report.get('checked_at', 'unknown')}`")
     if report.get("live_built_at"):
         lines.append(
-            f"- **Live `Last built` stamp:** `{report['live_built_at']}` "
+            f"- **Live build timestamp (`a4b-built-at`):** `{report['live_built_at']}` "
             f"(age: `{report.get('age_hours')}h`, max: `{report.get('max_age_hours')}h`)"
         )
 
@@ -513,7 +541,7 @@ def main(argv: list[str] | None = None) -> int:
         "--max-age-hours",
         type=float,
         default=DEFAULT_MAX_AGE_HOURS,
-        help=f"Maximum allowed age of 'Last built' stamp in hours (default: {DEFAULT_MAX_AGE_HOURS}).",
+        help=f"Maximum allowed age of build timestamp in hours (default: {DEFAULT_MAX_AGE_HOURS}).",
     )
     parser.add_argument(
         "--timeout",

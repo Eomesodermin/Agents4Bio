@@ -394,8 +394,9 @@ def test_render_claims_map_body_uses_only_registry_node_labels_and_escapes_html(
 
 def test_coding_agent_copy_drops_chatgpt_and_states_setup_requirements() -> None:
     join_box = web_build._render_join_box("https://agents4bio.com", setup_href="join/index.html#agent-setup")
-    expected = "Paste into a coding agent (Claude Code, Codex, Cursor, Antigravity). One-time setup (WSL2 on Windows)."
+    expected = "Paste into a coding agent (Claude Code, Codex, Cursor, Antigravity)."
     assert expected in join_box
+    assert "One-time setup (WSL2 on Windows)" not in join_box
     assert "ChatGPT" not in join_box
     assert "~5 min" not in join_box
 
