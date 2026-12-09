@@ -1,0 +1,1445 @@
+schema_version: "0.3"
+paper_id: PMC5822408
+claims:
+- claim_id: PMC5822408.c01
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of NK cells among PBMCs
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: decrease
+  context_id: ctx_human_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 7
+      unit: days after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1d
+    quote: We found the frequency and number of NK cells, CD56+ CD127+ ILC1s and γδ T cells were reduced at 7 days p.i., compared to day 0 (Figures 1d and e).
+- claim_id: PMC5822408.c02
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: cell number of NK cells in blood
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: decrease
+  context_id: ctx_human_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 7
+      unit: days after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1e
+    quote: We found the frequency and number of NK cells, CD56+ CD127+ ILC1s and γδ T cells were reduced at 7 days p.i., compared to day 0 (Figures 1d and e).
+- claim_id: PMC5822408.c03
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of CD56+ CD127+ ILC1s among PBMCs
+    measures:
+      kind: cell_type
+      id: CL:0001067
+      label: ILC1s
+  direction: decrease
+  context_id: ctx_human_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 7
+      unit: days after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1d
+    quote: We found the frequency and number of NK cells, CD56+ CD127+ ILC1s and γδ T cells were reduced at 7 days p.i., compared to day 0 (Figures 1d and e).
+- claim_id: PMC5822408.c04
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: cell number of CD56+ CD127+ ILC1s in blood
+    measures:
+      kind: cell_type
+      id: CL:0001067
+      label: ILC1s
+  direction: decrease
+  context_id: ctx_human_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 7
+      unit: days after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1e
+    quote: We found the frequency and number of NK cells, CD56+ CD127+ ILC1s and γδ T cells were reduced at 7 days p.i., compared to day 0 (Figures 1d and e).
+- claim_id: PMC5822408.c05
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of gamma-delta T cells among PBMCs
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cells
+  direction: decrease
+  context_id: ctx_human_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 7
+      unit: days after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1d
+    quote: We found the frequency and number of NK cells, CD56+ CD127+ ILC1s and γδ T cells were reduced at 7 days p.i., compared to day 0 (Figures 1d and e).
+- claim_id: PMC5822408.c06
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: cell number of gamma-delta T cells in blood
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cells
+  direction: decrease
+  context_id: ctx_human_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 7
+      unit: days after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1e
+    quote: We found the frequency and number of NK cells, CD56+ CD127+ ILC1s and γδ T cells were reduced at 7 days p.i., compared to day 0 (Figures 1d and e).
+- claim_id: PMC5822408.c07
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of IFN-gamma-producing invariant natural killer T cells
+    measures:
+      kind: cell_type
+      id: CL:0000814
+      label: invariant natural killer T cells
+  direction: decrease
+  context_id: ctx_human_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 7
+      unit: days after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1f
+    quote: NK cells and all innate‐like T‐cell populations produced IFNγ upon PMA + ionomycin restimulation; however, only the frequency of IFNγ+ iNKT, γδ T and MAIT cells was significantly reduced at day 7, compared to day 0 (Figure 1f).
+- claim_id: PMC5822408.c08
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of IFN-gamma-producing gamma-delta T cells
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cells
+  direction: decrease
+  context_id: ctx_human_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 7
+      unit: days after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1f
+    quote: NK cells and all innate‐like T‐cell populations produced IFNγ upon PMA + ionomycin restimulation; however, only the frequency of IFNγ+ iNKT, γδ T and MAIT cells was significantly reduced at day 7, compared to day 0 (Figure 1f).
+- claim_id: PMC5822408.c09
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of IFN-gamma-producing mucosal-associated invariant T cells
+    measures:
+      kind: cell_type
+      id: CL:0000940
+      label: mucosal-associated invariant T cells
+  direction: decrease
+  context_id: ctx_human_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 7
+      unit: days after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1f
+    quote: NK cells and all innate‐like T‐cell populations produced IFNγ upon PMA + ionomycin restimulation; however, only the frequency of IFNγ+ iNKT, γδ T and MAIT cells was significantly reduced at day 7, compared to day 0 (Figure 1f).
+- claim_id: PMC5822408.c10
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+  predicate: no_effect_on
+  object:
+    kind: other
+    label: the other IFN-gamma-producing subsets of Figure 1f
+    description: IFN-gamma-producing NK cells, CD56-negative CD127-positive ILC1s and CD56-positive CD127-positive ILC1s, the subsets of this panel whose frequency the authors do not report as reduced
+  direction: 'null'
+  context_id: ctx_human_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 7
+      unit: days after infection
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e01
+  notes: Written as one null for the remaining subsets of the panel, as the sentence says only three of them fell.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1f
+    quote: NK cells and all innate‐like T‐cell populations produced IFNγ upon PMA + ionomycin restimulation; however, only the frequency of IFNγ+ iNKT, γδ T and MAIT cells was significantly reduced at day 7, compared to day 0 (Figure 1f).
+- claim_id: PMC5822408.c11
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: white blood cell count
+  direction: 'null'
+  context_id: ctx_human_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 7
+      unit: days after infection
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1c
+    quote: The white blood cell count (WBC) in volunteers was not significantly different between days 0 and 7 p.i.
+- claim_id: PMC5822408.c12
+  subject:
+    kind: measured_outcome
+    label: area under the curve of the blood parasitaemia curve
+    measures:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: frequency and cell number of ILC and innate-like T cell subsets
+  direction: 'null'
+  context_id: ctx_human_blood
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e01
+  - PMC5822408.e03
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: above
+  notes: The authors give this result without showing the data.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1a
+    quote: However, no significant relationships were found for any ILC or innate‐like T cells (P > 0.05 for all cell subsets; data not shown).
+  comparison:
+    type: continuous
+- claim_id: PMC5822408.c13
+  subject:
+    kind: measured_outcome
+    label: frequency and cell number of ILC and innate-like T cell subsets
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: parasite multiplication rate
+    measures:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+  direction: 'null'
+  context_id: ctx_human_blood
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e01
+  - PMC5822408.e03
+  notes: The authors give this result without showing the data.
+  rests_on: text
+  locator:
+    section: Results
+    quote: Similar results were obtained when the parasite multiplication rate (PMR) over time in each volunteer was plotted against corresponding ILC or innate‐like T‐cell frequencies or cell number.
+  comparison:
+    type: continuous
+- claim_id: PMC5822408.c14
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of CD56-negative CD127-positive ILC1s in blood
+    measures:
+      kind: cell_type
+      id: CL:0001067
+      label: ILC1s
+  direction: increase
+  context_id: ctx_human_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 14
+      unit: days after infection
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e04
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Read from the table; the footnote marks this value as below the significance threshold.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+- claim_id: PMC5822408.c15
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cell number of CD56-negative CD127-positive ILC1s in blood
+    measures:
+      kind: cell_type
+      id: CL:0001067
+      label: ILC1s
+  direction: increase
+  context_id: ctx_human_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 14
+      unit: days after infection
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e04
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Read from the table; the footnote marks this value as below the significance threshold.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+- claim_id: PMC5822408.c16
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of ILC2s in blood
+    measures:
+      kind: cell_type
+      id: CL:0001069
+      label: ILC2s
+  direction: increase
+  context_id: ctx_human_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 14
+      unit: days after infection
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e04
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Read from the table; the footnote marks this value as below the significance threshold.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+- claim_id: PMC5822408.c17
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cell number of ILC2s in blood
+    measures:
+      kind: cell_type
+      id: CL:0001069
+      label: ILC2s
+  direction: increase
+  context_id: ctx_human_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 14
+      unit: days after infection
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e04
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Read from the table; the footnote marks this value as below the significance threshold.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+- claim_id: PMC5822408.c18
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of ILC3s in blood
+    measures:
+      kind: cell_type
+      id: CL:0001071
+      label: ILC3s
+  direction: increase
+  context_id: ctx_human_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 14
+      unit: days after infection
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e04
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Read from the table; the footnote marks this value as below the significance threshold.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+- claim_id: PMC5822408.c19
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: cell number of invariant natural killer T cells in blood
+    measures:
+      kind: cell_type
+      id: CL:0000814
+      label: invariant natural killer T cells
+  direction: decrease
+  context_id: ctx_human_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 14
+      unit: days after infection
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e04
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Read from the table; the footnote marks this value as below the significance threshold.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+- claim_id: PMC5822408.c20
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of gamma-delta T cells in blood
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cells
+  direction: increase
+  context_id: ctx_human_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 14
+      unit: days after infection
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e04
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Read from the table; the footnote marks this value as below the significance threshold.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+- claim_id: PMC5822408.c21
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cell number of gamma-delta T cells in blood
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cells
+  direction: increase
+  context_id: ctx_human_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 14
+      unit: days after infection
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e04
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Read from the table; the footnote marks this value as below the significance threshold.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+- claim_id: PMC5822408.c22
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of IFN-gamma-producing CD56-negative CD127-positive ILC1s in blood
+    measures:
+      kind: cell_type
+      id: CL:0001067
+      label: ILC1s
+  direction: increase
+  context_id: ctx_human_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 14
+      unit: days after infection
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e04
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Read from the table; the footnote marks this value as below the significance threshold.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+- claim_id: PMC5822408.c23
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of IFN-gamma-producing gamma-delta T cells in blood
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cells
+  direction: increase
+  context_id: ctx_human_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 14
+      unit: days after infection
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e04
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Read from the table; the footnote marks this value as below the significance threshold.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+- claim_id: PMC5822408.c24
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cell number of IFN-gamma-producing gamma-delta T cells in blood
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cells
+  direction: increase
+  context_id: ctx_human_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 14
+      unit: days after infection
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e04
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Read from the table; the footnote marks this value as below the significance threshold.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+- claim_id: PMC5822408.c25
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+  predicate: no_effect_on
+  object:
+    kind: other
+    label: the Table 1 rows whose frequency did not change by day 14
+    description: CD56-positive CD127-positive ILC1s, NK cells, invariant natural killer T cells, mucosal-associated invariant T cells, IFN-gamma-producing CD56-positive CD127-positive ILC1s, IL-13-producing ILC2s, IL-22-producing ILC3s, IFN-gamma-producing NK cells, IFN-gamma-producing invariant natural killer T cells and IFN-gamma-producing mucosal-associated invariant T cells, as frequencies
+  direction: 'null'
+  context_id: ctx_human_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 14
+      unit: days after infection
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e04
+  notes: One null for the rows of this table the footnote does not mark.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+- claim_id: PMC5822408.c26
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+  predicate: no_effect_on
+  object:
+    kind: other
+    label: the Table 1 rows whose cell number did not change by day 14
+    description: CD56-positive CD127-positive ILC1s, ILC3s, NK cells, mucosal-associated invariant T cells, IFN-gamma-producing CD56-negative CD127-positive ILC1s, IFN-gamma-producing CD56-positive CD127-positive ILC1s, IL-13-producing ILC2s, IL-22-producing ILC3s, IFN-gamma-producing NK cells, IFN-gamma-producing invariant natural killer T cells and IFN-gamma-producing mucosal-associated invariant T cells, as cell numbers
+  direction: 'null'
+  context_id: ctx_human_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: the same volunteers before infection
+    time:
+      value: 14
+      unit: days after infection
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e04
+  notes: One null for the rows of this table the footnote does not mark.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 1
+- claim_id: PMC5822408.c27
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium chabaudi chabaudi AS
+    detail: intravenous inoculation of 100 000 parasitised red blood cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of liver ILC1s
+    measures:
+      kind: cell_type
+      id: CL:0001067
+      label: ILC1s
+  direction: decrease
+  context_id: ctx_mouse_liver
+  comparison:
+    type: two_group
+    comparator:
+      label: naive uninfected mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2c
+    quote: We found a decrease in the frequency and number of liver (Figure 2c) and spleen ILC1s (Figure 2d) 5 days p.i.
+- claim_id: PMC5822408.c28
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium chabaudi chabaudi AS
+    detail: intravenous inoculation of 100 000 parasitised red blood cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of splenic ILC1s
+    measures:
+      kind: cell_type
+      id: CL:0001067
+      label: ILC1s
+  direction: decrease
+  context_id: ctx_mouse_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: naive uninfected mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2d
+    quote: We found a decrease in the frequency and number of liver (Figure 2c) and spleen ILC1s (Figure 2d) 5 days p.i.
+- claim_id: PMC5822408.c29
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium chabaudi chabaudi AS
+    detail: intravenous inoculation of 100 000 parasitised red blood cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: cell number of liver ILC1s
+    measures:
+      kind: cell_type
+      id: CL:0001067
+      label: ILC1s
+  direction: decrease
+  context_id: ctx_mouse_liver
+  comparison:
+    type: two_group
+    comparator:
+      label: naive uninfected mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e05
+  notes: The authors state the direction and say the difference in cell number was not significant.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2c
+    quote: We found a decrease in the frequency and number of liver (Figure 2c) and spleen ILC1s (Figure 2d) 5 days p.i.
+- claim_id: PMC5822408.c30
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium chabaudi chabaudi AS
+    detail: intravenous inoculation of 100 000 parasitised red blood cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: cell number of splenic ILC1s
+    measures:
+      kind: cell_type
+      id: CL:0001067
+      label: ILC1s
+  direction: decrease
+  context_id: ctx_mouse_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: naive uninfected mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e06
+  notes: The authors state the direction and say the difference in cell number was not significant.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2d
+    quote: We found a decrease in the frequency and number of liver (Figure 2c) and spleen ILC1s (Figure 2d) 5 days p.i.
+- claim_id: PMC5822408.c31
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium chabaudi chabaudi AS
+    detail: intravenous inoculation of 100 000 parasitised red blood cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cell number of liver conventional NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: increase
+  context_id: ctx_mouse_liver
+  comparison:
+    type: two_group
+    comparator:
+      label: naive uninfected mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2e
+    quote: In contrast, liver cNK cells (NK1.1+ NKp46+ CD49a− DX5+) increased in cell number over this same time period (Figure 2e).
+- claim_id: PMC5822408.c32
+  subject:
+    kind: protein
+    label: active Caspase-3 and Caspase-7
+  predicate: occurs_in
+  object:
+    kind: cell_type
+    id: CL:0001067
+    label: liver ILC1s
+  direction: present
+  context_id: ctx_mouse_liver
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e07
+  reported_stats:
+    proportion: 0.2
+    approximate: true
+  notes: A proportion the authors give for uninfected mice, stated as approximate.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3b
+    quote: Flow cytometry analysis revealed approximately 20% of liver ILC1s expressing Caspase‐3/7 in naïve C57BL/6 mice (Figure 3b).
+- claim_id: PMC5822408.c33
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium chabaudi chabaudi AS
+    detail: intravenous inoculation of 100 000 parasitised red blood cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of Caspase-3/7-expressing liver ILC1s
+    measures:
+      kind: cell_type
+      id: CL:0001067
+      label: ILC1s
+  direction: increase
+  context_id: ctx_mouse_liver
+  comparison:
+    type: two_group
+    comparator:
+      label: naive uninfected mice
+    time:
+      value: 2
+      unit: days after infection
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3b
+    quote: Following PcAS infection, the frequency of Caspase‐3/7‐expressing ILC1s increased further at 2 days p.i., compared to naïve cells.
+- claim_id: PMC5822408.c34
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium chabaudi chabaudi AS
+    detail: intravenous inoculation of 100 000 parasitised red blood cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of CD49a+ DX5+ double-positive cells in the liver
+    measures:
+      kind: cell_type
+      label: CD49a+ DX5+ double-positive NK1.1+ NKp46+ cells
+  direction: increase
+  context_id: ctx_mouse_liver
+  comparison:
+    type: two_group
+    comparator:
+      label: naive uninfected mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4c
+    quote: This population was readily detected 5 days p.i.
+- claim_id: PMC5822408.c35
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium chabaudi chabaudi AS
+    detail: intravenous inoculation of 100 000 parasitised red blood cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of CD49a+ DX5+ double-positive cells in the liver
+    measures:
+      kind: cell_type
+      label: CD49a+ DX5+ double-positive NK1.1+ NKp46+ cells
+  direction: decrease
+  context_id: ctx_mouse_liver
+  comparison:
+    type: two_group
+    comparator:
+      label: the same mice at 14 days after infection
+    time:
+      value: 28
+      unit: days after infection
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4c
+    quote: This CD49a+ DX5+ double‐positive population was detected at lower frequencies at 28 days p.i.
+- claim_id: PMC5822408.c36
+  subject:
+    kind: protein
+    id: ENSMUSG00000026581
+    label: CD62L
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: CD49a+ DX5+ double-positive NK1.1+ NKp46+ cells
+  direction: present
+  context_id: ctx_mouse_liver
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e08
+  notes: The authors describe the level as intermediate between the two parent populations.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4d
+    quote: Interestingly, the CD49a+ DX5+ double‐positive population expressed the cNK cell marker CD62L and the ILC1 marker TNF‐related apoptosis‐inducing ligand (TRAIL) at intermediate levels (Figure 4d), suggesting they may represent a transitionary population between cNK cells and ILC1s.
+- claim_id: PMC5822408.c37
+  subject:
+    kind: protein
+    id: ENSMUSG00000039304
+    label: TRAIL
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: CD49a+ DX5+ double-positive NK1.1+ NKp46+ cells
+  direction: present
+  context_id: ctx_mouse_liver
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e08
+  notes: The authors describe the level as intermediate between the two parent populations.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4d
+    quote: Interestingly, the CD49a+ DX5+ double‐positive population expressed the cNK cell marker CD62L and the ILC1 marker TNF‐related apoptosis‐inducing ligand (TRAIL) at intermediate levels (Figure 4d), suggesting they may represent a transitionary population between cNK cells and ILC1s.
+- claim_id: PMC5822408.c38
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031304
+      label: Il2rg
+    detail: Rag2-deficient mice that also lack the common gamma chain, compared with mice lacking Rag1 alone
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: time to peak blood parasitaemia
+    measures:
+      kind: organism
+      label: Plasmodium chabaudi chabaudi AS
+  direction: increase
+  context_id: ctx_rag2gc
+  comparison:
+    type: two_group
+    comparator:
+      label: Rag1-deficient mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e09
+  - PMC5822408.e10
+  notes: The two strains differ in more than the common gamma chain, so the entry names the perturbation the authors reason about.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5a
+    quote: We next investigated the role of ILC1s during Plasmodium infection, given their transcriptional and functional resemblance to Th1 cells,1, 6 and previous reports indicating important roles for NK cells during PcAS infection.25 WT, Rag1 −/− and Rag2 −/− γ c −/− mice were infected with PcAS, which caused a nonlethal, chronic infection in control WT mice.33 Unexpectedly, immunodeficient Rag2 −/− γ c −/− mice (deficient in all lymphocytes) had a delayed peak parasitaemia, compared to Rag1 −/− mice that were only deficient in B and T cells (Figure 5a).
+- claim_id: PMC5822408.c39
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000038612
+      label: Mcl1
+    detail: deleted in NKp46-expressing cells, which removes mature NK cells and ILC1s
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: blood parasitaemia
+    measures:
+      kind: organism
+      label: Plasmodium chabaudi chabaudi AS
+  direction: 'null'
+  context_id: ctx_mcl1
+  comparison:
+    type: two_group
+    comparator:
+      label: Ncr1-iCre control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5b
+    quote: Surprisingly, these mice were able to control parasite growth and had similar blood parasitaemia to Ncr1‐iCre +/− control mice (Figure 5b).
+- claim_id: PMC5822408.c40
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000032440
+      label: Tgfbr2
+    detail: deleted in NKp46-expressing cells, which lowers ILC1 numbers
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: blood parasitaemia
+    measures:
+      kind: organism
+      label: Plasmodium chabaudi chabaudi AS
+  direction: 'null'
+  context_id: ctx_tgfbr2
+  comparison:
+    type: two_group
+    comparator:
+      label: Ncr1-iCre YFP-positive control mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5c
+    quote: These mice lack Tgfbr2 gene expression in NKp46‐positive cells and have significantly reduced ILC1 numbers.6 Despite this, these mice were still able to control parasite growth as efficiently as control animals (Figure 5c).
+- claim_id: PMC5822408.c41
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-NK1.1 monoclonal antibody (clone PK136)
+      description: an antibody that depletes conventional NK cells and ILC1s
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: blood parasitaemia
+    measures:
+      kind: organism
+      label: Plasmodium chabaudi chabaudi AS
+  direction: 'null'
+  context_id: ctx_mouse_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: mice given control immunoglobulin
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e13
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5d
+    quote: First, we treated mice with α‐NK1.1 mAb (depletes cNK cell and ILC1s) and found no effect on the ability to control parasite growth, compared with control mice (Figure 5d).
+- claim_id: PMC5822408.c42
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: diphtheria toxin
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: blood parasitaemia
+    measures:
+      kind: organism
+      label: Plasmodium chabaudi chabaudi AS
+  direction: 'null'
+  context_id: ctx_idtr
+  comparison:
+    type: two_group
+    comparator:
+      label: control-treated mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5822408.e14
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5e
+    quote: Second, we used diphtheria toxin (DT) to deplete cNK cells and ILC1s in Ncr1‐iCre x iDTR mice and again found no change in the ability of mice to control infection, relative to control‐treated animals (Figure 5e).

@@ -1,0 +1,471 @@
+schema_version: "0.3"
+paper_id: PMC5822408
+models:
+- model_id: m_rag1
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000061311
+      label: Rag1
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_rag2gc
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000032864
+      label: Rag2
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031304
+      label: Il2rg
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_mcl1
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000038612
+      label: Mcl1
+  delivery:
+    mode: conditional
+    driver:
+      label: Ncr1-iCre, active in NKp46-expressing cells
+      cell_type:
+      - kind: cell_type
+        id: CL:0000623
+        label: NK cells
+  models_disease: []
+- model_id: m_tgfbr2
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000032440
+      label: Tgfbr2
+  delivery:
+    mode: conditional
+    driver:
+      label: Ncr1-iCre, active in NKp46-expressing cells
+      cell_type:
+      - kind: cell_type
+        id: CL:0000623
+        label: NK cells
+  models_disease: []
+- model_id: m_idtr
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: overexpression
+    entity:
+      kind: gene
+      label: iDTR
+    detail: an inducible diphtheria toxin receptor transgene, so that diphtheria toxin kills the cells that express it
+  delivery:
+    mode: conditional
+    driver:
+      label: Ncr1-iCre, active in NKp46-expressing cells
+      cell_type:
+      - kind: cell_type
+        id: CL:0000623
+        label: NK cells
+  models_disease: []
+contexts:
+- context_id: ctx_human_blood
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adults aged 18 to 55
+  disease_state:
+    kind: disease
+    id: MONDO:0005920
+    label: Plasmodium falciparum malaria
+- context_id: ctx_mouse_liver
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002107
+    label: liver
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 8 to 12 weeks old
+  disease_state:
+    kind: disease
+    id: MONDO:0005136
+    label: malaria
+- context_id: ctx_mouse_spleen
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 8 to 12 weeks old
+  disease_state:
+    kind: disease
+    id: MONDO:0005136
+    label: malaria
+- context_id: ctx_mouse_blood
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 8 to 12 weeks old
+  disease_state:
+    kind: disease
+    id: MONDO:0005136
+    label: malaria
+- context_id: ctx_rag1
+  taxon: NCBITaxon:10090
+  model_id: m_rag1
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 8 to 12 weeks old
+  disease_state:
+    kind: disease
+    id: MONDO:0005136
+    label: malaria
+- context_id: ctx_rag2gc
+  taxon: NCBITaxon:10090
+  model_id: m_rag2gc
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 8 to 12 weeks old
+  disease_state:
+    kind: disease
+    id: MONDO:0005136
+    label: malaria
+- context_id: ctx_mcl1
+  taxon: NCBITaxon:10090
+  model_id: m_mcl1
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 8 to 12 weeks old
+  disease_state:
+    kind: disease
+    id: MONDO:0005136
+    label: malaria
+- context_id: ctx_tgfbr2
+  taxon: NCBITaxon:10090
+  model_id: m_tgfbr2
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 8 to 12 weeks old
+  disease_state:
+    kind: disease
+    id: MONDO:0005136
+    label: malaria
+- context_id: ctx_idtr
+  taxon: NCBITaxon:10090
+  model_id: m_idtr
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 8 to 12 weeks old
+  disease_state:
+    kind: disease
+    id: MONDO:0005136
+    label: malaria
+experiments:
+- experiment_id: PMC5822408.e01
+  locator: Figure 1d, Figure 1e, Figure 1f
+  assay: OBI:0000916
+  design: non_randomised_intervention
+  context_id: ctx_human_blood
+  variable:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+    delivery:
+      mode: systemic
+  reported_n: 8 to 14
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5822408.e02
+  locator: Figure 1c
+  assay: UNRESOLVED:white blood cell count
+  design: non_randomised_intervention
+  context_id: ctx_human_blood
+  variable:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+    delivery:
+      mode: systemic
+  reported_n: 8 to 14
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5822408.e03
+  locator: Figure 1a
+  assay: UNRESOLVED:blood parasitaemia measurement by quantitative PCR
+  design: non_randomised_intervention
+  context_id: ctx_human_blood
+  variable:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+    delivery:
+      mode: systemic
+  reported_n: 8 to 14
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5822408.e04
+  locator: Table 1
+  assay: OBI:0000916
+  design: non_randomised_intervention
+  context_id: ctx_human_blood
+  variable:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    detail: intravenous inoculation of 1800 parasitised red blood cells in a controlled human malaria infection
+    delivery:
+      mode: systemic
+  reported_n: 6
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5822408.e05
+  locator: Figure 2c, Figure 2e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_liver
+  variable:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium chabaudi chabaudi AS
+    detail: intravenous inoculation of 100 000 parasitised red blood cells
+    delivery:
+      mode: systemic
+  reported_n: at least 4
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5822408.e06
+  locator: Figure 2d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_spleen
+  variable:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium chabaudi chabaudi AS
+    detail: intravenous inoculation of 100 000 parasitised red blood cells
+    delivery:
+      mode: systemic
+  reported_n: at least 4
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5822408.e07
+  locator: Figure 3b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_liver
+  variable:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium chabaudi chabaudi AS
+    detail: intravenous inoculation of 100 000 parasitised red blood cells
+    delivery:
+      mode: systemic
+  reported_n: 3 to 4
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5822408.e08
+  locator: Figure 4a, Figure 4c, Figure 4d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_liver
+  variable:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium chabaudi chabaudi AS
+    detail: intravenous inoculation of 100 000 parasitised red blood cells
+    delivery:
+      mode: systemic
+  reported_n: at least 4
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5822408.e09
+  locator: Figure 5a
+  assay: UNRESOLVED:blood parasitaemia measurement by flow cytometry
+  design: controlled_laboratory_experiment
+  context_id: ctx_rag2gc
+  variable:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium chabaudi chabaudi AS
+    detail: intravenous inoculation of 100 000 parasitised red blood cells
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5822408.e10
+  locator: Figure 5a
+  assay: UNRESOLVED:blood parasitaemia measurement by flow cytometry
+  design: controlled_laboratory_experiment
+  context_id: ctx_rag1
+  variable:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium chabaudi chabaudi AS
+    detail: intravenous inoculation of 100 000 parasitised red blood cells
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5822408.e11
+  locator: Figure 5b
+  assay: UNRESOLVED:blood parasitaemia measurement by flow cytometry
+  design: controlled_laboratory_experiment
+  context_id: ctx_mcl1
+  variable:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium chabaudi chabaudi AS
+    detail: intravenous inoculation of 100 000 parasitised red blood cells
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5822408.e12
+  locator: Figure 5c
+  assay: UNRESOLVED:blood parasitaemia measurement by flow cytometry
+  design: controlled_laboratory_experiment
+  context_id: ctx_tgfbr2
+  variable:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium chabaudi chabaudi AS
+    detail: intravenous inoculation of 100 000 parasitised red blood cells
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5822408.e13
+  locator: Figure 5d
+  assay: UNRESOLVED:blood parasitaemia measurement by flow cytometry
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_blood
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-NK1.1 monoclonal antibody (clone PK136)
+      description: an antibody that depletes conventional NK cells and ILC1s
+    dose:
+      value: 1
+      unit: mg per mouse
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5822408.e14
+  locator: Figure 5e
+  assay: UNRESOLVED:blood parasitaemia measurement by flow cytometry
+  design: controlled_laboratory_experiment
+  context_id: ctx_idtr
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: diphtheria toxin
+    dose:
+      value: 8
+      unit: ng per g body weight
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
