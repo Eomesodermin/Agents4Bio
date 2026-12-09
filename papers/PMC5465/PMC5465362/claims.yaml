@@ -1,0 +1,3831 @@
+schema_version: '0.3'
+paper_id: PMC5465362
+claims:
+- claim_id: PMC5465362.c01
+  subject:
+    kind: protein
+    id: ENSMUSG00000040899
+    label: CCR6
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000798
+    label: IL-17A-marked gamma-delta T cells
+  direction: present
+  context_id: ctx_yfp_sln_dermis
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1a
+    quote: "γδT17 cells in these compartments constitutively co-expressed CCR2 and CCR6 (Fig."
+- claim_id: PMC5465362.c02
+  subject:
+    kind: protein
+    id: ENSMUSG00000049103
+    label: CCR2
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000798
+    label: IL-17A-marked gamma-delta T cells
+  direction: present
+  context_id: ctx_yfp_sln_dermis
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1a
+    quote: "γδT17 cells in these compartments constitutively co-expressed CCR2 and CCR6 (Fig."
+- claim_id: PMC5465362.c03
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSMUSG00000026166
+      label: CCL20
+    dose:
+      min: 0.1
+      max: 3
+      unit: nM
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: chemotaxis index of gamma-delta T17 cells across a transwell filter
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: increase
+  context_id: ctx_yfp_spleen_ex
+  comparison:
+    type: dose_response
+    comparator:
+      label: the same cells facing a chemokine-free lower chamber
+    dose:
+      min: 0.1
+      max: 3
+      unit: nM
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1b
+    quote: "and both receptors were functional as determined by ex vivo chemotaxis (Fig."
+- claim_id: PMC5465362.c04
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSMUSG00000035385
+      label: CCL2
+    dose:
+      min: 0.03
+      max: 1
+      unit: nM
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: chemotaxis index of gamma-delta T17 cells across a transwell filter
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: increase
+  context_id: ctx_yfp_spleen_ex
+  comparison:
+    type: dose_response
+    comparator:
+      label: the same cells facing a chemokine-free lower chamber
+    dose:
+      min: 0.03
+      max: 1
+      unit: nM
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1b
+    quote: "and both receptors were functional as determined by ex vivo chemotaxis (Fig."
+- claim_id: PMC5465362.c05
+  subject:
+    kind: protein
+    id: ENSMUSG00000040899
+    label: CCR6
+  predicate: differs_between
+  object:
+    kind: other
+    label: gamma-delta T17 cells of lung and gut-associated tissues
+    description: IL-17A-marked gamma-delta T cells recovered from lung, Peyer's patches and small intestinal lamina propria of naive mice
+  direction: decrease
+  context_id: ctx_yfp_organs
+  comparison:
+    type: two_group
+    comparator:
+      label: gamma-delta T17 cells of thymus and of lymphoid organs
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e04
+  rests_on: both
+  notes: The panel gives one representative frequency per organ and no test.
+  locator:
+    section: Results
+    figure_or_table: Figure 1c
+    quote: "While thymic and most lymphoid γδT17 cells uniformly expressed both CCR6 and CCR2, populations of γδT17 cells lacking CCR6 expression (CCR6−CCR2+) were prominent in lung and gut-associated tissues (Fig."
+- claim_id: PMC5465362.c06
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: immunization for experimental autoimmune encephalomyelitis
+    detail: MOG35-55 in complete Freund's adjuvant with pertussis toxin
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: surface CCR6 on splenic gamma-delta T17 cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000040899
+      label: CCR6
+  direction: decrease
+  context_id: ctx_yfp_eae_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: unimmunized mice
+    time:
+      label: disease onset and peak disease
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1d
+    quote: "activation of sLN and spleen γδT17 cells in vivo during EAE resulted in downregulation of CCR6 expression compared to unimmunized mice (Fig."
+- claim_id: PMC5465362.c07
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: immunization for experimental autoimmune encephalomyelitis
+    detail: MOG35-55 in complete Freund's adjuvant with pertussis toxin
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: surface CCR6 on gamma-delta T17 cells of the inguinal lymph node
+    measures:
+      kind: protein
+      id: ENSMUSG00000040899
+      label: CCR6
+  direction: decrease
+  context_id: ctx_yfp_eae_iln
+  comparison:
+    type: two_group
+    comparator:
+      label: unimmunized mice
+    time:
+      label: disease onset and peak disease
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1d
+    quote: "activation of sLN and spleen γδT17 cells in vivo during EAE resulted in downregulation of CCR6 expression compared to unimmunized mice (Fig."
+- claim_id: PMC5465362.c08
+  subject:
+    kind: protein
+    id: ENSMUSG00000040899
+    label: CCR6
+  predicate: differs_between
+  object:
+    kind: other
+    label: gamma-delta T17 cells that had entered the central nervous system
+    description: IL-17A-marked gamma-delta T cells recovered from the central nervous system at onset and at peak of experimental autoimmune encephalomyelitis
+  direction: decrease
+  context_id: ctx_yfp_eae_cns
+  comparison:
+    type: two_group
+    comparator:
+      label: gamma-delta T17 cells of the inguinal lymph node of unimmunized mice
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e07
+  rests_on: both
+  notes: The sentence names no comparator, so the lymph node of unimmunized mice, which the same panel plots, was supplied as one.
+  locator:
+    section: Results
+    figure_or_table: Figure 1d
+    quote: "CNS-infiltrating γδT17 cells were also largely CCR6−."
+- claim_id: PMC5465362.c09
+  subject:
+    kind: protein
+    id: ENSMUSG00000040899
+    label: CCR6
+  predicate: differs_between
+  object:
+    kind: other
+    label: splenic gamma-delta T17 cells that had taken up BrdU
+    description: gamma-delta T17 cells that divided after immunization, marked by BrdU uptake from day 3 and read at day 8
+  direction: decrease
+  context_id: ctx_wt_eae_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: gamma-delta T17 cells of the same mice that had not taken up BrdU
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e08
+  reported_stats:
+    stars: 2
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1e
+    quote: "BrdU incorporation revealed that CCR6 expression was downregulated in proliferated γδT17 cells, while BrdU− cells remained CCR6+ (Fig."
+- claim_id: PMC5465362.c10
+  subject:
+    kind: protein
+    id: ENSMUSG00000040899
+    label: CCR6
+  predicate: differs_between
+  object:
+    kind: other
+    label: gamma-delta T17 cells of the inguinal lymph node that had taken up BrdU
+    description: gamma-delta T17 cells that divided after immunization, marked by BrdU uptake from day 3 and read at day 8
+  direction: decrease
+  context_id: ctx_wt_eae_iln
+  comparison:
+    type: two_group
+    comparator:
+      label: gamma-delta T17 cells of the same mice that had not taken up BrdU
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e09
+  reported_stats:
+    stars: 2
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1e
+    quote: "BrdU incorporation revealed that CCR6 expression was downregulated in proliferated γδT17 cells, while BrdU− cells remained CCR6+ (Fig."
+- claim_id: PMC5465362.c11
+  subject:
+    action: treatment
+    entity:
+      kind: complex
+      label: IL-23
+    dose:
+      value: 10
+      unit: ng per ml
+    time:
+      value: 72
+      unit: h
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of gamma-delta T17 cells carrying both CCR6 and CCR2
+    measures:
+      kind: protein
+      id: ENSMUSG00000040899
+      label: CCR6
+  direction: decrease
+  context_id: ctx_yfp_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: cells held in medium alone
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e10
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  rests_on: both
+  notes: The readout gates on cells positive for both receptors, and the fall is in CCR6, which the same panel shows is the receptor that is lost.
+  locator:
+    section: Results
+    figure_or_table: Figure 1f
+    quote: "uniformly repressed CCR6 surface expression in γδT17 cells (Fig."
+- claim_id: PMC5465362.c12
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSMUSG00000027398
+      label: IL-1 beta
+    dose:
+      value: 10
+      unit: ng per ml
+    time:
+      value: 72
+      unit: h
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of gamma-delta T17 cells carrying both CCR6 and CCR2
+    measures:
+      kind: protein
+      id: ENSMUSG00000040899
+      label: CCR6
+  direction: decrease
+  context_id: ctx_yfp_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: cells held in medium alone
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e10
+  reported_stats:
+    stars: 2
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1f
+    quote: "uniformly repressed CCR6 surface expression in γδT17 cells (Fig."
+- claim_id: PMC5465362.c13
+  subject:
+    action: treatment
+    entity:
+      kind: complex
+      label: IL-23 with IL-1 beta
+    dose:
+      value: 10
+      unit: ng per ml of each cytokine
+    time:
+      value: 72
+      unit: h
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of gamma-delta T17 cells carrying both CCR6 and CCR2
+    measures:
+      kind: protein
+      id: ENSMUSG00000040899
+      label: CCR6
+  direction: decrease
+  context_id: ctx_yfp_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: cells held in medium alone
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e10
+  reported_stats:
+    stars: 4
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1f
+    quote: "uniformly repressed CCR6 surface expression in γδT17 cells (Fig."
+- claim_id: PMC5465362.c14
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSMUSG00000040329
+      label: IL-7
+    dose:
+      value: 20
+      unit: ng per ml
+    time:
+      value: 72
+      unit: h
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of gamma-delta T17 cells carrying both CCR6 and CCR2
+    measures:
+      kind: protein
+      id: ENSMUSG00000040899
+      label: CCR6
+  direction: decrease
+  context_id: ctx_yfp_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: cells held in medium alone
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e10
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1f
+    quote: "uniformly repressed CCR6 surface expression in γδT17 cells (Fig."
+- claim_id: PMC5465362.c15
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: plate-bound antibody to the gamma-delta T-cell receptor
+      description: clone GL3 coated on the culture plate, which signals through the gamma-delta T-cell receptor
+    dose:
+      value: 1
+      unit: microgram per ml
+    time:
+      value: 72
+      unit: h
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of gamma-delta T17 cells carrying both CCR6 and CCR2
+    measures:
+      kind: protein
+      id: ENSMUSG00000040899
+      label: CCR6
+  direction: decrease
+  context_id: ctx_yfp_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: cells held in medium alone
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e10
+  reported_stats:
+    stars: 2
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1f
+    quote: "uniformly repressed CCR6 surface expression in γδT17 cells (Fig."
+- claim_id: PMC5465362.c16
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: plate-bound antibody to the gamma-delta T-cell receptor
+      description: clone GL3 coated on the culture plate, which signals through the gamma-delta T-cell receptor
+    dose:
+      value: 1
+      unit: microgram per ml
+    time:
+      value: 72
+      unit: h
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of gamma-delta T17 cells carrying both CCR6 and CCR2
+    measures:
+      kind: protein
+      id: ENSMUSG00000040899
+      label: CCR6
+  direction: decrease
+  context_id: ctx_yfp_culture
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSMUSG00000040329
+        label: IL-7
+  comparison:
+    type: two_group
+    comparator:
+      label: cells held in medium alone
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e10
+  reported_stats:
+    stars: 4
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1f
+    quote: "uniformly repressed CCR6 surface expression in γδT17 cells (Fig."
+- claim_id: PMC5465362.c17
+  subject:
+    action: treatment
+    entity:
+      kind: complex
+      label: IL-12
+    dose:
+      value: 10
+      unit: ng per ml
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: surface CCR6 on gamma-delta T17 cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000040899
+      label: CCR6
+  direction: "null"
+  context_id: ctx_yfp_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: cells held in medium alone
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 2b
+    quote: "IL-12 did not impact CCR6 expression, consistent with a reported absence of IL-12R expression by γδT17 cells29 (Supplementary Fig."
+- claim_id: PMC5465362.c18
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: activation of gamma-delta T17 cells in vivo or in culture
+    detail: immunization for autoimmune disease in vivo, or cytokine and receptor stimulation in culture
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: surface CCR2 on gamma-delta T17 cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000049103
+      label: CCR2
+  direction: "null"
+  context_id: ctx_yfp_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: resting gamma-delta T17 cells
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e10
+  - PMC5465362.e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1a, Figure 1c, Figure 1d, Figure 1f
+    quote: "In all in vivo and in vitro systems, γδT17 cells maintained high levels of CCR2 following activation, and virtually all γδT17 cells were CCR2+ (Fig."
+- claim_id: PMC5465362.c19
+  subject:
+    kind: protein
+    id: ENSMUSG00000040899
+    label: CCR6
+  predicate: differs_between
+  object:
+    kind: other
+    label: gamma-delta T cells with a CD27-negative CD44-high phenotype
+    description: the surface phenotype the authors take to mark IL-17-producing gamma-delta T cells
+  direction: increase
+  context_id: ctx_yfp_eae_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: the remaining gamma-delta T cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 2a
+    quote: "Expression of CCR6 and CCR2 was restricted to γδ T cells bearing a CD27−CD44hi phenotype, characteristic of γδT17 cells (Supplementary Fig."
+- claim_id: PMC5465362.c20
+  subject:
+    kind: protein
+    id: ENSMUSG00000049103
+    label: CCR2
+  predicate: differs_between
+  object:
+    kind: other
+    label: gamma-delta T cells with a CD27-negative CD44-high phenotype
+    description: the surface phenotype the authors take to mark IL-17-producing gamma-delta T cells
+  direction: increase
+  context_id: ctx_yfp_eae_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: the remaining gamma-delta T cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 2a
+    quote: "Expression of CCR6 and CCR2 was restricted to γδ T cells bearing a CD27−CD44hi phenotype, characteristic of γδT17 cells (Supplementary Fig."
+- claim_id: PMC5465362.c21
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: immunization for experimental autoimmune encephalomyelitis
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: surface CCR2 and CCR6 on gamma-delta T-cell subsets other than gamma-delta T17 cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000049103
+      label: CCR2
+  direction: "null"
+  context_id: ctx_yfp_eae_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: the same subsets in unimmunized mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e11
+  rests_on: text
+  notes: One claim covers both receptors, since the sentence gives the two together and no number for either.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 2a
+    quote: "Other γδ T-cell subsets did not express CCR2 or CCR6 at rest, and did not gain expression of these receptors over the course of EAE (Supplementary Fig."
+- claim_id: PMC5465362.c22
+  subject:
+    kind: measured_outcome
+    label: frequency of gamma-delta T17 cells carrying both CCR6 and CCR2
+    measures:
+      kind: protein
+      id: ENSMUSG00000040899
+      label: CCR6
+  predicate: not_associated_with
+  object:
+    kind: cell_type
+    label: Vgamma4-positive gamma-delta T17 cells
+  direction: "null"
+  context_id: ctx_yfp_sln_dermis
+  comparison:
+    type: two_group
+    comparator:
+      label: Vgamma6-positive gamma-delta T17 cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 1b, Supplementary Figure 1c
+    quote: "CCR6/CCR2 co-expression was similar between Vγ4+ and Vγ6+ γδT17 cell subsets"
+- claim_id: PMC5465362.c23
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of gamma-delta T17 cells per milligram of melanoma
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: "null"
+  context_id: ctx_ccr6ko_b16_tumour
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice
+    time:
+      value: 7
+      unit: day after tumour challenge
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e13
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2b
+    quote: "Ccr6-deficiency did not affect γδT17 cell infiltration of B16 melanomas (Fig."
+- claim_id: PMC5465362.c24
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of gamma-delta T17 cells in the central nervous system
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: "null"
+  context_id: ctx_ccr6ko_eae_cns
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice
+    time:
+      label: onset of experimental autoimmune encephalomyelitis
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e14
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2c
+    quote: "nor recruitment to the CNS during EAE onset (Fig."
+- claim_id: PMC5465362.c25
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000049103
+      label: Ccr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of gamma-delta T17 cells per milligram of melanoma
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: decrease
+  context_id: ctx_ccr2ko_b16_tumour
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice
+    time:
+      value: 7
+      unit: day after tumour challenge
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e15
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2d
+    quote: "In contrast, deficiency of Ccr2 abrogated γδT17 cell infiltration of B16 melanomas but did not affect their expansion in draining lymph nodes (LNs) (Fig."
+- claim_id: PMC5465362.c26
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000049103
+      label: Ccr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of gamma-delta T17 cells per milligram of melanoma
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: decrease
+  context_id: ctx_dko_b16_tumour
+  conditions:
+  - role: under
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSMUSG00000040899
+        label: Ccr6
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice
+    time:
+      value: 7
+      unit: day after tumour challenge
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e16
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  rests_on: figure
+  notes: The bracket between wild-type and doubly deficient mice is marked in the panel; the sentence names only the Ccr2 result.
+  locator:
+    section: Results
+    figure_or_table: Figure 2d
+- claim_id: PMC5465362.c27
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of gamma-delta T17 cells per milligram of melanoma
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: "null"
+  context_id: ctx_dko_b16_tumour
+  conditions:
+  - role: under
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSMUSG00000049103
+        label: Ccr2
+  comparison:
+    type: two_group
+    comparator:
+      label: mice deficient in Ccr2 alone
+    time:
+      value: 7
+      unit: day after tumour challenge
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e16
+  rests_on: both
+  notes: The panel marks this bracket as not significant.
+  locator:
+    section: Results
+    figure_or_table: Figure 2d
+    quote: "compound deficiency of Ccr6 and Ccr2 (Ccr6−/−Ccr2−/−) did not further affect γδT17 cell infiltration in either model (Fig."
+- claim_id: PMC5465362.c28
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000049103
+      label: Ccr2
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of gamma-delta T17 cells in the tumour-draining inguinal lymph node
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: "null"
+  context_id: ctx_ccr2ko_b16_iln
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice
+    time:
+      value: 7
+      unit: day after tumour challenge
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e17
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2d
+    quote: "In contrast, deficiency of Ccr2 abrogated γδT17 cell infiltration of B16 melanomas but did not affect their expansion in draining lymph nodes (LNs) (Fig."
+- claim_id: PMC5465362.c29
+  subject:
+    action: treatment
+    entity:
+      kind: cell_line
+      label: B16.F10
+    detail: 5 x 10^4 melanoma cells injected subcutaneously at four sites
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CCL2 protein per milligram of tumour
+    measures:
+      kind: protein
+      id: ENSMUSG00000035385
+      label: CCL2
+    unit: pg per mg
+  direction: increase
+  context_id: ctx_wt_b16_tumour
+  comparison:
+    type: time_course
+    comparator:
+      label: tumours at day 4, the earliest time sampled
+    time:
+      min: 4
+      max: 14
+      unit: day
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e18
+  rests_on: both
+  notes: The panel plots four time points with no test; CCL2 peaks at day 7 and falls by day 14.
+  locator:
+    section: Results
+    figure_or_table: Figure 2e
+    quote: "CCR2-driven infiltration of γδT17 cells was consistent with upregulation of its major ligand CCL2 in tumours (Fig."
+- claim_id: PMC5465362.c30
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000049103
+      label: Ccr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of gamma-delta T17 cells in the central nervous system
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: decrease
+  context_id: ctx_ccr2ko_eae_cns
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice
+    time:
+      label: onset of experimental autoimmune encephalomyelitis
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e19
+  reported_stats:
+    stars: 3
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2f
+    quote: "Ccr2-deficiency inhibited γδT17 cell recruitment to the CNS at both onset and peak disease (Fig."
+- claim_id: PMC5465362.c31
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000049103
+      label: Ccr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of gamma-delta T17 cells in the central nervous system
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: decrease
+  context_id: ctx_dko_eae_cns
+  conditions:
+  - role: under
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSMUSG00000040899
+        label: Ccr6
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice
+    time:
+      label: onset of experimental autoimmune encephalomyelitis
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e20
+  reported_stats:
+    stars: 4
+    read_from_figure: true
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Figure 2f
+- claim_id: PMC5465362.c32
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of gamma-delta T17 cells in the central nervous system
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: "null"
+  context_id: ctx_dko_eae_cns
+  conditions:
+  - role: under
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSMUSG00000049103
+        label: Ccr2
+  comparison:
+    type: two_group
+    comparator:
+      label: mice deficient in Ccr2 alone
+    time:
+      label: onset of experimental autoimmune encephalomyelitis
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e20
+  rests_on: both
+  notes: The panel marks this bracket as not significant.
+  locator:
+    section: Results
+    figure_or_table: Figure 2f
+    quote: "compound deficiency of Ccr6 and Ccr2 (Ccr6−/−Ccr2−/−) did not further affect γδT17 cell infiltration in either model (Fig."
+- claim_id: PMC5465362.c33
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000049103
+      label: Ccr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of gamma-delta T17 cells in the central nervous system
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: decrease
+  context_id: ctx_ccr2ko_eae_cns
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice
+    time:
+      label: peak of experimental autoimmune encephalomyelitis
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e21
+  reported_stats:
+    stars: 3
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2g
+    quote: "Ccr2-deficiency inhibited γδT17 cell recruitment to the CNS at both onset and peak disease (Fig."
+- claim_id: PMC5465362.c34
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000049103
+      label: Ccr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of gamma-delta T17 cells in the central nervous system
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: decrease
+  context_id: ctx_dko_eae_cns
+  conditions:
+  - role: under
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSMUSG00000040899
+        label: Ccr6
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice
+    time:
+      label: peak of experimental autoimmune encephalomyelitis
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e22
+  reported_stats:
+    stars: 3
+    read_from_figure: true
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Figure 2g
+- claim_id: PMC5465362.c35
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: immunization for experimental autoimmune encephalomyelitis
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CCL2 protein in the central nervous system
+    measures:
+      kind: protein
+      id: ENSMUSG00000035385
+      label: CCL2
+    unit: pg
+  direction: increase
+  context_id: ctx_wt_eae_cns
+  comparison:
+    type: multi_level
+    comparator:
+      label: unimmunized mice
+    time:
+      label: onset and peak of disease
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e23
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2h
+    quote: "CCL2 was induced in the CNS as reported33 (Fig."
+- claim_id: PMC5465362.c36
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000049103
+      label: Ccr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: ratio of transferred Ccr2-deficient to wild-type gamma-delta T17 cells in the tumour, normalized to the input mix
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: decrease
+  context_id: ctx_tx_b16
+  comparison:
+    type: two_group
+    comparator:
+      label: the same ratio in the spleen of the same hosts
+    time:
+      value: 7
+      unit: day after tumour challenge
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e24
+  reported_stats:
+    stars: 2
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2i
+    quote: "Ccr2−/− γδT17 cells did not migrate efficiently to tumours."
+- claim_id: PMC5465362.c37
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000049103
+      label: Ccr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: ratio of transferred Ccr2-deficient to wild-type Vgamma4-positive gamma-delta T17 cells in the tumour, normalized to the input mix
+    measures:
+      kind: cell_type
+      label: Vgamma4-positive gamma-delta T17 cells
+  direction: decrease
+  context_id: ctx_tx_b16
+  comparison:
+    type: two_group
+    comparator:
+      label: the same ratio in the spleen of the same hosts
+    time:
+      value: 7
+      unit: day after tumour challenge
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e24
+  reported_stats:
+    stars: 2
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2i
+    quote: "This observation was true for both Vγ4+ and Vγ6+ subsets (Fig."
+- claim_id: PMC5465362.c38
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000049103
+      label: Ccr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: ratio of transferred Ccr2-deficient to wild-type Vgamma6-positive gamma-delta T17 cells in the tumour, normalized to the input mix
+    measures:
+      kind: cell_type
+      label: Vgamma6-positive gamma-delta T17 cells
+  direction: decrease
+  context_id: ctx_tx_b16
+  comparison:
+    type: two_group
+    comparator:
+      label: the same ratio in the spleen of the same hosts
+    time:
+      value: 7
+      unit: day after tumour challenge
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e24
+  reported_stats:
+    stars: 2
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2i
+    quote: "This observation was true for both Vγ4+ and Vγ6+ subsets (Fig."
+- claim_id: PMC5465362.c39
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000049103
+      label: Ccr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: ratio of transferred Ccr2-deficient to wild-type gamma-delta T17 cells in the central nervous system, normalized to the input mix
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: decrease
+  context_id: ctx_tx_eae
+  comparison:
+    type: two_group
+    comparator:
+      label: the same ratio in the spleen of the same hosts
+    time:
+      value: 24
+      unit: h after transfer
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e25
+  reported_stats:
+    stars: 2
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2j
+    quote: "Similar experiments using the EAE model revealed equivalent WT:Ccr2−/− γδT17 cell ratios in spleen and blood but reduced Ccr2−/− γδT17 cell recruitment to the CNS (Fig."
+- claim_id: PMC5465362.c40
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000049103
+      label: Ccr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: ratio of transferred Ccr2-deficient to wild-type gamma-delta T17 cells in the central nervous system, normalized to the input mix
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: decrease
+  context_id: ctx_tx_eae
+  comparison:
+    type: two_group
+    comparator:
+      label: the same ratio in the blood of the same hosts
+    time:
+      value: 24
+      unit: h after transfer
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e25
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2j
+    quote: "Similar experiments using the EAE model revealed equivalent WT:Ccr2−/− γδT17 cell ratios in spleen and blood but reduced Ccr2−/− γδT17 cell recruitment to the CNS (Fig."
+- claim_id: PMC5465362.c41
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000049103
+      label: Ccr2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: growth of subcutaneous B16 melanoma
+    measures:
+      kind: disease
+      id: MONDO:0005105
+      label: melanoma
+  direction: increase
+  context_id: ctx_dko_b16_mouse
+  conditions:
+  - role: under
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSMUSG00000040899
+        label: Ccr6
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e26
+  rests_on: text
+  notes: The supplementary panel was not opened, so no test result is recorded.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 3
+    quote: "Ccr2−/−Ccr6−/− mice exhibited enhanced tumour growth, while Ccr2−/− and Ccr2−/−Ccr6−/− mice had decreased EAE severity (Supplementary Fig."
+- claim_id: PMC5465362.c42
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000049103
+      label: Ccr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: clinical severity of experimental autoimmune encephalomyelitis
+    measures:
+      kind: disease
+      id: MONDO:0005134
+      label: experimental autoimmune encephalomyelitis
+  direction: decrease
+  context_id: ctx_ccr2ko_eae_mouse
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e27
+  rests_on: text
+  notes: The supplementary panel was not opened, so no test result is recorded.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 3
+    quote: "Ccr2−/−Ccr6−/− mice exhibited enhanced tumour growth, while Ccr2−/− and Ccr2−/−Ccr6−/− mice had decreased EAE severity (Supplementary Fig."
+- claim_id: PMC5465362.c43
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000049103
+      label: Ccr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: clinical severity of experimental autoimmune encephalomyelitis
+    measures:
+      kind: disease
+      id: MONDO:0005134
+      label: experimental autoimmune encephalomyelitis
+  direction: decrease
+  context_id: ctx_dko_eae_mouse
+  conditions:
+  - role: under
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSMUSG00000040899
+        label: Ccr6
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e28
+  rests_on: text
+  notes: The supplementary panel was not opened, so no test result is recorded.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 3
+    quote: "Ccr2−/−Ccr6−/− mice exhibited enhanced tumour growth, while Ccr2−/− and Ccr2−/−Ccr6−/− mice had decreased EAE severity (Supplementary Fig."
+- claim_id: PMC5465362.c44
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: Tcrd
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: colony-forming units of Streptococcus pneumoniae in the nasal wash
+    measures:
+      kind: organism
+      label: Streptococcus pneumoniae
+    unit: colony-forming units
+  direction: increase
+  context_id: ctx_tcrdko_spn_nasal
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice
+    time:
+      value: 72
+      unit: h after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e29
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3a
+    quote: "Tcrd−/− mice had higher bacterial burden and reduced neutrophils in the nasal wash (NW) than WT at 72 h post-infection (Fig."
+- claim_id: PMC5465362.c45
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: Tcrd
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of neutrophils in the nasal wash
+    measures:
+      kind: cell_type
+      id: CL:0000775
+      label: neutrophil
+  direction: decrease
+  context_id: ctx_tcrdko_spn_nasal
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice
+    time:
+      value: 72
+      unit: h after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e30
+  reported_stats:
+    stars: 2
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3b
+    quote: "Tcrd−/− mice had higher bacterial burden and reduced neutrophils in the nasal wash (NW) than WT at 72 h post-infection (Fig."
+- claim_id: PMC5465362.c46
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Streptococcus pneumoniae EF3030
+    detail: 1 x 10^6 colony-forming units given intranasally
+    time:
+      value: 72
+      unit: h
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of gamma-delta T17 cells in the cervical lymph node
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: increase
+  context_id: ctx_wt_spn_cln_nalt
+  comparison:
+    type: two_group
+    comparator:
+      label: uninfected mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e31
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3c
+    quote: "pneumoniae infection induced γδT17 cell expansion in draining LNs and nasal-associated lymphoid tissue (Fig."
+- claim_id: PMC5465362.c47
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Streptococcus pneumoniae EF3030
+    detail: 1 x 10^6 colony-forming units given intranasally
+    time:
+      value: 72
+      unit: h
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of gamma-delta T17 cells in the nasal-associated lymphoid tissue
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: increase
+  context_id: ctx_wt_spn_cln_nalt
+  comparison:
+    type: two_group
+    comparator:
+      label: uninfected mice
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e31
+  reported_stats:
+    p_value: 0.055
+    read_from_figure: true
+  rests_on: both
+  notes: The sentence counts this tissue as expanded, while the panel prints a p value above the threshold the paper applies; the direction follows the sentence and the significance follows the printed value.
+  locator:
+    section: Results
+    figure_or_table: Figure 3c
+    quote: "pneumoniae infection induced γδT17 cell expansion in draining LNs and nasal-associated lymphoid tissue (Fig."
+- claim_id: PMC5465362.c48
+  subject:
+    action: treatment
+    entity:
+      kind: organism
+      label: Streptococcus pneumoniae EF3030
+    detail: 1 x 10^6 colony-forming units given intranasally
+    time:
+      value: 72
+      unit: h
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CCL2 protein in nasal passage tissue
+    measures:
+      kind: protein
+      id: ENSMUSG00000035385
+      label: CCL2
+    unit: pg
+  direction: increase
+  context_id: ctx_wt_spn_np
+  comparison:
+    type: two_group
+    comparator:
+      label: uninfected mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e32
+  reported_stats:
+    stars: 2
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3d
+    quote: "CCL2 was induced in the nasal passages (NPs) upon infection (Fig."
+- claim_id: PMC5465362.c49
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000049103
+      label: Ccr2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: ratio of transferred Ccr2-deficient to wild-type gamma-delta T17 cells in the nasal passage, normalized to the input mix
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: decrease
+  context_id: ctx_tx_spn
+  comparison:
+    type: two_group
+    comparator:
+      label: the same ratio in the spleen of the same hosts
+    time:
+      value: 48
+      unit: h after transfer
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e33
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3e
+    quote: "co-transfer of in vitro-expanded WT and Ccr2−/− γδT17 cells into infected mice revealed an intrinsic requirement of CCR2 for γδT17 cell accumulation in NP (Fig."
+- claim_id: PMC5465362.c50
+  subject:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+    detail: 3 x 10^6 cultured and purified wild-type gamma-delta T17 cells given to hosts without gamma-delta T cells, a day before infection
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: colony-forming units of Streptococcus pneumoniae in the nasal wash
+    measures:
+      kind: organism
+      label: Streptococcus pneumoniae
+    unit: colony-forming units
+  direction: decrease
+  context_id: ctx_tcrdko_recon
+  comparison:
+    type: two_group
+    comparator:
+      label: hosts given buffer alone
+    time:
+      value: 72
+      unit: h after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e34
+  reported_stats:
+    stars: 2
+    read_from_figure: true
+  rests_on: both
+  notes: The sentence puts the fall at about tenfold.
+  locator:
+    section: Results
+    figure_or_table: Figure 3f
+    quote: "Transfer of WT γδT17 cells reduced nasopharyngeal bacterial burden by ∼10-fold, whereas Ccr2−/− γδT17 cells completely failed to control infection (Fig."
+- claim_id: PMC5465362.c51
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000049103
+      label: Ccr2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: colony-forming units of Streptococcus pneumoniae in the nasal wash
+    measures:
+      kind: organism
+      label: Streptococcus pneumoniae
+    unit: colony-forming units
+  direction: increase
+  context_id: ctx_tcrdko_recon
+  comparison:
+    type: two_group
+    comparator:
+      label: hosts given wild-type gamma-delta T17 cells
+    time:
+      value: 72
+      unit: h after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e34
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  rests_on: both
+  notes: The knockout is carried by the transferred cells, the only gamma-delta T cells these hosts have.
+  locator:
+    section: Results
+    figure_or_table: Figure 3f
+    quote: "Transfer of WT γδT17 cells reduced nasopharyngeal bacterial burden by ∼10-fold, whereas Ccr2−/− γδT17 cells completely failed to control infection (Fig."
+- claim_id: PMC5465362.c52
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: dermal gamma-delta T17 cells as a percentage of CD45-positive cells
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: decrease
+  context_id: ctx_ccr6ko_dermis
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e35
+  reported_stats:
+    stars: 4
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4a
+    quote: "Both Ccr6−/− and Ccr2−/−Ccr6−/− mice had markedly reduced number and frequency of γδ T cells expressing intermediate amounts of CD3/TCR in the dermis (γδTlo)"
+- claim_id: PMC5465362.c53
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of dermal gamma-delta T17 cells
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: decrease
+  context_id: ctx_ccr6ko_dermis
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e35
+  reported_stats:
+    stars: 4
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4a
+    quote: "Both Ccr6−/− and Ccr2−/−Ccr6−/− mice had markedly reduced number and frequency of γδ T cells expressing intermediate amounts of CD3/TCR in the dermis (γδTlo)"
+- claim_id: PMC5465362.c54
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: dermal gamma-delta T17 cells as a percentage of CD45-positive cells
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: decrease
+  context_id: ctx_dko_dermis
+  conditions:
+  - role: under
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSMUSG00000049103
+        label: Ccr2
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e36
+  reported_stats:
+    stars: 4
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4a
+    quote: "Both Ccr6−/− and Ccr2−/−Ccr6−/− mice had markedly reduced number and frequency of γδ T cells expressing intermediate amounts of CD3/TCR in the dermis (γδTlo)"
+- claim_id: PMC5465362.c55
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of dermal gamma-delta T17 cells
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: decrease
+  context_id: ctx_dko_dermis
+  conditions:
+  - role: under
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSMUSG00000049103
+        label: Ccr2
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e36
+  reported_stats:
+    stars: 4
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4a
+    quote: "Both Ccr6−/− and Ccr2−/−Ccr6−/− mice had markedly reduced number and frequency of γδ T cells expressing intermediate amounts of CD3/TCR in the dermis (γδTlo)"
+- claim_id: PMC5465362.c56
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of Vgamma4-positive dermal gamma-delta T17 cells
+    measures:
+      kind: cell_type
+      label: Vgamma4-positive gamma-delta T17 cells
+  direction: decrease
+  context_id: ctx_ccr6ko_dermis
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e37
+  reported_stats:
+    stars: 4
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4b
+    quote: "Ccr6-deficiency reduced the number of both Vγ4+ and Vγ4− (Vγ6+) γδTlo cells, although the ratio was skewed slightly towards Vγ6+ cells (Fig."
+- claim_id: PMC5465362.c57
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of Vgamma6-positive dermal gamma-delta T17 cells
+    measures:
+      kind: cell_type
+      label: Vgamma6-positive gamma-delta T17 cells
+  direction: decrease
+  context_id: ctx_ccr6ko_dermis
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e37
+  reported_stats:
+    stars: 3
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4b
+    quote: "Ccr6-deficiency reduced the number of both Vγ4+ and Vγ4− (Vγ6+) γδTlo cells, although the ratio was skewed slightly towards Vγ6+ cells (Fig."
+- claim_id: PMC5465362.c58
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: ratio of Vgamma4-positive to Vgamma6-positive dermal gamma-delta T17 cells
+    measures:
+      kind: cell_type
+      label: Vgamma4-positive gamma-delta T17 cells
+  direction: decrease
+  context_id: ctx_ccr6ko_dermis
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e37
+  reported_stats:
+    stars: 4
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4b
+    quote: "although the ratio was skewed slightly towards Vγ6+ cells (Fig."
+- claim_id: PMC5465362.c59
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: transferred gamma-delta T17 cells recovered from the dermis, as a percentage of the cells given
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: decrease
+  context_id: ctx_tx_naive_host
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type donor lymphocytes
+    time:
+      value: 36
+      unit: h after transfer
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e38
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4c
+    quote: "In contrast, Ccr6−/− γδT17 cells were defective in infiltration of dermis and pooled in the blood (Fig."
+- claim_id: PMC5465362.c60
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: transferred gamma-delta T17 cells recovered from blood, as a percentage of the cells given
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: increase
+  context_id: ctx_tx_naive_host
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type donor lymphocytes
+    time:
+      value: 36
+      unit: h after transfer
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e38
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4c
+    quote: "In contrast, Ccr6−/− γδT17 cells were defective in infiltration of dermis and pooled in the blood (Fig."
+- claim_id: PMC5465362.c61
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: ratio of Vgamma4-positive to Vgamma6-positive transferred gamma-delta T17 cells recovered from the dermis
+    measures:
+      kind: cell_type
+      label: Vgamma4-positive gamma-delta T17 cells
+  direction: "null"
+  context_id: ctx_tx_naive_host
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type donor lymphocytes
+    time:
+      value: 36
+      unit: h after transfer
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e38
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4c
+    quote: "both Vγ4+ and Vγ4− γδT17 cells were recruited to the dermis, the ratio of which was unaltered by Ccr6 deficiency"
+- claim_id: PMC5465362.c62
+  subject:
+    kind: gene
+    id: ENSMUSG00000026166
+    label: Ccl20
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000499
+    label: dermal stromal population negative for CD31, CD90 and CD140 alpha
+  direction: present
+  context_id: ctx_skin_stroma
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e39
+  rests_on: both
+  notes: Read as transcript relative to Rplp0; the panel records no signal in dermal fibroblasts or in either endothelial fraction.
+  locator:
+    section: Results
+    figure_or_table: Figure 4d
+    quote: "We found that Ccl20 was constitutively expressed in the dermis by an uncharacterized CD31−CD90−CD140α− stromal population (Fig."
+- claim_id: PMC5465362.c63
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000049103
+      label: Ccr2
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: numbers of gamma-delta T17 cells across lymphoid and barrier organs at rest
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: "null"
+  context_id: ctx_ccr2ko_organs
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e42
+  rests_on: text
+  notes: The supplementary panel was not opened, so no test result is recorded.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 5b
+    quote: "Examination of other organs revealed that deficiency in Ccr2 had no effect on γδT17 cell homeostasis, while Ccr6-deficiency increased γδT17 cells in the peritoneal cavity (Supplementary Fig."
+- claim_id: PMC5465362.c64
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of gamma-delta T17 cells in the peritoneal cavity
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: increase
+  context_id: ctx_ccr6ko_peritoneum
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e41
+  rests_on: text
+  notes: The supplementary panel was not opened, so no test result is recorded.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 5b
+    quote: "Examination of other organs revealed that deficiency in Ccr2 had no effect on γδT17 cell homeostasis, while Ccr6-deficiency increased γδT17 cells in the peritoneal cavity (Supplementary Fig."
+- claim_id: PMC5465362.c65
+  subject:
+    kind: gene
+    id: ENSMUSG00000025929
+    label: Il17a
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000798
+    label: dermal gamma-delta T cells with intermediate CD3 and T-cell receptor staining
+  direction: present
+  context_id: ctx_yfp_sln_dermis
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e40
+  rests_on: text
+  notes: Read as the permanent eYFP mark left by past Il17a expression; the same cells made almost no IL-17A protein when restimulated.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 5a
+    quote: "We confirmed that γδTlo cells were entirely marked by eYFP in Il17aCre × Rosa26eYFP mice, despite negligible IL-17A production following ex vivo restimulation (Supplementary Fig."
+- claim_id: PMC5465362.c66
+  subject:
+    action: treatment
+    entity:
+      kind: complex
+      label: IL-23 with IL-1 beta
+    dose:
+      value: 10
+      unit: ng per ml of each cytokine
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: Ccr6 transcript in sorted gamma-delta T17 cells
+    measures:
+      kind: rna
+      id: ENSMUSG00000040899
+      label: Ccr6
+  direction: decrease
+  context_id: ctx_yfp_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: gamma-delta T17 cells sorted straight from the mouse
+    time:
+      value: 24
+      unit: h
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e43
+  rests_on: both
+  notes: The sentence puts the fall at about fourfold; the panel plots technical replicates and carries no test.
+  locator:
+    section: Results
+    figure_or_table: Figure 5a
+    quote: "Ccr6 transcript levels were reduced by approx."
+- claim_id: PMC5465362.c67
+  subject:
+    action: treatment
+    entity:
+      kind: complex
+      label: IL-23 with IL-1 beta
+    dose:
+      value: 10
+      unit: ng per ml of each cytokine
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: Ccr2 transcript in sorted gamma-delta T17 cells
+    measures:
+      kind: rna
+      id: ENSMUSG00000049103
+      label: Ccr2
+  direction: "null"
+  context_id: ctx_yfp_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: gamma-delta T17 cells sorted straight from the mouse
+    time:
+      value: 24
+      unit: h
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e43
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 6a
+    quote: "whereas Ccr2 expression was maintained (Fig."
+- claim_id: PMC5465362.c68
+  subject:
+    action: treatment
+    entity:
+      kind: complex
+      label: IL-23 with IL-1 beta
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: Rorc transcript in sorted gamma-delta T17 cells
+    measures:
+      kind: rna
+      id: ENSMUSG00000028150
+      label: Rorc
+  direction: decrease
+  context_id: ctx_yfp_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: gamma-delta T17 cells sorted straight from the mouse
+    time:
+      value: 24
+      unit: h
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e44
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5b
+    quote: "Rorc (RORγt) was highly expressed in resting γδT17 cells but was downregulated by 24 h of activation."
+- claim_id: PMC5465362.c69
+  subject:
+    action: treatment
+    entity:
+      kind: complex
+      label: IL-23 with IL-1 beta
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: Batf transcript in sorted gamma-delta T17 cells
+    measures:
+      kind: rna
+      id: ENSMUSG00000034266
+      label: Batf
+  direction: increase
+  context_id: ctx_yfp_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: gamma-delta T17 cells sorted straight from the mouse
+    time:
+      value: 24
+      unit: h
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e44
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5b
+    quote: "Batf and Prdm1 (Blimp1) were rapidly upregulated by 24 h, while Irf8 and Irf4 were upregulated by 48 h, although Irf4 was already present in resting γδT17 cells."
+- claim_id: PMC5465362.c70
+  subject:
+    action: treatment
+    entity:
+      kind: complex
+      label: IL-23 with IL-1 beta
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: Prdm1 transcript in sorted gamma-delta T17 cells
+    measures:
+      kind: rna
+      id: ENSMUSG00000038151
+      label: Prdm1
+  direction: increase
+  context_id: ctx_yfp_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: gamma-delta T17 cells sorted straight from the mouse
+    time:
+      value: 24
+      unit: h
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e44
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 6b
+    quote: "Batf and Prdm1 (Blimp1) were rapidly upregulated by 24 h, while Irf8 and Irf4 were upregulated by 48 h, although Irf4 was already present in resting γδT17 cells."
+- claim_id: PMC5465362.c71
+  subject:
+    action: treatment
+    entity:
+      kind: complex
+      label: IL-23 with IL-1 beta
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: Irf8 transcript in sorted gamma-delta T17 cells
+    measures:
+      kind: rna
+      id: ENSMUSG00000041515
+      label: Irf8
+  direction: increase
+  context_id: ctx_yfp_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: gamma-delta T17 cells sorted straight from the mouse
+    time:
+      value: 48
+      unit: h
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e44
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 6b
+    quote: "Batf and Prdm1 (Blimp1) were rapidly upregulated by 24 h, while Irf8 and Irf4 were upregulated by 48 h, although Irf4 was already present in resting γδT17 cells."
+- claim_id: PMC5465362.c72
+  subject:
+    action: treatment
+    entity:
+      kind: complex
+      label: IL-23 with IL-1 beta
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: Irf4 transcript in sorted gamma-delta T17 cells
+    measures:
+      kind: rna
+      id: ENSMUSG00000021356
+      label: Irf4
+  direction: increase
+  context_id: ctx_yfp_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: gamma-delta T17 cells sorted straight from the mouse
+    time:
+      value: 48
+      unit: h
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e44
+  rests_on: both
+  notes: The same sentence records that Irf4 transcript is already present in resting cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 5b
+    quote: "Batf and Prdm1 (Blimp1) were rapidly upregulated by 24 h, while Irf8 and Irf4 were upregulated by 48 h, although Irf4 was already present in resting γδT17 cells."
+- claim_id: PMC5465362.c73
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000028150
+      label: Rorc
+    detail: pMIG-Rorc retrovirus, read in the cells with the most GFP
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: RORgamma t protein in cultured gamma-delta T17 cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000028150
+      label: RORgamma t
+  direction: increase
+  context_id: ctx_rorc_tg
+  comparison:
+    type: two_group
+    comparator:
+      label: cells given the empty vector
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e45
+  rests_on: figure
+  notes: The panel plots the staining intensity against the amount of GFP and carries no test.
+  locator:
+    section: Results
+    figure_or_table: Figure 5c
+- claim_id: PMC5465362.c74
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000028150
+      label: Rorc
+    detail: pMIG-Rorc retrovirus, read in the cells with the most GFP
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequency of cultured gamma-delta T17 cells carrying CCR6
+    measures:
+      kind: protein
+      id: ENSMUSG00000040899
+      label: CCR6
+  direction: "null"
+  context_id: ctx_rorc_tg
+  comparison:
+    type: two_group
+    comparator:
+      label: cells given the empty vector
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e45
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5d
+    quote: "However, this failed to alter CCR6 expression even in the highest GFP-expressing cells"
+- claim_id: PMC5465362.c75
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000021356
+      label: Irf4
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of gamma-delta T17 cells carrying CCR6 after stimulation
+    measures:
+      kind: protein
+      id: ENSMUSG00000040899
+      label: CCR6
+  direction: increase
+  context_id: ctx_irf4ko_culture
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: complex
+        label: IL-23 with IL-1 beta
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type cells stimulated in the same well
+    time:
+      value: 72
+      unit: h
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e46
+  reported_stats:
+    stars: 2
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5e
+    quote: "IRF4- and BATF-deficient γδT17 cells were intrinsically defective in both proliferation and CCR6 downregulation upon stimulation (Fig."
+- claim_id: PMC5465362.c76
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000034266
+      label: Batf
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of gamma-delta T17 cells carrying CCR6 after stimulation
+    measures:
+      kind: protein
+      id: ENSMUSG00000040899
+      label: CCR6
+  direction: increase
+  context_id: ctx_batfko_culture
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: complex
+        label: IL-23 with IL-1 beta
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type cells stimulated in the same well
+    time:
+      value: 72
+      unit: h
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e47
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5e
+    quote: "IRF4- and BATF-deficient γδT17 cells were intrinsically defective in both proliferation and CCR6 downregulation upon stimulation (Fig."
+- claim_id: PMC5465362.c77
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000021356
+      label: Irf4
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: division of gamma-delta T17 cells after stimulation
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: decrease
+  context_id: ctx_irf4ko_culture
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: complex
+        label: IL-23 with IL-1 beta
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type cells stimulated in the same well
+    time:
+      value: 72
+      unit: h
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e46
+  reported_stats:
+    stars: 2
+    read_from_figure: true
+  rests_on: both
+  notes: The panel plots retention of the proliferation dye, which rises as cells divide less.
+  locator:
+    section: Results
+    figure_or_table: Figure 5e
+    quote: "IRF4- and BATF-deficient γδT17 cells were intrinsically defective in both proliferation and CCR6 downregulation upon stimulation (Fig."
+- claim_id: PMC5465362.c78
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000034266
+      label: Batf
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: division of gamma-delta T17 cells after stimulation
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: decrease
+  context_id: ctx_batfko_culture
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: complex
+        label: IL-23 with IL-1 beta
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type cells stimulated in the same well
+    time:
+      value: 72
+      unit: h
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e47
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  rests_on: both
+  notes: The panel plots retention of the proliferation dye, which rises as cells divide less.
+  locator:
+    section: Results
+    figure_or_table: Figure 5e
+    quote: "IRF4- and BATF-deficient γδT17 cells were intrinsically defective in both proliferation and CCR6 downregulation upon stimulation (Fig."
+- claim_id: PMC5465362.c79
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000041515
+      label: Irf8
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: loss of CCR6 from gamma-delta T17 cells after stimulation
+    measures:
+      kind: protein
+      id: ENSMUSG00000040899
+      label: CCR6
+  direction: "null"
+  context_id: ctx_irf8ko_culture
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: complex
+        label: IL-23 with IL-1 beta
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type cells stimulated in the same well
+    time:
+      value: 72
+      unit: h
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e48
+  rests_on: text
+  notes: The supplementary panel was not opened; the sentence also covers division, which is entered nowhere else.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 6d
+    quote: "IRF8 and Blimp1 were not required for these processes, although Blimp1 appeared to moderately promote CCR2 expression in activated γδT17 cells (Supplementary Fig."
+- claim_id: PMC5465362.c80
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000038151
+      label: Prdm1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: loss of CCR6 from gamma-delta T17 cells after stimulation
+    measures:
+      kind: protein
+      id: ENSMUSG00000040899
+      label: CCR6
+  direction: "null"
+  context_id: ctx_prdm1cko_culture
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: complex
+        label: IL-23 with IL-1 beta
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type cells stimulated in the same well
+    time:
+      value: 72
+      unit: h
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e49
+  rests_on: text
+  notes: The supplementary panel was not opened.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 6d
+    quote: "IRF8 and Blimp1 were not required for these processes, although Blimp1 appeared to moderately promote CCR2 expression in activated γδT17 cells (Supplementary Fig."
+- claim_id: PMC5465362.c81
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000038151
+      label: Prdm1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: surface CCR2 on stimulated gamma-delta T17 cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000049103
+      label: CCR2
+  direction: decrease
+  context_id: ctx_prdm1cko_culture
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: complex
+        label: IL-23 with IL-1 beta
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type cells stimulated in the same well
+    time:
+      value: 72
+      unit: h
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC5465362.e49
+  rests_on: text
+  notes: The authors word this as an appearance of a moderate effect, and the supplementary panel was not opened.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 6d
+    quote: "IRF8 and Blimp1 were not required for these processes, although Blimp1 appeared to moderately promote CCR2 expression in activated γδT17 cells (Supplementary Fig."
+- claim_id: PMC5465362.c82
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000021356
+      label: Irf4
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: surface IL-23R and IL-1R1 on gamma-delta T17 cells
+    measures:
+      kind: other
+      label: the two cytokine receptors read in this panel
+      description: IL-23R and IL-1R1, the receptors for the two cytokines used to stimulate the cells
+  direction: "null"
+  context_id: ctx_irf4ko_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type cells
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e50
+  rests_on: text
+  notes: One claim covers both receptors, as the sentence gives them together with no number for either.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 7a
+    quote: "Irf4−/− and Batf−/− γδT17 cells exhibited comparable surface expression of IL-23R and IL-1R1 to WT cells"
+- claim_id: PMC5465362.c83
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000034266
+      label: Batf
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: surface IL-23R and IL-1R1 on gamma-delta T17 cells
+    measures:
+      kind: other
+      label: the two cytokine receptors read in this panel
+      description: IL-23R and IL-1R1, the receptors for the two cytokines used to stimulate the cells
+  direction: "null"
+  context_id: ctx_batfko_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type cells
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e51
+  rests_on: text
+  notes: One claim covers both receptors, as the sentence gives them together with no number for either.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 7a
+    quote: "Irf4−/− and Batf−/− γδT17 cells exhibited comparable surface expression of IL-23R and IL-1R1 to WT cells"
+- claim_id: PMC5465362.c84
+  subject:
+    kind: protein
+    id: ENSMUSG00000021356
+    label: IRF4
+  predicate: binds
+  object:
+    kind: other
+    label: a shared site in the Ccr6 promoter
+    description: one site in the promoter of Ccr6 at which tracks for both transcription factors sit
+  direction: present
+  context_id: ctx_chip
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e52
+  rests_on: text
+  notes: Read from published tracks of other studies viewed in a genome browser, not from an experiment of this paper.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 7b
+    quote: "revealed binding of IRF4 and BATF to a shared site in the Ccr6 promoter (Supplementary Fig."
+- claim_id: PMC5465362.c85
+  subject:
+    kind: protein
+    id: ENSMUSG00000034266
+    label: BATF
+  predicate: binds
+  object:
+    kind: other
+    label: a shared site in the Ccr6 promoter
+    description: one site in the promoter of Ccr6 at which tracks for both transcription factors sit
+  direction: present
+  context_id: ctx_chip
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e52
+  rests_on: text
+  notes: Read from published tracks of other studies viewed in a genome browser, not from an experiment of this paper.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 7b
+    quote: "revealed binding of IRF4 and BATF to a shared site in the Ccr6 promoter (Supplementary Fig."
+- claim_id: PMC5465362.c86
+  subject:
+    action: treatment
+    entity:
+      kind: complex
+      label: IL-23 with IL-1 beta
+    time:
+      value: 72
+      unit: h
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of gamma-delta T17 cells carrying CCR6
+    measures:
+      kind: protein
+      id: ENSMUSG00000040899
+      label: CCR6
+  direction: decrease
+  context_id: ctx_wt_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: cells held in medium alone
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e53
+  reported_stats:
+    stars: 3
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5f
+    quote: "Although proliferation was effectively blocked, CCR6 downregulation still occurred upon mitomycin C treatment"
+- claim_id: PMC5465362.c87
+  subject:
+    action: treatment
+    entity:
+      kind: complex
+      label: IL-23 with IL-1 beta
+    time:
+      value: 72
+      unit: h
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of gamma-delta T17 cells carrying CCR6
+    measures:
+      kind: protein
+      id: ENSMUSG00000040899
+      label: CCR6
+  direction: decrease
+  context_id: ctx_wt_culture
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:27504
+        label: mitomycin C
+      detail: 10 micrograms per ml for 2 h before stimulation, then washed out
+  comparison:
+    type: two_group
+    comparator:
+      label: cells held in medium alone
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e53
+  reported_stats:
+    stars: 2
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5f
+    quote: "Although proliferation was effectively blocked, CCR6 downregulation still occurred upon mitomycin C treatment"
+- claim_id: PMC5465362.c88
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:27504
+      label: mitomycin C
+    detail: 10 micrograms per ml for 2 h before stimulation, then washed out
+    dose:
+      value: 10
+      unit: microgram per ml
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of gamma-delta T17 cells carrying CCR6
+    measures:
+      kind: protein
+      id: ENSMUSG00000040899
+      label: CCR6
+  direction: increase
+  context_id: ctx_wt_culture
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: complex
+        label: IL-23 with IL-1 beta
+  comparison:
+    type: two_group
+    comparator:
+      label: stimulated cells not given mitomycin C
+    time:
+      value: 72
+      unit: h
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e53
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  rests_on: figure
+  notes: The panel marks this bracket; the authors read the panel as showing that the loss of CCR6 still happens when division is blocked, and do not comment on the partial recovery.
+  locator:
+    section: Results
+    figure_or_table: Figure 5f
+- claim_id: PMC5465362.c89
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: transferred gamma-delta T17 cells recovered from the dermis, as a percentage of the cells given
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: decrease
+  context_id: ctx_tx_naive_host
+  comparison:
+    type: two_group
+    comparator:
+      label: resting wild-type donor lymphocytes
+    time:
+      value: 36
+      unit: h after transfer
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e54
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6a
+    quote: "Activated WT γδT17 cells demonstrated the same defect in homing to the dermis as resting Ccr6−/− γδT17 cells, and both pooled in blood compared to resting WT γδT17 cells (Fig."
+- claim_id: PMC5465362.c90
+  subject:
+    action: treatment
+    entity:
+      kind: complex
+      label: IL-23 with IL-1 beta
+    detail: donor lymphocytes stimulated in culture before transfer
+    time:
+      value: 72
+      unit: h
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: transferred gamma-delta T17 cells recovered from the dermis, as a percentage of the cells given
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: decrease
+  context_id: ctx_tx_naive_host
+  comparison:
+    type: two_group
+    comparator:
+      label: resting wild-type donor lymphocytes
+    time:
+      value: 36
+      unit: h after transfer
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e54
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6a
+    quote: "Activated WT γδT17 cells demonstrated the same defect in homing to the dermis as resting Ccr6−/− γδT17 cells, and both pooled in blood compared to resting WT γδT17 cells (Fig."
+- claim_id: PMC5465362.c91
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: transferred gamma-delta T17 cells recovered from skin-draining lymph nodes, as a percentage of the cells given
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: decrease
+  context_id: ctx_tx_naive_host
+  comparison:
+    type: two_group
+    comparator:
+      label: resting wild-type donor lymphocytes
+    time:
+      value: 36
+      unit: h after transfer
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e54
+  reported_stats:
+    stars: 2
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6a
+    quote: "resting Ccr6−/− or in vitro-activated WT γδT17 cells, impaired in their ability to home to uninflamed skin, also accumulated less than resting WT γδT17 cells in sLNs (Fig."
+- claim_id: PMC5465362.c92
+  subject:
+    action: treatment
+    entity:
+      kind: complex
+      label: IL-23 with IL-1 beta
+    detail: donor lymphocytes stimulated in culture before transfer
+    time:
+      value: 72
+      unit: h
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: transferred gamma-delta T17 cells recovered from skin-draining lymph nodes, as a percentage of the cells given
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: decrease
+  context_id: ctx_tx_naive_host
+  comparison:
+    type: two_group
+    comparator:
+      label: resting wild-type donor lymphocytes
+    time:
+      value: 36
+      unit: h after transfer
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e54
+  reported_stats:
+    stars: 4
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6a
+    quote: "resting Ccr6−/− or in vitro-activated WT γδT17 cells, impaired in their ability to home to uninflamed skin, also accumulated less than resting WT γδT17 cells in sLNs (Fig."
+- claim_id: PMC5465362.c93
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: transferred gamma-delta T17 cells recovered from blood, as a percentage of the cells given
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: increase
+  context_id: ctx_tx_naive_host
+  comparison:
+    type: two_group
+    comparator:
+      label: resting wild-type donor lymphocytes
+    time:
+      value: 36
+      unit: h after transfer
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e54
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6a
+    quote: "Activated WT γδT17 cells demonstrated the same defect in homing to the dermis as resting Ccr6−/− γδT17 cells, and both pooled in blood compared to resting WT γδT17 cells (Fig."
+- claim_id: PMC5465362.c94
+  subject:
+    action: treatment
+    entity:
+      kind: complex
+      label: IL-23 with IL-1 beta
+    detail: donor lymphocytes stimulated in culture before transfer
+    time:
+      value: 72
+      unit: h
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: transferred gamma-delta T17 cells recovered from blood, as a percentage of the cells given
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: increase
+  context_id: ctx_tx_naive_host
+  comparison:
+    type: two_group
+    comparator:
+      label: resting wild-type donor lymphocytes
+    time:
+      value: 36
+      unit: h after transfer
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e54
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6a
+    quote: "Activated WT γδT17 cells demonstrated the same defect in homing to the dermis as resting Ccr6−/− γδT17 cells, and both pooled in blood compared to resting WT γδT17 cells (Fig."
+- claim_id: PMC5465362.c95
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+    detail: pMIG-Ccr6 retrovirus, read in the GFP-positive cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: surface CCR6 on cultured, activated gamma-delta T17 cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000040899
+      label: CCR6
+  direction: increase
+  context_id: ctx_ccr6_tg
+  comparison:
+    type: two_group
+    comparator:
+      label: cells given the empty vector
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e55
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6b
+    quote: "Infection with Ccr6tg virus restored CCR6 expression in activated γδT17 cells, which regained the ability to migrate toward CCL20 (Fig."
+- claim_id: PMC5465362.c96
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+    detail: pMIG-Ccr6 retrovirus, read in the GFP-positive cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: chemotaxis index of activated gamma-delta T17 cells toward CCL20
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: increase
+  context_id: ctx_ccr6_tg
+  comparison:
+    type: dose_response
+    comparator:
+      label: cells given the empty vector
+    dose:
+      min: 0.03
+      max: 10
+      unit: nM
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e56
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6c
+    quote: "Infection with Ccr6tg virus restored CCR6 expression in activated γδT17 cells, which regained the ability to migrate toward CCL20 (Fig."
+- claim_id: PMC5465362.c97
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+    detail: pMIG-Ccr6 retrovirus, read in the GFP-positive cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: ratio of Ccr6-transduced to control-transduced gamma-delta T17 cells in uninflamed dermis, normalized to the input mix
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: increase
+  context_id: ctx_tg_b16
+  comparison:
+    type: two_group
+    comparator:
+      label: the same ratio among untransduced cells of the same hosts
+    time:
+      value: 7
+      unit: day after tumour challenge
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e57
+  reported_stats:
+    stars: 2
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6d
+    quote: "among GFP+ cells, Ccr6tg γδT17 cells were enriched in the dermis but deficient in tumours (Fig."
+- claim_id: PMC5465362.c98
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+    detail: pMIG-Ccr6 retrovirus, read in the GFP-positive cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: ratio of Ccr6-transduced to control-transduced gamma-delta T17 cells in the tumour, normalized to the input mix
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: decrease
+  context_id: ctx_tg_b16
+  comparison:
+    type: two_group
+    comparator:
+      label: the same ratio among untransduced cells of the same hosts
+    time:
+      value: 7
+      unit: day after tumour challenge
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e57
+  reported_stats:
+    stars: 2
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6d
+    quote: "among GFP+ cells, Ccr6tg γδT17 cells were enriched in the dermis but deficient in tumours (Fig."
+- claim_id: PMC5465362.c99
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+    detail: pMIG-Ccr6 retrovirus, read in the GFP-positive cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: ratio of Ccr6-transduced to control-transduced gamma-delta T17 cells in the nasal passage, normalized to the input mix
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: decrease
+  context_id: ctx_tg_spn
+  comparison:
+    type: two_group
+    comparator:
+      label: the same ratio among untransduced cells of the same hosts
+    time:
+      value: 48
+      unit: h after transfer
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e58
+  reported_stats:
+    stars: 2
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6e
+    quote: "pneumoniae infection: Ccr6tg γδT17 cells were selectively deficient at homing to NP, but accumulated to a greater extent than control-transduced cells in uninflamed dermis (Fig."
+- claim_id: PMC5465362.c100
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+    detail: pMIG-Ccr6 retrovirus, read in the GFP-positive cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: ratio of Ccr6-transduced to control-transduced gamma-delta T17 cells in uninflamed dermis, normalized to the input mix
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: increase
+  context_id: ctx_tg_spn
+  comparison:
+    type: two_group
+    comparator:
+      label: the same ratio among untransduced cells of the same hosts
+    time:
+      value: 48
+      unit: h after transfer
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e58
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6e
+    quote: "pneumoniae infection: Ccr6tg γδT17 cells were selectively deficient at homing to NP, but accumulated to a greater extent than control-transduced cells in uninflamed dermis (Fig."
+- claim_id: PMC5465362.c101
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+    detail: pMIG-Ccr6 retrovirus, read in the GFP-positive cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: ratio of Ccr6-transduced to control-transduced gamma-delta T17 cells in the central nervous system, normalized to the input mix
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: decrease
+  context_id: ctx_tg_eae
+  comparison:
+    type: two_group
+    comparator:
+      label: the same ratio among untransduced cells of the same hosts
+    time:
+      value: 48
+      unit: h after transfer
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e59
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6f
+    quote: "Ccr6tg γδT17 cells also homed less efficiently to the CNS during EAE"
+- claim_id: PMC5465362.c102
+  subject:
+    kind: protein
+    id: ENSMUSG00000049103
+    label: CCR2
+  predicate: required_for
+  object:
+    kind: measured_outcome
+    label: entry of gamma-delta T17 cells into inflamed tissue
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: increase
+  context_id: ctx_tx_b16
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e15
+  - PMC5465362.e19
+  - PMC5465362.e24
+  - PMC5465362.e33
+  supported_by_claims:
+  - PMC5465362.c25
+  - PMC5465362.c30
+  - PMC5465362.c36
+  - PMC5465362.c49
+  rests_on: text
+  locator:
+    section: Results
+    quote: "Collectively, we conclude that γδT17 cell trafficking to diverse inflamed tissues is critically dependent on CCR2 signalling."
+- claim_id: PMC5465362.c103
+  subject:
+    kind: protein
+    id: ENSMUSG00000040899
+    label: CCR6
+  predicate: required_for
+  object:
+    kind: measured_outcome
+    label: entry of circulating gamma-delta T17 cells into uninflamed dermis
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: increase
+  context_id: ctx_tx_naive_host
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e35
+  - PMC5465362.e38
+  - PMC5465362.e39
+  supported_by_claims:
+  - PMC5465362.c52
+  - PMC5465362.c59
+  - PMC5465362.c62
+  rests_on: text
+  locator:
+    section: Results
+    quote: "Thus, CCR6 directs homeostatic recruitment of γδT17 cells from circulation into dermis."
+- claim_id: PMC5465362.c104
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: activation of gamma-delta T17 cells
+    detail: the loss of CCR6 that follows stimulation
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: entry of gamma-delta T17 cells into inflamed tissue
+    measures:
+      kind: cell_type
+      id: CL:0000798
+      label: gamma-delta T cell
+  direction: increase
+  context_id: ctx_tg_b16
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC5465362.e54
+  - PMC5465362.e57
+  - PMC5465362.e58
+  - PMC5465362.e59
+  supported_by_claims:
+  - PMC5465362.c90
+  - PMC5465362.c98
+  - PMC5465362.c99
+  - PMC5465362.c101
+  rests_on: text
+  locator:
+    section: Results
+    quote: "Thus, CCR6 downregulation promotes γδT17 cell migration to inflammatory sites."
+discrepancies:
+- discrepancy_id: PMC5465362.d01
+  kind: within_paper
+  statements:
+  - quote: "pneumoniae infection induced γδT17 cell expansion in draining LNs and nasal-associated lymphoid tissue (Fig."
+    locator:
+      section: Results
+      figure_or_table: Figure 3c
+  - quote: the panel for nasal-associated lymphoid tissue prints a p value of 0.055, which is not below the threshold the paper applies
+    locator:
+      section: Results
+      figure_or_table: Figure 3c
+    read_from_figure: true
+  claim_ids:
+  - PMC5465362.c47

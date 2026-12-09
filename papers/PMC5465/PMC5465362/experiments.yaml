@@ -1,0 +1,1699 @@
+schema_version: '0.3'
+paper_id: PMC5465362
+models:
+- model_id: m_il17a_yfp
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: other
+    entity:
+      kind: gene
+      id: ENSMUSG00000025929
+      label: Il17a
+    detail: Cre knocked into the Il17a locus together with a Rosa26 eYFP reporter, so every cell that has switched on Il17a stays marked by eYFP
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_ccr6_ko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_ccr2_ko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000049103
+      label: Ccr2
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_ccr2_ccr6_dko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000049103
+      label: Ccr2
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_tcrd_ko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      label: Tcrd
+    detail: germline loss of the T-cell receptor delta locus, so the mice carry no gamma-delta T cells
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_irf4_ko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000021356
+      label: Irf4
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_batf_ko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000034266
+      label: Batf
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_irf8_ko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000041515
+      label: Irf8
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_prdm1_cko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000038151
+      label: Prdm1
+  delivery:
+    mode: conditional
+    driver:
+      label: Lck-Cre, which deletes the floxed Prdm1 allele in T cells
+      cell_type:
+      - kind: cell_type
+        id: CL:0000084
+        label: T cell
+  models_disease: []
+- model_id: m_rorc_tg
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000028150
+      label: Rorc
+    detail: pMIG-Rorc retrovirus carrying a GFP marker, spun onto expanded gamma-delta T17 cells on days 4 and 5 of culture, with empty pMIG as the control
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_ccr6_tg
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000040899
+      label: Ccr6
+    detail: pMIG-Ccr6 retrovirus carrying a GFP marker, spun onto expanded gamma-delta T17 cells on days 4 and 5 of culture, with empty pMIG as the control
+  delivery:
+    mode: in_culture
+  models_disease: []
+contexts:
+- context_id: ctx_yfp_sln_dermis
+  model_id: m_il17a_yfp
+  taxon: NCBITaxon:10090
+  strain_or_population: unimmunized Il17a-Cre Rosa26-eYFP fate-reporter mice
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000029
+    label: lymph node
+  - kind: anatomy
+    id: UBERON:0002067
+    label: dermis
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state: healthy
+- context_id: ctx_yfp_spleen_ex
+  model_id: m_il17a_yfp
+  taxon: NCBITaxon:10090
+  strain_or_population: splenocytes of unimmunized Il17a-Cre Rosa26-eYFP mice in a transwell plate
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_primary_ex_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state: healthy
+- context_id: ctx_yfp_organs
+  model_id: m_il17a_yfp
+  taxon: NCBITaxon:10090
+  strain_or_population: naive Il17a-Cre Rosa26-eYFP mice sampled across lymphoid and barrier organs
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002370
+    label: thymus
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  - kind: anatomy
+    id: UBERON:0002107
+    label: liver
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  - kind: anatomy
+    id: UBERON:0001211
+    label: Peyer's patch
+  - kind: anatomy
+    id: UBERON:0002509
+    label: mesenteric lymph node
+  - kind: anatomy
+    id: UBERON:0001238
+    label: lamina propria of small intestine
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state: healthy
+- context_id: ctx_yfp_eae_spleen
+  model_id: m_il17a_yfp
+  taxon: NCBITaxon:10090
+  strain_or_population: Il17a-Cre Rosa26-eYFP mice immunized for experimental autoimmune encephalomyelitis
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005134
+    label: experimental autoimmune encephalomyelitis
+- context_id: ctx_yfp_eae_iln
+  model_id: m_il17a_yfp
+  taxon: NCBITaxon:10090
+  strain_or_population: Il17a-Cre Rosa26-eYFP mice immunized for experimental autoimmune encephalomyelitis
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001542
+    label: inguinal lymph node
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005134
+    label: experimental autoimmune encephalomyelitis
+- context_id: ctx_yfp_eae_cns
+  model_id: m_il17a_yfp
+  taxon: NCBITaxon:10090
+  strain_or_population: Il17a-Cre Rosa26-eYFP mice immunized for experimental autoimmune encephalomyelitis
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001017
+    label: central nervous system
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005134
+    label: experimental autoimmune encephalomyelitis
+- context_id: ctx_wt_eae_spleen
+  taxon: NCBITaxon:10090
+  strain_or_population: C57BL/6 mice immunized for experimental autoimmune encephalomyelitis and given BrdU from day 3
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005134
+    label: experimental autoimmune encephalomyelitis
+- context_id: ctx_wt_eae_iln
+  taxon: NCBITaxon:10090
+  strain_or_population: C57BL/6 mice immunized for experimental autoimmune encephalomyelitis and given BrdU from day 3
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001542
+    label: inguinal lymph node
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005134
+    label: experimental autoimmune encephalomyelitis
+- context_id: ctx_yfp_culture
+  model_id: m_il17a_yfp
+  taxon: NCBITaxon:10090
+  strain_or_population: lymphocytes of Il17a-Cre Rosa26-eYFP mice held in culture with cytokines or plate-bound antibody
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  - kind: anatomy
+    id: UBERON:0000029
+    label: lymph node
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_primary_ex_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state: healthy
+- context_id: ctx_wt_culture
+  taxon: NCBITaxon:10090
+  strain_or_population: C57BL/6 splenocytes labelled with proliferation dye and held in culture
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_primary_ex_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state: healthy
+- context_id: ctx_wt_b16_tumour
+  taxon: NCBITaxon:10090
+  strain_or_population: C57BL/6 mice carrying subcutaneous B16.F10 melanoma
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002097
+    label: skin of body
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005105
+    label: melanoma
+- context_id: ctx_ccr6ko_b16_tumour
+  model_id: m_ccr6_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: Ccr6-deficient mice carrying subcutaneous B16.F10 melanoma
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002097
+    label: skin of body
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005105
+    label: melanoma
+- context_id: ctx_ccr2ko_b16_tumour
+  model_id: m_ccr2_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: Ccr2-deficient mice carrying subcutaneous B16.F10 melanoma
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002097
+    label: skin of body
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005105
+    label: melanoma
+- context_id: ctx_dko_b16_tumour
+  model_id: m_ccr2_ccr6_dko
+  taxon: NCBITaxon:10090
+  strain_or_population: mice lacking both Ccr2 and Ccr6 carrying subcutaneous B16.F10 melanoma
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002097
+    label: skin of body
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005105
+    label: melanoma
+- context_id: ctx_ccr2ko_b16_iln
+  model_id: m_ccr2_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: Ccr2-deficient mice carrying subcutaneous B16.F10 melanoma
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001542
+    label: inguinal lymph node
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005105
+    label: melanoma
+- context_id: ctx_dko_b16_mouse
+  model_id: m_ccr2_ccr6_dko
+  taxon: NCBITaxon:10090
+  strain_or_population: mice lacking both Ccr2 and Ccr6 followed for subcutaneous B16.F10 tumour growth
+  anatomy: []
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005105
+    label: melanoma
+- context_id: ctx_wt_eae_cns
+  taxon: NCBITaxon:10090
+  strain_or_population: C57BL/6 mice immunized for experimental autoimmune encephalomyelitis
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001017
+    label: central nervous system
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005134
+    label: experimental autoimmune encephalomyelitis
+- context_id: ctx_ccr6ko_eae_cns
+  model_id: m_ccr6_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: Ccr6-deficient mice immunized for experimental autoimmune encephalomyelitis
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001017
+    label: central nervous system
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005134
+    label: experimental autoimmune encephalomyelitis
+- context_id: ctx_ccr2ko_eae_cns
+  model_id: m_ccr2_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: Ccr2-deficient mice immunized for experimental autoimmune encephalomyelitis
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001017
+    label: central nervous system
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005134
+    label: experimental autoimmune encephalomyelitis
+- context_id: ctx_dko_eae_cns
+  model_id: m_ccr2_ccr6_dko
+  taxon: NCBITaxon:10090
+  strain_or_population: mice lacking both Ccr2 and Ccr6 immunized for experimental autoimmune encephalomyelitis
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001017
+    label: central nervous system
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005134
+    label: experimental autoimmune encephalomyelitis
+- context_id: ctx_ccr2ko_eae_mouse
+  model_id: m_ccr2_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: Ccr2-deficient mice scored daily for experimental autoimmune encephalomyelitis
+  anatomy: []
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005134
+    label: experimental autoimmune encephalomyelitis
+- context_id: ctx_dko_eae_mouse
+  model_id: m_ccr2_ccr6_dko
+  taxon: NCBITaxon:10090
+  strain_or_population: mice lacking both Ccr2 and Ccr6 scored daily for experimental autoimmune encephalomyelitis
+  anatomy: []
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005134
+    label: experimental autoimmune encephalomyelitis
+- context_id: ctx_tx_b16
+  model_id: m_ccr2_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: Ly5.1 hosts carrying B16.F10 melanoma, given a 50:50 mix of cultured Ccr2-deficient and congenically marked wild-type gamma-delta T17 cells
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002097
+    label: skin of body
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005105
+    label: melanoma
+- context_id: ctx_tx_eae
+  model_id: m_ccr2_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: Ly5.1 hosts at onset of experimental autoimmune encephalomyelitis, given a 50:50 mix of cultured Ccr2-deficient and congenically marked wild-type gamma-delta T17 cells
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001017
+    label: central nervous system
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005134
+    label: experimental autoimmune encephalomyelitis
+- context_id: ctx_tx_spn
+  model_id: m_ccr2_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: Ly5.1 hosts infected with Streptococcus pneumoniae, given a 50:50 mix of cultured Ccr2-deficient and congenically marked wild-type gamma-delta T17 cells
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001707
+    label: nasal cavity
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:1013505
+    label: pneumococcal infection, non-human animal
+- context_id: ctx_tcrdko_spn_nasal
+  model_id: m_tcrd_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: mice without gamma-delta T cells, infected intranasally with Streptococcus pneumoniae
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001707
+    label: nasal cavity
+  cell_type:
+  - kind: cell_type
+    id: CL:0000775
+    label: neutrophil
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:1013505
+    label: pneumococcal infection, non-human animal
+- context_id: ctx_wt_spn_cln_nalt
+  taxon: NCBITaxon:10090
+  strain_or_population: C57BL/6 mice infected intranasally with Streptococcus pneumoniae
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002429
+    label: cervical lymph node
+  - kind: anatomy
+    id: UBERON:0012330
+    label: nasal-associated lymphoid tissue
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:1013505
+    label: pneumococcal infection, non-human animal
+- context_id: ctx_wt_spn_np
+  taxon: NCBITaxon:10090
+  strain_or_population: C57BL/6 mice infected intranasally with Streptococcus pneumoniae
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001707
+    label: nasal cavity
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:1013505
+    label: pneumococcal infection, non-human animal
+- context_id: ctx_tcrdko_recon
+  model_id: m_tcrd_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: mice without gamma-delta T cells, reconstituted with cultured gamma-delta T17 cells a day before Streptococcus pneumoniae infection
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001707
+    label: nasal cavity
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:1013505
+    label: pneumococcal infection, non-human animal
+- context_id: ctx_ccr6ko_dermis
+  model_id: m_ccr6_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: naive Ccr6-deficient mice
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002067
+    label: dermis
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state: healthy
+- context_id: ctx_dko_dermis
+  model_id: m_ccr2_ccr6_dko
+  taxon: NCBITaxon:10090
+  strain_or_population: naive mice lacking both Ccr2 and Ccr6
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002067
+    label: dermis
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state: healthy
+- context_id: ctx_ccr2ko_organs
+  model_id: m_ccr2_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: naive Ccr2-deficient mice surveyed across organs
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001179
+    label: peritoneal cavity
+  - kind: anatomy
+    id: UBERON:0000029
+    label: lymph node
+  - kind: anatomy
+    id: UBERON:0002067
+    label: dermis
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state: healthy
+- context_id: ctx_ccr6ko_peritoneum
+  model_id: m_ccr6_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: naive Ccr6-deficient mice
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001179
+    label: peritoneal cavity
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state: healthy
+- context_id: ctx_tx_naive_host
+  model_id: m_ccr6_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: naive Ly5.1 hosts given wild-type or Ccr6-deficient donor lymphocytes, or wild-type lymphocytes stimulated for 72 h beforehand
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002067
+    label: dermis
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  - kind: anatomy
+    id: UBERON:0000029
+    label: lymph node
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state: healthy
+- context_id: ctx_skin_stroma
+  taxon: NCBITaxon:10090
+  strain_or_population: skin cell populations sorted from naive C57BL/6 mice
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002067
+    label: dermis
+  - kind: anatomy
+    id: UBERON:0002097
+    label: skin of body
+  cell_type:
+  - kind: cell_type
+    id: CL:0000499
+    label: stromal cell
+  - kind: cell_type
+    id: CL:0000312
+    label: keratinocyte
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state: healthy
+- context_id: ctx_rorc_tg
+  model_id: m_rorc_tg
+  taxon: NCBITaxon:10090
+  strain_or_population: gamma-delta T17 cells grown out in culture and transduced with the Rorc retrovirus or empty vector
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  - kind: anatomy
+    id: UBERON:0000029
+    label: lymph node
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_primary_ex_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state: healthy
+- context_id: ctx_ccr6_tg
+  model_id: m_ccr6_tg
+  taxon: NCBITaxon:10090
+  strain_or_population: gamma-delta T17 cells grown out in culture and transduced with the Ccr6 retrovirus or empty vector
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  - kind: anatomy
+    id: UBERON:0000029
+    label: lymph node
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_primary_ex_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state: healthy
+- context_id: ctx_irf4ko_culture
+  model_id: m_irf4_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: Irf4-deficient splenocytes mixed 50:50 with congenically marked wild-type splenocytes and stimulated
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_primary_ex_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state: healthy
+- context_id: ctx_batfko_culture
+  model_id: m_batf_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: Batf-deficient splenocytes mixed 50:50 with congenically marked wild-type splenocytes and stimulated
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_primary_ex_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state: healthy
+- context_id: ctx_irf8ko_culture
+  model_id: m_irf8_ko
+  taxon: NCBITaxon:10090
+  strain_or_population: Irf8-deficient splenocytes mixed 50:50 with congenically marked wild-type splenocytes and stimulated
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_primary_ex_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state: healthy
+- context_id: ctx_prdm1cko_culture
+  model_id: m_prdm1_cko
+  taxon: NCBITaxon:10090
+  strain_or_population: splenocytes in which Prdm1 is deleted in T cells, mixed 50:50 with congenically marked wild-type splenocytes and stimulated
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_primary_ex_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state: healthy
+- context_id: ctx_tg_b16
+  model_id: m_ccr6_tg
+  taxon: NCBITaxon:10090
+  strain_or_population: Ly5.1 hosts carrying B16.F10 melanoma, given a 50:50 mix of Ccr6-transduced and control-transduced gamma-delta T17 cells
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002097
+    label: skin of body
+  - kind: anatomy
+    id: UBERON:0002067
+    label: dermis
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005105
+    label: melanoma
+- context_id: ctx_tg_spn
+  model_id: m_ccr6_tg
+  taxon: NCBITaxon:10090
+  strain_or_population: Ly5.1 hosts infected with Streptococcus pneumoniae, given a 50:50 mix of Ccr6-transduced and control-transduced gamma-delta T17 cells
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001707
+    label: nasal cavity
+  - kind: anatomy
+    id: UBERON:0002067
+    label: dermis
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:1013505
+    label: pneumococcal infection, non-human animal
+- context_id: ctx_tg_eae
+  model_id: m_ccr6_tg
+  taxon: NCBITaxon:10090
+  strain_or_population: Ly5.1 hosts at onset of experimental autoimmune encephalomyelitis, given a 50:50 mix of Ccr6-transduced and control-transduced gamma-delta T17 cells
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001017
+    label: central nervous system
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6 to 14 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005134
+    label: experimental autoimmune encephalomyelitis
+- context_id: ctx_chip
+  taxon: NCBITaxon:10090
+  strain_or_population: published chromatin immunoprecipitation tracks from mouse T cells, viewed in a genome browser
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000084
+    label: T cell
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+experiments:
+- experiment_id: PMC5465362.e01
+  locator: Figure 1a, Supplementary Figure 1a
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_yfp_sln_dermis
+  reported_n: 3
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e02
+  locator: Figure 1b
+  assay: OBI:0003820
+  design: controlled_laboratory_experiment
+  context_id: ctx_yfp_spleen_ex
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSMUSG00000026166
+      label: CCL20
+    detail: recombinant chemokine placed in the lower chamber of a 5 micrometre transwell for 3 h, with a chemokine-free well as the reference
+    dose:
+      min: 0.1
+      max: 3
+      unit: nM
+    delivery:
+      mode: in_culture
+  reported_n: 3
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e03
+  locator: Figure 1b
+  assay: OBI:0003820
+  design: controlled_laboratory_experiment
+  context_id: ctx_yfp_spleen_ex
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSMUSG00000035385
+      label: CCL2
+    detail: recombinant chemokine placed in the lower chamber of a 5 micrometre transwell for 3 h, with a chemokine-free well as the reference
+    dose:
+      min: 0.03
+      max: 1
+      unit: nM
+    delivery:
+      mode: in_culture
+  reported_n: 3
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e04
+  locator: Figure 1c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_yfp_organs
+  reported_n: 3
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e05
+  locator: Figure 1d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_yfp_eae_spleen
+  variable:
+    action: treatment
+    entity:
+      kind: exposure
+      label: immunization for experimental autoimmune encephalomyelitis
+    detail: 100 micrograms of MOG35-55 emulsified in complete Freund's adjuvant given subcutaneously, with 300 ng pertussis toxin on days 0 and 2
+    delivery:
+      mode: systemic
+  reported_n: 6 unimmunized, 7 at onset, 5 at peak
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e06
+  locator: Figure 1d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_yfp_eae_iln
+  variable:
+    action: treatment
+    entity:
+      kind: exposure
+      label: immunization for experimental autoimmune encephalomyelitis
+    detail: 100 micrograms of MOG35-55 emulsified in complete Freund's adjuvant given subcutaneously, with 300 ng pertussis toxin on days 0 and 2
+    delivery:
+      mode: systemic
+  reported_n: 6 unimmunized, 7 at onset, 5 at peak
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e07
+  locator: Figure 1d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_yfp_eae_cns
+  reported_n: 7 at onset, 5 at peak
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e08
+  locator: Figure 1e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt_eae_spleen
+  reported_n: 4
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e09
+  locator: Figure 1e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt_eae_iln
+  reported_n: 4
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e10
+  locator: Figure 1f, Supplementary Figure 2b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_yfp_culture
+  reported_n: 5
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e11
+  locator: Supplementary Figure 2a
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_yfp_eae_spleen
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e12
+  locator: Supplementary Figure 1b, Supplementary Figure 1c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_yfp_sln_dermis
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e13
+  locator: Figure 2b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ccr6ko_b16_tumour
+  reported_n: 12 wild type, 13 Ccr6-deficient
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e14
+  locator: Figure 2c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ccr6ko_eae_cns
+  reported_n: 7 wild type, 6 Ccr6-deficient
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e15
+  locator: Figure 2d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ccr2ko_b16_tumour
+  reported_n: 15 wild type, 13 Ccr2-deficient, 9 double deficient
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e16
+  locator: Figure 2d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_dko_b16_tumour
+  reported_n: 15 wild type, 13 Ccr2-deficient, 9 double deficient
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e17
+  locator: Figure 2d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ccr2ko_b16_iln
+  reported_n: 9 wild type, 10 Ccr2-deficient, 5 double deficient
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e18
+  locator: Figure 2e
+  assay: OBI:0000661
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt_b16_tumour
+  variable:
+    action: treatment
+    entity:
+      kind: cell_line
+      label: B16.F10
+    detail: 5 x 10^4 melanoma cells injected subcutaneously at four sites
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0002097
+        label: skin of body
+  reported_n: 5 per time point
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e19
+  locator: Figure 2f
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ccr2ko_eae_cns
+  reported_n: 14 wild type, 13 Ccr2-deficient, 12 double deficient
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e20
+  locator: Figure 2f
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_dko_eae_cns
+  reported_n: 14 wild type, 13 Ccr2-deficient, 12 double deficient
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e21
+  locator: Figure 2g
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ccr2ko_eae_cns
+  reported_n: 6 wild type, 5 Ccr2-deficient, 6 double deficient
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e22
+  locator: Figure 2g
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_dko_eae_cns
+  reported_n: 6 wild type, 5 Ccr2-deficient, 6 double deficient
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e23
+  locator: Figure 2h
+  assay: OBI:0000661
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt_eae_cns
+  reported_n: 4 per time point
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e24
+  locator: Figure 2i
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tx_b16
+  reported_n: 4
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e25
+  locator: Figure 2j
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tx_eae
+  reported_n: 7
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e26
+  locator: Supplementary Figure 3
+  assay: UNRESOLVED:caliper measurement of subcutaneous tumour growth
+  design: controlled_laboratory_experiment
+  context_id: ctx_dko_b16_mouse
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e27
+  locator: Supplementary Figure 3
+  assay: UNRESOLVED:daily clinical scoring of experimental autoimmune encephalomyelitis
+  design: controlled_laboratory_experiment
+  context_id: ctx_ccr2ko_eae_mouse
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e28
+  locator: Supplementary Figure 3
+  assay: UNRESOLVED:daily clinical scoring of experimental autoimmune encephalomyelitis
+  design: controlled_laboratory_experiment
+  context_id: ctx_dko_eae_mouse
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e29
+  locator: Figure 3a
+  assay: UNRESOLVED:colony counts of serially diluted nasal wash on blood agar
+  design: controlled_laboratory_experiment
+  context_id: ctx_tcrdko_spn_nasal
+  reported_n: 9 wild type, 10 without gamma-delta T cells
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e30
+  locator: Figure 3b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tcrdko_spn_nasal
+  reported_n: 9 wild type, 10 without gamma-delta T cells
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e31
+  locator: Figure 3c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt_spn_cln_nalt
+  variable:
+    action: treatment
+    entity:
+      kind: organism
+      label: Streptococcus pneumoniae EF3030
+    detail: 1 x 10^6 colony-forming units given intranasally and analysed 72 h later
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: 7 uninfected, 13 infected
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e32
+  locator: Figure 3d
+  assay: OBI:0000661
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt_spn_np
+  variable:
+    action: treatment
+    entity:
+      kind: organism
+      label: Streptococcus pneumoniae EF3030
+    detail: 1 x 10^6 colony-forming units given intranasally and analysed 72 h later
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: 7 uninfected, 13 infected
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e33
+  locator: Figure 3e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tx_spn
+  reported_n: 5
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e34
+  locator: Figure 3f
+  assay: UNRESOLVED:colony counts of serially diluted nasal wash on blood agar
+  design: controlled_laboratory_experiment
+  context_id: ctx_tcrdko_recon
+  reported_n: 8 given buffer, 9 given wild-type cells, 7 given Ccr2-deficient cells
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e35
+  locator: Figure 4a
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ccr6ko_dermis
+  reported_n: 13 wild type, 11 Ccr6-deficient, 10 Ccr2-deficient, 5 double deficient
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e36
+  locator: Figure 4a
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_dko_dermis
+  reported_n: 13 wild type, 11 Ccr6-deficient, 10 Ccr2-deficient, 5 double deficient
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e37
+  locator: Figure 4b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ccr6ko_dermis
+  reported_n: 7 per group
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e38
+  locator: Figure 4c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tx_naive_host
+  reported_n: 4 per group
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e39
+  locator: Figure 4d
+  assay: OBI:0000893
+  design: controlled_laboratory_experiment
+  context_id: ctx_skin_stroma
+  reported_n: pooled from 5 mice per experiment
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e40
+  locator: Supplementary Figure 5a
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_yfp_sln_dermis
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e41
+  locator: Supplementary Figure 5b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ccr6ko_peritoneum
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e42
+  locator: Supplementary Figure 5b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ccr2ko_organs
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e43
+  locator: Figure 5a, Supplementary Figure 6a
+  assay: OBI:0000893
+  design: controlled_laboratory_experiment
+  context_id: ctx_yfp_culture
+  variable:
+    action: treatment
+    entity:
+      kind: complex
+      label: IL-23 with IL-1 beta
+    detail: 10 ng per ml of each recombinant cytokine added to splenocyte cultures for up to 72 h
+    delivery:
+      mode: in_culture
+  reported_n: pooled from 5 to 7 mice
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e44
+  locator: Figure 5b, Supplementary Figure 6b
+  assay: OBI:0000893
+  design: controlled_laboratory_experiment
+  context_id: ctx_yfp_culture
+  variable:
+    action: treatment
+    entity:
+      kind: complex
+      label: IL-23 with IL-1 beta
+    detail: 10 ng per ml of each recombinant cytokine added to splenocyte cultures for up to 72 h
+    delivery:
+      mode: in_culture
+  reported_n: pooled from 5 to 7 mice
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e45
+  locator: Figure 5c, Figure 5d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_rorc_tg
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e46
+  locator: Figure 5e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_irf4ko_culture
+  reported_n: 3 per group
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e47
+  locator: Figure 5e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_batfko_culture
+  reported_n: 3 per group
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e48
+  locator: Supplementary Figure 6d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_irf8ko_culture
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e49
+  locator: Supplementary Figure 6d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_prdm1cko_culture
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e50
+  locator: Supplementary Figure 7a
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_irf4ko_culture
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e51
+  locator: Supplementary Figure 7a
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_batfko_culture
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e52
+  locator: Supplementary Figure 7b
+  assay: EFO:0002692
+  design: in_silico_reanalysis
+  context_id: ctx_chip
+  reported_n: three published datasets
+  reported_unit: not_reported
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE49930, GSE54191, GSE40918
+  datasets:
+  - dataset_id: GSE49930
+    repository: NCBI GEO
+    use: reused
+    source_kind: repository
+    locatable: true
+    described_as: published chromatin immunoprecipitation sequencing of IRF4 in CD8-positive T cells
+  - dataset_id: GSE54191
+    repository: NCBI GEO
+    use: reused
+    source_kind: repository
+    locatable: true
+    described_as: published chromatin immunoprecipitation sequencing of BATF in CD8-positive T cells
+  - dataset_id: GSE40918
+    repository: NCBI GEO
+    use: reused
+    source_kind: repository
+    locatable: true
+    described_as: published chromatin immunoprecipitation sequencing of IRF4 and BATF in T helper 17 cells
+- experiment_id: PMC5465362.e53
+  locator: Figure 5f
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt_culture
+  reported_n: 3
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e54
+  locator: Figure 6a
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tx_naive_host
+  reported_n: 3 given resting wild-type cells, 4 given resting Ccr6-deficient cells, 4 given stimulated wild-type cells
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e55
+  locator: Figure 6b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ccr6_tg
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e56
+  locator: Figure 6c
+  assay: OBI:0003820
+  design: controlled_laboratory_experiment
+  context_id: ctx_ccr6_tg
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSMUSG00000026166
+      label: CCL20
+    detail: recombinant chemokine placed in the lower chamber of a 5 micrometre transwell for 3 h, with a chemokine-free well as the reference
+    dose:
+      min: 0.03
+      max: 10
+      unit: nM
+    delivery:
+      mode: in_culture
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e57
+  locator: Figure 6d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tg_b16
+  reported_n: 5
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e58
+  locator: Figure 6e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tg_spn
+  reported_n: 4
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC5465362.e59
+  locator: Figure 6f
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tg_eae
+  reported_n: 3
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
