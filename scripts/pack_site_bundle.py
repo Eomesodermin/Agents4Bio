@@ -1,0 +1,383 @@
+#!/usr/bin/env python3
+"""Pack the static site, open-core map SQLite, and offline wheelhouse into a deterministic bundle."""
+
+from __future__ import annotations
+
+import argparse
+from datetime import datetime
+import gzip
+import hashlib
+import io
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import sqlite3
+import stat
+import sys
+import tarfile
+import tempfile
+from typing import Any
+
+BUNDLE_ARCHIVE_NAME = "site-bundle.tar.gz"
+BUNDLE_MANIFEST_NAME = "site-bundle.json"
+BUNDLE_META_MEMBER = "meta/bundle_meta.json"
+SCHEMA_VERSION = 1
+MAX_BUNDLE_BYTES = 2 * 1024 * 1024 * 1024  # 2 GiB GitHub release asset cap
+MAX_ARCHIVE_MEMBERS = 100_000
+MAX_PAX_HEADER_CHARS = 16_384
+_CHUNK_BYTES = 1 << 20
+
+_COMMIT_40_RE = re.compile(r"^[0-9a-f]{40}$")
+_COMMIT_PREFIX_RE = re.compile(r"^[0-9a-f]{7,40}$")
+_SHA256_HEX_RE = re.compile(r"^[0-9a-f]{64}$")
+
+
+def _validate_iso8601_utc(value: str, label: str) -> str:
+    clean = value.strip()
+    if not clean:
+        raise ValueError(f"{label} must not be empty")
+    parsed_in = f"{clean[:-1]}+00:00" if clean.endswith("Z") else clean
+    try:
+        dt = datetime.fromisoformat(parsed_in)
+    except ValueError as exc:
+        raise ValueError(f"{label} must be ISO-8601: {value!r}") from exc
+    if dt.tzinfo is None:
+        raise ValueError(f"{label} must include a timezone offset or 'Z': {value!r}")
+    return clean
+
+
+def _sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        while chunk := fh.read(_CHUNK_BYTES):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _check_regular_file(path: Path, label: str) -> os.stat_result:
+    if path.is_symlink():
+        raise ValueError(f"refusing symlink for {label}: {path}")
+    try:
+        st = os.lstat(path)
+    except OSError as exc:
+        raise FileNotFoundError(f"missing {label}: {path}") from exc
+    if stat.S_ISLNK(st.st_mode):
+        raise ValueError(f"refusing symlink for {label}: {path}")
+    if not stat.S_ISREG(st.st_mode):
+        raise ValueError(f"refusing non-regular file for {label}: {path}")
+    if st.st_nlink != 1:
+        raise ValueError(f"refusing hardlinked file for {label}: {path}")
+    return st
+
+
+def _collect_tree_files(
+    root_dir: Path,
+    *,
+    arc_prefix: str,
+    label: str,
+    existing_count: int = 0,
+) -> list[tuple[str, Path, int]]:
+    if root_dir.is_symlink():
+        raise ValueError(f"refusing symlink {label}: {root_dir}")
+    if not root_dir.is_dir():
+        raise FileNotFoundError(f"{label} is not a directory: {root_dir}")
+
+    collected: list[tuple[str, Path, int]] = []
+
+    def _walk(cur_dir: Path, rel_parts: tuple[str, ...]) -> None:
+        entries = sorted(os.scandir(cur_dir), key=lambda e: e.name)
+        for entry in entries:
+            name = entry.name
+            if not name or name in {".", ".."} or "/" in name or "\\" in name or "\x00" in name:
+                raise ValueError(f"unsafe entry name in {label}: {name!r}")
+            full_path = cur_dir / name
+            st = os.lstat(full_path)
+            if stat.S_ISLNK(st.st_mode):
+                raise ValueError(f"refusing symlink in {label}: {PurePosixPath(*rel_parts, name)}")
+            if stat.S_ISDIR(st.st_mode):
+                _walk(full_path, (*rel_parts, name))
+            elif stat.S_ISREG(st.st_mode):
+                if st.st_nlink != 1:
+                    raise ValueError(f"refusing hardlink in {label}: {PurePosixPath(*rel_parts, name)}")
+                if st.st_size > MAX_BUNDLE_BYTES:
+                    raise ValueError(f"file exceeds size cap in {label}: {PurePosixPath(*rel_parts, name)}")
+                rel_posix = PurePosixPath(arc_prefix, *rel_parts, name).as_posix()
+                if existing_count + len(collected) >= MAX_ARCHIVE_MEMBERS:
+                    raise ValueError(f"archive member count exceeds {MAX_ARCHIVE_MEMBERS} member cap")
+                collected.append((rel_posix, full_path, st.st_size))
+            else:
+                raise ValueError(f"refusing special file in {label}: {PurePosixPath(*rel_parts, name)}")
+
+    _walk(root_dir, ())
+    collected.sort(key=lambda item: item[0])
+    return collected
+
+
+def _collect_site_files(site_dir: Path) -> list[tuple[str, Path, int]]:
+    if site_dir.is_symlink():
+        raise ValueError(f"refusing symlink site_dir: {site_dir}")
+    if not site_dir.is_dir():
+        raise FileNotFoundError(f"site_dir is not a directory: {site_dir}")
+    index_stat = _check_regular_file(site_dir / "index.html", "site/index.html")
+    if index_stat.st_size <= 0:
+        raise ValueError("site/index.html must not be empty")
+    return _collect_tree_files(site_dir, arc_prefix="site", label="site_dir")
+
+
+def _collect_wheels_files(wheels_dir: Path, *, existing_count: int = 0) -> list[tuple[str, Path, int]]:
+    files = _collect_tree_files(wheels_dir, arc_prefix="wheels", label="wheels_dir", existing_count=existing_count)
+    if not files:
+        raise ValueError(f"wheels_dir contains no wheel files: {wheels_dir}")
+    non_wheels = [arc for arc, _, _ in files if not arc.endswith(".whl")]
+    if non_wheels:
+        raise ValueError(f"wheels_dir must contain only .whl files, found {non_wheels[0]!r}")
+    if not any(Path(arc).name.startswith("a4b-") for arc, _, _ in files):
+        raise ValueError(f"wheels_dir missing a4b-*.whl package: {wheels_dir}")
+    return files
+
+
+def _verify_map_sqlite(db_path: Path, build_commit: str) -> str:
+    uri = f"{db_path.resolve().as_uri()}?mode=ro&immutable=1"
+    conn = sqlite3.connect(uri, uri=True)
+    try:
+        meta_rows = conn.execute("SELECT build_commit, built_at FROM meta").fetchall()
+        if len(meta_rows) != 1:
+            raise ValueError(f"expected 1 row in meta table, got {len(meta_rows)}")
+        db_commit = str(meta_rows[0][0] or "").strip().lower()
+        db_built_at = str(meta_rows[0][1] or "").strip()
+        if not _COMMIT_PREFIX_RE.fullmatch(db_commit) or not build_commit.startswith(db_commit):
+            raise ValueError(
+                f"a4b_map.sqlite meta.build_commit {db_commit!r} does not match build_commit {build_commit!r}"
+            )
+        if not db_built_at:
+            raise ValueError("a4b_map.sqlite meta.built_at must not be blank")
+        _validate_iso8601_utc(db_built_at, "meta.built_at")
+        claims_cols = conn.execute("PRAGMA table_info(claims)").fetchall()
+        if not claims_cols:
+            raise ValueError("a4b_map.sqlite missing claims table")
+        col_names = {str(row[1]).lower() for row in claims_cols}
+        if "quote" in col_names:
+            raise ValueError("a4b_map.sqlite claims table must not contain a quote column")
+        return db_built_at
+    finally:
+        conn.close()
+
+
+def _parse_sha256_file(sha_path: Path, expected_filename: str) -> str:
+    raw = sha_path.read_text(encoding="utf-8").strip()
+    lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
+    if len(lines) != 1:
+        raise ValueError(f"unexpected line count in {sha_path.name}")
+    parts = lines[0].split()
+    if len(parts) < 2 or not _SHA256_HEX_RE.fullmatch(parts[0]) or parts[1].lstrip("*") != expected_filename:
+        raise ValueError(f"malformed checksum file {sha_path.name}")
+    return parts[0]
+
+
+def _check_pax_limits(ti: tarfile.TarInfo) -> None:
+    pax_total = sum(len(str(k)) + len(str(v)) for k, v in (getattr(ti, "pax_headers", None) or {}).items())
+    if len(ti.name.encode("utf-8")) > 100 or not ti.name.isascii():
+        pax_total += len("path") + len(ti.name)
+    if pax_total > MAX_PAX_HEADER_CHARS:
+        raise ValueError(f"archive member {ti.name!r} pax_headers exceed {MAX_PAX_HEADER_CHARS} chars")
+
+
+def _add_regular_bytes(tf: tarfile.TarFile, arcname: str, data: bytes) -> None:
+    ti = tarfile.TarInfo(name=arcname)
+    ti.type = tarfile.REGTYPE
+    ti.size = len(data)
+    ti.mode = 0o644
+    ti.uid = 0
+    ti.gid = 0
+    ti.uname = ""
+    ti.gname = ""
+    ti.mtime = 0
+    _check_pax_limits(ti)
+    tf.addfile(ti, io.BytesIO(data))
+
+
+def _add_regular_file(tf: tarfile.TarFile, arcname: str, src_path: Path, size: int) -> None:
+    ti = tarfile.TarInfo(name=arcname)
+    ti.type = tarfile.REGTYPE
+    ti.size = size
+    ti.mode = 0o644
+    ti.uid = 0
+    ti.gid = 0
+    ti.uname = ""
+    ti.gname = ""
+    ti.mtime = 0
+    _check_pax_limits(ti)
+    with src_path.open("rb") as fh:
+        tf.addfile(ti, fh)
+
+
+def pack_site_bundle(
+    site_dir: str | Path,
+    release_dir: str | Path,
+    wheels_dir: str | Path,
+    out_dir: str | Path,
+    *,
+    build_commit: str,
+    built_at: str | None = None,
+) -> dict[str, Any]:
+    """Build `<out_dir>/site-bundle.tar.gz` and `<out_dir>/site-bundle.json`."""
+    commit = build_commit.strip()
+    if not _COMMIT_40_RE.fullmatch(commit):
+        raise ValueError(f"build_commit must be a 40-char lowercase hex SHA, got {build_commit!r}")
+
+    site_path = Path(site_dir)
+    rel_path = Path(release_dir)
+    wheels_path = Path(wheels_dir)
+    out_path = Path(out_dir)
+
+    if out_path.is_symlink():
+        raise ValueError(f"refusing symlink out_dir: {out_path}")
+    if rel_path.is_symlink():
+        raise ValueError(f"refusing symlink release_dir: {rel_path}")
+    if not rel_path.is_dir():
+        raise FileNotFoundError(f"release_dir is not a directory: {rel_path}")
+
+    site_res = site_path.resolve()
+    rel_res = rel_path.resolve()
+    wheels_res = wheels_path.resolve()
+    out_res = out_path.resolve()
+    for label, src_res in (("site_dir", site_res), ("release_dir", rel_res), ("wheels_dir", wheels_res)):
+        if out_res == src_res or src_res in out_res.parents or out_res in src_res.parents:
+            raise ValueError(f"out_dir and {label} must be separate directories")
+
+    site_files = _collect_site_files(site_path)
+    wheels_files = _collect_wheels_files(wheels_path, existing_count=4 + len(site_files))
+
+    total_members = 4 + len(site_files) + len(wheels_files)
+    if total_members > MAX_ARCHIVE_MEMBERS:
+        raise ValueError(f"archive member count {total_members} exceeds {MAX_ARCHIVE_MEMBERS}")
+    for member_name in ("map/LICENSE-DATA.md", "map/a4b_map.sqlite", "map/a4b_map.sqlite.sha256", BUNDLE_META_MEMBER):
+        if len(member_name) > MAX_PAX_HEADER_CHARS:
+            raise ValueError(f"archive member name exceeds {MAX_PAX_HEADER_CHARS} chars")
+    for arcname, _, _ in [*site_files, *wheels_files]:
+        if len(arcname.encode("utf-8")) > 100 or not arcname.isascii():
+            if len("path") + len(arcname) > MAX_PAX_HEADER_CHARS:
+                raise ValueError(f"archive member {arcname!r} pax_headers exceed {MAX_PAX_HEADER_CHARS} chars")
+
+    db_path = rel_path / "a4b_map.sqlite"
+    sha_path = rel_path / "a4b_map.sqlite.sha256"
+    lic_path = rel_path / "LICENSE-DATA.md"
+
+    db_stat = _check_regular_file(db_path, "a4b_map.sqlite")
+    sha_stat = _check_regular_file(sha_path, "a4b_map.sqlite.sha256")
+    lic_stat = _check_regular_file(lic_path, "LICENSE-DATA.md")
+
+    expected_map_sha = _parse_sha256_file(sha_path, "a4b_map.sqlite")
+    actual_map_sha = _sha256_file(db_path)
+    if actual_map_sha != expected_map_sha:
+        raise ValueError(f"a4b_map.sqlite SHA-256 mismatch: expected {expected_map_sha}, got {actual_map_sha}")
+
+    db_built_at = _verify_map_sqlite(db_path, commit)
+    resolved_built_at = _validate_iso8601_utc(built_at, "--built-at") if built_at is not None else db_built_at
+
+    bundle_meta = {
+        "schema_version": SCHEMA_VERSION,
+        "build_commit": commit,
+        "built_at": resolved_built_at,
+        "map_sqlite_sha256": actual_map_sha,
+    }
+    bundle_meta_bytes = (json.dumps(bundle_meta, indent=2, sort_keys=True) + "\n").encode("utf-8")
+
+    total_unpacked = (
+        sum(sz for _, _, sz in site_files)
+        + sum(sz for _, _, sz in wheels_files)
+        + db_stat.st_size
+        + sha_stat.st_size
+        + lic_stat.st_size
+        + len(bundle_meta_bytes)
+    )
+    if total_unpacked > MAX_BUNDLE_BYTES:
+        raise ValueError(f"unpacked bundle size {total_unpacked} exceeds {MAX_BUNDLE_BYTES} bytes")
+
+    out_path.mkdir(parents=True, exist_ok=True)
+    archive_dest = out_path / BUNDLE_ARCHIVE_NAME
+    manifest_dest = out_path / BUNDLE_MANIFEST_NAME
+    if archive_dest.is_symlink() or manifest_dest.is_symlink():
+        raise ValueError("refusing to overwrite symlink output file")
+
+    fd_tar, tmp_tar_str = tempfile.mkstemp(dir=out_path, prefix=".site-bundle.", suffix=".tar.gz")
+    os.close(fd_tar)
+    tmp_tar = Path(tmp_tar_str)
+    fd_json, tmp_json_str = tempfile.mkstemp(dir=out_path, prefix=".site-bundle.", suffix=".json")
+    os.close(fd_json)
+    tmp_json = Path(tmp_json_str)
+
+    try:
+        with tmp_tar.open("wb") as raw_out:
+            with gzip.GzipFile(filename="", mode="wb", fileobj=raw_out, compresslevel=6, mtime=0) as gz:
+                with tarfile.open(fileobj=gz, mode="w", format=tarfile.PAX_FORMAT) as tf:
+                    _add_regular_file(tf, "map/LICENSE-DATA.md", lic_path, lic_stat.st_size)
+                    _add_regular_file(tf, "map/a4b_map.sqlite", db_path, db_stat.st_size)
+                    _add_regular_file(tf, "map/a4b_map.sqlite.sha256", sha_path, sha_stat.st_size)
+                    _add_regular_bytes(tf, BUNDLE_META_MEMBER, bundle_meta_bytes)
+                    for arcname, src_path, sz in site_files:
+                        _add_regular_file(tf, arcname, src_path, sz)
+                    for arcname, src_path, sz in wheels_files:
+                        _add_regular_file(tf, arcname, src_path, sz)
+
+        bundle_size_bytes = tmp_tar.stat().st_size
+        if bundle_size_bytes <= 0 or bundle_size_bytes > MAX_BUNDLE_BYTES:
+            raise ValueError(f"compressed bundle size {bundle_size_bytes} outside (0, {MAX_BUNDLE_BYTES}]")
+        bundle_sha256 = _sha256_file(tmp_tar)
+
+        manifest = {
+            "schema_version": SCHEMA_VERSION,
+            "build_commit": commit,
+            "built_at": resolved_built_at,
+            "bundle_sha256": bundle_sha256,
+            "bundle_size_bytes": bundle_size_bytes,
+            "map_sqlite_sha256": actual_map_sha,
+        }
+        tmp_json.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+        os.chmod(tmp_tar, 0o644)
+        os.chmod(tmp_json, 0o644)
+        os.replace(tmp_tar, archive_dest)
+        os.replace(tmp_json, manifest_dest)
+    finally:
+        for leftover in (tmp_tar, tmp_json):
+            if leftover.exists():
+                leftover.unlink()
+
+    return {
+        **manifest,
+        "archive_path": str(archive_dest),
+        "manifest_path": str(manifest_dest),
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Pack static site, map SQLite, and wheels into site-bundle.tar.gz.")
+    parser.add_argument("--site-dir", required=True, help="Directory holding built static site")
+    parser.add_argument("--release-dir", required=True, help="Directory holding a4b_map.sqlite release files")
+    parser.add_argument("--wheels-dir", required=True, help="Directory holding offline wheelhouse (.whl files)")
+    parser.add_argument("--out-dir", required=True, help="Output directory for site-bundle.tar.gz and site-bundle.json")
+    parser.add_argument("--build-commit", required=True, help="40-character lowercase hex git commit SHA")
+    parser.add_argument("--built-at", default=None, help="Optional ISO-8601 UTC timestamp")
+    args = parser.parse_args(argv)
+
+    try:
+        summary = pack_site_bundle(
+            args.site_dir,
+            args.release_dir,
+            args.wheels_dir,
+            args.out_dir,
+            build_commit=args.build_commit,
+            built_at=args.built_at,
+        )
+    except Exception as exc:
+        print(f"pack_site_bundle failed: {exc}", file=sys.stderr)
+        return 1
+
+    print(json.dumps(summary, indent=2, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

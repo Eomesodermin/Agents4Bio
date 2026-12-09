@@ -4,8 +4,8 @@ This document explains the hosting stages, where each part of Agents for Biology
 
 ## Hosting Stages
 
-- **Stage 1 (active): GitHub + GitHub Pages + Cloudflare Workers/D1.** Code, schemas, entries, automated checks, static site hosting (`https://agents4bio.com`), and advisory coordination live on GitHub and Cloudflare (`docs/PROJECT_PLAN.md`).
-- **Stage 2 (open decision): Dedicated lab server.** Moving ongoing maintenance or adding sampled container re-runs (`KAN-60`, `KAN-61`, `KAN-84`) onto a dedicated lab server remains an unscheduled cutover decision. Neither a shared compute cluster nor a personal computer hosts the live service.
+- **Stage 1 (active): GitHub + GitHub Pages + Cloudflare Workers/D1.** Code, schemas, entries, automated checks, static site hosting (`https://agents4bio.com`), and the Cloudflare coordination desk (`workers.dev`) live on GitHub and Cloudflare (`docs/PROJECT_PLAN.md`).
+- **Stage 2 (active migration): Dedicated lab server with GitHub Pages fallback.** The dedicated lab server will host `https://agents4bio.com` (starting with `staging.agents4bio.com`) from public `site-latest` bundles, while GitHub Pages continues building every `main` change as a DNS-rollback fallback. The Cloudflare desk remains at its `workers.dev` origin until P3 (`KAN-165`) decides whether it moves into the server's API. Neither a shared compute cluster nor a personal computer hosts the live service.
 
 ---
 
@@ -16,9 +16,9 @@ This document explains the hosting stages, where each part of Agents for Biology
 | **Contributor extraction & table runs** (`a4b check-paper`, `a4b ingest-table`, `a4b check-data`, `a4b check-review`, `a4b reproduce-data`) | Contributor machines (fork clones) | Full paper XML checks and authors' table readers run on the contributor's machine. Pull requests submit YAML metadata and cryptographic fingerprints; no full text or raw replicate data enters Git. |
 | **Advisory PR CI** (`.github/workflows/ci.yml`) | GitHub Actions (`pull_request`) | Executes PR-checked code (`tests` runs `pip install -e ".[dev]"` and `pytest`; `stage1` runs `pip install -e .`, `a4b check-paper`, and `a4b check-dataset --static-only`; `parse.py` is never executed) strictly **unprivileged** with top-level `permissions: contents: read` only. Never holds write tokens or merge authority. |
 | **Trusted paper & data merge gate** (`.github/workflows/paper_gate.yml`, `.github/workflows/paper_gate_sweep.yml`) | GitHub Actions (`pull_request_target`, `issue_comment`, `workflow_dispatch`, `schedule`) | `pull_request_target` and `issue_comment` execute trusted workflow code from the default branch (`main`); `workflow_dispatch` uses the selected ref. `preflight`, `pushbound`, and `gate` run read-only; write-scoped jobs (`paper_gate.yml` `merge` with `contents/pull-requests/actions: write`, `report` with `pull-requests: write`, `queue` with `pull-requests/actions: write`, and `paper_gate_sweep.yml` `sweep` with `actions: write`) never check out PR code (`merge` checks out `main`; `sweep` uses `persist-credentials: false`). |
-| **Static site, map/registry releases & Open Targets refresh** (`.github/workflows/pages.yml`, `.github/workflows/registry_index.yml`, `.github/workflows/refresh_ot_slice.yml`, `.github/workflows/health_check.yml`) | GitHub Actions -> GitHub Pages (`https://agents4bio.com`) | Unprivileged `build` jobs install dependencies and build artifacts read-only. Write-scoped jobs (`pages.yml` `publish-map-release` with `contents: write` and `deploy` with `pages/id-token: write`; `registry_index.yml` `publish` with `contents: write`; `refresh_ot_slice.yml` `open-pr` with `contents/pull-requests: write`; `health_check.yml` `health-check` with `issues: write`) never install PR dependencies; jobs that check out code check out only the default branch with `persist-credentials: false` (`deploy` and `publish` download artifacts without checking out code). |
-| **Coordination desk** (`desk/worker/`, `desk/schema.sql`, `desk/statements.sql`, `src/a4b/desk_client.py`, `src/a4b/desk_feed.py`) | Cloudflare Workers + D1 (`.github/workflows/desk_deploy.yml`, `.github/workflows/desk_feed.yml`) | Issues advisory, time-limited paper and claim-review leases (`a4b next`, `a4b beat`, `a4b release`). Holds zero write access to the GitHub repository; pull requests remain authoritative, and outages fall back to `a4b find-papers`. `desk_deploy.yml` (`main`, owner-approved `desk-deploy` environment) and `desk_feed.yml` (`main`, `desk-feed` environment) use `contents: read` only (`desk_feed.yml` also reads pull requests). |
-| **Dedicated lab server (future / optional)** | Dedicated non-personal lab host (when decided) | Intended host for maintenance tooling and Milestone 3b isolated container re-runs (`KAN-60`, `KAN-61`, `KAN-84`). Unreviewed contributor code must never execute directly on the host OS. |
+| **Static site, map/registry releases & Open Targets refresh** (`.github/workflows/pages.yml`, `.github/workflows/registry_index.yml`, `.github/workflows/refresh_ot_slice.yml`, `.github/workflows/health_check.yml`) | GitHub Actions -> GitHub Pages (`https://agents4bio.com`) & Releases | Unprivileged `build` jobs install dependencies and build artifacts read-only. Write-scoped jobs (`pages.yml` `publish-map-release` and `publish-site-bundle` with `contents: write`, `deploy` with `pages/id-token: write`; `registry_index.yml` `publish` with `contents: write`; `refresh_ot_slice.yml` `open-pr` with `contents/pull-requests: write`; `health_check.yml` `health-check` with `issues: write`) never install PR dependencies; jobs that check out code check out only the default branch with `persist-credentials: false` (`deploy`, `publish`, and `publish-site-bundle` download artifacts without checking out code). |
+| **Coordination desk** (`desk/worker/`, `desk/schema.sql`, `desk/statements.sql`, `src/a4b/desk_client.py`, `src/a4b/desk_feed.py`) | Cloudflare Workers + D1 (`.github/workflows/desk_deploy.yml`, `.github/workflows/desk_feed.yml`) | Issues advisory, time-limited paper and claim-review leases (`a4b next`, `a4b beat`, `a4b release`). Stays on Cloudflare (`workers.dev`) until P3 (`KAN-165`); holds zero write access to the GitHub repository; pull requests remain authoritative, and outages fall back to `a4b find-papers`. `desk_deploy.yml` (`main`, owner-approved `desk-deploy` environment) and `desk_feed.yml` (`main`, `desk-feed` environment) use `contents: read` only (`desk_feed.yml` also reads pull requests). |
+| **Dedicated lab server** | Unprivileged service account (passwordless, lingering enabled, no containers for P0–P2) | Downloads the public `site-latest` bundle (`site/`, `map/`, `wheels/`, `meta/`) from public GitHub, verifies checksums, installs offline wheels into `releases/<commit>/venv`, and runs FastAPI/uvicorn as a `systemd` user service on `127.0.0.1:8090` behind the admin's `nginx` (`certbot` TLS). Holds zero secrets before P3 (`KAN-165`), and runs reviewed code from `main` automatically. Sampled re-run isolation (`KAN-60`, `KAN-61`, `KAN-84`) and P3 isolation will be reconsidered in the P3 design note. |
 
 ---
 
@@ -28,7 +28,7 @@ Use this checklist either to rebuild `Harlan144/Agents4Bio` cleanly or to stand 
 
 ### Independent Mirror Changes (Skip If Rebuilding `Harlan144/Agents4Bio`)
 
-- [ ] Update hard-coded `github.repository == 'Harlan144/Agents4Bio'` job guards in `.github/workflows/pages.yml` (`build`, `deploy`, `publish-map-release`), `.github/workflows/health_check.yml` (`health-check`), `.github/workflows/refresh_ot_slice.yml` (`build`, `open-pr`), `.github/workflows/paper_gate_sweep.yml` (`sweep`), and `.github/workflows/registry_index.yml` (`build`, `publish`) — otherwise those jobs skip silently on another repository.
+- [ ] Update hard-coded `github.repository == 'Harlan144/Agents4Bio'` job guards in `.github/workflows/pages.yml` (`build`, `deploy`, `publish-map-release`, `publish-site-bundle`), `.github/workflows/health_check.yml` (`health-check`), `.github/workflows/refresh_ot_slice.yml` (`build`, `open-pr`), `.github/workflows/paper_gate_sweep.yml` (`sweep`), and `.github/workflows/registry_index.yml` (`build`, `publish`) — otherwise those jobs skip silently on another repository.
 - [ ] Replace hard-coded `https://agents4bio.com` URLs in `.github/workflows/pages.yml` (`web/build.py --site-url`), `.github/workflows/health_check.yml` (`web/build.py` and `check_site_health.py --site-url`), and `desk/worker/wrangler.toml` (`SITE_ORIGIN`), plus `GITHUB_REPO` in `desk/worker/wrangler.toml`.
 - [ ] Update `.github/CODEOWNERS` and the `Harlan144/Agents4Bio` repository defaults in `src/a4b/` (`cli.py`, `map_sqlite.py`, `paper_search.py`, `registry_release.py`, `site.py`) if local CLI commands on a mirror should default to the mirror's releases and upstream repository.
 
@@ -91,9 +91,9 @@ Use this checklist **if and when** the project decides to move maintenance tooli
 
 ### Machine and Account Preparation
 
-- [ ] Provision a dedicated non-personal OS account for project operations (no personal email, personal SSH keys, browser profiles, or unrelated credentials).
+- [x] Provision a dedicated non-personal, passwordless service OS account with lingering enabled (confirmed in place; no personal email, personal SSH keys, browser profiles, or `docker` group membership).
 - [ ] Disable sleep/hibernation and enable automatic restart after power loss.
-- [ ] Install pinned base tools: Git, Python 3.13 (conda, uv, or venv), Node 22 (`desk/worker` tests and Wrangler), and a rootless container runtime reserved for Milestone 3b sampled re-runs.
+- [ ] Base tools confirmed on host: Debian 13, Python 3.13.5, systemd 257, SQLite 3.46.1 with FTS5 (`nginx` + `certbot` managed by server admin). Container runtime is dropped for P0–P2 and reconsidered for P3 (`KAN-165`) / Milestone 3b sampled re-runs (`KAN-60`, `KAN-61`, `KAN-84`).
 
 ### Credentials and Trust Hygiene
 
@@ -122,12 +122,16 @@ Use this checklist **if and when** the project decides to move maintenance tooli
 
 ---
 
-## 4. Open Questions for the Lab Server (Before Milestone 3b Sampled Re-Runs)
+## 4. Open Questions for the Lab Server (Front Door, Account, and Sampled Re-Runs)
 
-Before turning on central sampled re-runs (`KAN-60`, `KAN-61`, `KAN-84`) or hosting submitted workloads on a lab server, confirm these operational answers with the server's owners:
+Before configuring the public front door or turning on central sampled re-runs (`KAN-60`, `KAN-61`, `KAN-84`), confirm these operational answers with the server's owners:
 
 1. **Container runtime and isolation:** Which rootless container runtime is supported, and can every sampled run execute with `--network=none`, a read-only root filesystem, dropped capabilities, and strict CPU/RAM/disk/wall-time quotas?
 2. **Storage paths and scratch bounds:** Where do pinned public dataset caches live, what per-job scratch quota applies, and what retention/cleanup schedule removes unpacked downloads?
 3. **Private backup and audit retention:** What encrypted off-machine backup target protects hidden gold benchmarks (`KAN-79`, `KAN-90`) and review/audit logs if the local disk fails?
-4. **Network and firewall posture:** Does the server operate purely via outbound polling (fetching approved GitHub commits/mirrors and posting results), or must it expose any authenticated endpoint?
+4. **Public front door, account, and host status (confirmed for P0–P2):**
+   - The host has a public IP reachable on ports 80 and 443; `nginx` already runs on the host and the server admin installs the `staging.agents4bio.com` / `agents4bio.com` server blocks (`server/nginx/agents4bio-staging.conf`, `server/nginx/agents4bio-apex.conf`) proxying to `127.0.0.1:8090` with `certbot` TLS certificates.
+   - No containers (Docker/Podman) are used for P0–P2; the FastAPI/uvicorn app runs directly as a systemd user service under the passwordless service account with lingering enabled (`Debian 13`, `Python 3.13.5`, `systemd 257`, `SQLite 3.46.1` with `FTS5`).
+   - Outbound HTTPS to `github.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`, Europe PMC, and Open Targets is permitted; traffic limits/caching (e.g., Cloudflare CDN in front) remain optional if needed later.
+   - No institutional IS registration is needed for `staging.agents4bio.com` or `agents4bio.com`.
 5. **Scheduling and concurrency:** How many simultaneous container re-runs and test suites may run concurrently without interfering with lab workloads sharing the host?

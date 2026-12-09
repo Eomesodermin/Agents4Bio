@@ -1,0 +1,21 @@
+[Unit]
+Description=Agents for Biology site-latest bundle deploy
+
+[Service]
+Type=oneshot
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+TimeoutStartSec=300
+TimeoutStopSec=120
+MemoryMax=1G
+TasksMax=256
+Environment=A4B_REPO=Harlan144/Agents4Bio
+Environment=A4B_TAG=site-latest
+Environment=A4B_DEPLOY_ROOT=%h/a4b-site
+Environment=A4B_DEPLOY_SCRIPT=%h/a4b-server/server/deploy_site.py
+Environment=A4B_PYTHON=/usr/bin/python3
+Environment=A4B_PORT=8090
+EnvironmentFile=-%h/.config/a4b/deploy.env
+ExecStart=/usr/bin/python3 -I "${A4B_DEPLOY_SCRIPT}" --repo ${A4B_REPO} --tag ${A4B_TAG} --root "${A4B_DEPLOY_ROOT}" --python "${A4B_PYTHON}" --serve-port "${A4B_PORT}" --smoke-port 8091

@@ -22,6 +22,9 @@ jobs:
     if: github.repository == 'Harlan144/Agents4Bio' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      # Matches the target server's Python version (Debian 13, Python 3.13.5).
+      SERVER_PYTHON_VERSION: "3.13"
     permissions:
       contents: read
       pages: read
@@ -72,6 +75,26 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           python -I web/build.py --export-dir _site_work/export --site-url "https://agents4bio.com" --github-repo "$GH_REPO" --in-progress-json _site_work/in_progress.json --map-release-meta _site_work/release/map_release_meta.json --out-dir _site_dist
+      - name: Build server wheelhouse
+        run: |
+          mkdir -p _site_work/wheels
+          pip wheel --no-deps . -w _site_work/wheels
+          A4B_WHL=(_site_work/wheels/a4b-*.whl)
+          pip download "${A4B_WHL[0]}[server]" \
+            --only-binary=:all: \
+            --platform manylinux2014_x86_64 \
+            --python-version "$SERVER_PYTHON_VERSION" \
+            -d _site_work/wheels
+      - name: Pack site bundle
+        env:
+          BUILD_COMMIT: ${{ github.sha }}
+        run: |
+          python -I scripts/pack_site_bundle.py \
+            --site-dir _site_dist \
+            --release-dir _site_work/release \
+            --wheels-dir _site_work/wheels \
+            --out-dir _site_work/site_bundle \
+            --build-commit "$BUILD_COMMIT"
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: _site_dist
@@ -84,6 +107,15 @@ jobs:
             _site_work/release/a4b_map.sqlite.sha256
             _site_work/release/LICENSE-DATA.md
             _site_work/release/map_release_meta.json
+          if-no-files-found: error
+          retention-days: 1
+      - name: Upload site bundle artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: site-bundle
+          path: |
+            _site_work/site_bundle/site-bundle.tar.gz
+            _site_work/site_bundle/site-bundle.json
           if-no-files-found: error
           retention-days: 1
 
@@ -187,6 +219,130 @@ jobs:
               --notes-file _release_bundle/release_notes.md
             gh release upload "$RELEASE_TAG" \
               _release_bundle/a4b_map.sqlite.sha256 \
+              --repo "$GH_REPO" \
+              --clobber
+          fi
+
+  publish-site-bundle:
+    if: github.repository == 'Harlan144/Agents4Bio' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: site-bundle
+          path: _site_bundle
+      - name: Verify bundle and publish rolling site-latest release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          GITHUB_SHA_VAL: ${{ github.sha }}
+          RELEASE_TAG: site-latest
+        run: |
+          python3 -I - <<'PYEOF'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import tarfile
+
+          bundle_dir = Path("_site_bundle")
+          meta = json.loads((bundle_dir / "site-bundle.json").read_text(encoding="utf-8"))
+          tar_path = bundle_dir / "site-bundle.tar.gz"
+          h_tar = hashlib.sha256()
+          with tar_path.open("rb") as fh:
+              while chunk := fh.read(1 << 20):
+                  h_tar.update(chunk)
+          actual_sha = h_tar.hexdigest()
+          if meta.get("schema_version") != 1:
+              raise SystemExit("Unexpected schema_version in site-bundle.json")
+          if not re.fullmatch(r"[0-9a-f]{40}", str(meta.get("build_commit") or "")):
+              raise SystemExit("Invalid build_commit in site-bundle.json")
+          if meta.get("build_commit") != os.environ["GITHUB_SHA_VAL"]:
+              raise SystemExit("build_commit in site-bundle.json does not match GITHUB_SHA_VAL")
+          if actual_sha != meta.get("bundle_sha256"):
+              raise SystemExit("SHA-256 mismatch between site-bundle.tar.gz and site-bundle.json")
+          if tar_path.stat().st_size != meta.get("bundle_size_bytes"):
+              raise SystemExit("Size mismatch between site-bundle.tar.gz and site-bundle.json")
+
+          with tarfile.open(tar_path, "r:gz") as tf:
+              names = tf.getnames()
+              if not any(n.startswith("wheels/") and n.endswith(".whl") for n in names):
+                  raise SystemExit("Missing wheelhouse .whl files inside site-bundle.tar.gz")
+              if not any(n.startswith("wheels/a4b-") and n.endswith(".whl") for n in names):
+                  raise SystemExit("Missing a4b wheel inside site-bundle.tar.gz")
+              sha_member = tf.extractfile("map/a4b_map.sqlite.sha256")
+              db_member = tf.extractfile("map/a4b_map.sqlite")
+              if sha_member is None or db_member is None:
+                  raise SystemExit("Missing map SQLite files inside site-bundle.tar.gz")
+              sha_text = sha_member.read().decode("utf-8").strip()
+              expected_map_sha = sha_text.split()[0]
+              h = hashlib.sha256()
+              while chunk := db_member.read(1 << 20):
+                  h.update(chunk)
+              actual_map_sha = h.hexdigest()
+              if actual_map_sha != expected_map_sha or actual_map_sha != meta.get("map_sqlite_sha256"):
+                  raise SystemExit("Map SQLite SHA-256 mismatch inside site-bundle.tar.gz")
+
+          notes = (
+              f"Compiled static site and open-core map bundle built from `main`.\n\n"
+              f"- **Build commit:** `{meta['build_commit']}`\n"
+              f"- **Built at:** {meta['built_at']}\n"
+              f"- **Bundle size:** {int(meta['bundle_size_bytes']):,} bytes\n"
+              f"- **Bundle SHA-256:** `{meta['bundle_sha256']}`\n"
+              f"- **Map SQLite SHA-256:** `{meta['map_sqlite_sha256']}`\n"
+          )
+          (bundle_dir / "release_notes.md").write_text(notes, encoding="utf-8")
+          PYEOF
+          remote_match=false
+          if gh release view "$RELEASE_TAG" --repo "$GH_REPO" >/dev/null 2>&1; then
+            if gh release download "$RELEASE_TAG" --repo "$GH_REPO" --pattern "site-bundle.json" --dir _site_bundle/remote --clobber >/dev/null 2>&1; then
+              if python3 -I - <<'PYEOF'
+          import json
+          from pathlib import Path
+
+          local_meta = json.loads(Path("_site_bundle/site-bundle.json").read_text(encoding="utf-8"))
+          remote_meta = json.loads(Path("_site_bundle/remote/site-bundle.json").read_text(encoding="utf-8"))
+          if (
+              remote_meta.get("build_commit") == local_meta.get("build_commit")
+              and remote_meta.get("bundle_sha256") == local_meta.get("bundle_sha256")
+          ):
+              raise SystemExit(0)
+          raise SystemExit(1)
+          PYEOF
+              then
+                remote_match=true
+              fi
+            fi
+            if [ "$remote_match" = true ]; then
+              echo "Remote $RELEASE_TAG already matches build_commit and bundle_sha256; skipping site-bundle upload."
+            else
+              gh release upload "$RELEASE_TAG" \
+                _site_bundle/site-bundle.tar.gz \
+                --repo "$GH_REPO" \
+                --clobber
+              gh release upload "$RELEASE_TAG" \
+                _site_bundle/site-bundle.json \
+                --repo "$GH_REPO" \
+                --clobber
+              gh release edit "$RELEASE_TAG" \
+                --repo "$GH_REPO" \
+                --title "Site Bundle (latest)" \
+                --notes-file _site_bundle/release_notes.md
+            fi
+          else
+            gh release create "$RELEASE_TAG" \
+              _site_bundle/site-bundle.tar.gz \
+              --repo "$GH_REPO" \
+              --target "$GITHUB_SHA_VAL" \
+              --title "Site Bundle (latest)" \
+              --notes-file _site_bundle/release_notes.md
+            gh release upload "$RELEASE_TAG" \
+              _site_bundle/site-bundle.json \
               --repo "$GH_REPO" \
               --clobber
           fi

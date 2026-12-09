@@ -1,0 +1,11 @@
+[Unit]
+Description=Run Agents for Biology site-latest bundle deploy every 5 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+Persistent=true
+Unit=a4b-deploy.service
+
+[Install]
+WantedBy=timers.target

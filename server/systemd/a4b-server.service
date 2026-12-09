@@ -1,0 +1,27 @@
+[Unit]
+Description=Agents for Biology FastAPI static and health server
+After=network.target
+
+[Service]
+Type=simple
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=read-only
+InaccessiblePaths=%t
+RestrictAddressFamilies=AF_INET AF_INET6
+PrivateUsers=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+MemoryMax=1G
+TasksMax=256
+Restart=on-failure
+RestartSec=2s
+Environment=A4B_DEPLOY_ROOT=%h/a4b-site
+Environment=A4B_PORT=8090
+Environment=A4B_LIMIT_CONCURRENCY=64
+EnvironmentFile=-%h/.config/a4b/deploy.env
+ExecStart=/bin/sh -c 'rel=$(readlink -e "$1/current") && [ -n "$rel" ] || exit 1; exec "$rel/venv/bin/python" -P -m a4b.server --bundle "$rel" --host 127.0.0.1 --port "$2" --status-file "$1/status.json" --limit-concurrency "$3"' _ "${A4B_DEPLOY_ROOT}" "${A4B_PORT}" "${A4B_LIMIT_CONCURRENCY}"
+
+[Install]
+WantedBy=default.target
