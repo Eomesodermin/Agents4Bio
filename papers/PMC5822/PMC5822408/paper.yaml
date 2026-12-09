@@ -1,0 +1,17 @@
+schema_version: "0.3"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC5822408"
+kind: research
+pmid: "29484181"
+pmcid: "PMC5822408"
+doi: "10.1002/cti2.1003"
+title: "Rapid loss of group 1 innate lymphoid cells during blood stage Plasmodium infection"
+year: 2018
+journal: "Clinical & Translational Immunology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5.5"
