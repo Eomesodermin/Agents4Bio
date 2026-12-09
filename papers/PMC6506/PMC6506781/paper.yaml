@@ -1,0 +1,17 @@
+schema_version: "0.3"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC6506781"
+kind: research
+pmid: "31118932"
+pmcid: "PMC6506781"
+doi: "10.3389/fimmu.2019.00904"
+title: "Loss-of-Function in SMAD4 Might Not Be Critical for Human Natural Killer Cell Responsiveness to TGF-β"
+year: 2019
+journal: "Frontiers in Immunology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5.5"
