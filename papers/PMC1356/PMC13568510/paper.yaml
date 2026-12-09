@@ -1,0 +1,17 @@
+schema_version: "0.3"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13568510"
+kind: research
+pmid: "42709885"
+pmcid: "PMC13568510"
+doi: "10.1371/journal.ppat.1013528"
+title: "Exploring the functions of NKG7 in CD4+ and CD8+ T cells during malaria"
+year: 2026
+journal: "PLOS Pathogens"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5.5"
