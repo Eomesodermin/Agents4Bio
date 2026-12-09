@@ -1,0 +1,17 @@
+schema_version: "0.3"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC4979490"
+kind: research
+pmid: "27551535"
+pmcid: "PMC4979490"
+doi: "10.1038/cddiscovery.2016.47"
+title: "Glucose- and glutamine-fueled stabilization of C-Myc is required for T-cell proliferation and malignant transformation"
+year: 2016
+journal: "Cell Death Discovery"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5.5"
