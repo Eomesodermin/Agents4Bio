@@ -1,0 +1,384 @@
+schema_version: "0.3"
+paper_id: PMC13568510
+models:
+- model_id: m_nkg7ko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_pbtii
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: other
+    entity:
+      kind: other
+      label: PbT-II transgenic T cell receptor
+      description: a transgenic MHC class II-restricted receptor specific for a peptide of the Plasmodium Hsp90 protein
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_pbtii_ko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: other
+    entity:
+      kind: other
+      label: PbT-II transgenic T cell receptor
+      description: a transgenic MHC class II-restricted receptor specific for a peptide of the Plasmodium Hsp90 protein
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_reporter
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: other
+    entity:
+      kind: other
+      label: Nkg7-cre x mT/mG transcriptional reporter
+      description: a reporter in which a cell switches from red to green fluorescence once Nkg7 transcription starts
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_nk92_ko
+  taxon: NCBITaxon:9606
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000105374
+      label: NKG7
+    detail: CRISPR/Cas9 deletion in the NK92 cell line
+  delivery:
+    mode: in_culture
+  models_disease: []
+contexts:
+- context_id: ctx_py_blood
+  taxon: NCBITaxon:10090
+  model_id: m_nkg7ko
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005136
+    label: malaria
+- context_id: ctx_py_spleen
+  taxon: NCBITaxon:10090
+  model_id: m_nkg7ko
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4+ T cells
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005136
+    label: malaria
+- context_id: ctx_py_reporter
+  taxon: NCBITaxon:10090
+  model_id: m_reporter
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005136
+    label: malaria
+- context_id: ctx_pbtii_py
+  taxon: NCBITaxon:10090
+  model_id: m_pbtii_ko
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    label: PbT-II cells, transgenic CD4+ T cells specific for a Plasmodium Hsp90 peptide
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005136
+    label: malaria
+- context_id: ctx_pbtii_pba
+  taxon: NCBITaxon:10090
+  model_id: m_pbtii_ko
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    label: PbT-II cells, transgenic CD4+ T cells specific for a Plasmodium Hsp90 peptide
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005625
+    label: cerebral malaria
+- context_id: ctx_nk92
+  taxon: NCBITaxon:9606
+  model_id: m_nk92_ko
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: NK cells
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_chmi
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adults aged 18 to 29
+  disease_state:
+    kind: disease
+    id: MONDO:0005920
+    label: Plasmodium falciparum malaria
+- context_id: ctx_endemic_pf
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not reported
+  disease_state:
+    kind: disease
+    id: MONDO:0005920
+    label: Plasmodium falciparum malaria
+- context_id: ctx_endemic_pv
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not reported
+  disease_state:
+    kind: disease
+    id: MONDO:0005921
+    label: Plasmodium vivax malaria
+experiments:
+- experiment_id: PMC13568510.e01
+  locator: Fig 1B, Fig 1C
+  assay: UNRESOLVED:blood parasitaemia measurement by flow cytometry
+  design: controlled_laboratory_experiment
+  context_id: ctx_py_blood
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  reported_n: 11
+  reported_unit: animal
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: S1 Table
+- experiment_id: PMC13568510.e02
+  locator: Fig 2C, Fig 2D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_py_spleen
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  reported_n: 6
+  reported_unit: animal
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: S1 Table
+- experiment_id: PMC13568510.e03
+  locator: S1 Fig
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_py_spleen
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: S1 Table
+- experiment_id: PMC13568510.e04
+  locator: S2 Fig
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_pbtii_pba
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: S1 Table
+- experiment_id: PMC13568510.e05
+  locator: Fig 3C, Fig 3E
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_py_reporter
+  variable:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium yoelii 17XNL
+    delivery:
+      mode: systemic
+  reported_n: 4
+  reported_unit: animal
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: S1 Table
+- experiment_id: PMC13568510.e06
+  locator: Fig 4B, Fig 4C, Fig 4D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_pbtii_py
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  reported_n: 6
+  reported_unit: animal
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: S1 Table
+- experiment_id: PMC13568510.e07
+  locator: S3 Fig
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_pbtii_pba
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: S1 Table
+- experiment_id: PMC13568510.e08
+  locator: S4 Fig
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000105374
+      label: NKG7
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: S1 Table
+- experiment_id: PMC13568510.e09
+  locator: S4 Fig
+  assay: UNRESOLVED:quantitative reverse transcription PCR
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000105374
+      label: NKG7
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: S1 Table
+- experiment_id: PMC13568510.e10
+  locator: Fig 5E, Fig 5F, Fig 5G
+  assay: OBI:0000916
+  design: non_randomised_intervention
+  context_id: ctx_chmi
+  variable:
+    action: treatment
+    entity:
+      kind: organism
+      label: Plasmodium falciparum 3D7
+    delivery:
+      mode: systemic
+  reported_n: 8
+  reported_unit: donor
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: S1 Table
+- experiment_id: PMC13568510.e11
+  locator: Fig 6C, Fig 6D, Fig 6E, S4 Fig, S6 Fig
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx_endemic_pf
+  reported_n: 5
+  reported_unit: patient
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: S1 Table
+- experiment_id: PMC13568510.e12
+  locator: Fig 6C, Fig 6D, Fig 6E, S6 Fig
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx_endemic_pv
+  reported_n: 6
+  reported_unit: patient
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: S1 Table
