@@ -1,0 +1,1173 @@
+schema_version: '0.3'
+paper_id: PMC10243127
+models: []
+contexts:
+- context_id: ctx_t_bulk
+  taxon: NCBITaxon:9606
+  strain_or_population: CD3-positive cells sorted from blood of outpatients with mild to moderate COVID-19 and of uninfected volunteers, profiled in bulk
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000084
+    label: T cell
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0100096
+    label: COVID-19
+- context_id: ctx_b_bulk
+  taxon: NCBITaxon:9606
+  strain_or_population: CD19-positive cells sorted from blood of outpatients with mild to moderate COVID-19, profiled in bulk
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000236
+    label: B cell
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0100096
+    label: COVID-19
+- context_id: ctx_mono_bulk
+  taxon: NCBITaxon:9606
+  strain_or_population: CD14-positive cells sorted from blood of outpatients with mild to moderate COVID-19, profiled in bulk
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000576
+    label: monocyte
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0100096
+    label: COVID-19
+- context_id: ctx_sc_t
+  taxon: NCBITaxon:9606
+  strain_or_population: CD3-positive cells sorted from blood of outpatients with mild to moderate COVID-19, read one cell at a time
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000084
+    label: T cell
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0100096
+    label: COVID-19
+- context_id: ctx_sc_cd4
+  taxon: NCBITaxon:9606
+  strain_or_population: CD4-positive cells among the sorted CD3-positive cells of outpatients with mild to moderate COVID-19
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0100096
+    label: COVID-19
+- context_id: ctx_sc_cd8
+  taxon: NCBITaxon:9606
+  strain_or_population: CD8-positive cells among the sorted CD3-positive cells of outpatients with mild to moderate COVID-19
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000625
+    label: CD8-positive, alpha-beta T cell
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0100096
+    label: COVID-19
+- context_id: ctx_sc_te_cd4
+  taxon: NCBITaxon:9606
+  strain_or_population: the terminal effector CD4-positive cluster of the single-cell data from outpatients with mild to moderate COVID-19
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0001087
+    label: effector memory CD4-positive, alpha-beta T cell, terminally differentiated
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0100096
+    label: COVID-19
+- context_id: ctx_sc_te_cd8
+  taxon: NCBITaxon:9606
+  strain_or_population: the terminal effector CD8-positive cluster of the single-cell data from outpatients with mild to moderate COVID-19
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0001062
+    label: effector memory CD8-positive, alpha-beta T cell, terminally differentiated
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0100096
+    label: COVID-19
+- context_id: ctx_sc_cm_cd8
+  taxon: NCBITaxon:9606
+  strain_or_population: the central memory CD8-positive cluster of the single-cell data from outpatients with mild to moderate COVID-19
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000907
+    label: central memory CD8-positive, alpha-beta T cell
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0100096
+    label: COVID-19
+- context_id: ctx_sc_em_cd8
+  taxon: NCBITaxon:9606
+  strain_or_population: the effector memory CD8-positive cluster of the single-cell data from outpatients with mild to moderate COVID-19
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000913
+    label: effector memory CD8-positive, alpha-beta T cell
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0100096
+    label: COVID-19
+- context_id: ctx_sc_vd2
+  taxon: NCBITaxon:9606
+  strain_or_population: the VD2 gamma delta cluster of the single-cell data from outpatients with mild to moderate COVID-19
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0100096
+    label: COVID-19
+- context_id: ctx_sc_nonvd2
+  taxon: NCBITaxon:9606
+  strain_or_population: the non-VD2 gamma delta cluster of the single-cell data from outpatients with mild to moderate COVID-19
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000798
+    label: gamma-delta T cell
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0100096
+    label: COVID-19
+- context_id: ctx_serum
+  taxon: NCBITaxon:9606
+  strain_or_population: serum of outpatients with mild to moderate COVID-19 and of uninfected volunteers
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001977
+    label: blood serum
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0100096
+    label: COVID-19
+- context_id: ctx_hv_cd4
+  taxon: NCBITaxon:9606
+  strain_or_population: CD4-positive cells among CD3-positive cells of uninfected volunteers given nasal Foralumab in an earlier dose-escalation study
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: healthy
+- context_id: ctx_hv_cd8
+  taxon: NCBITaxon:9606
+  strain_or_population: CD8-positive cells among CD3-positive cells of uninfected volunteers given nasal Foralumab in an earlier dose-escalation study
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000625
+    label: CD8-positive, alpha-beta T cell
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: healthy
+- context_id: ctx_ms_cd4
+  taxon: NCBITaxon:9606
+  strain_or_population: CD4-positive cells among CD3-positive cells of one man of 61 with non-active progressive multiple sclerosis given nasal Foralumab
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  model_system: human_in_vivo
+  sex: male
+  age_or_stage: 61 years
+  disease_state:
+    kind: disease
+    id: MONDO:0005301
+    label: multiple sclerosis
+- context_id: ctx_ms_cd8
+  taxon: NCBITaxon:9606
+  strain_or_population: CD8-positive cells among CD3-positive cells of one man of 61 with non-active progressive multiple sclerosis given nasal Foralumab
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000625
+    label: CD8-positive, alpha-beta T cell
+  model_system: human_in_vivo
+  sex: male
+  age_or_stage: 61 years
+  disease_state:
+    kind: disease
+    id: MONDO:0005301
+    label: multiple sclerosis
+- context_id: ctx_mouse_cd4
+  taxon: NCBITaxon:10090
+  strain_or_population: CD4-positive cells among CD3-positive cells sorted from the cervical lymph nodes of C57BL/6J mice
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002429
+    label: cervical lymph node
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: healthy
+- context_id: ctx_mouse_cd8
+  taxon: NCBITaxon:10090
+  strain_or_population: CD8-positive cells among CD3-positive cells sorted from the cervical lymph nodes of C57BL/6J mice
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002429
+    label: cervical lymph node
+  cell_type:
+  - kind: cell_type
+    id: CL:0000625
+    label: CD8-positive, alpha-beta T cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: healthy
+experiments:
+- experiment_id: PMC10243127.e01
+  locator: Figure 1B
+  assay: EFO:0008896
+  design: randomised_controlled_trial
+  context_id: ctx_t_bulk
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    detail: given into the nose once a day for ten days, with blood taken two days before the first dose and on day 10
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: eight treated and eight untreated subjects
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA899867
+  datasets:
+  - dataset_id: PRJNA899867
+    repository: NCBI BioProject
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: sequencing files of the bulk and single-cell work, held under two NCBI project accessions
+- experiment_id: PMC10243127.e02
+  locator: Figure 1C
+  assay: EFO:0008896
+  design: randomised_controlled_trial
+  context_id: ctx_mono_bulk
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    detail: given into the nose once a day for ten days, with blood taken two days before the first dose and on day 10
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: eight treated and eight untreated subjects
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA899867
+  datasets:
+  - dataset_id: PRJNA899867
+    repository: NCBI BioProject
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: sequencing files of the bulk and single-cell work, held under two NCBI project accessions
+- experiment_id: PMC10243127.e03
+  locator: Figure 1D
+  assay: EFO:0008896
+  design: randomised_controlled_trial
+  context_id: ctx_b_bulk
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    detail: given into the nose once a day for ten days, with blood taken two days before the first dose and on day 10
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: eight treated and eight untreated subjects
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA899867
+  datasets:
+  - dataset_id: PRJNA899867
+    repository: NCBI BioProject
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: sequencing files of the bulk and single-cell work, held under two NCBI project accessions
+- experiment_id: PMC10243127.e04
+  locator: Dataset S1, Dataset S2, SI Appendix, Fig. S1
+  assay: EFO:0008896
+  design: cross_sectional
+  context_id: ctx_t_bulk
+  reported_n: sixteen infected subjects and seven uninfected volunteers
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA899867
+  datasets:
+  - dataset_id: PRJNA899867
+    repository: NCBI BioProject
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: sequencing files of the bulk and single-cell work, held under two NCBI project accessions
+- experiment_id: PMC10243127.e05
+  locator: Figure 1E, Figure 1F, SI Appendix, Fig. S2
+  assay: EFO:0008913
+  design: randomised_controlled_trial
+  context_id: ctx_sc_t
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    detail: given into the nose once a day for ten days, with blood taken two days before the first dose and on day 10
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: four treated and four untreated subjects
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA890877
+  datasets:
+  - dataset_id: PRJNA890877
+    repository: NCBI BioProject
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: sequencing files of the bulk and single-cell work, held under two NCBI project accessions
+- experiment_id: PMC10243127.e06
+  locator: Figure 1G, Dataset S6, SI Appendix, Fig. S2E
+  assay: EFO:0008913
+  design: randomised_controlled_trial
+  context_id: ctx_sc_t
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    detail: given into the nose once a day for ten days, with blood taken two days before the first dose and on day 10
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: four treated and four untreated subjects
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA890877
+  datasets:
+  - dataset_id: PRJNA890877
+    repository: NCBI BioProject
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: sequencing files of the bulk and single-cell work, held under two NCBI project accessions
+- experiment_id: PMC10243127.e07
+  locator: SI Appendix, Fig. S3
+  assay: OBI:0003599
+  design: randomised_controlled_trial
+  context_id: ctx_sc_t
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    detail: given into the nose once a day for ten days, with blood taken two days before the first dose and on day 10
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: four treated and four untreated subjects
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA890877
+  datasets:
+  - dataset_id: PRJNA890877
+    repository: NCBI BioProject
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: sequencing files of the bulk and single-cell work, held under two NCBI project accessions
+- experiment_id: PMC10243127.e08
+  locator: Figure 1I, Figure 1J
+  assay: EFO:0008913
+  design: randomised_controlled_trial
+  context_id: ctx_sc_t
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    detail: given into the nose once a day for ten days, with blood taken two days before the first dose and on day 10
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: four treated and four untreated subjects
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA890877
+  datasets:
+  - dataset_id: PRJNA890877
+    repository: NCBI BioProject
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: sequencing files of the bulk and single-cell work, held under two NCBI project accessions
+- experiment_id: PMC10243127.e09
+  locator: SI Appendix, Fig. S4
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx_sc_t
+  reported_n: not reported
+  reported_unit: cell
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA890877
+  datasets:
+  - dataset_id: PRJNA890877
+    repository: NCBI BioProject
+    use: deposited
+    source_kind: repository
+    locatable: true
+    described_as: sequencing files of the bulk and single-cell work, held under two NCBI project accessions
+- experiment_id: PMC10243127.e10
+  locator: Figure 1H, SI Appendix, Fig. S5B
+  assay: EFO:0008913
+  design: randomised_controlled_trial
+  context_id: ctx_sc_te_cd4
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    detail: given into the nose once a day for ten days, with blood taken two days before the first dose and on day 10
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: four treated and four untreated subjects
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA890877
+- experiment_id: PMC10243127.e11
+  locator: Figure 1H, SI Appendix, Fig. S5A, SI Appendix, Fig. S5B
+  assay: EFO:0008913
+  design: randomised_controlled_trial
+  context_id: ctx_sc_te_cd8
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    detail: given into the nose once a day for ten days, with blood taken two days before the first dose and on day 10
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: four treated and four untreated subjects
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA890877
+- experiment_id: PMC10243127.e12
+  locator: Figure 1H
+  assay: EFO:0008913
+  design: randomised_controlled_trial
+  context_id: ctx_sc_cm_cd8
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    detail: given into the nose once a day for ten days, with blood taken two days before the first dose and on day 10
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: four treated and four untreated subjects
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA890877
+- experiment_id: PMC10243127.e13
+  locator: Figure 1H, SI Appendix, Fig. S5A, SI Appendix, Fig. S5B
+  assay: EFO:0008913
+  design: randomised_controlled_trial
+  context_id: ctx_sc_em_cd8
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    detail: given into the nose once a day for ten days, with blood taken two days before the first dose and on day 10
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: four treated and four untreated subjects
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA890877
+- experiment_id: PMC10243127.e14
+  locator: Figure 1H, SI Appendix, Fig. S5A, SI Appendix, Fig. S5B
+  assay: EFO:0008913
+  design: randomised_controlled_trial
+  context_id: ctx_sc_vd2
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    detail: given into the nose once a day for ten days, with blood taken two days before the first dose and on day 10
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: four treated and four untreated subjects
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA890877
+- experiment_id: PMC10243127.e15
+  locator: Figure 1H, SI Appendix, Fig. S5A, SI Appendix, Fig. S5B
+  assay: EFO:0008913
+  design: randomised_controlled_trial
+  context_id: ctx_sc_nonvd2
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    detail: given into the nose once a day for ten days, with blood taken two days before the first dose and on day 10
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: four treated and four untreated subjects
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA890877
+- experiment_id: PMC10243127.e16
+  locator: Figure 2A, Figure 2B, Figure 2C
+  assay: EFO:0008913
+  design: randomised_controlled_trial
+  context_id: ctx_sc_cd4
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    detail: given into the nose once a day for ten days, compared before treatment with day 10
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: four treated subjects
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA890877
+- experiment_id: PMC10243127.e17
+  locator: Figure 2A, Figure 2B, Figure 2C
+  assay: EFO:0008913
+  design: randomised_controlled_trial
+  context_id: ctx_sc_cd8
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    detail: given into the nose once a day for ten days, compared before treatment with day 10
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: four treated subjects
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA890877
+- experiment_id: PMC10243127.e18
+  locator: Figure 2A, Figure 2B, Figure 2C
+  assay: EFO:0008913
+  design: non_randomised_intervention
+  context_id: ctx_hv_cd4
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    detail: given into the nose for five days in a dose-escalation study, compared before treatment with after treatment
+    dose:
+      value: 50
+      unit: microgram per day
+    time:
+      value: 5
+      unit: day
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: 6
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10243127.e19
+  locator: Figure 2A, Figure 2B, Figure 2C
+  assay: EFO:0008913
+  design: non_randomised_intervention
+  context_id: ctx_hv_cd8
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    detail: given into the nose for five days in a dose-escalation study, compared before treatment with after treatment
+    dose:
+      value: 50
+      unit: microgram per day
+    time:
+      value: 5
+      unit: day
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: 6
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10243127.e20
+  locator: Figure 2A, Figure 2B, Figure 2C
+  assay: EFO:0008913
+  design: case_series
+  context_id: ctx_ms_cd4
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    detail: given into the nose three times a week for two weeks, then a week off, for five such cycles, compared before treatment with after treatment
+    dose:
+      value: 50
+      unit: microgram per dose
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: 1
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10243127.e21
+  locator: Figure 2A, Figure 2B, Figure 2C
+  assay: EFO:0008913
+  design: case_series
+  context_id: ctx_ms_cd8
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    detail: given into the nose three times a week for two weeks, then a week off, for five such cycles, compared before treatment with after treatment
+    dose:
+      value: 50
+      unit: microgram per dose
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: 1
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10243127.e22
+  locator: Figure 2A, Figure 2B, Figure 2C
+  assay: EFO:0008913
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_cd4
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-CD3 antibody, clone 145-2C11
+      description: a hamster monoclonal antibody against mouse CD3, used against an isotype control antibody
+    detail: given into the nose for five days in a row, against an isotype control
+    dose:
+      value: 1
+      unit: microgram per day
+    time:
+      value: 5
+      unit: day
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10243127.e23
+  locator: Figure 2A, Figure 2B, Figure 2C
+  assay: EFO:0008913
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_cd8
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-CD3 antibody, clone 145-2C11
+      description: a hamster monoclonal antibody against mouse CD3, used against an isotype control antibody
+    detail: given into the nose for five days in a row, against an isotype control
+    dose:
+      value: 1
+      unit: microgram per day
+    time:
+      value: 5
+      unit: day
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10243127.e24
+  locator: Figure 2D
+  assay: EFO:0008913
+  design: randomised_controlled_trial
+  context_id: ctx_sc_cd4
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    detail: given into the nose once a day for ten days, with blood taken two days before the first dose and on day 10
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: four treated and four untreated subjects
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA890877
+- experiment_id: PMC10243127.e25
+  locator: Figure 2D
+  assay: EFO:0008913
+  design: randomised_controlled_trial
+  context_id: ctx_sc_cd8
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    detail: given into the nose once a day for ten days, with blood taken two days before the first dose and on day 10
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: four treated and four untreated subjects
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA890877
+- experiment_id: PMC10243127.e26
+  locator: SI Appendix, Fig. S7B, Dataset S8
+  assay: OBI:0003113
+  design: randomised_controlled_trial
+  context_id: ctx_serum
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    detail: given into the nose once a day for ten days, with serum taken two days before the first dose and on day 10
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: twelve treated and fifteen untreated subjects
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10243127.e27
+  locator: SI Appendix, Fig. S7A, Table S2, Dataset S7
+  assay: OBI:0002970
+  design: randomised_controlled_trial
+  context_id: ctx_serum
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    detail: given into the nose once a day for ten days, with serum taken two days before the first dose and on day 10
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: twelve treated and fifteen untreated subjects
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC10243127.e28
+  locator: SI Appendix, Fig. S7C, SI Appendix, Fig. S7D, Dataset S8
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx_sc_t
+  reported_n: four treated and four untreated subjects
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA890877
+- experiment_id: PMC10243127.e29
+  locator: Figure 2D
+  assay: EFO:0008913
+  design: randomised_controlled_trial
+  context_id: ctx_sc_t
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    detail: given into the nose once a day for ten days, with blood taken two days before the first dose and on day 10
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0001707
+        label: nasal cavity
+  reported_n: four treated and four untreated subjects
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA890877

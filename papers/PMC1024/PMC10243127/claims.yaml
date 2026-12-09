@@ -1,0 +1,3208 @@
+schema_version: '0.3'
+paper_id: PMC10243127
+claims:
+- claim_id: PMC10243127.c01
+  subject:
+    kind: gene_set
+    label: T cell activation markers
+    defined_as: 'the activation markers the authors name in the sentence: CD69, CD83, ICOS and RGS1'
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0100096
+    label: COVID-19
+  direction: increase
+  context_id: ctx_t_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: uninfected healthy controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e04
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Dataset S1
+    quote: healthy controls and found increased expression of activation markers including CD69, CD83, ICOS, RGS1 as well as other stress related genes including HIF1A, ATF4, NFKB1, and PR1.
+- claim_id: PMC10243127.c02
+  subject:
+    kind: gene_set
+    label: stress-related genes
+    defined_as: 'the stress-related genes the authors name in the sentence: HIF1A, ATF4, NFKB1 and the gene they write as PR1'
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0100096
+    label: COVID-19
+  direction: increase
+  context_id: ctx_t_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: uninfected healthy controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e04
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Dataset S1
+    quote: healthy controls and found increased expression of activation markers including CD69, CD83, ICOS, RGS1 as well as other stress related genes including HIF1A, ATF4, NFKB1, and PR1.
+- claim_id: PMC10243127.c03
+  subject:
+    kind: gene_set
+    label: genes of T cell responsiveness
+    defined_as: 'the genes the authors name in the sentence: IL21R, IL4R and CXCR4'
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0100096
+    label: COVID-19
+  direction: increase
+  context_id: ctx_t_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: uninfected healthy controls
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e04
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Dataset S1
+    quote: Genes related to T cell responsiveness such as IL21R, IL4R, CXCR4 were also upregulated in COVID-19-infected subjects (Dataset S1).
+- claim_id: PMC10243127.c04
+  subject:
+    kind: gene_set
+    label: genes ranked in infected subjects against uninfected ones
+    defined_as: every gene of the bulk T cell data ranked by its expression in COVID-19 subjects compared with uninfected healthy controls
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: IL-18 signaling
+  direction: increase
+  context_id: ctx_t_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: uninfected healthy controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e04
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Dataset S2
+    quote: Gene set enrichment analysis of DEGs showed upregulation of IL-18 (P < 0.001), TNF (P < 0.0001), and VEGFA-VEGFR2 signaling pathways (P = 0.002) in COVID-19 subjects (Dataset S2).
+- claim_id: PMC10243127.c05
+  subject:
+    kind: gene_set
+    label: genes ranked in infected subjects against uninfected ones
+    defined_as: every gene of the bulk T cell data ranked by its expression in COVID-19 subjects compared with uninfected healthy controls
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: TNF signaling
+  direction: increase
+  context_id: ctx_t_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: uninfected healthy controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e04
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Dataset S2
+    quote: Gene set enrichment analysis of DEGs showed upregulation of IL-18 (P < 0.001), TNF (P < 0.0001), and VEGFA-VEGFR2 signaling pathways (P = 0.002) in COVID-19 subjects (Dataset S2).
+- claim_id: PMC10243127.c06
+  subject:
+    kind: gene_set
+    label: genes ranked in infected subjects against uninfected ones
+    defined_as: every gene of the bulk T cell data ranked by its expression in COVID-19 subjects compared with uninfected healthy controls
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: VEGFA-VEGFR2 signaling
+  direction: increase
+  context_id: ctx_t_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: uninfected healthy controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e04
+  reported_stats:
+    p_value: 0.002
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Dataset S2
+    quote: Gene set enrichment analysis of DEGs showed upregulation of IL-18 (P < 0.001), TNF (P < 0.0001), and VEGFA-VEGFR2 signaling pathways (P = 0.002) in COVID-19 subjects (Dataset S2).
+- claim_id: PMC10243127.c07
+  subject:
+    kind: gene_set
+    label: genes ranked in infected subjects against uninfected ones
+    defined_as: every gene of the bulk T cell data ranked by its expression in COVID-19 subjects compared with uninfected healthy controls
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: activation of the NLRP3 inflammasome by SARS-CoV-2
+  direction: increase
+  context_id: ctx_t_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: uninfected healthy controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e04
+  reported_stats:
+    p_value: 0.003
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Dataset S2
+    quote: In addition, activation of NLRP3 inflammasome by SARS-CoV-2 (P = 0.003) and host–pathogen interaction of human coronavirus interferon induction (P < 0.0001) canonical pathways was upregulated in T cells of COVID-19 subjects vs.
+- claim_id: PMC10243127.c08
+  subject:
+    kind: gene_set
+    label: genes ranked in infected subjects against uninfected ones
+    defined_as: every gene of the bulk T cell data ranked by its expression in COVID-19 subjects compared with uninfected healthy controls
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: interferon induction in the interaction of the host with human coronavirus
+  direction: increase
+  context_id: ctx_t_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: uninfected healthy controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e04
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Dataset S2
+    quote: In addition, activation of NLRP3 inflammasome by SARS-CoV-2 (P = 0.003) and host–pathogen interaction of human coronavirus interferon induction (P < 0.0001) canonical pathways was upregulated in T cells of COVID-19 subjects vs.
+- claim_id: PMC10243127.c09
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: pathway_or_process
+    label: coronavirus pathogenesis pathway
+  direction: decrease
+  context_id: ctx_t_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e01
+  rests_on: both
+  notes: Figure 1B names the genes of this pathway on the Foralumab side of the diagram; no test statistic is printed for the pathway itself.
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: We also identified a coronavirus pathogenesis pathway that were downregulated in the Foralumab group but not in untreated controls (Fig.
+- claim_id: PMC10243127.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000137752
+    label: Caspase-1
+  direction: decrease
+  context_id: ctx_t_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: Of note, Caspase-1 was downregulated not only in T cells, but also in B cells and monocytes in Foralumab vs.
+- claim_id: PMC10243127.c11
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000137752
+    label: Caspase-1
+  direction: decrease
+  context_id: ctx_b_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e03
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Dataset S4
+    quote: Of note, Caspase-1 was downregulated not only in T cells, but also in B cells and monocytes in Foralumab vs.
+- claim_id: PMC10243127.c12
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000137752
+    label: Caspase-1
+  direction: decrease
+  context_id: ctx_mono_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Dataset S4
+    quote: Of note, Caspase-1 was downregulated not only in T cells, but also in B cells and monocytes in Foralumab vs.
+- claim_id: PMC10243127.c13
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: pathway_or_process
+    label: coronavirus pathogenesis pathway
+  direction: decrease
+  context_id: ctx_mono_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e02
+  rests_on: both
+  notes: The authors call the change slight and give no statistic for it.
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: 1C), we found that coronavirus pathogenesis pathway was slightly downregulated compared to untreated subjects (Dataset S3).
+- claim_id: PMC10243127.c14
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: pathway_or_process
+    label: IL-4 signaling
+  direction: decrease
+  context_id: ctx_b_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e03
+  rests_on: text
+  notes: The authors add that the differences in B cells carried less statistical weight than those in T cells.
+  locator:
+    section: Results
+    figure_or_table: Dataset S3
+    quote: Although we found differences in gene expression in B cells, such as downregulation of IL-4 and IL-15 signaling in Foralumab-treated subjects, these differences were of smaller statistical significance compared to those observed in T cells (Dataset S3).
+- claim_id: PMC10243127.c15
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: pathway_or_process
+    label: IL-15 signaling
+  direction: decrease
+  context_id: ctx_b_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e03
+  rests_on: text
+  notes: The authors add that the differences in B cells carried less statistical weight than those in T cells.
+  locator:
+    section: Results
+    figure_or_table: Dataset S3
+    quote: Although we found differences in gene expression in B cells, such as downregulation of IL-4 and IL-15 signaling in Foralumab-treated subjects, these differences were of smaller statistical significance compared to those observed in T cells (Dataset S3).
+- claim_id: PMC10243127.c16
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: share of naive CD4-positive cells among CD3-positive cells
+    measures:
+      kind: cell_type
+      id: CL:0000895
+      label: naive thymus-derived CD4-positive, alpha-beta T cell
+  direction: increase
+  context_id: ctx_sc_t
+  comparison:
+    type: two_group
+    comparator:
+      label: the same subjects before treatment, on day -2
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e05
+  rests_on: text
+  notes: The authors word this as a recovery from the loss of naive CD4-positive cells seen before treatment; the panel was not opened.
+  locator:
+    section: Results
+    figure_or_table: SI Appendix, Fig. S2D
+    quote: We found that Foralumab-treated subjects greatly recover from naïve CD4+ reduction observed at day -2 in COVID-19-infected subjects (SI Appendix, Fig.
+- claim_id: PMC10243127.c17
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: clonal expansion of the T cell receptor repertoire
+  direction: 'null'
+  context_id: ctx_sc_t
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: SI Appendix, Fig. S3
+    quote: There were no differences in clonal expansion following Foralumab treatment.
+- claim_id: PMC10243127.c18
+  subject:
+    kind: other
+    label: T cell clones of 20 to 100 cells
+    description: the largest clones the authors found by T cell receptor sequencing, of a size between 20 and 100 cells
+  predicate: occurs_in
+  object:
+    kind: cell_type
+    id: CL:0000913
+    label: effector memory and terminally differentiated effector memory CD8-positive cells
+  direction: present
+  context_id: ctx_sc_t
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e07
+  rests_on: text
+  notes: The authors name two populations; the identifier is that of the effector memory one, since no term covers both.
+  locator:
+    section: Results
+    figure_or_table: SI Appendix, Fig. S3D
+    quote: S3C), distributed in the lower regions of the UMAP and predominantly involved the CD8+ EM and TEMRA populations (SI Appendix, Fig.
+- claim_id: PMC10243127.c19
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000105374
+    label: NKG7
+  direction: decrease
+  context_id: ctx_sc_t
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e06
+  rests_on: text
+  notes: The authors call the whole list significant and print no value for the single gene; the per-gene values sit in Dataset S6, which was not opened.
+  locator:
+    section: Results
+    figure_or_table: Figure 1G
+    quote: We found significant downregulation of effector function genes including NKG7, CCL5, IL32, CST7, GZMH, GZMB, GZMA, PRF1, and CCL4 in the Foralumab-treated subjects.
+- claim_id: PMC10243127.c20
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000271503
+    label: CCL5
+  direction: decrease
+  context_id: ctx_sc_t
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e06
+  rests_on: text
+  notes: The authors call the whole list significant and print no value for the single gene; the per-gene values sit in Dataset S6, which was not opened.
+  locator:
+    section: Results
+    figure_or_table: Figure 1G
+    quote: We found significant downregulation of effector function genes including NKG7, CCL5, IL32, CST7, GZMH, GZMB, GZMA, PRF1, and CCL4 in the Foralumab-treated subjects.
+- claim_id: PMC10243127.c21
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000008517
+    label: IL32
+  direction: decrease
+  context_id: ctx_sc_t
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e06
+  rests_on: text
+  notes: The authors call the whole list significant and print no value for the single gene; the per-gene values sit in Dataset S6, which was not opened.
+  locator:
+    section: Results
+    figure_or_table: Figure 1G
+    quote: We found significant downregulation of effector function genes including NKG7, CCL5, IL32, CST7, GZMH, GZMB, GZMA, PRF1, and CCL4 in the Foralumab-treated subjects.
+- claim_id: PMC10243127.c22
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000077984
+    label: CST7
+  direction: decrease
+  context_id: ctx_sc_t
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e06
+  rests_on: text
+  notes: The authors call the whole list significant and print no value for the single gene; the per-gene values sit in Dataset S6, which was not opened.
+  locator:
+    section: Results
+    figure_or_table: Figure 1G
+    quote: We found significant downregulation of effector function genes including NKG7, CCL5, IL32, CST7, GZMH, GZMB, GZMA, PRF1, and CCL4 in the Foralumab-treated subjects.
+- claim_id: PMC10243127.c23
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000100450
+    label: GZMH
+  direction: decrease
+  context_id: ctx_sc_t
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e06
+  rests_on: text
+  notes: The authors call the whole list significant and print no value for the single gene; the per-gene values sit in Dataset S6, which was not opened.
+  locator:
+    section: Results
+    figure_or_table: Figure 1G
+    quote: We found significant downregulation of effector function genes including NKG7, CCL5, IL32, CST7, GZMH, GZMB, GZMA, PRF1, and CCL4 in the Foralumab-treated subjects.
+- claim_id: PMC10243127.c24
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000100453
+    label: GZMB
+  direction: decrease
+  context_id: ctx_sc_t
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e06
+  rests_on: text
+  notes: The authors call the whole list significant and print no value for the single gene; the per-gene values sit in Dataset S6, which was not opened.
+  locator:
+    section: Results
+    figure_or_table: Figure 1G
+    quote: We found significant downregulation of effector function genes including NKG7, CCL5, IL32, CST7, GZMH, GZMB, GZMA, PRF1, and CCL4 in the Foralumab-treated subjects.
+- claim_id: PMC10243127.c25
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000145649
+    label: GZMA
+  direction: decrease
+  context_id: ctx_sc_t
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e06
+  rests_on: text
+  notes: The authors call the whole list significant and print no value for the single gene; the per-gene values sit in Dataset S6, which was not opened.
+  locator:
+    section: Results
+    figure_or_table: Figure 1G
+    quote: We found significant downregulation of effector function genes including NKG7, CCL5, IL32, CST7, GZMH, GZMB, GZMA, PRF1, and CCL4 in the Foralumab-treated subjects.
+- claim_id: PMC10243127.c26
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000180644
+    label: PRF1
+  direction: decrease
+  context_id: ctx_sc_t
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e06
+  rests_on: text
+  notes: The authors call the whole list significant and print no value for the single gene; the per-gene values sit in Dataset S6, which was not opened.
+  locator:
+    section: Results
+    figure_or_table: Figure 1G
+    quote: We found significant downregulation of effector function genes including NKG7, CCL5, IL32, CST7, GZMH, GZMB, GZMA, PRF1, and CCL4 in the Foralumab-treated subjects.
+- claim_id: PMC10243127.c27
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000275302
+    label: CCL4
+  direction: decrease
+  context_id: ctx_sc_t
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e06
+  rests_on: text
+  notes: The authors call the whole list significant and print no value for the single gene; the per-gene values sit in Dataset S6, which was not opened.
+  locator:
+    section: Results
+    figure_or_table: Figure 1G
+    quote: We found significant downregulation of effector function genes including NKG7, CCL5, IL32, CST7, GZMH, GZMB, GZMA, PRF1, and CCL4 in the Foralumab-treated subjects.
+- claim_id: PMC10243127.c28
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: score of the co-inhibitory molecules tied to T cell exhaustion
+  direction: decrease
+  context_id: ctx_sc_t
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e08
+  rests_on: both
+  reported_stats:
+    stars: 4
+    threshold_p: 0.05
+    read_from_figure: true
+  notes: The stars were read from the bracket between the untreated and the treated violin in Figure 1J; the score is drawn one cell at a time, not one subject at a time.
+  locator:
+    section: Results
+    figure_or_table: Figure 1J
+    quote: Foralumab-treated subjects showed greater reduction of co-inhibitors molecules associated with T cell exhaustion scores when compared to untreated controls.
+- claim_id: PMC10243127.c29
+  subject:
+    kind: measured_outcome
+    label: score of the co-inhibitory molecules tied to T cell exhaustion
+  predicate: not_associated_with
+  object:
+    kind: disease
+    id: MONDO:0100096
+    label: COVID-19
+  direction: 'null'
+  context_id: ctx_sc_t
+  comparison:
+    type: two_group
+    comparator:
+      label: uninfected healthy controls
+    time:
+      value: 10
+      unit: day
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e08
+  rests_on: figure
+  reported_stats:
+    threshold_p: 0.05
+    read_from_figure: true
+  notes: The outermost bracket of Figure 1J, between the uninfected controls and the treated subjects on day 10, is marked ns. The text does not mention it.
+  locator:
+    section: Results
+    figure_or_table: Figure 1J
+- claim_id: PMC10243127.c30
+  subject:
+    kind: gene
+    id: ENSG00000178573
+    label: MAF
+  predicate: differs_between
+  object:
+    kind: cell_type
+    id: CL:0011025
+    label: highly exhausted CD3-positive cells
+  direction: increase
+  context_id: ctx_sc_t
+  comparison:
+    type: two_group
+    comparator:
+      label: non-exhausted CD3-positive cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e09
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: SI Appendix, Fig. S4A
+    quote: Of note, MAF and TGFB1 gene expression was increased in highly exhausted cells when compared to non-exhausted cells while IL2, TNFa and IFNg was unchanged (SI Appendix, Fig.
+- claim_id: PMC10243127.c31
+  subject:
+    kind: gene
+    id: ENSG00000105329
+    label: TGFB1
+  predicate: differs_between
+  object:
+    kind: cell_type
+    id: CL:0011025
+    label: highly exhausted CD3-positive cells
+  direction: increase
+  context_id: ctx_sc_t
+  comparison:
+    type: two_group
+    comparator:
+      label: non-exhausted CD3-positive cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e09
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: SI Appendix, Fig. S4A
+    quote: Of note, MAF and TGFB1 gene expression was increased in highly exhausted cells when compared to non-exhausted cells while IL2, TNFa and IFNg was unchanged (SI Appendix, Fig.
+- claim_id: PMC10243127.c32
+  subject:
+    kind: gene_set
+    label: IL2, TNF-alpha and IFN-gamma
+    defined_as: the three genes the authors name as unchanged between highly exhausted and non-exhausted cells, written IL2, TNFa and IFNg
+  predicate: not_associated_with
+  object:
+    kind: cell_type
+    id: CL:0011025
+    label: highly exhausted CD3-positive cells
+  direction: 'null'
+  context_id: ctx_sc_t
+  comparison:
+    type: two_group
+    comparator:
+      label: non-exhausted CD3-positive cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e09
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: SI Appendix, Fig. S4B
+    quote: Of note, MAF and TGFB1 gene expression was increased in highly exhausted cells when compared to non-exhausted cells while IL2, TNFa and IFNg was unchanged (SI Appendix, Fig.
+- claim_id: PMC10243127.c33
+  subject:
+    kind: measured_outcome
+    label: score of the co-inhibitory molecules tied to T cell exhaustion
+  predicate: differs_between
+  object:
+    kind: other
+    label: regulatory, effector memory CD8-positive, terminally differentiated CD8-positive and non-VD2 gamma delta T cells
+    description: the four CD3-positive populations in which the authors found the highest score of co-inhibitory molecules
+  direction: increase
+  context_id: ctx_sc_t
+  comparison:
+    type: two_group
+    comparator:
+      label: the other CD3-positive populations of the single-cell data
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e09
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: SI Appendix, Fig. S4C
+    quote: The coinhibitors molecules associated score was higher in Tregs, effector memory CD8+, CD8+ terminally differentiated effector memory (TEMRAS), and non-VD2 gamma delta T cells (SI Appendix, Fig.
+- claim_id: PMC10243127.c34
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000100450
+    label: GZMH
+  direction: decrease
+  context_id: ctx_sc_te_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e10
+  rests_on: both
+  reported_stats:
+    stars: 1
+    threshold_p: 0.05
+    read_from_figure: true
+  notes: The stars were counted on the bracket of this gene in Figure 1H; the legend names a Student's t test and prints no value.
+  locator:
+    section: Results
+    figure_or_table: Figure 1H
+    quote: Downregulation of GZMH was observed in CD4+ effector cells and PRF1 was downregulated in CD8+ CM (Fig.
+- claim_id: PMC10243127.c35
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000008517
+    label: IL32
+  direction: decrease
+  context_id: ctx_sc_cm_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e12
+  rests_on: both
+  reported_stats:
+    stars: 1
+    threshold_p: 0.05
+    read_from_figure: true
+  notes: The stars were counted on the bracket of this gene in Figure 1H; the legend names a Student's t test and prints no value.
+  locator:
+    section: Results
+    figure_or_table: Figure 1H
+    quote: The reduction of IL32 was observed in CM and EM CD8+ cells as well as in gamma delta T cells in Foralumab-treated subjects.
+- claim_id: PMC10243127.c36
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000180644
+    label: PRF1
+  direction: decrease
+  context_id: ctx_sc_cm_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e12
+  rests_on: both
+  reported_stats:
+    stars: 1
+    threshold_p: 0.05
+    read_from_figure: true
+  notes: The stars were counted on the bracket of this gene in Figure 1H; the legend names a Student's t test and prints no value.
+  locator:
+    section: Results
+    figure_or_table: Figure 1H
+    quote: Downregulation of GZMH was observed in CD4+ effector cells and PRF1 was downregulated in CD8+ CM (Fig.
+- claim_id: PMC10243127.c37
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000008517
+    label: IL32
+  direction: decrease
+  context_id: ctx_sc_em_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e13
+  rests_on: both
+  reported_stats:
+    stars: 2
+    threshold_p: 0.05
+    read_from_figure: true
+  notes: The stars were counted on the bracket of this gene in Figure 1H; the legend names a Student's t test and prints no value.
+  locator:
+    section: Results
+    figure_or_table: Figure 1H
+    quote: The reduction of IL32 was observed in CM and EM CD8+ cells as well as in gamma delta T cells in Foralumab-treated subjects.
+- claim_id: PMC10243127.c38
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000008517
+    label: IL32
+  direction: decrease
+  context_id: ctx_sc_vd2
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e14
+  rests_on: both
+  reported_stats:
+    stars: 1
+    threshold_p: 0.05
+    read_from_figure: true
+  notes: The stars were counted on the bracket of this gene in Figure 1H; the legend names a Student's t test and prints no value.
+  locator:
+    section: Results
+    figure_or_table: Figure 1H
+    quote: The reduction of IL32 was observed in CM and EM CD8+ cells as well as in gamma delta T cells in Foralumab-treated subjects.
+- claim_id: PMC10243127.c39
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: no_effect_on
+  object:
+    kind: gene
+    id: ENSG00000275302
+    label: CCL4
+  direction: 'null'
+  context_id: ctx_sc_em_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e13
+  rests_on: figure
+  reported_stats:
+    p_value: 0.06
+    read_from_figure: true
+    approximate: true
+  notes: The value was read off the bracket over CCL4 in the effector memory CD8 panel of Figure 1H. The text does not mention it.
+  locator:
+    section: Results
+    figure_or_table: Figure 1H
+- claim_id: PMC10243127.c40
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: no_effect_on
+  object:
+    kind: gene_set
+    label: GZMA, PRF1 and CCL4
+    defined_as: 'the three genes whose brackets in the non-VD2 gamma delta panel of Figure 1H print a value above the threshold: GZMA at 0.06, PRF1 at 0.09 and CCL4 at 0.07'
+  direction: 'null'
+  context_id: ctx_sc_nonvd2
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e15
+  rests_on: figure
+  reported_stats:
+    threshold_p: 0.05
+    read_from_figure: true
+    approximate: true
+  notes: One claim for the three genes the panel marks as tested and not significant, as the rule for a null shown only in a figure asks. The values sit in the set's definition.
+  locator:
+    section: Results
+    figure_or_table: Figure 1H
+- claim_id: PMC10243127.c41
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000105374
+    label: NKG7
+  direction: decrease
+  context_id: ctx_sc_te_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: the same subjects before treatment, on day -2
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e11
+  rests_on: text
+  notes: The authors add that the same fall was absent in the untreated subjects. The panel was not opened.
+  locator:
+    section: Results
+    figure_or_table: SI Appendix, Fig. S5A
+    quote: We found that NKG7 was downregulated in CD8+ TEMRAs, CD8+ EM, non-VD2 gamma deltas, and gamma delta T cells when compared to baseline (day -2) in COVID-19-treated subjects but not untreated controls (SI Appendix, Fig.
+- claim_id: PMC10243127.c42
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000105374
+    label: NKG7
+  direction: decrease
+  context_id: ctx_sc_em_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: the same subjects before treatment, on day -2
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e13
+  rests_on: text
+  notes: The authors add that the same fall was absent in the untreated subjects. The panel was not opened.
+  locator:
+    section: Results
+    figure_or_table: SI Appendix, Fig. S5A
+    quote: We found that NKG7 was downregulated in CD8+ TEMRAs, CD8+ EM, non-VD2 gamma deltas, and gamma delta T cells when compared to baseline (day -2) in COVID-19-treated subjects but not untreated controls (SI Appendix, Fig.
+- claim_id: PMC10243127.c43
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000105374
+    label: NKG7
+  direction: decrease
+  context_id: ctx_sc_nonvd2
+  comparison:
+    type: two_group
+    comparator:
+      label: the same subjects before treatment, on day -2
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e15
+  rests_on: text
+  notes: The authors add that the same fall was absent in the untreated subjects. The panel was not opened.
+  locator:
+    section: Results
+    figure_or_table: SI Appendix, Fig. S5A
+    quote: We found that NKG7 was downregulated in CD8+ TEMRAs, CD8+ EM, non-VD2 gamma deltas, and gamma delta T cells when compared to baseline (day -2) in COVID-19-treated subjects but not untreated controls (SI Appendix, Fig.
+- claim_id: PMC10243127.c44
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000105374
+    label: NKG7
+  direction: decrease
+  context_id: ctx_sc_vd2
+  comparison:
+    type: two_group
+    comparator:
+      label: the same subjects before treatment, on day -2
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e14
+  rests_on: text
+  notes: The authors add that the same fall was absent in the untreated subjects. The panel was not opened.
+  locator:
+    section: Results
+    figure_or_table: SI Appendix, Fig. S5A
+    quote: We found that NKG7 was downregulated in CD8+ TEMRAs, CD8+ EM, non-VD2 gamma deltas, and gamma delta T cells when compared to baseline (day -2) in COVID-19-treated subjects but not untreated controls (SI Appendix, Fig.
+- claim_id: PMC10243127.c45
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000105329
+    label: TGFB1
+  direction: increase
+  context_id: ctx_sc_te_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects and uninfected healthy controls
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e10
+  rests_on: text
+  notes: The panel was not opened; the authors give one comparator covering both untreated subjects and uninfected controls.
+  locator:
+    section: Results
+    figure_or_table: SI Appendix, Fig. S5B
+    quote: TGFB1 was increased in multiple CD3+ subsets including CD4+ TEMRA, CD8+ TEMRA, CD8+ EM, non-VD2 gamma-delta, and VD2 gamma-delta T cells following Foralumab treatment when compared to both healthy controls and untreated COVID-19 subjects.
+- claim_id: PMC10243127.c46
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000105329
+    label: TGFB1
+  direction: increase
+  context_id: ctx_sc_te_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects and uninfected healthy controls
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e11
+  rests_on: text
+  notes: The panel was not opened; the authors give one comparator covering both untreated subjects and uninfected controls.
+  locator:
+    section: Results
+    figure_or_table: SI Appendix, Fig. S5B
+    quote: TGFB1 was increased in multiple CD3+ subsets including CD4+ TEMRA, CD8+ TEMRA, CD8+ EM, non-VD2 gamma-delta, and VD2 gamma-delta T cells following Foralumab treatment when compared to both healthy controls and untreated COVID-19 subjects.
+- claim_id: PMC10243127.c47
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000105329
+    label: TGFB1
+  direction: increase
+  context_id: ctx_sc_em_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects and uninfected healthy controls
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e13
+  rests_on: text
+  notes: The panel was not opened; the authors give one comparator covering both untreated subjects and uninfected controls.
+  locator:
+    section: Results
+    figure_or_table: SI Appendix, Fig. S5B
+    quote: TGFB1 was increased in multiple CD3+ subsets including CD4+ TEMRA, CD8+ TEMRA, CD8+ EM, non-VD2 gamma-delta, and VD2 gamma-delta T cells following Foralumab treatment when compared to both healthy controls and untreated COVID-19 subjects.
+- claim_id: PMC10243127.c48
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000105329
+    label: TGFB1
+  direction: increase
+  context_id: ctx_sc_nonvd2
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects and uninfected healthy controls
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e15
+  rests_on: text
+  notes: The panel was not opened; the authors give one comparator covering both untreated subjects and uninfected controls.
+  locator:
+    section: Results
+    figure_or_table: SI Appendix, Fig. S5B
+    quote: TGFB1 was increased in multiple CD3+ subsets including CD4+ TEMRA, CD8+ TEMRA, CD8+ EM, non-VD2 gamma-delta, and VD2 gamma-delta T cells following Foralumab treatment when compared to both healthy controls and untreated COVID-19 subjects.
+- claim_id: PMC10243127.c49
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000105329
+    label: TGFB1
+  direction: increase
+  context_id: ctx_sc_vd2
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects and uninfected healthy controls
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e14
+  rests_on: text
+  notes: The panel was not opened; the authors give one comparator covering both untreated subjects and uninfected controls.
+  locator:
+    section: Results
+    figure_or_table: SI Appendix, Fig. S5B
+    quote: TGFB1 was increased in multiple CD3+ subsets including CD4+ TEMRA, CD8+ TEMRA, CD8+ EM, non-VD2 gamma-delta, and VD2 gamma-delta T cells following Foralumab treatment when compared to both healthy controls and untreated COVID-19 subjects.
+- claim_id: PMC10243127.c50
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000179144
+    label: GIMAP7
+  direction: increase
+  context_id: ctx_sc_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: the same subjects before treatment, on day -2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e16
+  rests_on: both
+  reported_stats:
+    stars: 4
+    threshold_p: 0.05
+    read_from_figure: true
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: We found that GIMAP7 and TGFB1 gene expression were upregulated, whereas NKG7 gene expression was downregulated in all three cohorts (Fig.
+  notes: The stars were counted on the bracket of this column in the panel; the legend gives the thresholds and prints no value.
+- claim_id: PMC10243127.c51
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000105329
+    label: TGFB1
+  direction: increase
+  context_id: ctx_sc_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: the same subjects before treatment, on day -2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e16
+  rests_on: both
+  reported_stats:
+    stars: 4
+    threshold_p: 0.05
+    read_from_figure: true
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: We found that GIMAP7 and TGFB1 gene expression were upregulated, whereas NKG7 gene expression was downregulated in all three cohorts (Fig.
+  notes: The stars were counted on the bracket of this column in the panel; the legend gives the thresholds and prints no value.
+- claim_id: PMC10243127.c52
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000105374
+    label: NKG7
+  direction: decrease
+  context_id: ctx_sc_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: the same subjects before treatment, on day -2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e16
+  rests_on: both
+  reported_stats:
+    stars: 4
+    threshold_p: 0.05
+    read_from_figure: true
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: We found that GIMAP7 and TGFB1 gene expression were upregulated, whereas NKG7 gene expression was downregulated in all three cohorts (Fig.
+  notes: The stars were counted on the bracket of this column in the panel; the legend gives the thresholds and prints no value.
+- claim_id: PMC10243127.c53
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000105329
+    label: TGFB1
+  direction: increase
+  context_id: ctx_sc_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: the same subjects before treatment, on day -2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e17
+  rests_on: both
+  reported_stats:
+    stars: 4
+    threshold_p: 0.05
+    read_from_figure: true
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: We found that GIMAP7 and TGFB1 gene expression were upregulated, whereas NKG7 gene expression was downregulated in all three cohorts (Fig.
+  notes: The stars were counted on the bracket of this column in the panel; the legend gives the thresholds and prints no value.
+- claim_id: PMC10243127.c54
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000105374
+    label: NKG7
+  direction: decrease
+  context_id: ctx_sc_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: the same subjects before treatment, on day -2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e17
+  rests_on: both
+  reported_stats:
+    stars: 4
+    threshold_p: 0.05
+    read_from_figure: true
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: We found that GIMAP7 and TGFB1 gene expression were upregulated, whereas NKG7 gene expression was downregulated in all three cohorts (Fig.
+  notes: The stars were counted on the bracket of this column in the panel; the legend gives the thresholds and prints no value.
+- claim_id: PMC10243127.c55
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 50
+      unit: microgram per day
+    time:
+      value: 5
+      unit: day
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000179144
+    label: GIMAP7
+  direction: increase
+  context_id: ctx_hv_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: the same subjects before treatment, on day -2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e18
+  rests_on: both
+  reported_stats:
+    stars: 4
+    threshold_p: 0.05
+    read_from_figure: true
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: We found that GIMAP7 and TGFB1 gene expression were upregulated, whereas NKG7 gene expression was downregulated in all three cohorts (Fig.
+  notes: The stars were counted on the bracket of this column in the panel; the legend gives the thresholds and prints no value.
+- claim_id: PMC10243127.c56
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 50
+      unit: microgram per day
+    time:
+      value: 5
+      unit: day
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000105329
+    label: TGFB1
+  direction: increase
+  context_id: ctx_hv_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: the same subjects before treatment, on day -2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e18
+  rests_on: both
+  reported_stats:
+    stars: 2
+    threshold_p: 0.05
+    read_from_figure: true
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: We found that GIMAP7 and TGFB1 gene expression were upregulated, whereas NKG7 gene expression was downregulated in all three cohorts (Fig.
+  notes: The stars were counted on the bracket of this column in the panel; the legend gives the thresholds and prints no value.
+- claim_id: PMC10243127.c57
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 50
+      unit: microgram per day
+    time:
+      value: 5
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000105374
+    label: NKG7
+  direction: decrease
+  context_id: ctx_hv_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: the same subjects before treatment, on day -2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e18
+  rests_on: both
+  reported_stats:
+    stars: 4
+    threshold_p: 0.05
+    read_from_figure: true
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: We found that GIMAP7 and TGFB1 gene expression were upregulated, whereas NKG7 gene expression was downregulated in all three cohorts (Fig.
+  notes: The stars were counted on the bracket of this column in the panel; the legend gives the thresholds and prints no value.
+- claim_id: PMC10243127.c58
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 50
+      unit: microgram per day
+    time:
+      value: 5
+      unit: day
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000179144
+    label: GIMAP7
+  direction: increase
+  context_id: ctx_hv_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: the same subjects before treatment, on day -2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e19
+  rests_on: both
+  reported_stats:
+    stars: 4
+    threshold_p: 0.05
+    read_from_figure: true
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: We found that GIMAP7 and TGFB1 gene expression were upregulated, whereas NKG7 gene expression was downregulated in all three cohorts (Fig.
+  notes: The stars were counted on the bracket of this column in the panel; the legend gives the thresholds and prints no value.
+- claim_id: PMC10243127.c59
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 50
+      unit: microgram per day
+    time:
+      value: 5
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000105374
+    label: NKG7
+  direction: decrease
+  context_id: ctx_hv_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: the same subjects before treatment, on day -2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e19
+  rests_on: both
+  reported_stats:
+    stars: 4
+    threshold_p: 0.05
+    read_from_figure: true
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: We found that GIMAP7 and TGFB1 gene expression were upregulated, whereas NKG7 gene expression was downregulated in all three cohorts (Fig.
+  notes: The stars were counted on the bracket of this column in the panel; the legend gives the thresholds and prints no value.
+- claim_id: PMC10243127.c60
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 50
+      unit: microgram per dose
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000179144
+    label: GIMAP7
+  direction: increase
+  context_id: ctx_ms_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: the same subjects before treatment, on day -2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e20
+  rests_on: both
+  reported_stats:
+    stars: 4
+    threshold_p: 0.05
+    read_from_figure: true
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: We found that GIMAP7 and TGFB1 gene expression were upregulated, whereas NKG7 gene expression was downregulated in all three cohorts (Fig.
+  notes: The stars were counted on the bracket of this column in the panel; the legend gives the thresholds and prints no value.
+- claim_id: PMC10243127.c61
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 50
+      unit: microgram per dose
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000105329
+    label: TGFB1
+  direction: increase
+  context_id: ctx_ms_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: the same subjects before treatment, on day -2
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e20
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: We found that GIMAP7 and TGFB1 gene expression were upregulated, whereas NKG7 gene expression was downregulated in all three cohorts (Fig.
+  notes: Entered as the sentence states it, a rise in all three cohorts (rule 26). The CD4 column of the multiple sclerosis panel instead carries one star with the arrow the legend uses for a fall and prints no p value, so the panel reading is kept as a discrepancy statement, not as the claim.
+- claim_id: PMC10243127.c62
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 50
+      unit: microgram per dose
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000105374
+    label: NKG7
+  direction: decrease
+  context_id: ctx_ms_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: the same subjects before treatment, on day -2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e20
+  rests_on: both
+  reported_stats:
+    stars: 4
+    threshold_p: 0.05
+    read_from_figure: true
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: We found that GIMAP7 and TGFB1 gene expression were upregulated, whereas NKG7 gene expression was downregulated in all three cohorts (Fig.
+  notes: The stars were counted on the bracket of this column in the panel; the legend gives the thresholds and prints no value.
+- claim_id: PMC10243127.c63
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 50
+      unit: microgram per dose
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000179144
+    label: GIMAP7
+  direction: increase
+  context_id: ctx_ms_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: the same subjects before treatment, on day -2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e21
+  rests_on: both
+  reported_stats:
+    stars: 4
+    threshold_p: 0.05
+    read_from_figure: true
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: We found that GIMAP7 and TGFB1 gene expression were upregulated, whereas NKG7 gene expression was downregulated in all three cohorts (Fig.
+  notes: The stars were counted on the bracket of this column in the panel; the legend gives the thresholds and prints no value.
+- claim_id: PMC10243127.c64
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 50
+      unit: microgram per dose
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000105329
+    label: TGFB1
+  direction: increase
+  context_id: ctx_ms_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: the same subjects before treatment, on day -2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e21
+  rests_on: both
+  reported_stats:
+    stars: 4
+    threshold_p: 0.05
+    read_from_figure: true
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: We found that GIMAP7 and TGFB1 gene expression were upregulated, whereas NKG7 gene expression was downregulated in all three cohorts (Fig.
+  notes: The stars were counted on the bracket of this column in the panel; the legend gives the thresholds and prints no value.
+- claim_id: PMC10243127.c65
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 50
+      unit: microgram per dose
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000105374
+    label: NKG7
+  direction: decrease
+  context_id: ctx_ms_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: the same subjects before treatment, on day -2
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e21
+  rests_on: both
+  reported_stats:
+    stars: 4
+    threshold_p: 0.05
+    read_from_figure: true
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: We found that GIMAP7 and TGFB1 gene expression were upregulated, whereas NKG7 gene expression was downregulated in all three cohorts (Fig.
+  notes: The stars were counted on the bracket of this column in the panel; the legend gives the thresholds and prints no value.
+- claim_id: PMC10243127.c66
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-CD3 antibody, clone 145-2C11
+      description: a hamster monoclonal antibody against mouse CD3, used against an isotype control antibody
+    dose:
+      value: 1
+      unit: microgram per day
+    time:
+      value: 5
+      unit: day
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSMUSG00000043931
+    label: Gimap7
+  direction: increase
+  context_id: ctx_mouse_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: mice given an isotype control antibody
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e22
+  rests_on: figure
+  reported_stats:
+    stars: 2
+    threshold_p: 0.05
+    read_from_figure: true
+  notes: The stars were counted on the bracket of this column in the mouse part of the panel. The text says only that the same changes were found in mice.
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+- claim_id: PMC10243127.c67
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-CD3 antibody, clone 145-2C11
+      description: a hamster monoclonal antibody against mouse CD3, used against an isotype control antibody
+    dose:
+      value: 1
+      unit: microgram per day
+    time:
+      value: 5
+      unit: day
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSMUSG00000002603
+    label: Tgfb1
+  direction: increase
+  context_id: ctx_mouse_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: mice given an isotype control antibody
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e22
+  rests_on: figure
+  reported_stats:
+    stars: 2
+    threshold_p: 0.05
+    read_from_figure: true
+  notes: The stars were counted on the bracket of this column in the mouse part of the panel. The text says only that the same changes were found in mice.
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+- claim_id: PMC10243127.c68
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-CD3 antibody, clone 145-2C11
+      description: a hamster monoclonal antibody against mouse CD3, used against an isotype control antibody
+    dose:
+      value: 1
+      unit: microgram per day
+    time:
+      value: 5
+      unit: day
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSMUSG00000043931
+    label: Gimap7
+  direction: increase
+  context_id: ctx_mouse_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: mice given an isotype control antibody
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e23
+  rests_on: figure
+  reported_stats:
+    stars: 2
+    threshold_p: 0.05
+    read_from_figure: true
+  notes: The stars were counted on the bracket of this column in the mouse part of the panel. The text says only that the same changes were found in mice.
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+- claim_id: PMC10243127.c69
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-CD3 antibody, clone 145-2C11
+      description: a hamster monoclonal antibody against mouse CD3, used against an isotype control antibody
+    dose:
+      value: 1
+      unit: microgram per day
+    time:
+      value: 5
+      unit: day
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSMUSG00000002603
+    label: Tgfb1
+  direction: increase
+  context_id: ctx_mouse_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: mice given an isotype control antibody
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e23
+  rests_on: figure
+  reported_stats:
+    stars: 4
+    threshold_p: 0.05
+    read_from_figure: true
+  notes: The stars were counted on the bracket of this column in the mouse part of the panel. The text says only that the same changes were found in mice.
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+- claim_id: PMC10243127.c70
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-CD3 antibody, clone 145-2C11
+      description: a hamster monoclonal antibody against mouse CD3, used against an isotype control antibody
+    dose:
+      value: 1
+      unit: microgram per day
+    time:
+      value: 5
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSMUSG00000004612
+    label: Nkg7
+  direction: decrease
+  context_id: ctx_mouse_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: mice given an isotype control antibody
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e23
+  rests_on: figure
+  reported_stats:
+    stars: 4
+    threshold_p: 0.05
+    read_from_figure: true
+  notes: The stars were counted on the bracket of this column in the mouse part of the panel. The text says only that the same changes were found in mice.
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+- claim_id: PMC10243127.c71
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: score of the Rhoa/ROCK1 signaling module
+  direction: decrease
+  context_id: ctx_sc_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e24
+  rests_on: both
+  reported_stats:
+    stars: 4
+    threshold_p: 0.05
+    read_from_figure: true
+  notes: The stars were counted on the bracket between the untreated and the treated violin of this panel; the legend names a one-way ANOVA with Tukey's correction.
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: By aggregating the expression values of these genes, we were able to score the changes in the Rhoa/ROCK1 pathway and found a decrease of this pathway in Foralumab-treated subjects (Fig.
+- claim_id: PMC10243127.c72
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: score of the Rhoa/ROCK1 signaling module
+  direction: decrease
+  context_id: ctx_sc_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e25
+  rests_on: both
+  reported_stats:
+    stars: 4
+    threshold_p: 0.05
+    read_from_figure: true
+  notes: The stars were counted on the bracket between the untreated and the treated violin of this panel; the legend names a one-way ANOVA with Tukey's correction.
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: By aggregating the expression values of these genes, we were able to score the changes in the Rhoa/ROCK1 pathway and found a decrease of this pathway in Foralumab-treated subjects (Fig.
+- claim_id: PMC10243127.c73
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: gene_set
+    label: RhoA, ROCK1 and CFL1
+    defined_as: the three genes the authors aggregate into the Rhoa/ROCK1 score
+  direction: decrease
+  context_id: ctx_sc_t
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e29
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: Lastly, we found that the gene expression of RhoA, ROCK1, and CFL1, which are negatively regulated by GTPases was downregulated in Foralumab-treated individuals.
+- claim_id: PMC10243127.c74
+  subject:
+    kind: measured_outcome
+    label: score of the Rhoa/ROCK1 signaling module
+  predicate: not_associated_with
+  object:
+    kind: disease
+    id: MONDO:0100096
+    label: COVID-19
+  direction: 'null'
+  context_id: ctx_sc_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: uninfected healthy controls
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e24
+  rests_on: figure
+  reported_stats:
+    threshold_p: 0.05
+    read_from_figure: true
+  notes: The bracket between the uninfected controls and the subjects before treatment in the CD4 panel of Figure 2D is marked ns. The text does not mention it.
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+- claim_id: PMC10243127.c75
+  subject:
+    kind: measured_outcome
+    label: score of the Rhoa/ROCK1 signaling module
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0100096
+    label: COVID-19
+  direction: increase
+  context_id: ctx_sc_cd8
+  comparison:
+    type: two_group
+    comparator:
+      label: uninfected healthy controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e25
+  rests_on: figure
+  reported_stats:
+    stars: 4
+    threshold_p: 0.05
+    read_from_figure: true
+  notes: Read from the bracket between the uninfected controls and the subjects before treatment in the CD8 panel of Figure 2D, whose treated violin sits lower than the control one. The text does not mention it.
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+- claim_id: PMC10243127.c76
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000176697
+    label: brain-derived neurotrophic factor
+  direction: increase
+  context_id: ctx_serum
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e27
+  rests_on: text
+  notes: The authors add that the rise was absent in the untreated subjects and in the uninfected controls.
+  locator:
+    section: Results
+    figure_or_table: SI Appendix, Fig. S7A
+    quote: We found an increase in brain-derived neurotrophic factor (BDNF) and growth factors in Foralumab treated patients that was not observed in untreated COVID-19 subjects or healthy controls (SI Appendix, Fig.
+- claim_id: PMC10243127.c77
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: increases
+  object:
+    kind: other
+    label: serum growth factors
+    description: the growth factors of the multiplex panel, which the authors do not name one by one in the sentence
+  direction: increase
+  context_id: ctx_serum
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e27
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: SI Appendix, Fig. S7A
+    quote: We found an increase in brain-derived neurotrophic factor (BDNF) and growth factors in Foralumab treated patients that was not observed in untreated COVID-19 subjects or healthy controls (SI Appendix, Fig.
+- claim_id: PMC10243127.c78
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000090554
+    label: FLT3L
+  direction: decrease
+  context_id: ctx_serum
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e26
+  rests_on: text
+  notes: One of the six serum proteins the authors list for the Olink panel; no value is printed in the text and the panel was not opened.
+  locator:
+    section: Results
+    figure_or_table: SI Appendix, Fig. S7B
+    quote: Two serum proteins (FLT3L and IL-12B), were reduced by Foralumab treatment and four proteins were increased following treatment (NT-3, ST1A1, AXIN1 and SIRT2).
+- claim_id: PMC10243127.c79
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000113302
+    label: IL-12B
+  direction: decrease
+  context_id: ctx_serum
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e26
+  rests_on: text
+  notes: One of the six serum proteins the authors list for the Olink panel; no value is printed in the text and the panel was not opened.
+  locator:
+    section: Results
+    figure_or_table: SI Appendix, Fig. S7B
+    quote: Two serum proteins (FLT3L and IL-12B), were reduced by Foralumab treatment and four proteins were increased following treatment (NT-3, ST1A1, AXIN1 and SIRT2).
+- claim_id: PMC10243127.c80
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000185652
+    label: NT-3
+  direction: increase
+  context_id: ctx_serum
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e26
+  rests_on: text
+  notes: One of the six serum proteins the authors list for the Olink panel; no value is printed in the text and the panel was not opened.
+  locator:
+    section: Results
+    figure_or_table: SI Appendix, Fig. S7B
+    quote: Two serum proteins (FLT3L and IL-12B), were reduced by Foralumab treatment and four proteins were increased following treatment (NT-3, ST1A1, AXIN1 and SIRT2).
+- claim_id: PMC10243127.c81
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000196502
+    label: ST1A1
+  direction: increase
+  context_id: ctx_serum
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e26
+  rests_on: text
+  notes: One of the six serum proteins the authors list for the Olink panel; no value is printed in the text and the panel was not opened.
+  locator:
+    section: Results
+    figure_or_table: SI Appendix, Fig. S7B
+    quote: Two serum proteins (FLT3L and IL-12B), were reduced by Foralumab treatment and four proteins were increased following treatment (NT-3, ST1A1, AXIN1 and SIRT2).
+- claim_id: PMC10243127.c82
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000103126
+    label: AXIN1
+  direction: increase
+  context_id: ctx_serum
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e26
+  rests_on: text
+  notes: One of the six serum proteins the authors list for the Olink panel; no value is printed in the text and the panel was not opened.
+  locator:
+    section: Results
+    figure_or_table: SI Appendix, Fig. S7B
+    quote: Two serum proteins (FLT3L and IL-12B), were reduced by Foralumab treatment and four proteins were increased following treatment (NT-3, ST1A1, AXIN1 and SIRT2).
+- claim_id: PMC10243127.c83
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000068903
+    label: SIRT2
+  direction: increase
+  context_id: ctx_serum
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e26
+  rests_on: text
+  notes: One of the six serum proteins the authors list for the Olink panel; no value is printed in the text and the panel was not opened.
+  locator:
+    section: Results
+    figure_or_table: SI Appendix, Fig. S7B
+    quote: Two serum proteins (FLT3L and IL-12B), were reduced by Foralumab treatment and four proteins were increased following treatment (NT-3, ST1A1, AXIN1 and SIRT2).
+- claim_id: PMC10243127.c84
+  subject:
+    kind: gene_set
+    label: FLT3LG, SIRT2, SULT1A1 and AXIN1
+    defined_as: the four genes the authors looked for in the single-cell data, written FLT3L, SIRT2, SULT1A1 and AXIN1
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000084
+    label: T cell
+  direction: present
+  context_id: ctx_sc_t
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e28
+  rests_on: text
+  notes: Found in both the treated and the untreated subjects.
+  locator:
+    section: Results
+    figure_or_table: SI Appendix, Fig. S7C
+    quote: We found that FLT3L, SIRT2, SULT1A1, and AXIN1 genes were expressed in T cells in both untreated and Foralumab treatment CD3+ subsets (SI Appendix, Fig S7 C and D and Dataset S8).
+- claim_id: PMC10243127.c85
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: effector character of CD3-positive T cells
+  direction: decrease
+  context_id: ctx_sc_t
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated COVID-19 subjects
+    time:
+      value: 10
+      unit: day
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10243127.e06
+  rests_on: text
+  supported_by_claims:
+  - PMC10243127.c19
+  - PMC10243127.c20
+  - PMC10243127.c21
+  - PMC10243127.c22
+  - PMC10243127.c23
+  - PMC10243127.c24
+  - PMC10243127.c25
+  - PMC10243127.c26
+  - PMC10243127.c27
+  locator:
+    section: Results
+    quote: Taken together, our findings demonstrate a reduction of effector features in multiple T cell subsets in Foralumab-treated subjects when compared to untreated controls.
+- claim_id: PMC10243127.c86
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: Foralumab
+      description: a fully human IgG1 monoclonal antibody against CD3 whose Fc portion is mutated so that it does not bind Fc receptors
+    dose:
+      value: 100
+      unit: microgram per day
+    time:
+      value: 10
+      unit: day
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000105329
+    label: TGFB1
+  direction: increase
+  context_id: ctx_sc_cd4
+  comparison:
+    type: two_group
+    comparator:
+      label: the same subjects before treatment, on day -2
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC10243127.e16
+  rests_on: text
+  supported_by_claims:
+  - PMC10243127.c51
+  - PMC10243127.c56
+  - PMC10243127.c64
+  notes: The authors read the shared rise of GIMAP7 and TGFB1 and fall of NKG7 across the three human cohorts and the mice as one mechanism of nasal anti-CD3.
+  locator:
+    section: Results
+    quote: Notably, the transcriptome changes found in CD3+ subsets upon Foralumab treatment are not limited to subjects with COVID-19 but was also observed in healthy and MS subjects treated with nasal Foralumab.
+discrepancies:
+- discrepancy_id: PMC10243127.d01
+  kind: within_paper
+  statements:
+  - quote: We found that GIMAP7 and TGFB1 gene expression were upregulated, whereas NKG7 gene expression was downregulated in all three cohorts (Fig.
+    locator:
+      section: Results
+      figure_or_table: Figure 2B
+  - quote: the CD4 column of the multiple sclerosis panel carries one star and the arrow that the legend gives for a fall
+    locator:
+      section: Results
+      figure_or_table: Figure 2B
+    read_from_figure: true
+  claim_ids:
+  - PMC10243127.c61
