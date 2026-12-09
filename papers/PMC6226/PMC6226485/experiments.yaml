@@ -1,0 +1,732 @@
+schema_version: '0.3'
+paper_id: PMC6226485
+models:
+- model_id: m_mr1ko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026471
+      label: MR1
+    detail: germline deletion at the MR1 locus, bred onto C57BL/6 and verified by tail DNA PCR; these mice have no MAIT cells
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_il12ko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      label: IL-12
+    detail: germline IL-12 deficiency; the authors do not say which subunit gene was deleted
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_il18ko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000039217
+      label: IL-18
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_il15ko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031712
+      label: IL-15
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_ifnarko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      label: IFNαR
+    detail: germline deficiency of the type I interferon receptor; the authors do not name the receptor chain gene
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_rag2gcko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000032864
+      label: Rag2
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031304
+      label: γC
+    detail: the common cytokine receptor gamma chain; these mice lack T cells, B cells and NK cells
+  delivery:
+    mode: germline
+  models_disease: []
+contexts:
+- context_id: ctx_wt_lung_pr8
+  taxon: NCBITaxon:10090
+  strain_or_population: C57BL/6 wild-type mice given 100 PFU of the PR8 H1N1 strain by the nose, with uninfected day 0 animals as the baseline
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type:
+  - kind: cell_type
+    id: CL:0000940
+    label: mucosal-associated invariant T cell
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  - kind: cell_type
+    id: CL:0000625
+    label: CD8-positive, alpha-beta T cell
+  model_system: animal_in_vivo
+  sex: male
+  age_or_stage: 6 to 12 weeks
+  disease_state: null
+- context_id: ctx_wt_lung_x31
+  taxon: NCBITaxon:10090
+  strain_or_population: C57BL/6 wild-type mice given 5000 PFU of the X-31 H3N2 strain by the nose, with uninfected animals as the baseline
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type:
+  - kind: cell_type
+    id: CL:0000940
+    label: mucosal-associated invariant T cell
+  model_system: animal_in_vivo
+  sex: male
+  age_or_stage: 6 to 12 weeks
+  disease_state: null
+- context_id: ctx_mr1_lung_pr8
+  model_id: m_mr1ko
+  taxon: NCBITaxon:10090
+  strain_or_population: MR1-deficient mice given 100 PFU of the PR8 H1N1 strain by the nose, some after transfer of pulmonary MAIT cells, with uninfected animals as the baseline for the cell counts
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type:
+  - kind: cell_type
+    id: CL:0000940
+    label: mucosal-associated invariant T cell
+  - kind: cell_type
+    id: CL:0000084
+    label: T cell
+  - kind: cell_type
+    id: CL:0000583
+    label: alveolar macrophage
+  model_system: animal_in_vivo
+  sex: male
+  age_or_stage: 6 to 12 weeks
+  disease_state: null
+- context_id: ctx_mr1_lung_x31
+  model_id: m_mr1ko
+  taxon: NCBITaxon:10090
+  strain_or_population: MR1-deficient mice given 5000 PFU of the X-31 H3N2 strain by the nose
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: male
+  age_or_stage: 6 to 12 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005812
+    label: influenza
+- context_id: ctx_mr1_spleen_pr8
+  model_id: m_mr1ko
+  taxon: NCBITaxon:10090
+  strain_or_population: MR1-deficient mice given 100 PFU of the PR8 H1N1 strain by the nose
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000084
+    label: T cell
+  model_system: animal_in_vivo
+  sex: male
+  age_or_stage: 6 to 12 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005812
+    label: influenza
+- context_id: ctx_mr1_ln_pr8
+  model_id: m_mr1ko
+  taxon: NCBITaxon:10090
+  strain_or_population: MR1-deficient mice given 100 PFU of the PR8 H1N1 strain by the nose
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000029
+    label: lymph node
+  cell_type:
+  - kind: cell_type
+    id: CL:0000084
+    label: T cell
+  model_system: animal_in_vivo
+  sex: male
+  age_or_stage: 6 to 12 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005812
+    label: influenza
+- context_id: ctx_il12_lung_pr8
+  model_id: m_il12ko
+  taxon: NCBITaxon:10090
+  strain_or_population: IL-12-deficient mice 5 days after 100 PFU of the PR8 H1N1 strain by the nose
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type:
+  - kind: cell_type
+    id: CL:0000940
+    label: mucosal-associated invariant T cell
+  model_system: animal_in_vivo
+  sex: male
+  age_or_stage: 6 to 12 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005812
+    label: influenza
+- context_id: ctx_il18_lung_pr8
+  model_id: m_il18ko
+  taxon: NCBITaxon:10090
+  strain_or_population: IL-18-deficient mice 5 days after 100 PFU of the PR8 H1N1 strain by the nose
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type:
+  - kind: cell_type
+    id: CL:0000940
+    label: mucosal-associated invariant T cell
+  model_system: animal_in_vivo
+  sex: male
+  age_or_stage: 6 to 12 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005812
+    label: influenza
+- context_id: ctx_il15_lung_pr8
+  model_id: m_il15ko
+  taxon: NCBITaxon:10090
+  strain_or_population: IL-15-deficient mice 5 days after 100 PFU of the PR8 H1N1 strain by the nose
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type:
+  - kind: cell_type
+    id: CL:0000940
+    label: mucosal-associated invariant T cell
+  model_system: animal_in_vivo
+  sex: male
+  age_or_stage: 6 to 12 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005812
+    label: influenza
+- context_id: ctx_ifnar_lung_pr8
+  model_id: m_ifnarko
+  taxon: NCBITaxon:10090
+  strain_or_population: Mice lacking the type I interferon receptor, 5 days after 100 PFU of the PR8 H1N1 strain by the nose
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type:
+  - kind: cell_type
+    id: CL:0000940
+    label: mucosal-associated invariant T cell
+  model_system: animal_in_vivo
+  sex: male
+  age_or_stage: 6 to 12 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005812
+    label: influenza
+- context_id: ctx_rag2gc_lung_pr8
+  model_id: m_rag2gcko
+  taxon: NCBITaxon:10090
+  strain_or_population: Rag2 and common gamma chain double-deficient mice given 25 PFU of the PR8 H1N1 strain by the nose, with or without a prior transfer of sorted pulmonary MAIT cells
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type:
+  - kind: cell_type
+    id: CL:0000940
+    label: mucosal-associated invariant T cell
+  model_system: animal_in_vivo
+  sex: male
+  age_or_stage: 6 to 12 weeks
+  disease_state:
+    kind: disease
+    id: MONDO:0005812
+    label: influenza
+- context_id: ctx_rag2gc_lung_x31
+  model_id: m_rag2gcko
+  taxon: NCBITaxon:10090
+  strain_or_population: Rag2 and common gamma chain double-deficient mice given 500 PFU of the X-31 H3N2 strain by the nose, with or without a prior transfer of sorted pulmonary MAIT cells, alongside uninfected controls
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type:
+  - kind: cell_type
+    id: CL:0000940
+    label: mucosal-associated invariant T cell
+  model_system: animal_in_vivo
+  sex: male
+  age_or_stage: 6 to 12 weeks
+  disease_state: null
+experiments:
+- experiment_id: PMC6226485.e01
+  locator: Figure 1a, Figure 1b, Figure 1c, Figure 1e, Figure 1g
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt_lung_pr8
+  variable:
+    action: treatment
+    entity:
+      kind: exposure
+      label: intranasal challenge with the PR8 H1N1 influenza A virus
+    dose:
+      value: 100
+      unit: plaque forming units
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0002048
+        label: lung
+  reported_n: '20'
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e02
+  locator: Figure 2a, Figure 2b, Figure 2c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_il12_lung_pr8
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e03
+  locator: Figure 2a, Figure 2b, Figure 2c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_il18_lung_pr8
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e04
+  locator: Figure 2a, Figure 2b, Figure 2c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_il15_lung_pr8
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e05
+  locator: Figure 2a, Figure 2b, Figure 2c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ifnar_lung_pr8
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e06
+  locator: Figure 2a, Figure 2b, Figure 2c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mr1_lung_pr8
+  variable:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0000940
+      label: mucosal-associated invariant T cell
+    detail: 1.8 x 10^5 pulmonary MAIT cells sorted from wild-type donors and given into a vein 2 weeks before the influenza challenge
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e07
+  locator: Figure 3a
+  assay: UNRESOLVED:body weight measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx_mr1_lung_pr8
+  reported_n: 7 to 9
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e08
+  locator: Figure 3a
+  assay: UNRESOLVED:body weight measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx_mr1_lung_pr8
+  variable:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0000940
+      label: mucosal-associated invariant T cell
+    detail: 1 x 10^6 pulmonary MAIT cells sorted from wild-type donors and given into a vein 1 week before the influenza challenge
+    delivery:
+      mode: systemic
+  reported_n: '6'
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e09
+  locator: Figure 3b
+  assay: OBI:0000699
+  design: controlled_laboratory_experiment
+  context_id: ctx_mr1_lung_pr8
+  reported_n: 36 to 41
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e10
+  locator: Figure 3b
+  assay: OBI:0000699
+  design: controlled_laboratory_experiment
+  context_id: ctx_mr1_lung_pr8
+  variable:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0000940
+      label: mucosal-associated invariant T cell
+    detail: 1 x 10^6 pulmonary MAIT cells sorted from wild-type donors and given into a vein 1 week before the influenza challenge
+    delivery:
+      mode: systemic
+  reported_n: '6'
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e11
+  locator: Figure 3c
+  assay: OBI:0003798
+  design: controlled_laboratory_experiment
+  context_id: ctx_mr1_lung_pr8
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e12
+  locator: Figure 3d, Figure 3e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mr1_lung_pr8
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e13
+  locator: Figure 3f
+  assay: UNRESOLVED:Bradford protein assay of bronchoalveolar lavage fluid
+  design: controlled_laboratory_experiment
+  context_id: ctx_mr1_lung_pr8
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e14
+  locator: Supplementary Figure 3
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mr1_lung_pr8
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e15
+  locator: Supplementary Figure 4
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mr1_spleen_pr8
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e16
+  locator: Supplementary Figure 4
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mr1_ln_pr8
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e17
+  locator: Supplementary Figure 5a, Supplementary Figure 5b
+  assay: OBI:0000699
+  design: controlled_laboratory_experiment
+  context_id: ctx_mr1_lung_x31
+  variable:
+    action: treatment
+    entity:
+      kind: exposure
+      label: intranasal challenge with the X-31 H3N2 influenza A virus
+    dose:
+      value: 5000
+      unit: plaque forming units
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0002048
+        label: lung
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e18
+  locator: Supplementary Figure 5c
+  assay: OBI:0003798
+  design: controlled_laboratory_experiment
+  context_id: ctx_mr1_lung_x31
+  variable:
+    action: treatment
+    entity:
+      kind: exposure
+      label: intranasal challenge with the X-31 H3N2 influenza A virus
+    dose:
+      value: 5000
+      unit: plaque forming units
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0002048
+        label: lung
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e19
+  locator: Supplementary Figure 5d, Supplementary Figure 5e, Supplementary Figure 5f, Supplementary Figure 5g
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt_lung_x31
+  variable:
+    action: treatment
+    entity:
+      kind: exposure
+      label: intranasal challenge with the X-31 H3N2 influenza A virus
+    dose:
+      value: 5000
+      unit: plaque forming units
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0002048
+        label: lung
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e20
+  locator: Supplementary Figure 6
+  assay: UNRESOLVED:cytometric bead array
+  design: controlled_laboratory_experiment
+  context_id: ctx_mr1_lung_pr8
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e21
+  locator: Supplementary Figure 6
+  assay: UNRESOLVED:cytometric bead array
+  design: controlled_laboratory_experiment
+  context_id: ctx_mr1_lung_x31
+  variable:
+    action: treatment
+    entity:
+      kind: exposure
+      label: intranasal challenge with the X-31 H3N2 influenza A virus
+    dose:
+      value: 5000
+      unit: plaque forming units
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0002048
+        label: lung
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e22
+  locator: Supplementary Figure 7
+  assay: UNRESOLVED:cytometric bead array
+  design: controlled_laboratory_experiment
+  context_id: ctx_mr1_lung_pr8
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e23
+  locator: Figure 4b
+  assay: UNRESOLVED:body weight measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx_rag2gc_lung_pr8
+  variable:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0000940
+      label: mucosal-associated invariant T cell
+    detail: 3 x 10^5 pulmonary MAIT cells sorted from wild-type donors, given into a vein, followed by antibody depletion of residual conventional T cells and 2 weeks of rest before challenge
+    delivery:
+      mode: systemic
+  reported_n: 11 to 12
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e24
+  locator: Figure 4c
+  assay: OBI:0000699
+  design: controlled_laboratory_experiment
+  context_id: ctx_rag2gc_lung_pr8
+  variable:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0000940
+      label: mucosal-associated invariant T cell
+    detail: 3 x 10^5 pulmonary MAIT cells sorted from wild-type donors, given into a vein, followed by antibody depletion of residual conventional T cells and 2 weeks of rest before challenge
+    delivery:
+      mode: systemic
+  reported_n: 11 to 12
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e25
+  locator: Supplementary Figure 8
+  assay: OBI:0000699
+  design: controlled_laboratory_experiment
+  context_id: ctx_rag2gc_lung_pr8
+  variable:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0000940
+      label: mucosal-associated invariant T cell
+    detail: 1 x 10^5 pulmonary MAIT cells, sorted CD8+ T cells or splenic NK cells given into a vein 2 weeks before challenge
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e26
+  locator: Figure 4d
+  assay: UNRESOLVED:body weight measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx_rag2gc_lung_x31
+  variable:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0000940
+      label: mucosal-associated invariant T cell
+    detail: 3 x 10^5 pulmonary MAIT cells sorted from wild-type donors, given into a vein 3 to 4 weeks before challenge with 500 PFU of X-31
+    delivery:
+      mode: systemic
+  reported_n: 12 to 16
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e27
+  locator: Figure 4e
+  assay: OBI:0000699
+  design: controlled_laboratory_experiment
+  context_id: ctx_rag2gc_lung_x31
+  variable:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0000940
+      label: mucosal-associated invariant T cell
+    detail: 3 x 10^5 pulmonary MAIT cells sorted from wild-type donors, given into a vein 3 to 4 weeks before challenge with 500 PFU of X-31
+    delivery:
+      mode: systemic
+  reported_n: 12 to 16
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC6226485.e28
+  locator: Figure 4d, Figure 4e
+  assay: OBI:0000699
+  design: controlled_laboratory_experiment
+  context_id: ctx_rag2gc_lung_x31
+  variable:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0000940
+      label: mucosal-associated invariant T cell
+    detail: 3 x 10^5 pulmonary MAIT cells sorted from interferon-gamma-deficient donors, given into a vein 3 to 4 weeks before challenge with 500 PFU of X-31
+    delivery:
+      mode: systemic
+  reported_n: 12 to 15
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
