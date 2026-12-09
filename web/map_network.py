@@ -24,6 +24,7 @@ _DIR_CODES = {
     "increase": 0,
     "decrease": 1,
     "null": 2,
+    "absent": 2,
 }
 
 

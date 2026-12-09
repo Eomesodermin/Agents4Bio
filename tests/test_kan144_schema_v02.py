@@ -162,9 +162,15 @@ def _schema_x_reasons() -> set[str]:
             for val in node:
                 walk(val)
 
-    for path in (REPO_ROOT / "schema" / "v0.2").glob("*.schema.json"):
-        walk(json.loads(path.read_text(encoding="utf-8")))
-    return found
+    def reasons(version: str) -> set[str]:
+        found.clear()
+        for path in (REPO_ROOT / "schema" / version).glob("*.schema.json"):
+            walk(json.loads(path.read_text(encoding="utf-8")))
+        return set(found)
+
+    # The fixtures are validated as version 0.3 (validate_entry_docs upgrades a 0.2 entry), so a reason counts when
+    # both versions state it. The predicate-direction reasons that only 0.3 states have their own fixtures above.
+    return reasons("v0.2") & reasons("v0.3")
 
 
 @pytest.mark.parametrize("change", REFUSALS["refuse"], ids=[c["rule"] for c in REFUSALS["refuse"]])
