@@ -1,0 +1,3129 @@
+schema_version: '0.3'
+paper_id: PMC6959360
+claims:
+- claim_id: PMC6959360.c01
+  subject:
+    kind: gene
+    id: ENSMUSG00000040270
+    label: Bach2
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD62L-positive naive-phenotype regulatory T cells
+  direction: increase
+  context_id: ctx_rfp_treg
+  comparison:
+    type: two_group
+    comparator:
+      label: CD62L-negative regulatory T cells of the same spleens
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e01
+  rests_on: both
+  notes: Read as reporter fluorescence; the panel shows the two histograms with no test.
+  locator:
+    section: Results
+    figure_or_table: Figure 1a
+    quote: Expression of Bach2 was highest in CD62L+ Treg cells and was partially downregulated in CD62L− Treg cells
+- claim_id: PMC6959360.c02
+  subject:
+    kind: gene
+    id: ENSMUSG00000040270
+    label: Bach2
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: effector regulatory T cells carrying KLRG1, TIGIT, CTLA-4 or Blimp1
+  direction: decrease
+  context_id: ctx_rfp_treg
+  comparison:
+    type: two_group
+    comparator:
+      label: regulatory T cells negative for those four markers
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e01
+  rests_on: both
+  notes: One claim for the four markers the authors name together; none carries its own test. Blimp1 is shown in Supplementary Figure 1a.
+  locator:
+    section: Results
+    figure_or_table: Figure 1b
+    quote: Bach2 expression was lowest in eTreg cells identified by expression of the maturation marker
+- claim_id: PMC6959360.c03
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: survival of the colony
+  direction: 'null'
+  context_id: ctx_tregko_mouse
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate Foxp3Cre control mice with Bach2 intact in their regulatory T cells
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e09
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 1b
+    quote: mice appeared healthy and did not show any impaired survival or obvious signs of autoimmune pathology
+- claim_id: PMC6959360.c04
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of activated conventional T cells
+  direction: 'null'
+  context_id: ctx_tregko_conv
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate Foxp3Cre control mice with Bach2 intact in their regulatory T cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 1c
+    quote: we detected no increase in activated conventional T cells
+- claim_id: PMC6959360.c05
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of regulatory T cells in peripheral lymph nodes
+  direction: decrease
+  context_id: ctx_tregko_ln
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate Foxp3Cre control mice with Bach2 intact in their regulatory T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e03
+  reported_stats:
+    p_value: 0.008
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1c
+    quote: mice had significantly reduced Treg cell numbers in peripheral lymph nodes compared with
+- claim_id: PMC6959360.c06
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: proportion of Foxp3-positive cells among CD4 T cells in peripheral lymph nodes
+  direction: decrease
+  context_id: ctx_tregko_ln
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate Foxp3Cre control mice with Bach2 intact in their regulatory T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e03
+  reported_stats:
+    p_value: 0.0009
+  rests_on: figure
+  notes: The panel carries this second readout; the sentence names only the cell numbers.
+  locator:
+    section: Results
+    figure_or_table: Figure 1c
+- claim_id: PMC6959360.c07
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of regulatory T cells in the spleen
+  direction: decrease
+  context_id: ctx_tregko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate Foxp3Cre control mice with Bach2 intact in their regulatory T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e02
+  reported_stats:
+    p_value: 0.01
+  rests_on: figure
+  notes: Marked in the panel; the sentence speaks only of the lymph nodes.
+  locator:
+    section: Results
+    figure_or_table: Figure 1c
+- claim_id: PMC6959360.c08
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: proportion of Foxp3-positive cells among CD4 T cells in the spleen
+  direction: 'null'
+  context_id: ctx_tregko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate Foxp3Cre control mice with Bach2 intact in their regulatory T cells
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e02
+  rests_on: figure
+  notes: The panel marks this comparison as not significant.
+  locator:
+    section: Results
+    figure_or_table: Figure 1c
+- claim_id: PMC6959360.c09
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of regulatory T cells in lymphoid organs
+  direction: decrease
+  context_id: ctx_tko_lymphoid
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate control mice with Bach2 intact in their T cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e11
+  rests_on: text
+  notes: Deletion here starts in all T cells rather than in mature regulatory T cells.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 1e
+    quote: Similar results were obtained in Bach2fl/flCd4Cre mice, in which Bach2 is deleted from all T cells prior to Treg lineage commitment
+- claim_id: PMC6959360.c10
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CTLA-4 on splenic regulatory T cells
+    measures:
+      kind: gene
+      id: ENSMUSG00000026011
+      label: CTLA-4
+  direction: increase
+  context_id: ctx_tregko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate Foxp3Cre control mice with Bach2 intact in their regulatory T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e04
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1d
+    quote: with increased expression of markers associated with eTreg cell differentiation, including CTLA-4, the inducible costimulator (ICOS), the αE integrin CD103, and reduced expression of the lymphoid homing receptor CCR7
+- claim_id: PMC6959360.c11
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: ICOS on splenic regulatory T cells
+    measures:
+      kind: gene
+      id: ENSMUSG00000026009
+      label: ICOS
+  direction: increase
+  context_id: ctx_tregko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate Foxp3Cre control mice with Bach2 intact in their regulatory T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e04
+  reported_stats:
+    p_value: 0.0002
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1d
+    quote: with increased expression of markers associated with eTreg cell differentiation, including CTLA-4, the inducible costimulator (ICOS), the αE integrin CD103, and reduced expression of the lymphoid homing receptor CCR7
+- claim_id: PMC6959360.c12
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD103 on splenic regulatory T cells
+    measures:
+      kind: gene
+      id: ENSMUSG00000005947
+      label: CD103
+  direction: increase
+  context_id: ctx_tregko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate Foxp3Cre control mice with Bach2 intact in their regulatory T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e04
+  reported_stats:
+    p_value: 0.001
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1d
+    quote: with increased expression of markers associated with eTreg cell differentiation, including CTLA-4, the inducible costimulator (ICOS), the αE integrin CD103, and reduced expression of the lymphoid homing receptor CCR7
+- claim_id: PMC6959360.c13
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CCR7 on splenic regulatory T cells
+    measures:
+      kind: gene
+      id: ENSMUSG00000037944
+      label: CCR7
+  direction: decrease
+  context_id: ctx_tregko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate Foxp3Cre control mice with Bach2 intact in their regulatory T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e04
+  reported_stats:
+    p_value: 0.004
+  rests_on: both
+  notes: The panel plots the share of regulatory T cells without CCR7, which rises; the sentence states the fall in CCR7 itself.
+  locator:
+    section: Results
+    figure_or_table: Figure 1d
+    quote: with increased expression of markers associated with eTreg cell differentiation, including CTLA-4, the inducible costimulator (ICOS), the αE integrin CD103, and reduced expression of the lymphoid homing receptor CCR7
+- claim_id: PMC6959360.c14
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: gene_set
+    label: effector regulatory T cell genes
+    defined_as: the nine genes the quoted sentence lists as higher without Bach2, among them Prdm1, Il1rl1, Il10 and Tigit
+  direction: increase
+  context_id: ctx_tregko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate Foxp3Cre control mice with Bach2 intact in their regulatory T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e05
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: both
+  notes: Called differentially expressed at a false discovery rate below 0.05.
+  locator:
+    section: Results
+    figure_or_table: Figure 1e
+    quote: many genes involved in eTreg cell differentiation, such as Prdm1 (encoding Blimp1, from here on Blimp1), Il1rl1 (encoding the IL-33 receptor ST2), Il10, Il10ra, Tigit, Icos, Maf, Ccr2 and Ccr4, were upregulated in Bach2-deficient Treg cells
+- claim_id: PMC6959360.c15
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: gene_set
+    label: genes of the naive regulatory T cell state
+    defined_as: the six genes the quoted sentence lists as lower without Bach2, among them Ccr7, Sell, Foxo1 and Tcf7
+  direction: decrease
+  context_id: ctx_tregko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate Foxp3Cre control mice with Bach2 intact in their regulatory T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e05
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1e
+    quote: while genes associated with the naïve state, including Ccr7, Sell, Foxo1, Tcf7 (encoding TCF1), Klf2 and Satb1, were downregulated
+- claim_id: PMC6959360.c16
+  subject:
+    kind: gene_set
+    label: published signature of genes rising with effector differentiation
+    defined_as: a gene list taken from the cited study of effector regulatory T cells
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: Bach2-deficient regulatory T cells
+  direction: increase
+  context_id: ctx_tregko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: regulatory T cells of control mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e05
+  reported_stats:
+    p_value: 0.0027
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1f
+    quote: genes upregulated during eTreg cell differentiation were enriched in Bach2-deficient Treg cells, while genes downregulated during eTreg differentiation were enriched in control Treg cells
+- claim_id: PMC6959360.c17
+  subject:
+    kind: gene_set
+    label: published signature of genes falling with effector differentiation
+    defined_as: the matching down list of the same cited study
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: regulatory T cells of control mice
+  direction: increase
+  context_id: ctx_tregko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: Bach2-deficient regulatory T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e05
+  reported_stats:
+    p_value: 0.0018
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1f
+    quote: genes upregulated during eTreg cell differentiation were enriched in Bach2-deficient Treg cells, while genes downregulated during eTreg differentiation were enriched in control Treg cells
+- claim_id: PMC6959360.c18
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of KLRG1-positive regulatory T cells in the colon lamina propria
+    measures:
+      kind: gene
+      id: ENSMUSG00000030114
+      label: KLRG1
+  direction: increase
+  context_id: ctx_tregko_colon
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate Foxp3Cre control mice with Bach2 intact in their regulatory T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e06
+  reported_stats:
+    p_value: 0.03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1g
+    quote: had elevated numbers of tissue Treg cells, identified by KLRG1 expression, in non-lymphoid tissues such as the colon lamina propria, liver and lung
+- claim_id: PMC6959360.c19
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of KLRG1-positive regulatory T cells in the liver
+    measures:
+      kind: gene
+      id: ENSMUSG00000030114
+      label: KLRG1
+  direction: increase
+  context_id: ctx_tregko_liver
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate Foxp3Cre control mice with Bach2 intact in their regulatory T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e07
+  reported_stats:
+    p_value: 0.0014
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1g
+    quote: had elevated numbers of tissue Treg cells, identified by KLRG1 expression, in non-lymphoid tissues such as the colon lamina propria, liver and lung
+- claim_id: PMC6959360.c20
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of KLRG1-positive regulatory T cells in the lung
+    measures:
+      kind: gene
+      id: ENSMUSG00000030114
+      label: KLRG1
+  direction: increase
+  context_id: ctx_tregko_lung
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate Foxp3Cre control mice with Bach2 intact in their regulatory T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e08
+  reported_stats:
+    p_value: 0.009
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1g
+    quote: had elevated numbers of tissue Treg cells, identified by KLRG1 expression, in non-lymphoid tissues such as the colon lamina propria, liver and lung
+- claim_id: PMC6959360.c21
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of donor regulatory T cells recovered one week after transfer
+  direction: decrease
+  context_id: ctx_transfer_treg
+  comparison:
+    type: two_group
+    comparator:
+      label: donor regulatory T cells of Cd4Cre control mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e12
+  reported_stats:
+    p_value: 0.007
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2a
+    quote: Bach2-deficient Treg cells were significantly reduced compared to control Treg cells
+- claim_id: PMC6959360.c22
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of donor regulatory T cells among host CD4 T cells
+  direction: decrease
+  context_id: ctx_transfer_treg
+  comparison:
+    type: two_group
+    comparator:
+      label: donor regulatory T cells of Cd4Cre control mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e12
+  reported_stats:
+    p_value: 0.002
+  rests_on: figure
+  notes: The second readout of the same panel; the two measure different quantities.
+  locator:
+    section: Results
+    figure_or_table: Figure 2a
+- claim_id: PMC6959360.c23
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of CD8 T cells making both IFN-gamma and TNF
+  direction: increase
+  context_id: ctx_transfer_conv
+  comparison:
+    type: two_group
+    comparator:
+      label: hosts given control regulatory T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e13
+  reported_stats:
+    p_value: 0.0084
+  rests_on: both
+  notes: The deletion acts in the transferred regulatory T cells; the cells measured are the host's own.
+  locator:
+    section: Results
+    figure_or_table: Figure 2b
+    quote: contained increased numbers of IFN-γ and TNF expressing conventional T cells compared with recipients of control Treg cells
+- claim_id: PMC6959360.c24
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of conventional CD4 T cells making both IFN-gamma and TNF
+  direction: increase
+  context_id: ctx_transfer_conv
+  comparison:
+    type: two_group
+    comparator:
+      label: hosts given control regulatory T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e13
+  reported_stats:
+    p_value: 0.0038
+  rests_on: both
+  notes: As for the CD8 claim, the deletion is in the transferred cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 2b
+    quote: contained increased numbers of IFN-γ and TNF expressing conventional T cells compared with recipients of control Treg cells
+- claim_id: PMC6959360.c25
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of splenic IFN-gamma-positive CD4 effector T cells after infection
+  direction: 'null'
+  context_id: ctx_malaria_th1
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate control mice with Bach2 intact in their T cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e14
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2c
+    quote: we observed a substantial expansion of IFN-γ+ CD4 effector T cells in both control and
+- claim_id: PMC6959360.c26
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of splenic regulatory T cells after infection
+  direction: decrease
+  context_id: ctx_malaria_treg
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate control mice with Bach2 intact in their T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e15
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  rests_on: both
+  notes: The panel prints the value at day 14 after infection.
+  locator:
+    section: Results
+    figure_or_table: Figure 2c
+    quote: Treg cells expanded in the spleens of control but not
+- claim_id: PMC6959360.c27
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: division of regulatory T cells in culture
+  direction: decrease
+  context_id: ctx_tko_treg_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate control mice with Bach2 intact in their T cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e16
+  rests_on: both
+  notes: Read as dilution of a division tracking dye; the histogram carries no test.
+  locator:
+    section: Results
+    figure_or_table: Figure 2d
+    quote: Treg cells displayed a defect in proliferation as measured by dilution of the division tracking dye CellTrace Violet and failed to expand compared with Bach2-sufficient control Treg cells
+- claim_id: PMC6959360.c28
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of regulatory T cells recovered over seven days of culture
+  direction: decrease
+  context_id: ctx_tko_treg_culture
+  comparison:
+    type: time_course
+    comparator:
+      label: control regulatory T cells in the same culture conditions
+    time:
+      min: 1
+      max: 7
+      unit: day
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e16
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: both
+  notes: The panel prints p = 0.02 at day 3 and p below 0.0001 at days 5 and 7.
+  locator:
+    section: Results
+    figure_or_table: Figure 2d
+    quote: Treg cells displayed a defect in proliferation as measured by dilution of the division tracking dye CellTrace Violet and failed to expand compared with Bach2-sufficient control Treg cells
+- claim_id: PMC6959360.c29
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: binding of Annexin V to regulatory T cells after 24 hours of culture
+  direction: increase
+  context_id: ctx_tko_treg_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate control mice with Bach2 intact in their T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e17
+  reported_stats:
+    p_value: 0.003
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2e
+    quote: we observed significantly more binding of Annexin V to Bach2-deficient Treg cells following 24 h in culture
+- claim_id: PMC6959360.c30
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSMUSG00000057329
+    label: Bcl2
+  direction: decrease
+  context_id: ctx_tregko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate Foxp3Cre control mice with Bach2 intact in their regulatory T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e05
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: both
+  notes: Stated in the text about the survival experiments but read off the splenic sequencing of Figure 1e.
+  locator:
+    section: Results
+    figure_or_table: Figure 1e
+    quote: expression of prosurvival Bcl2 was significantly lower in Bach2-deficient compared to control Treg cells
+- claim_id: PMC6959360.c31
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: body weight as a share of the starting weight on day 7 of treatment
+  direction: increase
+  context_id: ctx_colitis_mouse
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate Foxp3Cre control mice with Bach2 intact in their regulatory T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e18
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: both
+  notes: The panel also prints p = 0.04 on day 6.
+  locator:
+    section: Results
+    figure_or_table: Figure 3a
+    quote: mice with Bach2-deficient Treg cells were largely protected from colitis and showed an overall reduced disease score compared with control mice
+- claim_id: PMC6959360.c32
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: colon length at the end of treatment
+  direction: increase
+  context_id: ctx_colitis_mouse
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate Foxp3Cre control mice with Bach2 intact in their regulatory T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e18
+  reported_stats:
+    p_value: 0.002
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3b
+    quote: mice with Bach2-deficient Treg cells were largely protected from colitis and showed an overall reduced disease score compared with control mice
+- claim_id: PMC6959360.c33
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of Ly6c-positive CD11b-positive cells in the colonic lamina propria
+  direction: decrease
+  context_id: ctx_colitis_lp_mono
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate Foxp3Cre control mice with Bach2 intact in their regulatory T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e19
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3c
+    quote: mice with Bach2-deficient Treg cells were largely protected from colitis and showed an overall reduced disease score compared with control mice
+- claim_id: PMC6959360.c34
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of Ly6c-positive CD11b-positive cells in the colonic lamina propria
+  direction: decrease
+  context_id: ctx_colitis_lp_mono
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate Foxp3Cre control mice with Bach2 intact in their regulatory T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e19
+  reported_stats:
+    p_value: 0.0002
+  rests_on: figure
+  notes: The second readout of the same panel.
+  locator:
+    section: Results
+    figure_or_table: Figure 3c
+- claim_id: PMC6959360.c35
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: histological disease score of the distal colon
+  direction: decrease
+  context_id: ctx_colitis_mouse
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate Foxp3Cre control mice with Bach2 intact in their regulatory T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e20
+  reported_stats:
+    p_value: 0.021
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3e
+    quote: mice with Bach2-deficient Treg cells were largely protected from colitis and showed an overall reduced disease score compared with control mice
+- claim_id: PMC6959360.c36
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of regulatory T cells in the colonic lamina propria
+  direction: 'null'
+  context_id: ctx_colitis_lp_treg
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate Foxp3Cre control mice with Bach2 intact in their regulatory T cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e21
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3f
+    quote: We did not observe any differences in the overall numbers of Treg cells recovered from the colonic lamina propria of DSS-treated mice
+- claim_id: PMC6959360.c37
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of KLRG1-positive colonic regulatory T cells
+    measures:
+      kind: gene
+      id: ENSMUSG00000030114
+      label: KLRG1
+  direction: increase
+  context_id: ctx_colitis_lp_treg
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate Foxp3Cre control mice with Bach2 intact in their regulatory T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e21
+  reported_stats:
+    p_value: 0.006
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3g
+    quote: mice showed substantially increased frequencies of colonic Treg cells expressing KLRG1 and IL-10 compared with Treg cells from control mice
+- claim_id: PMC6959360.c38
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of IL-10-positive colonic regulatory T cells
+    measures:
+      kind: gene
+      id: ENSMUSG00000016529
+      label: IL-10
+  direction: increase
+  context_id: ctx_colitis_lp_treg
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate Foxp3Cre control mice with Bach2 intact in their regulatory T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e21
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3g
+    quote: mice showed substantially increased frequencies of colonic Treg cells expressing KLRG1 and IL-10 compared with Treg cells from control mice
+- claim_id: PMC6959360.c39
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of intestinal regulatory T cells carrying RORgamma-t
+    measures:
+      kind: gene
+      id: ENSMUSG00000028150
+      label: RORgamma-t
+  direction: decrease
+  context_id: ctx_colitis_lp_treg
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate Foxp3Cre control mice with Bach2 intact in their regulatory T cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e22
+  rests_on: text
+  notes: The authors report the same reduction during colitis and at steady state.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 2a, Supplementary Figure 2b
+    quote: we observed reduced numbers of intestinal RORγt+ Treg cells in
+- claim_id: PMC6959360.c40
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of colonic regulatory T cells carrying RORgamma-t
+    measures:
+      kind: gene
+      id: ENSMUSG00000028150
+      label: RORgamma-t
+  direction: decrease
+  context_id: ctx_tko_colon_treg
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate control mice with Bach2 intact in their T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e23
+  reported_stats:
+    p_value: 0.0002
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4a
+    quote: mice showed a severe reduction in RORγt+ colonic Treg cells, whereas GATA3+ Treg cell frequencies were increased compared to control animals
+- claim_id: PMC6959360.c41
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of colonic regulatory T cells carrying GATA3
+    measures:
+      kind: gene
+      id: ENSMUSG00000015619
+      label: GATA3
+  direction: increase
+  context_id: ctx_tko_colon_treg
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate control mice with Bach2 intact in their T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e23
+  reported_stats:
+    p_value: 0.0004
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4a
+    quote: mice showed a severe reduction in RORγt+ colonic Treg cells, whereas GATA3+ Treg cell frequencies were increased compared to control animals
+- claim_id: PMC6959360.c42
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of colonic regulatory T cells without Helios
+    measures:
+      kind: gene
+      id: ENSMUSG00000025997
+      label: Helios
+  direction: decrease
+  context_id: ctx_tko_colon_treg
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate control mice with Bach2 intact in their T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e23
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4a
+    quote: showed a significantly reduced frequency of Helios-negative Treg cells compared with controls
+- claim_id: PMC6959360.c43
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: RORgamma-t in conventional colonic CD4 T cells
+    measures:
+      kind: gene
+      id: ENSMUSG00000028150
+      label: RORgamma-t
+  direction: 'null'
+  context_id: ctx_tko_colon_conv
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate control mice with Bach2 intact in their T cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e24
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 2c
+    quote: we did not observe differences in RORγt expression by colonic conventional CD4 T cells
+- claim_id: PMC6959360.c44
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of cells turning on Foxp3 in inducing culture
+    measures:
+      kind: gene
+      id: ENSMUSG00000039521
+      label: Foxp3
+  direction: decrease
+  context_id: ctx_itreg_bach2
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype cells cultured alongside
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e25
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4b
+    quote: significantly fewer Bach2-deficient cells upregulated Foxp3 compared with controls
+- claim_id: PMC6959360.c45
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: Blimp1 reporter signal in inducing culture
+    measures:
+      kind: gene
+      id: ENSMUSG00000038151
+      label: Blimp1
+  direction: increase
+  context_id: ctx_itreg_blimp1_gfp
+  comparison:
+    type: two_group
+    comparator:
+      label: reporter cells with Bach2 intact
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e26
+  rests_on: both
+  notes: Shown as overlaid histograms with no test.
+  locator:
+    section: Results
+    figure_or_table: Figure 4c
+    quote: we observed unrestricted expression of Blimp1 (Fig. 4c) and substantially increased production of IL-10
+- claim_id: PMC6959360.c46
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of cells making IL-10 in inducing culture
+    measures:
+      kind: gene
+      id: ENSMUSG00000016529
+      label: IL-10
+  direction: increase
+  context_id: ctx_itreg_bach2
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype cells cultured alongside
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e25
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4d
+    quote: we observed unrestricted expression of Blimp1 (Fig. 4c) and substantially increased production of IL-10
+- claim_id: PMC6959360.c47
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of cells making IL-10 under T helper polarising conditions
+    measures:
+      kind: gene
+      id: ENSMUSG00000016529
+      label: IL-10
+  direction: increase
+  context_id: ctx_itreg_bach2
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype cells cultured alongside
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e28
+  rests_on: text
+  notes: A separate set of cultures from the regulatory-inducing one, so it is entered as its own claim.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 3a, Supplementary Figure 3b
+    quote: we observed unrestricted expression of Blimp1 (Fig. 4c) and substantially increased production of IL-10
+- claim_id: PMC6959360.c48
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000038151
+      label: Prdm1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequency of cells turning on Foxp3 in inducing culture
+    measures:
+      kind: gene
+      id: ENSMUSG00000039521
+      label: Foxp3
+  direction: 'null'
+  context_id: ctx_itreg_bach2_blimp1
+  comparison:
+    type: two_group
+    comparator:
+      label: Bach2-deficient cells with Blimp1 intact
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e27
+  rests_on: both
+  notes: The deletion that differs between the two arms is the Blimp1 one; the Bach2-null background is shared.
+  locator:
+    section: Results
+    figure_or_table: Figure 4e
+    quote: impaired induction of Foxp3 was independent of Blimp1, as Bach2/Blimp1 double-deficient CD4 T cells showed a similar block in Treg differentiation as cells lacking Bach2 only
+- claim_id: PMC6959360.c49
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: antibodies blocking IL-4 and IFN-gamma
+      description: blocking antibodies added to the culture against the two cytokines named
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequency of cells turning on Foxp3 in inducing culture
+    measures:
+      kind: gene
+      id: ENSMUSG00000039521
+      label: Foxp3
+  direction: 'null'
+  context_id: ctx_itreg_bach2
+  comparison:
+    type: two_group
+    comparator:
+      label: Bach2-deficient cultures without the blocking antibodies
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e29
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 3c
+    quote: which reduced GATA3 expression in Bach2-deficient cultures but did not rescue Treg differentiation in vitro
+- claim_id: PMC6959360.c50
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: antibodies blocking IL-4 and IFN-gamma
+      description: blocking antibodies added to the culture against the two cytokines named
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: GATA3 in Bach2-deficient cultures
+    measures:
+      kind: gene
+      id: ENSMUSG00000015619
+      label: GATA3
+  direction: decrease
+  context_id: ctx_itreg_bach2
+  comparison:
+    type: two_group
+    comparator:
+      label: Bach2-deficient cultures without the blocking antibodies
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e29
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 3c
+    quote: which reduced GATA3 expression in Bach2-deficient cultures but did not rescue Treg differentiation in vitro
+- claim_id: PMC6959360.c51
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: stimulation through the T cell receptor
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: Bach2 protein in CD4 T cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000040270
+      label: Bach2
+  direction: increase
+  context_id: ctx_wt_cd4_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: naive CD4 T cells before culture
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e30
+  - PMC6959360.e31
+  rests_on: both
+  notes: One claim for the result the sentence states, shown by blot in one panel and by reporter signal in the other.
+  locator:
+    section: Results
+    figure_or_table: Figure 5a, Figure 5b
+    quote: TCR signals substantially increased its expression
+- claim_id: PMC6959360.c52
+  subject:
+    kind: gene
+    id: ENSMUSG00000040270
+    label: Bach2
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  direction: present
+  context_id: ctx_wt_cd4_culture
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e32
+  rests_on: text
+  notes: About naive cells before stimulation.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 4a
+    quote: Bach2 was expressed by naïve CD4 T cells
+- claim_id: PMC6959360.c53
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of cells turning on Foxp3 in inducing culture
+    measures:
+      kind: gene
+      id: ENSMUSG00000039521
+      label: Foxp3
+  direction: decrease
+  context_id: ctx_smarta_culture
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: GP61 peptide
+        description: the viral peptide the transgenic receptor sees, offered on irradiated feeder cells
+      dose:
+        value: 0.01
+        unit: microgram per millilitre
+  comparison:
+    type: two_group
+    comparator:
+      label: congenically marked control cells in the same well at the same peptide dose
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e33
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: both
+  notes: One claim for each peptide dose the panel tests separately.
+  locator:
+    section: Results
+    figure_or_table: Figure 5c
+    quote: a significantly smaller proportion of the Bach2-deficient T cells expressed Foxp3 compared with co-cultured control T cells
+- claim_id: PMC6959360.c54
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of cells turning on Foxp3 in inducing culture
+    measures:
+      kind: gene
+      id: ENSMUSG00000039521
+      label: Foxp3
+  direction: decrease
+  context_id: ctx_smarta_culture
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: GP61 peptide
+        description: the viral peptide the transgenic receptor sees, offered on irradiated feeder cells
+      dose:
+        value: 0.1
+        unit: microgram per millilitre
+  comparison:
+    type: two_group
+    comparator:
+      label: congenically marked control cells in the same well at the same peptide dose
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e33
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: both
+  notes: One claim for each peptide dose the panel tests separately.
+  locator:
+    section: Results
+    figure_or_table: Figure 5c
+    quote: a significantly smaller proportion of the Bach2-deficient T cells expressed Foxp3 compared with co-cultured control T cells
+- claim_id: PMC6959360.c55
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of cells turning on Foxp3 in inducing culture
+    measures:
+      kind: gene
+      id: ENSMUSG00000039521
+      label: Foxp3
+  direction: decrease
+  context_id: ctx_smarta_culture
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: GP61 peptide
+        description: the viral peptide the transgenic receptor sees, offered on irradiated feeder cells
+      dose:
+        value: 1.0
+        unit: microgram per millilitre
+  comparison:
+    type: two_group
+    comparator:
+      label: congenically marked control cells in the same well at the same peptide dose
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e33
+  reported_stats:
+    p_value: 0.0006
+  rests_on: both
+  notes: One claim for each peptide dose the panel tests separately.
+  locator:
+    section: Results
+    figure_or_table: Figure 5c
+    quote: a significantly smaller proportion of the Bach2-deficient T cells expressed Foxp3 compared with co-cultured control T cells
+- claim_id: PMC6959360.c56
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequency of cells turning on Foxp3 in inducing culture
+    measures:
+      kind: gene
+      id: ENSMUSG00000039521
+      label: Foxp3
+  direction: 'null'
+  context_id: ctx_smarta_culture
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: GP61 peptide
+        description: the viral peptide the transgenic receptor sees, offered on irradiated feeder cells
+      dose:
+        value: 0.01
+        unit: microgram per millilitre
+  comparison:
+    type: two_group
+    comparator:
+      label: control cells given a hundredfold more peptide, at 1.0 micrograms per millilitre
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e33
+  rests_on: both
+  notes: The arrow in the panel marks this comparison as not significant; the authors read it as a hundredfold shift in receptor sensitivity.
+  locator:
+    section: Results
+    figure_or_table: Figure 5c
+    quote: Foxp3 expression was similar when comparing Bach2−/− T cells stimulated in the presence of low amounts of peptide
+- claim_id: PMC6959360.c57
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of divided cells after five days of culture
+  direction: increase
+  context_id: ctx_smarta_culture
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: GP61 peptide
+        description: the viral peptide the transgenic receptor sees, offered on irradiated feeder cells
+      dose:
+        value: 1.0
+        unit: nanogram per millilitre
+  comparison:
+    type: two_group
+    comparator:
+      label: control cells in the same well at the same peptide dose
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e34
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: both
+  notes: The panel also prints p = 0.005 at the earlier time point.
+  locator:
+    section: Results
+    figure_or_table: Figure 5d
+    quote: a larger number of Bach2-deficient Smarta-transgenic T cells proliferated in response to low amounts of GP61 peptide compared to co-cultured wildtype cells
+- claim_id: PMC6959360.c58
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of divided cells after five days of culture
+  direction: decrease
+  context_id: ctx_smarta_culture
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: GP61 peptide
+        description: the viral peptide the transgenic receptor sees, offered on irradiated feeder cells
+      dose:
+        value: 1.0
+        unit: microgram per millilitre
+  comparison:
+    type: two_group
+    comparator:
+      label: control cells in the same well at the same peptide dose
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e34
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: figure
+  notes: At the high peptide dose the knockout cells fall behind instead; the sentence covers only the low dose.
+  locator:
+    section: Results
+    figure_or_table: Figure 5d
+- claim_id: PMC6959360.c59
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: total number of cells recovered after five days of culture
+  direction: decrease
+  context_id: ctx_smarta_culture
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: GP61 peptide
+        description: the viral peptide the transgenic receptor sees, offered on irradiated feeder cells
+      dose:
+        value: 1.0
+        unit: microgram per millilitre
+  comparison:
+    type: two_group
+    comparator:
+      label: control cells in the same well at the same peptide dose
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e34
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Figure 5d
+- claim_id: PMC6959360.c60
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of Ki67-positive regulatory T cells
+    measures:
+      kind: gene
+      id: ENSMUSG00000031004
+      label: Ki67
+  direction: increase
+  context_id: ctx_tregko_ln
+  comparison:
+    type: two_group
+    comparator:
+      label: littermate Foxp3Cre control mice with Bach2 intact in their regulatory T cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e35
+  reported_stats:
+    p_value: 0.008
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5e
+    quote: we observed a higher frequency of proliferating Treg cells, as measured by Ki67 expression, in the lymphoid organs of
+- claim_id: PMC6959360.c61
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000021356
+      label: Irf4
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of cells turning on Foxp3 in inducing culture
+    measures:
+      kind: gene
+      id: ENSMUSG00000039521
+      label: Foxp3
+  direction: increase
+  context_id: ctx_itreg_irf4
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype cells cultured alongside
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e37
+  reported_stats:
+    p_value: 0.001
+  rests_on: both
+  notes: The panel prints several values across the culture time course; the one recorded is the smallest of them at 72 hours.
+  locator:
+    section: Results
+    figure_or_table: Figure 6a
+    quote: a much larger proportion of Irf4−/− cells expressed Foxp3 compared to wildtype T cells, while the majority of Bach2−/− cells did not express Foxp3
+- claim_id: PMC6959360.c62
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of cells turning on Foxp3 in inducing culture
+    measures:
+      kind: gene
+      id: ENSMUSG00000039521
+      label: Foxp3
+  direction: decrease
+  context_id: ctx_itreg_bach2
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype cells cultured alongside
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e36
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6a
+    quote: a much larger proportion of Irf4−/− cells expressed Foxp3 compared to wildtype T cells, while the majority of Bach2−/− cells did not express Foxp3
+- claim_id: PMC6959360.c63
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000021356
+      label: Irf4
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of cells turning on Foxp3 in inducing culture
+    measures:
+      kind: gene
+      id: ENSMUSG00000039521
+      label: Foxp3
+  direction: increase
+  context_id: ctx_itreg_dko
+  comparison:
+    type: two_group
+    comparator:
+      label: Bach2-deficient cells with IRF4 intact
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e38
+  reported_stats:
+    p_value: 0.002
+  rests_on: both
+  notes: The deletion that differs between the two arms is the IRF4 one; the Bach2-null background is shared.
+  locator:
+    section: Results
+    figure_or_table: Figure 6a
+    quote: additional loss of IRF4 restored Foxp3 expression to Bach2-deficient cells, with an even greater proportion of Bach2−/−Irf4−/− cells expressing Foxp3 than wildtype controls
+- claim_id: PMC6959360.c64
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000021356
+      label: Irf4
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of cells turning on Foxp3 in inducing culture
+    measures:
+      kind: gene
+      id: ENSMUSG00000039521
+      label: Foxp3
+  direction: increase
+  context_id: ctx_itreg_dko
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype cells cultured alongside
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e38
+  reported_stats:
+    p_value: 0.02
+  rests_on: figure
+  notes: The double knockout also sits above wildtype, which the sentence states and the panel marks.
+  locator:
+    section: Results
+    figure_or_table: Figure 6a
+- claim_id: PMC6959360.c65
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000021356
+      label: Irf4
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of cells turning on Foxp3 in inducing culture
+    measures:
+      kind: gene
+      id: ENSMUSG00000039521
+      label: Foxp3
+  direction: increase
+  context_id: ctx_itreg_dko_cond
+  comparison:
+    type: two_group
+    comparator:
+      label: cells with Bach2 alone deleted in the T cell lineage
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e39
+  rests_on: text
+  notes: Repeats the rescue with both genes removed only in T cells.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 4b
+    quote: Similar results were obtained with cells from mice in which Bach2 and IRF4 were specifically deleted from T cells
+- claim_id: PMC6959360.c66
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of Helios-expressing regulatory T cells
+    measures:
+      kind: gene
+      id: ENSMUSG00000025997
+      label: Helios
+  direction: increase
+  context_id: ctx_mln_bach2
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e40
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6b
+    quote: analysis of mesenteric lymph nodes of IRF4-deficient mice showed increased proportions of Helios-negative Treg cells compared to wildtype mice, and loss of IRF4 partially normalized the increased Helios expression seen in Bach2-deficient Treg cells
+- claim_id: PMC6959360.c67
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000021356
+      label: Irf4
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of Helios-expressing regulatory T cells
+    measures:
+      kind: gene
+      id: ENSMUSG00000025997
+      label: Helios
+  direction: decrease
+  context_id: ctx_mln_irf4
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e41
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: both
+  notes: The sentence puts this as a rise in the share of regulatory T cells without Helios.
+  locator:
+    section: Results
+    figure_or_table: Figure 6b
+    quote: analysis of mesenteric lymph nodes of IRF4-deficient mice showed increased proportions of Helios-negative Treg cells compared to wildtype mice, and loss of IRF4 partially normalized the increased Helios expression seen in Bach2-deficient Treg cells
+- claim_id: PMC6959360.c68
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000021356
+      label: Irf4
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of Helios-expressing regulatory T cells
+    measures:
+      kind: gene
+      id: ENSMUSG00000025997
+      label: Helios
+  direction: decrease
+  context_id: ctx_mln_dko
+  comparison:
+    type: two_group
+    comparator:
+      label: Bach2-deficient mice with IRF4 intact
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e42
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: both
+  notes: 'A partial normalisation: the double knockout sits between wildtype and the Bach2 single knockout.'
+  locator:
+    section: Results
+    figure_or_table: Figure 6b
+    quote: analysis of mesenteric lymph nodes of IRF4-deficient mice showed increased proportions of Helios-negative Treg cells compared to wildtype mice, and loss of IRF4 partially normalized the increased Helios expression seen in Bach2-deficient Treg cells
+- claim_id: PMC6959360.c69
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of splenic regulatory T cells expressing CD62L
+    measures:
+      kind: gene
+      id: ENSMUSG00000026581
+      label: CD62L
+  direction: decrease
+  context_id: ctx_spleen_bach2
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e43
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: figure
+  notes: Marked in the panel; the sentences of this section speak about the IRF4-deficient cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 6c
+- claim_id: PMC6959360.c70
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000021356
+      label: Irf4
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of splenic regulatory T cells expressing CD62L
+    measures:
+      kind: gene
+      id: ENSMUSG00000026581
+      label: CD62L
+  direction: increase
+  context_id: ctx_spleen_irf4
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e44
+  reported_stats:
+    p_value: 0.004
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6c
+    quote: Treg cells were largely CD62L+ and lacked TIGIT, CTLA4, and KLRG1 expression
+- claim_id: PMC6959360.c71
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of splenic regulatory T cells expressing CD62L
+    measures:
+      kind: gene
+      id: ENSMUSG00000026581
+      label: CD62L
+  direction: decrease
+  context_id: ctx_spleen_dko
+  comparison:
+    type: two_group
+    comparator:
+      label: IRF4-deficient mice with Bach2 intact
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e45
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: both
+  notes: The deletion that differs between the two arms is the Bach2 one; the IRF4-null background is shared.
+  locator:
+    section: Results
+    figure_or_table: Figure 6c
+    quote: additional loss of Bach2 in Irf4−/− Treg cells resulted in rescue of expression of TIGIT, KLRG1, CTLA4, and CD62L
+- claim_id: PMC6959360.c72
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of splenic regulatory T cells expressing KLRG1
+    measures:
+      kind: gene
+      id: ENSMUSG00000030114
+      label: KLRG1
+  direction: increase
+  context_id: ctx_spleen_bach2
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e43
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: figure
+  notes: Marked in the panel; the sentences of this section speak about the IRF4-deficient cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 6c
+- claim_id: PMC6959360.c73
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000021356
+      label: Irf4
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of splenic regulatory T cells expressing KLRG1
+    measures:
+      kind: gene
+      id: ENSMUSG00000030114
+      label: KLRG1
+  direction: decrease
+  context_id: ctx_spleen_irf4
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e44
+  reported_stats:
+    p_value: 0.04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6c
+    quote: Treg cells were largely CD62L+ and lacked TIGIT, CTLA4, and KLRG1 expression
+- claim_id: PMC6959360.c74
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of splenic regulatory T cells expressing KLRG1
+    measures:
+      kind: gene
+      id: ENSMUSG00000030114
+      label: KLRG1
+  direction: increase
+  context_id: ctx_spleen_dko
+  comparison:
+    type: two_group
+    comparator:
+      label: IRF4-deficient mice with Bach2 intact
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e45
+  reported_stats:
+    p_value: 0.002
+  rests_on: both
+  notes: The deletion that differs between the two arms is the Bach2 one; the IRF4-null background is shared.
+  locator:
+    section: Results
+    figure_or_table: Figure 6c
+    quote: additional loss of Bach2 in Irf4−/− Treg cells resulted in rescue of expression of TIGIT, KLRG1, CTLA4, and CD62L
+- claim_id: PMC6959360.c75
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of splenic regulatory T cells expressing CTLA-4
+    measures:
+      kind: gene
+      id: ENSMUSG00000026011
+      label: CTLA-4
+  direction: increase
+  context_id: ctx_spleen_bach2
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e43
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: figure
+  notes: Marked in the panel; the sentences of this section speak about the IRF4-deficient cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 6c
+- claim_id: PMC6959360.c76
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000021356
+      label: Irf4
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of splenic regulatory T cells expressing CTLA-4
+    measures:
+      kind: gene
+      id: ENSMUSG00000026011
+      label: CTLA-4
+  direction: decrease
+  context_id: ctx_spleen_irf4
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e44
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6c
+    quote: Treg cells were largely CD62L+ and lacked TIGIT, CTLA4, and KLRG1 expression
+- claim_id: PMC6959360.c77
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of splenic regulatory T cells expressing CTLA-4
+    measures:
+      kind: gene
+      id: ENSMUSG00000026011
+      label: CTLA-4
+  direction: increase
+  context_id: ctx_spleen_dko
+  comparison:
+    type: two_group
+    comparator:
+      label: IRF4-deficient mice with Bach2 intact
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e45
+  reported_stats:
+    p_value: 0.0002
+  rests_on: both
+  notes: The deletion that differs between the two arms is the Bach2 one; the IRF4-null background is shared.
+  locator:
+    section: Results
+    figure_or_table: Figure 6c
+    quote: additional loss of Bach2 in Irf4−/− Treg cells resulted in rescue of expression of TIGIT, KLRG1, CTLA4, and CD62L
+- claim_id: PMC6959360.c78
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of splenic regulatory T cells expressing TIGIT
+    measures:
+      kind: gene
+      id: ENSMUSG00000071552
+      label: TIGIT
+  direction: increase
+  context_id: ctx_spleen_bach2
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e43
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: figure
+  notes: Marked in the panel; the sentences of this section speak about the IRF4-deficient cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 6c
+- claim_id: PMC6959360.c79
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000021356
+      label: Irf4
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of splenic regulatory T cells expressing TIGIT
+    measures:
+      kind: gene
+      id: ENSMUSG00000071552
+      label: TIGIT
+  direction: decrease
+  context_id: ctx_spleen_irf4
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e44
+  reported_stats:
+    p_value: 0.0008
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6c
+    quote: Treg cells were largely CD62L+ and lacked TIGIT, CTLA4, and KLRG1 expression
+- claim_id: PMC6959360.c80
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of splenic regulatory T cells expressing TIGIT
+    measures:
+      kind: gene
+      id: ENSMUSG00000071552
+      label: TIGIT
+  direction: increase
+  context_id: ctx_spleen_dko
+  comparison:
+    type: two_group
+    comparator:
+      label: IRF4-deficient mice with Bach2 intact
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e45
+  reported_stats:
+    p_value: 0.0009
+  rests_on: both
+  notes: The deletion that differs between the two arms is the Bach2 one; the IRF4-null background is shared.
+  locator:
+    section: Results
+    figure_or_table: Figure 6c
+    quote: additional loss of Bach2 in Irf4−/− Treg cells resulted in rescue of expression of TIGIT, KLRG1, CTLA4, and CD62L
+- claim_id: PMC6959360.c81
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: expression of effector regulatory T cell markers on splenic regulatory T cells
+  direction: increase
+  context_id: ctx_spleen_dko_cond
+  comparison:
+    type: two_group
+    comparator:
+      label: mice with IRF4 alone deleted in the T cell lineage
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e46
+  rests_on: text
+  notes: Repeats the rescue of the activated phenotype with both genes removed only in T cells.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 4d
+    quote: Restoration of activated IRF4-deficient Treg cells by additional loss of Bach2 was also observed in mice in which Bach2 and IRF4 were specifically deleted from T cells
+- claim_id: PMC6959360.c82
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: gene_set
+    label: effector regulatory T cell signature genes in culture
+    defined_as: the five genes the quoted sentence names, among them GzmB, Tigit and Ctla4
+  direction: increase
+  context_id: ctx_itreg_bach2
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype cells cultured alongside
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e47
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: both
+  notes: Measured at 72 hours of culture, at a false discovery rate below 0.05 and at least a twofold change.
+  locator:
+    section: Results
+    figure_or_table: Figure 7b
+    quote: Genes deregulated in the absence of Bach2 included eTreg signature genes such as GzmB, Tigit, Icos, Il10, and Ctla4
+- claim_id: PMC6959360.c83
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of genomic sites bound by IRF4
+  direction: increase
+  context_id: ctx_itreg_bach2
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype cells cultured alongside
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e48
+  reported_stats:
+    sites_in_knockout: 2506
+    sites_in_wildtype: 1353
+  rests_on: both
+  notes: Peak counts, not a tested comparison.
+  locator:
+    section: Results
+    figure_or_table: Figure 7d
+    quote: we identified binding of IRF4 to 2506 sites (associated with 1929 genes), almost twice the number identified in wildtype
+- claim_id: PMC6959360.c84
+  subject:
+    kind: protein
+    id: ENSMUSG00000021356
+    label: IRF4
+  predicate: binds
+  object:
+    kind: other
+    label: genomic binding sites in CD4 T cells under regulatory-inducing culture
+    description: the peaks called from IRF4 immunoprecipitation in wildtype cells, assigned to genes
+  direction: present
+  context_id: ctx_wt_cd4_culture
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e49
+  reported_stats:
+    sites: 1353
+    genes: 1208
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7d
+    quote: We identified binding of IRF4 at 1353 sites associated with 1208 genes
+- claim_id: PMC6959360.c85
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: occupancy of IRF4 across all called IRF4 peaks
+  direction: increase
+  context_id: ctx_itreg_bach2
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype cells cultured alongside
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e48
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7f
+    quote: analysis of total IRF4 binding sites showed substantial enrichment of IRF4 binding in Bach2-deficient compared to wildtype cells
+- claim_id: PMC6959360.c86
+  subject:
+    kind: protein
+    id: ENSMUSG00000040270
+    label: Bach2
+  predicate: binds
+  object:
+    kind: other
+    label: genomic binding sites in CD4 T cells under regulatory-inducing culture
+    description: the peaks called from Bach2 immunoprecipitation in wildtype cells, assigned to genes
+  direction: present
+  context_id: ctx_wt_cd4_culture
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e49
+  reported_stats:
+    sites: 4927
+    genes: 3893
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 6a
+    quote: We identified 4927 Bach2 binding sites, associated with 3893 genes
+- claim_id: PMC6959360.c87
+  subject:
+    kind: protein
+    id: ENSMUSG00000040270
+    label: Bach2
+  predicate: binds
+  object:
+    kind: other
+    label: genomic sites that IRF4 also binds
+    description: sites called in both the Bach2 and the IRF4 immunoprecipitations of wildtype cells
+  direction: present
+  context_id: ctx_wt_cd4_culture
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e49
+  reported_stats:
+    sites: 942
+    genes: 864
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 8b
+    quote: Bach2 and IRF4 co-localized at 942 sites corresponding to 864 genes
+- claim_id: PMC6959360.c88
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of Bach2-bound sites at which IRF4 is found
+  direction: increase
+  context_id: ctx_itreg_bach2
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype cells cultured alongside
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e48
+  - PMC6959360.e49
+  reported_stats:
+    sites_only_in_knockout: 418
+    sites_only_in_wildtype: 189
+    shared_sites: 335
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 8b
+    quote: Four hundred and eighteen sites were bound by IRF4 only in Bach2−/− cells
+- claim_id: PMC6959360.c89
+  subject:
+    kind: gene_set
+    label: genes whose Bach2-bound sites gain IRF4 only without Bach2
+    defined_as: the genes of the 418 sites bound by IRF4 only in Bach2-deficient cells
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: Bach2-deficient CD4 T cells in regulatory-inducing culture
+  direction: increase
+  context_id: ctx_itreg_bach2
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype cells in the same culture
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e48
+  - PMC6959360.e49
+  reported_stats:
+    share_upregulated: 0.804
+    threshold_p: 0.05
+  rests_on: both
+  notes: A matching 76.9% holds for the genes whose sites carry IRF4 in both genotypes.
+  locator:
+    section: Results
+    figure_or_table: Figure 8c
+    quote: 80.4% of those bound by IRF4 in the absence of Bach2 and 76.9% of those bound by IRF4 in both genotypes were upregulated relative to wildtype cells
+- claim_id: PMC6959360.c90
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: chromatin accessibility at Bach2-bound sites that carry IRF4
+  direction: increase
+  context_id: ctx_itreg_bach2
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype cells cultured alongside
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e50
+  reported_stats:
+    sites: 493
+    threshold_p: 0.05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 8f
+    quote: 493 differentially accessible sites were present only or showed increased chromatin accessibility in the absence of Bach2 and overlapped with IRF4 ChIP peaks
+- claim_id: PMC6959360.c91
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of sites of differentially open chromatin
+  direction: increase
+  context_id: ctx_itreg_bach2
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype cells cultured alongside
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e50
+  reported_stats:
+    differential_sites: 4264
+    sites_tested: 41420
+    threshold_p: 0.05
+  rests_on: both
+  notes: The authors do not split this count by direction, so it is entered as the size of the change in accessibility.
+  locator:
+    section: Results
+    figure_or_table: Figure 8d
+    quote: We identified 41,420 sites of open chromatin across both genotypes, about 10% (4264) of which showed differential accessibility in Bach2-deficient compared to wildtype T cells
+- claim_id: PMC6959360.c92
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000040270
+      label: Bach2
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: share of the differentially open sites that are specific to regulatory T cells
+  direction: 'null'
+  context_id: ctx_itreg_bach2
+  comparison:
+    type: two_group
+    comparator:
+      label: wildtype cells cultured alongside
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e50
+  reported_stats:
+    numerator: 304
+    denominator: 4264
+  rests_on: both
+  notes: 'Entered as the authors'' negative reading: the sites Bach2 governs are largely not the regulatory-specific ones.'
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 6d
+    quote: only 304 (6.7%) of the sites differentially accessible between Bach2-deficient and control cells were Treg-cell specific
+- claim_id: PMC6959360.c93
+  subject:
+    kind: protein
+    id: ENSMUSG00000040270
+    label: Bach2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: genomic binding of IRF4 and activation of its target genes
+  direction: decrease
+  context_id: ctx_itreg_bach2
+  comparison:
+    type: two_group
+    comparator:
+      label: cells in which Bach2 is absent
+  claim_type: interpretation
+  supported_by_claims:
+  - PMC6959360.c83
+  - PMC6959360.c84
+  - PMC6959360.c85
+  - PMC6959360.c87
+  - PMC6959360.c88
+  - PMC6959360.c89
+  - PMC6959360.c90
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e48
+  - PMC6959360.e49
+  - PMC6959360.e50
+  rests_on: text
+  locator:
+    section: Discussion
+    figure_or_table: null
+    quote: Bach2 acts to inhibit the genomic binding of IRF4 and activation of its target genes in T cells
+- claim_id: PMC6959360.c94
+  subject:
+    kind: protein
+    id: ENSMUSG00000021356
+    label: IRF4
+  predicate: mediates
+  object:
+    kind: measured_outcome
+    label: the block in regulatory T cell differentiation caused by loss of Bach2
+  direction: present
+  context_id: ctx_itreg_bach2
+  comparison:
+    type: two_group
+    comparator:
+      label: Bach2-deficient cells with IRF4 intact
+  significance: not_tested
+  claim_type: interpretation
+  supported_by_claims:
+  - PMC6959360.c61
+  - PMC6959360.c62
+  - PMC6959360.c63
+  - PMC6959360.c64
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6959360.e36
+  - PMC6959360.e38
+  - PMC6959360.e47
+  rests_on: text
+  notes: The authors' reading that the rescue runs through IRF4 and not through Foxp3 itself.
+  locator:
+    section: Results
+    figure_or_table: Figure 7c
+    quote: the IRF4-dependent rescue of deregulated gene expression and block in Treg cell differentiation induced by Bach2 loss is independent of the activity of Foxp3 itself
