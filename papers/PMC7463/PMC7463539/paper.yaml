@@ -1,0 +1,17 @@
+schema_version: "0.3"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC7463539"
+kind: research
+pmid: "32824699"
+pmcid: "PMC7463539"
+doi: "10.3390/jcm9082666"
+title: "The Antitumor Effect of Heparin is not Mediated by Direct NK Cell Activation"
+year: 2020
+journal: "Journal of clinical medicine"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5.5"
