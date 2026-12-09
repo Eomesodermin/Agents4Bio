@@ -1,0 +1,553 @@
+schema_version: "0.3"
+paper_id: PMC13768109
+models:
+- model_id: m_vko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  delivery:
+    mode: germline
+  models_disease: []
+contexts:
+- context_id: ctx_wt_tissues
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  - kind: anatomy
+    id: UBERON:0002107
+    label: liver
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  - kind: anatomy
+    id: UBERON:0002371
+    label: bone marrow
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: NK cells
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_wt_spleen
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: NK cells
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_sc_spleen
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: NK cells
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_vko_spleen
+  taxon: NCBITaxon:10090
+  model_id: m_vko
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: NK cells
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 8 weeks old
+  disease_state: null
+- context_id: ctx_vko_cytotox
+  taxon: NCBITaxon:10090
+  model_id: m_vko
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: NK cells
+  model_system: animal_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_vko_spleen_t
+  taxon: NCBITaxon:10090
+  model_id: m_vko
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: NK cells
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 8 to 10 weeks old at tumour inoculation
+  disease_state:
+    kind: disease
+    id: MONDO:0007254
+    label: breast cancer
+- context_id: ctx_vko_cytotox_t
+  taxon: NCBITaxon:10090
+  model_id: m_vko
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: NK cells
+  model_system: animal_primary_ex_vivo
+  sex: female
+  age_or_stage: 8 to 10 weeks old at tumour inoculation
+  disease_state:
+    kind: disease
+    id: MONDO:0007254
+    label: breast cancer
+- context_id: ctx_vko_tumour
+  taxon: NCBITaxon:10090
+  model_id: m_vko
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0012282
+    label: mammary fat pad
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 8 to 10 weeks old at tumour inoculation
+  disease_state:
+    kind: disease
+    id: MONDO:0007254
+    label: breast cancer
+- context_id: ctx_vko_tme
+  taxon: NCBITaxon:10090
+  model_id: m_vko
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0012282
+    label: mammary fat pad
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: NK cells
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 8 to 10 weeks old at tumour inoculation
+  disease_state:
+    kind: disease
+    id: MONDO:0007254
+    label: breast cancer
+- context_id: ctx_wt_tumour
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0012282
+    label: mammary fat pad
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 8 to 10 weeks old at tumour inoculation
+  disease_state:
+    kind: disease
+    id: MONDO:0007254
+    label: breast cancer
+- context_id: ctx_hc_blood
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: NK cells
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not reported
+  disease_state: null
+- context_id: ctx_nsclc_blood
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: NK cells
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not reported
+  disease_state:
+    kind: disease
+    id: MONDO:0005233
+    label: non-small cell lung carcinoma
+experiments:
+- experiment_id: PMC13768109.e01
+  locator: Fig 1A, Fig 1B, Fig S1A
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx_wt_tissues
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main and supplemental figures only
+- experiment_id: PMC13768109.e02
+  locator: Fig 1C, Fig 1D
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx_wt_spleen
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main and supplemental figures only
+- experiment_id: PMC13768109.e03
+  locator: Fig 1E, Fig 1F, Fig 1G, Fig 1H
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_sc_spleen
+  reported_n: 3
+  reported_unit: animal
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE119562
+- experiment_id: PMC13768109.e04
+  locator: Fig 2A, Fig 2B, Fig 2C, Fig 2D, Fig 2E, Fig 2F, Fig 2G, Fig 2H
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_vko_spleen
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main and supplemental figures only
+- experiment_id: PMC13768109.e05
+  locator: Fig 2I, Fig 2J
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_vko_spleen
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main and supplemental figures only
+- experiment_id: PMC13768109.e06
+  locator: Fig 2K, Fig 2L
+  assay: UNRESOLVED:flow cytometry based NK cell cytotoxicity assay against RMA-S target cells
+  design: controlled_laboratory_experiment
+  context_id: ctx_vko_cytotox
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main and supplemental figures only
+- experiment_id: PMC13768109.e07
+  locator: Fig 3A, Fig 3B, Fig 3C, Fig 3D, Fig 3E, Fig 3F, Fig 3G, Fig 4A, Fig 4B, Fig 4C, Fig 4D, Fig 4E, Fig 4F, Fig 4G, Fig 4H, Fig 4I, Fig S2A, Fig S2B
+  assay: EFO:0008896
+  design: controlled_laboratory_experiment
+  context_id: ctx_vko_spleen
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  reported_n: two wild-type and four VISTA-knockout replicates, one wild-type sample excluded for low RNA integrity
+  reported_unit: animal
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE336028
+- experiment_id: PMC13768109.e08
+  locator: Fig 3H, Fig 3I, Fig 3J, Fig 3K, Fig 3L, Fig 3M
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_vko_spleen
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main and supplemental figures only
+- experiment_id: PMC13768109.e09
+  locator: Fig 4J, Fig 4K
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_vko_spleen
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main and supplemental figures only
+- experiment_id: PMC13768109.e10
+  locator: Fig 5A, Fig 5B, Fig 5C, Fig 5D, Fig 5E, Fig 5F, Fig 5G
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_vko_spleen_t
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main and supplemental figures only
+- experiment_id: PMC13768109.e11
+  locator: Fig 5H, Fig 5I, Fig 5J, Fig 5K, Fig 5L, Fig 5M
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_vko_spleen_t
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main and supplemental figures only
+- experiment_id: PMC13768109.e12
+  locator: Fig 5N, Fig 5O
+  assay: UNRESOLVED:flow cytometry based NK cell cytotoxicity assay against RMA-S target cells
+  design: controlled_laboratory_experiment
+  context_id: ctx_vko_cytotox_t
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main and supplemental figures only
+- experiment_id: PMC13768109.e13
+  locator: Fig 6A, Fig 6B
+  assay: UNRESOLVED:tumour volume and tumour weight measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx_vko_tumour
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main and supplemental figures only
+- experiment_id: PMC13768109.e14
+  locator: Fig 6C, Fig 6D, Fig 6E, Fig 6F
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_vko_tme
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main and supplemental figures only
+- experiment_id: PMC13768109.e15
+  locator: Fig 6G, Fig 6H, Fig 6I
+  assay: UNRESOLVED:tumour volume and tumour weight measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx_vko_tumour
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-NK1.1 depleting antibody, clone PK136
+      description: a neutralising antibody against NK1.1 used to deplete NK cells
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main and supplemental figures only
+- experiment_id: PMC13768109.e16
+  locator: Fig 6G, Fig 6H, Fig 6I
+  assay: UNRESOLVED:tumour volume and tumour weight measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt_tumour
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-NK1.1 depleting antibody, clone PK136
+      description: a neutralising antibody against NK1.1 used to deplete NK cells
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main and supplemental figures only
+- experiment_id: PMC13768109.e17
+  locator: Fig S3A, Fig S3B, Fig S3C, Fig S3D, Fig S3E
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_vko_tme
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-NK1.1 depleting antibody, clone PK136
+      description: a neutralising antibody against NK1.1 used to deplete NK cells
+    delivery:
+      mode: systemic
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main and supplemental figures only
+- experiment_id: PMC13768109.e18
+  locator: Fig S4A, Fig S4B, Fig S4C, Fig S4D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_vko_spleen
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main and supplemental figures only
+- experiment_id: PMC13768109.e19
+  locator: Fig 6J, Fig 6K, Fig 6L, Fig 6M
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_vko_spleen_t
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main and supplemental figures only
+- experiment_id: PMC13768109.e20
+  locator: Fig 6N, Fig 6O, Fig 6P, Fig 6Q
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_vko_tme
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main and supplemental figures only
+- experiment_id: PMC13768109.e21
+  locator: Fig 7A, Fig 7B, Fig 7C, Fig 7D, Fig 7E
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx_nsclc_blood
+  reported_n: 16
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main and supplemental figures only
+- experiment_id: PMC13768109.e22
+  locator: Fig 7A, Fig 7B, Fig 7C, Fig 7D, Fig 7E
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx_hc_blood
+  reported_n: 12
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main and supplemental figures only
+- experiment_id: PMC13768109.e23
+  locator: Fig 7F, Fig 7G
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx_hc_blood
+  reported_n: 12
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main and supplemental figures only
+- experiment_id: PMC13768109.e24
+  locator: Fig 7F, Fig 7H
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx_nsclc_blood
+  reported_n: 16
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main and supplemental figures only

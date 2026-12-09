@@ -1,0 +1,4586 @@
+schema_version: "0.3"
+paper_id: PMC13768109
+claims:
+- claim_id: PMC13768109.c01
+  subject:
+    kind: protein
+    id: ENSMUSG00000020101
+    label: VISTA
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: NK cells
+  direction: present
+  context_id: ctx_wt_tissues
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e01
+  notes: The authors report the highest frequency of VISTA+ NK cells in spleen and liver among spleen, liver, lung and bone marrow.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 1A, Fig 1B
+    quote: VISTA was expressed on a subset of NK cells in all tissues examined, with the highest expression observed in the spleen and liver (Fig.
+- claim_id: PMC13768109.c02
+  subject:
+    kind: measured_outcome
+    label: expression of cytokines by splenic NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: VISTA+ splenic NK cells
+  direction: increase
+  context_id: ctx_wt_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: VISTA-negative NK cells from the same mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e02
+  notes: The text and legend do not name the individual cytokines measured in this panel.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 1C, Fig 1D
+    quote: Unexpectedly, VISTA+ NK cells displayed an activated phenotype, with increased expression of cytokines, cytolytic molecules, with the except of perforin, and activation markers compared with their negative counterparts (Fig.
+- claim_id: PMC13768109.c03
+  subject:
+    kind: measured_outcome
+    label: expression of cytolytic molecules other than perforin by splenic NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: VISTA+ splenic NK cells
+  direction: increase
+  context_id: ctx_wt_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: VISTA-negative NK cells from the same mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 1C, Fig 1D
+    quote: Unexpectedly, VISTA+ NK cells displayed an activated phenotype, with increased expression of cytokines, cytolytic molecules, with the except of perforin, and activation markers compared with their negative counterparts (Fig.
+- claim_id: PMC13768109.c04
+  subject:
+    kind: measured_outcome
+    label: expression of activation markers by splenic NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: VISTA+ splenic NK cells
+  direction: increase
+  context_id: ctx_wt_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: VISTA-negative NK cells from the same mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 1C, Fig 1D
+    quote: Unexpectedly, VISTA+ NK cells displayed an activated phenotype, with increased expression of cytokines, cytolytic molecules, with the except of perforin, and activation markers compared with their negative counterparts (Fig.
+- claim_id: PMC13768109.c05
+  subject:
+    kind: measured_outcome
+    label: perforin content of splenic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000037202
+      label: perforin
+  predicate: not_associated_with
+  object:
+    kind: cell_type
+    label: VISTA+ splenic NK cells
+  direction: 'null'
+  context_id: ctx_wt_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: VISTA-negative NK cells from the same mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e02
+  notes: The authors state the increase held for cytolytic molecules with the exception of perforin.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 1C, Fig 1D
+    quote: Unexpectedly, VISTA+ NK cells displayed an activated phenotype, with increased expression of cytokines, cytolytic molecules, with the except of perforin, and activation markers compared with their negative counterparts (Fig.
+- claim_id: PMC13768109.c06
+  subject:
+    kind: rna
+    id: ENSMUSG00000020101
+    label: Vsir
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: NK cells
+  direction: present
+  context_id: ctx_sc_spleen
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e03
+  notes: Vsir transcripts were detected in 11.56% of total splenic NK cells in the reanalysed public dataset GSE119562.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 1E
+    quote: Consistent with these observations, analysis of publicly available murine splenic scRNA-seq datasets revealed sparse Vsir expression across NK cells, with expression detected in only 11.56% of total NK cells (Fig.
+- claim_id: PMC13768109.c07
+  subject:
+    kind: rna
+    id: ENSMUSG00000020101
+    label: Vsir
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: assignment of splenic NK cells to the cytotoxic rather than the naive-like subset
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: 'null'
+  context_id: ctx_sc_spleen
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e03
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 1H
+    quote: Notably, the expression pattern of Vsir did not distinguish cytotoxic from naïve-like NK cells (Fig.
+- claim_id: PMC13768109.c08
+  subject:
+    kind: measured_outcome
+    label: frequency and functionality of VISTA+ NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: sex of the mouse
+    description: whether the mouse examined was male or female
+  direction: 'null'
+  context_id: ctx_wt_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: mice of the other sex
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e02
+  rests_on: text
+  locator:
+    section: Results
+    quote: We also evaluated the effects of sex on the frequency and functionality of VISTA+ NK cells but observed no significant differences.
+- claim_id: PMC13768109.c09
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: spleen weight
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e04
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 2A, Fig 2B
+    quote: Consistent with a previous report,19 VKO mice exhibited splenomegaly compared with WT controls (Fig.
+- claim_id: PMC13768109.c10
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of NK cells among splenocytes
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e04
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 2C, Fig 2D
+    quote: Although the frequency of splenic NK cells was reduced in VKO mice (Fig.
+- claim_id: PMC13768109.c11
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: absolute number of NK cells in the spleen
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e04
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 2E
+    quote: 2C, D), the increased splenic cellularity resulted in a significantly higher absolute number of NK cells in the spleen (Fig.
+- claim_id: PMC13768109.c12
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: distribution of NK cell maturation subsets
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: 'null'
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e04
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 2G, Fig 2H
+    quote: Despite the increased abundance of NK cells in VKO mice, no significant differences in NK cell maturation status were observed between VKO and WT mice, as assessed by the distribution of maturation subsets (Fig.
+- claim_id: PMC13768109.c13
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: perforin content of splenic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000037202
+      label: perforin
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e05
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 2I, Fig 2J
+    quote: VKO NK cells exhibited increased perforin and granzyme B (GzmB) levels, but significantly reduced CD107a expression (Fig.
+- claim_id: PMC13768109.c14
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: granzyme B content of splenic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000015437
+      label: granzyme B
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e05
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 2I, Fig 2J
+    quote: VKO NK cells exhibited increased perforin and granzyme B (GzmB) levels, but significantly reduced CD107a expression (Fig.
+- claim_id: PMC13768109.c15
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: surface CD107a on splenic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000031447
+      label: CD107a (LAMP1)
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e05
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 2I, Fig 2J
+    quote: VKO NK cells exhibited increased perforin and granzyme B (GzmB) levels, but significantly reduced CD107a expression (Fig.
+- claim_id: PMC13768109.c16
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD25 expression by splenic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000026770
+      label: CD25
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e05
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 2I, Fig 2J
+    quote: In addition, NK cells from VKO mice displayed elevated CD25 and CD69 expression and expressed significantly higher levels of IFN-γ than WT NK cells (Fig.
+- claim_id: PMC13768109.c17
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD69 expression by splenic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000030156
+      label: CD69
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e05
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 2I, Fig 2J
+    quote: In addition, NK cells from VKO mice displayed elevated CD25 and CD69 expression and expressed significantly higher levels of IFN-γ than WT NK cells (Fig.
+- claim_id: PMC13768109.c18
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: IFN-gamma content of splenic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000055170
+      label: IFN-gamma
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e05
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 2I, Fig 2J
+    quote: In addition, NK cells from VKO mice displayed elevated CD25 and CD69 expression and expressed significantly higher levels of IFN-γ than WT NK cells (Fig.
+- claim_id: PMC13768109.c19
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: killing of RMA-S target cells by purified splenic NK cells
+  direction: decrease
+  context_id: ctx_vko_cytotox
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e06
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 2K, Fig 2L
+    quote: Despite displaying enhanced phenotypic features of activation, purified VKO NK cells exhibited impaired cytotoxicity against RMA-S target cells compared with their WT counterparts in vitro (Fig.
+- claim_id: PMC13768109.c20
+  subject:
+    kind: gene_set
+    label: genes raised in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: cell proliferation
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3A
+    quote: Pathway analysis revealed enrichment of gene signatures related to proliferation, differentiation, activation, and cytokine production in VKO NK cells (Fig.
+- claim_id: PMC13768109.c21
+  subject:
+    kind: gene_set
+    label: genes raised in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: cell differentiation
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3A
+    quote: Pathway analysis revealed enrichment of gene signatures related to proliferation, differentiation, activation, and cytokine production in VKO NK cells (Fig.
+- claim_id: PMC13768109.c22
+  subject:
+    kind: gene_set
+    label: genes raised in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: cell activation
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3A
+    quote: Pathway analysis revealed enrichment of gene signatures related to proliferation, differentiation, activation, and cytokine production in VKO NK cells (Fig.
+- claim_id: PMC13768109.c23
+  subject:
+    kind: gene_set
+    label: genes raised in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: cytokine production
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3A
+    quote: Pathway analysis revealed enrichment of gene signatures related to proliferation, differentiation, activation, and cytokine production in VKO NK cells (Fig.
+- claim_id: PMC13768109.c24
+  subject:
+    kind: gene_set
+    label: genes raised in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: negative regulation of natural killer cell mediated cytotoxicity
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3A
+    quote: However, this activation program was accompanied by selective negative regulation of NK cell-mediated cytotoxicity (Fig.
+- claim_id: PMC13768109.c25
+  subject:
+    kind: gene_set
+    label: genes lowered in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: endoplasmic reticulum to Golgi membrane transport
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3B
+    quote: Pathways related to endoplasmic reticulum (ER)-to-Golgi membrane transport and degranulation were suppressed, whereas several programs related to intermediate vesicle trafficking and cytoskeletal remodeling were increased (Fig.
+- claim_id: PMC13768109.c26
+  subject:
+    kind: gene_set
+    label: genes lowered in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: degranulation
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3B
+    quote: Pathways related to endoplasmic reticulum (ER)-to-Golgi membrane transport and degranulation were suppressed, whereas several programs related to intermediate vesicle trafficking and cytoskeletal remodeling were increased (Fig.
+- claim_id: PMC13768109.c27
+  subject:
+    kind: gene_set
+    label: genes raised in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: intermediate vesicle trafficking
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3B
+    quote: Pathways related to endoplasmic reticulum (ER)-to-Golgi membrane transport and degranulation were suppressed, whereas several programs related to intermediate vesicle trafficking and cytoskeletal remodeling were increased (Fig.
+- claim_id: PMC13768109.c28
+  subject:
+    kind: gene_set
+    label: genes raised in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: cytoskeletal remodelling
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3B
+    quote: Pathways related to endoplasmic reticulum (ER)-to-Golgi membrane transport and degranulation were suppressed, whereas several programs related to intermediate vesicle trafficking and cytoskeletal remodeling were increased (Fig.
+- claim_id: PMC13768109.c29
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSMUSG00000031447
+    label: Lamp1
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3C, Fig 3D
+    quote: Representative genes involved in early granule biogenesis and ER-to-Golgi trafficking, including lysosomal-associated membrane protein 1 (Lamp1) and neurobeachin (Nbea), were downregulated in VKO NK cells (Fig.
+- claim_id: PMC13768109.c30
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSMUSG00000027799
+    label: Nbea
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3C, Fig 3D
+    quote: Representative genes involved in early granule biogenesis and ER-to-Golgi trafficking, including lysosomal-associated membrane protein 1 (Lamp1) and neurobeachin (Nbea), were downregulated in VKO NK cells (Fig.
+- claim_id: PMC13768109.c31
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSMUSG00000050232
+    label: Cxcr3
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3D
+    quote: Similarly, the chemokine receptor, CXCR3, which is important in NK cell trafficking32 was notably lower in VKO mice (Fig.
+- claim_id: PMC13768109.c32
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000026878
+    label: Rab14
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3C, Fig 3D
+    quote: In contrast, genes associated with intermediate vesicle transport and cytoskeletal remodeling, such as Rab14, Hook, Exoc1, and Wasl,33,34 were upregulated (Fig.
+- claim_id: PMC13768109.c33
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000036435
+    label: Exoc1
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3C, Fig 3D
+    quote: In contrast, genes associated with intermediate vesicle transport and cytoskeletal remodeling, such as Rab14, Hook, Exoc1, and Wasl,33,34 were upregulated (Fig.
+- claim_id: PMC13768109.c34
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000029684
+    label: Wasl
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3C, Fig 3D
+    quote: In contrast, genes associated with intermediate vesicle transport and cytoskeletal remodeling, such as Rab14, Hook, Exoc1, and Wasl,33,34 were upregulated (Fig.
+- claim_id: PMC13768109.c35
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSMUSG00000030731
+    label: Syt3
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3C, Fig 3D
+    quote: At the terminal stage of cytotoxic granule release, synaptotagmin-3 (Syt3) was reduced, but Gzmb and its endogenous inhibitor Serpinb9 (also known as proteinase inhibitor 9 or SPI-6 in mice)35 were increased (Fig.
+- claim_id: PMC13768109.c36
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000015437
+    label: Gzmb
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3C, Fig 3D
+    quote: At the terminal stage of cytotoxic granule release, synaptotagmin-3 (Syt3) was reduced, but Gzmb and its endogenous inhibitor Serpinb9 (also known as proteinase inhibitor 9 or SPI-6 in mice)35 were increased (Fig.
+- claim_id: PMC13768109.c37
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000045827
+    label: Serpinb9
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3C, Fig 3D
+    quote: At the terminal stage of cytotoxic granule release, synaptotagmin-3 (Syt3) was reduced, but Gzmb and its endogenous inhibitor Serpinb9 (also known as proteinase inhibitor 9 or SPI-6 in mice)35 were increased (Fig.
+- claim_id: PMC13768109.c38
+  subject:
+    kind: gene_set
+    label: genes lowered in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: glycolysis
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3E
+    quote: Our bulk RNA-seq revealed broad repression of metabolic programs in VKO NK cells compared with WT controls, including pathways involved in glycolysis, fatty acid metabolism, and mitochondrial bioenergetics.
+- claim_id: PMC13768109.c39
+  subject:
+    kind: gene_set
+    label: genes lowered in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: fatty acid metabolism
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3E
+    quote: Our bulk RNA-seq revealed broad repression of metabolic programs in VKO NK cells compared with WT controls, including pathways involved in glycolysis, fatty acid metabolism, and mitochondrial bioenergetics.
+- claim_id: PMC13768109.c40
+  subject:
+    kind: gene_set
+    label: genes lowered in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: mitochondrial bioenergetics
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3E
+    quote: Our bulk RNA-seq revealed broad repression of metabolic programs in VKO NK cells compared with WT controls, including pathways involved in glycolysis, fatty acid metabolism, and mitochondrial bioenergetics.
+- claim_id: PMC13768109.c41
+  subject:
+    kind: gene_set
+    label: genes lowered in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: proton motive force driven ATP synthesis
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3E
+    quote: Mitochondrial ATP-generating pathways were also substantially reduced, including proton-motive-force-driven ATP synthesis, electron-transport-coupled oxidative phosphorylation, and respirasome assembly (Fig.
+- claim_id: PMC13768109.c42
+  subject:
+    kind: gene_set
+    label: genes lowered in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: electron transport coupled oxidative phosphorylation
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3E
+    quote: Mitochondrial ATP-generating pathways were also substantially reduced, including proton-motive-force-driven ATP synthesis, electron-transport-coupled oxidative phosphorylation, and respirasome assembly (Fig.
+- claim_id: PMC13768109.c43
+  subject:
+    kind: gene_set
+    label: genes lowered in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: respirasome assembly
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3E
+    quote: Mitochondrial ATP-generating pathways were also substantially reduced, including proton-motive-force-driven ATP synthesis, electron-transport-coupled oxidative phosphorylation, and respirasome assembly (Fig.
+- claim_id: PMC13768109.c44
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSMUSG00000000628
+    label: Hk2
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3F
+    quote: This was accompanied by coordinated suppression of key glycolytic genes, including Hk2, Hk3, Pgk1, and Tpi136,37 (Fig.
+- claim_id: PMC13768109.c45
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSMUSG00000025877
+    label: Hk3
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3F
+    quote: This was accompanied by coordinated suppression of key glycolytic genes, including Hk2, Hk3, Pgk1, and Tpi136,37 (Fig.
+- claim_id: PMC13768109.c46
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSMUSG00000062070
+    label: Pgk1
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3F
+    quote: This was accompanied by coordinated suppression of key glycolytic genes, including Hk2, Hk3, Pgk1, and Tpi136,37 (Fig.
+- claim_id: PMC13768109.c47
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSMUSG00000023456
+    label: Tpi1
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3F
+    quote: This was accompanied by coordinated suppression of key glycolytic genes, including Hk2, Hk3, Pgk1, and Tpi136,37 (Fig.
+- claim_id: PMC13768109.c48
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000025040
+    label: Fundc1
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig S2A
+    quote: In addition, VKO NK cells exhibited dysregulated mitochondrial quality-control pathways, characterized by increased Fundc1 expression but reduced expression of genes associated with the PINK1 pathway, including Pink1, Park7, Ubb, Ubc, and Iscu38–40 (Fig.
+- claim_id: PMC13768109.c49
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSMUSG00000028756
+    label: Pink1
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig S2A
+    quote: In addition, VKO NK cells exhibited dysregulated mitochondrial quality-control pathways, characterized by increased Fundc1 expression but reduced expression of genes associated with the PINK1 pathway, including Pink1, Park7, Ubb, Ubc, and Iscu38–40 (Fig.
+- claim_id: PMC13768109.c50
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSMUSG00000028964
+    label: Park7
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig S2A
+    quote: In addition, VKO NK cells exhibited dysregulated mitochondrial quality-control pathways, characterized by increased Fundc1 expression but reduced expression of genes associated with the PINK1 pathway, including Pink1, Park7, Ubb, Ubc, and Iscu38–40 (Fig.
+- claim_id: PMC13768109.c51
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSMUSG00000025825
+    label: Iscu
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig S2A
+    quote: In addition, VKO NK cells exhibited dysregulated mitochondrial quality-control pathways, characterized by increased Fundc1 expression but reduced expression of genes associated with the PINK1 pathway, including Pink1, Park7, Ubb, Ubc, and Iscu38–40 (Fig.
+- claim_id: PMC13768109.c52
+  subject:
+    kind: gene_set
+    label: genes raised in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: glutathione biosynthesis
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3G
+    quote: Although glutathione biosynthesis and transport programs were upregulated, suggesting a compensatory response to oxidative stress, pathways associated with NADH/NADPH-dependent oxidoreductase activity, peroxide detoxification, and sulfur-redox repair pathways were suppressed (Fig.
+- claim_id: PMC13768109.c53
+  subject:
+    kind: gene_set
+    label: genes raised in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: glutathione transport
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3G
+    quote: Although glutathione biosynthesis and transport programs were upregulated, suggesting a compensatory response to oxidative stress, pathways associated with NADH/NADPH-dependent oxidoreductase activity, peroxide detoxification, and sulfur-redox repair pathways were suppressed (Fig.
+- claim_id: PMC13768109.c54
+  subject:
+    kind: gene_set
+    label: genes lowered in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: NADH and NADPH dependent oxidoreductase activity
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3G
+    quote: Although glutathione biosynthesis and transport programs were upregulated, suggesting a compensatory response to oxidative stress, pathways associated with NADH/NADPH-dependent oxidoreductase activity, peroxide detoxification, and sulfur-redox repair pathways were suppressed (Fig.
+- claim_id: PMC13768109.c55
+  subject:
+    kind: gene_set
+    label: genes lowered in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: peroxide detoxification
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3G
+    quote: Although glutathione biosynthesis and transport programs were upregulated, suggesting a compensatory response to oxidative stress, pathways associated with NADH/NADPH-dependent oxidoreductase activity, peroxide detoxification, and sulfur-redox repair pathways were suppressed (Fig.
+- claim_id: PMC13768109.c56
+  subject:
+    kind: gene_set
+    label: genes lowered in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: sulfur redox repair
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3G
+    quote: Although glutathione biosynthesis and transport programs were upregulated, suggesting a compensatory response to oxidative stress, pathways associated with NADH/NADPH-dependent oxidoreductase activity, peroxide detoxification, and sulfur-redox repair pathways were suppressed (Fig.
+- claim_id: PMC13768109.c57
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSMUSG00000021957
+    label: Tkt
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3F
+    quote: Consistent with these findings, the expression of genes involved in glucose-derived NADPH generation, including Pgls, Tkt, and Taldo1, was reduced, along with that of key redox-buffering genes such as Gpx1, Gsr, Park7, and Glrx5 (Fig.
+- claim_id: PMC13768109.c58
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSMUSG00000025503
+    label: Taldo1
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3F
+    quote: Consistent with these findings, the expression of genes involved in glucose-derived NADPH generation, including Pgls, Tkt, and Taldo1, was reduced, along with that of key redox-buffering genes such as Gpx1, Gsr, Park7, and Glrx5 (Fig.
+- claim_id: PMC13768109.c59
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSMUSG00000063856
+    label: Gpx1
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3F
+    quote: Consistent with these findings, the expression of genes involved in glucose-derived NADPH generation, including Pgls, Tkt, and Taldo1, was reduced, along with that of key redox-buffering genes such as Gpx1, Gsr, Park7, and Glrx5 (Fig.
+- claim_id: PMC13768109.c60
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSMUSG00000031584
+    label: Gsr
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3F
+    quote: Consistent with these findings, the expression of genes involved in glucose-derived NADPH generation, including Pgls, Tkt, and Taldo1, was reduced, along with that of key redox-buffering genes such as Gpx1, Gsr, Park7, and Glrx5 (Fig.
+- claim_id: PMC13768109.c61
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSMUSG00000021102
+    label: Glrx5
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3F
+    quote: Consistent with these findings, the expression of genes involved in glucose-derived NADPH generation, including Pgls, Tkt, and Taldo1, was reduced, along with that of key redox-buffering genes such as Gpx1, Gsr, Park7, and Glrx5 (Fig.
+- claim_id: PMC13768109.c62
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: mitochondrial mass of splenic NK cells measured with MitoTracker Green
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e08
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3H, Fig 3I
+    quote: VKO NK cells exhibited reduced mitochondrial mass, as determined by MitoTracker staining (Fig.
+- claim_id: PMC13768109.c63
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: mitochondrial reactive oxygen species in splenic NK cells measured with MitoSOX
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e08
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3J, Fig 3K
+    quote: 3H, I), along with increased mitochondrial ROS production measured by MitoSOX staining (Fig.
+- claim_id: PMC13768109.c64
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: mitochondrial membrane potential of splenic NK cells measured with TMRE
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e08
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3L, Fig 3M
+    quote: Despite the reduction in mitochondrial content, VKO NK cells displayed elevated mitochondrial membrane potential (Fig.
+- claim_id: PMC13768109.c65
+  subject:
+    kind: gene_set
+    label: genes raised in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: regulation of DNA replication
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4A
+    quote: Gene ontology analysis revealed enrichment of replication-linked damage pathways, including those involved in DNA replication regulation, helicase activity, and double-strand break processing (Fig.
+- claim_id: PMC13768109.c66
+  subject:
+    kind: gene_set
+    label: genes raised in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: helicase activity
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4A
+    quote: Gene ontology analysis revealed enrichment of replication-linked damage pathways, including those involved in DNA replication regulation, helicase activity, and double-strand break processing (Fig.
+- claim_id: PMC13768109.c67
+  subject:
+    kind: gene_set
+    label: genes raised in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: double-strand break processing
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4A
+    quote: Gene ontology analysis revealed enrichment of replication-linked damage pathways, including those involved in DNA replication regulation, helicase activity, and double-strand break processing (Fig.
+- claim_id: PMC13768109.c68
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000034218
+    label: Atm
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4B
+    quote: Consistent with these findings, VKO NK cells showed increased expression of DNA-damage and replication stress-associated genes, including Atm, Atr, Chek1, Brca2, and Blm, together with chromatin-regulatory factors Kdm5a, Kdm6a, Cbx5, and Smarcad142–44 (Fig.
+- claim_id: PMC13768109.c69
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000032409
+    label: Atr
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4B
+    quote: Consistent with these findings, VKO NK cells showed increased expression of DNA-damage and replication stress-associated genes, including Atm, Atr, Chek1, Brca2, and Blm, together with chromatin-regulatory factors Kdm5a, Kdm6a, Cbx5, and Smarcad142–44 (Fig.
+- claim_id: PMC13768109.c70
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000032113
+    label: Chek1
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4B
+    quote: Consistent with these findings, VKO NK cells showed increased expression of DNA-damage and replication stress-associated genes, including Atm, Atr, Chek1, Brca2, and Blm, together with chromatin-regulatory factors Kdm5a, Kdm6a, Cbx5, and Smarcad142–44 (Fig.
+- claim_id: PMC13768109.c71
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000041147
+    label: Brca2
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4B
+    quote: Consistent with these findings, VKO NK cells showed increased expression of DNA-damage and replication stress-associated genes, including Atm, Atr, Chek1, Brca2, and Blm, together with chromatin-regulatory factors Kdm5a, Kdm6a, Cbx5, and Smarcad142–44 (Fig.
+- claim_id: PMC13768109.c72
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000030528
+    label: Blm
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4B
+    quote: Consistent with these findings, VKO NK cells showed increased expression of DNA-damage and replication stress-associated genes, including Atm, Atr, Chek1, Brca2, and Blm, together with chromatin-regulatory factors Kdm5a, Kdm6a, Cbx5, and Smarcad142–44 (Fig.
+- claim_id: PMC13768109.c73
+  subject:
+    kind: gene_set
+    label: genes lowered in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: tRNA aminoacylation
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4A
+    quote: In contrast, translation-related pathways, including tRNA aminoacylation and SSU/LSU rRNA maturation, were suppressed (Fig.
+- claim_id: PMC13768109.c74
+  subject:
+    kind: gene_set
+    label: genes lowered in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: small and large subunit rRNA maturation
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4A
+    quote: In contrast, translation-related pathways, including tRNA aminoacylation and SSU/LSU rRNA maturation, were suppressed (Fig.
+- claim_id: PMC13768109.c75
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSMUSG00000040952
+    label: Rps19
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4B
+    quote: In contrast, translation-related pathways, including tRNA aminoacylation and SSU/LSU rRNA maturation, were suppressed (Fig.
+- claim_id: PMC13768109.c76
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSMUSG00000035202
+    label: Lars2
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4B
+    quote: In contrast, translation-related pathways, including tRNA aminoacylation and SSU/LSU rRNA maturation, were suppressed (Fig.
+- claim_id: PMC13768109.c77
+  subject:
+    kind: gene_set
+    label: genes raised in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: AIM2 inflammasome complex assembly
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4C
+    quote: Consistent with elevated DNA-damage signatures, VKO NK cells were enriched for nucleic-acid-sensing and inflammatory pathways, including AIM2 inflammasome complex assembly, responses to double-stranded RNA, canonical NF-ĸB signaling, and pyroptosis-associated inflammation (Fig.
+- claim_id: PMC13768109.c78
+  subject:
+    kind: gene_set
+    label: genes raised in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: cellular response to double-stranded RNA
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4C
+    quote: Consistent with elevated DNA-damage signatures, VKO NK cells were enriched for nucleic-acid-sensing and inflammatory pathways, including AIM2 inflammasome complex assembly, responses to double-stranded RNA, canonical NF-ĸB signaling, and pyroptosis-associated inflammation (Fig.
+- claim_id: PMC13768109.c79
+  subject:
+    kind: gene_set
+    label: genes raised in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: canonical NF-kappa-B signalling
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4C
+    quote: Consistent with elevated DNA-damage signatures, VKO NK cells were enriched for nucleic-acid-sensing and inflammatory pathways, including AIM2 inflammasome complex assembly, responses to double-stranded RNA, canonical NF-ĸB signaling, and pyroptosis-associated inflammation (Fig.
+- claim_id: PMC13768109.c80
+  subject:
+    kind: gene_set
+    label: genes raised in VISTA-knockout NK cells
+    defined_as: every measured gene ranked by expression in sorted splenic NK cells from VISTA-knockout mice compared with wild-type mice
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: pyroptosis associated inflammation
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4C
+    quote: Consistent with elevated DNA-damage signatures, VKO NK cells were enriched for nucleic-acid-sensing and inflammatory pathways, including AIM2 inflammasome complex assembly, responses to double-stranded RNA, canonical NF-ĸB signaling, and pyroptosis-associated inflammation (Fig.
+- claim_id: PMC13768109.c81
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000040296
+    label: Rigi
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4D
+    quote: First, the TBK1-type I interferon (IFN) module was increased, as reflected by elevated expression of RLR sensors (Rigi and Ifih1), TBK1-associated adaptors (Azi2 and Tank), core kinases (Tbk1 and Ikbke), interferon-regulatory factors (Irf3, Irf7, Irf9, Stat1, and Stat2), and interferon-stimulated genes (Ifit2, Oas1a, and Ifi44) (Fig.
+- claim_id: PMC13768109.c82
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000026896
+    label: Ifih1
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4D
+    quote: First, the TBK1-type I interferon (IFN) module was increased, as reflected by elevated expression of RLR sensors (Rigi and Ifih1), TBK1-associated adaptors (Azi2 and Tank), core kinases (Tbk1 and Ikbke), interferon-regulatory factors (Irf3, Irf7, Irf9, Stat1, and Stat2), and interferon-stimulated genes (Ifit2, Oas1a, and Ifi44) (Fig.
+- claim_id: PMC13768109.c83
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000020115
+    label: Tbk1
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4D
+    quote: First, the TBK1-type I interferon (IFN) module was increased, as reflected by elevated expression of RLR sensors (Rigi and Ifih1), TBK1-associated adaptors (Azi2 and Tank), core kinases (Tbk1 and Ikbke), interferon-regulatory factors (Irf3, Irf7, Irf9, Stat1, and Stat2), and interferon-stimulated genes (Ifit2, Oas1a, and Ifi44) (Fig.
+- claim_id: PMC13768109.c84
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000025498
+    label: Irf7
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4D
+    quote: First, the TBK1-type I interferon (IFN) module was increased, as reflected by elevated expression of RLR sensors (Rigi and Ifih1), TBK1-associated adaptors (Azi2 and Tank), core kinases (Tbk1 and Ikbke), interferon-regulatory factors (Irf3, Irf7, Irf9, Stat1, and Stat2), and interferon-stimulated genes (Ifit2, Oas1a, and Ifi44) (Fig.
+- claim_id: PMC13768109.c85
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000026104
+    label: Stat1
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4D
+    quote: First, the TBK1-type I interferon (IFN) module was increased, as reflected by elevated expression of RLR sensors (Rigi and Ifih1), TBK1-associated adaptors (Azi2 and Tank), core kinases (Tbk1 and Ikbke), interferon-regulatory factors (Irf3, Irf7, Irf9, Stat1, and Stat2), and interferon-stimulated genes (Ifit2, Oas1a, and Ifi44) (Fig.
+- claim_id: PMC13768109.c86
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000045932
+    label: Ifit2
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4D
+    quote: First, the TBK1-type I interferon (IFN) module was increased, as reflected by elevated expression of RLR sensors (Rigi and Ifih1), TBK1-associated adaptors (Azi2 and Tank), core kinases (Tbk1 and Ikbke), interferon-regulatory factors (Irf3, Irf7, Irf9, Stat1, and Stat2), and interferon-stimulated genes (Ifit2, Oas1a, and Ifi44) (Fig.
+- claim_id: PMC13768109.c87
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000052776
+    label: Oas1a
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4D
+    quote: First, the TBK1-type I interferon (IFN) module was increased, as reflected by elevated expression of RLR sensors (Rigi and Ifih1), TBK1-associated adaptors (Azi2 and Tank), core kinases (Tbk1 and Ikbke), interferon-regulatory factors (Irf3, Irf7, Irf9, Stat1, and Stat2), and interferon-stimulated genes (Ifit2, Oas1a, and Ifi44) (Fig.
+- claim_id: PMC13768109.c88
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000027164
+    label: Traf6
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4E
+    quote: In parallel, the IKK-NF-ĸB pathway was enhanced, marked by increased expression of upstream signaling components, including Traf6, Map3k7/Tak1, and Tab3, together with the core IKK complex subunits Ikbkb and Chuk (Fig.
+- claim_id: PMC13768109.c89
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000031537
+    label: Ikbkb
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4E
+    quote: In parallel, the IKK-NF-ĸB pathway was enhanced, marked by increased expression of upstream signaling components, including Traf6, Map3k7/Tak1, and Tab3, together with the core IKK complex subunits Ikbkb and Chuk (Fig.
+- claim_id: PMC13768109.c90
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000025199
+    label: Chuk
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4E
+    quote: In parallel, the IKK-NF-ĸB pathway was enhanced, marked by increased expression of upstream signaling components, including Traf6, Map3k7/Tak1, and Tab3, together with the core IKK complex subunits Ikbkb and Chuk (Fig.
+- claim_id: PMC13768109.c91
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000020275
+    label: Rel
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4E
+    quote: This was accompanied by remodeling of NF-ĸB subunit expression, characterized by increased Rel but reduced Relb and Nfkb1 genes (Fig.
+- claim_id: PMC13768109.c92
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSMUSG00000002983
+    label: Relb
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4E
+    quote: This was accompanied by remodeling of NF-ĸB subunit expression, characterized by increased Rel but reduced Relb and Nfkb1 genes (Fig.
+- claim_id: PMC13768109.c93
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSMUSG00000028163
+    label: Nfkb1
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4E
+    quote: This was accompanied by remodeling of NF-ĸB subunit expression, characterized by increased Rel but reduced Relb and Nfkb1 genes (Fig.
+- claim_id: PMC13768109.c94
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000037860
+    label: Aim2
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4F
+    quote: In addition, VKO NK cells upregulated Aim2, PYHIN family members (Mndal, Ifi203, Ifi209, Ifi214), and Casp1 (Fig.
+- claim_id: PMC13768109.c95
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000025888
+    label: Casp1
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4F
+    quote: In addition, VKO NK cells upregulated Aim2, PYHIN family members (Mndal, Ifi203, Ifi209, Ifi214), and Casp1 (Fig.
+- claim_id: PMC13768109.c96
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: module scores for DNA damage response, IKK-NF-kappa-B, TBK1-type I interferon and AIM2 gene sets
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4G
+    quote: VKO NK cells showed a trend toward higher module scores than WT NK cells across these inflammation-related programs (Fig.
+- claim_id: PMC13768109.c97
+  subject:
+    kind: gene_set
+    label: DNA damage response module score
+    defined_as: the mean expression in a sample of the DNA damage response genes the authors list for this module
+  predicate: positively_associated_with
+  object:
+    kind: gene_set
+    label: TBK1-type I interferon module score
+    defined_as: the mean expression in a sample of the TBK1 and type I interferon genes the authors list for this module
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4H
+    quote: After adjustment for genotype-associated effects, DDR scores remained significantly and positively correlated with both TBK1-IFN and IKK-NF-ĸB scores, with the strongest association observed along the DDR-TBK1-IFN axis (Fig.
+- claim_id: PMC13768109.c98
+  subject:
+    kind: gene_set
+    label: DNA damage response module score
+    defined_as: the mean expression in a sample of the DNA damage response genes the authors list for this module
+  predicate: positively_associated_with
+  object:
+    kind: gene_set
+    label: IKK-NF-kappa-B module score
+    defined_as: the mean expression in a sample of the IKK and NF-kappa-B genes the authors list for this module
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4H
+    quote: After adjustment for genotype-associated effects, DDR scores remained significantly and positively correlated with both TBK1-IFN and IKK-NF-ĸB scores, with the strongest association observed along the DDR-TBK1-IFN axis (Fig.
+- claim_id: PMC13768109.c99
+  subject:
+    kind: gene_set
+    label: DNA damage response module score
+    defined_as: the mean expression in a sample of the DNA damage response genes the authors list for this module
+  predicate: not_associated_with
+  object:
+    kind: gene_set
+    label: AIM2 module score
+    defined_as: the mean expression in a sample of the AIM2-associated genes the authors list for this module
+  direction: 'null'
+  context_id: ctx_vko_spleen
+  comparison:
+    type: continuous
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig S2B
+    quote: In contrast, DDR scores were not significantly associated with AIM2 scores (Fig.
+- claim_id: PMC13768109.c100
+  subject:
+    kind: gene_set
+    label: AIM2 module score
+    defined_as: the mean expression in a sample of the AIM2-associated genes the authors list for this module
+  predicate: positively_associated_with
+  object:
+    kind: gene_set
+    label: TBK1-type I interferon module score
+    defined_as: the mean expression in a sample of the TBK1 and type I interferon genes the authors list for this module
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4I
+    quote: AIM2 scores were instead positively correlated with both TBK1-IFN and IKK-NF-ĸB modules (Fig.
+- claim_id: PMC13768109.c101
+  subject:
+    kind: gene_set
+    label: AIM2 module score
+    defined_as: the mean expression in a sample of the AIM2-associated genes the authors list for this module
+  predicate: positively_associated_with
+  object:
+    kind: gene_set
+    label: IKK-NF-kappa-B module score
+    defined_as: the mean expression in a sample of the IKK and NF-kappa-B genes the authors list for this module
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4I
+    quote: AIM2 scores were instead positively correlated with both TBK1-IFN and IKK-NF-ĸB modules (Fig.
+- claim_id: PMC13768109.c102
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: phosphorylation of TBK1 at serine 172 in splenic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000020115
+      label: TBK1
+      form:
+        modifications:
+        - type: phosphorylation
+  direction: increase
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e09
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4J, Fig 4K
+    quote: In alignment with our transcriptomic data, NK cells at the baseline from VKO mice displayed elevated levels of phosphorylated TBK1 (p-TBK1, Ser172) (Fig.
+- claim_id: PMC13768109.c103
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: spleen weight
+  direction: increase
+  context_id: ctx_vko_spleen_t
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e10
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 5A, Fig 5B
+    quote: Tumor-bearing VKO mice exhibited splenomegaly relative to WT mice (Fig.
+- claim_id: PMC13768109.c104
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of NK cells among splenocytes
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: decrease
+  context_id: ctx_vko_spleen_t
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 5C, Fig 5D
+    quote: Although the frequency of splenic NK cells was lower (Fig.
+- claim_id: PMC13768109.c105
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: absolute number of NK cells in the spleen
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: increase
+  context_id: ctx_vko_spleen_t
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e10
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 5E
+    quote: 5C, D), the absolute number of NK cells per spleen was significantly higher due to the enlarged spleen size in VKO mice (Fig.
+- claim_id: PMC13768109.c106
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: granzyme B content of splenic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000015437
+      label: granzyme B
+  direction: increase
+  context_id: ctx_vko_spleen_t
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 5F, Fig 5G
+    quote: Phenotypic profiling of splenic NK cells from tumor-bearing mice showed that VKO NK cells expressed higher levels of GzmB, perforin, TNF-α, IFN-γ, and CD69, while surface CD107a was significantly lower than in WT mice (Fig.
+- claim_id: PMC13768109.c107
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: perforin content of splenic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000037202
+      label: perforin
+  direction: increase
+  context_id: ctx_vko_spleen_t
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 5F, Fig 5G
+    quote: Phenotypic profiling of splenic NK cells from tumor-bearing mice showed that VKO NK cells expressed higher levels of GzmB, perforin, TNF-α, IFN-γ, and CD69, while surface CD107a was significantly lower than in WT mice (Fig.
+- claim_id: PMC13768109.c108
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: TNF-alpha content of splenic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000024401
+      label: TNF-alpha
+  direction: increase
+  context_id: ctx_vko_spleen_t
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 5F, Fig 5G
+    quote: Phenotypic profiling of splenic NK cells from tumor-bearing mice showed that VKO NK cells expressed higher levels of GzmB, perforin, TNF-α, IFN-γ, and CD69, while surface CD107a was significantly lower than in WT mice (Fig.
+- claim_id: PMC13768109.c109
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: IFN-gamma content of splenic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000055170
+      label: IFN-gamma
+  direction: increase
+  context_id: ctx_vko_spleen_t
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 5F, Fig 5G
+    quote: Phenotypic profiling of splenic NK cells from tumor-bearing mice showed that VKO NK cells expressed higher levels of GzmB, perforin, TNF-α, IFN-γ, and CD69, while surface CD107a was significantly lower than in WT mice (Fig.
+- claim_id: PMC13768109.c110
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD69 expression by splenic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000030156
+      label: CD69
+  direction: increase
+  context_id: ctx_vko_spleen_t
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 5F, Fig 5G
+    quote: Phenotypic profiling of splenic NK cells from tumor-bearing mice showed that VKO NK cells expressed higher levels of GzmB, perforin, TNF-α, IFN-γ, and CD69, while surface CD107a was significantly lower than in WT mice (Fig.
+- claim_id: PMC13768109.c111
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: surface CD107a on splenic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000031447
+      label: CD107a (LAMP1)
+  direction: decrease
+  context_id: ctx_vko_spleen_t
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e10
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 5F, Fig 5G
+    quote: Phenotypic profiling of splenic NK cells from tumor-bearing mice showed that VKO NK cells expressed higher levels of GzmB, perforin, TNF-α, IFN-γ, and CD69, while surface CD107a was significantly lower than in WT mice (Fig.
+- claim_id: PMC13768109.c112
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: mitochondrial mass of splenic NK cells measured with MitoTracker Green
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: decrease
+  context_id: ctx_vko_spleen_t
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 5H, Fig 5I
+    quote: In parallel, VKO NK cells showed reduced mitochondrial mass (Fig.
+- claim_id: PMC13768109.c113
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: mitochondrial reactive oxygen species in splenic NK cells measured with MitoSOX
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: increase
+  context_id: ctx_vko_spleen_t
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 5J, Fig 5K
+    quote: In parallel, VKO NK cells showed reduced mitochondrial mass (Fig.
+- claim_id: PMC13768109.c114
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: mitochondrial depolarisation capacity of splenic NK cells measured with TMRE
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: decrease
+  context_id: ctx_vko_spleen_t
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 5L, Fig 5M
+    quote: In parallel, VKO NK cells showed reduced mitochondrial mass (Fig.
+- claim_id: PMC13768109.c115
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: killing of RMA-S target cells by splenic NK cells
+  direction: decrease
+  context_id: ctx_vko_cytotox_t
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e12
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 5N, Fig 5O
+    quote: 5L, M), consistent with mitochondrial dysfunction.38 Functionally, splenic NK cells from tumor-bearing VKO mice exhibited reduced cytotoxicity against target cells compared with WT NK cells (Fig.
+- claim_id: PMC13768109.c116
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: EO771 mammary tumour weight at the endpoint
+    measures:
+      kind: disease
+      id: MONDO:0007254
+      label: breast cancer
+  direction: decrease
+  context_id: ctx_vko_tumour
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e13
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 6A, Fig 6B
+    quote: The inhibitory role of VISTA in suppressing CD8+ T cell effector functions, as evidenced by the robust antitumor immune response observed in VKO mice, has been well established;50,51 Consistent with these reports, VKO mice developed smaller EO771 tumors than WT controls (Fig.
+- claim_id: PMC13768109.c117
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of NK cells among tumour-infiltrating cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: decrease
+  context_id: ctx_vko_tme
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e14
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 6C, Fig 6D
+    quote: Under these conditions, VKO tumors contained a significantly lower frequency of infiltrating NK cells compared with WT tumors (Fig.
+- claim_id: PMC13768109.c118
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: TNF-alpha content of tumour-infiltrating NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000024401
+      label: TNF-alpha
+  direction: increase
+  context_id: ctx_vko_tme
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e14
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 6E, Fig 6F
+    quote: However, VKO tumor-infiltrating NK cells expressed higher levels of TNF-α, IFN-γ, perforin, and GzmB, together with increased CD25 but reduced CD69 and CD107a expression (Fig.
+- claim_id: PMC13768109.c119
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: IFN-gamma content of tumour-infiltrating NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000055170
+      label: IFN-gamma
+  direction: increase
+  context_id: ctx_vko_tme
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e14
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 6E, Fig 6F
+    quote: However, VKO tumor-infiltrating NK cells expressed higher levels of TNF-α, IFN-γ, perforin, and GzmB, together with increased CD25 but reduced CD69 and CD107a expression (Fig.
+- claim_id: PMC13768109.c120
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: perforin content of tumour-infiltrating NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000037202
+      label: perforin
+  direction: increase
+  context_id: ctx_vko_tme
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e14
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 6E, Fig 6F
+    quote: However, VKO tumor-infiltrating NK cells expressed higher levels of TNF-α, IFN-γ, perforin, and GzmB, together with increased CD25 but reduced CD69 and CD107a expression (Fig.
+- claim_id: PMC13768109.c121
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: granzyme B content of tumour-infiltrating NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000015437
+      label: granzyme B
+  direction: increase
+  context_id: ctx_vko_tme
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e14
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 6E, Fig 6F
+    quote: However, VKO tumor-infiltrating NK cells expressed higher levels of TNF-α, IFN-γ, perforin, and GzmB, together with increased CD25 but reduced CD69 and CD107a expression (Fig.
+- claim_id: PMC13768109.c122
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD25 expression by tumour-infiltrating NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000026770
+      label: CD25
+  direction: increase
+  context_id: ctx_vko_tme
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e14
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 6E, Fig 6F
+    quote: However, VKO tumor-infiltrating NK cells expressed higher levels of TNF-α, IFN-γ, perforin, and GzmB, together with increased CD25 but reduced CD69 and CD107a expression (Fig.
+- claim_id: PMC13768109.c123
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CD69 expression by tumour-infiltrating NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000030156
+      label: CD69
+  direction: decrease
+  context_id: ctx_vko_tme
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e14
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 6E, Fig 6F
+    quote: However, VKO tumor-infiltrating NK cells expressed higher levels of TNF-α, IFN-γ, perforin, and GzmB, together with increased CD25 but reduced CD69 and CD107a expression (Fig.
+- claim_id: PMC13768109.c124
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: surface CD107a on tumour-infiltrating NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000031447
+      label: CD107a (LAMP1)
+  direction: decrease
+  context_id: ctx_vko_tme
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e14
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 6E, Fig 6F
+    quote: However, VKO tumor-infiltrating NK cells expressed higher levels of TNF-α, IFN-γ, perforin, and GzmB, together with increased CD25 but reduced CD69 and CD107a expression (Fig.
+- claim_id: PMC13768109.c125
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-NK1.1 depleting antibody, clone PK136
+      description: a neutralising antibody against NK1.1 used to deplete NK cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of NK1.1+ CD49b+ NK cells among tumour-infiltrating cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: decrease
+  context_id: ctx_vko_tme
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing mice of the same genotype given vehicle
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e17
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig S3A, Fig S3B
+    quote: We found that this treatment resulted in a significant reduction in the frequency of intratumoral NK1.1+CD49b+ NK cells (Fig.
+- claim_id: PMC13768109.c126
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-NK1.1 depleting antibody, clone PK136
+      description: a neutralising antibody against NK1.1 used to deplete NK cells
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequencies of CD4+ and CD8+ T cells among tumour-infiltrating cells
+    measures:
+      kind: cell_type
+      id: CL:0000624
+      label: CD4+ T cells
+  direction: 'null'
+  context_id: ctx_vko_tme
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing mice of the same genotype given vehicle
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e17
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig S3C
+    quote: S3A, B), whereas the overall frequencies of CD4+ and CD8+ T cells remained largely unchanged (Fig.
+- claim_id: PMC13768109.c127
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-NK1.1 depleting antibody, clone PK136
+      description: a neutralising antibody against NK1.1 used to deplete NK cells
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: EO771 mammary tumour growth
+    measures:
+      kind: disease
+      id: MONDO:0007254
+      label: breast cancer
+  direction: 'null'
+  context_id: ctx_vko_tumour
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing mice of the same genotype given vehicle
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e15
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 6G, Fig 6H, Fig 6I
+    quote: Interestingly, we found that although depletion of NK cells had no effect on tumor progression in VKO mice, it resulted in a significant increase in tumor size in WT mice (Fig.
+- claim_id: PMC13768109.c128
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-NK1.1 depleting antibody, clone PK136
+      description: a neutralising antibody against NK1.1 used to deplete NK cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: EO771 mammary tumour size at the endpoint
+    measures:
+      kind: disease
+      id: MONDO:0007254
+      label: breast cancer
+  direction: increase
+  context_id: ctx_wt_tumour
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing mice of the same genotype given vehicle
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e16
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 6G, Fig 6H, Fig 6I
+    quote: Interestingly, we found that although depletion of NK cells had no effect on tumor progression in VKO mice, it resulted in a significant increase in tumor size in WT mice (Fig.
+- claim_id: PMC13768109.c129
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-NK1.1 depleting antibody, clone PK136
+      description: a neutralising antibody against NK1.1 used to deplete NK cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequencies of PD-1+, TIM-3+ and TIGIT+ cells among tumour-infiltrating CD4+ T cells
+    measures:
+      kind: cell_type
+      id: CL:0000624
+      label: CD4+ T cells
+  direction: decrease
+  context_id: ctx_vko_tme
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing mice of the same genotype given vehicle
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e17
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig S3D, Fig S3E
+    quote: Additionally, we observed that while NK cell depletion had minimal effects on the frequency of tumor-infiltrating T cells expressing co-inhibitory receptors (e.g., PD-1, TIM-3, and TIGIT) in WT mice, it reduced the frequencies of PD-1+, TIM-3+, and TIGIT+ CD4+ T cells, but not CD8+ T cells, in VKO mice (Fig.
+- claim_id: PMC13768109.c130
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-NK1.1 depleting antibody, clone PK136
+      description: a neutralising antibody against NK1.1 used to deplete NK cells
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequencies of PD-1+, TIM-3+ and TIGIT+ cells among tumour-infiltrating CD8+ T cells
+    measures:
+      kind: cell_type
+      id: CL:0000625
+      label: CD8+ T cells
+  direction: 'null'
+  context_id: ctx_vko_tme
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing mice of the same genotype given vehicle
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e17
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig S3D, Fig S3E
+    quote: Additionally, we observed that while NK cell depletion had minimal effects on the frequency of tumor-infiltrating T cells expressing co-inhibitory receptors (e.g., PD-1, TIM-3, and TIGIT) in WT mice, it reduced the frequencies of PD-1+, TIM-3+, and TIGIT+ CD4+ T cells, but not CD8+ T cells, in VKO mice (Fig.
+- claim_id: PMC13768109.c131
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of CXCR3+ cells among splenic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000050232
+      label: CXCR3
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e18
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig S4A, Fig S4B
+    quote: Interestingly, under homeostatic condition, splenic NK cells from VKO mice exhibited significantly lower frequency of CXCR3+ cells and reduced CXCR3 expression compared with those from WT mice (Fig.
+- claim_id: PMC13768109.c132
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CXCR3 expression by splenic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000050232
+      label: CXCR3
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e18
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig S4C, Fig S4D
+    quote: Interestingly, under homeostatic condition, splenic NK cells from VKO mice exhibited significantly lower frequency of CXCR3+ cells and reduced CXCR3 expression compared with those from WT mice (Fig.
+- claim_id: PMC13768109.c133
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of CXCR3+ cells among splenic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000050232
+      label: CXCR3
+  direction: decrease
+  context_id: ctx_vko_spleen_t
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e19
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 6J, Fig 6K
+    quote: A similar reduction in both the frequency (Fig.
+- claim_id: PMC13768109.c134
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CXCR3 expression by splenic NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000050232
+      label: CXCR3
+  direction: decrease
+  context_id: ctx_vko_spleen_t
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e19
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 6L, Fig 6M
+    quote: A similar reduction in both the frequency (Fig.
+- claim_id: PMC13768109.c135
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of CXCR3+ cells among tumour-infiltrating NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000050232
+      label: CXCR3
+  direction: decrease
+  context_id: ctx_vko_tme
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e20
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 6N, Fig 6O
+    quote: Furthermore, NK cells isolated from the TME of VKO mice displayed significantly lower CXCR3 frequency (Fig.
+- claim_id: PMC13768109.c136
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CXCR3 expression by tumour-infiltrating NK cells
+    measures:
+      kind: protein
+      id: ENSMUSG00000050232
+      label: CXCR3
+  direction: decrease
+  context_id: ctx_vko_tme
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e20
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 6P, Fig 6Q
+    quote: Furthermore, NK cells isolated from the TME of VKO mice displayed significantly lower CXCR3 frequency (Fig.
+- claim_id: PMC13768109.c137
+  subject:
+    kind: measured_outcome
+    label: proportions of the blood NK cell subsets
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  predicate: not_associated_with
+  object:
+    kind: disease
+    id: MONDO:0005233
+    label: non-small cell lung carcinoma
+  direction: 'null'
+  context_id: ctx_nsclc_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e21
+  - PMC13768109.e22
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 7A, Fig 7B, Fig 7C
+    quote: Notably, no differences in the proportions of NK cell subsets were observed between HCs and cancer patients (Fig.
+- claim_id: PMC13768109.c138
+  subject:
+    kind: protein
+    id: ENSG00000107738
+    label: VISTA
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: CD16hi CD56- NK cells
+  direction: present
+  context_id: ctx_hc_blood
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e22
+  notes: The authors report negligible VISTA on the CD16-CD56hi and CD16hiCD56+ subsets.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 7D, Fig 7E
+    quote: Although CD16-CD56hi and CD16hiCD56+ NK cells expressed negligible amounts of VISTA, we found that CD16hiCD56-, CD16loCD56−, and CD16−CD56lo NK cell subsets expressed elevated levels of VISTA in both HCs and cancer patients (Fig.
+- claim_id: PMC13768109.c139
+  subject:
+    kind: protein
+    id: ENSG00000107738
+    label: VISTA
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: CD16lo CD56- NK cells
+  direction: present
+  context_id: ctx_hc_blood
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e22
+  notes: The authors report negligible VISTA on the CD16-CD56hi and CD16hiCD56+ subsets.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 7D, Fig 7E
+    quote: Although CD16-CD56hi and CD16hiCD56+ NK cells expressed negligible amounts of VISTA, we found that CD16hiCD56-, CD16loCD56−, and CD16−CD56lo NK cell subsets expressed elevated levels of VISTA in both HCs and cancer patients (Fig.
+- claim_id: PMC13768109.c140
+  subject:
+    kind: protein
+    id: ENSG00000107738
+    label: VISTA
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: CD16- CD56lo NK cells
+  direction: present
+  context_id: ctx_hc_blood
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e22
+  notes: The authors report negligible VISTA on the CD16-CD56hi and CD16hiCD56+ subsets.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 7D, Fig 7E
+    quote: Although CD16-CD56hi and CD16hiCD56+ NK cells expressed negligible amounts of VISTA, we found that CD16hiCD56-, CD16loCD56−, and CD16−CD56lo NK cell subsets expressed elevated levels of VISTA in both HCs and cancer patients (Fig.
+- claim_id: PMC13768109.c141
+  subject:
+    kind: measured_outcome
+    label: IFN-gamma content of blood NK cells
+    measures:
+      kind: protein
+      id: ENSG00000111537
+      label: IFN-gamma
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: VISTA+ blood NK cells
+  direction: increase
+  context_id: ctx_hc_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: VISTA-negative NK cells from the same participants
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e23
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 7F, Fig 7G, Fig 7H
+    quote: Interestingly, VISTA+ NK cell subsets exhibited an activated phenotype characterized by higher expression of IFN-γ, CD69, and CD107a but lower GzmB and perforin in both HCs and cancer patients (Fig.
+- claim_id: PMC13768109.c142
+  subject:
+    kind: measured_outcome
+    label: CD69 expression by blood NK cells
+    measures:
+      kind: protein
+      id: ENSG00000110848
+      label: CD69
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: VISTA+ blood NK cells
+  direction: increase
+  context_id: ctx_hc_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: VISTA-negative NK cells from the same participants
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e23
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 7F, Fig 7G, Fig 7H
+    quote: Interestingly, VISTA+ NK cell subsets exhibited an activated phenotype characterized by higher expression of IFN-γ, CD69, and CD107a but lower GzmB and perforin in both HCs and cancer patients (Fig.
+- claim_id: PMC13768109.c143
+  subject:
+    kind: measured_outcome
+    label: surface CD107a on blood NK cells
+    measures:
+      kind: protein
+      id: ENSG00000185896
+      label: CD107a (LAMP1)
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: VISTA+ blood NK cells
+  direction: increase
+  context_id: ctx_hc_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: VISTA-negative NK cells from the same participants
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e23
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 7F, Fig 7G, Fig 7H
+    quote: Interestingly, VISTA+ NK cell subsets exhibited an activated phenotype characterized by higher expression of IFN-γ, CD69, and CD107a but lower GzmB and perforin in both HCs and cancer patients (Fig.
+- claim_id: PMC13768109.c144
+  subject:
+    kind: measured_outcome
+    label: granzyme B content of blood NK cells
+    measures:
+      kind: protein
+      id: ENSG00000100453
+      label: granzyme B
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: VISTA+ blood NK cells
+  direction: decrease
+  context_id: ctx_hc_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: VISTA-negative NK cells from the same participants
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e23
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 7F, Fig 7G, Fig 7H
+    quote: Interestingly, VISTA+ NK cell subsets exhibited an activated phenotype characterized by higher expression of IFN-γ, CD69, and CD107a but lower GzmB and perforin in both HCs and cancer patients (Fig.
+- claim_id: PMC13768109.c145
+  subject:
+    kind: measured_outcome
+    label: perforin content of blood NK cells
+    measures:
+      kind: protein
+      id: ENSG00000180644
+      label: perforin
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: VISTA+ blood NK cells
+  direction: decrease
+  context_id: ctx_hc_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: VISTA-negative NK cells from the same participants
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e23
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 7F, Fig 7G, Fig 7H
+    quote: Interestingly, VISTA+ NK cell subsets exhibited an activated phenotype characterized by higher expression of IFN-γ, CD69, and CD107a but lower GzmB and perforin in both HCs and cancer patients (Fig.
+- claim_id: PMC13768109.c146
+  subject:
+    kind: measured_outcome
+    label: IFN-gamma content of blood NK cells
+    measures:
+      kind: protein
+      id: ENSG00000111537
+      label: IFN-gamma
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: VISTA+ blood NK cells
+  direction: increase
+  context_id: ctx_nsclc_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: VISTA-negative NK cells from the same participants
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e24
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 7F, Fig 7G, Fig 7H
+    quote: Interestingly, VISTA+ NK cell subsets exhibited an activated phenotype characterized by higher expression of IFN-γ, CD69, and CD107a but lower GzmB and perforin in both HCs and cancer patients (Fig.
+- claim_id: PMC13768109.c147
+  subject:
+    kind: measured_outcome
+    label: CD69 expression by blood NK cells
+    measures:
+      kind: protein
+      id: ENSG00000110848
+      label: CD69
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: VISTA+ blood NK cells
+  direction: increase
+  context_id: ctx_nsclc_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: VISTA-negative NK cells from the same participants
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e24
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 7F, Fig 7G, Fig 7H
+    quote: Interestingly, VISTA+ NK cell subsets exhibited an activated phenotype characterized by higher expression of IFN-γ, CD69, and CD107a but lower GzmB and perforin in both HCs and cancer patients (Fig.
+- claim_id: PMC13768109.c148
+  subject:
+    kind: measured_outcome
+    label: surface CD107a on blood NK cells
+    measures:
+      kind: protein
+      id: ENSG00000185896
+      label: CD107a (LAMP1)
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: VISTA+ blood NK cells
+  direction: increase
+  context_id: ctx_nsclc_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: VISTA-negative NK cells from the same participants
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e24
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 7F, Fig 7G, Fig 7H
+    quote: Interestingly, VISTA+ NK cell subsets exhibited an activated phenotype characterized by higher expression of IFN-γ, CD69, and CD107a but lower GzmB and perforin in both HCs and cancer patients (Fig.
+- claim_id: PMC13768109.c149
+  subject:
+    kind: measured_outcome
+    label: granzyme B content of blood NK cells
+    measures:
+      kind: protein
+      id: ENSG00000100453
+      label: granzyme B
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: VISTA+ blood NK cells
+  direction: decrease
+  context_id: ctx_nsclc_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: VISTA-negative NK cells from the same participants
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e24
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 7F, Fig 7G, Fig 7H
+    quote: Interestingly, VISTA+ NK cell subsets exhibited an activated phenotype characterized by higher expression of IFN-γ, CD69, and CD107a but lower GzmB and perforin in both HCs and cancer patients (Fig.
+- claim_id: PMC13768109.c150
+  subject:
+    kind: measured_outcome
+    label: perforin content of blood NK cells
+    measures:
+      kind: protein
+      id: ENSG00000180644
+      label: perforin
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: VISTA+ blood NK cells
+  direction: decrease
+  context_id: ctx_nsclc_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: VISTA-negative NK cells from the same participants
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e24
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 7F, Fig 7G, Fig 7H
+    quote: Interestingly, VISTA+ NK cell subsets exhibited an activated phenotype characterized by higher expression of IFN-γ, CD69, and CD107a but lower GzmB and perforin in both HCs and cancer patients (Fig.
+- claim_id: PMC13768109.c151
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: coupling of NK cell activation to degranulation and target cell killing
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: decrease
+  context_id: ctx_vko_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_tested
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13768109.e05
+  - PMC13768109.e06
+  - PMC13768109.e07
+  - PMC13768109.e08
+  supported_by_claims:
+  - PMC13768109.c15
+  - PMC13768109.c111
+  - PMC13768109.c19
+  - PMC13768109.c115
+  - PMC13768109.c26
+  - PMC13768109.c14
+  - PMC13768109.c106
+  rests_on: text
+  locator:
+    section: Discussion
+    quote: Collectively, these data demonstrate a functional dissociation in VKO NK cells, whereby increased activation-marker expression and elevated intracellular cytolytic granule content do not translate into efficient degranulation or target-cell killing.
+- claim_id: PMC13768109.c152
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: the contribution of NK cells to control of EO771 mammary tumour growth
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: 'null'
+  context_id: ctx_vko_tumour
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: not_significant
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC13768109.e15
+  - PMC13768109.e16
+  supported_by_claims:
+  - PMC13768109.c127
+  - PMC13768109.c128
+  notes: The authors title this section as NK cells may not be the primary contributors to tumor control in VKO mice.
+  rests_on: text
+  locator:
+    section: Results
+    quote: Interestingly, we found that although depletion of NK cells had no effect on tumor progression in VKO mice, it resulted in a significant increase in tumor size in WT mice (Fig.
+- claim_id: PMC13768109.c153
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000020101
+      label: Vsir
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: trafficking and infiltration of NK cells into the tumour microenvironment
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: decrease
+  context_id: ctx_vko_tme
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing wild-type C57BL/6 mice
+  significance: not_tested
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC13768109.e19
+  - PMC13768109.e20
+  supported_by_claims:
+  - PMC13768109.c133
+  - PMC13768109.c134
+  - PMC13768109.c135
+  - PMC13768109.c136
+  - PMC13768109.c117
+  rests_on: text
+  locator:
+    section: Results
+    quote: Collectively, these findings suggest that reduced CXCR3 expression may impair NK-cell trafficking and infiltration into the TME, thereby contributing to the decreased accumulation of NK cells in tumors of VKO mice.
