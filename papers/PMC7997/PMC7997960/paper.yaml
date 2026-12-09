@@ -1,0 +1,17 @@
+schema_version: "0.3"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC7997960"
+kind: research
+pmid: "33771991"
+pmcid: "PMC7997960"
+doi: "10.1038/s41467-021-22164-6"
+title: "Single-cell analyses of Crohn's disease tissues reveal intestinal intraepithelial T cells heterogeneity and altered subset distributions"
+year: 2021
+journal: "Nature communications"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5.5"
