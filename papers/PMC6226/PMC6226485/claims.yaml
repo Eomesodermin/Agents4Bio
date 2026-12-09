@@ -1,0 +1,1782 @@
+schema_version: '0.3'
+paper_id: PMC6226485
+claims:
+- claim_id: PMC6226485.c01
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: intranasal challenge with the PR8 H1N1 strain of influenza A virus
+    dose:
+      value: 100
+      unit: plaque forming units
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of MAIT cells in the lung
+    measures:
+      kind: cell_type
+      id: CL:0000940
+      label: mucosal-associated invariant T cell
+  direction: increase
+  magnitude: 2.6-fold above the uninfected baseline
+  context_id: ctx_wt_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: uninfected day 0 control mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e01
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: both
+  notes: The peak sits at 5 days and the curve is back near baseline by day 7.
+  locator:
+    section: Results
+    figure_or_table: Figure 1a
+    quote: We observed rapid accumulation of pulmonary MAIT cells (defined as TCRβ+CD45.2+CD19− MR1-5-OP-RU tetramer+ cells, see Supplementary Fig. 2), which peaked around 5 days post-infection (dpi) (Fig. 1a, mean 2.6-fold increase from baseline, Kruskal–Wallis with post hoc Dunn’s P < 0.0001, n = 20, returning to baseline by day 7 (Fig. 1a, b)).
+- claim_id: PMC6226485.c02
+  subject:
+    kind: measured_outcome
+    label: fold change in cell number in the lung relative to uninfected mice
+  predicate: differs_between
+  object:
+    kind: cell_type
+    id: CL:0000940
+    label: mucosal-associated invariant T cell
+  direction: increase
+  context_id: ctx_wt_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: conventional CD4+ and CD8+ T cells of the same lungs
+    time:
+      value: 5
+      unit: days after infection
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e01
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+    stars: 3
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1a
+    quote: The proportional increase in MAIT cells was significantly higher than that of CD4+ or CD8+ cells early during infection at day 5 post-infection (P < 0.001), though not by day 7 at which point antigen-specific responses will become dominant over other innate-like cells.
+- claim_id: PMC6226485.c03
+  subject:
+    kind: measured_outcome
+    label: fold change in cell number in the lung relative to uninfected mice
+  predicate: not_associated_with
+  object:
+    kind: cell_type
+    id: CL:0000940
+    label: mucosal-associated invariant T cell
+  direction: "null"
+  context_id: ctx_wt_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: conventional CD4+ and CD8+ T cells of the same lungs
+    time:
+      value: 7
+      unit: days after infection
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e01
+  rests_on: text
+  notes: The day 7 point of the panel carries no mark, which matches the authors' wording.
+  locator:
+    section: Results
+    figure_or_table: Figure 1a
+    quote: The proportional increase in MAIT cells was significantly higher than that of CD4+ or CD8+ cells early during infection at day 5 post-infection (P < 0.001), though not by day 7 at which point antigen-specific responses will become dominant over other innate-like cells.
+- claim_id: PMC6226485.c04
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: intranasal challenge with the PR8 H1N1 strain of influenza A virus
+    dose:
+      value: 100
+      unit: plaque forming units
+  predicate: increases
+  object:
+    kind: protein
+    label: CD25
+  direction: increase
+  context_id: ctx_wt_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: MAIT cells of uninfected day 0 control mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e01
+  rests_on: both
+  notes: Read as the share of MAIT cells carrying the receptor. The marks in the panel test one cell subset against another, not one day against the baseline, so no test result is given for this comparison.
+  locator:
+    section: Results
+    figure_or_table: Figure 1c
+    quote: In addition to MAIT cell recruitment, IAV infection induced MAIT cell activation, as indicated by increased expression of CD25, CD69 and Granzyme B (Fig. 1c–h).
+- claim_id: PMC6226485.c05
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: intranasal challenge with the PR8 H1N1 strain of influenza A virus
+    dose:
+      value: 100
+      unit: plaque forming units
+  predicate: increases
+  object:
+    kind: protein
+    label: CD69
+  direction: increase
+  context_id: ctx_wt_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: MAIT cells of uninfected day 0 control mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e01
+  rests_on: both
+  notes: Read as the share of MAIT cells carrying the molecule. The marks in the panel test one cell subset against another, not one day against the baseline.
+  locator:
+    section: Results
+    figure_or_table: Figure 1e
+    quote: In addition to MAIT cell recruitment, IAV infection induced MAIT cell activation, as indicated by increased expression of CD25, CD69 and Granzyme B (Fig. 1c–h).
+- claim_id: PMC6226485.c06
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: intranasal challenge with the PR8 H1N1 strain of influenza A virus
+    dose:
+      value: 100
+      unit: plaque forming units
+  predicate: increases
+  object:
+    kind: protein
+    label: Granzyme B
+  direction: increase
+  context_id: ctx_wt_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: MAIT cells of uninfected day 0 control mice
+    time:
+      value: 3
+      unit: days after infection
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e01
+  rests_on: both
+  notes: Granzyme B was read only at day 0 and day 3; the share of positive MAIT cells rises from about 2 percent to about 13 percent.
+  locator:
+    section: Results
+    figure_or_table: Figure 1g
+    quote: In addition to MAIT cell recruitment, IAV infection induced MAIT cell activation, as indicated by increased expression of CD25, CD69 and Granzyme B (Fig. 1c–h).
+- claim_id: PMC6226485.c07
+  subject:
+    kind: protein
+    label: CD25
+  predicate: differs_between
+  object:
+    kind: cell_type
+    id: CL:0000940
+    label: mucosal-associated invariant T cell
+  direction: increase
+  context_id: ctx_wt_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: conventional CD4+ and CD8+ T cells of the same lungs
+    time:
+      label: from day 0 to day 13 after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e01
+  reported_stats:
+    threshold_p: 0.05
+    read_from_figure: true
+  rests_on: both
+  notes: The panel marks days 0, 3, 5 and 7 with three, two, three and two stars. At day 13 it carries no mark and the three curves nearly meet, so the authors' wording about the last day is not borne out there.
+  locator:
+    section: Results
+    figure_or_table: Figure 1c
+    quote: Expression of CD25 and CD69 peaked at day 5 post-infection and was significantly higher in MAIT cells than conventional CD4+ or CD8+ T cells, persisting until day 13 post-infection.
+- claim_id: PMC6226485.c08
+  subject:
+    kind: protein
+    label: CD69
+  predicate: differs_between
+  object:
+    kind: cell_type
+    id: CL:0000940
+    label: mucosal-associated invariant T cell
+  direction: increase
+  context_id: ctx_wt_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: conventional CD4+ and CD8+ T cells of the same lungs
+    time:
+      label: from day 0 to day 13 after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e01
+  reported_stats:
+    threshold_p: 0.05
+    read_from_figure: true
+  rests_on: both
+  notes: The panel marks days 0, 3, 5 and 7 in favour of the MAIT cells, but at day 13 the MAIT curve lies below both others and carries one star, which runs against the direction the sentence gives for that day. The claim follows the sentence and the disagreement is recorded.
+  locator:
+    section: Results
+    figure_or_table: Figure 1e
+    quote: Expression of CD25 and CD69 peaked at day 5 post-infection and was significantly higher in MAIT cells than conventional CD4+ or CD8+ T cells, persisting until day 13 post-infection.
+- claim_id: PMC6226485.c09
+  subject:
+    kind: protein
+    label: Granzyme B
+  predicate: differs_between
+  object:
+    kind: cell_type
+    id: CL:0000940
+    label: mucosal-associated invariant T cell
+  direction: not_stated
+  context_id: ctx_wt_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: conventional CD4+ and CD8+ T cells of the same lungs
+    time:
+      value: 3
+      unit: days after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e01
+  reported_stats:
+    stars: 2
+    threshold_p: 0.05
+    read_from_figure: true
+  rests_on: figure
+  notes: The panel marks this day with two stars in the colour of the MAIT curve. The legend says each mark tests the MAIT cells against both other subsets, and the MAIT curve sits far above the CD4 curve but a little below the CD8 curve, so no direction can be read off safely.
+  locator:
+    section: Results
+    figure_or_table: Figure 1g
+- claim_id: PMC6226485.c10
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000039217
+      label: IL-18
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: fold change in MAIT cell number in the lung relative to uninfected mice
+    measures:
+      kind: cell_type
+      id: CL:0000940
+      label: mucosal-associated invariant T cell
+  direction: decrease
+  magnitude: 1.3-fold rise, against 2.1 to 2.9-fold in the strains that were unaffected
+  context_id: ctx_il18_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e03
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2a
+    quote: Compared with WT C57BL/6 mice, the magnitude of influenza virus-induced pulmonary MAIT cell accumulation was unaffected by deficiency in IL-12, IL-15, IFN-α/β receptor (IFNαR) or MR1 (Fig. 2a, mean 2.1–2.9-fold increases above baseline at 5 dpi), but was significantly impaired (Kruskal–Wallis with post hoc Dunn’s P < 0.05) by deficiency in IL-18 (mean 1.3-fold increase) (Fig. 2a).
+- claim_id: PMC6226485.c11
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: IL-12
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: fold change in MAIT cell number in the lung relative to uninfected mice
+    measures:
+      kind: cell_type
+      id: CL:0000940
+      label: mucosal-associated invariant T cell
+  direction: "null"
+  context_id: ctx_il12_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e02
+  rests_on: both
+  notes: The bar is marked ns in the panel.
+  locator:
+    section: Results
+    figure_or_table: Figure 2a
+    quote: Compared with WT C57BL/6 mice, the magnitude of influenza virus-induced pulmonary MAIT cell accumulation was unaffected by deficiency in IL-12, IL-15, IFN-α/β receptor (IFNαR) or MR1 (Fig. 2a, mean 2.1–2.9-fold increases above baseline at 5 dpi), but was significantly impaired (Kruskal–Wallis with post hoc Dunn’s P < 0.05) by deficiency in IL-18 (mean 1.3-fold increase) (Fig. 2a).
+- claim_id: PMC6226485.c12
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031712
+      label: IL-15
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: fold change in MAIT cell number in the lung relative to uninfected mice
+    measures:
+      kind: cell_type
+      id: CL:0000940
+      label: mucosal-associated invariant T cell
+  direction: "null"
+  context_id: ctx_il15_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e04
+  rests_on: both
+  notes: The bar is marked ns in the panel.
+  locator:
+    section: Results
+    figure_or_table: Figure 2a
+    quote: Compared with WT C57BL/6 mice, the magnitude of influenza virus-induced pulmonary MAIT cell accumulation was unaffected by deficiency in IL-12, IL-15, IFN-α/β receptor (IFNαR) or MR1 (Fig. 2a, mean 2.1–2.9-fold increases above baseline at 5 dpi), but was significantly impaired (Kruskal–Wallis with post hoc Dunn’s P < 0.05) by deficiency in IL-18 (mean 1.3-fold increase) (Fig. 2a).
+- claim_id: PMC6226485.c13
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: IFNαR
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: fold change in MAIT cell number in the lung relative to uninfected mice
+    measures:
+      kind: cell_type
+      id: CL:0000940
+      label: mucosal-associated invariant T cell
+  direction: "null"
+  context_id: ctx_ifnar_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e05
+  rests_on: both
+  notes: The bar is marked ns in the panel.
+  locator:
+    section: Results
+    figure_or_table: Figure 2a
+    quote: Compared with WT C57BL/6 mice, the magnitude of influenza virus-induced pulmonary MAIT cell accumulation was unaffected by deficiency in IL-12, IL-15, IFN-α/β receptor (IFNαR) or MR1 (Fig. 2a, mean 2.1–2.9-fold increases above baseline at 5 dpi), but was significantly impaired (Kruskal–Wallis with post hoc Dunn’s P < 0.05) by deficiency in IL-18 (mean 1.3-fold increase) (Fig. 2a).
+- claim_id: PMC6226485.c14
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026471
+      label: MR1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: fold change in MAIT cell number in the lung relative to uninfected mice
+    measures:
+      kind: cell_type
+      id: CL:0000940
+      label: mucosal-associated invariant T cell
+  direction: "null"
+  context_id: ctx_mr1_lung_pr8
+  conditions:
+  - role: with
+    entity:
+      action: other
+      entity:
+        kind: cell_type
+        id: CL:0000940
+        label: mucosal-associated invariant T cell
+      detail: pulmonary MAIT cells from wild-type donors given into a vein 2 weeks before the challenge, since these mice have none of their own
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e06
+  rests_on: both
+  notes: This arm is the control for a role of the restricting molecule itself, since the transferred cells sit in a host that cannot present through it.
+  locator:
+    section: Results
+    figure_or_table: Figure 2a
+    quote: Compared with WT C57BL/6 mice, the magnitude of influenza virus-induced pulmonary MAIT cell accumulation was unaffected by deficiency in IL-12, IL-15, IFN-α/β receptor (IFNαR) or MR1 (Fig. 2a, mean 2.1–2.9-fold increases above baseline at 5 dpi), but was significantly impaired (Kruskal–Wallis with post hoc Dunn’s P < 0.05) by deficiency in IL-18 (mean 1.3-fold increase) (Fig. 2a).
+- claim_id: PMC6226485.c15
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: IL-12
+  predicate: decreases
+  object:
+    kind: protein
+    label: CD25
+  direction: decrease
+  magnitude: 90 percent lower share of MAIT cells carrying the receptor
+  context_id: ctx_il12_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e02
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+    stars: 4
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2b
+    quote: By contrast, MAIT cell activation (as determined by measurement of CD25 expression) was significantly impaired by deficiency of IL-15, -18 or IFNαR (showing 69%, 70% and 67% reductions in the proportion of MAIT cells expressing CD25 respectively, P < 0.05 for each) and most dramatically by deficiency of IL-12 (90% decrease, P < 0.0001) (Fig. 2b).
+- claim_id: PMC6226485.c16
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000039217
+      label: IL-18
+  predicate: decreases
+  object:
+    kind: protein
+    label: CD25
+  direction: decrease
+  magnitude: 70 percent lower share of MAIT cells carrying the receptor
+  context_id: ctx_il18_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e03
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+    stars: 1
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2b
+    quote: By contrast, MAIT cell activation (as determined by measurement of CD25 expression) was significantly impaired by deficiency of IL-15, -18 or IFNαR (showing 69%, 70% and 67% reductions in the proportion of MAIT cells expressing CD25 respectively, P < 0.05 for each) and most dramatically by deficiency of IL-12 (90% decrease, P < 0.0001) (Fig. 2b).
+- claim_id: PMC6226485.c17
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031712
+      label: IL-15
+  predicate: decreases
+  object:
+    kind: protein
+    label: CD25
+  direction: decrease
+  magnitude: 69 percent lower share of MAIT cells carrying the receptor
+  context_id: ctx_il15_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e04
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+    stars: 1
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2b
+    quote: By contrast, MAIT cell activation (as determined by measurement of CD25 expression) was significantly impaired by deficiency of IL-15, -18 or IFNαR (showing 69%, 70% and 67% reductions in the proportion of MAIT cells expressing CD25 respectively, P < 0.05 for each) and most dramatically by deficiency of IL-12 (90% decrease, P < 0.0001) (Fig. 2b).
+- claim_id: PMC6226485.c18
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: IFNαR
+  predicate: decreases
+  object:
+    kind: protein
+    label: CD25
+  direction: decrease
+  magnitude: 67 percent lower share of MAIT cells carrying the receptor
+  context_id: ctx_ifnar_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e05
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+    stars: 1
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2b
+    quote: By contrast, MAIT cell activation (as determined by measurement of CD25 expression) was significantly impaired by deficiency of IL-15, -18 or IFNαR (showing 69%, 70% and 67% reductions in the proportion of MAIT cells expressing CD25 respectively, P < 0.05 for each) and most dramatically by deficiency of IL-12 (90% decrease, P < 0.0001) (Fig. 2b).
+- claim_id: PMC6226485.c19
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026471
+      label: MR1
+  predicate: no_effect_on
+  object:
+    kind: protein
+    label: CD25
+  direction: "null"
+  context_id: ctx_mr1_lung_pr8
+  conditions:
+  - role: with
+    entity:
+      action: other
+      entity:
+        kind: cell_type
+        id: CL:0000940
+        label: mucosal-associated invariant T cell
+      detail: pulmonary MAIT cells from wild-type donors given into a vein 2 weeks before the challenge
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e06
+  reported_stats:
+    read_from_figure: true
+  rests_on: figure
+  notes: The bar for the transferred cells in a host lacking the restricting molecule is marked ns, and it sits at about half of the MAIT cells carrying the receptor, close to the wild-type bar. The sentence beside the panel does not mention this arm.
+  locator:
+    section: Results
+    figure_or_table: Figure 2b
+- claim_id: PMC6226485.c20
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: IL-12
+  predicate: no_effect_on
+  object:
+    kind: protein
+    label: CD69
+  direction: "null"
+  context_id: ctx_il12_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e02
+  rests_on: both
+  notes: Every bar of the panel is marked ns.
+  locator:
+    section: Results
+    figure_or_table: Figure 2c
+    quote: Differences in CD69 expression were not statistically significant (Fig. 2c).
+- claim_id: PMC6226485.c21
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000039217
+      label: IL-18
+  predicate: no_effect_on
+  object:
+    kind: protein
+    label: CD69
+  direction: "null"
+  context_id: ctx_il18_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e03
+  rests_on: both
+  notes: The bar is marked ns. The Discussion states the opposite for this strain, and that disagreement is recorded.
+  locator:
+    section: Results
+    figure_or_table: Figure 2c
+    quote: Differences in CD69 expression were not statistically significant (Fig. 2c).
+- claim_id: PMC6226485.c22
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000031712
+      label: IL-15
+  predicate: no_effect_on
+  object:
+    kind: protein
+    label: CD69
+  direction: "null"
+  context_id: ctx_il15_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e04
+  rests_on: both
+  notes: The bar is marked ns.
+  locator:
+    section: Results
+    figure_or_table: Figure 2c
+    quote: Differences in CD69 expression were not statistically significant (Fig. 2c).
+- claim_id: PMC6226485.c23
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: IFNαR
+  predicate: no_effect_on
+  object:
+    kind: protein
+    label: CD69
+  direction: "null"
+  context_id: ctx_ifnar_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e05
+  rests_on: both
+  notes: The bar is marked ns.
+  locator:
+    section: Results
+    figure_or_table: Figure 2c
+    quote: Differences in CD69 expression were not statistically significant (Fig. 2c).
+- claim_id: PMC6226485.c24
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026471
+      label: MR1
+  predicate: no_effect_on
+  object:
+    kind: protein
+    label: CD69
+  direction: "null"
+  context_id: ctx_mr1_lung_pr8
+  conditions:
+  - role: with
+    entity:
+      action: other
+      entity:
+        kind: cell_type
+        id: CL:0000940
+        label: mucosal-associated invariant T cell
+      detail: pulmonary MAIT cells from wild-type donors given into a vein 2 weeks before the challenge
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e06
+  rests_on: both
+  notes: The bar is marked ns.
+  locator:
+    section: Results
+    figure_or_table: Figure 2c
+    quote: Differences in CD69 expression were not statistically significant (Fig. 2c).
+- claim_id: PMC6226485.c25
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026471
+      label: MR1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: body weight lost after influenza challenge
+  direction: increase
+  context_id: ctx_mr1_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      label: daily to day 15 after infection
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e07
+  rests_on: both
+  notes: The weight panel carries no mark, and the Methods name a test for comparisons of this kind.
+  locator:
+    section: Results
+    figure_or_table: Figure 3a
+    quote: Following challenge with 100 PFU of PR8 virus, MR1−/− mice exhibited greater body weight loss (Fig. 3a) and greater mortality (log-rank Mantel–Cox P < 0.0001) (Fig. 3b) in comparison with WT mice.
+- claim_id: PMC6226485.c26
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026471
+      label: MR1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: survival after challenge with the PR8 strain
+  direction: decrease
+  context_id: ctx_mr1_lung_pr8
+  comparison:
+    type: survival
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e09
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+    stars: 4
+  rests_on: both
+  notes: About a quarter of the deficient mice were alive at day 12, against about four fifths of the wild-type mice.
+  locator:
+    section: Results
+    figure_or_table: Figure 3b
+    quote: Following challenge with 100 PFU of PR8 virus, MR1−/− mice exhibited greater body weight loss (Fig. 3a) and greater mortality (log-rank Mantel–Cox P < 0.0001) (Fig. 3b) in comparison with WT mice.
+- claim_id: PMC6226485.c27
+  subject:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0000940
+      label: mucosal-associated invariant T cell
+    detail: 1 x 10^6 pulmonary MAIT cells from wild-type donors given into a vein
+    time:
+      value: 1
+      unit: week before infection
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: body weight lost after influenza challenge
+  direction: decrease
+  context_id: ctx_mr1_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: MR1-deficient mice given no cells
+    time:
+      label: daily to day 15 after infection
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e08
+  rests_on: both
+  notes: The weight panel carries no mark; the transferred group regains weight from about day 10 while the untransferred one does not.
+  locator:
+    section: Results
+    figure_or_table: Figure 3a
+    quote: Importantly, the body weight loss and mortality in MR1−/− mice were ameliorated by i.v. adoptive transfer of pulmonary MAIT cells at 1 week prior to influenza virus infection (Fig. 3a, b).
+- claim_id: PMC6226485.c28
+  subject:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0000940
+      label: mucosal-associated invariant T cell
+    detail: 1 x 10^6 pulmonary MAIT cells from wild-type donors given into a vein
+    time:
+      value: 1
+      unit: week before infection
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: survival after challenge with the PR8 strain
+  direction: increase
+  context_id: ctx_mr1_lung_pr8
+  comparison:
+    type: survival
+    comparator:
+      label: MR1-deficient mice given no cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e10
+  rests_on: text
+  notes: Half of the six transferred mice were alive at the end, against about a quarter of the untransferred ones. The sentence states the improvement and calls it neither significant nor not significant, while the survival panel labels that pair ns with no printed p value; by rule 26 the claim follows the sentence on direction and significance and rests on the text, and the panel's reading is recorded as a discrepancy.
+  locator:
+    section: Results
+    figure_or_table: Figure 3b
+    quote: Importantly, the body weight loss and mortality in MR1−/− mice were ameliorated by i.v. adoptive transfer of pulmonary MAIT cells at 1 week prior to influenza virus infection (Fig. 3a, b).
+- claim_id: PMC6226485.c29
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026471
+      label: MR1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: titre of infectious virus in lung homogenate
+  direction: "null"
+  context_id: ctx_mr1_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      label: 3 and 5 days after infection
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e11
+  rests_on: both
+  notes: Both days sit near 3.5 on a log scale in the two strains, and neither is marked.
+  locator:
+    section: Results
+    figure_or_table: Figure 3c
+    quote: We did not observe significant differences in viral load in lung homogenates prepared from PR8-infected C57BL/6 and MR1−/− mice at days 3 and 5 post-infection (Fig. 3c).
+- claim_id: PMC6226485.c30
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026471
+      label: MR1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of alveolar macrophages in the lung
+    measures:
+      kind: cell_type
+      id: CL:0000583
+      label: alveolar macrophage
+  direction: decrease
+  context_id: ctx_mr1_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      value: 3
+      unit: days after infection
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e12
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+    stars: 1
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3d
+    quote: However, MR1−/− mice had reduced numbers of SigF+CD11bintCD64+CD11c+ alveolar macrophages at 3 dpi (Fig. 3d, Kruskal–Wallis with post hoc Dunn’s P < 0.05) and reduced pulmonary T cell numbers by 5 dpi (Fig. 3e, P < 0.001).
+- claim_id: PMC6226485.c31
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026471
+      label: MR1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of tetramer-negative T cells in the lung
+    measures:
+      kind: cell_type
+      id: CL:0000084
+      label: T cell
+  direction: decrease
+  context_id: ctx_mr1_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e12
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+    stars: 3
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3e
+    quote: However, MR1−/− mice had reduced numbers of SigF+CD11bintCD64+CD11c+ alveolar macrophages at 3 dpi (Fig. 3d, Kruskal–Wallis with post hoc Dunn’s P < 0.05) and reduced pulmonary T cell numbers by 5 dpi (Fig. 3e, P < 0.001).
+- claim_id: PMC6226485.c32
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026471
+      label: MR1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: numbers of neutrophils, eosinophils, dendritic cells, NK cells and gamma-delta T cells in the lung
+  direction: "null"
+  context_id: ctx_mr1_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      label: across the days sampled after infection
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e14
+  rests_on: text
+  notes: Five cell populations in one null, as the authors give no separate value for any of them. The supplementary panels were not opened.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 3
+    quote: The absolute numbers of neutrophils, eosinophils, dendritic cells, NK cells and γδ T cells across the time points post PR8 infection were not statistically significant (Supplementary Fig. 3).
+- claim_id: PMC6226485.c33
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026471
+      label: MR1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: total protein concentration in cell-free bronchoalveolar lavage fluid
+  direction: increase
+  context_id: ctx_mr1_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e13
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+    stars: 1
+  rests_on: both
+  notes: The authors read this as a sign of damage to the lung lining. The day 3 pair in the same panel is unmarked.
+  locator:
+    section: Results
+    figure_or_table: Figure 3f
+    quote: Total protein concentrations in cell-free BAL supernatants, a sensitive marker of pulmonary epithelial damage30, were also increased in MR1−/− mice at 5 dpi (Mann–Whitney P < 0.05, Fig. 3f).
+- claim_id: PMC6226485.c34
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026471
+      label: MR1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of virus-specific T cells in the spleen
+    measures:
+      kind: cell_type
+      id: CL:0000084
+      label: T cell
+  direction: decrease
+  context_id: ctx_mr1_spleen_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      value: 9
+      unit: days after infection
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC6226485.e15
+  rests_on: text
+  notes: Entered with its direction because the authors state the leaning themselves; they call it a tendency and give no test result. Cells were tracked with tetramers for two viral epitopes.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 4
+    quote: In MR1−/− mice, we observed a tendency towards decreased accumulation of antigen-specific T cells, at day 9 in splenocytes, and for nucleoprotein at day 7 in the lymph nodes (Supplementary Fig. 4) suggesting MAIT cells may enhance the development of an effective antigen-specific adaptive immune response.
+- claim_id: PMC6226485.c35
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026471
+      label: MR1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of nucleoprotein-specific T cells in the draining lymph node
+    measures:
+      kind: cell_type
+      id: CL:0000084
+      label: T cell
+  direction: decrease
+  context_id: ctx_mr1_ln_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      value: 7
+      unit: days after infection
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC6226485.e16
+  rests_on: text
+  notes: The authors call this a tendency and give no test result for it.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 4
+    quote: In MR1−/− mice, we observed a tendency towards decreased accumulation of antigen-specific T cells, at day 9 in splenocytes, and for nucleoprotein at day 7 in the lymph nodes (Supplementary Fig. 4) suggesting MAIT cells may enhance the development of an effective antigen-specific adaptive immune response.
+- claim_id: PMC6226485.c36
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026471
+      label: MR1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: survival after challenge with the X-31 strain
+  direction: "null"
+  context_id: ctx_mr1_lung_x31
+  comparison:
+    type: survival
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e17
+  rests_on: text
+  notes: The milder strain gives no difference in outcome between the two strains of mouse. The supplementary panels were not opened.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 5a
+    quote: After intranasal infection of WT or MR1−/− mice with 5000 PFU of X-31, we did not observe significant differences in survival or in titres of infectious virus detected in the lungs (Supplementary Fig. 5a–c), although we did observe a similar virus-induced pulmonary accumulation of MAIT cells as well as virus-induced MAIT cell activation (2.6-fold increase at 5 dpi, Supplementary Fig. 5d–g).
+- claim_id: PMC6226485.c37
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026471
+      label: MR1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: titre of infectious virus in lung homogenate
+  direction: "null"
+  context_id: ctx_mr1_lung_x31
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      label: the days sampled after infection with the milder strain
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e18
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 5c
+    quote: After intranasal infection of WT or MR1−/− mice with 5000 PFU of X-31, we did not observe significant differences in survival or in titres of infectious virus detected in the lungs (Supplementary Fig. 5a–c), although we did observe a similar virus-induced pulmonary accumulation of MAIT cells as well as virus-induced MAIT cell activation (2.6-fold increase at 5 dpi, Supplementary Fig. 5d–g).
+- claim_id: PMC6226485.c38
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: intranasal challenge with the X-31 H3N2 strain of influenza A virus
+    dose:
+      value: 5000
+      unit: plaque forming units
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of MAIT cells in the lung
+    measures:
+      kind: cell_type
+      id: CL:0000940
+      label: mucosal-associated invariant T cell
+  direction: increase
+  magnitude: 2.6-fold above the uninfected baseline
+  context_id: ctx_wt_lung_x31
+  comparison:
+    type: two_group
+    comparator:
+      label: uninfected control mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e19
+  rests_on: text
+  notes: The rise matches the one seen with the severe strain. The authors give no test result for it. The supplementary panels were not opened.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 5d
+    quote: After intranasal infection of WT or MR1−/− mice with 5000 PFU of X-31, we did not observe significant differences in survival or in titres of infectious virus detected in the lungs (Supplementary Fig. 5a–c), although we did observe a similar virus-induced pulmonary accumulation of MAIT cells as well as virus-induced MAIT cell activation (2.6-fold increase at 5 dpi, Supplementary Fig. 5d–g).
+- claim_id: PMC6226485.c39
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026471
+      label: MR1
+  predicate: decreases
+  object:
+    kind: protein
+    label: MCP-1/CCL2
+  direction: decrease
+  context_id: ctx_mr1_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e20
+  rests_on: text
+  notes: Measured in lung and lavage supernatants by a bead array. No number is given in the sentence and the supplementary panels were not opened.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 6
+    quote: In particular, in MR1−/− mice we detected significantly lower amounts of monocyte chemotactic protein 1 (MCP-1/CCL2) and IL-6 following infection with 100 PFU of PR8, and of RANTES/CCL5 following 5000 PFU of X-31 with similar trends observed with both virus strains for each of the inflammatory mediators detected (Supplementary Fig. 6).
+- claim_id: PMC6226485.c40
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026471
+      label: MR1
+  predicate: decreases
+  object:
+    kind: protein
+    label: IL-6
+  direction: decrease
+  context_id: ctx_mr1_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e20
+  rests_on: text
+  notes: No number is given in the sentence and the supplementary panels were not opened.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 6
+    quote: In particular, in MR1−/− mice we detected significantly lower amounts of monocyte chemotactic protein 1 (MCP-1/CCL2) and IL-6 following infection with 100 PFU of PR8, and of RANTES/CCL5 following 5000 PFU of X-31 with similar trends observed with both virus strains for each of the inflammatory mediators detected (Supplementary Fig. 6).
+- claim_id: PMC6226485.c41
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026471
+      label: MR1
+  predicate: decreases
+  object:
+    kind: protein
+    label: RANTES/CCL5
+  direction: decrease
+  context_id: ctx_mr1_lung_x31
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e21
+  rests_on: text
+  notes: This one is reported for the milder strain. No number is given in the sentence.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 6
+    quote: In particular, in MR1−/− mice we detected significantly lower amounts of monocyte chemotactic protein 1 (MCP-1/CCL2) and IL-6 following infection with 100 PFU of PR8, and of RANTES/CCL5 following 5000 PFU of X-31 with similar trends observed with both virus strains for each of the inflammatory mediators detected (Supplementary Fig. 6).
+- claim_id: PMC6226485.c42
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000026471
+      label: MR1
+  predicate: decreases
+  object:
+    kind: protein
+    label: interferon-γ
+  direction: decrease
+  magnitude: 3.2-fold lower geometric mean
+  context_id: ctx_mr1_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type C57BL/6 mice
+    time:
+      value: 5
+      unit: days after infection
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e22
+  reported_stats:
+    p_value: 0.044
+  rests_on: text
+  notes: Measured in lavage fluid and tested on the log scale. The supplementary panel was not opened.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 7
+    quote: Likewise, there were lower levels of interferon-γ in bronchoalveolar lavage fluid at day 5 post-infection with 100 PFU of PR8 in MR1−/− mice (3.2-fold difference in geometric mean, t-test on log-transformed data, P = 0.044) (Supplementary Fig. 7).
+- claim_id: PMC6226485.c43
+  subject:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0000940
+      label: mucosal-associated invariant T cell
+    detail: 3 x 10^5 pulmonary MAIT cells from wild-type donors given into a vein, with residual conventional T cells depleted afterwards by antibody
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: body weight lost after influenza challenge
+  direction: decrease
+  context_id: ctx_rag2gc_lung_pr8
+  comparison:
+    type: two_group
+    comparator:
+      label: recipients given no cells
+    time:
+      label: daily to day 17 after infection
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e23
+  rests_on: both
+  notes: The weight panel for the severe strain carries no mark, and the Methods name a test for comparisons of this kind.
+  locator:
+    section: Results
+    figure_or_table: Figure 4b
+    quote: Adoptive transfer of MAIT cells reduced weight loss (Fig. 4b) and significantly prolonged survival after PR8 infection (Fig. 4c, log-rank Mantel–Cox P < 0.05).
+- claim_id: PMC6226485.c44
+  subject:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0000940
+      label: mucosal-associated invariant T cell
+    detail: 3 x 10^5 pulmonary MAIT cells from wild-type donors given into a vein, with residual conventional T cells depleted afterwards by antibody
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: survival after challenge with the PR8 strain
+  direction: increase
+  context_id: ctx_rag2gc_lung_pr8
+  comparison:
+    type: survival
+    comparator:
+      label: recipients given no cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e24
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+    stars: 1
+  rests_on: both
+  notes: The recipients of cells die later rather than not at all; both curves reach zero by about day 17.
+  locator:
+    section: Results
+    figure_or_table: Figure 4c
+    quote: Adoptive transfer of MAIT cells reduced weight loss (Fig. 4b) and significantly prolonged survival after PR8 infection (Fig. 4c, log-rank Mantel–Cox P < 0.05).
+- claim_id: PMC6226485.c45
+  subject:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0000940
+      label: mucosal-associated invariant T cell
+    detail: 1 x 10^5 pulmonary MAIT cells given into a vein 2 weeks before challenge
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: survival after challenge with the PR8 strain
+  direction: increase
+  context_id: ctx_rag2gc_lung_pr8
+  comparison:
+    type: survival
+    comparator:
+      label: recipients given sorted CD8+ T cells instead
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e25
+  reported_stats:
+    p_value: 0.009
+  rests_on: text
+  notes: The p value is the corrected one for the three-way comparison. The supplementary panel was not opened.
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 8
+    quote: Furthermore, when we directly compared the protective effect of MAIT, CD8 and NK cells in the same model, MAIT cell transfer was associated with prolonged survival compared with CD8 transfer (Bonferroni-corrected log-rank Mantel–Cox P = 0.009), but was not superior to NK cell transfer (P = 0.8, Supplementary Fig. 8).
+- claim_id: PMC6226485.c46
+  subject:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0000940
+      label: mucosal-associated invariant T cell
+    detail: 1 x 10^5 pulmonary MAIT cells given into a vein 2 weeks before challenge
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: survival after challenge with the PR8 strain
+  direction: "null"
+  context_id: ctx_rag2gc_lung_pr8
+  comparison:
+    type: survival
+    comparator:
+      label: recipients given splenic NK cells instead
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e25
+  reported_stats:
+    p_value: 0.8
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 8
+    quote: Furthermore, when we directly compared the protective effect of MAIT, CD8 and NK cells in the same model, MAIT cell transfer was associated with prolonged survival compared with CD8 transfer (Bonferroni-corrected log-rank Mantel–Cox P = 0.009), but was not superior to NK cell transfer (P = 0.8, Supplementary Fig. 8).
+- claim_id: PMC6226485.c47
+  subject:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0000940
+      label: mucosal-associated invariant T cell
+    detail: 3 x 10^5 pulmonary MAIT cells from wild-type donors given into a vein before challenge with the milder strain
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: survival after challenge with the X-31 strain
+  direction: increase
+  context_id: ctx_rag2gc_lung_x31
+  comparison:
+    type: survival
+    comparator:
+      label: recipients given no cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e27
+  reported_stats:
+    p_value: 0.02
+    stars: 2
+  rests_on: both
+  notes: The legend also gives a second test of the same pair with a smaller p value. Protection shows as a later death rather than survival, as every curve reaches zero.
+  locator:
+    section: Results
+    figure_or_table: Figure 4e
+    quote: Moreover, in this immunocompromised Rag2−/−γC−/− mouse model adoptive transfer of MAIT cells now also provided protection following challenge with the less virulent X-31 strain (Fig. 4d, e, log-rank Mantel–Cox P = 0.02).
+- claim_id: PMC6226485.c48
+  subject:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0000940
+      label: mucosal-associated invariant T cell
+    detail: 3 x 10^5 pulmonary MAIT cells from wild-type donors given into a vein before challenge with the milder strain
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: body weight lost after influenza challenge
+  direction: decrease
+  context_id: ctx_rag2gc_lung_x31
+  comparison:
+    type: two_group
+    comparator:
+      label: recipients given no cells
+    time:
+      label: daily to day 21 after infection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e26
+  reported_stats:
+    threshold_p: 0.05
+    read_from_figure: true
+  rests_on: both
+  notes: Two early days of the weight panel carry marks against the untransferred group; the number of stars on each could not be resolved at the size supplied.
+  locator:
+    section: Results
+    figure_or_table: Figure 4d
+    quote: Moreover, in this immunocompromised Rag2−/−γC−/− mouse model adoptive transfer of MAIT cells now also provided protection following challenge with the less virulent X-31 strain (Fig. 4d, e, log-rank Mantel–Cox P = 0.02).
+- claim_id: PMC6226485.c49
+  subject:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0000940
+      label: mucosal-associated invariant T cell
+    detail: 3 x 10^5 pulmonary MAIT cells sorted from interferon-gamma-deficient donors and given into a vein before challenge with the milder strain
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: survival after challenge with the X-31 strain
+  direction: "null"
+  context_id: ctx_rag2gc_lung_x31
+  comparison:
+    type: survival
+    comparator:
+      label: recipients given no cells
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e28
+  reported_stats:
+    read_from_figure: true
+  rests_on: both
+  notes: The bracket for this pair in the survival panel is labelled ns, while the pair with wild-type donor cells carries two stars.
+  locator:
+    section: Results
+    figure_or_table: Figure 4e
+    quote: As expected, the protective effect of adoptively-transferred MAIT cells was abrogated when the transferred MAIT cells were deficient in IFN-γ (Fig. 4d, e), suggesting that the antiviral effects provided by MAIT cells were mediated, at least in part, by IFN-γ.
+- claim_id: PMC6226485.c50
+  subject:
+    kind: cell_type
+    id: CL:0000940
+    label: mucosal-associated invariant T cell
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: survival after influenza A virus infection
+  direction: increase
+  context_id: ctx_rag2gc_lung_pr8
+  claim_type: interpretation
+  supported_by_claims:
+  - PMC6226485.c26
+  - PMC6226485.c44
+  - PMC6226485.c47
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC6226485.e09
+  - PMC6226485.e24
+  - PMC6226485.e27
+  rests_on: text
+  notes: The paper's overall conclusion, drawn from the loss of these cells in one strain of mouse and their transfer into two others.
+  locator:
+    section: Discussion
+    quote: We have shown in vivo that MAIT cells accumulate in the lungs, are activated and contribute to protection against morbidity and mortality during influenza virus infection in mice.
+- claim_id: PMC6226485.c51
+  subject:
+    kind: protein
+    label: IFN-γ
+  predicate: mediates
+  object:
+    kind: measured_outcome
+    label: protection against influenza A virus infection given by transferred MAIT cells
+  direction: present
+  context_id: ctx_rag2gc_lung_x31
+  claim_type: interpretation
+  supported_by_claims:
+  - PMC6226485.c47
+  - PMC6226485.c49
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC6226485.e27
+  - PMC6226485.e28
+  rests_on: text
+  notes: The authors word this as a partial mechanism, resting on the one comparison of donor cells with and without the cytokine.
+  locator:
+    section: Results
+    figure_or_table: Figure 4e
+    quote: As expected, the protective effect of adoptively-transferred MAIT cells was abrogated when the transferred MAIT cells were deficient in IFN-γ (Fig. 4d, e), suggesting that the antiviral effects provided by MAIT cells were mediated, at least in part, by IFN-γ.
+discrepancies:
+- discrepancy_id: d1
+  kind: within_paper
+  claim_ids:
+  - PMC6226485.c21
+  statements:
+  - quote: Differences in CD69 expression were not statistically significant (Fig. 2c).
+    locator:
+      section: Results
+      figure_or_table: Figure 2c
+  - quote: found that MAIT cell accumulation and CD69 upregulation were significantly impaired only in the IL-18−/− mice
+    locator:
+      section: Discussion
+- discrepancy_id: d2
+  kind: within_paper
+  claim_ids:
+  - PMC6226485.c28
+  statements:
+  - quote: Importantly, the body weight loss and mortality in MR1−/− mice were ameliorated by i.v. adoptive transfer of pulmonary MAIT cells at 1 week prior to influenza virus infection (Fig. 3a, b).
+    locator:
+      section: Results
+      figure_or_table: Figure 3b
+  - quote: The survival panel brackets the two groups of deficient mice, with and without transferred cells, and labels that pair ns.
+    read_from_figure: true
+    locator:
+      section: Figure 3
+      figure_or_table: Figure 3b
+- discrepancy_id: d3
+  kind: within_paper
+  claim_ids:
+  - PMC6226485.c08
+  statements:
+  - quote: Expression of CD25 and CD69 peaked at day 5 post-infection and was significantly higher in MAIT cells than conventional CD4+ or CD8+ T cells, persisting until day 13 post-infection.
+    locator:
+      section: Results
+      figure_or_table: Figure 1e
+  - quote: At the last day sampled the curve for the MAIT cells sits below both of the conventional ones and carries a single star.
+    read_from_figure: true
+    locator:
+      section: Figure 1
+      figure_or_table: Figure 1e
