@@ -1,0 +1,397 @@
+schema_version: "0.3"
+paper_id: PMC4689786
+models:
+- model_id: m_dkk3ko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000030772
+      label: Dkk3
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_egfp
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: overexpression
+    entity:
+      kind: gene
+      label: EGFP
+  delivery:
+    mode: germline
+  models_disease: []
+contexts:
+- context_id: ctx_msc_wt
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002371
+    label: bone marrow
+  cell_type:
+  - kind: cell_type
+    id: CL:0000134
+    label: mesenchymal stem cells
+  model_system: animal_primary_ex_vivo
+  sex: male
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_msc_ko
+  taxon: NCBITaxon:10090
+  model_id: m_dkk3ko
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002371
+    label: bone marrow
+  cell_type:
+  - kind: cell_type
+    id: CL:0000134
+    label: mesenchymal stem cells
+  model_system: animal_primary_ex_vivo
+  sex: male
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_hcmel12_b6
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002072
+    label: subcutaneous tissue
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: male
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005105
+    label: melanoma
+- context_id: ctx_hcmel12_egfp
+  taxon: NCBITaxon:10090
+  model_id: m_egfp
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002072
+    label: subcutaneous tissue
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: male
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005105
+    label: melanoma
+- context_id: ctx_rma_b6
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002072
+    label: subcutaneous tissue
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: male
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    label: T cell lymphoma
+- context_id: ctx_rma_egfp
+  taxon: NCBITaxon:10090
+  model_id: m_egfp
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002072
+    label: subcutaneous tissue
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: male
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    label: T cell lymphoma
+- context_id: ctx_rma_dkk3host
+  taxon: NCBITaxon:10090
+  model_id: m_dkk3ko
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002072
+    label: subcutaneous tissue
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: male
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    label: T cell lymphoma
+experiments:
+- experiment_id: PMC4689786.e01
+  locator: Figure 1A
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_msc_ko
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000030772
+      label: Dkk3
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC4689786.e02
+  locator: Figure 1B
+  assay: UNRESOLVED:tumour growth measurement with calipers
+  design: controlled_laboratory_experiment
+  context_id: ctx_hcmel12_b6
+  variable:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: wild-type mesenchymal stem cells
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0002072
+        label: subcutaneous tissue
+  reported_n: 13
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC4689786.e03
+  locator: Figure 1B
+  assay: UNRESOLVED:tumour growth measurement with calipers
+  design: controlled_laboratory_experiment
+  context_id: ctx_hcmel12_b6
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000030772
+      label: Dkk3
+    detail: germline deletion in the mice the co-inoculated mesenchymal stem cells came from
+    delivery:
+      mode: germline
+  reported_n: 13
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC4689786.e04
+  locator: Figure 1C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_hcmel12_egfp
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000030772
+      label: Dkk3
+    detail: germline deletion in the mice the co-inoculated mesenchymal stem cells came from
+    delivery:
+      mode: germline
+  reported_n: 7
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC4689786.e05
+  locator: Figure 1D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_hcmel12_egfp
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000030772
+      label: Dkk3
+    detail: germline deletion in the mice the co-inoculated mesenchymal stem cells came from
+    delivery:
+      mode: germline
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC4689786.e06
+  locator: Figure 1E
+  assay: UNRESOLVED:in vitro adipogenic and osteogenic differentiation with Oil Red O and Alizarin Red S staining
+  design: controlled_laboratory_experiment
+  context_id: ctx_msc_ko
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000030772
+      label: Dkk3
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC4689786.e07
+  locator: Figure 2
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_hcmel12_egfp
+  variable:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: wild-type mesenchymal stem cells
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0002072
+        label: subcutaneous tissue
+  reported_n: 6
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC4689786.e08
+  locator: Figure 2
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_hcmel12_egfp
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000030772
+      label: Dkk3
+    detail: germline deletion in the mice the co-inoculated mesenchymal stem cells came from
+    delivery:
+      mode: germline
+  reported_n: 5
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC4689786.e09
+  locator: Figure 3B
+  assay: UNRESOLVED:tumour growth measurement with calipers
+  design: controlled_laboratory_experiment
+  context_id: ctx_rma_b6
+  variable:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: wild-type mesenchymal stem cells
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0002072
+        label: subcutaneous tissue
+  reported_n: 6
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC4689786.e10
+  locator: Figure 3B
+  assay: UNRESOLVED:tumour growth measurement with calipers
+  design: controlled_laboratory_experiment
+  context_id: ctx_rma_b6
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000030772
+      label: Dkk3
+    detail: germline deletion in the mice the co-inoculated mesenchymal stem cells came from
+    delivery:
+      mode: germline
+  reported_n: 6
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC4689786.e11
+  locator: Figure 3C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_rma_egfp
+  variable:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: wild-type mesenchymal stem cells
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0002072
+        label: subcutaneous tissue
+  reported_n: 17
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC4689786.e12
+  locator: Figure 3C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_rma_egfp
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000030772
+      label: Dkk3
+    detail: germline deletion in the mice the co-inoculated mesenchymal stem cells came from
+    delivery:
+      mode: germline
+  reported_n: 14
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC4689786.e13
+  locator: Figure 3D
+  assay: UNRESOLVED:tumour growth measurement with calipers
+  design: controlled_laboratory_experiment
+  context_id: ctx_rma_dkk3host
+  variable:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: wild-type mesenchymal stem cells
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0002072
+        label: subcutaneous tissue
+  reported_n: 6
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC4689786.e14
+  locator: Figure 3D
+  assay: UNRESOLVED:tumour growth measurement with calipers
+  design: controlled_laboratory_experiment
+  context_id: ctx_rma_dkk3host
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000030772
+      label: Dkk3
+  reported_n: 6
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
