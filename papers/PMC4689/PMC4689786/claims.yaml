@@ -1,0 +1,935 @@
+schema_version: "0.3"
+paper_id: PMC4689786
+claims:
+- claim_id: PMC4689786.c01
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000030772
+      label: Dkk3
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSMUSG00000030772
+    label: DKK3
+  direction: decrease
+  context_id: ctx_msc_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mesenchymal stem cells
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: First, we confirmed that DKK3 expression can be detected in wild-type (WT) MSCs and is absent in MSCs derived from bone marrow of DKK3-deficient mice (DKK3−/− MSCs) (Figure 1A).
+- claim_id: PMC4689786.c02
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: wild-type mesenchymal stem cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: HCmel12 tumour growth
+  direction: increase
+  context_id: ctx_hcmel12_b6
+  comparison:
+    type: two_group
+    comparator:
+      label: tumours inoculated without any mesenchymal stem cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e02
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: Growth of these tumor cells in C57BL/6 mice was significantly accelerated when tumor cells were injected together with WT MSCs in comparison to tumors inoculated without any MSCs or with DKK3−/− MSCs (both p < 0.0001) (Figure 1B).
+- claim_id: PMC4689786.c03
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000030772
+      label: Dkk3
+    detail: germline deletion in the mice the co-inoculated mesenchymal stem cells came from
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: HCmel12 tumour growth
+  direction: decrease
+  context_id: ctx_hcmel12_b6
+  comparison:
+    type: two_group
+    comparator:
+      label: tumours inoculated with wild-type mesenchymal stem cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e03
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: Growth of these tumor cells in C57BL/6 mice was significantly accelerated when tumor cells were injected together with WT MSCs in comparison to tumors inoculated without any MSCs or with DKK3−/− MSCs (both p < 0.0001) (Figure 1B).
+- claim_id: PMC4689786.c04
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: DKK3-deficient mesenchymal stem cells
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: HCmel12 tumour growth
+  direction: 'null'
+  context_id: ctx_hcmel12_b6
+  comparison:
+    type: two_group
+    comparator:
+      label: tumours inoculated without any mesenchymal stem cells
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e03
+  reported_stats:
+    p_value:
+      value: 0.1175
+      relation: equal
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: No difference was observed between the growth of tumor with DKK3−/− MSCs and without any MSC (p = 0.1175) (Figure 1B).
+- claim_id: PMC4689786.c05
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000030772
+      label: Dkk3
+    detail: germline deletion in the mice the co-inoculated mesenchymal stem cells came from
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: percentage of co-inoculated EGFP+ mesenchymal stem cells recovered from the tumour
+    measures:
+      kind: cell_type
+      id: CL:0000134
+      label: mesenchymal stem cells
+  direction: 'null'
+  context_id: ctx_hcmel12_egfp
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mesenchymal stem cells
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e04
+  reported_stats:
+    p_value:
+      value: 0.1309
+      relation: equal
+  rests_on: text
+  locator:
+    section: Figure 1 legend
+    figure_or_table: Figure 1C
+    quote: Fourteen days later, there was no difference in the percentage of wild-type and DKK3−/− EGFP+ cells recovered from the HCmel12 tumor nodules (p = 0.1309).
+- claim_id: PMC4689786.c06
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000030772
+      label: Dkk3
+    detail: germline deletion in the mice the co-inoculated mesenchymal stem cells came from
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: percentage of CD29+CD44+ cells among tumour-associated mesenchymal stem cells
+    measures:
+      kind: cell_type
+      id: CL:0000134
+      label: mesenchymal stem cells
+  direction: 'null'
+  context_id: ctx_hcmel12_egfp
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mesenchymal stem cells
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e05
+  reported_stats:
+    p_value:
+      value: 0.1053
+      relation: equal
+  rests_on: text
+  locator:
+    section: Figure 1 legend
+    figure_or_table: Figure 1D
+    quote: (D) When identifying tumor-associated MSCs with mesenchymal stem cell marker in HCmel12 tumor, no change was observed on CD29+CD44+ population (p = 0.1053).
+- claim_id: PMC4689786.c07
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000030772
+      label: Dkk3
+    detail: germline deletion in the mice the co-inoculated mesenchymal stem cells came from
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: percentage of CD44+CD105+ cells among tumour-associated mesenchymal stem cells
+    measures:
+      kind: cell_type
+      id: CL:0000134
+      label: mesenchymal stem cells
+  direction: increase
+  context_id: ctx_hcmel12_egfp
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mesenchymal stem cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e05
+  reported_stats:
+    p_value:
+      value: 0.0014
+      relation: equal
+  rests_on: text
+  locator:
+    section: Figure 1 legend
+    figure_or_table: Figure 1D
+    quote: However, CD44+CD105+ cells were significantly increased in DKK3−/− MSCs (p = 0.0014).
+- claim_id: PMC4689786.c08
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000030772
+      label: Dkk3
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: adipogenic differentiation in vitro
+    measures:
+      kind: cell_type
+      id: CL:0000134
+      label: mesenchymal stem cells
+  direction: 'null'
+  context_id: ctx_msc_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mesenchymal stem cells
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: Moreover, DKK3−/− MSCs are as capable as WT MSCs for undergoing in vitro adipogenesis or osteogenesis (Figure 1E).
+- claim_id: PMC4689786.c09
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000030772
+      label: Dkk3
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: osteogenic differentiation in vitro
+    measures:
+      kind: cell_type
+      id: CL:0000134
+      label: mesenchymal stem cells
+  direction: 'null'
+  context_id: ctx_msc_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mesenchymal stem cells
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: Moreover, DKK3−/− MSCs are as capable as WT MSCs for undergoing in vitro adipogenesis or osteogenesis (Figure 1E).
+- claim_id: PMC4689786.c10
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: wild-type mesenchymal stem cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: percentage of tumour-infiltrating CD8+ T cells
+    measures:
+      kind: cell_type
+      id: CL:0000625
+      label: CD8-positive, alpha-beta T cell
+  direction: decrease
+  context_id: ctx_hcmel12_egfp
+  comparison:
+    type: two_group
+    comparator:
+      label: tumours inoculated without any mesenchymal stem cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e07
+  reported_stats:
+    p_value:
+      value: 0.0142
+      relation: equal
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: The percentage of CD8+ T cells among CD3+ EGFP+ cells was decreased in tumors containing WT MSCs in comparison with tumors inoculated without any MSCs (p = 0.0142).
+- claim_id: PMC4689786.c11
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000030772
+      label: Dkk3
+    detail: germline deletion in the mice the co-inoculated mesenchymal stem cells came from
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: percentage of tumour-infiltrating CD8+ T cells
+    measures:
+      kind: cell_type
+      id: CL:0000625
+      label: CD8-positive, alpha-beta T cell
+  direction: increase
+  context_id: ctx_hcmel12_egfp
+  comparison:
+    type: two_group
+    comparator:
+      label: tumours inoculated with wild-type mesenchymal stem cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e08
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: In contrast, tumor-infiltrating CD8+ T cells were significantly increased in tumors containing DKK3−/− MSCs in comparison to tumors inoculated with WT MSCs or tumors without any MSCs (p < 0.0001 and 0.0076) (Figure 2A).
+- claim_id: PMC4689786.c12
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: DKK3-deficient mesenchymal stem cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: percentage of tumour-infiltrating CD8+ T cells
+    measures:
+      kind: cell_type
+      id: CL:0000625
+      label: CD8-positive, alpha-beta T cell
+  direction: increase
+  context_id: ctx_hcmel12_egfp
+  comparison:
+    type: two_group
+    comparator:
+      label: tumours inoculated without any mesenchymal stem cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e08
+  reported_stats:
+    p_value:
+      value: 0.0076
+      relation: equal
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: In contrast, tumor-infiltrating CD8+ T cells were significantly increased in tumors containing DKK3−/− MSCs in comparison to tumors inoculated with WT MSCs or tumors without any MSCs (p < 0.0001 and 0.0076) (Figure 2A).
+- claim_id: PMC4689786.c13
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: wild-type mesenchymal stem cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: percentage of tumour-infiltrating CD11b+ cells
+    measures:
+      kind: cell_type
+      id: CL:0000763
+      label: myeloid cell
+  direction: increase
+  context_id: ctx_hcmel12_egfp
+  comparison:
+    type: two_group
+    comparator:
+      label: tumours inoculated without any mesenchymal stem cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e07
+  reported_stats:
+    p_value:
+      value: 0.0136
+      relation: equal
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Furthermore, a higher percentage of CD11b+ cells among EGFP+ cells was found in tumors with WT MSCs in comparison with tumors with DKK3−/− MSCs or without any MSCs (p < 0.0001 and p = 0.0136) (Figure 2B).
+- claim_id: PMC4689786.c14
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000030772
+      label: Dkk3
+    detail: germline deletion in the mice the co-inoculated mesenchymal stem cells came from
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: percentage of tumour-infiltrating CD11b+ cells
+    measures:
+      kind: cell_type
+      id: CL:0000763
+      label: myeloid cell
+  direction: decrease
+  context_id: ctx_hcmel12_egfp
+  comparison:
+    type: two_group
+    comparator:
+      label: tumours inoculated with wild-type mesenchymal stem cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e08
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Furthermore, a higher percentage of CD11b+ cells among EGFP+ cells was found in tumors with WT MSCs in comparison with tumors with DKK3−/− MSCs or without any MSCs (p < 0.0001 and p = 0.0136) (Figure 2B).
+- claim_id: PMC4689786.c15
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: DKK3-deficient mesenchymal stem cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: percentage of tumour-infiltrating CD11b+ cells
+    measures:
+      kind: cell_type
+      id: CL:0000763
+      label: myeloid cell
+  direction: decrease
+  context_id: ctx_hcmel12_egfp
+  comparison:
+    type: two_group
+    comparator:
+      label: tumours inoculated without any mesenchymal stem cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e08
+  reported_stats:
+    p_value:
+      value: 0.0141
+      relation: equal
+  rests_on: text
+  locator:
+    section: Figure 2 legend
+    figure_or_table: Figure 2B
+    quote: (B) A higher percentage of CD11b+ cells was found in wild-type MSCs-associated tumors in comparison with the tumor only group (p = 0.0136), whereas tumor-infiltrating CD11b+ cells were significantly decreased in tumors containing DKK3−/− MSCs in comparison with tumors containing wild-type MSCs (p < 0.0001) and in comparison with HCmel12 tumors without any MSC (p = 0.0141).
+- claim_id: PMC4689786.c16
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000030772
+      label: Dkk3
+    detail: germline deletion in the mice the co-inoculated mesenchymal stem cells came from
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: percentage of F4/80hi CD206hi M2-type macrophages among CD11b+ cells
+    measures:
+      kind: cell_type
+      id: CL:0000235
+      label: macrophage
+  direction: decrease
+  context_id: ctx_hcmel12_egfp
+  comparison:
+    type: two_group
+    comparator:
+      label: tumours inoculated with wild-type mesenchymal stem cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e08
+  reported_stats:
+    p_value:
+      value: 0.0033
+      relation: equal
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: F4/80hiCD206hi M2-type macrophages were significantly expanded among CD11b+ cells in tumors with WT MSCs in comparison with tumors with DKK3−/− MSCs or without any MSCs (p = 0.0033 and p < 0.0001) (Figure 2C).
+- claim_id: PMC4689786.c17
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: wild-type mesenchymal stem cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: percentage of F4/80hi CD206hi M2-type macrophages among CD11b+ cells
+    measures:
+      kind: cell_type
+      id: CL:0000235
+      label: macrophage
+  direction: increase
+  context_id: ctx_hcmel12_egfp
+  comparison:
+    type: two_group
+    comparator:
+      label: tumours inoculated without any mesenchymal stem cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e07
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: F4/80hiCD206hi M2-type macrophages were significantly expanded among CD11b+ cells in tumors with WT MSCs in comparison with tumors with DKK3−/− MSCs or without any MSCs (p = 0.0033 and p < 0.0001) (Figure 2C).
+- claim_id: PMC4689786.c18
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: DKK3-deficient mesenchymal stem cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: percentage of F4/80hi CD206hi M2-type macrophages among CD11b+ cells
+    measures:
+      kind: cell_type
+      id: CL:0000235
+      label: macrophage
+  direction: increase
+  context_id: ctx_hcmel12_egfp
+  comparison:
+    type: two_group
+    comparator:
+      label: tumours inoculated without any mesenchymal stem cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e08
+  reported_stats:
+    p_value:
+      value: 0.0025
+      relation: equal
+  rests_on: text
+  locator:
+    section: Figure 2 legend
+    figure_or_table: Figure 2C
+    quote: The level of M2-type macrophages remained higher in tumors containing DKK3−/− MSCs in comparison with tumors without any MSC (p = 0.0025).
+- claim_id: PMC4689786.c19
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: wild-type mesenchymal stem cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: RMA-mOVA tumour growth
+  direction: increase
+  context_id: ctx_rma_b6
+  comparison:
+    type: two_group
+    comparator:
+      label: tumours inoculated without any mesenchymal stem cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e09
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: text
+  locator:
+    section: Figure 3 legend
+    figure_or_table: Figure 3B
+    quote: When inoculating 4 × 105 RMA-mOVA tumor cells, which did not express autologous DKK3 (A), along with equal cell number of MSCs, (B) tumors with wild-type DKK3-competent MSCs (○, n = 6) kept significant growth without rejection in comparison with tumors containing DKK3-deficient MSCs (■, n = 6) or without any MSC (●, n = 6) (p < 0.0001 or p < 0.0001).
+- claim_id: PMC4689786.c20
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000030772
+      label: Dkk3
+    detail: germline deletion in the mice the co-inoculated mesenchymal stem cells came from
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: RMA-mOVA tumour growth
+  direction: decrease
+  context_id: ctx_rma_b6
+  comparison:
+    type: two_group
+    comparator:
+      label: tumours inoculated with wild-type mesenchymal stem cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e10
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: text
+  locator:
+    section: Figure 3 legend
+    figure_or_table: Figure 3B
+    quote: When inoculating 4 × 105 RMA-mOVA tumor cells, which did not express autologous DKK3 (A), along with equal cell number of MSCs, (B) tumors with wild-type DKK3-competent MSCs (○, n = 6) kept significant growth without rejection in comparison with tumors containing DKK3-deficient MSCs (■, n = 6) or without any MSC (●, n = 6) (p < 0.0001 or p < 0.0001).
+- claim_id: PMC4689786.c21
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: DKK3-deficient mesenchymal stem cells
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: RMA-mOVA tumour growth
+  direction: 'null'
+  context_id: ctx_rma_b6
+  comparison:
+    type: two_group
+    comparator:
+      label: tumours inoculated without any mesenchymal stem cells
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e10
+  reported_stats:
+    p_value:
+      value: 0.8516
+      relation: equal
+  rests_on: text
+  locator:
+    section: Figure 3 legend
+    figure_or_table: Figure 3B
+    quote: No difference in tumor growth could be distinguished between tumors with DKK3−/− MSCs and tumors without any MSC (p = 0.8516).
+- claim_id: PMC4689786.c22
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000030772
+      label: Dkk3
+    detail: germline deletion in the mice the co-inoculated mesenchymal stem cells came from
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: percentage of tumour-infiltrating CD8+ T cells
+    measures:
+      kind: cell_type
+      id: CL:0000625
+      label: CD8-positive, alpha-beta T cell
+  direction: increase
+  context_id: ctx_rma_egfp
+  comparison:
+    type: two_group
+    comparator:
+      label: tumours inoculated with wild-type mesenchymal stem cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e12
+  reported_stats:
+    p_value:
+      value: 0.0314
+      relation: equal
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: Furthermore, we observed that RMA-mOVA tumor-infiltrating CD8+ T cells were significantly increased in tumors containing DKK3−/− MSCs in comparison to tumors containing WT MSCs (p = 0.0314) (Figure 3C), as we had already shown for the HCmel12 tumors (Figure 2A).
+- claim_id: PMC4689786.c23
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: wild-type mesenchymal stem cells
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: percentage of tumour-infiltrating CD8+ T cells
+    measures:
+      kind: cell_type
+      id: CL:0000625
+      label: CD8-positive, alpha-beta T cell
+  direction: 'null'
+  context_id: ctx_rma_egfp
+  comparison:
+    type: two_group
+    comparator:
+      label: tumours inoculated without any mesenchymal stem cells
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e11
+  reported_stats:
+    p_value:
+      value: 0.119
+      relation: equal
+  rests_on: text
+  locator:
+    section: Figure 3 legend
+    figure_or_table: Figure 3C
+    quote: No difference was observed between tumors only and tumors containing either WT or DKK3−/− MSCs (p = 0.1190 or p = 0.8186).
+- claim_id: PMC4689786.c24
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: DKK3-deficient mesenchymal stem cells
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: percentage of tumour-infiltrating CD8+ T cells
+    measures:
+      kind: cell_type
+      id: CL:0000625
+      label: CD8-positive, alpha-beta T cell
+  direction: 'null'
+  context_id: ctx_rma_egfp
+  comparison:
+    type: two_group
+    comparator:
+      label: tumours inoculated without any mesenchymal stem cells
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e12
+  reported_stats:
+    p_value:
+      value: 0.8186
+      relation: equal
+  rests_on: text
+  locator:
+    section: Figure 3 legend
+    figure_or_table: Figure 3C
+    quote: No difference was observed between tumors only and tumors containing either WT or DKK3−/− MSCs (p = 0.1190 or p = 0.8186).
+- claim_id: PMC4689786.c25
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: wild-type mesenchymal stem cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: RMA-mOVA tumour growth
+  direction: increase
+  context_id: ctx_rma_dkk3host
+  comparison:
+    type: two_group
+    comparator:
+      label: tumours inoculated without any mesenchymal stem cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e13
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  notes: Host mice lacked DKK3, so the only source of DKK3 was the co-inoculated mesenchymal stem cells.
+  rests_on: text
+  locator:
+    section: Figure 3 legend
+    figure_or_table: Figure 3D
+    quote: (D) In DKK3−/− mice, growth of RMA-mOVA tumors was only observed when tumor cells were co-injected with DKK3-competent MSCs (○, n = 6), which was in contrast to tumors inoculated with DKK3-deficient MSCs (■, n = 6) or without any MSC (●, n = 6) (p < 0.0001 or p < 0.0001).
+- claim_id: PMC4689786.c26
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000030772
+      label: Dkk3
+    detail: germline deletion in the mice the co-inoculated mesenchymal stem cells came from
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: RMA-mOVA tumour growth
+  direction: decrease
+  context_id: ctx_rma_dkk3host
+  comparison:
+    type: two_group
+    comparator:
+      label: tumours inoculated with wild-type mesenchymal stem cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e14
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  rests_on: text
+  locator:
+    section: Figure 3 legend
+    figure_or_table: Figure 3D
+    quote: (D) In DKK3−/− mice, growth of RMA-mOVA tumors was only observed when tumor cells were co-injected with DKK3-competent MSCs (○, n = 6), which was in contrast to tumors inoculated with DKK3-deficient MSCs (■, n = 6) or without any MSC (●, n = 6) (p < 0.0001 or p < 0.0001).
+- claim_id: PMC4689786.c27
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: DKK3-deficient mesenchymal stem cells
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: RMA-mOVA tumour growth
+  direction: 'null'
+  context_id: ctx_rma_dkk3host
+  comparison:
+    type: two_group
+    comparator:
+      label: tumours inoculated without any mesenchymal stem cells
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC4689786.e14
+  reported_stats:
+    p_value:
+      value: 0.4166
+      relation: equal
+  rests_on: text
+  locator:
+    section: Figure 3 legend
+    figure_or_table: Figure 3D
+    quote: No difference in tumor growth was observed between tumors harboring DKK3−/− MSCs and tumors without any MSC (p = 0.4166).
