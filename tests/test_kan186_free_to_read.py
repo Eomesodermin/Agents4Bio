@@ -315,8 +315,8 @@ def test_a_models_disease_quote_in_a_free_to_read_entry_is_refused(tmp_path) -> 
         _with_model_quote(docs)
 
     assert _refusals(tmp_path, edit) == [
-        "model m_fixture: the paper is free_to_read_no_reuse, which does not permit reuse, so models_disease, which "
-        "stores a quote, must be empty"
+        "model m_fixture: the paper is free_to_read_no_reuse, which does not permit reuse, so models_disease must not "
+        "hold a quote; store sentence_sha256 and short_anchor instead"
     ]
 
 
@@ -326,8 +326,10 @@ def test_a_discrepancy_statement_quoted_from_the_text_of_a_free_to_read_paper_is
         _with_discrepancy(docs)
 
     assert _refusals(tmp_path, edit) == [
-        "discrepancy d01: the paper is free_to_read_no_reuse, which does not permit reuse, so a statement quoted from "
-        "its text cannot be stored"
+        "discrepancy d01: the paper is free_to_read_no_reuse, which does not permit reuse, so a statement from the "
+        "paper's text must not hold a quote; store sentence_sha256 and short_anchor instead",
+        "discrepancy d01: the paper is free_to_read_no_reuse, which does not permit reuse, so a statement from the "
+        "paper's text must not hold a quote; store sentence_sha256 and short_anchor instead",
     ]
 
 
@@ -618,7 +620,7 @@ def test_invisible_format_chars_caught_by_word_runs_and_refused_at_format(tmp_pa
 def test_eight_words_of_the_paper_and_words_in_another_order_pass(tmp_path) -> None:
     def edit(docs: dict[str, Any]) -> None:
         _hashed(docs)
-        words = RUN.split()
+        words = DISEASE_SENTENCE.split()
         _claim(docs, "K152.c01")["notes"] = " ".join(words[:8]) + " FAKE " + " ".join(words[8:])
         _claim(docs, "K152.c02")["notes"] = " ".join(reversed(words))
 

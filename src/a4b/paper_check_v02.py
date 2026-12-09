@@ -30,7 +30,7 @@ import yaml
 from a4b.charset import ESCAPED_WHITESPACE, is_forbidden_char
 from a4b.grounding import (
     LOCATOR_ANCHOR_WORDS, MAX_ANCHOR_WORDS, check_closed_access_grounding, check_quote_grounding,
-    covers_consecutive_words, normalize_text, sentence_locator, sentence_sha256, word_runs,
+    covered_passage_sources, normalize_text, sentence_locator, sentence_sha256, word_runs,
 )
 from a4b.normaliser import VERSIONS
 from a4b.yaml_bounds import MAX_INT_TEXT, AliasUsed, BoundedSafeLoader, IntTooLong, YamlTooDeep
@@ -322,39 +322,113 @@ def _structure_problems(claims: list[dict[str, Any]], access_status: str) -> tup
     return problems, counts
 
 
+def _empty_fingerprint_problems(entry: dict[str, Any]) -> list[str]:
+    problems: list[str] = []
+    for disc in entry["claims"].get("discrepancies") or []:
+        for statement in disc["statements"]:
+            if statement.get("sentence_sha256") == EMPTY_SENTENCE_SHA256:
+                problems.append(
+                    f"discrepancy {disc['discrepancy_id']}: sentence_sha256 is the fingerprint of an empty sentence"
+                )
+    for model in entry["experiments"].get("models") or []:
+        for disease in model["models_disease"]:
+            if disease.get("sentence_sha256") == EMPTY_SENTENCE_SHA256:
+                problems.append(
+                    f"model {model['model_id']}: models_disease sentence_sha256 is the fingerprint of an empty sentence"
+                )
+    return problems
+
+
+def _check_no_reuse_anchor(
+    where: str,
+    sha: Any,
+    anchor: Any,
+    why: str,
+    anchors: dict[str, str],
+    problems: list[str],
+    *,
+    shared_noun: str = "entries",
+    require_fingerprint: bool = False,
+) -> None:
+    if require_fingerprint and not (isinstance(sha, str) and sha.strip() and isinstance(anchor, str) and anchor.strip()):
+        problems.append(f"{where}: {why} it must store sentence_sha256 and short_anchor")
+        return
+    words = normalize_text(anchor or "").lower()
+    if len((anchor or "").split()) > MAX_ANCHOR_WORDS:
+        problems.append(f"{where}: {why} short_anchor holds at most {MAX_ANCHOR_WORDS} words")
+    if anchor is not None and not sha:
+        problems.append(f"{where}: {why} a short_anchor is stored only beside a sentence_sha256")
+    elif sha and anchors.setdefault(sha, words) != words:
+        problems.append(
+            f"{where}: {why} {shared_noun} that share sentence_sha256 {sha[:12]}... share one short_anchor"
+        )
+
+
 def _no_reuse_problems(entry: dict[str, Any]) -> list[str]:
-    """The paper's own words held anywhere but a claim's locator.quote, in an entry whose paper does not permit
-    reuse: a short_anchor that is longer than MAX_ANCHOR_WORDS words, has no sentence_sha256 or is one of several for
-    one sentence_sha256, a models_disease quote, and a discrepancy statement quoted from the paper's text."""
+    """The paper's own words held anywhere in an entry whose paper does not permit reuse: a short_anchor that is
+    longer than MAX_ANCHOR_WORDS words, has no sentence_sha256 or is one of several for one sentence_sha256, or a
+    quote in models_disease or a discrepancy statement from the paper's text."""
     status = entry["paper"]["access_status"]
     why = f"the paper is {status}, which does not permit reuse, so"
     problems: list[str] = []
     anchors: dict[str, str] = {}
     for claim in entry["claims"]["claims"]:
-        sha, anchor = claim["locator"].get("sentence_sha256"), claim["locator"].get("short_anchor")
-        words = normalize_text(anchor or "").lower()
-        if len((claim["locator"].get("short_anchor") or "").split()) > MAX_ANCHOR_WORDS:
-            problems.append(f"{claim['claim_id']}: {why} short_anchor holds at most {MAX_ANCHOR_WORDS} words")
-        if anchor is not None and not sha:
-            problems.append(f"{claim['claim_id']}: {why} a short_anchor is stored only beside a sentence_sha256")
-        elif sha and anchors.setdefault(sha, words) != words:
-            problems.append(
-                f"{claim['claim_id']}: {why} claims that share sentence_sha256 {sha[:12]}... share one short_anchor"
-            )
+        _check_no_reuse_anchor(
+            claim["claim_id"],
+            claim["locator"].get("sentence_sha256"),
+            claim["locator"].get("short_anchor"),
+            why,
+            anchors,
+            problems,
+            shared_noun="claims",
+        )
     for disc in entry["claims"].get("discrepancies") or []:
-        if any("locator" in s and not s.get("read_from_figure") for s in disc["statements"]):
-            problems.append(
-                f"discrepancy {disc['discrepancy_id']}: {why} a statement quoted from its text cannot be stored"
+        where = f"discrepancy {disc['discrepancy_id']}"
+        for statement in disc["statements"]:
+            if "locator" not in statement or statement.get("read_from_figure"):
+                continue
+            has_quote = statement.get("quote") is not None
+            if has_quote:
+                problems.append(
+                    f"{where}: {why} a statement from the paper's text must not hold a quote; "
+                    "store sentence_sha256 and short_anchor instead"
+                )
+            _check_no_reuse_anchor(
+                where,
+                statement.get("sentence_sha256"),
+                statement.get("short_anchor"),
+                why,
+                anchors,
+                problems,
+                require_fingerprint=not has_quote,
             )
     if entry["claims"].get("citations"):
         problems.append(f"citations: {why} citations, which may hold copied text, must be empty")
     for model in entry["experiments"].get("models") or []:
-        if model["models_disease"]:
-            problems.append(f"model {model['model_id']}: {why} models_disease, which stores a quote, must be empty")
+        where = f"model {model['model_id']}"
+        for disease in model["models_disease"]:
+            has_quote = disease.get("quote") is not None
+            if has_quote:
+                problems.append(
+                    f"{where}: {why} models_disease must not hold a quote; "
+                    "store sentence_sha256 and short_anchor instead"
+                )
+            _check_no_reuse_anchor(
+                where,
+                disease.get("sentence_sha256"),
+                disease.get("short_anchor"),
+                why,
+                anchors,
+                problems,
+                require_fingerprint=not has_quote,
+            )
     return problems
 
 
-_ANCHOR_PATH = re.compile(r"claims\.yaml: \$\.claims\[\d+\]\.locator\.short_anchor")
+_ANCHOR_PATH = re.compile(
+    r"claims\.yaml: \$\.(?:claims\[\d+\]\.locator|discrepancies\[\d+\]\.statements\[\d+\])\.short_anchor"
+    r"|experiments\.yaml: \$\.models\[\d+\]\.models_disease\[\d+\]\.short_anchor"
+)
 
 
 def _joined_nested(items: list[Any]) -> Iterator[str]:
@@ -394,71 +468,120 @@ def _strings(value: Any, path: str) -> Iterator[tuple[str, str]]:
         yield path, value
 
 
+def _anchor_entries(entry: dict[str, Any]) -> dict[str, tuple[str | None, str]]:
+    out: dict[str, tuple[str | None, str]] = {}
+    for i, claim in enumerate(entry["claims"].get("claims") or []):
+        loc = claim.get("locator") or {}
+        if isinstance(loc.get("short_anchor"), str):
+            out[f"claims.yaml: $.claims[{i}].locator.short_anchor"] = (loc.get("sentence_sha256"), loc["short_anchor"])
+    for i, disc in enumerate(entry["claims"].get("discrepancies") or []):
+        for j, st in enumerate(disc.get("statements") or []):
+            if isinstance(st.get("short_anchor"), str):
+                out[f"claims.yaml: $.discrepancies[{i}].statements[{j}].short_anchor"] = (
+                    st.get("sentence_sha256"),
+                    st["short_anchor"],
+                )
+    for i, model in enumerate(entry["experiments"].get("models") or []):
+        for j, disease in enumerate(model.get("models_disease") or []):
+            if isinstance(disease.get("short_anchor"), str):
+                out[f"experiments.yaml: $.models[{i}].models_disease[{j}].short_anchor"] = (
+                    disease.get("sentence_sha256"),
+                    disease["short_anchor"],
+                )
+    return out
+
+
 def _copied_text_problems(entry: dict[str, Any], text: str) -> list[str]:
     """Every string anywhere in an entry whose paper does not permit reuse that holds more consecutive words of the
     paper's text than a short_anchor may. The paper's title is left out."""
     n = MAX_ANCHOR_WORDS + 1
-    paper_runs = word_runs(text, n, paper=True)
-    problems = [
-        f"{path}: the paper is {entry['paper']['access_status']}, which does not permit reuse, so no field holds {n} "
-        "or more consecutive words of its text; write this in your own words"
-        for name, doc in entry.items()
-        for path, value in _strings(doc, f"{name}.yaml: $")
-        if path != "paper.yaml: $.title" and word_runs(value, n) & paper_runs
-    ]
-    if problems:
-        return list(dict.fromkeys(problems))
     status = entry["paper"]["access_status"]
+    paper_runs = word_runs(text, n, paper=True)
     all_strings = [
         (path, value)
         for name, doc in entry.items()
         for path, value in _strings(doc, f"{name}.yaml: $")
         if path != "paper.yaml: $.title"
     ]
-    anchor_runs = {
-        run
-        for path, value in all_strings
-        if _ANCHOR_PATH.fullmatch(path)
-        for run in word_runs(value, LOCATOR_ANCHOR_WORDS)
-    }
-    other_runs = {
-        run
-        for path, value in all_strings
-        if not _ANCHOR_PATH.fullmatch(path)
-        for run in word_runs(value, LOCATOR_ANCHOR_WORDS)
-    }
-    if covers_consecutive_words(text, anchor_runs, LOCATOR_ANCHOR_WORDS, n):
+    problems: list[str] = []
+    for path, value in all_strings:
+        if word_runs(value, n) & paper_runs:
+            guidance = "shorten short_anchor" if _ANCHOR_PATH.fullmatch(path) else "write this in your own words"
+            problems.append(
+                f"{path}: the paper is {status}, which does not permit reuse, so no field holds {n} "
+                f"or more consecutive words of its text; {guidance}"
+            )
+    if problems:
+        return list(dict.fromkeys(problems))
+    anchor_map = _anchor_entries(entry)
+    anchors: list[tuple[str, str | None, str]] = []
+    other_fields: list[tuple[str, str]] = []
+    for path, value in all_strings:
+        if _ANCHOR_PATH.fullmatch(path):
+            sha, expected = anchor_map.get(path, (None, None))
+            if expected is not None and value == expected:
+                anchor_map.pop(path)
+                anchors.append((path, sha, value))
+        else:
+            other_fields.append((path, value))
+    for paths in covered_passage_sources(text, anchors, other_fields, LOCATOR_ANCHOR_WORDS, n):
+        files = sorted({p.split(":", 1)[0] for p in paths})
+        where = ", ".join(files) if files else "entry"
+        has_anchor = any(_ANCHOR_PATH.fullmatch(p) for p in paths)
+        has_other = any(not _ANCHOR_PATH.fullmatch(p) for p in paths)
+        if has_anchor and not has_other:
+            problems.append(
+                f"{where}: the paper is {status}, which does not permit reuse, so combined short_anchor values "
+                f"cannot cover {n} or more consecutive words of its text; use shorter non-overlapping anchors"
+            )
+        elif has_anchor:
+            problems.append(
+                f"{where}: the paper is {status}, which does not permit reuse, so combined fields and short_anchor "
+                f"values cannot cover {n} or more consecutive words of its text; shorten or reword the non-anchor fields"
+            )
+        else:
+            problems.append(
+                f"{where}: the paper is {status}, which does not permit reuse, so combined fields cannot hold {n} "
+                "or more consecutive words of its text; write this in your own words"
+            )
+    return list(dict.fromkeys(problems))
+
+
+def _check_grounding(
+    where: str,
+    item: dict[str, Any],
+    text: str,
+    problems: list[str],
+    *,
+    quote_kind: str = "quote",
+    sha_kind: str = "",
+) -> None:
+    quote, sha = item.get("quote"), item.get("sentence_sha256")
+    if quote and not check_quote_grounding(quote, text):
+        problems.append(f"{where}: {quote_kind} not found in the paper: {quote[:70]!r}")
+    if sha and not check_closed_access_grounding(sha, item.get("short_anchor"), text):
+        prefix = f"{sha_kind} " if sha_kind else ""
         problems.append(
-            f"claims.yaml: the paper is {status}, which does not permit reuse, so combined short_anchor values "
-            f"cannot cover {n} or more consecutive words of its text; write this in your own words"
+            f"{where}: no sentence in the paper matches {prefix}sentence_sha256 {sha[:12]}... and its short_anchor"
         )
-    if covers_consecutive_words(text, other_runs, LOCATOR_ANCHOR_WORDS, n):
-        problems.append(
-            f"entry: the paper is {status}, which does not permit reuse, so combined fields cannot hold {n} "
-            "or more consecutive words of its text; write this in your own words"
-        )
-    return problems
 
 
 def _quote_problems(entry: dict[str, Any], text: str) -> list[str]:
     problems: list[str] = []
     for claim in entry["claims"]["claims"]:
-        locator = claim["locator"]
-        quote, sha = locator.get("quote"), locator.get("sentence_sha256")
-        if quote and not check_quote_grounding(quote, text):
-            problems.append(f"{claim['claim_id']}: quote not found in the paper: {quote[:70]!r}")
-        if sha and not check_closed_access_grounding(sha, locator.get("short_anchor"), text):
-            problems.append(f"{claim['claim_id']}: no sentence in the paper matches sentence_sha256 {sha[:12]}... and its short_anchor")
+        _check_grounding(claim["claim_id"], claim["locator"], text, problems)
     for disc in entry["claims"].get("discrepancies") or []:
+        where = f"discrepancy {disc['discrepancy_id']}"
         for statement in disc["statements"]:
-            if statement.get("read_from_figure"):
+            if statement.get("read_from_figure") or "locator" not in statement:
                 continue
-            if "locator" in statement and not check_quote_grounding(statement["quote"], text):
-                problems.append(f"discrepancy {disc['discrepancy_id']}: statement quote not found in the paper: {statement['quote'][:70]!r}")
+            _check_grounding(where, statement, text, problems, quote_kind="statement quote")
     for model in entry["experiments"].get("models") or []:
+        where = f"model {model['model_id']}"
         for disease in model["models_disease"]:
-            if not check_quote_grounding(disease["quote"], text):
-                problems.append(f"model {model['model_id']}: models_disease quote not found in the paper: {disease['quote'][:70]!r}")
+            _check_grounding(
+                where, disease, text, problems, quote_kind="models_disease quote", sha_kind="models_disease"
+            )
     return problems
 
 
@@ -645,6 +768,7 @@ def check_entry(
     if format_problems:
         return out
     problems, out["counts"] = _structure_problems(entry["claims"]["claims"], entry["paper"]["access_status"])
+    problems += _empty_fingerprint_problems(entry)
     if entry["paper"]["access_status"] != OPEN_ACCESS:
         problems += _no_reuse_problems(entry)
     for problem in problems:

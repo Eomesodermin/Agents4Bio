@@ -276,7 +276,7 @@ The files keep the field name `predicate`. "Relationship" is the word this note 
 - **`rests_on`** is required on every claim: `text`, `figure` or `both`.
 - **`verification_status`** has the values the plan names: `unverified`, `machine_verified`, `reader_verified`, `disputed`. In a contributor's file it is absent or `unverified`. The system sets the others in the compiled map.
 - **`supported_by_claims`** is the list an interpretation claim must carry: the IDs of result claims in the same entry. It is not allowed on other claim types.
-- **A model** has a `model_id`, a `taxon`, a list of `perturbations` (which may be empty, for a graft of patient cells), a `delivery`, and `models_disease`: a list, which may be empty, of `{disease, quote}` with the disease a participant of kind `disease`. A context's `model_id` is optional. A patient sample has none.
+- **A model** has a `model_id`, a `taxon`, a list of `perturbations` (which may be empty, for a graft of patient cells), a `delivery`, and `models_disease`: a list, which may be empty, of `{disease, quote}` (or `{disease, sentence_sha256, short_anchor}` on non-reuse entries; see `docs/SCHEMA_V0_3.md`) with the disease a participant of kind `disease`. A context's `model_id` is optional. A patient sample has none.
 - **`delivery`** has a `mode`: `germline`, `conditional`, `site_delivered`, `systemic`, `in_culture`, `not_stated`. It may also have a `site` (a list of anatomy participants) and a `driver` (`{label, cell_type}`, with `cell_type` a list). It sits on the model. An experiment's `variable` is a perturbation, and carries a `delivery` only when no model covers it.
 - **A context** has a `taxon`, `anatomy` and `cell_type` as lists of participants, an optional `cell_line` (one participant), and an optional `host_taxon`.
 - **A paper's `kind`** is `research`, `review`, `meta_analysis`, `method_or_resource` or `case_report`. A research entry needs at least one claim. A review entry must have none.
@@ -319,7 +319,7 @@ models:
     taxon: NCBITaxon:10090
     perturbations: [{action: knockout, entity: {kind: gene, id: ENSMUSG00000002496, label: Tsc2}}]
     delivery: {mode: site_delivered, site: [{kind: anatomy, id: UBERON:0004922, label: postnatal subventricular zone}]}
-    models_disease: [{disease: {kind: disease, id: MONDO:0001734, label: tuberous sclerosis}, quote: "…a model of TSC hamartomas…"}]
+    models_disease: [{disease: {kind: disease, id: MONDO:0001734, label: tuberous sclerosis}, quote: "…a model of TSC hamartomas…"}]  # or {sentence_sha256, short_anchor} on non-reuse entries
   - model_id: m_nestin_cre
     taxon: NCBITaxon:10090
     perturbations: [{action: knockout, entity: {kind: gene, id: ENSMUSG00000002496, label: Tsc2}}]

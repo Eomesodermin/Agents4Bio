@@ -1981,7 +1981,7 @@
       }
     },
     "discrepancy_statement": {
-      "description": "One of the two statements, word for word, with where it came from: a locator in the paper, or a repository, accession and field.",
+      "description": "One of the two statements, word for word (or by sentence_sha256 and short_anchor on non-reuse papers), with where it came from: a locator in the paper, or a repository, accession and field.",
       "type": "object",
       "if": {
         "required": [
@@ -2019,33 +2019,94 @@
       },
       "else": {
         "required": [
-          "quote",
           "locator"
         ],
         "additionalProperties": false,
-        "if": {
-          "required": [
-            "read_from_figure"
-          ],
-          "properties": {
-            "read_from_figure": {
-              "const": true
-            }
-          }
+        "dependentRequired": {
+          "short_anchor": [
+            "sentence_sha256"
+          ]
         },
-        "then": {
-          "properties": {
-            "locator": {
+        "allOf": [
+          {
+            "if": {
               "required": [
-                "figure_or_table"
+                "read_from_figure"
               ],
-              "x-reason": "a statement read from a figure names the figure or table panel in locator.figure_or_table"
+              "properties": {
+                "read_from_figure": {
+                  "const": true
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "quote"
+              ],
+              "allOf": [
+                {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "sentence_sha256"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "short_anchor"
+                        ]
+                      }
+                    ]
+                  },
+                  "x-reason": "a statement read from a figure is described in quote, not by sentence_sha256 or short_anchor"
+                }
+              ],
+              "properties": {
+                "locator": {
+                  "required": [
+                    "figure_or_table"
+                  ],
+                  "x-reason": "a statement read from a figure names the figure or table panel in locator.figure_or_table"
+                }
+              }
+            },
+            "else": {
+              "if": {
+                "required": [
+                  "sentence_sha256"
+                ]
+              },
+              "then": {
+                "required": [
+                  "short_anchor"
+                ]
+              },
+              "else": {
+                "required": [
+                  "quote"
+                ]
+              }
             }
           }
-        },
+        ],
         "properties": {
           "quote": {
             "$ref": "#/$defs/words"
+          },
+          "sentence_sha256": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "\\S",
+            "x-reason": "this field holds words, not only spaces or line breaks"
+          },
+          "short_anchor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "pattern": "\\S",
+            "x-reason": "this field holds words, not only spaces or line breaks"
           },
           "read_from_figure": {
             "description": "true when the statement describes what a figure image shows and so cannot be quoted from the paper's text. It is then not matched against the text.",

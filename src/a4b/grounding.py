@@ -129,6 +129,128 @@ def covers_consecutive_words(paper_text: str, runs: set[tuple[str, ...]], min_ru
     return False
 
 
+def _block_sentences(block: str) -> list[tuple[str, list[str]]]:
+    norm = normalize_text(block)
+    if not norm:
+        return []
+    out: list[tuple[str, list[str]]] = []
+    for sent in re.split(r"(?<=[.!?])\s+", norm):
+        tokens = _tokens(sent)
+        if tokens:
+            out.append((sent, tokens))
+    return out
+
+
+def covered_passage_sources(
+    paper_text: str,
+    anchors: list[tuple[str, str | None, str]],
+    other_fields: list[tuple[str, str]],
+    min_run: int,
+    target: int,
+) -> list[set[str]]:
+    """Return field-path sets for any non-heading block streak of `target`+ covered tokens.
+
+    Pools anchors (including those shorter than `min_run`) and `other_fields` (`min_run`-word runs) together.
+    Streaks covered solely by honest `sentence_locator` prefixes across at most two adjacent sentences pass.
+    """
+    sha_to_expected: dict[str, list[str]] = {}
+    for block in _blocks(paper_text):
+        for sent, _ in _block_sentences(block):
+            sha = sentence_sha256(sent)
+            if sha not in sha_to_expected:
+                sha_to_expected[sha] = _tokens(" ".join(sent.split()[:LOCATOR_ANCHOR_WORDS]))
+
+    other_run_map: dict[tuple[str, ...], set[str]] = {}
+    for path, value in other_fields:
+        for run in word_runs(value, min_run):
+            other_run_map.setdefault(run, set()).add(path)
+
+    honest_anchors: list[tuple[str, str, list[str]]] = []
+    non_honest_run_map: dict[tuple[str, ...], set[str]] = {}
+    short_non_honest_anchors: list[tuple[str, str, list[str]]] = []
+    for path, sha, anchor_text in anchors:
+        a_tokens = _tokens(anchor_text)
+        if not a_tokens:
+            continue
+        if sha and sha in sha_to_expected and a_tokens == sha_to_expected[sha]:
+            honest_anchors.append((path, sha, a_tokens))
+        elif len(a_tokens) >= min_run:
+            for run in word_runs(anchor_text, min_run):
+                non_honest_run_map.setdefault(run, set()).add(path)
+        elif sha:
+            short_non_honest_anchors.append((path, sha, a_tokens))
+
+    if not (other_run_map or honest_anchors or non_honest_run_map or short_non_honest_anchors):
+        return []
+
+    violations: list[set[str]] = []
+    for block in _blocks(paper_text):
+        if block.startswith("#"):
+            continue
+        sents = _block_sentences(block)
+        if not sents:
+            continue
+        words: list[str] = []
+        word_sent_id: list[int] = []
+        sent_spans: list[tuple[int, int, str, list[str]]] = []
+        for s_idx, (sent, s_tokens) in enumerate(sents):
+            s_start = len(words)
+            words.extend(s_tokens)
+            word_sent_id.extend([s_idx] * len(s_tokens))
+            sent_spans.append((s_start, len(s_tokens), sentence_sha256(sent), s_tokens))
+        total = len(words)
+        if total < target:
+            continue
+
+        honest_sources: list[set[str]] = [set() for _ in range(total)]
+        non_honest_sources: list[set[str]] = [set() for _ in range(total)]
+
+        for i in range(total - min_run + 1):
+            w_tuple = tuple(words[i : i + min_run])
+            if w_tuple in other_run_map:
+                srcs = other_run_map[w_tuple]
+                for j in range(i, i + min_run):
+                    non_honest_sources[j].update(srcs)
+            if w_tuple in non_honest_run_map:
+                srcs = non_honest_run_map[w_tuple]
+                for j in range(i, i + min_run):
+                    non_honest_sources[j].update(srcs)
+
+        for s_start, s_len, s_sha, s_tokens in sent_spans:
+            for path, sha, a_tokens in honest_anchors:
+                if sha == s_sha:
+                    for j in range(s_start, min(s_start + len(a_tokens), s_start + s_len)):
+                        honest_sources[j].add(path)
+            for path, sha, a_tokens in short_non_honest_anchors:
+                if sha == s_sha:
+                    k = len(a_tokens)
+                    for off in range(s_len - k + 1):
+                        if s_tokens[off : off + k] == a_tokens:
+                            for j in range(s_start + off, s_start + off + k):
+                                non_honest_sources[j].add(path)
+
+        i = 0
+        while i < total:
+            if not (honest_sources[i] or non_honest_sources[i]):
+                i += 1
+                continue
+            start = i
+            while i < total and (honest_sources[i] or non_honest_sources[i]):
+                i += 1
+            end = i
+            if end - start < target:
+                continue
+            has_non_honest = any(non_honest_sources[j] for j in range(start, end))
+            n_sents = len({word_sent_id[j] for j in range(start, end)})
+            if has_non_honest or n_sents > 2:
+                paths: set[str] = set()
+                for j in range(start, end):
+                    paths.update(honest_sources[j])
+                    paths.update(non_honest_sources[j])
+                violations.append(paths)
+    return violations
+
+
 def sentence_locator(sentence: str, paper_text: str) -> dict[str, str] | None:
     """The sentence_sha256 and short_anchor of `sentence` when it is one sentence of the text, else None."""
     sha = sentence_sha256(sentence)

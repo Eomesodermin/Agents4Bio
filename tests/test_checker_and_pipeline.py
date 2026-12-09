@@ -22,6 +22,7 @@ from a4b.compiler import classify_model_comparison, compile_map, render_question
 from a4b.grounding import check_stat_consistency, sentence_sha256
 from a4b.models import _run_panel_model, run_dataset_models
 from a4b.paper_check_v02 import check_entry as check_v02_entry
+from a4b.registry import find_repo_root
 from a4b.verify import generate_verification_pack, score_verification_submission
 
 
@@ -234,12 +235,74 @@ def test_4_numerical_fidelity_and_statistical_null_calibration() -> None:
         assert -1.45 <= gdf15_beta <= -0.80, f"Gdf15 m1 log2FC={gdf15_beta:.3f} missed encoded -1.10!"
         assert abs(alb_beta) < 0.20 and alb_q > 0.30, f"Flat Alb had spurious effect={alb_beta:.3f}, q={alb_q:.3f}!"
 
-        # Test compilation & Fos generic-responder flagging when empirical prior is high
-        compile_map(vdir, db_file, repo_root=REPO_ROOT, include_examples=True, prior_overrides={"ENSMUSG00000021250": 0.48})
+        # Compile strictly against DEMO_ROOT so contributor papers (e.g. claiming Fos) cannot leak into demo checks.
+        assert find_repo_root(DEMO_ROOT) == DEMO_ROOT
+        summary = compile_map(
+            vdir,
+            db_file,
+            repo_root=DEMO_ROOT,
+            include_examples=False,
+            prior_overrides={"ENSMUSG00000021250": 0.48},
+        )
+        assert summary["n_papers"] == 1
         view_txt = render_question_view(db_file)
         assert "Alb " not in view_txt, "Flat Alb must NOT appear in unmentioned hits!"
         assert "Slc7a5" in view_txt and "UNMENTIONED_IN_SOURCE_PAPER" in view_txt
         assert "Fos" in view_txt and "GENERIC_RESPONDER_FLAGGED" in view_txt
+
+        # Regression: an outer papers/ entry claiming Fos (ENSMUSG00000021250) stays isolated from DEMO_ROOT compile.
+        iso_repo = Path(tmp) / "iso_repo"
+        iso_examples = iso_repo / "examples"
+        iso_repo.mkdir()
+        iso_examples.mkdir()
+        for shared_dir in ("concepts", "registry", "schema", "signatures"):
+            (iso_repo / shared_dir).symlink_to(REPO_ROOT / shared_dir, target_is_directory=True)
+            (iso_examples / shared_dir).symlink_to(REPO_ROOT / shared_dir, target_is_directory=True)
+        for demo_dir in ("datasets", "papers"):
+            (iso_examples / demo_dir).symlink_to(DEMO_ROOT / demo_dir, target_is_directory=True)
+
+        fos_paper = iso_repo / "papers" / "PMC9999" / "PMC9999999"
+        shutil.copytree(DEMO_ROOT / "papers" / "PMC_DEMO" / "PMC0000001", fos_paper)
+        pdoc = yaml.safe_load((fos_paper / "paper.yaml").read_text(encoding="utf-8"))
+        pdoc["paper_id"] = "PMC9999999"
+        pdoc["pmcid"] = "PMC9999999"
+        (fos_paper / "paper.yaml").write_text(yaml.safe_dump(pdoc, sort_keys=False), encoding="utf-8")
+        edoc = yaml.safe_load((fos_paper / "experiments.yaml").read_text(encoding="utf-8"))
+        edoc["paper_id"] = "PMC9999999"
+        (fos_paper / "experiments.yaml").write_text(yaml.safe_dump(edoc, sort_keys=False), encoding="utf-8")
+        cdoc = yaml.safe_load((fos_paper / "claims.yaml").read_text(encoding="utf-8"))
+        cdoc["paper_id"] = "PMC9999999"
+        cdoc["claims"] = [
+            {
+                **cdoc["claims"][0],
+                "claim_id": "c01",
+                "object": {"kind": "rna", "id": "ENSMUSG00000021250", "label": "Fos"},
+            }
+        ]
+        (fos_paper / "claims.yaml").write_text(yaml.safe_dump(cdoc, sort_keys=False), encoding="utf-8")
+        (fos_paper / "links.yaml").unlink(missing_ok=True)
+
+        iso_db = Path(tmp) / "iso.sqlite"
+        iso_summary = compile_map(
+            vdir,
+            iso_db,
+            repo_root=iso_examples,
+            include_examples=False,
+            prior_overrides={"ENSMUSG00000021250": 0.48},
+        )
+        assert iso_summary["n_papers"] == 1
+        assert "Fos" in render_question_view(iso_db) and "GENERIC_RESPONDER_FLAGGED" in render_question_view(iso_db)
+
+        leaky_db = Path(tmp) / "leaky.sqlite"
+        leaky_summary = compile_map(
+            vdir,
+            leaky_db,
+            repo_root=iso_repo,
+            include_examples=True,
+            prior_overrides={"ENSMUSG00000021250": 0.48},
+        )
+        assert leaky_summary["n_papers"] == 2
+        assert "GENERIC_RESPONDER_FLAGGED" not in render_question_view(leaky_db)
 
     # 4B: Monte Carlo Null Calibration under Strong Inter-Gene Correlation (rho = 0.65)!
     # Under naive per-gene Stouffer z-aggregation, rho=0.65 inflates alpha=0.05 Type-I error to ~28%!

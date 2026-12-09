@@ -268,10 +268,29 @@
           "items": {
             "type": "object",
             "required": [
-              "disease",
-              "quote"
+              "disease"
             ],
             "additionalProperties": false,
+            "dependentRequired": {
+              "short_anchor": [
+                "sentence_sha256"
+              ]
+            },
+            "if": {
+              "required": [
+                "sentence_sha256"
+              ]
+            },
+            "then": {
+              "required": [
+                "short_anchor"
+              ]
+            },
+            "else": {
+              "required": [
+                "quote"
+              ]
+            },
             "properties": {
               "disease": {
                 "$ref": "#/$defs/disease_participant",
@@ -282,6 +301,22 @@
                 "minLength": 1,
                 "maxLength": 4000,
                 "description": "The authors' sentence presenting this system as a model of the disease."
+              },
+              "sentence_sha256": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "\\S",
+                "x-reason": "this field holds words, not only spaces or line breaks",
+                "description": "SHA-256 of the normalized sentence presenting this system as a model of the disease (for non-reuse entries)."
+              },
+              "short_anchor": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500,
+                "pattern": "\\S",
+                "x-reason": "this field holds words, not only spaces or line breaks",
+                "description": "Short anchor of at most eight words from that sentence, stored beside sentence_sha256."
               }
             }
           }

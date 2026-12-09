@@ -40,7 +40,7 @@ A model is a system the paper uses to stand for something. It has these fields, 
 - `taxon`: any NCBI Taxonomy identifier, whether or not the registry knows the species.
 - `perturbations`: the changes that define the model. Empty for a graft of patient cells.
 - `delivery`: how the perturbations were delivered.
-- `models_disease`: the diseases the authors present the system as a model of. Each is a `disease` participant with the authors' sentence that says so (`quote`). Empty when the authors make no such statement, and in an entry whose `access_status` is not `open_access_reuse`, which may not store the sentence.
+- `models_disease`: the diseases the authors present the system as a model of. Each is a `disease` participant with the authors' sentence that says so: `quote` on an `open_access_reuse` entry (`CC0` or `CC BY`), or `sentence_sha256` and `short_anchor` (at most eight words, no `quote`) on a `free_to_read_no_reuse` or `closed_access` entry. Empty when the authors make no such statement.
 
 ### Delivery
 
@@ -357,7 +357,7 @@ reported_stats:
 - A claim that rests on `figure` or `both` names its panel or table in `figure_or_table`.
 - An entry whose `access_status` is `open_access_reuse` may store a `quote`, and the quote must be found in the paper.
 - An entry with any other `access_status` stores no `quote`. It stores the `sentence_sha256` of the sentence and a `short_anchor` of at most eight words, and the anchor is stored only beside the hash.
-- An entry with any other `access_status` stores no discrepancy statement quoted from the paper's text, no `citations` and no `models_disease` entries.
+- On an entry whose `access_status` is not `open_access_reuse`, `models_disease` items and discrepancy statements from the paper's text also store `sentence_sha256` and `short_anchor` (at most eight words) in place of `quote`; `citations` must be empty.
 - `citations` is refused in every entry, since only a review holds citations and `a4b check-paper` does not accept a review.
 
 ### Conclusions
@@ -370,10 +370,10 @@ A conclusion the authors draw from their results is a claim of type `interpretat
 
 - `discrepancy_id`, unique within the file.
 - `kind`: `within_paper` when two places in the paper disagree, and `paper_vs_repository` when the paper and a repository record disagree.
-- `statements`: exactly two, and not the same statement twice. Each has the words as written (`quote`) and where they came from. A statement from the paper has a `locator` (`section`, and optionally `figure_or_table`). A statement from a repository has `repository`, `accession` and `field`. A `within_paper` discrepancy has two statements from the paper. A `paper_vs_repository` discrepancy has one from the paper and one from a repository, in either order. A statement from the paper that says what a figure image shows, and so cannot be quoted from the paper's text, carries `read_from_figure: true`. Its `quote` is a description of the panel in the contributor's words, its locator names the panel in `figure_or_table`, and it is not expected to match the paper's text. When a sentence and a panel disagree on the direction or the significance of a result, the claim follows the sentence on direction, and on significance unless the panel prints a p value for the result, which then decides (rule 22). The `rests_on` follows rule 27. The panel's reading is such a statement (rule 26). A fixture statement of this kind is `{quote: bars higher in group A, locator: {section: Results, figure_or_table: "Figure 3C"}, read_from_figure: true}`.
+- `statements`: exactly two, and not the same statement twice. Each gives what the source states and where it came from. A statement from the paper's text has `quote` (accepted on `open_access_reuse` entries, which also accept `sentence_sha256` and `short_anchor`) or `sentence_sha256` and `short_anchor` (required on `free_to_read_no_reuse` and `closed_access` entries), together with a `locator` (`section`, and optionally `figure_or_table`). A statement from a repository has `quote`, `repository`, `accession` and `field`. A `within_paper` discrepancy has two statements from the paper. A `paper_vs_repository` discrepancy has one from the paper and one from a repository, in either order. A statement from the paper that says what a figure image shows, and so cannot be quoted from the paper's text, carries `read_from_figure: true`. Its `quote` is a description of the panel in the contributor's words, its locator names the panel in `figure_or_table`, and it is not expected to match the paper's text. When a sentence and a panel disagree on the direction or the significance of a result, the claim follows the sentence on direction, and on significance unless the panel prints a p value for the result, which then decides (rule 22). The `rests_on` follows rule 27. The panel's reading is such a statement (rule 26). A fixture statement of this kind is `{quote: bars higher in group A, locator: {section: Results, figure_or_table: "Figure 3C"}, read_from_figure: true}`.
 - `claim_ids`: the claims the disagreement touches, each a claim in the same file and each named once. The list may be empty, because a discrepancy can concern something no claim was entered for, such as the number of samples.
 
-`discrepancy_id`, each `quote`, and a statement's `locator.section` and `locator.figure_or_table` are never empty or only spaces and line breaks. An entry whose `access_status` is not `open_access_reuse` holds no statement quoted from the paper's text (one with a `locator` and without `read_from_figure: true`).
+`discrepancy_id`, each `quote`, `sentence_sha256`, `short_anchor`, and a statement's `locator.section` and `locator.figure_or_table` are never empty or only spaces and line breaks. An entry whose `access_status` is not `open_access_reuse` stores no `quote` on a statement from the paper's text (one with a `locator` and without `read_from_figure: true`): it stores `sentence_sha256` and `short_anchor` (at most eight words, obtained with `a4b sentence-locator`), and keeps `quote` only on `read_from_figure: true` statements (in the contributor's words) and `repository` statements.
 
 A discrepancy has no field for a verdict, and any key not named here is refused. It says that two statements differ, not which is right.
 
@@ -503,7 +503,7 @@ The schema files enforce the fields, the fixed lists, the identifier pattern of 
 
 - no `review` and no entry with zero claims;
 - the `locator` rules under "Locator", and quotes found in the paper;
-- `models_disease` quotes and discrepancy statements quoted from the paper found in the paper, and none stored when `access_status` is not `open_access_reuse`;
+- `models_disease` and paper-text discrepancy statements grounded in the paper (`quote` on `open_access_reuse` entries, or `sentence_sha256` and `short_anchor` with no `quote` when `access_status` is not `open_access_reuse`);
 - `schema_version: "0.3"` in every file.
 
 Only `validate_entry` and `validate_entry_docs` run all of the format checks. `validate` on one file runs the checks that need only that file, and the registry check only when given a registry.

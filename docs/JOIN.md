@@ -218,10 +218,12 @@ The core entry is three files, each starting with `schema_version: "0.3"`, plus 
     individual/sample-level human data in any entry or dataset link.
 - claims.yaml holds the claims. A claim that rests on text has a locator whose quote is the sentence the claim comes
   from, copied exactly from the text the check reads (the PMC mirror text, or Europe PMC's for a paper the mirror lacks).
-- A free_to_read_no_reuse entry stores no sentence of the paper. Each claim's locator carries, in place of quote, the
-  sentence_sha256 and short_anchor that `a4b sentence-locator PMC<id> < <file>` prints for the sentence in that file
+- A free_to_read_no_reuse entry stores no sentence of the paper. Each claim's locator, each `models_disease` item, and
+  each paper-text discrepancy statement (without `read_from_figure: true`) carries, in place of `quote`, the
+  `sentence_sha256` and `short_anchor` that `a4b sentence-locator PMC<id> < <file>` prints for the sentence in that file
   (keep the file outside the repository). The command fails when the words are not one whole sentence of the text as
-  the check splits it. models_disease stays empty, and a discrepancy statement is not quoted from the paper's text.
+  the check splits it. Discrepancy statements with `read_from_figure: true` or from a repository keep `quote` in your own
+  words or from the repository record.
   Write every other field (notes, descriptions, labels) in your own words: the check refuses any field that holds
   nine or more consecutive words of the paper, and more than one short_anchor for one sentence.
 

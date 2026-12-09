@@ -448,9 +448,9 @@ def test_claims_map_short_circuit_and_schema_defs_cache(reg: Registry) -> None:
 def test_export_site_data_stored_papers_zero_exclusions(tmp_path: Path, views: Path, reg: Registry) -> None:
     # Contributors add papers through the gate, so the expected counts come from the folder, not fixed numbers.
     stored = sorted((REPO_ROOT / "papers").glob("*/*/paper.yaml"))
-    n_claims = sum(
-        len(yaml.safe_load((p.parent / "claims.yaml").read_text(encoding="utf-8"))["claims"]) for p in stored
-    )
+    claim_lists = [yaml.safe_load((p.parent / "claims.yaml").read_text(encoding="utf-8"))["claims"] for p in stored]
+    n_claims = sum(len(cs) for cs in claim_lists)
+    n_bio_claims = sum(1 for cs in claim_lists for c in cs if not schema_v02.is_method_performance_claim(c))
     assert len(stored) >= 17
 
     out_dir = tmp_path / "export_stored"
@@ -462,7 +462,24 @@ def test_export_site_data_stored_papers_zero_exclusions(tmp_path: Path, views: P
     assert summary["counts"] == {"excluded_entries": 0, "legacy_entries_excluded": 0}
     assert summary["points"]["papers"] == len(stored)
     assert summary["points"]["claims"] == n_claims
-    assert summary["claims_map"]["claims"] == n_claims
+    assert summary["claims_map"]["claims"] == n_bio_claims
     assert 0 < summary["claims_map"]["nodes"]
-    assert 0 < summary["claims_map"]["links"] <= n_claims
-    assert elapsed < 30.0
+    assert 0 < summary["claims_map"]["links"] <= n_bio_claims
+    assert elapsed < max(30.0, 0.03 * n_claims)
+
+
+def test_export_site_data_excludes_method_performance_from_claims_map(tmp_path: Path, views: Path, reg: Registry) -> None:
+    fixture_papers = REPO_ROOT / "tests" / "fixtures" / "format_versions" / "0.3" / "papers"
+    claim_lists = [
+        yaml.safe_load((p.parent / "claims.yaml").read_text(encoding="utf-8"))["claims"]
+        for p in sorted(fixture_papers.glob("*/*/paper.yaml"))
+    ]
+    n_claims = sum(len(cs) for cs in claim_lists)
+    n_bio_claims = sum(1 for cs in claim_lists for c in cs if not schema_v02.is_method_performance_claim(c))
+    assert n_claims > n_bio_claims > 0
+
+    summary = site.export_site_data([DISEASE], fixture_papers, views, tmp_path / "export_v03", reg=reg)
+    assert summary["excluded_entries"] == []
+    assert summary["points"]["claims"] == n_claims
+    assert summary["claims_map"]["claims"] == n_bio_claims
+    assert 0 < summary["claims_map"]["links"] <= n_bio_claims

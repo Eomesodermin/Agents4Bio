@@ -828,8 +828,8 @@ def test_a_quote_on_a_paper_that_does_not_permit_reuse_is_refused(status: str, t
         "store sentence_sha256 and short_anchor instead"
     )
     assert quoted[4] == (
-        f"QUOTE   model m_fixture: the paper is {status}, which does not permit reuse, so models_disease, which stores "
-        "a quote, must be empty"
+        f"QUOTE   model m_fixture: the paper is {status}, which does not permit reuse, so models_disease must not "
+        "hold a quote; store sentence_sha256 and short_anchor instead"
     )
     assert lines[-1] == "RESULT: refused (5 problem(s))"
 
@@ -860,8 +860,8 @@ def test_a_disease_model_quote_is_still_checked_for_a_paper_that_does_not_permit
     assert main([str(make_entry(tmp_path, edit)), "--text", str(text_file)]) == 1
     lines = _lines(capsys)
     assert lines[0] == (
-        "QUOTE   model m_fixture: the paper is closed_access, which does not permit reuse, so models_disease, which "
-        "stores a quote, must be empty"
+        "QUOTE   model m_fixture: the paper is closed_access, which does not permit reuse, so models_disease must not "
+        "hold a quote; store sentence_sha256 and short_anchor instead"
     )
     assert "models_disease quote not found" in lines[1]
 
