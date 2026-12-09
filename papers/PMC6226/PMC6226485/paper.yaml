@@ -1,0 +1,17 @@
+schema_version: "0.3"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC6226485"
+kind: research
+pmid: "30413689"
+pmcid: "PMC6226485"
+doi: "10.1038/s41467-018-07207-9"
+title: "MAIT cells contribute to protection against lethal influenza infection in vivo"
+year: 2018
+journal: "Nature communications"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5.5"
