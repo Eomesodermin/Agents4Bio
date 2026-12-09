@@ -1,0 +1,695 @@
+schema_version: '0.3'
+paper_id: PMC7463539
+claims:
+- claim_id: PMC7463539.c01
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+    dose:
+      value: 10
+      unit: mg/kg
+    detail: unfractionated heparin under the skin every second day for 14 days, from
+      one day after the tumour cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: number of lung surface metastases counted in one mouse
+  direction: decrease
+  context_id: ctx_lung_c57
+  comparison:
+    type: two_group
+    comparator:
+      label: tumour-bearing C57BL/6 mice given saline on the same schedule
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  magnitude: a quarter fewer visible lung metastases than in the saline arm
+  backed_by:
+  - PMC7463539.e01
+  reported_stats:
+    percent_reduction: 25
+    stars: 1
+    threshold_p: 0.05
+    read_from_figure: true
+  rests_on: both
+  notes: The panel carries one star over the heparin bar and the legend gives an unpaired
+    t-test with a threshold of 0.05; no exact p value is printed, and the drop of
+    a quarter comes from the sentence.
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: Heparin-treated mice showed a 25% reduction in the number of visible metastases
+      (Figure 1A).
+- claim_id: PMC7463539.c02
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+    dose:
+      value: 10
+      unit: mg/kg
+    detail: unfractionated heparin under the skin every second day on the schedule
+      of Figure 1A
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of lung surface metastases counted in one mouse
+  direction: 'null'
+  context_id: ctx_lung_rag_wtnk
+  comparison:
+    type: two_group
+    comparator:
+      label: lymphocyte-deficient recipients given wild-type NK cells and saline
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7463539.e02
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: both
+  notes: The sentence states one null over both arms of the panel; it is entered once
+    for each arm because the two arms differ in the NK cells the recipients were given.
+    Neither pair of bars carries a star.
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: However, we failed to observe any differences on lung metastases regarding
+      heparin treatment at the endpoint, suggesting that the interaction of NKp46
+      with heparin was not the responsible factor for reducing metastasis in this
+      model.
+- claim_id: PMC7463539.c03
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+    dose:
+      value: 10
+      unit: mg/kg
+    detail: unfractionated heparin under the skin every second day on the schedule
+      of Figure 1A
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of lung surface metastases counted in one mouse
+  direction: 'null'
+  context_id: ctx_lung_rag_ncr1nk
+  comparison:
+    type: two_group
+    comparator:
+      label: lymphocyte-deficient recipients given NKp46-deficient NK cells and saline
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7463539.e03
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: both
+  notes: The companion of the claim on the wild-type arm; the authors state the null
+    once for the whole panel, and neither pair of bars carries a star.
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: However, we failed to observe any differences on lung metastases regarding
+      heparin treatment at the endpoint, suggesting that the interaction of NKp46
+      with heparin was not the responsible factor for reducing metastasis in this
+      model.
+- claim_id: PMC7463539.c04
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+    dose:
+      value: 100
+      unit: µg/mL
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of divisions completed by NK cells in culture
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: 'null'
+  context_id: ctx_mouse_nk
+  comparison:
+    type: time_course
+    comparator:
+      label: NK cells held with rIL-15 alone
+    time:
+      min: 0
+      max: 120
+      unit: hours
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        label: rIL-15
+      dose:
+        value: 50
+        unit: ng/mL
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7463539.e04
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: both
+  notes: The two curves of the panel lie on top of one another and carry no star;
+    the legend gives a two-way ANOVA with a threshold of 0.05. The cytokine was recombinant
+    human IL-15 added to mouse cells, so it is written without an identifier.
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: 'Interestingly, while heparin does not appear to affect NK cell division
+      rates (Figure 2A), using total cohort number analysis to estimate survival of
+      NK cells [31], we observed that heparin was able to enhance the survival of
+      NK cells in vitro (Figure 2B).'
+- claim_id: PMC7463539.c05
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+    dose:
+      value: 100
+      unit: µg/mL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: normalised total cohort number, the authors' estimate of how many NK cells
+      survive in culture
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: increase
+  context_id: ctx_mouse_nk
+  comparison:
+    type: time_course
+    comparator:
+      label: NK cells held with rIL-15 alone
+    time:
+      min: 0
+      max: 120
+      unit: hours
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        label: rIL-15
+      dose:
+        value: 50
+        unit: ng/mL
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7463539.e05
+  reported_stats:
+    stars: 1
+    threshold_p: 0.05
+    read_from_figure: true
+  rests_on: both
+  notes: Stars sit over the first two sampling points of the curve, around one and
+    two days of culture; the later points carry none, and no exact p value is printed.
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: 'Interestingly, while heparin does not appear to affect NK cell division
+      rates (Figure 2A), using total cohort number analysis to estimate survival of
+      NK cells [31], we observed that heparin was able to enhance the survival of
+      NK cells in vitro (Figure 2B).'
+- claim_id: PMC7463539.c06
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+    dose:
+      label: 10 or 100 µg/mL
+    time:
+      value: 24
+      unit: hours
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: percentage of melanoma target cells killed in a four-hour co-culture
+    measures:
+      kind: cell_line
+      label: B16-F10
+  direction: 'null'
+  context_id: ctx_mouse_nk_b16
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells pre-treated with rIL-15 alone
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        label: rIL-15
+      dose:
+        value: 20
+        unit: ng/mL
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7463539.e06
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: both
+  notes: One null over both heparin concentrations and all three effector-to-target
+    ratios, as the authors state it; no point in the panel is starred, and the legend
+    gives a two-way ANOVA.
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: No difference in NK cell killing capacity was observed when treated with
+      heparin across different NK:target cell ratios (Figure 3A,B), suggesting that
+      heparin has no potential for stimulating NK cell cytotoxicity in this system.
+- claim_id: PMC7463539.c07
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+    dose:
+      label: 10 or 100 µg/mL
+    time:
+      value: 24
+      unit: hours
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: percentage of leukaemia target cells killed in a four-hour co-culture
+    measures:
+      kind: cell_line
+      label: YAC-1
+  direction: 'null'
+  context_id: ctx_mouse_nk_yac
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells pre-treated with rIL-15 alone
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        label: rIL-15
+      dose:
+        value: 20
+        unit: ng/mL
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7463539.e07
+  rests_on: both
+  reported_stats:
+    threshold_p: 0.05
+  notes: The second target cell line of the same sentence; the panel is unstarred
+    across both heparin concentrations and the three effector-to-target ratios.
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: No difference in NK cell killing capacity was observed when treated with
+      heparin across different NK:target cell ratios (Figure 3A,B), suggesting that
+      heparin has no potential for stimulating NK cell cytotoxicity in this system.
+- claim_id: PMC7463539.c08
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+    dose:
+      label: 1 or 100 µg/mL
+    time:
+      value: 24
+      unit: hours
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: percentage of human melanoma target cells scored as dying or dead after
+      a four-hour co-culture
+    measures:
+      kind: cell_line
+      label: A375
+  direction: 'null'
+  context_id: ctx_human_nk_a375
+  comparison:
+    type: two_group
+    comparator:
+      label: human NK cells pre-treated with rIL-15 alone
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000164136
+        label: rIL-15
+      dose:
+        value: 50
+        unit: ng/mL
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7463539.e08
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: both
+  notes: Target cells counted as killed when they lost the tracking dye and took up
+    annexin V or propidium iodide; the three groups of the panel carry no star, and
+    the legend gives an unpaired t-test.
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: Human NK cells were also cultured in the presence of heparin, then co-cultured
+      with A375 human melanoma cells, and again, no difference in NK cell killing
+      capacity was observed (Figure 3C).
+- claim_id: PMC7463539.c09
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+    dose:
+      label: 1 or 100 µg/mL
+    time:
+      value: 24
+      unit: hours
+  predicate: no_effect_on
+  object:
+    kind: protein
+    id: ENSG00000111537
+    label: IFN-γ
+  direction: 'null'
+  context_id: ctx_human_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: human NK cells held with the two cytokines and no heparin
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000164136
+        label: rIL-15
+      dose:
+        value: 50
+        unit: ng/mL
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000150782
+        label: rIL-18
+      dose:
+        value: 50
+        unit: ng/mL
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7463539.e09
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: both
+  notes: One null over both heparin concentrations, as the authors state it; the left
+    half of the panel carries no star, and the amount released stays low in all three
+    groups there.
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: Heparin did not increase the production of IFN-γ by NK cells cultured with
+      rIL-15 and rIL-18.
+- claim_id: PMC7463539.c10
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+    dose:
+      value: 1
+      unit: µg/mL
+    time:
+      value: 24
+      unit: hours
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000111537
+    label: IFN-γ
+  direction: increase
+  context_id: ctx_human_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: human NK cells held with the three cytokines and no heparin
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000164136
+        label: rIL-15
+      dose:
+        value: 50
+        unit: ng/mL
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000150782
+        label: rIL-18
+      dose:
+        value: 50
+        unit: ng/mL
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: complex
+        label: rIL-12
+      dose:
+        value: 10
+        unit: pg/mL
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7463539.e09
+  reported_stats:
+    stars: 1
+    threshold_p: 0.05
+    read_from_figure: true
+  rests_on: both
+  notes: The sentence covers both heparin concentrations and the panel stars each
+    of them separately, so the two are entered as two claims. IL-12 is written as
+    a complex because the protein given is the two-chain cytokine. No exact p value
+    is printed.
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: However, in the presence of the stimulatory cytokine IL-12, which drives
+      production of IFN-γ and activation of NK cells [1], heparin significantly further
+      enhanced IFN-γ production by NK cells (Figure 4)
+- claim_id: PMC7463539.c11
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+    dose:
+      value: 100
+      unit: µg/mL
+    time:
+      value: 24
+      unit: hours
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000111537
+    label: IFN-γ
+  direction: increase
+  context_id: ctx_human_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: human NK cells held with the three cytokines and no heparin
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000164136
+        label: rIL-15
+      dose:
+        value: 50
+        unit: ng/mL
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000150782
+        label: rIL-18
+      dose:
+        value: 50
+        unit: ng/mL
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: complex
+        label: rIL-12
+      dose:
+        value: 10
+        unit: pg/mL
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7463539.e09
+  reported_stats:
+    stars: 1
+    threshold_p: 0.05
+    read_from_figure: true
+  rests_on: both
+  notes: The higher of the two heparin concentrations of the same sentence; its group
+    carries its own star in the right half of the panel, and the spread of the points
+    there is wide.
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: However, in the presence of the stimulatory cytokine IL-12, which drives
+      production of IFN-γ and activation of NK cells [1], heparin significantly further
+      enhanced IFN-γ production by NK cells (Figure 4)
+- claim_id: PMC7463539.c12
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+    dose:
+      value: 10
+      unit: mg/kg
+  predicate: no_effect_on
+  object:
+    kind: pathway_or_process
+    label: NK cell activation through NKp46 as the route by which heparin holds back
+      melanoma colonies in the lung
+  direction: 'null'
+  context_id: ctx_lung_rag_ncr1nk
+  comparison:
+    type: two_group
+    comparator:
+      label: lymphocyte-deficient recipients given NK cells and saline
+  significance: not_tested
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7463539.e01
+  - PMC7463539.e02
+  - PMC7463539.e03
+  supported_by_claims:
+  - PMC7463539.c01
+  - PMC7463539.c02
+  - PMC7463539.c03
+  rests_on: text
+  notes: The conclusion the authors draw from the three in vivo arms taken together,
+    namely that the drug still works on the tumour but not by waking the receptor
+    up. It is their reading of the comparison between the wild-type and the receptor-deficient
+    NK cell arms.
+  locator:
+    section: Discussion
+    quote: However, we failed to observe a direct association of heparin, NK cells,
+      and the activating receptor NKp46, reinforcing previous suggestions that the
+      antimetastatic effect is actually mediated by a direct effect of heparin over
+      the B16-F10 cells (as previously suggested by others [43,44,45]), rather than
+      a promotion of NK cell cytotoxicity.
+- claim_id: PMC7463539.c13
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+  predicate: no_effect_on
+  object:
+    kind: pathway_or_process
+    label: direct stimulation of the killing capacity of NK cells
+  direction: 'null'
+  context_id: ctx_mouse_nk_b16
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells held without heparin
+  significance: not_tested
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC7463539.e06
+  - PMC7463539.e07
+  - PMC7463539.e08
+  supported_by_claims:
+  - PMC7463539.c06
+  - PMC7463539.c07
+  - PMC7463539.c08
+  rests_on: text
+  notes: The authors' summary of the three co-culture panels, mouse and human together;
+    they word it as a suggestion rather than a settled result, and raise the possibility
+    that an endogenous ligand already occupies the binding sites.
+  locator:
+    section: Discussion
+    quote: Our results suggest that heparin is unlikely to be a direct stimulator of
+      human or murine NK cell killing capacity.
