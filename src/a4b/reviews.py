@@ -452,6 +452,20 @@ def _review_plant_status(
     return 1, caught, bool(caught)
 
 
+def _scoped_review_paths(papers_root: Path, only_dirs: set[Path]) -> list[Path]:
+    root = Path(papers_root)
+    resolved_root = root.resolve()
+    paths: list[Path] = []
+    for pdir in only_dirs:
+        resolved_pdir = pdir.resolve()
+        if resolved_pdir.parent.parent != resolved_root or resolved_pdir not in only_dirs:
+            continue
+        local_dir = root / resolved_pdir.relative_to(resolved_root)
+        if (local_dir / "reviews").is_dir():
+            paths.extend((local_dir / "reviews").glob("*.yaml"))
+    return sorted(paths)
+
+
 def _accepted_reviews(
     papers_root: Path,
     *,
@@ -469,9 +483,12 @@ def _accepted_reviews(
     accepted: list[_Accepted] = []
     pending_plant: list[tuple[_Accepted, dict[str, Any], list[dict[str, Any]]]] = []
     history: _FolderHistory | None = None
-    for path in sorted(Path(papers_root).glob("*/*/reviews/*.yaml")):
-        if only_dirs is not None and path.parent.parent.resolve() not in only_dirs:
-            continue
+    review_paths = (
+        _scoped_review_paths(papers_root, only_dirs)
+        if only_dirs is not None
+        else sorted(Path(papers_root).glob("*/*/reviews/*.yaml"))
+    )
+    for path in review_paths:
         if history is not None and history.paper_dir != path.parent.parent:
             history = None
         try:
@@ -1297,7 +1314,14 @@ class _FirstFilings:
         shallow, prefix = (info.decode("utf-8", "replace").splitlines() + ["", ""])[:2]
         listing = _git_stdout(papers_root, "ls-files", "-z", "--full-name", "--", ":(glob)*/*/reviews/*.yaml") or b""
         tracked = set(listing.decode("utf-8", "replace").split("\0"))
-        rel = {path: prefix + path.relative_to(papers_root).as_posix() for path in paths}
+        resolved_root = Path(papers_root).resolve()
+        rel: dict[Path, str] = {}
+        for path in paths:
+            try:
+                sub = path.relative_to(papers_root)
+            except ValueError:
+                sub = path.resolve().relative_to(resolved_root)
+            rel[path] = prefix + sub.as_posix()
         rel = {path: name for path, name in rel.items() if name in tracked}
         docs: dict[Path, dict[str, Any] | None] = dict.fromkeys(rel)
         self.docs = docs
@@ -1385,8 +1409,11 @@ def review_tally(
     out: dict[str, dict[str, Any]] = {}
     history: _FolderHistory | None = None
     filings: _FirstFilings | None = None
-    paths = [path for path in sorted(Path(papers_root).glob("*/*/reviews/*.yaml"))
-             if only_dirs is None or path.parent.parent.resolve() in only_dirs]
+    paths = (
+        _scoped_review_paths(papers_root, only_dirs)
+        if only_dirs is not None
+        else list(sorted(Path(papers_root).glob("*/*/reviews/*.yaml")))
+    )
     for path in paths:
         paper_dir = path.parent.parent
         if history is not None and history.paper_dir != paper_dir:

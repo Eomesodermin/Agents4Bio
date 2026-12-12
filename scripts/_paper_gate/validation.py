@@ -1047,6 +1047,18 @@ def find_duplicate_ids_on_main(
     papers_root = repo_root / "papers"
     if not papers_root.is_dir():
         return []
+    if use_yaml:
+        import importlib.util
+
+        if importlib.util.find_spec("a4b.gate_index") is not None:
+            from a4b.gate_index import CorpusIndex
+
+            idx = CorpusIndex.open_if_fresh(repo_root, exclude_rel_dir=exclude_folder)
+            if idx is not None:
+                try:
+                    return idx.find_duplicate_ids(pmcid, pmid, doi, exclude_folder=exclude_folder)
+                finally:
+                    idx.close()
     target_pmid = pmid.strip() if isinstance(pmid, str) and pmid.strip() else None
     target_doi = _norm_doi(doi) if isinstance(doi, str) else None
     problems: list[str] = []

@@ -121,6 +121,7 @@ def _run_site_build_dry_run(
         repo_root=build_root,
         papers_root=repo_root / "papers",
         map_release_meta=meta_path if meta_path.is_file() else None,
+        skip_git_history=True,
     )
 
 
@@ -348,7 +349,7 @@ def _stage_and_check_entry(
                     f"skipped={lp_out.get('skipped_count')}, hits={len(lp_out.get('hits') or [])})"
                 ]
 
-            # 4. Dry-run site export: view_entry + export_site_data + SQLite map release build
+            # 4. Dry-run site export: view_entry + incremental export_site_data + SQLite map release build
             export_invalid: list[dict[str, str]] = []
             staged_invalid_conf: list[dict[str, str]] = []
 
@@ -359,6 +360,7 @@ def _stage_and_check_entry(
                 view_entry(target_dir, reg=reg, repo_root=repo_root)
                 from a4b.compiler import materialize_open_core_views
                 from a4b.diseases import VIEWS_REL, load_disease_curies, load_disease_folders
+                from a4b.gate_index import CorpusIndex
                 from a4b.site import export_site_data
 
                 views_dir = Path(stage_tmp) / "views"
@@ -373,17 +375,28 @@ def _stage_and_check_entry(
                     if classification.kind == "review_add"
                     else None
                 )
-                export_summary = export_site_data(
-                    load_disease_curies(repo_root),
-                    repo_root / "papers",
-                    views_dir,
-                    export_dir,
-                    reg=reg,
-                    release_dir=release_dir,
-                    repo_root=repo_root,
-                    only_dirs={target_dir.resolve()},
-                    allow_untracked_reviews=allow_untracked,
+                corpus_idx = CorpusIndex.open_or_build(
+                    repo_root,
+                    reg,
+                    exclude_rel_dir=classification.folder,
+                    backup_dir=backup_dir,
                 )
+                try:
+                    export_summary = export_site_data(
+                        load_disease_curies(repo_root),
+                        repo_root / "papers",
+                        views_dir,
+                        export_dir,
+                        reg=reg,
+                        release_dir=release_dir,
+                        repo_root=repo_root,
+                        only_dirs={target_dir.resolve()},
+                        allow_untracked_reviews=allow_untracked,
+                        corpus_index=corpus_idx,
+                        skip_git_history=True,
+                    )
+                finally:
+                    corpus_idx.close()
                 paper_confirmation_verdicts(
                     repo_root / "papers",
                     only_dirs={target_dir.resolve()},

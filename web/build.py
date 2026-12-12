@@ -3218,6 +3218,8 @@ def _render_provenance_card(
 def _collect_cumulative_timeline(
     export: dict[str, Any],
     papers_root: Path | None,
+    *,
+    skip_git_history: bool = False,
 ) -> dict[str, Any]:
     """Compute cumulative papers & claims over time using one batched `git log` call (with deterministic fallback)."""
     papers = list(export.get("papers", []))
@@ -3228,7 +3230,7 @@ def _collect_cumulative_timeline(
     is_shallow = False
     git_available = False
 
-    if papers_root is not None and papers_root.is_dir() and not papers_root.is_symlink():
+    if not skip_git_history and papers_root is not None and papers_root.is_dir() and not papers_root.is_symlink():
         try:
             rev = subprocess.run(
                 ["git", "-C", str(papers_root), "rev-parse", "--show-toplevel", "--is-shallow-repository"],
@@ -7854,6 +7856,7 @@ def build_first_slice(
     in_progress_json: str | Path | None = None,
     map_release_meta: str | Path | None = None,
     papers_root: str | Path | None = None,
+    skip_git_history: bool = False,
     quests_path: str | Path | None = None,
 ) -> dict[str, Any]:
     """Validate `export_dir` + KAN-163 fixture and write the multi-page static site into `out_dir`."""
@@ -7873,7 +7876,9 @@ def build_first_slice(
             )
 
     export = load_checked_export(exp_path, root, claims_map_override=claims_map_override)
-    quests_doc = _resolve_quests_doc(export, root, quests_path=quests_path, papers_root=papers_root)
+    quests_doc = _resolve_quests_doc(
+        export, root, quests_path=quests_path, papers_root=None if skip_git_history else papers_root
+    )
     in_progress = _load_in_progress_doc(Path(in_progress_json)) if in_progress_json is not None else None
     release_meta = _load_map_release_meta(Path(map_release_meta)) if map_release_meta is not None else None
     load_validated_walkthrough(root)
@@ -7915,8 +7920,11 @@ def build_first_slice(
             for name, cnt in sorted(unlisted_models.items(), key=lambda kv: (-kv[1], kv[0]))
         )
         print(f"build_first_slice: unlisted provenance.model values ({len(unlisted_models)}): {summary}")
-    timeline = _collect_cumulative_timeline(export, resolved_papers_dir)
-    paper_timestamps, git_ts_available = _gamification.collect_paper_first_commit_timestamps(resolved_papers_dir)
+    timeline = _collect_cumulative_timeline(export, resolved_papers_dir, skip_git_history=skip_git_history)
+    if skip_git_history:
+        paper_timestamps, git_ts_available = {}, False
+    else:
+        paper_timestamps, git_ts_available = _gamification.collect_paper_first_commit_timestamps(resolved_papers_dir)
     fallback_ts = max(paper_timestamps.values()) if paper_timestamps else None
     ref_ts = _gamification.parse_built_at_epoch(stamp, fallback_ts=fallback_ts)
     rolling_windows = {

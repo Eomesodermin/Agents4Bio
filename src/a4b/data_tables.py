@@ -1580,7 +1580,17 @@ def contributor_agreement(papers_root: Path, *, only_dirs: set[Path] | None = No
     repro_schema = _load_data_schema("reproduction.schema.json")
     counts = {"agreed": "agreed", "disagreed": "disagreed", "upstream": "not_comparable", "input_differs": "not_comparable"}
     result: dict[int, dict[str, Any]] = {}
-    for data_path in sorted(Path(papers_root).glob("*/*/data.yaml")):
+    if only_dirs is not None:
+        resolved_root = Path(papers_root).resolve()
+        data_paths = sorted(
+            pdir / "data.yaml"
+            for pdir in only_dirs
+            if pdir.parent.parent.resolve() == resolved_root
+            and ((pdir / "data.yaml").exists() or (pdir / "data.yaml").is_symlink())
+        )
+    else:
+        data_paths = sorted(Path(papers_root).glob("*/*/data.yaml"))
+    for data_path in data_paths:
         pdir = data_path.parent
         if only_dirs is not None and pdir.resolve() not in only_dirs:
             continue

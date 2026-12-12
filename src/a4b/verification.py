@@ -529,7 +529,18 @@ def resolve_papers_verification_statuses(
 
     from a4b.schema_v02 import safe_yaml_load
 
-    for cpath in sorted(root_path.rglob("claims.yaml")):
+    resolved_root = root_path.resolve()
+    if only_dirs is not None:
+        claims_paths = sorted(
+            pdir / "claims.yaml"
+            for pdir in only_dirs
+            if pdir.resolve().is_relative_to(resolved_root)
+            and (pdir / "claims.yaml").is_file()
+            and not (pdir / "claims.yaml").is_symlink()
+        )
+    else:
+        claims_paths = sorted(root_path.rglob("claims.yaml"))
+    for cpath in claims_paths:
         if cpath.is_symlink() or not cpath.is_file():
             continue
         pdir = cpath.parent

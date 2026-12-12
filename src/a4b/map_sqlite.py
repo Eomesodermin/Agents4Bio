@@ -768,6 +768,7 @@ def build_map_sqlite_release(
     build_commit: str | None = None,
     github_repo: str = DEFAULT_GITHUB_REPO,
     release_tag: str = DEFAULT_RELEASE_TAG,
+    skip_git_history: bool = False,
 ) -> dict[str, Any]:
     """Compile open-licensed site export data into `a4b_map.sqlite` and release metadata."""
     exp_path = Path(export_dir)
@@ -866,7 +867,11 @@ def build_map_sqlite_release(
 
     stamp = _utc_timestamp_iso(built_at, root)
     commit = _resolve_build_commit(root, build_commit)
-    git_timestamps, _ = collect_paper_first_commit_timestamps(papers_root_path, include_bare_rel=True)
+    git_timestamps = (
+        {}
+        if skip_git_history
+        else collect_paper_first_commit_timestamps(papers_root_path, include_bare_rel=True)[0]
+    )
     paper_dir_rels: dict[str, str] = {}
     claim_feed_meta: dict[str, tuple[str | None, str | None, str | None]] = {}
     covered_claim_meta_pids: set[str] = set()

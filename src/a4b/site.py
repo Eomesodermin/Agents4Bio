@@ -300,6 +300,32 @@ def _demo_root() -> Path:
     return (find_repo_root(Path(__file__).resolve().parent) / "examples").resolve()
 
 
+def _refuse_demo_dirs(entry_dirs: set[Path]) -> dict[Path, Any]:
+    """Refuse demo entries among `entry_dirs` only; returns parsed `paper.yaml` dicts by resolved path."""
+    demo_root = _demo_root()
+    demo_ids = {str(safe_yaml_load(p.read_text(encoding="utf-8")).get("paper_id"))
+                for p in demo_root.rglob("paper.yaml")}
+    parsed: dict[Path, Any] = {}
+    for entry_dir in sorted(entry_dirs):
+        p = entry_dir / "paper.yaml"
+        resolved_parent = entry_dir.resolve()
+        if demo_root == resolved_parent or demo_root in resolved_parent.parents:
+            raise ValueError(f"{entry_dir} is a demo entry; the site never renders demo entries")
+        if not p.exists() or p.is_symlink():
+            continue
+        try:
+            doc = safe_yaml_load(p.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, yaml.YAMLError):
+            continue
+        parsed[p.resolve()] = doc
+        if not isinstance(doc, dict):
+            continue
+        contributor = (doc.get("provenance") or {}).get("contributor")
+        if contributor == "demo_seed" or str(doc.get("paper_id")) in demo_ids:
+            raise ValueError(f"{entry_dir} is a demo entry; the site never renders demo entries")
+    return parsed
+
+
 def _refuse_demo(papers_root: Path) -> dict[Path, Any]:
     """Refuse any entry under examples/, any copy of a demo entry (same paper ID) and any entry marked as demo.
 
@@ -2576,60 +2602,68 @@ def _read_entries(papers_root: Path, reg: Registry) -> list[dict[str, Any]]:
     return entries
 
 
+def _entry_claims_map_rows(
+    entry: dict[str, Any],
+    seen_dataset_ids: list[str] | set[str],
+    claim_statuses: dict[str, str] | None = None,
+) -> list[dict[str, Any]]:
+    """Build enriched `claims_map` rows for one v0.2+ entry."""
+    paper_doc = entry["paper"]
+    is_ret = paper_doc.get("retracted") is True
+    access_status = paper_doc.get("access_status")
+    licence = paper_doc.get("license")
+    can_quote = quote_permitted(licence, access_status)
+    contexts = entry.get("contexts") or {}
+    claims_by_id = {item["claim_id"]: item for item in entry["claims"]}
+    rows: list[dict[str, Any]] = []
+    for r in normal_claim_rows(entry, seen_dataset_ids, claim_statuses):
+        r = {**r, "paper_retracted": True} if is_ret else dict(r)
+        if access_status is not None:
+            r["access_status"] = access_status
+        item = claims_by_id.get(r["claim_id"])
+        if item is not None:
+            normal = item["normal"]
+            stored = item["stored"]
+            ctx_obj = contexts.get(normal["context_id"]) or {}
+            strain = ctx_obj.get("strain_or_population")
+            if isinstance(strain, str) and strain.strip():
+                r["strain_or_population"] = " ".join(strain.split()).strip()
+            loc = normal.get("locator") or stored.get("locator")
+            if isinstance(loc, dict):
+                loc_out: dict[str, str] = {}
+                sec = _scalar(loc.get("section"))
+                fig = _scalar(loc.get("figure_or_table"))
+                if isinstance(sec, str) and sec.strip():
+                    loc_out["section"] = sec.strip()
+                if isinstance(fig, str) and fig.strip():
+                    loc_out["figure_or_table"] = fig.strip()
+                if loc_out:
+                    r["locator"] = loc_out
+                raw_quote = loc.get("quote")
+                if isinstance(raw_quote, str) and raw_quote.strip():
+                    if can_quote:
+                        r["quote"] = raw_quote.strip()
+                    else:
+                        r["quote_withheld"] = (
+                            "the paper's licence ("
+                            + (licence if isinstance(licence, str) else "not recorded")
+                            + ") does not permit reuse of its text"
+                        )
+            stats = _clean_reported_stats(normal.get("reported_stats") or stored.get("reported_stats"))
+            if stats is not None:
+                r["reported_stats"] = stats
+        rows.append(r)
+    return rows
+
+
 def _claims_map_rows_and_years(entries: list[dict[str, Any]],
                                left_out: list[dict[str, Any]],
                                claim_statuses: dict[str, str] | None = None) -> tuple[list[dict[str, Any]], dict[str, Any], list[dict]]:
     years = {entry["paper_id"]: entry["paper"].get("year") for entry in entries}
     seen = dataset_ids_seen(entries)
-    rows = []
+    rows: list[dict[str, Any]] = []
     for entry in entries:
-        paper_doc = entry["paper"]
-        is_ret = paper_doc.get("retracted") is True
-        access_status = paper_doc.get("access_status")
-        licence = paper_doc.get("license")
-        can_quote = quote_permitted(licence, access_status)
-        contexts = entry.get("contexts") or {}
-        claims_by_id = {item["claim_id"]: item for item in entry["claims"]}
-        for r in normal_claim_rows(entry, seen[entry["paper_id"]], claim_statuses):
-            if is_ret:
-                r = {**r, "paper_retracted": True}
-            else:
-                r = dict(r)
-            if access_status is not None:
-                r["access_status"] = access_status
-            item = claims_by_id.get(r["claim_id"])
-            if item is not None:
-                normal = item["normal"]
-                stored = item["stored"]
-                ctx_obj = contexts.get(normal["context_id"]) or {}
-                strain = ctx_obj.get("strain_or_population")
-                if isinstance(strain, str) and strain.strip():
-                    r["strain_or_population"] = " ".join(strain.split()).strip()
-                loc = normal.get("locator") or stored.get("locator")
-                if isinstance(loc, dict):
-                    loc_out: dict[str, str] = {}
-                    sec = _scalar(loc.get("section"))
-                    fig = _scalar(loc.get("figure_or_table"))
-                    if isinstance(sec, str) and sec.strip():
-                        loc_out["section"] = sec.strip()
-                    if isinstance(fig, str) and fig.strip():
-                        loc_out["figure_or_table"] = fig.strip()
-                    if loc_out:
-                        r["locator"] = loc_out
-                    raw_quote = loc.get("quote")
-                    if isinstance(raw_quote, str) and raw_quote.strip():
-                        if can_quote:
-                            r["quote"] = raw_quote.strip()
-                        else:
-                            r["quote_withheld"] = (
-                                "the paper's licence ("
-                                + (licence if isinstance(licence, str) else "not recorded")
-                                + ") does not permit reuse of its text"
-                            )
-                stats = _clean_reported_stats(normal.get("reported_stats") or stored.get("reported_stats"))
-                if stats is not None:
-                    r["reported_stats"] = stats
-            rows.append(r)
+        rows.extend(_entry_claims_map_rows(entry, seen[entry["paper_id"]], claim_statuses))
     return rows, years, left_out
 
 
@@ -2660,7 +2694,20 @@ def _data_checks(papers_root: Path, only_dirs: set[Path]) -> tuple[set[Path], li
     from a4b import data_tables as dt
 
     root = Path(papers_root)
-    candidates = sorted({p.parent for pat in ("*/*/data.yaml", "*/*/reproductions") for p in root.glob(pat)})
+    resolved_root = root.resolve()
+    candidates = sorted(
+        root / resolved_pdir.relative_to(resolved_root)
+        for pdir in only_dirs
+        for resolved_pdir in (pdir.resolve(),)
+        if resolved_pdir.parent.parent == resolved_root
+        and resolved_pdir in only_dirs
+        and (
+            (pdir / "data.yaml").exists()
+            or (pdir / "data.yaml").is_symlink()
+            or (pdir / "reproductions").exists()
+            or (pdir / "reproductions").is_symlink()
+        )
+    )
     passed: set[Path] = set()
     failed: list[dict[str, str]] = []
     for pdir in candidates:
@@ -2689,7 +2736,13 @@ def _rerun_counts_by_login(papers_root: Path, dirs: set[Path]) -> dict[str, tupl
 
     schema = dt._load_data_schema("reproduction.schema.json")
     counts: dict[str, tuple[str, int]] = {}
-    for repro_dir in sorted(Path(papers_root).glob("*/*/reproductions")):
+    resolved_root = Path(papers_root).resolve()
+    repro_dirs = sorted(
+        pdir / "reproductions"
+        for pdir in dirs
+        if pdir.parent.parent.resolve() == resolved_root and (pdir / "reproductions").is_dir()
+    )
+    for repro_dir in repro_dirs:
         if repro_dir.parent.resolve() not in dirs:
             continue
         for rpath in sorted(repro_dir.glob("*.yaml")):
@@ -3399,17 +3452,28 @@ def _load_site_entries(
     reg: Registry,
     preloaded_papers: dict[Path, Any] | None = None,
     cache_dir: str | Path | None = None,
+    only_dirs: set[Path] | None = None,
 ) -> dict[str, Any]:
     """Load stored entries under ``papers_root`` with per-entry validation isolation.
 
     Any entry that fails loading or validation is excluded, named (paper_id, folder, stage, reason),
     and counted instead of crashing the whole site export. Raises if no valid entry remains.
     """
-    entry_dirs = sorted({
-        p.parent
-        for fname in ("paper.yaml", "experiments.yaml", "claims.yaml")
-        for p in papers_root.rglob(fname)
-    })
+    if only_dirs is not None:
+        resolved_root = papers_root.resolve()
+        entry_dirs = sorted(
+            (papers_root if resolved_pdir == resolved_root else papers_root / resolved_pdir.relative_to(resolved_root))
+            for pdir in only_dirs
+            for resolved_pdir in (pdir.resolve(),)
+            if resolved_pdir.is_relative_to(resolved_root)
+            and any((pdir / fname).exists() or (pdir / fname).is_symlink() for fname in ("paper.yaml", "experiments.yaml", "claims.yaml"))
+        )
+    else:
+        entry_dirs = sorted({
+            p.parent
+            for fname in ("paper.yaml", "experiments.yaml", "claims.yaml")
+            for p in papers_root.rglob(fname)
+        })
     if not entry_dirs:
         raise FileNotFoundError(f"no paper.yaml under {papers_root}")
 
@@ -3656,6 +3720,8 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
                      only_dirs: set[Path] | None = None,
                      cache_dir: str | Path | None = None,
                      allow_untracked_reviews: set[Path] | None = None,
+                     corpus_index: Any = None,
+                     skip_git_history: bool = False,
                      quests_path: str | Path | None = None,
                      completions_path: str | Path | None = None) -> dict[str, Any]:
     """Write one JSON file of site_data per disease, claims_map.json, points.json, contributors.json, reviews.json,
@@ -3670,9 +3736,42 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
     papers_path = Path(papers_root)
     if not papers_path.is_dir():
         raise FileNotFoundError(f"papers root {papers_path} not found")
-    preloaded_papers = _refuse_demo(papers_path)
     reg = reg or Registry.load()
-    loaded = _load_site_entries(papers_path, reg, preloaded_papers=preloaded_papers, cache_dir=cache_dir)
+    incremental = corpus_index is not None and only_dirs is not None
+    exclude_rel_dirs: set[str] = set()
+    if incremental:
+        resolved_papers = papers_path.resolve()
+        exclude_rel_dirs = {
+            f"papers/{d.resolve().relative_to(resolved_papers).as_posix()}"
+            for d in only_dirs
+            if d.resolve().is_relative_to(resolved_papers)
+        }
+        preloaded_papers = _refuse_demo_dirs(only_dirs)
+        demo_root = _demo_root()
+        demo_ids = {str(safe_yaml_load(p.read_text(encoding="utf-8")).get("paper_id"))
+                    for p in demo_root.rglob("paper.yaml")}
+        corpus_index.check_no_demo_papers(demo_ids, exclude_rel_dirs=exclude_rel_dirs)
+        loaded = _load_site_entries(
+            papers_path, reg, preloaded_papers=preloaded_papers, cache_dir=cache_dir, only_dirs=only_dirs
+        )
+        local_pids = [e["paper_id"] for e in loaded["view_entries"]]
+        dup_pids = corpus_index.find_duplicate_paper_ids(local_pids, exclude_rel_dirs=exclude_rel_dirs)
+        if dup_pids:
+            raise ValueError(f"{papers_path}: paper_id {', '.join(dup_pids)} is carried by more than one entry folder")
+        local_qids = [
+            c["claim_id"]
+            for e in loaded["view_entries"]
+            for c in (*e["claims"], *(e.get("method_performance_claims") or ()))
+        ]
+        dup_qids = corpus_index.find_duplicate_claim_ids(local_qids, exclude_rel_dirs=exclude_rel_dirs)
+        if dup_qids:
+            raise ValueError(f"claim_id used twice: {dup_qids}")
+        for e in loaded["view_entries"]:
+            contrib = _entry_contributor_key({"dir": e.get("dir"), "paper_id": e["paper_id"], "paper": loaded["paper_docs"].get(e["paper_id"])})
+            corpus_index.check_contributor_slug_collisions(contrib, exclude_rel_dirs=exclude_rel_dirs)
+    else:
+        preloaded_papers = _refuse_demo(papers_path)
+        loaded = _load_site_entries(papers_path, reg, preloaded_papers=preloaded_papers, cache_dir=cache_dir)
     v02_entries = loaded["v02_entries"]
     excluded_entries = loaded["excluded_entries"]
     from a4b.reviews import review_disagreement
@@ -3718,15 +3817,39 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
         for e in v02_entries
         if e["paper"].get("authors")
     }
-    normal_rows, years, left_out = _claims_map_rows_and_years(v02_entries, [], claim_statuses=claim_statuses)
-    claims = claims_map(
-        normal_rows,
-        years,
-        left_out,
-        reg,
-        authors_by_paper=authors_by_paper or None,
-        recomputed_by_claim=recomputed_by_claim or None,
-    )
+    if incremental:
+        local_years = {entry["paper_id"]: entry["paper"].get("year") for entry in v02_entries}
+        local_rows: list[dict[str, Any]] = []
+        for entry in v02_entries:
+            own_ds = sorted({
+                d["dataset_id"]
+                for x in entry["experiments"]
+                for d in x.get("datasets") or []
+                if d.get("dataset_id")
+            })
+            seen_for_entry = corpus_index.matching_dataset_ids(entry, own_ds, exclude_rel_dirs=exclude_rel_dirs)
+            local_rows.extend(_entry_claims_map_rows(entry, seen_for_entry, claim_statuses))
+        partner_rows, partner_years = corpus_index.fetch_overlapping_claim_rows(
+            local_rows, reg, exclude_rel_dirs=exclude_rel_dirs
+        )
+        claims = claims_map(
+            local_rows + partner_rows,
+            {**partner_years, **local_years},
+            [],
+            reg,
+            authors_by_paper=authors_by_paper or None,
+            recomputed_by_claim=recomputed_by_claim or None,
+        )
+    else:
+        normal_rows, years, left_out = _claims_map_rows_and_years(v02_entries, [], claim_statuses=claim_statuses)
+        claims = claims_map(
+            normal_rows,
+            years,
+            left_out,
+            reg,
+            authors_by_paper=authors_by_paper or None,
+            recomputed_by_claim=recomputed_by_claim or None,
+        )
     pages = list(disease_data(
         disease_ids, papers_path, views_dir, include_share_alike, reg,
         _loaded=loaded, _demo_checked=True, claim_statuses=claim_statuses, repo_root=repo_root,
@@ -3747,7 +3870,7 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
         papers_by_id=q_papers_by_id,
         reviews_by_paper=q_reviews_by_paper,
         completions_path=completions_path,
-        papers_root=papers_path,
+        papers_root=None if skip_git_history else papers_path,
         persist=False,
         reg=reg,
         repo_root=repo_root,
@@ -3838,6 +3961,7 @@ def export_site_data(disease_ids: list[str], papers_root: str | Path, views_dir:
             claim_statuses=claim_statuses,
             github_repo=github_repo,
             release_tag=release_tag,
+            skip_git_history=skip_git_history,
         )
     return summary
 
