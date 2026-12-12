@@ -62,6 +62,11 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument("--json-report", default=None, help="Write structured JSON report to this path")
     parser.add_argument("--json", action="store_true", help="Print structured JSON report to stdout")
+    parser.add_argument(
+        "--legacy-exclusions",
+        default=None,
+        help="Optional kan116_legacy_exclusions.yaml path (defaults to <repo-root>/registry/kan116_legacy_exclusions.yaml if present)",
+    )
     return parser.parse_args(argv)
 
 
@@ -90,6 +95,7 @@ def main(argv: list[str] | None = None) -> int:
             stage_dir=Path(args.stage_dir) if args.stage_dir else None,
             verify_licence=not args.no_verify_licence,
             max_runtime_seconds=args.max_runtime_seconds if args.max_runtime_seconds > 0 else None,
+            legacy_exclusions_path=Path(args.legacy_exclusions) if args.legacy_exclusions else None,
         )
     except Exception as exc:
         print(f"trusted verifications failed: {exc}", file=sys.stderr)
@@ -106,6 +112,7 @@ def main(argv: list[str] | None = None) -> int:
             f"up_to_date={report['reconcile_up_to_date_count']} "
             f"written={report['written_count']} "
             f"closed={report['skipped_closed_access_count']} "
+            f"legacy_excluded={report.get('legacy_excluded_count', 0)} "
             f"not_checked={report['not_checked_count']} "
             f"refused={report['refused_count']} "
             f"errors={report['error_count']} "
@@ -124,6 +131,12 @@ def main(argv: list[str] | None = None) -> int:
             elif outcome == "not_checked":
                 kept = " (kept existing artifact)" if rec.get("preserved_existing") else ""
                 print(f"  [not_checked] {pid}: {rec.get('reason')}{kept}")
+            elif outcome == "legacy_excluded":
+                kept = " (preserved existing artifact)" if rec.get("preserved_existing") else ""
+                print(
+                    f"  [legacy_excluded] {pid}: {rec.get('error_count', 0)}/{rec.get('max_errors', 0)} "
+                    f"KAN-116 error(s){kept}"
+                )
             elif outcome in ("refused", "removed_on_failure"):
                 errs = "; ".join(e.get("message", "") for e in (rec.get("errors") or [])[:3])
                 print(f"  [{outcome}] {pid}: {errs}")

@@ -51,7 +51,7 @@ from a4b.paper_text import (
 from a4b.registry import is_non_disease_state_label, is_short_disease_abbreviation
 from a4b.schema_v02 import (
     ENTRY_FILES, _default_registry, _schema_dir, check_uniform_schema_version, entry_marks,
-    upgrade_v02_to_v03, upgrade_v03_to_v04, validate_entry_docs,
+    unresolved_term_summary, upgrade_v02_to_v03, upgrade_v03_to_v04, validate_entry_docs,
 )
 from a4b.verification import (
     _SAFE_PAPER_ID_RE,
@@ -854,7 +854,7 @@ def _format_problems(
         checked_entry = upgrade_v03_to_v04(checked_entry)
     try:
         problems = (
-            validate_entry_docs(checked_entry)
+            validate_entry_docs(checked_entry, strict_unresolved=True)
             or _submission_problems(checked_entry)
             + _identifier_problems(checked_entry["paper"])
             + _licence_problems(checked_entry["paper"])
@@ -921,6 +921,8 @@ def check_entry(
         "counts": {"text": 0, "figure": 0, "both": 0}, "text_source": "none", "paper_source": "none",
         "identity": "not checked: no text",
         "licence": "not checked", "statements_read_from_figure": 0,
+        "unresolved_term_count": 0, "resolved_term_count": 0, "total_term_count": 0,
+        "unresolved_term_share": 0.0, "unresolved_terms": [],
         "verification_status": {},
         "unverified_count": 0,
         "unverified_claim_ids": [],
@@ -935,6 +937,8 @@ def check_entry(
     format_problems, entry = _format_problems(entry, file_problems, allow_older_v02=allow_older_v02)
     for problem in format_problems:
         error("FORMAT", problem)
+    if not file_problems and isinstance(entry, dict) and not _old_format(entry.get("paper"), allow_older_v02=allow_older_v02):
+        out.update(unresolved_term_summary(entry))
     if format_problems:
         if verifications_dir is not None:
             paper_obj = entry.get("paper") if isinstance(entry, dict) else None

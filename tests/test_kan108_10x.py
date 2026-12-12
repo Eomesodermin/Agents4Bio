@@ -28,6 +28,7 @@ from a4b import _tenx, sdk
 from a4b.ast_guard import ALLOWED_SDK_EXPORTS, lint_adapter_ast
 from a4b.checker import (
     MATRIX_INDEX_COLUMN,
+    AdapterExecutionError,
     _execute_adapter,
     _undeclared_reads,
     check_dataset_dir,
@@ -1385,29 +1386,24 @@ def test_memory_guard_execution_context_and_question_view(
     )
     assert r_eager.returncode == 0, r_eager.stderr
 
-    # _execute_adapter wraps execution in _adapter_execution_guard
+    # _execute_adapter wraps execution in _adapter_execution_guard inside the isolated runner
     monkeypatch.setenv("A4B_MAX_MEMORY_MB", "40")
-    rss_vals[0] = 200.0
-    peak_vals[0] = 200.0
     adapter_grow = tmp_path / "grow_parse.py"
     adapter_grow.write_text(
         "import pandas as pd\n"
+        "_HOLD = []\n"
         "def load_dataset(input_dir):\n"
+        "    _HOLD.append(bytearray(64 * 1024 * 1024))\n"
+        "    _HOLD[0][0::4096] = b'x' * len(_HOLD[0][0::4096])\n"
         "    s = pd.DataFrame({'sample_id': ['FAKE_S1'], 'replicate_unit_id': ['FAKE_S1']})\n"
         "    m = pd.DataFrame({'FAKE_S1': [1]}, index=['FAKE_G1'])\n"
         "    return s, m\n",
         encoding="utf-8",
     )
-    orig_df = pd.DataFrame
-
-    def _df_grow(*args, **kwargs):
-        rss_vals[0] = 270.0
-        return orig_df(*args, **kwargs)
-
-    monkeypatch.setattr(pd, "DataFrame", _df_grow)
-    with pytest.raises(MemoryError, match="Adapter memory delta"):
-        _execute_adapter(adapter_grow, tmp_path)
-    monkeypatch.setattr(pd, "DataFrame", orig_df)
+    with pytest.raises(AdapterExecutionError) as exec_oom_exc:
+        _execute_adapter(adapter_grow, tmp_path, max_memory_gb=1.0)
+    assert exec_oom_exc.value.kind == "oom"
+    assert "Adapter memory delta" in str(exec_oom_exc.value)
 
     # render_question_view handles m0=not_reproduced_per_cell and m1 not_estimable cleanly
     db_path = tmp_path / "qv.sqlite"

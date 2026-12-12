@@ -36,6 +36,7 @@ from a4b.registry import Registry, find_repo_root
 from a4b.schema_v02 import REGISTRY_TYPE_BY_KIND, fixed_list, safe_yaml_load
 
 _ID_KIND_SET: frozenset[str] = frozenset((*REGISTRY_TYPE_BY_KIND, "gene_set"))
+_STRICT_ID_KIND_SET: frozenset[str] = _ID_KIND_SET - {"pathway_or_process"}
 _KNOWN_PARTICIPANT_KINDS: frozenset[str] = frozenset(
     {
         "perturbation",
@@ -259,7 +260,7 @@ def validate_map_aliases_doc(doc: Any) -> dict[tuple[str, str], str]:
         kind = str(entry.get("kind") or "").strip()
         raw_canon = str(entry.get("canonical") or "").strip()
         syns = entry.get("synonyms")
-        if not kind or kind in _ID_KIND_SET or kind == "other":
+        if not kind or kind in _STRICT_ID_KIND_SET or kind == "other":
             raise ValueError(f"map_aliases[{idx}] kind {kind!r} must be an identifierless non-other kind")
         if not raw_canon or is_blocklisted_or_short(raw_canon):
             raise ValueError(f"map_aliases[{idx}] canonical {raw_canon!r} violates blocklist or <=4-char rule")
@@ -618,6 +619,59 @@ def _parse_link_key_parts(link_key: str) -> tuple[str, list[dict[str, Any]], dic
     return family, end_objs, sig, parsed[3], parsed_conds
 
 
+def _build_curated_synonym_lookup(reg: Registry | None) -> dict[tuple[str, str], list[dict[str, Any]]]:
+    """Index curated_synonyms.yaml entries by (registry_type, folded_synonym) -> registry terms."""
+    if reg is None or not hasattr(reg, "curated_synonyms"):
+        return {}
+    raw = reg.curated_synonyms()
+    if not raw:
+        return {}
+    by_type_syn: dict[tuple[str, str], list[dict[str, Any]]] = collections.defaultdict(list)
+    for tid, entry in raw.items():
+        term = reg.get(tid)
+        if term is None or term.get("obsolete"):
+            continue
+        ttype = str(term.get("type") or entry.get("type") or "")
+        for syn in entry.get("add_synonyms") or ():
+            key = _fold_text(str(syn))
+            if key:
+                by_type_syn[(ttype, key)].append(term)
+    return dict(by_type_syn)
+
+
+def _resolve_curated_synonym_term(
+    raw_kind: str,
+    raw_label: str,
+    node_taxa: set[str],
+    curated_lookup: dict[tuple[str, str], list[dict[str, Any]]],
+) -> dict[str, Any] | None:
+    """Resolve an identifierless strict-kind label strictly within its kind's registry types and taxon."""
+    if not curated_lookup or is_blocklisted_or_short(raw_label):
+        return None
+    expected_types = REGISTRY_TYPE_BY_KIND.get(raw_kind)
+    if not expected_types:
+        return None
+    key = _fold_text(raw_label)
+    if not key:
+        return None
+    candidates: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    for ttype in sorted(expected_types):
+        for term in curated_lookup.get((ttype, key), ()):
+            tid = str(term.get("id") or "")
+            if not tid or tid in seen_ids:
+                continue
+            if term.get("type") == "gene":
+                t_taxon = term.get("taxon")
+                if not node_taxa or not t_taxon or node_taxa != {str(t_taxon)}:
+                    continue
+            seen_ids.add(tid)
+            candidates.append(term)
+    if len(candidates) != 1:
+        return None
+    return candidates[0]
+
+
 def _canonical_node_for_layer(
     node: dict[str, Any],
     *,
@@ -626,6 +680,8 @@ def _canonical_node_for_layer(
     id_aliases: dict[str, str],
     aliases: dict[tuple[str, str], str],
     orthologs: dict[str, dict[str, str]],
+    curated_lookup: dict[tuple[str, str], list[dict[str, Any]]] | None = None,
+    node_taxa: set[str] | None = None,
 ) -> dict[str, Any]:
     """Return canonical node descriptor for `layer` (`L1`, `L2`, `L2_ortholog`)."""
     nid = str(node["id"])
@@ -659,9 +715,9 @@ def _canonical_node_for_layer(
         }
 
     # 2. Perturbation nodes: distinct target modality in L1, grouped across modalities in L2/L2_ortholog
-    if raw_kind == "perturbation" and paper_prefix is None:
+    if raw_kind == "perturbation":
         parsed = _parse_perturbation_key(raw_key)
-        if parsed and has_reg:
+        if parsed and has_reg and paper_prefix is None:
             action, target_kind, target_key = parsed
             if target_kind in _GENE_KINDS:
                 canon_target_id = id_aliases.get(target_key, target_key)
@@ -701,13 +757,122 @@ def _canonical_node_for_layer(
                     "surface_key": None,
                     "raw_kind": raw_kind,
                 }
+        if parsed and not has_reg and layer in ("L2", "L2_ortholog"):
+            action, target_kind, target_key = parsed
+            resolved_term = _resolve_curated_synonym_term(
+                target_kind, target_key, node_taxa or set(), curated_lookup or {}
+            )
+            if resolved_term is not None:
+                tid = str(resolved_term["id"])
+                if target_kind in _GENE_KINDS:
+                    canon_target_id = id_aliases.get(tid, tid)
+                    species_taxon = None
+                    if layer == "L2_ortholog" and canon_target_id in orthologs:
+                        species_taxon = orthologs[canon_target_id].get("taxon") or None
+                        canon_target_id = orthologs[canon_target_id]["human_id"]
+                    t_full = reg.get(canon_target_id) if reg is not None else resolved_term
+                    if species_taxon is None and t_full is not None:
+                        species_taxon = t_full.get("taxon")
+                    target_lbl = str(t_full["name"]) if (t_full and t_full.get("name")) else str(resolved_term["name"])
+                    canon_key = f"{action} gene:{canon_target_id}"
+                else:
+                    species_taxon = resolved_term.get("taxon")
+                    canon_target_id = tid
+                    target_lbl = str(resolved_term.get("name") or target_key)
+                    canon_key = f"{action} {target_kind}:{canon_target_id}"
+                return {
+                    "canon_id": f"perturbation:{canon_key}",
+                    "kind": "drug_or_perturbation",
+                    "kind_label": "drug or perturbation",
+                    "key": canon_key,
+                    "label": f"{action} of {target_lbl}",
+                    "has_registry_id": True,
+                    "registry_id": canon_target_id,
+                    "modality": f"perturbation:{target_kind}",
+                    "species_taxon": species_taxon,
+                    "surface_key": None,
+                    "raw_kind": raw_kind,
+                }
+            if (
+                paper_prefix is None
+                and target_kind not in _STRICT_ID_KIND_SET
+                and target_kind != "other"
+                and not is_blocklisted_or_short(target_key)
+            ):
+                surf = _canonicalize_node_key(target_key, target_kind, aliases)
+                if surf is not None:
+                    folded_surf = canonicalize_surface_label(target_key)
+                    alias_mapped = surf != folded_surf
+                    canon_key = f"{action} {target_kind}:{surf}"
+                    return {
+                        "canon_id": f"perturbation:{canon_key}",
+                        "kind": "drug_or_perturbation",
+                        "kind_label": "drug or perturbation",
+                        "key": canon_key,
+                        "label": f"{action} of {surf}" if alias_mapped else raw_label,
+                        "has_registry_id": False,
+                        "registry_id": None,
+                        "modality": f"perturbation:{target_kind}",
+                        "species_taxon": None,
+                        "surface_key": surf,
+                        "raw_kind": raw_kind,
+                    }
 
-    # 3. Identifierless non-`other`, non-`ID_KINDS` nodes get Tier-1 + Tier-2 surface normalization in L2+
+    # 2b. Identifierless strict-kind nodes resolved via curated_synonyms.yaml in L2/L2_ortholog
+    if (
+        layer in ("L2", "L2_ortholog")
+        and not has_reg
+        and raw_kind in _STRICT_ID_KIND_SET
+    ):
+        resolved_term = _resolve_curated_synonym_term(
+            raw_kind, raw_label or raw_key, node_taxa or set(), curated_lookup or {}
+        )
+        if resolved_term is not None:
+            tid = str(resolved_term["id"])
+            if raw_kind in _GENE_KINDS:
+                canon_gene_id = id_aliases.get(tid, tid)
+                species_taxon = None
+                if layer == "L2_ortholog" and canon_gene_id in orthologs:
+                    species_taxon = orthologs[canon_gene_id].get("taxon") or None
+                    canon_gene_id = orthologs[canon_gene_id]["human_id"]
+                t_full = reg.get(canon_gene_id) if reg is not None else resolved_term
+                if species_taxon is None and t_full is not None:
+                    species_taxon = t_full.get("taxon")
+                canon_label = str(t_full["name"]) if (t_full and t_full.get("name")) else str(resolved_term["name"])
+                return {
+                    "canon_id": f"gene:{canon_gene_id}",
+                    "kind": "gene",
+                    "kind_label": "gene",
+                    "key": canon_gene_id,
+                    "label": canon_label,
+                    "has_registry_id": True,
+                    "registry_id": canon_gene_id,
+                    "modality": raw_kind,
+                    "species_taxon": species_taxon,
+                    "surface_key": None,
+                    "raw_kind": raw_kind,
+                }
+            return {
+                "canon_id": f"{raw_kind}:{tid}",
+                "kind": str(node.get("kind") or raw_kind),
+                "kind_label": str(node.get("kind_label") or raw_kind.replace("_", " ")),
+                "key": tid,
+                "label": str(resolved_term.get("name") or raw_label),
+                "has_registry_id": True,
+                "registry_id": tid,
+                "modality": raw_kind,
+                "species_taxon": resolved_term.get("taxon"),
+                "surface_key": None,
+                "raw_kind": raw_kind,
+            }
+
+    # 3. Identifierless non-`other`, non-`STRICT_ID_KIND_SET` nodes get Tier-1 + Tier-2 surface normalization in L2+
     if (
         layer in ("L2", "L2_ortholog")
         and not has_reg
         and paper_prefix is None
-        and raw_kind not in _ID_KIND_SET
+        and raw_kind != "perturbation"
+        and raw_kind not in _STRICT_ID_KIND_SET
         and raw_kind != "other"
     ):
         surf = _canonicalize_node_key(raw_key, raw_kind, aliases)
@@ -980,9 +1145,24 @@ def _build_context_diff(
     }
 
 
+def _collect_node_taxa(cm: dict[str, Any]) -> dict[str, set[str]]:
+    """Collect non-host link context taxa keyed by strict node ID."""
+    node_taxa: dict[str, set[str]] = collections.defaultdict(set)
+    for lk in cm.get("links") or ():
+        ctx = lk.get("context") if isinstance(lk.get("context"), dict) else {}
+        if ctx.get("taxon") and not ctx.get("host_taxon"):
+            tx = str(ctx["taxon"])
+            node_taxa[str(lk["source"])].add(tx)
+            node_taxa[str(lk["target"])].add(tx)
+    return node_taxa
+
+
 def _collect_unresolved_candidates(
     cm: dict[str, Any],
     *,
+    aliases: dict[tuple[str, str], str] | None = None,
+    curated_lookup: dict[tuple[str, str], list[dict[str, Any]]] | None = None,
+    node_taxa: dict[str, set[str]] | None = None,
     v02_entries: list[dict[str, Any]] | None = None,
     papers_root: Path | None = None,
     allowed_paper_ids: set[str] | None = None,
@@ -990,6 +1170,8 @@ def _collect_unresolved_candidates(
 ) -> list[dict[str, Any]]:
     """Rank recurring unresolved ID_KINDS, identifierless concepts, and UNRESOLVED assays."""
     buckets: dict[tuple[str, str], dict[str, Any]] = {}
+    alias_table = aliases or {}
+    taxa_by_node = node_taxa if node_taxa is not None else _collect_node_taxa(cm)
 
     def _add(kind: str, canon_lbl: str, sample_lbl: str, paper_ids: set[str], occ_count: int, action: str) -> None:
         if not canon_lbl:
@@ -1027,17 +1209,34 @@ def _collect_unresolved_candidates(
             if not parsed:
                 continue
             _, inner_kind, inner_key = parsed
+            if (
+                curated_lookup
+                and _resolve_curated_synonym_term(inner_kind, inner_key, taxa_by_node.get(nid, set()), curated_lookup)
+                is not None
+            ):
+                continue
             raw_kind = inner_kind
             sample_lbl = inner_key
         else:
             sample_lbl = str(node.get("label") or raw_key)
+            if (
+                curated_lookup
+                and raw_kind in _STRICT_ID_KIND_SET
+                and _resolve_curated_synonym_term(raw_kind, sample_lbl, taxa_by_node.get(nid, set()), curated_lookup)
+                is not None
+            ):
+                continue
 
         if is_blocklisted_or_short(sample_lbl):
             canon_lbl = _fold_text(sample_lbl)
             action = "comparator_or_short_token_review" if canon_lbl in BLOCKLIST_TERMS else "disambiguation_review"
         else:
-            canon_lbl = canonicalize_surface_label(sample_lbl)
-            if raw_kind in _ID_KIND_SET:
+            canon_lbl = (
+                _canonicalize_node_key(sample_lbl, raw_kind, alias_table)
+                if raw_kind not in _STRICT_ID_KIND_SET and raw_kind != "other"
+                else canonicalize_surface_label(sample_lbl)
+            ) or canonicalize_surface_label(sample_lbl)
+            if raw_kind in _STRICT_ID_KIND_SET:
                 action = "registry_term_lookup"
             elif raw_kind in ("measured_outcome", "pathway_or_process", "cellular_component"):
                 action = "seed_term_or_alias_review"
@@ -1067,9 +1266,10 @@ def _collect_unresolved_candidates(
                 if assay.startswith("UNRESOLVED:"):
                     raw_assay = assay[len("UNRESOLVED:") :].strip()
                     if raw_assay:
+                        assay_canon = _canonicalize_node_key(raw_assay, "assay", alias_table) or _fold_text(raw_assay)
                         _add(
                             "assay",
-                            canonicalize_surface_label(raw_assay),
+                            assay_canon,
                             raw_assay,
                             {pid} if pid else set(),
                             1,
@@ -1100,9 +1300,10 @@ def _collect_unresolved_candidates(
                 if assay.startswith("UNRESOLVED:"):
                     raw_assay = assay[len("UNRESOLVED:") :].strip()
                     if raw_assay:
+                        assay_canon = _canonicalize_node_key(raw_assay, "assay", alias_table) or _fold_text(raw_assay)
                         _add(
                             "assay",
-                            canonicalize_surface_label(raw_assay),
+                            assay_canon,
                             raw_assay,
                             {pid} if pid else set(),
                             1,
@@ -1124,6 +1325,136 @@ def _collect_unresolved_candidates(
     return ranked
 
 
+def collect_unresolved_terms(
+    entries: list[dict[str, Any]],
+    *,
+    aliases: dict[tuple[str, str], str] | None = None,
+    reg: Registry | None = None,
+    include_non_reuse: bool = False,
+) -> list[dict[str, Any]]:
+    """Collect unresolved labels and UNRESOLVED assays across entry dicts, grouping near-duplicates.
+
+    When ``reg`` is supplied, strict-kind labels that resolve deterministically via
+    ``curated_synonyms.yaml`` within their kind and taxon are excluded.
+    """
+    from a4b.schema_v02 import (
+        MIGRATION_MARKER,
+        _iter_claim_entities,
+        _iter_experiment_entities,
+        is_method_performance_claim,
+    )
+
+    alias_table = aliases or {}
+    curated_lookup = _build_curated_synonym_lookup(reg)
+    buckets: dict[tuple[str, str], dict[str, Any]] = {}
+
+    def _is_unresolved_entity(ent: dict[str, Any]) -> bool:
+        if ent.get("kind") == "method":
+            return False
+        tid = ent.get("id")
+        if isinstance(tid, str) and tid.strip() and not tid.startswith(("UNRESOLVED:", "PENDING:")):
+            return False
+        return tid != MIGRATION_MARKER
+
+    def _record(kind: str, raw_text: str, paper_id: str, taxon: str | None = None) -> None:
+        raw_clean = raw_text.strip()
+        if not raw_clean:
+            return
+        if curated_lookup and kind in _STRICT_ID_KIND_SET:
+            node_taxa = {str(taxon)} if taxon else set()
+            if _resolve_curated_synonym_term(kind, raw_clean, node_taxa, curated_lookup) is not None:
+                return
+        if is_blocklisted_or_short(raw_clean):
+            canon = _fold_text(raw_clean)
+            aliased = False
+        elif kind not in _STRICT_ID_KIND_SET and kind != "other":
+            base_input = raw_clean
+            if kind == "measured_outcome" and " of " in raw_clean:
+                head, tail = raw_clean.rsplit(" of ", 1)
+                if _ID_SUFFIX_RE.fullmatch(tail.strip()):
+                    base_input = head
+            base = canonicalize_surface_label(base_input)
+            canon = _canonicalize_node_key(raw_clean, kind, alias_table) or canonicalize_surface_label(raw_clean)
+            aliased = (kind, base) in alias_table
+        else:
+            canon = canonicalize_surface_label(raw_clean)
+            aliased = False
+        b = buckets.setdefault(
+            (kind, canon),
+            {
+                "kind": kind,
+                "canonical_label": canon,
+                "surface_variants": set(),
+                "papers": set(),
+                "occurrence_count": 0,
+                "resolved_by_alias": aliased,
+            },
+        )
+        b["surface_variants"].add(raw_clean)
+        if paper_id:
+            b["papers"].add(paper_id)
+        b["occurrence_count"] += 1
+        b["resolved_by_alias"] = b["resolved_by_alias"] or aliased
+
+    for entry in entries:
+        paper_doc = entry.get("paper") if isinstance(entry.get("paper"), dict) else {}
+        if not include_non_reuse and str(paper_doc.get("access_status") or "") != "open_access_reuse":
+            continue
+        pid = str(paper_doc.get("paper_id") or "")
+        exp_doc = entry.get("experiments") if isinstance(entry.get("experiments"), dict) else {}
+        models = {
+            m["model_id"]: m
+            for m in (exp_doc.get("models") or ())
+            if isinstance(m, dict) and m.get("model_id")
+        }
+        contexts = {
+            c["context_id"]: c
+            for c in (exp_doc.get("contexts") or ())
+            if isinstance(c, dict) and c.get("context_id")
+        }
+        for exp in exp_doc.get("experiments") or ():
+            assay = str(exp.get("assay") or "")
+            if assay.startswith("UNRESOLVED:"):
+                _record("assay", assay[len("UNRESOLVED:") :], pid)
+        for _, ent, default_taxon in _iter_experiment_entities(exp_doc):
+            if _is_unresolved_entity(ent):
+                lbl = ent.get("label") or ent.get("defined_as") or ent.get("description") or ent.get("id") or ""
+                if isinstance(lbl, str):
+                    _record(str(ent.get("kind") or ""), lbl, pid, taxon=default_taxon or ent.get("taxon"))
+        claims_doc = entry.get("claims") if isinstance(entry.get("claims"), dict) else {}
+        for idx, claim in enumerate(claims_doc.get("claims") or ()):
+            default_taxon = None
+            ctx = contexts.get(claim.get("context_id", ""))
+            if ctx is not None and not ctx.get("host_taxon"):
+                default_taxon = ctx.get("taxon")
+                if default_taxon is None and ctx.get("model_id") in models:
+                    default_taxon = models[ctx["model_id"]].get("taxon")
+            if is_method_performance_claim(claim):
+                assay_ref = str((claim.get("task") or {}).get("assay_ref") or "")
+                if assay_ref.startswith("UNRESOLVED:"):
+                    _record("assay", assay_ref[len("UNRESOLVED:") :], pid)
+            for _, ent in _iter_claim_entities(claim, idx):
+                if _is_unresolved_entity(ent):
+                    lbl = ent.get("label") or ent.get("defined_as") or ent.get("description") or ent.get("id") or ""
+                    if isinstance(lbl, str):
+                        _record(str(ent.get("kind") or ""), lbl, pid, taxon=default_taxon or ent.get("taxon"))
+
+    rows = [
+        {
+            "kind": b["kind"],
+            "canonical_label": b["canonical_label"],
+            "surface_variants": sorted(b["surface_variants"]),
+            "paper_ids": sorted(b["papers"]),
+            "paper_count": len(b["papers"]),
+            "occurrence_count": int(b["occurrence_count"]),
+            "resolved_by_alias": bool(b["resolved_by_alias"]),
+        }
+        for b in buckets.values()
+    ]
+    rows.sort(key=lambda r: (-r["paper_count"], -r["occurrence_count"], r["kind"], r["canonical_label"]))
+    return rows
+
+
 def _bundle_hash_id(layer: str, key_str: str) -> str:
     digest = hashlib.sha256(key_str.encode("utf-8")).hexdigest()[:24]
     return f"{layer}:{digest}"
@@ -1139,10 +1470,13 @@ def _build_layer_projection(
     orthologs: dict[str, dict[str, str]],
     association_preds: set[str],
     labels_by_id: dict[str, str],
+    curated_lookup: dict[tuple[str, str], list[dict[str, Any]]] | None = None,
 ) -> dict[str, Any]:
     """Project `cm` into `L1`, `L2`, or `L2_ortholog` clusters, links, and bundles."""
     raw_nodes = cm.get("nodes") or []
     raw_links = cm.get("links") or []
+
+    node_taxa = _collect_node_taxa(cm)
 
     node_desc_by_strict: dict[str, dict[str, Any]] = {}
     cluster_members: dict[str, dict[str, Any]] = {}
@@ -1156,6 +1490,8 @@ def _build_layer_projection(
             id_aliases=id_aliases,
             aliases=aliases,
             orthologs=orthologs,
+            curated_lookup=curated_lookup,
+            node_taxa=node_taxa.get(nid),
         )
         node_desc_by_strict[nid] = desc
         cid = desc["canon_id"]
@@ -1188,7 +1524,7 @@ def _build_layer_projection(
     # otherwise prefer gene symbol over protein/rna synonym if reg wasn't loaded.
     for cmem in cluster_members.values():
         if not cmem["has_registry_id"] and len(cmem["members"]) > 1:
-            if cmem.get("key"):
+            if cmem.get("key") and cmem.get("kind") != "drug_or_perturbation":
                 cmem["label"] = cmem["key"]
         elif reg is None and len(cmem["members"]) > 1:
             best_nid, _, best_lbl = min(cmem["members"], key=lambda m: _node_label_priority(m[0]))
@@ -1717,6 +2053,8 @@ def postprocess_claims_map(
 
     raw_gene_ids: set[str] = set()
     labels_by_id: dict[str, str] = {}
+    curated_lookup = _build_curated_synonym_lookup(reg)
+    node_taxa_all = _collect_node_taxa(cm)
     for node in cm.get("nodes") or ():
         nid = str(node["id"])
         lbl = str(node.get("label") or "")
@@ -1731,6 +2069,31 @@ def postprocess_claims_map(
                 parsed = _parse_perturbation_key(raw_key)
                 if parsed and parsed[1] in _GENE_KINDS:
                     raw_gene_ids.add(parsed[2])
+        elif curated_lookup:
+            _, raw_kind, raw_key = _split_node_id(nid)
+            if raw_kind in _STRICT_ID_KIND_SET:
+                term = _resolve_curated_synonym_term(raw_kind, lbl or raw_key, node_taxa_all.get(nid, set()), curated_lookup)
+                if term is not None:
+                    tid = str(term["id"])
+                    tname = str(term.get("name") or lbl)
+                    if raw_kind in _GENE_KINDS:
+                        raw_gene_ids.add(tid)
+                        labels_by_id.setdefault(f"gene:{tid}", tname)
+                    else:
+                        labels_by_id.setdefault(f"{raw_kind}:{tid}", tname)
+                    labels_by_id.setdefault(tid, tname)
+            elif raw_kind == "perturbation":
+                parsed = _parse_perturbation_key(raw_key)
+                if parsed:
+                    action, target_kind, target_key = parsed
+                    term = _resolve_curated_synonym_term(target_kind, target_key, node_taxa_all.get(nid, set()), curated_lookup)
+                    if term is not None:
+                        tid = str(term["id"])
+                        tname = str(term.get("name") or target_key)
+                        canon_target_kind = "gene" if target_kind in _GENE_KINDS else target_kind
+                        if target_kind in _GENE_KINDS:
+                            raw_gene_ids.add(tid)
+                        labels_by_id.setdefault(f"perturbation:{action} {canon_target_kind}:{tid}", f"{action} of {tname}")
 
     id_aliases = build_id_aliases(reg, raw_gene_ids)
     canon_gene_ids = {id_aliases.get(gid, gid) for gid in raw_gene_ids}
@@ -1745,6 +2108,7 @@ def postprocess_claims_map(
         orthologs={},
         association_preds=association_preds,
         labels_by_id=labels_by_id,
+        curated_lookup=curated_lookup,
     )
     l2 = _build_layer_projection(
         cm,
@@ -1755,6 +2119,7 @@ def postprocess_claims_map(
         orthologs={},
         association_preds=association_preds,
         labels_by_id=labels_by_id,
+        curated_lookup=curated_lookup,
     )
     l2_orth = _build_layer_projection(
         cm,
@@ -1765,11 +2130,23 @@ def postprocess_claims_map(
         orthologs=orthologs_1to1,
         association_preds=association_preds,
         labels_by_id=labels_by_id,
+        curated_lookup=curated_lookup,
     )
-    l3 = _build_l3_endpoint_bundles(l2, labels_by_id=labels_by_id)
+    l3_labels = {
+        **labels_by_id,
+        **{
+            str(n["id"]): str(n["label"])
+            for n in l2.get("nodes") or ()
+            if n.get("id") and n.get("label")
+        },
+    }
+    l3 = _build_l3_endpoint_bundles(l2, labels_by_id=l3_labels)
     concept_groups = _build_concept_groups(cm, aliases=loaded_aliases)
     unresolved = _collect_unresolved_candidates(
         cm,
+        aliases=loaded_aliases,
+        curated_lookup=curated_lookup,
+        node_taxa=node_taxa_all,
         v02_entries=v02_entries,
         papers_root=papers_root,
         allowed_paper_ids=allowed_paper_ids,

@@ -31,6 +31,7 @@ from a4b._contrast_models import EXTENDED_VARIABLE_TYPES, run_extended_contrast_
 from a4b.checker import (
     SEX_KNOWN,
     UNMAPPED_FEATURES_FILE,
+    _check_dataset_checkout_mismatch,
     _parse_numeric_covariate,
     check_dataset_tables,
     hash_tables,
@@ -796,15 +797,23 @@ def run_dataset_models(
     input_dir: str | Path | None = None,
     repo_root: Path | None = None,
     execute_untrusted: bool = False,
+    timeout_seconds: float | None = None,
+    max_memory_gb: float | None = None,
     inside_container: bool = False,
 ) -> dict[str, Any]:
     """Single command: step 1 (parse to tables) then step 2 (checks and models) in one process."""
     if inside_container:
-        root = find_repo_root(repo_root or Path(dataset_dir).resolve())
+        root = find_repo_root(repo_root) if repo_root is not None else find_repo_root(None)
         resolve_container_digest(root, inside_container=True)
     with tempfile.TemporaryDirectory(prefix="a4b_tables_") as tables_dir:
         parse_dataset_to_tables(
-            dataset_dir, tables_dir, input_dir=input_dir, repo_root=repo_root, execute_untrusted=execute_untrusted
+            dataset_dir,
+            tables_dir,
+            input_dir=input_dir,
+            repo_root=repo_root,
+            execute_untrusted=execute_untrusted,
+            timeout_seconds=timeout_seconds,
+            max_memory_gb=max_memory_gb,
         )
         trusted_sha256 = hash_tables(tables_dir)
         return run_models_from_tables(
@@ -828,7 +837,11 @@ def run_models_from_tables(
     """Step 2 (trusted): validate the step-1 tables against `trusted_sha256` (hashed by trusted code, not step 1), run the data checks and m0/m1/m2 models, write Parquet vectors
     and receipt.json. Imports no contributor code; parse.py is not read."""
     ddir = Path(dataset_dir).resolve()
-    root = find_repo_root(repo_root or ddir)
+    root = find_repo_root(repo_root) if repo_root is not None else find_repo_root(None)
+    if repo_root is None:
+        mismatch_err = _check_dataset_checkout_mismatch(ddir, root)
+        if mismatch_err:
+            raise ValueError(mismatch_err)
     if inside_container:
         resolve_container_digest(root, inside_container=True)
     if not (ddir / "manifest.yaml").is_file():

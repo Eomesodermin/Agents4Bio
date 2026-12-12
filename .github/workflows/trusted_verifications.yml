@@ -82,7 +82,7 @@ jobs:
           INPUT_ALL: ${{ inputs.all }}
           INPUT_RECONCILE: ${{ inputs.reconcile }}
         run: |
-          args=(--repo-root . --stage-dir _tv_stage --json-report _tv_report.json --max-runtime-seconds 1200)
+          args=(--repo-root . --stage-dir _tv_stage --json-report _tv_report.json --max-runtime-seconds 1200 --legacy-exclusions registry/kan116_legacy_exclusions.yaml)
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             if [ "$INPUT_ALL" = "true" ]; then
               args+=(--all)
@@ -126,6 +126,7 @@ jobs:
           print(
               f"- Targets: {rep['targets_count']} | Up-to-date: {rep.get('reconcile_up_to_date_count', 0)} | "
               f"Written: {rep['written_count']} | Closed-access skipped: {rep['skipped_closed_access_count']} | "
+              f"Legacy excluded: {rep.get('legacy_excluded_count', 0)} | "
               f"Not checked: {rep['not_checked_count']} | Refused: {rep['refused_count']} | "
               f"Errors: {rep['error_count']} | Deferred: {rep.get('deferred_count', 0)}"
           )

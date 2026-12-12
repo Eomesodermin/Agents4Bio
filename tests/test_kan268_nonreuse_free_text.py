@@ -19,6 +19,7 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from a4b import paper_text  # noqa: E402
 from a4b._confusables import EXCLUDED_SCIENTIFIC_GREEK  # noqa: E402
+from a4b.kan116_exclusions import check_stored_paper_exclusions, load_kan116_legacy_exclusions  # noqa: E402
 from a4b.grounding import (  # noqa: E402
     MAX_ANCHOR_WORDS,
     PaperLabelSkeletonIndex,
@@ -349,12 +350,13 @@ def test_open_access_reuse_entries_still_allow_quotes_and_full_sentences(tmp_pat
 
 @pytest.mark.slow
 def test_all_committed_entries_pass_check_entry_without_fetch() -> None:
+    exclusions = load_kan116_legacy_exclusions(REPO_ROOT)
     entries = sorted((REPO_ROOT / "papers").glob("*/*"))
     assert len(entries) >= 21
     for entry in entries:
         out = check_entry(entry, fetch=False)
-        assert out["result"] == "not checked", f"{entry}: {out}"
-        assert out["errors"] == [], f"{entry}: {out['errors']}"
+        problems = check_stored_paper_exclusions(entry.name, out, exclusions)
+        assert not problems, f"{entry}: {problems}"
 
 
 def test_fold_lookalikes_ordering_scripts_and_tokens_punctuation() -> None:

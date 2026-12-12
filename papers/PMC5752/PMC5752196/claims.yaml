@@ -10342,6 +10342,7 @@ claims:
   predicate: decreases
   object:
     kind: pathway_or_process
+    id: GO:0038202
     label: TORC1 signaling
   direction: decrease
   context_id: ctx_spombe
@@ -10382,6 +10383,7 @@ claims:
   predicate: decreases
   object:
     kind: pathway_or_process
+    id: GO:0038202
     label: TORC1 signaling
   direction: decrease
   context_id: ctx_spombe
@@ -10418,6 +10420,7 @@ claims:
 - claim_id: PMC5752196.c300
   subject:
     kind: pathway_or_process
+    id: GO:0038202
     label: TORC1 signaling
   predicate: decreases
   object:

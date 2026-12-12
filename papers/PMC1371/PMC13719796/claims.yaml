@@ -125,6 +125,7 @@ claims:
     entity:
       kind: chemical
       label: Liproxstatin-1
+      id: CHEBI:173097
   predicate: decreases
   object:
     kind: measured_outcome
@@ -154,6 +155,7 @@ claims:
     entity:
       kind: chemical
       label: Liproxstatin-1
+      id: CHEBI:173097
   predicate: decreases
   object:
     kind: measured_outcome
@@ -781,6 +783,7 @@ claims:
       entity:
         kind: chemical
         label: cycloheximide
+        id: CHEBI:27641
   comparison:
     type: two_group
     comparator:

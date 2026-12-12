@@ -23,6 +23,7 @@ import os
 from pathlib import Path
 import re
 from typing import Any, Iterator
+import unicodedata
 import warnings
 import weakref
 
@@ -32,7 +33,8 @@ from referencing import Registry, Resource
 from referencing.jsonschema import DRAFT202012
 import yaml
 
-from a4b.registry import find_repo_root
+from a4b.grounding import fold_lookalikes
+from a4b.registry import find_repo_root, normalize_primary_label
 
 _YAML_LOADER = getattr(yaml, "CSafeLoader", None)
 if _YAML_LOADER is None:
@@ -97,6 +99,18 @@ REGISTRY_TYPE_BY_KIND: dict[str, set[str]] = {
     "organism": {"taxon"},
     "pathway_or_process": {"pathway_or_process", "biological_process"},
 }
+_KIND_BY_REGISTRY_TYPE: dict[str, str] = {
+    "gene": "gene",
+    "chemical": "chemical",
+    "disease": "disease",
+    "anatomy": "anatomy",
+    "cell_type": "cell_type",
+    "phenotype": "phenotype",
+    "taxon": "organism",
+    "pathway_or_process": "pathway_or_process",
+    "biological_process": "pathway_or_process",
+}
+_ALL_ENTITY_REGISTRY_TYPES: frozenset[str] = frozenset(_KIND_BY_REGISTRY_TYPE)
 INTERVENTIONAL_DESIGNS = ("randomised_controlled_trial", "non_randomised_intervention", "controlled_laboratory_experiment")
 SIGNED_ASSOCIATION = ("positively_associated_with", "negatively_associated_with")
 ABSENT_TESTED_SIGNIFICANCE = frozenset({"significant", "not_significant", "nominal", "asserted_without_test"})
@@ -105,6 +119,107 @@ ABSENT_COMPARATIVE_STAT_KEYS = frozenset({
     "fold_change", "log2_fold_change", "log_fold_change", "effect_size",
     "odds_ratio", "hazard_ratio", "risk_ratio", "r", "r_squared", "rho", "beta",
 })
+MAX_UNRESOLVED_LABEL_CHARS = 80
+MAX_UNRESOLVED_LABEL_WORDS = 12
+MAX_GENE_SET_LABEL_CHARS = 120
+MAX_GENE_SET_LABEL_WORDS = 20
+_COMBINED_PERTURBATION_RE = re.compile(
+    r"\b(?:[a-z]+-specific|specific|double|triple|compound)\s+"
+    r"(?:deletion|knockout|knockdown|knockin|knock-in|ablation|deficiency|depletion|ko|cko|dko|tko)\b",
+    re.IGNORECASE,
+)
+_CONDITIONAL_PERTURBATION_RE = re.compile(
+    r"\b(?:conditional|inducible|constitutive)\s+"
+    r"(?:deletion|knockout|knockdown|knockin|knock-in|ablation|deficiency|depletion)\b",
+    re.IGNORECASE,
+)
+_TISSUE_PERTURBATION_RE = re.compile(
+    r"\b(?:(?:intestinal|hepatic|renal|cardiac|pancreatic|adipose|neuronal|myeloid|lymphoid|endothelial|epithelial)\s+"
+    r"(?:deletion|knockout|knockdown|knockin|knock-in|ablation|depletion)|"
+    r"(?:deletion|knockout|knockdown|knockin|knock-in|ablation|depletion)\s+in\s+(?!vivo\b|vitro\b|situ\b|utero\b)(?:the\s+)?[a-z]+)\b",
+    re.IGNORECASE,
+)
+_SINGLE_ENTITY_PERTURBATION_END_RE = re.compile(
+    r"(?:\s+(?:deletion|knockout|knockdown|knockin|knock-in|ablation|depletion|ko|cko|dko|tko|fl/fl|flox/flox)"
+    r"|(?:\s+|(?<=[^\s/-]))(?:-/-|\+/-))\s*$",
+    re.IGNORECASE,
+)
+_PLUS_TARGET = r"[A-Za-z][A-Za-z0-9-]*[A-Za-z0-9]"
+_MULTI_TARGET_PLUS_RE = re.compile(
+    rf"\b{_PLUS_TARGET}\+{_PLUS_TARGET}\+{_PLUS_TARGET}(?![A-Za-z0-9_+-])"
+)
+_TWO_TARGET_PLUS_PERTURBATION_RE = re.compile(
+    rf"(?:\b{_PLUS_TARGET}\+{_PLUS_TARGET}\s+(?:[A-Za-z0-9-]+\s+)?"
+    rf"(?:deletion|knockout|knockdown|knockin|knock-in|ablation|deficiency|depletion|ko|cko|dko|tko|mutant|loss|inhibition|overexpression)\b|"
+    rf"\b(?:deletion|knockout|knockdown|knockin|knock-in|ablation|deficiency|depletion|ko|cko|dko|tko)\s+of\s+"
+    rf"{_PLUS_TARGET}\+{_PLUS_TARGET}(?![A-Za-z0-9_+-]))",
+    re.IGNORECASE,
+)
+_SEP_TARGET_LIST = rf"{_PLUS_TARGET}(?:(?:\s*[;/]\s*|\s*,\s*(?:and\s+)?|\s+and\s+){_PLUS_TARGET})+"
+_SPACE_TARGET_LIST = rf"{_PLUS_TARGET}(?:\s+{_PLUS_TARGET})+"
+_MULTI_TARGET_SEP_PERTURBATION_RE = re.compile(
+    rf"(?:\b(?P<t_before>{_SEP_TARGET_LIST})\s+(?:[A-Za-z0-9-]+\s+)?"
+    rf"(?P<p_after>deletion|knockout|knockdown|knockin|knock-in|ablation|deficiency|depletion|ko|cko|dko|tko|mutant|loss|inhibition|overexpression)\b|"
+    rf"\b(?P<p_before>deletion|knockout|knockdown|knockin|knock-in|ablation|deficiency|depletion|ko|cko|dko|tko)\s+of\s+"
+    rf"(?P<t_after>{_SEP_TARGET_LIST})(?![A-Za-z0-9_/-])|"
+    rf"\b(?P<t_space>{_SPACE_TARGET_LIST})\s+(?P<p_space>dko|tko)\b|"
+    rf"\b(?:[A-Za-z0-9]+-)?(?P<p_paren>ko|cko|dko|tko|knockout|deletion|ablation|depletion|knockdown)\s*"
+    rf"\(\s*(?P<t_paren>{_SEP_TARGET_LIST}|{_SPACE_TARGET_LIST})\s*\))",
+    re.IGNORECASE,
+)
+_GENOTYPE_SEMICOLON_MARKER_RE = re.compile(
+    r"(?:\b(?:fl/fl|flox/flox|Cre(?:ERT2?)?|LSL-[A-Za-z0-9-]+|rtTA|tTA|Flp|Dre)\b"
+    r"|(?:/\+|\+/-|\+/\+|-/-|/-)(?=$|\s|;))"
+)
+_GENOTYPE_DRIVER_RE = re.compile(r"\b(?:Cre(?:ERT2?)?|rtTA|tTA|Flp|Dre)\b")
+_GENOTYPE_TOKEN_STRIP_RE = re.compile(
+    r"\b(?:fl/fl|flox/flox|Cre(?:ERT2?)?|rtTA|tTA|Flp|Dre)\b|(?:/\+|\+/-|\+/\+|-/-|/-)(?=$|\s)",
+    re.IGNORECASE,
+)
+_STRONG_PERTURBATION_NOUNS = frozenset({
+    "knockout", "knockdown", "knockin", "knock-in", "deletion", "ablation", "ko", "cko", "dko", "tko",
+})
+_CASE_SENSITIVE_VERBS = (
+    "is", "are", "was", "were", "has", "have", "had", "does", "did", "can", "could",
+    "will", "would", "should", "may", "might",
+)
+_PRESENT_ACTION_VERBS = (
+    "causes", "induces", "promotes", "inhibits", "suppresses", "activates", "represses",
+    "increases", "decreases", "reduces", "elevates", "impairs", "abolishes", "prevents",
+    "blocks", "drives", "leads to", "results in",
+    "regulates", "enhances", "extends", "mediates", "requires", "controls", "triggers", "stimulates",
+)
+_UNAMBIGUOUS_PAST_VERBS = frozenset({
+    "promoted", "suppressed", "abolished", "drove", "led to", "resulted in",
+})
+_PAST_ACTION_VERBS = (
+    "caused", "induced", "promoted", "inhibited", "suppressed", "activated", "repressed",
+    "increased", "decreased", "reduced", "elevated", "impaired", "abolished", "prevented",
+    "blocked", "enhanced", "extended", "drove", "led to", "resulted in",
+)
+_PRE_ADJECTIVE_WORDS = frozenset({
+    "the", "a", "an", "of", "in", "on", "at", "to", "for", "by", "with", "from",
+    "and", "or", "as", "into", "under", "after", "before", "without", "between",
+    "among", "against", "during", "following", "upon", "per", "via", "than", "vs",
+})
+_CASE_SENSITIVE_VERB_RE = re.compile(
+    r"\b(?:" + "|".join(f"[{v[0].upper()}{v[0]}]{v[1:]}" for v in _CASE_SENSITIVE_VERBS) + r")\b"
+)
+_UPPER_SENSITIVE_VERB_RE = re.compile(
+    r"\b(?:" + "|".join(v.upper() for v in _CASE_SENSITIVE_VERBS) + r")\b"
+)
+_MIXED_CASE_UPPER_VERB_RE = re.compile(
+    r"\b(?:IS|WERE|DOES|COULD|WOULD|SHOULD)\b"
+    r"|\b(?:" + "|".join(v.upper() for v in _CASE_SENSITIVE_VERBS) + r")\s+[A-Z]{2,}\b"
+)
+_PRESENT_ACTION_VERB_RE = re.compile(
+    r"\b(?:" + "|".join(_PRESENT_ACTION_VERBS) + r")\b",
+    re.IGNORECASE,
+)
+_PAST_ACTION_VERB_RE = re.compile(
+    r"\s(" + "|".join(_PAST_ACTION_VERBS) + r")\b",
+    re.IGNORECASE,
+)
 
 
 def _is_finite_number(checker: Any, instance: Any) -> bool:
@@ -481,8 +596,10 @@ def _iter_entity_tree(node: Any, path: list[Any]) -> Iterator[tuple[list[Any], d
             yield from _iter_entity_tree(node["measures"], [*path, "measures"])
 
 
-def _iter_claim_entities(claim: dict[str, Any], idx: int) -> Iterator[tuple[list[Any], dict[str, Any]]]:
+def _iter_claim_entities(claim: Any, idx: int) -> Iterator[tuple[list[Any], dict[str, Any]]]:
     """Yield participant entities strictly from participant-bearing fields of a claim."""
+    if not isinstance(claim, dict):
+        return
     base = ["claims", idx]
     if is_method_performance_claim(claim):
         task = claim.get("task")
@@ -492,68 +609,112 @@ def _iter_claim_entities(claim: dict[str, Any], idx: int) -> Iterator[tuple[list
         return
     for key in ("subject", "object"):
         yield from _iter_entity_tree(claim.get(key), [*base, key])
-    for j, cond in enumerate(claim.get("conditions", [])):
-        if isinstance(cond, dict):
-            yield from _iter_entity_tree(cond.get("entity"), [*base, "conditions", j, "entity"])
+    conditions = claim.get("conditions")
+    if isinstance(conditions, list):
+        for j, cond in enumerate(conditions):
+            if isinstance(cond, dict):
+                yield from _iter_entity_tree(cond.get("entity"), [*base, "conditions", j, "entity"])
     comp = claim.get("comparison")
     if isinstance(comp, dict) and isinstance(comp.get("comparator"), dict):
         comparator = comp["comparator"]
         if "action" in comparator or "kind" in comparator:
             yield from _iter_entity_tree(comparator, [*base, "comparison", "comparator"])
-    if isinstance(comp, dict):
-        for j, covariate in enumerate(comp.get("adjusted_for", [])):
+    if isinstance(comp, dict) and isinstance(comp.get("adjusted_for"), list):
+        for j, covariate in enumerate(comp["adjusted_for"]):
             yield from _iter_entity_tree(covariate, [*base, "comparison", "adjusted_for", j])
 
 
-def _iter_experiment_entities(exp_doc: dict[str, Any]) -> Iterator[tuple[list[Any], dict[str, Any], str | None]]:
+def _iter_experiment_entities(exp_doc: Any) -> Iterator[tuple[list[Any], dict[str, Any], str | None]]:
     """Yield (path, entity, default_taxon) for every participant entity in experiments.yaml."""
-    models = {m["model_id"]: m for m in exp_doc.get("models", [])}
-    contexts = {c["context_id"]: c for c in exp_doc.get("contexts", [])}
-    for i, model in enumerate(exp_doc.get("models", [])):
-        m_taxon = model.get("taxon")
-        for j, pert in enumerate(model.get("perturbations", [])):
-            for p, ent in _iter_entity_tree(pert, ["models", i, "perturbations", j]):
-                yield p, ent, m_taxon
-        delivery = model.get("delivery", {})
-        for j, site in enumerate(delivery.get("site", [])):
-            for p, ent in _iter_entity_tree(site, ["models", i, "delivery", "site", j]):
-                yield p, ent, None
-        driver = delivery.get("driver", {})
-        for j, ct in enumerate(driver.get("cell_type", [])):
-            for p, ent in _iter_entity_tree(ct, ["models", i, "delivery", "driver", "cell_type", j]):
-                yield p, ent, None
-        for j, md in enumerate(model.get("models_disease", [])):
-            for p, ent in _iter_entity_tree(md.get("disease"), ["models", i, "models_disease", j, "disease"]):
-                yield p, ent, None
-    for i, ctx in enumerate(exp_doc.get("contexts", [])):
+    if not isinstance(exp_doc, dict):
+        return
+    raw_models = exp_doc.get("models")
+    models_list = raw_models if isinstance(raw_models, list) else []
+    raw_contexts = exp_doc.get("contexts")
+    contexts_list = raw_contexts if isinstance(raw_contexts, list) else []
+    raw_experiments = exp_doc.get("experiments")
+    experiments_list = raw_experiments if isinstance(raw_experiments, list) else []
+    models = {
+        m["model_id"]: m
+        for m in models_list
+        if isinstance(m, dict) and isinstance(m.get("model_id"), str)
+    }
+    contexts = {
+        c["context_id"]: c
+        for c in contexts_list
+        if isinstance(c, dict) and isinstance(c.get("context_id"), str)
+    }
+    for i, model in enumerate(models_list):
+        if not isinstance(model, dict):
+            continue
+        raw_m_taxon = model.get("taxon")
+        m_taxon = raw_m_taxon if isinstance(raw_m_taxon, str) else None
+        perts = model.get("perturbations")
+        if isinstance(perts, list):
+            for j, pert in enumerate(perts):
+                for p, ent in _iter_entity_tree(pert, ["models", i, "perturbations", j]):
+                    yield p, ent, m_taxon
+        delivery = model.get("delivery")
+        if isinstance(delivery, dict):
+            sites = delivery.get("site")
+            if isinstance(sites, list):
+                for j, site in enumerate(sites):
+                    for p, ent in _iter_entity_tree(site, ["models", i, "delivery", "site", j]):
+                        yield p, ent, None
+            driver = delivery.get("driver")
+            if isinstance(driver, dict) and isinstance(driver.get("cell_type"), list):
+                for j, ct in enumerate(driver["cell_type"]):
+                    for p, ent in _iter_entity_tree(ct, ["models", i, "delivery", "driver", "cell_type", j]):
+                        yield p, ent, None
+        mds = model.get("models_disease")
+        if isinstance(mds, list):
+            for j, md in enumerate(mds):
+                if isinstance(md, dict):
+                    for p, ent in _iter_entity_tree(md.get("disease"), ["models", i, "models_disease", j, "disease"]):
+                        yield p, ent, None
+    for i, ctx in enumerate(contexts_list):
+        if not isinstance(ctx, dict):
+            continue
         for field in ("anatomy", "cell_type"):
-            for j, item in enumerate(ctx.get(field, [])):
-                for p, ent in _iter_entity_tree(item, ["contexts", i, field, j]):
-                    yield p, ent, None
+            items = ctx.get(field)
+            if isinstance(items, list):
+                for j, item in enumerate(items):
+                    for p, ent in _iter_entity_tree(item, ["contexts", i, field, j]):
+                        yield p, ent, None
         for field in ("cell_line", "disease_state"):
             if isinstance(ctx.get(field), dict):
                 for p, ent in _iter_entity_tree(ctx[field], ["contexts", i, field]):
                     yield p, ent, None
-    for i, exp in enumerate(exp_doc.get("experiments", [])):
+    for i, exp in enumerate(experiments_list):
+        if not isinstance(exp, dict):
+            continue
         var = exp.get("variable")
         if not isinstance(var, dict):
             continue
-        ctx = contexts.get(exp.get("context_id", ""))
+        exp_cid = exp.get("context_id")
+        ctx = contexts.get(exp_cid) if isinstance(exp_cid, str) else None
         ctx_taxon = None
         if ctx is not None and "host_taxon" not in ctx:
-            ctx_taxon = ctx.get("taxon")
-            if ctx_taxon is None and ctx.get("model_id") in models:
-                ctx_taxon = models[ctx["model_id"]].get("taxon")
+            raw_ctx_taxon = ctx.get("taxon")
+            ctx_taxon = raw_ctx_taxon if isinstance(raw_ctx_taxon, str) else None
+            ctx_mid = ctx.get("model_id")
+            if ctx_taxon is None and isinstance(ctx_mid, str) and ctx_mid in models:
+                raw_mod_taxon = models[ctx_mid].get("taxon")
+                ctx_taxon = raw_mod_taxon if isinstance(raw_mod_taxon, str) else None
         for p, ent in _iter_entity_tree(var, ["experiments", i, "variable"]):
             yield p, ent, ctx_taxon
-        delivery = var.get("delivery", {})
-        for j, site in enumerate(delivery.get("site", [])):
-            for p, ent in _iter_entity_tree(site, ["experiments", i, "variable", "delivery", "site", j]):
-                yield p, ent, None
-        driver = delivery.get("driver", {})
-        for j, ct in enumerate(driver.get("cell_type", [])):
-            for p, ent in _iter_entity_tree(ct, ["experiments", i, "variable", "delivery", "driver", "cell_type", j]):
-                yield p, ent, None
+        delivery = var.get("delivery")
+        if isinstance(delivery, dict):
+            sites = delivery.get("site")
+            if isinstance(sites, list):
+                for j, site in enumerate(sites):
+                    for p, ent in _iter_entity_tree(site, ["experiments", i, "variable", "delivery", "site", j]):
+                        yield p, ent, None
+            driver = delivery.get("driver")
+            if isinstance(driver, dict) and isinstance(driver.get("cell_type"), list):
+                for j, ct in enumerate(driver["cell_type"]):
+                    for p, ent in _iter_entity_tree(ct, ["experiments", i, "variable", "delivery", "driver", "cell_type", j]):
+                        yield p, ent, None
 
 
 def check_host_taxon(entry: dict[str, Any]) -> list[str]:
@@ -1317,6 +1478,252 @@ def _is_placeholder_value(val: Any) -> bool:
     return False
 
 
+def _has_multi_target_sep_perturbation(clean: str, kind: str) -> bool:
+    for m in _MULTI_TARGET_SEP_PERTURBATION_RE.finditer(clean):
+        if m.group("t_space"):
+            tokens = m.group("t_space").split()
+            if sum(1 for tok in tokens if any(ch.isupper() or ch.isdigit() for ch in tok)) >= 2:
+                return True
+            continue
+        if m.group("t_paren"):
+            targets_str = m.group("t_paren")
+            pert = (m.group("p_paren") or "").casefold()
+            if not re.search(r"[;/,]|(?:\s+and\s+)", targets_str, re.IGNORECASE):
+                tokens = targets_str.split()
+                if sum(1 for tok in tokens if any(ch.isupper() or ch.isdigit() for ch in tok)) >= 2:
+                    return True
+                continue
+            has_symbol_cue = any(ch.isupper() or ch.isdigit() for ch in targets_str)
+            if has_symbol_cue or pert in _STRONG_PERTURBATION_NOUNS:
+                return True
+            continue
+        targets_str = m.group("t_before") or m.group("t_after") or ""
+        pert = (m.group("p_after") or m.group("p_before") or "").casefold()
+        if kind == "disease" and pert == "mutant" and clean[m.end():].strip():
+            continue
+        if kind == "pathway_or_process" and pert not in _STRONG_PERTURBATION_NOUNS:
+            continue
+        has_symbol_cue = any(ch.isupper() or ch.isdigit() for ch in targets_str)
+        if has_symbol_cue or pert in _STRONG_PERTURBATION_NOUNS:
+            return True
+    return False
+
+
+def _looks_like_perturbation_label(clean: str, kind: str) -> bool:
+    if kind == "cell_line":
+        return False
+    tissue_m = _TISSUE_PERTURBATION_RE.search(clean)
+    if tissue_m and not (kind == "phenotype" and tissue_m.start() == 0):
+        return True
+    if (
+        _COMBINED_PERTURBATION_RE.search(clean)
+        or _MULTI_TARGET_PLUS_RE.search(clean)
+        or _TWO_TARGET_PLUS_PERTURBATION_RE.search(clean)
+        or _has_multi_target_sep_perturbation(clean, kind)
+    ):
+        return True
+    if kind in (*GENE_KINDS, "complex", "other") and _SINGLE_ENTITY_PERTURBATION_END_RE.search(clean):
+        return True
+    cond_m = _CONDITIONAL_PERTURBATION_RE.search(clean)
+    if cond_m:
+        if kind != "phenotype" or not clean[cond_m.end():].strip():
+            return True
+    return False
+
+
+def _has_past_action_verb(clean: str) -> bool:
+    for m in _PAST_ACTION_VERB_RE.finditer(clean):
+        verb = m.group(1).casefold()
+        tail = clean[m.end():].lstrip()
+        if re.match(r"by\b", tail, re.IGNORECASE):
+            continue
+        if verb in _UNAMBIGUOUS_PAST_VERBS:
+            return True
+        prev_words = clean[:m.start()].split()
+        if not prev_words:
+            continue
+        prev = prev_words[-1]
+        if prev.endswith((",", ";", ":")):
+            continue
+        prev_low = prev.casefold()
+        if prev_low in _PRE_ADJECTIVE_WORDS or prev_low.endswith(("ly", "ing", "ed")):
+            continue
+        if verb in ("induced", "activated") and len(prev_words) == 1 and len(tail.split()) == 1:
+            continue
+        return True
+    return False
+
+
+def _has_sentence_verb(clean: str) -> bool:
+    return bool(
+        _CASE_SENSITIVE_VERB_RE.search(clean)
+        or _PRESENT_ACTION_VERB_RE.search(clean)
+        or _has_past_action_verb(clean)
+        or (clean.isupper() and _UPPER_SENSITIVE_VERB_RE.search(clean))
+        or (not clean.isupper() and _MIXED_CASE_UPPER_VERB_RE.search(clean))
+    )
+
+
+def _is_single_locus_semicolon_parts(clean: str) -> bool:
+    parts = [p.strip() for p in clean.split(";") if p.strip()]
+    if len(parts) < 2:
+        return False
+    non_driver_parts: list[str] = []
+    for part in parts:
+        words = part.split()
+        if len(words) > 5 or not _GENOTYPE_SEMICOLON_MARKER_RE.search(part):
+            return False
+        if any(w.islower() and not _GENOTYPE_SEMICOLON_MARKER_RE.fullmatch(w) for w in words):
+            return False
+        if not _GENOTYPE_DRIVER_RE.search(part):
+            non_driver_parts.append(part)
+    if len(non_driver_parts) > 1:
+        return False
+    for part in non_driver_parts:
+        stripped = _GENOTYPE_TOKEN_STRIP_RE.sub(" ", part).strip()
+        if re.search(r"[A-Za-z0-9]\s*(?:[/+,&]|\band\b)\s*[A-Za-z0-9]", stripped, re.IGNORECASE):
+            return False
+    return True
+
+
+def _is_semicolon_genotype(clean: str, kind: str) -> bool:
+    if kind != "other" or not re.search(r";\s+", clean):
+        return False
+    if any(ch in clean for ch in ".!?"):
+        return False
+    if not _GENOTYPE_SEMICOLON_MARKER_RE.search(clean):
+        return False
+    if not _is_single_locus_semicolon_parts(clean):
+        return False
+    return not _has_sentence_verb(clean)
+
+
+def _unresolved_label_error(text: str, kind: str, path_str: str) -> str | None:
+    clean = " ".join(unicodedata.normalize("NFKC", fold_lookalikes(text)).split())
+    if clean == MIGRATION_MARKER:
+        return None
+    if not clean:
+        return f"{path_str}: unresolved {kind} label must not be empty; supply a concise term name"
+    max_chars = MAX_GENE_SET_LABEL_CHARS if kind == "gene_set" else MAX_UNRESOLVED_LABEL_CHARS
+    if len(clean) > max_chars:
+        return (
+            f"{path_str}: unresolved {kind} label {clean!r} is too long "
+            f"({len(clean)} > {max_chars} chars); use a concise term name"
+        )
+    words = clean.split()
+    max_words = MAX_GENE_SET_LABEL_WORDS if kind == "gene_set" else MAX_UNRESOLVED_LABEL_WORDS
+    if len(words) > max_words:
+        return (
+            f"{path_str}: unresolved {kind} label {clean!r} has too many words "
+            f"({len(words)} > {max_words}); use a concise term name"
+        )
+    if (
+        any(ch in clean for ch in "!?")
+        or (clean.endswith(".") and not clean.endswith("et al."))
+        or (re.search(r";\s+", clean) and not _is_semicolon_genotype(clean, kind))
+        or re.search(r"(?<!\bet al)(?<!\b[A-Z])\.\s+[A-Za-z]", clean)
+    ):
+        return (
+            f"{path_str}: unresolved {kind} label {clean!r} looks like a sentence or multi-clause phrase; "
+            f"use a concise term name"
+        )
+    if _looks_like_perturbation_label(clean, kind):
+        return (
+            f"{path_str}: unresolved {kind} label {clean!r} looks like a combined perturbation or prose description; "
+            f"model multi-target perturbations under model.perturbations or claim conditions instead"
+        )
+    if kind != "gene_set" and len(words) >= 3 and _has_sentence_verb(clean):
+        return (
+            f"{path_str}: unresolved {kind} label {clean!r} looks like a sentence clause; "
+            f"use a concise term name"
+        )
+    return None
+
+
+def _primary_registry_matches(
+    reg: Any,
+    kind: str,
+    label: str,
+    taxon: str | None = None,
+    repo_root: Path | None = None,
+) -> list[dict[str, Any]]:
+    clean = normalize_primary_label(label)
+    if not clean:
+        return []
+    known_taxon = taxon is not None and taxon != MIGRATION_MARKER
+    if kind == "other":
+        include_genes = known_taxon and has_gene_table(reg, taxon)
+        expected = set(_ALL_ENTITY_REGISTRY_TYPES) if include_genes else set(_ALL_ENTITY_REGISTRY_TYPES - {"gene"})
+        effective_taxon = taxon if include_genes else None
+    else:
+        expected = REGISTRY_TYPE_BY_KIND.get(kind)
+        if expected is None:
+            return []
+        effective_taxon = taxon if kind in GENE_KINDS else None
+    patterns = {
+        t_type: re.compile(id_pattern(p_kind, repo_root))
+        for t_type, p_kind in _KIND_BY_REGISTRY_TYPE.items()
+        if t_type in expected
+    }
+    if hasattr(reg, "primary_name_matches"):
+        candidates = reg.primary_name_matches(clean, expected, taxon=effective_taxon)
+    else:
+        q = clean.casefold()
+        candidates = [
+            t
+            for t in getattr(reg, "_seed", {}).values()
+            if t.get("type") in expected
+            and str(t.get("name", "")).strip().casefold() == q
+            and (effective_taxon is None or t.get("type") != "gene" or t.get("taxon") == effective_taxon)
+        ]
+    return [
+        t
+        for t in candidates
+        if not t.get("obsolete")
+        and (pat := patterns.get(str(t.get("type", "")))) is not None
+        and pat.match(str(t.get("id", "")))
+    ]
+
+
+def _check_assay_value(
+    assay: Any,
+    path_str: str,
+    reg: Any,
+    *,
+    strict_unresolved: bool = False,
+) -> list[str]:
+    if not isinstance(assay, str) or assay == MIGRATION_MARKER:
+        return []
+    if assay.startswith("UNRESOLVED:"):
+        if not strict_unresolved:
+            return []
+        raw = assay[len("UNRESOLVED:"):].strip()
+        if not raw:
+            return [
+                f"{path_str}: {assay!r} has an empty UNRESOLVED: assay label; "
+                f"supply a concise assay name or registry id"
+            ]
+        errs: list[str] = []
+        if msg := _unresolved_label_error(raw, "assay", path_str):
+            errs.append(msg)
+        if hasattr(reg, "primary_name_matches"):
+            matches = [
+                t
+                for t in reg.primary_name_matches(raw, {"assay"})
+                if not t.get("obsolete") and str(t.get("id", "")).startswith(("OBI:", "EFO:"))
+            ]
+            if matches:
+                ids_text = ", ".join(repr(t["id"]) for t in matches[:5])
+                errs.append(
+                    f"{path_str}: {assay!r} exactly matches primary registry assay name {raw!r} "
+                    f"({ids_text}); supply the registry id instead of UNRESOLVED:"
+                )
+        return errs
+    if not reg.exists(assay, {"assay"}):
+        return [f"{path_str}: {assay!r} is not an assay in the registry"]
+    return []
+
+
 def _check_entity_in_registry(
     entity: dict[str, Any],
     path_str: str,
@@ -1324,6 +1731,8 @@ def _check_entity_in_registry(
     default_taxon: str | None = None,
     *,
     require_resolved_end: bool = False,
+    strict_unresolved: bool = False,
+    repo_root: Path | None = None,
 ) -> list[str]:
     """An organism's NCBI Taxonomy identifier is accepted whether or not the registry knows it. A gene, RNA or protein
     of a species with no gene table has no id. Any other id must be in the registry with the type its kind expects,
@@ -1334,7 +1743,65 @@ def _check_entity_in_registry(
     if kind == "method":
         return [f"{path_str}.kind: 'method' is allowed only on method_performance claim method/comparator fields"]
     if tid is None:
-        return []
+        if not strict_unresolved:
+            return []
+        errs: list[str] = []
+        label = entity.get("label")
+        if isinstance(label, str):
+            if msg := _unresolved_label_error(label, str(kind), f"{path_str}.label"):
+                errs.append(msg)
+            taxon = default_taxon or entity.get("taxon")
+            known_taxon = taxon is not None and taxon != MIGRATION_MARKER
+            if not (kind in GENE_KINDS and (not known_taxon or not has_gene_table(reg, taxon))):
+                matches = _primary_registry_matches(reg, str(kind), label, taxon=taxon, repo_root=repo_root)
+                if matches:
+                    ids_text = ", ".join(repr(t["id"]) for t in matches[:5])
+                    errs.append(
+                        f"{path_str}: omitted id on {kind} {label!r} exactly matches primary registry name "
+                        f"({ids_text}); supply id explicitly"
+                    )
+                elif kind in (*GENE_KINDS, "complex", "other") and known_taxon and has_gene_table(reg, taxon):
+                    clean = normalize_primary_label(label)
+                    paren_m = re.fullmatch(r"(.+?)\s*\(([^()]+)\)", clean)
+                    if paren_m:
+                        outer = paren_m.group(1).strip()
+                        inner = paren_m.group(2).strip()
+                        if outer_matches := _primary_registry_matches(reg, "gene", outer, taxon=taxon, repo_root=repo_root):
+                            ids_text = ", ".join(repr(t["id"]) for t in outer_matches[:5])
+                            errs.append(
+                                f"{path_str}: omitted id on {kind} {label!r} contains primary registry name {outer!r} "
+                                f"({ids_text}); supply id explicitly"
+                            )
+                        elif inner_matches := _primary_registry_matches(reg, "gene", inner, taxon=taxon, repo_root=repo_root):
+                            outer_cf = normalize_primary_label(outer).casefold()
+                            matched_inner = [
+                                t
+                                for t in inner_matches
+                                if outer_cf in {
+                                    normalize_primary_label(str(s)).casefold()
+                                    for s in (t.get("name", ""), *(t.get("synonyms") or ()))
+                                    if s
+                                }
+                            ]
+                            if matched_inner:
+                                ids_text = ", ".join(repr(t["id"]) for t in matched_inner[:5])
+                                errs.append(
+                                    f"{path_str}: omitted id on {kind} {label!r} contains primary registry name {inner!r} "
+                                    f"({ids_text}); supply id explicitly"
+                                )
+                    elif pert_m := re.fullmatch(
+                        r"(.+?)\s+(?:deletion|knockout|knockdown|knockin|knock-in|ablation|deficiency|depletion|ko)",
+                        clean,
+                        re.IGNORECASE,
+                    ):
+                        target = pert_m.group(1).strip()
+                        if target_matches := _primary_registry_matches(reg, "gene", target, taxon=taxon, repo_root=repo_root):
+                            ids_text = ", ".join(repr(t["id"]) for t in target_matches[:5])
+                            errs.append(
+                                f"{path_str}: unresolved {kind} {label!r} names primary registry gene {target!r} "
+                                f"({ids_text}) with a perturbation; model it under model.perturbations or claim conditions instead"
+                            )
+        return errs
     if require_resolved_end and _is_placeholder_value(tid):
         return [f"{path_str}.id: {tid!r} is a placeholder, not an identified entity"]
     if kind == "gene_set":
@@ -1369,51 +1836,205 @@ def _check_entity_in_registry(
     return []
 
 
-def _check_experiments_registry(exp_doc: dict[str, Any], reg: Any, prefix: str = "") -> list[str]:
+def _check_experiments_registry(
+    exp_doc: dict[str, Any],
+    reg: Any,
+    prefix: str = "",
+    *,
+    strict_unresolved: bool = False,
+    repo_root: Path | None = None,
+) -> list[str]:
     errors: list[str] = []
     for i, exp in enumerate(exp_doc.get("experiments", [])):
-        assay = exp.get("assay")
-        if isinstance(assay, str) and not assay.startswith("UNRESOLVED:") and assay != MIGRATION_MARKER:
-            if not reg.exists(assay, {"assay"}):
-                errors.append(f"{prefix}$.experiments[{i}].assay: {assay!r} is not an assay in the registry")
+        errors += _check_assay_value(
+            exp.get("assay"),
+            f"{prefix}$.experiments[{i}].assay",
+            reg,
+            strict_unresolved=strict_unresolved,
+        )
     for path, ent, default_taxon in _iter_experiment_entities(exp_doc):
-        errors += _check_entity_in_registry(ent, f"{prefix}{_path(path)}", reg, default_taxon)
+        errors += _check_entity_in_registry(
+            ent,
+            f"{prefix}{_path(path)}",
+            reg,
+            default_taxon,
+            strict_unresolved=strict_unresolved,
+            repo_root=repo_root,
+        )
     return errors
+
+
+def _claim_default_taxon(
+    claim: dict[str, Any],
+    contexts: dict[str, dict[str, Any]] | None,
+    models: dict[str, dict[str, Any]] | None,
+) -> str | None:
+    if contexts is None or not isinstance(claim, dict):
+        return None
+    cid = claim.get("context_id")
+    ctx = contexts.get(cid) if isinstance(cid, str) else None
+    if ctx is None or "host_taxon" in ctx:
+        return None
+    raw_taxon = ctx.get("taxon")
+    default_taxon = raw_taxon if isinstance(raw_taxon, str) else None
+    if not isinstance(ctx.get("model_id"), str):
+        return default_taxon
+    if default_taxon is None and models is not None and ctx.get("model_id") in models:
+        default_taxon = models[ctx["model_id"]].get("taxon")
+    return default_taxon if isinstance(default_taxon, str) else None
 
 
 def _check_claims_registry(
-    claims_doc: dict[str, Any], reg: Any, contexts: dict[str, dict[str, Any]] | None = None, prefix: str = ""
+    claims_doc: dict[str, Any],
+    reg: Any,
+    contexts: dict[str, dict[str, Any]] | None = None,
+    prefix: str = "",
+    *,
+    models: dict[str, dict[str, Any]] | None = None,
+    strict_unresolved: bool = False,
+    repo_root: Path | None = None,
 ) -> list[str]:
     errors: list[str] = []
     for i, claim in enumerate(claims_doc.get("claims", [])):
-        default_taxon = None
-        if contexts is not None:
-            ctx = contexts.get(claim.get("context_id", ""))
-            if ctx is not None and "host_taxon" not in ctx:
-                default_taxon = ctx.get("taxon")
+        default_taxon = _claim_default_taxon(claim, contexts, models)
         if is_method_performance_claim(claim):
             assay_ref = (claim.get("task") or {}).get("assay_ref")
-            if isinstance(assay_ref, str) and not assay_ref.startswith("UNRESOLVED:") and assay_ref != MIGRATION_MARKER:
-                if not reg.exists(assay_ref, {"assay"}):
-                    errors.append(f"{prefix}$.claims[{i}].task.assay_ref: {assay_ref!r} is not an assay in the registry")
+            errors += _check_assay_value(
+                assay_ref,
+                f"{prefix}$.claims[{i}].task.assay_ref",
+                reg,
+                strict_unresolved=strict_unresolved,
+            )
         is_oq = claim.get("claim_type") == "open_question"
         for path, ent in _iter_claim_entities(claim, i):
-            errors += _check_entity_in_registry(ent, f"{prefix}{_path(path)}", reg, default_taxon, require_resolved_end=is_oq)
+            errors += _check_entity_in_registry(
+                ent,
+                f"{prefix}{_path(path)}",
+                reg,
+                default_taxon,
+                require_resolved_end=is_oq,
+                strict_unresolved=strict_unresolved,
+                repo_root=repo_root,
+            )
     return errors
 
 
-def check_registry_ids(doc_or_entry: dict[str, Any], reg: Any, name: str = "entry") -> list[str]:
+def check_registry_ids(
+    doc_or_entry: dict[str, Any],
+    reg: Any,
+    name: str = "entry",
+    *,
+    strict_unresolved: bool = False,
+    repo_root: Path | None = None,
+) -> list[str]:
     """Validate resolved gene and ontology identifiers against a Registry instance."""
     if name == "experiments":
-        return _check_experiments_registry(doc_or_entry, reg)
+        return _check_experiments_registry(doc_or_entry, reg, strict_unresolved=strict_unresolved, repo_root=repo_root)
     if name == "claims":
-        return _check_claims_registry(doc_or_entry, reg)
+        return _check_claims_registry(doc_or_entry, reg, strict_unresolved=strict_unresolved, repo_root=repo_root)
     if name == "entry":
-        contexts = {c["context_id"]: c for c in doc_or_entry["experiments"]["contexts"]}
-        return _check_experiments_registry(doc_or_entry["experiments"], reg, "experiments.yaml: ") + _check_claims_registry(
-            doc_or_entry["claims"], reg, contexts, "claims.yaml: "
+        exp_doc = doc_or_entry["experiments"]
+        contexts = {c["context_id"]: c for c in exp_doc["contexts"]}
+        models = {m["model_id"]: m for m in exp_doc.get("models", [])}
+        return _check_experiments_registry(
+            exp_doc, reg, "experiments.yaml: ", strict_unresolved=strict_unresolved, repo_root=repo_root
+        ) + _check_claims_registry(
+            doc_or_entry["claims"],
+            reg,
+            contexts,
+            "claims.yaml: ",
+            models=models,
+            strict_unresolved=strict_unresolved,
+            repo_root=repo_root,
         )
     return []
+
+
+def unresolved_term_summary(entry: dict[str, Any], reg: Any = None) -> dict[str, Any]:
+    """Count resolved and unresolved biological term mentions in a v0.2-v0.4 entry."""
+    resolved = 0
+    unresolved = 0
+    terms: set[str] = set()
+
+    def _record_entity(ent: dict[str, Any], default_taxon: str | None = None) -> None:
+        nonlocal resolved, unresolved, reg
+        kind = str(ent.get("kind") or "")
+        if kind in ("method", "other"):
+            return
+        tid = ent.get("id")
+        if isinstance(tid, str) and tid.strip() and not tid.startswith(("UNRESOLVED:", "PENDING:")):
+            if tid != MIGRATION_MARKER:
+                resolved += 1
+            return
+        if kind in GENE_KINDS:
+            taxon = default_taxon if isinstance(default_taxon, str) else ent.get("taxon")
+            if isinstance(taxon, str) and taxon != MIGRATION_MARKER:
+                if reg is None:
+                    reg = _default_registry(str(Path(_schema_dir(None)).parents[1]))
+                if not has_gene_table(reg, taxon):
+                    return
+        unresolved += 1
+        text = ent.get("label") or ent.get("defined_as") or ent.get("description") or tid or ""
+        if isinstance(text, str) and text.strip():
+            terms.add(f"{kind}:{text.strip()}")
+
+    exp_doc = entry.get("experiments") if isinstance(entry.get("experiments"), dict) else {}
+    raw_contexts = exp_doc.get("contexts") if isinstance(exp_doc.get("contexts"), list) else []
+    raw_models = exp_doc.get("models") if isinstance(exp_doc.get("models"), list) else []
+    raw_experiments = exp_doc.get("experiments") if isinstance(exp_doc.get("experiments"), list) else []
+    contexts = {
+        c["context_id"]: c
+        for c in raw_contexts
+        if isinstance(c, dict) and isinstance(c.get("context_id"), str)
+    }
+    models = {
+        m["model_id"]: m
+        for m in raw_models
+        if isinstance(m, dict) and isinstance(m.get("model_id"), str)
+    }
+    for exp in raw_experiments:
+        if not isinstance(exp, dict):
+            continue
+        assay = exp.get("assay")
+        if isinstance(assay, str) and assay.strip():
+            if assay.startswith("UNRESOLVED:"):
+                unresolved += 1
+                raw = assay[len("UNRESOLVED:"):].strip()
+                if raw:
+                    terms.add(f"assay:{raw}")
+            elif assay != MIGRATION_MARKER:
+                resolved += 1
+    for _, ent, default_taxon in _iter_experiment_entities(exp_doc):
+        _record_entity(ent, default_taxon)
+
+    claims_doc = entry.get("claims") if isinstance(entry.get("claims"), dict) else {}
+    raw_claims = claims_doc.get("claims") if isinstance(claims_doc.get("claims"), list) else []
+    for i, claim in enumerate(raw_claims):
+        if not isinstance(claim, dict):
+            continue
+        if is_method_performance_claim(claim):
+            task = claim.get("task")
+            assay_ref = task.get("assay_ref") if isinstance(task, dict) else None
+            if isinstance(assay_ref, str) and assay_ref.strip():
+                if assay_ref.startswith("UNRESOLVED:"):
+                    unresolved += 1
+                    raw = assay_ref[len("UNRESOLVED:"):].strip()
+                    if raw:
+                        terms.add(f"assay:{raw}")
+                elif assay_ref != MIGRATION_MARKER:
+                    resolved += 1
+        default_taxon = _claim_default_taxon(claim, contexts, models)
+        for _, ent in _iter_claim_entities(claim, i):
+            _record_entity(ent, default_taxon)
+
+    total = resolved + unresolved
+    return {
+        "unresolved_term_count": unresolved,
+        "resolved_term_count": resolved,
+        "total_term_count": total,
+        "unresolved_term_share": round(unresolved / total, 4) if total else 0.0,
+        "unresolved_terms": sorted(terms),
+    }
 
 
 def _to_entry_path(file_error: str) -> str:
@@ -1475,7 +2096,13 @@ def check_paper_authors(paper: Any, *, prefix: str = "") -> list[str]:
 
 
 def _entry_post_checks(
-    entry: dict[str, Any], repo_root: Path | None, reg: Any, prefix_files: bool, allow_migration_markers: bool
+    entry: dict[str, Any],
+    repo_root: Path | None,
+    reg: Any,
+    prefix_files: bool,
+    allow_migration_markers: bool,
+    *,
+    strict_unresolved: bool = False,
 ) -> list[str]:
     errors: list[str] = []
     if allow_migration_markers:
@@ -1489,7 +2116,9 @@ def _entry_post_checks(
     errors += check_host_taxon(entry)
     errors += check_variable_delivery(entry)
     if reg is not None:
-        errors += check_registry_ids(entry, reg, "entry")
+        errors += check_registry_ids(
+            entry, reg, "entry", strict_unresolved=strict_unresolved, repo_root=repo_root
+        )
     if not prefix_files:
         return [_to_entry_path(e) for e in errors]
     return errors
@@ -1538,6 +2167,8 @@ def validate_entry_docs(
     reg: Any = None,
     skip_registry: bool = False,
     allow_migration_markers: bool = False,
+    *,
+    strict_unresolved: bool = False,
 ) -> list[str]:
     """The full check of an entry given as {"paper": ..., "experiments": ..., "claims": ..., "links": ...}.
 
@@ -1559,7 +2190,14 @@ def validate_entry_docs(
         return errors
     if reg is None and not skip_registry:
         reg = _default_registry(str(Path(_schema_dir(repo_root)).parents[1]))
-    return _entry_post_checks(entry, repo_root, None if skip_registry else reg, True, allow_migration_markers)
+    return _entry_post_checks(
+        entry,
+        repo_root,
+        None if skip_registry else reg,
+        True,
+        allow_migration_markers,
+        strict_unresolved=strict_unresolved,
+    )
 
 
 def validate_entry(
@@ -1568,6 +2206,8 @@ def validate_entry(
     reg: Any = None,
     skip_registry: bool = False,
     allow_migration_markers: bool = False,
+    *,
+    strict_unresolved: bool = False,
 ) -> list[str]:
     """The full check of one paper folder. paper.yaml, experiments.yaml and claims.yaml are required."""
     pdir = Path(paper_dir)
@@ -1598,5 +2238,10 @@ def validate_entry(
     if isinstance(entry.get("paper"), dict) and entry["paper"].get("schema_version") == "0.3":
         entry = upgrade_v03_to_v04(entry)
     return validate_entry_docs(
-        entry, repo_root, reg=reg, skip_registry=skip_registry, allow_migration_markers=allow_migration_markers
+        entry,
+        repo_root,
+        reg=reg,
+        skip_registry=skip_registry,
+        allow_migration_markers=allow_migration_markers,
+        strict_unresolved=strict_unresolved,
     )

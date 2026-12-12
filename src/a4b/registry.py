@@ -42,7 +42,10 @@ import stat
 import sys
 import tempfile
 from typing import Any
+import unicodedata
 import yaml
+
+from a4b.grounding import fold_lookalikes
 
 V1_SNAPSHOT = "registry_v1_terms.jsonl.gz"
 V1_MANIFEST = "registry_v1_sources.yaml"
@@ -141,6 +144,13 @@ def _normalize_synonym_guard(value: str) -> str:
     return re.sub(r"[\s\u2010-\u2015/_-]+", " ", value).strip().casefold()
 
 
+def normalize_primary_label(label: str) -> str:
+    """Fold Unicode look-alikes/compatibility forms, collapse whitespace, and trim trailing list punctuation."""
+    text = unicodedata.normalize("NFKC", fold_lookalikes(label))
+    text = " ".join(text.split())
+    return text.rstrip(",;:").strip()
+
+
 def validate_curated_synonyms_doc(doc: Any, source_name: str = CURATED_SYNONYMS) -> dict[str, dict[str, Any]]:
     """Strictly validate a parsed curated_synonyms.yaml mapping, returning entries keyed by term id."""
     if not isinstance(doc, dict):
@@ -153,7 +163,7 @@ def validate_curated_synonyms_doc(doc: Any, source_name: str = CURATED_SYNONYMS)
     if not isinstance(entries, list):
         raise RuntimeError(f"{source_name}: 'synonyms' must be a list")
     by_id: dict[str, dict[str, Any]] = {}
-    seen_synonyms: dict[str, str] = {}
+    seen_synonyms: dict[tuple[str, str], str] = {}
     for idx, entry in enumerate(entries):
         if not isinstance(entry, dict):
             raise RuntimeError(f"{source_name}: synonyms[{idx}] must be a mapping")
@@ -184,7 +194,7 @@ def validate_curated_synonyms_doc(doc: Any, source_name: str = CURATED_SYNONYMS)
                 raise RuntimeError(
                     f"{source_name}: short synonym {syn_clean!r} (<= 4 chars) is disallowed on {tid} ({ttype})"
                 )
-            syn_key = syn_clean.casefold()
+            syn_key = (ttype, syn_clean.casefold())
             if syn_key in seen_synonyms:
                 raise RuntimeError(
                     f"{source_name}: colliding synonym {syn_clean!r} on {tid} (already claimed by {seen_synonyms[syn_key]})"
@@ -510,11 +520,13 @@ def _build_index(registry_dir: Path, files: dict[str, Any], index: Path, digest:
             key_rows.clear()
 
         curated_map = load_curated_synonyms(files["curated_synonyms"]) if files.get("curated_synonyms") else {}
-        curated_syn_targets = {
-            syn.lower(): cid
-            for cid, centry in curated_map.items()
+        curated_syn_keys = {
+            syn.lower()
+            for centry in curated_map.values()
             for syn in centry["add_synonyms"]
         }
+        curated_owner_info: dict[str, tuple[str, str | None]] = {}
+        curated_key_hits: dict[str, list[tuple[str, str, str, str | None]]] = collections.defaultdict(list)
         matched_curated: set[str] = set()
 
         seq = 0
@@ -522,14 +534,17 @@ def _build_index(registry_dir: Path, files: dict[str, Any], index: Path, digest:
             with gzip.open(registry_dir / name, "rt", encoding="utf-8") as f:
                 for line in f:
                     t = json.loads(line)
-                    if curated_syn_targets:
-                        existing_keys = [t["id"].lower(), t["name"].lower(), *(s.lower() for s in t["synonyms"]), *(s.lower() for s in t.get("ambiguous_synonyms", []))]
-                        for k_low in existing_keys:
-                            owner_id = curated_syn_targets.get(k_low)
-                            if owner_id is not None and owner_id != t["id"]:
-                                raise RuntimeError(
-                                    f"{CURATED_SYNONYMS}: curated synonym {k_low!r} on {owner_id} collides with existing term {t['id']} ({t['name']})"
-                                )
+                    if t["id"] in curated_map:
+                        curated_owner_info[t["id"]] = (t["type"], t.get("taxon"))
+                    if curated_syn_keys:
+                        existing_keys = {
+                            t["id"].lower(),
+                            t["name"].lower(),
+                            *(s.lower() for s in t["synonyms"]),
+                            *(s.lower() for s in t.get("ambiguous_synonyms", [])),
+                        }
+                        for k_low in existing_keys & curated_syn_keys:
+                            curated_key_hits[k_low].append((t["id"], t["name"], t["type"], t.get("taxon")))
                     if t["id"] in curated_map:
                         centry = curated_map[t["id"]]
                         if centry["type"] != t["type"]:
@@ -575,6 +590,28 @@ def _build_index(registry_dir: Path, files: dict[str, Any], index: Path, digest:
             raise RuntimeError(
                 f"{CURATED_SYNONYMS} references unknown v1 term ID(s): {sorted(unmatched_curated)}"
             )
+        # Scope curated synonym collisions to the same term type (and same taxon for genes) so shared symbols
+        # like 'Raptor' on mouse Rptor (ENSMUSG00000025583) can coexist with CHEBI:133232 or other species' orthologs.
+        seen_scoped_curated: dict[tuple[str, str | None, str], str] = {}
+        for cid, centry in curated_map.items():
+            owner_type, owner_taxon = curated_owner_info[cid]
+            scope_taxon = owner_taxon if owner_type == "gene" else None
+            for syn in centry["add_synonyms"]:
+                k_low = syn.lower()
+                scope_key = (owner_type, scope_taxon, k_low)
+                if scope_key in seen_scoped_curated and seen_scoped_curated[scope_key] != cid:
+                    raise RuntimeError(
+                        f"{CURATED_SYNONYMS}: colliding synonym {syn!r} on {cid} (already claimed by {seen_scoped_curated[scope_key]})"
+                    )
+                seen_scoped_curated[scope_key] = cid
+                for other_id, other_name, other_type, other_taxon in curated_key_hits.get(k_low, ()):
+                    if other_id == cid or other_type != owner_type:
+                        continue
+                    if owner_type == "gene" and other_taxon != owner_taxon:
+                        continue
+                    raise RuntimeError(
+                        f"{CURATED_SYNONYMS}: curated synonym {k_low!r} on {cid} collides with existing term {other_id} ({other_name})"
+                    )
         conn.executescript(
             """
             CREATE INDEX terms_type ON terms(type);
@@ -976,11 +1013,15 @@ class Registry:
         self._db = v1
         self._taxonomy_db = taxonomy_db
         self._registry_dir: Path | None = registry_dir
+        self._curated_synonyms_cache: dict[str, dict[str, Any]] | None = None
         self._mondo_exact_synonyms_cache: dict[str, frozenset[str]] | None = None
         self._db_chembl_to_chebi_cache: dict[str, set[str]] | None = None
         self._crosswalk_chembl_to_chebi_cache: dict[str, str] | None = None
         self._db_get_cache: collections.OrderedDict[tuple[str, bool], str | None] = collections.OrderedDict()
         self._get_cache: collections.OrderedDict[str, dict[str, Any]] = collections.OrderedDict()
+        self._primary_name_cache: collections.OrderedDict[
+            tuple[str, tuple[str, ...] | None, str | None], list[dict[str, Any]]
+        ] = collections.OrderedDict()
         self._gene_table_taxa_cache: tuple[str, ...] | None = None
         self._gene_table_taxa_set_cache: frozenset[str] | None = None
         self._taxonomy_loaded_cache: bool | None = None
@@ -1009,9 +1050,11 @@ class Registry:
         """Clear per-instance lookup caches and close the SQLite index connection."""
         self._db_get_cache.clear()
         self._get_cache.clear()
+        self._primary_name_cache.clear()
         self._gene_table_taxa_cache = None
         self._gene_table_taxa_set_cache = None
         self._taxonomy_loaded_cache = None
+        self._curated_synonyms_cache = None
         self._has_term_parents_table_cache = None
         self._mondo_exact_synonyms_cache = None
         self._db_chembl_to_chebi_cache = None
@@ -1263,6 +1306,115 @@ class Registry:
         if expected_types and term["type"] not in expected_types:
             return False
         return True
+
+    def curated_synonyms(self) -> dict[str, dict[str, Any]]:
+        """Load and cache curated_synonyms.yaml from registry_dir when present."""
+        if self._curated_synonyms_cache is not None:
+            return self._curated_synonyms_cache
+        if self._registry_dir is None:
+            self._curated_synonyms_cache = {}
+            return self._curated_synonyms_cache
+        path = self._registry_dir / CURATED_SYNONYMS
+        if not path.exists():
+            self._curated_synonyms_cache = {}
+            return self._curated_synonyms_cache
+        self._curated_synonyms_cache = load_curated_synonyms(path)
+        return self._curated_synonyms_cache
+
+    def primary_name_matches(
+        self,
+        label: str,
+        expected_types: set[str] | None = None,
+        taxon: str | None = None,
+    ) -> list[dict[str, Any]]:
+        """Return terms whose canonical primary name matches label case-insensitively."""
+        clean = normalize_primary_label(label)
+        q = clean.casefold()
+        if not q:
+            return []
+        cache_key = (
+            q,
+            tuple(sorted(expected_types)) if expected_types else None,
+            taxon,
+        )
+        cache = self._primary_name_cache
+        if cache_key in cache:
+            cache.move_to_end(cache_key)
+            return copy.deepcopy(cache[cache_key])
+        q_low = clean.lower()
+        matched: dict[str, dict[str, Any]] = {}
+
+        def _accept(term: dict[str, Any] | None) -> bool:
+            if term is None:
+                return False
+            if expected_types and term.get("type") not in expected_types:
+                return False
+            if taxon is not None:
+                if term.get("type") == "gene" and term.get("taxon") != taxon:
+                    return False
+                if term.get("taxon") is not None and term.get("taxon") != taxon:
+                    return False
+            return str(term.get("name", "")).strip().casefold() == q
+
+        for tid, term in self._seed.items():
+            if _accept(term):
+                full = self.get(tid)
+                matched[tid] = full if full is not None else copy.deepcopy(term)
+
+        clause_where = "k.key = ? AND k.rank = ?"
+        params: list[Any] = [q_low, EXACT_ID_OR_NAME]
+        if expected_types:
+            types_non_taxon = sorted(expected_types - {"taxon"})
+        else:
+            types_non_taxon = None
+        if types_non_taxon is None or types_non_taxon:
+            if types_non_taxon is not None:
+                marks = ",".join("?" * len(types_non_taxon))
+                type_sql = f" AND t.type IN ({marks})"
+                params.extend(types_non_taxon)
+            else:
+                type_sql = ""
+            taxon_sql = " AND (t.taxon IS NULL OR t.taxon = ?)" if taxon is not None else ""
+            if taxon is not None:
+                params.append(taxon)
+            sql = (
+                f"SELECT DISTINCT t.id FROM keys k JOIN terms t ON t.seq = k.seq "
+                f"WHERE {clause_where}{type_sql}{taxon_sql} ORDER BY t.id"
+            )
+            for (tid,) in self._db.execute(sql, params):
+                if tid in matched or tid in self._label_conflicts or tid in self._seed:
+                    continue
+                term = self.get(tid)
+                if _accept(term):
+                    matched[tid] = term
+
+        if expected_types is None or "taxon" in expected_types:
+            for tid, term in self._curated_taxon_records().items():
+                if tid not in matched and _accept(term):
+                    full = self.get(tid)
+                    matched[tid] = full if full is not None else copy.deepcopy(term)
+            dbs = [self._db] if self._taxonomy_db is None else [self._db, self._taxonomy_db]
+            for db in dbs:
+                has_tbl = db.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'taxon_keys'"
+                ).fetchone()
+                if not has_tbl:
+                    continue
+                for (tid,) in db.execute(
+                    "SELECT DISTINCT id FROM taxon_keys WHERE key = ? AND rank = ? ORDER BY id",
+                    (q_low, EXACT_ID_OR_NAME),
+                ):
+                    if tid in matched or tid in self._label_conflicts or tid in self._seed:
+                        continue
+                    term = self.get(tid)
+                    if _accept(term):
+                        matched[tid] = term
+
+        out = sorted(matched.values(), key=lambda t: str(t.get("id", "")))
+        cache[cache_key] = copy.deepcopy(out)
+        if len(cache) > self._LOOKUP_CACHE_MAXSIZE:
+            cache.popitem(last=False)
+        return copy.deepcopy(out)
 
     def _seed_rank(self, term: dict[str, Any], q: str) -> tuple[int, int] | None:
         tid, name = term["id"].lower(), term["name"].lower()

@@ -794,6 +794,7 @@ claims:
       entity:
         kind: chemical
         label: lipopolysaccharide
+        id: CHEBI:16412
   comparison:
     type: two_group
     comparator:
@@ -833,6 +834,7 @@ claims:
       entity:
         kind: chemical
         label: lipopolysaccharide
+        id: CHEBI:16412
   comparison:
     type: two_group
     comparator:
@@ -870,6 +872,7 @@ claims:
       entity:
         kind: chemical
         label: lipopolysaccharide
+        id: CHEBI:16412
   comparison:
     type: two_group
     comparator:
@@ -938,6 +941,7 @@ claims:
       entity:
         kind: chemical
         label: lipopolysaccharide
+        id: CHEBI:16412
   comparison:
     type: two_group
     comparator:

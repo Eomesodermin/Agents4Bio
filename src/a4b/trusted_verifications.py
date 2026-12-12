@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import contextlib
+from collections.abc import Mapping
 import hashlib
 import io
 import json
@@ -17,6 +18,11 @@ import subprocess
 
 from a4b import check_paper
 from a4b.claims_hash import ClaimsHashError, claims_content_sha256
+from a4b.kan116_exclusions import (
+    LEGACY_EXCLUSIONS_REL_PATH,
+    check_stored_paper_exclusions,
+    load_kan116_legacy_exclusions,
+)
 from a4b.schema_v02 import safe_yaml_load
 from a4b.verification import (
     _HEX64_RE,
@@ -446,6 +452,7 @@ def verify_and_write_paper(
     verifications_dir: Path,
     *,
     verify_licence: bool = True,
+    legacy_exclusions: Mapping[str, int] | None = None,
 ) -> dict[str, Any]:
     """Run the trusted online check for one paper and update or preserve its verification artifact."""
     edir = Path(entry_dir)
@@ -471,6 +478,7 @@ def verify_and_write_paper(
         raise ValueError(f"verification artifact must not be a symbolic link: {art_path}")
     before_exists = bool(art_path is not None and art_path.is_file())
     before_bytes = art_path.read_bytes() if (art_path is not None and before_exists) else None
+    before_doc = _existing_artifact_doc(safe_cleanup_pid, vdir)
     before_hash = _existing_artifact_hash(safe_cleanup_pid, vdir)
 
     try:
@@ -553,6 +561,59 @@ def verify_and_write_paper(
             }
 
         if result == "refused":
+            if legacy_exclusions and safe_cleanup_pid and safe_cleanup_pid in legacy_exclusions:
+                excl_problems = check_stored_paper_exclusions(safe_cleanup_pid, out, legacy_exclusions)
+                if not excl_problems:
+                    untouched = (
+                        before_exists
+                        and before_doc is not None
+                        and claims_sha is not None
+                        and before_doc.get("claims_content_sha256") == claims_sha
+                        and before_doc.get("access_status") == access_status
+                    )
+                    if untouched:
+                        _restore_artifact_state(art_path, True, before_bytes, vdir, safe_cleanup_pid)
+                        preserved = _check_existing_preserved(
+                            effective_pid,
+                            safe_cleanup_pid,
+                            vdir,
+                            before_hash,
+                            claims_sha,
+                            "legacy-excluded",
+                            art_path=art_path,
+                            before_exists=before_exists,
+                            before_bytes=before_bytes,
+                        )
+                        return {
+                            "paper_id": effective_pid,
+                            "entry_dir": str(edir),
+                            "access_status": access_status,
+                            "outcome": "legacy_excluded",
+                            "result": result,
+                            "exit_code": rc,
+                            "error_count": len(out.get("errors") or []),
+                            "max_errors": legacy_exclusions[safe_cleanup_pid],
+                            "preserved_existing": preserved,
+                        }
+                    removed = False
+                    if _SAFE_PAPER_ID_RE.fullmatch(safe_cleanup_pid):
+                        removed = (
+                            remove_claim_verifications(safe_cleanup_pid, vdir)
+                            or before_exists
+                            or (before_hash is not None)
+                        )
+                    return {
+                        "paper_id": effective_pid,
+                        "entry_dir": str(edir),
+                        "access_status": access_status,
+                        "outcome": "legacy_excluded",
+                        "result": result,
+                        "exit_code": rc,
+                        "error_count": len(out.get("errors") or []),
+                        "max_errors": legacy_exclusions[safe_cleanup_pid],
+                        "preserved_existing": False,
+                        "removed_existing": removed,
+                    }
             removed = False
             if safe_cleanup_pid and _SAFE_PAPER_ID_RE.fullmatch(safe_cleanup_pid):
                 removed = remove_claim_verifications(safe_cleanup_pid, vdir) or before_exists or (before_hash is not None)
@@ -658,10 +719,17 @@ def run_trusted_verifications(
     stage_dir: Path | None = None,
     verify_licence: bool = True,
     max_runtime_seconds: float | None = None,
+    legacy_exclusions_path: Path | None = None,
 ) -> dict[str, Any]:
     """Run trusted machine grounding for selected papers and return a structured report."""
     started = time.monotonic()
     root = Path(repo_root)
+    if legacy_exclusions_path is not None:
+        legacy_exclusions = load_kan116_legacy_exclusions(path=Path(legacy_exclusions_path))
+    elif (root / LEGACY_EXCLUSIONS_REL_PATH).is_file():
+        legacy_exclusions = load_kan116_legacy_exclusions(repo_root=root)
+    else:
+        legacy_exclusions = {}
     p_root = Path(papers_root) if papers_root is not None else (root / "papers")
     vdir = Path(verifications_dir) if verifications_dir is not None else (root / TRUSTED_VERIFICATIONS_DIRNAME)
     if vdir.is_symlink():
@@ -720,7 +788,10 @@ def run_trusted_verifications(
             deferred_count = len(targets) - idx
             break
         try:
-            rec = verify_and_write_paper(edir, vdir, verify_licence=verify_licence)
+            verify_kwargs: dict[str, Any] = {"verify_licence": verify_licence}
+            if legacy_exclusions:
+                verify_kwargs["legacy_exclusions"] = legacy_exclusions
+            rec = verify_and_write_paper(edir, vdir, **verify_kwargs)
         except Exception as exc:
             pid = edir.name if _SAFE_PAPER_ID_RE.fullmatch(edir.name) else str(edir)
             rec = {
@@ -763,6 +834,7 @@ def run_trusted_verifications(
         "has_changes": bool(updated_artifacts or removed_artifacts),
         "written_count": sum(1 for r in records if r["outcome"] == "written"),
         "skipped_closed_access_count": sum(1 for r in records if r["outcome"] in ("skipped_closed_access", "closed_access")),
+        "legacy_excluded_count": sum(1 for r in records if r["outcome"] == "legacy_excluded"),
         "not_checked_count": sum(1 for r in records if r["outcome"] == "not_checked"),
         "refused_count": sum(1 for r in records if r["outcome"] in ("refused", "removed_on_failure")),
         "error_count": sum(1 for r in records if r["outcome"] == "error"),

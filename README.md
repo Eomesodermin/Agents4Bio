@@ -128,7 +128,7 @@ a4b check-dataset examples/datasets/GSE_DEMO_01      # static checks of a datase
 
 ## Dataset adapters
 
-A dataset adapter (`parse.py`) is code, so never run another contributor's adapter on a bare host or a shared login node. `a4b check-dataset` runs static checks only (schemas, registry identifiers, the code's syntax tree, and file checksums). Pass `--i-wrote-this-adapter` to run your own adapter while you write it. Other contributors' adapters run only inside an isolated container with no network (`hpc/`, `--inside-container`).
+A dataset adapter (`parse.py`) is code, so never run another contributor's adapter on a bare host or a shared login node. `a4b check-dataset` runs static checks only (schemas, registry identifiers, the code's syntax tree, and file checksums). Pass `--i-wrote-this-adapter` to run your own adapter while you write it. Other contributors' adapters run only inside an isolated container with no network (`hpc/`, `--inside-container`). Dataset folders, `--input-dir`, `parse.py`, and source files must be real non-symlink paths (symlinks are refused).
 
 ## Known limits
 

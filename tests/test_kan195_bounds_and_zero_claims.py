@@ -20,6 +20,7 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 sys.path.insert(0, str(REPO_ROOT))
 
 from a4b import paper_text, site  # noqa: E402
+from a4b.kan116_exclusions import check_stored_paper_exclusions, load_kan116_legacy_exclusions  # noqa: E402
 from a4b.normaliser import entry_version  # noqa: E402
 from a4b.paper_check_v02 import check_entry  # noqa: E402
 from a4b.registry import Registry  # noqa: E402
@@ -357,6 +358,7 @@ HOLDS_FUNCTION_APPLICATION = {"PMC11768510"}
 def test_all_stored_v02_papers_and_frozen_fixture_pass_format_bounds_and_char_checks(
     tmp_path: Path,
 ) -> None:
+    exclusions = load_kan116_legacy_exclusions(REPO_ROOT)
     stored = [
         p.parent
         for p in sorted((REPO_ROOT / "papers").rglob("paper.yaml"))
@@ -375,8 +377,8 @@ def test_all_stored_v02_papers_and_frozen_fixture_pass_format_bounds_and_char_ch
             out_fixed = check_entry(fixed, fetch=False)
             assert out_fixed["errors"] == [] and out_fixed["result"] == "not checked", f"{entry_dir}: {out_fixed['errors']}"
             continue
-        assert out["result"] == "not checked", f"{entry_dir}: {out['errors']}"
-        assert out["errors"] == [], f"{entry_dir}: {out['errors']}"
+        problems = check_stored_paper_exclusions(entry_dir.name, out, exclusions)
+        assert not problems, f"{entry_dir}: {problems}"
 
     # Frozen 0.2 fixture passes full check with its paper.txt via allow_older_v02
     [frozen_dir] = [p.parent for p in (V02_FIXTURE / "papers").rglob("paper.yaml")]

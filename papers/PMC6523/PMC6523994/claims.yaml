@@ -299,6 +299,7 @@ claims:
     predicate: enriched_in
     object:
       kind: pathway_or_process
+      id: "GO:0048767"
       label: "root hair elongation"
     direction: present
     context_id: ctx_root_hair
@@ -326,6 +327,7 @@ claims:
     predicate: enriched_in
     object:
       kind: pathway_or_process
+      id: "GO:0048765"
       label: "root hair cell differentiation"
     direction: present
     context_id: ctx_root_hair
@@ -353,6 +355,7 @@ claims:
     predicate: enriched_in
     object:
       kind: pathway_or_process
+      id: "GO:0071555"
       label: "cell wall organization"
     direction: present
     context_id: ctx_root_hair
@@ -456,6 +459,7 @@ claims:
     predicate: enriched_in
     object:
       kind: pathway_or_process
+      id: "GO:0060560"
       label: "developmental growth involved in morphogenesis"
     direction: present
     context_id: ctx_root_hair
@@ -529,6 +533,7 @@ claims:
     predicate: enriched_in
     object:
       kind: pathway_or_process
+      id: "GO:0006119"
       label: "oxidative phosphorylation"
     direction: present
     context_id: ctx_root_hair
@@ -653,6 +658,7 @@ claims:
     predicate: enriched_in
     object:
       kind: pathway_or_process
+      id: "GO:0006412"
       label: "translation"
     direction: present
     context_id: ctx_root_hair
@@ -1312,6 +1318,7 @@ claims:
     predicate: enriched_in
     object:
       kind: pathway_or_process
+      id: "GO:0090627"
       label: "plant epidermal cell differentiation"
     direction: present
     context_id: ctx_root_hair
@@ -1350,6 +1357,7 @@ claims:
     predicate: enriched_in
     object:
       kind: pathway_or_process
+      id: "GO:0010015"
       label: "root morphogenesis"
     direction: present
     context_id: ctx_root_hair
@@ -1388,6 +1396,7 @@ claims:
     predicate: enriched_in
     object:
       kind: pathway_or_process
+      id: "GO:0042254"
       label: "ribosome biogenesis"
     direction: present
     context_id: ctx_root_hair
@@ -1415,6 +1424,7 @@ claims:
     predicate: enriched_in
     object:
       kind: pathway_or_process
+      id: "GO:0006412"
       label: "translation"
     direction: present
     context_id: ctx_root_hair
@@ -1442,6 +1452,7 @@ claims:
     predicate: enriched_in
     object:
       kind: pathway_or_process
+      id: "GO:0006310"
       label: "DNA recombination"
     direction: present
     context_id: ctx_root_hair

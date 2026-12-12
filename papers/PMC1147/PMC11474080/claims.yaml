@@ -1092,7 +1092,7 @@ claims:
       label: genes ranked in Cre-less AAV mouse kidney tumors compared with normal mouse kidney
       defined_as: every measured gene ranked by expression in Cre-less AAV mouse kidney tumors compared with normal mouse kidney
     predicate: enriched_in
-    object: {kind: pathway_or_process, label: Oxidative Phosphorylation}
+    object: {kind: pathway_or_process, id: "GO:0006119", label: Oxidative Phosphorylation}
     direction: decrease
     context_id: ctx_creless_tumor
     comparison:
@@ -1334,7 +1334,7 @@ claims:
       label: genes ranked in TCGA ccRCC compared with normal human kidney
       defined_as: every measured gene ranked by expression in TCGA ccRCC tumors compared with normal human kidney
     predicate: enriched_in
-    object: {kind: pathway_or_process, label: Oxidative Phosphorylation}
+    object: {kind: pathway_or_process, id: "GO:0006119", label: Oxidative Phosphorylation}
     direction: decrease
     context_id: ctx_tcga_kirc
     comparison:
@@ -1958,9 +1958,10 @@ claims:
 
   - claim_id: P11474080.c88
     subject:
-      kind: other
-      label: "CD8 Mem., CD8 EM, CD8 Eff., and CD8 ISG-Hi T cell subset proportions"
-      description: "proportion of CD8+ T cells for CD8 Mem., CD8 EM, CD8 Eff., and CD8 ISG-Hi subsets marked ns in Fig. 4D"
+      kind: measured_outcome
+      label: fraction of CD8+ T cells
+      measures: {kind: cell_type, id: CL:0000909, label: "memory CD8s (CD8 Mem.)"}
+      unit: "%"
     predicate: not_associated_with
     object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
     direction: "null"
@@ -1973,6 +1974,79 @@ claims:
     asserted_strength: associational
     author_certainty: demonstrated
     backed_by: [P11474080.e12]
+    notes: "Marked ns in Fig. 4D."
+    rests_on: figure
+    locator:
+      section: Characterizing the Immune Microenvironment of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4D"
+
+  - claim_id: P11474080.c120
+    subject:
+      kind: measured_outcome
+      label: fraction of CD8+ T cells
+      measures: {kind: cell_type, id: CL:0000913, label: "effector memory CD8s (CD8 EM)"}
+      unit: "%"
+    predicate: not_associated_with
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: "null"
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    notes: "Marked ns in Fig. 4D."
+    rests_on: figure
+    locator:
+      section: Characterizing the Immune Microenvironment of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4D"
+
+  - claim_id: P11474080.c121
+    subject:
+      kind: measured_outcome
+      label: fraction of CD8+ T cells
+      measures: {kind: cell_type, id: CL:0001050, label: "effector CD8s (CD8 Eff.)"}
+      unit: "%"
+    predicate: not_associated_with
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: "null"
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    notes: "Marked ns in Fig. 4D."
+    rests_on: figure
+    locator:
+      section: Characterizing the Immune Microenvironment of Cre-less AAV Model Tumors.
+      figure_or_table: "Fig. 4D"
+
+  - claim_id: P11474080.c122
+    subject:
+      kind: measured_outcome
+      label: fraction of CD8+ T cells
+      measures: {kind: cell_type, label: "CD8 ISG-Hi"}
+      unit: "%"
+    predicate: not_associated_with
+    object: {kind: disease, id: MONDO:0005005, label: clear cell renal cell carcinoma}
+    direction: "null"
+    context_id: ctx_creless_tumor
+    comparison:
+      type: two_group
+      comparator: {label: "normal mouse kidney"}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [P11474080.e12]
+    notes: "Marked ns in Fig. 4D."
     rests_on: figure
     locator:
       section: Characterizing the Immune Microenvironment of Cre-less AAV Model Tumors.

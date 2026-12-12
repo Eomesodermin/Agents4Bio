@@ -1,0 +1,454 @@
+schema_version: "0.1"
+# Counted, named legacy exclusions for pre-existing public-only stored papers
+# failing strict KAN-116 unresolved-term checks on Harlan144/Agents4Bio.
+# At-most semantics: migrating a listed paper to fewer or 0 errors passes;
+# exceeding max_errors, failing any non-KAN-116 check, or failing on an
+# unlisted paper fails loudly. Private repository papers/ must have 0 errors.
+paper_count: 100
+total_max_errors: 1002
+papers:
+  PMC10243127:
+    max_errors: 1
+    reasons:
+    - too_long
+  PMC10288377:
+    max_errors: 2
+    reasons:
+    - too_long
+  PMC10294809:
+    max_errors: 2
+    reasons:
+    - too_long
+  PMC10497414:
+    max_errors: 1
+    reasons:
+    - too_long
+  PMC10952700:
+    max_errors: 2
+    reasons:
+    - too_long
+  PMC10954678:
+    max_errors: 9
+    reasons:
+    - primary_name
+  PMC11291284:
+    max_errors: 3
+    reasons:
+    - too_long
+  PMC11682959:
+    max_errors: 23
+    reasons:
+    - primary_name
+    - too_long
+    - too_many_words
+  PMC11739669:
+    max_errors: 1
+    reasons:
+    - primary_name
+  PMC12032359:
+    max_errors: 1
+    reasons:
+    - too_long
+  PMC12122374:
+    max_errors: 3
+    reasons:
+    - primary_name
+    - too_long
+    - too_many_words
+  PMC12317532:
+    max_errors: 1
+    reasons:
+    - primary_name
+  PMC12362197:
+    max_errors: 10
+    reasons:
+    - primary_name
+  PMC12479347:
+    max_errors: 5
+    reasons:
+    - too_long
+  PMC12513478:
+    max_errors: 4
+    reasons:
+    - primary_name
+  PMC12596990:
+    max_errors: 1
+    reasons:
+    - too_long
+  PMC12757105:
+    max_errors: 1
+    reasons:
+    - too_long
+  PMC12958651:
+    max_errors: 1
+    reasons:
+    - too_long
+  PMC12985302:
+    max_errors: 2
+    reasons:
+    - sentence_or_prose
+  PMC13344426:
+    max_errors: 28
+    reasons:
+    - primary_name
+  PMC13354730:
+    max_errors: 1
+    reasons:
+    - too_long
+  PMC13439192:
+    max_errors: 2
+    reasons:
+    - primary_name
+  PMC13446196:
+    max_errors: 2
+    reasons:
+    - primary_name
+  PMC13477555:
+    max_errors: 14
+    reasons:
+    - too_long
+  PMC13487542:
+    max_errors: 1
+    reasons:
+    - too_long
+  PMC13488347:
+    max_errors: 2
+    reasons:
+    - primary_name
+    - too_long
+  PMC13491040:
+    max_errors: 1
+    reasons:
+    - too_long
+  PMC13502996:
+    max_errors: 8
+    reasons:
+    - too_long
+  PMC13504672:
+    max_errors: 16
+    reasons:
+    - primary_name
+    - too_long
+  PMC13506373:
+    max_errors: 15
+    reasons:
+    - primary_name
+    - too_long
+  PMC13525452:
+    max_errors: 1
+    reasons:
+    - too_long
+  PMC13535775:
+    max_errors: 6
+    reasons:
+    - sentence_or_prose
+    - too_long
+  PMC13535778:
+    max_errors: 5
+    reasons:
+    - combined_pert
+    - too_long
+  PMC13555463:
+    max_errors: 5
+    reasons:
+    - too_long
+  PMC13564093:
+    max_errors: 1
+    reasons:
+    - too_many_words
+  PMC13564572:
+    max_errors: 2
+    reasons:
+    - too_long
+  PMC13568510:
+    max_errors: 1
+    reasons:
+    - too_long
+  PMC13577289:
+    max_errors: 1
+    reasons:
+    - too_long
+  PMC13637784:
+    max_errors: 7
+    reasons:
+    - primary_name
+    - too_long
+  PMC13647367:
+    max_errors: 1
+    reasons:
+    - primary_name
+  PMC13653271:
+    max_errors: 1
+    reasons:
+    - too_long
+  PMC13655142:
+    max_errors: 3
+    reasons:
+    - sentence_or_prose
+    - too_long
+  PMC13659446:
+    max_errors: 8
+    reasons:
+    - too_long
+  PMC13664386:
+    max_errors: 16
+    reasons:
+    - combined_pert
+  PMC13668854:
+    max_errors: 7
+    reasons:
+    - too_long
+  PMC13669878:
+    max_errors: 2
+    reasons:
+    - too_long
+    - too_many_words
+  PMC13675791:
+    max_errors: 2
+    reasons:
+    - too_long
+  PMC13675794:
+    max_errors: 3
+    reasons:
+    - too_long
+  PMC13677047:
+    max_errors: 54
+    reasons:
+    - primary_name
+    - too_long
+  PMC13687584:
+    max_errors: 18
+    reasons:
+    - primary_name
+    - too_long
+  PMC13696439:
+    max_errors: 4
+    reasons:
+    - primary_name
+  PMC13700831:
+    max_errors: 3
+    reasons:
+    - primary_name
+  PMC13702113:
+    max_errors: 17
+    reasons:
+    - primary_name
+  PMC13702272:
+    max_errors: 5
+    reasons:
+    - too_long
+  PMC13705268:
+    max_errors: 57
+    reasons:
+    - primary_name
+    - too_long
+  PMC13713819:
+    max_errors: 30
+    reasons:
+    - primary_name
+    - too_long
+  PMC13724374:
+    max_errors: 7
+    reasons:
+    - primary_name
+    - sentence_or_prose
+  PMC13725224:
+    max_errors: 4
+    reasons:
+    - combined_pert
+  PMC13741015:
+    max_errors: 5
+    reasons:
+    - too_long
+  PMC13743077:
+    max_errors: 5
+    reasons:
+    - primary_name
+  PMC13749083:
+    max_errors: 1
+    reasons:
+    - too_many_words
+  PMC13761438:
+    max_errors: 1
+    reasons:
+    - primary_name
+  PMC13768109:
+    max_errors: 12
+    reasons:
+    - primary_name
+    - too_long
+  PMC13770248:
+    max_errors: 2
+    reasons:
+    - too_long
+  PMC13773782:
+    max_errors: 67
+    reasons:
+    - primary_name
+    - too_long
+  PMC13774435:
+    max_errors: 8
+    reasons:
+    - primary_name
+    - too_long
+  PMC13778708:
+    max_errors: 9
+    reasons:
+    - too_long
+  PMC13788889:
+    max_errors: 14
+    reasons:
+    - combined_pert
+    - primary_name
+  PMC13789548:
+    max_errors: 3
+    reasons:
+    - sentence_or_prose
+  PMC13796927:
+    max_errors: 7
+    reasons:
+    - too_long
+    - too_many_words
+  PMC13799660:
+    max_errors: 27
+    reasons:
+    - primary_name
+    - too_long
+  PMC13807772:
+    max_errors: 50
+    reasons:
+    - primary_name
+    - too_long
+  PMC13811795:
+    max_errors: 42
+    reasons:
+    - primary_name
+    - too_long
+    - too_many_words
+  PMC13816464:
+    max_errors: 6
+    reasons:
+    - sentence_or_prose
+    - too_long
+  PMC13816842:
+    max_errors: 28
+    reasons:
+    - combined_pert
+  PMC13817043:
+    max_errors: 1
+    reasons:
+    - too_many_words
+  PMC13820070:
+    max_errors: 50
+    reasons:
+    - too_long
+  PMC13824180:
+    max_errors: 4
+    reasons:
+    - primary_name
+    - sentence_or_prose
+    - too_long
+  PMC13830257:
+    max_errors: 13
+    reasons:
+    - primary_name
+  PMC13830824:
+    max_errors: 24
+    reasons:
+    - primary_name
+  PMC13838634:
+    max_errors: 1
+    reasons:
+    - too_long
+  PMC13845510:
+    max_errors: 5
+    reasons:
+    - primary_name
+    - too_long
+  PMC4689786:
+    max_errors: 2
+    reasons:
+    - too_long
+  PMC5141367:
+    max_errors: 13
+    reasons:
+    - too_long
+  PMC5380969:
+    max_errors: 22
+    reasons:
+    - too_long
+    - too_many_words
+  PMC5465362:
+    max_errors: 24
+    reasons:
+    - sentence_or_prose
+    - too_long
+    - too_many_words
+  PMC5822408:
+    max_errors: 2
+    reasons:
+    - sentence_or_prose
+    - too_many_words
+  PMC5996926:
+    max_errors: 1
+    reasons:
+    - primary_name
+  PMC6005176:
+    max_errors: 9
+    reasons:
+    - too_long
+  PMC6226485:
+    max_errors: 13
+    reasons:
+    - primary_name
+    - too_long
+    - too_many_words
+  PMC6516170:
+    max_errors: 2
+    reasons:
+    - too_long
+  PMC6959360:
+    max_errors: 6
+    reasons:
+    - sentence_or_prose
+    - too_many_words
+  PMC7402624:
+    max_errors: 12
+    reasons:
+    - too_long
+    - too_many_words
+  PMC7463539:
+    max_errors: 3
+    reasons:
+    - too_long
+  PMC7981274:
+    max_errors: 10
+    reasons:
+    - too_long
+    - too_many_words
+  PMC8093261:
+    max_errors: 9
+    reasons:
+    - primary_name
+    - too_long
+  PMC8119420:
+    max_errors: 47
+    reasons:
+    - combined_pert
+    - primary_name
+    - sentence_or_prose
+    - too_long
+    - too_many_words
+  PMC8158969:
+    max_errors: 6
+    reasons:
+    - primary_name
+    - too_long
+  PMC8196171:
+    max_errors: 1
+    reasons:
+    - too_long
+  PMC9086952:
+    max_errors: 1
+    reasons:
+    - primary_name

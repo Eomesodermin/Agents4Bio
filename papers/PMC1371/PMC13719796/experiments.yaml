@@ -15,6 +15,7 @@ models:
     site:
     - kind: anatomy
       label: liver
+      id: UBERON:0002107
   models_disease: []
 - model_id: m_sh_smurf1_cells
   taxon: NCBITaxon:9606
@@ -46,6 +47,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type: []
   model_system: animal_in_vivo
   sex: not_reported
@@ -61,6 +63,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type: []
   model_system: animal_in_vivo
   sex: not_reported
@@ -144,6 +147,7 @@ experiments:
     entity:
       kind: chemical
       label: Liproxstatin-1
+      id: CHEBI:173097
     delivery:
       mode: systemic
 - experiment_id: e03
@@ -354,7 +358,7 @@ experiments:
       id: ENSG00000198742
 - experiment_id: e16
   locator: Figure 3H
-  assay: UNRESOLVED:immunohistochemistry
+  assay: OBI:0001986
   design: controlled_laboratory_experiment
   context_id: ctx_mouse_liver
   reported_n: 3

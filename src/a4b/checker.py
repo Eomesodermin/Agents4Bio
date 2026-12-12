@@ -5,25 +5,40 @@ from __future__ import annotations
 import ast
 from contextlib import contextmanager
 import csv
+import ctypes
 from dataclasses import dataclass, field
+import fcntl
+import functools
 import hashlib
-import importlib.util
 import io
 import json
 import math
 import os
 from pathlib import Path
 import re
+import selectors
 import shutil
+import signal
 import stat
+import subprocess
+import sys
 import tempfile
+import time
 from typing import Any, Iterator
 import numpy as np
 import pandas as pd
 import pyarrow as pa
+import pyarrow.compute as pc
 import pyarrow.parquet as pq
 import yaml
 
+from a4b._adapter_supervisor import (
+    _count_uid_tasks,
+    _direct_children_fast,
+    _is_live_proc,
+    _scan_proc_descendants,
+)
+from a4b._common import read_regular_file
 from a4b._contrast_models import (
     EXTENDED_VARIABLE_TYPES,
     _filter_numeric_levels_mask,
@@ -61,6 +76,74 @@ SDK_READER_FILE_KEYS = {
     "read_10x_mtx_pseudobulk": ("matrix_file", "features_file", "barcodes_file"),
     "read_10x_mtx_sparse": ("matrix_file", "features_file", "barcodes_file"),
 }
+DEFAULT_ADAPTER_MEMORY_GB = 6.0
+DEFAULT_ADAPTER_WALLTIME_MINUTES = 20.0
+MAX_ADAPTER_MEMORY_GB = 1024.0
+MAX_ADAPTER_WALLTIME_MINUTES = 10080.0
+MAX_ADAPTER_TIMEOUT_SECONDS = MAX_ADAPTER_WALLTIME_MINUTES * 60.0
+MAX_ADAPTER_STDERR_BYTES = 65536
+MAX_ADAPTER_META_BYTES = 65536
+_PR_SET_CHILD_SUBREAPER = 36
+_PR_GET_CHILD_SUBREAPER = 37
+DISALLOWED_DATASET_ENTRIES = ("registry", "schema", "hpc")
+ADAPTER_CONFIG_RELPATH = Path("hpc") / "config.yaml"
+_OOM_STDERR_MARKERS = (
+    "MemoryError",
+    "std::bad_alloc",
+    "Cannot allocate memory",
+    "Out of memory",
+    "Unable to allocate",
+    "failed to map segment from shared object",
+)
+
+
+class AdapterConfigError(ValueError):
+    """Raised when hpc/config.yaml or caller-supplied adapter resource limits are invalid."""
+
+
+class AdapterExecutionError(ValueError):
+    """Structured error raised when an isolated adapter subprocess times out, OOMs, or fails."""
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        kind: str,
+        timeout_seconds: float | None = None,
+        max_memory_bytes: int | None = None,
+        returncode: int | None = None,
+        signal_num: int | None = None,
+        stderr: str = "",
+    ) -> None:
+        super().__init__(message)
+        self.kind = kind
+        self.timeout_seconds = timeout_seconds
+        self.max_memory_bytes = max_memory_bytes
+        self.returncode = returncode
+        self.signal_num = signal_num
+        self.stderr = stderr
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "kind": self.kind,
+            "message": str(self),
+            "timeout_seconds": self.timeout_seconds,
+            "max_memory_bytes": self.max_memory_bytes,
+            "returncode": self.returncode,
+            "signal": self.signal_num,
+            "stderr_tail": self.stderr[-2000:] if self.stderr else "",
+        }
+
+
+@dataclass(frozen=True)
+class AdapterLimits:
+    """Resolved wall-clock and memory limits for isolated adapter execution."""
+
+    timeout_seconds: float
+    max_memory_bytes: int
+    max_memory_gb: float
+    max_walltime_minutes: float
+    source: str
 
 
 @dataclass
@@ -451,10 +534,11 @@ def _not_run(not_run: list[str], sink: list[str], check: str, reason: str) -> No
 
 
 def _read_yaml(path: Path, label: str) -> tuple[Any, str | None]:
-    """(document, None), or (None, error) when the file is not UTF-8 text holding exactly one YAML document."""
+    """(document, None), or (None, error) when the file is not a regular UTF-8 YAML file."""
     try:
-        return yaml.safe_load(path.read_text(encoding="utf-8")), None
-    except (yaml.YAMLError, UnicodeDecodeError) as exc:
+        raw = read_regular_file(path)
+        return yaml.safe_load(raw.decode("utf-8")), None
+    except (ValueError, OSError, yaml.YAMLError, UnicodeDecodeError) as exc:
         return None, f"{label} is not readable YAML: {exc}"
 
 
@@ -484,17 +568,1107 @@ def _check_id_or_unresolved(
         errors.append(f"Unknown or wrong-type Registry ID '{val}' in {field_label}")
 
 
-def _execute_adapter(parse_py: Path, input_dir: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
-    from a4b import _tenx
+def _validate_positive_number(val: Any, label: str, *, max_value: float | None = None) -> float:
+    if isinstance(val, bool) or not isinstance(val, (int, float)):
+        raise AdapterConfigError(f"{label} must be a positive number, got {val!r}")
+    num = float(val)
+    if not math.isfinite(num) or num <= 0:
+        raise AdapterConfigError(f"{label} must be a positive finite number, got {val!r}")
+    if max_value is not None and num > max_value:
+        raise AdapterConfigError(f"{label} must be <= {max_value:g}, got {val!r}")
+    return num
 
-    spec = importlib.util.spec_from_file_location("a4b_user_adapter", parse_py)
-    if spec is None or spec.loader is None:
-        raise RuntimeError(f"Could not load adapter module from {parse_py}")
-    mod = importlib.util.module_from_spec(spec)
-    with _tenx._adapter_execution_guard():
-        spec.loader.exec_module(mod)
-        samples_df, matrix_df = mod.load_dataset(str(input_dir))
-    return samples_df, matrix_df
+
+def _check_dataset_root_hijack(ddir: Path) -> str | None:
+    for name in DISALLOWED_DATASET_ENTRIES:
+        entry = ddir / name
+        if entry.exists() or entry.is_symlink():
+            return (
+                f"Disallowed '{name}' entry inside dataset directory '{ddir.name}' "
+                "(dataset folders cannot carry registry/, schema/, or hpc/)"
+            )
+    return None
+
+
+def _find_enclosing_repo_root(start: Path) -> Path | None:
+    cur = start.resolve()
+    for candidate in dict.fromkeys([cur, *cur.parents]):
+        if (candidate / "registry" / "seed_terms.yaml").exists() and (candidate / "schema").is_dir():
+            return candidate
+    return None
+
+
+def _check_dataset_checkout_mismatch(ddir: Path, resolved_root: Path | None) -> str | None:
+    """Refuse checking a dataset inside checkout A using limits/registry from another root when repo_root is omitted."""
+    ds_root = _find_enclosing_repo_root(ddir.parent)
+    if ds_root is None:
+        return None
+    if resolved_root is not None and (resolved_root == ds_root or resolved_root in ds_root.parents):
+        return None
+    cwd_root = _find_enclosing_repo_root(Path.cwd())
+    has_ds_cfg = False
+    try:
+        os.lstat(ds_root / ADAPTER_CONFIG_RELPATH)
+        has_ds_cfg = True
+    except OSError:
+        pass
+    if cwd_root is not None and not has_ds_cfg:
+        return None
+    return (
+        f"Refusing to check dataset '{ddir}' inside repository checkout '{ds_root}' "
+        f"against root '{resolved_root}' (run from '{ds_root}' or pass repo_root explicitly "
+        "so its hpc/config.yaml limits apply)"
+    )
+
+
+def _read_bounded_tail(path: Path, max_bytes: int = MAX_ADAPTER_STDERR_BYTES) -> str:
+    """Read up to the last `max_bytes` bytes of a regular non-symlink log file, decoding safely."""
+    try:
+        st = os.lstat(path)
+    except OSError:
+        return ""
+    if stat.S_ISLNK(st.st_mode) or not stat.S_ISREG(st.st_mode):
+        return ""
+    flags = os.O_RDONLY | os.O_NOFOLLOW | getattr(os, "O_NONBLOCK", 0)
+    try:
+        fd = os.open(path, flags)
+    except OSError:
+        return ""
+    with os.fdopen(fd, "rb") as fh:
+        fstat = os.fstat(fh.fileno())
+        if not stat.S_ISREG(fstat.st_mode):
+            return ""
+        if fstat.st_size > max_bytes:
+            fh.seek(-max_bytes, os.SEEK_END)
+        raw = fh.read(max_bytes)
+    return raw.decode("utf-8", errors="replace")
+
+
+def load_adapter_limits(
+    repo_root: Path | None = None,
+    *,
+    timeout_seconds: float | None = None,
+    max_memory_gb: float | None = None,
+) -> AdapterLimits:
+    """Read adapter resource limits from `hpc/config.yaml` with safe documented defaults only when absent.
+    Unreadable, corrupt, symlinked, non-regular, or out-of-range config files and overrides fail loudly."""
+    mem_gb = DEFAULT_ADAPTER_MEMORY_GB
+    wall_min = DEFAULT_ADAPTER_WALLTIME_MINUTES
+    source = "defaults"
+
+    root: Path | None
+    if repo_root is not None:
+        root = Path(repo_root).resolve()
+    else:
+        try:
+            root = find_repo_root()
+        except FileNotFoundError:
+            root = None
+
+    if root is not None:
+        hpc_dir = root / "hpc"
+        cfg_path = root / ADAPTER_CONFIG_RELPATH
+        try:
+            hpc_st = os.lstat(hpc_dir)
+        except FileNotFoundError:
+            hpc_st = None
+        if hpc_st is not None:
+            if stat.S_ISLNK(hpc_st.st_mode):
+                raise AdapterConfigError(f"Refusing {cfg_path}: symlink is not permitted")
+            if not stat.S_ISDIR(hpc_st.st_mode):
+                raise AdapterConfigError(f"Invalid {hpc_dir}: expected directory")
+
+        try:
+            cfg_st = os.lstat(cfg_path)
+        except FileNotFoundError:
+            cfg_st = None
+        if cfg_st is not None:
+            if stat.S_ISLNK(cfg_st.st_mode):
+                raise AdapterConfigError(f"Refusing {cfg_path}: symlink is not permitted")
+            if not stat.S_ISREG(cfg_st.st_mode):
+                raise AdapterConfigError(f"Invalid {cfg_path}: not a regular file")
+            raw_bytes: bytes | None = None
+            try:
+                raw_bytes = read_regular_file(cfg_path)
+            except FileNotFoundError:
+                source = "defaults"
+            except (ValueError, OSError) as exc:
+                raise AdapterConfigError(f"Unreadable or invalid {cfg_path}: {exc}") from exc
+            if raw_bytes is not None:
+                try:
+                    doc = yaml.safe_load(raw_bytes.decode("utf-8"))
+                except (UnicodeDecodeError, yaml.YAMLError) as exc:
+                    raise AdapterConfigError(f"Corrupt {cfg_path}: {exc}") from exc
+                if not isinstance(doc, dict):
+                    raise AdapterConfigError(f"Invalid {cfg_path}: top-level YAML document must be a mapping")
+                if "limits" in doc:
+                    limits = doc["limits"]
+                    if not isinstance(limits, dict):
+                        raise AdapterConfigError(f"Invalid {cfg_path}: 'limits' must be a mapping")
+                    if "max_memory_gb" in limits:
+                        mem_gb = _validate_positive_number(
+                            limits["max_memory_gb"],
+                            "hpc/config.yaml limits.max_memory_gb",
+                            max_value=MAX_ADAPTER_MEMORY_GB,
+                        )
+                    if "max_walltime_minutes" in limits:
+                        wall_min = _validate_positive_number(
+                            limits["max_walltime_minutes"],
+                            "hpc/config.yaml limits.max_walltime_minutes",
+                            max_value=MAX_ADAPTER_WALLTIME_MINUTES,
+                        )
+                    source = str(cfg_path)
+                else:
+                    source = f"{cfg_path} (defaults)"
+
+    if timeout_seconds is not None:
+        eff_timeout = _validate_positive_number(
+            timeout_seconds, "timeout_seconds", max_value=MAX_ADAPTER_TIMEOUT_SECONDS
+        )
+        eff_wall_min = eff_timeout / 60.0
+    else:
+        eff_wall_min = wall_min
+        eff_timeout = wall_min * 60.0
+
+    if max_memory_gb is not None:
+        eff_mem_gb = _validate_positive_number(max_memory_gb, "max_memory_gb", max_value=MAX_ADAPTER_MEMORY_GB)
+    else:
+        eff_mem_gb = mem_gb
+
+    max_memory_bytes = int(eff_mem_gb * (1024 ** 3))
+    if max_memory_bytes <= 0:
+        raise AdapterConfigError(f"Effective memory limit {eff_mem_gb} GB is too small (< 1 byte)")
+
+    return AdapterLimits(
+        timeout_seconds=eff_timeout,
+        max_memory_bytes=max_memory_bytes,
+        max_memory_gb=eff_mem_gb,
+        max_walltime_minutes=eff_wall_min,
+        source=source,
+    )
+
+
+def _kill_process_group(pgid: int) -> None:
+    if hasattr(os, "killpg"):
+        try:
+            os.killpg(pgid, signal.SIGKILL)
+            return
+        except ProcessLookupError:
+            return
+        except OSError:
+            pass
+    try:
+        os.kill(pgid, signal.SIGKILL)
+    except OSError:
+        pass
+
+
+def _get_child_subreaper() -> int | None:
+    if not sys.platform.startswith("linux"):
+        return None
+    try:
+        libc = ctypes.CDLL(None, use_errno=True)
+        val = ctypes.c_int(0)
+        if libc.prctl(_PR_GET_CHILD_SUBREAPER, ctypes.byref(val), 0, 0, 0) == 0:
+            return int(val.value)
+    except OSError:
+        pass
+    return None
+
+
+def _set_child_subreaper(enable: bool) -> bool:
+    if not sys.platform.startswith("linux"):
+        return False
+    try:
+        libc = ctypes.CDLL(None, use_errno=True)
+        return libc.prctl(_PR_SET_CHILD_SUBREAPER, 1 if enable else 0, 0, 0, 0) == 0
+    except OSError:
+        return False
+
+
+@functools.lru_cache(maxsize=2)
+def _probe_user_mount_namespace_cached(
+    unshare_bin: str | None, true_bin: str | None, py_exe: str
+) -> tuple[str, ...]:
+    if not unshare_bin:
+        return ()
+    prefix = (unshare_bin, "-r", "--mount", "--")
+    probe_cmd = [*prefix, true_bin] if true_bin else [*prefix, py_exe, "-I", "-c", "pass"]
+    try:
+        res = subprocess.run(
+            probe_cmd,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=5.0,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return ()
+    return prefix if res.returncode == 0 else ()
+
+
+def _probe_user_mount_namespace() -> list[str] | None:
+    """Return an unprivileged `unshare -r --mount --` prefix when supported, else None."""
+    if not sys.platform.startswith("linux"):
+        return None
+    prefix = _probe_user_mount_namespace_cached(shutil.which("unshare"), shutil.which("true"), sys.executable)
+    return list(prefix) if prefix else None
+
+
+def _direct_children(root_pid: int) -> set[int]:
+    """Return direct child PIDs (all states) of `root_pid` from Linux `/proc`."""
+    if not sys.platform.startswith("linux") or not Path("/proc").is_dir():
+        return set()
+    fast = _direct_children_fast(root_pid)
+    if fast is not None:
+        return set(fast)
+    out: set[int] = set()
+    try:
+        entries = list(os.scandir("/proc"))
+    except OSError:
+        return set()
+    for entry in entries:
+        if not entry.name.isdigit():
+            continue
+        pid = int(entry.name)
+        try:
+            with open(f"/proc/{pid}/stat", "r", encoding="utf-8", errors="replace") as fh:
+                line = fh.read()
+        except OSError:
+            continue
+        rparen = line.rfind(")")
+        if rparen < 0:
+            continue
+        parts = line[rparen + 2 :].split()
+        if len(parts) < 2:
+            continue
+        try:
+            ppid = int(parts[1])
+        except ValueError:
+            continue
+        if ppid == root_pid:
+            out.add(pid)
+    return out
+
+
+def _cleanup_checker_descendants(sup_pid: int, pre_children: set[int]) -> list[int]:
+    """Kill all surviving descendants under `sup_pid` or newly reparented to this checker; return live leftovers."""
+    if not sys.platform.startswith("linux") or not Path("/proc").is_dir():
+        return []
+    checker_pid = os.getpid()
+
+    def _fast_subtree(roots: list[int]) -> list[int] | None:
+        queue = list(roots)
+        seen: set[int] = set()
+        found: list[int] = []
+        used_fast = False
+        while queue:
+            cur = queue.pop()
+            if cur in seen:
+                continue
+            seen.add(cur)
+            if cur != sup_pid:
+                try:
+                    with open(f"/proc/{cur}/stat", "r", encoding="utf-8", errors="replace") as fh:
+                        line = fh.read()
+                    rparen = line.rfind(")")
+                    if rparen >= 0:
+                        state = line[rparen + 2 :].split()[0]
+                        if _is_live_proc(cur, state):
+                            found.append(cur)
+                except OSError:
+                    pass
+            children = _direct_children_fast(cur)
+            if children is not None:
+                used_fast = True
+                for child in children:
+                    if child not in seen:
+                        try:
+                            os.kill(child, signal.SIGSTOP)
+                        except OSError:
+                            pass
+                        queue.append(child)
+        return found if used_fast else None
+
+    def _collect_targets() -> tuple[list[int], list[int]]:
+        new_direct = sorted(_direct_children(checker_pid) - pre_children)
+        fast_targets = _fast_subtree([sup_pid, *new_direct])
+        if fast_targets is not None:
+            return list(dict.fromkeys(fast_targets)), new_direct
+        targets: list[int] = []
+        for pid in [sup_pid, *new_direct]:
+            targets.extend(_scan_proc_descendants(pid))
+            if pid != sup_pid:
+                try:
+                    with open(f"/proc/{pid}/stat", "r", encoding="utf-8", errors="replace") as fh:
+                        line = fh.read()
+                    rparen = line.rfind(")")
+                    if rparen >= 0:
+                        state = line[rparen + 2 :].split()[0]
+                        if _is_live_proc(pid, state):
+                            targets.append(pid)
+                except OSError:
+                    pass
+        return list(dict.fromkeys(targets)), new_direct
+
+    for _ in range(100):
+        pids, new_direct = _collect_targets()
+        if not pids:
+            for p in new_direct:
+                if p != sup_pid:
+                    try:
+                        os.waitpid(p, os.WNOHANG)
+                    except ChildProcessError:
+                        pass
+            if not _scan_proc_descendants(sup_pid):
+                break
+        for pid in pids:
+            try:
+                os.kill(pid, signal.SIGSTOP)
+            except OSError:
+                pass
+        pids_after, _ = _collect_targets()
+        for pid in dict.fromkeys([*pids, *pids_after]):
+            try:
+                os.kill(pid, signal.SIGKILL)
+            except OSError:
+                pass
+        for p in new_direct:
+            if p != sup_pid:
+                try:
+                    os.waitpid(p, os.WNOHANG)
+                except ChildProcessError:
+                    pass
+        remaining, _ = _collect_targets()
+        if not remaining:
+            break
+        time.sleep(0.01)
+    remaining, new_direct = _collect_targets()
+    for p in new_direct:
+        if p != sup_pid:
+            try:
+                os.waitpid(p, os.WNOHANG)
+            except ChildProcessError:
+                pass
+    return remaining
+
+
+def _read_pipe_capped(fd: int, max_bytes: int, timeout_seconds: float = 2.0) -> tuple[bytes, bool]:
+    """Read up to `max_bytes` from `fd` with a wall deadline, closing `fd` if the deadline expires."""
+    chunks: list[bytes] = []
+    total = 0
+    if hasattr(os, "set_blocking"):
+        try:
+            os.set_blocking(fd, False)
+        except OSError:
+            pass
+    deadline = time.monotonic() + max(0.0, timeout_seconds)
+    with selectors.DefaultSelector() as sel:
+        sel.register(fd, selectors.EVENT_READ)
+        while True:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                try:
+                    os.close(fd)
+                except OSError:
+                    pass
+                return b"".join(chunks)[:max_bytes], total > max_bytes
+            events = sel.select(timeout=remaining)
+            if not events:
+                try:
+                    os.close(fd)
+                except OSError:
+                    pass
+                return b"".join(chunks)[:max_bytes], total > max_bytes
+            while True:
+                try:
+                    chunk = os.read(fd, min(16384, max_bytes + 1 - total))
+                except BlockingIOError:
+                    break
+                except InterruptedError:
+                    continue
+                if not chunk:
+                    return b"".join(chunks), False
+                chunks.append(chunk)
+                total += len(chunk)
+                if total > max_bytes:
+                    return b"".join(chunks)[:max_bytes], True
+
+
+def _build_adapter_env(work_dir: Path, tmp_dir: Path) -> dict[str, str]:
+    clean_env = {
+        "PATH": "/usr/bin:/bin",
+        "HOME": str(work_dir),
+        "TMPDIR": str(tmp_dir),
+        "TEMP": str(tmp_dir),
+        "TMP": str(tmp_dir),
+        "LC_ALL": "C.UTF-8",
+        "LANG": "C.UTF-8",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+    }
+    reg_idx = os.environ.get("A4B_REGISTRY_INDEX", "").strip()
+    if reg_idx:
+        clean_env["A4B_REGISTRY_INDEX"] = reg_idx
+    max_mem_mb = os.environ.get("A4B_MAX_MEMORY_MB", "").strip()
+    if max_mem_mb:
+        clean_env["A4B_MAX_MEMORY_MB"] = max_mem_mb
+    return clean_env
+
+
+_PARQUET_PHYS_MIN_BYTES = {
+    "BOOLEAN": 1,
+    "INT32": 4,
+    "FLOAT": 4,
+    "INT64": 8,
+    "DOUBLE": 8,
+    "INT96": 12,
+    "BYTE_ARRAY": 4,
+    "FIXED_LEN_BYTE_ARRAY": 1,
+}
+
+
+def _arrow_array_decoded_bytes(arr: pa.Array) -> int:
+    """Estimate materialized Arrow/pandas bytes for `arr` without expanding dictionary columns."""
+    t = arr.type
+    if pa.types.is_dictionary(t):
+        d = arr.dictionary
+        idx = arr.indices
+        if (
+            pa.types.is_string(d.type)
+            or pa.types.is_large_string(d.type)
+            or pa.types.is_binary(d.type)
+            or pa.types.is_large_binary(d.type)
+        ):
+            lengths = pc.binary_length(d)
+            data_bytes = int(pc.sum(pc.take(lengths, idx)).as_py() or 0)
+            return data_bytes + len(idx) * 8
+        bit_width = getattr(d.type, "bit_width", None)
+        if isinstance(bit_width, int) and bit_width > 0:
+            return len(idx) * max(1, bit_width // 8)
+        return len(idx) * max(8, int(d.nbytes))
+    if pa.types.is_list(t) or pa.types.is_large_list(t) or pa.types.is_fixed_size_list(t):
+        offsets_bytes = arr.offsets.nbytes if hasattr(arr, "offsets") else 0
+        return offsets_bytes + _arrow_array_decoded_bytes(arr.flatten())
+    if pa.types.is_map(t):
+        offsets_bytes = arr.offsets.nbytes if hasattr(arr, "offsets") else 0
+        return offsets_bytes + _arrow_array_decoded_bytes(arr.keys) + _arrow_array_decoded_bytes(arr.items)
+    if pa.types.is_struct(t):
+        return sum(_arrow_array_decoded_bytes(arr.field(i)) for i in range(t.num_fields))
+    return int(arr.nbytes)
+
+
+def _arrow_batch_decoded_bytes(batch: pa.RecordBatch) -> int:
+    return sum(_arrow_array_decoded_bytes(col) for col in batch.columns)
+
+
+def _undict_arrow_type(t: pa.DataType) -> pa.DataType:
+    if pa.types.is_dictionary(t):
+        return _undict_arrow_type(t.value_type)
+    if pa.types.is_list(t):
+        return pa.list_(_undict_arrow_type(t.value_type))
+    if pa.types.is_large_list(t):
+        return pa.large_list(_undict_arrow_type(t.value_type))
+    if pa.types.is_fixed_size_list(t):
+        return pa.list_(_undict_arrow_type(t.value_type), t.list_size)
+    if pa.types.is_map(t):
+        return pa.map_(_undict_arrow_type(t.key_type), _undict_arrow_type(t.item_type), keys_sorted=t.keys_sorted)
+    if pa.types.is_struct(t):
+        return pa.struct([(f.name, _undict_arrow_type(f.type)) for f in t])
+    return t
+
+
+def _decode_dictionary_columns(batch: pa.RecordBatch) -> pa.RecordBatch:
+    arrays: list[pa.Array] = []
+    fields: list[pa.Field] = []
+    changed = False
+    for field_meta, col in zip(batch.schema, batch.columns):
+        target = _undict_arrow_type(col.type)
+        if target != col.type:
+            arrays.append(col.cast(target))
+            fields.append(pa.field(field_meta.name, target, nullable=field_meta.nullable))
+            changed = True
+        else:
+            arrays.append(col)
+            fields.append(field_meta)
+    return pa.RecordBatch.from_arrays(arrays, schema=pa.schema(fields)) if changed else batch
+
+
+def _read_parquet_batches(pf: pq.ParquetFile, filename: str, *, max_ipc_bytes: int) -> pd.DataFrame:
+    """Decode Parquet batches incrementally while capping decoded memory before and after `to_pandas`."""
+    running_bytes = 0
+    batches: list[pa.RecordBatch] = []
+    single_df: pd.DataFrame | None = None
+    if pf.num_row_groups > 0:
+        for batch in pf.iter_batches(batch_size=256, use_threads=False):
+            pre_bytes = _arrow_batch_decoded_bytes(batch)
+            running_bytes += pre_bytes
+            decoded_batch = None
+            df_chunk = None
+            for stage in (0, 1):
+                if running_bytes > max_ipc_bytes:
+                    if df_chunk is not None:
+                        del df_chunk
+                    raise AdapterExecutionError(
+                        f"Adapter output {filename} decoded memory ({running_bytes} bytes) exceeds cap of {max_ipc_bytes} bytes",
+                        kind="invalid_output",
+                    )
+                if stage == 0:
+                    decoded_batch = _decode_dictionary_columns(batch)
+                    df_chunk = decoded_batch.to_pandas(ignore_metadata=True)
+                    actual_bytes = max(pre_bytes, int(df_chunk.memory_usage(index=False, deep=True).sum()))
+                    if actual_bytes > pre_bytes:
+                        running_bytes += actual_bytes - pre_bytes
+            assert decoded_batch is not None and df_chunk is not None
+            batches.append(decoded_batch)
+            if len(batches) == 1:
+                single_df = df_chunk
+            else:
+                single_df = None
+                del df_chunk
+    if single_df is not None:
+        return single_df
+    if not batches:
+        empty_schema = pa.schema(
+            [pa.field(f.name, _undict_arrow_type(f.type), nullable=f.nullable) for f in pf.schema_arrow]
+        )
+        return empty_schema.empty_table().to_pandas(ignore_metadata=True)
+    return pa.Table.from_batches(batches).to_pandas(ignore_metadata=True)
+
+
+def _read_ipc_frame(ipc_dir: Path, filename: str, info: dict[str, Any], *, max_ipc_bytes: int) -> pd.DataFrame:
+    try:
+        data = _read_untrusted_file(ipc_dir / filename, f"adapter output {filename}", max_bytes=max_ipc_bytes)
+    except ValueError as exc:
+        if "exceeds size cap" in str(exc):
+            raise AdapterExecutionError(
+                f"Adapter output {filename} is oversized, exceeding cap of {max_ipc_bytes} bytes",
+                kind="invalid_output",
+            ) from exc
+        raise
+    try:
+        pf_meta = pq.ParquetFile(pa.BufferReader(data))
+        pq_meta = pf_meta.metadata
+        if pq_meta is None:
+            raise AdapterExecutionError(f"Adapter output {filename} has no Parquet metadata", kind="invalid_output")
+        for field in pf_meta.schema_arrow:
+            ftype = field.type.value_type if pa.types.is_dictionary(field.type) else field.type
+            if pa.types.is_nested(ftype):
+                raise AdapterExecutionError(
+                    f"Adapter output {filename} contains unsupported nested column {field.name!r} ({field.type})",
+                    kind="invalid_output",
+                )
+        for col_idx in range(pq_meta.num_columns):
+            col_schema = pq_meta.schema.column(col_idx)
+            if col_schema.max_repetition_level > 0 or col_schema.max_definition_level > 1:
+                raise AdapterExecutionError(
+                    f"Adapter output {filename} contains unsupported nested Parquet column {col_schema.path!r}",
+                    kind="invalid_output",
+                )
+        total_uncompressed = 0
+        leaf_min_bytes = 0
+        max_flba_len = 0
+        total_rg_rows = 0
+        for rg_idx in range(pq_meta.num_row_groups):
+            rg = pq_meta.row_group(rg_idx)
+            if rg.num_columns != pq_meta.num_columns:
+                raise AdapterExecutionError(
+                    f"Adapter output {filename} has mismatched row-group column count",
+                    kind="invalid_output",
+                )
+            total_rg_rows += int(rg.num_rows)
+            total_uncompressed += rg.total_byte_size
+            for col_idx in range(rg.num_columns):
+                col = rg.column(col_idx)
+                total_uncompressed = max(total_uncompressed, col.total_uncompressed_size)
+                phys_min = _PARQUET_PHYS_MIN_BYTES.get(col.physical_type, 1)
+                if col.physical_type == "FIXED_LEN_BYTE_ARRAY":
+                    col_len = max(1, int(pq_meta.schema.column(col_idx).length))
+                    phys_min = max(phys_min, col_len)
+                    max_flba_len = max(max_flba_len, col_len)
+                leaf_min_bytes += int(col.num_values) * phys_min
+        n_rows = int(pq_meta.num_rows)
+        if total_rg_rows != n_rows:
+            raise AdapterExecutionError(
+                f"Adapter output {filename} has inconsistent row count ({n_rows} vs row groups {total_rg_rows})",
+                kind="invalid_output",
+            )
+        n_cols = int(pq_meta.num_columns)
+        est_dense_bytes = max(n_rows * max(n_cols, 1) * 8, leaf_min_bytes)
+        if total_uncompressed > max_ipc_bytes or est_dense_bytes > max_ipc_bytes:
+            raise AdapterExecutionError(
+                f"Adapter output {filename} expands to {max(total_uncompressed, est_dense_bytes)} bytes "
+                f"({n_rows}x{n_cols}), exceeding cap of {max_ipc_bytes} bytes",
+                kind="invalid_output",
+            )
+        if max_flba_len > 4096 and max_flba_len * 256 > max_ipc_bytes:
+            raise AdapterExecutionError(
+                f"Adapter output {filename} fixed-width column ({max_flba_len} bytes/value) exceeds single-batch cap of {max_ipc_bytes} bytes",
+                kind="invalid_output",
+            )
+        if n_rows == 0 and pq_meta.num_row_groups == 0:
+            df = pf_meta.read().to_pandas(ignore_metadata=True)
+        else:
+            leaf_paths = [pq_meta.schema.column(k).path for k in range(pq_meta.num_columns)]
+            pf = pq.ParquetFile(pa.BufferReader(data), read_dictionary=leaf_paths)
+            df = _read_parquet_batches(pf, filename, max_ipc_bytes=max_ipc_bytes)
+    except AdapterExecutionError:
+        raise
+    except (pa.ArrowException, OSError) as exc:
+        raise AdapterExecutionError(
+            f"Adapter output {filename} is not readable Parquet: {exc}",
+            kind="invalid_output",
+        ) from exc
+    if info.get("preserve_index"):
+        idx_col = info.get("index_col")
+        if not isinstance(idx_col, str) or idx_col not in df.columns:
+            raise AdapterExecutionError(
+                f"Adapter output {filename} is missing serialized index column {idx_col!r}",
+                kind="invalid_output",
+            )
+        df = df.set_index(idx_col)
+        df.index.name = info.get("index_name")
+    return df
+
+
+def _execute_adapter(
+    parse_py: Path,
+    input_dir: Path,
+    *,
+    repo_root: Path | None = None,
+    timeout_seconds: float | None = None,
+    max_memory_gb: float | None = None,
+    containment_info: dict[str, Any] | None = None,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Execute `parse.py` inside a supervised `python -I` subprocess with full process-tree and memory bounds."""
+    ds_dir_raw = parse_py.parent
+    hijack_err = _check_dataset_root_hijack(ds_dir_raw)
+    if hijack_err:
+        raise AdapterExecutionError(hijack_err, kind="startup_error")
+
+    if repo_root is not None:
+        root: Path | None = Path(repo_root).resolve()
+    else:
+        try:
+            root = find_repo_root(None)
+        except FileNotFoundError:
+            root = None
+    ds_resolved = ds_dir_raw.resolve()
+    if root is not None and (root == ds_resolved or ds_resolved in root.parents):
+        raise AdapterExecutionError(
+            f"Dataset directory '{ds_resolved}' cannot act as repository root '{root}'",
+            kind="startup_error",
+        )
+    if repo_root is None:
+        mismatch_err = _check_dataset_checkout_mismatch(ds_resolved, root)
+        if mismatch_err:
+            raise AdapterExecutionError(mismatch_err, kind="startup_error")
+    limits = load_adapter_limits(root, timeout_seconds=timeout_seconds, max_memory_gb=max_memory_gb)
+
+    try:
+        read_regular_file(parse_py)
+    except FileNotFoundError as exc:
+        raise AdapterExecutionError(f"Missing adapter file: {parse_py}", kind="startup_error") from exc
+    except ValueError as exc:
+        if parse_py.is_symlink() or "is a symlink" in str(exc):
+            raise AdapterExecutionError(f"Refusing parse.py that is a symlink: {parse_py}", kind="symlink") from exc
+        raise AdapterExecutionError(f"Refusing non-regular adapter file: {parse_py}", kind="startup_error") from exc
+    except OSError as exc:
+        raise AdapterExecutionError(f"Cannot open adapter file {parse_py}: {exc}", kind="startup_error") from exc
+
+    try:
+        in_st = os.lstat(input_dir)
+    except FileNotFoundError as exc:
+        raise AdapterExecutionError(f"Missing input_dir: {input_dir}", kind="startup_error") from exc
+    except OSError as exc:
+        raise AdapterExecutionError(f"Cannot stat input_dir {input_dir}: {exc}", kind="startup_error") from exc
+    if stat.S_ISLNK(in_st.st_mode):
+        raise AdapterExecutionError(f"Refusing input_dir that is a symlink: {input_dir}", kind="symlink")
+    if not stat.S_ISDIR(in_st.st_mode):
+        raise AdapterExecutionError(f"Invalid input_dir (not a directory): {input_dir}", kind="startup_error")
+
+    supervisor_path = Path(__file__).resolve().with_name("_adapter_supervisor.py")
+    runner_path = Path(__file__).resolve().with_name("_adapter_runner.py")
+    src_dir = Path(__file__).resolve().parents[1]
+    max_fsize_bytes = max(512 * 1024 * 1024, min(limits.max_memory_bytes, 2 * 1024 ** 3))
+    max_ipc_bytes = max(64 * 1024 * 1024, min(limits.max_memory_bytes // 2, 1024 ** 3))
+
+    with tempfile.TemporaryDirectory(prefix="a4b_adapter_") as tmp_root_str:
+        tmp_root = Path(tmp_root_str)
+        os.chmod(tmp_root, 0o700)
+        sup_dir = tmp_root / "sup"
+        ipc_dir = tmp_root / "ipc"
+        work_dir = tmp_root / "work"
+        sub_tmp = tmp_root / "tmp"
+        for d in (sup_dir, ipc_dir, work_dir, sub_tmp):
+            d.mkdir(mode=0o700)
+
+        runner_cwd = work_dir
+        if not (src_dir.parent / "registry" / "seed_terms.yaml").exists() and root is not None:
+            runner_cwd = Path(root).resolve()
+
+        sup_err_path = sup_dir / "sup_stderr.log"
+        stderr_log_path = sup_dir / "stderr.log"
+        clean_env = _build_adapter_env(work_dir, sub_tmp)
+        user_mount_prefix = _probe_user_mount_namespace()
+        if user_mount_prefix is not None:
+            clean_env["A4B_SUP_USERNS"] = "1"
+            cur_tasks = _count_uid_tasks()
+            if cur_tasks is not None:
+                clean_env["A4B_SUP_MAX_NPROC"] = str(max(cur_tasks + 256, 256))
+        if containment_info is not None:
+            containment_info.update(
+                {
+                    "user_mount_ns": user_mount_prefix is not None,
+                    "private_devshm": False,
+                    "subreaper_active": False,
+                }
+            )
+        runner_cmd = [
+            sys.executable,
+            "-I",
+            str(runner_path),
+            str(src_dir),
+            str(parse_py),
+            str(input_dir),
+            str(ipc_dir),
+        ]
+
+        prev_subreaper = _get_child_subreaper()
+        subreaper_set = _set_child_subreaper(True)
+        if sys.platform.startswith("linux") and not subreaper_set:
+            raise AdapterExecutionError(
+                "Process-tree containment unavailable: PR_SET_CHILD_SUBREAPER failed on checker",
+                kind="startup_error",
+                timeout_seconds=limits.timeout_seconds,
+                max_memory_bytes=limits.max_memory_bytes,
+            )
+        if containment_info is not None:
+            containment_info["subreaper_active"] = bool(subreaper_set)
+        pre_children = _direct_children(os.getpid())
+        r_fd, w_fd = os.pipe()
+        if hasattr(fcntl, "F_SETPIPE_SZ"):
+            try:
+                fcntl.fcntl(r_fd, fcntl.F_SETPIPE_SZ, 262144)
+            except OSError:
+                pass
+        sup_proc: subprocess.Popen[bytes] | None = None
+        sup_pgid: int | None = None
+        leftover_pids: list[int] = []
+        timed_out_by_backstop = False
+        sup_meta_bytes = b""
+        sup_meta_too_large = False
+        sup_cmd = [
+            *(user_mount_prefix or []),
+            sys.executable,
+            "-I",
+            str(supervisor_path),
+            str(w_fd),
+            str(limits.timeout_seconds),
+            str(limits.max_memory_bytes),
+            str(max_fsize_bytes),
+            str(stderr_log_path),
+            str(runner_cwd),
+            *runner_cmd,
+        ]
+        try:
+            try:
+                try:
+                    with open(sup_err_path, "wb") as sup_err_fh:
+                        sup_proc = subprocess.Popen(
+                            sup_cmd,
+                            stdin=subprocess.DEVNULL,
+                            stdout=subprocess.DEVNULL,
+                            stderr=sup_err_fh,
+                            cwd=str(sup_dir),
+                            env=clean_env,
+                            pass_fds=(w_fd,),
+                            start_new_session=True,
+                        )
+                    sup_pgid = sup_proc.pid
+                finally:
+                    os.close(w_fd)
+
+                try:
+                    sup_proc.wait(timeout=limits.timeout_seconds + 15.0)
+                except subprocess.TimeoutExpired:
+                    timed_out_by_backstop = True
+                    if sup_pgid is not None:
+                        _kill_process_group(sup_pgid)
+                    sup_proc.wait()
+            finally:
+                if sup_proc is not None:
+                    if sup_proc.poll() is None and sup_pgid is not None:
+                        _kill_process_group(sup_pgid)
+                        try:
+                            sup_proc.wait(timeout=2)
+                        except subprocess.TimeoutExpired:
+                            try:
+                                sup_proc.kill()
+                            except OSError:
+                                pass
+                            sup_proc.wait()
+                    leftover_pids = _cleanup_checker_descendants(sup_proc.pid, pre_children)
+                if subreaper_set and prev_subreaper is not None:
+                    _set_child_subreaper(bool(prev_subreaper))
+
+            if not timed_out_by_backstop:
+                sup_meta_bytes, sup_meta_too_large = _read_pipe_capped(r_fd, MAX_ADAPTER_META_BYTES)
+        finally:
+            try:
+                os.close(r_fd)
+            except OSError:
+                pass
+
+        stderr_tail = _read_bounded_tail(stderr_log_path)
+        if timed_out_by_backstop:
+            raise AdapterExecutionError(
+                f"Adapter exceeded wall-clock timeout of {limits.timeout_seconds:g}s",
+                kind="timeout",
+                timeout_seconds=limits.timeout_seconds,
+                max_memory_bytes=limits.max_memory_bytes,
+                stderr=stderr_tail,
+            )
+
+        assert sup_proc is not None
+        if sup_proc.returncode != 0:
+            sup_err_tail = _read_bounded_tail(sup_err_path)
+            raise AdapterExecutionError(
+                f"Adapter supervisor failed (exit code {sup_proc.returncode}): {sup_err_tail or 'non-zero supervisor exit'}",
+                kind="startup_error",
+                timeout_seconds=limits.timeout_seconds,
+                max_memory_bytes=limits.max_memory_bytes,
+                returncode=sup_proc.returncode,
+                stderr=stderr_tail or sup_err_tail,
+            )
+
+        if leftover_pids:
+            raise AdapterExecutionError(
+                f"Adapter descendant processes remained alive after cleanup: {leftover_pids}",
+                kind="startup_error",
+                timeout_seconds=limits.timeout_seconds,
+                max_memory_bytes=limits.max_memory_bytes,
+                stderr=stderr_tail,
+            )
+
+        if sup_meta_too_large:
+            raise AdapterExecutionError(
+                f"Adapter supervisor telemetry exceeded cap of {MAX_ADAPTER_META_BYTES} bytes",
+                kind="startup_error",
+                timeout_seconds=limits.timeout_seconds,
+                max_memory_bytes=limits.max_memory_bytes,
+                stderr=stderr_tail,
+            )
+        if not sup_meta_bytes:
+            sup_err_tail = _read_bounded_tail(sup_err_path)
+            raise AdapterExecutionError(
+                f"Adapter supervisor exited without telemetry: {sup_err_tail or 'empty supervisor pipe'}",
+                kind="startup_error",
+                timeout_seconds=limits.timeout_seconds,
+                max_memory_bytes=limits.max_memory_bytes,
+                returncode=sup_proc.returncode,
+                stderr=stderr_tail or sup_err_tail,
+            )
+        try:
+            sup_meta = json.loads(sup_meta_bytes.decode("utf-8"))
+        except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+            raise AdapterExecutionError(
+                f"Malformed adapter supervisor metadata: {exc}",
+                kind="startup_error",
+                timeout_seconds=limits.timeout_seconds,
+                max_memory_bytes=limits.max_memory_bytes,
+                stderr=stderr_tail,
+            ) from exc
+
+        if not isinstance(sup_meta, dict):
+            raise AdapterExecutionError(
+                "Malformed adapter supervisor metadata: expected JSON object",
+                kind="startup_error",
+                timeout_seconds=limits.timeout_seconds,
+                max_memory_bytes=limits.max_memory_bytes,
+                stderr=stderr_tail,
+            )
+
+        if containment_info is not None:
+            if isinstance(sup_meta.get("user_mount_ns"), bool):
+                containment_info["user_mount_ns"] = sup_meta["user_mount_ns"]
+            if isinstance(sup_meta.get("private_devshm"), bool):
+                containment_info["private_devshm"] = sup_meta["private_devshm"]
+
+        timed_out_val = sup_meta.get("timed_out")
+        tree_oom_val = sup_meta.get("tree_oom")
+        tree_rss_val = sup_meta.get("tree_rss_bytes")
+        runner_rc = sup_meta.get("returncode")
+        containment_err = sup_meta.get("containment_error")
+        if (
+            not isinstance(timed_out_val, bool)
+            or not isinstance(tree_oom_val, bool)
+            or isinstance(tree_rss_val, bool)
+            or not isinstance(tree_rss_val, int)
+            or tree_rss_val < 0
+            or (runner_rc is not None and (isinstance(runner_rc, bool) or not isinstance(runner_rc, int)))
+            or (containment_err is not None and (not isinstance(containment_err, str) or not containment_err))
+        ):
+            raise AdapterExecutionError(
+                "Malformed adapter supervisor metadata: invalid field types",
+                kind="startup_error",
+                timeout_seconds=limits.timeout_seconds,
+                max_memory_bytes=limits.max_memory_bytes,
+                stderr=stderr_tail,
+            )
+
+        if containment_err is not None:
+            raise AdapterExecutionError(
+                containment_err,
+                kind="startup_error",
+                timeout_seconds=limits.timeout_seconds,
+                max_memory_bytes=limits.max_memory_bytes,
+                returncode=runner_rc,
+                stderr=stderr_tail,
+            )
+
+        if timed_out_val:
+            raise AdapterExecutionError(
+                f"Adapter exceeded wall-clock timeout of {limits.timeout_seconds:g}s",
+                kind="timeout",
+                timeout_seconds=limits.timeout_seconds,
+                max_memory_bytes=limits.max_memory_bytes,
+                stderr=stderr_tail,
+            )
+        if tree_oom_val:
+            rss_mb = tree_rss_val / (1024 * 1024)
+            raise AdapterExecutionError(
+                f"Adapter process tree exceeded memory limit ({limits.max_memory_gb:g} GB; observed {rss_mb:.1f} MiB)",
+                kind="oom",
+                timeout_seconds=limits.timeout_seconds,
+                max_memory_bytes=limits.max_memory_bytes,
+                stderr=stderr_tail,
+            )
+
+        _require_real_dir(ipc_dir)
+        meta: dict[str, Any] = {}
+        meta_path = ipc_dir / "meta.json"
+        if meta_path.exists() or meta_path.is_symlink():
+            try:
+                meta_bytes = _read_untrusted_file(
+                    meta_path, "adapter metadata meta.json", max_bytes=MAX_ADAPTER_META_BYTES
+                )
+            except ValueError as exc:
+                raise AdapterExecutionError(
+                    str(exc),
+                    kind="invalid_output",
+                    timeout_seconds=limits.timeout_seconds,
+                    max_memory_bytes=limits.max_memory_bytes,
+                    returncode=runner_rc,
+                    stderr=stderr_tail,
+                ) from exc
+            try:
+                loaded_meta = json.loads(meta_bytes.decode("utf-8"))
+            except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+                raise AdapterExecutionError(
+                    f"Malformed adapter metadata meta.json: {exc}",
+                    kind="invalid_output",
+                    timeout_seconds=limits.timeout_seconds,
+                    max_memory_bytes=limits.max_memory_bytes,
+                    returncode=runner_rc,
+                    stderr=stderr_tail,
+                ) from exc
+            if not isinstance(loaded_meta, dict):
+                raise AdapterExecutionError(
+                    "Malformed adapter metadata meta.json: expected object",
+                    kind="invalid_output",
+                    timeout_seconds=limits.timeout_seconds,
+                    max_memory_bytes=limits.max_memory_bytes,
+                    returncode=runner_rc,
+                    stderr=stderr_tail,
+                )
+            meta = loaded_meta
+
+        if runner_rc != 0 or not meta.get("ok"):
+            sig_num = -runner_rc if isinstance(runner_rc, int) and runner_rc < 0 else None
+            err_detail = str(meta.get("error") or "").strip()
+            if not err_detail and stderr_tail.strip():
+                err_detail = stderr_tail.strip().splitlines()[-1]
+            combined_err = f"{err_detail}\n{stderr_tail}"
+            err_type = meta.get("error_type")
+            is_oom = (
+                err_type == "oom"
+                or sig_num in (signal.SIGKILL, signal.SIGABRT)
+                or any(marker in combined_err for marker in _OOM_STDERR_MARKERS)
+            )
+            if is_oom:
+                raise AdapterExecutionError(
+                    f"Adapter exceeded memory limit ({limits.max_memory_gb:g} GB) or ran out of memory "
+                    f"(exit code {runner_rc}): {err_detail or 'memory allocation failed'}",
+                    kind="oom",
+                    timeout_seconds=limits.timeout_seconds,
+                    max_memory_bytes=limits.max_memory_bytes,
+                    returncode=runner_rc,
+                    signal_num=sig_num,
+                    stderr=stderr_tail,
+                )
+            if err_type == "invalid_output":
+                raise AdapterExecutionError(
+                    err_detail or "Adapter produced invalid output",
+                    kind="invalid_output",
+                    timeout_seconds=limits.timeout_seconds,
+                    max_memory_bytes=limits.max_memory_bytes,
+                    returncode=runner_rc,
+                    signal_num=sig_num,
+                    stderr=stderr_tail,
+                )
+            if err_type == "symlink":
+                raise AdapterExecutionError(
+                    err_detail or "Adapter symlink check failed",
+                    kind="symlink",
+                    timeout_seconds=limits.timeout_seconds,
+                    max_memory_bytes=limits.max_memory_bytes,
+                    returncode=runner_rc,
+                    signal_num=sig_num,
+                    stderr=stderr_tail,
+                )
+            raise AdapterExecutionError(
+                f"Adapter exited with code {runner_rc}: {err_detail or 'non-zero exit'}",
+                kind="exit_error",
+                timeout_seconds=limits.timeout_seconds,
+                max_memory_bytes=limits.max_memory_bytes,
+                returncode=runner_rc,
+                signal_num=sig_num,
+                stderr=stderr_tail,
+            )
+
+        samples_info = meta.get("samples")
+        matrix_info = meta.get("matrix")
+        if not isinstance(samples_info, dict) or not isinstance(matrix_info, dict):
+            raise AdapterExecutionError(
+                "Adapter metadata missing samples/matrix descriptors",
+                kind="invalid_output",
+                timeout_seconds=limits.timeout_seconds,
+                max_memory_bytes=limits.max_memory_bytes,
+                returncode=runner_rc,
+                stderr=stderr_tail,
+            )
+        samples_df = _read_ipc_frame(ipc_dir, "samples.parquet", samples_info, max_ipc_bytes=max_ipc_bytes)
+        if "survival_metadata" in samples_info:
+            surv_meta = samples_info["survival_metadata"]
+            if not isinstance(surv_meta, dict):
+                raise AdapterExecutionError(
+                    "Malformed adapter metadata meta.json: samples.survival_metadata must be an object",
+                    kind="invalid_output",
+                    timeout_seconds=limits.timeout_seconds,
+                    max_memory_bytes=limits.max_memory_bytes,
+                    returncode=runner_rc,
+                    stderr=stderr_tail,
+                )
+            samples_df.attrs["survival_metadata"] = surv_meta
+        matrix_df = _read_ipc_frame(ipc_dir, "matrix.parquet", matrix_info, max_ipc_bytes=max_ipc_bytes)
+        return samples_df, matrix_df
 
 
 def _detect_undeclared_technical_replicates(
@@ -589,7 +1763,7 @@ def _is_rebound(fn: ast.FunctionDef, name: str) -> bool:
     return False
 
 
-def _undeclared_reads(parse_py: Path, manifest: dict[str, Any]) -> list[str]:
+def _undeclared_reads(parse_py: Path, manifest: dict[str, Any], *, source: str | None = None) -> list[str]:
     """Every sdk reader (read_tsv, read_csv, read_excel, read_10x_*) call in parse.py is direct, without * or **, passes
     load_dataset's own first parameter unchanged as the folder, and names as a string literal every file listed in
     manifest sources, so each file the adapter reads through the sdk is pinned by sha256 and checked to exist without
@@ -597,7 +1771,8 @@ def _undeclared_reads(parse_py: Path, manifest: dict[str, Any]) -> list[str]:
     source, and `header`, when given, as the literal True or False. Other ways of reading a file are the AST lint's job,
     not this check's."""
     sources = {src["local_name"]: src for src in manifest.get("sources", [])}
-    tree = ast.parse(parse_py.read_text(encoding="utf-8"))
+    text = source if source is not None else read_regular_file(parse_py).decode("utf-8")
+    tree = ast.parse(text)
     top_level_ids = {id(stmt) for stmt in tree.body}
     alias_targets: dict[str, set[str]] = {}
     alias_lines: dict[str, list[int]] = {}
@@ -940,7 +2115,7 @@ def _verify_regular_source_file(
         errors.append(f"Path traversal blocked for {label}: {rel_path}")
         return False
     try:
-        fd = os.open(cur, os.O_RDONLY | os.O_NOFOLLOW)
+        fd = os.open(cur, os.O_RDONLY | os.O_NOFOLLOW | getattr(os, "O_NONBLOCK", 0))
     except FileNotFoundError:
         return False
     except OSError as exc:
@@ -1007,6 +2182,9 @@ def load_dataset_docs(ddir: Path, root: Path) -> tuple[dict[str, Any], list[dict
     manifest's and its contrast_id is '<dataset_id>.<file name>' (the paper link check finds a contrast by splitting
     its ID on the first dot). Returns (manifest, contrasts, errors)."""
     errors: list[str] = []
+    hijack_err = _check_dataset_root_hijack(ddir)
+    if hijack_err:
+        errors.append(hijack_err)
     manifest, yaml_error = _read_yaml(ddir / "manifest.yaml", "manifest.yaml")
     if yaml_error:
         errors.append(yaml_error)
@@ -1046,14 +2224,37 @@ def check_dataset_dir(
     repo_root: Path | None = None,
     execute_untrusted: bool = False,
     static_only: bool = False,
+    timeout_seconds: float | None = None,
+    max_memory_gb: float | None = None,
     out_dir: str | Path | None = None,
 ) -> tuple[CheckResult, tuple[pd.DataFrame, pd.DataFrame] | None]:
     """Run Layer-0 Schema + AST lint + Layer-3 SHA256 checks, and (only when `execute_untrusted=True`
     inside a container or explicit author opt-in) execute `parse.py` for Layers 4-6 checks.
     """
-    ddir = Path(dataset_dir).resolve()
-    in_dir = Path(input_dir).resolve() if input_dir else (ddir / "fixtures")
-    root = find_repo_root(repo_root or ddir)
+    raw_ddir = Path(dataset_dir)
+    raw_in_dir = Path(input_dir) if input_dir is not None else (raw_ddir / "fixtures")
+    if raw_ddir.is_symlink():
+        return CheckResult(False, [f"Refusing dataset_dir that is a symlink: {raw_ddir}"]), None
+    hijack_err = _check_dataset_root_hijack(raw_ddir)
+    if hijack_err:
+        return CheckResult(False, [hijack_err]), None
+    if raw_in_dir.is_symlink():
+        return CheckResult(False, [f"Refusing input_dir that is a symlink: {raw_in_dir}"]), None
+    if (raw_ddir / "parse.py").is_symlink():
+        return CheckResult(False, [f"Refusing parse.py that is a symlink: {raw_ddir / 'parse.py'}"]), None
+    if input_dir is not None and raw_in_dir.exists() and not raw_in_dir.is_dir():
+        return CheckResult(False, [f"input_dir is not a directory: {raw_in_dir}"]), None
+
+    ddir = raw_ddir.resolve()
+    in_dir = raw_in_dir.resolve()
+    root = find_repo_root(repo_root) if repo_root is not None else find_repo_root(None)
+    if root == ddir or ddir in root.parents:
+        return CheckResult(False, [f"Dataset directory '{ddir}' cannot act as repository root '{root}'"]), None
+    if repo_root is None:
+        mismatch_err = _check_dataset_checkout_mismatch(ddir, root)
+        if mismatch_err:
+            return CheckResult(False, [mismatch_err]), None
+    limits = load_adapter_limits(root, timeout_seconds=timeout_seconds, max_memory_gb=max_memory_gb)
     reg = Registry.load(root)
 
     flags: list[str] = []
@@ -1077,14 +2278,18 @@ def check_dataset_dir(
 
     # Stage 1: AST hygiene check
     try:
-        parse_py.read_text(encoding="utf-8")
+        parse_source = read_regular_file(parse_py).decode("utf-8")
+    except FileNotFoundError:
+        return CheckResult(False, ["Missing manifest.yaml or parse.py"]), None
     except UnicodeDecodeError as exc:
         errors.append(f"ADAPTER_INPUT: parse.py is not UTF-8 text: {exc}")
+    except (ValueError, OSError) as exc:
+        errors.append(f"ADAPTER_INPUT: cannot read parse.py: {exc}")
     else:
-        for ae in lint_adapter_ast(parse_py):
+        for ae in lint_adapter_ast(parse_source):
             errors.append(f"AST_HYGIENE: {ae}")
         if not errors:
-            for re_err in _undeclared_reads(parse_py, manifest):
+            for re_err in _undeclared_reads(parse_py, manifest, source=parse_source):
                 errors.append(f"ADAPTER_INPUT: {re_err}")
 
     if errors:
@@ -1179,18 +2384,84 @@ def check_dataset_dir(
                 "parse.py was not executed (static check only), so the Layer 4-6 checks did not run: scale, species, "
                 "sex markers, perturbation targets, positive controls, technical replicates and design",
             )
-        return CheckResult(len(errors) == 0, errors, flags, {"mode": mode}, not_run), None
+        return (
+            CheckResult(
+                len(errors) == 0,
+                errors,
+                flags,
+                {"mode": mode, "root": str(root), "limits_source": limits.source},
+                not_run,
+            ),
+            None,
+        )
 
     # Stage 2: Sandboxed / explicitly authorized execution of parse.py
+    containment_info: dict[str, Any] = {}
     try:
         with _prepared_execution_input_dir(ddir, in_dir, manifest) as exec_in_dir:
-            samples_df, matrix_df = _execute_adapter(parse_py, exec_in_dir)
+            samples_df, matrix_df = _execute_adapter(
+                parse_py,
+                exec_in_dir,
+                repo_root=root,
+                timeout_seconds=limits.timeout_seconds,
+                max_memory_gb=limits.max_memory_gb,
+                containment_info=containment_info,
+            )
+    except AdapterExecutionError as exc:
+        msg = str(exc) if exc.kind == "invalid_output" else f"Adapter execution failed: {exc}"
+        return (
+            CheckResult(
+                False,
+                [msg],
+                flags,
+                {
+                    "mode": "failed_exec",
+                    "root": str(root),
+                    "limits_source": limits.source,
+                    "adapter_error": exc.to_dict(),
+                    "containment": containment_info,
+                },
+                not_run,
+            ),
+            None,
+        )
     except Exception as exc:
-        return CheckResult(False, [f"Adapter execution failed: {exc}"]), None
+        return (
+            CheckResult(
+                False,
+                [f"Adapter execution failed: {exc}"],
+                flags,
+                {
+                    "mode": "failed_exec",
+                    "root": str(root),
+                    "limits_source": limits.source,
+                    "containment": containment_info,
+                },
+                not_run,
+            ),
+            None,
+        )
     if not isinstance(samples_df, pd.DataFrame) or not isinstance(matrix_df, pd.DataFrame):
-        return CheckResult(False, ["Adapter must return (samples_df, matrix_df) as two pandas DataFrames"]), None
+        return (
+            CheckResult(
+                False,
+                ["Adapter must return (samples_df, matrix_df) as two pandas DataFrames"],
+                flags,
+                {
+                    "mode": "failed_exec",
+                    "root": str(root),
+                    "limits_source": limits.source,
+                    "containment": containment_info,
+                },
+                not_run,
+            ),
+            None,
+        )
 
     res, tables = check_dataset_tables(manifest, contrast_docs, samples_df, matrix_df, reg)
+    res.info["root"] = str(root)
+    res.info["limits_source"] = limits.source
+    res.info["containment"] = containment_info
     res.not_run[:0] = not_run
     res.soft_flags[:0] = flags
     if out_dir is not None:
@@ -2113,8 +3384,17 @@ def write_unmapped_features_csv(
 
 
 def _sha256_file(path: Path) -> str:
+    st = os.lstat(path)
+    if stat.S_ISLNK(st.st_mode) or not stat.S_ISREG(st.st_mode):
+        raise ValueError(f"Refusing non-regular file for sha256: {path}")
     h = hashlib.sha256()
-    with path.open("rb") as fh:
+    try:
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | getattr(os, "O_NONBLOCK", 0))
+    except OSError as exc:
+        raise ValueError(f"Refusing non-regular or unreadable file for sha256: {path} ({exc})") from exc
+    with os.fdopen(fd, "rb") as fh:
+        if not stat.S_ISREG(os.fstat(fh.fileno()).st_mode):
+            raise ValueError(f"Refusing non-regular file for sha256: {path}")
         for chunk in iter(lambda: fh.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
@@ -2126,6 +3406,8 @@ def parse_dataset_to_tables(
     input_dir: str | Path | None = None,
     repo_root: Path | None = None,
     execute_untrusted: bool = False,
+    timeout_seconds: float | None = None,
+    max_memory_gb: float | None = None,
 ) -> dict[str, Any]:
     """Step 1 (untrusted): the only function that imports contributor code. Runs static checks, executes
     parse.py, and writes samples.parquet, matrix.parquet and tables_record.json to `tables_dir`."""
@@ -2134,18 +3416,51 @@ def parse_dataset_to_tables(
             "Refusing to execute contributor parse.py directly on host. "
             "Run inside Apptainer (--inside-container / hpc/slurm_worker.sh) or pass execute_untrusted=True (--i-wrote-this-adapter)."
         )
-    ddir = Path(dataset_dir).resolve()
-    in_dir = Path(input_dir).resolve() if input_dir else (ddir / "fixtures")
-    root = find_repo_root(repo_root or ddir)
+    raw_ddir = Path(dataset_dir)
+    raw_in_dir = Path(input_dir) if input_dir is not None else (raw_ddir / "fixtures")
+    if raw_ddir.is_symlink():
+        raise AdapterExecutionError(f"Refusing dataset_dir that is a symlink: {raw_ddir}", kind="symlink")
+    hijack_err = _check_dataset_root_hijack(raw_ddir)
+    if hijack_err:
+        raise ValueError(hijack_err)
+    if raw_in_dir.is_symlink():
+        raise AdapterExecutionError(f"Refusing input_dir that is a symlink: {raw_in_dir}", kind="symlink")
+    if (raw_ddir / "parse.py").is_symlink():
+        raise AdapterExecutionError(f"Refusing parse.py that is a symlink: {raw_ddir / 'parse.py'}", kind="symlink")
 
-    static_res, _ = check_dataset_dir(ddir, input_dir=input_dir, repo_root=root, execute_untrusted=False)
+    ddir = raw_ddir.resolve()
+    in_dir = raw_in_dir.resolve()
+    root = find_repo_root(repo_root) if repo_root is not None else find_repo_root(None)
+    if root == ddir or ddir in root.parents:
+        raise ValueError(f"Dataset directory '{ddir}' cannot act as repository root '{root}'")
+    if repo_root is None:
+        mismatch_err = _check_dataset_checkout_mismatch(ddir, root)
+        if mismatch_err:
+            raise ValueError(mismatch_err)
+
+    static_res, _ = check_dataset_dir(
+        ddir,
+        input_dir=input_dir,
+        repo_root=root,
+        execute_untrusted=False,
+        timeout_seconds=timeout_seconds,
+        max_memory_gb=max_memory_gb,
+    )
     if not static_res.passed:
         raise ValueError(f"Dataset failed static checks: {static_res.hard_errors}")
 
     manifest_pre = yaml.safe_load((ddir / "manifest.yaml").read_text(encoding="utf-8"))
     try:
         with _prepared_execution_input_dir(ddir, in_dir, manifest_pre) as exec_in_dir:
-            samples_df, matrix_df = _execute_adapter(ddir / "parse.py", exec_in_dir)
+            samples_df, matrix_df = _execute_adapter(
+                ddir / "parse.py",
+                exec_in_dir,
+                repo_root=root,
+                timeout_seconds=timeout_seconds,
+                max_memory_gb=max_memory_gb,
+            )
+    except (AdapterConfigError, AdapterExecutionError):
+        raise
     except Exception as exc:
         raise ValueError(f"Adapter execution failed: {exc}") from exc
     if not isinstance(samples_df, pd.DataFrame) or not isinstance(matrix_df, pd.DataFrame):
@@ -2163,7 +3478,7 @@ def parse_dataset_to_tables(
     matrix_out = matrix_df.rename_axis(MATRIX_INDEX_COLUMN).reset_index()
     pq.write_table(pa.Table.from_pandas(matrix_out, preserve_index=False), out / MATRIX_TABLE_NAME, compression="zstd")
 
-    manifest = yaml.safe_load((ddir / "manifest.yaml").read_text(encoding="utf-8"))
+    manifest = yaml.safe_load(read_regular_file(ddir / "manifest.yaml").decode("utf-8"))
     reg = Registry.load(root)
     unmapped_features = [
         fid for raw_fid in matrix_df.index
@@ -2201,20 +3516,20 @@ def parse_dataset_to_tables(
     return record
 
 
-def _read_untrusted_file(path: Path, what: str) -> bytes:
-    """Read a regular file that step 1 may have tampered with. Symlinks (including dangling ones) are refused, not followed."""
+def _read_untrusted_file(path: Path, what: str, *, max_bytes: int | None = None) -> bytes:
+    """Read a regular file that step 1 may have tampered with. Symlinks, FIFOs, sockets, and directories are refused."""
     try:
-        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+        return read_regular_file(path, max_bytes=max_bytes)
     except FileNotFoundError as exc:
         raise ValueError(f"Missing {what}: {path}") from exc
-    except OSError as exc:
+    except ValueError as exc:
         if path.is_symlink():
             raise ValueError(f"Refusing {what} that is a symlink: {path}") from exc
+        if "exceeds maximum size" in str(exc):
+            raise ValueError(f"{what} exceeds size cap of {max_bytes} bytes: {path}") from exc
+        raise ValueError(f"Refusing {what} that is not a regular file: {path}") from exc
+    except OSError as exc:
         raise ValueError(f"Cannot open {what} {path}: {exc}") from exc
-    with os.fdopen(fd, "rb") as fh:
-        if not stat.S_ISREG(os.fstat(fh.fileno()).st_mode):
-            raise ValueError(f"Refusing {what} that is not a regular file: {path}")
-        return fh.read()
 
 
 def _require_real_dir(tables_dir: Path) -> None:

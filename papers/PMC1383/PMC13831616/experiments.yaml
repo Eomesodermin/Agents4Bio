@@ -19,6 +19,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: intestine
+    id: UBERON:0000160
   cell_type:
   - kind: cell_type
     label: epithelial cell
@@ -36,6 +37,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: intestine
+    id: UBERON:0000160
   cell_type:
   - kind: cell_type
     label: epithelial cell
@@ -51,6 +53,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: intestine
+    id: UBERON:0000160
   cell_type:
   - kind: cell_type
     label: epithelial cell

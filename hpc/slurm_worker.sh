@@ -29,6 +29,7 @@ trap 'rm -rf "$WORK_TMP"' EXIT
 mkdir -p "$OUT_VECTORS_DIR/$DATASET_ID"
 
 echo "[1/3] Stage 1: Running static JSON Schema & Python AST check (zero untrusted execution)..."
+# Note: DATASET_DIR and --input-dir ($RAW_CACHE_DIR/$DATASET_ID) must be real directories, not symlinks.
 python3 -m a4b.cli check-dataset "$DATASET_DIR" --input-dir "$RAW_CACHE_DIR/$DATASET_ID" --static-only
 
 echo "[2/3] Stage 2: Executing untrusted parser inside isolated Apptainer (-B src:dest:ro, --network=none)..."

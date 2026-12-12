@@ -172,6 +172,8 @@ def _refuse_payload(problems: list[str]) -> dict[str, Any]:
         "result": "refused", "errors": [{"kind": "FORMAT", "message": p} for p in problems], "marks": [],
         "reason": None, "counts": {"text": 0, "figure": 0, "both": 0}, "text_source": "none", "paper_source": "none",
         "identity": "not checked: no text", "licence": "not checked", "statements_read_from_figure": 0,
+        "unresolved_term_count": 0, "resolved_term_count": 0, "total_term_count": 0,
+        "unresolved_term_share": 0.0, "unresolved_terms": [],
         "verification_status": {},
         "unverified_count": 0,
         "unverified_claim_ids": [],

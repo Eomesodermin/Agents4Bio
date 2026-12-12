@@ -536,7 +536,7 @@ claims:
       label: FAP vs healthy DMR genes
       defined_as: "439 unique genes overlapping 358 DMRs differentially methylated between FAP and healthy colon organoids"
     predicate: enriched_in
-    object: {kind: pathway_or_process, label: cell development}
+    object: {kind: pathway_or_process, id: "GO:0048468", label: cell development}
     direction: present
     context_id: ctx_fap_organoids_epic
     comparison:
@@ -584,7 +584,7 @@ claims:
       label: FAP vs healthy DMR genes
       defined_as: "439 unique genes overlapping 358 DMRs differentially methylated between FAP and healthy colon organoids"
     predicate: enriched_in
-    object: {kind: pathway_or_process, label: negative regulation of cell differentiation}
+    object: {kind: pathway_or_process, id: "GO:0045596", label: negative regulation of cell differentiation}
     direction: present
     context_id: ctx_fap_organoids_epic
     comparison:
@@ -608,7 +608,7 @@ claims:
       label: FAP vs healthy DMR genes
       defined_as: "439 unique genes overlapping 358 DMRs differentially methylated between FAP and healthy colon organoids"
     predicate: enriched_in
-    object: {kind: pathway_or_process, label: regulation of cell population proliferation}
+    object: {kind: pathway_or_process, id: "GO:0042127", label: regulation of cell population proliferation}
     direction: present
     context_id: ctx_fap_organoids_epic
     comparison:
@@ -632,7 +632,7 @@ claims:
       label: FAP vs healthy DMR genes
       defined_as: "439 unique genes overlapping 358 DMRs differentially methylated between FAP and healthy colon organoids"
     predicate: enriched_in
-    object: {kind: pathway_or_process, label: digestive tract morphogenesis}
+    object: {kind: pathway_or_process, id: "GO:0048546", label: digestive tract morphogenesis}
     direction: present
     context_id: ctx_fap_organoids_epic
     comparison:

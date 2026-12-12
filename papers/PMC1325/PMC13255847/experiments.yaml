@@ -180,7 +180,7 @@ experiments:
       id: ENSMUSG00000029687
 - experiment_id: e09
   locator: Figure 4
-  assay: UNRESOLVED:CUT&Tag
+  assay: EFO:0920004
   design: controlled_laboratory_experiment
   context_id: ctx_kd
   reported_n: 3
@@ -203,7 +203,7 @@ experiments:
     repository: Genome Sequence Archive, National Genomics Data Center
 - experiment_id: e10
   locator: Figure 4
-  assay: UNRESOLVED:CUT&Tag
+  assay: EFO:0920004
   design: controlled_laboratory_experiment
   context_id: ctx_oe
   reported_n: 3

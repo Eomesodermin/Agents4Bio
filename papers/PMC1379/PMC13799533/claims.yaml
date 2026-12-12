@@ -992,6 +992,7 @@ claims:
     entity:
       kind: chemical
       label: 5-methyltetrahydrofolate
+      id: CHEBI:20612
   predicate: increases
   object:
     kind: measured_outcome

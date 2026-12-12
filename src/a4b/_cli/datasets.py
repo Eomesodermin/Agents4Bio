@@ -49,6 +49,8 @@ def _add_check_dataset(sub: argparse._SubParsersAction) -> argparse.ArgumentPars
     p_cd.add_argument("--static-only", action="store_true", help="Run only static schema, AST, and SHA256 checks (default)")
     p_cd.add_argument("--i-wrote-this-adapter", action="store_true", help="Execute your own local parse.py outside a container")
     p_cd.add_argument("--inside-container", action="store_true", help="Set by isolated Apptainer/Docker worker")
+    p_cd.add_argument("--timeout-seconds", type=float, default=None, help="Wall-clock timeout in seconds for adapter execution")
+    p_cd.add_argument("--max-memory-gb", type=float, default=None, help="Virtual memory cap in GB (RLIMIT_AS) for adapter execution")
     p_cd.add_argument("--out-dir", default=None, help="Optional directory to write unmapped_features.csv when unresolved features exist")
     return p_cd
 
@@ -56,13 +58,19 @@ def _add_check_dataset(sub: argparse._SubParsersAction) -> argparse.ArgumentPars
 def _run_check_dataset(args: argparse.Namespace) -> int:
     checker = import_datasets_module("a4b.checker", "a4b check-dataset")
     exec_ok = (args.i_wrote_this_adapter or args.inside_container) and not args.static_only
-    res, _ = checker.check_dataset_dir(
-        args.dataset_dir,
-        input_dir=args.input_dir,
-        execute_untrusted=exec_ok,
-        static_only=args.static_only,
-        out_dir=args.out_dir,
-    )
+    try:
+        res, _ = checker.check_dataset_dir(
+            args.dataset_dir,
+            input_dir=args.input_dir,
+            execute_untrusted=exec_ok,
+            static_only=args.static_only,
+            timeout_seconds=args.timeout_seconds,
+            max_memory_gb=args.max_memory_gb,
+            out_dir=args.out_dir,
+        )
+    except checker.AdapterConfigError as exc:
+        print(f"check-dataset failed: {exc}", file=sys.stderr)
+        return 2
     print(json.dumps(res.__dict__, indent=2))
     return 0 if res.passed else 1
 
@@ -77,15 +85,26 @@ def _add_parse_dataset(sub: argparse._SubParsersAction) -> argparse.ArgumentPars
     p_pd.add_argument("--tables-dir", required=True)
     p_pd.add_argument("--i-wrote-this-adapter", action="store_true", help="Execute your own local parse.py outside a container")
     p_pd.add_argument("--inside-container", action="store_true", help="Set by isolated Apptainer/Docker worker")
+    p_pd.add_argument("--timeout-seconds", type=float, default=None, help="Wall-clock timeout in seconds for adapter execution")
+    p_pd.add_argument("--max-memory-gb", type=float, default=None, help="Virtual memory cap in GB (RLIMIT_AS) for adapter execution")
     return p_pd
 
 
 def _run_parse_dataset(args: argparse.Namespace) -> int:
     checker = import_datasets_module("a4b.checker", "a4b parse-dataset")
     exec_ok = args.i_wrote_this_adapter or args.inside_container
-    record = checker.parse_dataset_to_tables(
-        args.dataset_dir, args.tables_dir, input_dir=args.input_dir, execute_untrusted=exec_ok
-    )
+    try:
+        record = checker.parse_dataset_to_tables(
+            args.dataset_dir,
+            args.tables_dir,
+            input_dir=args.input_dir,
+            execute_untrusted=exec_ok,
+            timeout_seconds=args.timeout_seconds,
+            max_memory_gb=args.max_memory_gb,
+        )
+    except checker.AdapterConfigError as exc:
+        print(f"parse-dataset failed: {exc}", file=sys.stderr)
+        return 2
     print(json.dumps(record, indent=2))
     return 0
 
@@ -118,19 +137,28 @@ def _add_run_dataset(sub: argparse._SubParsersAction) -> argparse.ArgumentParser
     p_rd.add_argument("--out-dir", required=True)
     p_rd.add_argument("--i-wrote-this-adapter", action="store_true", help="Execute your own local parse.py outside a container")
     p_rd.add_argument("--inside-container", action="store_true", help="Set by isolated Apptainer/Docker worker")
+    p_rd.add_argument("--timeout-seconds", type=float, default=None, help="Wall-clock timeout in seconds for adapter execution")
+    p_rd.add_argument("--max-memory-gb", type=float, default=None, help="Virtual memory cap in GB (RLIMIT_AS) for adapter execution")
     return p_rd
 
 
 def _run_run_dataset(args: argparse.Namespace) -> int:
+    checker = import_datasets_module("a4b.checker", "a4b run-dataset")
     models = import_datasets_module("a4b.models", "a4b run-dataset")
     exec_ok = args.i_wrote_this_adapter or args.inside_container
-    receipt = models.run_dataset_models(
-        args.dataset_dir,
-        out_dir=args.out_dir,
-        input_dir=args.input_dir,
-        execute_untrusted=exec_ok,
-        inside_container=args.inside_container,
-    )
+    try:
+        receipt = models.run_dataset_models(
+            args.dataset_dir,
+            out_dir=args.out_dir,
+            input_dir=args.input_dir,
+            execute_untrusted=exec_ok,
+            timeout_seconds=args.timeout_seconds,
+            max_memory_gb=args.max_memory_gb,
+            inside_container=args.inside_container,
+        )
+    except checker.AdapterConfigError as exc:
+        print(f"run-dataset failed: {exc}", file=sys.stderr)
+        return 2
     print(json.dumps(receipt, indent=2))
     return 0
 

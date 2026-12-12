@@ -47,9 +47,17 @@ from a4b.verify import (  # noqa: E402
     score_verification_submission,
     verify_second_reader_pack_submission,
 )
-from ot_synth_fixture import patch_registry_load, with_synth_ot_registry  # noqa: E402
+from ot_synth_fixture import (  # noqa: E402
+    SYNTH_DISEASE,
+    SYNTH_DISEASE_NAME,
+    SYNTH_GENE_A,
+    SYNTH_GENE_B,
+    patch_registry_load,
+    with_synth_ot_registry,
+)
 
 HUMAN = "NCBITaxon:9606"
+_SYNTH_GENE_IDS = {"SYNTH_GENE_A": SYNTH_GENE_A, "SYNTH_GENE_B": SYNTH_GENE_B}
 
 
 @pytest.fixture(autouse=True)
@@ -77,11 +85,14 @@ def _paywalled_claim(
 ) -> dict[str, Any]:
     sha = canonical_sentence_sha256(sentence) if canonical else sentence_sha256(sentence)
     anchor = canonical_short_anchor(sentence)
+    subject: dict[str, Any] = {"kind": "rna", "label": gene_label}
+    if gene_label in _SYNTH_GENE_IDS:
+        subject["id"] = _SYNTH_GENE_IDS[gene_label]
     return {
         "claim_id": claim_id,
-        "subject": {"kind": "rna", "label": gene_label},
+        "subject": subject,
         "predicate": predicate,
-        "object": {"kind": "disease", "label": "synthetic fixture condition A"},
+        "object": {"kind": "disease", "id": SYNTH_DISEASE, "label": SYNTH_DISEASE_NAME},
         "direction": direction,
         "comparison": {"type": "two_group", "comparator": {"label": "FAKE_CTRL"}},
         "context_id": "ctx1",
@@ -133,7 +144,7 @@ def _make_paywalled_entry(
             "taxon": HUMAN,
             "anatomy": [{"kind": "anatomy", "label": "kidney", "id": "UBERON:0002113"}],
             "cell_type": [],
-            "disease_state": {"kind": "disease", "label": "synthetic fixture condition A"},
+            "disease_state": {"kind": "disease", "id": SYNTH_DISEASE, "label": SYNTH_DISEASE_NAME},
             "model_system": "human_in_vivo",
             "sex": "not_reported",
             "age_or_stage": "not_reported",

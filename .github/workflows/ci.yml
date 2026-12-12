@@ -282,6 +282,7 @@ jobs:
       - name: Check every stored paper entry under papers/
         if: steps.scope.outputs.run == 'true'
         run: |
+          python -m a4b.kan116_exclusions --repo-root . --validate-only
           failed=0
           while IFS= read -r d; do
             set +e
@@ -289,8 +290,10 @@ jobs:
             rc=$?
             set -e
             if [ "$rc" -ne 0 ] && [ "$rc" -ne 2 ]; then
-              echo "::error::Stored entry $d failed validation (exit $rc)" >&2
-              failed=$((failed + 1))
+              if [ "$rc" -ne 1 ] || ! python -m a4b.kan116_exclusions --repo-root . --paper-dir "$d"; then
+                echo "::error::Stored entry $d failed validation (exit $rc)" >&2
+                failed=$((failed + 1))
+              fi
             fi
           done < <(find papers \( -name paper.yaml -o -name experiments.yaml -o -name claims.yaml \) -exec dirname {} \; | sort -u)
           if [ "$failed" -ne 0 ]; then

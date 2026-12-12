@@ -28,7 +28,7 @@ from a4b.disease_view import (
     disease_view,
     render_disease_view,
 )
-from a4b.paper_check_v02 import check_entry
+from a4b.paper_check_v02 import _disease_state_marks, check_entry
 from a4b.registry import (
     MONDO_EXACT_SYNONYMS,
     MONDO_EXACT_SYNONYMS_SHA256,
@@ -318,7 +318,7 @@ def test_short_token_guard_case_insensitive_and_canonical_names_exempted(
         term = reg.resolve_disease_label(canonical)
         assert term is not None and term["id"] == expected_id
 
-    # Checker emits ambiguous_disease_abbreviation (not unlinked_disease_state) for lowercase short tokens,
+    # _disease_state_marks emits ambiguous_disease_abbreviation for lowercase short tokens,
     # and unlinked_disease_state for canonical names like AIDS/CADDS.
     quote = "Patients had fap, all, AIDS, or CADDS."
     text_file = tmp_path / "paper.txt"
@@ -334,14 +334,37 @@ def test_short_token_guard_case_insensitive_and_canonical_names_exempted(
             f"c0{i}",
             {"kind": "measured_outcome", "label": f"signal {i}"},
             "occurs_in",
-            {"kind": "pathway_or_process", "label": "immune response"},
+            {"kind": "pathway_or_process", "label": "synthetic fixture pathway"},
             "present",
             ctx["context_id"],
             quote=quote,
         )
         for i, ctx in enumerate(contexts, start=1)
     ]
-    entry_dir = _write_v04_entry(tmp_path / "n1_check", "PMC9927405", contexts=contexts, claims=claims)
+    by_ctx_marks = {m["claim_id"]: m for m in _disease_state_marks({"experiments": {"contexts": contexts}}, reg=reg)}
+    assert by_ctx_marks["context:fap_low"]["mark"] == "ambiguous_disease_abbreviation"
+    assert "MONDO:0021055" in by_ctx_marks["context:fap_low"]["sentence"]
+    assert by_ctx_marks["context:all_low"]["mark"] == "ambiguous_disease_abbreviation"
+    assert by_ctx_marks["context:aids_ctx"]["mark"] == "unlinked_disease_state"
+    assert "MONDO:0012268" in by_ctx_marks["context:aids_ctx"]["sentence"]
+    assert by_ctx_marks["context:cadds_ctx"]["mark"] == "unlinked_disease_state"
+    assert "MONDO:0018247" in by_ctx_marks["context:cadds_ctx"]["sentence"]
+
+    # KAN-116 refuses omitted id on canonical primary MONDO names (AIDS, CADDS); once linked, check_entry passes
+    # and still emits ambiguous_disease_abbreviation for lowercase short tokens.
+    unlinked_dir = _write_v04_entry(tmp_path / "n1_unlinked", "PMC9927405", contexts=contexts, claims=claims)
+    out_unlinked = check_entry(unlinked_dir, text_file=text_file, fetch=False)
+    assert out_unlinked["result"] == "refused"
+    err_msgs = "\n".join(e["message"] for e in out_unlinked["errors"])
+    assert "MONDO:0012268" in err_msgs and "MONDO:0018247" in err_msgs
+
+    linked_contexts = [
+        _ctx("fap_low", {"kind": "disease", "label": "fap"}),
+        _ctx("all_low", {"kind": "disease", "label": "all"}),
+        _ctx("aids_ctx", {"kind": "disease", "id": "MONDO:0012268", "label": "AIDS"}),
+        _ctx("cadds_ctx", {"kind": "disease", "id": "MONDO:0018247", "label": "CADDS"}),
+    ]
+    entry_dir = _write_v04_entry(tmp_path / "n1_check", "PMC9927405", contexts=linked_contexts, claims=claims)
     out = check_entry(entry_dir, text_file=text_file, fetch=False)
     assert out["result"] == "passed"
     assert out["errors"] == []
@@ -349,10 +372,7 @@ def test_short_token_guard_case_insensitive_and_canonical_names_exempted(
     assert by_ctx["context:fap_low"]["mark"] == "ambiguous_disease_abbreviation"
     assert "MONDO:0021055" in by_ctx["context:fap_low"]["sentence"]
     assert by_ctx["context:all_low"]["mark"] == "ambiguous_disease_abbreviation"
-    assert by_ctx["context:aids_ctx"]["mark"] == "unlinked_disease_state"
-    assert "MONDO:0012268" in by_ctx["context:aids_ctx"]["sentence"]
-    assert by_ctx["context:cadds_ctx"]["mark"] == "unlinked_disease_state"
-    assert "MONDO:0018247" in by_ctx["context:cadds_ctx"]["sentence"]
+    assert [m for m in out["marks"] if m["mark"] == "unlinked_disease_state"] == []
 
 
 def test_mondo_exact_synonyms_m1_filtering_and_pinned_sha256(reg: Registry) -> None:
@@ -525,7 +545,7 @@ def test_short_disease_abbreviations_emit_advisory_mark_and_never_auto_link(
             f"c0{i}",
             {"kind": "measured_outcome", "label": f"signal {i}"},
             "occurs_in",
-            {"kind": "pathway_or_process", "label": "immune response"},
+            {"kind": "pathway_or_process", "label": "synthetic fixture pathway"},
             "present",
             ctx["context_id"],
             quote=quote,

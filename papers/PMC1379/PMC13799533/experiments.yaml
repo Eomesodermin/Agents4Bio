@@ -37,6 +37,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: uterine cervix
+    id: UBERON:0000002
   cell_type:
   - kind: cell_type
     label: epithelial cell
@@ -57,6 +58,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: uterine cervix
+    id: UBERON:0000002
   cell_type:
   - kind: cell_type
     label: epithelial cell
@@ -76,6 +78,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: uterine cervix
+    id: UBERON:0000002
   cell_type: []
   model_system: human_in_vivo
   sex: female
@@ -128,7 +131,7 @@ contexts:
 experiments:
 - experiment_id: e01
   locator: Figure 1C
-  assay: UNRESOLVED:cell survival assay
+  assay: EFO:0022952
   design: controlled_laboratory_experiment
   context_id: ctx_cc_kd
   reported_n: 3
@@ -162,7 +165,7 @@ experiments:
       mode: in_culture
 - experiment_id: e03
   locator: Figure 1F
-  assay: UNRESOLVED:immunohistochemistry
+  assay: OBI:0001986
   design: retrospective_cohort
   context_id: ctx_patient
   reported_n: not reported
@@ -308,7 +311,7 @@ experiments:
     detail: siRNA against IGF2BP2
 - experiment_id: e12
   locator: Figure 4F,G
-  assay: UNRESOLVED:immunohistochemistry
+  assay: OBI:0001986
   design: cross_sectional
   context_id: ctx_patient
   reported_n: not reported

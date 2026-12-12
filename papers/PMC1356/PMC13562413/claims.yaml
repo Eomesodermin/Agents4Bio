@@ -2287,6 +2287,7 @@ claims:
     entity:
       kind: gene
       label: FoxO1
+      id: ENSG00000150907
     detail: transfection of a FoxO1 expression plasmid into HepG2 cells; the species of the plasmid is not stated
   predicate: increases
   object:
@@ -2320,6 +2321,7 @@ claims:
     entity:
       kind: gene
       label: FoxO1
+      id: ENSG00000150907
     detail: transfection of a FoxO1 expression plasmid into HepG2 cells; the species of the plasmid is not stated
   predicate: increases
   object:
@@ -2353,6 +2355,7 @@ claims:
     entity:
       kind: gene
       label: FoxO1
+      id: ENSG00000150907
     detail: transfection of a FoxO1 expression plasmid into HepG2 cells; the species of the plasmid is not stated
   predicate: increases
   object:
@@ -2551,7 +2554,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: firefly luciferase activity of the Ass1 enhancer reporters carrying the mutated FoxO binding site (full-length fragment, fragment 1 and small fragment 1A)
+    label: firefly luciferase activity of BS1-mutated Ass1 enhancer reporters
     unit: fold
   direction: decrease
   context_id: ctx_hepg2
@@ -2562,6 +2565,7 @@ claims:
       entity:
         kind: gene
         label: FoxO1
+        id: ENSG00000150907
       detail: transfection of a FoxO1 expression plasmid into HepG2 cells; the species of the plasmid is not stated
   comparison:
     type: two_group
@@ -2590,7 +2594,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
-    label: firefly luciferase activity of the Ass1 enhancer reporters carrying the mutated FoxO binding site (full-length fragment, fragment 1 and small fragment 1A)
+    label: firefly luciferase activity of BS1-mutated Ass1 enhancer reporters
     unit: fold
   direction: decrease
   context_id: ctx_hepg2
