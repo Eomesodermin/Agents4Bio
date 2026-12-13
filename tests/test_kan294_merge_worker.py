@@ -1840,3 +1840,88 @@ def test_r4_list_workflow_runs_truncation_and_behind_branch_does_not_loop(monkey
     assert s2["merged_count"] == 0
     assert s2["skipped"][0]["reason"] == "already_reported_outcome"
     assert api.gate_dispatches == []
+
+
+@pytest.mark.parametrize(
+    ("case_name", "pr_overrides", "files", "expected_verdict", "expect_file"),
+    [
+        (
+            "non_main_base",
+            {"base": {"ref": "develop", "sha": BASE_0}},
+            [{"filename": "papers/PMC1382/PMC13828281/paper.yaml", "status": "added"}],
+            "fail",
+            True,
+        ),
+        (
+            "ghost_author",
+            {"user": {"login": "ghost", "id": 10137}},
+            [{"filename": "papers/PMC1382/PMC13828281/paper.yaml", "status": "added"}],
+            "fail",
+            True,
+        ),
+        (
+            "cls_flag",
+            {},
+            [{"filename": "papers/PMC1382/PMC13828281/paper.yaml", "status": "removed"}],
+            "flag",
+            True,
+        ),
+        (
+            "cls_fail",
+            {},
+            [{"filename": "papers/invalid/path.yaml", "status": "added"}],
+            "fail",
+            True,
+        ),
+        (
+            "cls_tooling",
+            {},
+            [{"filename": "README.md", "status": "modified"}],
+            "tooling",
+            False,
+        ),
+    ],
+)
+def test_run_check_verdict_out_on_early_returns(
+    tmp_path: Path,
+    case_name: str,
+    pr_overrides: dict[str, Any],
+    files: list[dict[str, Any]],
+    expected_verdict: str,
+    expect_file: bool,
+) -> None:
+    from test_kan187_paper_gate import FakeGitHubAPI
+
+    repo = _init_repo_with_main(tmp_path / f"repo_{case_name}")
+    pr: dict[str, Any] = {
+        "number": 346,
+        "state": "open",
+        "draft": False,
+        "merged": False,
+        "base": {"ref": "main", "sha": BASE_0},
+        "head": {"sha": HEAD_1},
+        "user": {"login": "alice-bio", "id": 6001},
+        "commits": 1,
+        "changed_files": len(files),
+        "body": "Paper: PMC13828281\nBlocked: none\n",
+    }
+    pr.update(pr_overrides)
+    api = FakeGitHubAPI(pr=pr, files=files)
+    verdict_file = tmp_path / f"out_{case_name}" / "verdict.json"
+
+    out = gate.run_check(
+        api,
+        repo,
+        346,
+        "pull_request_target",
+        verdict_out=verdict_file,
+    )
+    assert out is not None
+    assert out["verdict"] == expected_verdict
+    if expect_file:
+        assert verdict_file.is_file()
+        art = json.loads(verdict_file.read_text(encoding="utf-8"))
+        assert art["verdict"] == expected_verdict
+        assert art["approval_comment_id"] is None
+    else:
+        assert not verdict_file.exists()

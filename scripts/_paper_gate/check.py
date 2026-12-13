@@ -726,6 +726,7 @@ def run_check(
 
     body_hash = compute_body_hash(pr.get("body"))
     checked_claims: list[str] = []
+    approved_by_comment = False
 
     def result(
         verdict: str, pmcid: str, reasons: list[str], mode: str = "entry", **extra: Any
@@ -812,7 +813,6 @@ def run_check(
         return result(cls.kind, cls.pmcid, cls.reasons, mode=cls.kind)
 
     is_suggestion = False
-    approved_by_comment = False
     original_contributor_id: int | None = None
     main_contributor: str | None = None
     data_owner_id: int | None = None

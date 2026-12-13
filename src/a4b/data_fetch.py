@@ -901,20 +901,45 @@ def fetch_remote_zip_member(
     return payload, result
 
 
-def _sha256_regular_file(path: Path) -> tuple[str, int]:
-    if path.is_symlink():
-        raise UnsafeZipMemberError(f"Refusing symlink staged file: {path}")
-    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
-    with os.fdopen(fd, "rb") as fh:
-        st = os.fstat(fh.fileno())
+def _sha256_regular_file(
+    path: str | Path,
+    *,
+    max_bytes: int | None = MAX_STAGED_FILE_BYTES,
+) -> tuple[str, int]:
+    """Hash a regular non-symlink file in chunks without blocking on FIFOs."""
+    p = Path(path)
+    if p.is_symlink():
+        raise UnsafeZipMemberError(f"Refusing symlink staged file: {p}")
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+    try:
+        fd = os.open(p, flags)
+    except OSError as exc:
+        if exc.errno == errno.ELOOP:
+            raise UnsafeZipMemberError(f"Refusing symlink staged file: {p}") from exc
+        if exc.errno in (errno.ENXIO, errno.EISDIR, errno.EOPNOTSUPP):
+            raise UnsafeZipMemberError(f"Refusing non-regular staged file: {p}") from exc
+        raise DataFetchError(f"Cannot open staged file {p}: {exc}") from exc
+    try:
+        st = os.fstat(fd)
         if not stat.S_ISREG(st.st_mode):
-            raise UnsafeZipMemberError(f"Refusing non-regular staged file: {path}")
+            raise UnsafeZipMemberError(f"Refusing non-regular staged file: {p}")
+        if max_bytes is not None and st.st_size > max_bytes:
+            raise UnsafeZipMemberError(
+                f"Staged file {p} is {st.st_size} bytes, exceeds cap of {max_bytes} bytes"
+            )
         h = hashlib.sha256()
         total = 0
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            total += len(chunk)
-            h.update(chunk)
-    return h.hexdigest(), total
+        with os.fdopen(fd, "rb", closefd=False) as fh:
+            while chunk := fh.read(1 << 20):
+                total += len(chunk)
+                if max_bytes is not None and total > max_bytes:
+                    raise UnsafeZipMemberError(
+                        f"Staged file {p} exceeds cap of {max_bytes} bytes"
+                    )
+                h.update(chunk)
+        return h.hexdigest(), total
+    finally:
+        os.close(fd)
 
 
 def fetch_manifest_archive_members(
@@ -979,7 +1004,7 @@ def fetch_manifest_archive_members(
                 f"remote_archive_member {lname!r} declared bytes={expected_bytes} exceeds cap of {max_member_bytes}"
             )
         if dest.exists() or dest.is_symlink():
-            actual_sha, actual_size = _sha256_regular_file(dest)
+            actual_sha, actual_size = _sha256_regular_file(dest, max_bytes=max_member_bytes)
             if actual_sha != expected_sha or (expected_bytes is not None and actual_size != expected_bytes):
                 raise ChecksumMismatchError(
                     f"Existing staged file {dest} does not match manifest pin (sha256={actual_sha}, bytes={actual_size})"
