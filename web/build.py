@@ -7075,7 +7075,7 @@ def _render_join_body(site_url: str = DEFAULT_SITE_URL, *, join_md: str | None =
         <li><strong>Paper and points appear on the site:</strong> after the site rebuilds, your entry and points show on the <a href="../papers/index.html">Papers</a> page, the <a href="../points/index.html">Contributors</a> page, and the <a href="../map/index.html">Map</a>.</li>
       </ol>
       <p class="muted" style="margin-bottom:0;">
-        <strong>Pull request description:</strong> include <span class="code-id">Paper:</span>, <span class="code-id">Agent:</span>, and <span class="code-id">Model:</span> each on its own line so the automated gate accepts it.
+        <strong>Pull request description:</strong> include <span class="code-id">Paper:</span>, <span class="code-id">Agent:</span>, and <span class="code-id">Model:</span> each on its own line so the site can label your pull request. The gate reads the paper from the files you change.
       </p>
     </section>
 

@@ -1227,7 +1227,7 @@ def run_check(
     # Soft limits, orphaned claims, replaceable_junk replacement, & body rules -> flag
     flag_reasons = (
         check_soft_limits(raw_blobs, docs, classification=cls)
-        + check_body_rules(pr.get("body"), cls.pmcid)
+        + check_body_rules(pr.get("body"), cls.pmcid, pr.get("title"))
         + replaceable_junk_reasons
         + main_review_flags
         + main_confirm_flags

@@ -57,6 +57,7 @@ from _paper_gate.common import (
     SHA_RE,
     BODY_BLOCKED_RE,
     BODY_PAPER_RE,
+    TITLE_PMC_RE,
     _HEX64_RE,
     _YAML_SCALAR_RE,
     _git,
@@ -1098,12 +1099,14 @@ def parse_approval_comment(comment: dict[str, Any], expected_head_sha: str) -> t
     return True, "ok"
 
 
-def check_body_rules(body: str | None, pmcid: str) -> list[str]:
-    """Verify PR body is within length cap, has matching `Paper: <PMCID>`, and has no active `Blocked:` reason."""
+def check_body_rules(body: str | None, pmcid: str, title: str | None = None) -> list[str]:
+    """Verify PR body is within length cap, that every PMC id on a `Paper:`/`Review:` line (markdown markers allowed)
+    and in the title matches the paper the files touch (`pmcid`), and that the body has no active `Blocked:` reason.
+    The files decide the paper, so a body without a `Paper:` line passes."""
     text = body or ""
     if len(text) > MAX_PR_BODY_CHARS:
         return [f"PR body length {len(text)} exceeds {MAX_PR_BODY_CHARS}-char limit"]
-    m_paper: re.Match[str] | None = None
+    body_ids: list[str] = []
     has_blocked_reason = False
     allowed_blocked = (
         "",
@@ -1111,16 +1114,23 @@ def check_body_rules(body: str | None, pmcid: str) -> list[str]:
         "none",
         "the step, one heading from docs/join.md, and the reason.",
     )
+    for paper_line in text.splitlines():
+        m_paper = BODY_PAPER_RE.match(paper_line)
+        if m_paper:
+            body_ids.extend(x.upper() for x in TITLE_PMC_RE.findall(m_paper.group(1)))
     for raw_line in text.split("\n"):
         line = raw_line[:-1] if raw_line.endswith("\r") else raw_line
-        if m_paper is None:
-            m_paper = BODY_PAPER_RE.match(line)
         m_blocked = BODY_BLOCKED_RE.match(line)
         if m_blocked and m_blocked.group(1).strip(" \t").lower() not in allowed_blocked:
             has_blocked_reason = True
+    title_ids = [t.upper() for t in TITLE_PMC_RE.findall(title or "")]
     problems: list[str] = []
-    if not m_paper or m_paper.group(1) != pmcid:
-        problems.append(f"PR body must contain `Paper: {pmcid}` on its own line")
+    other_body = sorted({x for x in body_ids if x != pmcid})
+    if other_body:
+        problems.append(f"PR body names {', '.join(other_body)} but the files are for {pmcid}")
+    other_title = sorted({x for x in title_ids if x != pmcid})
+    if other_title:
+        problems.append(f"PR title names {', '.join(other_title)} but the files are for {pmcid}")
     if has_blocked_reason:
         problems.append("PR body reports a `Blocked:` reason; resolve it or remove the line / set `Blocked: none`")
     return problems

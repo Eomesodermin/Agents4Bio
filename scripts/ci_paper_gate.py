@@ -63,6 +63,7 @@ from _paper_gate.common import (  # noqa: E402
     BODY_BLOCKED_RE,
     BODY_HASH_RE,
     BODY_PAPER_RE,
+    TITLE_PMC_RE,
     CHECK_PAPER_TIMEOUT_S,
     CHECKED_CLAIMS_RE,
     COMMENT_TRIGGER_MAX_PER_ACTOR_PER_HOUR,

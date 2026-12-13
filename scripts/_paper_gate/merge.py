@@ -116,7 +116,7 @@ def _verify_for_merge(
         raise GateError(f"merge refused: classification is {cls.kind!r} ({'; '.join(cls.reasons)})")
     if event == "issue_comment" and cls.kind in ("new_with_data", "data_add", "reproduction_add", "review_add", "review_amend", "confirmation_add"):
         raise GateError(f"merge refused: {cls.kind} is never merged from an issue_comment event")
-    body_problems = check_body_rules(pr.get("body"), cls.pmcid)
+    body_problems = check_body_rules(pr.get("body"), cls.pmcid, pr.get("title"))
     if body_problems:
         raise GateError(f"merge refused: body rules failed ({'; '.join(body_problems)})")
 

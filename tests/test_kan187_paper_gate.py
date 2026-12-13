@@ -1434,19 +1434,20 @@ def test_body_rules_are_linear_and_capped() -> None:
 
     n = 60_000
     bodies = [
-        "\n" * n + "x\n",
-        "Paper: PMC1\nBlocked: a" + " " * n + "b\n",
-        " " * n + "x\n",
-        "Blocked:" + " " * 30_000 + "\rx",
-        "Paper:" + " " * 30_000 + "\rx\nBlocked: no\n",
-        "Blocked:" + " " * 30_000 + "\rx\nPaper: PMC1\nBlocked: no\n",
+        ("\n" * n + "x\n", False),
+        ("Paper: PMC1\nBlocked: a" + " " * n + "b\n", True),
+        (" " * n + "x\n", False),
+        ("Blocked:" + " " * 30_000 + "\rx", True),
+        ("Paper:" + " " * 30_000 + "\rx\nBlocked: no\n", False),
+        ("Blocked:" + " " * 30_000 + "\rx\nPaper: PMC1\nBlocked: no\n", True),
+        ("Paper: " + " " * 30_000 + "PMC2\n", True),
     ]
-    for b in bodies:
+    for b, has_problem in bodies:
         t0 = time.monotonic()
-        problems = gate.check_body_rules(b, "PMC1")
+        problems = gate.check_body_rules(b, "PMC1", "PMC1 " + "x" * n)
         dt = time.monotonic() - t0
         assert dt < 0.25, f"check_body_rules took {dt:.3f}s (expected linear)"
-        assert problems
+        assert bool(problems) is has_problem, (b[:40], problems)
 
     over_cap = f"Paper: {PMCID}\nBlocked: no\n" + ("a" * gate.MAX_PR_BODY_CHARS)
     cap_problems = gate.check_body_rules(over_cap, PMCID)
@@ -1794,3 +1795,106 @@ def test_extreme_sparsity_routes_new_research_to_suggest_while_leaving_mild_and_
 
 
 
+
+
+def test_body_rules_take_the_paper_from_the_files() -> None:
+    assert gate.check_body_rules("Summary only\n", PMCID) == []
+    assert gate.check_body_rules("", PMCID, f"{PMCID}: A title") == []
+    assert gate.check_body_rules(f'Paper: {PMCID} — "A title" (Journal, 2026, CC BY 4.0)\n', PMCID) == []
+    assert gate.check_body_rules(f"Review: {PMCID}\n", PMCID, f"Review {PMCID} (11 sampled claims)") == []
+    assert gate.check_body_rules(f"paper: {PMCID.lower()}\n", PMCID) == []
+    assert gate.check_body_rules("Paper: PMC1111111\n", PMCID) == [
+        f"PR body names PMC1111111 but the files are for {PMCID}"
+    ]
+    assert gate.check_body_rules(f"Paper: {PMCID}\nReview: PMC1111111 — other\n", PMCID) == [
+        f"PR body names PMC1111111 but the files are for {PMCID}"
+    ]
+    assert gate.check_body_rules(f"Paper: {PMCID}1\n", PMCID) == [f"PR body names {PMCID}1 but the files are for {PMCID}"]
+    assert gate.check_body_rules(f"Paper: {PMCID}\n", PMCID, "PMC1111111: A title") == [
+        f"PR title names PMC1111111 but the files are for {PMCID}"
+    ]
+    assert gate.check_body_rules("", PMCID, f"{PMCID} vs PMC1111111") == [
+        f"PR title names PMC1111111 but the files are for {PMCID}"
+    ]
+    assert gate.check_body_rules("", PMCID, f"X{PMCID}9: not an id") == []
+    assert gate.check_body_rules("paper: pmc1111111\n", PMCID) == [f"PR body names PMC1111111 but the files are for {PMCID}"]
+    assert gate.check_body_rules("", PMCID, "pmc1111111: x") == [f"PR title names PMC1111111 but the files are for {PMCID}"]
+    other = [f"PR body names PMC1111111 but the files are for {PMCID}"]
+    for b in (
+        f"Paper: {PMCID}, PMC1111111\n",
+        f"Paper: {PMCID} and PMC1111111\n",
+        "**Paper:** PMC1111111\n",
+        "- Paper: PMC1111111\n",
+        "> Paper: PMC1111111\n",
+        "Paper : PMC1111111\n",
+        "Papers: PMC1111111\n",
+        "Paper: https://pmc.ncbi.nlm.nih.gov/articles/PMC1111111/\n",
+        f"Paper: {PMCID}\rPaper: PMC1111111\n",
+        f"Paper: {PMCID}\u2028Paper: PMC1111111\n",
+        "Paper:\u00a0PMC1111111\n",
+        "\u00a0Paper: PMC1111111\n",
+        "Intro text\u2028Paper: PMC1111111\n",
+        "Intro text\rPaper: PMC1111111\n",
+        "## Paper: PMC1111111\n",
+        "1. Paper: PMC1111111\n",
+    ):
+        assert gate.check_body_rules(b, PMCID) == other, repr(b)
+    assert gate.check_body_rules(f"**Paper:** {PMCID} — title\n- Agent: x\nCites PMC1111111 in passing\n", PMCID) == []
+    assert gate.check_body_rules("Paper: PMC<id>\n", PMCID) == []
+    assert gate.check_body_rules("Paper: PMC1111111\n", PMCID, "PMC2222222") == [
+        f"PR body names PMC1111111 but the files are for {PMCID}",
+        f"PR title names PMC2222222 but the files are for {PMCID}",
+    ]
+
+
+def _pr_for_body_rules(tmp_path: Path, body: str | None, title: str) -> tuple[Path, FakeGitHubAPI, str, str]:
+    repo = _init_repo_with_main(tmp_path / "repo")
+    blobs = _sample_yaml_blobs(contributor="alice-bio")
+    remote, head_sha, shas = _make_bare_pr_remote(tmp_path, repo, 77, {f"{FOLDER}/{k}": v for k, v in blobs.items()})
+    files = [{"filename": rel, "status": "added", "sha": sh} for rel, sh in shas.items()]
+    pr = {
+        "number": 77, "state": "open", "draft": False, "base": {"ref": "main"}, "head": {"sha": head_sha},
+        "user": {"login": "alice-bio", "id": 1001}, "changed_files": 3, "title": title,
+    }
+    if body is not None:
+        pr["body"] = body
+    return repo, FakeGitHubAPI(pr=pr, files=files), head_sha, remote
+
+
+@pytest.mark.parametrize(
+    "body,title",
+    [
+        (f'Paper: {PMCID} — "A title" (Journal, 2026, CC BY 4.0)\nBlocked: no\n', f"{PMCID}: A title"),
+        ("Agent: x\nModel: y\n", f"{PMCID}: A title"),
+        (None, "A title with no id"),
+    ],
+)
+def test_gate_merges_when_the_body_lacks_a_bare_paper_line(tmp_path: Path, body: str | None, title: str) -> None:
+    repo, api, head_sha, remote = _pr_for_body_rules(tmp_path, body, title)
+    out = gate.run_check(
+        api, repo, 77, "pull_request_target",
+        expected_sha=head_sha, remote_url=remote, allow_local_remote=True, stage_runner=_fake_stage_ok,
+    )
+    assert out is not None and out["verdict"] == "merge" and out["pmcid"] == PMCID
+    assert gate.run_merge(api, repo, 77, head_sha, "pull_request_target", remote_url=remote, allow_local_remote=True)[
+        "merged"
+    ] == "true"
+
+
+@pytest.mark.parametrize(
+    "body,title,needle",
+    [
+        ("Paper: PMC1111111\n", f"{PMCID}: A title", "PR body names PMC1111111"),
+        (f"Paper: {PMCID}\n", "PMC1111111: A title", "PR title names PMC1111111"),
+    ],
+)
+def test_gate_refuses_when_body_or_title_names_another_paper(tmp_path: Path, body: str, title: str, needle: str) -> None:
+    repo, api, head_sha, remote = _pr_for_body_rules(tmp_path, body, title)
+    out = gate.run_check(
+        api, repo, 77, "pull_request_target",
+        expected_sha=head_sha, remote_url=remote, allow_local_remote=True, stage_runner=_fake_stage_ok,
+    )
+    assert out is not None and out["verdict"] == "flag"
+    assert needle in json.dumps(gate.decode_summary(out["summary_b64"]))
+    with pytest.raises(gate.GateError, match=needle):
+        gate.run_merge(api, repo, 77, head_sha, "pull_request_target", remote_url=remote, allow_local_remote=True)

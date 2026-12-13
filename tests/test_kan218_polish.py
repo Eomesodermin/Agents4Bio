@@ -108,9 +108,8 @@ def test_stage_and_check_entry_surfaces_stderr_on_non_json_failure(
 
 
 def test_on_its_own_line_and_template_blocked_hint() -> None:
-    expected = ["PR body must contain `Paper: PMC1234567` on its own line"]
-    assert gate.check_body_rules("No paper header\n", "PMC1234567") == expected
-    assert gate.check_body_rules("Summary: Paper: PMC1234567\n", "PMC1234567") == expected
+    assert gate.check_body_rules("No paper header\n", "PMC1234567") == []
+    assert gate.check_body_rules("Summary: Paper: PMC7654321\n", "PMC1234567") == []
     assert gate.check_body_rules("Paper: PMC1234567\n", "PMC1234567") == []
 
     # Current PR template with Paper: filled in must not trip Blocked: check.
