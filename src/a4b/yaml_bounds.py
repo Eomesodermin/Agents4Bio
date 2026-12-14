@@ -29,7 +29,7 @@ class IntTooLong(yaml.YAMLError):
 
 
 class BoundedSafeLoader(yaml.SafeLoader):
-    """SafeLoader that refuses aliases, nesting deeper than MAX_YAML_DEPTH and int text longer than MAX_INT_TEXT."""
+    """SafeLoader that refuses aliases, duplicate mapping keys, deep nesting, and long int text."""
 
     def __init__(self, stream: Any) -> None:
         super().__init__(stream)
@@ -52,9 +52,40 @@ class BoundedSafeLoader(yaml.SafeLoader):
             raise IntTooLong(f"integer longer than {MAX_INT_TEXT} characters")
         return node
 
+    def construct_mapping(self, node: yaml.MappingNode, deep: bool = False) -> dict[Any, Any]:
+        if not isinstance(node, yaml.MappingNode):
+            raise yaml.constructor.ConstructorError(
+                None,
+                None,
+                f"expected a mapping node, but found {node.id}",
+                node.start_mark,
+            )
+        self.flatten_mapping(node)
+        mapping: dict[Any, Any] = {}
+        for key_node, value_node in node.value:
+            key = self.construct_object(key_node, deep=deep)
+            try:
+                dup = key in mapping
+            except TypeError as exc:
+                raise yaml.constructor.ConstructorError(
+                    "while constructing a mapping",
+                    node.start_mark,
+                    f"unhashable mapping key {key_node.value!r}",
+                    key_node.start_mark,
+                ) from exc
+            if dup:
+                raise yaml.constructor.ConstructorError(
+                    "while constructing a mapping",
+                    node.start_mark,
+                    f"found duplicate key {key!r}",
+                    key_node.start_mark,
+                )
+            mapping[key] = self.construct_object(value_node, deep=deep)
+        return mapping
+
 
 class StrictBoundedSafeLoader(BoundedSafeLoader):
-    """BoundedSafeLoader that refuses duplicate mapping keys."""
+    """BoundedSafeLoader that refuses duplicate and unhashable mapping keys."""
 
     def construct_mapping(self, node: yaml.MappingNode, deep: bool = False) -> dict[Any, Any]:
         if isinstance(node, yaml.MappingNode):
@@ -83,3 +114,7 @@ class StrictBoundedSafeLoader(BoundedSafeLoader):
 
 def bounded_load(text: str) -> Any:
     return yaml.load(text, Loader=BoundedSafeLoader)
+
+
+def strict_bounded_load(text: str) -> Any:
+    return yaml.load(text, Loader=StrictBoundedSafeLoader)

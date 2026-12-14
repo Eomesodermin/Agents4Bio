@@ -32,10 +32,10 @@
   {
     "claim_id": "PMC0000004.K152.c03",
     "paper_id": "PMC0000004",
-    "claim_key": "[\"associated_with\", [\"{\\\"kind\\\": \\\"measured_outcome\\\", \\\"label\\\": \\\"overall survival\\\"}\", \"{\\\"kind\\\": \\\"rna\\\", \\\"label\\\": \\\"FAKE_GENE_2\\\"}\"], \"{\\\"anatomy\\\": [\\\"fixture tissue\\\"], \\\"cell_line\\\": null, \\\"cell_type\\\": [], \\\"delivery\\\": [null, [], null, []], \\\"disease\\\": [\\\"UNRESOLVED:fixture disease A\\\"], \\\"host_taxon\\\": null, \\\"model\\\": null, \\\"taxon\\\": \\\"NCBITaxon:9606\\\"}\", {\"comparator\": {\"label\": \"fixture donors with low FAKE_GENE_2\"}, \"type\": \"survival\"}, []]",
+    "claim_key": "[\"associated_with\", [\"{\\\"id\\\": \\\"EFO:0000638\\\", \\\"kind\\\": \\\"measured_outcome\\\"}\", \"{\\\"kind\\\": \\\"rna\\\", \\\"label\\\": \\\"FAKE_GENE_2\\\"}\"], \"{\\\"anatomy\\\": [\\\"fixture tissue\\\"], \\\"cell_line\\\": null, \\\"cell_type\\\": [], \\\"delivery\\\": [null, [], null, []], \\\"disease\\\": [\\\"UNRESOLVED:fixture disease A\\\"], \\\"host_taxon\\\": null, \\\"model\\\": null, \\\"taxon\\\": \\\"NCBITaxon:9606\\\"}\", {\"comparator\": {\"label\": \"fixture donors with low FAKE_GENE_2\"}, \"type\": \"survival\"}, []]",
     "subject_json": "{\"kind\": \"rna\", \"label\": \"FAKE_GENE_2\"}",
     "predicate": "negatively_associated_with",
-    "object_json": "{\"kind\": \"measured_outcome\", \"label\": \"overall survival\"}",
+    "object_json": "{\"id\": \"EFO:0000638\", \"kind\": \"measured_outcome\", \"label\": \"overall survival\"}",
     "direction": "decrease",
     "significance": "significant",
     "claim_type": "qualitative_result",

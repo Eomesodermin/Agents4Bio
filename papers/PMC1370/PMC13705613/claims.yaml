@@ -479,6 +479,7 @@ claims:
   object:
     kind: measured_outcome
     label: sleep latency
+    id: OBA:2040172
   direction: decrease
   context_id: ctx_adult_male
   claim_type: qualitative_result
@@ -508,6 +509,7 @@ claims:
   object:
     kind: measured_outcome
     label: sleep latency
+    id: OBA:2040172
   direction: increase
   context_id: ctx_adult_male
   claim_type: qualitative_result
@@ -538,6 +540,7 @@ claims:
   object:
     kind: measured_outcome
     label: sleep latency
+    id: OBA:2040172
   direction: increase
   context_id: ctx_adult_male
   claim_type: qualitative_result
@@ -598,6 +601,7 @@ claims:
   object:
     kind: measured_outcome
     label: sleep latency
+    id: OBA:2040172
   direction: decrease
   context_id: ctx_adult_female
   claim_type: qualitative_result

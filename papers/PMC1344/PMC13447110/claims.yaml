@@ -5,6 +5,7 @@ claims:
   subject:
     kind: measured_outcome
     label: gene expression
+    id: GO:0010467
   predicate: positively_associated_with
   object:
     kind: measured_outcome
@@ -32,6 +33,7 @@ claims:
   subject:
     kind: measured_outcome
     label: gene expression
+    id: GO:0010467
   predicate: positively_associated_with
   object:
     kind: measured_outcome

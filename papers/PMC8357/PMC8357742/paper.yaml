@@ -1,0 +1,20 @@
+# Starter paper.yaml staged by `a4b prep-paper`.
+# Scientific judgment fields (kind here; models_disease, contexts, claims in experiments.yaml/claims.yaml)
+# are left as placeholders. Verify licence and entry with: a4b check-paper --verify-licence
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC8357742"
+kind: "research"
+pmid: "34393665"
+pmcid: "PMC8357742"
+doi: "10.3389/pore.2021.580801"
+title: "A Five-Genes Based Diagnostic Signature for Sepsis-Induced ARDS"
+year: 2021
+journal: "Pathology and Oncology Research"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

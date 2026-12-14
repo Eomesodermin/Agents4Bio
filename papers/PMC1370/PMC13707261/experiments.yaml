@@ -1,0 +1,188 @@
+schema_version: "0.4"
+paper_id: "PMC13707261"
+models: []
+contexts:
+- context_id: ctx_cd_pbmc
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000940"
+    label: mucosal-associated invariant T cell
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: "MONDO:0005011"
+    label: Crohn disease
+- context_id: ctx_hc_pbmc_drug
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000940"
+    label: mucosal-associated invariant T cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: healthy
+- context_id: ctx_ileum
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0002116"
+    label: ileum
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000940"
+    label: mucosal-associated invariant T cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: "MONDO:0005011"
+    label: Crohn disease
+experiments:
+- experiment_id: PMC13707261.e01
+  locator: "Fig. 1A, Fig. 1B"
+  assay: "OBI:0000916"
+  design: case_control
+  context_id: ctx_cd_pbmc
+  reported_n: 50
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13707261.e02
+  locator: "Fig. 1C, Fig. 1D, Fig. 1E, Fig. 1F, Fig. 1G"
+  assay: "OBI:0000916"
+  design: controlled_laboratory_experiment
+  context_id: ctx_cd_pbmc
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: 5-OP-RU
+    dose:
+      value: 16
+      unit: nM
+    time:
+      value: 24
+      unit: hours
+    delivery:
+      mode: in_culture
+  reported_n: 50
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13707261.e03
+  locator: "Fig. 1H"
+  assay: "OBI:0000916"
+  design: case_control
+  context_id: ctx_cd_pbmc
+  reported_n: 50
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13707261.e04
+  locator: "Fig. 2A, Fig. 2B, Fig. 2C, Table 2"
+  assay: "OBI:0000916"
+  design: case_control
+  context_id: ctx_cd_pbmc
+  reported_n: 50
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13707261.e05
+  locator: "Fig. 3A, Fig. 3B, Fig. 3C, Fig. 3D, Fig. 3E, Fig. 3F, Fig. 3G, Fig. 3H, Fig. 3I"
+  assay: "OBI:0000916"
+  design: case_control
+  context_id: ctx_cd_pbmc
+  reported_n: 50
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13707261.e06
+  locator: "Fig. 4A, Fig. 4B, Fig. 4C"
+  assay: "EFO:0008913"
+  design: case_control
+  context_id: ctx_ileum
+  reported_n: 4
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE157477
+  datasets:
+  - dataset_id: GSE157477
+    repository: GEO
+    use: reused
+    described_as: sorted CD45-positive CD19-negative CD3-positive cells from the ileum of Crohn's disease and control patients
+    source_kind: repository
+    locatable: true
+  - dataset_id: GSE247338
+    repository: GEO
+    use: reused
+    described_as: flow-sorted MAIT cell single-cell transcriptomes used to validate the MAIT identification signature
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13707261.e07
+  locator: "Fig. 4D, Fig. 4E, Fig. 4F, Fig. 4G, Fig. 4H"
+  assay: "EFO:0008913"
+  design: cross_sectional
+  context_id: ctx_ileum
+  reported_n: 2
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE157477
+- experiment_id: PMC13707261.e08
+  locator: "Fig. 5A, Fig. 5B, Fig. 5C, Fig. 5D"
+  assay: "OBI:0000916"
+  design: controlled_laboratory_experiment
+  context_id: ctx_hc_pbmc_drug
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: upadacitinib
+    dose:
+      min: 0.01
+      max: 1
+      unit: micromolar
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13707261.e09
+  locator: "Fig. 5E, Fig. 5F, Fig. 5G"
+  assay: "OBI:0000916"
+  design: controlled_laboratory_experiment
+  context_id: ctx_hc_pbmc_drug
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: "CHEBI:8378"
+      label: prednisolone
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

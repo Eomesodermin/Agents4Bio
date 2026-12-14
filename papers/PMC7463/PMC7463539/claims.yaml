@@ -260,6 +260,7 @@ claims:
     measures:
       kind: cell_line
       label: B16-F10
+      id: CVCL_0159
   direction: 'null'
   context_id: ctx_mouse_nk_b16
   comparison:
@@ -313,6 +314,7 @@ claims:
     measures:
       kind: cell_line
       label: YAC-1
+      id: CVCL_2244
   direction: 'null'
   context_id: ctx_mouse_nk_yac
   comparison:

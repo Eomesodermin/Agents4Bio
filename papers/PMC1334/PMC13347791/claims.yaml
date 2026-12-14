@@ -10,6 +10,7 @@ claims:
   object:
     kind: cellular_component
     label: cytosol
+    id: GO:0005829
   direction: present
   context_id: if_asef0
   claim_type: qualitative_result
@@ -90,6 +91,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: if_asef0
   claim_type: qualitative_result
@@ -252,6 +254,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: if_asef0
   claim_type: qualitative_result

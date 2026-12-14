@@ -1,0 +1,124 @@
+schema_version: "0.4"
+paper_id: "PMC9520454"
+models: []
+contexts:
+  - context_id: ctx_nk92
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type:
+      - {kind: cell_type, id: "CL:0000623", label: "natural killer cell"}
+    model_system: human_cell_line
+    sex: not_reported
+    age_or_stage: not_applicable
+    disease_state: null
+  - context_id: ctx_primary
+    taxon: "NCBITaxon:9606"
+    anatomy:
+      - {kind: anatomy, id: "UBERON:0000178", label: blood}
+    cell_type:
+      - {kind: cell_type, id: "CL:0000623", label: "natural killer cell"}
+    model_system: human_primary_ex_vivo
+    sex: not_reported
+    age_or_stage: adult
+    disease_state: healthy
+  - context_id: ctx_hct116
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: []
+    model_system: human_cell_line
+    sex: not_reported
+    age_or_stage: not_applicable
+    disease_state: {kind: disease, id: "MONDO:0024331", label: "colorectal carcinoma"}
+experiments:
+  - experiment_id: PMC9520454.e01
+    locator: "Figure 1B-D"
+    assay: "UNRESOLVED:nanoparticle tracking analysis"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk92
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+  - experiment_id: PMC9520454.e02
+    locator: "Figure 1E"
+    assay: "OBI:0000854"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk92
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+  - experiment_id: PMC9520454.e03
+    locator: "Figure 1F, Figure 1G"
+    assay: "UNRESOLVED:transmission electron microscopy"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk92
+    reported_n: "not reported"
+    reported_unit: not_reported
+    data_availability: {kind: not_deposited}
+  - experiment_id: PMC9520454.e04
+    locator: "Figure 2A-D"
+    assay: "UNRESOLVED:live-cell caspase 3/7 apoptosis imaging of tumour spheroids"
+    design: controlled_laboratory_experiment
+    context_id: ctx_hct116
+    reported_n: 3
+    reported_unit: independent_culture
+    variable:
+      action: treatment
+      entity: {kind: other, label: "NK-92 extracellular vesicles in density-gradient fraction 6", description: "fraction 6 of an iodixanol density gradient of extracellular vesicles from IL-15 stimulated NK-92 conditioned medium"}
+      dose: {value: 20, unit: "ug total EV protein"}
+      time: {value: 48, unit: hours}
+      delivery: {mode: in_culture}
+    data_availability: {kind: not_deposited}
+  - experiment_id: PMC9520454.e05
+    locator: "Figure 3A-F"
+    assay: "OBI:0000615"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk92
+    reported_n: 3
+    reported_unit: independent_culture
+    datasets:
+      - {dataset_id: "PXD034603", repository: "PRIDE", use: deposited, described_as: "label-free quantitative proteomes of NK-92 extracellular vesicle fractions", source_kind: repository, locatable: true}
+    data_availability: {kind: deposited_accession, accession_or_file: "PXD034603"}
+  - experiment_id: PMC9520454.e06
+    locator: "Figure 4A-C"
+    assay: "OBI:0000615"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk92
+    reported_n: 3
+    reported_unit: independent_culture
+    datasets:
+      - {dataset_id: "PXD034603", repository: "PRIDE", use: deposited, described_as: "label-free quantitative proteomes of NK-92 extracellular vesicle fractions", source_kind: repository, locatable: true}
+    data_availability: {kind: deposited_accession, accession_or_file: "PXD034603"}
+  - experiment_id: PMC9520454.e07
+    locator: "Figure 4D"
+    assay: "OBI:0000854"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk92
+    reported_n: "not reported"
+    reported_unit: not_reported
+    data_availability: {kind: not_deposited}
+  - experiment_id: PMC9520454.e08
+    locator: "Figure 5A, Figure 5B"
+    assay: "UNRESOLVED:nanoparticle tracking analysis"
+    design: controlled_laboratory_experiment
+    context_id: ctx_primary
+    reported_n: 1
+    reported_unit: donor
+    data_availability: {kind: not_deposited}
+  - experiment_id: PMC9520454.e09
+    locator: "Figure 5C, Figure 5D"
+    assay: "OBI:0000854"
+    design: controlled_laboratory_experiment
+    context_id: ctx_primary
+    reported_n: 3
+    reported_unit: donor
+    data_availability: {kind: not_deposited}
+  - experiment_id: PMC9520454.e10
+    locator: "Figure 5E-J"
+    assay: "OBI:0000615"
+    design: controlled_laboratory_experiment
+    context_id: ctx_primary
+    reported_n: 3
+    reported_unit: donor
+    datasets:
+      - {dataset_id: "PXD035977", repository: "PRIDE", use: deposited, described_as: "label-free quantitative proteomes of primary NK cell extracellular vesicle fractions", source_kind: repository, locatable: true}
+    data_availability: {kind: deposited_accession, accession_or_file: "PXD035977"}

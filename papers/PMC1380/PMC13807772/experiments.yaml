@@ -12,6 +12,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: MC3T3-E1
+    id: CVCL_0409
   model_system: animal_cell_line
   sex: not_reported
   age_or_stage: not_reported
@@ -361,6 +362,7 @@ experiments:
     entity:
       kind: gene
       label: Txnip
+      id: ENSMUSG00000038393
     detail: small interfering RNA si-Txnip
     delivery:
       mode: in_culture
@@ -379,6 +381,7 @@ experiments:
     entity:
       kind: gene
       label: Txnip
+      id: ENSMUSG00000038393
     detail: small interfering RNA si-Txnip
     delivery:
       mode: in_culture
@@ -397,6 +400,7 @@ experiments:
     entity:
       kind: gene
       label: Nfe2l2
+      id: ENSMUSG00000015839
     detail: small interfering RNA si-Nfe2l2
     delivery:
       mode: in_culture
@@ -415,6 +419,7 @@ experiments:
     entity:
       kind: gene
       label: Nfe2l2
+      id: ENSMUSG00000015839
     detail: small interfering RNA si-Nfe2l2
     delivery:
       mode: in_culture

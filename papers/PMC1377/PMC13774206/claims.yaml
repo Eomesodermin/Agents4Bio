@@ -14,6 +14,7 @@ claims:
   object:
     kind: cell_line
     label: H82R
+    id: CVCL_RS66
   direction: increase
   context_id: ctx_h82r
   claim_type: qualitative_result
@@ -72,6 +73,7 @@ claims:
   object:
     kind: cell_line
     label: H82R
+    id: CVCL_RS66
   direction: increase
   context_id: ctx_h82r
   claim_type: qualitative_result
