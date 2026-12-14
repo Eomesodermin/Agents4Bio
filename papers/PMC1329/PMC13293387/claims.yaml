@@ -1,0 +1,369 @@
+schema_version: "0.4"
+paper_id: PMC13293387
+claims:
+- claim_id: PMC13293387.c01
+  subject:
+    kind: other
+    label: cannabis joint extract (CJE)
+    description: DMSO extract of a ground cannabis joint containing 10.4 percent THC and 14.7 percent CBD per 500 mg
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: viability of CD3-CD56+ NK cells by 7-AAD exclusion
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: decrease
+  context_id: ctx_nk_in_pbmc
+  comparison:
+    type: dose_response
+    dose:
+      min: 1.5
+      max: 24
+      unit: micrograms per millilitre
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13293387.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 1B
+    quote: "Furthermore, NK cell viability, assessed by 7-AAD exclusion in CD3 ⁻ CD56 ⁺ cells, decreased significantly with increasing CJE concentrations (Fig 1B)."
+  notes: LDH release from the whole PBMC culture rose with concentration over the same range (Fig 1A); doses were chosen to span 2 to 50 percent bioavailability after inhaling 1 g of cannabis.
+- claim_id: PMC13293387.c02
+  subject:
+    kind: other
+    label: cannabis joint extract (CJE)
+    description: DMSO extract of a ground cannabis joint applied at 3 micrograms per millilitre for 18 h
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: intracellular reactive oxygen species in NK cells
+  direction: increase
+  context_id: ctx_nk_in_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated PBMC cultures
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13293387.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 2A
+    quote: "This treatment led to a significant increase in intracellular ROS levels in CD3 ⁻ CD56 ⁺ NK cells, with a nearly twofold elevation compared to untreated controls (Fig 2A)."
+  notes: Measured with CellROX in CD3-CD56+ cells; the paper describes the rise as nearly twofold without giving the values.
+- claim_id: PMC13293387.c03
+  subject:
+    kind: other
+    label: cannabis joint extract (CJE)
+    description: DMSO extract of a ground cannabis joint applied at 3 micrograms per millilitre for 18 h
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: mitochondrial membrane potential of NK cells
+    measures:
+      kind: cellular_component
+      label: mitochondrial inner membrane
+  direction: decrease
+  context_id: ctx_nk_in_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated PBMC cultures
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13293387.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 2B
+    quote: "Exposure to CJE resulted in a marked reduction—approximately twofold—in mitochondrial membrane potential in CD3 ⁻ CD56 ⁺ cells (Fig 2B)."
+  notes: Assessed with the DiOC2(3) MitoProbe assay.
+- claim_id: PMC13293387.c04
+  subject:
+    kind: other
+    label: cannabis joint extract (CJE)
+    description: DMSO extract of a ground cannabis joint applied at 3 micrograms per millilitre for 18 h
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: activated caspase-3 in NK cells
+    measures:
+      kind: pathway_or_process
+      id: GO:0006915
+      label: apoptotic process
+    unit: median fluorescence intensity
+  direction: increase
+  context_id: ctx_nk_in_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13293387.e03
+  magnitude: "49,755.51 median fluorescence intensity versus 16,963.4 in untreated cells"
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3A
+    quote: "Flow cytometry analysis revealed a significant increase—approximately threefold—in activated caspase-3 levels in NK cells exposed to CJE (49,755.51 ± 8,447.16 median fluorescence intensity [MFI]) compared to untreated (16,963.4 ± 2,894.87 MFI) and vehicle-treated cells (18,776.98 ± 4,405.86 MFI; Fig 3A)."
+  notes: Untreated cells averaged 16,963.4 and DMSO vehicle cells 18,776.98 MFI.
+- claim_id: PMC13293387.c05
+  subject:
+    kind: other
+    label: cannabis joint extract (CJE)
+    description: DMSO extract of a ground cannabis joint applied at 3 micrograms per millilitre for 18 h
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: percentage of gamma-H2AX-positive NK cells
+    unit: percent
+  direction: increase
+  context_id: ctx_nk_in_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13293387.e03
+  magnitude: "27.27 percent gamma-H2AX-positive NK cells versus 2.42 percent untreated"
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 3B
+    quote: "In parallel, CJE exposure markedly elevated the expression of the DNA damage marker γH2AX in NK cells, with an approximately elevenfold increase in the proportion of γH2AX⁺ cells (Untreated: 2.42 ± 1.26%; DMSO: 3.42 ± 1.19%; CJE: 27.27 ± 2.61%; Fig 3B)."
+  notes: Untreated 2.42 percent and DMSO vehicle 3.42 percent gamma-H2AX-positive cells.
+- claim_id: PMC13293387.c06
+  subject:
+    kind: other
+    label: cannabis joint extract (CJE)
+    description: DMSO extract of a ground cannabis joint applied at 3 micrograms per millilitre for 18 h
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: autophagic activity in viable NK cells
+    measures:
+      kind: pathway_or_process
+      id: GO:0006914
+      label: autophagy
+  direction: increase
+  context_id: ctx_nk_in_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO vehicle control cultures
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13293387.e04
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4D
+    quote: "Flow cytometry analysis further confirmed a marked increase in autophagic activity in CD3 ⁻ CD56 ⁺ NK cells upon CJE treatment (Fig 4D), suggesting that autophagy may be part of the cellular response to CJE-induced stress."
+  notes: A PCR array on purified NK cells showed upregulated autophagy-related genes in the same comparison (Fig 4A-4C), reported without individual gene statistics.
+- claim_id: PMC13293387.c07
+  subject:
+    kind: other
+    label: chloroquine diphosphate pretreatment
+    description: 1 h pretreatment of PBMCs with 100 micromolar chloroquine diphosphate, an autophagy inhibitor, before cannabis extract exposure
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: apoptosis of NK cells after cannabis extract exposure
+    measures:
+      kind: pathway_or_process
+      id: GO:0006915
+      label: apoptotic process
+  direction: decrease
+  context_id: ctx_nk_in_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: cultures exposed to the extract without chloroquine pretreatment
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13293387.e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 4E, Fig 4F
+    quote: "Notably, pretreatment of PBMCs with 100 µM chloroquine diphosphate, an autophagy inhibitor, resulted in a significant reduction—approximately threefold—in CJE-induced apoptosis (Fig 4E and 4F)."
+  notes: Apoptosis read out by Annexin V and propidium iodide staining; the authors read this as autophagy contributing to the cell death, with other pathways also involved.
+- claim_id: PMC13293387.c08
+  subject:
+    kind: other
+    label: cannabis joint extract (CJE)
+    description: DMSO extract of a ground cannabis joint applied to PBMCs at 3 micrograms per millilitre before NK cell purification
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: NK cell mediated killing of HeLa target cells
+    measures:
+      kind: pathway_or_process
+      id: GO:0042267
+      label: natural killer cell mediated cytotoxicity
+  direction: decrease
+  context_id: ctx_nk_purified
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells from unexposed PBMCs
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13293387.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 5A
+    quote: "A significant reduction—approximately threefold—in NK cell-mediated cytotoxicity was observed following CJE exposure (Fig 5A)."
+  notes: Purified NK cells were co-cultured with HeLa cells for 72 h at a 20:1 effector-to-target ratio.
+- claim_id: PMC13293387.c09
+  subject:
+    kind: other
+    label: cannabis joint extract (CJE)
+    description: DMSO extract of a ground cannabis joint applied at 3 micrograms per millilitre for 18 h
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: Granzyme B and CD107a expression by NK cells
+  direction: "null"
+  context_id: ctx_nk_in_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated and DMSO vehicle NK cells
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13293387.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 5B
+    quote: "This cytolytic activity typically involves effector molecules such as Granzyme B and CD107a [31]; however, their expression levels were not significantly altered by CJE treatment (Fig 5C)."
+  notes: The sentence cites Fig 5C while the figure legend places Granzyme B in panel B, so the panel label in the text looks like a slip.
+- claim_id: PMC13293387.c10
+  subject:
+    kind: other
+    label: cannabis joint extract (CJE)
+    description: DMSO extract of a ground cannabis joint applied to PBMCs at 3 micrograms per millilitre before NK cell purification
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK cell migration towards SDF-1 and adhesion to fibronectin
+    unit: percent
+  direction: "null"
+  context_id: ctx_nk_purified
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells from unexposed PBMCs
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13293387.e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 5C, Fig 5D
+    quote: "Our results showed that CJE exposure did not significantly affect NK cell migration in response to an SDF-1 gradient (Untreated: 7.67 ± 3.25%; DMSO: 10.29 ± 5.76%; CJE: 5.9 ± 4.63%; Fig 5C)."
+  notes: Adhesion to fibronectin was likewise unchanged (untreated 45.8 percent, DMSO 57.8 percent, extract 48.8 percent, Fig 5D).
+- claim_id: PMC13293387.c11
+  subject:
+    kind: other
+    label: cannabis joint extract (CJE)
+    description: DMSO extract of a ground cannabis joint applied at 3 micrograms per millilitre for 18 h
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000112062
+    label: MAPK14
+    form:
+      modifications:
+      - type: phosphorylation
+      relative_to_total: true
+  direction: increase
+  context_id: ctx_nk_in_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated and DMSO vehicle NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13293387.e09
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 6C
+    quote: "As shown in Fig 6, CJE exposure significantly increased the phosphorylation of p38 MAPK (Fig 6C) and STAT5 (Fig 6D), while phosphorylation of AKT1 was markedly reduced."
+  notes: STAT5 phosphorylation rose in the same panel set, while NF-kappaB, ERK1/2 and mTOR phosphorylation were largely unchanged; the antibody detects phosphorylated p38 and the gene identifier here is MAPK14.
+- claim_id: PMC13293387.c12
+  subject:
+    kind: other
+    label: cannabis joint extract (CJE)
+    description: DMSO extract of a ground cannabis joint applied at 3 micrograms per millilitre for 18 h
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000142208
+    label: AKT1
+    form:
+      modifications:
+      - type: phosphorylation
+        residue: S
+        position: 473
+      relative_to_total: true
+  direction: decrease
+  context_id: ctx_nk_in_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated and DMSO vehicle NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13293387.e09
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig 6F
+    quote: "As shown in Fig 6, CJE exposure significantly increased the phosphorylation of p38 MAPK (Fig 6C) and STAT5 (Fig 6D), while phosphorylation of AKT1 was markedly reduced."
+  notes: Phospho-AKT1 was detected with a Ser473 antibody.
