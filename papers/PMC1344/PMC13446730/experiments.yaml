@@ -1,0 +1,352 @@
+schema_version: "0.4"
+paper_id: PMC13446730
+models:
+- model_id: m_reporter
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: other
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+    detail: NKG7-cre crossed to an mTmG membrane reporter so that cells with a history of Nkg7 expression are permanently marked
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_ko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+    detail: global germline deletion of Nkg7
+  delivery:
+    mode: germline
+  models_disease: []
+- model_id: m_cond
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+    detail: NKG7 flox/flox crossed to CD4-CreERT2, with tamoxifen before and during vaccination to delete Nkg7 in CD4-positive T cells
+  delivery:
+    mode: conditional
+    driver:
+      label: CD4-CreERT2 tamoxifen-inducible cre
+      cell_type:
+      - kind: cell_type
+        id: CL:0000624
+        label: CD4-positive, alpha-beta T cell
+  models_disease: []
+- model_id: m_rag1
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000061311
+      label: Rag1
+    detail: Rag1-null recipients that lack endogenous T cells and receive adoptively transferred CD4-positive T cells
+  delivery:
+    mode: germline
+  models_disease: []
+contexts:
+- context_id: ctx_wt_bl
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  model_system: animal_in_vivo
+  strain_or_population: C57BL/6 mice vaccinated with Blastomyces endoglucanase 2
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005672
+    label: blastomycosis
+- context_id: ctx_rep_bl
+  taxon: NCBITaxon:10090
+  model_id: m_reporter
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005672
+    label: blastomycosis
+- context_id: ctx_rep_cocci
+  taxon: NCBITaxon:10090
+  model_id: m_reporter
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005706
+    label: coccidioidomycosis
+- context_id: ctx_ko_bl
+  taxon: NCBITaxon:10090
+  model_id: m_ko
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005672
+    label: blastomycosis
+- context_id: ctx_ko_cocci
+  taxon: NCBITaxon:10090
+  model_id: m_ko
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005706
+    label: coccidioidomycosis
+- context_id: ctx_rag_transfer
+  taxon: NCBITaxon:10090
+  model_id: m_rag1
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005672
+    label: blastomycosis
+- context_id: ctx_cond_cocci
+  taxon: NCBITaxon:10090
+  model_id: m_cond
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005706
+    label: coccidioidomycosis
+- context_id: ctx_cond_bl_memory
+  taxon: NCBITaxon:10090
+  model_id: m_cond
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type:
+  - kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005672
+    label: blastomycosis
+experiments:
+- experiment_id: PMC13446730.e01
+  locator: Fig 1A, Fig 1B
+  assay: UNRESOLVED:single-cell RNA sequencing of tetramer-positive T cells
+  design: controlled_laboratory_experiment
+  context_id: ctx_wt_bl
+  reported_n: not reported
+  reported_unit: not_reported
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: subcutaneous versus intranasal Bl-Eng2 vaccination
+      description: mice vaccinated with Blastomyces endoglucanase 2 by the subcutaneous route, which confers resistance, compared with the intranasal route, which does not
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13446730.e02
+  locator: Fig 1C, Fig 1D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_rep_bl
+  reported_n: 5
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13446730.e03
+  locator: Fig 1E
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_rep_cocci
+  reported_n: 5
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13446730.e04
+  locator: Fig 2A
+  assay: UNRESOLVED:lung colony forming unit enumeration
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_bl
+  reported_n: 10
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13446730.e05
+  locator: Fig 2B
+  assay: UNRESOLVED:lung colony forming unit enumeration
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko_cocci
+  reported_n: 10
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13446730.e06
+  locator: Fig 2D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_rag_transfer
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+    detail: CRISPR editing of Nkg7 in naive CD4-positive T cells before adoptive transfer, at least 63.3 per cent cleavage efficiency
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13446730.e07
+  locator: Fig 2E
+  assay: UNRESOLVED:survival analysis after fungal challenge
+  design: controlled_laboratory_experiment
+  context_id: ctx_rag_transfer
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+    detail: CRISPR editing of Nkg7 in naive CD4-positive T cells before adoptive transfer
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13446730.e08
+  locator: Fig 2F
+  assay: UNRESOLVED:lung colony forming unit enumeration
+  design: controlled_laboratory_experiment
+  context_id: ctx_rag_transfer
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000004612
+      label: Nkg7
+    detail: CRISPR editing of Nkg7 in naive CD4-positive T cells before adoptive transfer
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13446730.e09
+  locator: Fig 3B, Fig 3C, Fig 3D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cond_cocci
+  reported_n: 5
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13446730.e10
+  locator: Fig 3E
+  assay: UNRESOLVED:lung colony forming unit enumeration
+  design: controlled_laboratory_experiment
+  context_id: ctx_cond_cocci
+  reported_n: 5
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13446730.e11
+  locator: Fig 4A, Fig 4B, Fig 4C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cond_bl_memory
+  reported_n: 5
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13446730.e12
+  locator: Fig 4D
+  assay: UNRESOLVED:lung colony forming unit enumeration
+  design: controlled_laboratory_experiment
+  context_id: ctx_cond_bl_memory
+  reported_n: 10
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
