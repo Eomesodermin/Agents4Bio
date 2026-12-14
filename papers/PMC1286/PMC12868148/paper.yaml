@@ -1,0 +1,20 @@
+# Starter paper.yaml staged by `a4b prep-paper`.
+# Scientific judgment fields (kind here; models_disease, contexts, claims in experiments.yaml/claims.yaml)
+# are left as placeholders. Verify licence and entry with: a4b check-paper --verify-licence
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC12868148"
+kind: research
+pmid: "41646942"
+pmcid: "PMC12868148"
+doi: "10.3389/fphar.2025.1698826"
+title: "Pteryxin enhances human NK-cell cytotoxicity by upregulating NKp30, NKp46, and 2B4 via ERK/AKT signaling"
+year: 2026
+journal: "Frontiers in Pharmacology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

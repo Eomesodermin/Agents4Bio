@@ -13,6 +13,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
     unit: months
   direction: increase
   magnitude: about 80% of Usp25 -/- mice and about 55% of Usp25 +/+ mice were alive at the end of the 20-month follow-up in the panel
@@ -500,6 +501,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: decrease
   magnitude: about 38.5 g in Usp25 +/+ mice and about 32 g in Usp25 -/- mice in the panel
@@ -2895,6 +2897,7 @@ claims:
   subject:
     kind: protein
     label: ubiquitin
+    id: FPLX:Ubiquitin
   predicate: modifies
   object:
     kind: protein
@@ -2922,6 +2925,7 @@ claims:
   subject:
     kind: protein
     label: ubiquitin
+    id: FPLX:Ubiquitin
   predicate: modifies
   object:
     kind: protein
@@ -3059,6 +3063,7 @@ claims:
   subject:
     kind: protein
     label: ubiquitin
+    id: FPLX:Ubiquitin
   predicate: modifies
   object:
     kind: protein

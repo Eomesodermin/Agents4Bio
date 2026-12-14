@@ -73,7 +73,7 @@
       "const": "unknown_from_v0_1"
     },
     "kind": {
-      "description": "The fixed list of participant kinds. A participant that fits no kind is entered as `other` with a short description; a kind joins the list once three or more papers have needed it, and adding one is a minor version in which old entries stay valid.",
+      "description": "The fixed list of participant kinds. A participant that fits no kind is entered as `other` with a short description; a kind joins the list once three or more papers have needed it (with `concept` granted a scoping exception under KAN-160), and adding one is a minor version in which old entries stay valid.",
       "enum": [
         "gene",
         "rna",
@@ -92,6 +92,7 @@
         "cellular_component",
         "gene_set",
         "measured_outcome",
+        "concept",
         "other"
       ]
     },
@@ -115,6 +116,7 @@
         "acetylation",
         "glycosylation",
         "methylation",
+        "lipidation",
         "cleavage",
         "other"
       ]
@@ -398,7 +400,7 @@
           "type": "string",
           "maxLength": 100,
           "pattern": "^NCBITaxon:[0-9]+$",
-          "description": "The species of a gene, RNA or protein, given when its context has a host_taxon or when expressing a foreign-species transgene/gene outside its context species. Any NCBI Taxonomy identifier is accepted.",
+          "description": "The species of a gene, RNA or protein, given when its context has a host_taxon, a declared co-organism (co_taxa or organism perturbation), or a foreign-species overexpression transgene. Any NCBI Taxonomy identifier is accepted.",
           "$ref": "#/$defs/one_line"
         }
       },
@@ -455,8 +457,8 @@
           "then": {
             "properties": {
               "id": {
-                "pattern": "^(?!(CHEBI|MONDO|UBERON|PO|WBbt|CL|MP|OBI|EFO|NCBITaxon):)",
-                "x-reason": "gene, rna and protein take a registry gene identifier (the kind says which was read)"
+                "pattern": "^(?!(CHEBI|MONDO|UBERON|PO|WBbt|CL|MP|OBI|EFO|OBA|NCBITaxon):)",
+                "x-reason": "gene and rna take a registry gene identifier; protein also takes a FamPlex family or Complex Portal complex identifier"
               }
             }
           }
@@ -575,7 +577,7 @@
           "then": {
             "properties": {
               "id": {
-                "pattern": "^GO:[0-9]{7}$",
+                "pattern": "^(?:GO:[0-9]{7}|R-HSA-[0-9]+)$",
                 "not": {
                   "enum": [
                     "GO:0007568",
@@ -584,6 +586,86 @@
                   ]
                 },
                 "x-reason": "a pathway_or_process takes an active GO biological process identifier (obsolete GO:0007568/0007569/0010149 are refused)"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "const": "complex"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^(?:FPLX:[A-Za-z0-9_.-]+|CPX-[0-9]+|GO:[0-9]{7})$",
+                "x-reason": "a complex takes a Complex Portal, FamPlex or GO cellular component identifier"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "const": "cell_line"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^CVCL_[A-Za-z0-9]+$",
+                "x-reason": "a cell line takes a Cellosaurus identifier"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "const": "cellular_component"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^GO:[0-9]{7}$",
+                "x-reason": "a cellular component takes a GO cellular component identifier"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "const": "measured_outcome"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^(?:OBA:(?:[0-9]{7}|VT[0-9]{7})|EFO:[0-9]+|MP:[0-9]{7}|GO:[0-9]{7})$",
+                "x-reason": "a measured outcome takes an OBA, EFO trait, MP or GO biological process identifier"
               }
             }
           }
@@ -616,13 +698,64 @@
             ],
             "properties": {
               "kind": {
+                "const": "concept"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^CONCEPT:[A-Z0-9][A-Z0-9_.-]{1,39}$",
+                "x-reason": "a concept takes a CONCEPT:<SLUG> identifier",
+                "$ref": "#/$defs/one_line"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "measures"
+            ],
+            "properties": {
+              "measures": {
+                "type": "object",
+                "required": [
+                  "kind"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "concept"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "measures": {
+                "properties": {
+                  "kind": {
+                    "not": {
+                      "const": "concept"
+                    },
+                    "x-reason": "measured_outcome.measures targets a physical entity, process, or phenotype, not a concept"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
                 "enum": [
-                  "complex",
                   "variant",
-                  "cell_line",
                   "exposure",
-                  "cellular_component",
-                  "measured_outcome",
                   "other"
                 ]
               }
@@ -927,10 +1060,45 @@
                         "gene_set",
                         "pathway_or_process",
                         "cellular_component",
-                        "variant"
+                        "variant",
+                        "concept"
                       ]
                     },
-                    "x-reason": "a treatment applies an agent or exposure, not a gene, disease, phenotype or outcome"
+                    "x-reason": "a treatment applies an agent or exposure, not a gene, disease, phenotype, concept or outcome"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "entity"
+            ],
+            "properties": {
+              "entity": {
+                "type": "object",
+                "required": [
+                  "kind"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "concept"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "entity": {
+                "properties": {
+                  "kind": {
+                    "not": {
+                      "const": "concept"
+                    },
+                    "x-reason": "a perturbation acts on a physical entity, not a concept"
                   }
                 }
               }
@@ -1074,6 +1242,40 @@
                       },
                       "x-reason": "something applied in an under, with, abolished_by or rescued_by condition is a perturbation (action and entity), not a bare chemical or exposure"
                     }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "entity"
+            ],
+            "properties": {
+              "entity": {
+                "type": "object",
+                "required": [
+                  "kind"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "concept"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "entity": {
+                "properties": {
+                  "kind": {
+                    "not": {
+                      "const": "concept"
+                    },
+                    "x-reason": "a condition entity describes an experimental background or physical entity, not a concept"
                   }
                 }
               }
@@ -2556,7 +2758,21 @@
           "$ref": "#/$defs/one_line"
         },
         "target_entity": {
-          "$ref": "#/$defs/entity"
+          "allOf": [
+            {
+              "$ref": "#/$defs/entity"
+            },
+            {
+              "properties": {
+                "kind": {
+                  "not": {
+                    "const": "concept"
+                  },
+                  "x-reason": "method_performance task.target_entity must be a concrete biological target, not a concept"
+                }
+              }
+            }
+          ]
         }
       }
     },

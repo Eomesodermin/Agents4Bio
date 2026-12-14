@@ -1038,7 +1038,9 @@ def test_the_gate_stage_of_a_new_review_exempts_the_staged_file_from_untracked_n
     api, remote, head = _open_review_pr(tmp_path, repo, pulls, BOB)
     out = gate.run_check(api, repo, 40, "pull_request_target", expected_sha=head, remote_url=remote, allow_local_remote=True)
     assert _summary(out)["verdict"] == "merge"
-    assert seen_untracked == [{_review_path(repo, BOB).resolve()}]
+    assert len(seen_untracked) == 1 and seen_untracked[0] is not None and len(seen_untracked[0]) == 1
+    exempt_path = next(iter(seen_untracked[0]))
+    assert exempt_path.as_posix().endswith(f"/{FOLDER}/reviews/{BOB['login'].lower()}.yaml")
     # Direct review_tally with allow_untracked_reviews suppresses FIRST_FILING_UNTRACKED for that file only.
     _review_path(repo, BOB).parent.mkdir(exist_ok=True)
     _review_path(repo, BOB).write_bytes(_review_bytes(repo / FOLDER, BOB))

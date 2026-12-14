@@ -248,15 +248,7 @@
         "columns": {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "feature",
-            "effect_metric",
-            "effect_value",
-            "se",
-            "p_value",
-            "p_adjust",
-            "author_hit_flag"
-          ],
+          "required": ["feature"],
           "properties": {
             "feature": {
               "type": "string",
@@ -264,30 +256,113 @@
               "maxLength": 256
             },
             "effect_metric": {
-              "$ref": "#/$defs/effect_metric"
+              "oneOf": [
+                { "$ref": "#/$defs/effect_metric" },
+                { "type": "null" }
+              ]
             },
             "effect_value": {
-              "type": "string",
+              "type": ["string", "null"],
               "minLength": 1,
               "maxLength": 256
             },
             "se": {
               "type": ["string", "null"],
+              "minLength": 1,
               "maxLength": 256
             },
             "p_value": {
               "type": ["string", "null"],
+              "minLength": 1,
               "maxLength": 256
             },
             "p_adjust": {
               "type": ["string", "null"],
+              "minLength": 1,
               "maxLength": 256
+            },
+            "z_score": {
+              "type": ["string", "null"],
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "stat_value": {
+              "type": ["string", "null"],
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "stat_metric": {
+              "type": ["string", "null"],
+              "minLength": 1,
+              "maxLength": 64
             },
             "author_hit_flag": {
               "type": ["string", "null"],
+              "minLength": 1,
               "maxLength": 256
             }
-          }
+          },
+          "anyOf": [
+            {
+              "required": ["effect_value"],
+              "properties": { "effect_value": { "type": "string", "minLength": 1 } }
+            },
+            {
+              "required": ["p_value"],
+              "properties": { "p_value": { "type": "string", "minLength": 1 } }
+            },
+            {
+              "required": ["p_adjust"],
+              "properties": { "p_adjust": { "type": "string", "minLength": 1 } }
+            },
+            {
+              "required": ["z_score"],
+              "properties": { "z_score": { "type": "string", "minLength": 1 } }
+            },
+            {
+              "required": ["stat_value"],
+              "properties": { "stat_value": { "type": "string", "minLength": 1 } }
+            }
+          ],
+          "allOf": [
+            {
+              "if": {
+                "required": ["effect_value"],
+                "properties": { "effect_value": { "type": "string", "minLength": 1 } }
+              },
+              "then": {
+                "required": ["effect_metric"],
+                "properties": { "effect_metric": { "$ref": "#/$defs/effect_metric" } }
+              }
+            },
+            {
+              "not": {
+                "required": ["z_score", "stat_value"],
+                "properties": {
+                  "z_score": { "type": "string", "minLength": 1 },
+                  "stat_value": { "type": "string", "minLength": 1 }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": ["stat_metric"],
+                "properties": { "stat_metric": { "type": "string", "minLength": 1 } }
+              },
+              "then": {
+                "anyOf": [
+                  {
+                    "required": ["z_score"],
+                    "properties": { "z_score": { "type": "string", "minLength": 1 } }
+                  },
+                  {
+                    "required": ["stat_value"],
+                    "properties": { "stat_value": { "type": "string", "minLength": 1 } }
+                  }
+                ]
+              }
+            }
+          ]
         },
         "row_filters": {
           "type": "object",
@@ -458,11 +533,19 @@
               },
               "feature_id": { "type": "string", "minLength": 1, "maxLength": 128 },
               "feature_label": { "type": "string", "minLength": 1, "maxLength": 256 },
-              "effect_metric": { "$ref": "#/$defs/effect_metric" },
-              "effect_value": { "type": "number" },
+              "effect_metric": {
+                "oneOf": [
+                  { "$ref": "#/$defs/effect_metric" },
+                  { "type": "null" }
+                ]
+              },
+              "effect_value": { "type": ["number", "null"] },
               "se": { "type": ["number", "null"] },
               "p_value": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
               "p_adjust": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+              "z_score": { "type": ["number", "null"] },
+              "stat_value": { "type": ["number", "null"] },
+              "stat_metric": { "type": ["string", "null"], "minLength": 1, "maxLength": 64 },
               "direction_agreement": {
                 "type": "string",
                 "enum": ["agrees", "disagrees", "null_vs_claimed", "not_comparable"]
@@ -492,11 +575,19 @@
               "rank": { "type": "integer", "minimum": 1, "maximum": 50 },
               "feature_id": { "type": "string", "minLength": 1, "maxLength": 128 },
               "feature_label": { "type": "string", "minLength": 1, "maxLength": 256 },
-              "effect_metric": { "$ref": "#/$defs/effect_metric" },
-              "effect_value": { "type": "number" },
+              "effect_metric": {
+                "oneOf": [
+                  { "$ref": "#/$defs/effect_metric" },
+                  { "type": "null" }
+                ]
+              },
+              "effect_value": { "type": ["number", "null"] },
               "se": { "type": ["number", "null"] },
               "p_value": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
               "p_adjust": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0 },
+              "z_score": { "type": ["number", "null"] },
+              "stat_value": { "type": ["number", "null"] },
+              "stat_metric": { "type": ["string", "null"], "minLength": 1, "maxLength": 64 },
               "source_row_index": { "type": "integer", "minimum": 1 }
             }
           }

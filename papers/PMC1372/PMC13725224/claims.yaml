@@ -255,6 +255,7 @@ claims:
   object:
     kind: cellular_component
     label: Nucleus
+    id: GO:0005634
   direction: present
   context_id: tom_early_tobacco_leaf
   claim_type: qualitative_result
@@ -278,6 +279,7 @@ claims:
   object:
     kind: cellular_component
     label: Cytoplasm
+    id: GO:0005737
   direction: present
   context_id: tom_early_tobacco_leaf
   claim_type: qualitative_result
@@ -430,6 +432,7 @@ claims:
   object:
     kind: measured_outcome
     label: Cell length
+    id: OBA:2040145
     unit: µm
   direction: decrease
   context_id: tom_early_hyl1_knockdown_17_internode
@@ -463,6 +466,7 @@ claims:
   object:
     kind: measured_outcome
     label: Cell width
+    id: OBA:2040146
     unit: µm
   direction: decrease
   context_id: tom_early_hyl1_knockdown_17_internode
@@ -751,6 +755,7 @@ claims:
   object:
     kind: measured_outcome
     label: Cell length
+    id: OBA:2040145
     unit: µm
   direction: decrease
   context_id: tom_early_hyl1_knockdown_27_internode
@@ -784,6 +789,7 @@ claims:
   object:
     kind: measured_outcome
     label: Cell width
+    id: OBA:2040146
     unit: µm
   direction: decrease
   context_id: tom_early_hyl1_knockdown_27_internode
@@ -1718,6 +1724,7 @@ claims:
   object:
     kind: measured_outcome
     label: Cell length
+    id: OBA:2040145
     unit: µm
   direction: decrease
   context_id: tom_early_rbp1_knockdown_8_internode
@@ -1750,6 +1757,7 @@ claims:
   object:
     kind: measured_outcome
     label: Cell width
+    id: OBA:2040146
     unit: µm
   direction: decrease
   context_id: tom_early_rbp1_knockdown_8_internode
@@ -2038,6 +2046,7 @@ claims:
   object:
     kind: measured_outcome
     label: Cell length
+    id: OBA:2040145
     unit: µm
   direction: decrease
   context_id: tom_early_rbp1_knockdown_11_internode
@@ -2070,6 +2079,7 @@ claims:
   object:
     kind: measured_outcome
     label: Cell width
+    id: OBA:2040146
     unit: µm
   direction: decrease
   context_id: tom_early_rbp1_knockdown_11_internode

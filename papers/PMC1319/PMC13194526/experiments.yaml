@@ -1,0 +1,112 @@
+schema_version: "0.4"
+paper_id: "PMC13194526"
+models: []
+contexts:
+  - context_id: ctx_sph_crc
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: [{kind: cell_type, id: "CL:0000623", label: natural killer cell}]
+    model_system: human_primary_ex_vivo
+    sex: not_reported
+    age_or_stage: adult
+    cell_line: {kind: cell_line, label: "HCT-116 spheroids co-cultured with healthy-donor NK cells"}
+    disease_state: {kind: disease, label: "colorectal carcinoma", id: "MONDO:0024331"}
+  - context_id: ctx_sph_lung
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: [{kind: cell_type, id: "CL:0000623", label: natural killer cell}]
+    model_system: human_primary_ex_vivo
+    sex: not_reported
+    age_or_stage: adult
+    cell_line: {kind: cell_line, label: "A549 spheroids co-cultured with healthy-donor NK cells"}
+    disease_state: {kind: disease, label: "lung adenocarcinoma", id: "MONDO:0005061"}
+  - context_id: ctx_org
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: [{kind: cell_type, id: "CL:0000623", label: natural killer cell}]
+    model_system: human_organoid_or_stem
+    sex: not_reported
+    age_or_stage: adult
+    disease_state: {kind: disease, label: "colorectal carcinoma", id: "MONDO:0024331"}
+experiments:
+  - experiment_id: e01
+    locator: "Figure 1B"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_sph_crc
+    reported_n: 5
+    reported_unit: donor
+    variable: {action: treatment, entity: {kind: other, label: "IL-12/15/18 overnight preactivation", description: "NK cells cultured overnight with IL-12, IL-15 and IL-18 to generate pre-CIML NK cells"}, delivery: {mode: in_culture}}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: e02
+    locator: "Figure 1B"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_sph_lung
+    reported_n: 6
+    reported_unit: donor
+    variable: {action: treatment, entity: {kind: other, label: "IL-12/15/18 preactivation and cetuximab", description: "overnight IL-12/15/18 preactivation of NK cells and 1 ug/mL cetuximab added to the spheroid co-culture"}, delivery: {mode: in_culture}}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: e03
+    locator: "Figure 1C"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_sph_lung
+    reported_n: 6
+    reported_unit: donor
+    variable: {action: treatment, entity: {kind: other, label: "IL-12/15/18 preactivation and cetuximab", description: "polyfunctionality analysis of NK cells with or without preactivation and with or without cetuximab"}, delivery: {mode: in_culture}}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: e04
+    locator: "Figure 2A"
+    assay: "UNRESOLVED:caspase-3/7 fluorescence cytotoxicity imaging"
+    design: controlled_laboratory_experiment
+    context_id: ctx_sph_crc
+    reported_n: 6
+    reported_unit: donor
+    variable: {action: treatment, entity: {kind: other, label: "IL-12/15/18 preactivation and cetuximab", description: "NK cells with or without overnight IL-12/15/18 preactivation, with or without 1 ug/mL cetuximab"}, delivery: {mode: in_culture}}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: e05
+    locator: "Figures 2C and 2D"
+    assay: "UNRESOLVED:confocal imaging of NK cell infiltration"
+    design: controlled_laboratory_experiment
+    context_id: ctx_sph_crc
+    reported_n: 4
+    reported_unit: donor
+    variable: {action: treatment, entity: {kind: other, label: "IL-12/15/18 overnight preactivation", description: "NK cells cultured overnight with IL-12, IL-15 and IL-18 before co-culture with HCT-116-Green spheroids"}, delivery: {mode: in_culture}}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: e06
+    locator: "Figures 2E-2G"
+    assay: "UNRESOLVED:image-based spheroid morphometry"
+    design: controlled_laboratory_experiment
+    context_id: ctx_sph_crc
+    reported_n: 4
+    reported_unit: donor
+    variable: {action: treatment, entity: {kind: other, label: "IL-12/15/18 overnight preactivation", description: "NK cells cultured overnight with IL-12, IL-15 and IL-18 before co-culture with HCT-116-Green spheroids"}, delivery: {mode: in_culture}}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: e07
+    locator: "Figure 3C"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_org
+    reported_n: 6
+    reported_unit: donor
+    variable: {action: treatment, entity: {kind: other, label: "IL-12/15/18 preactivation and cetuximab", description: "NK cells with or without overnight IL-12/15/18 preactivation, with or without 1 ug/mL cetuximab, on CRC organoids"}, delivery: {mode: in_culture}}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: e08
+    locator: "Figure 3E"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_org
+    reported_n: 6
+    reported_unit: donor
+    variable: {action: treatment, entity: {kind: other, label: "IL-12/15/18 overnight preactivation", description: "polyfunctionality of NK cells with or without IL-12/15/18 preactivation on CRC organoids"}, delivery: {mode: in_culture}}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: e09
+    locator: "Figures 4B-4E"
+    assay: "UNRESOLVED:real-time caspase-3/7 cytotoxicity imaging"
+    design: controlled_laboratory_experiment
+    context_id: ctx_org
+    reported_n: 3
+    reported_unit: donor
+    variable: {action: treatment, entity: {kind: other, label: "IL-12/15/18 preactivation and cetuximab", description: "NK cells with or without overnight IL-12/15/18 preactivation, with or without 1 ug/mL cetuximab, on CRC organoids"}, delivery: {mode: in_culture}}
+    data_availability: {kind: not_deposited, accession_or_file: null}

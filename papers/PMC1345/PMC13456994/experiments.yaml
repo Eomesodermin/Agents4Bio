@@ -59,6 +59,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: CFPAC-1
+    id: CVCL_1119
   disease_state:
     kind: disease
     label: pancreatic adenocarcinoma

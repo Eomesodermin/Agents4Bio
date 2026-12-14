@@ -1,0 +1,493 @@
+schema_version: "0.4"
+paper_id: PMC13655613
+models: []
+contexts:
+- context_id: ctx_lines
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_cell_line
+  cell_line:
+    kind: cell_line
+    label: L363, U266 and MM.1S multiple myeloma cell lines
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state:
+    kind: disease
+    id: MONDO:0009693
+    label: plasma cell myeloma
+- context_id: ctx_primary
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002371
+    label: bone marrow
+  cell_type:
+  - kind: cell_type
+    id: CL:0000786
+    label: plasma cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0009693
+    label: plasma cell myeloma
+- context_id: ctx_cocult
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+experiments:
+- experiment_id: PMC13655613.e01
+  locator: Fig. 1a, Fig. 1b, Fig. 1c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: not reported
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+    detail: selinexor or DMSO control for 24 hours, 5 to 7 independent experiments per cell line
+    dose:
+      min: 50
+      max: 2000
+      unit: nM
+    time:
+      value: 24
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13655613.e02
+  locator: Fig. 1d, Fig. 1e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_primary
+  reported_n: 4
+  reported_unit: patient
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+    dose:
+      min: 50
+      max: 2000
+      unit: nM
+    time:
+      value: 24
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13655613.e03
+  locator: Fig. 1f
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+    detail: MM.1S target cells pretreated before a 4 hour co-culture with healthy donor PBMCs
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13655613.e04
+  locator: Fig. 1g
+  assay: UNRESOLVED:NK cell-specific lysis assay by propidium iodide uptake
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 9
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+    detail: MM.1S cells treated for 24 hours before 24 hour co-culture with isolated NK cells
+    dose:
+      value: 500
+      unit: nM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13655613.e05
+  locator: Fig. 1h
+  assay: UNRESOLVED:NK cell-specific lysis assay by propidium iodide uptake
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 7
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+    detail: L363 cells treated for 24 hours before 24 hour co-culture with isolated NK cells
+    dose:
+      value: 500
+      unit: nM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13655613.e06
+  locator: Fig. 1i
+  assay: OBI:0000854
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: 2
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+    dose:
+      min: 0
+      max: 2000
+      unit: nM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13655613.e07
+  locator: Fig. 2a, Fig. 2b, Fig. 2c, Fig. 2d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: 4
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136244
+      label: IL6
+    detail: 10 ng/ml IL-6 with or without 500 nM selinexor for 24 hours in U266 and L363 cells
+    time:
+      value: 24
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13655613.e08
+  locator: Fig. 2e
+  assay: UNRESOLVED:NK cell-specific lysis assay by propidium iodide uptake
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 4
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+    detail: L363 cells given IL-6 and selinexor for 24 hours before co-culture with IL-2 expanded NK cells
+    dose:
+      value: 500
+      unit: nM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13655613.e09
+  locator: Fig. 2f
+  assay: OBI:0000854
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: 4
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+    detail: L363 cells given IL-6, selinexor, ruxolitinib or DMSO, probed for phosphorylated STAT3
+    dose:
+      value: 500
+      unit: nM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13655613.e10
+  locator: Fig. 3a, Fig. 3b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: not reported
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+    detail: L363 (n = 4) and U266 (n = 5) cells given 10 ng/ml IFN-gamma and selinexor for 24 hours
+    dose:
+      min: 50
+      max: 2000
+      unit: nM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13655613.e11
+  locator: Fig. 3c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_primary
+  reported_n: 4
+  reported_unit: patient
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+    detail: primary myeloma cells given 10 ng/ml IFN-gamma and selinexor for 24 hours
+    dose:
+      min: 50
+      max: 2000
+      unit: nM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13655613.e12
+  locator: Fig. 3d
+  assay: UNRESOLVED:NK cell-specific lysis assay by propidium iodide uptake
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+    detail: L363 cells given IFN-gamma and selinexor before co-culture with IL-2 expanded NK cells at 0.1:1
+    dose:
+      value: 500
+      unit: nM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13655613.e13
+  locator: Fig. 3e
+  assay: OBI:0000854
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: 2
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+    detail: L363 cells given IFN-gamma, selinexor or ruxolitinib, probed for HLA-E, STAT1 and phosphorylated STAT1
+    dose:
+      value: 500
+      unit: nM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13655613.e14
+  locator: Fig. 3f
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: not reported
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:66919
+      label: ruxolitinib
+    detail: L363 cells given IFN-gamma with ruxolitinib, selinexor or both for 24 hours
+    dose:
+      value: 2
+      unit: uM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13655613.e15
+  locator: Fig. 4a, Fig. 4b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: not reported
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:52646
+      label: leptomycin B
+    detail: L363 cells given 50 nM leptomycin B or 500 nM selinexor for 24 hours, XPO1 by immunoblot and surface HLA-E by flow cytometry
+    dose:
+      value: 50
+      unit: nM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13655613.e16
+  locator: Fig. 4c, Fig. 4d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 4
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:52646
+      label: leptomycin B
+    detail: L363 cells given leptomycin B for 24 hours before co-culture with healthy donor PBMCs at 5:1
+    dose:
+      value: 50
+      unit: nM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13655613.e17
+  locator: Fig. 5a, Fig. 5b
+  assay: UNRESOLVED:NK cell-specific lysis assay by propidium iodide uptake
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 5
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: daratumumab
+    detail: 1 ug/ml daratumumab or isotype control on IFN-gamma and selinexor treated L363 cells
+    dose:
+      value: 1
+      unit: ug/ml
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13655613.e18
+  locator: Fig. 5c
+  assay: UNRESOLVED:NK cell-specific lysis assay by propidium iodide uptake
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 6
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: elotuzumab
+    detail: 100 ug/ml elotuzumab on IFN-gamma and selinexor treated L363 cells
+    dose:
+      value: 100
+      unit: ug/ml
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13655613.e19
+  locator: Fig. 5d, Fig. 5e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: 6
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: supernatant from myeloma and NK cell co-culture
+      description: supernatant collected from L363 and IL-2 expanded NK cell co-cultures with or without daratumumab, applied to fresh L363 cells with or without 500 nM selinexor
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13655613.e20
+  locator: Fig. 5f, Fig. 5g
+  assay: UNRESOLVED:NK cell-specific lysis assay by propidium iodide uptake
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 6
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:229764
+      label: selinexor
+    detail: selinexor given 24 hours before daratumumab, simultaneously with daratumumab, or both
+    dose:
+      value: 500
+      unit: nM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

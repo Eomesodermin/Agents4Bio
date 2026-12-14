@@ -386,13 +386,13 @@ def test_missing_verdict_and_retryable_statuses_never_cached(monkeypatch: pytest
     server.comments_by_pr[22] = [
         _sticky(gate.render_sticky_comment("fail", "PMC0000022", SHA_1, {"mode": "new", "body_hash": bh, "retry_status": "merge_failed", "reasons": ["failed"]}))
     ]
-    # #22 is blocked by an active run, which also sets effective_max_dispatches=1, so #20 dispatches and #21 hits cap.
+    # #22 is blocked by an active run, which also sets effective_max_dispatches=4, so #20 and #21 dispatch.
     server.active_runs = [{"display_title": f"Paper gate #22 {SHA_1}", "status": "in_progress", "event": "pull_request_target"}]
 
     api = sweep.SweepGitHubAPI("Harlan144/Agents4Bio", token="tok")
     state: dict[str, Any] = {}
     out1 = sweep.run_sweep(api, now=NOW, state=state)
-    assert [d["pr_number"] for d in out1["dispatched"]] == [20]
+    assert [d["pr_number"] for d in out1["dispatched"]] == [20, 21]
     assert state["prs"] == {}
 
     # Once #20 settles and #22's active run clears, next sweep immediately picks up #21 and #22.

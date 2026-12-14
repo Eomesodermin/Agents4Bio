@@ -69,7 +69,7 @@ from a4b.claim_identity import (
     format_two_paper_shared_authors,
 )
 from a4b.compiler import disease_query, normal_claim_rows  # must precede pyarrow
-from a4b.data_tables import stage1_claim_evidence_for_dirs
+from a4b.data_tables import record_is_signed_summary, stage1_tables_and_observations_for_dirs
 from a4b.imports import LAYERS, STRICTNESS, normalise_curie, strictest
 from a4b.normaliser import MODEL_WIDE_DELIVERY, check_unique_paper_ids, entry_version, read_entry, report, view_entry
 from a4b.registry import Registry, find_repo_root, is_non_disease_state_label
@@ -809,6 +809,87 @@ def classify_recomputed_link(
     }
 
 
+def _classify_stage1_author_summary(
+    claim: dict[str, Any],
+    s1_rec: dict[str, Any],
+    reg: Registry | None = None,
+) -> dict[str, Any]:
+    """Build a clearly tagged Stage-1 author-summary evidence record (never Stage-2 m0/m1/m2)."""
+    feature_id = str(s1_rec.get("feature_id") or (claim.get("object") or {}).get("id") or "")
+    feature_term = (
+        reg.get(feature_id)
+        if (reg is not None and feature_id and not feature_id.startswith("UNRESOLVED:"))
+        else None
+    )
+    feature_name = feature_term["name"] if feature_term else s1_rec.get("feature_label")
+    is_signed = record_is_signed_summary(s1_rec)
+    vstat = str(s1_rec.get("verification_status") or "not_yet_reproduced")
+    s1_vstat = str(s1_rec.get("stage1_verification_status") or vstat)
+    raw_da = str(s1_rec.get("direction_agreement") or "not_comparable")
+
+    not_testable_reason: str | None = None
+    if vstat == "disputed":
+        directional_label = "disputed"
+        agreement_label = "disputed"
+        not_testable_reason = "Stage-1 author summary table or claim is disputed"
+    elif not is_signed:
+        directional_label = "not testable"
+        agreement_label = "not testable"
+        not_testable_reason = (
+            "unsigned author summary (no effect_value or signed statistic); direction cannot be determined"
+        )
+    elif raw_da == "agrees":
+        directional_label = "agrees"
+        agreement_label = "agrees"
+    elif raw_da == "disagrees":
+        directional_label = "opposite direction"
+        agreement_label = "opposite direction"
+    elif raw_da == "null_vs_claimed":
+        directional_label = "no support"
+        agreement_label = "no support"
+    else:
+        directional_label = "not testable"
+        agreement_label = "not testable"
+        not_testable_reason = f"Stage-1 direction_agreement is {raw_da!r}"
+
+    return {
+        "stage": str(s1_rec.get("stage") or "author_table_only"),
+        "evidence_tier": "author_summary",
+        "evidence_source": "stage1_data_table",
+        "is_recomputed": False,
+        "primary_model": None,
+        "claim_id": claim["claim_id"],
+        "paper_id": s1_rec.get("paper_id"),
+        "table_id": s1_rec.get("table_id"),
+        "context_id": s1_rec.get("context_id"),
+        "experiment_id": s1_rec.get("experiment_id"),
+        "feature_id": feature_id,
+        "feature_label": s1_rec.get("feature_label"),
+        "feature_name": feature_name,
+        "claim_direction": claim.get("direction"),
+        "link_type": s1_rec.get("link_type"),
+        "variable_match": s1_rec.get("variable_match"),
+        "context_match": s1_rec.get("context_match"),
+        "modality_match": s1_rec.get("modality_match"),
+        "effect_metric": s1_rec.get("effect_metric"),
+        "effect_value": s1_rec.get("effect_value"),
+        "se": s1_rec.get("se"),
+        "p_value": s1_rec.get("p_value"),
+        "p_adjust": s1_rec.get("p_adjust"),
+        "z_score": s1_rec.get("z_score"),
+        "stat_value": s1_rec.get("stat_value"),
+        "stat_metric": s1_rec.get("stat_metric"),
+        "is_signed_summary": is_signed,
+        "source_row_index": s1_rec.get("source_row_index"),
+        "direction_agreement": raw_da if is_signed else "not_comparable",
+        "directional_label": directional_label,
+        "agreement_label": agreement_label,
+        "not_testable_reason": not_testable_reason,
+        "stage1_verification_status": s1_vstat,
+        "verification_status": vstat,
+    }
+
+
 def disease_view(
     disease_id: str, papers_root: str | Path, views_dir: str | Path, layer: str = "open_core",
     reg: Registry | None = None, vectors_dir: str | Path | None = None,
@@ -819,6 +900,7 @@ def disease_view(
     recomputed_by_claim: dict[tuple[str, str], list[dict[str, Any]]] | None = None,
     precomputed_two_paper: Sequence[Mapping[str, Any]] | None = None,
     precomputed_nodes: Mapping[str, Mapping[str, Any]] | None = None,
+    repo_root: str | Path | None = None,
 ) -> dict[str, Any]:
     """The five-part disease view from one edges view and the paper entries under papers_root."""
     reg = reg or Registry.load()
@@ -857,6 +939,41 @@ def disease_view(
     resolved_statuses = (
         claim_statuses if claim_statuses is not None else resolve_papers_verification_statuses(papers_root, entries)
     )
+    repo = Path(repo_root) if repo_root is not None else find_repo_root()
+    papers_path = Path(papers_root)
+
+    stage1_tables: list[dict[str, Any]] = []
+    stage1_by_claim: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    if recomputed_by_claim is not None:
+        for key, recs in recomputed_by_claim.items():
+            s1_recs = [r for r in recs if r.get("source") == "stage1_data_table"]
+            if s1_recs:
+                stage1_by_claim[key] = s1_recs
+    else:
+        s1_dirs: set[Path] = {Path(e["dir"]) for e in entries if e.get("dir")}
+        if v02_entries is not None:
+            s1_dirs.update(Path(e["dir"]) for e in v02_entries if e.get("dir"))
+        if papers_path.is_dir():
+            for d_yaml in papers_path.rglob("data.yaml"):
+                s1_dirs.add(d_yaml.parent)
+            for child in papers_path.iterdir():
+                if child.is_symlink() or (child / "data.yaml").is_symlink() or (child / "data.yaml").exists():
+                    s1_dirs.add(child)
+                elif child.is_dir():
+                    for sub in child.iterdir():
+                        if sub.is_symlink() or (sub / "data.yaml").is_symlink() or (sub / "data.yaml").exists():
+                            s1_dirs.add(sub)
+        stage1_tables, _, stage1_by_claim, _ = stage1_tables_and_observations_for_dirs(
+            s1_dirs, repo_root=repo, claim_statuses=resolved_statuses, strict=True
+        )
+
+    stage1_lookup: dict[tuple[str, str], list[dict[str, Any]]] = collections.defaultdict(list)
+    for (pid, qcid), recs in stage1_by_claim.items():
+        stage1_lookup[(pid, qcid)].extend(recs)
+        for rec in recs:
+            raw_cid = rec.get("raw_claim_id")
+            if isinstance(raw_cid, str) and raw_cid and raw_cid != qcid:
+                stage1_lookup[(pid, raw_cid)].append(rec)
 
     def status_of(paper_id: str, claim_id: str) -> str:
         return resolved_statuses.get(
@@ -1193,23 +1310,26 @@ def disease_view(
         return bonferroni_counts[(paper_id, contrast_id)], "link_count"
 
     def eval_claim_evidence(claim_id: str) -> list[dict[str, Any]]:
-        if vectors_root is None:
-            return []
-        data_links = paper_links_by_claim.get(claim_id, [])
-        if not data_links:
-            return []
         entry, claim = claim_lookup[claim_id]
-        claim_ctx = _claim_context_summary(entry, claim, reg)
         out_ev: list[dict[str, Any]] = []
-        for dlk in data_links:
-            n_tests, alpha_source = _resolve_n_tests(entry["paper_id"], dlk["contrast_id"])
-            cdf, rflags = _load_contrast_bundle(vectors_root, dlk["contrast_id"], contrast_cache)
-            out_ev.append(
-                classify_recomputed_link(
-                    claim, dlk, cdf, rflags, n_tests, reg=reg, alpha_source=alpha_source,
-                    claim_context=claim_ctx,
-                )
-            )
+        if vectors_root is not None:
+            data_links = paper_links_by_claim.get(claim_id, [])
+            if data_links:
+                claim_ctx = _claim_context_summary(entry, claim, reg)
+                for dlk in data_links:
+                    n_tests, alpha_source = _resolve_n_tests(entry["paper_id"], dlk["contrast_id"])
+                    cdf, rflags = _load_contrast_bundle(vectors_root, dlk["contrast_id"], contrast_cache)
+                    out_ev.append(
+                        classify_recomputed_link(
+                            claim, dlk, cdf, rflags, n_tests, reg=reg, alpha_source=alpha_source,
+                            claim_context=claim_ctx,
+                        )
+                    )
+        pid = entry["paper_id"]
+        qcid = qualified_id(pid, claim_id)
+        s1_recs = stage1_lookup.get((pid, qcid)) or stage1_lookup.get((pid, claim_id)) or []
+        for s1_rec in s1_recs:
+            out_ev.append(_classify_stage1_author_summary(claim, s1_rec, reg=reg))
         return out_ev
 
     def _object_names_other_disease(claim: dict[str, Any]) -> bool:
@@ -1270,7 +1390,9 @@ def disease_view(
             curated_matches = {h: pair for h, pair in curated_matches.items() if pair[1]}
             if not curated_matches:
                 continue
-            ev_rows = eval_claim_evidence(cid) if vectors_root is not None else []
+            ev_rows = eval_claim_evidence(cid) if (vectors_root is not None or stage1_lookup) else []
+            s2_ev_rows = [e for e in ev_rows if e.get("evidence_tier") != "author_summary"]
+            s1_ev_rows = [e for e in ev_rows if e.get("evidence_tier") == "author_summary"]
             gene_only_claim_ids.add(cid)
             for human, (match, curated_edges) in curated_matches.items():
                 row_layers_set: set[str] = set()
@@ -1301,7 +1423,9 @@ def disease_view(
                     "licence_layers": row_layers,
                 }
                 if vectors_root is not None:
-                    item["recomputed_evidence"] = ev_rows
+                    item["recomputed_evidence"] = s2_ev_rows
+                if s1_ev_rows:
+                    item["author_summary_evidence"] = s1_ev_rows
                 gene_only_by_gene[human].append(item)
                 gene_only_links.append(item)
 
@@ -1310,6 +1434,7 @@ def disease_view(
         by_gene[lk["human_gene_id"]].append(lk)
     genes = []
     n_recomputed_links = 0
+    n_author_summary_links = 0
     for g in q["genes"]:
         claims_under: dict[tuple, dict[str, Any]] = {}
         for lk in by_gene.get(g["gene_id"], []):
@@ -1330,15 +1455,23 @@ def disease_view(
                     "order_score": best["score"] if best else None, "order_source": best["source"] if best else None,
                     "linked_claims": list(claims_under.values())}
         gene_only = gene_only_by_gene.get(g["gene_id"], [])
-        if vectors_root is not None:
+        if vectors_root is not None or stage1_lookup:
             for item in gene_row["linked_claims"]:
                 ev = eval_claim_evidence(item["claim_id"])
-                item["recomputed_evidence"] = ev
-                n_recomputed_links += len(ev)
+                s2_ev = [e for e in ev if e.get("evidence_tier") != "author_summary"]
+                s1_ev = [e for e in ev if e.get("evidence_tier") == "author_summary"]
+                if vectors_root is not None:
+                    item["recomputed_evidence"] = s2_ev
+                    n_recomputed_links += len(s2_ev)
+                if s1_ev:
+                    item["author_summary_evidence"] = s1_ev
+                    n_author_summary_links += len(s1_ev)
+        if vectors_root is not None:
             gene_row["gene_only_linked_claims"] = gene_only
             n_recomputed_links += sum(len(item["recomputed_evidence"]) for item in gene_only)
         elif gene_only:
             gene_row["gene_only_linked_claims"] = gene_only
+        n_author_summary_links += sum(len(item.get("author_summary_evidence") or ()) for item in gene_only)
         genes.append(gene_row)
     genes.sort(key=lambda g: (g["order_score"] is None, -(g["order_score"] or 0.0), g["gene_id"]))
 
@@ -1414,7 +1547,6 @@ def disease_view(
         and any(lk["disease_match"] == DISEASE_MATCH_ALIAS for lk in subject_links[c["claim_id"]])
     )
     n_claims_linked_parent_match = len(linked) - n_claims_linked_exact - n_claims_linked_resolved_label
-    repo = find_repo_root()
     raw_by_pid: dict[str, dict[str, Any]] = {}
     if v02_entries is not None:
         raw_v02_entries = list(v02_entries)
@@ -1426,7 +1558,6 @@ def disease_view(
                 entry_version(Path(edir))
                 raw_entry = read_entry(Path(edir), reg, repo)
                 raw_by_pid[raw_entry["paper_id"]] = raw_entry
-        papers_path = Path(papers_root)
         if papers_path.is_dir():
             for p_yaml in sorted(papers_path.rglob("paper.yaml")):
                 entry_version(p_yaml.parent)
@@ -1438,12 +1569,8 @@ def disease_view(
     recomputed_map: dict[tuple[str, str], list[dict[str, Any]]] = (
         {k: list(v) for k, v in recomputed_by_claim.items()}
         if recomputed_by_claim is not None
-        else {}
+        else {k: list(v) for k, v in stage1_by_claim.items()}
     )
-    if recomputed_by_claim is None and raw_v02_entries:
-        s1_dirs = [Path(e["dir"]) for e in raw_v02_entries if e.get("dir") and Path(e["dir"]).is_dir()]
-        for k, recs in stage1_claim_evidence_for_dirs(s1_dirs, repo_root=repo, claim_statuses=resolved_statuses).items():
-            recomputed_map.setdefault(k, []).extend(recs)
     if vectors_root is not None:
         for re_entry in raw_v02_entries:
             pid = re_entry["paper_id"]
@@ -1452,6 +1579,8 @@ def disease_view(
                 if cid not in claim_lookup:
                     continue
                 for ev in eval_claim_evidence(cid):
+                    if ev.get("evidence_tier") == "author_summary":
+                        continue
                     dlabel = ev["directional_label"]
                     if dlabel == "agrees":
                         dag = "agrees"
@@ -1604,6 +1733,9 @@ def disease_view(
     if vectors_root is not None:
         out["recomputed_vectors_loaded"] = True
         out["n_recomputed_links"] = n_recomputed_links
+    if stage1_tables or n_author_summary_links > 0:
+        out["stage1_author_tables_loaded"] = True
+        out["n_author_summary_links"] = n_author_summary_links
     return out
 
 
@@ -1690,6 +1822,38 @@ def _render_recomputed_lines(ev_list: list[dict[str, Any]], indent: str = "     
     return out
 
 
+def _render_author_summary_lines(ev_list: list[dict[str, Any]], indent: str = "        ") -> list[str]:
+    out: list[str] = []
+    for ev in ev_list:
+        feat = f"{ev['feature_name']} ({ev['feature_id']})" if ev.get("feature_name") else ev.get("feature_id")
+        out.append(
+            f"{indent}author summary [{ev['stage']}/{ev['evidence_tier']}; table={ev['table_id']}; "
+            f"status={ev['verification_status']}] {feat} (claimed {ev['claim_direction']}):"
+        )
+        stat_bits: list[str] = []
+        if ev.get("effect_value") is not None:
+            em = ev.get("effect_metric") or "effect"
+            stat_bits.append(f"{em}={ev['effect_value']:.4g}")
+        else:
+            stat_bits.append("effect_value=NA")
+        if ev.get("se") is not None:
+            stat_bits.append(f"SE={ev['se']:.4g}")
+        if ev.get("z_score") is not None:
+            stat_bits.append(f"z_score={ev['z_score']:.4g}")
+        if ev.get("stat_value") is not None:
+            sm = ev.get("stat_metric") or "stat"
+            stat_bits.append(f"{sm}={ev['stat_value']:.4g}")
+        if ev.get("p_value") is not None:
+            stat_bits.append(f"p={ev['p_value']:.4g}")
+        if ev.get("p_adjust") is not None:
+            stat_bits.append(f"padj={ev['p_adjust']:.4g}")
+        verdict_bits = [f"verdict: {ev['agreement_label']}"]
+        if ev.get("not_testable_reason"):
+            verdict_bits.append(f"reason: {ev['not_testable_reason']}")
+        out.append(f"{indent}  " + ", ".join(stat_bits) + " | " + " | ".join(verdict_bits))
+    return out
+
+
 def render_disease_view(result: dict[str, Any], n_genes: int = 10) -> str:
     p = result["parts"]
     claims_summary = (
@@ -1713,6 +1877,11 @@ def render_disease_view(result: dict[str, Any], n_genes: int = 10) -> str:
         claims_summary += (
             f" Gene-only weaker-grade claims ({GENE_ONLY_GRADE}) attached under curated-genetic disease genes: "
             f"{result.get('n_gene_only_claims', 0)} (no disease recorded on context).{excl_bit}"
+        )
+    if result.get("stage1_author_tables_loaded"):
+        claims_summary += (
+            f" Author-summary tables (author_table_only / author_summary): "
+            f"{result.get('n_author_summary_links', 0)} claim links."
         )
     claims_summary += f" Disease values seen: {result['disease_values_seen']}."
     norm = result["normalisation"]
@@ -1789,6 +1958,8 @@ def render_disease_view(result: dict[str, Any], n_genes: int = 10) -> str:
                             if c["link_type"] == OBSERVED else "") + "]")
             if c.get("recomputed_evidence"):
                 lines.extend(_render_recomputed_lines(c["recomputed_evidence"], indent="        "))
+            if c.get("author_summary_evidence"):
+                lines.extend(_render_author_summary_lines(c["author_summary_evidence"], indent="        "))
         for c in g.get("gene_only_linked_claims", []):
             lines.append(
                 f"      claim {c['claim_id']} [{c['link_type']}, {c['disease_link']} (no disease recorded on context), "
@@ -1798,6 +1969,8 @@ def render_disease_view(result: dict[str, Any], n_genes: int = 10) -> str:
             )
             if c.get("recomputed_evidence"):
                 lines.extend(_render_recomputed_lines(c["recomputed_evidence"], indent="        "))
+            if c.get("author_summary_evidence"):
+                lines.extend(_render_author_summary_lines(c["author_summary_evidence"], indent="        "))
 
     header(4, "GENES REGULATING (what the disease gene's perturbation does, from claims)", "genes_regulating")
     for r in p["genes_regulating"]["rows"]:

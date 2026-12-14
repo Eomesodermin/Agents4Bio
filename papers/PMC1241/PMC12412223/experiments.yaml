@@ -1,0 +1,461 @@
+schema_version: "0.4"
+paper_id: PMC12412223
+models:
+- model_id: m_nk92_pd1
+  taxon: NCBITaxon:9606
+  perturbations:
+  - action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000188389
+      label: PDCD1
+    detail: lentiviral transduction of the NK92 cell line with PD-1
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_k562_a2
+  taxon: NCBITaxon:9606
+  perturbations:
+  - action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000206503
+      label: HLA-A
+    detail: lentiviral transduction of K562 cells with HLA-A2 together with beta-2 microglobulin so that the PPI15-24 peptide can be presented
+  - action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000120217
+      label: CD274
+    detail: lentiviral transduction of K562 cells with PD-L1
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_endoc_a2
+  taxon: NCBITaxon:9606
+  perturbations:
+  - action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000206503
+      label: HLA-A
+    detail: lentiviral transduction of the EndoC-beta BH2 pancreatic beta cell line with HLA-A2, beta-2 microglobulin and a NucLight Red nuclear label
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_nk_primary_pd1
+  taxon: NCBITaxon:9606
+  perturbations:
+  - action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000188389
+      label: PDCD1
+    detail: lentiviral transduction of primary human NK cells with PD-1
+  delivery:
+    mode: in_culture
+  models_disease: []
+contexts:
+- context_id: ctx_nk92_k562
+  taxon: NCBITaxon:9606
+  model_id: m_nk92_pd1
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_cell_line
+  cell_line:
+    kind: cell_line
+    label: NK92-PD-1 with K562-HLA-A*02 target cells
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_nk92_plate
+  taxon: NCBITaxon:9606
+  model_id: m_nk92_pd1
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_cell_line
+  cell_line:
+    kind: cell_line
+    label: NK92-PD-1 on plate-bound anti-NKp30
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_nk92_endoc
+  taxon: NCBITaxon:9606
+  model_id: m_nk92_pd1
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  - kind: cell_type
+    id: CL:0000169
+    label: type B pancreatic cell
+  model_system: human_cell_line
+  cell_line:
+    kind: cell_line
+    label: NK92-PD-1 with EndoC-beta BH2 target cells
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_nhdf
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000057
+    label: fibroblast
+  model_system: human_cell_line
+  cell_line:
+    kind: cell_line
+    label: NHDF normal human dermal fibroblasts
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_nk_primary
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: healthy
+- context_id: ctx_nk_primary_pd1
+  taxon: NCBITaxon:9606
+  model_id: m_nk_primary_pd1
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: healthy
+- context_id: ctx_pancreas
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001264
+    label: pancreas
+  cell_type:
+  - kind: cell_type
+    id: CL:0000169
+    label: type B pancreatic cell
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+experiments:
+- experiment_id: PMC12412223.e01
+  locator: Figure 1A
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92_k562
+  reported_n: 6
+  reported_unit: well
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12412223.e02
+  locator: Figure 1C, Figure 1D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92_k562
+  reported_n: 6
+  reported_unit: well
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: PPI-ImmTAAI
+      description: bispecific molecule with a TCR arm specific for the HLA-A*02-presented PPI15-24 peptide and a PD-1 agonist effector arm
+    dose:
+      min: 0.0001
+      max: 10
+      unit: nM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12412223.e03
+  locator: Figure 1E, Figure 1F
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92_k562
+  reported_n: 6
+  reported_unit: well
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: PPI-ImmTAAI
+      description: bispecific molecule with a TCR arm specific for the HLA-A*02-presented PPI15-24 peptide and a PD-1 agonist effector arm
+    dose:
+      min: 0.0001
+      max: 10
+      unit: nM
+    time:
+      value: 20
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12412223.e04
+  locator: Figure 2A, Figure 2B, Figure 2C
+  assay: UNRESOLVED:ELISA and bead-based cytokine assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92_k562
+  reported_n: 6
+  reported_unit: well
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: PPI-ImmTAAI
+      description: bispecific molecule with a TCR arm specific for the HLA-A*02-presented PPI15-24 peptide and a PD-1 agonist effector arm
+    dose:
+      min: 0.0001
+      max: 10
+      unit: nM
+    time:
+      value: 20
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12412223.e05
+  locator: Figure 2D, Figure 2E
+  assay: OBI:0000661
+  design: controlled_laboratory_experiment
+  context_id: ctx_nhdf
+  reported_n: 6
+  reported_unit: well
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: supernatant from activated NK92-PD-1 cells
+      description: supernatant of NK92-PD-1 cells activated for 20 hours with K562-HLA-A*02-PPI in the presence of control or PPI-ImmTAAI, added to fibroblasts at 1 in 20
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12412223.e06
+  locator: Figure 2F, Figure 2G
+  assay: UNRESOLVED:live-cell imaging of target cell number
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92_endoc
+  reported_n: 7
+  reported_unit: well
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: supernatant from activated NK92-PD-1 cells
+      description: supernatant of NK92-PD-1 cells activated with K562-HLA-A*02-PPI in the presence of control or PPI-ImmTAAI, added to EndoC-beta cultures
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12412223.e07
+  locator: Figure 3A, Figure 3B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92_plate
+  reported_n: 6
+  reported_unit: well
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: soluble untargeted PD-1 agonist
+      description: unbound PPI-ImmTAAI or the picomolar-affinity anti-PD-1 agonist antibody rosnilimab, with no target cell to crosslink on
+    dose:
+      min: 0.0001
+      max: 10
+      unit: nM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12412223.e08
+  locator: Figure 3C, Figure 3D, Figure 3E
+  assay: UNRESOLVED:confocal immunofluorescence microscopy
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92_k562
+  reported_n: 7
+  reported_unit: cell
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12412223.e09
+  locator: Figure 4A, Figure 4B, Figure 4C, Figure 4D
+  assay: UNRESOLVED:bulk RNA sequencing
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92_k562
+  reported_n: 4
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: PPI-ImmTAAI
+      description: bispecific molecule with a TCR arm specific for the HLA-A*02-presented PPI15-24 peptide and a PD-1 agonist effector arm
+    time:
+      value: 20
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12412223.e10
+  locator: Figure 5A
+  assay: UNRESOLVED:immunohistochemistry of human tissue
+  design: cross_sectional
+  context_id: ctx_pancreas
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12412223.e11
+  locator: Figure 5B, Figure 5C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92_endoc
+  reported_n: 8
+  reported_unit: well
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: PPI-ImmTAAI
+      description: bispecific molecule with a TCR arm specific for the HLA-A*02-presented PPI15-24 peptide and a PD-1 agonist effector arm
+    dose:
+      min: 0.0001
+      max: 100
+      unit: nM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12412223.e12
+  locator: Figure 5D, Figure 5E, Figure 5F, Figure 5G, Figure 5H
+  assay: UNRESOLVED:live-cell imaging with cytokine measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92_endoc
+  reported_n: 8
+  reported_unit: well
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: PPI-ImmTAAI
+      description: bispecific molecule with a TCR arm specific for the HLA-A*02-presented PPI15-24 peptide and a PD-1 agonist effector arm
+    dose:
+      min: 0.0001
+      max: 100
+      unit: nM
+    time:
+      value: 70
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12412223.e13
+  locator: Figure 5I, Figure 5J
+  assay: OBI:0000661
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92_endoc
+  reported_n: 8
+  reported_unit: well
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: PPI-ImmTAAI
+      description: bispecific molecule with a TCR arm specific for the HLA-A*02-presented PPI15-24 peptide and a PD-1 agonist effector arm
+    dose:
+      min: 0.0001
+      max: 100
+      unit: nM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12412223.e14
+  locator: Figure 6A, Figure 6B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_primary
+  reported_n: 5
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: PPI-ImmTAAI
+      description: bispecific molecule with a TCR arm specific for the HLA-A*02-presented PPI15-24 peptide and a PD-1 agonist effector arm
+    dose:
+      value: 10
+      unit: nM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12412223.e15
+  locator: Figure 6C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_primary_pd1
+  reported_n: 7
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12412223.e16
+  locator: Figure 6D, Figure 6E, Figure 6F, Figure 6G
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_primary_pd1
+  reported_n: 7
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: PPI-ImmTAAI
+      description: bispecific molecule with a TCR arm specific for the HLA-A*02-presented PPI15-24 peptide and a PD-1 agonist effector arm
+    dose:
+      min: 0.0001
+      max: 100
+      unit: nM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

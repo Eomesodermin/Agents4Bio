@@ -95,6 +95,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: SH-SY5Y
+    id: CVCL_0019
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: not_reported
@@ -107,6 +108,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: SH-SY5Y
+    id: CVCL_0019
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: not_reported

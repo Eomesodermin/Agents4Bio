@@ -1,0 +1,389 @@
+schema_version: '0.4'
+paper_id: PMC12789010
+claims:
+- claim_id: PMC12789010.c01
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000057657
+      label: PRDM1
+    detail: CRISPR deletion of part of PRDM1 exon 4, disrupting the PR domain (functional knockout)
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: growth of feeder-stimulated primary human NK-cells
+  direction: increase
+  context_id: ctx_nk
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12789010.e01
+  - PMC12789010.e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1A, Fig. 1B, Fig. 1C
+    quote: The growth advantage acquired from PRDM1 depletion was recapitulated when the modification was introduced in freshly isolated NK-cells generating fragmental deletion of PRDM1 exon 4 and a shift in protein molecular weight (Fig.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: Cas9-only control NK-cells from the same donors
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Functional knockout deletes part of exon 4 and disrupts the PR domain; confirmed by western blot in two donors and by cell counting in the late phase of feeder stimulation.
+- claim_id: PMC12789010.c02
+  subject:
+    kind: gene_set
+    label: CD56bright NK-cell signature
+    defined_as: genes upregulated in CD56bright NK-cells relative to CD56dim NK-cells
+  predicate: enriched_in
+  object:
+    kind: gene_set
+    label: PRDM1-fKO upregulated genes
+    defined_as: genes upregulated in PRDM1 functional-knockout NK-cells relative to wild-type
+  direction: increase
+  context_id: ctx_nk
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12789010.e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1D, Fig. 1E
+    quote: Gene set enrichment analysis (GSEA) confirmed that PRDM1 fKO resulted in significant enrichment (P < 0.0001) of upregulated genes in CD56bright NK-cells (Fig.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type NK-cells
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  notes: PRDM1-knockout cells upregulated TCF7, SELL, IL7R, CCR7, MYC, MYB and RUNX2 and downregulated BCL11B, IKZF3, RUNX1, MAF and TBX21, and their profile also resembled immature rather than mature NK-cells.
+- claim_id: PMC12789010.c03
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000057657
+      label: PRDM1
+    detail: CRISPR deletion of part of PRDM1 exon 4, disrupting the PR domain (functional knockout)
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: NK-cell killing of K562 target cells
+  direction: decrease
+  context_id: ctx_nk
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12789010.e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1F
+    quote: The downregulation (P < 0.01) of cytotoxic molecules when PRDM1 was deleted was associated with diminished NK-cell cytotoxicity (Fig.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: Cas9-only control NK-cells
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Overnight luciferase-based killing assay at several effector-to-target ratios; effector genes IFNG, TNF, FASLG, GNLY, GZMB and PRF1 were repressed in the same cells.
+- claim_id: PMC12789010.c04
+  subject:
+    kind: protein
+    id: ENSG00000057657
+    label: PRDM1
+  predicate: binds
+  object:
+    kind: gene
+    id: ENSG00000136997
+    label: MYC
+  direction: present
+  context_id: ctx_nk
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12789010.e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B, Fig. 2C
+    quote: Importantly, some of the previously identified PRDM1 target genes, mostly in mouse B- and T-cells, were also detected by our studies, such as IL2RA [52], MYC [22], and TCF7 [53] (Fig.
+  significance: not_tested
+  notes: ChIP-seq in feeder-stimulated and IL-2-cultured NK-cells; the same sentence names IL2RA and TCF7 as bound loci, and about 80 per cent of PRDM1 peaks sat in promoters, enhancers or super-enhancers.
+- claim_id: PMC12789010.c05
+  subject:
+    kind: gene_set
+    label: PRDM1-bound genes
+    defined_as: genes bound by PRDM1 in feeder-stimulated human NK-cells
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: natural killer cell mediated cytotoxicity
+    id: GO:0042267
+  direction: increase
+  context_id: ctx_nk
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12789010.e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2C, Fig. 2E
+    quote: PRDM1-bound genes were enriched in pathways associated with lymphocyte activation and functions, such as Th17 cell differentiation, cytokine-cytokine receptor interaction, TCR signaling pathway, and NK-cell mediated cytotoxicity, with greater enrichment in NK-F-D13, while NK-IL2-D6 and NK-F-late showed enrichment in p53 signaling pathway in DAVID pathway analysis (Fig.
+  significance: not_reported
+  comparison:
+    type: two_group
+    comparator:
+      label: all genes in the genome background
+  notes: DAVID pathway analysis; enrichment was greater in feeder-stimulated cells, while IL-2-only and late cultures were enriched for p53 signalling instead.
+- claim_id: PMC12789010.c06
+  subject:
+    kind: gene_set
+    label: PRDM1-motif-only target genes
+    defined_as: PRDM1 target genes whose peak carries only the PRDM1 motif
+  predicate: differs_between
+  object:
+    kind: gene_set
+    label: RUNX-motif-only target genes
+    defined_as: PRDM1 target genes whose peak carries only a RUNX motif
+  direction: increase
+  context_id: ctx_nk
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12789010.e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C
+    quote: Motif analysis demonstrated a trend that target genes with only PRDM1 motif were more likely to be upregulated and showed higher (P < 0.01) expression levels upon PRDM1 fKO compared with those with RUNX only motif (Fig.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: target genes with a RUNX motif only
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  notes: Expression after PRDM1 knockout, ANOVA with Tukey post hoc. The authors read this as PRDM1 acting mainly as a repressor when bound directly, with partner factors giving more divergent regulation.
+- claim_id: PMC12789010.c07
+  subject:
+    kind: protein
+    id: ENSG00000057657
+    label: PRDM1
+  predicate: localizes_to
+  object:
+    kind: other
+    label: regions of changing chromatin accessibility
+    description: differentially accessible ATAC-seq regions between CD56bright and CD56dim NK-cells from a published dataset
+  direction: present
+  context_id: ctx_nk
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12789010.e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3D, Fig. 3E
+    quote: By overlapping our PRDM1 ChIP-seq peaks with differentially accessible ATAC-seq regions between CD56bright and CD56dim NK-cells [45], we identified 711 PRDM1-bound sites that displayed changes in chromatin accessibility during CD56bright to CD56dim NK-cell transition (Fig.
+  significance: significant
+  notes: Overlap tested against 1000 random permutations; the affected genes include TCF7, MYB, BCL11B, GZMB, SELL and CCR7.
+- claim_id: PMC12789010.c08
+  subject:
+    kind: other
+    label: PRDM1 and RUNX motif footprints
+    description: transcription factor footprints detected in ATAC-seq of stimulated NK-cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: stimulated NK-cells
+    description: NK-cells cultured six days with IL-2 or thirteen days with feeder cells
+  direction: increase
+  context_id: ctx_nk
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12789010.e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4B
+    quote: Importantly, both PRDM1 and RUNX motif footprints were also significantly enriched (p < 10-120) after IL-2 or feeder cell stimulation, indicating that these two TFs are important in the TF network in NK-cells upon activation (Fig.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: freshly isolated resting NK-cells
+  reported_stats:
+    p_value:
+      value: 1.0e-120
+      relation: below
+  notes: STAT5B footprints were enriched in the same comparison, consistent with IL-2 driven JAK-STAT5 signalling.
+- claim_id: PMC12789010.c09
+  subject:
+    kind: other
+    label: PRDM1-bound sites carrying only the PRDM1 motif
+    description: ChIP-seq peaks whose sequence holds a PRDM1 motif and no RUNX motif
+  predicate: differs_between
+  object:
+    kind: other
+    label: closed chromatin regions
+    description: PRDM1-bound sites without an ATAC-seq peak
+  direction: increase
+  context_id: ctx_nk
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12789010.e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4C
+    quote: Notably, PRDM1-bound sites with only PRDM1 motif showed a higher percentage of CCRs, whereas those with only RUNX motif have significantly higher percentage (P < 0.05) of accessible regions in both NK-cell culture conditions (Fig.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: PRDM1-bound sites carrying only a RUNX motif
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Chi-squared test in both culture conditions; the authors conclude that accessibility is set jointly by PRDM1, partner factors and cofactors rather than by PRDM1 alone.
+- claim_id: PMC12789010.c10
+  subject:
+    kind: other
+    label: AP-1 factor footprints
+    description: footprints of JUN, JUNB, FOS, FOSB, FOSL1 and FOSL2 in ATAC-seq
+  predicate: differs_between
+  object:
+    kind: other
+    label: feeder-stimulated NK-cells
+    description: primary NK-cells stimulated with feeder cells for thirteen days
+  direction: increase
+  context_id: ctx_nk
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12789010.e09
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5A
+    quote: Strikingly, NK-F-D13 showed a marked increase (P < 10-150) in AP-1 factor (JUN, JUNB, FOS, FOSB, FOSL1 and FOSL2) footprints (Fig.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: NK-cells cultured six days with IL-2 alone
+  reported_stats:
+    p_value:
+      value: 1.0e-150
+      relation: below
+  notes: TOBIAS BINDetect analysis; 97.3 per cent of AP-1 footprint sites were more accessible in feeder-stimulated cells, and AP-1 footprints sat close to PRDM1 footprints, where target genes were more often upregulated.
+- claim_id: PMC12789010.c11
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: T5224
+      description: small-molecule AP-1 inhibitor used at 5 uM, alongside transduction with the dominant-negative AP-1 construct A-FOS
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: growth of feeder-stimulated primary human NK-cells
+  direction: decrease
+  context_id: ctx_nk
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12789010.e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5F
+    quote: To further examine the effects of AP-1 factors in promoting NK-cell growth with feeder cell stimulation, we inhibited the activity of AP-1 by transducing primary NK-cells with a dominant-negative form of AP-1, A-FOS [56], or treating with an AP-1 inhibitor, T5224, both of which induced significant growth suppression (Fig.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: untransduced, untreated control NK-cells
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Both the dominant-negative A-FOS construct and the inhibitor suppressed growth, which the authors read as AP-1 being required for feeder-driven NK-cell expansion. One-way ANOVA with Tukey post hoc at each time point.
+- claim_id: PMC12789010.c12
+  subject:
+    kind: protein
+    id: ENSG00000057657
+    label: PRDM1
+  predicate: binds
+  object:
+    kind: other
+    label: transcriptional corepressor complex components
+    description: hGroucho3, SIN3B, NCoR1, NCoR2, TBL1X, RBBP7 and the BAF components ARID1A, SMARCD1 and SMARCE1
+  direction: present
+  context_id: ctx_nk
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12789010.e11
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6A, Fig. 6B
+    quote: We detected previously reported PRDM1-associated corepressor components, including hGroucho3 (encoded by TLE3), SIN3B in the SIN3-corepressor complex, NCoR1/NCoR2/TBL1X in the NcoR complex, RBBP7 in the NuRD complex, and ARID1A/SMARCD1/SMARCE1 in the BAF chromatin remodeling complex (Fig.
+  significance: not_tested
+  notes: RIME on IL-2-cultured and feeder-stimulated primary NK-cells and on NKYS cells, with an IgG control used to remove background; novel partners included CTBP2, HCFC1, SUB1, EOMES and JUNB, and CBF-beta was found in feeder-stimulated cells.
+- claim_id: PMC12789010.c13
+  subject:
+    kind: protein
+    id: ENSG00000057657
+    label: PRDM1
+  predicate: binds
+  object:
+    kind: other
+    label: RUNX1, RUNX3 and CBF-beta
+    description: RUNX family transcription factors and their obligate partner CBF-beta, biotinylated by PRDM1-APEX2
+  direction: present
+  context_id: ctx_nk
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12789010.e12
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6D
+    quote: Consistent with the RIME assay, RUNX3, RUNX1, and CBF-β were also biotinylated by PRDM1-APEX2 (Fig.
+  significance: not_tested
+  notes: Proximity labelling within about 20 nm; 12 of the 30 RIME cofactors were recovered, HDAC1 and HDAC2 were added, and western blotting confirmed NCoR1, SIN3B, EOMES, CBF-beta, TLE3 and G9a.

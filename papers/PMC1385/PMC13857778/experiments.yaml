@@ -40,6 +40,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: RBL-2H3
+    id: CVCL_0591
 - context_id: ctx3
   taxon: NCBITaxon:10090
   anatomy:

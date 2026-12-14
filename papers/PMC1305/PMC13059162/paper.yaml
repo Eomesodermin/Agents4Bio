@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13059162"
+kind: research
+pmid: "41772660"
+pmcid: "PMC13059162"
+doi: "10.1186/s12967-026-07909-5"
+title: "Psoriatic microRNAs induce NK cell activation via an innate immune crosstalk abrogated by the Toll-like receptor 7/8 antagonist Enpatoran"
+year: 2026
+journal: "Journal of Translational Medicine"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
