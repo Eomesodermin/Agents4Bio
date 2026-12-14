@@ -18,7 +18,7 @@ contexts:
     anatomy: []
     cell_type:
       - {kind: cell_type, id: "CL:0000623", label: natural killer cell}
-    cell_line: {kind: cell_line, label: K-562}
+    cell_line: {kind: cell_line, label: K-562, id: "CVCL_0004"}
     model_system: human_primary_ex_vivo
     sex: not_reported
     age_or_stage: adult
