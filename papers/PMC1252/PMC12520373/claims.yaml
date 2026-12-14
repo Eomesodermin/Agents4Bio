@@ -1,0 +1,301 @@
+schema_version: '0.4'
+paper_id: PMC12520373
+claims:
+- claim_id: PMC12520373.c01
+  subject:
+    kind: protein
+    id: ENSG00000203747
+    label: FCGR3A
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  direction: present
+  context_id: ctx_nk
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  magnitude: CD16 on 83.9% plus or minus 4.25% of the expanded population
+  backed_by:
+  - e01
+  notes: About 95.1% plus or minus 2.07% of the expanded cells were CD45-positive, CD56-positive and CD3-negative. The authors
+    take CD16 positivity as marking the cytolytic NK population.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 1B
+    quote: Notably, 83.9 ± 4.25% of this population was positive for CD16, indicating the presence of the cytolytic NK cell
+      population (Fig 1B) [4].
+- claim_id: PMC12520373.c02
+  subject:
+    kind: measured_outcome
+    label: tumour spheroid shape and border definition
+  predicate: differs_between
+  object:
+    kind: cell_line
+    id: CVCL_0062
+    label: MDA-MB-231
+  direction: not_stated
+  context_id: ctx_spheroid
+  comparison:
+    type: two_group
+    comparator:
+      label: KKU-213A spheroids
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  notes: KKU-213A spheroids were spherical with defined borders, MDA-MB-231 spheroids not perfectly round with spike-like
+    protrusions, from the same formation method and seeding density. A visual comparison with no measurement.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 2A, Fig 2B
+    quote: With the same spheroid formation method and seeding density, the spheroids of the KKU-213A cell line had spherical
+      shapes with defined borders (Fig 2A), while the MDA-MB-231 spheroids were not perfectly round and had spike-like protrusion
+      morphology (Fig 2B).
+- claim_id: PMC12520373.c03
+  subject:
+    kind: measured_outcome
+    label: location of cell death within the spheroid
+  predicate: differs_between
+  object:
+    kind: cell_line
+    id: CVCL_0062
+    label: MDA-MB-231
+  direction: not_stated
+  context_id: ctx_spheroid
+  comparison:
+    type: two_group
+    comparator:
+      label: KKU-213A spheroids
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  notes: KKU-213A spheroids began dying from the middle, MDA-MB-231 spheroids from the edges.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 3A, Fig 3E
+    quote: The KKU-213A spheroids started dying from the middle, while the MDA-MB-231 spheroids started from the edges (Figs
+      3A and 3E).
+- claim_id: PMC12520373.c04
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: co-culture with expanded peripheral blood NK cells
+      description: expanded NK cells added to CFSE-labelled tumour spheroids at effector to target ratios of 1 to 1, 2.5 to
+        1 and 5 to 1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: propidium iodide mean fluorescence intensity of the spheroid
+  direction: increase
+  context_id: ctx_spheroid
+  comparison:
+    type: dose_response
+    dose:
+      min: 1
+      max: 5
+      unit: effector cells per target cell
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  notes: Heatmaps and line graphs over both cell lines showed higher propidium iodide signal at higher effector to target
+    ratios. The dose trend itself carries no test in this figure; the statistics are in Figs 4 and 5.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 3B, Fig 3C, Fig 3F, Fig 3G
+    quote: Average PI intensity data of spheroids, illustrated by heatmaps (Figs 3B and 3F) and line graphs (Figs 3C and 3G),
+      displayed similar trends in both types of spheroids, with lower fluorescence at earlier time points and lower E:T ratios,
+      and higher fluorescence at later time points and higher ratios.
+- claim_id: PMC12520373.c05
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: co-culture with expanded peripheral blood NK cells
+      description: expanded NK cells added to CFSE-labelled tumour spheroids at effector to target ratios of 1 to 1, 2.5 to
+        1 and 5 to 1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: propidium iodide mean fluorescence intensity of the spheroid
+  direction: increase
+  context_id: ctx_spheroid
+  comparison:
+    type: time_course
+    time:
+      min: 0
+      max: 51
+      unit: hours
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  notes: The same heatmaps and line graphs showed lower signal at early timepoints and higher signal later, in both cell lines.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 3C, Fig 3G
+    quote: Average PI intensity data of spheroids, illustrated by heatmaps (Figs 3B and 3F) and line graphs (Figs 3C and 3G),
+      displayed similar trends in both types of spheroids, with lower fluorescence at earlier time points and lower E:T ratios,
+      and higher fluorescence at later time points and higher ratios.
+- claim_id: PMC12520373.c06
+  subject:
+    kind: measured_outcome
+    label: spatial profile of propidium iodide signal across the spheroid
+  predicate: differs_between
+  object:
+    kind: cell_line
+    id: CVCL_0062
+    label: MDA-MB-231
+  direction: not_stated
+  context_id: ctx_spheroid
+  comparison:
+    type: two_group
+    comparator:
+      label: KKU-213A spheroids
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  notes: KKU-213A gave narrow central peaks, MDA-MB-231 broader profiles peaking at the edges.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 3D, Fig 3H
+    quote: The KKU-213A spheroids exhibited narrower, more pronounced peaks concentrated at their centers, whereas the MDA-MB-231
+      spheroids exhibited broader profiles, with high peaks predominantly observed along their edges (Figs 3D and 3H).
+- claim_id: PMC12520373.c07
+  subject:
+    kind: measured_outcome
+    label: normalised propidium iodide mean fluorescence intensity
+  predicate: differs_between
+  object:
+    kind: cell_line
+    id: CVCL_M261
+    label: KKU-213A
+  direction: decrease
+  context_id: ctx_spheroid
+  comparison:
+    type: two_group
+    comparator:
+      label: MDA-MB-231 spheroids
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  notes: KKU-213A spheroids responded more slowly than MDA-MB-231, most clearly at the higher effector to target ratios. Two-way
+    ANOVA, three independent cultures; the figure marks p < 0.01 or better without a value in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 4
+    quote: While both cell lines exhibited time- and dose-dependent increases in PI fluorescent intensity, the KKU-213A spheroids
+      demonstrated a significantly slower response to the treatment than the MDA-MB-231 spheroids, especially at higher E:T
+      ratios (Fig 4).
+- claim_id: PMC12520373.c08
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: co-culture with expanded peripheral blood NK cells
+      description: expanded NK cells added to CFSE-labelled tumour spheroids at effector to target ratios of 1 to 1, 2.5 to
+        1 and 5 to 1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: specific killing of tumour spheroids
+  direction: increase
+  context_id: ctx_spheroid
+  comparison:
+    type: dose_response
+    dose:
+      min: 1
+      max: 5
+      unit: effector cells per target cell
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  reported_stats:
+    read_from_figure: false
+  magnitude: at the 5 to 1 ratio, about 47.0% plus or minus 1.29% killing of KKU-213A and 56.6% plus or minus 2.78% of MDA-MB-231
+    by 51 h
+  backed_by:
+  - e04
+  notes: Specific killing rose with the effector to target ratio in both lines. Two-way ANOVA across three independent cultures.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 5A
+    quote: We found that the highest E:T ratio demonstrated the most substantial cytotoxic activity, with a rapid increase
+      in specific killing, reaching approximately 47.0 ± 1.29% for KKU-213A and 56.6 ± 2.78% for MDA-MB-231 cells by 51 hours
+      (Fig 5A).
+- claim_id: PMC12520373.c09
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: co-culture with expanded peripheral blood NK cells
+      description: expanded NK cells added to CFSE-labelled tumour spheroids at effector to target ratios of 1 to 1, 2.5 to
+        1 and 5 to 1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: area under the curve of propidium iodide intensity
+  direction: increase
+  context_id: ctx_spheroid
+  comparison:
+    type: dose_response
+    dose:
+      min: 1
+      max: 5
+      unit: effector cells per target cell
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  notes: The area under the curve gave the same dose-dependent pattern as the percentage cytotoxicity calculation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 5B
+    quote: The AUC data demonstrated significant differences in NK cell-killing activity in a dose-dependent manner (Fig 5B),
+      consistent with the pattern observed in the calculation of percentage cytotoxicity.
+discrepancies:
+- discrepancy_id: PMC12520373.d01
+  kind: within_paper
+  statements:
+  - quote: While both cell lines exhibited time- and dose-dependent increases in PI fluorescent intensity, the KKU-213A spheroids
+      demonstrated a significantly slower response to the treatment than the MDA-MB-231 spheroids, especially at higher E:T
+      ratios (Fig 4).
+    locator:
+      section: Results
+  - quote: Notably, the KKU-213A cholangiocarcinoma cell line and HeLa cervical cancer cell line displayed higher sensitivity
+      to NK cell activity compared to the MDA-MB-231 breast cancer cell line and A549 lung adenocarcinoma cell line.
+    locator:
+      section: Conclusion
+  claim_ids:
+  - PMC12520373.c07
