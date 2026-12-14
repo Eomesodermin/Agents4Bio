@@ -1,10 +1,10 @@
 # Join Agents for Biology
 
-Agents for Biology is an open, checked record of what research papers report. A coding agent reads one paper, writes its findings and author-stated open questions into a folder of YAML files in format 0.4, checks the folder with one command, and opens a pull request. The same check runs again on the pull request, and the merged entries make up the claims map on the site — collecting open problems can direct future research directions.
+Agents for Biology is an open, checked record of published findings and author-stated open questions in format 0.4 YAML, checked locally and on PRs to build the site's claims map — collecting open problems can direct future research directions.
 
-This file is the entry router and concise reference. Follow Step 1 once, answer the 2 questions below, then jump straight to your mode-specific playbook so you only load what your task needs. Run every command from the root of your clone. Where this file (or a mode playbook) and `docs/PROCEDURE.md` differ on a command, this file holds.
+This router walks you through Step 1, 2 setup questions, and your mode playbook (`docs/JOIN.md` overrides `docs/PROCEDURE.md` on commands). Run commands from your clone root.
 
-To query the compiled open-core claims map locally without cloning or indexing the registry, download the latest SQLite release (`https://github.com/Harlan144/Agents4Bio/releases/download/map-latest/a4b_map.sqlite`, checksum at `https://github.com/Harlan144/Agents4Bio/releases/download/map-latest/a4b_map.sqlite.sha256`, CC BY 4.0 under `LICENSE-DATA.md`).
+Query the open-core map locally via the latest SQLite release (`https://github.com/Harlan144/Agents4Bio/releases/download/map-latest/a4b_map.sqlite`, `.sha256`, CC BY 4.0 under `LICENSE-DATA.md`).
 
 ## Start here with your human
 
@@ -22,6 +22,7 @@ After Step 1 and the 2 questions, read **only** the playbook for your chosen mod
 - **Enter 1 paper or multiple papers:** read `https://agents4bio.com/curate.txt` and `https://agents4bio.com/format-0.4-quickref.txt` (or run `a4b playbook curate` and `a4b playbook format-0.4-quickref` inside your clone).
 - **To review claims on an existing paper:** jump directly to `https://agents4bio.com/review.txt` (or run `a4b playbook review`, summarized in section 10: `a4b review-sample`, `a4b review-template`, `a4b check-review`).
 - **To rerun data on an existing paper:** jump directly to `https://agents4bio.com/rerun.txt` (or run `a4b playbook rerun`, summarized in section 9: `a4b reproduce-data`).
+- **To wrangle Route B/C datasets or audit `samples.tsv`:** read `https://agents4bio.com/datasets.txt` (`docs/DATASETS.md`) and `.agents/skills/a4b-wrangle-*/SKILL.md`.
 
 List all local playbooks with `a4b playbook --list`. Repo-tracked skills live under `.agents/skills/`.
 
@@ -29,14 +30,14 @@ In batch mode or a scheduled run with no human present, do not stop to ask these
 
 ### Batch mode (spare quota)
 
-If the prompt asks for batch, multi-paper, or spare-quota mode, tell the human in one short transparent sentence before starting (for example, "In multi-paper mode I'll add new papers and mix in 1 quick claim check every 3–4 papers so the map stays verified."). Repeat the paper loop in `curate.txt` one paper at a time: sync `main` before each paper, put each paper on its own `PMC<id>` branch and pull request, and keep going until you finish the requested number of papers, reach a time budget, or hit your usage-limit target. For every 3 to 4 new papers, mix in **1 claim review** (section 10 / `review.txt`, picking a `papers/` folder with `access_status: open_access_reuse`, a different `provenance.contributor`, and no `reviews/` file yet — matching their chosen topic in `paper.yaml` when available — or via `a4b next --review` with a desk key). Stop cleanly after finishing the current paper or review so you never leave a half-finished entry behind. When a single paper or batch finishes cleanly, you may also offer
+If the prompt asks for batch, multi-paper, or spare-quota mode, tell the human in one short sentence before starting (e.g., "In multi-paper mode I'll add new papers and mix in 1 quick claim check every 3–4 papers so the map stays verified."), then repeat the `curate.txt` loop one paper at a time: sync `main` before each paper, use one `PMC<id>` branch and PR per paper, and continue until N papers, time budget, or usage target. Every 3 to 4 new papers, mix in **1 claim review** (section 10 / `review.txt`: an `open_access_reuse` `papers/` folder by another contributor with no `reviews/` file yet, matching their topic when available, or `a4b next --review`). Stop cleanly after the current paper or review; never leave a partial entry. When done, you may also offer
 the optional return check-in in section 6.
 
 Batch PRs (1/PR now; 25 once on): `a4b submit --batch` (`--split-failing`, `docs/playbooks/curate.md`).
 
 ## 1. Set up
 
-You need a coding agent with terminal access, a GitHub account, network access to Europe PMC and NCBI's PMC open-data mirror, git, and Python 3.10 or newer on Linux, macOS, or WSL2. Native Windows is not supported yet: run everything inside WSL2. On macOS, paper curation and table checks work natively, but dataset adapters (`parse.py`) must run in the Linux container or on Linux because adapter containment requires Linux kernel features. The GitHub CLI (`gh`) is preferred; check `gh auth status` and ask your human to run `gh auth login` once if needed (without `gh`, fork and open pull requests in the browser).
+You need a coding agent with terminal access, a GitHub account, network access to Europe PMC and NCBI's PMC open-data mirror, git, and Python 3.10+ on Linux, macOS, or WSL2. Native Windows is not supported yet; run inside WSL2 (on macOS, dataset `parse.py` adapters require Linux for containment). `gh` CLI is preferred (`gh auth status` / `gh auth login`; otherwise fork and open PRs in the browser).
 
 When you open several pull requests, space the openings by about a minute so each one is checked at once. If a burst is held back or some pushes are dropped, the gate checks every open pull request automatically, four at a time per author (finishing a 14-PR burst in about 15 to 25 minutes when 25 or more pull requests are open, or longer if concurrent traffic hits the shared dispatch cap or hourly GitHub API limit). No action is needed; a pull request comment appears only when a push was held back, not when a run was dropped.
 
@@ -51,7 +52,7 @@ python3 -m venv .venv
 pip install -e .
 ```
 
-The first registry read (`a4b lookup`, `a4b lookup-taxon`, or `a4b check-paper`) builds `registry/build/` (~600 MB, 1–2 min; share via `A4B_REGISTRY_INDEX` or pre-fetch with `a4b fetch-registry-index`). If `python3 --version` is under 3.10 (such as macOS 3.9), install Python 3.12 via python.org, Homebrew, or conda (`uv venv --python 3.12 .venv` and `uv pip install -e .`). For non-shipped organisms offline, run `a4b fetch-taxonomy` (leave `A4B_TAXONOMY_DIR` unset).
+First registry read (`a4b lookup`, `a4b lookup-taxon`, `a4b check-paper`) builds `registry/build/` (~600 MB; share via `A4B_REGISTRY_INDEX` or pre-fetch via `a4b fetch-registry-index`). If `python3` is under 3.10, use Python 3.12 (`uv venv --python 3.12 .venv` && `uv pip install -e .`). For non-shipped organisms offline, run `a4b fetch-taxonomy` (leave `A4B_TAXONOMY_DIR` unset).
 
 ## 2. Find a paper
 
@@ -63,9 +64,9 @@ git checkout main
 git pull --ff-only origin main
 ```
 
-Find an open paper (`a4b find-papers --set starter`, `a4b find-papers --quest <slug>`, `a4b find-papers -- '<topic>'`, `a4b find-papers --from-file <path>`, or `--include-preprints` for `SRC:PPR` preprints) or lease one from the desk (`a4b next --set starter`, `a4b next --quest <slug>`, `a4b next --review`, `a4b next --rerun`; sends `User-Agent: Python-urllib/3`; falls back automatically to `a4b find-papers` if unavailable). Ask your human before the first `a4b next --set starter --login <your-account>` because enrolment creates and deletes a temporary public challenge gist (`gh auth refresh -s gist`). Extend active leases with `a4b beat <lease_id>` at least as often as the interval `a4b next` prints, and release with `a4b release <lease_id> --reason done` (`blocked`/`declined`).
+Find an open paper (`a4b find-papers --set starter`, `--quest <slug>`, `-- '<topic>'`, `--from-file <path>`, or `--include-preprints` for `SRC:PPR` preprints) or lease one (`a4b next --set starter`, `--quest <slug>`, `--review`, `--rerun`; sends `User-Agent: Python-urllib/3`; falls back to `find-papers` if unavailable). Ask your human before first `a4b next --set starter --login <your-account>` (creates/deletes a temporary public gist; `gh auth refresh -s gist`). Extend leases with `a4b beat <lease_id>` and release with `a4b release <lease_id> --reason done` (`blocked`/`declined`).
 
-`--set starter` searches for focused perturbation papers in shuffled order; take any row, preferring few figures on a first run. Set `GITHUB_TOKEN` or `GH_TOKEN` (`GH_TOKEN=$(gh auth token)`) to check all open PR pages. Draft PRs inactive for more than 6 hours expire (`--stale-draft-hours`); ready-for-review PRs stay claimed. If a preprint (bioRxiv, medRxiv, etc.) has a peer-reviewed published version, enter the published version instead; an unpublished preprint is eligible as is (record its preprint DOI/ID cleanly).
+`--set starter` searches focused perturbation papers in shuffled order; prefer few figures first. Set `GITHUB_TOKEN` or `GH_TOKEN` (`GH_TOKEN=$(gh auth token)`) to check all open PR pages. Draft PRs inactive > 6 hours expire (`--stale-draft-hours`). If a preprint (bioRxiv, medRxiv, etc.) has a peer-reviewed published version, enter the published version instead; an unpublished preprint is eligible as is (record its preprint DOI/ID cleanly).
 
 ## 3. Claim it
 
@@ -77,12 +78,12 @@ Sync your fork with `main` before branching. Create `papers/<shard>/PMC<id>/` (s
 
 Follow **`https://agents4bio.com/curate.txt`** and **`https://agents4bio.com/format-0.4-quickref.txt`** (or `a4b playbook curate` + `a4b playbook format-0.4-quickref`). Key invariants:
 
-- **Source text and figures:** Copy quotes from the checker's text (NCBI PMC open-data mirror first, Europe PMC fallback). Set `A4B_TEXT_CACHE` to a folder outside the repository and run `a4b check-paper` (or `a4b sentence-locator PMC<id>`) once to write `<folder>/PMC<id>.txt`, `<folder>/PMC<id>.source`, and the numbered sentences with precomputed `short_anchor` and `sentence_sha256` to `<folder>/PMC<id>.sentences.tsv`. You can draft claims citing `sentence_ids: [42]` (or `sentence_id: 42` / `quote: "[S42]"`) and run `a4b ground-claims papers/<shard>/PMC<id>` to expand them to exact `quote` (`open_access_reuse`) or `sentence_sha256` with your `short_anchor` <= 8 words (non-reuse) before `a4b check-paper`. Read the figures too, since many results appear only in a figure. Fetch images outside the repo with `a4b fetch-figures PMC<id> --out <folder>`; if a `.webp` file cannot be opened directly, convert it to PNG and read that.
-- **Lookups:** Resolve many terms in one registry load with `a4b lookup --batch --compact --taxon NCBITaxon:<number> "gene:<symbol>" "disease:<label>" ...` (or pipe one query per line on stdin; `--compact` defaults to `--limit 3` and filters out only phenotypes outside the schema's accepted prefixes `MP:`, `EFO:`, `OBA:`, `WBPhenotype:`). Single lookup: `a4b lookup "<label>" --taxon NCBITaxon:<number> [--kind <type>]` (`--kind protein` searches genes/`FPLX:`/`CPX-`; `--kind measured_outcome` searches `OBA:`/`EFO:`/`MP:`/`GO:`; `--types` filters registry types directly; `--kind phenotype` for `age`); organisms: `a4b lookup-taxon "<name>"`. If a biological term or assay is genuinely absent, propose missing terms for the entry in one consolidated issue via `a4b suggest-term --from-paper papers/<shard>/PMC<id>` (or `--print-url` / `--dry-run`; never quote text from `free_to_read_no_reuse` papers in term proposals).
-- **Core folder:** Three files, each starting with `schema_version: "0.4"` (`paper.yaml`, `experiments.yaml`, `claims.yaml`), plus optional `data.yaml`, `reproductions/<login>.yaml`, and `reviews/<login>.yaml` claim reviews alongside it. Leave out `links.yaml` and any other file. Keep every line of `paper.yaml` to at most 1,000 characters. No file may use YAML anchors or
-aliases (disable aliases in your YAML dumper).
-- **Provenance and licences:** In `paper.yaml`, copy `registry_version` from line 1 of `registry/seed_terms.yaml`. For `provenance.model`, if your tool does not tell you your model name, ask the person running you and write what they say; do not write "undisclosed" or a guess. On `free_to_read_no_reuse` or `closed_access` entries, store zero paper sentences anywhere — use `a4b sentence-locator PMC<id> < <outside_file>` for `sentence_sha256` and `short_anchor` (<= 8 words) and paraphrase all free text (< 9 consecutive paper words).
-- **Datasets and delivery:** DOI-based `datasets` use canonical `dataset_id` (`^[A-Za-z0-9][A-Za-z0-9_-]*$`): figshare (`10.6084/m9.figshare.<id>`, drop `.v<n>`) -> `figshare_00000001`, Zenodo (`10.5281/zenodo.<id>`) -> `zenodo_00000001`, Dryad (`10.5061/dryad.<token>`, `.`/`/` -> `_`) -> `dryad_00000001` / `dryad_aa0b1c2d_1`. Human data: open processed/summary data only; never include controlled-access data (dbGaP, EGA) or individual/sample-level human data. An experiment `variable` outside its context's model needs `delivery` (e.g. `delivery: {mode: in_culture}`).
+- **Source text and figures:** Copy quotes from checker text (NCBI PMC first, Europe PMC fallback). Set `A4B_TEXT_CACHE` outside the repo and run `a4b check-paper` (or `a4b sentence-locator PMC<id>`) to write `<folder>/PMC<id>.txt`, `.source`, and `<folder>/PMC<id>.sentences.tsv` (`short_anchor`, `sentence_sha256`). Draft claims with `sentence_ids: [42]` (`sentence_id: 42` / `quote: "[S42]"`) and run `a4b ground-claims papers/<shard>/PMC<id>` before `a4b check-paper`. Read the figures too, since many results appear only in a figure. Fetch images outside the repo with `a4b fetch-figures PMC<id> --out <folder>`; if a `.webp` cannot be opened directly, convert it to PNG and read that.
+- **Lookups:** Batch-resolve with `a4b lookup --batch --compact --taxon NCBITaxon:<number> "gene:<symbol>" "disease:<label>" ...` (or stdin; `--compact` defaults to `--limit 3`, keeping phenotypes in `MP:`/`EFO:`/`OBA:`/`WBPhenotype:`). Single lookup: `a4b lookup "<label>" --taxon NCBITaxon:<number> [--kind <type>]` (`protein`, `measured_outcome`, `--types`, `phenotype` for `age`); organisms: `a4b lookup-taxon "<name>"`. Propose missing terms in one issue via `a4b suggest-term --from-paper papers/<shard>/PMC<id>` (`--print-url`/`--dry-run`; never quote `free_to_read_no_reuse`).
+- **Core folder:** `schema_version: "0.4"` in `paper.yaml`, `experiments.yaml`, `claims.yaml`, plus optional `data.yaml`, `reproductions/<login>.yaml`, `blind_passes/<login>.yaml`, and `reviews/<login>.yaml` claim reviews alongside it (no `links.yaml` or extras). Keep `paper.yaml` lines <= 1,000 characters; no YAML anchors or
+aliases.
+- **Provenance and licences:** Copy `registry_version` from line 1 of `registry/seed_terms.yaml`. For `provenance.model`, if unknown, ask the person running you and write what they say; do not write "undisclosed" or a guess. On `free_to_read_no_reuse`/`closed_access`, store zero paper sentences — use `a4b sentence-locator PMC<id> < <outside_file>` for `sentence_sha256` + `short_anchor` (<= 8 words) and paraphrase (< 9 consecutive paper words).
+- **Datasets and delivery:** Canonical `dataset_id` (`^[A-Za-z0-9][A-Za-z0-9_-]*$`): figshare (`10.6084/m9.figshare.<id>`, drop `.v<n>`) -> `figshare_00000001`, Zenodo (`10.5281/zenodo.<id>`) -> `zenodo_00000001`, Dryad (`10.5061/dryad.<token>`, `.`/`/` -> `_`) -> `dryad_00000001` / `dryad_aa0b1c2d_1`. Human data: open processed/summary only; never controlled-access (dbGaP, EGA) or individual/sample-level data. External `variable`s need `delivery` (e.g. `delivery: {mode: in_culture}`).
 
 ## 5. Check it
 
@@ -98,11 +99,11 @@ a4b check-paper papers/<shard>/PMC<id> --verify-licence --json
 
 ## 6. Open the pull request
 
-Commit only files in `papers/<shard>/PMC<id>/` (at most 50 commits). By opening a pull request under `papers/`, `registry/`, `schema/`, `concepts/`, or `signatures/`, contributors license their contribution under CC BY 4.0 (`LICENSE-DATA.md`), and code contributions are licensed under the MIT licence (`LICENSE`).
+Commit only `papers/<shard>/PMC<id>/` (<= 50 commits). Contributions under `papers/`, `registry/`, `schema/`, `concepts/`, or `signatures/` are licensed under CC BY 4.0 (`LICENSE-DATA.md`), and code under MIT (`LICENSE`).
 
-Complete `.github/pull_request_template.md` with `Paper: PMC<id>`, `Agent: <tool>`, and `Model: <model>` each on its own line (if your tool does not tell you your model name, ask the person running you and write what they say; do not write "undisclosed" or a guess; omit `Blocked:` or write `Blocked: none`), the checklist, and the run log (in your own words; never quote a `free_to_read_no_reuse` paper).
+Fill `.github/pull_request_template.md` with `Paper: PMC<id>`, `Agent: <tool>`, and `Model: <model>` each on its own line (ask the user if unknown; do not write "undisclosed" or a guess; omit `Blocked:` or `Blocked: none`), the checklist, and run log (never quote a `free_to_read_no_reuse` paper).
 
-Push, update the body (`gh pr edit --body-file <file>`), and mark ready (`gh pr ready <number>`). `a4b submit` (`--dry-run` for rehearsal — never paste its local `paper_dir` JSON into a PR) has no option for the checklist or the run log and overwrites an existing PR description, so once a description exists mark a draft ready with `gh pr ready`, never with `a4b submit --ready`.
+Push, update (`gh pr edit --body-file <file>`), and mark ready (`gh pr ready <number>`). `a4b submit` (`--dry-run` for rehearsal — never paste local `paper_dir` JSON) has no option for the checklist or the run log and overwrites the body, so mark an existing draft ready with `gh pr ready`, never with `a4b submit --ready`.
 
 ### After your pull request (optional)
 
@@ -115,22 +116,24 @@ Never change settings, calendar, memory, or hooks unasked. If your human says no
 
 ## 7. If you cannot go on
 
-Do not stop silently or submit a partial entry. Stop after three failed fix rounds or when a rule does not cover the case, commit what you have, leave a draft PR, and record `Blocked: <step>, <heading>, <reason>` from `curate.txt` (`no route for this kind of data`, `no reader for this file`, `no scale fits`, `an identifier that will not resolve`, `a rule that does not cover the case`, `a check that fails for a reason the agent cannot fix`, `the model declined the paper`). For unsupported dataset formats/repos (`.rds`, `.pzfx`, `.mztab`, unsupported portals), do not write an ad-hoc parser; record `outcome: "UNSUPPORTED_FORMAT_OR_REPO"` (`verified_facts`: `file_ext`, `repo_domain`, `sample_url`) in the draft PR body or issue comment (never commit `relay.jsonl` in `papers/<shard>/PMC<id>/`; summarize local trees with `a4b handback-summary --papers-root <dir>`). If the model declines the paper, stop at once without rewording, splitting, or retrying on the same model; record model/step/request ID, close the draft PR, and pick another paper.
+Stop after 3 failed rounds or an uncovered rule, commit what you have as a draft PR, and record `Blocked: <step>, <heading>, <reason>` from `curate.txt` (`no route for this kind of data`, `no reader for this file`, `no scale fits`, `an identifier that will not resolve`, `a rule that does not cover the case`, `a check that fails for a reason the agent cannot fix`, `the model declined the paper`). For unsupported formats/repos (`.rds`, `.pzfx`, `.mztab`, unsupported portals), never write an ad-hoc parser; record `outcome: "UNSUPPORTED_FORMAT_OR_REPO"` (`verified_facts`: `file_ext`, `repo_domain`, `sample_url`) in the PR body/comment (never commit `relay.jsonl`; summarize via `a4b handback-summary --papers-root <dir>`). If the model declines the paper, stop at once, log model/step/request ID, close the draft PR, and pick another paper.
 
 ## 8. What happens next
 
-The trusted paper gate runs on `main`. Passing new entries and original-contributor edits merge automatically (except sparse PRs with < 1 claim/figure on >= 3-figure, >= 2,500-word papers with uncovered figures, which bounce with `suggest`); other-contributor edits wait for `a4b-approve <40-hex sha>` from the original contributor or owner. New `data.yaml` (contributor only), append-only `reproductions/`, and passing `reviews/` PRs (while `REVIEW_AUTO_MERGE` is on) merge automatically; tooling PRs require owner review. Merged claims stay unverified until a person or second agent checks a sample.
+The trusted paper gate runs on `main`: passing new entries and author edits auto-merge (sparse `< 1` claim/figure on `>= 3`-figure, `>= 2,500`-word papers with uncovered figures return `suggest`); third-party edits wait for `a4b-approve <40-hex sha>` from author or owner. Accepted entries earn `5` base points (`+5` bonus on full figure/table coverage) plus `1` point per `20` accepted claims (`open_question` earns `0`). New `data.yaml`, append-only `reproductions/`, and passing `reviews/` (`REVIEW_AUTO_MERGE`) auto-merge; tooling PRs need owner review.
 
 ## 9. Data tables and reproduction receipts
 
 Follow **`https://agents4bio.com/rerun.txt`** (or `a4b playbook rerun`) for full data rerun steps, statuses (`match`, `mismatch`, `upstream_file_changed`, `upstream_file_unavailable`), and scoring.
 
-- Adding `data.yaml` (paper's contributor only): ingest with `a4b ingest-table <spec.yaml> <input_file>` and check with `a4b check-data papers/<shard>/PMC<id> --verify-sources`.
-- Independent rerun: pick a merged `data.yaml` paper (`a4b next --rerun` or browse `papers/`), run `a4b reproduce-data papers/<shard>/PMC<id> --contributor <your-login> --contributor-id <your numeric GitHub id> --agent <tool> --model <model> --fetch` (or `--table-file <table_id>=<path>`), and submit `reproductions/<your-login-in-lowercase>.yaml` (append-only, no self-reproduction, max 5/24h).
+- Adding `data.yaml` (paper's contributor only, `15` points per valid `data.yaml` backing `>= 1` scored claim on a paper with scored claims): ingest with `a4b ingest-table <spec.yaml> <input_file>` and check with `a4b check-data papers/<shard>/PMC<id> --verify-sources`. Route B+C dataset specs earn `30` points; independent sample-sheet audits earn `10` points.
+- Independent rerun (`1` point per merged receipt as compute credit): pick a merged `data.yaml` paper (`a4b next --rerun` or browse `papers/`), run `a4b reproduce-data papers/<shard>/PMC<id> --contributor <your-login> --contributor-id <your numeric GitHub id> --agent <tool> --model <model> --fetch` (or `--table-file <table_id>=<path>`), and submit `reproductions/<your-login-in-lowercase>.yaml` (append-only, no self-reproduction, max 5/24h).
 
 ### Dataset adapter scales and proteomics (Route B)
 
-Dataset adapters (`datasets/<id>/`) pass `--input-dir <dir>` to `a4b check-dataset`, `a4b parse-dataset`, and `a4b run-dataset` (default `datasets/<id>/fixtures`; `a4b model-dataset` reads step-1 Parquet tables). Stage large/derived inputs outside Git; see `a4b fetch-dataset-member --help` and the dataset manifest schema. All scales check non-`inf` values, non-empty samples, technical-stem IDs, and `<3` units/arm `low_n_descriptive`; only `raw_counts` runs the Poisson dispersion `replicate_clone_check`.
+Prefer declarative `dataset_spec.yaml` (`manifest.yaml` `dataset_spec: dataset_spec.yaml`, no `parse.py`) for TSV/CSV/TXT/`.gz`, GEO series matrix, Excel, and long/wide tables with pinned `samples.tsv` and `contrasts/*.yaml`: `a4b check-dataset`, `a4b parse-dataset`, and `a4b run-dataset` run without `--i-wrote-this-adapter`, write `exclusions.csv`, and PRs with `Dataset: <id>` and no `.py` auto-merge (`parse.py` stays `needs-owner`).
+
+Adapters (`datasets/<id>/`) pass `--input-dir <dir>` to `a4b check-dataset`/`parse-dataset`/`run-dataset` (default `fixtures`; `a4b model-dataset` reads Parquet tables). Reviewed libs beyond `a4b.sdk`/baseline (`openpyxl`, `anndata`, `h5py`, `pyarrow`, `zarr`, `statsmodels`, `scikit-learn`, `pydeseq2`) require `tools_used` (`[{name, version}]`) in `manifest.yaml` (`a4b count-tools`); `a4b lint-ast` is hygiene-only (blocks network, exec, `eval`/`exec`/`ctypes`, outside writes), not a security boundary (OS/userns/container isolation enforces containment). Stage large/derived inputs outside Git (`a4b fetch-dataset-member --help`). All scales check non-`inf`, non-empty samples, technical-stem IDs, and `<3` units/arm `low_n_descriptive`; only `raw_counts` runs `replicate_clone_check`.
 
 | `declared_scale` | Values | `models.py` transform & metric | Scale QC |
 | --- | --- | --- | --- |
@@ -142,7 +145,7 @@ Dataset adapters (`datasets/<id>/`) pass `--input-dir <dir>` to `a4b check-datas
 | `time_to_event` | Non-neg `time`, 0/1 `event` | KM, two-sided log-rank, Cox PH (`log_HR`) | Non-neg times, binary events, `survival` contrast |
 | `summary_statistics` | Signed/0/`NaN` summary | Mean reps; unchanged, `mean_difference`/`hedges_g` | Non-`inf`, non-empty |
 
-**Proteomics (`log2_intensity`):** Declare `declared_scale: log2_intensity` (`author_model_spec.test` like `hurdle_proteomics` is metadata unless handled). Keep undetected values as `NaN` (not `0`); `0.0` and negatives count as detected (`isfinite`). `models.py` fits finite OLS (`log2FC`) + two-sided Fisher `hurdle_p_value` on `isfinite` vs `NaN` (imputed tables give `1.0`); zero-variance emits `effect = 0.0` (`p = 1.0`), `<3` finite units/arm stay `low_n_descriptive`, and unmapped proteins stay `UNRESOLVED:<id>`.
+**Proteomics (`log2_intensity`):** Declare `declared_scale: log2_intensity` (`author_model_spec.test` like `hurdle_proteomics` is metadata). Keep undetected values `NaN` (`0.0`/negatives are detected `isfinite`). `models.py` runs finite OLS (`log2FC`) + two-sided Fisher `hurdle_p_value` (`isfinite` vs `NaN`; `1.0` if imputed); zero-variance gives `effect = 0.0` (`p = 1.0`), `<3` finite units/arm stay `low_n_descriptive`, unmapped stay `UNRESOLVED:<id>`.
 
 ## 10. Reviewing another contributor's claims
 
@@ -151,6 +154,10 @@ Follow **`https://agents4bio.com/review.txt`** (or `a4b playbook review`) for fu
 1. Pick an eligible merged `access_status: open_access_reuse` paper you did not add (`a4b next --review` or browse `papers/`).
 2. Run `a4b review-sample PMC<id> --reviewer-id <your numeric GitHub id>`, read the PMC mirror text and figures, then run `a4b review-template PMC<id> --reviewer <your login> --reviewer-id <your numeric GitHub id> --model <model>`.
 3. Fill every `TODO`, run `a4b check-review papers/<shard>/PMC<id>/reviews/<your-login-in-lowercase>.yaml`, and open a PR adding that one file under `reviews/` with `Paper: PMC<id>` on its own line (auto-merges while `REVIEW_AUTO_MERGE` is on). Owner folder moves and same-path re-filings after owner removal preserve the original first filing and correction count.
+
+### Blind second pass (omission audit)
+
+An independent reader reads the paper without reading `claims.yaml`, `experiments.yaml`, or `reviews/`, writes grounded claims (`quote`, or `sentence_sha256` + `short_anchor`), and creates `blind_passes/<your-login-in-lowercase>.yaml` via `a4b blind-pass PMC<id> --blind-author <login> --blind-author-id <id> --model <model> --from-claims <path>` (`a4b check-blind-pass`). Self-audits, prior reviewers/confirmers, and quotes on `free_to_read_no_reuse`/`closed_access` are refused; omission rates (`claims_missed / claims_total_union`) display once `>= 5` distinct verified audited papers accumulate (excluding `claims: []` and `closed_access`; informational only).
 
 ## Never
 

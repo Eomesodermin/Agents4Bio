@@ -41,7 +41,19 @@ from a4b.paper_text import (
     fetch_open_access_text,
 )
 from a4b.registry import CURATED_SYNONYM_BLOCKLIST, Registry, find_repo_root, is_plant_taxon
-from a4b.submit import validate_paper_id, validate_repo
+
+
+def _validate_paper_id(value: Any) -> str:
+    from a4b.submit import validate_paper_id
+
+    return validate_paper_id(value)
+
+
+def _validate_repo(value: Any) -> str:
+    from a4b.submit import validate_repo
+
+    return validate_repo(value)
+
 
 USER_AGENT = catalogue.USER_AGENT
 GITHUB_API = "https://api.github.com"
@@ -165,7 +177,8 @@ _PMCID_RE = re.compile(r"\b(PMC[0-9]{1,12})\b")
 _TOKEN_RE = re.compile(r"^[!-~]+$")
 _EXPLICIT_SECRET_RE = re.compile(
     r"(?:"
-    r"(?i:\bbearer\s+\S+|(?:gh[pousr]_|github_pat_|sk-|xox[baprs]-)[A-Za-z0-9_-]{6,})"
+    r"(?i:\bbearer\s+\S+|(?<![A-Za-z0-9])(?:gh[pousr]_|github_pat_|xox[baprs]-)[A-Za-z0-9_-]{6,})"
+    r"|(?<![A-Za-z0-9])sk-[A-Za-z0-9_-]{16,}"
     r"|\beyJ[A-Za-z0-9_-]{4,}\.eyJ[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]{4,}\b"
     r"|\b(?:AKIA|ASIA|AROA|AIDA|ANPA|ANVA|APKA)[A-Z0-9]{16}\b"
     r")"
@@ -979,7 +992,7 @@ def validate_and_build_item(
         if isinstance(raw_val, str) and raw_val:
             assert_no_leaks(raw_val, field_name, repo_root=repo_root)
 
-    clean_pmcid = validate_paper_id(pmcid)
+    clean_pmcid = _validate_paper_id(pmcid)
     clean_kind = _clean_single_line(kind, "kind", required=True, max_len=100)
     assert clean_kind is not None
     if clean_kind == "other":
@@ -1277,7 +1290,7 @@ def _cache_file_path(repo: str, api_base: str) -> Path | None:
 
 def _invalidate_issue_cache(repo: str, api_base: str | None = None) -> None:
     try:
-        clean_repo = validate_repo(repo)
+        clean_repo = _validate_repo(repo)
     except Exception:
         return
     path = _cache_file_path(clean_repo, api_base or GITHUB_API)
@@ -1337,6 +1350,40 @@ def _write_issue_cache(path: Path | None, issues: list[dict[str, Any]]) -> None:
         return
 
 
+_MAX_METADATA_JSON_CHARS = 65_536
+_MAX_METADATA_JSON_DEPTH = 256
+
+
+def _safe_parse_metadata_json(raw: str) -> Any:
+    if len(raw) > _MAX_METADATA_JSON_CHARS:
+        return []
+    depth = 0
+    in_str = False
+    esc = False
+    for ch in raw:
+        if esc:
+            esc = False
+            continue
+        if in_str:
+            if ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch in "[{":
+            depth += 1
+            if depth > _MAX_METADATA_JSON_DEPTH:
+                return []
+        elif ch in "]}" and depth > 0:
+            depth -= 1
+    try:
+        return json.loads(raw)
+    except (ValueError, RecursionError):
+        return []
+
+
 def parse_issue_metadata(issue: dict[str, Any]) -> dict[str, Any]:
     """Extract normalized dedup keys, pmcid, state, author, and labels from a GitHub issue payload."""
     number = int(issue.get("number") or 0)
@@ -1371,19 +1418,13 @@ def parse_issue_metadata(issue: dict[str, Any]) -> dict[str, Any]:
             if k_low == "pmcid" and not pmcids and re.fullmatch(r"PMC[0-9]{1,12}", v_str):
                 pmcids.add(v_str)
             elif k_low == "keys":
-                try:
-                    parsed = json.loads(v_str)
-                except ValueError:
-                    parsed = []
+                parsed = _safe_parse_metadata_json(v_str)
                 if isinstance(parsed, list):
                     for key in parsed:
                         if isinstance(key, str) and key.strip():
                             meta_keys.append(key.strip().casefold())
             elif k_low == "items":
-                try:
-                    parsed_items = json.loads(v_str)
-                except ValueError:
-                    parsed_items = []
+                parsed_items = _safe_parse_metadata_json(v_str)
                 if isinstance(parsed_items, list):
                     for item in parsed_items:
                         if not isinstance(item, dict):
@@ -1485,7 +1526,7 @@ def _fetch_term_proposal_issues(
     use_cache: bool = True,
 ) -> tuple[list[dict[str, Any]], bool]:
     """Fetch open + closed `term-proposal` issues; returns (parsed_issues, from_cache)."""
-    clean_repo = validate_repo(repo)
+    clean_repo = _validate_repo(repo)
     cache_path = _cache_file_path(clean_repo, GITHUB_API) if use_cache else None
     cached = _read_issue_cache(cache_path)
     if cached is not None:
@@ -1591,7 +1632,7 @@ def _issue_has_pmcid_sighting(repo: str, issue: dict[str, Any], pmcid: str) -> b
         return True
     if issue["number"] <= 0:
         return False
-    clean_repo = validate_repo(repo)
+    clean_repo = _validate_repo(repo)
     for page in range(1, MAX_ISSUE_PAGES + 1):
         url = f"{GITHUB_API}/repos/{clean_repo}/issues/{issue['number']}/comments?per_page=100&page={page}"
         payload = _http_get_json(url)
@@ -1617,7 +1658,7 @@ def _post_sighting_comment(repo: str, issue: dict[str, Any], pmcid: str) -> bool
         "issue",
         "comment",
         "--repo",
-        validate_repo(repo),
+        _validate_repo(repo),
         "--body",
         comment_body,
         "--",
@@ -1798,7 +1839,7 @@ def render_issue_body(
 
 
 def build_prefilled_issue_url(repo: str, title: str, body: str) -> str:
-    clean_repo = validate_repo(repo)
+    clean_repo = _validate_repo(repo)
     params = urllib.parse.urlencode({
         "template": "term_proposal.yml",
         "labels": PROPOSAL_LABEL,
@@ -1834,7 +1875,7 @@ def extract_unresolved_from_paper(paper_dir: Path) -> tuple[str, str, list[dict[
     if paper_dir.is_symlink() or not paper_dir.is_dir():
         raise TermProposalError(f"paper directory {paper_dir.name} must be an existing directory, not a symlink")
     paper_doc = _read_yaml_no_alias(paper_dir / "paper.yaml")
-    pmcid = validate_paper_id(paper_doc.get("pmcid") or paper_doc.get("paper_id"))
+    pmcid = _validate_paper_id(paper_doc.get("pmcid") or paper_doc.get("paper_id"))
     access_status = _resolve_access_status(pmcid, paper_dir=paper_dir)
     exp_doc = _read_yaml_no_alias(paper_dir / "experiments.yaml")
     claims_doc = _read_yaml_no_alias(paper_dir / "claims.yaml")
@@ -1978,7 +2019,7 @@ def _submit_or_preview(
         }
 
     proc = _run_gh(
-        ["issue", "create", "--repo", validate_repo(repo), "--title", title, "--body-file", "-", "--label", PROPOSAL_LABEL],
+        ["issue", "create", "--repo", _validate_repo(repo), "--title", title, "--body-file", "-", "--label", PROPOSAL_LABEL],
         input_text=body,
     )
     if proc.returncode != 0:
@@ -2076,7 +2117,7 @@ def suggest_term(
     verify_source: bool | None = None,
 ) -> dict[str, Any]:
     """Validate, deduplicate, and create (or preview) a single or consolidated `term-proposal` GitHub issue."""
-    clean_repo = validate_repo(repo)
+    clean_repo = _validate_repo(repo)
     resolved_root = repo_root
     if resolved_root is None:
         try:
@@ -2106,7 +2147,7 @@ def suggest_term(
 
         if not pmcid or not kind or not label:
             raise TermProposalError("single-term mode requires --pmcid, --kind, and --label (or pass --from-paper)", exit_code=2)
-        clean_pmcid = validate_paper_id(pmcid)
+        clean_pmcid = _validate_paper_id(pmcid)
         resolved_access = _resolve_access_status(
             clean_pmcid,
             explicit_access_status=access_status,

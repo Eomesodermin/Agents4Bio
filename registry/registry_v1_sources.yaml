@@ -2477,3 +2477,15 @@ mondo_exact_synonyms:
   dropped_types:
   - AMBIGUOUS
   - NON_HUMAN
+viridiplantae_taxa:
+  file: viridiplantae_taxa.tsv.gz
+  sha256: 9391662e3e963a2cec1aec30fe3128cde3c3356253e1bc6781853eb6150210bb
+  bytes: 189505
+  ranges: 37956
+  taxa: 460810
+  active_taxa: 445900
+  merged_taxa: 14910
+  root_taxon: NCBITaxon:33090
+  builder: scripts/build_viridiplantae_taxa.py
+  source: ncbi_taxonomy
+  source_sha256: 1efbd2880906ec84aa120f803b381be4dbd310ffffaa6935c63f9d4e80df5d53

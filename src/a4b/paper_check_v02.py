@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import errno
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -30,6 +31,7 @@ import yaml
 
 from a4b._common import read_regular_file
 from a4b.charset import ESCAPED_WHITESPACE, is_forbidden_char
+from a4b.blind_pass import BLIND_PASSES_DIRNAME, MAX_BLIND_PASS_YAML_BYTES, blind_pass_is_current, check_blind_pass
 from a4b.completeness import check_completeness
 from a4b.confirmations import MAX_CONFIRMATION_YAML_BYTES, entry_confirmation_verdicts
 from a4b.grounding import (
@@ -55,6 +57,7 @@ from a4b.schema_v02 import (
 )
 from a4b.verification import (
     _SAFE_PAPER_ID_RE,
+    completeness_summary_from_check,
     derive_claim_verification_status,
     machine_statuses_from_check,
     remove_claim_verifications,
@@ -458,6 +461,7 @@ _ANCHOR_PATH = re.compile(
     r"claims\.yaml: \$\.(?:claims\[\d+\]\.locator|discrepancies\[\d+\]\.statements\[\d+\])\.short_anchor"
     r"|experiments\.yaml: \$\.models\[\d+\]\.models_disease\[\d+\]\.short_anchor"
     r"|confirmations/[^:]+\.yaml: \$\.confirmations\[\d+\]\.short_anchor"
+    r"|blind_passes/[^:]+\.yaml: \$\.claims\[\d+\]\.locator\.short_anchor"
 )
 _STRUCTURAL_LABEL_PATH = re.compile(
     r"claims\.yaml: \$\.(?:"
@@ -470,6 +474,7 @@ _STRUCTURAL_LABEL_PATH = re.compile(
     r"|datasets\[\d+\]\.repository"
     r")"
     r"|confirmations/[^:]+\.yaml: \$\.confirmations\[\d+\]\.section"
+    r"|blind_passes/[^:]+\.yaml: \$\.claims\[\d+\]\.locator\.(?:section|figure_or_table)"
 )
 
 
@@ -561,6 +566,13 @@ def _anchor_entries(
                 out[f"{rel_name}: $.confirmations[{i}].short_anchor"] = (
                     item.get("sentence_sha256"),
                     item["short_anchor"],
+                )
+        for i, item in enumerate(doc.get("claims") or []):
+            loc = item.get("locator") if isinstance(item, dict) else None
+            if isinstance(loc, dict) and isinstance(loc.get("short_anchor"), str):
+                out[f"{rel_name}: $.claims[{i}].locator.short_anchor"] = (
+                    loc.get("sentence_sha256"),
+                    loc["short_anchor"],
                 )
     return out
 
@@ -1011,7 +1023,9 @@ def check_entry(
             for problem in _copied_text_problems(entry, text):
                 error("QUOTE", problem)
         try:
-            out["completeness"] = check_completeness(entry, text)
+            comp_raw = check_completeness(entry, text)
+            completeness_summary_from_check(comp_raw)
+            out["completeness"] = comp_raw
         except Exception as exc:
             print(
                 f"warning: completeness check failed unexpectedly ({type(exc).__name__})",
@@ -1047,6 +1061,67 @@ def check_entry(
                 for problem in _copied_text_problems(entry, text, extra_docs=conf_extra_docs):
                     if "confirmations/" in problem:
                         error("QUOTE", problem)
+    bp_dir = entry_dir / BLIND_PASSES_DIRNAME
+    bp_errors: list[str] = []
+    stale_blind_passes: list[dict[str, str]] = []
+    bp_verifications: dict[str, dict[str, Any]] = {}
+    if bp_dir.is_symlink():
+        bp_errors.append(f"{bp_dir}: blind_passes directory must not be a symbolic link")
+    elif bp_dir.exists() and not bp_dir.is_dir():
+        bp_errors.append(f"{bp_dir}: blind_passes must be a directory")
+    elif bp_dir.is_dir():
+        bp_extra_docs: dict[str, Any] = {}
+        try:
+            claims_raw = read_regular_file(entry_dir / "claims.yaml", max_bytes=MAX_ENTRY_FILE_BYTES)
+        except (OSError, ValueError):
+            claims_raw = b""
+        for bpath in sorted(bp_dir.iterdir()):
+            if bpath.is_symlink():
+                bp_errors.append(f"{BLIND_PASSES_DIRNAME}/{bpath.name}: must not be a symbolic link")
+                continue
+            if not bpath.is_file() or bpath.suffix != ".yaml":
+                bp_errors.append(f"{BLIND_PASSES_DIRNAME}/{bpath.name}: must be a regular .yaml file")
+                continue
+            raw_bp: bytes | None = None
+            bp_doc: Any = None
+            try:
+                raw_bp = read_regular_file(bpath, max_bytes=MAX_BLIND_PASS_YAML_BYTES)
+                bp_doc = yaml.load(raw_bp.decode("utf-8"), Loader=_NoAliasLoader)
+            except (OSError, ValueError, UnicodeDecodeError, yaml.YAMLError, RecursionError):
+                raw_bp = None
+                bp_doc = None
+            if bp_doc is not None and text is not None and entry["paper"]["access_status"] != OPEN_ACCESS:
+                bp_extra_docs[f"{BLIND_PASSES_DIRNAME}/{bpath.name}"] = bp_doc
+            probs = check_blind_pass(
+                entry_dir,
+                bpath,
+                verify_grounding=(text is not None),
+                paper_text=text,
+            )
+            is_fresh = isinstance(bp_doc, dict) and bool(claims_raw) and blind_pass_is_current(bp_doc, claims_raw)
+            if probs and isinstance(bp_doc, dict) and claims_raw and not is_fresh:
+                filtered = [p for p in probs if "claims_content_sha256 does not match" not in p]
+                if len(filtered) < len(probs):
+                    stale_blind_passes.append({
+                        "file": f"{BLIND_PASSES_DIRNAME}/{bpath.name}",
+                        "reason": "claims_content_sha256 does not match the content of claims.yaml",
+                    })
+                probs = filtered
+            if probs:
+                bp_errors.extend(f"{BLIND_PASSES_DIRNAME}/{bpath.name}: {p}" for p in probs)
+            elif text is not None and is_fresh and raw_bp is not None:
+                bp_verifications[bpath.name] = {
+                    "sha256": hashlib.sha256(raw_bp).hexdigest(),
+                    "grounding_verified": True,
+                }
+        if bp_extra_docs and text is not None and entry["paper"]["access_status"] != OPEN_ACCESS:
+            for problem in _copied_text_problems(entry, text, extra_docs=bp_extra_docs):
+                if f"{BLIND_PASSES_DIRNAME}/" in problem:
+                    error("QUOTE", problem)
+    if stale_blind_passes:
+        out["stale_blind_passes"] = stale_blind_passes
+    for bp_err in bp_errors:
+        error("BLIND_PASS", bp_err)
     if out["errors"]:
         pass
     elif text is None:
@@ -1080,6 +1155,8 @@ def check_entry(
                 text_source=out["text_source"],
                 paper_source=out["paper_source"],
                 identity=out["identity"],
+                completeness=out.get("completeness"),
+                blind_pass_verifications=bp_verifications or None,
             )
         elif (out["result"] == "refused" and out["text_source"] != "file") or (
             entry["paper"]["access_status"] == CLOSED_ACCESS and text_file is None
@@ -1142,12 +1219,20 @@ def print_sentence_hash() -> int:
     return 0
 
 
-def _say(line: str) -> None:
-    encoding = sys.stdout.encoding or "utf-8"
-    print(line.encode(encoding, "backslashreplace").decode(encoding))
+def _say(line: str, *, file: Any = None) -> None:
+    stream = sys.stdout if file is None else file
+    encoding = getattr(stream, "encoding", None) or "utf-8"
+    print(line.encode(encoding, "backslashreplace").decode(encoding), file=stream)
 
 
-def _print_result(out: dict[str, Any], as_json: bool) -> None:
+def _print_result(out: dict[str, Any], as_json: bool, *, entry_dir: Path | None = None) -> None:
+    if out.get("unresolved_term_count", 0) > 0 or out.get("unresolved_terms"):
+        paper_arg = str(entry_dir) if entry_dir is not None else "<paper_dir>"
+        _say(
+            f"HINT    {out['unresolved_term_count']} unresolved term(s); if absent from the registry, "
+            f"propose them with: a4b suggest-term --from-paper {paper_arg} (or --print-url / --dry-run)",
+            file=sys.stderr,
+        )
     if as_json:
         print(json.dumps(out, indent=2))
         return
@@ -1159,6 +1244,8 @@ def _print_result(out: dict[str, Any], as_json: bool) -> None:
         _say(f"NOTE    {out['statements_read_from_figure']} discrepancy statement(s) read from a figure, not matched against the paper's text")
     if out.get("sentences_tsv"):
         _say(f"NOTE    sentences TSV cached at {out['sentences_tsv']}")
+    for item in out.get("stale_blind_passes") or []:
+        _say(f"NOTE    stale blind pass {item['file']}: {item['reason']}")
     if out["unverified_count"] and out["result"] == "not checked":
         _say(f"NOTE    {out['unverified_count']} unverified claim(s): {', '.join(out['unverified_claim_ids'])}")
     if out["result"] == "not checked":
@@ -1203,7 +1290,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.json:
             print(json.dumps({"result": "error", "error_type": type(exc).__name__, "message": str(exc)}, indent=2))
         return EXIT["error"]
-    _print_result(out, args.json)
+    _print_result(out, args.json, entry_dir=args.entry_dir)
     return EXIT[out["result"]]
 
 
