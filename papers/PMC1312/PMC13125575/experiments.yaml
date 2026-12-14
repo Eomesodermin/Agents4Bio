@@ -25,7 +25,7 @@ contexts:
     strain_or_population: "BALB/c"
     anatomy: []
     cell_type: [{kind: cell_type, label: natural killer cell, id: "CL:0000623"}]
-    cell_line: {kind: cell_line, label: "4T1"}
+    cell_line: {kind: cell_line, label: "4T1", id: "CVCL_0125"}
     model_system: animal_cell_line
     sex: female
     age_or_stage: "not applicable"
@@ -35,7 +35,7 @@ contexts:
     strain_or_population: "C57BL/6NCrl"
     anatomy: []
     cell_type: [{kind: cell_type, label: natural killer cell, id: "CL:0000623"}]
-    cell_line: {kind: cell_line, label: "B16-F10"}
+    cell_line: {kind: cell_line, label: "B16-F10", id: "CVCL_0159"}
     model_system: animal_cell_line
     sex: female
     age_or_stage: "not applicable"
