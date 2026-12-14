@@ -1,0 +1,172 @@
+schema_version: "0.4"
+paper_id: "PMC13194526"
+claims:
+  - claim_id: PMC13194526.c01
+    subject: {action: treatment, entity: {kind: other, label: "IL-12/15/18 overnight preactivation", description: "overnight culture of human NK cells with IL-12, IL-15 and IL-18 to generate pre-CIML NK cells"}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "CD107a+ NK cell frequency", unit: percent}
+    direction: increase
+    context_id: ctx_sph_crc
+    comparison: {type: two_group, comparator: {label: "control NK cells without prior stimulation"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e01, e02]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 1B", quote: "In contrast, NK cells cultured overnight with IL-12/15/18 (termed as \"pre-CIML NK cells\") showed a significantly higher proportion of CD107a expressing cells even in the absence of tumor targets, and this response was further significantly increased upon co-culture with both A549 and HCT-116 spheroids."}
+  - claim_id: PMC13194526.c02
+    subject: {action: treatment, entity: {kind: other, label: "IL-12/15/18 overnight preactivation", description: "overnight culture of human NK cells with IL-12, IL-15 and IL-18 to generate pre-CIML NK cells"}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "IFN-gamma+ NK cell frequency", unit: percent}
+    direction: increase
+    context_id: ctx_sph_lung
+    comparison: {type: two_group, comparator: {label: "control NK cells without prior stimulation"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e01, e02]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 1B", quote: "Although there was no (HCT-116) or small (A549) increase observed in the proportion of TNF-α+ cells for pre-CIML NK cells, the frequency of IFN-γ+ cells was markedly elevated, and these frequencies were increased upon co-culture with tumor spheroids (Figure 1B)."}
+  - claim_id: PMC13194526.c03
+    subject: {action: treatment, entity: {kind: chemical, label: cetuximab}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "CD107a+, IFN-gamma+ and TNF-alpha+ NK frequencies", unit: percent}
+    direction: increase
+    context_id: ctx_sph_lung
+    comparison: {type: two_group, comparator: {label: "control NK cells without cetuximab"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e01, e02]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 1B", quote: "In control NK cells, cetuximab significantly increased the frequencies of CD107a+, IFN-γ+ and TNF-α+ cells when co-cultured with either A549 or HCT-116 spheroids (Figure 1B)."}
+    notes: "Cetuximab was used at 1 ug/mL to induce antibody-dependent cellular cytotoxicity against EGFR-expressing spheroids."
+  - claim_id: PMC13194526.c04
+    subject: {action: treatment, entity: {kind: other, label: "IL-12/15/18 overnight preactivation", description: "overnight culture of human NK cells with IL-12, IL-15 and IL-18 to generate pre-CIML NK cells"}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "caspase-3/7 activation in tumour spheroids"}
+    direction: increase
+    context_id: ctx_sph_crc
+    comparison: {type: two_group, comparator: {label: "control NK cells without prior stimulation"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e04]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 2A", quote: "Conversely, pre-CIML NK cells exhibited a significantly improved killing capacity against both tumor spheroids."}
+  - claim_id: PMC13194526.c05
+    subject: {action: treatment, entity: {kind: chemical, label: cetuximab}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "pre-CIML NK cell cytotoxicity against spheroids"}
+    direction: increase
+    context_id: ctx_sph_crc
+    comparison: {type: two_group, comparator: {label: "pre-CIML NK cells without cetuximab"}}
+    significance: asserted_without_test
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e04]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 2A", quote: "The addition of cetuximab, further enhanced pre-CIML NK cell-mediated cytotoxicity, and to a lesser extent, increased cytotoxicity of control NK cells only when cultured with HCT-116 spheroids (Figure 2A)."}
+  - claim_id: PMC13194526.c06
+    subject: {action: treatment, entity: {kind: other, label: "IL-12/15/18 overnight preactivation", description: "overnight culture of human NK cells with IL-12, IL-15 and IL-18 before co-culture with HCT-116-Green spheroids"}}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: "NK cell infiltrated area within spheroids"}
+    direction: "null"
+    context_id: ctx_sph_crc
+    comparison: {type: two_group, comparator: {label: "control NK cells without prior stimulation"}}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e05]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 2C", quote: "The overall area of infiltrating NK cells was comparable across conditions (Figure 2C), and represented only a small fraction within the spheroid, suggesting that the Caspase-3/7 signal measured in Figure 2A predominantly reflected apoptosis of tumor cells."}
+  - claim_id: PMC13194526.c07
+    subject: {action: treatment, entity: {kind: other, label: "IL-12/15/18 overnight preactivation", description: "overnight culture of human NK cells with IL-12, IL-15 and IL-18 before co-culture with HCT-116-Green spheroids"}}
+    predicate: decreases
+    object: {kind: measured_outcome, label: "spheroid area and circularity"}
+    direction: decrease
+    context_id: ctx_sph_crc
+    comparison: {type: two_group, comparator: {label: "control NK cells without prior stimulation"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e06]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figures 2B, 2E", quote: "Image-based analyses showed that spheroids co-cultured with pre-CIML NK cells were smaller and exhibited reduced circularity compared to those exposed to control NK cells(Figures 2B, E; online Supplementary Figure 5)."}
+  - claim_id: PMC13194526.c08
+    subject: {action: treatment, entity: {kind: other, label: "IL-12/15/18 overnight preactivation", description: "overnight culture of human NK cells with IL-12, IL-15 and IL-18 before co-culture with patient-derived CRC organoids"}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "CD107a+ NK cell frequency", unit: percent}
+    direction: increase
+    context_id: ctx_org
+    comparison: {type: two_group, comparator: {label: "control NK cells without prior stimulation"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e07]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 3C", quote: "In contrast, pre-CIML NK cells exhibited a higher basal frequency of CD107a+ cells, which was further enhanced upon co-culture with both CRCO1 and CRCO2 organoids."}
+  - claim_id: PMC13194526.c09
+    subject: {action: treatment, entity: {kind: chemical, label: cetuximab}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "CD107a+ and TNF-alpha+ control NK frequencies", unit: percent}
+    direction: increase
+    context_id: ctx_org
+    comparison: {type: two_group, comparator: {label: "control NK cells without cetuximab"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e07]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 3C", quote: "Despite the low expression of EGFR (online Supplementary Figure 3), the addition of cetuximab modestly but significantly increased the frequencies of CD107a+ and TNF-α+ subsets in control NK cells co-cultured with tumor organoids, although the increase was non-significant for IFN-γ+ subsets (Figure 3C)."}
+  - claim_id: PMC13194526.c10
+    subject: {action: treatment, entity: {kind: other, label: "CRC organoid exposure of pre-CIML NK cells", description: "co-culture of IL-12/15/18-preactivated NK cells with patient-derived colorectal cancer organoids"}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "triple-positive polyfunctional NK cell frequency", unit: percent}
+    direction: increase
+    context_id: ctx_org
+    comparison: {type: two_group, comparator: {label: "pre-CIML NK cells cultured without organoids"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e08]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 3E", quote: "However, detailed evaluation of individual functional combinations evidenced a significant increase in the triple-positive (CD107a+TNF-α+IFN-γ+) and CD107a+IFN-γ+ populations (Figure 3E) in pre-CIML NK cells when exposed to both tumor organoids."}
+  - claim_id: PMC13194526.c11
+    subject: {action: treatment, entity: {kind: other, label: "IL-12/15/18 overnight preactivation", description: "overnight culture of human NK cells with IL-12, IL-15 and IL-18 before co-culture with patient-derived CRC organoids"}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "caspase-dependent organoid cell death"}
+    direction: increase
+    context_id: ctx_org
+    comparison: {type: two_group, comparator: {label: "control NK cells without prior stimulation"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e09]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 4A", quote: "Organoids cultured alone exhibited minimal caspase-dependent cell death, whereas co-culture with control NK cells resulted in increased cell death that was further enhanced in the presence of pre-CIML NK cells, which also caused marked disruption of organoid morphology (Figure 4A; online Supplementary Figures 7, 8)."}
+  - claim_id: PMC13194526.c12
+    subject: {action: treatment, entity: {kind: chemical, label: cetuximab}}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: "pre-CIML NK cytotoxicity against CRC organoids"}
+    direction: "null"
+    context_id: ctx_org
+    comparison: {type: two_group, comparator: {label: "pre-CIML NK cells without cetuximab"}}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e09]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figures 4B-4E", quote: "In contrast, cetuximab did not enhance control NK cell killing in CRCO1, nor did it improve the potent cytotoxicity of pre-CIML NK cells in either organoid model."}
