@@ -1,0 +1,112 @@
+schema_version: "0.4"
+paper_id: PMC13617127
+models: []
+contexts:
+- context_id: ctx_cohort
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state: {kind: disease, id: MONDO:0005301, label: multiple sclerosis}
+- context_id: ctx_blood
+  taxon: NCBITaxon:9606
+  anatomy:
+  - {kind: anatomy, id: UBERON:0000178, label: blood}
+  cell_type:
+  - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+  - {kind: cell_type, id: CL:0000084, label: T cell}
+  - {kind: cell_type, id: CL:0000236, label: B cell}
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state: {kind: disease, id: MONDO:0005301, label: multiple sclerosis}
+- context_id: ctx_nasal
+  taxon: NCBITaxon:9606
+  anatomy:
+  - {kind: anatomy, id: UBERON:0001707, label: nasal cavity}
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state: {kind: disease, id: MONDO:0005301, label: multiple sclerosis}
+experiments:
+- experiment_id: PMC13617127.e01
+  locator: Figure 1B, Figure 1C, Figure 1D
+  assay: UNRESOLVED:University of Pennsylvania Smell Identification Test
+  design: case_control
+  context_id: ctx_cohort
+  reported_n: 60
+  reported_unit: patient
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13617127.e02
+  locator: Table 1, Figure 1E
+  assay: UNRESOLVED:University of Pennsylvania Smell Identification Test
+  design: cross_sectional
+  context_id: ctx_cohort
+  reported_n: 30
+  reported_unit: patient
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13617127.e03
+  locator: Table 2, Figure 2A, Figure 2B, Figure 2C, Figure 2D, Figure 2E, Figure 2F
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx_blood
+  reported_n: 30
+  reported_unit: patient
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13617127.e04
+  locator: Figure 2I, Figure 2J, Figure 2K
+  assay: UNRESOLVED:correlation of UPSIT score with lymphocyte counts
+  design: cross_sectional
+  context_id: ctx_blood
+  reported_n: 30
+  reported_unit: patient
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13617127.e05
+  locator: Figure 3A, Figure 3B, Figure 3C, Figure 3D, Figure 3E
+  assay: UNRESOLVED:16S rRNA gene amplicon sequencing of nasal swabs
+  design: cross_sectional
+  context_id: ctx_nasal
+  reported_n: 27
+  reported_unit: patient
+  datasets:
+  - dataset_id: NMDC10020881
+    repository: National Microbiology Data Center
+    use: deposited
+    described_as: raw 16S rRNA gene amplicon sequencing data from nasal swabs of the study cohort
+    source_kind: repository
+    locatable: true
+  data_availability: {kind: deposited_accession, accession_or_file: NMDC10020881}
+- experiment_id: PMC13617127.e06
+  locator: Figure 4A, Figure 4B, Figure 4C, Figure 4D
+  assay: UNRESOLVED:16S rRNA gene amplicon sequencing of nasal swabs
+  design: cross_sectional
+  context_id: ctx_nasal
+  reported_n: 27
+  reported_unit: patient
+  datasets:
+  - dataset_id: NMDC10020881
+    repository: National Microbiology Data Center
+    use: deposited
+    described_as: raw 16S rRNA gene amplicon sequencing data from nasal swabs of the study cohort
+    source_kind: repository
+    locatable: true
+  data_availability: {kind: deposited_accession, accession_or_file: NMDC10020881}
+- experiment_id: PMC13617127.e07
+  locator: Figure 5B
+  assay: UNRESOLVED:PICRUSt2 prediction of KEGG pathway abundance
+  design: in_silico_reanalysis
+  context_id: ctx_nasal
+  reported_n: 27
+  reported_unit: patient
+  data_availability: {kind: deposited_accession, accession_or_file: NMDC10020881}
+- experiment_id: PMC13617127.e08
+  locator: Figure 5C, Figure 5D
+  assay: UNRESOLVED:correlation of nasal microbial genus abundance with lymphocyte counts
+  design: cross_sectional
+  context_id: ctx_nasal
+  reported_n: 13
+  reported_unit: patient
+  data_availability: {kind: deposited_accession, accession_or_file: NMDC10020881}

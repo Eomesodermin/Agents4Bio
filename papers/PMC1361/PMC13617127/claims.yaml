@@ -1,0 +1,493 @@
+schema_version: '0.4'
+paper_id: PMC13617127
+claims:
+- claim_id: PMC13617127.c01
+  subject:
+    kind: measured_outcome
+    label: UPSIT olfactory identification score
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005301
+    label: multiple sclerosis
+  direction: decrease
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: age- and sex-matched healthy controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13617127.e01
+  reported_stats:
+    p_value: 0.027
+    ci:
+      low: -3.887
+      high: -0.247
+      level: 95
+  magnitude: 27.87 plus/minus 3.10 against 29.93 plus/minus 3.84 points
+  notes: Thirty patients with multiple sclerosis against thirty matched healthy controls; the authors
+    note this comparison was also reported in their earlier publication on the overlapping cohort.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: The mean UPSIT scores in individuals with MS were significantly reduced compared to those in
+      HCs [27.87 ± 3.10 vs.
+- claim_id: PMC13617127.c02
+  subject:
+    kind: measured_outcome
+    label: UPSIT olfactory identification score
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: multiple sclerosis treated with disease-modifying therapies
+    description: the seventeen patients with multiple sclerosis who were receiving disease-modifying therapies
+      at enrolment
+  direction: 'null'
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: age- and sex-matched healthy controls
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13617127.e01
+  reported_stats:
+    p_value: 0.437
+  notes: In the same figure the untreated patients scored significantly lower than healthy controls (p
+    < 0.001, 95% CI -5.484 to -1.767), so the lack of a difference is specific to the treated subgroup.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: There was no significant difference between MS (DMTs+) and HCs (p = 0.437; Figure 1B), whereas
+      MS(DMTs−) showed significantly lower UPSIT scores than HCs [29.93 ± 3.84 vs.
+- claim_id: PMC13617127.c03
+  subject:
+    kind: measured_outcome
+    label: UPSIT olfactory identification score
+  predicate: differs_between
+  object:
+    kind: other
+    label: multiple sclerosis without disease-modifying therapies
+    description: the thirteen patients with multiple sclerosis who were not receiving disease-modifying
+      therapies at enrolment
+  direction: decrease
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with multiple sclerosis receiving disease-modifying therapies
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13617127.e02
+  reported_stats:
+    p_value: 0.016
+    ci:
+      low: 0.5614
+      high: 4.941
+      level: 95
+  magnitude: 26.31 plus/minus 0.59 against 29.06 plus/minus 0.82 points
+  notes: Thirteen untreated against seventeen treated patients. Sex distribution differed significantly
+    between the two subgroups (p = 0.01), which the authors list as a limitation of the comparison.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 1, Figure 1E
+    quote: Among patients with MS, those in the MS (DMTs−) group had significantly lower UPSIT scores
+      compared with the MS (DMTs+) group [26.31 ± 0.59 vs.
+- claim_id: PMC13617127.c04
+  subject:
+    kind: measured_outcome
+    label: absolute peripheral blood NK cell count
+  predicate: differs_between
+  object:
+    kind: other
+    label: multiple sclerosis treated with disease-modifying therapies
+    description: the seventeen patients with multiple sclerosis who were receiving disease-modifying therapies
+      at enrolment
+  direction: decrease
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with multiple sclerosis not receiving disease-modifying therapies
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13617127.e03
+  reported_stats:
+    p_value: 0.049
+    ci:
+      low: -244.7
+      high: -0.2109
+      level: 95
+  magnitude: 209.94 plus/minus 21.90 against 332.39 plus/minus 53.35 cells per microlitre
+  notes: Mann-Whitney U test on absolute counts from Table 2; the p value sits just below the 0.05 threshold.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2, Figure 2F
+    quote: 'Absolute NK-cell counts were also lower in MS(DMTs+) [p = 0.049, 95% CI: (-244.7 to -0.2109)
+      (Table 2; Figure 2F)].'
+- claim_id: PMC13617127.c05
+  subject:
+    kind: measured_outcome
+    label: absolute peripheral blood T and B cell counts
+  predicate: differs_between
+  object:
+    kind: other
+    label: multiple sclerosis treated with disease-modifying therapies
+    description: the seventeen patients with multiple sclerosis who were receiving disease-modifying therapies
+      at enrolment
+  direction: decrease
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with multiple sclerosis not receiving disease-modifying therapies
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13617127.e03
+  reported_stats:
+    p_value: 0.001
+    ci:
+      low: 307.009
+      high: 1169.162
+      level: 95
+  notes: Statistics given are for total T cells; the same comparison gave p = 0.002 for CD8 T cells, p
+    = 0.001 for CD4 T cells and p < 0.001 for B cells. The proportions of these subsets did not differ
+    significantly between the subgroups.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2, Figure 2A, Figure 2B, Figure 2C, Figure 2E
+    quote: 'Absolute counts of total T cells [p = 0.001, 95% CI: (307.009 to 1169.162)], CD8+ T cells
+      [p = 0.002, 95% CI: (96.554 to 395.743)], CD4+ T cells [p = 0.001, 95% CI: (214.720 to 807.496)],
+      and B cells (p < 0.001) were significantly lower in MS(DMTs+) than MS(DMTs−) (Table 2; Figures 2A-C,
+      E).'
+- claim_id: PMC13617127.c06
+  subject:
+    kind: measured_outcome
+    label: peripheral blood CD4 to CD8 T cell ratio
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: multiple sclerosis treated with disease-modifying therapies
+    description: the seventeen patients with multiple sclerosis who were receiving disease-modifying therapies
+      at enrolment
+  direction: 'null'
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with multiple sclerosis not receiving disease-modifying therapies
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13617127.e03
+  reported_stats:
+    p_value: 0.739
+  notes: Reported alongside the subset counts in Table 2; the NK cell proportion likewise did not differ
+    significantly, with p = 0.098 quoted in the text and p = 0.091 in Table 2.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2, Figure 2D
+    quote: There was no difference in the CD4/CD8 ratio among the groups (p = 0.739; Table 2; Figure 2D).
+- claim_id: PMC13617127.c07
+  subject:
+    kind: measured_outcome
+    label: UPSIT olfactory identification score
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: absolute peripheral blood NK cell count
+  direction: decrease
+  context_id: ctx_blood
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13617127.e04
+  reported_stats:
+    p_value: 0.029
+  magnitude: r = -0.527
+  notes: Holds only in the seventeen patients on disease-modifying therapies; in the whole multiple sclerosis
+    group and in the untreated subgroup the correlation was not significant.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2K
+    quote: By comparison, the MS (DMTs+) subgroup showed a significant inverse correlation (r = −0.527,
+      p = 0.029; Figure 2K).
+- claim_id: PMC13617127.c08
+  subject:
+    kind: measured_outcome
+    label: UPSIT olfactory identification score
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: absolute peripheral blood NK cell count in all MS patients
+  direction: 'null'
+  context_id: ctx_blood
+  comparison:
+    type: continuous
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13617127.e04
+  reported_stats:
+    p_value: 0.386
+  magnitude: r = -0.164
+  notes: The untreated subgroup was likewise not significant (r = -0.051, p = 0.868), and no significant
+    correlation was found for T cell, CD4, CD8 or B cell counts.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2I, Figure 2J
+    quote: In the overall MS group, UPSIT scores were not significantly correlated with NK-cell absolute
+      counts (r = -0.164, p = 0.386; Figure 2I) or in the MS(DMTs−) subgroup (r = -0.051, p = 0.868; Figure
+      2J).
+- claim_id: PMC13617127.c09
+  subject:
+    kind: measured_outcome
+    label: Shannon index of the nasal microbiota
+  predicate: differs_between
+  object:
+    kind: other
+    label: multiple sclerosis without disease-modifying therapies
+    description: the three untreated patients with multiple sclerosis whose nasal swabs passed sequencing
+      quality control
+  direction: decrease
+  context_id: ctx_nasal
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13617127.e05
+  reported_stats:
+    p_value: 0.038
+  notes: Only fourteen healthy controls, ten treated and three untreated patients gave usable nasal samples.
+    The Simpson index was significantly lower in controls than in untreated patients (p = 0.023), and
+    Chao1 richness did not differ. The abstract states the opposite direction for Shannon diversity, which
+    is recorded as a discrepancy.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: Conversely, healthy controls (HCs) showed a significantly higher Shannon index compared with
+      the MS (DMTs−) group (p = 0.038), whereas not significant in the HCs vs.
+- claim_id: PMC13617127.c10
+  subject:
+    kind: measured_outcome
+    label: Bray-Curtis beta diversity of the nasal microbiota
+  predicate: not_associated_with
+  object:
+    kind: disease
+    id: MONDO:0005301
+    label: multiple sclerosis
+  direction: 'null'
+  context_id: ctx_nasal
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13617127.e05
+  reported_stats:
+    p_value: 0.658
+  magnitude: Adonis R2 = 0.0316
+  notes: PERMANOVA on Bray-Curtis distances; no pairwise comparison between controls, treated and untreated
+    patients reached significance, and the principal coordinate analysis showed no separation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3D, Figure 3E
+    quote: For β-diversity, PERMANOVA confirmed no significant difference in HCs vs.
+- claim_id: PMC13617127.c11
+  subject:
+    kind: organism
+    label: Proteobacteria
+  predicate: differs_between
+  object:
+    kind: other
+    label: multiple sclerosis without disease-modifying therapies
+    description: the three untreated patients with multiple sclerosis whose nasal swabs passed sequencing
+      quality control
+  direction: increase
+  context_id: ctx_nasal
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13617127.e06
+  reported_stats:
+    p_value: 0.004
+    ci:
+      low: -0.1708
+      high: -0.04
+      level: 95
+  notes: Relative abundance at phylum level by two-sided unpaired Welch's t test; the authors describe
+    the differential abundance analysis in this figure as exploratory.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: Differential analysis revealed Proteobacteria was more abundant in MS(DMTs−) than HCs (p =
+      0.004, 95% CI [-0.1708 to -0.040], two-sided unpaired Welch's t test; Figure 4B).
+- claim_id: PMC13617127.c12
+  subject:
+    kind: organism
+    label: Moraxellaceae
+  predicate: differs_between
+  object:
+    kind: other
+    label: multiple sclerosis without disease-modifying therapies
+    description: the three untreated patients with multiple sclerosis whose nasal swabs passed sequencing
+      quality control
+  direction: decrease
+  context_id: ctx_nasal
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13617127.e06
+  reported_stats:
+    p_value: 0.037
+    ci:
+      low: -0.055
+      high: -0.002
+      level: 95
+  notes: Family-level relative abundance by Wilcoxon rank-sum test; Enterobacteriaceae was also significantly
+    less abundant in untreated patients (p = 0.033, 95% CI -0.028 to -0.001).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: Statistical analysis using the Wilcoxon rank-sum test showed Moraxellaceae (p = 0.037, 95%
+      CI [-0.055 to -0.002]) and Enterobacteriaceae (p = 0.033, 95% CI [-0.028 to -0.001]) were significantly
+      less abundant in MS(DMTs−) than HCs (Figure 4D).
+- claim_id: PMC13617127.c13
+  subject:
+    kind: measured_outcome
+    label: predicted valine, leucine and isoleucine biosynthesis pathway
+  predicate: differs_between
+  object:
+    kind: other
+    label: multiple sclerosis without disease-modifying therapies
+    description: the three untreated patients with multiple sclerosis whose nasal swabs passed sequencing
+      quality control
+  direction: increase
+  context_id: ctx_nasal
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13617127.e07
+  reported_stats:
+    p_value: 0.026
+  notes: PICRUSt2 prediction mapped to KEGG orthology, tested by Kruskal-Wallis with Dunn's post hoc test;
+    no other predicted pathway differed significantly.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5B
+    quote: Functional prediction based on KEGG showed that, compared with HCs the MS(DMTs−) had a significantly
+      higher relative abundance of the valine, leucine and isoleucine biosynthesis pathway (p = 0.026;
+      Figure 5B).
+- claim_id: PMC13617127.c14
+  subject:
+    kind: other
+    label: nasal abundance of five bacterial genera
+    description: relative abundance of Campylobacter, Anaerococcus, Peptoniphilus, Prevotella and Finegoldia
+      in nasal swabs
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: absolute peripheral blood NK cell count
+  direction: increase
+  context_id: ctx_nasal
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13617127.e08
+  reported_stats:
+    p_at_most: 0.05
+  notes: Spearman correlation heatmap for the ten treated patients with usable nasal samples; the authors
+    report no significant associations in the untreated subgroup and attribute that to its small size.
+    Correlation coefficients are not given in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5D
+    quote: Color intensity reflects the strength of correlations (red indicating positive and blue indicating
+      negative), while statistically significant associations are marked (*p < 0.05; **p < 0.01).Campylobacter,
+      Anaerococcus, Peptoniphilus, Prevotella, and Finegoldia exhibited positive correlations with NK
+      cell count(all p <0.05).
+discrepancies:
+- discrepancy_id: PMC13617127.d01
+  kind: within_paper
+  claim_ids:
+  - PMC13617127.c09
+  statements:
+  - quote: Compared with HCs, MS(DMTs−) showed higher Shannon diversity (p =0.038), increased Proteobacteria
+      (p =0.004), reduced Moraxellaceae (p =0.037) and Enterobacteriaceae (p =0.033), and enriched branched-chain
+      amino acid biosynthesis (p =0.026).
+    locator:
+      section: Abstract
+  - quote: Conversely, healthy controls (HCs) showed a significantly higher Shannon index compared with
+      the MS (DMTs−) group (p = 0.038), whereas not significant in the HCs vs.
+    locator:
+      section: Results
+      figure_or_table: Figure 3B
