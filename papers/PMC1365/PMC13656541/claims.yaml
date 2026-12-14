@@ -1,0 +1,402 @@
+schema_version: "0.4"
+paper_id: PMC13656541
+claims:
+- claim_id: PMC13656541.c01
+  subject:
+    kind: measured_outcome
+    label: CD107a degranulation of bulk peripheral blood NK cells
+    measures:
+      kind: pathway_or_process
+      id: GO:0042267
+      label: natural killer cell mediated cytotoxicity
+  predicate: differs_between
+  object:
+    kind: other
+    label: metabolic inhibitor conditions
+    description: co-culture with K-562 cells in the presence of the glycolysis inhibitor 2-DG or the OXPHOS inhibitor oligomycin
+  direction: decrease
+  context_id: ctx_pbnk
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13656541.e01
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 1A
+    quote: "Both inhibitors reduced degranulation in bulk NK cells compared with the control condition (Fig. 1A)."
+  notes: Both inhibitors also reduced CD107a in the Siglec-7NEG and Siglec-7POS subsets separately (Fig. 1, B and C) and in NK-92MI cells (Fig. 1, D-F); the authors report the stronger effect on Siglec-7POS cells in supplementary Fig. S1.
+- claim_id: PMC13656541.c02
+  subject:
+    kind: measured_outcome
+    label: MitoTracker Green FM mean fluorescence intensity
+    measures:
+      kind: cellular_component
+      label: mitochondrion
+  predicate: differs_between
+  object:
+    kind: other
+    label: Siglec-7POS NK cells
+    description: NK cells gated as positive for surface Siglec-7
+  direction: decrease
+  context_id: ctx_pbnk
+  comparison:
+    type: two_group
+    comparator:
+      label: Siglec-7NEG NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13656541.e02
+  - PMC13656541.e03
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 2, A and B
+    quote: "MitoTracker Green FM staining revealed greater mitochondrial mass in Siglec-7NEG NK cells than in Siglec-7POS counterparts in both peripheral blood NK cells and NK-92MI cells (Fig. 2, A and B)."
+  notes: Shown in both primary peripheral blood NK cells (n = 6 donors) and NK-92MI cells (n = 8 experiments).
+- claim_id: PMC13656541.c03
+  subject:
+    kind: protein
+    id: ENSG00000087470
+    label: DNM1L
+    form:
+      modifications:
+      - type: phosphorylation
+        residue: S
+        position: 616
+      relative_to_total: true
+  predicate: differs_between
+  object:
+    kind: other
+    label: Siglec-7POS NK cells
+    description: NK-92MI and peripheral blood NK cells gated as positive for surface Siglec-7
+  direction: increase
+  context_id: ctx_nk92mi
+  comparison:
+    type: two_group
+    comparator:
+      label: Siglec-7NEG NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13656541.e04
+  - PMC13656541.e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 2, D and E
+    quote: "In both models, Siglec-7POS cells consistently exhibited higher levels of Drp1 Ser616 phosphorylation, whereas no corresponding difference was observed at Ser637 (Fig. 2, D and E)."
+  notes: Phosphorylation at the inhibitory Ser637 site did not differ; total MFN1, MFN2 and Drp1 were comparable between NK-92MI and NK-92MI-S cells (Fig. 2C).
+- claim_id: PMC13656541.c04
+  subject:
+    kind: measured_outcome
+    label: mitochondrial network size and branching parameters
+    measures:
+      kind: cellular_component
+      label: mitochondrion
+  predicate: differs_between
+  object:
+    kind: other
+    label: Siglec-7POS NK-92MI cells
+    description: NK-92MI cells gated as positive for surface Siglec-7 in confocal images
+  direction: decrease
+  context_id: ctx_nk92mi
+  comparison:
+    type: two_group
+    comparator:
+      label: Siglec-7NEG NK-92MI cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13656541.e06
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3, B and C
+    quote: "ImageJ quantification of mitochondrial morphometric parameters, including area, perimeter, form factor, aspect ratio, branch length, branch junction number, branch end point number, and mitochondrial count, indicated that Siglec-7NEG NK cells had larger and more interconnected mitochondrial networks than Siglec-7POS cells (Fig. 3, B and C)."
+- claim_id: PMC13656541.c05
+  subject:
+    kind: protein
+    id: ENSG00000168995
+    label: SIGLEC7
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: mitochondrial area, perimeter and branch junction number
+    measures:
+      kind: cellular_component
+      label: mitochondrion
+  direction: decrease
+  context_id: ctx_nk92mis
+  comparison:
+    type: two_group
+    comparator:
+      label: isotype control IgG1-treated NK-92MI-S cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13656541.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3, E and F
+    quote: "Siglec-7 engagement reduced mitochondrial size and altered morphology in NK-92MI-S cells, as evidenced by significant decreases in mean area, perimeter, branched junctions, and branched end points (Fig. 3, E and F)."
+  notes: Receptor was ligated for 1 h with the agonistic antibody QA79; sodium azide preservative controls had no effect on MitoTracker or TMRE signal (Fig. S3).
+- claim_id: PMC13656541.c06
+  subject:
+    kind: protein
+    id: ENSG00000168995
+    label: SIGLEC7
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: mitochondrial area, perimeter, form factor and branch junctions
+    measures:
+      kind: cellular_component
+      label: mitochondrion
+  direction: decrease
+  context_id: ctx_pbnk
+  comparison:
+    type: two_group
+    comparator:
+      label: isotype control IgG1-treated peripheral blood NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13656541.e08
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 4
+    quote: "Consistent with findings in NK-92MI-S, QA79 stimulation of primary NK cells similarly decreased mitochondrial area, perimeter, form factor, and branch junctions (Fig. 4), collectively indicating that Siglec-7 engagement promotes a mitochondrial morphology consistent with increased fission across both models."
+  notes: Ten donors; the authors report in supplementary Fig. S4 that the QA79 effect was confined to Siglec-7-expressing cells.
+- claim_id: PMC13656541.c07
+  subject:
+    kind: measured_outcome
+    label: basal and maximal mitochondrial respiration and ATP production
+    measures:
+      kind: pathway_or_process
+      id: GO:0006119
+      label: oxidative phosphorylation
+  predicate: differs_between
+  object:
+    kind: other
+    label: NK-92MI-S cells with sustained Siglec-7 expression
+    description: NK-92MI subline in which about 90 percent of cells are surface Siglec-7 positive
+  direction: increase
+  context_id: ctx_nk92mis
+  comparison:
+    type: two_group
+    comparator:
+      label: parental NK-92MI cells, about 85 percent Siglec-7 negative
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13656541.e09
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 5B
+    quote: "In contrast, NK-92MI-S cells exhibited significantly higher basal respiration, maximal respiration, ATP production, spare respiration capacity, and proton leak than NK-92MI cells (Fig. 5B), indicating greater mitochondrial respiratory capacity in NK-92MI-S cells under the conditions tested."
+  notes: Glycolytic parameters did not differ significantly between the two lines (Fig. 5A); this direction is opposite to the effect of short-term antibody ligation.
+- claim_id: PMC13656541.c08
+  subject:
+    kind: protein
+    id: ENSG00000168995
+    label: SIGLEC7
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: glycolysis, glycolytic capacity and glycolytic reserve from ECAR
+    measures:
+      kind: pathway_or_process
+      label: glycolysis
+  direction: increase
+  context_id: ctx_nk92mis
+  comparison:
+    type: two_group
+    comparator:
+      label: isotype control IgG1-treated NK-92MI-S cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13656541.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 5C
+    quote: "Compared with isotype control, QA79 significantly increased ECAR-derived parameters, including glycolysis, glycolytic capacity, and glycolytic reserve (Fig. 5C), while the percentage of glycolytic reserve remained unchanged."
+- claim_id: PMC13656541.c09
+  subject:
+    kind: protein
+    id: ENSG00000168995
+    label: SIGLEC7
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: basal and maximal respiration, ATP production and proton leak from OCR
+    measures:
+      kind: pathway_or_process
+      id: GO:0006119
+      label: oxidative phosphorylation
+  direction: decrease
+  context_id: ctx_nk92mis
+  comparison:
+    type: two_group
+    comparator:
+      label: isotype control IgG1-treated NK-92MI-S cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13656541.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 5D
+    quote: "Conversely, Siglec-7 treatment significantly reduced OCR-derived parameters, including basal respiration, maximal respiration, ATP production, spare respiration capacity, and proton leak (Fig. 5D)."
+  notes: Taken with the ECAR result this is the dual metabolic shift the authors describe after Siglec-7 ligation.
+- claim_id: PMC13656541.c10
+  subject:
+    kind: measured_outcome
+    label: basal TMRE fluorescence reporting mitochondrial membrane potential
+    measures:
+      kind: cellular_component
+      label: mitochondrial inner membrane
+  predicate: differs_between
+  object:
+    kind: other
+    label: Siglec-7POS NK-92MI cells
+    description: NK-92MI cells gated as positive for surface Siglec-7
+  direction: decrease
+  context_id: ctx_nk92mi
+  comparison:
+    type: two_group
+    comparator:
+      label: Siglec-7NEG NK-92MI cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13656541.e11
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 6, A and B
+    quote: "In NK-92MI cells, basal TMRE fluorescence was significantly higher in Siglec-7NEG cells than in Siglec-7POS cells, indicating a more hyperpolarized ΔΨm in this subset (Fig. 6, A and B)."
+  notes: The same pattern, and the loss of signal after FCCP, was seen in peripheral blood NK cells (Fig. 6, D-F).
+- claim_id: PMC13656541.c11
+  subject:
+    kind: protein
+    id: ENSG00000168995
+    label: SIGLEC7
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: TMRE fluorescence reporting mitochondrial membrane potential
+    measures:
+      kind: cellular_component
+      label: mitochondrial inner membrane
+  direction: decrease
+  context_id: ctx_nk92mis
+  comparison:
+    type: dose_response
+    dose:
+      min: 10
+      max: 20
+      unit: micrograms per millilitre
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13656541.e12
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 6G
+    quote: "QA79 engagement in NK-92MI-S cells significantly decreased ΔΨm at both 5 and 10 min in a dose-dependent manner (Fig. 6G)."
+  notes: Measured 5 and 10 min after ligation; supplementary Fig. S6 shows the drop was confined to Siglec-7POS cells.
+- claim_id: PMC13656541.c12
+  subject:
+    kind: measured_outcome
+    label: frequency of CYTO-ID-positive cells with autophagic vacuoles
+    measures:
+      kind: pathway_or_process
+      id: GO:0006914
+      label: autophagy
+  predicate: differs_between
+  object:
+    kind: other
+    label: Siglec-7POS NK cells
+    description: NK-92MI and peripheral blood NK cells gated as positive for surface Siglec-7
+  direction: increase
+  context_id: ctx_pbnk
+  comparison:
+    type: two_group
+    comparator:
+      label: Siglec-7NEG NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13656541.e13
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 7, B and C
+    quote: "In both NK-92MI and peripheral blood NK cells, Siglec-7POS cells showed higher frequencies of CYTO-IDPOS cells than their Siglec-7NEG counterparts, suggesting increased accumulation of autophagic vacuole-containing compartments (Figs. 7, B and C and Fig. S7, B–C)."
+  notes: Immunoblotting found ATG5, LC3B-I and PARKIN comparable between NK-92MI and NK-92MI-S, with LC3B-II and p62 tending to rise in the Siglec-7POS line (Fig. 7A).
+- claim_id: PMC13656541.c13
+  subject:
+    kind: measured_outcome
+    label: frequency of early and late apoptotic NK cells
+    measures:
+      kind: pathway_or_process
+      id: GO:0006915
+      label: apoptotic process
+  predicate: differs_between
+  object:
+    kind: other
+    label: Siglec-7POS peripheral blood NK cells
+    description: primary NK cells gated as positive for surface Siglec-7 and stained with Annexin V and 7-AAD
+  direction: increase
+  context_id: ctx_pbnk
+  comparison:
+    type: two_group
+    comparator:
+      label: Siglec-7NEG peripheral blood NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13656541.e14
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 7E
+    quote: "A similar pattern, with significantly elevated early and late apoptosis in Siglec-7POS subset, was observed in primary NK cells (Fig. 7E)."
+  notes: Total, early and late apoptosis were all higher in Siglec-7POS NK-92MI cells; Siglec-7NEG primary NK cells also divided and expanded more over 7 days of IL-2 plus IL-15 culture (division index about 3.7 versus 3.4, expansion index about 21.8 versus 15.1, Fig. 7D).
