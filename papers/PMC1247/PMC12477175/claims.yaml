@@ -1,0 +1,346 @@
+schema_version: "0.4"
+paper_id: "PMC12477175"
+claims:
+  - claim_id: PMC12477175.c01
+    subject: {kind: measured_outcome, label: "frequency of FOXP3+ regulatory T cells among CD4+ T cells"}
+    predicate: differs_between
+    object: {kind: disease, label: "follicular lymphoma", id: "MONDO:0018906"}
+    direction: increase
+    context_id: ctx_mnc
+    comparison: {type: two_group, comparator: {label: "non-malignant tonsil"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e01]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 1B", sentence_id: 126}
+    notes: "Kruskal-Wallis one-way ANOVA across tonsil (n=5), FL (n=13) and DLBCL (n=9); DLBCL also had more Tregs."
+  - claim_id: PMC12477175.c02
+    subject: {kind: measured_outcome, label: "frequency of TFH cells among CD4+FOXP3- T cells"}
+    predicate: differs_between
+    object: {kind: disease, label: "diffuse large B-cell lymphoma", id: "MONDO:0018905"}
+    direction: decrease
+    context_id: ctx_mnc
+    comparison: {type: two_group, comparator: {label: "non-malignant tonsil"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e01]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 1A, Figure 1B", sentence_id: 127}
+    notes: "TFR cells were likewise reduced in DLBCL, while follicular lymphoma kept a tonsil-like TFH proportion."
+  - claim_id: PMC12477175.c03
+    subject: {kind: measured_outcome, label: "frequency of GZMK+TIA-1+ TFK cells among TFH cells"}
+    predicate: differs_between
+    object: {kind: disease, label: "follicular lymphoma", id: "MONDO:0018906"}
+    direction: increase
+    context_id: ctx_mnc
+    comparison: {type: two_group, comparator: {label: "non-malignant tonsil"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e02]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 1D", sentence_id: 141}
+    notes: "The TIA-1 antibody clone 2G9A10F5 cross-reacts with NKG7 through a conserved pentameric epitope, so the TIA-1 gate is read by the authors as NKG7/TIA-1 rather than TIA-1 alone."
+  - claim_id: PMC12477175.c04
+    subject: {kind: measured_outcome, label: "frequency of GZMK+TIA-1+ TFK cells among TFH cells"}
+    predicate: differs_between
+    object: {kind: disease, label: "diffuse large B-cell lymphoma", id: "MONDO:0018905"}
+    direction: increase
+    context_id: ctx_mnc
+    comparison: {type: two_group, comparator: {label: "non-malignant tonsil"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e02]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 1D", sentence_id: 141}
+  - claim_id: PMC12477175.c05
+    subject: {kind: measured_outcome, label: "frequency of GZMB+TIA-1+ TFK cells among TFH cells"}
+    predicate: differs_between
+    object: {kind: disease, label: "diffuse large B-cell lymphoma", id: "MONDO:0018905"}
+    direction: increase
+    context_id: ctx_mnc
+    comparison: {type: two_group, comparator: {label: "non-malignant tonsil and follicular lymphoma"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e02]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 1D", sentence_id: 143}
+    notes: "GZMB+TIA-1+ cells were similarly low in tonsil and follicular lymphoma, so the enrichment is specific to DLBCL."
+  - claim_id: PMC12477175.c06
+    subject: {kind: measured_outcome, label: "ratio of TFK cells to TFR cells"}
+    predicate: differs_between
+    object: {kind: disease, label: "diffuse large B-cell lymphoma", id: "MONDO:0018905"}
+    direction: increase
+    context_id: ctx_mnc
+    comparison: {type: two_group, comparator: {label: "follicular lymphoma"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e03]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 1E", sentence_id: 146}
+    notes: "Both GZMK+TIA-1+ and GZMB+TIA-1+ subsets outnumbered TFR cells in DLBCL; no such imbalance in follicular lymphoma."
+  - claim_id: PMC12477175.c07
+    subject: {kind: measured_outcome, label: "frequency of NKG7/TIA-1+ cells among CD4+PD-1+ T cells"}
+    predicate: differs_between
+    object: {kind: other, label: "CXCR5-high PD-1+ CD4 T cells in follicular lymphoma", description: "CD4+FOXP3-PD-1+ T cells with high CXCR5 expression in follicular lymphoma samples"}
+    direction: decrease
+    context_id: ctx_mnc
+    comparison: {type: multi_level}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e04]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 2C", sentence_id: 157}
+    notes: "Graded across CXCR5-negative, CXCR5-intermediate and CXCR5-high subsets: predominantly non-TFH, less frequent in CXCR5med TFH, rare in CXCR5hi TFH."
+  - claim_id: PMC12477175.c08
+    subject: {kind: measured_outcome, label: "frequency of TIA-1+ cells among CD4+PD-1+ T cells"}
+    predicate: not_associated_with
+    object: {kind: other, label: "CXCR5 expression level in DLBCL", description: "CXCR5-negative, CXCR5-intermediate and CXCR5-high CD4+FOXP3-PD-1+ subsets in diffuse large B-cell lymphoma"}
+    direction: "null"
+    context_id: ctx_mnc
+    comparison: {type: multi_level}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e04]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 2C", sentence_id: 159}
+    notes: "In DLBCL the cytotoxic phenotype was uniformly high across CXCR5 levels, which is the contrast the section title rests on."
+  - claim_id: PMC12477175.c09
+    subject: {kind: measured_outcome, label: "percentage of TFK cells among TFH cells in tissue"}
+    predicate: differs_between
+    object: {kind: disease, label: "follicular lymphoma", id: "MONDO:0018906"}
+    direction: increase
+    context_id: ctx_tissue
+    comparison: {type: two_group, comparator: {label: "reactive lymph nodes"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e05]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 3B", sentence_id: 177}
+    notes: "CD4+TIA-1+BCL6+ cells counted by computer-assisted immunofluorescence quantification; follicular lymphoma sections also held fewer CD4+ T cells and fewer TIA-1+ cells overall."
+  - claim_id: PMC12477175.c10
+    subject: {kind: measured_outcome, label: "TFK cell number per sample in tissue"}
+    predicate: not_associated_with
+    object: {kind: disease, label: "follicular lymphoma", id: "MONDO:0018906"}
+    direction: "null"
+    context_id: ctx_tissue
+    comparison: {type: two_group, comparator: {label: "reactive lymph nodes"}}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e05]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 3C", sentence_id: 177}
+    notes: "Total, follicular and germinal-centre TFK counts all failed to differ, so the raised percentage in Fig 3B comes from a smaller TFH denominator."
+  - claim_id: PMC12477175.c11
+    subject: {kind: measured_outcome, label: "area covered by follicles and germinal centres"}
+    predicate: differs_between
+    object: {kind: disease, label: "follicular lymphoma", id: "MONDO:0018906"}
+    direction: increase
+    context_id: ctx_tissue
+    comparison: {type: two_group, comparator: {label: "reactive lymph nodes"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e06]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 3E", sentence_id: 180}
+    notes: "The per-sample average size in Fig 3D was only a trend; significance appears when quantified per image per sample."
+  - claim_id: PMC12477175.c12
+    subject: {kind: measured_outcome, label: "number of follicles and germinal centres per sample"}
+    predicate: not_associated_with
+    object: {kind: other, label: "follicular lymphoma grade", description: "grade 1-2 against grade 2-3A follicular lymphoma and reactive lymph nodes"}
+    direction: "null"
+    context_id: ctx_tissue
+    comparison: {type: multi_level}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e06]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 3F", sentence_id: 181}
+  - claim_id: PMC12477175.c13
+    subject: {kind: measured_outcome, label: "share of TFK cells located within germinal centres"}
+    predicate: differs_between
+    object: {kind: disease, label: "follicular lymphoma", id: "MONDO:0018906"}
+    direction: increase
+    context_id: ctx_tissue
+    comparison: {type: two_group, comparator: {label: "reactive lymph nodes"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e07]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 4B", sentence_id: 193}
+    notes: "Described as a stepwise rise, first from reactive lymph node to follicular lymphoma and then with grade."
+  - claim_id: PMC12477175.c14
+    subject: {kind: measured_outcome, label: "TFK cell number in atypical follicles and germinal centres"}
+    predicate: differs_between
+    object: {kind: other, label: "grade 2-3A follicular lymphoma", description: "intermediate-grade follicular lymphoma lymph node sections"}
+    direction: increase
+    context_id: ctx_tissue
+    comparison: {type: two_group, comparator: {label: "grade 1-2 follicular lymphoma"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e07]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 4C", sentence_id: 194}
+  - claim_id: PMC12477175.c15
+    subject: {kind: measured_outcome, label: "share of CD4+ T cells in the cytotoxic GZM+ cluster"}
+    predicate: differs_between
+    object: {kind: disease, label: "diffuse large B-cell lymphoma", id: "MONDO:0018905"}
+    direction: increase
+    context_id: ctx_scrna
+    comparison: {type: two_group, comparator: {label: "non-malignant tonsil"}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e08]
+    magnitude: "about 20% in DLBCL and 10% in follicular lymphoma against a limited number in tonsil"
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 5C", sentence_id: 228}
+    notes: "Reanalysis of published CD4+ T cell single-cell data from three donors per group, 18,771 cells in total, so these are cluster proportions without a test."
+  - claim_id: PMC12477175.c16
+    subject: {kind: measured_outcome, label: "share of CD4+ T cells in the non-cytotoxic TFH clusters"}
+    predicate: differs_between
+    object: {kind: disease, label: "diffuse large B-cell lymphoma", id: "MONDO:0018905"}
+    direction: decrease
+    context_id: ctx_scrna
+    comparison: {type: two_group, comparator: {label: "non-malignant tonsil"}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e08]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 5C", sentence_id: 227}
+    notes: "Agrees with the flow cytometry in Fig 1A; stated qualitatively as almost no non-cytotoxic TFH cells in the three DLBCL samples."
+  - claim_id: PMC12477175.c17
+    subject: {kind: rna, label: NKG7, id: ENSG00000105374}
+    predicate: differs_between
+    object: {kind: disease, label: "diffuse large B-cell lymphoma", id: "MONDO:0018905"}
+    direction: increase
+    context_id: ctx_scrna
+    comparison: {type: two_group, comparator: {label: "tonsil and follicular lymphoma GZM+ CD4 T cells"}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e09]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 6A", sentence_id: 238}
+    notes: "Within the cytotoxic c1/GZM+ cluster only. GZMB, GZMA, GZMH, PRF1, IFNG, CCL5, HAVCR2 and KLRG1 were highest in DLBCL alongside NKG7. Read from a bubble plot of percentage expressing and average expression, with no test reported."
+  - claim_id: PMC12477175.c18
+    subject: {kind: rna, label: GZMK, id: ENSG00000113088}
+    predicate: differs_between
+    object: {kind: disease, label: "follicular lymphoma", id: "MONDO:0018906"}
+    direction: increase
+    context_id: ctx_scrna
+    comparison: {type: two_group, comparator: {label: "tonsil and DLBCL GZM+ CD4 T cells"}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e09]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 6A, Figure 6B", sentence_id: 237}
+    notes: "GZMK was expressed by a high share of cytotoxic CD4 T cells everywhere; it is the per-cell level that was highest in follicular lymphoma, which is what defines the FL phenotype as GZMK-high."
+  - claim_id: PMC12477175.c19
+    subject: {kind: measured_outcome, label: "TCR clonal expansion in the cytotoxic GZM+ cluster"}
+    predicate: differs_between
+    object: {kind: disease, label: "diffuse large B-cell lymphoma", id: "MONDO:0018905"}
+    direction: increase
+    context_id: ctx_scrna
+    comparison: {type: two_group, comparator: {label: "follicular lymphoma"}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e10]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 6C", sentence_id: 258}
+    notes: "Described as moderate expansion in follicular lymphoma and more prominent in DLBCL; some expanded c1 clonotypes recur in the TFH clusters and, in DLBCL, in Treg clusters."
+  - claim_id: PMC12477175.c20
+    subject: {action: treatment, entity: {kind: chemical, label: "staphylococcal enterotoxin B"}, dose: {value: 1, unit: "ug/mL"}, time: {value: 4, unit: days}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "CD107a surface expression on TFH cells"}
+    direction: increase
+    context_id: ctx_culture
+    comparison: {type: two_group, comparator: {label: "unstimulated culture"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e12]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 7A, Figure 7B", sentence_id: 272}
+    notes: "Wilcoxon signed-rank test on paired stimulated and unstimulated cultures from FL and DLBCL; CD107a is read as recent degranulation."
+  - claim_id: PMC12477175.c21
+    subject: {action: treatment, entity: {kind: chemical, label: "staphylococcal enterotoxin B"}, dose: {value: 1, unit: "ug/mL"}, time: {value: 4, unit: days}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "frequency of GZMK+TIA-1+ TFK cells among TFH cells"}
+    direction: increase
+    context_id: ctx_culture
+    comparison: {type: two_group, comparator: {label: "unstimulated culture"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e12]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 7C", sentence_id: 273}
+    notes: "GZMB+TIA-1+ TFK cells expanded as well, and the GZMK dominance seen in unstimulated follicular lymphoma was lifted by stimulation. Only a minor share of TFK cells co-expressed CD49b and LAG3, ruling out a TR1 identity."
+  - claim_id: PMC12477175.c22
+    subject: {action: other, entity: {kind: other, label: "co-culture with sorted TFK cells", description: "CD4+PD-1+CXCR5+CD25-TIA-1+ cells sorted from FL and DLBCL, co-cultured 1:1 with anti-CD3-coated autologous CD19+ B cells for 14 hours"}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "frequency of Annexin V+ B cells"}
+    direction: increase
+    context_id: ctx_kill
+    comparison: {type: two_group, comparator: {label: "B cells cultured without sorted T cells"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e13]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 7E, Figure 7F", sentence_id: 291}
+    notes: "Isolated germinal-centre B cells survive poorly in culture on their own, which the authors note as the baseline this increase sits on. The title's hedge, that TFK cells may mediate killing, matches a 14-hour Annexin V readout rather than a direct cytotoxicity measurement."
+  - claim_id: PMC12477175.c23
+    subject: {action: other, entity: {kind: other, label: "co-culture with sorted TFH cells", description: "CD4+PD-1+CXCR5+CD25-TIA-1-negative cells sorted from FL and DLBCL, co-cultured 1:1 with anti-CD3-coated autologous CD19+ B cells for 14 hours"}}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: "frequency of Annexin V+ B cells"}
+    direction: "null"
+    context_id: ctx_kill
+    comparison: {type: two_group, comparator: {label: "B cells cultured without sorted T cells"}}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e13]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 7E, Figure 7F", sentence_id: 291}
+    notes: "The TIA-1-negative TFH arm is the authors' internal control and shows no increase in B cell apoptosis."
