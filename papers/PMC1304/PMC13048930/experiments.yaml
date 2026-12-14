@@ -1,0 +1,246 @@
+schema_version: "0.4"
+paper_id: PMC13048930
+models: []
+contexts:
+- context_id: ctx_patients
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  model_system: human_in_vivo
+  strain_or_population: patients who underwent curative resection for stage II to III colorectal cancer at 15 Japanese institutions between 2017 and 2019
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0024331
+    label: colorectal carcinoma
+- context_id: ctx_mouse_liver
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002107
+    label: liver
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: animal_in_vivo
+  strain_or_population: C57BL/6J
+  sex: male
+  age_or_stage: 8 to 12 weeks old
+  disease_state: healthy
+- context_id: ctx_mouse_lung
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: animal_in_vivo
+  strain_or_population: C57BL/6J
+  sex: male
+  age_or_stage: 8 to 12 weeks old
+  disease_state: healthy
+- context_id: ctx_mouse_gut
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000160
+    label: intestine
+  cell_type: []
+  model_system: animal_in_vivo
+  strain_or_population: C57BL/6J
+  sex: male
+  age_or_stage: 8 to 12 weeks old
+  disease_state: healthy
+experiments:
+- experiment_id: PMC13048930.e01
+  locator: Fig. 2A, Fig. 2B
+  assay: UNRESOLVED:Kaplan-Meier survival and recurrence analysis
+  design: retrospective_cohort
+  context_id: ctx_patients
+  reported_n: 2243
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13048930.e02
+  locator: Fig. 2C, Fig. 2D, Fig. 2E, Fig. 2F
+  assay: UNRESOLVED:Kaplan-Meier analysis of site-specific recurrence
+  design: retrospective_cohort
+  context_id: ctx_patients
+  reported_n: 2243
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13048930.e03
+  locator: Table 2
+  assay: UNRESOLVED:Cox proportional hazards regression
+  design: retrospective_cohort
+  context_id: ctx_patients
+  reported_n: 2243
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13048930.e04
+  locator: Table 3
+  assay: UNRESOLVED:Cox proportional hazards regression
+  design: retrospective_cohort
+  context_id: ctx_patients
+  reported_n: 2243
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13048930.e05
+  locator: Fig. 3A
+  assay: UNRESOLVED:intestinal diameter measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_gut
+  reported_n: 4
+  reported_unit: animal
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: anal ligation for five days
+      description: surgical ligation of the anus for five days to create an intestinal obstruction model
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13048930.e06
+  locator: Fig. 3B, Fig. 3C, Fig. 3D, Fig. 3E, Fig. 3F
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_liver
+  reported_n: 8
+  reported_unit: animal
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: anal ligation for five days
+      description: surgical ligation of the anus for five days to create an intestinal obstruction model
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13048930.e07
+  locator: Fig. 3H
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_lung
+  reported_n: 8
+  reported_unit: animal
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: anal ligation for five days
+      description: surgical ligation of the anus for five days to create an intestinal obstruction model
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13048930.e08
+  locator: Fig. 3I
+  assay: UNRESOLVED:cell-mediated cytotoxicity assay against MC38 target cells
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_liver
+  reported_n: 3
+  reported_unit: animal
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: anal ligation for five days
+      description: surgical ligation of the anus for five days to create an intestinal obstruction model
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13048930.e09
+  locator: Fig. 3J
+  assay: UNRESOLVED:quantitative reverse transcription PCR
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_liver
+  reported_n: 4
+  reported_unit: animal
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: anal ligation for five days
+      description: surgical ligation of the anus for five days to create an intestinal obstruction model
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13048930.e10
+  locator: Fig. 3K
+  assay: UNRESOLVED:multiplex cytokine immunoassay of portal vein serum
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_liver
+  reported_n: 4
+  reported_unit: animal
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: anal ligation for five days
+      description: surgical ligation of the anus for five days to create an intestinal obstruction model
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13048930.e11
+  locator: Fig. 3L, Fig. 3M
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_liver
+  reported_n: not reported
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: broad-spectrum antibiotic drinking water
+      description: vancomycin, neomycin sulfate, metronidazole and ampicillin in drinking water for 4 weeks before and during obstruction to deplete commensal bacteria
+    time:
+      value: 4
+      unit: weeks
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13048930.e12
+  locator: Fig. 3N
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_liver
+  reported_n: not reported
+  reported_unit: animal
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: release of the intestinal obstruction for seven days
+      description: analysis seven days after the anal ligation was discontinued
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
