@@ -12,6 +12,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HeLa
+    id: CVCL_0030
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: Approximately 90% confluent cultures

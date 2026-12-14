@@ -52,6 +52,7 @@ claims:
     measures:
       kind: cellular_component
       label: lipid droplet
+      id: GO:0005811
     unit: OD490
   direction: decrease
   context_id: ctx_imp
@@ -100,6 +101,7 @@ claims:
     measures:
       kind: cellular_component
       label: lipid droplet
+      id: GO:0005811
     unit: relative area fraction
   direction: decrease
   context_id: ctx_imp
@@ -497,6 +499,7 @@ claims:
     measures:
       kind: cellular_component
       label: lipid droplet
+      id: GO:0005811
     unit: OD490
   direction: increase
   context_id: ctx_imp
@@ -545,6 +548,7 @@ claims:
     measures:
       kind: cellular_component
       label: lipid droplet
+      id: GO:0005811
     unit: relative area fraction
   direction: increase
   context_id: ctx_imp
@@ -2237,6 +2241,7 @@ claims:
     measures:
       kind: cellular_component
       label: lipid droplet
+      id: GO:0005811
     unit: OD490
   direction: decrease
   context_id: ctx_imp
@@ -2285,6 +2290,7 @@ claims:
     measures:
       kind: cellular_component
       label: lipid droplet
+      id: GO:0005811
     unit: OD490
   direction: decrease
   context_id: ctx_imp
@@ -2344,6 +2350,7 @@ claims:
     measures:
       kind: cellular_component
       label: lipid droplet
+      id: GO:0005811
     unit: OD490
   direction: decrease
   context_id: ctx_imp
@@ -2402,6 +2409,7 @@ claims:
     measures:
       kind: cellular_component
       label: lipid droplet
+      id: GO:0005811
     unit: relative area fraction
   direction: decrease
   context_id: ctx_imp
@@ -2450,6 +2458,7 @@ claims:
     measures:
       kind: cellular_component
       label: lipid droplet
+      id: GO:0005811
     unit: relative area fraction
   direction: decrease
   context_id: ctx_imp
@@ -2808,6 +2817,7 @@ claims:
     measures:
       kind: cellular_component
       label: lipid droplet
+      id: GO:0005811
     unit: OD490
   direction: decrease
   context_id: ctx_imp
@@ -2856,6 +2866,7 @@ claims:
     measures:
       kind: cellular_component
       label: lipid droplet
+      id: GO:0005811
     unit: OD490
   direction: decrease
   context_id: ctx_imp
@@ -2915,6 +2926,7 @@ claims:
     measures:
       kind: cellular_component
       label: lipid droplet
+      id: GO:0005811
     unit: relative area fraction
   direction: decrease
   context_id: ctx_imp
@@ -2963,6 +2975,7 @@ claims:
     measures:
       kind: cellular_component
       label: lipid droplet
+      id: GO:0005811
     unit: relative area fraction
   direction: decrease
   context_id: ctx_imp

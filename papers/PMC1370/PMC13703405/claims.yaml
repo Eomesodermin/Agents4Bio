@@ -9,6 +9,7 @@ claims:
   object:
     kind: cell_line
     label: MDA-MB-468
+    id: CVCL_0419
   direction: decrease
   context_id: ctx_cocult
   comparison:
@@ -41,6 +42,7 @@ claims:
   object:
     kind: cell_line
     label: MDA-MB-468
+    id: CVCL_0419
   direction: decrease
   context_id: ctx_cocult
   comparison:
@@ -71,6 +73,7 @@ claims:
   object:
     kind: cell_line
     label: MDA-MB-468
+    id: CVCL_0419
   direction: decrease
   context_id: ctx_organoid
   comparison:
@@ -211,6 +214,7 @@ claims:
   object:
     kind: cell_line
     label: MDA-MB-468
+    id: CVCL_0419
   direction: increase
   context_id: ctx_cancer
   comparison:
@@ -274,6 +278,7 @@ claims:
   object:
     kind: cell_line
     label: MDA-MB-468
+    id: CVCL_0419
   direction: decrease
   context_id: ctx_cancer
   comparison:
@@ -306,6 +311,7 @@ claims:
   object:
     kind: cell_line
     label: MDA-MB-468
+    id: CVCL_0419
   direction: decrease
   context_id: ctx_cancer
   comparison:

@@ -907,6 +907,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Interferon alpha/beta signaling
+    id: R-HSA-909733
   direction: present
   context_id: ctx_thp1
   comparison:
@@ -938,6 +939,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Interferon signaling
+    id: R-HSA-913531
   direction: present
   context_id: ctx_thp1
   comparison:
@@ -1027,6 +1029,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Interferon signaling
+    id: R-HSA-913531
   direction: present
   context_id: ctx_ht29
   comparison:
@@ -1054,6 +1057,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Interferon alpha/beta signaling
+    id: R-HSA-909733
   direction: present
   context_id: ctx_ht29
   comparison:
@@ -1108,6 +1112,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Interferon alpha/beta signaling
+    id: R-HSA-909733
   direction: present
   context_id: ctx_umuc3
   comparison:
@@ -1135,6 +1140,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Interferon signaling
+    id: R-HSA-913531
   direction: present
   context_id: ctx_umuc3
   comparison:
@@ -1162,6 +1168,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Interferon gamma signaling
+    id: R-HSA-877300
   direction: present
   context_id: ctx_umuc3
   comparison:
@@ -1216,6 +1223,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: ctx_umuc3
   significance: not_tested
@@ -1239,6 +1247,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: ctx_umuc3
   significance: not_tested
@@ -1262,6 +1271,7 @@ claims:
   object:
     kind: cellular_component
     label: mitochondrion
+    id: GO:0005739
   direction: present
   context_id: ctx_umuc3
   significance: not_tested
@@ -1285,6 +1295,7 @@ claims:
   object:
     kind: cellular_component
     label: early endosome
+    id: GO:0005769
   direction: present
   context_id: ctx_umuc3
   significance: not_tested
@@ -1308,6 +1319,7 @@ claims:
   object:
     kind: cellular_component
     label: lysosome
+    id: GO:0005764
   direction: present
   context_id: ctx_umuc3
   significance: not_tested
@@ -1331,6 +1343,7 @@ claims:
   object:
     kind: cellular_component
     label: endoplasmic reticulum
+    id: GO:0005783
   direction: present
   context_id: ctx_umuc3
   significance: not_tested
@@ -1354,6 +1367,7 @@ claims:
   object:
     kind: cellular_component
     label: Golgi apparatus
+    id: GO:0005794
   direction: present
   context_id: ctx_umuc3
   significance: not_tested
@@ -6917,6 +6931,7 @@ claims:
     entity:
       kind: chemical
       label: chloroquine
+      id: CHEBI:3638
     detail: 50 uM for 8 h
   predicate: increases
   object:
@@ -7103,6 +7118,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: ctx_hek
   significance: not_tested
@@ -7314,6 +7330,7 @@ claims:
   object:
     kind: cellular_component
     label: mitochondrion
+    id: GO:0005739
   direction: present
   context_id: ctx_hek
   significance: not_tested

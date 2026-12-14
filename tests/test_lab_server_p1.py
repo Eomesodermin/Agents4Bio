@@ -824,23 +824,12 @@ def test_build_link_payload_populates_var_on_variant_links(tmp_path: Path) -> No
 
 @pytest.mark.slow
 def test_real_papers_export_focal_svg_and_registry_nodes_pass_api_links(
-    tmp_path: Path, views: Path, reg: Registry
+    tmp_path: Path, real_corpus_site_bundle: dict[str, Any]
 ) -> None:
-    reg_db = REPO_ROOT / "registry" / "build" / "registry_v1.sqlite"
-    if not reg_db.is_file():
-        pytest.skip("real registry_v1.sqlite not present")
-
-    exp_dir = tmp_path / "export"
-    export_site_data(["MONDO:0001734"], REPO_ROOT / "papers", views, exp_dir, include_share_alike=False, reg=reg)
+    exp_dir: Path = real_corpus_site_bundle["exp_dir"]
+    rel_dir: Path = real_corpus_site_bundle["rel_dir"]
+    site_dir: Path = real_corpus_site_bundle["site_dir"]
     cm = json.loads((exp_dir / "claims_map.json").read_text(encoding="utf-8"))
-
-    site_dir = tmp_path / "site"
-    web_build.build_first_slice(
-        exp_dir,
-        site_dir,
-        repo_root=REPO_ROOT,
-        built_at="2026-12-08T12:00:00Z",
-    )
     map_html = (site_dir / "map" / "index.html").read_text(encoding="utf-8")
 
     # Verify static/Pages compatibility without fastapi (isolated -I subprocess)
@@ -853,16 +842,6 @@ def test_real_papers_export_focal_svg_and_registry_nodes_pass_api_links(
     )
     subprocess.run([sys.executable, "-I", "-c", isolated_code], check=True)
 
-    rel_dir = tmp_path / "release"
-    build_map_sqlite_release(
-        exp_dir,
-        rel_dir,
-        papers_root=REPO_ROOT / "papers",
-        repo_root=REPO_ROOT,
-        reg=reg,
-        built_at="2026-12-08T12:00:00Z",
-        build_commit=COMMIT_A[:7],
-    )
     bundle = tmp_path / "bundle"
     shutil.copytree(site_dir, bundle / "site")
     shutil.copytree(rel_dir, bundle / "map")

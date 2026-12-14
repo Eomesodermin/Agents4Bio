@@ -359,6 +359,7 @@ claims:
   object:
     kind: measured_outcome
     label: fractional shortening
+    id: EFO:0009285
   direction: increase
   context_id: ctx_hoxa4ko_mi
   claim_type: quantitative_result
@@ -1116,6 +1117,7 @@ claims:
   object:
     kind: measured_outcome
     label: fractional shortening
+    id: EFO:0009285
   direction: increase
   context_id: ctx_miattg_hoxa4ko_mi
   claim_type: quantitative_result

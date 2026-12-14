@@ -742,6 +742,9 @@ def _build_report(
     }
 
 
+_MTX_LINE_OVERHEAD_BYTES = 64
+
+
 def _stream_mtx_entries(
     fh,
     filename: str,
@@ -755,7 +758,7 @@ def _stream_mtx_entries(
     max_line_bytes: int,
     max_body_overhead_bytes: int,
 ) -> None:
-    """Strictly validate MatrixMarket body in 4 MiB byte chunks and pass 0-based (rows, cols, vals) to `on_chunk`."""
+    """Strictly validate MatrixMarket body in bounded chunks (raw bytes + per-line overhead) and pass 0-based (rows, cols, vals) to `on_chunk`."""
     block_re = _MTX_INT_BLOCK_RE if field == "integer" else _MTX_REAL_BLOCK_RE
     line_re = _MTX_INT_LINE_RE if field == "integer" else _MTX_REAL_LINE_RE
     val_dtype = np.int64 if field == "integer" else np.float64
@@ -763,7 +766,9 @@ def _stream_mtx_entries(
     lineno = start_lineno
     buf_lines: list[bytes] = []
     buf_bytes = 0
-    chunk_limit = min(4 * 1024 * 1024, max(64 * 1024, max_body_overhead_bytes // 4))
+    chunk_limit = min(4 * 1024 * 1024, max(512, max_body_overhead_bytes // 4))
+    if max_body_overhead_bytes > 0:
+        chunk_limit = min(chunk_limit, max_body_overhead_bytes)
 
     def _parse_slow(lines: list[bytes], base_lineno: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         r_list: list[int] = []
@@ -867,28 +872,42 @@ def _stream_mtx_entries(
         return count
 
     base_lineno = lineno + 1
-    body_bytes = 0
+    raw_body_bytes = 0
+    body_budget_bytes = 0
+
+    def _flush_buffer(next_base: int) -> None:
+        nonlocal entries_read, buf_bytes, base_lineno
+        if buf_lines:
+            entries_read += _flush(buf_lines, base_lineno)
+            buf_lines.clear()
+            buf_bytes = 0
+        base_lineno = next_base
+
     while True:
         raw = _readline_bounded(fh, max_line_bytes, filename)
         if not raw:
             break
-        body_bytes += len(raw)
+        raw_len = len(raw)
+        line_bytes = raw_len + _MTX_LINE_OVERHEAD_BYTES
+        raw_body_bytes += raw_len
+        body_budget_bytes += line_bytes
         lineno += 1
+        if buf_lines and buf_bytes + line_bytes > chunk_limit:
+            _flush_buffer(lineno)
         buf_lines.append(raw)
-        buf_bytes += len(raw)
+        buf_bytes += line_bytes
         if buf_bytes >= chunk_limit:
-            entries_read += _flush(buf_lines, base_lineno)
-            buf_lines.clear()
-            buf_bytes = 0
-            base_lineno = lineno + 1
-        if body_bytes > max_body_overhead_bytes + entries_read * 256:
-            raise MemoryError(
-                f"Decompressed MatrixMarket body size ({body_bytes / _MIB:.2f} MB in {filename}) "
-                f"exceeds bounded streaming budget"
-            )
+            _flush_buffer(lineno + 1)
+        if body_budget_bytes > max_body_overhead_bytes + entries_read * 256:
+            _flush_buffer(lineno + 1)
+            if body_budget_bytes > max_body_overhead_bytes + entries_read * 256:
+                raise MemoryError(
+                    f"Decompressed MatrixMarket body size ({raw_body_bytes / _MIB:.2f} MB raw, "
+                    f"{body_budget_bytes / _MIB:.2f} MB with line overhead in {filename}) "
+                    f"exceeds bounded streaming budget"
+                )
 
-    if buf_lines:
-        entries_read += _flush(buf_lines, base_lineno)
+    _flush_buffer(lineno + 1)
 
     if entries_read != declared_nnz:
         raise ValueError(

@@ -60,6 +60,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HuH-7
+    id: CVCL_0336
   disease_state:
     kind: disease
     label: hepatocellular carcinoma

@@ -121,6 +121,7 @@ claims:
   object:
     kind: measured_outcome
     label: left ventricular mass
+    id: EFO:0009289
   direction: increase
   context_id: ctx1
   claim_type: quantitative_result

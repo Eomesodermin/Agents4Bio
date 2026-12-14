@@ -2901,6 +2901,7 @@ claims:
   object:
     kind: pathway_or_process
     label: cell migration
+    id: GO:0016477
   direction: decrease
   context_id: zeb1
   claim_type: interpretation

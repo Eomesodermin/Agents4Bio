@@ -26,8 +26,6 @@ sys.path.insert(0, str(REPO_ROOT / "tests"))
 sys.path.insert(0, str(REPO_ROOT))
 
 from a4b import feeds as a4b_feeds  # noqa: E402
-from a4b.compiler import compile_edge_views  # noqa: E402
-from a4b.imports import build_open_targets_tables  # noqa: E402
 from a4b.map_sqlite import MAP_SQLITE_FILENAME, MAP_SQLITE_SCHEMA_VERSION, build_map_sqlite_release  # noqa: E402
 from a4b.registry import Registry  # noqa: E402
 from a4b.schema_v02 import validate_entry  # noqa: E402
@@ -44,7 +42,6 @@ from ot_synth_fixture import (  # noqa: E402
 )
 import web.build as web_build  # noqa: E402
 
-OT_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "kan123_open_targets_raw"
 ATOM_NS = "http://www.w3.org/2005/Atom"
 ATOM_TAG = f"{{{ATOM_NS}}}"
 HUMAN = "NCBITaxon:9606"
@@ -65,16 +62,13 @@ def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 @pytest.fixture(scope="module")
-def reg() -> Registry:
-    return with_synth_ot_registry(Registry.load(REPO_ROOT))
+def reg(synth_reg: Registry) -> Registry:
+    return synth_reg
 
 
 @pytest.fixture(scope="module")
-def views(tmp_path_factory: pytest.TempPathFactory) -> Path:
-    out = tmp_path_factory.mktemp("kan264_views")
-    build_open_targets_tables(OT_FIXTURE, out / "tables")
-    compile_edge_views(out / "tables", out / "views", combine=["open_core", "share_alike"])
-    return out / "views"
+def views(views_dir: Path) -> Path:
+    return views_dir
 
 
 def _write_paper_entry(
@@ -1408,52 +1402,13 @@ console.log('APP_JS_OK');
 
 
 @pytest.mark.slow
-def test_r2_real_corpus_all_entities_200_and_static_sqlite_parity(tmp_path: Path) -> None:
-    if not (REPO_ROOT / "papers").is_dir() or not (REPO_ROOT / "imports" / "open_targets_open_core").is_dir():
-        pytest.skip("real corpus papers/ or imports/open_targets_open_core/ not present")
-    if not (REPO_ROOT / "registry" / "build" / "registry_v1.sqlite").is_file():
-        pytest.skip("registry_v1.sqlite not present")
-
-    from a4b import compiler as a4b_compiler
-    from a4b import diseases as a4b_diseases
-
-    folders = a4b_diseases.load_disease_folders(REPO_ROOT)
-    curies = a4b_diseases.load_disease_curies(REPO_ROOT)
-    src_dirs = [REPO_ROOT / "imports" / "open_targets_open_core" / d for d in folders]
-    views_real = tmp_path / "views_real"
-    a4b_compiler.materialize_open_core_views(src_dirs, views_real)
-
-    reg_real = Registry.load(REPO_ROOT)
-    exp_dir = tmp_path / "exp_real"
-    rel_dir = tmp_path / "rel_real"
-    export_site_data(
-        curies,
-        REPO_ROOT / "papers",
-        views_real,
-        exp_dir,
-        reg=reg_real,
-        repo_root=REPO_ROOT,
-    )
-    build_map_sqlite_release(
-        exp_dir,
-        rel_dir,
-        papers_root=REPO_ROOT / "papers",
-        repo_root=REPO_ROOT,
-        reg=reg_real,
-        built_at="2026-12-08T12:00:00Z",
-        build_commit="abcdef1",
-    )
+def test_r2_real_corpus_all_entities_200_and_static_sqlite_parity(
+    tmp_path: Path, real_corpus_site_bundle: dict[str, Any]
+) -> None:
+    rel_dir: Path = real_corpus_site_bundle["rel_dir"]
+    site_dir: Path = real_corpus_site_bundle["site_dir"]
     db_path = rel_dir / MAP_SQLITE_FILENAME
 
-    site_dir = tmp_path / "site_real"
-    web_build.build_first_slice(
-        exp_dir,
-        site_dir,
-        repo_root=REPO_ROOT,
-        built_at="2026-12-08T12:00:00Z",
-        site_url="https://agents4bio.com",
-        papers_root=REPO_ROOT / "papers",
-    )
     bundle_dir = tmp_path / "bundle_real"
     bundle_dir.mkdir()
     shutil.copytree(site_dir, bundle_dir / "site")
