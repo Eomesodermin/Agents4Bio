@@ -79,7 +79,7 @@ contexts:
     anatomy: []
     cell_type: []
     model_system: human_cell_line
-    cell_line: {kind: cell_line, label: HEK293T}
+    cell_line: {kind: cell_line, label: HEK293T, id: "CVCL_0063"}
     sex: not_reported
     age_or_stage: not_reported
 experiments:
