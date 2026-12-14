@@ -1,0 +1,549 @@
+schema_version: '0.4'
+paper_id: PMC12865455
+claims:
+- claim_id: PMC12865455.c01
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: CD40LG
+      id: ENSG00000102245
+      taxon: NCBITaxon:9606
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: HLA-E surface expression on B cells
+  direction: increase
+  context_id: ctx_hd
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated autologous PBMCs
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12865455.e01
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  magnitude: over 2-fold on average
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        label: IL4
+        id: ENSG00000113520
+        taxon: NCBITaxon:9606
+  notes: CD40L at 300 ng/mL with IL-4 at 10 ng/mL for 24 h on whole PBMCs; total HLA behaved the same way in Fig. 1d.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1b
+    quote: Similar to previous observations with malignant B cells [16, 17], HLA-E increased, on average, over 2-fold on the surface of healthy B cells (P < 0.0001).
+- claim_id: PMC12865455.c02
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: CD40LG
+      id: ENSG00000102245
+      taxon: NCBITaxon:9606
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: HLA-E surface expression on NK cells
+  direction: 'null'
+  context_id: ctx_hd
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated autologous PBMCs
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12865455.e01
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        label: IL4
+        id: ENSG00000113520
+        taxon: NCBITaxon:9606
+  notes: The authors attribute this to NK and T cells lacking CD40; T cells behaved the same way.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1a, Fig. 1b
+    quote: CD40L and IL-4 had no effect on expression of HLA-E on the surface of T cells and NK cells (Fig.
+- claim_id: PMC12865455.c03
+  subject:
+    kind: protein
+    label: HLA-E
+    id: ENSG00000204592
+    taxon: NCBITaxon:9606
+  predicate: differs_between
+  object:
+    kind: cell_type
+    id: CL:0000787
+    label: memory B cell
+  direction: increase
+  context_id: ctx_hd
+  comparison:
+    type: two_group
+    comparator:
+      label: CD27-negative naive B cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12865455.e02
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: mean MFI 922 for switched and 784 for unswitched memory against 486 for naive
+  notes: Untreated cells; total HLA followed the same pattern in the same figure.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2c
+    quote: Switched and unswitched memory B cells had significantly higher expression of both HLA-E (mean MFI 922 for switched and 784 for unswitched, P < 0.05 and P < 0.001) and total HLA (mean MFI 5720 for switched and 5590 for unswitched, P < 0.001 and P < 0.0001) compared with naive B cells (mean MFI 486 for HLA-E and 2639 for total HLA, Fig.
+- claim_id: PMC12865455.c04
+  subject:
+    kind: protein
+    label: HLA-E
+    id: ENSG00000204592
+    taxon: NCBITaxon:9606
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000236
+    label: B cell
+  direction: present
+  context_id: ctx_ln
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12865455.e03
+  notes: Immunohistochemistry on one cancer-negative lymph node biopsy; CD20-negative cells in the follicles also stained.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2f
+    quote: Expression of HLA-E was also confirmed on CD20+ B cells, as well as CD20− cells, in secondary lymphoid follicles in a lymph node biopsy negative for cancer (Fig.
+- claim_id: PMC12865455.c05
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: CD40LG
+      id: ENSG00000102245
+      taxon: NCBITaxon:9606
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: HLA-E surface expression on B cells
+  direction: increase
+  context_id: ctx_hd
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated autologous PBMCs
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12865455.e04
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: CD40L without IL-4, with the two p values covering naive and memory B cells separately.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2g
+    quote: CD40L treatment alone was also able to significantly increase expression of HLA-E (P < 0.05 and P < 0.01) and total HLA (naive P < 0.05), whereas there was no significant increase with IL-4 alone (Fig.
+- claim_id: PMC12865455.c06
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: IL4
+      id: ENSG00000113520
+      taxon: NCBITaxon:9606
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: HLA-E surface expression on B cells
+  direction: 'null'
+  context_id: ctx_hd
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated autologous PBMCs
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12865455.e04
+  notes: IL-4 alone at 10 ng/mL; the combination with CD40L was the strongest condition.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2g
+    quote: CD40L treatment alone was also able to significantly increase expression of HLA-E (P < 0.05 and P < 0.01) and total HLA (naive P < 0.05), whereas there was no significant increase with IL-4 alone (Fig.
+- claim_id: PMC12865455.c07
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: CD40LG
+      id: ENSG00000102245
+      taxon: NCBITaxon:9606
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: HLA-E surface expression on B cells
+  direction: increase
+  context_id: ctx_auto
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated autologous PBMCs
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12865455.e05
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  magnitude: mean MFI 593 rising to 1184
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        label: IL4
+        id: ENSG00000113520
+        taxon: NCBITaxon:9606
+  notes: PBMCs from patients with rheumatoid arthritis or systemic lupus erythematosus, pooled; total HLA rose from 3162 to 5620 in the same experiment.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3a
+    quote: 1), CD40L and IL-4 significantly increased HLA-E (mean MFI 593 rising to 1184, Fig.
+- claim_id: PMC12865455.c08
+  subject:
+    kind: protein
+    label: HLA-E
+    id: ENSG00000204592
+    taxon: NCBITaxon:9606
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD19-high B cells
+    description: B cells expressing high levels of CD19, which the authors treat as the more pathogenic subset in autoimmune disease
+  direction: increase
+  context_id: ctx_auto
+  comparison:
+    type: two_group
+    comparator:
+      label: CD19-low B cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12865455.e07
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  magnitude: mean MFI 945 against 665 in CD19-low B cells
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3h, Fig. 3i
+    quote: CD19hi B cells from RA and SLE patients also had significantly higher surface expression of HLA-E (mean MFI 945, P < 0.0001 Fig.
+- claim_id: PMC12865455.c09
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: rituximab
+      description: chimeric anti-CD20 monoclonal antibody used to drive antibody-dependent cellular cytotoxicity
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: HLA-E surface expression on surviving B cells
+  direction: increase
+  context_id: ctx_hd
+  comparison:
+    type: dose_response
+    dose:
+      min: 0.01
+      max: 1
+      unit: ug/mL
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12865455.e08
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  notes: Read as enrichment of HLA-E-high B cells among survivors rather than induced expression; HLA-E on T cells stayed flat, which the authors use as the internal control.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4c
+    quote: Interestingly, rituximab enriched for B cells expressing higher levels of HLA-E (P < 0.001 for 0.1 μg/ml or P < 0.01 for 1 μg/ml; Fig.
+- claim_id: PMC12865455.c10
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: CD40LG
+      id: ENSG00000102245
+      taxon: NCBITaxon:9606
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: rituximab-induced depletion of autologous B cells
+  direction: decrease
+  context_id: ctx_hd
+  comparison:
+    type: two_group
+    comparator:
+      label: rituximab without CD40L and IL-4
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12865455.e09
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: mean depletion 86% reducing to 59% at 1 ug/mL rituximab, and 85% to 67% at 10 ug/mL
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        label: IL4
+        id: ENSG00000113520
+        taxon: NCBITaxon:9606
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: rituximab
+        description: chimeric anti-CD20 monoclonal antibody used to drive antibody-dependent cellular cytotoxicity
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4e
+    quote: Treatment of PBMCs with CD40L and IL-4 significantly reduced B-cell depletion in the presence of 1 μg/ml (mean depletion 86% reducing to 59%, P < 0.001) or 10 μg/ml (mean depletion 85% reducing to 67%, P < 0.05) rituximab (Fig.
+- claim_id: PMC12865455.c11
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: CD40LG
+      id: ENSG00000102245
+      taxon: NCBITaxon:9606
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CD107a degranulation of NKG2A-positive KIR-negative NK cells
+  direction: decrease
+  context_id: ctx_hd
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated PBMCs with rituximab
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12865455.e10
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        label: IL4
+        id: ENSG00000113520
+        taxon: NCBITaxon:9606
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: rituximab
+        description: chimeric anti-CD20 monoclonal antibody used to drive antibody-dependent cellular cytotoxicity
+  notes: NKG2A+KIR+ and NKG2A-KIR+ subsets fell as well, with P below 0.0001 and 0.001 respectively.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4f
+    quote: CD40L and IL-4 treatment significantly decreased degranulation of NKG2A+KIR− (P < 0.001), NKG2A+KIR+ (P < 0.0001) and NKG2A−KIR+ (P < 0.001) NK cells, but not NKG2A-KIR- NK cells (Fig.
+- claim_id: PMC12865455.c12
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: CD40LG
+      id: ENSG00000102245
+      taxon: NCBITaxon:9606
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: CD107a degranulation of NKG2A-negative KIR-negative NK cells
+  direction: 'null'
+  context_id: ctx_hd
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated PBMCs with rituximab
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12865455.e10
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        label: IL4
+        id: ENSG00000113520
+        taxon: NCBITaxon:9606
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: rituximab
+        description: chimeric anti-CD20 monoclonal antibody used to drive antibody-dependent cellular cytotoxicity
+  notes: The double-negative subset is the one lacking both inhibitory receptors, which is the authors' argument that the effect runs through NKG2A and KIR.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4f
+    quote: CD40L and IL-4 treatment significantly decreased degranulation of NKG2A+KIR− (P < 0.001), NKG2A+KIR+ (P < 0.0001) and NKG2A−KIR+ (P < 0.001) NK cells, but not NKG2A-KIR- NK cells (Fig.
+- claim_id: PMC12865455.c13
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: monalizumab
+      description: clinical anti-NKG2A blocking monoclonal antibody used at 10 ug/mL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD107a degranulation of NK cells
+  direction: increase
+  context_id: ctx_hd
+  comparison:
+    type: two_group
+    comparator:
+      label: rituximab with isotype control
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12865455.e11
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: rituximab
+        description: chimeric anti-CD20 monoclonal antibody used to drive antibody-dependent cellular cytotoxicity
+  notes: On PBMCs pretreated with CD40L and IL-4; the research antibody Z199 did the same with P below 0.05.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4g
+    quote: The anti-NKG2A mAbs Z199 (P < 0.05) and clinically relevant monalizumab (P < 0.01) were able to significantly increase NK cell degranulation in combination with rituximab (Fig.
+- claim_id: PMC12865455.c14
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: lirilumab
+      description: clinical anti-KIR blocking monoclonal antibody used at 10 ug/mL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD107a degranulation of NK cells
+  direction: increase
+  context_id: ctx_hd
+  comparison:
+    type: two_group
+    comparator:
+      label: rituximab with isotype control
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12865455.e12
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: rituximab
+        description: chimeric anti-CD20 monoclonal antibody used to drive antibody-dependent cellular cytotoxicity
+  notes: Combining lirilumab with monalizumab also beat the control (P < 0.05) but was not significantly better than either antibody alone.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4h
+    quote: In addition, the anti-KIR mAb lirilumab was able to significantly increase NK cell-mediated ADCC (P < 0.01, Fig.
