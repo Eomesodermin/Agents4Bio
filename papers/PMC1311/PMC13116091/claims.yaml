@@ -349,6 +349,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: "EFO:0000638"
   direction: decrease
   context_id: ctx2
   comparison:
@@ -379,6 +380,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: "EFO:0000638"
   direction: increase
   context_id: ctx2
   comparison:
