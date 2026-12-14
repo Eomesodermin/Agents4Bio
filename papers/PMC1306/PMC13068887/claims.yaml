@@ -1,0 +1,392 @@
+schema_version: "0.4"
+paper_id: "PMC13068887"
+claims:
+- claim_id: PMC13068887.c01
+  subject: {action: treatment, entity: {kind: chemical, id: CHEBI:133021, label: venetoclax}, detail: BCL-2 inhibition for 48 h}
+  predicate: no_effect_on
+  object: {kind: measured_outcome, label: cell death of T-ALL cell lines}
+  direction: "null"
+  context_id: ctx_lines
+  comparison: {type: dose_response, dose: {min: 0.1, max: 10000, unit: nM}}
+  conditions:
+  - role: only_in
+    entity: {kind: other, label: "the five non-ETP T-ALL cell lines", description: "ALL-SIL, MOLT-4, BE-13, CCRF-CEM and Jurkat"}
+  significance: asserted_without_test
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13068887.e01]
+  reported_stats: {p_at_most: 1, approximate: true}
+  magnitude: "EC50 above 1000 nM in every cell line except Loucy"
+  notes: Insensitivity was defined as an EC50 above 1000 nM. The ETP line Loucy was the single exception and is the subject of the next claim.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 1A"
+    quote: For inhibition of BCL-2, we found insensitivity (EC50 > 1000 nM) in all cell lines except for the ETP cell line Loucy (Fig.
+- claim_id: PMC13068887.c02
+  subject: {action: treatment, entity: {kind: chemical, id: CHEBI:133021, label: venetoclax}, detail: BCL-2 inhibition for 48 h}
+  predicate: increases
+  object: {kind: measured_outcome, label: cell death of T-ALL cell lines}
+  direction: increase
+  context_id: ctx_lines
+  comparison: {type: dose_response, dose: {min: 0.1, max: 10000, unit: nM}}
+  conditions:
+  - role: only_in
+    entity: {kind: cell_line, label: "Loucy (early T-cell precursor ALL line)"}
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13068887.e01]
+  notes: The authors place this alongside earlier reports that BCL-2 dependency is a feature of ETP-ALL.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 1A"
+    quote: For inhibition of BCL-2, we found insensitivity (EC50 > 1000 nM) in all cell lines except for the ETP cell line Loucy (Fig.
+- claim_id: PMC13068887.c03
+  subject: {action: treatment, entity: {kind: chemical, label: A1331852}, detail: selective BCL-XL inhibition for 48 h}
+  predicate: increases
+  object: {kind: measured_outcome, label: cell death of T-ALL cell lines}
+  direction: increase
+  context_id: ctx_lines
+  comparison: {type: two_group, comparator: {label: venetoclax and AZD5991 EC50 values in the same six cell lines}}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13068887.e02, PMC13068887.e01, PMC13068887.e04]
+  reported_stats: {p_at_most: 0.05}
+  notes: Mann-Whitney comparison of EC50 values across the four BH3-mimetics in Fig. 1E; AZD4320 was likewise more effective than AZD5991. Sensitivity to BCL-XL inhibition itself was heterogeneous, four lines sensitive and two more resistant.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 1E"
+    quote: Overall, we found that A1331852 was more effective than both venetoclax and AZD5991, while AZD4320 was more effective than AZD5991 (Fig.
+- claim_id: PMC13068887.c04
+  subject: {action: treatment, entity: {kind: chemical, label: AZD5991}, detail: selective MCL-1 inhibition for 48 h}
+  predicate: no_effect_on
+  object: {kind: measured_outcome, label: cell death of T-ALL cell lines}
+  direction: "null"
+  context_id: ctx_lines
+  comparison: {type: dose_response, dose: {min: 0.1, max: 10000, unit: nM}}
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13068887.e04]
+  notes: The same insensitivity was found with the second MCL-1 inhibitor S63845 in the supplement.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 1D"
+    quote: Finally, we found that all T-ALL cell lines were insensitive for MCL-1 inhibition (Fig.
+- claim_id: PMC13068887.c05
+  subject: {kind: measured_outcome, label: EC50 of AZD4320 in T-ALL cell lines, unit: nM}
+  predicate: positively_associated_with
+  object: {kind: measured_outcome, label: EC50 of venetoclax in T-ALL cell lines, unit: nM}
+  direction: increase
+  context_id: ctx_lines
+  comparison: {type: continuous}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by: [PMC13068887.e03, PMC13068887.e01]
+  notes: Two-tailed Spearman correlation across the six cell lines; the correlation coefficient and p value are printed in the panel rather than in the text. Excluding the ETP line Loucy, AZD4320 EC50 values instead tracked those of the BCL-XL inhibitor A1331852 (Fig. 1G).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 1F, Fig. 1G"
+    quote: Furthermore, we found an association of the sensitivities of the dual BCL-2/BCL-XL inhibitor AZD4320 with those of BCL-2-selective venetoclax (Fig.
+- claim_id: PMC13068887.c06
+  subject: {kind: protein, id: ENSG00000171791, label: BCL2}
+  predicate: negatively_associated_with
+  object: {kind: measured_outcome, label: EC50 of venetoclax in T-ALL cell lines, unit: nM}
+  direction: decrease
+  context_id: ctx_lines
+  comparison: {type: continuous}
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by: [PMC13068887.e05, PMC13068887.e01]
+  reported_stats: {p_value: 0.017}
+  magnitude: "Spearman rs -0.943"
+  notes: Densitometry of input BCL-2 on the BIM co-immunoprecipitation blots correlated with venetoclax EC50 across six cell lines. In the same table BCL-XL and MCL-1 levels did not predict sensitivity to their own inhibitors, while BIM-bound BCL-XL correlated with A1331852 EC50 (rs -0.886, p 0.033).
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: "Table 1"
+    quote: BCL-2 expression (input) significantly correlated with venetoclax sensitivity, while A1331852 sensitivity correlated with BIM-bound BCL-XL (IP:BIM).
+- claim_id: PMC13068887.c07
+  subject: {kind: measured_outcome, label: BH3-profiling peptide priming of T-ALL cell lines}
+  predicate: associated_with
+  object: {kind: measured_outcome, label: sensitivity of T-ALL cell lines to BH3-mimetics}
+  direction: not_stated
+  context_id: ctx_lines
+  comparison: {type: continuous}
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by: [PMC13068887.e06]
+  notes: Baseline BH3-profiling showed BCL-2 dependency only in Loucy and BCL-XL dependency in the other lines, with low MS1 priming everywhere. The association with inhibitor EC50 values is asserted from the paired heatmaps, without a correlation statistic.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 1I"
+    quote: Importantly, BH3-profiling results were closely associated with the observed sensitivities to the inhibitors, indicating that BH3-profiling could serve as a reliable tool to predict the sensitivity of T-ALL to apoptosis-inducing drugs.Table 1Association of BH3-mimetic sensitivities with protein levels.
+- claim_id: PMC13068887.c08
+  subject: {action: treatment, entity: {kind: chemical, label: AZD4320}, detail: dual BCL-2 and BCL-XL inhibition for 2 to 4 h before profiling}
+  predicate: increases
+  object: {kind: measured_outcome, label: MCL-1 dependence by dynamic BH3-profiling}
+  direction: increase
+  context_id: ctx_lines
+  comparison: {type: two_group, comparator: {label: DMSO-treated cells of the same line}}
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13068887.e07]
+  notes: Delta-priming was calculated against DMSO controls; no statistical test is reported for the shift.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 2B"
+    quote: We observed that exposure of the cells to the dual BCL-2/BCL-XL inhibitor AZD4320 caused a shift towards increased MCL-1 dependence.
+- claim_id: PMC13068887.c09
+  subject: {action: treatment, entity: {kind: chemical, label: AZD5991}, detail: MCL-1 inhibition for 2 to 4 h before profiling}
+  predicate: increases
+  object: {kind: measured_outcome, label: BCL-XL dependence by dynamic BH3-profiling}
+  direction: increase
+  context_id: ctx_lines
+  comparison: {type: two_group, comparator: {label: DMSO-treated cells of the same line}}
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13068887.e08]
+  notes: The shift went towards BCL-XL in the non-ETP lines; in the ETP line Loucy the same drug shifted dependence towards BCL-2 instead.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 2B"
+    quote: On the other hand, exposure to the MCL-1 inhibitor AZD5991 resulted in a shift towards BCL-2 dependence in Loucy cells and towards BCL-XL in the other cell lines (Fig.
+- claim_id: PMC13068887.c10
+  subject: {action: treatment, entity: {kind: chemical, label: AZD4320}, detail: 50 nM for 4 h}
+  predicate: increases
+  object: {kind: measured_outcome, label: MCL-1 bound to BIM in co-immunoprecipitation}
+  direction: increase
+  context_id: ctx_lines
+  comparison: {type: two_group, comparator: {label: DMSO-treated cells of the same line}}
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13068887.e09]
+  notes: Seen in Loucy and ALL-SIL; in BE-13 total MCL-1 fell instead, which the authors read as a relative increase in BIM binding. AZD5991 had the opposite effect, lowering MCL-1 binding to BIM in all lines, and the combination prevented the compensatory MCL-1 binding.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 2C"
+    quote: We observed a marked increase in BIM-bound MCL-1 after AZD4320 treatment in Loucy and ALL-SIL.
+- claim_id: PMC13068887.c11
+  subject: {action: treatment, entity: {kind: chemical, label: AZD5991}, detail: MCL-1 inhibition combined with a BCL-2 or BCL-XL inhibitor in a dose-response matrix}
+  predicate: increases
+  object: {kind: measured_outcome, label: cell death of T-ALL cell lines}
+  direction: increase
+  context_id: ctx_lines
+  comparison: {type: two_group, comparator: {label: either single agent across the same dose matrix}}
+  conditions:
+  - role: with
+    entity: {action: treatment, entity: {kind: chemical, label: AZD4320}, detail: dual BCL-2 and BCL-XL inhibitor}
+  significance: asserted_without_test
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13068887.e10]
+  reported_stats: {approximate: true}
+  magnitude: "Bliss synergy scores above 10 in the most synergistic area of every cell line"
+  notes: Synergy was judged by Bliss scores from SynergyFinder, where above 10 counts as synergism; no significance test accompanies the scores. Combining AZD5991 with venetoclax was effective only in Loucy, while BCL-XL-directed partners worked in the other lines.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 3A, Fig. 3B, Fig. 3C"
+    quote: Importantly, Bliss synergy scores above ten in the most synergistic area (MSA) were found across all cell lines, confirming robust synergy [44-46].
+- claim_id: PMC13068887.c12
+  subject: {action: treatment, entity: {kind: chemical, id: CHEBI:133021, label: venetoclax}, detail: BCL-2 inhibition for 24 h}
+  predicate: no_effect_on
+  object: {kind: measured_outcome, label: cell death of T-ALL PDX cells}
+  direction: "null"
+  context_id: ctx_pdx
+  comparison: {type: dose_response, dose: {min: 1, max: 10000, unit: nM}}
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13068887.e11]
+  notes: The one responsive sample, PDX-T-8, came from an ETP-ALL patient, matching the cell-line result in Loucy.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 4A"
+    quote: Most PDX samples were resistant to BCL-2 inhibition except for PDX-T-8, derived from an ETP (Fig.
+- claim_id: PMC13068887.c13
+  subject: {action: treatment, entity: {kind: chemical, label: A1331852}, detail: selective BCL-XL inhibition for 24 h}
+  predicate: increases
+  object: {kind: measured_outcome, label: cell death of T-ALL PDX cells}
+  direction: increase
+  context_id: ctx_pdx
+  comparison: {type: two_group, comparator: {label: median EC50 of venetoclax and AZD5991 in the same PDX samples}}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13068887.e12, PMC13068887.e11]
+  reported_stats: {p_at_most: 0.05}
+  notes: Mann-Whitney comparison of median EC50 values in Fig. 4E, where the panel marks significance with one and three stars. AZD4320 performed comparably to A1331852.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 4E"
+    quote: Comparison of median sensitivities in PDX-samples showed that BCL-XL inhibitors were more effective in T-ALL than BCL-2 or MCL-1 inhibitors, with A1331852 and AZD4320 showing comparable efficacy (Fig.
+- claim_id: PMC13068887.c14
+  subject: {kind: measured_outcome, label: EC50 of A1331852 in T-ALL PDX samples, unit: nM}
+  predicate: positively_associated_with
+  object: {kind: measured_outcome, label: EC50 of AZD4320 in T-ALL PDX samples, unit: nM}
+  direction: increase
+  context_id: ctx_pdx
+  comparison: {type: continuous}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by: [PMC13068887.e12]
+  notes: Two-tailed Spearman correlation with coefficients printed in Fig. 4F and 4G. The authors read the strong A1331852 association as evidence that AZD4320 works mainly through BCL-XL in T-ALL.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 4F, Fig. 4G"
+    quote: Interestingly, analysis of AZD4320 sensitivity revealed an association with venetoclax and a strong association with A1331852, highlighting the BCL-XL dependency in most samples and indicating that AZD4320 acts primarily through BCL-XL inhibition in T-ALL (Fig.
+- claim_id: PMC13068887.c15
+  subject: {action: treatment, entity: {kind: chemical, label: AZD5991}, detail: MCL-1 inhibition in a dose-response matrix for 24 h}
+  predicate: increases
+  object: {kind: measured_outcome, label: cell death of T-ALL PDX cells}
+  direction: increase
+  context_id: ctx_pdx
+  comparison: {type: two_group, comparator: {label: either single agent across the same dose matrix}}
+  conditions:
+  - role: with
+    entity: {action: treatment, entity: {kind: chemical, label: AZD4320}, detail: dual BCL-2 and BCL-XL inhibitor}
+  significance: asserted_without_test
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13068887.e13]
+  reported_stats: {approximate: true}
+  magnitude: "Bliss synergy scores above 10 in all five AZD4320-resistant PDX samples"
+  notes: The five samples were chosen for low sensitivity to AZD4320 alone, and the synergistic effects appeared at relatively low AZD4320 concentrations.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 4H"
+    quote: Dose-response matrices confirmed synergistic activity in all samples with Bliss synergy scores above ten.
+- claim_id: PMC13068887.c16
+  subject: {action: other, entity: {kind: cell_type, id: CL:0000623, label: natural killer cell}, detail: 24 h co-culture with IL-15-expanded NK cells at E:T ratios from 0.2:1 to 3:1}
+  predicate: increases
+  object: {kind: measured_outcome, label: cell death of T-ALL cell lines}
+  direction: increase
+  context_id: ctx_nk_lines
+  comparison: {type: two_group, comparator: {label: T-ALL cells cultured without NK cells}}
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13068887.e14]
+  notes: Three of six lines were sensitive, one intermediate and two resistant, and the pattern held across three NK donors. The lines most sensitive to NK cells, CCRF-CEM and Jurkat, were the least sensitive to BH3-mimetics, which the authors read as NK killing being independent of BH3-mimetic sensitivity.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 5B"
+    quote: Sensitivity varied, with three cell lines being sensitive, one being intermediate sensitive, and two lines being resistant (Fig.
+- claim_id: PMC13068887.c17
+  subject: {action: treatment, entity: {kind: chemical, label: AZD4320}, detail: 24 h exposure of IL-15-activated NK cells}
+  predicate: no_effect_on
+  object: {kind: measured_outcome, label: cell death of IL-15-activated NK cells}
+  direction: "null"
+  context_id: ctx_nk
+  comparison: {type: dose_response, dose: {min: 1, max: 10000, unit: nM}}
+  significance: asserted_without_test
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13068887.e15]
+  magnitude: "EC50 above 10 uM in NK cells from all three donors, with only minimal effects below 1 uM"
+  notes: This is the safety check behind the combination experiments, showing that the drug spares the effector cells at the concentrations used against the leukemia cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 5C"
+    quote: All three donor-derived NK cells were resistant, with EC50 values above 10 µM and only minimal effects below 1 µM, demonstrating donor-independent resistance of IL-15-activated NK cells to AZD4320 (Fig.
+- claim_id: PMC13068887.c18
+  subject: {action: treatment, entity: {kind: chemical, label: AZD4320}, detail: dual BCL-2 and BCL-XL inhibition in a matrix with increasing E:T ratios}
+  predicate: increases
+  object: {kind: measured_outcome, label: cell death of T-ALL cell lines}
+  direction: increase
+  context_id: ctx_nk_lines
+  comparison: {type: two_group, comparator: {label: AZD4320 alone or NK cells alone}}
+  conditions:
+  - role: with
+    entity: {action: other, entity: {kind: cell_type, id: CL:0000623, label: natural killer cell}, detail: IL-15-expanded NK cells in co-culture}
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13068887.e16]
+  notes: The exception was BE-13, which resists both AZD4320 and NK cells. Across cell lines and PDX samples no Bliss score passed 10, so the authors describe the interaction as additive rather than synergistic.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 5D"
+    quote: In all T-ALL cell lines, the combination was more effective than single treatments, with enhanced cell death rates in all lines, except for the BE-13 cell line, which is resistant to both AZD4320 and NK cells.
+- claim_id: PMC13068887.c19
+  subject: {action: other, entity: {kind: cell_type, id: CL:0000623, label: natural killer cell}, detail: 24 h co-culture with IL-15-expanded NK cells at E:T ratios from 0.1:1 to 3:1}
+  predicate: increases
+  object: {kind: measured_outcome, label: cell death of T-ALL PDX cells}
+  direction: increase
+  context_id: ctx_nk_pdx
+  comparison: {type: two_group, comparator: {label: PDX cells cultured without NK cells}}
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13068887.e17]
+  notes: Five PDX samples, heterogeneous between samples but consistent across two NK donors. The authors note that PDX cells needed higher E:T ratios than cell lines, which they attribute to all samples coming from relapsed or relapsing patients.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 6B"
+    quote: The PDX samples also displayed heterogeneous sensitivity to NK cell-mediated killing, with consistent response patterns observed across two independent NK cell donors (Fig.
+- claim_id: PMC13068887.c20
+  subject: {action: treatment, entity: {kind: chemical, label: AZD4320}, detail: dual BCL-2 and BCL-XL inhibition in a matrix with increasing E:T ratios}
+  predicate: increases
+  object: {kind: measured_outcome, label: cell death of T-ALL PDX cells}
+  direction: increase
+  context_id: ctx_nk_pdx
+  comparison: {type: two_group, comparator: {label: AZD4320 alone or NK cells alone}}
+  conditions:
+  - role: with
+    entity: {action: other, entity: {kind: cell_type, id: CL:0000623, label: natural killer cell}, detail: IL-15-expanded NK cells in co-culture}
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13068887.e18]
+  notes: Described as additive in every PDX sample and independent of the NK donor; no Bliss synergy score above 10 was seen.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 6C"
+    quote: Combination experiments of NK cells with AZD4320 yielded results similar to those observed in cell lines, with additive effects in all PDX samples, independent of the donor used (Fig.
