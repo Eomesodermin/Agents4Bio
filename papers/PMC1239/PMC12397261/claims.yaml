@@ -1,0 +1,656 @@
+schema_version: '0.4'
+paper_id: PMC12397261
+claims:
+- claim_id: PMC12397261.c01
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: AZD0156
+    detail: ATM kinase inhibitor
+    dose:
+      value: 500
+      unit: nM
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: clonogenic survival fraction
+  direction: decrease
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: DMSO-treated control cells
+      description: untreated cells carried through the same assay with the DMSO vehicle only
+  conditions:
+  - role: with
+    entity:
+      action: other
+      entity:
+        kind: exposure
+        label: normo-fractionated radiotherapy of 2 x 2 Gy
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1A
+    quote: Noticeably, the treatment with the ATM inhibitor AZD0156 led to a dramatic decrease of the sf in all cell lines (Fig.
+- claim_id: PMC12397261.c02
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: AZD0156
+    detail: ATM kinase inhibitor
+    dose:
+      value: 500
+      unit: nM
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: clonogenic survival fraction
+  direction: decrease
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: DMSO-treated control cells
+      description: untreated cells carried through the same assay with the DMSO vehicle only
+  conditions:
+  - role: with
+    entity:
+      action: other
+      entity:
+        kind: exposure
+        label: normo-fractionated radiotherapy of 2 x 2 Gy
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1A
+    quote: Noticeably, the treatment with the ATM inhibitor AZD0156 led to a dramatic decrease of the sf in all cell lines (Fig.
+- claim_id: PMC12397261.c03
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: VE-822
+    detail: ATR kinase inhibitor
+    dose:
+      value: 5
+      unit: nM
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: clonogenic survival fraction
+  direction: 'null'
+  context_id: ctx3
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: normo-fractionated radiotherapy alone
+      description: 2 x 2 Gy irradiation without a kinase inhibitor
+  conditions:
+  - role: with
+    entity:
+      action: other
+      entity:
+        kind: exposure
+        label: normo-fractionated radiotherapy of 2 x 2 Gy
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1B
+    quote: Combinatory treatment of 5 nM VE-822 and 2 × 2 Gy RT resulted in similar reduction of sf as normo-fractionated RT alone.
+  notes: The authors state the ATR inhibitor added to radiotherapy reduced the survival fraction to a similar extent as radiotherapy alone.
+- claim_id: PMC12397261.c04
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: AZD0156
+    detail: ATM kinase inhibitor
+    dose:
+      value: 500
+      unit: nM
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: clonogenic survival fraction
+  direction: 'null'
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: DMSO-treated control cells
+      description: untreated cells carried through the same assay with the DMSO vehicle only
+  conditions: []
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1A
+    quote: The survival fraction (sf) of all HNSCC cell lines was hardly reduced by treatment with smKI alone, which is in line with previous findings13.
+  notes: Kinase inhibitor monotherapy without radiotherapy; the authors report the survival fraction was hardly reduced.
+- claim_id: PMC12397261.c05
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: AZD0156
+    detail: ATM kinase inhibitor
+    dose:
+      value: 500
+      unit: nM
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proportion of C12-FDG positive cells
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: DMSO-treated control cells
+      description: untreated cells carried through the same assay with the DMSO vehicle only
+  conditions:
+  - role: with
+    entity:
+      action: other
+      entity:
+        kind: exposure
+        label: normo-fractionated radiotherapy of 2 x 2 Gy
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2
+    quote: Highest induction of senescence, was observed in the HPV-negative HSC4 cells.
+  magnitude: highest induction of senescence among the four cell lines
+- claim_id: PMC12397261.c06
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: AZD0156
+    detail: ATM kinase inhibitor
+    dose:
+      value: 500
+      unit: nM
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proportion of C12-FDG positive cells
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: DMSO-treated control cells
+      description: untreated cells carried through the same assay with the DMSO vehicle only
+  conditions:
+  - role: with
+    entity:
+      action: other
+      entity:
+        kind: exposure
+        label: normo-fractionated radiotherapy of 2 x 2 Gy
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2
+    quote: HPV-positive cell lines HSC4 and Cal33 as well as HPV-negative cell line UM-SCC-47 showed a comparable outcome with a significant increased amount of C12-FDG positive cells after concomitant treatment of RT + ATMi.
+  notes: The sentence labels Cal33 and HSC4 as HPV-positive and UM-SCC-47 as HPV-negative, which contradicts the Figure 1 legend and the abstract; the claim is recorded per cell line without asserting HPV status.
+- claim_id: PMC12397261.c07
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: AZD0156
+    detail: ATM kinase inhibitor
+    dose:
+      value: 500
+      unit: nM
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: proportion of C12-FDG positive cells
+  direction: 'null'
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: DMSO-treated control cells
+      description: untreated cells carried through the same assay with the DMSO vehicle only
+  conditions: []
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2
+    quote: Monotherapy with either ATMi or ATRi alone did not led to an increase of C12-FDG positive cells, an indicator of senescence.
+  notes: ATM inhibitor monotherapy without radiotherapy.
+- claim_id: PMC12397261.c08
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: AZD0156
+    detail: ATM kinase inhibitor
+    dose:
+      value: 500
+      unit: nM
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: proportion of C12-FDG positive cells
+  direction: decrease
+  context_id: ctx4
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: DMSO-treated control cells
+      description: untreated cells carried through the same assay with the DMSO vehicle only
+  conditions:
+  - role: with
+    entity:
+      action: other
+      entity:
+        kind: exposure
+        label: normo-fractionated radiotherapy of 2 x 2 Gy
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2
+    quote: UD-SCC-2 showed a deviating pattern with a high proportion of C12-FDG positive cells in general and a drop of senescent cells after RT + ATMi.
+  notes: UD-SCC-2 had a high baseline proportion of C12-FDG positive cells and dropped after RT plus ATM inhibition, opposite to the other lines.
+- claim_id: PMC12397261.c09
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: AZD0156
+    detail: ATM kinase inhibitor
+    dose:
+      value: 500
+      unit: nM
+  predicate: increases
+  object:
+    kind: protein
+    label: IL1A
+    id: ENSG00000115008
+    taxon: NCBITaxon:9606
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: DMSO-treated control cells
+      description: untreated cells carried through the same assay with the DMSO vehicle only
+  conditions:
+  - role: with
+    entity:
+      action: other
+      entity:
+        kind: exposure
+        label: normo-fractionated radiotherapy of 2 x 2 Gy
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3
+    quote: IL-1α levels were consistently either slightly or significantly upregulated in the secretome of ATMi + RT-treated cells.
+- claim_id: PMC12397261.c10
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: AZD0156
+    detail: ATM kinase inhibitor
+    dose:
+      value: 500
+      unit: nM
+  predicate: increases
+  object:
+    kind: protein
+    label: IL6
+    id: ENSG00000136244
+    taxon: NCBITaxon:9606
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: DMSO-treated control cells
+      description: untreated cells carried through the same assay with the DMSO vehicle only
+  conditions:
+  - role: with
+    entity:
+      action: other
+      entity:
+        kind: exposure
+        label: normo-fractionated radiotherapy of 2 x 2 Gy
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3
+    quote: An increased concentration of IL-6 was most prominent in HPV-negative cells treated with ATMi + RT.
+- claim_id: PMC12397261.c11
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: AZD0156
+    detail: ATM kinase inhibitor
+    dose:
+      value: 500
+      unit: nM
+  predicate: decreases
+  object:
+    kind: protein
+    label: CXCL8
+    id: ENSG00000169429
+    taxon: NCBITaxon:9606
+  direction: decrease
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: normo-fractionated radiotherapy alone
+      description: 2 x 2 Gy irradiation without a kinase inhibitor
+  conditions:
+  - role: with
+    entity:
+      action: other
+      entity:
+        kind: exposure
+        label: normo-fractionated radiotherapy of 2 x 2 Gy
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3
+    quote: Interestingly, IL-8 secretion was downregulated following combined treatment with ATM inhibitor AZD0156 and 2 × 2 Gy RT, in contrast to RT alone or RT + ATR inhibitor (VE-822) treatment.
+  notes: IL-8 secretion fell after combined ATM inhibition plus radiotherapy, in contrast to radiotherapy alone or radiotherapy plus the ATR inhibitor.
+- claim_id: PMC12397261.c12
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: AZD0156
+    detail: ATM kinase inhibitor
+    dose:
+      value: 500
+      unit: nM
+  predicate: increases
+  object:
+    kind: protein
+    label: KLRK1
+    id: ENSG00000213809
+    taxon: NCBITaxon:9606
+  direction: increase
+  context_id: ctx5
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: normo-fractionated radiotherapy alone
+      description: 2 x 2 Gy irradiation without a kinase inhibitor
+  conditions:
+  - role: with
+    entity:
+      action: other
+      entity:
+        kind: exposure
+        label: normo-fractionated radiotherapy of 2 x 2 Gy
+  - role: with
+    entity:
+      kind: cell_line
+      label: Cal33
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4
+    quote: In this context, the combination of RT and ATM inhibition (RT + ATMi) led to a significantly higher expression of NKG2D and NKp46.
+  reported_stats:
+    p_value: 0.05
+  notes: NKG2D surface expression on IL-2-stimulated NK cells after 24 h of co-culture with pre-treated Cal33 cells; the figure legend states the exact p-value for all tested comparisons was 0.050.
+- claim_id: PMC12397261.c13
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: AZD0156
+    detail: ATM kinase inhibitor
+    dose:
+      value: 500
+      unit: nM
+  predicate: increases
+  object:
+    kind: protein
+    label: NCR1
+    id: ENSG00000189430
+    taxon: NCBITaxon:9606
+  direction: increase
+  context_id: ctx5
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: normo-fractionated radiotherapy alone
+      description: 2 x 2 Gy irradiation without a kinase inhibitor
+  conditions:
+  - role: with
+    entity:
+      action: other
+      entity:
+        kind: exposure
+        label: normo-fractionated radiotherapy of 2 x 2 Gy
+  - role: with
+    entity:
+      kind: cell_line
+      label: Cal33
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4
+    quote: In this context, the combination of RT and ATM inhibition (RT + ATMi) led to a significantly higher expression of NKG2D and NKp46.
+  reported_stats:
+    p_value: 0.05
+  notes: NKp46 surface expression on NK cells co-cultured with pre-treated Cal33 cells.
+- claim_id: PMC12397261.c14
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: AZD0156
+    detail: ATM kinase inhibitor
+    dose:
+      value: 500
+      unit: nM
+  predicate: no_effect_on
+  object:
+    kind: protein
+    label: NCR2
+    id: ENSG00000096264
+    taxon: NCBITaxon:9606
+  direction: 'null'
+  context_id: ctx5
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: normo-fractionated radiotherapy alone
+      description: 2 x 2 Gy irradiation without a kinase inhibitor
+  conditions:
+  - role: with
+    entity:
+      action: other
+      entity:
+        kind: exposure
+        label: normo-fractionated radiotherapy of 2 x 2 Gy
+  - role: with
+    entity:
+      kind: cell_line
+      label: Cal33
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4
+    quote: Similar, although non-significant, trends were observed for NKp44 and NKp30.
+  notes: NKp44 showed a trend in the same direction as NKG2D and NKp46 but did not reach significance.
+- claim_id: PMC12397261.c15
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: normo-fractionated radiotherapy of 2 x 2 Gy
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: surface expression of NK cell activation markers
+  direction: increase
+  context_id: ctx5
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: DMSO-treated control cells
+      description: untreated cells carried through the same assay with the DMSO vehicle only
+  conditions: []
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4
+    quote: Overall, we observed an increased expression of activation markers on NK cells following co-culture with HNSCC cells treated with RT, compared to non-treated tumor cells-except in the case of UM-SCC-47 cells.
+  notes: Pre-treatment of the HNSCC target cells with radiotherapy raised activation marker expression on co-cultured NK cells for every line except UM-SCC-47.
+- claim_id: PMC12397261.c16
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: normo-fractionated radiotherapy of 2 x 2 Gy
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: surface expression of NK cell activation markers
+  direction: decrease
+  context_id: ctx5
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: DMSO-treated control cells
+      description: untreated cells carried through the same assay with the DMSO vehicle only
+  conditions:
+  - role: only_in
+    entity:
+      kind: cell_line
+      label: UD-SCC-2
+      id: CVCL_E325
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4
+    quote: Interestingly, UD-SCC-2 cells exhibited a decreasing trend in activation marker expression across all treatments-RT alone, RT + ATMi, and RT + ATRi-demonstrating a divergent response compared to the other cell lines, consistent with their distinct senescence profile (Fig.
+  notes: UD-SCC-2 target cells gave a decreasing trend in NK activation marker expression across radiotherapy alone, plus ATM inhibition and plus ATR inhibition, diverging from the other three lines.

@@ -1,0 +1,786 @@
+schema_version: "0.4"
+paper_id: "PMC12682857"
+claims:
+- claim_id: PMC12682857.c01
+  subject:
+    kind: cell_type
+    label: innate lymphoid cell
+    id: CL:0001065
+  predicate: differs_between
+  object:
+    kind: disease
+    label: thymic epithelial neoplasm
+    id: MONDO:0018079
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: Compared to healthy donors (HDs, n = 20), TET patients (n = 32) exhibited a significant increase in circulating ILC frequency (Figures 1A, B).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+- claim_id: PMC12682857.c02
+  subject:
+    kind: cell_type
+    label: innate lymphoid cell
+    id: CL:0001065
+  predicate: differs_between
+  object:
+    kind: disease
+    label: thymic epithelial neoplasm
+    id: MONDO:0018079
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: Subsequently, we stratified patients based on disease status and found that patients with evidence of disease (ED, n = 15) had a markedly elevated ILC frequency compared to HDs (Figure 1C).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+  conditions:
+  - role: only_in
+    entity:
+      kind: other
+      label: evidence of disease
+      description: TET patients with residual or active tumour lesions at the time of blood sampling
+- claim_id: PMC12682857.c03
+  subject:
+    kind: cell_type
+    label: innate lymphoid cell
+    id: CL:0001065
+  predicate: differs_between
+  object:
+    kind: disease
+    label: thymic epithelial neoplasm
+    id: MONDO:0018079
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1D
+    quote: Similarly, when stratified by autoimmune status, patients without autoimmune disorders (NO AD, n = 18) displayed higher ILC frequencies compared to HDs (Figure 1D).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+  conditions:
+  - role: only_in
+    entity:
+      kind: other
+      label: no autoimmune disorder
+      description: TET patients without a diagnosed autoimmune disorder at enrolment
+- claim_id: PMC12682857.c04
+  subject:
+    kind: cell_type
+    label: innate lymphoid cell
+    id: CL:0001065
+  predicate: differs_between
+  object:
+    kind: disease
+    label: thymic carcinoma
+    id: MONDO:0006451
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: Lastly, when categorized by tumor histology, a significant increase in the frequency of total ILCs was observed in thymic carcinoma (CT, n = 10) patients compared to HDs while thymoma patients (T, n = 20) exhibited a moderate elevation (Figure 1E).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+- claim_id: PMC12682857.c05
+  subject:
+    kind: cell_type
+    label: group 1 innate lymphoid cell
+    id: CL:0001067
+  predicate: differs_between
+  object:
+    kind: disease
+    label: thymic epithelial neoplasm
+    id: MONDO:0018079
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: A significant increase in the frequency of ILC1s was observed in TET patients compared to healthy donors (Figure 2B), whereas no significant differences were found for ILC2s or ILCPs (Figures 2C, D).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+- claim_id: PMC12682857.c06
+  subject:
+    kind: cell_type
+    label: group 2 innate lymphoid cell
+    id: CL:0001069
+  predicate: not_associated_with
+  object:
+    kind: disease
+    label: thymic epithelial neoplasm
+    id: MONDO:0018079
+  direction: 'null'
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: A significant increase in the frequency of ILC1s was observed in TET patients compared to healthy donors (Figure 2B), whereas no significant differences were found for ILC2s or ILCPs (Figures 2C, D).
+  significance: not_significant
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+- claim_id: PMC12682857.c07
+  subject:
+    kind: cell_type
+    label: CD34-negative, CD56-positive, CD117-positive innate lymphoid cell, human
+    id: CL:0001073
+  predicate: not_associated_with
+  object:
+    kind: disease
+    label: thymic epithelial neoplasm
+    id: MONDO:0018079
+  direction: 'null'
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: A significant increase in the frequency of ILC1s was observed in TET patients compared to healthy donors (Figure 2B), whereas no significant differences were found for ILC2s or ILCPs (Figures 2C, D).
+  significance: not_significant
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+- claim_id: PMC12682857.c08
+  subject:
+    kind: cell_type
+    label: group 1 innate lymphoid cell
+    id: CL:0001067
+  predicate: differs_between
+  object:
+    kind: disease
+    label: thymic epithelial neoplasm
+    id: MONDO:0018079
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2E
+    quote: ILC1 frequencies were significantly higher in patients with evidence of disease (ED) and in those without autoimmune disorders (NO AD) compared to healthy donors (Figures 2E, F).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+  conditions:
+  - role: only_in
+    entity:
+      kind: other
+      label: evidence of disease
+      description: TET patients with residual or active tumour lesions at the time of blood sampling
+- claim_id: PMC12682857.c09
+  subject:
+    kind: cell_type
+    label: group 1 innate lymphoid cell
+    id: CL:0001067
+  predicate: differs_between
+  object:
+    kind: disease
+    label: thymic epithelial neoplasm
+    id: MONDO:0018079
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2F
+    quote: ILC1 frequencies were significantly higher in patients with evidence of disease (ED) and in those without autoimmune disorders (NO AD) compared to healthy donors (Figures 2E, F).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+  conditions:
+  - role: only_in
+    entity:
+      kind: other
+      label: no autoimmune disorder
+      description: TET patients without a diagnosed autoimmune disorder at enrolment
+- claim_id: PMC12682857.c10
+  subject:
+    kind: cell_type
+    label: group 1 innate lymphoid cell
+    id: CL:0001067
+  predicate: differs_between
+  object:
+    kind: disease
+    label: thymoma
+    id: MONDO:0006456
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2G
+    quote: When stratified by tumor histology, an increase in ILC1s was detected in both thymoma and thymic carcinoma patients; however, statistical significance was reached only in the thymoma group (Figure 2G).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+- claim_id: PMC12682857.c11
+  subject:
+    kind: protein
+    label: IL18
+    id: ENSG00000150782
+  predicate: differs_between
+  object:
+    kind: disease
+    label: thymic epithelial neoplasm
+    id: MONDO:0018079
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3D
+    quote: Among these cytokines, only IL-18 was significantly elevated in the serum of TET patients compared to healthy donors (Figure 3D), in line with the observed increase in circulating ILC1 frequency.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+  qualifiers:
+    specimen: serum
+- claim_id: PMC12682857.c12
+  subject:
+    kind: protein
+    label: IL15
+    id: ENSG00000164136
+  predicate: not_associated_with
+  object:
+    kind: disease
+    label: thymic epithelial neoplasm
+    id: MONDO:0018079
+  direction: 'null'
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: Among these cytokines, only IL-18 was significantly elevated in the serum of TET patients compared to healthy donors (Figure 3D), in line with the observed increase in circulating ILC1 frequency.
+  significance: not_significant
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+  qualifiers:
+    specimen: serum
+- claim_id: PMC12682857.c13
+  subject:
+    kind: complex
+    label: IL-12p70
+  predicate: not_associated_with
+  object:
+    kind: disease
+    label: thymic epithelial neoplasm
+    id: MONDO:0018079
+  direction: 'null'
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: Among these cytokines, only IL-18 was significantly elevated in the serum of TET patients compared to healthy donors (Figure 3D), in line with the observed increase in circulating ILC1 frequency.
+  significance: not_significant
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+  qualifiers:
+    specimen: serum
+- claim_id: PMC12682857.c14
+  subject:
+    kind: protein
+    label: IL18
+    id: ENSG00000150782
+  predicate: differs_between
+  object:
+    kind: disease
+    label: thymic carcinoma
+    id: MONDO:0006451
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3E
+    quote: IL-18 levels were significantly higher in patients with thymic carcinoma, while thymoma patients displayed lower levels (Figure 3E).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+  qualifiers:
+    specimen: serum
+- claim_id: PMC12682857.c15
+  subject:
+    kind: protein
+    label: IFNG
+    id: ENSG00000111537
+  predicate: not_associated_with
+  object:
+    kind: disease
+    label: thymic carcinoma
+    id: MONDO:0006451
+  direction: 'null'
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3F
+    quote: In contrast, the levels of typical ILC1 effector cytokines, such as IFN-γ and TNF-α, did not differ significantly between the two histological subgroups (Figures 3F, G).
+  significance: not_significant
+  comparison:
+    type: two_group
+    comparator:
+      kind: disease
+      label: thymoma
+      id: MONDO:0006456
+  qualifiers:
+    specimen: serum
+- claim_id: PMC12682857.c16
+  subject:
+    kind: protein
+    label: TNF
+    id: ENSG00000232810
+  predicate: not_associated_with
+  object:
+    kind: disease
+    label: thymic carcinoma
+    id: MONDO:0006451
+  direction: 'null'
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3G
+    quote: In contrast, the levels of typical ILC1 effector cytokines, such as IFN-γ and TNF-α, did not differ significantly between the two histological subgroups (Figures 3F, G).
+  significance: not_significant
+  comparison:
+    type: two_group
+    comparator:
+      kind: disease
+      label: thymoma
+      id: MONDO:0006456
+  qualifiers:
+    specimen: serum
+- claim_id: PMC12682857.c17
+  subject:
+    kind: protein
+    label: IL13
+    id: ENSG00000169194
+  predicate: differs_between
+  object:
+    kind: disease
+    label: thymic epithelial neoplasm
+    id: MONDO:0018079
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e11
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: Among the four cytokines analyzed, only IL-13 was significantly elevated in TET patients compared to HDs, while IL-4, IL-5, and IL-9 displayed a non-significant upward trend.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+  qualifiers:
+    specimen: serum
+- claim_id: PMC12682857.c18
+  subject:
+    kind: protein
+    label: IL4
+    id: ENSG00000113520
+  predicate: not_associated_with
+  object:
+    kind: disease
+    label: thymic epithelial neoplasm
+    id: MONDO:0018079
+  direction: 'null'
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e11
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: Among the four cytokines analyzed, only IL-13 was significantly elevated in TET patients compared to HDs, while IL-4, IL-5, and IL-9 displayed a non-significant upward trend.
+  significance: not_significant
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+  qualifiers:
+    specimen: serum
+- claim_id: PMC12682857.c19
+  subject:
+    kind: protein
+    label: IL5
+    id: ENSG00000113525
+  predicate: not_associated_with
+  object:
+    kind: disease
+    label: thymic epithelial neoplasm
+    id: MONDO:0018079
+  direction: 'null'
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e11
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: Among the four cytokines analyzed, only IL-13 was significantly elevated in TET patients compared to HDs, while IL-4, IL-5, and IL-9 displayed a non-significant upward trend.
+  significance: not_significant
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+  qualifiers:
+    specimen: serum
+- claim_id: PMC12682857.c20
+  subject:
+    kind: protein
+    label: IL9
+    id: ENSG00000145839
+  predicate: not_associated_with
+  object:
+    kind: disease
+    label: thymic epithelial neoplasm
+    id: MONDO:0018079
+  direction: 'null'
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e11
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: Among the four cytokines analyzed, only IL-13 was significantly elevated in TET patients compared to HDs, while IL-4, IL-5, and IL-9 displayed a non-significant upward trend.
+  significance: not_significant
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+  qualifiers:
+    specimen: serum
+- claim_id: PMC12682857.c21
+  subject:
+    kind: protein
+    label: IL4
+    id: ENSG00000113520
+  predicate: differs_between
+  object:
+    kind: disease
+    label: thymic carcinoma
+    id: MONDO:0006451
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e12
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: This analysis revealed a significant increase in all measured type 2 cytokines in patients with TC compared to HDs (Figures 4B–E).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+  qualifiers:
+    specimen: serum
+- claim_id: PMC12682857.c22
+  subject:
+    kind: protein
+    label: IL5
+    id: ENSG00000113525
+  predicate: differs_between
+  object:
+    kind: disease
+    label: thymic carcinoma
+    id: MONDO:0006451
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e12
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: This analysis revealed a significant increase in all measured type 2 cytokines in patients with TC compared to HDs (Figures 4B–E).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+  qualifiers:
+    specimen: serum
+- claim_id: PMC12682857.c23
+  subject:
+    kind: protein
+    label: IL9
+    id: ENSG00000145839
+  predicate: differs_between
+  object:
+    kind: disease
+    label: thymic carcinoma
+    id: MONDO:0006451
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e12
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: This analysis revealed a significant increase in all measured type 2 cytokines in patients with TC compared to HDs (Figures 4B–E).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+  qualifiers:
+    specimen: serum
+- claim_id: PMC12682857.c24
+  subject:
+    kind: protein
+    label: IL13
+    id: ENSG00000169194
+  predicate: differs_between
+  object:
+    kind: disease
+    label: thymic carcinoma
+    id: MONDO:0006451
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e12
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4E
+    quote: This analysis revealed a significant increase in all measured type 2 cytokines in patients with TC compared to HDs (Figures 4B–E).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+  qualifiers:
+    specimen: serum
+- claim_id: PMC12682857.c25
+  subject:
+    kind: cell_type
+    label: T-helper 1 cell
+    id: CL:0000545
+  predicate: differs_between
+  object:
+    kind: disease
+    label: thymic epithelial neoplasm
+    id: MONDO:0018079
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e13
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 3
+    quote: Th1 frequencies were increased in TET compared with HD, consistent with the expansion of ILC1 and with a polarization toward type-1 inflammation.
+  significance: asserted_without_test
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+- claim_id: PMC12682857.c26
+  subject:
+    kind: cell_type
+    label: T-helper 17 cell
+    id: CL:0000899
+  predicate: differs_between
+  object:
+    kind: disease
+    label: thymic epithelial neoplasm
+    id: MONDO:0018079
+  direction: decrease
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e13
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 3
+    quote: In contrast, Th17 cells were reduced, whereas Th2 frequencies remained unchanged.
+  significance: asserted_without_test
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+- claim_id: PMC12682857.c27
+  subject:
+    kind: protein
+    label: IL18
+    id: ENSG00000150782
+  predicate: associated_with
+  object:
+    kind: cell_type
+    label: group 1 innate lymphoid cell
+    id: CL:0001067
+  direction: not_stated
+  context_id: ctx1
+  claim_type: interpretation
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - e05
+  - e08
+  rests_on: text
+  locator:
+    section: Results
+    quote: These data suggest that IL-18 upregulation may contribute to ILC1 expansion in TETs, particularly in thymic carcinoma, although it is not accompanied by increased production of canonical ILC1-derived cytokines.
+  supported_by_claims:
+  - PMC12682857.c05
+  - PMC12682857.c11
+  notes: Authors propose raised serum IL-18 as a driver of the circulating ILC1 expansion, strongest in thymic carcinoma.

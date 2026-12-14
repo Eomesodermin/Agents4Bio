@@ -37,6 +37,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: LNCaP
+    id: CVCL_0395
   disease_state:
     kind: disease
     label: prostate cancer
@@ -54,6 +55,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: 22Rv1
+    id: CVCL_1045
   disease_state:
     kind: disease
     label: prostate cancer
@@ -71,6 +73,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: DU145
+    id: CVCL_0105
   disease_state:
     kind: disease
     label: prostate cancer
@@ -104,6 +107,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: U2OS
+    id: CVCL_0042
   disease_state:
     kind: disease
     label: osteosarcoma

@@ -243,6 +243,7 @@ claims:
   object:
     kind: complex
     label: mitochondrial respiratory chain complex I
+    id: CPX-577
   direction: decrease
   context_id: ctx1
   claim_type: qualitative_result
@@ -273,6 +274,7 @@ claims:
   object:
     kind: complex
     label: mitochondrial respiratory chain complex IV
+    id: CPX-6123
   direction: decrease
   context_id: ctx1
   claim_type: qualitative_result
@@ -827,6 +829,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: decrease
   context_id: ctx4
   claim_type: qualitative_result
@@ -857,6 +860,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: 'null'
   context_id: ctx4
   claim_type: qualitative_result

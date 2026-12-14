@@ -388,6 +388,7 @@ claims:
   subject:
     kind: measured_outcome
     label: body mass index
+    id: EFO:0004340
     unit: kg/m2
   predicate: negatively_associated_with
   object:
@@ -1812,6 +1813,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: ctx_hepg2_mo
   claim_type: qualitative_result
@@ -4772,6 +4774,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: 'null'
   context_id: ctx_oaf_diet
@@ -4906,6 +4909,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: 'null'
   context_id: ctx_c57_oaf_inj
@@ -5131,6 +5135,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: 'null'
   context_id: ctx_oafko_hd_inj
@@ -5278,6 +5283,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: 'null'
   context_id: ctx_aavoaf_hd
@@ -5435,6 +5441,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: 'null'
   context_id: ctx_scpx_ko_only
@@ -5505,6 +5512,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: 'null'
   context_id: ctx_scpx_hd
@@ -5658,6 +5666,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: 'null'
   context_id: ctx_shscpx_hd
@@ -6776,6 +6785,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: ctx_hek293t_mo
   claim_type: interpretation

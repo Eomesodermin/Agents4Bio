@@ -46,6 +46,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
     unit: UR/LR ratio
   direction: decrease
   context_id: ctx_nsc
@@ -192,6 +193,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
     unit: UR/LR ratio
   direction: increase
   context_id: ctx_nsc
@@ -2932,6 +2934,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
     unit: UR/LR ratio
   direction: increase
   context_id: ctx_nsc
@@ -3061,6 +3064,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
     unit: UR/LR ratio
   direction: decrease
   context_id: ctx_nsc
@@ -3198,6 +3202,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
     unit: UR/LR ratio
   direction: increase
   context_id: ctx_nsc
@@ -4431,6 +4436,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
     unit: UR/LR ratio
   direction: increase
   context_id: ctx_nsc
@@ -4567,6 +4573,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
     unit: UR/LR ratio
   direction: decrease
   context_id: ctx_nsc

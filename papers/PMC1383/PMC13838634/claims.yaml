@@ -433,6 +433,7 @@ claims:
     measures:
       kind: pathway_or_process
       label: TNF signaling
+      id: R-HSA-75893
   predicate: differs_between
   object:
     kind: other

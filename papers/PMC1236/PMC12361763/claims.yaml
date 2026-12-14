@@ -1,0 +1,409 @@
+schema_version: "0.4"
+paper_id: "PMC12361763"
+claims:
+  - claim_id: PMC12361763.c01
+    subject: {kind: protein, id: "ENSG00000105374", label: NKG7}
+    predicate: differs_between
+    object: {kind: disease, id: "MONDO:0002048", label: "thrombocytopenia due to immune destruction"}
+    direction: increase
+    context_id: ctx_cd8
+    comparison:
+      type: two_group
+      comparator: {kind: other, label: "healthy control donors", description: "23 healthy volunteers, age range 17 to 69 years"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC12361763.e01]
+    reported_stats: {p_value: {value: 0.001, relation: below}}
+    magnitude: "16.90% plus or minus 1.43% of CD8+ T cells in patients versus 9.19% plus or minus 1.22% in controls"
+    notes: "Surface NKG7 measured by flow cytometry on CD8+ T cells; mean fluorescence intensity was also higher in patients (4813 plus or minus 256.4 versus 3690 plus or minus 247.1, P = .006, Figure 1C)."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1A, Figure 1B"
+      quote: "We found that the expression of NKG7 was higher in patients with ITP than in controls (16.90% ± 1.43% vs 9.19% ± 1.22%, patients vs controls, P < .001; Figure 1A, B)."
+  - claim_id: PMC12361763.c02
+    subject: {kind: rna, id: "ENSG00000105374", label: NKG7}
+    predicate: differs_between
+    object: {kind: disease, id: "MONDO:0002048", label: "thrombocytopenia due to immune destruction"}
+    direction: increase
+    context_id: ctx_cd8
+    comparison:
+      type: two_group
+      comparator: {kind: other, label: "healthy control donors", description: "23 healthy volunteers sampled in parallel"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC12361763.e02]
+    reported_stats: {p_value: {value: 0.001, relation: below}}
+    magnitude: "median relative expression 3.66 (IQR 1.52 to 9.41) in patients versus 1.00 (IQR 0.48 to 2.75) in controls"
+    notes: "NKG7 mRNA in sorted CD8+ T cells by RT-qPCR, normalised to GAPDH."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 1D"
+      quote: "Moreover, the total NKG7 mRNA expression in CD8+ T cells from patients with ITP was significantly increased compared with that of healthy controls (3.66, IQR: 1.52, 9.41 vs 1.00, IQR: 0.48, 2.75, patients vs controls, P < 0.001; Figure 1C) (ITP: n = 43, control: n = 23)."
+  - claim_id: PMC12361763.c03
+    subject: {kind: protein, id: "ENSG00000185896", label: LAMP1}
+    predicate: positively_associated_with
+    object: {kind: protein, id: "ENSG00000105374", label: NKG7}
+    direction: increase
+    context_id: ctx_cd8
+    comparison: {type: continuous}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC12361763.e03]
+    reported_stats: {p_value: {value: 0.001, relation: below}}
+    magnitude: "Pearson r = 0.717"
+    notes: "Both proteins measured by flow cytometry on CD8+ T cells of 43 patients with immune thrombocytopenia; LAMP1 is CD107a, used here as a degranulation marker."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2A"
+      quote: "We found that NKG7 was positively correlated with CD107a (r = 0.717, P < .001; Figure 2A)."
+  - claim_id: PMC12361763.c04
+    subject: {kind: measured_outcome, label: "CD8+ T cell-induced platelet apoptosis"}
+    predicate: positively_associated_with
+    object: {kind: protein, id: "ENSG00000105374", label: NKG7}
+    direction: increase
+    context_id: ctx_cd8
+    comparison: {type: continuous}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC12361763.e03]
+    reported_stats: {p_value: {value: 0.001, relation: below}}
+    magnitude: "Pearson r = 0.626"
+    notes: "Platelet apoptosis read as JC-1 monomer-only platelets after 4 hours of coculture with autologous CD8+ T cells, spontaneous apoptosis subtracted; a correlation in patient samples, not an intervention."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2B"
+      quote: "Similarly, there was a significantly positive correlation between NKG7 and CD8+ T cell-induced platelet apoptosis (r = 0.626, P < .001, Figure 2B) (n = 43)."
+  - claim_id: PMC12361763.c05
+    subject: {kind: protein, id: "ENSG00000185896", label: LAMP1}
+    predicate: differs_between
+    object: {kind: other, label: "NKG7 high-expression patients with immune thrombocytopenia", description: "27 patients whose NKG7+ CD8+ T cell proportion was above the 11.99% receiver operating characteristic cutoff"}
+    direction: increase
+    context_id: ctx_cd8
+    comparison:
+      type: two_group
+      comparator: {kind: other, label: "healthy control donors", description: "23 healthy volunteers sampled in parallel"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC12361763.e04]
+    reported_stats: {p_value: {value: 0.001, relation: below}}
+    magnitude: "12.37% plus or minus 1.08% versus 5.73% plus or minus 0.85% of CD8+ T cells"
+    notes: "CD107a (LAMP1) surface staining; the same patients also exceeded the NKG7 low-expression group (P = .002)."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2G, Figure 2H"
+      quote: "Patients with high NKG7 expression had significantly higher levels of CD107a than both controls (12.37% ± 1.08% vs 5.73% ± 0.85%, high-expression group vs control, P < .001) and patients with low NKG7 expression (12.37% ± 1.08% vs 7.00% ± 1.13%, high-expression group vs low-expression group, P = .002)."
+  - claim_id: PMC12361763.c06
+    subject: {kind: protein, id: "ENSG00000185896", label: LAMP1}
+    predicate: not_associated_with
+    object: {kind: other, label: "NKG7 low-expression patients with immune thrombocytopenia", description: "16 patients whose NKG7+ CD8+ T cell proportion was below the 11.99% receiver operating characteristic cutoff"}
+    direction: "null"
+    context_id: ctx_cd8
+    comparison:
+      type: two_group
+      comparator: {kind: other, label: "healthy control donors", description: "23 healthy volunteers sampled in parallel"}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC12361763.e04]
+    reported_stats: {p_value: 0.37}
+    notes: "The figure legend gives P = .37 for CD107a proportion in NKG7 low-expression patients versus controls; NKG7 itself and platelet apoptosis were likewise indistinguishable from controls in this subgroup."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2G, Figure 2H"
+      quote: "No difference was observed between patients with low NKG7 expression and controls (Figure 2G, H)."
+  - claim_id: PMC12361763.c07
+    subject: {kind: measured_outcome, label: "CD8+ T cell-induced platelet apoptosis"}
+    predicate: differs_between
+    object: {kind: other, label: "NKG7 high-expression patients with immune thrombocytopenia", description: "27 patients whose NKG7+ CD8+ T cell proportion was above the 11.99% receiver operating characteristic cutoff"}
+    direction: increase
+    context_id: ctx_cd8
+    comparison:
+      type: two_group
+      comparator: {kind: other, label: "NKG7 low-expression patients", description: "16 patients with immune thrombocytopenia below the 11.99% NKG7 cutoff"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC12361763.e04]
+    reported_stats: {p_value: {value: 0.001, relation: below}}
+    magnitude: "9.43% plus or minus 0.80% versus 4.22% plus or minus 0.85% of platelets apoptotic"
+    notes: "Apoptosis was also higher than in healthy controls (2.66% plus or minus 0.45%, P < .001), while NKG7 low-expression patients did not differ from controls."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 2J, Figure 2K"
+      quote: "Platelet apoptosis in patients with high NKG7 expression was higher than both controls (9.43% ± 0.80% vs 2.66% ± 0.45%, high-expression group vs control, P < .001) and patients with low NKG7 expression (9.43% ± 0.80% vs 4.22% ± 0.85%, high-expression group vs low-expression group, P < ."
+  - claim_id: PMC12361763.c08
+    subject: {kind: protein, id: "ENSG00000105374", label: NKG7}
+    predicate: negatively_associated_with
+    object: {kind: measured_outcome, label: "peripheral blood platelet count"}
+    direction: decrease
+    context_id: ctx_cd8
+    comparison: {type: continuous}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC12361763.e05]
+    reported_stats: {p_value: 0.001}
+    magnitude: "Pearson r = -0.475"
+    notes: "NKG7 on CD8+ T cells against the clinical platelet count of the same 43 patients."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3A"
+      quote: "NKG7 expression was negatively correlated with platelet counts (r = −0.475, P = .001; Figure 3A)."
+  - claim_id: PMC12361763.c09
+    subject: {kind: protein, id: "ENSG00000185896", label: LAMP1}
+    predicate: negatively_associated_with
+    object: {kind: measured_outcome, label: "peripheral blood platelet count"}
+    direction: decrease
+    context_id: ctx_cd8
+    comparison: {type: continuous}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC12361763.e05]
+    reported_stats: {p_value: 0.005}
+    magnitude: "Pearson r = -0.417"
+    notes: "CD107a (LAMP1) on CD8+ T cells against the clinical platelet count of the same 43 patients."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 3B"
+      quote: "(B) There was a negative correlation between CD107a expression and peripheral platelet counts in patients with ITP (r = −0.417, P = .005); n = 43."
+  - claim_id: PMC12361763.c10
+    subject: {kind: measured_outcome, label: "peripheral blood platelet count"}
+    predicate: differs_between
+    object: {kind: other, label: "NKG7 high-expression patients with immune thrombocytopenia", description: "27 patients whose NKG7+ CD8+ T cell proportion was above the 11.99% receiver operating characteristic cutoff"}
+    direction: decrease
+    context_id: ctx_patients
+    comparison:
+      type: two_group
+      comparator: {kind: other, label: "NKG7 low-expression patients", description: "16 patients with immune thrombocytopenia below the 11.99% NKG7 cutoff"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC12361763.e07]
+    reported_stats: {p_value: 0.004}
+    magnitude: "median 13 (IQR 5 to 23) versus 24 (IQR 17 to 40) x10^9/L"
+    notes: "Mann-Whitney U-test on the clinical platelet count at admission; age, sex, bleeding score, lymphocyte count and antiplatelet antibody status did not differ between the two groups."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Table 2"
+      quote: "The platelet counts were much lower in NKG7 high-expression group than those in low-expression group (median 13; IQR, 5, 23 vs 24; IQR, 17, 40, high-expression group vs low-expression group, P = .004; Table 2)."
+  - claim_id: PMC12361763.c11
+    subject: {kind: protein, id: "ENSG00000105374", label: NKG7}
+    predicate: not_associated_with
+    object: {kind: other, label: "presence of antiplatelet glycoprotein autoantibodies", description: "anti-GP Ib/IX or anti-GP IIb/IIIa positivity by monoclonal antibody-specific immobilization of platelet antigen"}
+    direction: "null"
+    context_id: ctx_cd8
+    comparison:
+      type: two_group
+      comparator: {kind: other, label: "antibody-negative patients", description: "patients with immune thrombocytopenia without detectable antiplatelet glycoprotein antibodies"}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC12361763.e06]
+    reported_stats: {p_value: 0.94}
+    notes: "No difference across all 43 patients (P = .94) or within the NKG7 low- (P = .1) and high-expression (P = .95) subgroups; CD107a and platelet apoptosis were likewise unrelated to antibody status (Figure 3D, E)."
+    rests_on: figure
+    locator:
+      section: Results
+      figure_or_table: "Figure 3C"
+      quote: "(C) NKG7 expression was not different between patients with and without antiplatelet glycoprotein antibodies in total patients (P = .94), NKG7 low-expression patients (P = .1), and NKG7 high-expression patients (P = .95)."
+  - claim_id: PMC12361763.c12
+    subject:
+      action: knockdown
+      entity: {kind: gene, id: "ENSG00000105374", label: NKG7}
+      detail: "60 nM small interfering RNA against NKG7 in CD8+ T cells from patients with immune thrombocytopenia"
+    predicate: decreases
+    object: {kind: protein, id: "ENSG00000185896", label: LAMP1}
+    direction: decrease
+    context_id: ctx_cd8
+    comparison:
+      type: two_group
+      comparator: {kind: other, label: "negative control siRNA", description: "CD8+ T cells transfected with a non-targeting negative control siRNA"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC12361763.e08]
+    reported_stats: {p_value: 0.005}
+    magnitude: "10.23% plus or minus 1.21% of CD8+ T cells CD107a-positive with control siRNA versus 4.91% plus or minus 0.96% with siNKG7"
+    notes: "Surface CD107a (LAMP1) by flow cytometry 48 hours after transfection; knockdown itself cut NKG7 protein from 16.90% to 8.01% (P = .04, Figure 4A, B) and NKG7 mRNA (Supplementary Figure 2)."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 4C, Figure 4D"
+      quote: "We found that compared with siControl group, CD8+ T cells in siNKG7 group exhibited decreased expression of NKG7 (16.90% ± 3.29% vs 8.01% ± 1.81%, siControl vs siNKG7, P = .04; Figure 4A, B) and CD107a (10.23% ± 1.21% vs 4.91% ± 0.96%, siControl vs siNKG7, P = .005; Figure 4C, D), along with de"
+  - claim_id: PMC12361763.c13
+    subject:
+      action: knockdown
+      entity: {kind: gene, id: "ENSG00000105374", label: NKG7}
+      detail: "60 nM small interfering RNA against NKG7 in CD8+ T cells from patients with immune thrombocytopenia"
+    predicate: decreases
+    object: {kind: measured_outcome, label: "CD8+ T cell-induced platelet apoptosis"}
+    direction: decrease
+    context_id: ctx_cd8
+    comparison:
+      type: two_group
+      comparator: {kind: other, label: "negative control siRNA", description: "CD8+ T cells transfected with a non-targeting negative control siRNA"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC12361763.e08]
+    reported_stats: {p_value: 0.002}
+    magnitude: "11.10% plus or minus 1.44% of platelets apoptotic with control siRNA versus 4.80% plus or minus 0.76% with siNKG7"
+    notes: "Autologous platelets cocultured 4 hours with the transfected CD8+ T cells, apoptosis read as JC-1 monomer-only platelets; 7 patients."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 4E, Figure 4F"
+      quote: "We found that compared with siControl group, CD8+ T cells in siNKG7 group exhibited decreased expression of NKG7 (16.90% ± 3.29% vs 8.01% ± 1.81%, siControl vs siNKG7, P = .04; Figure 4A, B) and CD107a (10.23% ± 1.21% vs 4.91% ± 0.96%, siControl vs siNKG7, P = .005; Figure 4C, D), along with de"
+  - claim_id: PMC12361763.c14
+    subject:
+      action: knockdown
+      entity: {kind: gene, id: "ENSG00000105374", label: NKG7}
+      detail: "60 nM small interfering RNA against NKG7 in CD8+ T cells from patients with immune thrombocytopenia"
+    predicate: decreases
+    object:
+      kind: protein
+      id: "ENSG00000102882"
+      label: MAPK3
+      form:
+        modifications:
+          - {type: phosphorylation}
+        relative_to_total: true
+    direction: decrease
+    context_id: ctx_cd8
+    comparison:
+      type: two_group
+      comparator: {kind: other, label: "negative control siRNA", description: "CD8+ T cells transfected with a non-targeting negative control siRNA"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC12361763.e09]
+    reported_stats: {p_value: {value: 0.001, relation: below}}
+    magnitude: "relative phospho-ERK1/2 0.96 plus or minus 0.06 with control siRNA versus 0.54 plus or minus 0.08 with siNKG7"
+    notes: "The anti-phospho-p44/42 antibody reports ERK1 and ERK2 together, so the entry names MAPK3 (ERK1) but the blot does not separate it from MAPK1 (ERK2)."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5A, Figure 5F"
+      quote: "We found that the level of ERK1/2 phosphorylation in CD8+ T cells was attenuated significantly by NKG7 knockdown (0.96 ± 0.06% vs 0.54% ± 0.08%, siControl vs siNKG7, P < .001; Figure 5F)."
+  - claim_id: PMC12361763.c15
+    subject:
+      action: knockdown
+      entity: {kind: gene, id: "ENSG00000105374", label: NKG7}
+      detail: "60 nM small interfering RNA against NKG7 in CD8+ T cells from patients with immune thrombocytopenia"
+    predicate: no_effect_on
+    object: {kind: protein, id: "ENSG00000102882", label: MAPK3}
+    direction: "null"
+    context_id: ctx_cd8
+    comparison:
+      type: two_group
+      comparator: {kind: other, label: "negative control siRNA", description: "CD8+ T cells transfected with a non-targeting negative control siRNA"}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC12361763.e09]
+    reported_stats: {p_value: 0.72}
+    magnitude: "relative total ERK1/2 0.74 plus or minus 0.02 with control siRNA versus 0.76 plus or minus 0.04 with siNKG7"
+    notes: "Total ERK1/2 protein; as with the phospho blot the antibody does not separate MAPK3 from MAPK1."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5B, Figure 5G"
+      quote: "However, the level of total ERK1/2 did not change regardless of whether NKG7 was knocked down (0.74 ± 0.02% vs 0.76% ± 0.04%, siControl vs siNKG7, P = .72; Figure 5G)."
+  - claim_id: PMC12361763.c16
+    subject:
+      action: knockdown
+      entity: {kind: gene, id: "ENSG00000105374", label: NKG7}
+      detail: "60 nM small interfering RNA against NKG7 in CD8+ T cells from patients with immune thrombocytopenia"
+    predicate: decreases
+    object: {kind: protein, id: "ENSG00000185896", label: LAMP1}
+    direction: decrease
+    context_id: ctx_cd8
+    comparison:
+      type: two_group
+      comparator: {kind: other, label: "negative control siRNA", description: "CD8+ T cells transfected with a non-targeting negative control siRNA"}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [PMC12361763.e09]
+    reported_stats: {p_value: {value: 0.001, relation: below}}
+    magnitude: "relative LAMP1 0.95 plus or minus 0.06 with control siRNA versus 0.49 plus or minus 0.06 with siNKG7"
+    notes: "Whole-cell LAMP1 by western blot, 8 patients; this is the total protein, whereas Figure 4C, D measured surface CD107a."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 5D, Figure 5H"
+      quote: "In addition, the level of LAMP1 was also decreased significantly in CD8+ T cells after NKG7 knockdown (0.95 ± 0.06% vs 0.49% ± 0.06%, siControl vs siNKG7, P < .001; Figure 5H)."
+  - claim_id: PMC12361763.c17
+    subject: {kind: protein, id: "ENSG00000105374", label: NKG7}
+    predicate: not_associated_with
+    object: {kind: disease, id: "MONDO:0002048", label: "thrombocytopenia due to immune destruction"}
+    direction: "null"
+    context_id: ctx_nk
+    comparison:
+      type: two_group
+      comparator: {kind: other, label: "healthy control donors", description: "10 healthy volunteers whose natural killer cells were stained in parallel"}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC12361763.e10]
+    reported_stats: {p_value: 0.5}
+    magnitude: "3.24% plus or minus 0.56% of natural killer cells in patients versus 2.73% plus or minus 0.48% in controls"
+    notes: "Mean fluorescence intensity was also unchanged (P = .22), and NKG7 on natural killer cells did not differ between the NKG7 high- and low-expression patient subgroups defined on CD8+ T cells."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6A-E"
+      quote: "There was no difference between patients and controls (3.24% ± 0.56% vs 2.73% ± 0.48%, patients vs controls, P = .50; Figure 6A-E)."
+  - claim_id: PMC12361763.c18
+    subject: {kind: protein, id: "ENSG00000105374", label: NKG7}
+    predicate: not_associated_with
+    object: {kind: measured_outcome, label: "peripheral blood platelet count"}
+    direction: "null"
+    context_id: ctx_nk
+    comparison: {type: continuous}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [PMC12361763.e10]
+    reported_stats: {p_value: 0.78}
+    magnitude: "Pearson r = -0.093"
+    notes: "NKG7 on natural killer cells against the clinical platelet count, in contrast with the negative correlation seen for CD8+ T cells in Figure 3A."
+    rests_on: both
+    locator:
+      section: Results
+      figure_or_table: "Figure 6J"
+      quote: "There was no correlation between these 2 indicators (r = −0.093, P = .78; Figure 6J)."

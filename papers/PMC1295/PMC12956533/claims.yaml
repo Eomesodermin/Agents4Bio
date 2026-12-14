@@ -940,6 +940,7 @@ claims:
   subject:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   predicate: negatively_associated_with
   object:
     kind: rna
@@ -965,6 +966,7 @@ claims:
   subject:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   predicate: negatively_associated_with
   object:
     kind: rna
@@ -998,6 +1000,7 @@ claims:
   subject:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   predicate: negatively_associated_with
   object:
     kind: phenotype

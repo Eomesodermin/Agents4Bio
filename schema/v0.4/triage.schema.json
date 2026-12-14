@@ -1,0 +1,464 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://a4b.invalid/schema/v0.4/triage.schema.json",
+  "title": "PaperTriage",
+  "description": "Fixed triage record for a paper entry (schema_version 0.4), read-only input to deterministic work-unit cutting.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "paper_id",
+    "paper_kind",
+    "access_status",
+    "figures",
+    "supplementary_tables",
+    "accessions",
+    "shared_contexts_and_models",
+    "main_findings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.4"
+    },
+    "paper_id": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 128,
+      "pattern": "^(PMC[0-9]{1,12}|PMID[0-9]{1,12}|DOI_[A-Za-z0-9_]{1,120})$"
+    },
+    "paper_kind": {
+      "enum": [
+        "research",
+        "review",
+        "meta_analysis",
+        "method_or_resource",
+        "case_report"
+      ]
+    },
+    "access_status": {
+      "enum": [
+        "open_access_reuse",
+        "free_to_read_no_reuse",
+        "closed_access"
+      ]
+    },
+    "licence_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "figures": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "$ref": "#/$defs/figure_item"
+      }
+    },
+    "main_tables": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "$ref": "#/$defs/main_table_item"
+      }
+    },
+    "supplementary_tables": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "$ref": "#/$defs/supplementary_table_item"
+      }
+    },
+    "accessions": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "$ref": "#/$defs/accession_item"
+      }
+    },
+    "shared_contexts_and_models": {
+      "type": "object",
+      "required": [
+        "contexts",
+        "models"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "contexts": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "$ref": "#/$defs/shared_ref"
+          }
+        },
+        "models": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "$ref": "#/$defs/shared_ref"
+          }
+        }
+      }
+    },
+    "main_findings": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "$ref": "#/$defs/main_finding_item"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "paper_kind"
+        ],
+        "properties": {
+          "paper_kind": {
+            "const": "review"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "figures": {
+            "maxItems": 0
+          },
+          "main_tables": {
+            "maxItems": 0
+          },
+          "supplementary_tables": {
+            "maxItems": 0
+          },
+          "accessions": {
+            "maxItems": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "main_findings": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "nonempty_line": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^\\S(?:.*\\S)?$"
+    },
+    "figure_item": {
+      "type": "object",
+      "required": [
+        "figure_id",
+        "panels"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "figure_id": {
+          "$ref": "#/$defs/nonempty_line"
+        },
+        "figure_kind": {
+          "enum": [
+            "main",
+            "supplementary"
+          ]
+        },
+        "panels": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^\\S(?:.*\\S)?$"
+          }
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500
+        }
+      }
+    },
+    "main_table_item": {
+      "type": "object",
+      "required": [
+        "table_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "table_id": {
+          "$ref": "#/$defs/nonempty_line"
+        },
+        "contents_kind": {
+          "enum": [
+            "summary_statistics",
+            "author_results",
+            "baseline_or_sample_table",
+            "processed_matrix",
+            "other"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500
+        },
+        "size_mb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 10000000
+        }
+      }
+    },
+    "supplementary_table_item": {
+      "type": "object",
+      "required": [
+        "table_id",
+        "description",
+        "contents_kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "table_id": {
+          "$ref": "#/$defs/nonempty_line"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "contents_kind": {
+          "enum": [
+            "author_results",
+            "summary_statistics",
+            "processed_matrix",
+            "figure_source_data",
+            "sample_metadata",
+            "other"
+          ]
+        },
+        "size_mb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "target_figure": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "accession_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500
+        }
+      },
+      "if": {
+        "required": [
+          "contents_kind"
+        ],
+        "properties": {
+          "contents_kind": {
+            "enum": [
+              "author_results",
+              "summary_statistics"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "table_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+          }
+        }
+      }
+    },
+    "accession_item": {
+      "type": "object",
+      "required": [
+        "accession_id",
+        "deposit_kind",
+        "size_mb",
+        "reanalysis_candidate"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "accession_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+        },
+        "deposit_kind": {
+          "enum": [
+            "author_results_table",
+            "processed_matrix",
+            "single_cell_matrix",
+            "raw_only",
+            "none"
+          ]
+        },
+        "size_mb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "reanalysis_candidate": {
+          "type": "boolean"
+        },
+        "repository": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "route_hint": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "data_yaml",
+            "dataset_spec",
+            "route_c",
+            "raw_only",
+            "auxiliary_data",
+            null
+          ]
+        },
+        "provider": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500
+        }
+      },
+      "if": {
+        "required": [
+          "deposit_kind"
+        ],
+        "properties": {
+          "deposit_kind": {
+            "const": "none"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reanalysis_candidate": {
+            "const": false
+          }
+        }
+      }
+    },
+    "shared_ref": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/nonempty_line"
+        },
+        {
+          "type": "object",
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/nonempty_line"
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 500
+            }
+          }
+        }
+      ]
+    },
+    "main_finding_item": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "pattern": "^\\S(?:.*\\S)?$"
+        },
+        {
+          "type": "object",
+          "required": [
+            "finding"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "finding": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "pattern": "^\\S(?:.*\\S)?$"
+            },
+            "targets": {
+              "type": "array",
+              "maxItems": 50,
+              "items": {
+                "$ref": "#/$defs/nonempty_line"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

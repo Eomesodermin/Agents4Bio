@@ -80,6 +80,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: NCI-H1299
+    id: CVCL_0060
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: not_applicable
@@ -94,6 +95,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HMEC-1
+    id: CVCL_0307
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: not_applicable

@@ -176,6 +176,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HaCaT
+    id: CVCL_0038
   disease_state: null
 - context_id: ctx_hacat_ko
   taxon: NCBITaxon:9606
@@ -193,6 +194,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HaCaT
+    id: CVCL_0038
   disease_state: null
   model_id: m_hacat_osmr_ko
 - context_id: ctx_hacat_mu
@@ -211,6 +213,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HaCaT
+    id: CVCL_0038
   disease_state: null
   model_id: m_hacat_osmr_mu
 - context_id: ctx_hacat_p513
@@ -229,6 +232,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HaCaT
+    id: CVCL_0038
   disease_state: null
   model_id: m_hacat_osmr_p513
 - context_id: ctx_hacat_p694
@@ -247,6 +251,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HaCaT
+    id: CVCL_0038
   disease_state: null
   model_id: m_hacat_osmr_p694
 - context_id: ctx_nhek

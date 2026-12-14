@@ -73,7 +73,7 @@ The rules do not settle every case. A second review of the format wrote eleven f
 9. **The entity of a genetic perturbation** is the gene. The one exception is a non-coding RNA, such as a long non-coding RNA or a microRNA: there the entity is written as the RNA.
 10. **A model or a variable.** An animal or a cell line that carries a lasting engineered change and is used across experiments is a model. Something applied within one experiment is that experiment's variable. A line changed by long exposure, with no engineered change, is not a model in this sense (rule 33).
 11. **A patient cohort's disease** is recorded on the context, as the state of the sample. A disease with no standard term is written by name with no identifier, like any other unresolved term.
-12. **A phospho readout** is the protein with its modification. It is never the gene, and never a measured outcome. A ratio of phospho to total protein is the same thing, the modified protein, with its form marked "relative to total". An antibody that reads phosphorylation with no named site gives the modification with no residue or position.
+12. **A modified or cleaved protein readout** (`phospho-`, `-II` lipidated LC3, cleaved PARP/caspase) is the `protein` with its `form.modifications` (`phosphorylation`, `lipidation`, `cleavage`, etc.) — never the `gene` and never a `measured_outcome`. A ratio of modified to total protein sets `relative_to_total: true`. An antibody that reads modification with no named site gives the modification with no residue or position. When the antibody targets a paralog family (such as pan-`AKT`, `p-ERK1/2`, `p-PKA`, `p4E-BP`, or `LC3-II`), resolve the protein to its `FamPlex` (`FPLX:*`) or `Complex Portal` (`CPX-*`) ID via `a4b lookup "<family>" --kind protein` and encode the modification in `form`, rather than dropping the ID or picking one member gene arbitrarily.
 13. **A rescue.** What lasts is the background, and what was applied is the subject. In "rapamycin rescued hypertrophy in Tsc2-knockout mice", the knockout is the model (rule 10), rapamycin is the subject (rule 8), the claim is that rapamycin decreases hypertrophy, and the comparison is with untreated knockout mice. The role `rescued_by` is used only when both the first perturbation and the rescuing one were applied within the same experiment, so that neither is a model. This replaces the first draft of this rule, which contradicted rules 8 and 10.
 14. **Where something is in the cell** is written with `localizes_to`. A statement that it is found there has the direction `present`. A statement that it was looked for and not found there has the direction `absent` (rule 36). A statement that more or less of it is there has the direction `increase` or `decrease`.
 15. **The quantity** is the one the authors name in the quoted sentence. Stability is not rewritten as decay.
@@ -110,6 +110,9 @@ Smaller points, each settling one or two cases:
 ### Identifiers
 
 The agent gives the label as the paper wrote it and the kind. A lookup gives the identifier. When the lookup finds nothing, the label stays and no identifier is written. The agent never coins an identifier and never picks one member of a family to stand for the family.
+
+- **Modified proteins and families (`--kind protein`):** strip PTM/epitope prefixes (`p-`, `phospho-`, `cleaved-`, `-II`) when looking up the protein or family (`FPLX:` / `CPX-`) and encode the PTM in `form.modifications` (`phosphorylation`, `lipidation`, `cleavage`, etc.). Never leave a resolvable protein family unresolved solely because its antibody label carries a PTM prefix.
+- **Measured outcomes and compound phrases (`--kind measured_outcome`):** look up the core trait or endpoint using `a4b lookup "<label>" --kind measured_outcome` (which searches `OBA`, `EFO` traits/measurements, `MP`, and `GO` biological processes) or `--types trait,phenotype`. Split compound phrases into canonical term + qualifiers rather than leaving resolvable phrases unresolved: strip pipeline settings (`"with global weighting"` -> `qualifiers` or `notes`), laterality (`"right "` / `"left "` -> `qualifiers`), and inline acronyms (`"(RIOP)"`) when querying, and put measured target entities into `measures` (with anatomical sites in `context.anatomy` or `qualifiers`). Leave bespoke paper-specific composite scores (`pRS`, `ImmuneScore`, `ZIP synergy score`), co-IP protein-binding readouts, and FACS gating percentages without an `id`, and never match a 2–4 letter score acronym without expanding its full name first.
 
 ### What a claim rests on
 
@@ -194,15 +197,33 @@ Accepted by the owner on Dec 2, 2026 as the design. The first batch does not use
 - **Partial work lands.** An agent that finishes its slice and then meets a wall hands in the slice that passes, with a handoff record saying what is left and why.
 - **One vocabulary.** A handoff names the step it stopped at and one of the fixed headings for blockers below. The site's task board and the repository's relay notes use the same words.
 
-### A tool makes the split, not the agent **[not built]**
+### A tool makes the split, not the agent
 
-The owner pointed out that the project this borrows from has clear tooling for cutting a problem into units an agent can finish. A paper needs the same, so that one paper is always cut the same way.
+A paper is cut deterministically from a fixed `triage.yaml` record (`schema/v0.4/triage.schema.json`, `schema_version: "0.4"`) into `units.yaml` (`schema/v0.4/work_units.schema.json`, `cutting_rule_version: "0.4.0"`):
 
-- **Triage writes a fixed record:** each figure with its panels, each supplementary table with what it holds, each dataset the paper deposited or used with what it holds and how large it is, the shared contexts and models, and the list of main findings.
-- **A command reads that record and writes the units of work.** One unit per group of figures for claims, one per supplementary table for route A, one per dataset for a reanalysis, and one for checking. Each unit states its inputs, what it needs from triage, how heavy it is (text only, a small file, or a batch job), and the check that says it is done.
-- **The rules for cutting are in the tool,** for example how many figures make a group and when a table is large enough to be its own unit. An agent does not decide them.
-- **A unit is done when its own check passes.** The paper check accepts an entry in which some units are still open, and says which.
-- **The first batch tests the tool without using it.** Its agents write the triage record in the fixed form, and the command is run on those records to see what units it would have made. Nothing is split until that has been looked at.
+- **Fixed `triage.yaml` (v0.4) form:**
+  - `schema_version: "0.4"`, `paper_id`, `paper_kind` (`research`, `review`, `meta_analysis`, `method_or_resource`, `case_report`), `access_status` (`open_access_reuse`, `free_to_read_no_reuse`, `closed_access`), and optional `licence_label`.
+  - `figures[]`: `{figure_id, panels[], figure_kind?, description?}` (main figures sorted canonically and grouped in fixed blocks of 3; supplementary figures sorted canonically and grouped separately in fixed blocks of 4).
+  - Optional `main_tables[]`: `{table_id, contents_kind?, description?, size_mb?}` attached to the first main claims slice (or a dedicated table claims slice when no main figures exist).
+  - `supplementary_tables[]`: `{table_id, description, contents_kind, size_mb?, target_figure?, accession_id?}` where `contents_kind` is `author_results`, `summary_statistics`, `processed_matrix`, `figure_source_data`, `sample_metadata`, or `other`. For `author_results` and `summary_statistics`, `table_id` must match `schema/data_v0.1/data.schema.json` (`^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$`, e.g. `Table_S1` or `TableS3`). Every table receives an explicit unit or attachment (zero silent drops).
+  - `accessions[]`: `{accession_id, deposit_kind, size_mb, reanalysis_candidate, repository?, route_hint?, provider?}` where `deposit_kind` is `author_results_table`, `processed_matrix`, `single_cell_matrix`, `raw_only`, or `none`.
+  - `shared_contexts_and_models`: `{contexts[], models[]}` (strings or `{id, description?}`).
+  - `main_findings[]`: up to 30 short strings or `{finding, targets[]}` objects (required non-empty for non-review papers; reviews emit only `citations_<paper_id>`).
+- **Deterministic cutting & clobber-safe re-cuts (`a4b cut-paper`):**
+  - `a4b cut-paper <staging_dir>` reads `triage.yaml` read-only and writes `units.yaml`. It refuses to overwrite an existing `units.yaml` unless `--merge-existing` is passed, which preserves `status`, `blocker`, `last_checked_at`, and `last_check_digest` only for units whose `unit_id` and `inputs_digest` still match (downgrading `done` to `open` if a prerequisite dependency reopened).
+  - `triage.yaml` and `units.yaml` belong in the external staging/work directory during slicing; submitted `papers/<shard>/PMC<id>/` folders hold only Format `0.4` entry files (`paper.yaml`, `experiments.yaml`, `claims.yaml`, optional `links.yaml`, optional `data.yaml`).
+- **Verifiable per-unit checks (`a4b check-unit`, `a4b check-units`):**
+  - `a4b check-unit <dir> --unit <unit_id> [--text <file>] [--update-status]` validates the unit's real `done_check` (`claims_slice`, `supp_claims_slice`, `citations`, `author_table` / `a4b check-data --table-id`, `dataset_reanalysis` / `a4b check-dataset --static-only`, `auxiliary_data`, `paper_check` / `a4b check-paper`) and records `last_check_digest`. Self-declared `status: done` without a valid verified `last_check_digest` is refused by `a4b check-units`.
+- **Canonical step and blocker vocabulary (`src/a4b/relay.py`):**
+  - Unit kinds map cleanly to relay stages: `triage`/`auxiliary_data` -> `SCOUT`; `claims_slice`/`supp_claims_slice`/`citations`/`author_table` -> `EXTRACT`; `dataset_reanalysis` -> `ADAPTER_DRAFT` / `ADAPTER_RUN`; `paper_check` -> `VERIFY`.
+  - Canonical `units.yaml` `blocker` keys map 1-to-1 to the headings below:
+    - `no_route_for_data` -> `no route for this kind of data` (`DATA_NOT_DEPOSITED`, desk `other`)
+    - `no_reader_for_file` -> `no reader for this file` (`UNSUPPORTED_FORMAT_OR_REPO`, desk `other`)
+    - `no_scale_fits` -> `no scale fits` (`UNSUPPORTED_FORMAT_OR_REPO`, desk `other`)
+    - `unresolved_identifier` -> `an identifier that will not resolve`
+    - `uncovered_rule` -> `a rule that does not cover the case` (`REPLICATES_UNIDENTIFIABLE`, desk `other`)
+    - `unfixable_check_failure` -> `a check that fails for a reason the agent cannot fix` (`NEEDS_HPC_EXECUTION`, desk `other`)
+    - `model_declined_paper` -> `the model declined the paper` (`a4b release --reason declined`)
 
 ## What every run logs
 
@@ -224,6 +245,5 @@ The first batch run under this procedure is six to eight papers with different k
 - Rule 33 records how a line was derived on its context. The context has no field for that beyond the label of its cell line.
 - The marks are returned by `entry_marks`, not by the validator. The paper check does not read the new format yet, so no command prints them.
 - Quotes are stored only for CC0 and CC BY papers. A CC BY-SA paper is entered as `free_to_read_no_reuse`, with hashes only.
-- The fixed triage record format and the command that cuts a paper into units of work from it are not built yet.
 - A paper with no open-access text has no route.
 - The cost per paper with no cap on claims has not been measured.

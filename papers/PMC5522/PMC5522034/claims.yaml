@@ -567,7 +567,7 @@ claims:
   - claim_id: PMC5522034.c25
     subject: {kind: protein, id: ENSG00000168036, label: "β-catenin"}
     predicate: localizes_to
-    object: {kind: cellular_component, label: "nucleus"}
+    object: {kind: cellular_component, id: GO:0005634, label: "nucleus"}
     direction: present
     context_id: ctx_sporadic_dt_only
     conditions:
@@ -592,7 +592,7 @@ claims:
   - claim_id: PMC5522034.c26
     subject: {kind: protein, id: ENSG00000168036, label: "β-catenin"}
     predicate: localizes_to
-    object: {kind: cellular_component, label: "nucleus"}
+    object: {kind: cellular_component, id: GO:0005634, label: "nucleus"}
     direction: "null"
     context_id: ctx_sporadic_dt_only
     conditions:
@@ -615,7 +615,7 @@ claims:
   - claim_id: PMC5522034.c27
     subject: {kind: protein, id: ENSG00000168036, label: "β-catenin"}
     predicate: localizes_to
-    object: {kind: cellular_component, label: "nucleus"}
+    object: {kind: cellular_component, id: GO:0005634, label: "nucleus"}
     direction: present
     context_id: ctx_sporadic_dt_only
     conditions:

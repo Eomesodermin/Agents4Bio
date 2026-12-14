@@ -817,7 +817,7 @@ def test_default_registry_says_why_an_organism_does_not_resolve(default_reg: Reg
 
 def test_tsc2_with_a_species_that_has_no_table_is_told_so_whatever_else_matches(default_reg: Registry) -> None:
     hits = default_reg.lookup("Tsc2", taxon=XENOPUS_LAEVIS)
-    assert [h["id"] for h in hits[:3]] == ["MONDO:0013199", "MONDO:0010499", "MONDO:0011586"]
+    assert [h["id"] for h in hits[:3]] == ["MONDO:0013199", "OBA:2050968", "OBA:2051813"]
     assert all(h.get("taxon") is None and h["type"] != "gene" for h in hits)
     assert hits.notices == [f"{XENOPUS_LAEVIS} has no gene table, so no gene of that species can be resolved; any "
                             f"result is a term with no species. {XENOPUS_LAEVIS} {NOT_LOADED}"]
