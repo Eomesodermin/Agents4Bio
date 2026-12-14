@@ -885,14 +885,69 @@ def _build_git_wall_rows(
     )
 
 
-def _git_history_problem(papers_path: Path) -> str | None:
+def _git_papers_tree_problem(
+    papers_path: Path,
+    prefix: str,
+    toplevel: str,
+    *,
+    expected_root: Path | None = None,
+) -> str | None:
+    if not toplevel:
+        return f"{papers_path}: git rev-parse --show-toplevel returned empty path"
+    tl_resolved = Path(toplevel).resolve()
+    if expected_root is not None:
+        root_tl_raw = _git_stdout(expected_root, "rev-parse", "--show-toplevel")
+        if root_tl_raw is None:
+            return f"{expected_root}: not a git repository"
+        root_tl = Path(root_tl_raw.decode("utf-8", "replace").strip()).resolve()
+        if tl_resolved != root_tl:
+            return f"{papers_path}: papers directory belongs to git repository {tl_resolved}, expected {root_tl}"
+    cur = papers_path
+    while True:
+        if cur.is_symlink():
+            return f"{papers_path}: papers directory must not be or traverse a symbolic link ({cur.name})"
+        if cur.resolve() == tl_resolved:
+            break
+        parent = cur.parent
+        if parent == cur:
+            return f"{papers_path}: papers directory resolves outside git repository {tl_resolved}"
+        cur = parent
+    rel_prefix = prefix.rstrip("/")
+    expected = tl_resolved / rel_prefix if rel_prefix else tl_resolved
+    if papers_path.resolve() != expected:
+        return f"{papers_path}: papers directory resolves to {papers_path.resolve()}, expected {expected}"
+    return None
+
+
+def _inspect_git_papers_dir(
+    papers_path: Path,
+    *,
+    expected_root: Path | None = None,
+) -> tuple[str | None, str | None, str]:
+    if papers_path.is_symlink():
+        return f"{papers_path}: papers directory must not be a symbolic link", None, ""
     if not papers_path.is_dir():
-        return f"{papers_path}: papers directory not found"
-    info = _git_stdout(papers_path, "rev-parse", "--is-shallow-repository", "--show-prefix")
+        return f"{papers_path}: papers directory not found", None, ""
+    info = _git_stdout(papers_path, "rev-parse", "--is-shallow-repository", "--show-prefix", "--show-toplevel")
     if info is None:
-        return f"{papers_path}: full git history is required to freeze quest(s) at goal, but no git repository was found"
+        return None, None, ""
     lines = info.decode("utf-8", "replace").splitlines()
     shallow = lines[0] if lines else ""
+    prefix = lines[1] if len(lines) > 1 else ""
+    toplevel = lines[2] if len(lines) > 2 else ""
+    if shallow not in ("true", "false"):
+        return f"{papers_path}: unexpected git shallow-repository status {shallow!r}", None, ""
+    if problem := _git_papers_tree_problem(papers_path, prefix, toplevel, expected_root=expected_root):
+        return problem, None, ""
+    return None, shallow, prefix
+
+
+def _git_history_problem(papers_path: Path, *, expected_root: Path | None = None) -> str | None:
+    problem, shallow, _ = _inspect_git_papers_dir(papers_path, expected_root=expected_root)
+    if problem is not None:
+        return problem
+    if shallow is None:
+        return f"{papers_path}: full git history is required to freeze quest(s) at goal, but no git repository was found"
     if shallow == "true":
         return (
             f"{papers_path}: shallow git clone cannot derive quest completion snapshots; "
@@ -953,24 +1008,26 @@ def derive_quest_completions_from_git(
     """
     if not isinstance(rev, str) or not rev or rev.startswith("-"):
         raise QuestError(f"invalid git revision {rev!r}")
+    papers_path = Path(papers_root)
+    if papers_path.is_symlink():
+        raise QuestError(f"{papers_path}: papers directory must not be a symbolic link")
     candidates = [q for q in quests if q.get("status") == "active" and q["slug"] not in existing_slugs]
     if not candidates and rev == "HEAD":
         return {}
-    papers_path = Path(papers_root)
-    if not papers_path.is_dir():
-        if rev != "HEAD":
-            raise QuestError(f"{papers_path}: papers directory not found for git revision {rev!r}")
-        return {}
-
-    info = _git_stdout(papers_path, "rev-parse", "--is-shallow-repository", "--show-prefix")
-    if info is None:
+    problem, shallow, prefix = _inspect_git_papers_dir(papers_path)
+    if problem is not None:
+        if rev == "HEAD" and not papers_path.is_dir():
+            return {}
+        raise QuestError(problem)
+    if shallow is None:
         if rev != "HEAD":
             raise QuestError(f"{papers_path}: not a git repository for git revision {rev!r}")
         return {}
-    lines = info.decode("utf-8", "replace").splitlines()
-    shallow = lines[0] if lines else ""
-    prefix = lines[1] if len(lines) > 1 else ""
     if shallow == "true":
+        if rev != "HEAD":
+            raise QuestError(
+                f"{papers_path}: shallow git clone cannot derive quest completion snapshots for git revision {rev!r}"
+            )
         return {}
     try:
         _resolve_git_commit(papers_path, rev)
@@ -1255,22 +1312,24 @@ def freeze_completed_quests(
     excl_src = LEADERBOARD_EXCLUDED_CONTRIBUTORS if excluded_contributors is None else excluded_contributors
     excl_cf = frozenset(h.casefold() for h in excl_src)
     if papers_root is not None:
+        papers_path = Path(papers_root)
+        if papers_path.is_symlink():
+            raise QuestError(f"{papers_path}: papers directory must not be a symbolic link")
         git_derived = derive_quest_completions_from_git(
             quest_list,
-            papers_root,
+            papers_path,
             excluded_contributors=excl_src,
             existing_slugs=set(existing),
             reg=reg,
             repo_root=repo_root,
         )
-        if completed_at is None:
-            _ensure_git_history_for_at_goal_candidates(
-                quest_list,
-                papers_root,
-                papers_by_id=papers_by_id,
-                excluded_slugs=set(existing) | set(git_derived),
-            )
-        else:
+        _ensure_git_history_for_at_goal_candidates(
+            quest_list,
+            papers_path,
+            papers_by_id=papers_by_id,
+            excluded_slugs=set(existing) | set(git_derived),
+        )
+        if completed_at is not None:
             for slug, rec in git_derived.items():
                 requested_at, requested_date = _parse_completed_at(completed_at, slug)
                 git_date = _completed_at_utc_date(rec["completed_at"], slug)
@@ -1368,6 +1427,8 @@ def summarize_quests(
         if frozen_completions is not None
         else load_quest_completions(completions_path)
     )
+    if papers_root is not None and Path(papers_root).is_symlink():
+        raise QuestError(f"{papers_root}: papers directory must not be a symbolic link")
     if frozen_completions is None and papers_root is not None:
         git_derived = derive_quest_completions_from_git(
             quests,
@@ -1497,6 +1558,8 @@ def _check_frozen_record_against_git(
     reg: Any,
     repo_root: str | Path | None,
 ) -> None:
+    if problem := _git_history_problem(papers_root):
+        raise QuestError(problem)
     probe_quest = {
         "slug": slug,
         "status": "active",
@@ -1573,10 +1636,13 @@ def verify_quest_immutability(
         if head_frozen != base_frozen:
             raise QuestError(f"completed quest {slug!r} manifest completion record is immutable")
 
-    if base_papers_root is not None and _git_history_problem(Path(base_papers_root)) is None:
+    if base_papers_root is not None:
+        base_papers_path = Path(base_papers_root)
+        if problem := _git_history_problem(base_papers_path):
+            raise QuestError(problem)
         base_git_derived = derive_quest_completions_from_git(
             base_quests,
-            base_papers_root,
+            base_papers_path,
             excluded_contributors=excl_src,
             existing_slugs=set(base_ledger),
             reg=reg,
@@ -1606,8 +1672,11 @@ def verify_quest_immutability(
                 )
 
     check_papers = head_papers_root if head_papers_root is not None else base_papers_root
-    if check_papers is not None and _git_history_problem(Path(check_papers)) is None:
+    if check_papers is not None:
         papers_path = Path(check_papers)
+        if base_papers_root is None or papers_path != Path(base_papers_root):
+            if problem := _git_history_problem(papers_path):
+                raise QuestError(problem)
         for slug in sorted(set(head_ledger) - set(base_ledger)):
             _check_frozen_record_against_git(
                 slug,
@@ -1714,14 +1783,15 @@ def verify_quest_immutability_against_git_ref(
         else {}
     )
     papers_path = root / papers_rel
-    base_papers = papers_path if papers_path.is_dir() else None
+    if problem := _git_history_problem(papers_path, expected_root=root):
+        raise QuestError(problem)
     verify_quest_immutability(
         base_quests,
         head_quests,
         base_completions,
         head_completions,
-        base_papers_root=base_papers,
-        head_papers_root=base_papers,
+        base_papers_root=papers_path,
+        head_papers_root=papers_path,
         base_rev=base_commit,
         reg=reg,
         repo_root=root,

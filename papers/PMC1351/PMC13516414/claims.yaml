@@ -5806,6 +5806,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Phenylalanine metabolism
+    id: R-HSA-8964208
   direction: present
   context_id: ctx_wt
   claim_type: qualitative_result

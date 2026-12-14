@@ -33,10 +33,10 @@ import unicodedata
 import weakref
 
 from a4b.registry import Registry, find_repo_root
-from a4b.schema_v02 import REGISTRY_TYPE_BY_KIND, fixed_list, safe_yaml_load
+from a4b.schema_v02 import CLAIM_OPTIONAL_ID_KINDS, REGISTRY_TYPE_BY_KIND, fixed_list, safe_yaml_load
 
 _ID_KIND_SET: frozenset[str] = frozenset((*REGISTRY_TYPE_BY_KIND, "gene_set"))
-_STRICT_ID_KIND_SET: frozenset[str] = _ID_KIND_SET - {"pathway_or_process"}
+_STRICT_ID_KIND_SET: frozenset[str] = _ID_KIND_SET - frozenset(CLAIM_OPTIONAL_ID_KINDS)
 _KNOWN_PARTICIPANT_KINDS: frozenset[str] = frozenset(
     {
         "perturbation",

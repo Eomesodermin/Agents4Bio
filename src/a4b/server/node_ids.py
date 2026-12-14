@@ -7,7 +7,7 @@ import re
 _PARTICIPANT_KINDS = (
     "gene|rna|protein|chemical|disease|anatomy|cell_type|phenotype|organism|"
     "complex|variant|cell_line|exposure|pathway_or_process|cellular_component|"
-    "gene_set|measured_outcome|other"
+    "gene_set|measured_outcome|concept|other"
 )
 
 _STRICT_ONTOLOGY_PATTERNS: tuple[re.Pattern[str], ...] = (
@@ -27,7 +27,8 @@ _STRICT_ONTOLOGY_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"^DOID:[0-9]+$"),
     re.compile(r"^WBPhenotype:[0-9]+$"),
     re.compile(r"^UniProt:[A-Za-z0-9_-]{4,16}$"),
-    re.compile(r"^(?:CONCEPT|DEF|SIG):[A-Za-z0-9_.-]{1,40}$"),
+    re.compile(r"^CONCEPT:[A-Z0-9][A-Z0-9_.-]{1,39}$"),
+    re.compile(r"^(?:DEF|SIG):[A-Za-z0-9_.-]{1,40}$"),
     re.compile(r"^(?:HGNC|MGI|RGD|ZFIN|SGD|WB|FB):[A-Za-z0-9_.-]{1,40}$"),
     re.compile(r"^FPLX:[A-Za-z0-9_.-]{1,80}$"),
 )

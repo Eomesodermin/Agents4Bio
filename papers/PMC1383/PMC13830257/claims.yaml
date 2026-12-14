@@ -36,6 +36,7 @@ claims:
   object:
     kind: rna
     label: Mt1
+    id: ENSMUSG00000031765
   direction: increase
   context_id: aml
   claim_type: qualitative_result
@@ -123,6 +124,7 @@ claims:
   object:
     kind: rna
     label: Slc44a3
+    id: ENSMUSG00000039865
   direction: increase
   context_id: aml
   claim_type: qualitative_result
@@ -393,6 +395,7 @@ claims:
   object:
     kind: measured_outcome
     label: Body weight
+    id: EFO:0004338
   direction: decrease
   context_id: global_ko
   claim_type: qualitative_result
@@ -969,6 +972,7 @@ claims:
   object:
     kind: measured_outcome
     label: Body weight
+    id: EFO:0004338
   direction: increase
   context_id: diet
   claim_type: qualitative_result
@@ -1533,6 +1537,7 @@ claims:
   object:
     kind: measured_outcome
     label: Body weight
+    id: EFO:0004338
   direction: decrease
   context_id: diet
   claim_type: qualitative_result
@@ -2577,6 +2582,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Wnt signaling pathway
+    id: GO:0016055
   direction: present
   context_id: ranked
   claim_type: qualitative_result

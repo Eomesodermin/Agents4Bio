@@ -15,6 +15,8 @@ from typing import Any
 import unicodedata
 import weakref
 
+from a4b.concepts import is_concept_blocklisted_or_short, normalize_concept_label
+from a4b.data_tables import record_is_signed_summary
 from a4b.map_postprocess import (
     _canonicalize_node_key,
     build_id_aliases,
@@ -24,6 +26,7 @@ from a4b.map_postprocess import (
 from a4b.normaliser import context_signature, predicate_family
 from a4b.registry import Registry
 from a4b.schema_v02 import (
+    CLAIM_OPTIONAL_ID_KINDS,
     GENE_KINDS,
     REGISTRY_TYPE_BY_KIND,
     _identity,
@@ -127,8 +130,8 @@ CLAIM_NODE_KINDS = {
     "measured_outcome": "measured_outcome",
     "gene_set": "gene_set",
     "chemical": "drug_or_perturbation",
+    "concept": "concept",
 }
-CLAIM_OPTIONAL_ID_KINDS = ("pathway_or_process", "measured_outcome")
 CLAIM_STRICT_ID_KINDS = tuple(k for k in (*REGISTRY_TYPE_BY_KIND, "gene_set") if k not in CLAIM_OPTIONAL_ID_KINDS)
 CLAIM_ID_KINDS = CLAIM_STRICT_ID_KINDS
 CLAIM_NODE_KIND_LABELS = {
@@ -139,6 +142,7 @@ CLAIM_NODE_KIND_LABELS = {
     "measured_outcome": "measured outcome",
     "gene_set": "gene set",
     "drug_or_perturbation": "drug or perturbation",
+    "concept": "concept",
     "other": "other",
 }
 
@@ -146,6 +150,10 @@ CLAIM_EQUIVALENCE_JOBS = ("replication", "within_entry", "blind_pass", "explorat
 _GENE_LABEL_CACHE: "weakref.WeakKeyDictionary[Any, dict[tuple[str, str | None], tuple[str, ...]]]" = (
     weakref.WeakKeyDictionary()
 )
+_CONCEPT_LABEL_CACHE: "weakref.WeakKeyDictionary[Any, dict[str, tuple[str, ...]]]" = (
+    weakref.WeakKeyDictionary()
+)
+_RESULT_CLAIM_TYPES = frozenset({"quantitative_result", "qualitative_result"})
 _BLIND_STRIP_FIELDS = frozenset({"detail", "description", "dose", "time", "unit", "taxon"})
 
 
@@ -255,6 +263,64 @@ def _resolve_gene_label_ids(reg: Registry | None, label: Any, taxon: str | None)
     return hits
 
 
+def _resolve_concept_label_ids(reg: Registry | None, label: Any) -> tuple[str, ...]:
+    """Resolve a label-only concept string against accepted concept card names/synonyms in `reg`."""
+    if reg is None or not isinstance(label, str):
+        return ()
+    clean = label.strip()
+    if clean.startswith("UNRESOLVED:"):
+        clean = clean[len("UNRESOLVED:"):].strip()
+    if not clean or is_blocklisted_or_short(clean) or is_concept_blocklisted_or_short(clean):
+        return ()
+    q_low = clean.lower()
+    q_norm = normalize_concept_label(clean)
+
+    cache: dict[str, tuple[str, ...]] | None
+    try:
+        cache = _CONCEPT_LABEL_CACHE.get(reg)
+        if cache is None:
+            cache = {}
+            _CONCEPT_LABEL_CACHE[reg] = cache
+    except TypeError:
+        cache = None
+
+    if cache is not None and q_norm in cache:
+        return cache[q_norm]
+
+    by_rank: dict[int, set[str]] = {0: set(), 1: set()}
+    for term in getattr(reg, "_seed", {}).values():
+        if term.get("type") != "concept":
+            continue
+        tname = str(term.get("name") or "")
+        if tname.lower() == q_low or normalize_concept_label(tname) == q_norm:
+            by_rank[0].add(str(term["id"]))
+        elif any(
+            str(s).lower() == q_low or normalize_concept_label(str(s)) == q_norm
+            for s in term.get("synonyms", ())
+        ):
+            by_rank[1].add(str(term["id"]))
+
+    db = getattr(reg, "_db", None)
+    if db is not None:
+        keys_to_check = (q_low,) if q_norm == q_low else (q_low, q_norm)
+        marks = ",".join("?" * len(keys_to_check))
+        for tid, rank in db.execute(
+            f"SELECT DISTINCT t.id, k.rank FROM keys k JOIN terms t ON t.seq = k.seq "
+            f"WHERE k.key IN ({marks}) AND k.rank IN (0, 1) AND t.type = 'concept'",
+            keys_to_check,
+        ):
+            by_rank[int(rank)].add(str(tid))
+
+    hits: tuple[str, ...] = ()
+    for rank in (0, 1):
+        if by_rank[rank]:
+            hits = tuple(sorted(by_rank[rank]))
+            break
+    if cache is not None:
+        cache[q_norm] = hits
+    return hits
+
+
 def claim_thing(
     reg: Registry | None,
     participant: dict[str, Any],
@@ -264,6 +330,7 @@ def claim_thing(
     use_aliases: bool = False,
     unify_gene_modalities: bool = False,
     resolve_gene_labels: bool = False,
+    resolve_concept_labels: bool = False,
     taxon: str | None = None,
     casefold_ids: bool = False,
 ) -> tuple[str, str, str, bool, bool]:
@@ -282,6 +349,7 @@ def claim_thing(
             use_aliases=use_aliases,
             unify_gene_modalities=unify_gene_modalities,
             resolve_gene_labels=resolve_gene_labels,
+            resolve_concept_labels=resolve_concept_labels,
             taxon=taxon,
             casefold_ids=casefold_ids,
         )
@@ -293,16 +361,47 @@ def claim_thing(
     raw_id = participant.get("id")
     resolved_id = id_aliases.get(raw_id, raw_id) if (use_aliases and raw_id and id_aliases) else raw_id
 
+    def _apply_measures(
+        key_out: str,
+        label_out: str,
+        has_id: bool,
+        per_paper: bool,
+    ) -> tuple[str, str, bool, bool]:
+        if not participant.get("measures"):
+            return key_out, label_out, has_id, per_paper
+        _, measured_key, measured_label, measured_has_id, measured_per_paper = claim_thing(
+            reg,
+            participant["measures"],
+            id_aliases=id_aliases,
+            surface_aliases=surface_aliases,
+            use_aliases=use_aliases,
+            unify_gene_modalities=unify_gene_modalities,
+            resolve_gene_labels=resolve_gene_labels,
+            resolve_concept_labels=resolve_concept_labels,
+            taxon=taxon,
+            casefold_ids=casefold_ids,
+        )
+        return (
+            f"{key_out} of {measured_key}",
+            f"{label_out} of {measured_label}",
+            has_id and measured_has_id,
+            per_paper or measured_per_paper,
+        )
+
     if reg is not None and resolved_id and not _is_unresolved_id(resolved_id):
         term = reg.get(resolved_id)
         if term is not None:
             eff_kind = "gene" if (unify_gene_modalities and kind in GENE_KINDS) else kind
             key_out = resolved_id.casefold() if casefold_ids else resolved_id
-            return eff_kind, key_out, term["name"], True, False
+            key_out, label_out, has_id, per_paper = _apply_measures(key_out, term["name"], True, False)
+            return eff_kind, key_out, label_out, has_id, per_paper
 
     if casefold_ids and resolved_id and not _is_unresolved_id(resolved_id):
         eff_kind = "gene" if (unify_gene_modalities and kind in GENE_KINDS) else kind
-        return eff_kind, resolved_id.casefold(), participant.get("label") or resolved_id, True, False
+        key_out, label_out, has_id, per_paper = _apply_measures(
+            resolved_id.casefold(), participant.get("label") or resolved_id, True, False
+        )
+        return eff_kind, key_out, label_out, has_id, per_paper
 
     label = participant["label"]
     if resolve_gene_labels and kind in GENE_KINDS and reg is not None and (not raw_id or _is_unresolved_id(raw_id)):
@@ -314,6 +413,13 @@ def claim_thing(
             eff_kind = "gene" if (unify_gene_modalities and kind in GENE_KINDS) else kind
             return eff_kind, hit_id, hit_term["name"] if hit_term else label, True, False
 
+    if resolve_concept_labels and kind == "concept" and reg is not None and (not raw_id or _is_unresolved_id(raw_id)):
+        hits = _resolve_concept_label_ids(reg, label)
+        if len(hits) == 1:
+            hit_id = hits[0]
+            hit_term = reg.get(hit_id)
+            return kind, hit_id, hit_term["name"] if hit_term else label, True, False
+
     if kind == "gene_set" and participant.get("source") and raw_id and not _is_unresolved_id(raw_id):
         return kind, f"{participant['source']}:{raw_id}", label, False, False
 
@@ -321,20 +427,7 @@ def claim_thing(
     if participant.get("defined_as"):
         key = f"{key} defined as {_fold_claim_label(participant['defined_as'])}"
     per_paper = kind in CLAIM_STRICT_ID_KINDS or kind == "other" or (kind in CLAIM_OPTIONAL_ID_KINDS and bool(raw_id))
-    if participant.get("measures"):
-        _, measured_key, measured_label, _, measured_per_paper = claim_thing(
-            reg,
-            participant["measures"],
-            id_aliases=id_aliases,
-            surface_aliases=surface_aliases,
-            use_aliases=use_aliases,
-            unify_gene_modalities=unify_gene_modalities,
-            resolve_gene_labels=resolve_gene_labels,
-            taxon=taxon,
-            casefold_ids=casefold_ids,
-        )
-        key, label = f"{key} of {measured_key}", f"{label} of {measured_label}"
-        per_paper = per_paper or measured_per_paper
+    key, label, _, per_paper = _apply_measures(key, label, False, per_paper)
 
     if not per_paper and is_blocklisted_or_short(label):
         per_paper = True
@@ -356,6 +449,7 @@ def claim_node(
     use_aliases: bool = False,
     unify_gene_modalities: bool = False,
     resolve_gene_labels: bool = False,
+    resolve_concept_labels: bool = False,
     taxon: str | None = None,
     casefold_ids: bool = False,
 ) -> dict[str, Any]:
@@ -368,6 +462,7 @@ def claim_node(
         use_aliases=use_aliases,
         unify_gene_modalities=unify_gene_modalities,
         resolve_gene_labels=resolve_gene_labels,
+        resolve_concept_labels=resolve_concept_labels,
         taxon=taxon,
         casefold_ids=casefold_ids,
     )
@@ -738,6 +833,7 @@ def _resolve_end(
     use_aliases: bool,
     unify_gene_modalities: bool,
     resolve_gene_labels: bool = False,
+    resolve_concept_labels: bool = False,
     taxon: str | None = None,
     casefold_ids: bool = False,
     preserve_label_form_cue: bool = True,
@@ -751,6 +847,7 @@ def _resolve_end(
         use_aliases=use_aliases,
         unify_gene_modalities=unify_gene_modalities,
         resolve_gene_labels=resolve_gene_labels,
+        resolve_concept_labels=resolve_concept_labels,
         taxon=taxon,
         casefold_ids=casefold_ids,
     )
@@ -906,6 +1003,7 @@ def _resolve_within_entry_endpoints(
         "use_aliases": True,
         "unify_gene_modalities": unify_gene_modalities,
         "resolve_gene_labels": reg is not None,
+        "resolve_concept_labels": reg is not None,
         "taxon": taxon,
     }
     return (
@@ -1123,6 +1221,7 @@ def explain_claim_equivalence(
         unify_mod: bool,
         *,
         resolve_labels: bool = False,
+        resolve_concepts: bool = False,
     ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, Any]]:
         kw = {
             "id_aliases": id_aliases if use_al else None,
@@ -1130,6 +1229,7 @@ def explain_claim_equivalence(
             "use_aliases": use_al,
             "unify_gene_modalities": unify_mod,
             "resolve_gene_labels": resolve_labels,
+            "resolve_concept_labels": resolve_concepts,
             "casefold_ids": is_blind,
             "preserve_label_form_cue": not is_blind,
             "strip_non_form_qualifiers": is_blind,
@@ -1147,6 +1247,7 @@ def explain_claim_equivalence(
         effective_use_aliases,
         unify_gene_modalities,
         resolve_labels=is_within and (reg is not None),
+        resolve_concepts=(not is_blind) and (reg is not None),
     )
     direct_match = sa["end_key"] == sb["end_key"] and oa["end_key"] == ob["end_key"]
     swapped_match = sa["end_key"] == ob["end_key"] and oa["end_key"] == sb["end_key"]
@@ -1193,11 +1294,11 @@ def explain_claim_equivalence(
     matched_via_gene_modality = False
     matched_via_registry_label = False
     if endpoint_match and (effective_use_aliases or unify_gene_modalities or is_within):
-        strict_match = _pair_matches(*_resolve_pair(False, False, resolve_labels=False))
+        strict_match = _pair_matches(*_resolve_pair(False, False, resolve_labels=False, resolve_concepts=False))
         if not strict_match:
             if is_within and not unify_gene_modalities:
-                no_lbl_match = _pair_matches(*_resolve_pair(effective_use_aliases, False, resolve_labels=False))
-                no_alias_match = _pair_matches(*_resolve_pair(False, False, resolve_labels=(reg is not None)))
+                no_lbl_match = _pair_matches(*_resolve_pair(effective_use_aliases, False, resolve_labels=False, resolve_concepts=False))
+                no_alias_match = _pair_matches(*_resolve_pair(False, False, resolve_labels=(reg is not None), resolve_concepts=(reg is not None)))
                 matched_via_registry_label = not no_lbl_match
                 matched_via_alias = bool(effective_use_aliases and not no_alias_match)
             elif effective_use_aliases and not unify_gene_modalities:
@@ -1229,7 +1330,11 @@ def explain_claim_equivalence(
         disease_match = True
         context_differing_fields: list[str] = []
     elif "taxon" in sig_a and "taxon" in sig_b:
-        species_match = sig_a.get("taxon") == sig_b.get("taxon") and sig_a.get("host_taxon") == sig_b.get("host_taxon")
+        species_match = (
+            sig_a.get("taxon") == sig_b.get("taxon")
+            and sig_a.get("host_taxon") == sig_b.get("host_taxon")
+            and sig_a.get("co_taxa") == sig_b.get("co_taxa")
+        )
         disease_match = sig_a.get("disease") == sig_b.get("disease")
         context_differing_fields = [
             k
@@ -1296,7 +1401,20 @@ def explain_claim_equivalence(
         rec_b["named_dataset_ids"],
         rec_b["entry_dataset_ids"],
     )
-    would_form_edge = bool(equivalent and both_findings and directions_agree and ind["independent"])
+    is_conceptual_pair = (
+        sa["kind"] == "concept"
+        or oa["kind"] == "concept"
+        or sb["kind"] == "concept"
+        or ob["kind"] == "concept"
+    )
+    both_result_claims = rec_a["claim_type"] in _RESULT_CLAIM_TYPES and rec_b["claim_type"] in _RESULT_CLAIM_TYPES
+    would_form_edge = bool(
+        equivalent
+        and both_findings
+        and directions_agree
+        and ind["independent"]
+        and (not is_conceptual_pair or both_result_claims)
+    )
 
     # Unified within-entry duplicate check shared with `within_entry_possible_duplicates`.
     possible_duplicate = False
@@ -1326,7 +1444,7 @@ def explain_claim_equivalence(
             and _within_entry_assoc_pair(rec_a, association_preds) != _within_entry_assoc_pair(rec_b, association_preds)
         ):
             possible_duplicate = True
-            if not _pair_matches(*_resolve_pair(effective_use_aliases, unify_gene_modalities, resolve_labels=False)):
+            if not _pair_matches(*_resolve_pair(effective_use_aliases, unify_gene_modalities, resolve_labels=False, resolve_concepts=False)):
                 matched_via_registry_label = True
 
     link_key_a, _ = claim_link_key(
@@ -1804,6 +1922,9 @@ def summarize_recomputed_support(records: Sequence[Mapping[str, Any]]) -> dict[s
         if src == "stage1_data_table" and vstat == "not_yet_reproduced":
             n_not_yet_reproduced += 1
             continue
+        if src == "stage1_data_table" and not record_is_signed_summary(rec):
+            n_not_comparable += 1
+            continue
         da = str(rec.get("direction_agreement") or "not_comparable")
         if da == "agrees":
             n_agrees += 1
@@ -2107,6 +2228,7 @@ def group_claim_links(
     reg: Registry | None,
     *,
     repo_root: Path | None = None,
+    resolve_concept_labels: bool = False,
 ) -> tuple[
     dict[str, dict[str, Any]],
     dict[str, list[tuple[Mapping[str, Any], list[str]]]],
@@ -2124,8 +2246,8 @@ def group_claim_links(
         is_oq = r.get("claim_type") == "open_question"
         subj_p = json.loads(r["subject_json"])
         obj_p = json.loads(r["object_json"])
-        subj_thing = claim_node(reg, subj_p, r["paper_id"])
-        obj_thing = claim_node(reg, obj_p, r["paper_id"])
+        subj_thing = claim_node(reg, subj_p, r["paper_id"], resolve_concept_labels=resolve_concept_labels)
+        obj_thing = claim_node(reg, obj_p, r["paper_id"], resolve_concept_labels=resolve_concept_labels)
         for thing in (subj_thing, obj_thing):
             n = nodes.setdefault(thing["id"], {**thing, "claims": set(), "papers": set()})
             if thing["label"] != n["label"]:
@@ -2294,23 +2416,27 @@ def build_two_paper_edges(
     if not rows:
         return []
     association = set(fixed_list("association_predicates", repo_root))
-    nodes, by_link, _ = group_claim_links(rows, reg, repo_root=repo_root)
+    nodes, by_link, _ = group_claim_links(
+        rows, reg, repo_root=repo_root, resolve_concept_labels=True
+    )
     parsed_authors_cache: dict[str, list[dict[str, Any]]] = {}
     edges: list[dict[str, Any]] = []
     for key in sorted(by_link):
         link_items = by_link[key]
+        source, target = link_items[0][1]
+        is_conceptual = nodes[source]["kind"] == "concept" or nodes[target]["kind"] == "concept"
         finding_claims = [
             r for r, _ in link_items
             if r.get("claim_type") != "open_question"
             and not r.get("paper_retracted")
             and r.get("verification_status") != "disputed"
+            and (not is_conceptual or r.get("claim_type") in _RESULT_CLAIM_TYPES)
         ]
         if len(finding_claims) < 2:
             continue
         ind_eval = evaluate_group_independence(finding_claims)
         if not ind_eval["has_independent_pair"]:
             continue
-        source, target = link_items[0][1]
         family, _, signature, _, _ = json.loads(key)
         matches_imp = imported_checker(source, target, nodes) if imported_checker is not None else None
         edges.append(

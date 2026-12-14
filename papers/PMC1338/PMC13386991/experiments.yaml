@@ -53,6 +53,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: IPEC-J2
+    id: CVCL_2246
   model_system: animal_cell_line
   sex: not_reported
   age_or_stage: not_applicable (continuous cell line)
@@ -66,6 +67,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: LLC-PK1
+    id: CVCL_0391
   model_system: animal_cell_line
   sex: not_reported
   age_or_stage: not_applicable (continuous cell line)
@@ -79,6 +81,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: PK-15
+    id: CVCL_2160
   model_system: animal_cell_line
   sex: not_reported
   age_or_stage: not_applicable (continuous cell line)
@@ -194,6 +197,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: BHK-21
+    id: CVCL_1914
   model_system: animal_cell_line
   sex: not_reported
   age_or_stage: not_applicable (continuous cell line)
@@ -224,6 +228,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: Huh-7
+    id: CVCL_0336
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: not_applicable (continuous cell line)
@@ -239,6 +244,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: Caco-2
+    id: CVCL_0025
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: not_applicable (continuous cell line)
@@ -254,6 +260,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293T
+    id: CVCL_0063
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: not_applicable (continuous cell line)

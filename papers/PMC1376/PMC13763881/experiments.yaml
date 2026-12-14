@@ -43,6 +43,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: MCF-7
+    id: CVCL_0031
   disease_state:
     kind: disease
     label: breast cancer
@@ -57,6 +58,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: CaR-1
+    id: CVCL_1116
   disease_state:
     kind: disease
     label: cancer

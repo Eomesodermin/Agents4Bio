@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://a4b.invalid/schema/v0.4/work_units.schema.json",
+  "title": "PaperWorkUnits",
+  "description": "Deterministic work units cut from triage.yaml (schema_version 0.4, cutting_rule_version 0.4.0).",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "paper_id",
+    "paper_kind",
+    "cutting_rule_version",
+    "units"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.4"
+    },
+    "paper_id": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 128,
+      "pattern": "^(PMC[0-9]{1,12}|PMID[0-9]{1,12}|DOI_[A-Za-z0-9_]{1,120})$"
+    },
+    "paper_kind": {
+      "enum": [
+        "research",
+        "review",
+        "meta_analysis",
+        "method_or_resource",
+        "case_report"
+      ]
+    },
+    "cutting_rule_version": {
+      "const": "0.4.0"
+    },
+    "units": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 300,
+      "items": {
+        "$ref": "#/$defs/work_unit"
+      }
+    }
+  },
+  "$defs": {
+    "unit_id": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 80,
+      "pattern": "^[a-z0-9][a-z0-9_-]{1,79}$"
+    },
+    "blocker_heading": {
+      "enum": [
+        "no_route_for_data",
+        "no_reader_for_file",
+        "no_scale_fits",
+        "unresolved_identifier",
+        "uncovered_rule",
+        "unfixable_check_failure",
+        "model_declined_paper"
+      ]
+    },
+    "work_unit": {
+      "type": "object",
+      "required": [
+        "unit_id",
+        "kind",
+        "inputs",
+        "inputs_digest",
+        "depends_on_triage",
+        "depends_on_units",
+        "weight",
+        "status",
+        "done_check"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "unit_id": {
+          "$ref": "#/$defs/unit_id"
+        },
+        "kind": {
+          "enum": [
+            "claims_slice",
+            "supp_claims_slice",
+            "citations",
+            "author_table",
+            "dataset_reanalysis",
+            "auxiliary_data",
+            "paper_check"
+          ]
+        },
+        "inputs": {
+          "type": "object",
+          "maxProperties": 32
+        },
+        "inputs_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{16,64}$"
+        },
+        "depends_on_triage": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "enum": [
+              "access_status",
+              "licence_label",
+              "shared_contexts_and_models",
+              "main_findings",
+              "figures",
+              "main_tables",
+              "supplementary_tables",
+              "accessions"
+            ]
+          }
+        },
+        "depends_on_units": {
+          "type": "array",
+          "maxItems": 300,
+          "items": {
+            "$ref": "#/$defs/unit_id"
+          }
+        },
+        "weight": {
+          "enum": [
+            "text_only",
+            "small_file",
+            "batch_job"
+          ]
+        },
+        "status": {
+          "enum": [
+            "open",
+            "in_progress",
+            "done",
+            "blocked",
+            "not_applicable"
+          ]
+        },
+        "blocker": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/blocker_heading"
+            }
+          ]
+        },
+        "blocker_detail": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 280
+        },
+        "disposition": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "unextractable_targets": {
+          "type": "object",
+          "maxProperties": 50,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 280
+          }
+        },
+        "done_check": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "last_checked_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "last_check_digest": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{16,64}$"
+            }
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500
+        }
+      },
+      "if": {
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "const": "blocked"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "blocker",
+          "blocker_detail"
+        ],
+        "properties": {
+          "blocker": {
+            "$ref": "#/$defs/blocker_heading"
+          },
+          "blocker_detail": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 280
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "blocker": {
+            "type": "null"
+          },
+          "blocker_detail": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  }
+}

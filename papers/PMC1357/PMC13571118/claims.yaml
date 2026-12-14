@@ -1,0 +1,468 @@
+schema_version: '0.4'
+paper_id: PMC13571118
+claims:
+- claim_id: PMC13571118.c01
+  subject:
+    kind: measured_outcome
+    label: liver stiffness measurement
+    measures:
+      kind: disease
+      id: MONDO:0100430
+      label: fibrotic liver disease
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0013209
+    label: metabolic dysfunction-associated steatotic liver disease
+  direction: increase
+  context_id: ctx_pt
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with chronic hepatitis B without metabolic dysfunction
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13571118.e01
+  notes: FIB-4 was also higher, and more CHB-MASLD patients were at fibrosis stage F3-F4 (Figure 1C). 18 patients per group for the index comparisons.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1A, Figure 1B
+    quote: Patients with CHB-MASLD exhibited a significantly higher level of fibrosis-4 (FIB-4) and an increase in liver stiffness measurement (LSM) than patients with CHB, indicating more advanced liver fibrosis in CHB-MASLD (Figures 1A and 1B).
+- claim_id: PMC13571118.c02
+  subject:
+    kind: measured_outcome
+    label: progression-free survival
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0013209
+    label: metabolic dysfunction-associated steatotic liver disease
+  direction: decrease
+  context_id: ctx_pt
+  comparison:
+    type: survival
+    comparator:
+      label: patients with chronic hepatitis B without metabolic dysfunction
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13571118.e02
+  notes: The authors call this follow-up cohort exploratory (n = 20 per group); the log-rank p value and hazard ratio are shown only in the panel.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1D, Figure 1E
+    quote: In the exploratory follow-up cohort, patients with CHB-MASLD had shorter progression-free survival and a higher cumulative incidence of liver-related events than patients with CHB (Figures 1D and 1E).
+- claim_id: PMC13571118.c03
+  subject:
+    kind: measured_outcome
+    label: frequency and absolute number of circulating NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0013209
+    label: metabolic dysfunction-associated steatotic liver disease
+  direction: increase
+  context_id: ctx_pt
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with chronic hepatitis B without metabolic dysfunction
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13571118.e03
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2B, Figure 2C
+    quote: In the flow cytometry validation cohort comprising patients with CHB (n = 20) and CHB-MASLD (n = 20), flow-cytometric analysis revealed a significantly higher proportion and absolute number of circulating NK cells in patients with CHB-MASLD than in patients with CHB (Figures 2A–2C).
+- claim_id: PMC13571118.c04
+  subject:
+    kind: measured_outcome
+    label: interferon-gamma production by peripheral NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0013209
+    label: metabolic dysfunction-associated steatotic liver disease
+  direction: increase
+  context_id: ctx_pt
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with chronic hepatitis B without metabolic dysfunction
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13571118.e03
+  notes: CD226, PD-1, interferon gamma and tumour necrosis factor alpha were compared in the same 20 patients per group; the sentence summarises the panels without giving the directions separately.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Figure 2F, Figure 2G, Figure 2H, Figure 2I
+    quote: Collectively, the metabolic dysfunction in CHB-MASLD was associated with a coordinated quantitative expansion and functional activation of peripheral NK cells and accompanied by enrichment of inflammatory effector programs.
+- claim_id: PMC13571118.c05
+  subject:
+    kind: measured_outcome
+    label: frequency of TLR2+ NK cells in peripheral blood
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0013209
+    label: metabolic dysfunction-associated steatotic liver disease
+  direction: increase
+  context_id: ctx_pt
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with chronic hepatitis B without metabolic dysfunction
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13571118.e05
+  notes: 12 patients per group. TLR2 was not altered in NK/T-like cells, T cells or B cells (Figure 3C).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: Flow-cytometric validation showed a significantly higher frequency of TLR2+NK cells in peripheral blood of CHB-MASLD patients (Figure 3B), indicating the expansion of a TLR2-expressing NK-cell population in the presence of metabolic dysfunction.
+- claim_id: PMC13571118.c06
+  subject:
+    kind: measured_outcome
+    label: CD226 expression on NK cells
+  predicate: differs_between
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: TLR2+ NK cells
+  direction: increase
+  context_id: ctx_pt
+  comparison:
+    type: two_group
+    comparator:
+      label: TLR2-negative NK cells from the same patients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13571118.e05
+  notes: Within 12 CHB-MASLD patients; PD-1 went the other way and interferon gamma and tumour necrosis factor alpha were higher in TLR2+ cells (Figures 3F and 3G).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3D, Figure 3E
+    quote: Phenotypic profiling further demonstrated that TLR2+NK cells up-regulated the NK activating receptor CD226 and down-regulated the inhibitory receptor PD-1, consistent with a highly activated cellular state (Figures 3D and 3E).
+- claim_id: PMC13571118.c07
+  subject:
+    kind: measured_outcome
+    label: frequency of TLR2+ NK cells in peripheral blood
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: liver stiffness measurement
+  direction: increase
+  context_id: ctx_pt
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13571118.e06
+  notes: Pearson correlation over 24 participants from both groups; triglyceride and glucose correlated positively and HDL cholesterol negatively.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3H, Figure 3I, Figure 3J, Figure 3K
+    quote: In the combined cohort, the frequency of TLR2+ NK cells positively correlated with serum TG, blood glucose, and LSM, but negatively correlated with HDL-C level (Figures 3H–3K).
+- claim_id: PMC13571118.c08
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:15756
+      label: palmitic acid
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of TLR2+ NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: BSA vehicle-treated cultures from the same donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13571118.e07
+  notes: 10 donors. Adding high glucose (the PAO condition) pushed the frequency higher still; BSA and mannitol controls showed no change (Figure S4).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: Flow-cytometric analysis revealed that exposure to PA alone significantly increased the frequency of TLR2+NK cells, and the effect was further increased under the PAO condition (Figure 4B).
+- claim_id: PMC13571118.c09
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:15756
+      label: palmitic acid
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: interferon-gamma production by NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: BSA vehicle-treated cultures from the same donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13571118.e07
+  notes: CD226 rose and PD-1 fell in the same cultures; oleic acid gave only non-significant trends (Figure S5).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: Consistently, PA-treated NK cells increasingly expressed the activating receptor CD226, produced more IFN-γ, and down-regulated PD-1 (Figure 4C).
+- claim_id: PMC13571118.c10
+  subject:
+    kind: chemical
+    id: CHEBI:18089
+    label: hippuric acid
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0013209
+    label: metabolic dysfunction-associated steatotic liver disease
+  direction: increase
+  context_id: ctx_pt
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with chronic hepatitis B without metabolic dysfunction
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13571118.e08
+  notes: Normalised untargeted intensities in 29 CHB-MASLD against 31 CHB plasma samples; quantitative measurement in 8 per group placed concentrations in the low micromolar range (Figure 5E).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5D
+    quote: Notably, hippuric acid levels were significantly higher in patients with CHB-MASLD than in those with CHB (Figure 5D).
+- claim_id: PMC13571118.c11
+  subject:
+    kind: chemical
+    id: CHEBI:18089
+    label: hippuric acid
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: liver stiffness measurement
+  direction: increase
+  context_id: ctx_pt
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13571118.e09
+  notes: Spearman correlations over 35 to 36 participants with paired measurements; glucose and triglyceride correlated as well.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5F, Figure 5G, Figure 5H
+    quote: Furthermore, Spearman correlation analysis revealed that the plasma level of hippuric acid positively correlated with systemic metabolic parameters (GLU, TG) and LSM (Figures 5F–5H), suggesting hippuric acid accumulation under both conditions of metabolic dysregulation and hepatic disease.
+- claim_id: PMC13571118.c12
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:18089
+      label: hippuric acid
+    dose:
+      min: 0
+      max: 10
+      unit: uM
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of interferon-gamma-producing NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: dose_response
+    dose:
+      min: 0
+      max: 10
+      unit: uM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13571118.e10
+  notes: Five donors across 0, 5 and 10 micromolar; TLR2+ frequency rose with the same dose steps, and CD226+ frequencies rose in a larger set of 15 donors (Figure 6D).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6B, Figure 6C
+    quote: Hippuric acid stimulation dose-dependently increased the frequencies of TLR2+ NK cells and IFN-γ-producing NK cells (Figures 6B and 6C).
+- claim_id: PMC13571118.c13
+  subject:
+    kind: other
+    label: TLR2-neutralizing antibody
+    description: neutralizing antibody against TLR2 applied before hippuric acid stimulation
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of CD226+ and interferon-gamma-producing NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: decrease
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: isotype control antibody
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13571118.e11
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:18089
+        label: hippuric acid
+      dose:
+        label: 5 to 10 micromolar
+  notes: Six donors for whole PBMC cultures and five for sorted NK cells; the authors describe the reduction as partial.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6F, Figure 6G
+    quote: TLR2 blockade partially reduced hippuric acid-associated NK-cell activation in both PBMCs and FACS-sorted NK cells (Figures 6F and 6G).
+- claim_id: PMC13571118.c14
+  subject:
+    kind: measured_outcome
+    label: alpha smooth muscle actin expression in LX-2 hepatic stellate cells
+    measures:
+      kind: protein
+      id: ENSG00000107796
+      label: ACTA2
+  predicate: differs_between
+  object:
+    kind: other
+    label: co-culture with hippuric acid-treated NK cells
+    description: LX-2 cells co-cultured with NK cells that had been stimulated with hippuric acid
+  direction: increase
+  context_id: ctx_lx2
+  comparison:
+    type: two_group
+    comparator:
+      label: co-culture with untreated NK cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13571118.e12
+  notes: NK cells from five donors. Hippuric acid applied directly to LX-2 cells did nothing, TLR2 blockade partly reversed the rise, and supernatant hyaluronic acid and PIIINP followed the same pattern (Figures 6J and 6K).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6H, Figure 6I
+    quote: Hippuric acid-stimulated NK cells were associated with increased α-SMA expression in LX-2 cells, whereas direct hippuric acid exposure did not produce the same effect (Figure 6H).
+- claim_id: PMC13571118.c15
+  subject:
+    kind: gene
+    id: ENSG00000137462
+    label: TLR2
+  predicate: mediates
+  object:
+    kind: measured_outcome
+    label: hippuric acid-driven NK cell activation
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: increase
+  context_id: ctx_pbmc
+  claim_type: interpretation
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13571118.e11
+  - PMC13571118.e12
+  supported_by_claims:
+  - PMC13571118.c13
+  - PMC13571118.c14
+  notes: The authors read the partial reversal by TLR2 blockade as a partially TLR2-dependent pathway, not a complete one.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6F, Figure 6G
+    quote: TLR2 blockade partially reduced hippuric acid-associated NK-cell activation in both PBMCs and FACS-sorted NK cells (Figures 6F and 6G).

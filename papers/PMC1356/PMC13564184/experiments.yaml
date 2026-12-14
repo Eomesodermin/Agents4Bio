@@ -1,0 +1,306 @@
+schema_version: "0.4"
+paper_id: PMC13564184
+models: []
+contexts:
+- context_id: ctx_os_lines
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  model_system: human_cell_line
+  cell_line:
+    kind: cell_line
+    label: U2OS, Saos2 and MG63 osteosarcoma cell lines
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0009807
+    label: osteosarcoma
+- context_id: ctx_xeno
+  taxon: NCBITaxon:9606
+  host_taxon: NCBITaxon:10090
+  anatomy: []
+  cell_type: []
+  model_system: animal_in_vivo
+  strain_or_population: NOD/SCID and NSG mice
+  cell_line:
+    kind: cell_line
+    label: luciferase-expressing U2OS and Saos2 osteosarcoma cells
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0009807
+    label: osteosarcoma
+- context_id: ctx_syngeneic
+  taxon: NCBITaxon:10090
+  anatomy: []
+  cell_type: []
+  model_system: animal_in_vivo
+  strain_or_population: BALB/c
+  cell_line:
+    kind: cell_line
+    label: K7M2 mouse osteosarcoma cells
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0009807
+    label: osteosarcoma
+- context_id: ctx_patient_scrna
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0009807
+    label: osteosarcoma
+- context_id: ctx_msc
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000134
+    label: mesenchymal stem cell
+  model_system: human_organoid_or_stem
+  cell_line:
+    kind: cell_line
+    label: H9 human embryonic stem cell derived mesenchymal stem cells
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_tissue_array
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0009807
+    label: osteosarcoma
+experiments:
+- experiment_id: PMC13564184.e01
+  locator: Figure 1F
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_os_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000141510
+      label: TP53
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA1509152
+- experiment_id: PMC13564184.e02
+  locator: Figure 1G, Figure 1M
+  assay: UNRESOLVED:NK cell mediated cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_os_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000141510
+      label: TP53
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13564184.e03
+  locator: Figure 2B, Figure 2C
+  assay: OBI:0000185
+  design: controlled_laboratory_experiment
+  context_id: ctx_xeno
+  reported_n: 8
+  reported_unit: animal
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000141510
+      label: TP53
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13564184.e04
+  locator: Figure 3B, Figure 3C
+  assay: UNRESOLVED:tumour volume measurement of subcutaneous allografts
+  design: controlled_laboratory_experiment
+  context_id: ctx_syngeneic
+  reported_n: 8
+  reported_unit: animal
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13564184.e05
+  locator: Figure 3I, Figure 3K
+  assay: UNRESOLVED:immunofluorescence for Nkp46 positive tumour infiltrating cells
+  design: controlled_laboratory_experiment
+  context_id: ctx_syngeneic
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000059552
+      label: Trp53
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13564184.e06
+  locator: Figure 4G
+  assay: UNRESOLVED:single cell RNA sequencing cell-cell communication inference
+  design: in_silico_reanalysis
+  context_id: ctx_patient_scrna
+  reported_n: 17
+  reported_unit: patient
+  datasets:
+  - dataset_id: GSE152048
+    repository: GEO
+    use: reused
+    described_as: single cell RNA sequencing of human osteosarcoma samples
+    source_kind: repository
+    locatable: true
+  - dataset_id: GSE162454
+    repository: GEO
+    use: reused
+    described_as: single cell RNA sequencing of human osteosarcoma samples
+    source_kind: repository
+    locatable: true
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE152048
+- experiment_id: PMC13564184.e07
+  locator: Figure 5E, Figure 5F
+  assay: UNRESOLVED:anchorage independent growth assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_msc
+  reported_n: 15
+  reported_unit: independent_culture
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000141510
+      label: TP53
+    detail: TP53 and RB1 knockout combined with TERT and c-MYC overexpression
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA1509152
+- experiment_id: PMC13564184.e08
+  locator: Figure 6A
+  assay: UNRESOLVED:NK cell mediated cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_msc
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000141510
+      label: TP53
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13564184.e09
+  locator: Figure 6G, Figure 6H
+  assay: UNRESOLVED:RT-qPCR and ELISA for interferon beta
+  design: controlled_laboratory_experiment
+  context_id: ctx_msc
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000141510
+      label: TP53
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA1509152
+- experiment_id: PMC13564184.e10
+  locator: Figure 6J, Figure 6K
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_msc
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000171855
+      label: IFNB1
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13564184.e11
+  locator: Figure 7F, Figure 7G, Figure 7H, Figure 7I
+  assay: UNRESOLVED:ELISA, flow cytometry and NK cytotoxicity assay under NF-kB inhibition
+  design: controlled_laboratory_experiment
+  context_id: ctx_msc
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: quinazoline QNZ
+      description: selective NF-kappaB inhibitor applied at 10 nM for 24 h
+    dose:
+      value: 10
+      unit: nM
+    time:
+      value: 24
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13564184.e12
+  locator: Figure 8H, Figure 8I
+  assay: UNRESOLVED:multiplex immunofluorescence of a human osteosarcoma tissue array
+  design: cross_sectional
+  context_id: ctx_tissue_array
+  reported_n: not reported
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

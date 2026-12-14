@@ -9,6 +9,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_151
   comparison:
@@ -67,6 +68,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_151
   comparison:
@@ -118,6 +120,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_151
   comparison:
@@ -144,6 +147,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: 'null'
   context_id: ctx_151
   comparison:
@@ -173,6 +177,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_151
   comparison:
@@ -209,6 +214,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: present
   context_id: ctx_151
   comparison:
@@ -241,6 +247,7 @@ claims:
     outcome_ref:
       kind: measured_outcome
       label: overall survival
+      id: EFO:0000638
   comparator:
     kind: method
     label: Independent Review Committee RECIST response category at first staging
@@ -278,6 +285,7 @@ claims:
     outcome_ref:
       kind: measured_outcome
       label: overall survival
+      id: EFO:0000638
   comparator:
     kind: method
     label: Independent Review Committee RECIST response category at first staging
@@ -313,6 +321,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_151_dc
   comparison:
@@ -348,6 +357,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_151_dc
   comparison:
@@ -451,6 +461,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_151_dc
   comparison:
@@ -516,6 +527,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_151_dc
   comparison:
@@ -553,6 +565,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_151_dc
   comparison:
@@ -662,6 +675,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: 'null'
   context_id: ctx_151_dc
   comparison:
@@ -730,6 +744,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: 'null'
   context_id: ctx_151_dc
   comparison:
@@ -761,6 +776,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: present
   context_id: ctx_150
   comparison:
@@ -785,6 +801,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: present
   context_id: ctx_150
   comparison:
@@ -809,6 +826,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_150
   comparison:
@@ -835,6 +853,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: 'null'
   context_id: ctx_150
   comparison:

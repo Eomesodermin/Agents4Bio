@@ -1,0 +1,67 @@
+schema_version: "0.4"
+paper_id: "PMC8357742"
+models: []
+contexts:
+  - context_id: ctx_blood
+    taxon: "NCBITaxon:9606"
+    anatomy:
+      - {kind: anatomy, id: "UBERON:0000178", label: blood}
+    cell_type: []
+    model_system: human_in_vivo
+    strain_or_population: "critically ill patients with sepsis, 60 with sepsis-induced acute respiratory distress syndrome and 86 with sepsis alone, from GSE32707 and GSE66890"
+    sex: not_reported
+    age_or_stage: adult
+    disease_state: {kind: disease, id: "MONDO:0006502", label: "acute respiratory distress syndrome"}
+experiments:
+  - experiment_id: PMC8357742.e01
+    locator: "Figure 1A, Figure 1B"
+    assay: "UNRESOLVED:microarray differential expression analysis"
+    design: in_silico_reanalysis
+    context_id: ctx_blood
+    reported_n: 146
+    reported_unit: patient
+    datasets:
+      - {dataset_id: "GSE32707", repository: "GEO", use: reused, described_as: "whole blood mRNA profiles of patients with sepsis with and without acute respiratory distress syndrome", source_kind: repository, locatable: true}
+    data_availability: {kind: deposited_accession, accession_or_file: "GSE32707"}
+  - experiment_id: PMC8357742.e02
+    locator: "Figure 1C, Figure 1D"
+    assay: "UNRESOLVED:microarray differential expression analysis"
+    design: in_silico_reanalysis
+    context_id: ctx_blood
+    reported_n: 146
+    reported_unit: patient
+    datasets:
+      - {dataset_id: "GSE66890", repository: "GEO", use: reused, described_as: "whole blood mRNA profiles of patients with sepsis with and without acute respiratory distress syndrome", source_kind: repository, locatable: true}
+    data_availability: {kind: deposited_accession, accession_or_file: "GSE66890"}
+  - experiment_id: PMC8357742.e03
+    locator: "Figure 1E"
+    assay: "UNRESOLVED:overlap of differentially expressed gene lists"
+    design: in_silico_reanalysis
+    context_id: ctx_blood
+    reported_n: 146
+    reported_unit: patient
+    data_availability: {kind: deposited_accession, accession_or_file: "GSE32707"}
+  - experiment_id: PMC8357742.e04
+    locator: "Figure 2A-D"
+    assay: "UNRESOLVED:gene ontology and pathway over-representation analysis"
+    design: in_silico_reanalysis
+    context_id: ctx_blood
+    reported_n: 146
+    reported_unit: patient
+    data_availability: {kind: supplementary_table, accession_or_file: "Supplementary Table S2"}
+  - experiment_id: PMC8357742.e05
+    locator: "Figure 2E-J"
+    assay: "UNRESOLVED:gene ontology and pathway over-representation analysis"
+    design: in_silico_reanalysis
+    context_id: ctx_blood
+    reported_n: 146
+    reported_unit: patient
+    data_availability: {kind: supplementary_table, accession_or_file: "Supplementary Table S3"}
+  - experiment_id: PMC8357742.e06
+    locator: "Figure 3A-C"
+    assay: "UNRESOLVED:cross-validated classification model"
+    design: in_silico_reanalysis
+    context_id: ctx_blood
+    reported_n: 146
+    reported_unit: patient
+    data_availability: {kind: deposited_accession, accession_or_file: "GSE66890"}

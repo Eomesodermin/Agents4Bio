@@ -1,0 +1,20 @@
+# Starter paper.yaml staged by `a4b prep-paper`.
+# Scientific judgment fields (kind here; models_disease, contexts, claims in experiments.yaml/claims.yaml)
+# are left as placeholders. Verify licence and entry with: a4b check-paper --verify-licence
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC12789010"
+kind: research
+pmid: "41366532"
+pmcid: "PMC12789010"
+doi: "10.1038/s41375-025-02815-z"
+title: "Key regulatory roles of PRDM1 in human NK-cell differentiation and activation"
+year: 2025
+journal: "Leukemia"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

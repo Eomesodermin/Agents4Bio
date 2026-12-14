@@ -1,0 +1,460 @@
+schema_version: '0.4'
+paper_id: PMC13102996
+claims:
+- claim_id: PMC13102996.c01
+  subject:
+    kind: rna
+    id: ENSG00000136699
+    label: SMPD4
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005061
+    label: lung adenocarcinoma
+  direction: increase
+  context_id: ctx_luad
+  comparison:
+    type: two_group
+    comparator:
+      label: normal lung tissue
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13102996.e01
+  notes: TIMER2 view of TCGA data; the same panel shows SMPD1 lower in lung adenocarcinoma, and across tumours generally SMPD1
+    and SMPD3 lower with SMPD2 and SMPD4 higher than normal tissue. No test statistic is quoted in the text for this panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1A
+    quote: Similarly, the expression of SMPD1 and SMPD4 was lower and higher in LUAD compared with normal tissue, respectively
+      (Fig.
+- claim_id: PMC13102996.c02
+  subject:
+    kind: rna
+    id: ENSG00000166311
+    label: SMPD1
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005061
+    label: lung adenocarcinoma
+  direction: decrease
+  context_id: ctx_luad
+  comparison:
+    type: two_group
+    comparator:
+      label: normal lung tissue
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13102996.e01
+  notes: Same TIMER2 panel as the SMPD4 comparison.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1A
+    quote: Similarly, the expression of SMPD1 and SMPD4 was lower and higher in LUAD compared with normal tissue, respectively
+      (Fig.
+- claim_id: PMC13102996.c03
+  subject:
+    kind: rna
+    id: ENSG00000136699
+    label: SMPD4
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival in lung adenocarcinoma
+  direction: decrease
+  context_id: ctx_luad
+  comparison:
+    type: survival
+    comparator:
+      label: patients in the low SMPD4 expression quartile, n = 120
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13102996.e02
+  notes: GEPIA survival curves for the top and bottom SMPD4 quartiles; the authors report the same direction for sphingomyelinases
+    in adrenocortical carcinoma, kidney renal papillary cell carcinoma, low-grade glioma, liver hepatocellular carcinoma,
+    mesothelioma and prostate adenocarcinoma.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1B
+    quote: Furthermore, SMPDs were associated with poor prognosis across several cancers including LUAD, adrenocortical carcinoma
+      (ACC), kidney renal papillary cell carcinoma (KIRP), low-grade glioma (LGG), liver hepatocellular carcinoma (LIHC),
+      mesothelioma (MESO), and prostate adenocarcinoma (PRAD) (Fig.
+- claim_id: PMC13102996.c04
+  subject:
+    kind: rna
+    id: ENSG00000136699
+    label: SMPD4
+  predicate: differs_between
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: multi_level
+    comparator:
+      label: the other peripheral blood mononuclear cell populations
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13102996.e03
+  notes: Human Protein Atlas Monaco dataset, in normalised transcripts per million. Within NK cells SMPD4 also exceeded SMPD1
+    to SMPD3, while the other PBMC populations expressed SMPD1 to SMPD3 more highly than NK cells do.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1C
+    quote: Among leukocytes, NK cells showed the highest expression of SMPD4 (Fig.
+- claim_id: PMC13102996.c05
+  subject:
+    kind: measured_outcome
+    label: NK cell gene expression score in the tumour
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival in lung adenocarcinoma
+  direction: 'null'
+  context_id: ctx_luad
+  comparison:
+    type: survival
+    comparator:
+      label: patients with low NK cell gene expression
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13102996.e04
+  notes: QUANTISEQ deconvolution of 482 TIMER2 lung adenocarcinoma cases over 1 to 200 months, corrected for sample purity.
+    The same held within SMPD4-high tumours.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1D
+    quote: In LUAD, NK cell gene expression alone did not influence survival (Fig.
+- claim_id: PMC13102996.c06
+  subject:
+    kind: measured_outcome
+    label: NK cell gene expression score in the tumour
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival in lung adenocarcinoma
+  direction: increase
+  context_id: ctx_luad
+  comparison:
+    type: survival
+    comparator:
+      label: patients with low NK cell gene expression and low SMPD4
+  conditions:
+  - role: only_in
+    entity:
+      kind: other
+      label: tumours with low SMPD4 expression
+      description: the SMPD4-low stratum of the 482 TIMER2 lung adenocarcinoma cases
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13102996.e04
+  notes: 'This is the paper''s central clinical observation: NK cell score predicted longer overall survival only in the SMPD4-low
+    stratum. The survival curves carry no p value in the text, so significance is not_reported.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1E
+    quote: In contrast, overall survival was longer in patients with SMPD4 low LUAD tumors and high NK cell gene expression
+      (Fig.
+- claim_id: PMC13102996.c07
+  subject:
+    kind: measured_outcome
+    label: CD8 T cell gene expression score in the tumour
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival in lung adenocarcinoma
+  direction: 'null'
+  context_id: ctx_luad
+  comparison:
+    type: survival
+    comparator:
+      label: patients with low CD8 T cell gene expression
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13102996.e04
+  notes: Held in both the SMPD4-high and SMPD4-low strata, which is what makes the NK cell result in Fig. 1E specific in the
+    authors' reading.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1F
+    quote: No difference in patient survival was observed between CD8 T cell high and low gene expression regardless of SMPD4
+      expression (Fig.
+- claim_id: PMC13102996.c08
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: GW4869
+      description: neutral sphingomyelinase inhibitor at 1 uM for 24 h
+  predicate: increases
+  object:
+    kind: gene_set
+    label: NK cell surface activation and maturation markers
+    defined_as: surface CD16, CD57, CD25, TIGIT and TIM-3 on enriched peripheral NK cells
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells from the same donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13102996.e05
+  notes: Paired t-tests or Wilcoxon tests on 3 to 6 donors per marker. Proliferation and viability were unchanged at 24 h,
+    though viability fell with 48 to 72 h of treatment; several other markers did not change.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B
+    quote: 3A), the expression of membrane CD16, CD57, CD25, TIGIT, and TIM-3 was significantly increased, whereas the expression
+      of KLRG1 and 2B4 was significantly reduced upon treatment with the NSM inhibitor GW4869 (Fig.
+- claim_id: PMC13102996.c09
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: GW4869
+      description: neutral sphingomyelinase inhibitor at 1 uM for 24 h
+  predicate: decreases
+  object:
+    kind: gene_set
+    label: NK cell inhibitory and senescence markers
+    defined_as: surface KLRG1 and 2B4 on enriched peripheral NK cells
+  direction: decrease
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells from the same donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13102996.e05
+  notes: Same flow cytometry panel and tests as the raised markers.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B
+    quote: 3A), the expression of membrane CD16, CD57, CD25, TIGIT, and TIM-3 was significantly increased, whereas the expression
+      of KLRG1 and 2B4 was significantly reduced upon treatment with the NSM inhibitor GW4869 (Fig.
+- claim_id: PMC13102996.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: GW4869
+      description: neutral sphingomyelinase inhibitor at 1 uM for 24 h
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of IFN-gamma-positive NK cells
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells from the same donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13102996.e06
+  notes: Intracellular staining in 5 donors; the frequency of T-bet-positive NK cells rose in parallel, while GM-CSF-positive
+    cells fell and IL-10 and IL-6 were unchanged.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2C
+    quote: With regard to the production of cytokines, a higher frequency of IFNγ-positive NK cells was observed upon treatment
+      with GW4869.
+- claim_id: PMC13102996.c11
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: GW4869
+      description: neutral sphingomyelinase inhibitor at 1 uM for 24 h
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of T-bet-positive NK cells
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells from the same donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13102996.e06
+  notes: Intracellular staining in 3 donors, presented alongside the IFN-gamma result.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2C
+    quote: Along these lines, GW4869 treatment resulted in a higher frequency of T-bet-positive NK cells (Fig.
+- claim_id: PMC13102996.c12
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: GW4869
+      description: neutral sphingomyelinase inhibitor given as a 24 h pre-treatment of the NK cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell killing of A549 lung adenocarcinoma cells
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells from the same donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13102996.e07
+  notes: Chromium release across effector to target ratios of 9:1 to 1:1 and spheroid killing at 72 h, 5 donors. Pre-treatment
+    also raised killing in H23 spheroids but not in H1975 spheroids (Supplementary Fig. 3F, 3G).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3A, Fig. 3B
+    quote: GW4869-treated NK cells showed increased killing of A549 cells compared with untreated NK cells in monolayer and
+      spheroids (Fig.
+- claim_id: PMC13102996.c13
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: GW4869
+      description: neutral sphingomyelinase inhibitor given as an NK cell pre-treatment or during the co-culture
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell infiltration into A549 tumour spheroids
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO-treated NK cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13102996.e08
+  magnitude: mean infiltration 25.7 to 32.2 per cent with co-treatment and 36.0 to 49.6 per cent with pre-treatment
+  notes: Flow cytometry of dissociated spheroids on day 8 after adding CFSE-labelled NK cells at a 3:1 ratio on day 5, 5 donors
+    per arm; the percentages are the paper's own group means for DMSO against GW4869.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3D
+    quote: When added to A549 tumor spheroids together with NK cells or upon pre-treatment of NK cells, GW4869 induced an
+      increased NK cell infiltration (Fig.
+- claim_id: PMC13102996.c14
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: GW4869
+      description: neutral sphingomyelinase inhibitor given as a 24 h pre-treatment of the NK cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: share of CD56-dim cells among infiltrated NK cells
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO-treated NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13102996.e09
+  notes: The same treatment did not change the CD56-dim to CD56-bright split in monoculture (Supplementary Fig. 3E), so the
+    authors read this as selective infiltration rather than a phenotype shift.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3E
+    quote: In addition, GW4869 treatment resulted in enriched infiltration of CD56dim NK cells, as well as a higher frequency
+      of CD57-positive and reduced frequency of XBP1-positive NK cells (Fig.
+- claim_id: PMC13102996.c15
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: GW4869
+      description: neutral sphingomyelinase inhibitor given as a 24 h pre-treatment of the NK cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of XBP1-positive infiltrated NK cells
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO-treated NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13102996.e09
+  notes: Measured one day after co-culture in 3 donors, together with a higher frequency of CD57-positive infiltrated NK cells.
+    The authors note in the discussion that losing XBP1 could be disadvantageous, since XBP1 supports NK cell effector function
+    and survival.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3F
+    quote: In addition, GW4869 treatment resulted in enriched infiltration of CD56dim NK cells, as well as a higher frequency
+      of CD57-positive and reduced frequency of XBP1-positive NK cells (Fig.
