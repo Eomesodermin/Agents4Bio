@@ -1,0 +1,332 @@
+schema_version: '0.4'
+paper_id: PMC13669819
+claims:
+- claim_id: PMC13669819.c01
+  subject:
+    kind: protein
+    label: C33-Ab TCR-mimic antibody
+  predicate: binds
+  object:
+    kind: complex
+    label: p53R175H/HLA-A*02:01 peptide-HLA complex
+  direction: present
+  context_id: ctx_t2
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13669819.e01
+  notes: C33-Ab bound T2 cells pulsed with p53R175H at an 83.3% binding rate and bound minimally to T2 cells pulsed with the wild-type p53 peptide or six unrelated peptides; 5 of 268 hybridoma clones passed the T2DSE >= 10 screening threshold.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1F, Figure 1G, Figure 1H
+    quote: Among these five tested mAbs, C33 mAb (C33‐Ab) displayed strong specificity to target T2‐ p53R175H (Figure 1H, Figure S2A), with an 83.3% binding rate and minimal binding to T2 pulsed with other six peptides (Figure S2A,S2B).
+- claim_id: PMC13669819.c02
+  subject:
+    kind: protein
+    label: C33xCD16 single-chain diabody
+  predicate: binds
+  object:
+    kind: complex
+    label: p53R175H/HLA-A*02:01 peptide-HLA complex
+  direction: present
+  context_id: ctx_t2
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13669819.e02
+  notes: By flow cytometry C33xCD16 and the reversed rC33xCD16 bound both CD16a-expressing NK92mi cells and T2 cells pulsed with p53R175H, but not T2 cells pulsed with wild-type p53 peptide.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D, Figure 2E, Figure 2F
+    quote: Flow cytometry (FCM) analysis showed that C33×CD16 and rC33×CD16 bound efficiently to both target cell lines (Figure 2D,E) with concentration‐dependent binding reaching approximately 80% efficiency at concentrations below 1 µg/mL (Figure S3A,S3B), but not the control T2‐p53WT cells (Figure 2F).
+- claim_id: PMC13669819.c03
+  subject:
+    kind: protein
+    label: C33xCD16 single-chain diabody
+  predicate: binds
+  object:
+    kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  direction: present
+  context_id: ctx_lines
+  conditions:
+  - role: only_in
+    entity:
+      kind: complex
+      label: p53R175H/HLA-A*02:01 peptide-HLA complex on the cancer cell surface
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13669819.e03
+  notes: Membrane staining was seen on KMS26, KLE, AU565-HLA and Saos-2-p53R175H cells, which carry both p53R175H and HLA-A*02:01, and not on AU565-VC, Saos-2-VC or TP53-knockout KLE controls; flow cytometry gave the same pattern.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2G, Figure 2H
+    quote: IF staining showed that C33×CD16 scDb specifically bound to the membrane of endogenous and engineered cells expressing both p53R175H and HLA‐A*02:01 (Figure 2G), not to the control cells.
+- claim_id: PMC13669819.c04
+  subject:
+    kind: protein
+    label: Cy5-conjugated C33xCD16 single-chain diabody
+    taxon: NCBITaxon:9606
+  predicate: localizes_to
+  object:
+    kind: other
+    label: KMS26 subcutaneous xenograft tumour
+    description: KMS26 (p53R175H-positive, HLA-A*02:01-positive) subcutaneous xenograft tumour tissue in nude mice
+  direction: present
+  context_id: ctx_xeno_nude
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13669819.e04
+  notes: Ex vivo imaging 6 h after tail-vein injection showed signal in the KMS26 xenograft but not in Saos-2 or AU565 xenografts or in heart, liver, spleen, lung or kidney; the legend reports one-way ANOVA with Dunnett's test (n = 3 mice).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C, Figure 3F, Figure 3G
+    quote: Ex vivo imaging at 6 h post‐administration showed that Cy5‐C33×CD16 was accumulated significantly only in KMS26 xenograft, not in Saos‐2 and AU565 xenografts and all other organs (heart, liver, spleen, lung, and kidney) derived from three tested xenograft models (Figure 3C-I).
+- claim_id: PMC13669819.c05
+  subject:
+    kind: protein
+    label: C33xCD16 single-chain diabody
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: interferon gamma secreted by NK92mi-CD16a cells
+    measures:
+      kind: protein
+      label: interferon gamma
+  direction: increase
+  context_id: ctx_nk_coculture
+  comparison:
+    type: two_group
+    comparator:
+      label: co-culture with control cells lacking p53R175H or HLA-A*02:01
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13669819.e05
+  notes: ELISA on co-culture supernatants at an effector-to-target ratio of 1:1 with C33xCD16 at 0.1, 1 and 10 ug/mL; the legend reports one-way ANOVA with Tukey's test on three biological replicates.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: The supernatants were tested using enzyme‐linked immunosorbent assay (ELISA), which demonstrated that C33×CD16 specifically induced IFN‐γ secretion by NK92mi‐CD16a cells in response to target cells, but not to control cells, suggesting its capacity to activate NK cell‐mediated cytotoxicity when bridging NK cells and target cancer cells (Figure 4B).
+- claim_id: PMC13669819.c06
+  subject:
+    kind: protein
+    label: C33xCD16 single-chain diabody
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proportion of propidium-iodide-positive target cancer cells
+  direction: increase
+  context_id: ctx_nk_coculture
+  comparison:
+    type: dose_response
+    dose:
+      min: 2.5e-13
+      max: 5.0e-08
+      unit: M
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13669819.e06
+  conditions:
+  - role: only_in
+    entity:
+      kind: complex
+      label: p53R175H/HLA-A*02:01 peptide-HLA complex on the target cell surface
+  notes: Dose-dependent killing was seen for KMS26, KLE, AU565-HLA and Saos-2-p53R175H but not for AU565-VC, Saos-2-VC or TP53-knockout KLE; C33xCD16 killed more strongly than the monovalent hFc-C33 control across all target lines.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D, Figure 4F, Figure 4H, Figure 4I
+    quote: The results revealed dose‐dependent cytotoxicity in all tested target cells treated with hFc‐C33 and C33×CD16 scDb, but not in control cells (Figure 4C-J).
+- claim_id: PMC13669819.c07
+  subject:
+    kind: protein
+    label: C33xCD16 single-chain diabody
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cytotoxicity of autologous primary NK cells against tumorsphere cells
+  direction: increase
+  context_id: ctx_mts
+  comparison:
+    type: two_group
+    comparator:
+      label: hFc-C33 control antibody
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13669819.e07
+  notes: Cytotoxicity rose for the two patients whose tumour cells carried p53R175H with HLA-A*02:01 (Patients 1 and 3); for the two patients with wild-type p53 (Patients 2 and 4) no significant cytotoxicity followed C33xCD16 treatment.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4L
+    quote: 'In Patient #1 and #3 expressing both p53R175H and HLA‐A*02:01, C33×CD16 induced robust, antigen‐specific NK cell cytotoxicity, significantly exceeding the activity of the control hFc‐C33 (Figure 4L).'
+- claim_id: PMC13669819.c08
+  subject:
+    kind: protein
+    label: C33xCD16 single-chain diabody
+    taxon: NCBITaxon:9606
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: survival of NSG mice bearing KLE xenografts given NK92mi-CD16a cells
+  direction: increase
+  context_id: ctx_xeno_nsg
+  comparison:
+    type: survival
+    comparator:
+      label: isotype control antibody
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13669819.e08
+  notes: Kaplan-Meier survival with a log-rank test, five mice per group; hFc-C33 also prolonged survival, and four C33xCD16-treated animals lived beyond two months while all isotype controls reached the endpoint or died before Day 50.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5B, Figure 5D
+    quote: Survival rate demonstrated that mice treated with C33×CD16 or hFc‐C33 exhibited significantly prolonged survival compared to the isotype control (Figure 5B).
+- claim_id: PMC13669819.c09
+  subject:
+    kind: protein
+    label: C33xCD16 single-chain diabody
+    taxon: NCBITaxon:9606
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: average volume of KLE xenograft tumours
+    unit: mm^3
+  direction: decrease
+  context_id: ctx_xeno_nsg
+  comparison:
+    type: two_group
+    comparator:
+      label: isotype control antibody
+    time:
+      value: 33
+      unit: days
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13669819.e08
+  notes: By Day 33 mean tumour volume stayed below 400 mm3 with C33xCD16 or hFc-C33 against roughly 700 mm3 for isotype; the legend reports one-way ANOVA with Tukey's test on the Day 37 data, five mice per group.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5C, Figure 5D
+    quote: By Day 33, the average tumor volumes in both C33×CD16 scDb‐treated, and hFc‐C33‐treated mice remained below 400 mm3, whereas those in the control groups (isotype) is about 700 mm3 (Figure 5C).
+- claim_id: PMC13669819.c10
+  subject:
+    kind: protein
+    label: C33xCD16 single-chain diabody
+    taxon: NCBITaxon:9606
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: percentage of CD56-positive NK cells infiltrating the xenograft tumour
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: increase
+  context_id: ctx_xeno_nsg
+  comparison:
+    type: two_group
+    comparator:
+      label: hFc-C33 control antibody
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13669819.e08
+  notes: Flow cytometry of digested tumours also showed about a tenfold higher absolute count of interferon-gamma-secreting NK cells per million cells; Kruskal-Wallis with Dunn's test, five mice per group.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5E, Figure 5F, Figure 5G
+    quote: The results revealed significantly higher NK cell infiltration in xenografts treated with C33×CD16 than with hFc‐C33 (Figure 5E,F), along with approximately tenfold increase in the absolute counts of IFN‐γ‐secreting NK cells (Figure 5G).
+- claim_id: PMC13669819.c11
+  subject:
+    kind: protein
+    label: C33xCD16 single-chain diabody
+    taxon: NCBITaxon:9606
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: bioluminescent tumour signal from KMS26-luc cells
+  direction: decrease
+  context_id: ctx_xeno_nsg
+  comparison:
+    type: two_group
+    comparator:
+      label: hFc-C33 control antibody
+    time:
+      value: 20
+      unit: days
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13669819.e09
+  notes: Imaging on Days 5, 10 and 20 after treatment; C33xCD16-treated mice showed almost no metastatic signal. Kruskal-Wallis with Dunn's test on the Day 20 data, five mice per group.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5I, Figure 5J
+    quote: C33×CD16‐treated mice exhibited significantly lower fluorescence intensity than hFc‐C33‐treated mice did, indicating more effective tumor suppression of C33×CD16 treatment.
+- claim_id: PMC13669819.c12
+  subject:
+    kind: protein
+    label: C33xCD16 single-chain diabody
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: body weight of MHC-humanized NCG-HLA-A2.1 mice given NK92mi-CD16a cells
+  direction: 'null'
+  context_id: ctx_hla_mouse
+  comparison:
+    type: two_group
+    comparator:
+      label: phosphate-buffered saline vehicle control
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13669819.e10
+  notes: Haematoxylin and eosin staining of heart, liver, spleen, lung and kidney likewise showed no detectable difference between C33xCD16-, hFc-C33- and PBS-treated mice.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6B, Figure 6C, Figure 6D
+    quote: C33×CD16‐ and hFc‐C33‐treated mice showed no significant differences in body weight compared to phosphate‐buffered saline (PBS)‐treated controls, indicating no adverse effects on general health (Figure 6B,C).

@@ -1,0 +1,281 @@
+schema_version: "0.4"
+paper_id: PMC13669819
+models: []
+contexts:
+- context_id: ctx_t2
+  taxon: "NCBITaxon:9606"
+  anatomy: []
+  cell_type: []
+  model_system: human_cell_line
+  cell_line:
+    kind: cell_line
+    label: "T2"
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_lines
+  taxon: "NCBITaxon:9606"
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: "CL:0001063"
+    label: neoplastic cell
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_nk_coculture
+  taxon: "NCBITaxon:9606"
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000623"
+    label: natural killer cell
+  - kind: cell_type
+    id: "CL:0001063"
+    label: neoplastic cell
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_mts
+  taxon: "NCBITaxon:9606"
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000623"
+    label: natural killer cell
+  - kind: cell_type
+    id: "CL:0001063"
+    label: neoplastic cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: "MONDO:0007254"
+    label: breast cancer
+- context_id: ctx_xeno_nude
+  taxon: "NCBITaxon:9606"
+  host_taxon: "NCBITaxon:10090"
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: "CL:0001063"
+    label: neoplastic cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: "7 weeks old"
+  disease_state: null
+- context_id: ctx_xeno_nsg
+  taxon: "NCBITaxon:9606"
+  host_taxon: "NCBITaxon:10090"
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000623"
+    label: natural killer cell
+  - kind: cell_type
+    id: "CL:0001063"
+    label: neoplastic cell
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: "6 weeks old"
+  disease_state: null
+- context_id: ctx_hla_mouse
+  taxon: "NCBITaxon:10090"
+  anatomy: []
+  cell_type: []
+  model_system: animal_in_vivo
+  strain_or_population: "NCG-HLA-A2.1"
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+experiments:
+- experiment_id: PMC13669819.e01
+  locator: "Figure 1F, Figure 1G, Figure 1H"
+  assay: "OBI:0000916"
+  design: controlled_laboratory_experiment
+  context_id: ctx_t2
+  reported_n: 268
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13669819.e02
+  locator: "Figure 2D, Figure 2E, Figure 2F"
+  assay: "OBI:0000916"
+  design: controlled_laboratory_experiment
+  context_id: ctx_t2
+  reported_n: not reported
+  reported_unit: not_reported
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: "C33xCD16 single-chain diabody"
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13669819.e03
+  locator: "Figure 2G, Figure 2H"
+  assay: "OBI:0000916"
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: not reported
+  reported_unit: not_reported
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: "C33xCD16 single-chain diabody"
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13669819.e04
+  locator: "Figure 3B, Figure 3C, Figure 3D, Figure 3E, Figure 3F, Figure 3G, Figure 3H, Figure 3I"
+  assay: "UNRESOLVED:in vivo fluorescence imaging"
+  design: controlled_laboratory_experiment
+  context_id: ctx_xeno_nude
+  reported_n: 3
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: "Cy5-conjugated C33xCD16 single-chain diabody"
+    dose:
+      value: 1
+      unit: nmol
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13669819.e05
+  locator: "Figure 4B"
+  assay: "OBI:0001977"
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_coculture
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: "C33xCD16 single-chain diabody"
+    dose:
+      min: 0.1
+      max: 10
+      unit: ug/mL
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13669819.e06
+  locator: "Figure 4C, Figure 4D, Figure 4E, Figure 4F, Figure 4G, Figure 4H, Figure 4I, Figure 4J"
+  assay: "OBI:0000916"
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_coculture
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: "C33xCD16 single-chain diabody"
+    dose:
+      min: 2.5e-13
+      max: 5.0e-08
+      unit: M
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13669819.e07
+  locator: "Figure 4K, Figure 4L"
+  assay: "OBI:0000916"
+  design: controlled_laboratory_experiment
+  context_id: ctx_mts
+  reported_n: 4
+  reported_unit: patient
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: "C33xCD16 single-chain diabody"
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13669819.e08
+  locator: "Figure 5A, Figure 5B, Figure 5C, Figure 5D, Figure 5E, Figure 5F, Figure 5G"
+  assay: "UNRESOLVED:tumour volume measurement and flow cytometry of tumour-infiltrating NK cells"
+  design: controlled_laboratory_experiment
+  context_id: ctx_xeno_nsg
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: "C33xCD16 single-chain diabody"
+    dose:
+      value: 1
+      unit: mg/kg per dose
+    time:
+      label: every 3 days from Day 10
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13669819.e09
+  locator: "Figure 5H, Figure 5I, Figure 5J"
+  assay: "UNRESOLVED:in vivo bioluminescence imaging"
+  design: controlled_laboratory_experiment
+  context_id: ctx_xeno_nsg
+  reported_n: 5
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: "C33xCD16 single-chain diabody"
+    dose:
+      value: 1
+      unit: mg/kg per dose
+    time:
+      label: every 3 days from Day 6
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13669819.e10
+  locator: "Figure 6B, Figure 6C, Figure 6D"
+  assay: "UNRESOLVED:body weight monitoring and haematoxylin and eosin histology"
+  design: controlled_laboratory_experiment
+  context_id: ctx_hla_mouse
+  reported_n: not reported
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: "C33xCD16 single-chain diabody"
+    dose:
+      value: 2
+      unit: mg/kg per dose
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

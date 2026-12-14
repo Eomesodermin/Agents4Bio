@@ -1,0 +1,15 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13669819"
+kind: research
+pmcid: "PMC13669819"
+title: "Bispecific NK‐Cell Engager Targeting TP53 Mutation Through Integration of a TCR‐mimic Antibody"
+year: 2026
+journal: "MedComm"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5.5"
