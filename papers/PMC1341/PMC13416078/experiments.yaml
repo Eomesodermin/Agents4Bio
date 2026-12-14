@@ -1,0 +1,40 @@
+schema_version: "0.4"
+paper_id: "PMC13416078"
+models: []
+contexts:
+  - context_id: ctx_crc
+    taxon: "NCBITaxon:9606"
+    anatomy:
+      - {kind: anatomy, id: "UBERON:0000178", label: blood}
+    cell_type:
+      - {kind: cell_type, id: "CL:0000623", label: natural killer cell}
+    model_system: human_in_vivo
+    sex: mixed
+    age_or_stage: adult
+    strain_or_population: UICC stage I-III colorectal cancer patients operated without neoadjuvant therapy and age-matched healthy blood donors
+    disease_state: {kind: disease, id: "MONDO:0005575", label: colorectal cancer}
+experiments:
+  - experiment_id: PMC13416078.e01
+    locator: "Fig. 2"
+    assay: "OBI:0000916"
+    design: case_control
+    context_id: ctx_crc
+    reported_n: 40
+    reported_unit: patient
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13416078.e02
+    locator: "Fig. 3"
+    assay: "OBI:0000916"
+    design: prospective_cohort
+    context_id: ctx_crc
+    reported_n: 40
+    reported_unit: patient
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13416078.e03
+    locator: "Fig. 4"
+    assay: "OBI:0000661"
+    design: prospective_cohort
+    context_id: ctx_crc
+    reported_n: 40
+    reported_unit: patient
+    data_availability: {kind: not_deposited, accession_or_file: null}
