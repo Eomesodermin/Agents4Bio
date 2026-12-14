@@ -1,0 +1,14 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC12961421"
+kind: research
+pmid: "41782473"
+pmcid: "PMC12961421"
+doi: "10.1111/aji.70220"
+title: "T‐bet Fate Mapping Reveals Gestational Stage‐Specific Transcriptional Adaptation of Decidual NK Cells"
+year: 2026
+journal: "American Journal of Reproductive Immunology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance: {contributor: Eomesodermin, agent: claude-code, model: "Opus 5"}
