@@ -1,0 +1,463 @@
+schema_version: "0.4"
+paper_id: "PMC9046674"
+claims:
+- claim_id: PMC9046674.c01
+  subject:
+    kind: gene_set
+    label: blood genes differentially expressed in acute myocardial infarction
+    defined_as: the 53 genes differentially expressed between acute myocardial infarction and control blood in GSE48060 at absolute log2 fold change at least 0.5 and p below 0.05
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0042267
+    label: natural killer cell mediated cytotoxicity
+  direction: increase
+  context_id: ctx_geo
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: all annotated genes
+      description: the 8112 background genes used by the KEGG over-representation test
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9046674.e01
+  reported_stats:
+    p_value: 0.001128
+    p_adjust: 0.039172
+    numerator: 4
+    denominator: 29
+  notes: KEGG over-representation of the differentially expressed gene list; 4 of 29 mapped genes. Graft-versus-host disease, inflammatory bowel disease and antigen processing and presentation were the other adjusted-significant terms. The label here is the matching gene ontology process, since the registry has no KEGG ids.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: Certainly, such genes were further significantly associated with "ventricular septum morphogenesis," "ventricular cardiac muscle tissue morphogenesis," "ventricular cardiac muscle tissue development," "cardiac muscle tissue morphogenesis," "cardiac ventricle morphogenesis," "ventricular septum development," "cardiac septum morphogenesis," "cardiac septum development," "cardiac epithelial to mesenchymal transition," and "heart trabecula morphogenesis." KEGG analysis demonstrated that AMI-related DEGs were tightly linked to the "graft-vs.-host disease," "natural killer cell mediated cytotoxicity," "inflammatory bowel disease," and "antigen processing and presentation" pathways (Table 1).
+- claim_id: PMC9046674.c02
+  subject:
+    kind: gene_set
+    label: blood genes differentially expressed in acute myocardial infarction
+    defined_as: the 53 genes differentially expressed between acute myocardial infarction and control blood in GSE48060 at absolute log2 fold change at least 0.5 and p below 0.05
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0050863
+    label: regulation of T cell activation
+  direction: increase
+  context_id: ctx_geo
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: all annotated genes
+      description: the genome background used by the ontology over-representation test
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9046674.e01
+  reported_stats:
+    p_adjust_at_most: 0.05
+  notes: One of a list of immune activation and differentiation terms the authors name; the text gives only the shared adjusted p threshold below 0.05, with the per-term values in Supplementary Table 4. Cardiac development terms were enriched in the same list.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: Surprisingly, we noticed a major enrichment of DEGs in the regulation process regarding immune cell activation ("neutrophil activation involved in immune response," "neutrophil activation," "negative regulation of CD4-positive, alpha-beta T cell activation," "regulation of T cell activation," etc.) and differentiation ("negative regulation of T-helper cell differentiation," "negative regulation of CD4-positive, alpha-beta T cell differentiation," "regulation of T cell differentiation," "regulation of lymphocyte differentiation," "regulation of leukocyte differentiation," etc.) (adj.
+- claim_id: PMC9046674.c03
+  subject:
+    kind: measured_outcome
+    label: estimated proportion of resting NK cells
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0004781
+    label: acute myocardial infarction
+  direction: decrease
+  context_id: ctx_geo
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy controls
+      description: control blood samples profiled in the same dataset
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9046674.e02
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  notes: Deconvolution of bulk whole blood, so this is an inferred cell fraction rather than a counted population. Only 3 of 22 cell types differed between groups.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Specifically, the proportion of neutrophils (P < 0.05) was significantly higher in AMI than in controls; however, the proportion of T cells CD4 memory activated (P < 0.05) and natural killer (NK) cells resting (P < 0.001) was lower in AMI than in controls (Figure 2B).
+- claim_id: PMC9046674.c04
+  subject:
+    kind: measured_outcome
+    label: estimated proportion of activated memory CD4 T cells
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0004781
+    label: acute myocardial infarction
+  direction: decrease
+  context_id: ctx_geo
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy controls
+      description: control blood samples profiled in the same dataset
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9046674.e02
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Same deconvolution; the drop in activated memory CD4 T cells parallels the drop in resting NK cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Specifically, the proportion of neutrophils (P < 0.05) was significantly higher in AMI than in controls; however, the proportion of T cells CD4 memory activated (P < 0.05) and natural killer (NK) cells resting (P < 0.001) was lower in AMI than in controls (Figure 2B).
+- claim_id: PMC9046674.c05
+  subject:
+    kind: measured_outcome
+    label: estimated proportion of neutrophils
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0004781
+    label: acute myocardial infarction
+  direction: increase
+  context_id: ctx_geo
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy controls
+      description: control blood samples profiled in the same dataset
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9046674.e02
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: The only cell type raised in infarction among the 22 tested.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Specifically, the proportion of neutrophils (P < 0.05) was significantly higher in AMI than in controls; however, the proportion of T cells CD4 memory activated (P < 0.05) and natural killer (NK) cells resting (P < 0.001) was lower in AMI than in controls (Figure 2B).
+- claim_id: PMC9046674.c06
+  subject:
+    kind: measured_outcome
+    label: estimated proportion of activated memory CD4 T cells
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: estimated proportion of resting NK cells
+  direction: increase
+  context_id: ctx_geo
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9046674.e02
+  magnitude: correlation coefficient 0.47
+  notes: Across all samples in the dataset; the same analysis gave a correlation of -0.48 between neutrophils and activated memory CD4 T cells. No p value is reported for these correlations.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: Moreover, correlations between the three immune cell types mentioned above were also assessed, with neutrophils (cor = −0.48) and NK cells resting (cor = 0.47), both moderately correlated with T cells CD4 memory activated (Figure 2C).
+- claim_id: PMC9046674.c07
+  subject:
+    kind: disease
+    id: MONDO:0004781
+    label: acute myocardial infarction
+  predicate: negatively_associated_with
+  object:
+    kind: gene_set
+    label: black co-expression module
+    defined_as: the black module of the weighted gene co-expression network built on GSE48060, containing 77 hub genes
+  direction: decrease
+  context_id: ctx_geo
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9046674.e03
+  reported_stats:
+    p_value: 0.002
+  magnitude: module-trait correlation -0.44
+  notes: Module eigengene against disease status. The same module correlated negatively with neutrophils (-0.51) and positively with resting NK cells and activated memory CD4 T cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: Upon combined analysis, the black modules showed moderate to strong correlations with all traits, specifically, negative correlations with disease status (cor = −0.44, P = 0.002) and neutrophils (cor = −0.51, P = 2e-04), and positive correlations with NK cells resting (cor = 0.48, P = 6e-04) and T cells CD4 memory activated (cor = 0.61, P = 7e-06).
+- claim_id: PMC9046674.c08
+  subject:
+    kind: gene_set
+    label: black co-expression module
+    defined_as: the black module of the weighted gene co-expression network built on GSE48060, containing 77 hub genes
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: estimated proportion of resting NK cells
+  direction: increase
+  context_id: ctx_geo
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9046674.e03
+  reported_stats:
+    p_value: 0.0006
+  magnitude: module-trait correlation 0.48
+  notes: The module also tracked activated memory CD4 T cells more strongly (0.61, p = 7e-06), which is why the authors treat it as the immune module.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: Upon combined analysis, the black modules showed moderate to strong correlations with all traits, specifically, negative correlations with disease status (cor = −0.44, P = 0.002) and neutrophils (cor = −0.51, P = 2e-04), and positive correlations with NK cells resting (cor = 0.48, P = 6e-04) and T cells CD4 memory activated (cor = 0.61, P = 7e-06).
+- claim_id: PMC9046674.c09
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0004781
+    label: acute myocardial infarction
+  direction: decrease
+  context_id: ctx_geo
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy controls
+      description: control blood samples profiled in the same dataset
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9046674.e04
+  - PMC9046674.e05
+  notes: NKG7 fell in infarction in both the public microarray cohort and the in-house RNA sequencing cohort of 3 patients and 3 volunteers. The text gives no per-gene statistics for this comparison, only that both datasets passed their own differential expression thresholds.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D-F
+    quote: Afterward, a cross-tabulation analysis (Figure 4D) yielded seven genes with consistent expression trends (all repressed expression in AMI) in both the public dataset (Figure 4E) and the own second-generation transcriptome dataset (Figure 4F), namely Granzyme A (GZMA), Natural Killer Cell Granule Protein 7 (NKG7), T-Box Transcription Factor 21 (TBX21), Transforming Growth Factor Beta Receptor 3 (TGFBR3), SMAD Family Member 7 (SMAD7), Killer Cell Lectin Like Receptor C4 (KLRC4), and Killer Cell Lectin Like Receptor D1 (KLRD1), which were considered as key genes.
+- claim_id: PMC9046674.c10
+  subject:
+    kind: rna
+    id: ENSG00000145649
+    label: GZMA
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0004781
+    label: acute myocardial infarction
+  direction: decrease
+  context_id: ctx_geo
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy controls
+      description: control blood samples profiled in the same dataset
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9046674.e04
+  - PMC9046674.e05
+  notes: One of the seven genes repressed in both datasets, with NKG7, TBX21, TGFBR3, SMAD7, KLRC4 and KLRD1. Several of these are cytotoxic lymphocyte genes, matching the lower inferred NK and T cell fractions.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D-F
+    quote: Afterward, a cross-tabulation analysis (Figure 4D) yielded seven genes with consistent expression trends (all repressed expression in AMI) in both the public dataset (Figure 4E) and the own second-generation transcriptome dataset (Figure 4F), namely Granzyme A (GZMA), Natural Killer Cell Granule Protein 7 (NKG7), T-Box Transcription Factor 21 (TBX21), Transforming Growth Factor Beta Receptor 3 (TGFBR3), SMAD Family Member 7 (SMAD7), Killer Cell Lectin Like Receptor C4 (KLRC4), and Killer Cell Lectin Like Receptor D1 (KLRD1), which were considered as key genes.
+- claim_id: PMC9046674.c11
+  subject:
+    kind: rna
+    id: ENSG00000134539
+    label: KLRD1
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0004781
+    label: acute myocardial infarction
+  direction: decrease
+  context_id: ctx_geo
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy controls
+      description: control blood samples profiled in the same dataset
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9046674.e04
+  - PMC9046674.e05
+  notes: The in-house cohort has only 3 patients and 3 controls, so the agreement between datasets rests on very small numbers.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D-F
+    quote: Afterward, a cross-tabulation analysis (Figure 4D) yielded seven genes with consistent expression trends (all repressed expression in AMI) in both the public dataset (Figure 4E) and the own second-generation transcriptome dataset (Figure 4F), namely Granzyme A (GZMA), Natural Killer Cell Granule Protein 7 (NKG7), T-Box Transcription Factor 21 (TBX21), Transforming Growth Factor Beta Receptor 3 (TGFBR3), SMAD Family Member 7 (SMAD7), Killer Cell Lectin Like Receptor C4 (KLRC4), and Killer Cell Lectin Like Receptor D1 (KLRD1), which were considered as key genes.
+- claim_id: PMC9046674.c12
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: estimated proportion of resting NK cells
+  direction: increase
+  context_id: ctx_geo
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9046674.e06
+  reported_stats:
+    stars: 1
+  notes: All seven key genes correlated positively with resting NK cells and activated memory CD4 T cells and negatively with neutrophils; the figure marks significance with asterisks and the coefficients are in Supplementary Table 7. KLRC4 was the exception, correlating only weakly with resting NK cells (0.28). The correlation is expected if these genes are largely expressed by the cells being deconvoluted from the same data, so it is not independent evidence.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5B
+    quote: This evidence prompted us to explore the correlation of key genes with differentially distributed immune cells, and the results indicated that key genes displayed a positive correlation with NK cells resting and T cells CD4 memory activated, and a negative correlation with neutrophils (Figure 5B; Supplementary Table 7).
+- claim_id: PMC9046674.c13
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: predicts
+  object:
+    kind: disease
+    id: MONDO:0004781
+    label: acute myocardial infarction
+  direction: present
+  context_id: ctx_geo
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy controls
+      description: control blood samples profiled in the same dataset
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9046674.e07
+  reported_stats:
+    auc: 0.755
+  notes: Receiver operating characteristic analysis in the same GSE48060 data used to select the gene, so this is training-set performance with no independent validation and no confidence interval. The other key genes ranged from 0.725 to 0.799. The sentence lists both TBV21 and TBX21 with different values, which looks like a typographical error in the paper.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6D
+    quote: As illustrated in Figures 6A-G, all seven key genes displayed superior performance in the assessment of diagnostic power in distinguishing AMI samples from healthy samples, with an AUC of 0.758 for GZMA, 0.725 for KLRC4, 0.773 for KLRD1, 0.755 for AUC in NKG7, 0.799 for AUC in SMAD7, 0.799 for AUC in TBV21, 0.791 for AUC in TBX21, and AUC for TGFBR3 was 0.766.
+- claim_id: PMC9046674.c14
+  subject:
+    kind: gene_set
+    label: seven key genes of acute myocardial infarction
+    defined_as: GZMA, NKG7, TBX21, TGFBR3, SMAD7, KLRC4 and KLRD1, the genes repressed in both the public and the in-house dataset
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0002250
+    label: adaptive immune response
+  direction: increase
+  context_id: ctx_geo
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: ranked background transcriptome
+      description: the full ranked gene list used by the single-gene gene set enrichment analysis
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9046674.e08
+  notes: Single-gene GSEA run for each of the seven genes; the authors report the top 7 biological process terms per gene and name adaptive immune response among them, with cell cycle and cardiac development terms alongside. Per-term statistics are in Supplementary Table 8.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7A-G
+    quote: Collectively, we found that the regulatory processes of the cell cycle ("Regulation Of Cell Cycle Phase Transition," "Chromosome Segregation," "Negative Regulation Of Cell Cycle Process," etc.) and immune response ("Activation Of Immune Response," "Adaptive Immune Response," "Immune Response Regulating Signaling Pathway," "Negative Regulation Of Immune System Process," etc.) were significantly associated with these genes.
+- claim_id: PMC9046674.c15
+  subject:
+    kind: gene_set
+    label: seven key genes of acute myocardial infarction
+    defined_as: GZMA, NKG7, TBX21, TGFBR3, SMAD7, KLRC4 and KLRD1, the genes repressed in both the public and the in-house dataset
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0050852
+    label: T cell receptor signaling pathway
+  direction: increase
+  context_id: ctx_geo
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: ranked background transcriptome
+      description: the full ranked gene list used by the single-gene gene set enrichment analysis
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9046674.e08
+  notes: KEGG arm of the same single-gene GSEA, which also returned natural killer cell mediated cytotoxicity and antigen processing and presentation. The label is the matching gene ontology process. Neurodegenerative disease pathways appeared in the same list, which the authors do not explain.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 8A-G
+    quote: The comprehensive analysis revealed that these genes were involved in a large number of immune-related pathways, such as "T Cell Receptor Signaling Pathway," "Natural Killer Cell Mediated Cytotoxicity," "Antigen Processing And Presentation," and "Cytokine Cytokine Receptor Interaction." In addition, pathways such as "Cell Cycle," "Calcium Signaling Pathway," and neurological disorders ("Huntingtons Disease," "Alzheimer's Disease," "Parkinson's Disease") were also significantly enriched (Supplementary Table 9).
