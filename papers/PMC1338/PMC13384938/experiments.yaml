@@ -1,0 +1,412 @@
+schema_version: "0.4"
+paper_id: PMC13384938
+models: []
+contexts:
+- context_id: ctx_aih_liver
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002107
+    label: liver
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_mouse_public
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002107
+    label: liver
+  cell_type: []
+  model_system: animal_in_vivo
+  strain_or_population: public GSE45413 concanavalin A hepatitis series
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_pbmc_sc
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_mouse_cona
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002107
+    label: liver
+  cell_type: []
+  model_system: animal_in_vivo
+  strain_or_population: C57BL/6
+  sex: male
+  age_or_stage: nine weeks old
+  disease_state: null
+- context_id: ctx_nk92
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_cell_line
+  cell_line:
+    kind: cell_line
+    label: NK-92MI
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_hsnk
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+experiments:
+- experiment_id: PMC13384938.e01
+  locator: Figure 2A, Figure 2B, Figure 2C
+  assay: UNRESOLVED:bulk RNA sequencing differential expression
+  design: case_control
+  context_id: ctx_aih_liver
+  reported_n: 9
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE304352
+  datasets:
+  - dataset_id: GSE304352
+    repository: GEO
+    use: deposited
+    described_as: bulk RNA-seq of residual liver biopsy tissue from AIH, PBC and CHB patients
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13384938.e02
+  locator: Figure 2D, Figure 2E
+  assay: UNRESOLVED:bulk RNA sequencing expression and ROC analysis
+  design: case_control
+  context_id: ctx_aih_liver
+  reported_n: 9
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE304352
+- experiment_id: PMC13384938.e03
+  locator: Figure 3A, Figure 3B, Figure 3C
+  assay: UNRESOLVED:microarray differential expression and WGCNA
+  design: in_silico_reanalysis
+  context_id: ctx_mouse_public
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE45413
+  datasets:
+  - dataset_id: GSE45413
+    repository: GEO
+    use: reused
+    described_as: liver transcriptomes from a concanavalin A-induced murine immune-mediated hepatitis model
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13384938.e04
+  locator: Figure 3D
+  assay: UNRESOLVED:CIBERSORT immune cell deconvolution
+  design: in_silico_reanalysis
+  context_id: ctx_mouse_public
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE45413
+- experiment_id: PMC13384938.e05
+  locator: Figure 3E, Figure 3F
+  assay: UNRESOLVED:single-cell RNA sequencing reanalysis
+  design: in_silico_reanalysis
+  context_id: ctx_pbmc_sc
+  reported_n: 2
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE216064
+  datasets:
+  - dataset_id: GSE216064
+    repository: GEO
+    use: reused
+    described_as: PBMC single-cell RNA-seq from one AIH patient and one healthy control
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13384938.e06
+  locator: Figure 4A, Figure 4B
+  assay: UNRESOLVED:histopathology and serum transaminase measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_cona
+  reported_n: not reported
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: concanavalin A
+      description: plant lectin injected intravenously to induce acute immune-mediated liver injury
+    dose:
+      value: 20
+      unit: mg/kg
+    time:
+      value: 24
+      unit: hours
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: n = 6-8 mice per group as stated in the Figure 4 legend
+- experiment_id: PMC13384938.e07
+  locator: Figure 4C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_cona
+  reported_n: not reported
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: concanavalin A
+      description: plant lectin injected intravenously to induce acute immune-mediated liver injury
+    dose:
+      value: 20
+      unit: mg/kg
+    time:
+      value: 24
+      unit: hours
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: n = 6-8 mice per group as stated in the Figure 4 legend
+- experiment_id: PMC13384938.e08
+  locator: Figure 4D
+  assay: UNRESOLVED:RT-qPCR on FACS-sorted hepatic lymphocytes
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_cona
+  reported_n: not reported
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: concanavalin A
+      description: plant lectin injected intravenously to induce acute immune-mediated liver injury
+    dose:
+      value: 20
+      unit: mg/kg
+    time:
+      value: 24
+      unit: hours
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: n = 6-8 mice per group as stated in the Figure 4 legend
+- experiment_id: PMC13384938.e09
+  locator: Figure 5A
+  assay: UNRESOLVED:RT-qPCR time course after tumour cell co-culture
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: HepG2 co-culture
+      description: co-culture with human HepG2 hepatoma target cells at an effector-to-target ratio of 5:1
+    time:
+      min: 0
+      max: 12
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13384938.e10
+  locator: Figure 5A
+  assay: UNRESOLVED:RT-qPCR time course after tumour cell co-culture
+  design: controlled_laboratory_experiment
+  context_id: ctx_hsnk
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: HepG2 co-culture
+      description: co-culture with human HepG2 hepatoma target cells at an effector-to-target ratio of 5:1
+    time:
+      min: 0
+      max: 12
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13384938.e11
+  locator: Figure 5B, Figure 5C
+  assay: UNRESOLVED:lactate dehydrogenase release cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000163519
+      label: TRAT1
+    detail: siRNA nucleofection of NK92-MI cells, knockdown confirmed by qRT-PCR at 48 h
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13384938.e12
+  locator: Figure 5B, Figure 5C
+  assay: UNRESOLVED:lactate dehydrogenase release cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_hsnk
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000163519
+      label: TRAT1
+    detail: siRNA nucleofection of enriched primary human NK cells
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13384938.e13
+  locator: Figure 5D
+  assay: UNRESOLVED:CFSE dilution proliferation assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000163519
+      label: TRAT1
+    detail: siRNA nucleofection of NK92-MI cells, 48 h of spontaneous growth
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13384938.e14
+  locator: Figure 5E
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000163519
+      label: TRAT1
+    detail: siRNA nucleofection followed by 6 h of PMA and ionomycin stimulation
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13384938.e15
+  locator: Figure 5F
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000163519
+      label: TRAT1
+    detail: siRNA nucleofection, surface staining of activated NK92-MI cells
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13384938.e16
+  locator: Figure 6A
+  assay: UNRESOLVED:Fluo-4 calcium mobilization assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000163519
+      label: TRAT1
+    detail: siRNA nucleofection, stimulation with PMA and ionomycin
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13384938.e17
+  locator: Figure 6B
+  assay: UNRESOLVED:western blot of phosphorylated and total PLCG2
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000163519
+      label: TRAT1
+    detail: siRNA nucleofection, stimulation with 0 to 100 ng/ml PMA and ionomycin
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13384938.e18
+  locator: Figure 6C
+  assay: UNRESOLVED:western blot of phosphorylated and total ERK1/2 and p38
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000163519
+      label: TRAT1
+    detail: siRNA nucleofection, 0 to 30 minutes after stimulation
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

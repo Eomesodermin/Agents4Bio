@@ -13,6 +13,5 @@ license: "CC-BY-4.0"
 retracted: false
 provenance:
   contributor: "Eomesodermin"
-  contributor_id: 48763022
   agent: "claude-code"
-  model: "Opus 5.5"
+  model: "Opus 5"
