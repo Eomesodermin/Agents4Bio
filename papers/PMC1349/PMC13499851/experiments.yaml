@@ -1,0 +1,69 @@
+schema_version: "0.4"
+paper_id: PMC13499851
+models: []
+contexts:
+- context_id: ctx_nsclc
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005233
+    label: non-small cell lung carcinoma
+experiments:
+- experiment_id: PMC13499851.e01
+  locator: Table 1, Relapse pattern following curative RT for lung cancer
+  assay: UNRESOLVED:clinical and radiological follow-up for relapse by RECIST
+  design: prospective_cohort
+  context_id: ctx_nsclc
+  reported_n: 68
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13499851.e02
+  locator: Table 2
+  assay: OBI:0000661
+  design: prospective_cohort
+  context_id: ctx_nsclc
+  reported_n: 53
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13499851.e03
+  locator: Table 3
+  assay: OBI:0000661
+  design: prospective_cohort
+  context_id: ctx_nsclc
+  reported_n: 66
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13499851.e04
+  locator: Table 4
+  assay: UNRESOLVED:droplet digital PCR of methylated circulating tumour DNA markers
+  design: prospective_cohort
+  context_id: ctx_nsclc
+  reported_n: 66
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13499851.e05
+  locator: Fig. 2
+  assay: UNRESOLVED:receiver operating characteristic analysis of baseline biomarkers
+  design: prospective_cohort
+  context_id: ctx_nsclc
+  reported_n: not reported
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
