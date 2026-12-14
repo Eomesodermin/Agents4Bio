@@ -64,9 +64,13 @@ are left out and listed with the reason.
 
 The export also writes `points.json` (`site.contributor_points`, described by `$defs/contributorPoints` in
 `src/a4b/site_export.schema.json`) and names it in `index.json`. It holds one row per `provenance.contributor` across
-format 0.4 (and upgraded 0.2/0.3) entries under `papers/`, with papers entered, scored finding claims entered, and points computed from `site.POINT_WEIGHTS`
-and `site.MAX_CLAIM_POINTS_PER_PAPER` (`10` points per paper plus `1` point per claim, capped at `100` claim points per
-paper, while `claims` keeps total claims entered), sorted by points descending then contributor name, plus
+format 0.4 (and upgraded 0.2/0.3) entries under `papers/`, with papers entered, full-coverage papers, scored finding claims entered, and points computed from `site.POINT_WEIGHTS`
+and `site.CLAIM_POINTS_DIVISOR` (`5` base points per paper plus `5` bonus points when trusted completeness verifies full
+main figure/table coverage, plus `1` point per `20` accepted claims across all of a contributor's papers, uncapped, while
+`claims` keeps total scored claims entered; `15` points per valid Stage-1 `data.yaml` backing at least one scored claim; `30` points per Route B+C
+dataset spec; `5` points per valid claim review, or `0` on a missed planted check; `10` points per independent
+sample-sheet audit; and `1` point per mechanical Stage-1 data rerun receipt as compute credit), sorted by points
+descending then contributor name, plus
 `counts.entries_left_out` for entries under `papers/` that are not in format 0.4/0.3/0.2 (shown in one sentence under the table
 when non-zero).
 Contributor names are compared without case (`casefold`), showing the spelling of the first entry in sorted paper order,

@@ -1349,12 +1349,18 @@ def test_severe_sparse_flag_boundaries_and_negative_controls() -> None:
     assert c_short["sparse_flag"] is True
     assert c_short["severe_sparse_flag"] is False
 
-    # 4) 3 figures, 1 claim covering Figures 1-3 (cpf == 0.33 < 1.0, >= 2500 words, uncovered == []) -> severe False.
-    c_all_cov = check_completeness(_claims(["Figures 1-3"]), t_3fig_long)
-    assert c_all_cov["claims_per_figure"] == 0.33
+    # 4) 3 figures, 2 claims covering <= 2 figures each (cpf == 0.67 < 1.0, >= 2500 words, uncovered == []) -> severe False.
+    c_all_cov = check_completeness(_claims(["Figures 1-2", "Figure 3"]), t_3fig_long)
+    assert c_all_cov["claims_per_figure"] == 0.67
     assert c_all_cov["uncovered_figures"] == []
     assert c_all_cov["sparse_flag"] is True
     assert c_all_cov["severe_sparse_flag"] is False
+    # Blanket locator (> 2 main figures/tables in one claim) covers 0 figures and triggers severe_sparse_flag.
+    c_blanket = check_completeness(_claims(["Figures 1-3"]), t_3fig_long)
+    assert c_blanket["claims_per_figure"] == 0.33
+    assert c_blanket["uncovered_figures"] == [1, 2, 3]
+    assert c_blanket["sparse_flag"] is True
+    assert c_blanket["severe_sparse_flag"] is True
 
     # 5) All 5 met (3 figures, 2 claims -> cpf == 0.67 < 1.0, >= 2500 words, uncovered=[2, 3]) -> severe True.
     c_sev = check_completeness(_claims(["Figure 1A"] * 2), t_3fig_long)

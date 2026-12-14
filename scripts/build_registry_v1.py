@@ -1946,10 +1946,15 @@ def build(sources_dir: Path, cfg: dict, out_dir: Path, pins: dict[str, str] | No
     manifest["exclusions"] = {f"{s}: {r}": n for (s, r), n in sorted(excl.counts.items())}
     manifest["seed_check"] = dict(collections.Counter(r[3] for r in rows))
     out_manifest = out_dir / "registry_v1_sources.yaml"
-    if out_manifest.is_file() and (out_dir / "mondo_exact_synonyms.tsv.gz").is_file():
+    if out_manifest.is_file():
         prev_manifest = yaml.safe_load(out_manifest.read_text(encoding="utf-8"))
-        if isinstance(prev_manifest, dict) and "mondo_exact_synonyms" in prev_manifest:
-            manifest["mondo_exact_synonyms"] = prev_manifest["mondo_exact_synonyms"]
+        if isinstance(prev_manifest, dict):
+            for key, filename in (
+                ("mondo_exact_synonyms", "mondo_exact_synonyms.tsv.gz"),
+                ("viridiplantae_taxa", "viridiplantae_taxa.tsv.gz"),
+            ):
+                if key in prev_manifest and (out_dir / filename).is_file():
+                    manifest[key] = prev_manifest[key]
     manifest["sources"] = [{"key": k, **v} for k, v in meta.items()]
     out_manifest.write_text(yaml.safe_dump(manifest, sort_keys=False, allow_unicode=True),
                             encoding="utf-8")

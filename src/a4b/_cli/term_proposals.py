@@ -1,4 +1,4 @@
-"""Term-proposal submission subcommand (`suggest-term`)."""
+"""Term-proposal submission and intake triage subcommands (`suggest-term`, `triage-intake`)."""
 
 from __future__ import annotations
 
@@ -197,6 +197,23 @@ def _run_suggest_term(args: argparse.Namespace) -> int:
     return 0
 
 
+def _add_triage_intake(sub: argparse._SubParsersAction) -> argparse.ArgumentParser:
+    from a4b.triage_intake import add_triage_intake_arguments
+
+    p_ti = sub.add_parser(
+        "triage-intake",
+        help="Triage open GitHub issues alongside ranked a4b_map.sqlite unresolved_term_candidates",
+    )
+    return add_triage_intake_arguments(p_ti)
+
+
+def _run_triage_intake(args: argparse.Namespace) -> int:
+    from a4b.triage_intake import run_triage_intake_args
+
+    return run_triage_intake_args(args)
+
+
 COMMANDS: dict[str, CommandSpec] = {
     "suggest-term": (_add_suggest_term, _run_suggest_term),
+    "triage-intake": (_add_triage_intake, _run_triage_intake),
 }

@@ -36,6 +36,8 @@ from _paper_gate.common import (  # noqa: E402
     APP_BOT_LOGIN,
     BODY_HASH_RE,
     CHECKED_CLAIMS_RE,
+    DATASET_ID_RE,
+    GATE_LABELS,
     GITHUB_ACTIONS_BOT_ID,
     GITHUB_ACTIONS_BOT_LOGIN,
     GateError,
@@ -43,7 +45,9 @@ from _paper_gate.common import (  # noqa: E402
     GitHubHTTPError,
     MERGE_BASE_MODIFIED_TEXT,
     MERGE_STATUS_403,
+    MERGE_STATUS_ALREADY,
     MERGE_STATUS_DUP,
+    MERGE_STATUS_PARTIAL,
     MERGE_STATUS_STALE,
     PMCID_RE,
     SHA_RE,
@@ -55,15 +59,21 @@ from _paper_gate.common import (  # noqa: E402
     _parse_iso_utc,
     _sanitize_merge_detail,
     compute_body_hash,
+    is_batch_merge_bot_pr,
     validate_nonneg_int,
     validate_positive_int,
     validate_repo,
     validate_sha,
 )
-from _paper_gate.merge import MainRefreshError, _verify_for_merge, refresh_main_checkout  # noqa: E402
+from _paper_gate.merge import (  # noqa: E402
+    MainRefreshError,
+    _verify_for_merge,
+    execute_verified_batch_merge,
+    refresh_main_checkout,
+)
 from _paper_gate.report import _find_sticky_comment, render_sticky_comment  # noqa: E402
 from _paper_gate.telemetry import RateLimitTracker, flush_tracker_outputs  # noqa: E402
-from _paper_gate.validation import find_duplicate_ids_on_main, set_checked_claims  # noqa: E402
+from _paper_gate.validation import classify_pr_files, find_duplicate_ids_on_main, set_checked_claims  # noqa: E402
 
 DEFAULT_REPO = "Harlan144/Agents4Bio"
 GATE_WORKFLOW_FILE = "paper_gate.yml"
@@ -92,7 +102,15 @@ CHECKER_EXACT_PATHS = frozenset(
     }
 )
 TERMINAL_STICKY_STATUSES = frozenset(
-    {MERGE_STATUS_403, MERGE_STATUS_DUP, "behind_main", "merge_conflict", "verification_failed"}
+    {
+        MERGE_STATUS_403,
+        MERGE_STATUS_DUP,
+        MERGE_STATUS_PARTIAL,
+        MERGE_STATUS_ALREADY,
+        "behind_main",
+        "merge_conflict",
+        "verification_failed",
+    }
 )
 RE_GATE_STICKY_STATUSES = frozenset({MERGE_STATUS_STALE, "stale_base", "no_passed_verdict"})
 
@@ -104,6 +122,7 @@ STICKY_FOOTER_RE = re.compile(
     r"(?:\A|\n)_mode: ([a-z_]+) · sha: ([0-9a-f]{40})(?: · body: ([0-9a-f]{12}))?(?: · status: ([a-z0-9_]+))?_\Z"
 )
 PAPER_FOLDER_FILE_RE = re.compile(r"^papers/[^/]+/(PMC[0-9]{1,12})/.+$")
+DATASET_FOLDER_FILE_RE = re.compile(r"^datasets/([^/]+)/.+$")
 _MAX_UTC = datetime(9999, 12, 31, 23, 59, 59, tzinfo=timezone.utc)
 _EPOCH_UTC = datetime(1970, 1, 1, tzinfo=timezone.utc)
 
@@ -133,6 +152,10 @@ class VerdictRecord:
     commit_message: str | None = None
     pmid: str | None = None
     doi: str | None = None
+    dataset_id: str = ""
+    results: tuple[dict[str, Any], ...] = ()
+    pmcids: tuple[str, ...] = ()
+    pass_pmcids: tuple[str, ...] = ()
 
 
 class _SafeArtifactRedirectHandler(urllib.request.HTTPRedirectHandler):
@@ -392,6 +415,10 @@ def validate_verdict_record(raw: Any) -> VerdictRecord:
             "commit_message": raw.commit_message,
             "pmid": raw.pmid,
             "doi": raw.doi,
+            "dataset_id": raw.dataset_id,
+            "results": [dict(r) for r in raw.results],
+            "pmcids": list(raw.pmcids),
+            "pass_pmcids": list(raw.pass_pmcids),
         }
     elif isinstance(raw, dict):
         raw_map = raw
@@ -482,6 +509,41 @@ def validate_verdict_record(raw: Any) -> VerdictRecord:
     )
     pmid = _validate_optional_text(raw_map.get("pmid"), f"PR #{pr_number} pmid", max_len=64)
     doi = _validate_optional_text(raw_map.get("doi"), f"PR #{pr_number} doi", max_len=256)
+    raw_dataset_id = raw_map.get("dataset_id")
+    dataset_id = ""
+    if raw_dataset_id is not None and raw_dataset_id != "":
+        if (
+            not isinstance(raw_dataset_id, str)
+            or not DATASET_ID_RE.fullmatch(raw_dataset_id)
+            or ".." in raw_dataset_id
+        ):
+            raise MergeWorkerError(f"PR #{pr_number}: malformed dataset_id {raw_dataset_id!r}")
+        dataset_id = raw_dataset_id
+
+    raw_results = raw_map.get("results")
+    results_tuple: tuple[dict[str, Any], ...] = ()
+    if raw_results is not None:
+        if not isinstance(raw_results, (list, tuple)) or any(not isinstance(r, dict) for r in raw_results):
+            raise MergeWorkerError(f"PR #{pr_number}: malformed results list")
+        results_tuple = tuple(dict(r) for r in raw_results)
+
+    def _parse_pmcid_tuple(field_name: str) -> tuple[str, ...]:
+        raw_val = raw_map.get(field_name)
+        if raw_val is None or raw_val == "":
+            return ()
+        if isinstance(raw_val, str):
+            toks = [t.strip() for t in re.split(r"[\s,]+", raw_val.strip()) if t.strip()]
+        elif isinstance(raw_val, (list, tuple)):
+            toks = [str(t).strip() for t in raw_val if str(t).strip()]
+        else:
+            raise MergeWorkerError(f"PR #{pr_number}: malformed {field_name} list")
+        for t in toks:
+            if not PMCID_RE.fullmatch(t):
+                raise MergeWorkerError(f"PR #{pr_number}: invalid PMCID in {field_name}: {t!r}")
+        return tuple(toks)
+
+    pmcids_tuple = _parse_pmcid_tuple("pmcids")
+    pass_pmcids_tuple = _parse_pmcid_tuple("pass_pmcids")
 
     return VerdictRecord(
         pr_number=pr_number,
@@ -501,6 +563,10 @@ def validate_verdict_record(raw: Any) -> VerdictRecord:
         commit_message=commit_message,
         pmid=pmid,
         doi=doi,
+        dataset_id=dataset_id,
+        results=results_tuple,
+        pmcids=pmcids_tuple,
+        pass_pmcids=pass_pmcids_tuple,
     )
 
 
@@ -764,6 +830,14 @@ def _sticky_blocks_retry(
     sticky_ts = _parse_iso_utc(sticky.get("updated_at") or sticky.get("created_at"))
     if footer_status in TERMINAL_STICKY_STATUSES and (run_ts is None or sticky_ts is None or sticky_ts >= run_ts):
         return True, f"already recorded terminal status {footer_status!r} on head {head_sha[:12]}"
+    if (
+        footer_status == "not_checked"
+        and "merged (PR #" in (sticky.get("body") or "")
+        and run_ts is not None
+        and sticky_ts is not None
+        and sticky_ts >= run_ts
+    ):
+        return True, f"already partial-merged on head {head_sha[:12]}"
     if footer_status in RE_GATE_STICKY_STATUSES and live_base_sha and SHA_RE.fullmatch(live_base_sha):
         m = STALE_MAIN_MARKER_RE.search(sticky.get("body") or "")
         if m and m.group(1) == live_base_sha and (run_ts is None or sticky_ts is None or sticky_ts >= run_ts):
@@ -896,12 +970,12 @@ def _discover_candidate_verdict(
                     )
                     resolved = True
                     break
-                if non_ok_art_json is not None and non_ok_art_json.get("verdict") != "merge":
+                if non_ok_art_json is not None and non_ok_art_json.get("verdict") not in ("merge", "partial_merge"):
                     try:
                         rec = _validate_gate_artifact(non_ok_art_json, pr_number=num, head_sha=head_sha, run=run)
                     except MergeWorkerError:
                         rec = None
-                    if rec is not None and rec.verdict != "merge":
+                    if rec is not None and rec.verdict not in ("merge", "partial_merge"):
                         skipped.append(
                             {
                                 "pr_number": num,
@@ -942,7 +1016,7 @@ def _discover_candidate_verdict(
                 resolved = True
                 break
 
-            if rec.verdict != "merge":
+            if rec.verdict not in ("merge", "partial_merge"):
                 skipped.append(
                     {
                         "pr_number": num,
@@ -1079,16 +1153,16 @@ def discover_passed_verdicts(
             )
             continue
         head_ref = str((pr.get("head") or {}).get("ref") or "")
-        if head_ref.startswith("bot/batch-merge-"):
+        if head_ref.startswith("bot/batch-merge-") or is_batch_merge_bot_pr(pr, api.repo):
             skipped.append({"pr_number": num, "head_sha": head_sha, "reason": "bot_batch_pr", "detail": f"head ref {head_ref!r}"})
             continue
-        if pr_number is None and require_checked_label and not _pr_has_label(pr, "checked"):
+        if pr_number is None and require_checked_label and not (_pr_has_label(pr, "checked") or _pr_has_label(pr, "partial-merge")):
             skipped.append(
                 {
                     "pr_number": num,
                     "head_sha": head_sha,
                     "reason": "missing_checked_label",
-                    "detail": "PR lacks 'checked' label",
+                    "detail": "PR lacks 'checked' or 'partial-merge' label",
                 }
             )
             continue
@@ -1194,13 +1268,42 @@ def _collect_batch_chain(
             return False, set(), set(), set(), set()
         if step.get("pmcid"):
             pmcids.add(step["pmcid"])
+        for p in step.get("pmcids") or ():
+            pmcids.add(p)
         files.update(step.get("files") or ())
         if step.get("pmid"):
             pmids.add(step["pmid"])
+        for p in step.get("pmids") or ():
+            pmids.add(p)
         if step.get("doi"):
             dois.add(step["doi"])
+        for d in step.get("dois") or ():
+            dois.add(d)
         cur = step["next_base"]
     return True, pmcids, files, pmids, dois
+
+
+def _collect_batch_datasets(
+    batch_transitions: dict[str, dict[str, Any]],
+    start_base: str,
+    target_base: str,
+) -> set[str]:
+    if start_base == target_base:
+        return set()
+    datasets: set[str] = set()
+    cur = start_base
+    visited: set[str] = set()
+    while cur != target_base:
+        if cur in visited:
+            return set()
+        visited.add(cur)
+        step = batch_transitions.get(cur)
+        if step is None:
+            return set()
+        if step.get("dataset_id"):
+            datasets.add(str(step["dataset_id"]))
+        cur = step["next_base"]
+    return datasets
 
 
 def _check_base_move(
@@ -1228,6 +1331,7 @@ def _check_base_move(
         batch_transitions, anchor_base, live_base_sha
     )
     if reached:
+        batch_datasets = _collect_batch_datasets(batch_transitions, anchor_base, live_base_sha)
         if v.pmcid and v.pmcid in batch_pmcids:
             return False, "stale_base", f"same paper {v.pmcid} already merged earlier in queue"
         if v.pmid and v.pmid in batch_pmids:
@@ -1238,6 +1342,19 @@ def _check_base_move(
             return False, "stale_base", "PR touches file already modified earlier in queue"
         if v.pmcid and any(f.startswith("papers/") and f"/{v.pmcid}/" in f for f in batch_files):
             return False, "stale_base", f"target paper folder {v.pmcid} modified earlier in queue"
+        if v.dataset_id and (
+            v.dataset_id in batch_datasets
+            or any(f.startswith(f"datasets/{v.dataset_id}/") for f in batch_files)
+        ):
+            return False, "stale_base", f"target dataset folder {v.dataset_id} modified earlier in queue"
+        if pr_files:
+            for pf in pr_files:
+                m_ds = DATASET_FOLDER_FILE_RE.fullmatch(pf)
+                if m_ds and (
+                    m_ds.group(1) in batch_datasets
+                    or any(bf.startswith(f"datasets/{m_ds.group(1)}/") for bf in batch_files)
+                ):
+                    return False, "stale_base", f"target dataset folder {m_ds.group(1)} modified earlier in queue"
         return True, "", ""
 
     if strict_base_match:
@@ -1280,6 +1397,12 @@ def _check_base_move(
                 return False, "stale_base", f"base moved inside target paper {v.pmcid}; gate rerun required"
             if pr_files and fname in pr_files:
                 return False, "stale_base", f"base moved across overlapping file {fname!r}; gate rerun required"
+        m_ds = DATASET_FOLDER_FILE_RE.fullmatch(fname)
+        if m_ds and (
+            (v.dataset_id and m_ds.group(1) == v.dataset_id)
+            or (pr_files and any(pf.startswith(f"datasets/{m_ds.group(1)}/") for pf in pr_files))
+        ):
+            return False, "stale_base", f"base moved inside target dataset {m_ds.group(1)}; gate rerun required"
 
     return True, "", ""
 
@@ -1355,6 +1478,26 @@ def _upsert_sticky_comment(api: Any, pr_number: int, body: str, comments_total: 
         api.create_comment(pr_number, body)
 
 
+def _sync_pr_gate_labels(api: Any, pr_number: int, desired_labels: set[str]) -> None:
+    if not (hasattr(api, "list_issue_labels") or hasattr(api, "remove_label") or hasattr(api, "add_labels")):
+        return
+    if hasattr(api, "list_issue_labels"):
+        existing = set(api.list_issue_labels(pr_number))
+        for lb in GATE_LABELS:
+            if lb in existing and lb not in desired_labels and hasattr(api, "remove_label"):
+                api.remove_label(pr_number, lb)
+        to_add = [lb for lb in GATE_LABELS if lb in desired_labels and lb not in existing]
+        if to_add and hasattr(api, "add_labels"):
+            api.add_labels(pr_number, to_add)
+    else:
+        for lb in GATE_LABELS:
+            if lb not in desired_labels and hasattr(api, "remove_label"):
+                api.remove_label(pr_number, lb)
+        to_add = [lb for lb in GATE_LABELS if lb in desired_labels]
+        if to_add and hasattr(api, "add_labels"):
+            api.add_labels(pr_number, to_add)
+
+
 def _record_pr_outcome(
     api: Any,
     v: VerdictRecord,
@@ -1362,26 +1505,79 @@ def _record_pr_outcome(
     outcome_kind: str,
     pmcid: str,
     mode: str,
+    dataset_id: str = "",
     detail: str = "",
     pr_comments_total: int | None = None,
     live_base_sha: str | None = None,
     dispatched_stale: set[tuple[int, str, str]] | None = None,
     dry_run: bool = False,
     add_needs_owner: bool = False,
+    merged_pmcids: list[str] | None = None,
+    dropped_pmcids: list[str] | None = None,
+    dropped_reasons: dict[str, list[str]] | None = None,
+    bot_pr_number: int | None = None,
+    merge_sha: str | None = None,
 ) -> None:
     """Record merge or terminal skip outcome on the PR (sticky comment, labels, and capped stale re-dispatch)."""
     if dry_run:
         return
     safe_detail = _sanitize_merge_detail(detail)
     body_hash = v.body_hash
+    ds_extra = {"dataset_id": dataset_id} if dataset_id else {}
+    results_payload = [dict(r) for r in v.results] if v.results else None
     try:
-        if outcome_kind == "merged":
-            body = render_sticky_comment(
-                "merge",
-                pmcid,
-                v.head_sha,
-                {"mode": mode, "merged": True, "body_hash": body_hash, "pr_number": v.pr_number},
+        if outcome_kind in ("merged", MERGE_STATUS_PARTIAL, MERGE_STATUS_ALREADY):
+            summary_obj: dict[str, Any] = {
+                "mode": mode,
+                "merged": True,
+                "body_hash": body_hash,
+                "pr_number": v.pr_number,
+                **ds_extra,
+            }
+            if results_payload is not None:
+                summary_obj["results"] = results_payload
+            if merged_pmcids is not None:
+                summary_obj["merged_pmcids"] = ",".join(merged_pmcids)
+            if dropped_pmcids:
+                summary_obj["dropped_pmcids"] = ",".join(dropped_pmcids)
+            if dropped_reasons:
+                summary_obj["dropped_reasons"] = dropped_reasons
+            if bot_pr_number is not None:
+                summary_obj["bot_pr_number"] = bot_pr_number
+            if merge_sha:
+                summary_obj["merge_sha"] = merge_sha
+            if outcome_kind in (MERGE_STATUS_PARTIAL, MERGE_STATUS_ALREADY):
+                summary_obj["merge_status"] = outcome_kind
+
+            if results_payload is not None:
+                merged_set = set(merged_pmcids or ())
+                non_am_pmcids = {
+                    str(r.get("pmcid"))
+                    for r in results_payload
+                    if r.get("verdict") != "already_merged" and r.get("pmcid")
+                }
+                any_need_owner = any(
+                    r.get("verdict") == "need_owner" and r.get("pmcid") not in merged_set
+                    for r in results_payload
+                )
+                if outcome_kind == MERGE_STATUS_ALREADY and not non_am_pmcids:
+                    desired_labels = {"checked"}
+                elif merged_set and non_am_pmcids.issubset(merged_set):
+                    desired_labels = {"checked"}
+                elif merged_set:
+                    desired_labels = {"partial-merge"}
+                    if any_need_owner:
+                        desired_labels.add("needs-owner")
+                else:
+                    desired_labels = {"needs-owner"} if any_need_owner else set()
+                _sync_pr_gate_labels(api, v.pr_number, desired_labels)
+
+            render_verdict = (
+                "partial_merge"
+                if (outcome_kind == MERGE_STATUS_PARTIAL or v.verdict == "partial_merge")
+                else "merge"
             )
+            body = render_sticky_comment(render_verdict, pmcid, v.head_sha, summary_obj)
             _upsert_sticky_comment(api, v.pr_number, body, pr_comments_total)
             return
 
@@ -1390,18 +1586,32 @@ def _record_pr_outcome(
                 api.remove_label(v.pr_number, "checked")
             if outcome_kind == MERGE_STATUS_DUP and hasattr(api, "add_labels"):
                 api.add_labels(v.pr_number, ["needs-owner"])
+            summary_obj = {
+                "mode": mode,
+                "merged": True,
+                "post_merge_failed": True,
+                "body_hash": body_hash,
+                "pr_number": v.pr_number,
+                "reasons": [safe_detail] if safe_detail else [],
+                **ds_extra,
+            }
+            if outcome_kind == MERGE_STATUS_DUP:
+                summary_obj["worker_status"] = MERGE_STATUS_DUP
+            if results_payload is not None:
+                summary_obj["results"] = results_payload
+            if merged_pmcids is not None:
+                summary_obj["merged_pmcids"] = ",".join(merged_pmcids)
+            if dropped_pmcids:
+                summary_obj["dropped_pmcids"] = ",".join(dropped_pmcids)
+            if bot_pr_number is not None:
+                summary_obj["bot_pr_number"] = bot_pr_number
+            if merge_sha:
+                summary_obj["merge_sha"] = merge_sha
             body = render_sticky_comment(
-                "merge",
+                "partial_merge" if v.verdict == "partial_merge" else "merge",
                 pmcid,
                 v.head_sha,
-                {
-                    "mode": mode,
-                    "merged": True,
-                    "post_merge_failed": True,
-                    "body_hash": body_hash,
-                    "pr_number": v.pr_number,
-                    "reasons": [safe_detail] if safe_detail else [],
-                },
+                summary_obj,
             )
             _upsert_sticky_comment(api, v.pr_number, body, pr_comments_total)
             return
@@ -1448,7 +1658,10 @@ def _record_pr_outcome(
                 "body_hash": body_hash,
                 "pr_number": v.pr_number,
                 "reasons": [safe_detail] if safe_detail else [],
+                **ds_extra,
             }
+            if results_payload is not None:
+                summary_fields["results"] = results_payload
             if outcome_kind in ("stale_base", "no_passed_verdict"):
                 summary_fields["worker_status"] = outcome_kind
             body = render_sticky_comment("fail", pmcid, v.head_sha, summary_fields)
@@ -1473,27 +1686,41 @@ def _record_pr_outcome(
                     "body_hash": body_hash,
                     "pr_number": v.pr_number,
                     "reasons": [safe_detail] if safe_detail else [],
+                    **ds_extra,
                 },
             )
             _upsert_sticky_comment(api, v.pr_number, body, pr_comments_total)
             return
 
         if outcome_kind in ("merge_conflict", "verification_failed"):
-            if hasattr(api, "remove_label"):
-                api.remove_label(v.pr_number, "checked")
-            if add_needs_owner and hasattr(api, "add_labels"):
-                api.add_labels(v.pr_number, ["needs-owner"])
+            if results_payload is not None:
+                any_need_owner = any(r.get("verdict") == "need_owner" for r in results_payload)
+                desired = {"needs-owner"} if (add_needs_owner or any_need_owner) else set()
+                _sync_pr_gate_labels(api, v.pr_number, desired)
+            else:
+                if hasattr(api, "remove_label"):
+                    api.remove_label(v.pr_number, "checked")
+                if add_needs_owner and hasattr(api, "add_labels"):
+                    api.add_labels(v.pr_number, ["needs-owner"])
+            summary_obj = {
+                "mode": mode,
+                "worker_status": outcome_kind,
+                "body_hash": body_hash,
+                "pr_number": v.pr_number,
+                "reasons": [safe_detail] if safe_detail else [],
+                **ds_extra,
+            }
+            if results_payload is not None:
+                summary_obj["results"] = results_payload
+            if dropped_pmcids:
+                summary_obj["dropped_pmcids"] = ",".join(dropped_pmcids)
+            if dropped_reasons:
+                summary_obj["dropped_reasons"] = dropped_reasons
             body = render_sticky_comment(
-                "fail",
+                "partial_merge" if v.verdict == "partial_merge" else "fail",
                 pmcid,
                 v.head_sha,
-                {
-                    "mode": mode,
-                    "worker_status": outcome_kind,
-                    "body_hash": body_hash,
-                    "pr_number": v.pr_number,
-                    "reasons": [safe_detail] if safe_detail else [],
-                },
+                summary_obj,
             )
             _upsert_sticky_comment(api, v.pr_number, body, pr_comments_total)
     except GateError as exc:
@@ -1501,6 +1728,170 @@ def _record_pr_outcome(
             f"::warning::PR #{v.pr_number}: failed to record {outcome_kind} outcome on PR: {_sanitize_merge_detail(str(exc))}",
             file=sys.stderr,
         )
+
+
+def _execute_verified_batch_step(
+    api: Any,
+    repo_root: Path,
+    v: VerdictRecord,
+    *,
+    pr_comments_total: int | None,
+    expected_base: str | None,
+    merged_sink: list[dict[str, Any]],
+    merged_prs: set[int],
+    errored_sink: list[dict[str, Any]],
+    batch_transitions: dict[str, dict[str, Any]],
+    dispatched_stale: set[tuple[int, str, str]],
+    dry_run: bool,
+    refresh_main: bool,
+    remote_url: str | None,
+    allow_local_remote: bool,
+    owner_login: str | None,
+    extra_repro: int,
+    repro_merged_by_author: dict[int, int] | None,
+    pr_author_id: int | None,
+    valid_author_id: bool,
+) -> tuple[str, dict[str, Any] | None, str | None]:
+    """Run Design B / verified batch merge and record worker outcomes."""
+    verdict_payload = {
+        "schema_version": 2,
+        "verdict": v.verdict,
+        "mode": v.mode,
+        "checker_main_sha": v.checker_main_sha,
+        "body_hash": v.body_hash,
+        "pr_number": v.pr_number,
+        "checked_sha": v.head_sha,
+        "approval_comment_id": v.comment_id,
+        "results": [dict(r) for r in v.results],
+    }
+    try:
+        out, verif = execute_verified_batch_merge(
+            api,
+            repo_root,
+            v.pr_number,
+            v.head_sha,
+            v.event,
+            verdict_payload,
+            comment_id=v.comment_id,
+            remote_url=remote_url,
+            allow_local_remote=allow_local_remote,
+            owner_login=owner_login,
+            refresh_main=refresh_main,
+            initial_main_refreshed=refresh_main,
+            post_merge_dup_check=refresh_main,
+            dispatch_after_merge=False,
+            extra_repro_count=extra_repro,
+        )
+    except GateError as exc:
+        if isinstance(exc, GitHubHTTPError) and exc.rate_limited:
+            raise
+        if isinstance(exc, MainRefreshError):
+            raise
+        is_dup = MERGE_STATUS_DUP in str(exc) or "duplicate id" in str(exc).lower() or "already exists" in str(exc).lower()
+        if "WAS MERGED" in str(exc):
+            safe_err = _sanitize_merge_detail(str(exc))
+            outcome_kind = MERGE_STATUS_DUP if is_dup else "post_merge_failed"
+            _record_pr_outcome(
+                api, v, outcome_kind=outcome_kind, pmcid=v.pmcid, mode=v.mode,
+                detail=safe_err, pr_comments_total=pr_comments_total, dry_run=dry_run,
+            )
+            errored_sink.append(
+                {"pr_number": v.pr_number, "head_sha": v.head_sha, "reason": outcome_kind, "error": safe_err}
+            )
+            return "merged_with_error", None, expected_base
+        _record_pr_outcome(
+            api, v, outcome_kind="verification_failed", pmcid=v.pmcid, mode=v.mode,
+            detail=str(exc), pr_comments_total=pr_comments_total, dry_run=dry_run,
+            add_needs_owner=is_dup,
+        )
+        return "skipped", _skip_entry(v, "verification_failed", str(exc)), expected_base
+
+    m_status = out.get("merge_status") or ""
+    if m_status == MERGE_STATUS_STALE:
+        _record_pr_outcome(
+            api, v, outcome_kind=MERGE_STATUS_STALE, pmcid=v.pmcid, mode=v.mode,
+            detail=out.get("merge_detail") or "checker stale on main",
+            pr_comments_total=pr_comments_total, live_base_sha=verif.current_main_sha,
+            dispatched_stale=dispatched_stale, dry_run=dry_run,
+        )
+        return "skipped", _skip_entry(v, MERGE_STATUS_STALE, out.get("merge_detail") or "stale_checker"), expected_base
+    if m_status == MERGE_STATUS_ALREADY:
+        _record_pr_outcome(
+            api, v, outcome_kind=MERGE_STATUS_ALREADY, pmcid=v.pmcid, mode=v.mode,
+            pr_comments_total=pr_comments_total, dry_run=dry_run,
+            merged_pmcids=[], dropped_pmcids=verif.dropped_pmcids,
+        )
+        return "skipped", _skip_entry(v, "already_merged", "all PR-touched paths already merged on main"), expected_base
+    if m_status == MERGE_STATUS_403:
+        _record_pr_outcome(
+            api, v, outcome_kind=MERGE_STATUS_403, pmcid=v.pmcid, mode=v.mode,
+            detail="HTTP 403 on merge", pr_comments_total=pr_comments_total, dry_run=dry_run,
+        )
+        return "skipped", _skip_entry(v, MERGE_STATUS_403, "HTTP 403 on merge"), expected_base
+    if out.get("merged") != "true":
+        _record_pr_outcome(
+            api, v, outcome_kind="verification_failed", pmcid=v.pmcid, mode=v.mode,
+            detail=out.get("merge_detail") or "all passing folders dropped at merge re-verify",
+            pr_comments_total=pr_comments_total, dry_run=dry_run,
+            dropped_pmcids=verif.dropped_pmcids, dropped_reasons=verif.dropped_reasons,
+        )
+        return "skipped", _skip_entry(v, "verification_failed", out.get("merge_detail") or "empty merge subset"), expected_base
+
+    merge_sha = out["merge_sha"]
+    merged_pmcids_list = [p for p in (out.get("merged_pmcids") or "").split(",") if p]
+    bot_pr_num_val = int(out["bot_pr_number"]) if out.get("bot_pr_number") else None
+    merged_entry = {
+        "pr_number": v.pr_number,
+        "head_sha": v.head_sha,
+        "passed_base_sha": v.checker_main_sha or v.base_sha,
+        "merged_onto_base_sha": verif.current_main_sha,
+        "merge_sha": merge_sha,
+        "pmcid": merged_pmcids_list[0] if len(merged_pmcids_list) == 1 else "",
+        "merged_pmcids": merged_pmcids_list,
+        "dropped_pmcids": verif.dropped_pmcids,
+        "bot_pr_number": bot_pr_num_val,
+        "merge_status": m_status,
+        "mode": "batch" if (len(verif.per_folder) > 1 or m_status == MERGE_STATUS_PARTIAL) else verif.merge_subset[0].kind,
+    }
+    merged_sink.append(merged_entry)
+    merged_prs.add(v.pr_number)
+    if repro_merged_by_author is not None and valid_author_id:
+        repro_cnt = sum(1 for c in verif.merge_subset if c.kind == "reproduction_add")
+        if repro_cnt:
+            repro_merged_by_author[pr_author_id] = repro_merged_by_author.get(pr_author_id, 0) + repro_cnt
+    merged_files = {str(f.get("filename") or "") for c in verif.merge_subset for f in c.files_by_name.values() if f.get("filename")}
+    merged_pmids = {
+        str(verif.head_ids_by_folder[c.folder].get("pmid")).strip()
+        for c in verif.merge_subset
+        if c.folder in verif.head_ids_by_folder and verif.head_ids_by_folder[c.folder].get("pmid")
+    }
+    merged_dois = {
+        str(verif.head_ids_by_folder[c.folder].get("doi")).strip().lower()
+        for c in verif.merge_subset
+        if c.folder in verif.head_ids_by_folder and verif.head_ids_by_folder[c.folder].get("doi")
+    }
+    batch_transitions[verif.current_main_sha] = {
+        "next_base": merge_sha,
+        "pmcid": merged_entry["pmcid"],
+        "pmcids": set(merged_pmcids_list),
+        "files": merged_files,
+        "pmids": merged_pmids,
+        "dois": merged_dois,
+    }
+    _record_pr_outcome(
+        api, v,
+        outcome_kind=MERGE_STATUS_PARTIAL if m_status == MERGE_STATUS_PARTIAL else "merged",
+        pmcid=merged_entry["pmcid"],
+        mode=merged_entry["mode"],
+        pr_comments_total=pr_comments_total,
+        dry_run=dry_run,
+        merged_pmcids=merged_pmcids_list,
+        dropped_pmcids=verif.dropped_pmcids,
+        dropped_reasons=verif.dropped_reasons,
+        bot_pr_number=bot_pr_num_val,
+        merge_sha=merge_sha,
+    )
+    return "merged", merged_entry, merge_sha
 
 
 def _evaluate_and_merge_one(
@@ -1532,13 +1923,19 @@ def _evaluate_and_merge_one(
     Returns (outcome, record, new_expected_base).
     """
     if hasattr(api, "set_paper_context"):
-        api.set_paper_context(v.pmcid or f"PR#{v.pr_number}")
+        api.set_paper_context(v.pmcid or v.dataset_id or f"PR#{v.pr_number}")
 
     if v.pr_number in merged_prs:
         return "skipped", _skip_entry(v, "already_merged", "already merged earlier in this worker run"), expected_base
 
-    if v.verdict != "merge":
+    if v.verdict not in ("merge", "partial_merge"):
         return "skipped", _skip_entry(v, "non_merge_verdict", f"verdict={v.verdict!r}"), expected_base
+
+    is_batch_or_partial = (
+        v.verdict == "partial_merge"
+        or len(v.results) > 1
+        or any(r.get("verdict") == "already_merged" for r in v.results)
+    )
 
     clone_url = remote_url or f"https://github.com/{api.repo}.git"
 
@@ -1590,24 +1987,42 @@ def _evaluate_and_merge_one(
             )
         if pr.get("draft") is True or pr.get("mergeable_state") == "draft":
             return "skipped", _skip_entry(v, "draft", "PR is draft"), expected_base
-        if pr.get("mergeable_state") == "dirty" or ("mergeable" in pr and pr.get("mergeable") is False):
-            detail = f"mergeable={pr.get('mergeable')!r}, state={pr.get('mergeable_state')!r}"
-            _record_pr_outcome(
-                api, v, outcome_kind="merge_conflict", pmcid=v.pmcid, mode=v.mode,
-                detail=detail, pr_comments_total=pr_comments_total, dry_run=dry_run,
+        if (
+            not is_batch_or_partial
+            and verify_repo
+            and repo_root is not None
+            and hasattr(api, "list_pr_files")
+            and (
+                pr.get("mergeable_state") in ("dirty", "behind")
+                or ("mergeable" in pr and pr.get("mergeable") is False)
             )
-            return "skipped", _skip_entry(v, "merge_conflict", detail), expected_base
-        if "mergeable" in pr and pr.get("mergeable") is None:
-            return "skipped", _skip_entry(v, "mergeable_unknown", "GitHub mergeable status remained unknown"), expected_base
-        if pr.get("mergeable_state") == "blocked":
-            return "skipped", _skip_entry(v, "blocked", "PR mergeable_state is blocked"), expected_base
-        if pr.get("mergeable_state") == "behind":
-            detail = "PR branch is behind main and requires contributor branch update"
-            _record_pr_outcome(
-                api, v, outcome_kind="behind_main", pmcid=v.pmcid, mode=v.mode,
-                detail=detail, pr_comments_total=pr_comments_total, dry_run=dry_run,
+        ):
+            pre_cls = classify_pr_files(
+                api.list_pr_files(v.pr_number),
+                int(pr.get("changed_files") or 0),
+                repo_root,
             )
-            return "skipped", _skip_entry(v, "stale_base", detail), expected_base
+            if bool(pre_cls.already_merged_by_name) or pre_cls.kind == "already_merged":
+                is_batch_or_partial = True
+        if not is_batch_or_partial:
+            if pr.get("mergeable_state") == "dirty" or ("mergeable" in pr and pr.get("mergeable") is False):
+                detail = f"mergeable={pr.get('mergeable')!r}, state={pr.get('mergeable_state')!r}"
+                _record_pr_outcome(
+                    api, v, outcome_kind="merge_conflict", pmcid=v.pmcid, mode=v.mode,
+                    dataset_id=v.dataset_id, detail=detail, pr_comments_total=pr_comments_total, dry_run=dry_run,
+                )
+                return "skipped", _skip_entry(v, "merge_conflict", detail), expected_base
+            if "mergeable" in pr and pr.get("mergeable") is None:
+                return "skipped", _skip_entry(v, "mergeable_unknown", "GitHub mergeable status remained unknown"), expected_base
+            if pr.get("mergeable_state") == "blocked":
+                return "skipped", _skip_entry(v, "blocked", "PR mergeable_state is blocked"), expected_base
+            if pr.get("mergeable_state") == "behind":
+                detail = "PR branch is behind main and requires contributor branch update"
+                _record_pr_outcome(
+                    api, v, outcome_kind="behind_main", pmcid=v.pmcid, mode=v.mode,
+                    dataset_id=v.dataset_id, detail=detail, pr_comments_total=pr_comments_total, dry_run=dry_run,
+                )
+                return "skipped", _skip_entry(v, "stale_base", detail), expected_base
 
         unresolved_threads = pr.get("unresolved_review_threads")
         if isinstance(unresolved_threads, int) and not isinstance(unresolved_threads, bool) and unresolved_threads > 0:
@@ -1647,28 +2062,30 @@ def _evaluate_and_merge_one(
                 if base_reason == MERGE_STATUS_STALE:
                     _record_pr_outcome(
                         api, v, outcome_kind=MERGE_STATUS_STALE, pmcid=v.pmcid, mode=v.mode,
-                        detail=base_why, pr_comments_total=pr_comments_total,
+                        dataset_id=v.dataset_id, detail=base_why, pr_comments_total=pr_comments_total,
                         live_base_sha=live_base_sha, dispatched_stale=dispatched_stale, dry_run=dry_run,
                     )
                 elif base_reason == "stale_base":
                     if base_why.startswith("duplicate PMID ") or base_why.startswith("duplicate DOI "):
                         _record_pr_outcome(
                             api, v, outcome_kind="verification_failed", pmcid=v.pmcid, mode=v.mode,
-                            detail=base_why, pr_comments_total=pr_comments_total, dry_run=dry_run,
-                            add_needs_owner=True,
+                            dataset_id=v.dataset_id, detail=base_why, pr_comments_total=pr_comments_total,
+                            dry_run=dry_run, add_needs_owner=True,
                         )
                     else:
                         _record_pr_outcome(
                             api, v, outcome_kind="stale_base", pmcid=v.pmcid, mode=v.mode,
-                            detail=base_why, pr_comments_total=pr_comments_total,
+                            dataset_id=v.dataset_id, detail=base_why, pr_comments_total=pr_comments_total,
                             live_base_sha=live_base_sha, dispatched_stale=dispatched_stale, dry_run=dry_run,
                         )
                 return "skipped", _skip_entry(v, base_reason, base_why), expected_base
 
-        title = v.commit_title or f"Merge paper {v.pmcid or f'PR #{v.pr_number}'} (#{v.pr_number})"
-        message = v.commit_message or f"Automated serialized merge worker for {v.pmcid or f'PR #{v.pr_number}'} (PR #{v.pr_number})."
+        target_label = v.pmcid or v.dataset_id or f"PR #{v.pr_number}"
+        title = v.commit_title or f"Merge paper {target_label} (#{v.pr_number})"
+        message = v.commit_message or f"Automated serialized merge worker for {target_label} (PR #{v.pr_number})."
         allowed_paths: set[str] | None = None
         cls_pmcid = v.pmcid
+        cls_dataset_id = v.dataset_id
         cls_mode = v.mode
         head_pmid = v.pmid
         head_doi = v.doi.lower() if v.doi else None
@@ -1682,6 +2099,46 @@ def _evaluate_and_merge_one(
             if (refresh_main or repro_merged_by_author is None or not valid_author_id)
             else repro_merged_by_author.get(pr_author_id, 0)
         )
+
+        if is_batch_or_partial:
+            if dry_run:
+                return (
+                    "dry_run_ready",
+                    {
+                        "pr_number": v.pr_number,
+                        "head_sha": v.head_sha,
+                        "base_sha": live_base_sha or v.checker_main_sha or v.base_sha,
+                        "pmcid": v.pmcid,
+                        "mode": v.mode,
+                        "dry_run": True,
+                    },
+                    expected_base,
+                )
+            if not verify_repo or repo_root is None:
+                raise MergeWorkerError(
+                    f"PR #{v.pr_number}: Design B batch/partial merge requires verify_repo=True and a git checkout"
+                )
+            return _execute_verified_batch_step(
+                api,
+                repo_root,
+                v,
+                pr_comments_total=pr_comments_total,
+                expected_base=expected_base,
+                merged_sink=merged_sink,
+                merged_prs=merged_prs,
+                errored_sink=errored_sink,
+                batch_transitions=batch_transitions,
+                dispatched_stale=dispatched_stale,
+                dry_run=dry_run,
+                refresh_main=refresh_main,
+                remote_url=remote_url,
+                allow_local_remote=allow_local_remote,
+                owner_login=owner_login,
+                extra_repro=extra_repro,
+                repro_merged_by_author=repro_merged_by_author,
+                pr_author_id=pr_author_id,
+                valid_author_id=valid_author_id,
+            )
 
         if verify_repo and repo_root is not None:
             try:
@@ -1708,14 +2165,50 @@ def _evaluate_and_merge_one(
                 reason = "stale_base" if is_dup else "verification_failed"
                 _record_pr_outcome(
                     api, v, outcome_kind="verification_failed", pmcid=v.pmcid, mode=v.mode,
-                    detail=str(exc), pr_comments_total=pr_comments_total, dry_run=dry_run,
-                    add_needs_owner=is_dup,
+                    dataset_id=v.dataset_id, detail=str(exc), pr_comments_total=pr_comments_total,
+                    dry_run=dry_run, add_needs_owner=is_dup,
                 )
                 return "skipped", _skip_entry(v, reason, str(exc)), expected_base
             finally:
                 set_checked_claims("")
+            if cls.already_merged_by_name:
+                if dry_run:
+                    return (
+                        "dry_run_ready",
+                        {
+                            "pr_number": v.pr_number,
+                            "head_sha": v.head_sha,
+                            "base_sha": live_base_sha or v.checker_main_sha or v.base_sha,
+                            "pmcid": cls.pmcid or v.pmcid,
+                            "mode": cls.kind,
+                            "dry_run": True,
+                        },
+                        expected_base,
+                    )
+                return _execute_verified_batch_step(
+                    api,
+                    repo_root,
+                    v,
+                    pr_comments_total=pr_comments_total,
+                    expected_base=expected_base,
+                    merged_sink=merged_sink,
+                    merged_prs=merged_prs,
+                    errored_sink=errored_sink,
+                    batch_transitions=batch_transitions,
+                    dispatched_stale=dispatched_stale,
+                    dry_run=dry_run,
+                    refresh_main=refresh_main,
+                    remote_url=remote_url,
+                    allow_local_remote=allow_local_remote,
+                    owner_login=owner_login,
+                    extra_repro=extra_repro,
+                    repro_merged_by_author=repro_merged_by_author,
+                    pr_author_id=pr_author_id,
+                    valid_author_id=valid_author_id,
+                )
             allowed_paths = {str(f.get("filename") or "") for f in cls.files_by_name.values() if f.get("filename")}
             cls_pmcid = cls.pmcid or v.pmcid
+            cls_dataset_id = cls.dataset_id or v.dataset_id
             cls_mode = cls.kind
             cls_folder = cls.folder
             head_pmid = head_ids.get("pmid") or head_pmid
@@ -1727,23 +2220,22 @@ def _evaluate_and_merge_one(
                     detail = "git merge-tree reported conflict against live base"
                     _record_pr_outcome(
                         api, v, outcome_kind="merge_conflict", pmcid=cls_pmcid, mode=cls_mode,
-                        detail=detail, pr_comments_total=pr_comments_total, dry_run=dry_run,
+                        dataset_id=cls_dataset_id, detail=detail, pr_comments_total=pr_comments_total, dry_run=dry_run,
                     )
                     return "skipped", _skip_entry(v, "merge_conflict", detail), expected_base
 
         if dry_run:
-            return (
-                "dry_run_ready",
-                {
-                    "pr_number": v.pr_number,
-                    "head_sha": v.head_sha,
-                    "base_sha": live_base_sha or v.checker_main_sha or v.base_sha,
-                    "pmcid": cls_pmcid,
-                    "mode": cls_mode,
-                    "dry_run": True,
-                },
-                expected_base,
-            )
+            ready_entry: dict[str, Any] = {
+                "pr_number": v.pr_number,
+                "head_sha": v.head_sha,
+                "base_sha": live_base_sha or v.checker_main_sha or v.base_sha,
+                "pmcid": cls_pmcid,
+                "mode": cls_mode,
+                "dry_run": True,
+            }
+            if cls_dataset_id:
+                ready_entry["dataset_id"] = cls_dataset_id
+            return ("dry_run_ready", ready_entry, expected_base)
 
         try:
             merge_resp = api.merge_pr(v.pr_number, v.head_sha, title, message)
@@ -1753,13 +2245,13 @@ def _evaluate_and_merge_one(
             if exc.status_code == 403:
                 _record_pr_outcome(
                     api, v, outcome_kind=MERGE_STATUS_403, pmcid=cls_pmcid, mode=cls_mode,
-                    detail=str(exc), pr_comments_total=pr_comments_total, dry_run=dry_run,
+                    dataset_id=cls_dataset_id, detail=str(exc), pr_comments_total=pr_comments_total, dry_run=dry_run,
                 )
                 return "skipped", _skip_entry(v, MERGE_STATUS_403, str(exc)), expected_base
             if exc.status_code in (409, 422):
                 _record_pr_outcome(
                     api, v, outcome_kind="merge_conflict", pmcid=cls_pmcid, mode=cls_mode,
-                    detail=str(exc), pr_comments_total=pr_comments_total, dry_run=dry_run,
+                    dataset_id=cls_dataset_id, detail=str(exc), pr_comments_total=pr_comments_total, dry_run=dry_run,
                 )
                 return "skipped", _skip_entry(v, "merge_conflict", str(exc)), expected_base
             if exc.status_code == 405 and MERGE_BASE_MODIFIED_TEXT in str(exc):
@@ -1776,7 +2268,7 @@ def _evaluate_and_merge_one(
                 detail = f"base modified repeatedly ({max_external_race_retries} retries exhausted)"
                 _record_pr_outcome(
                     api, v, outcome_kind="stale_base", pmcid=cls_pmcid, mode=cls_mode,
-                    detail=detail, pr_comments_total=pr_comments_total,
+                    dataset_id=cls_dataset_id, detail=detail, pr_comments_total=pr_comments_total,
                     live_base_sha=race_base, dispatched_stale=dispatched_stale, dry_run=dry_run,
                 )
                 return (
@@ -1800,6 +2292,8 @@ def _evaluate_and_merge_one(
             "pmcid": cls_pmcid,
             "mode": cls_mode,
         }
+        if cls_dataset_id:
+            merged_entry["dataset_id"] = cls_dataset_id
         merged_sink.append(merged_entry)
         merged_prs.add(v.pr_number)
         if cls_mode == "reproduction_add" and repro_merged_by_author is not None and valid_author_id:
@@ -1808,6 +2302,7 @@ def _evaluate_and_merge_one(
             batch_transitions[live_base_sha] = {
                 "next_base": merge_sha,
                 "pmcid": cls_pmcid,
+                "dataset_id": cls_dataset_id,
                 "files": allowed_paths or set(),
                 "pmid": head_pmid,
                 "doi": head_doi,
@@ -1832,7 +2327,7 @@ def _evaluate_and_merge_one(
             outcome_kind = MERGE_STATUS_DUP if MERGE_STATUS_DUP in str(exc) else "post_merge_failed"
             _record_pr_outcome(
                 api, v, outcome_kind=outcome_kind, pmcid=cls_pmcid, mode=cls_mode,
-                detail=safe_err, pr_comments_total=pr_comments_total, dry_run=dry_run,
+                dataset_id=cls_dataset_id, detail=safe_err, pr_comments_total=pr_comments_total, dry_run=dry_run,
             )
             errored_sink.append(
                 {
@@ -1849,7 +2344,7 @@ def _evaluate_and_merge_one(
 
         _record_pr_outcome(
             api, v, outcome_kind="merged", pmcid=cls_pmcid, mode=cls_mode,
-            pr_comments_total=pr_comments_total, dry_run=dry_run,
+            dataset_id=cls_dataset_id, pr_comments_total=pr_comments_total, dry_run=dry_run,
         )
         return "merged", merged_entry, merge_sha
 
@@ -2104,7 +2599,8 @@ def _format_step_summary(summary: dict[str, Any]) -> str:
         lines.append("| PR | PMCID | Head SHA | Merge SHA |")
         lines.append("|---|---|---|---|")
         for m in summary["merged"]:
-            lines.append(f"| #{m['pr_number']} | `{m.get('pmcid') or '-'}` | `{str(m['head_sha'])[:12]}` | `{str(m['merge_sha'])[:12]}` |")
+            target = m.get("pmcid") or m.get("dataset_id") or "-"
+            lines.append(f"| #{m['pr_number']} | `{target}` | `{str(m['head_sha'])[:12]}` | `{str(m['merge_sha'])[:12]}` |")
     if summary.get("skipped"):
         lines.append("")
         lines.append("| Skipped PR | Reason | Detail |")

@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13226484"
+kind: research
+pmid: "42238583"
+pmcid: "PMC13226484"
+doi: "10.3389/fimmu.2026.1823728"
+title: "Single-cell transcriptome delineating asymmetric dynamics of CD4+ T and CD8+ T cell lineage commitment in human prenatal thymus"
+year: 2026
+journal: "Frontiers in Immunology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

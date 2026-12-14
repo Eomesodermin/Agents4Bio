@@ -1,0 +1,496 @@
+schema_version: '0.4'
+paper_id: PMC9648797
+claims:
+- claim_id: PMC9648797.c01
+  subject:
+    kind: gene_set
+    label: age-associated DEGs in COPD lung
+    defined_as: 244 genes differentially expressed between young and aged COPD patients in GSE76925 and GSE47460
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: extracellular matrix organization
+    id: GO:0030198
+  direction: present
+  context_id: ctx_micro
+  comparison:
+    type: two_group
+    comparator:
+      label: all annotated genes
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: In BP analysis, the DEGs were found to associate with "collagen fibril organization", "extracellular matrix organization",
+      and "regulation of potassium ion transmembrane transport" (Figure 1B).
+  notes: Collagen fibril organization and regulation of potassium ion transmembrane transport were the other top biological
+    processes.
+- claim_id: PMC9648797.c02
+  subject:
+    kind: gene_set
+    label: age-associated DEGs in COPD lung
+    defined_as: 244 genes differentially expressed between young and aged COPD patients in GSE76925 and GSE47460
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: collagen fibril organization
+    id: GO:0030199
+  direction: present
+  context_id: ctx_micro
+  comparison:
+    type: two_group
+    comparator:
+      label: all annotated genes
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: In BP analysis, the DEGs were found to associate with "collagen fibril organization", "extracellular matrix organization",
+      and "regulation of potassium ion transmembrane transport" (Figure 1B).
+- claim_id: PMC9648797.c03
+  subject:
+    kind: gene_set
+    label: age-associated DEGs in COPD lung
+    defined_as: 244 genes differentially expressed between young and aged COPD patients in GSE76925 and GSE47460
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: PI3K-AKT signalling pathway
+  direction: present
+  context_id: ctx_micro
+  comparison:
+    type: two_group
+    comparator:
+      label: all annotated genes
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: For KEGG pathway enrichment analysis, the top three significant KEGG pathways of the DEGs included "PI3K-AKT signaling
+      pathway", "Cytokine-cytokine receptor interaction", and "Focal adhesion" (Figure 1E).
+  notes: Top KEGG pathway, ahead of cytokine-cytokine receptor interaction and focal adhesion. Cut-off stated as P < 0.05
+    in the figure legend.
+- claim_id: PMC9648797.c04
+  subject:
+    kind: gene_set
+    label: age-associated DEGs in smoke-exposed mouse lung
+    defined_as: 783 genes differentially expressed between young and aged cigarette-smoke-exposed mice in GSE125521
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: extracellular matrix organization
+    id: GO:0030198
+  direction: present
+  context_id: ctx_mouse
+  comparison:
+    type: two_group
+    comparator:
+      label: all annotated genes
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Slightly different from the results obtained from patients with COPD, the top three BP terms were enriched in "extracellular
+      matrix organization", "cell adhesion", and "inflammatory response" (Figure 2B).
+  notes: The top biological process in the mouse list as well as in the patient list, which is the overlap the authors build
+    on.
+- claim_id: PMC9648797.c05
+  subject:
+    kind: gene_set
+    label: age-associated DEGs in smoke-exposed mouse lung
+    defined_as: 783 genes differentially expressed between young and aged cigarette-smoke-exposed mice in GSE125521
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: inflammatory response
+    id: GO:0006954
+  direction: present
+  context_id: ctx_mouse
+  comparison:
+    type: two_group
+    comparator:
+      label: all annotated genes
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Slightly different from the results obtained from patients with COPD, the top three BP terms were enriched in "extracellular
+      matrix organization", "cell adhesion", and "inflammatory response" (Figure 2B).
+  notes: Inflammatory response and cell adhesion appear in the mouse biological processes but not in the patient list.
+- claim_id: PMC9648797.c06
+  subject:
+    kind: gene_set
+    label: age-associated DEGs in smoke-exposed mouse lung
+    defined_as: 783 genes differentially expressed between young and aged cigarette-smoke-exposed mice in GSE125521
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: PI3K-AKT signalling pathway
+  direction: present
+  context_id: ctx_mouse
+  comparison:
+    type: two_group
+    comparator:
+      label: all annotated genes
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2E
+    quote: Furthermore, KEGG pathway analysis showed enrichments in "PI3K-Akt signaling pathway", "Focal adhesion", and "ECM-receptor
+      interaction" (Figure 2E).
+  notes: The same top KEGG pathway as in the patient data, with focal adhesion and ECM-receptor interaction following.
+- claim_id: PMC9648797.c07
+  subject:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  predicate: differs_between
+  object:
+    kind: other
+    label: aged COPD patients
+    description: COPD patients in the aged group of GSE76925 and GSE47460
+  direction: increase
+  context_id: ctx_micro
+  comparison:
+    type: two_group
+    comparator:
+      label: young COPD patients
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  reported_stats:
+    p_value: 0.00841
+  magnitude: log2 fold change 0.71906
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 2, Figure 3B
+    quote: As shown in the Venn diagram, six common DEGs were observed both in aged COPD patients and aged COPD mice (Figure
+      3A).
+  notes: One of six genes changing with age in both the patient and the mouse data. The samples are whole lung tissue, so
+    this is a tissue-level transcript difference and says nothing about which cells carry it.
+- claim_id: PMC9648797.c08
+  subject:
+    kind: rna
+    label: Nkg7
+    id: ENSMUSG00000004612
+  predicate: differs_between
+  object:
+    kind: other
+    label: aged smoke-exposed mice
+    description: aged cigarette-smoke-exposed mice in GSE125521
+  direction: increase
+  context_id: ctx_mouse
+  comparison:
+    type: two_group
+    comparator:
+      label: young smoke-exposed mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  reported_stats:
+    p_value: 0.01462
+  magnitude: log2 fold change 0.55968
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 2, Figure 3C
+    quote: As shown in the Venn diagram, six common DEGs were observed both in aged COPD patients and aged COPD mice (Figure
+      3A).
+  notes: Three mice per group, so the mouse arm rests on a very small sample.
+- claim_id: PMC9648797.c09
+  subject:
+    kind: rna
+    label: CXCL9
+    id: ENSG00000138755
+  predicate: differs_between
+  object:
+    kind: other
+    label: aged COPD patients
+    description: COPD patients in the aged group of GSE76925 and GSE47460
+  direction: increase
+  context_id: ctx_micro
+  comparison:
+    type: two_group
+    comparator:
+      label: young COPD patients
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  reported_stats:
+    p_value: 0.02108
+  magnitude: log2 fold change 1.15805
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 2, Figure 3B
+    quote: As shown in the Venn diagram, six common DEGs were observed both in aged COPD patients and aged COPD mice (Figure
+      3A).
+  notes: The largest fold change of the six core genes. LRP4 and MLF1 changed in opposite directions between species, which
+    the paper does not comment on.
+- claim_id: PMC9648797.c10
+  subject:
+    kind: measured_outcome
+    label: FEV1 percent predicted
+    unit: percent
+  predicate: differs_between
+  object:
+    kind: other
+    label: aged COPD patients
+    description: 16 recruited COPD patients with a mean age of 72.31 years
+  direction: decrease
+  context_id: ctx_qpcr
+  comparison:
+    type: two_group
+    comparator:
+      label: young COPD patients, mean age 47.88 years
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  reported_stats:
+    p_value: 0.0019
+  magnitude: 70.83 against 94.58 percent predicted
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: The patients in aged COPD group had significantly lower FEV1% of predicted and FEV1/FVC, compared with those in
+      the young COPD group.
+  notes: FEV1/FVC was also lower (58.94 against 66.79, p = 0.0009) and the aged group held more GOLD grade II and III patients,
+    so age and disease severity are confounded throughout the validation cohort.
+- claim_id: PMC9648797.c11
+  subject:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  predicate: differs_between
+  object:
+    kind: other
+    label: aged COPD patients
+    description: 16 recruited COPD patients with a mean age of 72.31 years
+  direction: increase
+  context_id: ctx_qpcr
+  comparison:
+    type: two_group
+    comparator:
+      label: young COPD patients, mean age 47.88 years
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  reported_stats:
+    stars: 2
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: Compared with young COPD patients, the expressions of NKG7, CKLF, LRP4, GDPD3 and CXCL9 were significantly enhanced
+      in aged COPD patients, whereas there's no marked difference in terms of MLF1 expression (Figure 4).
+  notes: qRT-PCR validation in an independent cohort of 16 young and 16 aged COPD patients; the panel carries two stars, p
+    < 0.01.
+- claim_id: PMC9648797.c12
+  subject:
+    kind: rna
+    label: CKLF
+    id: ENSG00000217555
+  predicate: differs_between
+  object:
+    kind: other
+    label: aged COPD patients
+    description: 16 recruited COPD patients with a mean age of 72.31 years
+  direction: increase
+  context_id: ctx_qpcr
+  comparison:
+    type: two_group
+    comparator:
+      label: young COPD patients, mean age 47.88 years
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  reported_stats:
+    stars: 3
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: Compared with young COPD patients, the expressions of NKG7, CKLF, LRP4, GDPD3 and CXCL9 were significantly enhanced
+      in aged COPD patients, whereas there's no marked difference in terms of MLF1 expression (Figure 4).
+  notes: LRP4, GDPD3 and CXCL9 were also raised in the same panel, at one, one and two stars respectively.
+- claim_id: PMC9648797.c13
+  subject:
+    kind: rna
+    label: MLF1
+    id: ENSG00000178053
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: aged COPD patients
+    description: 16 recruited COPD patients with a mean age of 72.31 years
+  direction: 'null'
+  context_id: ctx_qpcr
+  comparison:
+    type: two_group
+    comparator:
+      label: young COPD patients, mean age 47.88 years
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  reported_stats:
+    read_from_figure: true
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: Compared with young COPD patients, the expressions of NKG7, CKLF, LRP4, GDPD3 and CXCL9 were significantly enhanced
+      in aged COPD patients, whereas there's no marked difference in terms of MLF1 expression (Figure 4).
+  notes: The one core gene that failed to validate; it was also the only gene down in the patient microarray while up in the
+    mouse data.
+- claim_id: PMC9648797.c14
+  subject:
+    kind: measured_outcome
+    label: FEV1 percent predicted
+    unit: percent
+  predicate: negatively_associated_with
+  object:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  direction: decrease
+  context_id: ctx_qpcr
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  reported_stats:
+    p_value: 0.0458
+    read_from_figure: true
+  magnitude: r = -0.3556
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: Thereinto, NKG7 and CKLF were negatively correlated with lung function (Figure 5).
+  notes: Across all 32 patients, so the correlation runs along the same axis as the age split and cannot separate age from
+    lung function.
+- claim_id: PMC9648797.c15
+  subject:
+    kind: rna
+    label: CKLF
+    id: ENSG00000217555
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: FEV1 percent predicted
+    unit: percent
+  direction: decrease
+  context_id: ctx_qpcr
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  reported_stats:
+    p_value: 0.013
+    read_from_figure: true
+  magnitude: r = -0.4341
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5B
+    quote: Thereinto, NKG7 and CKLF were negatively correlated with lung function (Figure 5).
+- claim_id: PMC9648797.c16
+  subject:
+    kind: measured_outcome
+    label: FEV1 percent predicted
+    unit: percent
+  predicate: not_associated_with
+  object:
+    kind: rna
+    label: LRP4
+    id: ENSG00000134569
+  direction: 'null'
+  context_id: ctx_qpcr
+  comparison:
+    type: continuous
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  reported_stats:
+    p_value: 0.1061
+    read_from_figure: true
+  magnitude: r = -0.2910
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5C
+    quote: Thereinto, NKG7 and CKLF were negatively correlated with lung function (Figure 5).
+  notes: GDPD3 (r = -0.2902, P = 0.1072) and CXCL9 (r = -0.1946, P = 0.2858) likewise failed to reach significance, so only
+    NKG7 and CKLF tracked lung function.

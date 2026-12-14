@@ -1,0 +1,614 @@
+schema_version: '0.4'
+paper_id: PMC9135966
+claims:
+- claim_id: PMC9135966.c01
+  subject:
+    kind: measured_outcome
+    label: CD4-positive cytotoxic T cell fraction of PBMCs
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: decrease
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control subjects
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9135966.e01
+  notes: Wilcoxon rank-sum test on the mean percentage of each cell type per subject, so here the subject is the unit rather
+    than the cell. One of only two of 30 cell types to differ. No p value is given.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: Reference-based categorization of AS and healthy PBMCs into 30 unique cell types ( Figure 1A ) revealed a significantly
+      lower abundance of CD4+ cytotoxic T cells and hematopoietic stem and progenitor cells (HSPCs) in AS subjects ( Figure
+      1B ).
+- claim_id: PMC9135966.c02
+  subject:
+    kind: measured_outcome
+    label: haematopoietic stem and progenitor cell fraction
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: decrease
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control subjects
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9135966.e01
+  notes: The other significant cell-type difference of Figure 1B, by the same per-subject Wilcoxon test. No p value is given.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: Reference-based categorization of AS and healthy PBMCs into 30 unique cell types ( Figure 1A ) revealed a significantly
+      lower abundance of CD4+ cytotoxic T cells and hematopoietic stem and progenitor cells (HSPCs) in AS subjects ( Figure
+      1B ).
+- claim_id: PMC9135966.c03
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control subjects
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9135966.e02
+  notes: NKG7 is one of three cytotoxicity genes the authors report overexpressed in AS NK cells, with GZMH and GZMB. Bonferroni-adjusted
+    p below 0.05 with an absolute average log2 fold change of at least 0.20; the per-feature value is shown only as a point
+    on the volcano plot. Ten AS patients against 29 healthy controls, with the test run over cells rather than over subjects.
+    The same sentence covers CD8 effector-memory T cells, entered separately as c06.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: CD8+ TEM cells and natural killer cells overexpressed genes linked with cytotoxicity, including GZMH, GZMB, and
+      NKG7.
+- claim_id: PMC9135966.c04
+  subject:
+    kind: rna
+    id: ENSG00000100453
+    label: GZMB
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control subjects
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9135966.e02
+  notes: Reported with GZMH and NKG7 as cytotoxicity genes overexpressed in AS NK cells. Bonferroni-adjusted p below 0.05
+    with an absolute average log2 fold change of at least 0.20; the per-feature value is shown only as a point on the volcano
+    plot. Ten AS patients against 29 healthy controls, with the test run over cells rather than over subjects.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: CD8+ TEM cells and natural killer cells overexpressed genes linked with cytotoxicity, including GZMH, GZMB, and
+      NKG7.
+- claim_id: PMC9135966.c05
+  subject:
+    kind: rna
+    id: ENSG00000163191
+    label: S100A11
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control subjects
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9135966.e02
+  notes: Reported as specific to NK cells, against CMC1, CCL4 and CCL4L2 in CD8 effector-memory T cells. Bonferroni-adjusted
+    p below 0.05 with an absolute average log2 fold change of at least 0.20; the per-feature value is shown only as a point
+    on the volcano plot. Ten AS patients against 29 healthy controls, with the test run over cells rather than over subjects.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: CD8+ TEM cells also overexpressed CMC1, CCL4, and CCL4L2 while natural killer cells overexpressed S100A11.
+- claim_id: PMC9135966.c06
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: increase
+  context_id: ctx_cd8tem
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control subjects
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9135966.e03
+  notes: The CD8 effector-memory arm of the same cytotoxicity-gene sentence as c03. Bonferroni-adjusted p below 0.05 with
+    an absolute average log2 fold change of at least 0.20; the per-feature value is shown only as a point on the volcano plot.
+    Ten AS patients against 29 healthy controls, with the test run over cells rather than over subjects.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: CD8+ TEM cells and natural killer cells overexpressed genes linked with cytotoxicity, including GZMH, GZMB, and
+      NKG7.
+- claim_id: PMC9135966.c07
+  subject:
+    kind: rna
+    id: ENSG00000100450
+    label: GZMH
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: increase
+  context_id: ctx_cd8tem
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control subjects
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9135966.e03
+  notes: Reported with GZMB and NKG7 for CD8 effector-memory T cells. Bonferroni-adjusted p below 0.05 with an absolute average
+    log2 fold change of at least 0.20; the per-feature value is shown only as a point on the volcano plot. Ten AS patients
+    against 29 healthy controls, with the test run over cells rather than over subjects.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: CD8+ TEM cells and natural killer cells overexpressed genes linked with cytotoxicity, including GZMH, GZMB, and
+      NKG7.
+- claim_id: PMC9135966.c08
+  subject:
+    kind: rna
+    id: ENSG00000169442
+    label: CD52
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control subjects
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9135966.e02
+  notes: CD52 was reported overexpressed in AS CD14+ monocytes, NK cells and CD4 effector-memory T cells; the NK arm is entered
+    here and the monocyte protein result at c12. Bonferroni-adjusted p below 0.05 with an absolute average log2 fold change
+    of at least 0.20; the per-feature value is shown only as a point on the volcano plot. Ten AS patients against 29 healthy
+    controls, with the test run over cells rather than over subjects.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: CD52 was overexpressed in AS CD14+ monocytes, natural killer cells, and CD4+ effector memory T (TEM) cells.
+- claim_id: PMC9135966.c09
+  subject:
+    kind: rna
+    id: ENSG00000169429
+    label: CXCL8
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: increase
+  context_id: ctx_cd14mono
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control subjects
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9135966.e04
+  notes: IL-8. The authors later tie CXCL8, with FOS and JUNB, to the IL-4 and IL-13 signalling pathways nominally enriched
+    in AS CD14+ monocytes, a pathway result that did not survive FDR correction and is therefore not entered as a claim. Bonferroni-adjusted
+    p below 0.05 with an absolute average log2 fold change of at least 0.20; the per-feature value is shown only as a point
+    on the volcano plot. Ten AS patients against 29 healthy controls, with the test run over cells rather than over subjects.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: We observed an upregulation of CXCL8 in AS CD14+ monocytes and an upregulation of TNFSF10 in CD16+ monocytes.
+- claim_id: PMC9135966.c10
+  subject:
+    kind: rna
+    id: ENSG00000168685
+    label: IL7R
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: decrease
+  context_id: ctx_mait
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control subjects
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9135966.e05
+  notes: 'The only one of the seven canonical AS inflammatory cytokine genes tested (TNF, IL1B, IL17A, IFNG, IL23A, IL7R,
+    IL17F) to differ in any cell type: all others were comparable between AS and healthy subjects. The authors note the same
+    direction in the surface protein data, entered at c17. Bonferroni-adjusted p below 0.05 with an absolute average log2
+    fold change of at least 0.20; the per-feature value is shown only as a point on the volcano plot. Ten AS patients against
+    29 healthy controls, with the test run over cells rather than over subjects.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: Comparison of inflammatory cytokines involved in AS, including TNF, IL1B, IL17A, IFNG, IL23A, IL7R, and IL17F,
+      revealed comparable expression between AS and healthy subjects for each annotated cell type except for mucosal-associated
+      invariant T (MAIT) cells, in which we observed a statistically significant decrease in IL7R expression in AS cells (
+      Supplementary Table 3 ) that was also reflected in cell surface expression of IL-7Rα protein in the ADT data ( Supplementary
+      Table 4 ).
+- claim_id: PMC9135966.c11
+  subject:
+    kind: protein
+    id: ENSG00000203747
+    label: FCGR3A
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control subjects
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9135966.e06
+  notes: CD16 on AS NK cells. This is the observation that prompted the de novo NK clustering, where CD16+ CD56dim NK cells
+    were overrepresented in AS (p = 0.006, supplementary) and a CD16-, CD38- and CD161-high NK subset was identified that
+    also carried NKG7 on the RNA level. Those subset results sit in supplementary figures and tables and are not entered as
+    claims. Antibody-derived tag panel of 258 cell surface proteins, Bonferroni-adjusted p below 0.05 and absolute average
+    difference of at least 0.20; the value is shown only as a point on the volcano plot. ADT data were available for 59,585
+    of the 98,884 cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: CD8+ TEM cells overexpressed PD-1, KIR2DL2/L3 and KIR2DL1/S1/S3/S5.
+- claim_id: PMC9135966.c12
+  subject:
+    kind: protein
+    id: ENSG00000134539
+    label: KLRD1
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: decrease
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control subjects
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9135966.e06
+  notes: CD94 protein, reported down in AS NK cells in the same sentence as the CD16 rise. The opposite direction to CD16
+    within one cell type is worth keeping visible. Antibody-derived tag panel of 258 cell surface proteins, Bonferroni-adjusted
+    p below 0.05 and absolute average difference of at least 0.20; the value is shown only as a point on the volcano plot.
+    ADT data were available for 59,585 of the 98,884 cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: Natural killer cells in AS overexpressed CD16 but underexpressed CD94 and NKG2D.
+- claim_id: PMC9135966.c13
+  subject:
+    kind: protein
+    id: ENSG00000213809
+    label: KLRK1
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: decrease
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control subjects
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9135966.e06
+  notes: NKG2D protein, down in AS NK cells alongside CD94. Antibody-derived tag panel of 258 cell surface proteins, Bonferroni-adjusted
+    p below 0.05 and absolute average difference of at least 0.20; the value is shown only as a point on the volcano plot.
+    ADT data were available for 59,585 of the 98,884 cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: Natural killer cells in AS overexpressed CD16 but underexpressed CD94 and NKG2D.
+- claim_id: PMC9135966.c14
+  subject:
+    kind: protein
+    id: ENSG00000188389
+    label: PDCD1
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: increase
+  context_id: ctx_cd8tem
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control subjects
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9135966.e07
+  notes: PD-1 on AS CD8 effector-memory T cells, reported with the inhibitory receptors KIR2DL2/L3 and KIR2DL1/S1/S3/S5, which
+    are not entered separately because the antibody clones cover several genes each. Antibody-derived tag panel of 258 cell
+    surface proteins, Bonferroni-adjusted p below 0.05 and absolute average difference of at least 0.20; the value is shown
+    only as a point on the volcano plot. ADT data were available for 59,585 of the 98,884 cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: CD8+ TEM cells overexpressed PD-1, KIR2DL2/L3 and KIR2DL1/S1/S3/S5.
+- claim_id: PMC9135966.c15
+  subject:
+    kind: protein
+    id: ENSG00000138185
+    label: ENTPD1
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: decrease
+  context_id: ctx_treg
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control subjects
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9135966.e08
+  notes: CD39 on AS regulatory T cells, the only Treg protein difference the authors report. Antibody-derived tag panel of
+    258 cell surface proteins, Bonferroni-adjusted p below 0.05 and absolute average difference of at least 0.20; the value
+    is shown only as a point on the volcano plot. ADT data were available for 59,585 of the 98,884 cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: Tregs in AS underexpressed CD39.
+- claim_id: PMC9135966.c16
+  subject:
+    kind: protein
+    id: ENSG00000169442
+    label: CD52
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: increase
+  context_id: ctx_cd14mono
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control subjects
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9135966.e09
+  notes: CD52 protein on AS CD14+ monocytes, matching the RNA result; CD16+ monocytes behaved the same way. Antibody-derived
+    tag panel of 258 cell surface proteins, Bonferroni-adjusted p below 0.05 and absolute average difference of at least 0.20;
+    the value is shown only as a point on the volcano plot. ADT data were available for 59,585 of the 98,884 cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: CD14+ monocytes and CD16+ monocytes in AS overexpressed CD52.
+- claim_id: PMC9135966.c17
+  subject:
+    kind: protein
+    id: ENSG00000168685
+    label: IL7R
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005306
+    label: ankylosing spondylitis
+  direction: decrease
+  context_id: ctx_mait
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control subjects
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9135966.e10
+  notes: IL-7R alpha protein on AS MAIT cells, the surface confirmation of the IL7R transcript result at c10; CD4 effector-memory
+    T cells showed the same direction. Antibody-derived tag panel of 258 cell surface proteins, Bonferroni-adjusted p below
+    0.05 and absolute average difference of at least 0.20; the value is shown only as a point on the volcano plot. ADT data
+    were available for 59,585 of the 98,884 cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: Both CD4+ TEM and MAIT cells in AS underexpressed IL7Rα.
+- claim_id: PMC9135966.m01
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: Random forest on 18 selected differentially expressed genes
+  task:
+    label: classify ankylosing spondylitis against healthy subjects
+  comparison_outcome: standalone
+  metrics:
+  - name: AUROC
+    higher_is_better: true
+    method_value: 0.97
+  significance: not_reported
+  evaluation_split: held_out_internal
+  context_id: ctx_pbmc
+  backed_by:
+  - PMC9135966.e11
+  is_authors_own_method: true
+  notes: Best three gene models were SVMRadial 0.87, random forest 0.97 and naive Bayes 1.00; the random-forest value is recorded
+    here. Features are per-subject mean normalised expression of cell-type-specific DE genes, selected by ensemble feature
+    selection over four algorithms. Feature selection was performed on the same 39 subjects that the models are evaluated
+    on, which the paper does not describe as nested, so an AUROC of 1.00 on 39 subjects should be read with that in mind.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4G
+    quote: For DE genes, the three best-performing models, SVMRadial, RF, and Naïve Bayes, achieved AUROCs of 0.87, 0.97,
+      and 1.00 ( Figure 4G ), respectively, while the corresponding best three for DE proteins, Naïve Bayes, RF, and avNNet,
+      achieved AUROCs of 0.96, 1.00, and 1.00 ( Figure 4H ).
+- claim_id: PMC9135966.m02
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: Naive Bayes on 18 selected differentially expressed proteins
+  task:
+    label: classify ankylosing spondylitis against healthy subjects
+  comparison_outcome: standalone
+  metrics:
+  - name: AUROC
+    higher_is_better: true
+    method_value: 0.96
+  significance: not_reported
+  evaluation_split: held_out_internal
+  context_id: ctx_pbmc
+  backed_by:
+  - PMC9135966.e11
+  is_authors_own_method: true
+  notes: Best three protein models were naive Bayes 0.96, random forest 1.00 and avNNet 1.00. Same caveat on feature selection
+    and sample size as m01.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4H
+    quote: For DE genes, the three best-performing models, SVMRadial, RF, and Naïve Bayes, achieved AUROCs of 0.87, 0.97,
+      and 1.00 ( Figure 4G ), respectively, while the corresponding best three for DE proteins, Naïve Bayes, RF, and avNNet,
+      achieved AUROCs of 0.96, 1.00, and 1.00 ( Figure 4H ).
+- claim_id: PMC9135966.m03
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: Random forest on 20 combined gene and protein features
+  task:
+    label: classify ankylosing spondylitis against healthy subjects
+  comparison_outcome: standalone
+  metrics:
+  - name: AUROC
+    higher_is_better: true
+    method_value: 1.0
+  significance: not_reported
+  evaluation_split: held_out_internal
+  context_id: ctx_pbmc
+  backed_by:
+  - PMC9135966.e11
+  is_authors_own_method: true
+  notes: The combined set of 15 DE genes and 5 DE proteins; random forest, naive Bayes and avNNet each classified every test
+    subject correctly, so AUROC 1.00. Accuracy across the nine classifiers ranged 0.80 to 0.96 for this set and kappa 0.61
+    to 0.88 across all models.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4I
+    quote: Finally, the best three models for the combined DE gene and DE protein set, RF, Naïve Bayes, and avNNet, classified
+      all test set subjects perfectly, achieving an AUROC of 1.00 ( Figure 4I ).

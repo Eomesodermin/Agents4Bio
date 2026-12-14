@@ -57,6 +57,7 @@ from a4b.models import LARGE_SHIFT_STATUS, LOW_N_STATUS
 from a4b.normaliser import check_unique_paper_ids, entry_version, read_entry, report, term_of
 from a4b.registry import Registry, find_repo_root, validate_prior_value
 from a4b.schema_v02 import qualified_id
+from a4b.yaml_bounds import strict_bounded_load
 from a4b.verification import (
     DEFAULT_VERIFICATION_STATUS,
     VERIFICATION_LABELS,
@@ -1110,15 +1111,15 @@ def compile_map(
 
     dataset_manifests: dict[str, dict[str, Any]] = {}
     for m_yaml in sorted(p for r in content_roots for p in (r / "datasets").rglob("manifest.yaml")):
-        mdoc = yaml.safe_load(m_yaml.read_text(encoding="utf-8"))
+        mdoc = strict_bounded_load(read_regular_file(m_yaml, label=m_yaml.name).decode("utf-8"))
         if isinstance(mdoc, dict) and mdoc.get("dataset_id"):
             dataset_manifests[str(mdoc["dataset_id"])] = mdoc
 
     for c_yaml in sorted(p for r in content_roots for p in (r / "datasets").rglob("contrasts/*.yaml")):
-        cdoc = yaml.safe_load(c_yaml.read_text(encoding="utf-8"))
+        cdoc = strict_bounded_load(read_regular_file(c_yaml, label=c_yaml.name).decode("utf-8"))
         local_manifest_path = c_yaml.parent.parent / "manifest.yaml"
         man = (
-            yaml.safe_load(local_manifest_path.read_text(encoding="utf-8"))
+            strict_bounded_load(read_regular_file(local_manifest_path, label=local_manifest_path.name).decode("utf-8"))
             if local_manifest_path.is_file()
             else dataset_manifests.get(str(cdoc["dataset_id"]))
         )

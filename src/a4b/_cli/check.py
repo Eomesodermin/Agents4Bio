@@ -1,4 +1,4 @@
-"""Paper checking and verification subcommands (`check-paper`, `sentence-locator`, `sentence-hash`, `ground-claims`, `make-verify`, `compare-blind`, `handback-summary`, `cut-paper`, `check-unit`, `check-units`)."""
+"""Paper checking and verification subcommands (`check-paper`, `sentence-locator`, `sentence-hash`, `ground-claims`, `make-verify`, `compare-blind`, `blind-pass`, `check-blind-pass`, `handback-summary`, `cut-paper`, `check-unit`, `check-units`)."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 
 from a4b import check_paper, paper_check_v02
-from a4b._cli._common import CommandSpec
+from a4b._cli._common import CommandSpec, _review_paper_dir
 from a4b.verify import generate_verification_pack
 
 
@@ -96,6 +96,125 @@ def _run_compare_blind(args: argparse.Namespace) -> int:
         return 1
     print(json.dumps(result, indent=2, default=str, allow_nan=False) if args.json else render_comparison(result))
     return 0
+
+
+def _add_blind_pass(sub: argparse._SubParsersAction) -> argparse.ArgumentParser:
+    p_bp = sub.add_parser(
+        "blind-pass",
+        help="Create or stage a blind second-pass audit record in blind_passes/<login>.yaml",
+    )
+    p_bp.add_argument("paper", help="Paper folder or PMCID")
+    p_bp.add_argument("--blind-author", required=True, help="GitHub login of the blind second-pass reader")
+    p_bp.add_argument("--blind-author-id", type=int, required=True, help="Numeric GitHub user ID of the blind reader")
+    p_bp.add_argument(
+        "--model",
+        required=True,
+        help="Model name (ask the person running you if your tool does not tell you; do not write 'undisclosed' or a guess)",
+    )
+    p_bp.add_argument("--agent", default=None, help="Optional agent harness name")
+    p_bp.add_argument(
+        "--from-claims",
+        type=Path,
+        default=None,
+        help="Optional candidate blind claims.yaml to package into blind_passes/<login>.yaml",
+    )
+    p_bp.add_argument("--contributor-id", type=int, default=None, help="Optional numeric GitHub ID of the paper author")
+    p_bp.add_argument("--papers-root", default="papers", help="folder holding paper entries (used when PAPER is a PMCID)")
+    p_bp.add_argument("--dry-run", action="store_true", help="Validate and compare without writing blind_passes/<login>.yaml")
+    p_bp.add_argument("--json", action="store_true", help="Print structured JSON output")
+    return p_bp
+
+
+def _run_blind_pass(args: argparse.Namespace) -> int:
+    from a4b.blind_pass import (
+        BlindPassError,
+        build_blind_pass_record,
+        compare_claim_sets,
+        load_claims_yaml,
+        render_comparison,
+        write_blind_pass_record,
+    )
+
+    pdir = _review_paper_dir(args.paper, args.papers_root)
+    try:
+        claims = load_claims_yaml(args.from_claims)["claims"] if args.from_claims is not None else []
+        doc = build_blind_pass_record(
+            pdir,
+            args.blind_author,
+            args.blind_author_id,
+            args.model,
+            claims,
+            agent=args.agent,
+            contributor_id=args.contributor_id,
+        )
+        primary_doc = load_claims_yaml(pdir / "claims.yaml")
+        comparison = compare_claim_sets(primary_doc, doc)
+        out_path = None if args.dry_run else write_blind_pass_record(pdir, doc, contributor_id=args.contributor_id)
+    except BlindPassError as exc:
+        print(f"blind-pass failed: {exc}", file=sys.stderr)
+        return 1
+
+    if args.json:
+        payload = {
+            "paper_id": doc["paper_id"],
+            "blind_author": doc["provenance"]["blind_author"],
+            "path": str(out_path) if out_path is not None else None,
+            "dry_run": bool(args.dry_run),
+            "claims_count": len(doc["claims"]),
+            "summary": comparison["summary"],
+        }
+        print(json.dumps(payload, indent=2, default=str, allow_nan=False))
+    elif out_path is not None:
+        print(out_path)
+    else:
+        print(render_comparison(comparison))
+    return 0
+
+
+def _add_check_blind_pass(sub: argparse._SubParsersAction) -> argparse.ArgumentParser:
+    p_cbp = sub.add_parser(
+        "check-blind-pass",
+        help="Validate a blind_passes/<login>.yaml file and compare it against primary claims; exits 1 on any problem",
+    )
+    p_cbp.add_argument("blind_pass_file", help="Blind pass file inside papers/<prefix>/<PMCID>/blind_passes/")
+    p_cbp.add_argument("--contributor-id", type=int, default=None, help="Optional numeric GitHub ID of the paper author")
+    p_cbp.add_argument("--json", action="store_true", help="Print structured JSON output")
+    return p_cbp
+
+
+def _run_check_blind_pass(args: argparse.Namespace) -> int:
+    from a4b.blind_pass import BlindPassError, check_blind_pass, compare_blind_pass_file, render_comparison
+
+    bpath = Path(args.blind_pass_file)
+    paper_dir = bpath.resolve().parent.parent
+    problems = check_blind_pass(paper_dir, bpath, contributor_id=args.contributor_id)
+    comparison = None
+    if not problems:
+        try:
+            comparison = compare_blind_pass_file(paper_dir, bpath, contributor_id=args.contributor_id)
+        except BlindPassError as exc:
+            problems = [str(exc)]
+    if args.json:
+        summary_only = {"summary": comparison["summary"]} if comparison is not None else None
+        print(
+            json.dumps(
+                {
+                    "result": "passed" if not problems else "refused",
+                    "errors": problems,
+                    "comparison": summary_only,
+                },
+                indent=2,
+                default=str,
+                allow_nan=False,
+            )
+        )
+    else:
+        for p in problems:
+            print(f"ERROR   {p}")
+        if not problems and comparison is not None:
+            print(render_comparison(comparison))
+        print("RESULT: passed" if not problems else f"RESULT: refused ({len(problems)} problem(s))")
+    return 1 if problems else 0
 
 
 def _add_handback_summary(sub: argparse._SubParsersAction) -> argparse.ArgumentParser:
@@ -344,6 +463,8 @@ COMMANDS: dict[str, CommandSpec] = {
     "compare-blind": (_add_compare_blind, _run_compare_blind),
     "handback-summary": (_add_handback_summary, _run_handback_summary),
     "ground-claims": (_add_ground_claims, _run_ground_claims),
+    "blind-pass": (_add_blind_pass, _run_blind_pass),
+    "check-blind-pass": (_add_check_blind_pass, _run_check_blind_pass),
     "cut-paper": (_add_cut_paper, _run_cut_paper),
     "check-unit": (_add_check_unit, _run_check_unit),
     "check-units": (_add_check_units, _run_check_units),

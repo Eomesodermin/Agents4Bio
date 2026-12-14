@@ -393,6 +393,8 @@ def _render_batch_sticky_comment(verdict: str, checked_sha: str, summary: dict[s
         footer_bits.append(f"status: {retry_status}")
     elif isinstance(worker_status, str) and worker_status in ("merge_conflict", "verification_failed", MERGE_STATUS_DUP):
         footer_bits.append(f"status: {worker_status}")
+    elif summary.get("merge_status") in (MERGE_STATUS_PARTIAL, MERGE_STATUS_ALREADY):
+        footer_bits.append(f"status: {summary['merge_status']}")
     footer = "_" + " · ".join(footer_bits) + "_"
     suffix_parts.append(footer)
 
@@ -488,12 +490,14 @@ def render_sticky_comment(verdict: str, pmcid: str, checked_sha: str, summary: d
     pr_number = summary.get("pr_number")
     pr_arg = str(pr_number) if isinstance(pr_number, int) and not isinstance(pr_number, bool) and pr_number > 0 else "<pr-number>"
 
+    target_id = pmcid or str(summary.get("dataset_id") or "")
+    target_label = target_id or "entry"
     if verdict == "merge" and summary.get("post_merge_failed"):
-        headline = f"**Merged, but post-merge check failed** (`{pmcid}`, `{checked_sha[:12]}`)."
+        headline = f"**Merged, but post-merge check failed** (`{target_label}`, `{checked_sha[:12]}`)."
     elif verdict == "merge" and merged:
-        headline = f"**Paper gate passed and merged** (`{pmcid}`, `{checked_sha[:12]}`)."
+        headline = f"**Paper gate passed and merged** (`{target_label}`, `{checked_sha[:12]}`)."
     elif verdict == "merge":
-        headline = f"**Paper gate passed** (`{pmcid}`, `{checked_sha[:12]}`)."
+        headline = f"**Paper gate passed** (`{target_label}`, `{checked_sha[:12]}`)."
     elif verdict == "suggest":
         if mode in ("new", "new_with_data"):
             headline = (
@@ -510,15 +514,15 @@ def render_sticky_comment(verdict: str, pmcid: str, checked_sha: str, summary: d
                 f"```text\na4b-approve {checked_sha}\n```"
             )
     elif verdict == "flag":
-        headline = f"**Needs owner review** (`{pmcid or 'paper entry'}`, `{checked_sha[:12]}`)."
+        headline = f"**Needs owner review** (`{target_id or 'paper entry'}`, `{checked_sha[:12]}`)."
     elif behind_main:
-        headline = f"**Branch behind main** (`{pmcid or 'pull request'}`, `{checked_sha[:12]}`)."
+        headline = f"**Branch behind main** (`{target_id or 'pull request'}`, `{checked_sha[:12]}`)."
     elif stale_checker or stale_base:
-        headline = f"**Paper gate stale against main** (`{pmcid or 'pull request'}`, `{checked_sha[:12]}`)."
+        headline = f"**Paper gate stale against main** (`{target_id or 'pull request'}`, `{checked_sha[:12]}`)."
     elif no_passed_verdict:
-        headline = f"**Paper gate re-check queued** (`{pmcid or 'pull request'}`, `{checked_sha[:12]}`)."
+        headline = f"**Paper gate re-check queued** (`{target_id or 'pull request'}`, `{checked_sha[:12]}`)."
     else:
-        headline = f"**Paper gate failed** (`{pmcid or 'pull request'}`, `{checked_sha[:12]}`)."
+        headline = f"**Paper gate failed** (`{target_id or 'pull request'}`, `{checked_sha[:12]}`)."
 
     prefix_parts = [STICKY_MARKER, headline]
     suffix_parts: list[str] = []
@@ -586,6 +590,8 @@ def render_sticky_comment(verdict: str, pmcid: str, checked_sha: str, summary: d
         footer_bits.append(f"status: {retry_status}")
     elif isinstance(worker_status, str) and worker_status in ("merge_conflict", "verification_failed", MERGE_STATUS_DUP):
         footer_bits.append(f"status: {worker_status}")
+    elif summary.get("merge_status") in (MERGE_STATUS_PARTIAL, MERGE_STATUS_ALREADY):
+        footer_bits.append(f"status: {summary['merge_status']}")
     footer = "_" + " · ".join(footer_bits) + "_"
     suffix_parts.append(footer)
 
@@ -792,13 +798,16 @@ def run_report(
     if verdict in ("merge", "partial_merge"):
         if merge_result == "success":
             summary["merged"] = True
-            if pages_dispatched == "false":
+            if merge_status in (MERGE_STATUS_PARTIAL, MERGE_STATUS_ALREADY):
+                summary["merge_status"] = merge_status
+            if pages_dispatched == "false" and merge_status != MERGE_STATUS_ALREADY:
                 summary["pages_dispatch_failed"] = True
         elif merge_result and merge_result != "skipped":
             if pr_is_merged or merge_status in (MERGE_STATUS_PARTIAL, MERGE_STATUS_ALREADY):
                 summary["merged"] = True
                 summary["post_merge_failed"] = True
                 if merge_status == MERGE_STATUS_DUP:
+                    summary["worker_status"] = MERGE_STATUS_DUP
                     safe_detail = _sanitize_merge_detail(merge_detail) if merge_detail else "see merge job log"
                     summary.setdefault("reasons", []).append(
                         f"pull request was merged, but main now holds a duplicate id ({safe_detail}); owner must resolve"
