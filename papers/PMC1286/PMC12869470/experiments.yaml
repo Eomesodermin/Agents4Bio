@@ -46,6 +46,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: YTS
+    id: CVCL_D324
   disease_state: null
 - context_id: ctx_gwas
   taxon: NCBITaxon:9606
