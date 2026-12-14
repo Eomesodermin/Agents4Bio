@@ -1,0 +1,495 @@
+schema_version: '0.4'
+paper_id: PMC13125575
+claims:
+- claim_id: PMC13125575.c01
+  subject:
+    kind: measured_outcome
+    label: percentage of CD3-CD49b+ NK cells in splenocytes
+  predicate: differs_between
+  object:
+    kind: other
+    label: BALB/c mouse spleen
+    description: Splenocytes isolated from the spleens of BALB/c mice.
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: C57BL/6NCrl mouse spleen
+  significance: asserted_without_test
+  magnitude: 11% vs. 4%
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1
+    quote: Concomitantly, the percentage of NK cells (gated as CD3−CD49b+) in splenocytes isolated from the spleens of BALB/c
+      strain was higher than that of C57BL/6NCrl strain (11% vs.
+- claim_id: PMC13125575.c02
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: 2'-3'-cGAMP
+      id: CHEBI:75947
+    dose:
+      value: 10
+      unit: uM
+    time:
+      value: 24
+      unit: hours
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: natural killer cell survival
+  direction: decrease
+  context_id: ctx1
+  comparison:
+    type: multi_level
+  significance: significant
+  reported_stats:
+    stars: 1
+  magnitude: over 90% mortality in both strains
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: We found that 24-hour incubation with cGAMP led to a decrease in NK cells survival (over 90% mortality in both
+      strains).
+- claim_id: PMC13125575.c03
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: Il15
+      id: ENSMUSG00000031712
+    dose:
+      value: 10
+      unit: ng/ml
+    time:
+      value: 24
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: natural killer cell survival
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: multi_level
+  significance: asserted_without_test
+  magnitude: almost 80% of survival
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: The best survival was exhibited by NK cells incubated with IL-15, both as a single activating cytokine and in combination
+      with IL-2 (almost 80% of survival).
+- claim_id: PMC13125575.c04
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: IL-12, IL-15 and IL-18 cytokine cocktail
+      description: Recombinant IL-12, IL-15 and IL-18 added together to the NK cell culture.
+    time:
+      value: 24
+      unit: hours
+  predicate: increases
+  object:
+    kind: protein
+    label: Cd69
+    id: ENSMUSG00000030156
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: multi_level
+  significance: significant
+  reported_stats:
+    stars: 4
+    read_from_figure: true
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  - e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Interestingly, regardless of mouse strain, CD69, an early activation marker, increased significantly when NK cells
+      were cultured in the presence of IL-12/IL-15/IL-18 cytokines.
+- claim_id: PMC13125575.c05
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: 2'-3'-cGAMP
+      id: CHEBI:75947
+    dose:
+      value: 10
+      unit: uM
+    time:
+      value: 24
+      unit: hours
+  predicate: decreases
+  object:
+    kind: protein
+    label: Klrk1
+    id: ENSMUSG00000030149
+  direction: decrease
+  context_id: ctx1
+  comparison:
+    type: multi_level
+  significance: significant
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  - e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: In both mouse strains, NKG2D levels varied depending on the culture conditions, with a significant decrease following
+      cGAMP and IL-12/IL-15/IL-18 incubation.
+- claim_id: PMC13125575.c06
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: IL-12, IL-15 and IL-18 cytokine cocktail
+      description: Recombinant IL-12, IL-15 and IL-18 added together to the NK cell culture.
+    time:
+      value: 24
+      unit: hours
+  predicate: decreases
+  object:
+    kind: protein
+    label: Klrk1
+    id: ENSMUSG00000030149
+  direction: decrease
+  context_id: ctx1
+  comparison:
+    type: multi_level
+  significance: significant
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  - e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: In both mouse strains, NKG2D levels varied depending on the culture conditions, with a significant decrease following
+      cGAMP and IL-12/IL-15/IL-18 incubation.
+- claim_id: PMC13125575.c07
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: IL-12, IL-15 and IL-18 cytokine cocktail
+      description: Recombinant IL-12, IL-15 and IL-18 added together to the NK cell culture.
+    time:
+      value: 24
+      unit: hours
+  predicate: increases
+  object:
+    kind: protein
+    label: Ncr1
+    id: ENSMUSG00000062524
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: multi_level
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: In BALB/c strain, NKp46 expression was at a similar level in all culture conditions, whereas C57BL/6NCrl strain,
+      the level of NKp46 was elevated following IL-12/IL-15/IL-18 incubation.
+- claim_id: PMC13125575.c08
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: Il15
+      id: ENSMUSG00000031712
+    dose:
+      value: 10
+      unit: ng/ml
+    time:
+      value: 24
+      unit: hours
+  predicate: increases
+  object:
+    kind: protein
+    label: Gzmb
+    id: ENSMUSG00000015437
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: multi_level
+  significance: significant
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: The highest production of GrB was observed following IL-15, IL-2/IL-15 and IL-15/cG activation in BALB/c mouse
+      strain and IL-12/IL-15 (in C57BL/6NCrl).
+- claim_id: PMC13125575.c09
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: IL-12, IL-15 and IL-18 cytokine cocktail
+      description: Recombinant IL-12, IL-15 and IL-18 added together to the NK cell culture.
+    time:
+      value: 24
+      unit: hours
+  predicate: increases
+  object:
+    kind: protein
+    label: Ifng
+    id: ENSMUSG00000055170
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: multi_level
+  significance: significant
+  magnitude: almost 2 x 10^4 pg/ml in BALB/c and 1 x 10^4 pg/ml in C57BL/6NCrl
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  - e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A, 3B
+    quote: In particular, we observed an immense production of INF-ɣ (reaching almost 2 × 104 pg/ml in BALB/c and 1 × 104
+      pg/ml in C57BL/6NCrl).
+- claim_id: PMC13125575.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: IL-12, IL-15 and IL-18 cytokine cocktail
+      description: Recombinant IL-12, IL-15 and IL-18 added together to the NK cell culture.
+    time:
+      value: 24
+      unit: hours
+  predicate: increases
+  object:
+    kind: protein
+    label: Ccl3
+    id: ENSMUSG00000000982
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: multi_level
+  significance: significant
+  magnitude: up to 1500 pg/ml
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  - e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A, 3B
+    quote: Other cytokines produced in large amounts after IL-12/IL-15/IL-18 activation were, in order of magnitude, CCL3
+      (up to 1500 pg/ml), CXCL10 (250 pg/ml in BALB/c; 170 pg/mL in C57BL/6NCrl), CXCL9 (app.
+- claim_id: PMC13125575.c11
+  subject:
+    kind: protein
+    label: Il10
+    id: ENSMUSG00000016529
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  direction: absent
+  context_id: ctx1
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  - e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: IL-10, IL-4, VEGF, and CCL2 were undetectable.
+  notes: IL-10, IL-4, VEGF and CCL2 were undetectable in the NK cell lysates.
+- claim_id: PMC13125575.c12
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: IL-12, IL-15 and IL-18 cytokine cocktail
+      description: Recombinant IL-12, IL-15 and IL-18 added together to the NK cell co-culture.
+    time:
+      value: 24
+      unit: hours
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: percentage of dead cancer cells in co-culture
+  direction: 'null'
+  context_id: ctx3
+  comparison:
+    type: multi_level
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e11
+  - e12
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A, 4B
+    quote: We did not observe statistically significant differences in the ability of NK cells to eliminate cancer cells between
+      groups activated with different cytokines, regardless of MHC I expression (Fig.
+  notes: No significant difference between any of the cytokine activation groups, in MHC I+ or MHC I- targets.
+- claim_id: PMC13125575.c13
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: IL-12, IL-15 and IL-18 cytokine cocktail
+      description: Recombinant IL-12, IL-15 and IL-18 added together to the NK cell co-culture.
+    time:
+      value: 24
+      unit: hours
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: B16-F10 melanoma cell proliferation rate
+  direction: decrease
+  context_id: ctx4
+  comparison:
+    type: multi_level
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e14
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: B16-F10 cells proliferated more slowly when incubated with NK cells in the presence of IL-12/IL-15/IL-18 and IL-15/cG
+      activating cytokines (Fig.
+- claim_id: PMC13125575.c14
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: IL-12, IL-15 and IL-18 cytokine cocktail
+      description: Recombinant IL-12, IL-15 and IL-18 added together to the NK cell co-culture.
+    time:
+      value: 24
+      unit: hours
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: 4T1 breast carcinoma cell confluence
+  direction: decrease
+  context_id: ctx3
+  comparison:
+    type: multi_level
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e15
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A, 5C
+    quote: In co-cultures with 4T1 breast carcinoma, we observed cytotoxic effect of NK cells activated with IL-2/IL-15, IL-12/IL-15,
+      and IL-12/IL-15/IL-18 cytokines.
+  notes: Cytotoxic effect also seen with IL-2/IL-15 and IL-12/IL-15 activation; lysis most visible with IL-12/IL-15 and IL-12/IL-15/IL-18.
+- claim_id: PMC13125575.c15
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: IL-12, IL-15 and IL-18 cytokine cocktail
+      description: Recombinant IL-12, IL-15 and IL-18 added together to the NK cell co-culture.
+    time:
+      value: 24
+      unit: hours
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: B16-F10 melanoma cell density in the well
+  direction: decrease
+  context_id: ctx4
+  comparison:
+    type: multi_level
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e16
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5B, 5C
+    quote: In co-cultures with B16-F10 melanoma, all conditions of NK cell activation affected the morphology of cancer cells
+      and reduced the density of tumor cells in the wells (Fig.
+  notes: All activation conditions reduced B16-F10 density; strongest effect after IL-12/IL-15 and IL-12/IL-15/IL-18.
