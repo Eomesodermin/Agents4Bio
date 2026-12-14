@@ -1,0 +1,462 @@
+schema_version: "0.4"
+paper_id: "PMC9520454"
+claims:
+- claim_id: PMC9520454.c01
+  subject:
+    kind: protein
+    id: ENSG00000135404
+    label: CD63
+  predicate: differs_between
+  object:
+    kind: other
+    label: NK-92 extracellular vesicles in density-gradient fraction 6
+    description: fraction 6 of an iodixanol density gradient (1.11 to 1.14 g/mL) of extracellular vesicles from IL-15 stimulated NK-92 conditioned medium
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: fractions 5 and 7 of the same gradient
+      description: the neighbouring density-gradient fractions 5 and 7 run on the same gradient
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9520454.e02
+  notes: Representative western blot of three independent experiments, loaded from equal volumes of culture supernatant; no densitometry or statistics are reported for this blot.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: Interestingly, the classical small EV marker CD63 was expressed mainly in fraction 6 of DG-UC EVs, while the EV marker CD81 was strongly detected in both fraction 5 and 6, suggesting existence of distinct vesicles in these two fractions ( Figure 1E ).
+- claim_id: PMC9520454.c02
+  subject:
+    kind: protein
+    id: ENSG00000110651
+    label: CD81
+  predicate: differs_between
+  object:
+    kind: other
+    label: NK-92 extracellular vesicles in density-gradient fractions 5 and 6
+    description: the two fractions of the iodixanol gradient with the highest particle concentration
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: fraction 7 of the same gradient
+      description: the denser neighbouring fraction, in which less of either tetraspanin was detected
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9520454.e02
+  notes: CD81 in both fractions 5 and 6 while CD63 was confined to fraction 6 is what the authors read as two distinct vesicle populations.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: Interestingly, the classical small EV marker CD63 was expressed mainly in fraction 6 of DG-UC EVs, while the EV marker CD81 was strongly detected in both fraction 5 and 6, suggesting existence of distinct vesicles in these two fractions ( Figure 1E ).
+- claim_id: PMC9520454.c03
+  subject:
+    kind: protein
+    id: ENSG00000100453
+    label: GZMB
+  predicate: differs_between
+  object:
+    kind: other
+    label: NK-92 extracellular vesicles in density-gradient fraction 6
+    description: fraction 6 of an iodixanol density gradient (1.11 to 1.14 g/mL) of extracellular vesicles from IL-15 stimulated NK-92 conditioned medium
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: fractions 5 and 7 of the same gradient
+      description: the neighbouring density-gradient fractions 5 and 7 run on the same gradient
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9520454.e02
+  notes: Perforin showed the same preference for fraction 6; FasL was found in fractions 6 and 7 on the volume-matched blot and enriched in fraction 6 when equal protein was loaded (Supplementary Figure 1).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: Testing for perforin, and granzyme B revealed preferential localization within fraction 6, while FasL was found in both fraction 6 and 7.
+- claim_id: PMC9520454.c04
+  subject:
+    kind: protein
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: other
+    label: NK-92 extracellular vesicles in density-gradient fraction 6
+    description: fraction 6 of an iodixanol density gradient (1.11 to 1.14 g/mL) of extracellular vesicles from IL-15 stimulated NK-92 conditioned medium
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: fractions 5 and 7 of the same gradient
+      description: the neighbouring density-gradient fractions 5 and 7 run on the same gradient
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9520454.e02
+  notes: NKG7 is the cytolytic granule marker the authors then used to pull down the cytolytic vesicle subset in Figure 4D.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: The granule marker NKG7 was mainly localized in fraction 6.
+- claim_id: PMC9520454.c05
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: NK-92 extracellular vesicles in density-gradient fraction 6
+      description: fraction 6 of an iodixanol density gradient (1.11 to 1.14 g/mL) of extracellular vesicles from IL-15 stimulated NK-92 conditioned medium
+    dose:
+      value: 20
+      unit: ug total EV protein
+    time:
+      value: 48
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: caspase 3/7 activity in HCT-116 spheroids
+  direction: increase
+  context_id: ctx_hct116
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: fractions 5 and 7 of the same gradient
+      description: the neighbouring density-gradient fractions 5 and 7 run on the same gradient
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9520454.e04
+  magnitude: apoptosis was already evident at 12 hours with fraction 6, whereas fractions 5 and 7 induced negligible apoptosis over 48 hours
+  notes: Live caspase 3/7 imaging of HCT-116 spheroids over 48 hours, 3 independent experiments with SEM; the panels carry no significance markers and the text reports no p value, although the methods state a Mann-Whitney test. Size-exclusion fraction 4 behaved the same way with delayed kinetics, and apoptosis in size-exclusion fractions 7 to 10 may come from soluble cytolytic protein.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A, Figure 2C
+    quote: Corroborating the Western blotting data of cytotoxic proteins, DG-UC EV fraction 6 and SEC EV fraction 4 uniquely induced apoptosis ( Figure 2A ).
+- claim_id: PMC9520454.c06
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: NK-92 extracellular vesicles in density-gradient fraction 6
+      description: fraction 6 of an iodixanol density gradient (1.11 to 1.14 g/mL) of extracellular vesicles from IL-15 stimulated NK-92 conditioned medium
+    dose:
+      value: 20
+      unit: ug total EV protein
+    time:
+      value: 48
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: caspase 3/7 activity in HCT-116 spheroids
+  direction: increase
+  context_id: ctx_hct116
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: bulk NK-92 extracellular vesicles
+      description: unfractionated ultracentrifugation pellet of NK-92 extracellular vesicles, same 20 ug protein input
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC9520454.e04
+  notes: The authors describe the gain over bulk EVs as slight and report no statistics for it; at equal protein input the fractionated vesicles are modestly above bulk in the panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: Finally, we compared the effect of equal input of bulk EVs with EVs derived from fraction 6 (DG-UC) or fraction 4 (SEC), and found that the fractionated EVs were slightly more effective at inducing spheroid apoptosis compared to bulk EVs ( Figure 2D ).
+- claim_id: PMC9520454.c07
+  subject:
+    kind: gene_set
+    label: published extracellular vesicle marker panel
+    defined_as: a reference set of extracellular vesicle marker proteins from a broad panel of human cell lines, matched against the proteomic dataset
+  predicate: differs_between
+  object:
+    kind: other
+    label: NK-92 extracellular vesicles in density-gradient fractions 5 and 6
+    description: the two lighter fractions of the iodixanol gradient
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: size-exclusion chromatography fractions 3 to 5
+      description: fractions of the same EV pellet separated by size-exclusion chromatography instead
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9520454.e05
+  notes: Log2 mean intensities from three biological replicates; the density gradient concentrates the markers while size-exclusion spreads them across fractions, which is the authors case for preferring the gradient.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3E
+    quote: We matched a recently published EV marker set based on a broad panel of human cell lines (31) against our own dataset, and observed broad distribution of the reported EV markers across the three SEC fractions, while the majority of markers were mainly identified in DG-UC fractions 5 and 6 ( Figure 3E ).
+- claim_id: PMC9520454.c08
+  subject:
+    kind: gene_set
+    label: proteins identified in density-gradient fraction 7
+    defined_as: the set of proteins detected by label-free quantitative mass spectrometry in density-gradient fraction 7 of NK-92 extracellular vesicles
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0008152
+    label: metabolic process
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: density-gradient fractions 5 and 6
+      description: the lighter gradient fractions, whose proteins skewed instead to signal transduction and cell communication
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9520454.e05
+  notes: FunRich biological-process assignment of the identified proteins, reported as percentage enrichment without a test. Set membership from the annotation, not a measurement of pathway activity.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3F
+    quote: Biological process analysis via FunRich revealed that proteins identified within DG-UC fraction 5 and 6 are mainly involved in signal transduction and cell communication, while there was a skewing towards proteins involved in metabolism for DG-UC fraction 7 ( Figure 3F ).
+- claim_id: PMC9520454.c09
+  subject:
+    kind: gene_set
+    label: mitochondrial, endoplasmic reticulum and autophagosome proteins
+    defined_as: proteins annotated to mitochondrion, endoplasmic reticulum or autophagosome in the UniProt subcellular localization database
+  predicate: differs_between
+  object:
+    kind: other
+    label: NK-92 extracellular vesicles in density-gradient fraction 6
+    description: fraction 6 of an iodixanol density gradient (1.11 to 1.14 g/mL) of extracellular vesicles from IL-15 stimulated NK-92 conditioned medium
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: fractions 5 and 7 of the same gradient
+      description: the neighbouring density-gradient fractions 5 and 7 run on the same gradient
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9520454.e06
+  notes: Log2 mean intensities of three biological replicates; lysosomal proteins instead split between fractions 5 and 6. This intracellular-organelle signature is why the authors call fraction 6 internally derived.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: It was clear from this analysis that mitochondrial, ER and autophagosome proteins predominantly segregated into DG-UC fraction 6 ( Figure 4B ), while lysosomal proteins were identified in a partially non-overlapping manner in DG-UC fraction 5 and 6.
+- claim_id: PMC9520454.c10
+  subject:
+    kind: gene_set
+    label: cytolytic granule proteins
+    defined_as: proteins annotated to the cytolytic granule in the UniProt subcellular localization database
+  predicate: differs_between
+  object:
+    kind: other
+    label: NK-92 extracellular vesicles in density-gradient fraction 6
+    description: fraction 6 of an iodixanol density gradient (1.11 to 1.14 g/mL) of extracellular vesicles from IL-15 stimulated NK-92 conditioned medium
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: fractions 5 and 7 of the same gradient
+      description: the neighbouring density-gradient fractions 5 and 7 run on the same gradient
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9520454.e06
+  notes: Some overlap with fraction 7 is reported; in the size-exclusion fractions the same proteins were spread out, with granzymes A and B mainly in fraction 4.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: Importantly, cytolytic proteins were highly enriched in DG-UC fraction 6, where the main apoptotic function is observed, but with some overlap with DG-UC fraction 7 ( Figure 4C ).
+- claim_id: PMC9520454.c11
+  subject:
+    kind: protein
+    id: ENSG00000100453
+    label: GZMB
+  predicate: differs_between
+  object:
+    kind: other
+    label: NKG7-positive extracellular vesicles from fraction 6
+    description: vesicles captured in the third round of sequential immunoprecipitation of density-gradient fraction 6, after CD81 and then CD63 capture
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: CD81 and CD63 immunoprecipitates of the same fraction
+      description: the earlier CD81 and CD63 pulldowns from the same sequential immunoprecipitation of fraction 6
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9520454.e07
+  notes: FasL tracked with granzyme B into the NKG7 pulldown. Representative blot; the sequential design means the NKG7 capture sees only vesicles left after CD81 and CD63 capture, so this shows where the bulk of vesicular granzyme B sits rather than quantifying it.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: Importantly, granzyme B and FasL were mainly localized to NKG7+ vesicles pulled down from fraction 6 ( Figure 4D ).
+- claim_id: PMC9520454.c12
+  subject:
+    kind: protein
+    id: ENSG00000105374
+    label: NKG7
+  predicate: component_of
+  object:
+    kind: other
+    label: CD63-positive NK-92 extracellular vesicles
+    description: vesicles captured in the CD63 round of the sequential immunoprecipitation of density-gradient fractions 5 to 7
+  direction: present
+  context_id: ctx_nk92
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9520454.e07
+  notes: NKG7 appeared in both the CD63 and the subsequent NKG7 pulldown, which the authors read as CD63/NKG7 double-positive vesicles alongside NKG7 single-positive ones.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: NKG7 was detected both in CD63 and NKG7 pulldowns, indicating the presence of CD63/NKG7 double positive vesicles.
+- claim_id: PMC9520454.c13
+  subject:
+    kind: protein
+    id: ENSG00000180644
+    label: PRF1
+  predicate: differs_between
+  object:
+    kind: other
+    label: primary NK extracellular vesicles in density-gradient fraction 6
+    description: fraction 6 of an iodixanol density gradient of extracellular vesicles from primary human NK cells cultured with IL-12, IL-15 and IL-18
+  direction: increase
+  context_id: ctx_primary
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: fractions 5 and 7 of the primary NK gradient
+      description: the neighbouring density-gradient fractions from the same primary NK cell preparation
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9520454.e09
+  notes: Granzyme B and CD63 followed perforin into fraction 6 and CD81 was again split between fractions 5 and 6, matching the NK-92 pattern. Representative blot of three independent experiments.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5C
+    quote: Importantly, perforin, granzyme B and CD63 were enriched in fraction 6 as observed for NK-92 EVs, while CD81 again was equally distributed between fractions 5 and 6 ( Figure 5C ).
+- claim_id: PMC9520454.c14
+  subject:
+    kind: gene_set
+    label: cytolytic granule proteins
+    defined_as: proteins annotated to the cytolytic granule in the UniProt subcellular localization database
+  predicate: differs_between
+  object:
+    kind: other
+    label: primary NK extracellular vesicles in density-gradient fraction 6
+    description: fraction 6 of an iodixanol density gradient of extracellular vesicles from primary human NK cells cultured with IL-12, IL-15 and IL-18
+  direction: increase
+  context_id: ctx_primary
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: fractions 5 and 7 of the primary NK gradient
+      description: the neighbouring density-gradient fractions from the same primary NK cell preparations
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9520454.e10
+  notes: Label-free proteomics of fractions 5 to 7 from three donors, with some overlap into fraction 5. The primary-cell fractions separated less cleanly than NK-92 by PCA and Venn diagram.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5I
+    quote: Cytotoxic proteins were enriched in fraction 6 with some overlap with fraction 5 ( Figure 5I ), while the majority of NK cell receptors and adaptor proteins were enriched in fraction 5 ( Figure 5J ).
+- claim_id: PMC9520454.c15
+  subject:
+    kind: gene_set
+    label: NK cell receptors and adaptor proteins
+    defined_as: the panel of NK cell surface receptors and their adaptor proteins plotted from the primary NK extracellular vesicle proteomes
+  predicate: differs_between
+  object:
+    kind: other
+    label: primary NK extracellular vesicles in density-gradient fraction 5
+    description: the lightest of the three profiled fractions from primary NK cell extracellular vesicles
+  direction: increase
+  context_id: ctx_primary
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: fractions 6 and 7 of the primary NK gradient
+      description: the denser neighbouring fractions from the same primary NK cell preparations
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9520454.e10
+  notes: Receptors and adaptors separate from the cytolytic proteins, which sat in fraction 6, so the two vesicle subsets carry different cargo.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5J
+    quote: Cytotoxic proteins were enriched in fraction 6 with some overlap with fraction 5 ( Figure 5I ), while the majority of NK cell receptors and adaptor proteins were enriched in fraction 5 ( Figure 5J ).
