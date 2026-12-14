@@ -334,6 +334,7 @@ claims:
   object:
     kind: measured_outcome
     label: Overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: rbb_1_metabric
   claim_type: quantitative_result
@@ -366,6 +367,7 @@ claims:
   object:
     kind: measured_outcome
     label: Overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: rbb_1_tcga
   claim_type: quantitative_result
@@ -465,6 +467,7 @@ claims:
   object:
     kind: measured_outcome
     label: Overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: rbb_1_er
   claim_type: quantitative_result
@@ -499,6 +502,7 @@ claims:
   object:
     kind: measured_outcome
     label: Overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: rbb_1_her2
   claim_type: quantitative_result
@@ -533,6 +537,7 @@ claims:
   object:
     kind: measured_outcome
     label: Overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: rbb_1_tnbc
   claim_type: quantitative_result

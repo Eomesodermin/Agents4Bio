@@ -20,7 +20,7 @@ experiments:
     context_id: ctx_nk_hd
     variable:
       action: treatment
-      entity: {kind: chemical, label: cannabidiol}
+      entity: {kind: chemical, label: cannabidiol, id: CHEBI:69478}
       detail: 1 to 100 micromolar cannabidiol for up to 48 h, against a vehicle control
       delivery: {mode: in_culture}
     reported_n: 4
@@ -33,7 +33,7 @@ experiments:
     context_id: ctx_nk_hd
     variable:
       action: treatment
-      entity: {kind: chemical, label: cannabidiol}
+      entity: {kind: chemical, label: cannabidiol, id: CHEBI:69478}
       detail: 1 to 100 micromolar cannabidiol for up to 48 h, against a vehicle control
       delivery: {mode: in_culture}
     reported_n: 4
@@ -46,7 +46,7 @@ experiments:
     context_id: ctx_nk_hd
     variable:
       action: treatment
-      entity: {kind: chemical, label: cannabidiol}
+      entity: {kind: chemical, label: cannabidiol, id: CHEBI:69478}
       detail: 0 to 100 micromolar cannabidiol for 24 h, annexin V and propidium iodide staining
       delivery: {mode: in_culture}
     reported_n: 3
@@ -85,7 +85,7 @@ experiments:
     context_id: ctx_nk_hd
     variable:
       action: treatment
-      entity: {kind: chemical, label: cannabidiol}
+      entity: {kind: chemical, label: cannabidiol, id: CHEBI:69478}
       detail: 5 to 60 micromolar cannabidiol added during a time-series recording, with or without cyclosporine A
       delivery: {mode: in_culture}
     reported_n: 3
@@ -98,7 +98,7 @@ experiments:
     context_id: ctx_nk_hd
     variable:
       action: treatment
-      entity: {kind: chemical, label: cannabidiol}
+      entity: {kind: chemical, label: cannabidiol, id: CHEBI:69478}
       detail: 5 to 60 micromolar cannabidiol for 24 h, with or without cyclosporine A
       delivery: {mode: in_culture}
     reported_n: 3
@@ -111,7 +111,7 @@ experiments:
     context_id: ctx_nk_hd
     variable:
       action: treatment
-      entity: {kind: chemical, label: cannabidiol}
+      entity: {kind: chemical, label: cannabidiol, id: CHEBI:69478}
       detail: NK cells pretreated for 24 h with 0.5 to 25 micromolar cannabidiol, washed, then co-cultured with Jurkat cells for 4 h
       delivery: {mode: in_culture}
     reported_n: 11
@@ -124,7 +124,7 @@ experiments:
     context_id: ctx_nk_hd
     variable:
       action: treatment
-      entity: {kind: chemical, label: cannabidiol}
+      entity: {kind: chemical, label: cannabidiol, id: CHEBI:69478}
       detail: NK cells pretreated for 24 h with 0.5 to 25 micromolar cannabidiol, washed, then co-cultured with Jurkat target cells for 24 h
       delivery: {mode: in_culture}
     reported_n: 5

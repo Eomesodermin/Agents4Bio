@@ -133,6 +133,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type: []
   model_system: animal_in_vivo
   sex: not_reported
@@ -146,6 +147,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type: []
   model_system: animal_in_vivo
   sex: not_reported
@@ -159,6 +161,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type:
   - kind: cell_type
     label: CD4+ T cell
@@ -173,6 +176,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type:
   - kind: cell_type
     label: CD4+ T cell
@@ -192,12 +196,14 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293T
+    id: CVCL_0063
 - context_id: ctx_06
   model_id: m_02
   taxon: NCBITaxon:10090
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type: []
   model_system: animal_in_vivo
   sex: not_reported
@@ -211,6 +217,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type: []
   model_system: animal_in_vivo
   sex: not_reported
@@ -224,6 +231,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type: []
   model_system: animal_in_vivo
   sex: not_reported
@@ -237,6 +245,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type: []
   model_system: animal_in_vivo
   sex: not_reported
@@ -250,6 +259,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type: []
   model_system: animal_in_vivo
   sex: not_reported
@@ -263,6 +273,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type: []
   model_system: animal_in_vivo
   sex: not_reported
@@ -276,6 +287,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type: []
   model_system: animal_in_vivo
   sex: not_reported
@@ -289,6 +301,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type: []
   model_system: animal_in_vivo
   sex: not_reported
@@ -301,6 +314,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type:
   - kind: cell_type
     label: hepatocyte
@@ -313,6 +327,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type:
   - kind: cell_type
     label: CD4+ T cell
@@ -325,6 +340,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type:
   - kind: cell_type
     label: CD4+ T cell
@@ -336,6 +352,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type:
   - kind: cell_type
     label: NK cell
@@ -347,6 +364,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type:
   - kind: cell_type
     label: NK cell and hepatocyte co-culture
@@ -359,6 +377,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type: []
   model_system: animal_in_vivo
   sex: not_reported
@@ -372,6 +391,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type: []
   model_system: animal_in_vivo
   sex: not_reported
@@ -384,6 +404,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type: []
   model_system: animal_in_vivo
   sex: not_reported
@@ -408,6 +429,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: lymph node
+    id: UBERON:0000029
   cell_type:
   - kind: cell_type
     label: CD4+ T cell
@@ -420,6 +442,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: lymph node
+    id: UBERON:0000029
   cell_type:
   - kind: cell_type
     label: CD4+ T cell

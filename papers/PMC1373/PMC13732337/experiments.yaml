@@ -1,0 +1,270 @@
+schema_version: "0.4"
+paper_id: PMC13732337
+models:
+- model_id: m_shcxcl9
+  taxon: NCBITaxon:9606
+  perturbations:
+  - action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000138755
+      label: CXCL9
+    detail: short hairpin RNA CXCL9-shRNA2 delivered to A498 and Caki-2 cells
+  delivery:
+    mode: in_culture
+  models_disease: []
+contexts:
+- context_id: ctx_tissue
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002113
+    label: kidney
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005005
+    label: clear cell renal carcinoma
+- context_id: ctx_tcga
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002113
+    label: kidney
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005005
+    label: clear cell renal carcinoma
+- context_id: ctx_lines
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state:
+    kind: disease
+    id: MONDO:0005005
+    label: clear cell renal carcinoma
+- context_id: ctx_lines_sh
+  taxon: NCBITaxon:9606
+  model_id: m_shcxcl9
+  anatomy: []
+  cell_type: []
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state:
+    kind: disease
+    id: MONDO:0005005
+    label: clear cell renal carcinoma
+- context_id: ctx_xeno
+  taxon: NCBITaxon:9606
+  host_taxon: NCBITaxon:10090
+  model_id: m_shcxcl9
+  anatomy: []
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0005005
+    label: clear cell renal carcinoma
+experiments:
+- experiment_id: PMC13732337.e01
+  locator: Fig. 1B, Fig. 1C, Fig. 1D, Fig. 1E, Fig. 1F
+  assay: UNRESOLVED:quantitative reverse transcription PCR
+  design: case_control
+  context_id: ctx_tissue
+  reported_n: 20
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13732337.e02
+  locator: Fig. 1I, Fig. 1J, Fig. 1K
+  assay: UNRESOLVED:survival and drug sensitivity analysis of public expression data
+  design: retrospective_cohort
+  context_id: ctx_tcga
+  reported_n: not reported
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: TCGA-KIRC
+  datasets:
+  - use: reused
+    described_as: TCGA-KIRC clear cell renal cell carcinoma transcriptome and clinical data
+    source_kind: consortium
+    locatable: false
+- experiment_id: PMC13732337.e03
+  locator: Fig. 2C, Fig. 2D, Fig. 2E, Fig. 2F, Fig. 2G, Fig. 2H
+  assay: UNRESOLVED:cell proliferation, apoptosis, colony, migration and invasion assays
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000138755
+      label: CXCL9
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13732337.e04
+  locator: Fig. 2I
+  assay: UNRESOLVED:endothelial tube formation assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000138755
+      label: CXCL9
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13732337.e05
+  locator: Fig. 2J
+  assay: OBI:0001977
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000138755
+      label: CXCL9
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13732337.e06
+  locator: Fig. 3A, Fig. 3B, Fig. 3C, Fig. 3D
+  assay: UNRESOLVED:western blot and quantitative reverse transcription PCR
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000138755
+      label: CXCL9
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13732337.e07
+  locator: Fig. 4A, Fig. 4B, Fig. 4C, Fig. 4D, Fig. 4E
+  assay: UNRESOLVED:rescue assays of proliferation, apoptosis and migration
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines_sh
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000186810
+      label: CXCR3
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13732337.e08
+  locator: Fig. 4A, Fig. 4B, Fig. 4C
+  assay: UNRESOLVED:rescue assays of proliferation, apoptosis and migration
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines_sh
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:3907
+      label: coumermycin A1
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13732337.e09
+  locator: Fig. 5A, Fig. 5B, Fig. 5C, Fig. 5D, Fig. 5E
+  assay: EFO:0008896
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000138755
+      label: CXCL9
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13732337.e10
+  locator: Fig. 5F, Fig. 5G, Fig. 5H, Fig. 5I, Fig. 5J, Fig. 5K, Fig. 5L, Fig. 5M
+  assay: UNRESOLVED:untargeted metabolomic profiling
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000138755
+      label: CXCL9
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13732337.e11
+  locator: Fig. 6A, Fig. 6B, Fig. 6C, Fig. 6D, Fig. 6E, Fig. 6F, Fig. 6G
+  assay: UNRESOLVED:subcutaneous xenograft tumour growth with immunohistochemistry
+  design: controlled_laboratory_experiment
+  context_id: ctx_xeno
+  reported_n: 3
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13732337.e12
+  locator: Fig. 7A, Fig. 7B, Fig. 7C, Fig. 8A, Fig. 8B
+  assay: UNRESOLVED:western blot and quantitative reverse transcription PCR
+  design: controlled_laboratory_experiment
+  context_id: ctx_xeno
+  reported_n: 3
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

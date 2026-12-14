@@ -46,6 +46,7 @@ claims:
   object:
     kind: cellular_component
     label: lipid droplet
+    id: GO:0005811
   direction: increase
   context_id: ctx1
   claim_type: quantitative_result
@@ -172,6 +173,7 @@ claims:
   object:
     kind: cellular_component
     label: lipid droplet
+    id: GO:0005811
   direction: decrease
   context_id: ctx1
   claim_type: quantitative_result
@@ -215,6 +217,7 @@ claims:
   object:
     kind: cellular_component
     label: lipid droplet
+    id: GO:0005811
   direction: decrease
   context_id: ctx1
   claim_type: quantitative_result
@@ -395,6 +398,7 @@ claims:
   object:
     kind: cellular_component
     label: lipid droplet
+    id: GO:0005811
   direction: increase
   context_id: ctx1
   claim_type: quantitative_result
@@ -512,6 +516,7 @@ claims:
   object:
     kind: cellular_component
     label: lipid droplet
+    id: GO:0005811
   direction: increase
   context_id: ctx2
   claim_type: qualitative_result
@@ -964,6 +969,7 @@ claims:
   object:
     kind: cellular_component
     label: lipid droplet
+    id: GO:0005811
   direction: decrease
   context_id: ctx1
   claim_type: quantitative_result
@@ -1084,6 +1090,7 @@ claims:
   object:
     kind: cellular_component
     label: lipid droplet
+    id: GO:0005811
   direction: increase
   context_id: ctx1
   claim_type: quantitative_result
@@ -1211,6 +1218,7 @@ claims:
   object:
     kind: protein
     label: AMPK
+    id: FPLX:AMPK
   direction: increase
   context_id: ctx1
   claim_type: quantitative_result
@@ -1246,6 +1254,7 @@ claims:
   object:
     kind: protein
     label: AMPK
+    id: FPLX:AMPK
     form:
       modifications:
       - type: phosphorylation
@@ -1428,6 +1437,7 @@ claims:
   object:
     kind: cellular_component
     label: lipid droplet
+    id: GO:0005811
   direction: decrease
   context_id: ctx1
   claim_type: quantitative_result

@@ -36,6 +36,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293
+    id: CVCL_0045
 - context_id: ctx_insilico
   taxon: NCBITaxon:9606
   anatomy: []
@@ -56,6 +57,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HMC-1
+    id: CVCL_0003
 - context_id: ctx_lad2
   taxon: NCBITaxon:9606
   anatomy: []

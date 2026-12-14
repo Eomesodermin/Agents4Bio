@@ -38,7 +38,7 @@ The data are structured, not pre-formatted: lists and numbers, with each raw cod
 row carries `layer` (`open_core`, or `share_alike` in a share-alike build) and `layer_label`, so a renderer can check it
 again. Genes carry their sources as `{source, source_name, layer, licence, score}` and their linked claims with link
 grade and status; claims carry the sentence, claim type, asserted strength, author certainty, qualifiers and locator,
-and either `quote` (only when the paper's licence is CC BY or CC0) or `quote_withheld` saying why; regulation rows
+and either `quote` (only when the paper's `access_status` is `open_access_reuse`, its licence is CC BY or CC0, and it is not withheld, retracted, or disputed) or `quote_withheld` saying why; regulation rows
 carry their qualifiers; tissues and cell types keep "affected", "modelled in" and "studied, no effect found" apart
 (the disease view does not yet record "modelled in", so that list is empty and says so); drugs carry each target and
 each disease link with its source, layer and trial stages; the map carries the nodes and edges of the column diagram
@@ -64,9 +64,13 @@ are left out and listed with the reason.
 
 The export also writes `points.json` (`site.contributor_points`, described by `$defs/contributorPoints` in
 `src/a4b/site_export.schema.json`) and names it in `index.json`. It holds one row per `provenance.contributor` across
-format 0.4 (and upgraded 0.2/0.3) entries under `papers/`, with papers entered, scored finding claims entered, and points computed from `site.POINT_WEIGHTS`
-and `site.MAX_CLAIM_POINTS_PER_PAPER` (`10` points per paper plus `1` point per claim, capped at `100` claim points per
-paper, while `claims` keeps total claims entered), sorted by points descending then contributor name, plus
+format 0.4 (and upgraded 0.2/0.3) entries under `papers/`, with papers entered, full-coverage papers, scored finding claims entered, and points computed from `site.POINT_WEIGHTS`
+and `site.CLAIM_POINTS_DIVISOR` (`5` base points per paper plus `5` bonus points when trusted completeness verifies full
+main figure/table coverage, plus `1` point per `20` accepted claims across all of a contributor's papers, uncapped, while
+`claims` keeps total scored claims entered; `15` points per valid Stage-1 `data.yaml` backing at least one scored claim; `30` points per Route B+C
+dataset spec; `5` points per valid claim review, or `0` on a missed planted check; `10` points per independent
+sample-sheet audit; and `1` point per mechanical Stage-1 data rerun receipt as compute credit), sorted by points
+descending then contributor name, plus
 `counts.entries_left_out` for entries under `papers/` that are not in format 0.4/0.3/0.2 (shown in one sentence under the table
 when non-zero).
 Contributor names are compared without case (`casefold`), showing the spelling of the first entry in sorted paper order,
@@ -120,8 +124,8 @@ for this disease yet, so the column says so, and the export has no `effect` fiel
 
 A claim is shown as a sentence built from its fields, with its qualifiers, a "not yet verified" mark, its claim type,
 asserted strength and author certainty. An interpretation, hypothesis or speculation is introduced as such, and a
-predicate that disagrees with its recorded direction is marked. The quote is shown only when the paper's licence is
-CC BY or CC0; otherwise the page gives where the claim is in the paper. Internal values reach the reader only through
+predicate that disagrees with its recorded direction is marked. The quote is shown only when the paper's `access_status` is `open_access_reuse`, its licence is
+CC BY or CC0, and the claim is not withheld, retracted, or disputed; otherwise the page gives where the claim is in the paper. Internal values reach the reader only through
 the plain-language tables in `site.py`; a value with no entry stops the build.
 
 ## Demo entries
@@ -179,7 +183,7 @@ via pull request by `.github/workflows/refresh_ot_slice.yml`, with no live Open 
 `web/build.py` writes a `.a4b_site_build` marker file into `--out-dir` and refuses to overwrite any non-empty directory
 lacking that marker, re-validates `index.json`, every `<disease>.json`, optional `claims_map.json`, and optional
 `points.json` against the export schemas and `src/a4b/open_targets_sources.tsv`, strips any verbatim `quote` fields from
-real paper entries before rendering, renders contributor points on `points/index.html` (linked from `People` in the
+real disease-page paper entries before rendering, enforces the shared open-access quote rule across `claims_map.json`, `/map/`, and `/concepts/<slug>/` (verbatim quotes appear only for non-withheld, non-retracted, non-disputed `open_access_reuse` claims with CC BY or CC0 licences, while `free_to_read_no_reuse`, `closed_access`, and withheld claims stay strictly quote-free), renders contributor points on `points/index.html` (linked from `People` in the
 navigation) and in the `#contributors` section on `Home` (showing a plain notice instead of an empty table when no
 format 0.4 entries exist), shows `Not available yet` wherever `a4b export-site-data` does not yet carry a count, check
 verdict, or open queue, keeps sign-in gated behind `enable_alpha_service=False` until the alpha submit service is live,

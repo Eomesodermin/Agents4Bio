@@ -87,6 +87,7 @@ claims:
   object:
     kind: cellular_component
     label: chloroplast
+    id: GO:0009507
   direction: present
   context_id: ctx3
   claim_type: qualitative_result

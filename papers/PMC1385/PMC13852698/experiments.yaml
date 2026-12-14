@@ -144,6 +144,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: TMD8
+    id: CVCL_A442
   disease_state:
     kind: disease
     label: diffuse large B-cell lymphoma

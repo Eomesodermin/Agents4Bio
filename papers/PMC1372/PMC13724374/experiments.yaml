@@ -551,7 +551,7 @@ experiments:
       mode: in_culture
 - experiment_id: npas_mid_G33.e033
   locator: Figure 3G
-  assay: UNRESOLVED:Triglyceride assay
+  assay: OBI:2100029
   design: controlled_laboratory_experiment
   context_id: npas_mid_h9c2
   reported_n: not_reported
@@ -738,7 +738,7 @@ experiments:
       mode: in_culture
 - experiment_id: npas_mid_G33.e044
   locator: Figure 4G
-  assay: UNRESOLVED:Triglyceride assay
+  assay: OBI:2100029
   design: controlled_laboratory_experiment
   context_id: npas_mid_h9c2
   reported_n: not_reported
@@ -1299,7 +1299,7 @@ experiments:
       mode: not_stated
 - experiment_id: npas_late_G33.e077
   locator: Figure 6J
-  assay: UNRESOLVED:Glucose tolerance test
+  assay: OBI:0000721
   design: controlled_laboratory_experiment
   context_id: npas_late_mouse_wt
   reported_n: 6
@@ -1452,7 +1452,7 @@ experiments:
       mode: not_stated
 - experiment_id: npas_late_G33.e086
   locator: Figure 6J
-  assay: UNRESOLVED:Glucose tolerance test
+  assay: OBI:0000721
   design: controlled_laboratory_experiment
   context_id: npas_late_mouse_cko
   reported_n: 6

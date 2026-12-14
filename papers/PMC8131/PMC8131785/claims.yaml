@@ -53,6 +53,7 @@ claims:
   object:
     kind: measured_outcome
     label: body mass
+    id: OBA:VT0001259
     unit: g
   direction: decrease
   context_id: ctx_birds

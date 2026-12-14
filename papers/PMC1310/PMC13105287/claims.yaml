@@ -480,6 +480,7 @@ claims:
   object:
     kind: cellular_component
     label: autophagosome
+    id: GO:0005776
   direction: present
   context_id: ctx_sm_em
   claim_type: qualitative_result
@@ -506,6 +507,7 @@ claims:
   object:
     kind: cellular_component
     label: lysosome
+    id: GO:0005764
   direction: present
   context_id: ctx_sm_em
   claim_type: qualitative_result
@@ -532,6 +534,7 @@ claims:
   object:
     kind: cellular_component
     label: autophagosome
+    id: GO:0005776
   direction: present
   context_id: ctx_sm_em
   claim_type: qualitative_result
@@ -664,6 +667,7 @@ claims:
   subject:
     kind: measured_outcome
     label: nuclear size
+    id: OBA:0000117
     measures:
       kind: cellular_component
       label: myocardial cell nucleus

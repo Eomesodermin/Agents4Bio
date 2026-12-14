@@ -1,0 +1,554 @@
+schema_version: '0.4'
+paper_id: PMC13264066
+claims:
+- claim_id: PMC13264066.c01
+  subject:
+    kind: protein
+    id: ENSG00000111537
+    label: IFNG
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  direction: present
+  context_id: ctx_liver_healthy
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13264066.e01
+  magnitude: median 24.2% of CXCR6+NK cells positive, IQR 14.1-67.2%
+  notes: In healthy liver the IFN-gamma positive lymphocytes were uniformly CD3-negative, CD56-positive and CXCR6-positive; by absolute count per section CXCR6+NK cells were the most abundant IFN-gamma producing population, ahead of CXCR6+ NKT cells and CD3+ T cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1A, Fig. 1B, Fig. 1C
+    quote: 'Quantitative image analysis using AI-based tools, with mean fluorescence intensity (MFI) thresholds determined individually for each marker (see Supplementary Methods), confirmed that CXCR6+NK cells were the dominant in situ IFN-γ producers in healthy liver, with a median of 24.2% (IQR: 14.1-67.2%) expressing detectable protein.'
+- claim_id: PMC13264066.c02
+  subject:
+    kind: protein
+    id: ENSG00000111537
+    label: IFNG
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000939
+    label: CD16-positive, CD56-dim natural killer cell, human
+  direction: absent
+  context_id: ctx_liver_healthy
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13264066.e01
+  notes: The authors looked for IFN-gamma in CXCR6-negative CD56+ NK cells in healthy liver and report none above the per-slide background threshold. The object here stands for the CD56-positive, CXCR6-negative NK cells the authors describe; they did not subset these by CD16.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1C
+    quote: CD56+CXCR6- NK cells did not express IFN-γ above the background threshold.
+- claim_id: PMC13264066.c03
+  subject:
+    kind: measured_outcome
+    label: IFN-gamma positive fraction of liver CXCR6+NK cells
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005366
+    label: chronic hepatitis B virus infection
+  direction: decrease
+  context_id: ctx_liver_if
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donor liver biopsies
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13264066.e02
+  magnitude: 0.2% positive, IQR 0.0-1.4%, against a median of 24.2% in healthy liver
+  notes: Patients were on nucleos(t)ide analog therapy for more than three years with normal ALT and no histological fibrosis. The figure legend states a two-tailed Mann-Whitney U test for healthy against NUC-HBV comparisons, but no p value is given in the text for this panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A, Fig. 2B
+    quote: Multiplex immunofluorescence showed that CXCR6+NK cells in NUC-HBV samples rarely expressed IFN-γ protein (Fig.
+- claim_id: PMC13264066.c04
+  subject:
+    kind: measured_outcome
+    label: liver CD3-positive T cell frequency
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005366
+    label: chronic hepatitis B virus infection
+  direction: increase
+  context_id: ctx_liver_if
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donor liver biopsies
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13264066.e02
+  reported_stats:
+    p_value: 0.0007
+  magnitude: median 5.6% (IQR 3.4-5.8) against 1.6% (IQR 1.5-1.9)
+  notes: The authors note that these T cells did not compensate for the lost IFN-gamma production, and that no other CD3+ or CD56+ subset contributed meaningfully to in situ IFN-gamma (Fig. 2D).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2C
+    quote: 'Despite a significant increase in CD3+ T-cell frequency in NUC-HBV livers (median 5.6%; IQR: 3.4-5.8) compared with healthy controls (median 1.6%; IQR: 1.5-1.9; p = 0.0007; Fig.'
+- claim_id: PMC13264066.c05
+  subject:
+    kind: measured_outcome
+    label: liver CXCR6+NK cell number and frequency
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005366
+    label: chronic hepatitis B virus infection
+  direction: decrease
+  context_id: ctx_liver_if
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donor liver biopsies
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13264066.e02
+  reported_stats:
+    p_value: 0.012
+  magnitude: median 675 cells against 1,918 cells; frequency among total liver cells 2.2% against 7.8%
+  notes: Together with the lower IFN-gamma positive fraction, the authors read the reduced intrahepatic IFN-gamma signal as the product of both a smaller positive proportion and a numerical loss of the population.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2E
+    quote: 'The total number of CXCR6+NK cells was also reduced in NUC-HBV livers (median 675 cells; IQR: 704.5) compared with healthy controls (median 1,918; IQR: 5,751), with their frequency among total liver cells declining from 7.8% to 2.2% (p = 0.012) (Fig.'
+- claim_id: PMC13264066.c06
+  subject:
+    kind: gene_set
+    label: cytokine genes marking the liver CXCR6+NK cluster
+    defined_as: IFNG, TNF, XCL1, CCL3 and CCL4
+  predicate: enriched_in
+  object:
+    kind: gene_set
+    label: transcriptional profile of the liver-restricted CXCR6+NK cell cluster
+    defined_as: genes defining single-cell cluster 13, the CXCR6-positive NK cell cluster found only in liver samples
+  direction: increase
+  context_id: ctx_liver_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: circulating CD56dim and CD56bright NK cell clusters
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13264066.e03
+  notes: The same cluster carried relatively lower levels of the cytotoxic effectors GZMB and PRF1. The cluster was exclusive to liver samples and was the dominant hepatic NK population; 221,383 immune cells were retained after quality control and batch correction.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3A, Fig. 3B, Fig. 3C, Fig. 3D
+    quote: This cluster was transcriptionally defined by high expression of cytokine-related genes including IFNG, TNF, XCL1, C-C motif chemokine ligand 3 (CCL3), and C-C motif chemokine ligand 4 (CCL4), and relatively lower levels of cytotoxic effectors such as GZMB and PRF1, distinguishing it from circulating CD56dim and CD56bright NK cells (Fig.
+- claim_id: PMC13264066.c07
+  subject:
+    kind: measured_outcome
+    label: liver CXCR6+NK cell frequency in single-cell data
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005366
+    label: chronic hepatitis B virus infection
+  direction: decrease
+  context_id: ctx_liver_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: control liver single-cell datasets
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13264066.e04
+  reported_stats:
+    p_value: 0.002
+  magnitude: median 5% against 22% of total immune cells; 61% against 73% of liver NK cells, p = 0.026
+  notes: The authors caution that the numerical comparison may be affected by the different sampling, fine-needle aspirates against surgical resections. The control liver dataset came from patients resected for colorectal liver metastases.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3E
+    quote: surgical resections), the observed reduction was evident both as a fraction of total immune cells (median 5% vs.
+- claim_id: PMC13264066.c08
+  subject:
+    kind: rna
+    id: ENSG00000111537
+    label: IFNG
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005366
+    label: chronic hepatitis B virus infection
+  direction: decrease
+  context_id: ctx_liver_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: control liver CXCR6+NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13264066.e04
+  notes: Differential expression used a two-tailed Wilcoxon rank-sum test with Benjamini-Hochberg correction, adjusted p below 0.05, and corrected for numerical and batch differences between datasets. The authors read this as transcriptional confirmation of the protein-level loss.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3F
+    quote: Differential gene expression analysis, correcting for potential numerical and batch differences between datasets, showed that this liver-restricted CXCR6+NK cell cluster exhibited marked downregulation of IFNG, directly confirming the loss of IFN-γ observed at the protein level (Fig.
+- claim_id: PMC13264066.c09
+  subject:
+    kind: rna
+    id: ENSG00000143184
+    label: XCL1
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005366
+    label: chronic hepatitis B virus infection
+  direction: decrease
+  context_id: ctx_liver_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: control liver CXCR6+NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13264066.e04
+  notes: CCL3, CCL4 and CCL4L2 were reduced in the same panel; the authors group these as dendritic-cell-recruiting effector genes and read the pattern as a broader impairment of immunoregulatory output.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3F
+    quote: Other effector genes linked to dendritic cell recruitment—including XCL1, CCL3, CCL4, and CCL4L2—were also reduced, indicating a broader impairment in immunoregulatory output.
+- claim_id: PMC13264066.c10
+  subject:
+    kind: rna
+    id: ENSG00000232810
+    label: TNF
+  predicate: not_associated_with
+  object:
+    kind: disease
+    id: MONDO:0005366
+    label: chronic hepatitis B virus infection
+  direction: 'null'
+  context_id: ctx_liver_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: control liver CXCR6+NK cells
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13264066.e04
+  notes: CCL5 and XCL2 were likewise intact. The preserved TNF and XCL2 signal is the authors' main argument that the IFNG loss is selective rather than a batch or sampling artefact.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3F
+    quote: In contrast, expression of key inflammatory cytokines such as TNF and chemokines including CCL5 and XCL2 remained intact (Fig.
+- claim_id: PMC13264066.c11
+  subject:
+    kind: rna
+    id: ENSG00000100453
+    label: GZMB
+  predicate: not_associated_with
+  object:
+    kind: disease
+    id: MONDO:0005366
+    label: chronic hepatitis B virus infection
+  direction: 'null'
+  context_id: ctx_liver_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: control liver CXCR6+NK cells
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13264066.e05
+  notes: GZMK, FCGR3A, FASLG and TNFSF10 were unchanged in the same panel, so the transcriptional change is selective for IFNG and chemokines and does not reach cytotoxicity genes.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4A
+    quote: Expression of GZMB, GZMK, FCGR3A, FASLG, and TNFSF10 remained unchanged in CXCR6+NK cells (Fig.
+- claim_id: PMC13264066.c12
+  subject:
+    kind: rna
+    id: ENSG00000115738
+    label: ID2
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005366
+    label: chronic hepatitis B virus infection
+  direction: decrease
+  context_id: ctx_liver_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: control liver CXCR6+NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13264066.e05
+  notes: Among the smaller changes, below twofold, the authors report GATA3 down 1.40-fold and TCF7 up 1.29-fold and EOMES up 1.61-fold. They read lower ID2 with higher TCF7 as a less mature NK programme with reduced capacity for IFN-gamma production.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4B
+    quote: ID2 was markedly downregulated, whereas BCL11B and ZBTB16 were upregulated in NUC-HBV (Fig.
+- claim_id: PMC13264066.c13
+  subject:
+    kind: rna
+    id: ENSG00000109906
+    label: ZBTB16
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005366
+    label: chronic hepatitis B virus infection
+  direction: increase
+  context_id: ctx_liver_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: control liver CXCR6+NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13264066.e05
+  notes: BCL11B rose in the same panel; the authors take the pair as consistent with preserved cytotoxic potential.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4B
+    quote: ID2 was markedly downregulated, whereas BCL11B and ZBTB16 were upregulated in NUC-HBV (Fig.
+- claim_id: PMC13264066.c14
+  subject:
+    kind: rna
+    id: ENSG00000105329
+    label: TGFB1
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  direction: present
+  context_id: ctx_liver_sc
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13264066.e06
+  notes: TGFB1 was broadly expressed across multiple immune clusters including NK cells, while IL10 expression was negligible in the same feature plots.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4C
+    quote: We first examined expression of key immunoregulatory genes and found that TGFB1 was broadly expressed across multiple immune clusters, including NK cells, whereas IL10 expression was negligible (Fig.
+- claim_id: PMC13264066.c15
+  subject:
+    kind: measured_outcome
+    label: predicted pro-inflammatory cytokine interactions in liver
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005366
+    label: chronic hepatitis B virus infection
+  direction: decrease
+  context_id: ctx_liver_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: control liver
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13264066.e06
+  notes: Only one of the top 100 predicted ligand-receptor pairs in NUC-HBV liver involved inflammatory signalling, CCL3L1-CCR5. Control liver showed wider pro-inflammatory crosstalk, largely through CXCR6+NK-derived CCL3 and CCL4. This is a computational interaction prediction with no significance test reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4D
+    quote: Compared with control liver, NUC-HBV samples showed a marked reduction in predicted pro-inflammatory cytokine interactions (Fig.
+- claim_id: PMC13264066.c16
+  subject:
+    kind: measured_outcome
+    label: predicted TGF-beta associated ligand-receptor interactions
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005366
+    label: chronic hepatitis B virus infection
+  direction: increase
+  context_id: ctx_liver_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: control liver
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13264066.e06
+  notes: TGFB1 from several immune subsets, NK cells included, was predicted to signal through TGFBR1 and TGFBR2 on CD8 T cells and NK cells, while no TGF-beta related interaction was predicted in control liver. Prediction only, with no significance test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4D
+    quote: In contrast, TGF-β-related interactions were not predicted in control liver.
+- claim_id: PMC13264066.c17
+  subject:
+    kind: measured_outcome
+    label: liver CXCR6+NK cell frequency among immune cells
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: serum HBsAg level
+  direction: increase
+  context_id: ctx_liver_sc_hbv
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13264066.e07
+  reported_stats:
+    p_value: 0.037
+  magnitude: Spearman R = 0.76
+  notes: Spearman rank correlation across eight patients on long-term NUC therapy. The authors read the link cautiously, as a hint that persistent HBsAg exposure may drive the intrahepatic loss.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5A
+    quote: However, CXCR6+NK cell cluster frequency strongly correlated with serum HBsAg levels (Spearman R = 0.76, p = 0.037; Fig.
+- claim_id: PMC13264066.c18
+  subject:
+    kind: measured_outcome
+    label: liver CXCR6+NK cell frequency among immune cells
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: serum alanine aminotransferase level
+  direction: 'null'
+  context_id: ctx_liver_sc_hbv
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13264066.e07
+  notes: Age and treatment duration were likewise unassociated. The full correlation matrix sits in Table S4 and no coefficient or p value for these three is given in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5A
+    quote: No associations were observed with age, ALT, or treatment duration (Table S4).
+- claim_id: PMC13264066.c19
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:60783
+      label: nucleoside analogue
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: liver CXCR6+NK cell frequency and IFNG expression
+  direction: 'null'
+  context_id: ctx_liver_long
+  comparison:
+    type: time_course
+    time:
+      min: 0
+      max: 24
+      unit: weeks
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC13264066.e08
+  notes: Reanalysis of a published longitudinal dataset of patients sampled before and after NUC initiation; HBV DNA and ALT fell on treatment while HBsAg stayed stable. Cytotoxicity genes and transcription factors stayed stable too, with no recovery of IFNG, XCL1, CCL3 or CCL4. The figure legend reports a two-tailed Wilcoxon signed-rank test between baseline and week 24, but no p value appears in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5B
+    quote: 5B, the single CXCR6+NK cell cluster present at baseline remained low in both frequency and IFNG expression over 24 weeks of NUC therapy.
+- claim_id: PMC13264066.c20
+  subject:
+    kind: rna
+    id: ENSG00000111537
+    label: IFNG
+  predicate: not_associated_with
+  object:
+    kind: disease
+    id: MONDO:0005366
+    label: chronic hepatitis B virus infection
+  direction: 'null'
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: control blood, n = 9
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13264066.e09
+  notes: No CXCR6-positive liver-resident NK cluster was found in blood at all; circulating CD56dim and CD56bright clusters showed no reduction in IFNG. Flow cytometry on a separate PBMC cohort, 44 NUC-HBV against 10 healthy, found CXCR6+ cells rare in the blood CD56bright compartment and at similar frequencies in both groups. Supplementary figure, no p value in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. S5A, Fig. S5B, Fig. S5C
+    quote: Circulating NK populations, including CD56dim and CD56bright clusters, showed no reduction in IFNG expression or consistent changes in cytokine gene expression between NUC-HBV (n = 18) and control blood (n = 9).

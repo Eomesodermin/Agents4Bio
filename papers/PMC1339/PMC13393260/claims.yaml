@@ -328,6 +328,7 @@ claims:
   object:
     kind: cellular_component
     label: ribosome
+    id: GO:0005840
   direction: present
   context_id: ctx_gwips
   significance: not_tested
@@ -454,6 +455,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: ctx_293t
   significance: not_tested
@@ -476,6 +478,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: ctx_hct116
   significance: not_tested
@@ -498,6 +501,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: ctx_hct116
   notes: Authors' summary that ZEB1-AS1 encodes an endogenously expressed, cytoplasm-localised microprotein; entered as an interpretation because no single panel states it.

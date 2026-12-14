@@ -1,0 +1,387 @@
+schema_version: '0.4'
+paper_id: PMC13226484
+models: []
+contexts:
+- context_id: ctx_thymus
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    label: thymus
+    id: UBERON:0002370
+  cell_type: []
+  model_system: human_in_vivo
+  strain_or_population: human prenatal thymus, 7 to 23 post-conception weeks, pooled from five published single-cell datasets
+  sex: not_reported
+  age_or_stage: 7 to 23 post-conception weeks
+  disease_state: healthy
+experiments:
+- experiment_id: PMC13226484.e01
+  locator: Figure 1D
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_thymus
+  reported_n: 216463
+  reported_unit: cell
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE133341, GSE147520, E-MTAB-8581, OEP001185, HRA007984
+  datasets:
+  - use: reused
+    dataset_id: GSE133341
+    repository: GEO
+    described_as: human embryonic thymus scRNA-seq, Zeng et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    dataset_id: GSE147520
+    repository: GEO
+    described_as: human fetal thymus scRNA-seq, Bautista et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    dataset_id: E-MTAB-8581
+    repository: ArrayExpress
+    described_as: human thymus development cell atlas, Park et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    described_as: human embryonic thymus scRNA-seq from the NODE database, accession OEP001185, Li et al. 2021
+    source_kind: repository
+    locatable: false
+  - use: reused
+    described_as: human fetal thymus scRNA-seq from the Genome Sequence Archive for Human, accession HRA007984, Li et al. 2024
+    source_kind: repository
+    locatable: false
+- experiment_id: PMC13226484.e02
+  locator: Figure 2B, Figure 2C
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_thymus
+  reported_n: 216463
+  reported_unit: cell
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE133341, GSE147520, E-MTAB-8581, OEP001185, HRA007984
+  datasets:
+  - use: reused
+    dataset_id: GSE133341
+    repository: GEO
+    described_as: human embryonic thymus scRNA-seq, Zeng et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    dataset_id: GSE147520
+    repository: GEO
+    described_as: human fetal thymus scRNA-seq, Bautista et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    dataset_id: E-MTAB-8581
+    repository: ArrayExpress
+    described_as: human thymus development cell atlas, Park et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    described_as: human embryonic thymus scRNA-seq from the NODE database, accession OEP001185, Li et al. 2021
+    source_kind: repository
+    locatable: false
+  - use: reused
+    described_as: human fetal thymus scRNA-seq from the Genome Sequence Archive for Human, accession HRA007984, Li et al. 2024
+    source_kind: repository
+    locatable: false
+- experiment_id: PMC13226484.e03
+  locator: Figure 3A, Figure 3B, Figure 3C
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_thymus
+  reported_n: 216463
+  reported_unit: cell
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE133341, GSE147520, E-MTAB-8581, OEP001185, HRA007984
+  datasets:
+  - use: reused
+    dataset_id: GSE133341
+    repository: GEO
+    described_as: human embryonic thymus scRNA-seq, Zeng et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    dataset_id: GSE147520
+    repository: GEO
+    described_as: human fetal thymus scRNA-seq, Bautista et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    dataset_id: E-MTAB-8581
+    repository: ArrayExpress
+    described_as: human thymus development cell atlas, Park et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    described_as: human embryonic thymus scRNA-seq from the NODE database, accession OEP001185, Li et al. 2021
+    source_kind: repository
+    locatable: false
+  - use: reused
+    described_as: human fetal thymus scRNA-seq from the Genome Sequence Archive for Human, accession HRA007984, Li et al. 2024
+    source_kind: repository
+    locatable: false
+- experiment_id: PMC13226484.e04
+  locator: Figure 4A
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_thymus
+  reported_n: 216463
+  reported_unit: cell
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE133341, GSE147520, E-MTAB-8581, OEP001185, HRA007984
+  datasets:
+  - use: reused
+    dataset_id: GSE133341
+    repository: GEO
+    described_as: human embryonic thymus scRNA-seq, Zeng et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    dataset_id: GSE147520
+    repository: GEO
+    described_as: human fetal thymus scRNA-seq, Bautista et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    dataset_id: E-MTAB-8581
+    repository: ArrayExpress
+    described_as: human thymus development cell atlas, Park et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    described_as: human embryonic thymus scRNA-seq from the NODE database, accession OEP001185, Li et al. 2021
+    source_kind: repository
+    locatable: false
+  - use: reused
+    described_as: human fetal thymus scRNA-seq from the Genome Sequence Archive for Human, accession HRA007984, Li et al. 2024
+    source_kind: repository
+    locatable: false
+- experiment_id: PMC13226484.e05
+  locator: Figure 4C
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_thymus
+  reported_n: 216463
+  reported_unit: cell
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE133341, GSE147520, E-MTAB-8581, OEP001185, HRA007984
+  datasets:
+  - use: reused
+    dataset_id: GSE133341
+    repository: GEO
+    described_as: human embryonic thymus scRNA-seq, Zeng et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    dataset_id: GSE147520
+    repository: GEO
+    described_as: human fetal thymus scRNA-seq, Bautista et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    dataset_id: E-MTAB-8581
+    repository: ArrayExpress
+    described_as: human thymus development cell atlas, Park et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    described_as: human embryonic thymus scRNA-seq from the NODE database, accession OEP001185, Li et al. 2021
+    source_kind: repository
+    locatable: false
+  - use: reused
+    described_as: human fetal thymus scRNA-seq from the Genome Sequence Archive for Human, accession HRA007984, Li et al. 2024
+    source_kind: repository
+    locatable: false
+- experiment_id: PMC13226484.e06
+  locator: Figure 4D, Figure 4E
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_thymus
+  reported_n: 216463
+  reported_unit: cell
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE133341, GSE147520, E-MTAB-8581, OEP001185, HRA007984
+  datasets:
+  - use: reused
+    dataset_id: GSE133341
+    repository: GEO
+    described_as: human embryonic thymus scRNA-seq, Zeng et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    dataset_id: GSE147520
+    repository: GEO
+    described_as: human fetal thymus scRNA-seq, Bautista et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    dataset_id: E-MTAB-8581
+    repository: ArrayExpress
+    described_as: human thymus development cell atlas, Park et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    described_as: human embryonic thymus scRNA-seq from the NODE database, accession OEP001185, Li et al. 2021
+    source_kind: repository
+    locatable: false
+  - use: reused
+    described_as: human fetal thymus scRNA-seq from the Genome Sequence Archive for Human, accession HRA007984, Li et al. 2024
+    source_kind: repository
+    locatable: false
+- experiment_id: PMC13226484.e07
+  locator: Figure 5B
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_thymus
+  reported_n: 216463
+  reported_unit: cell
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE133341, GSE147520, E-MTAB-8581, OEP001185, HRA007984
+  datasets:
+  - use: reused
+    dataset_id: GSE133341
+    repository: GEO
+    described_as: human embryonic thymus scRNA-seq, Zeng et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    dataset_id: GSE147520
+    repository: GEO
+    described_as: human fetal thymus scRNA-seq, Bautista et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    dataset_id: E-MTAB-8581
+    repository: ArrayExpress
+    described_as: human thymus development cell atlas, Park et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    described_as: human embryonic thymus scRNA-seq from the NODE database, accession OEP001185, Li et al. 2021
+    source_kind: repository
+    locatable: false
+  - use: reused
+    described_as: human fetal thymus scRNA-seq from the Genome Sequence Archive for Human, accession HRA007984, Li et al. 2024
+    source_kind: repository
+    locatable: false
+- experiment_id: PMC13226484.e08
+  locator: Figure 5C
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_thymus
+  reported_n: 216463
+  reported_unit: cell
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE133341, GSE147520, E-MTAB-8581, OEP001185, HRA007984
+  datasets:
+  - use: reused
+    dataset_id: GSE133341
+    repository: GEO
+    described_as: human embryonic thymus scRNA-seq, Zeng et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    dataset_id: GSE147520
+    repository: GEO
+    described_as: human fetal thymus scRNA-seq, Bautista et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    dataset_id: E-MTAB-8581
+    repository: ArrayExpress
+    described_as: human thymus development cell atlas, Park et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    described_as: human embryonic thymus scRNA-seq from the NODE database, accession OEP001185, Li et al. 2021
+    source_kind: repository
+    locatable: false
+  - use: reused
+    described_as: human fetal thymus scRNA-seq from the Genome Sequence Archive for Human, accession HRA007984, Li et al. 2024
+    source_kind: repository
+    locatable: false
+- experiment_id: PMC13226484.e09
+  locator: Figure 6B
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_thymus
+  reported_n: 216463
+  reported_unit: cell
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE133341, GSE147520, E-MTAB-8581, OEP001185, HRA007984
+  datasets:
+  - use: reused
+    dataset_id: GSE133341
+    repository: GEO
+    described_as: human embryonic thymus scRNA-seq, Zeng et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    dataset_id: GSE147520
+    repository: GEO
+    described_as: human fetal thymus scRNA-seq, Bautista et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    dataset_id: E-MTAB-8581
+    repository: ArrayExpress
+    described_as: human thymus development cell atlas, Park et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    described_as: human embryonic thymus scRNA-seq from the NODE database, accession OEP001185, Li et al. 2021
+    source_kind: repository
+    locatable: false
+  - use: reused
+    described_as: human fetal thymus scRNA-seq from the Genome Sequence Archive for Human, accession HRA007984, Li et al. 2024
+    source_kind: repository
+    locatable: false
+- experiment_id: PMC13226484.e10
+  locator: Figure 6C
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_thymus
+  reported_n: 216463
+  reported_unit: cell
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE133341, GSE147520, E-MTAB-8581, OEP001185, HRA007984
+  datasets:
+  - use: reused
+    dataset_id: GSE133341
+    repository: GEO
+    described_as: human embryonic thymus scRNA-seq, Zeng et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    dataset_id: GSE147520
+    repository: GEO
+    described_as: human fetal thymus scRNA-seq, Bautista et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    dataset_id: E-MTAB-8581
+    repository: ArrayExpress
+    described_as: human thymus development cell atlas, Park et al.
+    source_kind: repository
+    locatable: true
+  - use: reused
+    described_as: human embryonic thymus scRNA-seq from the NODE database, accession OEP001185, Li et al. 2021
+    source_kind: repository
+    locatable: false
+  - use: reused
+    described_as: human fetal thymus scRNA-seq from the Genome Sequence Archive for Human, accession HRA007984, Li et al. 2024
+    source_kind: repository
+    locatable: false

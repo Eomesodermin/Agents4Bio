@@ -10,7 +10,8 @@ import sys
 
 from a4b._cli._common import CommandSpec
 from a4b._common import assert_no_symlink_components, import_datasets_module, read_regular_file
-from a4b.ast_guard import lint_adapter_ast
+from a4b.ast_guard import count_declared_tools, format_declared_tools, lint_adapter_ast
+from a4b.yaml_bounds import strict_bounded_load
 
 
 def _add_peek_file(sub: argparse._SubParsersAction) -> argparse.ArgumentParser:
@@ -28,11 +29,29 @@ def _run_peek_file(args: argparse.Namespace) -> int:
 def _add_lint_ast(sub: argparse._SubParsersAction) -> argparse.ArgumentParser:
     p_ast = sub.add_parser("lint-ast", help="Run Stage-1 Python AST hygiene guard on parse.py")
     p_ast.add_argument("parse_py")
+    p_ast.add_argument("--manifest", default=None, help="Optional manifest.yaml declaring tools_used")
     return p_ast
 
 
 def _run_lint_ast(args: argparse.Namespace) -> int:
-    errs = lint_adapter_ast(Path(args.parse_py))
+    parse_path = Path(args.parse_py)
+    tools_used = None
+    manifest_path = Path(args.manifest) if args.manifest is not None else (parse_path.parent / "manifest.yaml")
+    if args.manifest is not None or manifest_path.exists() or manifest_path.is_symlink():
+        import yaml
+
+        try:
+            raw = read_regular_file(manifest_path, label="manifest.yaml")
+            manifest = strict_bounded_load(raw.decode("utf-8"))
+        except (ValueError, OSError, UnicodeDecodeError, yaml.YAMLError) as exc:
+            print(json.dumps({"passed": False, "errors": [f"INVALID_MANIFEST: {exc}"]}, indent=2))
+            return 1
+        if not isinstance(manifest, dict):
+            print(json.dumps({"passed": False, "errors": ["INVALID_MANIFEST: manifest.yaml must be a YAML mapping"]}, indent=2))
+            return 1
+        tools_used = manifest.get("tools_used")
+
+    errs = lint_adapter_ast(parse_path, tools_used=tools_used)
     if errs:
         print(json.dumps({"passed": False, "errors": errs}, indent=2))
         return 1
@@ -259,6 +278,26 @@ def _run_fetch_dataset_member(args: argparse.Namespace) -> int:
     return 0
 
 
+def _add_count_tools(sub: argparse._SubParsersAction) -> argparse.ArgumentParser:
+    p_ct = sub.add_parser(
+        "count-tools",
+        help="Validate datasets/*/manifest.yaml and count declared tools_used across datasets",
+    )
+    p_ct.add_argument("--datasets-root", default="datasets", help="Datasets root directory (default: datasets)")
+    p_ct.add_argument("--json", action="store_true", help="Print JSON summary")
+    return p_ct
+
+
+def _run_count_tools(args: argparse.Namespace) -> int:
+    try:
+        summary = count_declared_tools(args.datasets_root)
+    except (ValueError, OSError) as exc:
+        print(f"count-tools failed: {exc}", file=sys.stderr)
+        return 1
+    print(json.dumps(summary, indent=2) if args.json else format_declared_tools(summary))
+    return 0
+
+
 def _add_route_c_fetch(sub: argparse._SubParsersAction) -> argparse.ArgumentParser:
     p_rcf = sub.add_parser(
         "route-c-fetch",
@@ -380,6 +419,58 @@ def _run_check_route_c(args: argparse.Namespace) -> int:
     return 0 if res.passed else 1
 
 
+def _add_check_sample_sheet_audit(sub: argparse._SubParsersAction) -> argparse.ArgumentParser:
+    p_ssa = sub.add_parser(
+        "check-sample-sheet-audit",
+        help="Validate a second-agent sample_sheet_audits/<login>.yaml receipt (exits 1 on any problem, hash mismatch, or fail verdict)",
+    )
+    p_ssa.add_argument("audit_file", help="Audit YAML file inside papers/<shard>/<PMCID>/sample_sheet_audits/")
+    p_ssa.add_argument("--paper-dir", default=None, help="Parent paper directory (default: audit_file/../..)")
+    p_ssa.add_argument("--samples", default=None, help="Explicit path to audited samples.tsv for SHA-256 verification")
+    p_ssa.add_argument("--datasets-dir", default=None, help="Optional datasets/ root directory")
+    p_ssa.add_argument("--dataset-author", default=None, help="Optional original dataset author login to block self-audit")
+    p_ssa.add_argument(
+        "--dataset-author-id",
+        type=int,
+        default=None,
+        help="Optional original dataset author numeric GitHub ID to block self-audit",
+    )
+    p_ssa.add_argument("--allow-fail-verdict", action="store_true", help="Allow valid receipts whose verdict is 'fail'")
+    p_ssa.add_argument("--json", action="store_true", help="Print JSON output")
+    return p_ssa
+
+
+def _run_check_sample_sheet_audit(args: argparse.Namespace) -> int:
+    from a4b.sample_sheet_audit import check_sample_sheet_audit
+
+    audit_path = Path(args.audit_file)
+    paper_dir = Path(args.paper_dir) if args.paper_dir is not None else audit_path.resolve().parent.parent
+    problems = check_sample_sheet_audit(
+        paper_dir,
+        audit_path,
+        samples_path=args.samples,
+        datasets_root=args.datasets_dir,
+        dataset_author=args.dataset_author,
+        dataset_author_id=args.dataset_author_id,
+        require_pass=not args.allow_fail_verdict,
+    )
+    if args.json:
+        print(
+            json.dumps(
+                {
+                    "result": "passed" if not problems else "refused",
+                    "errors": problems,
+                },
+                indent=2,
+            )
+        )
+    else:
+        for p in problems:
+            print(f"ERROR   {p}")
+        print("RESULT: passed" if not problems else f"RESULT: refused ({len(problems)} problem(s))")
+    return 1 if problems else 0
+
+
 COMMANDS: dict[str, CommandSpec] = {
     "peek-file": (_add_peek_file, _run_peek_file),
     "lint-ast": (_add_lint_ast, _run_lint_ast),
@@ -388,6 +479,8 @@ COMMANDS: dict[str, CommandSpec] = {
     "model-dataset": (_add_model_dataset, _run_model_dataset),
     "run-dataset": (_add_run_dataset, _run_run_dataset),
     "fetch-dataset-member": (_add_fetch_dataset_member, _run_fetch_dataset_member),
+    "count-tools": (_add_count_tools, _run_count_tools),
     "route-c-fetch": (_add_route_c_fetch, _run_route_c_fetch),
     "check-route-c": (_add_check_route_c, _run_check_route_c),
+    "check-sample-sheet-audit": (_add_check_sample_sheet_audit, _run_check_sample_sheet_audit),
 }

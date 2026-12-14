@@ -1,0 +1,76 @@
+schema_version: "0.4"
+paper_id: "PMC13056611"
+models: []
+contexts:
+  - context_id: ctx_pbmc
+    taxon: "NCBITaxon:9606"
+    anatomy:
+      - {kind: anatomy, id: "UBERON:0000178", label: blood}
+    cell_type:
+      - {kind: cell_type, id: "CL:0000625", label: "CD8-positive, alpha-beta T cell"}
+    model_system: human_primary_ex_vivo
+    sex: not_reported
+    age_or_stage: adult
+    strain_or_population: kidney transplant recipients with presumed BK polyomavirus nephropathy or without BK polyomavirus DNAemia
+    disease_state: {kind: disease, id: "MONDO:0022529", label: BK-virus nephropathy}
+  - context_id: ctx_biopsy
+    taxon: "NCBITaxon:9606"
+    anatomy:
+      - {kind: anatomy, id: "UBERON:0002113", label: kidney}
+    cell_type: []
+    model_system: human_in_vivo
+    sex: not_reported
+    age_or_stage: adult
+    strain_or_population: kidney allograft biopsy specimens from recipients with BK polyomavirus nephropathy, T cell-mediated rejection or stable grafts
+    disease_state: {kind: disease, id: "MONDO:0022529", label: BK-virus nephropathy}
+experiments:
+  - experiment_id: PMC13056611.e01
+    locator: "Fig. 1A"
+    assay: "OBI:0000916"
+    design: case_control
+    context_id: ctx_pbmc
+    reported_n: 41
+    reported_unit: patient
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13056611.e02
+    locator: "Fig. 1B-1D"
+    assay: "UNRESOLVED:bulk RNA sequencing of sorted virus-specific T cells"
+    design: cross_sectional
+    context_id: ctx_pbmc
+    reported_n: 17
+    reported_unit: patient
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13056611.e03
+    locator: "Fig. 2"
+    assay: "UNRESOLVED:microarray transcriptomic reanalysis"
+    design: in_silico_reanalysis
+    context_id: ctx_biopsy
+    reported_n: 17
+    reported_unit: patient
+    data_availability: {kind: deposited_accession, accession_or_file: "GSE47199"}
+    datasets:
+      - {dataset_id: "GSE47199", repository: "GEO", use: reused, described_as: Affymetrix microarray data from kidney allograft biopsies and blood of transplant recipients, source_kind: repository, locatable: true}
+  - experiment_id: PMC13056611.e04
+    locator: "Fig. 3"
+    assay: "UNRESOLVED:multiplex immunofluorescence immunohistochemistry"
+    design: case_control
+    context_id: ctx_biopsy
+    reported_n: 16
+    reported_unit: patient
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13056611.e05
+    locator: "Fig. 4"
+    assay: "UNRESOLVED:multiplex immunofluorescence immunohistochemistry"
+    design: case_control
+    context_id: ctx_biopsy
+    reported_n: 16
+    reported_unit: patient
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: PMC13056611.e06
+    locator: "Fig. 5"
+    assay: "UNRESOLVED:multiplex immunofluorescence immunohistochemistry"
+    design: case_series
+    context_id: ctx_biopsy
+    reported_n: "not reported"
+    reported_unit: not_reported
+    data_availability: {kind: not_deposited, accession_or_file: null}
