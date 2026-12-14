@@ -138,6 +138,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293T
+    id: CVCL_0063
 - context_id: march_late_neutrophil_ko
   taxon: NCBITaxon:10090
   anatomy: []

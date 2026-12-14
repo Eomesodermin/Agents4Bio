@@ -1,0 +1,302 @@
+schema_version: "0.4"
+paper_id: PMC13668509
+models: []
+contexts:
+- context_id: ctx_abt
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000624"
+    label: "CD4-positive, alpha-beta T cell"
+  - kind: cell_type
+    id: "CL:0000625"
+    label: "CD8-positive, alpha-beta T cell"
+  - kind: cell_type
+    id: "CL:0000775"
+    label: neutrophil
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: "adult, 18 to 66 years"
+  disease_state: healthy
+- context_id: ctx_abt_subsets
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000895"
+    label: "naive thymus-derived CD4-positive, alpha-beta T cell"
+  - kind: cell_type
+    id: "CL:0000897"
+    label: "CD4-positive, alpha-beta memory T cell"
+  - kind: cell_type
+    id: "CL:0000775"
+    label: neutrophil
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: "adult, 18 to 66 years"
+  disease_state: healthy
+- context_id: ctx_treg
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000815"
+    label: regulatory T cell
+  - kind: cell_type
+    id: "CL:0000775"
+    label: neutrophil
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: "adult, 18 to 66 years"
+  disease_state: healthy
+- context_id: ctx_gdt
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000798"
+    label: gamma-delta T cell
+  - kind: cell_type
+    id: "CL:0000775"
+    label: neutrophil
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: "adult, 18 to 66 years"
+  disease_state: healthy
+- context_id: ctx_nk
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000623"
+    label: natural killer cell
+  - kind: cell_type
+    id: "CL:0000775"
+    label: neutrophil
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: "adult, 18 to 66 years"
+  disease_state: healthy
+- context_id: ctx_nk_k562
+  taxon: "NCBITaxon:9606"
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000623"
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  cell_line:
+    kind: cell_line
+    label: K562 erythroleukemia cells expressing a turquoise-LMNB1 and Her2neu construct
+  sex: mixed
+  age_or_stage: "adult, 18 to 66 years"
+  disease_state: null
+experiments:
+- experiment_id: PMC13668509.e01
+  locator: Figure 1B
+  assay: "OBI:0003582"
+  design: controlled_laboratory_experiment
+  context_id: ctx_abt
+  reported_n: 13
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: "CL:0000775"
+      label: neutrophil
+    detail: coculture at one lymphocyte to three neutrophils with 10 ng/mL TNF-alpha to switch on PMN-MDSC activity
+    time:
+      value: 4
+      unit: days
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13668509.e02
+  locator: Figure 1C
+  assay: "OBI:0003582"
+  design: controlled_laboratory_experiment
+  context_id: ctx_abt
+  reported_n: 4
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: "CL:0000775"
+      label: neutrophil
+    detail: coculture with TNF-alpha-stimulated neutrophils, using separately isolated CD4+ and CD8+ T cell fractions
+    time:
+      value: 4
+      unit: days
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13668509.e03
+  locator: Figure 2A, Figure 2D
+  assay: "UNRESOLVED:imaging flow cytometry and confocal microscopy of trogocytosis"
+  design: controlled_laboratory_experiment
+  context_id: ctx_abt
+  reported_n: not reported
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: "CL:0000775"
+      label: neutrophil
+    detail: coculture with TNF-alpha-stimulated neutrophils, 180 minutes for imaging flow cytometry and four hours of confocal imaging
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13668509.e04
+  locator: Figure 2B, Figure 2C
+  assay: "OBI:0000916"
+  design: controlled_laboratory_experiment
+  context_id: ctx_abt
+  reported_n: 13
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: "CL:0000775"
+      label: neutrophil
+    detail: coculture with TNF-alpha-stimulated neutrophils; damaged cells scored by forward and side scatter
+    time:
+      value: 4
+      unit: days
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13668509.e05
+  locator: Figure 3A, Figure 3B
+  assay: "OBI:0003582"
+  design: controlled_laboratory_experiment
+  context_id: ctx_abt_subsets
+  reported_n: 5
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: "CL:0000775"
+      label: neutrophil
+    detail: coculture with unstimulated or TNF-alpha-stimulated neutrophils, using isolated CD4 naive and CD4 memory T cells
+    time:
+      value: 4
+      unit: days
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13668509.e06
+  locator: Figure 4A
+  assay: "OBI:0003582"
+  design: controlled_laboratory_experiment
+  context_id: ctx_treg
+  reported_n: 5
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: "CL:0000775"
+      label: neutrophil
+    detail: coculture with TNF-alpha-stimulated neutrophils, using FACS-sorted and one-week-expanded regulatory T cells
+    time:
+      value: 4
+      unit: days
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13668509.e07
+  locator: Figure 4B
+  assay: "OBI:0003582"
+  design: controlled_laboratory_experiment
+  context_id: ctx_gdt
+  reported_n: 4
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: "CL:0000775"
+      label: neutrophil
+    detail: coculture with TNF-alpha-stimulated neutrophils, using isolated gamma-delta T cells stimulated with IL-2, IL-7, IL-15 and PHA
+    time:
+      value: 4
+      unit: days
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13668509.e08
+  locator: Figure 5A
+  assay: "OBI:0003582"
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk
+  reported_n: 5
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: "CL:0000775"
+      label: neutrophil
+    detail: coculture with TNF-alpha-stimulated neutrophils, using NK cells rested in culture for one week and stimulated with IL-2 and IL-15
+    time:
+      value: 4
+      unit: days
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: "five to six donors per condition"
+- experiment_id: PMC13668509.e09
+  locator: Figure 5B, Figure 5C
+  assay: "OBI:0000903"
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_k562
+  reported_n: 5
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: "CL:0000775"
+      label: neutrophil
+    detail: NK cells harvested after four days of coculture with TNF-alpha-stimulated neutrophils, then given K562 targets for four hours at five NK cells per target
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

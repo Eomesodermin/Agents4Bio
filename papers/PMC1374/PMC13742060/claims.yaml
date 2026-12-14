@@ -430,6 +430,7 @@ claims:
   object:
     kind: measured_outcome
     label: fractional shortening
+    id: EFO:0009285
   direction: increase
   context_id: ctx2
   claim_type: qualitative_result

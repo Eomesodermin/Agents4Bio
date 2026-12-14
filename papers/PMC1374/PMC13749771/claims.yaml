@@ -261,6 +261,7 @@ claims:
   object:
     kind: cell_line
     label: MDBK
+    id: CVCL_0421
   direction: present
   context_id: ctx1
   claim_type: qualitative_result

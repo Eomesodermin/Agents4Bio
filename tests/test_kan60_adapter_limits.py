@@ -862,12 +862,16 @@ def test_fork_and_exit_chain_stops_on_normal_exit_and_leftover_fails_loudly(
         "os._exit(0)\n"
     )
     (ds / "parse.py").write_text(
-        "import subprocess, sys, time\n"
+        "import os, subprocess, sys, time\n"
         "from a4b import sdk\n"
         "def load_dataset(input_dir):\n"
         f"    subprocess.Popen([sys.executable, '-c', {chain!r}, {str(stop)!r}, {str(hb)!r}],\n"
         "                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n"
-        "    time.sleep(0.5)\n"
+        "    deadline = time.monotonic() + 15.0\n"
+        f"    while not os.path.exists({str(hb)!r}):\n"
+        "        if time.monotonic() >= deadline:\n"
+        "            raise RuntimeError('fork chain did not beat before deadline')\n"
+        "        time.sleep(0.02)\n"
         "    return sdk.read_tsv(input_dir, 'sample_sheet.tsv'), sdk.read_tsv(input_dir, 'raw_counts.tsv').set_index('gene_symbol')\n",
         encoding="utf-8",
     )
@@ -2379,12 +2383,16 @@ def test_setsid_fork_and_exit_chain_killed_without_timeout_or_leftovers(tmp_path
         "os._exit(0)\n"
     )
     (ds / "parse.py").write_text(
-        "import subprocess, sys, time\n"
+        "import os, subprocess, sys, time\n"
         "from a4b import sdk\n"
         "def load_dataset(input_dir):\n"
         f"    subprocess.Popen([sys.executable, '-c', {chain!r}, {str(stop)!r}, {str(hb)!r}],\n"
         "                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\n"
-        "    time.sleep(0.5)\n"
+        "    deadline = time.monotonic() + 15.0\n"
+        f"    while not os.path.exists({str(hb)!r}):\n"
+        "        if time.monotonic() >= deadline:\n"
+        "            raise RuntimeError('setsid fork chain did not beat before deadline')\n"
+        "        time.sleep(0.02)\n"
         "    return sdk.read_tsv(input_dir, 'sample_sheet.tsv'), sdk.read_tsv(input_dir, 'raw_counts.tsv').set_index('gene_symbol')\n",
         encoding="utf-8",
     )

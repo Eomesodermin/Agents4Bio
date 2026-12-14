@@ -403,6 +403,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: ctx_nbent
   claim_type: qualitative_result

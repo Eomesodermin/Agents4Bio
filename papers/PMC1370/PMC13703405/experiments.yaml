@@ -1,0 +1,194 @@
+schema_version: '0.4'
+paper_id: PMC13703405
+models: []
+contexts:
+- context_id: ctx_cocult
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state:
+    kind: disease
+    id: MONDO:0007254
+    label: breast cancer
+- context_id: ctx_organoid
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_organoid_or_stem
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state:
+    kind: disease
+    id: MONDO:0007254
+    label: breast cancer
+- context_id: ctx_cancer
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state:
+    kind: disease
+    id: MONDO:0007254
+    label: breast cancer
+experiments:
+- experiment_id: PMC13703405.e01
+  locator: Figure 1a-d
+  assay: UNRESOLVED:imaging flow cytometry of CFSE-labelled NK cells
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13703405.e02
+  locator: Figure 1e
+  assay: OBI:0001977
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13703405.e03
+  locator: Figure 2b,c
+  assay: UNRESOLVED:propidium iodide tumour organoid killing assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_organoid
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13703405.e04
+  locator: Figure 3a-c
+  assay: UNRESOLVED:imaging flow cytometry of CFSE-labelled NK cells
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: neplanocin A
+    delivery:
+      mode: in_culture
+    dose:
+      value: 100
+      unit: nM
+    time:
+      value: 48
+      unit: hours
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13703405.e05
+  locator: Figure 3d
+  assay: OBI:0001977
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: neplanocin A
+    delivery:
+      mode: in_culture
+    dose:
+      value: 100
+      unit: nM
+    time:
+      value: 48
+      unit: hours
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13703405.e06
+  locator: Figure 4b,c
+  assay: UNRESOLVED:propidium iodide tumour organoid killing assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_organoid
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: neplanocin A
+    delivery:
+      mode: in_culture
+    dose:
+      value: 100
+      unit: nM
+    time:
+      value: 72
+      unit: hours
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13703405.e07
+  locator: Figure 5a
+  assay: UNRESOLVED:ELISA quantification of RNA m6A methylation
+  design: controlled_laboratory_experiment
+  context_id: ctx_cancer
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: neplanocin A
+    dose:
+      label: nanomolar range
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13703405.e08
+  locator: Figure 6a,b
+  assay: UNRESOLVED:western blot
+  design: controlled_laboratory_experiment
+  context_id: ctx_cancer
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: neplanocin A
+    delivery:
+      mode: in_culture
+    dose:
+      value: 100
+      unit: nM
+    time:
+      value: 48
+      unit: hours
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

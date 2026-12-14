@@ -1,0 +1,20 @@
+# Starter paper.yaml staged by `a4b prep-paper`.
+# Scientific judgment fields (kind here; models_disease, contexts, claims in experiments.yaml/claims.yaml)
+# are left as placeholders. Verify licence and entry with: a4b check-paper --verify-licence
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC12591318"
+kind: research
+pmid: "41078003"
+pmcid: "PMC12591318"
+doi: "10.1002/1878-0261.70133"
+title: "The IFNγ‐CIITA‐MHC II axis modulates melanoma cell susceptibility to NK‐cell‐mediated cytotoxicity"
+year: 2025
+journal: "Molecular Oncology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

@@ -584,7 +584,7 @@ def test_open_questions_points_map_later_papers_disease_view_and_site_copy(
     )
     pts_doc = json.loads((exp_dir / "points.json").read_text(encoding="utf-8"))
     pts_by_user = {r["contributor"]: r for r in pts_doc["rows"]}
-    assert pts_by_user["alice-bio"]["points"] == 11  # 10 paper + 1 finding + 0 for open_question
+    assert pts_by_user["alice-bio"]["points"] == 5  # 5 base paper + 0 full coverage + 0 claim pts (1 < 20) + 0 for open_question
     assert pts_by_user["alice-bio"]["papers"] == 1
     assert pts_by_user["alice-bio"]["claims"] == 1
     assert pts_by_user["alice-bio"]["open_questions"] == 1
@@ -658,7 +658,7 @@ def test_open_questions_points_map_later_papers_disease_view_and_site_copy(
         window_days=30,
     )
     rolling_by_user = {r["contributor"]: r for r in rolling}
-    assert rolling_by_user["alice-bio"]["points"] == 11
+    assert rolling_by_user["alice-bio"]["points"] == 5
     assert rolling_by_user["alice-bio"]["papers"] == 1
     assert rolling_by_user["alice-bio"]["claims"] == 1
     assert "dave-oq-only" not in rolling_by_user

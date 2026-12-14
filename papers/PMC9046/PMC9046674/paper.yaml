@@ -1,0 +1,20 @@
+# Starter paper.yaml staged by `a4b prep-paper`.
+# Scientific judgment fields (kind here; models_disease, contexts, claims in experiments.yaml/claims.yaml)
+# are left as placeholders. Verify licence and entry with: a4b check-paper --verify-licence
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC9046674"
+kind: "research"
+pmid: "35498008"
+pmcid: "PMC9046674"
+doi: "10.3389/fcvm.2022.863248"
+title: "Systematic Bioinformatics Analysis Based on Public and Second-Generation Sequencing Transcriptome Data: A Study on the Diagnostic Value and Potential Mechanisms of Immune-Related Genes in Acute Myocardial Infarction"
+year: 2022
+journal: "Frontiers in Cardiovascular Medicine"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
