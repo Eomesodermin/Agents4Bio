@@ -1,0 +1,355 @@
+schema_version: "0.4"
+paper_id: "PMC6173434"
+claims:
+  - claim_id: PMC6173434.c01
+    subject: {kind: rna, label: NKG7, id: ENSG00000105374}
+    predicate: differs_between
+    object: {kind: disease, label: "acute transplant rejection", id: "MONDO:1010187"}
+    direction: increase
+    context_id: ctx_tbb
+    comparison: {type: two_group, comparator: {label: "lung transplant recipients without acute rejection"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e01]
+    reported_stats: {p_value: 0.004, p_adjust: 0.032}
+    magnitude: "median fold change 2.56 with acute rejection against 0.46 without"
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Table 4", sentence_id: 202}
+    notes: "Transbronchial brushings, 4 with and 10 without biopsy-confirmed acute rejection; the p value is adjusted by the Holm-Bonferroni method."
+  - claim_id: PMC6173434.c02
+    subject: {kind: rna, label: CXCL9, id: ENSG00000138755}
+    predicate: differs_between
+    object: {kind: disease, label: "acute transplant rejection", id: "MONDO:1010187"}
+    direction: increase
+    context_id: ctx_tbb
+    comparison: {type: two_group, comparator: {label: "lung transplant recipients without acute rejection"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e01]
+    reported_stats: {p_value: 0.004, p_adjust: 0.032}
+    magnitude: "median fold change 34.81 against 1.44"
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Table 4", sentence_id: 202}
+    notes: "The largest single-gene difference in the brushings. TAP1, ISG20, LCK and PSMB9 also stayed significant after correction, as did INPP5D and RUNX3."
+  - claim_id: PMC6173434.c03
+    subject: {kind: rna, label: CXCL10, id: ENSG00000169245}
+    predicate: differs_between
+    object: {kind: disease, label: "acute transplant rejection", id: "MONDO:1010187"}
+    direction: increase
+    context_id: ctx_tbb
+    comparison: {type: two_group, comparator: {label: "lung transplant recipients without acute rejection"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e01]
+    reported_stats: {p_value: 0.002, p_adjust: 0.026}
+    magnitude: "median fold change 17.28 against 1.24"
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Table 4", sentence_id: 202}
+  - claim_id: PMC6173434.c04
+    subject: {kind: rna, label: CD6, id: ENSG00000013725}
+    predicate: differs_between
+    object: {kind: disease, label: "acute transplant rejection", id: "MONDO:1010187"}
+    direction: increase
+    context_id: ctx_tbb
+    comparison: {type: two_group, comparator: {label: "lung transplant recipients without acute rejection"}}
+    significance: nominal
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e01]
+    reported_stats: {p_value: 0.036, p_adjust: 0.072}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Table 4", sentence_id: 203}
+    notes: "The only gene that was nominally significant and then lost significance after Holm-Bonferroni correction."
+  - claim_id: PMC6173434.c05
+    subject: {kind: rna, label: BASP1, id: ENSG00000176788}
+    predicate: not_associated_with
+    object: {kind: disease, label: "acute transplant rejection", id: "MONDO:1010187"}
+    direction: "null"
+    context_id: ctx_tbb
+    comparison: {type: two_group, comparator: {label: "lung transplant recipients without acute rejection"}}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e01]
+    reported_stats: {p_value: 0.73}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Table 4", sentence_id: 202}
+    notes: "The one CRM gene with no difference in the brushings; the authors name it explicitly as the exception."
+  - claim_id: PMC6173434.c06
+    subject: {kind: measured_outcome, label: "geometric mean of the 11 CRM gene fold changes"}
+    predicate: differs_between
+    object: {kind: disease, label: "acute transplant rejection", id: "MONDO:1010187"}
+    direction: increase
+    context_id: ctx_tbb
+    comparison: {type: two_group, comparator: {label: "lung transplant recipients without acute rejection"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e01]
+    reported_stats: {p_value: 0.002}
+    magnitude: "6.61 with acute rejection against 1.69 without"
+    rests_on: figure
+    locator: {section: Results, figure_or_table: "Table 4", sentence_id: 204}
+  - claim_id: PMC6173434.c07
+    subject: {kind: measured_outcome, label: "two-gene CRM score from ISG20 and CXCL9"}
+    predicate: differs_between
+    object: {kind: disease, label: "acute transplant rejection", id: "MONDO:1010187"}
+    direction: increase
+    context_id: ctx_tbb
+    comparison: {type: two_group, comparator: {label: "lung transplant recipients without acute rejection"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e02]
+    reported_stats: {p_value: 0.002}
+    magnitude: "2.19 with acute rejection against 0.17 without"
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig 1", sentence_id: 204}
+    notes: "The two-gene score is a symbolic regression model fitted by Eureqa on these same samples, so this is not an independent validation."
+  - claim_id: PMC6173434.c08
+    subject: {kind: rna, label: NKG7, id: ENSG00000105374}
+    predicate: not_associated_with
+    object: {kind: disease, label: "acute transplant rejection", id: "MONDO:1010187"}
+    direction: "null"
+    context_id: ctx_bal
+    comparison: {type: two_group, comparator: {label: "stable recipients at post-operative day 720"}}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e03]
+    reported_stats: {p_value: 0.30}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Table 5", sentence_id: 237}
+    notes: "None of the 11 CRM genes differed in broncho-alveolar lavage between stable and acute rejection, in contrast to the brushings."
+  - claim_id: PMC6173434.c09
+    subject: {kind: measured_outcome, label: "two-gene CRM score from ISG20 and CXCL9"}
+    predicate: not_associated_with
+    object: {kind: disease, label: "acute transplant rejection", id: "MONDO:1010187"}
+    direction: "null"
+    context_id: ctx_bal
+    comparison: {type: two_group, comparator: {label: "stable recipients at post-operative day 720"}}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e03]
+    reported_stats: {p_value: 0.83}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Table 5", sentence_id: 238}
+  - claim_id: PMC6173434.c10
+    subject: {kind: measured_outcome, label: "two-gene CRM score from ISG20 and CXCL9"}
+    predicate: differs_between
+    object: {kind: disease, label: "bronchiolitis obliterans syndrome", id: "MONDO:0015265"}
+    direction: increase
+    context_id: ctx_bal
+    comparison: {type: two_group, comparator: {label: "stable recipients at post-operative day 720"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e04]
+    reported_stats: {p_value: 0.0008}
+    magnitude: "0.98 in BOS against 0.72 in stable recipients"
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Table 6", sentence_id: 266}
+    notes: "The score also separated stable from RAS (0.96, p = 0.013) but not BOS from RAS. The table footnote says that after correction for multiple testing all p values were non-significant, which the text does not repeat for the score."
+  - claim_id: PMC6173434.c11
+    subject: {kind: measured_outcome, label: "geometric mean of the 11 CRM gene fold changes"}
+    predicate: not_associated_with
+    object: {kind: other, label: "CLAD phenotype group", description: "classification of lung transplant recipients as stable, bronchiolitis obliterans syndrome or restrictive allograft syndrome"}
+    direction: "null"
+    context_id: ctx_bal
+    comparison: {type: multi_level}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e04]
+    reported_stats: {p_value: 0.35}
+    magnitude: "5.15 stable, 5.62 BOS, 7.31 RAS"
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Table 6", sentence_id: 265}
+  - claim_id: PMC6173434.c12
+    subject: {kind: rna, label: NKG7, id: ENSG00000105374}
+    predicate: not_associated_with
+    object: {kind: other, label: "CLAD phenotype group", description: "classification of lung transplant recipients as stable, bronchiolitis obliterans syndrome or restrictive allograft syndrome"}
+    direction: "null"
+    context_id: ctx_bal
+    comparison: {type: multi_level}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e04]
+    reported_stats: {p_value: 0.29}
+    magnitude: "median fold change 1.72 stable, 2.96 BOS, 5.38 RAS"
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Table 6", sentence_id: 263}
+    notes: "No CRM gene separated the three groups in lavage, NKG7 included, although the medians rise across stable, BOS and RAS."
+  - claim_id: PMC6173434.c13
+    subject: {kind: rna, label: CXCL9, id: ENSG00000138755}
+    predicate: differs_between
+    object: {kind: other, label: "restrictive allograft syndrome lung tissue", description: "explanted end-stage lungs from recipients with restrictive allograft syndrome"}
+    direction: increase
+    context_id: ctx_tissue
+    comparison: {type: two_group, comparator: {label: "unused donor lungs"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e05]
+    reported_stats: {p_value: 0.0006}
+    magnitude: "median fold change 13.48 in RAS against 4.18 in donor lungs"
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Table 7, Fig 2A", sentence_id: 297}
+    notes: "CXCL9 was also higher in RAS than in BOS tissue (p = 0.039), the only gene separating the two chronic rejection phenotypes."
+  - claim_id: PMC6173434.c14
+    subject: {kind: rna, label: ISG20, id: ENSG00000172183}
+    predicate: differs_between
+    object: {kind: disease, label: "bronchiolitis obliterans syndrome", id: "MONDO:0015265"}
+    direction: increase
+    context_id: ctx_tissue
+    comparison: {type: two_group, comparator: {label: "unused donor lungs"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e05]
+    reported_stats: {p_value: 0.0007}
+    magnitude: "median fold change 12.62 in BOS against 6.59 in donor lungs"
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Table 7, Fig 2A", sentence_id: 299}
+    notes: "ISG20 was the only CRM gene raised in BOS tissue against donor lungs."
+  - claim_id: PMC6173434.c15
+    subject: {kind: rna, label: ISG20, id: ENSG00000172183}
+    predicate: differs_between
+    object: {kind: other, label: "restrictive allograft syndrome lung tissue", description: "explanted end-stage lungs from recipients with restrictive allograft syndrome"}
+    direction: increase
+    context_id: ctx_tissue
+    comparison: {type: two_group, comparator: {label: "unused donor lungs"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e05]
+    reported_stats: {p_value: 0.0081}
+    magnitude: "median fold change 12.19 in RAS against 6.59 in donor lungs"
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Table 7, Fig 2A", sentence_id: 297}
+  - claim_id: PMC6173434.c16
+    subject: {kind: rna, label: CXCL10, id: ENSG00000169245}
+    predicate: differs_between
+    object: {kind: other, label: "restrictive allograft syndrome lung tissue", description: "explanted end-stage lungs from recipients with restrictive allograft syndrome"}
+    direction: increase
+    context_id: ctx_tissue
+    comparison: {type: two_group, comparator: {label: "unused donor lungs"}}
+    significance: nominal
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e05]
+    reported_stats: {p_value: 0.0079, p_adjust: 0.09}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Table 7, Fig 2A", sentence_id: 300}
+    notes: "The group-level CXCL10 difference lost significance after Holm-Bonferroni correction, as did TAP1 (adjusted p = 0.33)."
+  - claim_id: PMC6173434.c17
+    subject: {kind: rna, label: NKG7, id: ENSG00000105374}
+    predicate: not_associated_with
+    object: {kind: other, label: "CLAD phenotype group", description: "classification of explanted lungs as unused donor, bronchiolitis obliterans syndrome or restrictive allograft syndrome"}
+    direction: "null"
+    context_id: ctx_tissue
+    comparison: {type: multi_level}
+    significance: not_significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e05]
+    reported_stats: {p_value: 0.51}
+    magnitude: "median fold change 4.62 donor, 5.19 BOS, 4.96 RAS"
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Table 7", sentence_id: 301}
+    notes: "NKG7 separates acute rejection in brushings but not either chronic rejection phenotype in end-stage tissue, alongside CD6, INPP5D, LCK, PSMB9, RUNX3 and BASP1."
+  - claim_id: PMC6173434.c18
+    subject: {kind: measured_outcome, label: "geometric mean of the 11 CRM gene fold changes"}
+    predicate: differs_between
+    object: {kind: other, label: "restrictive allograft syndrome lung tissue", description: "explanted end-stage lungs from recipients with restrictive allograft syndrome"}
+    direction: increase
+    context_id: ctx_tissue
+    comparison: {type: two_group, comparator: {label: "unused donor lungs"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e05]
+    reported_stats: {p_value: 0.018}
+    magnitude: "6.35 in RAS against 4.09 in donor lungs"
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Table 7, Fig 2A", sentence_id: 340}
+    notes: "The BOS value sat between the two at 5.37 and did not separate from donor lungs."
+  - claim_id: PMC6173434.c19
+    subject: {kind: measured_outcome, label: "two-gene CRM score from ISG20 and CXCL9"}
+    predicate: differs_between
+    object: {kind: other, label: "restrictive allograft syndrome lung tissue", description: "explanted end-stage lungs from recipients with restrictive allograft syndrome"}
+    direction: increase
+    context_id: ctx_tissue
+    comparison: {type: two_group, comparator: {label: "unused donor lungs"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e06]
+    reported_stats: {p_value: {value: 0.0001, relation: below}}
+    magnitude: "1.49 in RAS against 0.35 in donor lungs"
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig 2B", sentence_id: 341}
+    notes: "BOS tissue also separated from donor lungs at 0.69 (p = 0.0067)."
+  - claim_id: PMC6173434.c20
+    subject: {kind: measured_outcome, label: "two-gene CRM score from ISG20 and CXCL9"}
+    predicate: not_associated_with
+    object: {kind: other, label: "restrictive allograft syndrome lung tissue", description: "explanted end-stage lungs from recipients with restrictive allograft syndrome"}
+    direction: "null"
+    context_id: ctx_tissue
+    comparison: {type: two_group, comparator: {label: "bronchiolitis obliterans syndrome lung tissue"}}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e06]
+    reported_stats: {p_at_most: 0.05}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig 2B", sentence_id: 341}
+    notes: "Reported only as p > 0.05. The same two-gene score nevertheless discriminated the two phenotypes by ROC analysis, which the authors do not reconcile."
+  - claim_id: PMC6173434.c21
+    claim_kind: method_performance
+    method: {kind: method, label: "two-gene CRM score from ISG20 and CXCL9"}
+    task: {label: "discriminating RAS from BOS in explanted lung tissue"}
+    comparison_outcome: standalone
+    metrics:
+      - {name: AUC, higher_is_better: true, method_value: 0.75}
+    significance: significant
+    evaluation_split: authors_own_data
+    context_id: ctx_tissue
+    backed_by: [e07]
+    rests_on: text
+    locator: {section: Results, sentence_id: 342}
+    notes: "Reported as AUC 0.75, 95% CI 0.56 to 0.94, p = 0.020 on the 13 BOS and 16 RAS explants the model was built from, so the estimate is not held out. The same analysis in lavage is said to fail, with data not shown."
+discrepancies:
+  - discrepancy_id: PMC6173434.d01
+    kind: within_paper
+    claim_ids: [PMC6173434.c21]
+    statements:
+      - quote: "However, the model was able to discriminate RAS from BOS tissue (AUC = 0.75, 95% CI = 0.55-0.94, p = 0.025)."
+        locator: {section: Abstract}
+      - quote: "However, a receiver-operating characteristic (ROC) curve analysis was used to evaluate the 2-gene model of the CRM score and demonstrated that the model is able to distinguish RAS from BOS in explanted tissue (AUC = 0.75, 95% CI = 0.56-0.94, p = 0.020)."
+        locator: {section: Results}
