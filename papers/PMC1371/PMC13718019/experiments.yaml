@@ -1,0 +1,316 @@
+schema_version: '0.4'
+paper_id: PMC13718019
+models:
+- model_id: m_carnk
+  taxon: NCBITaxon:9606
+  perturbations:
+  - action: other
+    entity:
+      kind: other
+      label: CD73-targeted second-generation chimeric antigen receptor
+      description: lentivirally delivered CAR made of an anti-CD73 single-chain variable fragment with 4-1BB and CD3 zeta signalling domains
+  delivery:
+    mode: in_culture
+  models_disease: []
+contexts:
+- context_id: ctx_luad_patients
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005061
+    label: lung adenocarcinoma
+- context_id: ctx_luad_lines
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state:
+    kind: disease
+    id: MONDO:0005061
+    label: lung adenocarcinoma
+- context_id: ctx_cocult_nk92
+  taxon: NCBITaxon:9606
+  model_id: m_carnk
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_cocult_primary
+  taxon: NCBITaxon:9606
+  model_id: m_carnk
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_cdx
+  taxon: NCBITaxon:9606
+  host_taxon: NCBITaxon:10090
+  model_id: m_carnk
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: animal_in_vivo
+  strain_or_population: NCG
+  sex: not_reported
+  age_or_stage: 6-8 weeks old
+  disease_state: null
+- context_id: ctx_mets
+  taxon: NCBITaxon:9606
+  host_taxon: NCBITaxon:10090
+  model_id: m_carnk
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type:
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: animal_in_vivo
+  strain_or_population: NCG
+  sex: female
+  age_or_stage: 6-8 weeks old
+  disease_state: null
+- context_id: ctx_pdx
+  taxon: NCBITaxon:9606
+  host_taxon: NCBITaxon:10090
+  model_id: m_carnk
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: animal_in_vivo
+  strain_or_population: NSG host carrying a relapsed/refractory LUAD patient-derived xenograft
+  sex: not_reported
+  age_or_stage: 6-8 weeks old
+  disease_state:
+    kind: disease
+    id: MONDO:0005061
+    label: lung adenocarcinoma
+- context_id: ctx_hupdx
+  taxon: NCBITaxon:9606
+  host_taxon: NCBITaxon:10090
+  model_id: m_carnk
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: animal_in_vivo
+  strain_or_population: huHSC-NCG immune-humanized host carrying a relapsed/refractory LUAD patient-derived xenograft
+  sex: not_reported
+  age_or_stage: 20-21 weeks old
+  disease_state:
+    kind: disease
+    id: MONDO:0005061
+    label: lung adenocarcinoma
+experiments:
+- experiment_id: PMC13718019.e01
+  locator: Fig. 1a
+  assay: UNRESOLVED:survival analysis of public expression data
+  design: retrospective_cohort
+  context_id: ctx_luad_patients
+  reported_n: 106
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: Human Protein Atlas LUAD survival data
+  datasets:
+  - use: reused
+    described_as: Human Protein Atlas LUAD overall survival data stratified by CD73 expression
+    source_kind: atlas
+    locatable: false
+- experiment_id: PMC13718019.e02
+  locator: Fig. 1c, Fig. 1d
+  assay: OBI:0001986
+  design: cross_sectional
+  context_id: ctx_luad_patients
+  reported_n: 9
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13718019.e03
+  locator: Fig. 1e, Fig. 1f, Fig. 1g
+  assay: UNRESOLVED:immunofluorescence and western blot
+  design: controlled_laboratory_experiment
+  context_id: ctx_luad_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13718019.e04
+  locator: Fig. 2c, Fig. 2d, Fig. 2e, Fig. 2f
+  assay: OBI:0001977
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13718019.e05
+  locator: Fig. 2g, Fig. 2h, Fig. 2i, Fig. 2j, Fig. 2k, Fig. 2l
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13718019.e06
+  locator: Fig. 3a, Fig. 3b, Fig. 3c, Fig. 3d, Fig. 3e, Fig. 3f, Fig. 3g, Fig. 3h, Fig. 3i, Fig. 3j
+  assay: UNRESOLVED:live-cell imaging cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13718019.e07
+  locator: Fig. 3k
+  assay: UNRESOLVED:live-cell imaging cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000135318
+      label: NT5E
+    detail: siRNA knockdown of CD73 in H1299 target cells
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13718019.e08
+  locator: Fig. 3l
+  assay: UNRESOLVED:live-cell imaging cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000135318
+      label: NT5E
+    detail: enforced CD73 expression in A549 target cells
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13718019.e09
+  locator: Fig. 3m, Fig. 3n, Fig. 3o, Fig. 3p, Fig. 3q, Fig. 3r
+  assay: UNRESOLVED:western blot of phosphorylated PKA substrate
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:16335
+      label: adenosine
+    dose:
+      value: 10
+      unit: uM
+    time:
+      value: 30
+      unit: minutes
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13718019.e10
+  locator: Fig. 4a, Fig. 4b, Fig. 4c, Fig. 4d, Fig. 4e, Fig. 4f, Fig. 4g, Fig. 4h, Fig. 4i, Fig. 4j, Fig. 4k, Fig. 4l, Fig. 4m, Fig. 4n
+  assay: UNRESOLVED:live-cell imaging cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult_primary
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13718019.e11
+  locator: Fig. 5b, Fig. 5c, Fig. 5d, Fig. 5e, Fig. 5f, Fig. 5h, Fig. 5i, Fig. 5j, Fig. 5k
+  assay: UNRESOLVED:bioluminescence imaging, calliper tumour measurement and flow cytometry
+  design: controlled_laboratory_experiment
+  context_id: ctx_cdx
+  reported_n: not reported
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: 5 to 7 mice per group for the flow cytometry panels
+- experiment_id: PMC13718019.e12
+  locator: Fig. 6b, Fig. 6c, Fig. 6d, Fig. 6e, Fig. 6f, Fig. 6g, Fig. 6h, Fig. 6i
+  assay: UNRESOLVED:bioluminescence imaging and histological tumour area quantification
+  design: controlled_laboratory_experiment
+  context_id: ctx_mets
+  reported_n: 4
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13718019.e13
+  locator: Fig. 7b, Fig. 7c, Fig. 7d, Fig. 7e, Fig. 7f, Fig. 7g, Fig. 7h, Fig. 7i, Fig. 7j, Fig. 7k
+  assay: UNRESOLVED:tumour volume measurement, flow cytometry and ELISA
+  design: controlled_laboratory_experiment
+  context_id: ctx_pdx
+  reported_n: 3
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13718019.e14
+  locator: Fig. 8b, Fig. 8c, Fig. 8g, Fig. 8h, Fig. 8i, Fig. 8j, Fig. 8q, Fig. 8r, Fig. 8s, Fig. 8t
+  assay: UNRESOLVED:tumour volume measurement, flow cytometry and ELISA
+  design: controlled_laboratory_experiment
+  context_id: ctx_hupdx
+  reported_n: 3
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
