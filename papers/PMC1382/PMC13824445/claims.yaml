@@ -1,0 +1,387 @@
+schema_version: '0.4'
+paper_id: PMC13824445
+claims:
+- claim_id: PMC13824445.c01
+  subject:
+    kind: measured_outcome
+    label: IFN-gamma-producing NK cells
+    measures:
+      kind: gene
+      id: ENSMUSG00000055170
+      label: Ifng
+  predicate: differs_between
+  object:
+    kind: organism
+    label: C57BL/6 mice starved overnight
+  direction: decrease
+  context_id: ctx_fast_invivo
+  comparison:
+    type: two_group
+    comparator:
+      label: fed C57BL/6 mice
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13824445.e01
+  notes: 'Anti-NKp46 stimulation gave a more pronounced reduction than cytokine stimulation; no test statistic is stated in the text. Measured as: percentage of IFN-gamma-producing cells among splenic NK cells after ex vivo cytokine or anti-NKp46 stimulation.'
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 1C, Fig. 1D
+    quote: NK cells isolated from starved mice exhibited markedly decreased IFN-γ production upon cytokine stimulation (Fig.
+- claim_id: PMC13824445.c02
+  subject:
+    kind: measured_outcome
+    label: dividing NK cells
+  predicate: differs_between
+  object:
+    kind: organism
+    label: NKp46iCre Prkaa1/Prkaa2-floxed (Cre+) mice
+  direction: decrease
+  context_id: ctx_ko_nk_ex
+  comparison:
+    type: two_group
+    comparator:
+      label: Cre- Prkaa1/Prkaa2-floxed littermates
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13824445.e02
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A
+    quote: Results showed that NK cells from Cre+ mice exhibited lower cellular division compared to those from Cre− mice (Fig.
+  notes: 'Measured as: percentage of dividing NK cells measured by Cell Trace Violet dilution after 3 days of IL-2 culture.'
+- claim_id: PMC13824445.c03
+  subject:
+    kind: measured_outcome
+    label: CD71 and CD98 expression
+    measures:
+      kind: gene
+      id: ENSMUSG00000022797
+      label: Tfrc
+  predicate: differs_between
+  object:
+    kind: organism
+    label: NKp46iCre Prkaa1/Prkaa2-floxed (Cre+) mice
+  direction: decrease
+  context_id: ctx_ko_nk_ex
+  comparison:
+    type: two_group
+    comparator:
+      label: Cre- Prkaa1/Prkaa2-floxed littermates
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13824445.e03
+  notes: 'The same panels show reduced 2-NBDG glucose uptake and lower total cellular ATP in Cre+ NK cells. Measured as: surface expression of the transferrin receptor CD71 and the amino acid transporter CD98 on IL-2-stimulated NK cells.'
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 2D
+    quote: Additionally, the expression levels of transferrin receptor (CD71) and amino acid transporter (CD98) were significantly lower in the AMPKα-deficient NK cells (Fig.
+- claim_id: PMC13824445.c04
+  subject:
+    kind: measured_outcome
+    label: NK cell respiration and glycolytic capacity
+  predicate: differs_between
+  object:
+    kind: organism
+    label: NKp46iCre Prkaa1/Prkaa2-floxed (Cre+) mice
+  direction: decrease
+  context_id: ctx_ko_nk_ex
+  comparison:
+    type: two_group
+    comparator:
+      label: Cre- Prkaa1/Prkaa2-floxed littermates
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13824445.e04
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 2F
+    quote: Notably, NK cells from Cre+ mice displayed a profound metabolic impairment, characterized by reduced basal and maximal respiration along with a marked decrease in glycolytic capacity (Fig.
+  notes: 'Measured as: basal and maximal respiration and glycolytic capacity of IL-2-stimulated NK cells measured as OCR and ECAR.'
+- claim_id: PMC13824445.c05
+  subject:
+    kind: measured_outcome
+    label: NK cell glycolytic capacity
+  predicate: differs_between
+  object:
+    kind: organism
+    label: NKp46iCre Prkaa1/Prkaa2-floxed (Cre+) mice
+  direction: decrease
+  context_id: ctx_ko_nk_ex
+  comparison:
+    type: two_group
+    comparator:
+      label: Cre- Prkaa1/Prkaa2-floxed littermates
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13824445.e05
+  notes: 'IL-18 stimulation partially restored the response but glycolytic activity stayed below control NK cells. Measured as: ability of cytokine-stimulated NK cells to engage glycolysis, measured by puromycin incorporation after oligomycin treatment (SCENITH).'
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3A, Fig. 3B, Fig. 3C
+    quote: Analysis revealed that AMPKα-deficient NK cells had a diminished ability to engage glycolysis compared with wild-type counterparts, as demonstrated by lower puromycin incorporation following oligomycin treatment in IL-2-stimulated cells ex vivo (Fig.
+- claim_id: PMC13824445.c06
+  subject:
+    kind: measured_outcome
+    label: c-Myc-GFP-positive NK cells
+    measures:
+      kind: gene
+      id: ENSMUSG00000022346
+      label: Myc
+  predicate: differs_between
+  object:
+    kind: organism
+    label: NKp46iCre Prkaa1/Prkaa2-floxed (Cre+) c-Myc-GFP mice
+  direction: decrease
+  context_id: ctx_ko_nk_ex
+  comparison:
+    type: two_group
+    comparator:
+      label: Cre- c-Myc-GFP mice
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13824445.e06
+  notes: 'The same figure reports reduced mitochondrial mass and reduced pS6 in Cre+ NK cells. Measured as: proportion of c-Myc-GFP reporter-positive NK cells after ex vivo IL-2 or IL-2/IL-18 stimulation.'
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3F
+    quote: Following ex vivo stimulation with IL-2 and IL-2/18, NK cells from Cre+ mice showed a decreased proportion of GFP+ NK cells (Fig.
+- claim_id: PMC13824445.c07
+  subject:
+    kind: measured_outcome
+    label: TNF-alpha, granzyme B and perforin production
+  predicate: differs_between
+  object:
+    kind: organism
+    label: NKp46iCre Prkaa1/Prkaa2-floxed (Cre+) mice
+  direction: decrease
+  context_id: ctx_ko_nk_ex
+  comparison:
+    type: two_group
+    comparator:
+      label: Cre- Prkaa1/Prkaa2-floxed littermates
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13824445.e07
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 4A
+    quote: NK cells from Cre+ mice exhibited reduced production of these effector molecules (Fig.
+  notes: 'Measured as: production of TNF-alpha, granzyme B and perforin by NK cells cultured ex vivo in IL-2.'
+- claim_id: PMC13824445.c08
+  subject:
+    kind: measured_outcome
+    label: CD69, CD25, CD71 and CD98 expression
+  predicate: differs_between
+  object:
+    kind: other
+    label: NK cells treated with the AMPK inhibitor SBI-0206965
+    description: splenic C57BL/6 NK cells cultured for 24 h with increasing concentrations of the AMPK inhibitor SBI-0206965
+  direction: decrease
+  context_id: ctx_wt_nk_ex
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells from the same cultures
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13824445.e08
+  notes: 'The fall in activation markers and transporters was dose-dependent; NK cell viability was unaffected across the doses tested, while cell size fell dose-dependently. Measured as: surface expression of the activation markers CD69 and CD25 and of the nutrient transporters CD71 and CD98 on ex vivo cultured NK cells.'
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 5B, Fig. 5C
+    quote: Consistent with the changes in cell size, we observed a dose-dependent decrease in the expression of activation markers (Fig.
+- claim_id: PMC13824445.c09
+  subject:
+    kind: measured_outcome
+    label: Hk1, Hk2, Pfkp and Pfkl expression
+  predicate: differs_between
+  object:
+    kind: organism
+    label: NKp46iCre Prkaa1/Prkaa2-floxed (Cre+) mice
+  direction: decrease
+  context_id: ctx_ko_nk_ex
+  comparison:
+    type: two_group
+    comparator:
+      label: Cre- Prkaa1/Prkaa2-floxed littermates
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13824445.e09
+  notes: 'The same RNA-seq comparison identified 943 differentially expressed genes at adjusted p <= 0.05, of which 47 had a log2 fold change of at least 0.5. Measured as: expression of the glycolysis genes Hk1, Hk2, Pfkp and Pfkl in NK cells cultured overnight in IL-2.'
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 6C
+    quote: We next focused on genes involved in glycolysis and observed a significant decrease in the expression of genes associated with the very initial steps of glucose metabolism pathways (Hk1, Hk2, Pfkp, Pfkl) in AMPKα-deficient NK cells (Fig.
+- claim_id: PMC13824445.c10
+  subject:
+    kind: measured_outcome
+    label: hexokinase and phosphofructokinase activity
+  predicate: differs_between
+  object:
+    kind: organism
+    label: NKp46iCre Prkaa1/Prkaa2-floxed (Cre+) mice
+  direction: decrease
+  context_id: ctx_ko_nk_ex
+  comparison:
+    type: two_group
+    comparator:
+      label: Cre- Prkaa1/Prkaa2-floxed littermates
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13824445.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 6D
+    quote: The reduced HK and PFK activities observed in AMPKα-deficient NK cells (Fig.
+  notes: 'Measured as: hexokinase and phosphofructokinase enzyme activity in flow-sorted NK cells.'
+- claim_id: PMC13824445.c11
+  subject:
+    kind: measured_outcome
+    label: CD25 expression
+    measures:
+      kind: gene
+      id: ENSMUSG00000026770
+      label: Il2ra
+  predicate: differs_between
+  object:
+    kind: organism
+    label: NKp46iCre Prkaa1/Prkaa2-floxed (Cre+) mice
+  direction: decrease
+  context_id: ctx_ko_nk_ex
+  comparison:
+    type: two_group
+    comparator:
+      label: Cre- Prkaa1/Prkaa2-floxed littermates
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13824445.e11
+  notes: 'Naive NK cells of the two genotypes expressed comparable CD25; pSTAT5 was also reduced in Cre+ NK cells. Measured as: CD25 expression on NK cells after ex vivo stimulation with IL-12 or plate-bound anti-Ly49H without IL-2.'
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 7A
+    quote: 3C), CD25 expression was significantly reduced in NK cells from Cre+ mice following ex vivo stimulation (Fig.
+- claim_id: PMC13824445.c12
+  subject:
+    kind: measured_outcome
+    label: CD71 and CD98 expression
+  predicate: differs_between
+  object:
+    kind: organism
+    label: NKp46iCre Prkaa1/Prkaa2-floxed (Cre+) mice
+  direction: not_stated
+  context_id: ctx_ko_nk_ex
+  comparison:
+    type: two_group
+    comparator:
+      label: Cre- Prkaa1/Prkaa2-floxed littermates
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13824445.e12
+  notes: 'Under the same IL-15/IL-18 condition c-Myc-GFP and pS6 stayed reduced in Cre+ NK cells, which the authors read as a CD25-independent requirement for AMPKalpha. Measured as: surface expression of the nutrient transporters CD71 and CD98 on NK cells stimulated with IL-15 and IL-18.'
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 7C
+    quote: Under IL-15/18 stimulation, nutrient transporter expression was comparable between Cre− and Cre+ NK cells (Fig.
+- claim_id: PMC13824445.c13
+  subject:
+    kind: measured_outcome
+    label: Ly49H-positive NK cell expansion
+  predicate: differs_between
+  object:
+    kind: organism
+    label: AMPKalpha-deficient (Cre+ CD45.2+) donor NK cells
+  direction: decrease
+  context_id: ctx_mcmv_transfer
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type (Cre- CD45.1+) donor NK cells co-transferred into the same recipients
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13824445.e13
+  notes: 'The same transfer showed lower CD69 and CD25, lower CD71 and CD98 and less CTV dilution in the Cre+ cells on day 3. Measured as: expansion of adoptively transferred Ly49H-positive NK cells in the spleen on day 7 after MCMV infection.'
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 8E
+    quote: 8D), leading to a substantial reduction in Ly49H-induced expansion during MCMV infection compared to those from wild-type mice at D7 post-infection (Fig.
+- claim_id: PMC13824445.c14
+  subject:
+    kind: measured_outcome
+    label: MCMV titre in liver
+    measures:
+      kind: organism
+      label: murid betaherpesvirus 1
+  predicate: differs_between
+  object:
+    kind: organism
+    label: recipients given Ly49H-positive NK cells from Cre+ mice
+  direction: increase
+  context_id: ctx_mcmv_transfer
+  comparison:
+    type: two_group
+    comparator:
+      label: recipients given Ly49H-positive NK cells from Cre- mice
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13824445.e14
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 8H
+    quote: Finally, we examined the viral burdens in the livers of these mice and found that adoptively transferred NK cells from Cre+ mice conferred less protection compared to those from Cre− mice, as indicated by higher viral titers (Fig.
+  notes: 'Measured as: MCMV titre in the liver on day 7 after infection of Rag2-/-Il2rg-/- recipients.'
