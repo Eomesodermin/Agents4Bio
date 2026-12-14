@@ -242,6 +242,7 @@ claims:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     dose:
       value: 2
       unit: ug/mL
@@ -305,6 +306,7 @@ claims:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
   notes: 3-MA completely inhibited rEno-induced LC3-II conversion and HSP60/TOM20 degradation.
 - claim_id: PMC13744109.c10
   subject:
@@ -312,6 +314,7 @@ claims:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     dose:
       value: 2
       unit: ug/mL
@@ -350,6 +353,7 @@ claims:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     dose:
       value: 2
       unit: ug/mL
@@ -388,6 +392,7 @@ claims:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     dose:
       value: 2
       unit: ug/mL
@@ -425,6 +430,7 @@ claims:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     dose:
       value: 2
       unit: ug/mL
@@ -457,6 +463,7 @@ claims:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     dose:
       value: 2
       unit: ug/mL
@@ -521,6 +528,7 @@ claims:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
   notes: PINK1 knockout completely inhibited rEno-induced HSP60/TOM20 degradation and LC3-II accumulation.
 - claim_id: PMC13744109.c16
   subject:
@@ -528,6 +536,7 @@ claims:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     dose:
       value: 2
       unit: ug/mL
@@ -599,10 +608,12 @@ claims:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
 - claim_id: PMC13744109.c18
   subject:
     kind: protein
     label: Eno
+    id: FPLX:ENO
   predicate: binds
   object:
     kind: protein
@@ -692,6 +703,7 @@ claims:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
   predicate: decreases
   object:
     kind: measured_outcome
@@ -750,6 +762,7 @@ claims:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
 - claim_id: PMC13744109.c23
   subject:
     action: overexpression
@@ -785,12 +798,14 @@ claims:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
 - claim_id: PMC13744109.c24
   subject:
     action: treatment
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
   predicate: decreases
   object:
     kind: measured_outcome
@@ -855,12 +870,14 @@ claims:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
 - claim_id: PMC13744109.c26
   subject:
     action: treatment
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     dose:
       value: 2
       unit: ug/mL
@@ -930,6 +947,7 @@ claims:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
 - claim_id: PMC13744109.c28
   subject:
     action: knockout
@@ -968,6 +986,7 @@ claims:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
 - claim_id: PMC13744109.c29
   subject:
     action: mutation
@@ -1094,6 +1113,7 @@ claims:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     dose:
       value: 2
       unit: ug/mL
@@ -1125,6 +1145,7 @@ claims:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     dose:
       value: 2
       unit: ug/mL
@@ -1190,6 +1211,7 @@ claims:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
 - claim_id: PMC13744109.c35
   subject:
     kind: protein
@@ -1199,6 +1221,7 @@ claims:
   object:
     kind: cellular_component
     label: mitochondrion
+    id: GO:0005739
   direction: present
   context_id: ctx1
   claim_type: qualitative_result
@@ -1219,6 +1242,7 @@ claims:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
     dose:
       value: 2
       unit: ug/mL
@@ -1286,6 +1310,7 @@ claims:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
   notes: Mdivi-1 inhibited rEno-induced degradation of CLDN5.
 - claim_id: PMC13744109.c38
   subject:
@@ -1321,6 +1346,7 @@ claims:
     entity:
       kind: protein
       label: Eno
+      id: FPLX:ENO
   notes: PINK1 knockout mitigated rEno-induced CLDN5 reduction.
 - claim_id: PMC13744109.c39
   subject:

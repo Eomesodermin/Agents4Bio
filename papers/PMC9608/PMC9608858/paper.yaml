@@ -1,0 +1,20 @@
+# Starter paper.yaml staged by `a4b prep-paper`.
+# Scientific judgment fields (kind here; models_disease, contexts, claims in experiments.yaml/claims.yaml)
+# are left as placeholders. Verify licence and entry with: a4b check-paper --verify-licence
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC9608858"
+kind: "method_or_resource"
+pmid: "36311013"
+pmcid: "PMC9608858"
+doi: "10.3389/fnmol.2022.1033159"
+title: "Characterization of spleen and lymph node cell types via CITE-seq and machine learning methods"
+year: 2022
+journal: "Frontiers in Molecular Neuroscience"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

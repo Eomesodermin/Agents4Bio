@@ -156,6 +156,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: ctx_gfp_mta
   claim_type: qualitative_result
@@ -178,6 +179,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: ctx_gfp_mtb1
   claim_type: qualitative_result
@@ -200,6 +202,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: ctx_gfp_mtb2
   claim_type: qualitative_result

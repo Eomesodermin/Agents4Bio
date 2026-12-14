@@ -386,6 +386,7 @@ claims:
   object:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
     unit: beats per minute
   direction: increase
   context_id: rate_crispant

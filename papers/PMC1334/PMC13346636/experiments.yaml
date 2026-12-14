@@ -19,6 +19,7 @@ models:
     entity:
       kind: cell_line
       label: B16
+      id: CVCL_F936
     detail: tail vein injection of 3e6 B16 melanoma cells into BALB/c-nude mice
   delivery:
     mode: systemic
@@ -89,6 +90,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: B16
+    id: CVCL_F936
   disease_state:
     kind: disease
     label: melanoma

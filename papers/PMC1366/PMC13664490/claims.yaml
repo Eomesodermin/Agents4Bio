@@ -32,6 +32,7 @@ claims:
   subject:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   predicate: positively_associated_with
   object:
     kind: protein
@@ -69,6 +70,7 @@ claims:
   object:
     kind: cell_line
     label: MDA-MB-231
+    id: CVCL_0062
   direction: decrease
   context_id: ctx_231
   claim_type: qualitative_result

@@ -1045,6 +1045,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
   direction: 'null'
   context_id: ctx_xenograft
   claim_type: qualitative_result

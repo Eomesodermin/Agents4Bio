@@ -17,6 +17,7 @@
         "REPLICATES_UNIDENTIFIABLE",
         "UNSUPPORTED_FORMAT_OR_REPO",
         "COLLINEAR_BATCH",
+        "DATASET_DEFECT",
         "COMPLETED"
       ]
     },
@@ -35,22 +36,38 @@
     },
     "short_diagnostic": { "type": "string", "maxLength": 280 }
   },
-  "if": {
-    "properties": { "outcome": { "const": "UNSUPPORTED_FORMAT_OR_REPO" } },
-    "required": ["outcome"]
-  },
-  "then": {
-    "required": ["verified_facts"],
-    "properties": {
-      "verified_facts": {
-        "type": "object",
-        "required": ["file_ext", "repo_domain", "sample_url"],
+  "allOf": [
+    {
+      "if": {
+        "properties": { "outcome": { "const": "UNSUPPORTED_FORMAT_OR_REPO" } },
+        "required": ["outcome"]
+      },
+      "then": {
+        "required": ["verified_facts"],
         "properties": {
-          "file_ext": { "type": "string", "minLength": 1, "maxLength": 32 },
-          "repo_domain": { "type": "string", "minLength": 1, "maxLength": 253 },
-          "sample_url": { "type": "string", "minLength": 1, "maxLength": 512 }
+          "verified_facts": {
+            "type": "object",
+            "required": ["file_ext", "repo_domain", "sample_url"],
+            "properties": {
+              "file_ext": { "type": "string", "minLength": 1, "maxLength": 32 },
+              "repo_domain": { "type": "string", "minLength": 1, "maxLength": 253 },
+              "sample_url": { "type": "string", "minLength": 1, "maxLength": 512 }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "outcome": { "const": "DATASET_DEFECT" } },
+        "required": ["outcome"]
+      },
+      "then": {
+        "required": ["short_diagnostic"],
+        "properties": {
+          "short_diagnostic": { "type": "string", "minLength": 1, "maxLength": 280 }
         }
       }
     }
-  }
+  ]
 }

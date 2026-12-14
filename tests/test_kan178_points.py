@@ -91,8 +91,18 @@ def _extract_table_rows(section_html: str) -> list[tuple[str, str, str, str]]:
 def test_points_counts_casefold_merge_padding_ordering_and_retired_v01_excluded(
     tmp_path: Path, views: Path, reg: Registry
 ) -> None:
-    assert site.POINT_WEIGHTS == {"paper": 10, "claim": 1, "review": 5, "rerun": 8}
-    assert site.MAX_CLAIM_POINTS_PER_PAPER == 100
+    assert site.POINT_WEIGHTS == {
+        "paper": 5,
+        "paper_full_coverage": 5,
+        "claim": 1,
+        "data_yaml": 15,
+        "dataset_spec": 30,
+        "review": 5,
+        "sample_sheet_audit": 10,
+        "rerun": 1,
+    }
+    assert site.CLAIM_POINTS_DIVISOR == 20
+    assert not hasattr(site, "MAX_CLAIM_POINTS_PER_PAPER")
     assert not hasattr(site, "points_from_papers")
 
     papers_root = tmp_path / "papers"
@@ -134,22 +144,33 @@ def test_points_counts_casefold_merge_padding_ordering_and_retired_v01_excluded(
     assert list(Draft202012Validator(schema).iter_errors(pts_direct)) == []
 
     expected_rows = [
-        {"contributor": "Fake_Acct_Top", "contributor_label": "Fake_Acct_Top", "papers": 2, "claims": 5, "reviews": 0, "reruns": 0, "points": 25},
-        {"contributor": None, "contributor_label": site.NO_CONTRIBUTOR_LABEL, "papers": 2, "claims": 3, "reviews": 0, "reruns": 0, "points": 23},
-        {"contributor": "fake_acct_alpha", "contributor_label": "fake_acct_alpha", "papers": 1, "claims": 12, "reviews": 0, "reruns": 0, "points": 22},
-        {"contributor": "Fake_Acct_Alpha2", "contributor_label": "Fake_Acct_Alpha2", "papers": 1, "claims": 12, "reviews": 0, "reruns": 0, "points": 22},
-        {"contributor": "fake_acct_beta", "contributor_label": "fake_acct_beta", "papers": 2, "claims": 2, "reviews": 0, "reruns": 0, "points": 22},
-        {"contributor": "fake_acct_review", "contributor_label": "fake_acct_review", "papers": 1, "claims": 0, "reviews": 0, "reruns": 0, "points": 0},
+        {"contributor": "fake_acct_beta", "contributor_label": "fake_acct_beta", "papers": 2, "full_coverage_papers": 0, "claims": 2, "reviews": 0, "reruns": 0, "points": 10},
+        {"contributor": "Fake_Acct_Top", "contributor_label": "Fake_Acct_Top", "papers": 2, "full_coverage_papers": 0, "claims": 5, "reviews": 0, "reruns": 0, "points": 10},
+        {"contributor": None, "contributor_label": site.NO_CONTRIBUTOR_LABEL, "papers": 2, "full_coverage_papers": 0, "claims": 3, "reviews": 0, "reruns": 0, "points": 10},
+        {"contributor": "fake_acct_alpha", "contributor_label": "fake_acct_alpha", "papers": 1, "full_coverage_papers": 0, "claims": 12, "reviews": 0, "reruns": 0, "points": 5},
+        {"contributor": "Fake_Acct_Alpha2", "contributor_label": "Fake_Acct_Alpha2", "papers": 1, "full_coverage_papers": 0, "claims": 12, "reviews": 0, "reruns": 0, "points": 5},
+        {"contributor": "fake_acct_review", "contributor_label": "fake_acct_review", "papers": 1, "full_coverage_papers": 0, "claims": 0, "reviews": 0, "reruns": 0, "points": 0},
     ]
-    assert pts_direct["weights"] == {"paper": 10, "claim": 1, "review": 5, "rerun": 8}
+    assert pts_direct["weights"] == {
+        "paper": 5,
+        "paper_full_coverage": 5,
+        "claim": 1,
+        "data_yaml": 15,
+        "dataset_spec": 30,
+        "review": 5,
+        "sample_sheet_audit": 10,
+        "rerun": 1,
+    }
+    assert pts_direct["claim_divisor"] == 20
     assert pts_direct["rows"] == expected_rows
     assert pts_direct["counts"] == {
         "contributors": 6,
         "papers": 9,
+        "full_coverage_papers": 0,
         "claims": 34,
         "reviews": 0,
         "reruns": 0,
-        "points": 114,
+        "points": 40,
         "entries_left_out": 0,
     }
 
@@ -166,10 +187,11 @@ def test_points_counts_casefold_merge_padding_ordering_and_retired_v01_excluded(
         "file": "points.json",
         "contributors": 6,
         "papers": 9,
+        "full_coverage_papers": 0,
         "claims": 34,
         "reviews": 0,
         "reruns": 0,
-        "points": 114,
+        "points": 40,
         "entries_left_out": 0,
     }
     assert json.loads((exp_dir / "index.json").read_text(encoding="utf-8"))["points"] == "points.json"
@@ -183,7 +205,7 @@ def test_points_counts_casefold_merge_padding_ordering_and_retired_v01_excluded(
         built_at="2026-12-04 08:30 UTC",
     )
     assert build_summary["counts"]["contributors_with_points"] == 6
-    assert build_summary["counts"]["total_points"] == 114
+    assert build_summary["counts"]["total_points"] == 40
 
     points_html = (site_dir / "points" / "index.html").read_text(encoding="utf-8")
     home_html = (site_dir / "index.html").read_text(encoding="utf-8")
@@ -196,18 +218,19 @@ def test_points_counts_casefold_merge_padding_ordering_and_retired_v01_excluded(
     assert '<a href="../points/index.html" class="is-active">' in points_html
 
     expected_table_cells = [
-        ("Fake_Acct_Top", "2", "5", "0", "0", "25"),
-        (site.NO_CONTRIBUTOR_LABEL, "2", "3", "0", "0", "23"),
-        ("fake_acct_alpha", "1", "12", "0", "0", "22"),
-        ("Fake_Acct_Alpha2", "1", "12", "0", "0", "22"),
-        ("fake_acct_beta", "2", "2", "0", "0", "22"),
-        ("fake_acct_review", "1", "0", "0", "0", "0"),
+        ("fake_acct_beta", "2", "0", "2", "0", "0", "0", "10"),
+        ("Fake_Acct_Top", "2", "0", "5", "0", "0", "0", "10"),
+        (site.NO_CONTRIBUTOR_LABEL, "2", "0", "3", "0", "0", "0", "10"),
+        ("fake_acct_alpha", "1", "0", "12", "0", "0", "0", "5"),
+        ("Fake_Acct_Alpha2", "1", "0", "12", "0", "0", "0", "5"),
+        ("fake_acct_review", "1", "0", "0", "0", "0", "0", "0"),
     ]
-    expected_home_cells = [(row[0], row[1], row[5]) for row in expected_table_cells[:5]]
+    expected_home_cells = [(row[0], row[1], row[7]) for row in expected_table_cells[:5]]
     for sec, expected_rows in ((points_sec, expected_table_cells), (home_contrib_sec, expected_home_cells)):
         rule_sentence = (
-            "Each paper entry counts for 10 points plus 1 point per claim entered "
-            "(capped at 100 claim points per paper)."
+            "Each paper entry counts for 5 points base, plus 5 points when trusted completeness verifies "
+            "full coverage of all main figures and tables, plus 1 point per 20 accepted claims across all your papers "
+            "(no per-paper cap)."
         )
         unverified_sentence = "Claims are not yet verified, so points count entries, not correctness."
         table_idx = sec.index("<table")
@@ -273,30 +296,41 @@ def test_missing_contributor_tie_zero_left_out_sentence_omitted_and_single_weigh
     loaded = [read_entry(e1, reg, REPO_ROOT), read_entry(e2, reg, REPO_ROOT)]
     pts = site.contributor_points(loaded)
     assert [r["contributor"] for r in pts["rows"]] == ["fake_acct_zeta", None]
-    assert [r["points"] for r in pts["rows"]] == [12, 12]
+    assert [r["points"] for r in pts["rows"]] == [5, 5]
     assert pts["counts"]["entries_left_out"] == 0
 
     # Changing site.POINT_WEIGHTS in that one place updates both points.json and rendered rule + totals,
     # and when entries_left_out == 0 no left-out sentence appears under the table.
-    monkeypatch.setattr(site, "POINT_WEIGHTS", {"paper": 20, "claim": 3, "review": 7, "rerun": 9})
+    custom_weights = {
+        "paper": 20,
+        "paper_full_coverage": 11,
+        "claim": 3,
+        "data_yaml": 19,
+        "dataset_spec": 41,
+        "review": 7,
+        "sample_sheet_audit": 13,
+        "rerun": 2,
+    }
+    monkeypatch.setattr(site, "POINT_WEIGHTS", custom_weights)
     exp_dir = tmp_path / "export_custom_weights"
     export_site_data([DISEASE], papers_root, views, exp_dir, reg=reg)
     pts_custom = json.loads((exp_dir / "points.json").read_text(encoding="utf-8"))
-    assert pts_custom["weights"] == {"paper": 20, "claim": 3, "review": 7, "rerun": 9}
+    assert pts_custom["weights"] == custom_weights
     assert pts_custom["counts"]["entries_left_out"] == 0
-    assert [r["points"] for r in pts_custom["rows"]] == [26, 26]
+    assert [r["points"] for r in pts_custom["rows"]] == [20, 20]
 
     site_dir = tmp_path / "site_custom_weights"
     web_build.build_first_slice(exp_dir, site_dir, repo_root=REPO_ROOT)
     points_html = (site_dir / "points" / "index.html").read_text(encoding="utf-8")
     assert (
-        "Each paper entry counts for 20 points plus 3 points per claim entered "
-        "(capped at 100 claim points per paper)."
+        "Each paper entry counts for 20 points base, plus 11 points when trusted completeness verifies "
+        "full coverage of all main figures and tables, plus 3 points per 20 accepted claims across all your papers "
+        "(no per-paper cap)."
     ) in points_html
     assert "left out of this count" not in points_html
     assert _extract_table_rows(points_html) == [
-        ("fake_acct_zeta", "1", "2", "0", "0", "26"),
-        (site.NO_CONTRIBUTOR_LABEL, "1", "2", "0", "0", "26"),
+        ("fake_acct_zeta", "1", "0", "2", "0", "0", "0", "20"),
+        (site.NO_CONTRIBUTOR_LABEL, "1", "0", "2", "0", "0", "0", "20"),
     ]
 
 
@@ -308,6 +342,7 @@ def test_empty_v02_cases_and_retired_v01_only_export_fails(
     assert pts_empty["counts"] == {
         "contributors": 0,
         "papers": 0,
+        "full_coverage_papers": 0,
         "claims": 0,
         "reviews": 0,
         "reruns": 0,
@@ -385,11 +420,12 @@ def test_account_names_are_html_escaped_and_all_points_build_checks_are_enforced
     # web03: duplicate contributor in points.json (plus case-variant duplicate)
     bad_dup = {
         "schema_version": "0.1",
-        "weights": {"paper": 10, "claim": 1, "review": 5, "rerun": 8},
-        "counts": {"contributors": 2, "papers": 2, "claims": 2, "reviews": 0, "reruns": 0, "points": 22, "entries_left_out": 0},
+        "weights": {"paper": 5, "paper_full_coverage": 5, "claim": 1, "data_yaml": 15, "dataset_spec": 30, "review": 5, "sample_sheet_audit": 10, "rerun": 1},
+        "claim_divisor": 20,
+        "counts": {"contributors": 2, "papers": 2, "full_coverage_papers": 0, "claims": 2, "reviews": 0, "reruns": 0, "points": 10, "entries_left_out": 0},
         "rows": [
-            {"contributor": "fake_dup", "contributor_label": "fake_dup", "papers": 1, "claims": 1, "reviews": 0, "reruns": 0, "points": 11},
-            {"contributor": "fake_dup", "contributor_label": "fake_dup", "papers": 1, "claims": 1, "reviews": 0, "reruns": 0, "points": 11},
+            {"contributor": "fake_dup", "contributor_label": "fake_dup", "papers": 1, "full_coverage_papers": 0, "claims": 1, "reviews": 0, "reruns": 0, "points": 5},
+            {"contributor": "fake_dup", "contributor_label": "fake_dup", "papers": 1, "full_coverage_papers": 0, "claims": 1, "reviews": 0, "reruns": 0, "points": 5},
         ],
     }
     with pytest.raises(ValueError, match="duplicate contributor"):
@@ -419,17 +455,18 @@ def test_account_names_are_html_escaped_and_all_points_build_checks_are_enforced
     bad_math = copy.deepcopy(base_pts)
     bad_math["rows"][0]["points"] = 999
     bad_math["counts"]["points"] = 999
-    with pytest.raises(ValueError, match="expected 13"):
+    with pytest.raises(ValueError, match="expected 5"):
         web_build.build_first_slice(_clone_with_pts("exp_bad_math", bad_math), tmp_path / "out_bad_math", repo_root=REPO_ROOT)
 
     # web07: unsorted rows
     bad_order = {
         "schema_version": "0.1",
-        "weights": {"paper": 10, "claim": 1, "review": 5, "rerun": 8},
-        "counts": {"contributors": 2, "papers": 2, "claims": 5, "reviews": 0, "reruns": 0, "points": 25, "entries_left_out": 0},
+        "weights": {"paper": 5, "paper_full_coverage": 5, "claim": 1, "data_yaml": 15, "dataset_spec": 30, "review": 5, "sample_sheet_audit": 10, "rerun": 1},
+        "claim_divisor": 20,
+        "counts": {"contributors": 2, "papers": 2, "full_coverage_papers": 0, "claims": 25, "reviews": 0, "reruns": 0, "points": 11, "entries_left_out": 0},
         "rows": [
-            {"contributor": "fake_b", "contributor_label": "fake_b", "papers": 1, "claims": 1, "reviews": 0, "reruns": 0, "points": 11},
-            {"contributor": "fake_a", "contributor_label": "fake_a", "papers": 1, "claims": 4, "reviews": 0, "reruns": 0, "points": 14},
+            {"contributor": "fake_b", "contributor_label": "fake_b", "papers": 1, "full_coverage_papers": 0, "claims": 1, "reviews": 0, "reruns": 0, "points": 5},
+            {"contributor": "fake_a", "contributor_label": "fake_a", "papers": 1, "full_coverage_papers": 0, "claims": 24, "reviews": 0, "reruns": 0, "points": 6},
         ],
     }
     with pytest.raises(ValueError, match="not sorted"):
@@ -504,16 +541,16 @@ def test_account_names_are_html_escaped_and_all_points_build_checks_are_enforced
 
 
 @pytest.mark.slow
-def test_per_paper_claim_points_cap_and_validation(
+def test_uncapped_claim_points_divisor_and_validation(
     tmp_path: Path, views: Path, reg: Registry
 ) -> None:
     papers_root = tmp_path / "papers_cap"
-    # Single-paper boundary counts around the 100 claim-point cap: 99, 100, 101, 250 claims
+    # Single-paper counts: 99 (5+4=9), 100 (5+5=10), 101 (5+5=10), 250 (5+12=17 uncapped!)
     e99 = _write_v02_entry(papers_root, "PMC0000801", 99, contributor="fake_cap_099")
     e100 = _write_v02_entry(papers_root, "PMC0000802", 100, contributor="fake_cap_100")
     e101 = _write_v02_entry(papers_root, "PMC0000803", 101, contributor="fake_cap_101")
     e250 = _write_v02_entry(papers_root, "PMC0000804", 250, contributor="fake_cap_250")
-    # Multi-paper contributor: 150 claims on one paper (capped to 100 + 10 = 110) + 20 on another (20 + 10 = 30) -> 140
+    # Multi-paper contributor: 150 + 20 = 170 claims across 2 papers -> 2*5 + 170//20 = 18
     e_multi_a = _write_v02_entry(papers_root, "PMC0000805", 150, contributor="fake_cap_multi")
     e_multi_b = _write_v02_entry(papers_root, "PMC0000806", 20, contributor="fake_cap_multi")
 
@@ -525,70 +562,88 @@ def test_per_paper_claim_points_cap_and_validation(
     pts_doc = json.loads((exp_dir / "points.json").read_text(encoding="utf-8"))
 
     expected_rows = [
-        {"contributor": "fake_cap_multi", "contributor_label": "fake_cap_multi", "papers": 2, "claims": 170, "reviews": 0, "reruns": 0, "points": 140},
-        {"contributor": "fake_cap_100", "contributor_label": "fake_cap_100", "papers": 1, "claims": 100, "reviews": 0, "reruns": 0, "points": 110},
-        {"contributor": "fake_cap_101", "contributor_label": "fake_cap_101", "papers": 1, "claims": 101, "reviews": 0, "reruns": 0, "points": 110},
-        {"contributor": "fake_cap_250", "contributor_label": "fake_cap_250", "papers": 1, "claims": 250, "reviews": 0, "reruns": 0, "points": 110},
-        {"contributor": "fake_cap_099", "contributor_label": "fake_cap_099", "papers": 1, "claims": 99, "reviews": 0, "reruns": 0, "points": 109},
+        {"contributor": "fake_cap_multi", "contributor_label": "fake_cap_multi", "papers": 2, "full_coverage_papers": 0, "claims": 170, "reviews": 0, "reruns": 0, "points": 18},
+        {"contributor": "fake_cap_250", "contributor_label": "fake_cap_250", "papers": 1, "full_coverage_papers": 0, "claims": 250, "reviews": 0, "reruns": 0, "points": 17},
+        {"contributor": "fake_cap_100", "contributor_label": "fake_cap_100", "papers": 1, "full_coverage_papers": 0, "claims": 100, "reviews": 0, "reruns": 0, "points": 10},
+        {"contributor": "fake_cap_101", "contributor_label": "fake_cap_101", "papers": 1, "full_coverage_papers": 0, "claims": 101, "reviews": 0, "reruns": 0, "points": 10},
+        {"contributor": "fake_cap_099", "contributor_label": "fake_cap_099", "papers": 1, "full_coverage_papers": 0, "claims": 99, "reviews": 0, "reruns": 0, "points": 9},
     ]
     assert pts_doc["rows"] == expected_rows
     assert pts_doc["counts"] == {
         "contributors": 5,
         "papers": 6,
+        "full_coverage_papers": 0,
         "claims": 720,
         "reviews": 0,
         "reruns": 0,
-        "points": 579,
+        "points": 64,
         "entries_left_out": 0,
     }
     assert exp_summary["points"] == {"file": "points.json", **pts_doc["counts"]}
 
     site_dir = tmp_path / "site_cap"
     build_summary = web_build.build_first_slice(exp_dir, site_dir, repo_root=REPO_ROOT)
-    assert build_summary["counts"]["total_points"] == 579
+    assert build_summary["counts"]["total_points"] == 64
 
     points_html = (site_dir / "points" / "index.html").read_text(encoding="utf-8")
     assert _extract_table_rows(points_html) == [
-        ("fake_cap_multi", "2", "170", "0", "0", "140"),
-        ("fake_cap_100", "1", "100", "0", "0", "110"),
-        ("fake_cap_101", "1", "101", "0", "0", "110"),
-        ("fake_cap_250", "1", "250", "0", "0", "110"),
-        ("fake_cap_099", "1", "99", "0", "0", "109"),
+        ("fake_cap_multi", "2", "0", "170", "0", "0", "0", "18"),
+        ("fake_cap_250", "1", "0", "250", "0", "0", "0", "17"),
+        ("fake_cap_100", "1", "0", "100", "0", "0", "0", "10"),
+        ("fake_cap_101", "1", "0", "101", "0", "0", "0", "10"),
+        ("fake_cap_099", "1", "0", "99", "0", "0", "0", "9"),
     ]
 
-    # _validate_points_doc accepts valid capped rows and rejects impossible points
+    # _validate_points_doc accepts valid uncapped / full-coverage rows and rejects impossible points
     assert web_build._validate_points_doc(pts_doc, REPO_ROOT) == pts_doc
 
-    def _single_row_doc(papers: int, claims: int, points: int) -> dict:
+    def _single_row_doc(papers: int, full_cov: int, claims: int, points: int) -> dict:
         return {
             "schema_version": "0.1",
-            "weights": {"paper": 10, "claim": 1, "review": 5, "rerun": 8},
-            "counts": {"contributors": 1, "papers": papers, "claims": claims, "reviews": 0, "reruns": 0, "points": points, "entries_left_out": 0},
+            "weights": {"paper": 5, "paper_full_coverage": 5, "claim": 1, "data_yaml": 15, "dataset_spec": 30, "review": 5, "sample_sheet_audit": 10, "rerun": 1},
+            "claim_divisor": 20,
+            "counts": {"contributors": 1, "papers": papers, "full_coverage_papers": full_cov, "claims": claims, "reviews": 0, "reruns": 0, "points": points, "entries_left_out": 0},
             "rows": [
                 {
                     "contributor": "fake_check",
                     "contributor_label": "fake_check",
                     "papers": papers,
+                    "full_coverage_papers": full_cov,
                     "claims": claims,
                     "reviews": 0,
-        "reruns": 0,
+                    "reruns": 0,
                     "points": points,
                 }
             ],
         }
 
-    # Valid multi-paper capped cases accepted (including 1 paper with 150 claims + 1 paper with 0 claims -> 110)
-    for valid_args in ((1, 0, 0), (1, 250, 110), (2, 170, 140), (2, 150, 110), (2, 150, 121), (2, 300, 220)):
+    for valid_args in (
+        (1, 0, 0, 0),
+        (1, 0, 250, 17),
+        (1, 1, 250, 22),
+        (2, 0, 170, 18),
+        (2, 2, 170, 28),
+        (2, 0, 150, 12),
+        (2, 1, 150, 17),
+        (2, 1, 150, 22),
+        (2, 0, 300, 25),
+    ):
         doc = _single_row_doc(*valid_args)
         assert web_build._validate_points_doc(doc, REPO_ROOT) == doc
 
-    # Impossible points rejected:
-    # - 0-claim entry with non-zero bonus
-    # - uncapped single-paper > 110
-    # - multi-paper > 10 * papers + claims (even when <= 110 * papers)
-    # - multi-paper > 110 * papers
-    # - unachievable split between active papers
-    # - multi-paper under-count below min achievable (2 papers, 150 claims -> min 110)
-    for bad_args in ((1, 0, 10), (1, 250, 260), (2, 150, 171), (2, 300, 221), (2, 5, 19), (2, 150, 109), (2, 150, 115), (2, 150, 119)):
-        with pytest.raises(ValueError, match="expected"):
+    for bad_args in (
+        (1, 0, 0, 5),
+        (1, 1, 0, 5),
+        (1, 2, 5, 15),
+        (1, 0, 250, 10),
+        (1, 0, 250, 260),
+        (2, 0, 150, 11),
+        (2, 0, 150, 14),
+        (2, 0, 150, 22),
+        (2, 1, 150, 12),
+        (2, 1, 150, 20),
+        (2, 1, 150, 27),
+        (2, 0, 5, 11),
+    ):
+        with pytest.raises(ValueError):
             web_build._validate_points_doc(_single_row_doc(*bad_args), REPO_ROOT)

@@ -10,6 +10,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: "T2"
+    id: CVCL_2211
   sex: not_reported
   age_or_stage: not_applicable
   disease_state: null

@@ -133,6 +133,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: ctx_ovary_section
   significance: not_tested
@@ -176,6 +177,7 @@ claims:
   object:
     kind: anatomy
     label: follicular antrum
+    id: UBERON:0000039
   direction: absent
   context_id: ctx_ovary_section
   significance: not_tested
@@ -1038,6 +1040,7 @@ claims:
   object:
     kind: measured_outcome
     label: estradiol secretion
+    id: GO:0035938
     measures:
       kind: chemical
       label: estradiol
@@ -1078,6 +1081,7 @@ claims:
   object:
     kind: measured_outcome
     label: progesterone secretion
+    id: GO:0042701
     measures:
       kind: chemical
       label: progesterone
@@ -1118,6 +1122,7 @@ claims:
   object:
     kind: measured_outcome
     label: estradiol secretion
+    id: GO:0035938
     measures:
       kind: chemical
       label: estradiol
@@ -1158,6 +1163,7 @@ claims:
   object:
     kind: measured_outcome
     label: progesterone secretion
+    id: GO:0042701
     measures:
       kind: chemical
       label: progesterone

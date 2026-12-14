@@ -274,6 +274,7 @@ models:
       cell_type:
       - kind: cell_type
         label: glutamatergic neuron
+        id: CL:0000679
   models_disease: []
 - model_id: m_ser7_r_gaba
   taxon: NCBITaxon:6239
@@ -344,6 +345,7 @@ models:
       cell_type:
       - kind: cell_type
         label: sensory neuron
+        id: CL:0000101
   models_disease: []
 - model_id: m_ser7_r_cholmotor
   taxon: NCBITaxon:6239
@@ -390,6 +392,7 @@ models:
       cell_type:
       - kind: cell_type
         label: cholinergic neuron
+        id: CL:0000108
   models_disease: []
 - model_id: m_ser7_r_m3m4
   taxon: NCBITaxon:6239
@@ -740,6 +743,7 @@ models:
       cell_type:
       - kind: cell_type
         label: neuron
+        id: CL:0000540
   models_disease: []
 - model_id: m_vhl1_tu3311
   taxon: NCBITaxon:6239
@@ -763,6 +767,7 @@ models:
       cell_type:
       - kind: cell_type
         label: neuron
+        id: CL:0000540
   models_disease: []
 contexts:
 - context_id: ctx_hif1_ko
