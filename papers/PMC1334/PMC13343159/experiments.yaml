@@ -1,0 +1,220 @@
+schema_version: '0.4'
+paper_id: PMC13343159
+models:
+- model_id: m_carnk
+  taxon: NCBITaxon:9606
+  perturbations:
+  - action: other
+    entity:
+      kind: other
+      label: CD4-MBL chimeric antigen receptor
+      description: HIV-specific CAR built from CD4 and mannose-binding lectin with a CD8 transmembrane
+        domain, 4-1BB and CD3 zeta signalling domains
+    detail: delivered with CXCR5 and IL-15 in one polycistronic TcBuster transposon construct
+  - action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000160683
+      label: CXCR5
+  - action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000164136
+      label: IL15
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000188389
+      label: PDCD1
+    detail: adenine base editor-mediated knockout of PD-1
+  delivery:
+    mode: in_culture
+  models_disease: []
+contexts:
+- context_id: ctx_nk_product
+  taxon: NCBITaxon:9606
+  model_id: m_carnk
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_coculture
+  taxon: NCBITaxon:9606
+  model_id: m_carnk
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_hdraga
+  taxon: NCBITaxon:9606
+  host_taxon: NCBITaxon:10090
+  model_id: m_carnk
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  model_system: animal_in_vivo
+  strain_or_population: hDRAGA humanized mice engrafted with human haematopoietic stem cells
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005109
+    label: HIV infectious disease
+- context_id: ctx_hdraga_tissue
+  taxon: NCBITaxon:9606
+  host_taxon: NCBITaxon:10090
+  model_id: m_carnk
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  - kind: anatomy
+    id: UBERON:0000029
+    label: lymph node
+  cell_type: []
+  model_system: animal_in_vivo
+  strain_or_population: hDRAGA humanized mice engrafted with human haematopoietic stem cells
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005109
+    label: HIV infectious disease
+experiments:
+- experiment_id: PMC13343159.e01
+  locator: Figure 2B, Figure 2C, Figure 2D, Figure 2F, Figure 2G, Figure 2H
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_product
+  reported_n: 3
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13343159.e02
+  locator: Figure 2E
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_coculture
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: HIV envelope-expressing PBMC target cells
+      description: peripheral blood mononuclear cells expressing HIV envelope, used as target cells against
+        mock-transfected PBMCs
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13343159.e03
+  locator: Figure 3A, Figure 3B, Figure 3C, Figure 3D, Figure 3E, Figure 3F, Figure 3G, Figure 3H, Figure
+    3I, Figure 3J, Figure 3K
+  assay: UNRESOLVED:plasma HIV RNA viral load measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx_hdraga
+  reported_n: 18
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: infusion of engineered or unedited NK cells
+      description: intravenous infusion of CAR NK cells, unedited control NK cells or PBS at 1 to 1.5
+        times ten to the fifth cells per gram after antiretroviral therapy interruption
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13343159.e04
+  locator: Figure 4A, Figure 4B, Figure 4C, Figure 4D, Figure 4E, Figure 4F, Figure 4G, Figure 4H, Figure
+    4I
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_hdraga
+  reported_n: 18
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: infusion of engineered or unedited NK cells
+      description: intravenous infusion of CAR NK cells, unedited control NK cells or PBS after antiretroviral
+        therapy interruption
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13343159.e05
+  locator: Figure 5A, Figure 5D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_hdraga
+  reported_n: 18
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: infusion of engineered or unedited NK cells
+      description: intravenous infusion of CAR NK cells, unedited control NK cells or PBS after antiretroviral
+        therapy interruption
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13343159.e06
+  locator: Figure 5B, Figure 5C, Figure 5E, Figure 5F
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_hdraga_tissue
+  reported_n: 6
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: infusion of CAR NK cells
+      description: intravenous infusion of CAR NK cells with necropsy at 6 and 14 days post-treatment
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13343159.e07
+  locator: Figure 5G, Figure 5H, Figure 5I
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_hdraga
+  reported_n: 12
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: infusion of engineered or unedited NK cells
+      description: intravenous infusion of CAR NK cells or unedited control NK cells after antiretroviral
+        therapy interruption
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

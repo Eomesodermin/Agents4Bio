@@ -1,0 +1,386 @@
+schema_version: '0.4'
+paper_id: PMC13343159
+claims:
+- claim_id: PMC13343159.c01
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: engineered CAR NK cells
+      description: primary human NK cells carrying the CD4-MBL CAR with CXCR5 and IL-15 and a PD-1 knockout
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: IL-15 in NK cell culture supernatant
+  direction: increase
+  context_id: ctx_nk_product
+  comparison:
+    type: two_group
+    comparator:
+      label: unedited control NK cells cultured in the same conditions
+  significance: asserted_without_test
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13343159.e01
+  reported_stats:
+    approximate: true
+  magnitude: 268.818 plus/minus 10.97 pg/mL against 11 pg/mL
+  notes: The infusion product was greater than 99 per cent CD56-positive CD3-negative with 41.5 per cent
+    dual CAR and CXCR5 expression and a 74 per cent (plus/minus 23.7) reduction in PD-1 transcript; PD-1
+    knockout reached 96 and 99 per cent in two individual donors. No statistical test is reported for
+    the IL-15 comparison.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C, Figure 2H
+    quote: Despite this, subsets of CAR NK cells from all donors co-expressed CAR (detected by CD4) and
+      CXCR5 (Figure 2B) and secreted IL-15 at levels above the control cells (Figure 2C) and donors 10
+      and 15 showed 96% and 99% KO of PD-1, respectively (Figure 2D).
+- claim_id: PMC13343159.c02
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: HIV envelope-expressing PBMC target cells
+      description: peripheral blood mononuclear cells expressing HIV envelope used as target cells for
+        the engineered NK cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: TNF-alpha, IFN-gamma and CD107a in CAR NK cells
+  direction: increase
+  context_id: ctx_coculture
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mock PBMC targets
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13343159.e02
+  notes: Intracellular cytokine staining of CAR NK cells from three donors, shown as medians with range
+    and without a statistical test; the response varied by donor and donor 10 was the highest, which is
+    why it was chosen for the infusion product.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2E
+    quote: In the presence of HIV-Env-expressing cells, donor 10 CAR NK cells showed the highest levels
+      of TNF-α, IFN-ɣ, and CD107a production and were, therefore, selected for large-scale preparation
+      of NK cells for infusion.
+- claim_id: PMC13343159.c03
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: infusion of engineered or unedited NK cells
+      description: intravenous infusion of CAR NK cells or unedited control NK cells after antiretroviral
+        therapy interruption
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: animals with undetectable HIV viral load at 56 days
+  direction: increase
+  context_id: ctx_hdraga
+  comparison:
+    type: two_group
+    comparator:
+      label: PBS-treated hDRAGA mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13343159.e03
+  reported_stats:
+    p_value: 0.0377
+    numerator: 7
+    denominator: 12
+  magnitude: 7 of 12 NK-treated animals against 0 of 6 PBS-treated animals
+  notes: Fisher's exact test pooling the CAR NK and unedited NK groups, which the authors did because
+    adverse outcomes unrelated to treatment forced the control NK group down to four animals.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3J
+    quote: Importantly, however, there were undetectable viral loads in 58% (7/12) of NK-treated animals
+      (CAR and control NK) compared with 0% (0/6) in the PBS group, demonstrating that overall, NK cell
+      treatment led to a significant number of animals that controlled virus (p = 0.0377) (Figure 3J).
+- claim_id: PMC13343159.c04
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: infusion of engineered or unedited NK cells
+      description: intravenous infusion of CAR NK cells, unedited control NK cells or PBS after antiretroviral
+        therapy interruption
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: animals with undetectable HIV viral load at 28 days
+  direction: 'null'
+  context_id: ctx_hdraga
+  comparison:
+    type: multi_level
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13343159.e03
+  reported_stats:
+    p_value: 0.107
+  magnitude: 4 of 8 CAR NK, 2 of 4 control NK and 0 of 6 PBS animals
+  notes: Fisher's exact test across the three groups at 28 days post-treatment; the comparable three-group
+    test for controllers against non-controllers at 56 days also missed significance at p = 0.0546, and
+    only the pooled NK against PBS test reached p < 0.05.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3G
+    quote: At 28 DPT, 4 of 8 CAR NK-treated animals and 2 of 4 control NK-treated animals had undetectable
+      viral loads, compared with 0 of 6 in the PBS control group (Fisher's exact test, p = 0.1070) (Figure
+      3G).
+- claim_id: PMC13343159.c05
+  subject:
+    kind: measured_outcome
+    label: days to viral rebound after ART interruption
+  predicate: differs_between
+  object:
+    kind: other
+    label: animals that controlled virus at 56 days
+    description: NK cell-treated animals with undetectable viral loads at the 56-day study endpoint, termed
+      controllers
+  direction: decrease
+  context_id: ctx_hdraga
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cell-treated animals with detectable viral loads at 56 days
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13343159.e03
+  reported_stats:
+    p_value: 0.0278
+  magnitude: 3.7 days against 19.2 days on average, a difference of 15.5 days
+  notes: Mann-Whitney test. The authors read this as the infused cells working only when their peak coincided
+    with viral recrudescence, rather than as an effect of the cells on rebound timing.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3K
+    quote: Interestingly, in the animals that had undetectable viral loads by 56 DPT (controllers), the
+      time to viral rebound following ART interruption was on average 15.5 days shorter compared with
+      non-controllers (p = 0.0278) (Figure 3K).
+- claim_id: PMC13343159.c06
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: infusion of engineered or unedited NK cells
+      description: intravenous infusion of CAR NK cells, unedited control NK cells or PBS after antiretroviral
+        therapy interruption
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: CD4 T cells as a percentage of lymphocytes
+  direction: 'null'
+  context_id: ctx_hdraga
+  comparison:
+    type: multi_level
+    time:
+      value: 6
+      unit: days
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13343159.e04
+  reported_stats:
+    approximate: true
+  magnitude: median 1.71 per cent in the CAR group against 0.86 per cent in the control NK group and 0.72
+    per cent in the PBS group
+  notes: CD4 T cell levels fell rapidly in every group after treatment and ART interruption, and by 14
+    days post-treatment all three groups had medians of 0.62 per cent or lower; the authors conclude that
+    neither NK cell therapy had a lasting impact on CD4 T cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4E
+    quote: At 6 DPT, the median CD4+ T cell levels in the CAR group was 1.71%, compared with 0.86% in
+      the control NK group and 0.72% in the PBS group; however, this difference was not significant (Figure
+      4E).
+- claim_id: PMC13343159.c07
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: engineered CAR NK cells
+      description: primary human NK cells carrying the CD4-MBL CAR with CXCR5 and IL-15 and a PD-1 knockout
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: peripheral blood NK cell concentration at 6 days
+  direction: increase
+  context_id: ctx_hdraga
+  comparison:
+    type: two_group
+    comparator:
+      label: animals given unedited control NK cells
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13343159.e05
+  reported_stats:
+    approximate: true
+  magnitude: 1.88 times higher on average
+  notes: NK cell levels peaked at 6 days post-treatment in both infused groups and were detectable above
+    untreated levels in some animals until 28 days; no statistical test is reported for the difference
+    between the two infused groups.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: In the PB, NK cell levels peaked at 6 DPT for both the CAR- and control NK-treated groups,
+      with the CAR NK-treated animals having 1.88 times higher concentration of NK cells than control
+      NK-treated animals on average (Figure 5A).
+- claim_id: PMC13343159.c08
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  predicate: localizes_to
+  object:
+    kind: anatomy
+    id: UBERON:0000029
+    label: lymph node
+  direction: present
+  context_id: ctx_hdraga_tissue
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13343159.e06
+  notes: CAR and CXCR5 double-positive NK cells were found at low levels in spleen and lymph node at 6
+    days post-treatment and had fallen to undetectable levels by 14 days in all but one animal's lymph
+    nodes; total NK cells in these tissues were slightly lower than in blood and peaked at the same 6-day
+    time point.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5D, Figure 5E, Figure 5F
+    quote: CAR/CXCR5+ NK cells were detected at low levels in the PB, with peak concentration occurring
+      at 6 DPT (Figure 5D).
+- claim_id: PMC13343159.c09
+  subject:
+    kind: measured_outcome
+    label: median peak NK cell level after infusion
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: animals that controlled virus at 56 days
+    description: NK cell-treated animals with undetectable viral loads at the 56-day study endpoint, termed
+      controllers
+  direction: 'null'
+  context_id: ctx_hdraga
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cell-treated animals with detectable viral loads at 56 days
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13343159.e07
+  magnitude: 1.39 times higher median peak in controllers
+  notes: The authors report the difference as not statistically significant and give no test statistic;
+    what distinguished controllers in their reading was the coincidence of the NK cell peak with viral
+    rebound, not the height of the peak.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5G, Figure 5H
+    quote: We also noted that controllers had 1.39 times higher median peak NK cell levels compared with
+      non-controllers; however, the observed difference was not statistically significant (Figures 5G
+      and 5H).
+- claim_id: PMC13343159.c10
+  subject:
+    kind: measured_outcome
+    label: human haematopoietic CD45-positive cells per microlitre of blood
+  predicate: differs_between
+  object:
+    kind: other
+    label: animals that controlled virus at 56 days
+    description: NK cell-treated animals with undetectable viral loads at the 56-day study endpoint, termed
+      controllers
+  direction: increase
+  context_id: ctx_hdraga
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cell-treated animals with detectable viral loads at 56 days
+    time:
+      value: 56
+      unit: days
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13343159.e07
+  reported_stats:
+    approximate: true
+  magnitude: 8.07-fold higher in controllers
+  notes: Human haematopoietic cell levels rose in all animals by 28 days post-treatment, then stayed high
+    in controllers while falling in non-controllers. No statistical test is reported for the fold difference.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5I
+    quote: At 56 DPT, human hematopoietic cells of the controllers were 8.07-fold higher than those of
+      the non-controllers.
+- claim_id: PMC13343159.c11
+  subject:
+    kind: measured_outcome
+    label: NK cell level at the time of viral rebound
+  predicate: associated_with
+  object:
+    kind: measured_outcome
+    label: control of HIV viraemia after treatment interruption
+  direction: not_stated
+  context_id: ctx_hdraga
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cell-treated animals with detectable viral loads at 56 days
+  significance: not_tested
+  claim_type: interpretation
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13343159.e03
+  - PMC13343159.e07
+  supported_by_claims:
+  - PMC13343159.c05
+  - PMC13343159.c09
+  notes: The authors' reading of the timing data, namely that infused NK cells only controlled virus when
+    their peak in blood coincided with viral recrudescence; they state it as a possibility rather than
+    a demonstrated mechanism.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5G, Figure 5H
+    quote: Taken together, these data suggest that NK cell levels at the time of viral rebound may play
+      a role in viral control.
