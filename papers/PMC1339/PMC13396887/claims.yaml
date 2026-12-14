@@ -1,0 +1,592 @@
+schema_version: '0.4'
+paper_id: PMC13396887
+claims:
+- claim_id: PMC13396887.c01
+  subject:
+    kind: measured_outcome
+    label: total and CD56dim NK cell counts in peripheral blood
+  predicate: differs_between
+  object:
+    kind: other
+    label: the first days after CAR T cell infusion
+    description: the nadir at day 0 after CD19 CAR T cell infusion, before recovery by about one month
+  direction: decrease
+  context_id: ctx_cart_patients
+  comparison:
+    type: time_course
+    comparator:
+      label: the reference range from six healthy individuals
+    time:
+      min: 0
+      max: 30
+      unit: days
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13396887.e01
+  notes: Counts returned to the normal reference range by about one month after infusion. CD56bright NK cells fluctuated less,
+    were reduced between day 0 and day 10 and recovered after day 14.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1a
+    quote: 'The proliferation kinetics of total CD56+ NK cells and CD56dim NK cells showed a consistent pattern: cell counts
+      reached a nadir at Day 0 and gradually returned to the normal reference range by approximately one month post‐infusion
+      (Figure 1a).'
+- claim_id: PMC13396887.c02
+  subject:
+    kind: measured_outcome
+    label: peripheral blood NK cell count
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: bone marrow NK cell count
+  direction: increase
+  context_id: ctx_cart_patients
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13396887.e01
+  notes: Paired samples from the same patients at matching time points, for total, CD56dim and CD56bright counts; read as
+    synchronous recovery in the two compartments.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1b
+    quote: Correlation analysis of paired peripheral blood (PB) and bone marrow (BM) samples from the same patients at corresponding
+      time points revealed strong positive correlations in total, CD56dim, and CD56bright NK‐cell counts, indicating a synchronous
+      recovery pattern between PB and BM compartments (Figure 1b).
+- claim_id: PMC13396887.c03
+  subject:
+    kind: protein
+    id: ENSG00000213809
+    label: KLRK1
+  predicate: differs_between
+  object:
+    kind: other
+    label: the period from before lymphodepletion to one month after infusion
+    description: NK cells of CAR T cell recipients between pre-lymphodepletion and about one month after infusion
+  direction: decrease
+  context_id: ctx_cart_patients
+  comparison:
+    type: time_course
+    comparator:
+      label: the reference range from 10 healthy individuals
+    time:
+      min: 0
+      max: 30
+      unit: days
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13396887.e02
+  notes: NKG2D was already low before lymphodepletion and stayed suppressed for about a month. In the same panels CD16 fell
+    after lymphodepletion and normalised by one month, while CD57, KIR, NKG2C and FasL stayed within the reference range.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1e
+    quote: Notably, NKG2D expression was reduced prior to LD chemotherapy and remained suppressed until approximately 1 month
+      after CTI (Figure 1e).
+- claim_id: PMC13396887.c04
+  subject:
+    kind: protein
+    id: ENSG00000134545
+    label: KLRC1
+  predicate: differs_between
+  object:
+    kind: other
+    label: day 7 after CAR T cell infusion
+    description: NK cells of CAR T cell recipients on day 7 after infusion
+  direction: increase
+  context_id: ctx_cart_patients
+  comparison:
+    type: time_course
+    comparator:
+      label: the reference range from 10 healthy individuals
+    time:
+      min: 7
+      max: 7
+      unit: days
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13396887.e02
+  notes: Reported alongside KIR expression, which did not change.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1d
+    quote: For inhibitory receptors, KIR expression remained relatively unchanged, whereas NKG2A levels were elevated at Day
+      7 following CAR‐T cell infusion (CTI, Figure 1d).
+- claim_id: PMC13396887.c05
+  subject:
+    kind: measured_outcome
+    label: NK cell CD25, CD69, PD-1, LAG-3 and TIM-3 expression
+  predicate: differs_between
+  object:
+    kind: other
+    label: day 0 after CAR T cell infusion
+    description: NK cells of CAR T cell recipients at the day 0 time point, the count nadir
+  direction: increase
+  context_id: ctx_cart_patients
+  comparison:
+    type: time_course
+    comparator:
+      label: the reference range from 10 healthy individuals
+    time:
+      min: 0
+      max: 0
+      unit: days
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13396887.e02
+  notes: The authors read the combination of activation and exhaustion markers, strongest at day 0, as a pronounced activation
+    phenotype early after infusion. TRAIL was likewise elevated from lymphodepletion to one month.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1h
+    quote: 15 In this cohort, NK cells displayed strong activation features, including elevated CD25 and CD69 expression,
+      along with upregulation of exhaustion markers PD‐1, LAG‐3, and TIM‐3, most notably at Day 0 (Figure 1h).
+- claim_id: PMC13396887.c06
+  subject:
+    kind: measured_outcome
+    label: proportion of NKG2C-positive NKG2A-negative NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: day 0 to one month after CAR T cell infusion
+    description: CAR T cell recipients between day 0 and one month after infusion
+  direction: decrease
+  context_id: ctx_cart_patients
+  comparison:
+    type: time_course
+    comparator:
+      label: the reference range from 10 healthy individuals
+    time:
+      min: 0
+      max: 30
+      unit: days
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13396887.e02
+  notes: By contrast the subsets defined by NKG2A and CD57 showed no significant difference from the reference range at any
+    time point.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1j
+    quote: In contrast, among the subsets defined by NKG2C and NKG2A, the proportion of NKG2C+NKG2A− NK cells was significantly
+      reduced during the period from day 0 to one‐month post‐infusion (Figure 1j).
+- claim_id: PMC13396887.c07
+  subject:
+    kind: measured_outcome
+    label: time to NK cell count recovery
+  predicate: differs_between
+  object:
+    kind: disease
+    id: "MONDO:0600008"
+    label: cytokine release syndrome
+  direction: increase
+  context_id: ctx_cart_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: patients who did not develop cytokine release syndrome
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13396887.e03
+  notes: Recovery became evident around day 14 with CRS and as early as day 4 without it.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2a
+    quote: In the CRS group, NK‐cell counts exhibited a markedly delayed recovery, becoming evident around Day 14, whereas
+      in the non‐CRS group, recovery was observed as early as Day 4 (Figure 2a).
+- claim_id: PMC13396887.c08
+  subject:
+    kind: protein
+    id: ENSG00000203747
+    label: FCGR3A
+  predicate: not_associated_with
+  object:
+    kind: disease
+    id: "MONDO:0600008"
+    label: cytokine release syndrome
+  direction: 'null'
+  context_id: ctx_cart_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: patients who did not develop cytokine release syndrome
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13396887.e03
+  notes: CD16 recovery looked slower with CRS but the difference was not statistically significant; the recovery of the other
+    NK markers was similar between the two groups.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2b
+    quote: The recovery of CD16 expression was also relatively delayed in the CRS group, although the difference was not statistically
+      significant (Figure 2b).
+- claim_id: PMC13396887.c09
+  subject:
+    kind: measured_outcome
+    label: viral infection or reactivation rate
+  predicate: differs_between
+  object:
+    kind: other
+    label: low NK to T cell ratio at one month
+    description: patients below the median NK to T cell ratio at the one-month time point
+  direction: increase
+  context_id: ctx_cart_patients
+  comparison:
+    type: survival
+    comparator:
+      label: patients at or above the median NK to T cell ratio at one month
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13396887.e04
+  magnitude: hazard ratio 4.512
+  notes: 14 patients had 18 events, including CMV, Epstein-Barr virus, herpes simplex virus, influenza and SARS-CoV-2. A weak
+    positive correlation was also seen between the timing of CRS onset and the timing of viral infection.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2c
+    quote: We observed a higher probability of viral infections/reactivation in the low NK/T ratio (defined at month 1 time
+      point) group (hazard ratio = 4.512, Figure 2c).
+- claim_id: PMC13396887.c10
+  subject:
+    kind: measured_outcome
+    label: CAR T cell expansion, IL-6, IL-10, IFN-gamma, CRP, ferritin and LDH
+  predicate: differs_between
+  object:
+    kind: disease
+    id: "MONDO:0600008"
+    label: cytokine release syndrome
+  direction: increase
+  context_id: ctx_cart_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: patients who did not develop cytokine release syndrome
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13396887.e05
+  notes: IL-2, IL-4 and TNF-alpha did not differ between the groups.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2e, Figure 2f, Figure 2g
+    quote: Consistent with a previous report, patients with CRS exhibited significant CAR T‐cell expansion and elevated levels
+      of cytokines (IL‐6, IL‐10, and interferon‐γ [IFN‐γ]), inflammatory markers (C‐reactive protein [CRP] and ferritin) and
+      lactic dehydrogenase (LDH), while no significant differences were observed in IL‐2, IL‐4, or tumor necrosis factor‐α
+      (TNF‐α) levels (Figure 2e-g and Supplementary figure 5).
+- claim_id: PMC13396887.c11
+  subject:
+    kind: protein
+    id: ENSG00000136634
+    label: IL10
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: peripheral blood NK cell count after CAR T cell therapy
+  direction: decrease
+  context_id: ctx_cart_patients
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13396887.e06
+  notes: Average IL-10 over days 4 to 17 against NK counts. Peak CAR T cell expansion, IL-6, IFN-gamma, CRP, LDH and ferritin
+    showed no significant correlation in the same analysis.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2h, Figure 2i, Figure 2j
+    quote: Correlation analysis revealed a negative association between the anti‐inflammatory cytokine IL‐10 and NK cell counts,
+      whereas other factors showed no significant correlation (Figure 2h-j), suggesting a potential link between IL‐10 levels
+      and NK‐cell recovery.
+- claim_id: PMC13396887.c12
+  subject:
+    kind: measured_outcome
+    label: peripheral blood NK cell count from day 0 to month 1
+  predicate: differs_between
+  object:
+    kind: other
+    label: high IL-10 group
+    description: patients at or above the median IL-10 concentration after CAR T cell infusion
+  direction: decrease
+  context_id: ctx_cart_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: patients below the median IL-10 concentration
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13396887.e06
+  notes: Within the CRS group, patients whose IL-10 peak came after day 7 also recovered NK cells later than those peaking
+    on or before day 7.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2k, Figure 2l
+    quote: Patients in the high (≥ median) IL‐10 group had significantly lower NK‐cell counts during the day 0-month 1 period
+      compared to those with low IL‐10 levels (Figure 2k).
+- claim_id: PMC13396887.c13
+  subject:
+    kind: measured_outcome
+    label: peripheral blood NK cell proportion
+  predicate: differs_between
+  object:
+    kind: other
+    label: high IL-10 group
+    description: patients at or above the median IL-10 concentration in the CD19/CD20 and CD19/CD22 CAR T cell cohorts
+  direction: decrease
+  context_id: ctx_validation_cohorts
+  comparison:
+    type: two_group
+    comparator:
+      label: patients below the median IL-10 concentration in the same cohorts
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13396887.e07
+  notes: Two further trial cohorts from the same centre, used as external validation of the IL-10 split.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2m, Figure 2n
+    quote: To validate these findings, we analysed two additional clinical trial cohorts from our centre-CD19/CD20 CAR‐T and
+      CD19/CD22 CAR‐T-and both cohorts consistently demonstrated lower NK cell proportions in the high IL‐10 group (Figure
+      2m and n).
+- claim_id: PMC13396887.c14
+  subject:
+    kind: gene_set
+    label: plasma proteins enriched in cytokine release syndrome
+    defined_as: proteins differentially abundant in plasma of patients with CRS against those without, after huCD19 CAR T
+      cell therapy
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: positive regulation of apoptosis and ferroptosis
+  direction: increase
+  context_id: ctx_cart_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: patients without cytokine release syndrome
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13396887.e08
+  notes: Pathways for negative regulation of cell growth were enriched as well. The paper gives the enrichment as a figure
+    of pathways without statistics in the text.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Figure 3a
+    quote: Proteomic analysis of plasma from patients treated with huCD19 CAR‐T cells revealed that, compared to the non‐CRS
+      group, the CRS group showed enrichment of pathways related to the positive regulation of apoptosis and ferroptosis,
+      as well as the negative regulation of cell growth (Figure 3a).
+- claim_id: PMC13396887.c15
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136634
+      label: IL10
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: early and late apoptotic NK cells and caspase-3
+  direction: increase
+  context_id: ctx_nk_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells from the same donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13396887.e09
+  notes: The viable fraction fell in step. Anti-apoptotic BCL-XL protein and MCL1 mRNA were reduced in the same cultures,
+    and the same markers moved the same way in patient-derived NK cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3b, Figure 3c, Figure 3d, Figure 3e
+    quote: IL‐10 treatment increased the proportion of early apoptotic and late apoptotic cells and reduced the percentage
+      of viable NK cells (Figure 3b).
+- claim_id: PMC13396887.c16
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136634
+      label: IL10
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell reactive oxygen species and lipid peroxidation
+  direction: increase
+  context_id: ctx_nk_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells from the same donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13396887.e09
+  notes: Taken by the authors as evidence of ferroptotic stress rather than apoptosis alone.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3f, Figure 3g
+    quote: IL‐10‐treated NK cells also exhibited increased levels of reactive oxygen species (ROS) and lipid peroxidation
+      (Figure 3f and g).
+- claim_id: PMC13396887.c17
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136634
+      label: IL10
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK cell cycle distribution, CDKN1A expression and EdU incorporation
+  direction: 'null'
+  context_id: ctx_nk_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells from the same donors
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13396887.e10
+  notes: This null separates the proposed death mechanism from a proliferation block, and matches the RNA sequencing analysis
+    where the IL-10 pathway score did not track the cell cycle arrest signature.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3h, Figure 3i, Figure 3j
+    quote: However, IL‐10 had no significant impact on the cell cycle, gene expression of the cell cycle inhibitor p21 (CDKN1A)
+      or EdU incorporation (Figure 3h-j).
+- claim_id: PMC13396887.c18
+  subject:
+    kind: gene_set
+    label: BIOCARTA IL10 pathway
+    defined_as: the BIOCARTA_IL10_PATHWAY gene set scored by gene set variation analysis in NK cell RNA sequencing data
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: apoptosis and ferroptosis signature scores
+  direction: increase
+  context_id: ctx_public_rnaseq
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13396887.e11
+  notes: Scored against KEGG and Hallmark apoptosis and GOBP ferroptosis signatures in GSE269629; the cell cycle arrest signature
+    did not correlate.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3k
+    quote: Analysis of publicly available RNA sequencing data (GSE269629) showed that the gene set variation analysis score
+      of BIOCARTA_IL10_PATHWAY in NK cells was positively correlated with apoptosis and ferroptosis signatures, but not with
+      the cell cycle arrest signature (Figure 3k).
+- claim_id: PMC13396887.c19
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000136634
+      label: IL10
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: late apoptotic NK cells and lipid peroxidation
+  direction: increase
+  context_id: ctx_nk_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells from the same donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13396887.e12
+  conditions:
+  - role: abolished_by
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:173086
+        label: ferrostatin-1
+  notes: Z-VAD-FMK cut the IL-10-driven rise in late apoptotic cells and ferrostatin-1 cut the rise in lipid peroxidation,
+    each acting on its own readout; the paper does not report full reversal.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3l, Figure 3m
+    quote: Additionally, Z‐VAD‐FMK reduced the IL‐10‐mediated increase in late apoptotic NK cells, while ferrostatin‐1 attenuated
+      the IL‐10‐induced elevation of lipid peroxidation (Figure 3l and m), further implicating IL‐10 signaling in the apoptotic
+      and ferroptotic processes of NK cells.
