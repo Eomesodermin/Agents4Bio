@@ -1,0 +1,86 @@
+schema_version: "0.4"
+paper_id: "PMC12772509"
+models: []
+contexts:
+  - context_id: ctx_ln
+    taxon: "NCBITaxon:9913"
+    anatomy: [{kind: anatomy, label: lymph node, id: "UBERON:0000029"}]
+    cell_type: [{kind: cell_type, label: natural killer cell, id: "CL:0000623"}]
+    model_system: animal_in_vivo
+    sex: male
+    age_or_stage: "approximately 6 months old at first vaccination"
+    strain_or_population: "British Holstein calves"
+    disease_state: healthy
+  - context_id: ctx_ln_regions
+    taxon: "NCBITaxon:9913"
+    anatomy:
+      - {kind: anatomy, label: cortex of lymph node, id: "UBERON:0002006"}
+      - {kind: anatomy, label: medulla of lymph node, id: "UBERON:0002007"}
+    cell_type: [{kind: cell_type, label: natural killer cell, id: "CL:0000623"}]
+    model_system: animal_in_vivo
+    sex: male
+    age_or_stage: "approximately 6 months old at first vaccination"
+    strain_or_population: "British Holstein calves"
+    disease_state: healthy
+experiments:
+  - experiment_id: e01
+    locator: "Figure 1a; Table 2"
+    assay: "UNRESOLVED:immunofluorescence staining of lymph node sections"
+    design: non_randomised_intervention
+    context_id: ctx_ln
+    reported_n: 3
+    reported_unit: animal
+    data_availability: {kind: not_deposited}
+    variable:
+      action: other
+      entity: {kind: other, label: "BCG Danish vaccination", description: "subcutaneous vaccination of the left shoulder with about one million colony forming units of reconstituted BCG Danish, once or with a booster about six months later"}
+      time: {label: "lymph nodes taken 24 or 48 hours after the last vaccination"}
+      delivery: {mode: systemic}
+  - experiment_id: e02
+    locator: "Figure 1b; Table 2"
+    assay: "UNRESOLVED:immunofluorescence staining of lymph node sections"
+    design: non_randomised_intervention
+    context_id: ctx_ln
+    reported_n: 3
+    reported_unit: animal
+    data_availability: {kind: not_deposited}
+    variable:
+      action: other
+      entity: {kind: other, label: "BCG Danish vaccination", description: "subcutaneous vaccination of the left shoulder with about one million colony forming units of reconstituted BCG Danish, once or with a booster about six months later"}
+      delivery: {mode: systemic}
+  - experiment_id: e03
+    locator: "Figure 2a; Table 3"
+    assay: "UNRESOLVED:immunofluorescence staining of lymph node sections"
+    design: non_randomised_intervention
+    context_id: ctx_ln
+    reported_n: 3
+    reported_unit: animal
+    data_availability: {kind: not_deposited}
+    variable:
+      action: other
+      entity: {kind: other, label: "BCG Danish vaccination", description: "subcutaneous vaccination of the left shoulder with about one million colony forming units of reconstituted BCG Danish, once or with a booster about six months later"}
+      delivery: {mode: systemic}
+  - experiment_id: e04
+    locator: "Figure 3a; Table 3"
+    assay: "UNRESOLVED:immunofluorescence staining of lymph node sections"
+    design: non_randomised_intervention
+    context_id: ctx_ln
+    reported_n: 3
+    reported_unit: animal
+    data_availability: {kind: not_deposited}
+    variable:
+      action: other
+      entity: {kind: other, label: "BCG Danish vaccination", description: "subcutaneous vaccination of the left shoulder with about one million colony forming units of reconstituted BCG Danish, once or with a booster about six months later"}
+      delivery: {mode: systemic}
+  - experiment_id: e05
+    locator: "Figure 4; Table 4"
+    assay: "UNRESOLVED:immunohistochemistry of lymph node sections"
+    design: non_randomised_intervention
+    context_id: ctx_ln_regions
+    reported_n: 3
+    reported_unit: animal
+    data_availability: {kind: not_deposited}
+    variable:
+      action: other
+      entity: {kind: other, label: "BCG Danish vaccination", description: "subcutaneous vaccination of the left shoulder with about one million colony forming units of reconstituted BCG Danish, once or with a booster about six months later"}
+      delivery: {mode: systemic}
