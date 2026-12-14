@@ -1,0 +1,594 @@
+schema_version: '0.4'
+paper_id: PMC12537779
+claims:
+- claim_id: PMC12537779.c01
+  subject:
+    kind: measured_outcome
+    label: absolute NK cell count in peripheral blood
+  predicate: differs_between
+  object:
+    kind: other
+    label: leucocyte recovery after autologous transplantation
+    description: sample S2, taken on reaching more than 1000 leukocytes per microlitre, typically around day 12 after autologous
+      haematopoietic stem cell transplantation
+  direction: decrease
+  context_id: ctx_auto
+  comparison:
+    type: two_group
+    comparator:
+      label: sample S1, taken before autologous transplantation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  notes: The count rose again at 30 days (S3) and stayed up to one year (S6). Wilcoxon matched-pairs signed-rank test against
+    S2; no p value is given in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: Following autoHSCT, the absolute number of NK cells significantly declined from S1 to S2, followed by an increase
+      at S3, which was sustained until S6 ( Figure 1A ).
+- claim_id: PMC12537779.c02
+  subject:
+    kind: measured_outcome
+    label: percentage of NK cells among lymphocytes
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: leucocyte recovery after autologous transplantation
+    description: sample S2, taken on reaching more than 1000 leukocytes per microlitre, typically around day 12 after autologous
+      haematopoietic stem cell transplantation
+  direction: 'null'
+  context_id: ctx_auto
+  comparison:
+    type: two_group
+    comparator:
+      label: sample S1, taken before autologous transplantation
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  notes: The proportion of NK cells among total lymphocytes did not change across reconstitution, even though the absolute
+    count did.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: However, the proportion of NK cells among total lymphocytes remained unchanged during reconstitution.
+- claim_id: PMC12537779.c03
+  subject:
+    kind: measured_outcome
+    label: percentage of CD56bright NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: leucocyte recovery after autologous transplantation
+    description: sample S2, taken on reaching more than 1000 leukocytes per microlitre, typically around day 12 after autologous
+      haematopoietic stem cell transplantation
+  direction: increase
+  context_id: ctx_auto
+  comparison:
+    type: two_group
+    comparator:
+      label: sample S1, taken before autologous transplantation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  notes: CD56dim NK cells fell by the same token, which the authors read as a shift towards an immature phenotype.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: Our analysis revealed a post-autoHSCT increase in the more immature CD56bright NK cell subset and a concomitant
+      decrease in CD56dim NK cells ( Figure 1B ).
+- claim_id: PMC12537779.c04
+  subject:
+    kind: protein
+    id: ENSG00000134545
+    label: KLRC1
+  predicate: differs_between
+  object:
+    kind: other
+    label: leucocyte recovery after autologous transplantation
+    description: sample S2, taken on reaching more than 1000 leukocytes per microlitre, typically around day 12 after autologous
+      haematopoietic stem cell transplantation
+  direction: increase
+  context_id: ctx_auto
+  comparison:
+    type: two_group
+    comparator:
+      label: sample S1, taken before autologous transplantation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  notes: CD57-positive NK cells instead rose later, beyond 100 days (S4 and S5).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: The percentage of NKG2A+ NK cells increased shortly after transplantation (from S1 to S2), while CD57+ NK cells
+      increased at later time-points (>100 days, S4 and S5) ( Figure 1C ).
+- claim_id: PMC12537779.c05
+  subject:
+    kind: protein
+    id: ENSG00000010278
+    label: CD9
+  predicate: differs_between
+  object:
+    kind: other
+    label: leucocyte recovery after autologous transplantation
+    description: sample S2, taken on reaching more than 1000 leukocytes per microlitre, typically around day 12 after autologous
+      haematopoietic stem cell transplantation
+  direction: increase
+  context_id: ctx_auto
+  comparison:
+    type: two_group
+    comparator:
+      label: sample S1, taken before autologous transplantation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  notes: CD151 and CD49a rose at the same timepoint and all three returned to pre-transplant levels by one year; only CD9
+    is entered here. The authors read the trio as a decidual-like phenotype.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1D
+    quote: In this study, we observed a transient increase in NK cells expressing CD9, CD151 and CD49a at S2, returning to
+      pre-transplant levels by S6 ( Figure 1D and Supplementary Figure S3A ).
+- claim_id: PMC12537779.c06
+  subject:
+    kind: protein
+    id: ENSG00000204287
+    label: HLA-DRA
+  predicate: differs_between
+  object:
+    kind: other
+    label: leucocyte recovery after autologous transplantation
+    description: sample S2, taken on reaching more than 1000 leukocytes per microlitre, typically around day 12 after autologous
+      haematopoietic stem cell transplantation
+  direction: increase
+  context_id: ctx_auto
+  comparison:
+    type: two_group
+    comparator:
+      label: sample S1, taken before autologous transplantation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  notes: CD38 and CD26 rose alongside HLA-DR; only HLA-DR is entered here. The authors read these as activation markers.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: Analyses of activation markers revealed a transient increase in CD38 expression at S2, along with a rise in HLA-DR+
+      and CD26+ NK cells ( Figure 1E , Supplementary Figure S4A ), all of which are indicative of NK cell activation (42-44).
+- claim_id: PMC12537779.c07
+  subject:
+    kind: protein
+    id: ENSG00000167613
+    label: LAIR1
+  predicate: differs_between
+  object:
+    kind: other
+    label: leucocyte recovery after autologous transplantation
+    description: sample S2, taken on reaching more than 1000 leukocytes per microlitre, typically around day 12 after autologous
+      haematopoietic stem cell transplantation
+  direction: increase
+  context_id: ctx_auto
+  comparison:
+    type: two_group
+    comparator:
+      label: sample S1, taken before autologous transplantation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  notes: CD31 rose with LAIR-1, and NKG2A, also inhibitory, is entered separately from Figure 1C.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1F
+    quote: Additionally, inhibitory receptors expression levels were upregulated at S2, including CD31, LAIR-1 ( Figure 1F
+      , Supplementary Figure S4B ) and NKG2A ( Figure 1C , a maturation marker, which is also an inhibitory receptor).
+- claim_id: PMC12537779.c08
+  subject:
+    kind: protein
+    id: ENSG00000117281
+    label: CD160
+  predicate: differs_between
+  object:
+    kind: other
+    label: leucocyte recovery after autologous transplantation
+    description: sample S2, taken on reaching more than 1000 leukocytes per microlitre, typically around day 12 after autologous
+      haematopoietic stem cell transplantation
+  direction: decrease
+  context_id: ctx_auto
+  comparison:
+    type: two_group
+    comparator:
+      label: sample S1, taken before autologous transplantation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  notes: NKG2C-positive cells fell too, as did the median fluorescence intensity of CD229 and 2B4; only CD160 is entered here.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1G
+    quote: Conversely, regarding activating receptors, the proportions of CD160+ and NKG2C+ NK cells decreased at S2, as well
+      as the MFI of CD229 and 2B4 (also known as CD244) ( Figure 1G , Supplementary Figure S4C ).
+- claim_id: PMC12537779.c09
+  subject:
+    kind: measured_outcome
+    label: frequency of the NKG2A-high CD31-high CD9-high NK cell cluster
+  predicate: differs_between
+  object:
+    kind: other
+    label: leucocyte recovery after autologous transplantation
+    description: sample S2, taken on reaching more than 1000 leukocytes per microlitre, typically around day 12 after autologous
+      haematopoietic stem cell transplantation
+  direction: increase
+  context_id: ctx_auto
+  comparison:
+    type: two_group
+    comparator:
+      label: sample S1, taken before autologous transplantation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  notes: 'Unsupervised UMAP and FlowSOM clustering: Pop 1, high for NKG2A, CD31, CD9 and CD56 and low for CD57, rose at S2,
+    while Pop 4 and Pop 6 fell. The authors treat this as confirming the supervised analysis.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1H
+    quote: In panel 1 ( Figure 1H ), we observed a significant increase in Pop 1 at S2, characterized by high expression of
+      NKG2A, CD31, CD9, and CD56, but low CD57 expression.
+- claim_id: PMC12537779.c10
+  subject:
+    kind: protein
+    id: ENSG00000164136
+    label: IL15
+  predicate: differs_between
+  object:
+    kind: other
+    label: leucocyte recovery after autologous transplantation
+    description: sample S2, taken on reaching more than 1000 leukocytes per microlitre, typically around day 12 after autologous
+      haematopoietic stem cell transplantation
+  direction: increase
+  context_id: ctx_auto
+  comparison:
+    type: two_group
+    comparator:
+      label: sample S1, taken before autologous transplantation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  notes: Plasma concentration. Wilcoxon matched-pairs signed-rank test against S2, with the figure marking p < 0.001 or better.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: Consistent with previous findings in both adult and pediatric patients (24, 26, 28), we observed a significant
+      increase in IL-15 plasma levels shortly after autoHSCT in this cohort ( Figure 2A ).
+- claim_id: PMC12537779.c11
+  subject:
+    kind: protein
+    id: ENSG00000105329
+    label: TGFB1
+  predicate: differs_between
+  object:
+    kind: other
+    label: leucocyte recovery after autologous transplantation
+    description: sample S2, taken on reaching more than 1000 leukocytes per microlitre, typically around day 12 after autologous
+      haematopoietic stem cell transplantation
+  direction: decrease
+  context_id: ctx_auto
+  comparison:
+    type: two_group
+    comparator:
+      label: sample S1, taken before autologous transplantation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  notes: Plasma concentration, falling where IL-15 and GDF-15 rose.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: In contrast, plasma levels of TGF-β significantly decreased at S2 ( Figure 2A ).
+- claim_id: PMC12537779.c12
+  subject:
+    kind: protein
+    id: ENSG00000130513
+    label: GDF15
+  predicate: differs_between
+  object:
+    kind: other
+    label: leucocyte recovery after autologous transplantation
+    description: sample S2, taken on reaching more than 1000 leukocytes per microlitre, typically around day 12 after autologous
+      haematopoietic stem cell transplantation
+  direction: increase
+  context_id: ctx_auto
+  comparison:
+    type: two_group
+    comparator:
+      label: sample S1, taken before autologous transplantation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: Lastly, we examined the plasma levels of growth differentiation factor 15 (GDF-15) and found a significant increase
+      at S2 ( Figure 2A ).
+- claim_id: PMC12537779.c13
+  subject:
+    kind: protein
+    id: ENSG00000164136
+    label: IL15
+  predicate: positively_associated_with
+  object:
+    kind: protein
+    id: ENSG00000196352
+    label: CD55
+  direction: increase
+  context_id: ctx_auto
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  notes: Pearson correlation of plasma IL-15 at S2 against NK cell marker expression at S2; HLA-DR and CD26 correlated the
+    same way and are not entered separately. The authors read this as IL-15 contributing in part to the activated phenotype.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Furthermore, IL-15 levels at S2 positively correlated with the expression of CD55, HLA-DR and CD26 ( Figure 2B
+      ).
+- claim_id: PMC12537779.c14
+  subject:
+    kind: protein
+    id: ENSG00000167613
+    label: LAIR1
+  predicate: negatively_associated_with
+  object:
+    kind: protein
+    id: ENSG00000105329
+    label: TGFB1
+  direction: decrease
+  context_id: ctx_auto
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  notes: Plasma TGF-beta at S2 against LAIR-1 expression. A further trend, that TGF-beta counteracts the IL-15 effect on CD55,
+    HLA-DR and CD26, did not reach significance and is not entered.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Additionally, we observed a negative correlation between plasma levels of TGF-β at S2 and the expression of LAIR-1,
+      as well as a non-significant trend suggesting that TGF-β might counteract the effect of IL-15 on CD55, HLA-DR and CD26
+      expression ( Figure 2B ).
+- claim_id: PMC12537779.c15
+  subject:
+    kind: protein
+    id: ENSG00000167633
+    label: KIR3DL1
+  predicate: differs_between
+  object:
+    kind: other
+    label: leucocyte recovery after autologous transplantation
+    description: sample S2, taken on reaching more than 1000 leukocytes per microlitre, typically around day 12 after autologous
+      haematopoietic stem cell transplantation
+  direction: increase
+  context_id: ctx_auto
+  comparison:
+    type: two_group
+    comparator:
+      label: sample S1, taken before autologous transplantation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  notes: KIR2DL2/L3/S2, KIR2DL1 and KIR2DS4 rose the same way, mainly in the CD56bright subset, and all were transient; only
+    KIR3DL1 is entered here. Expression was only assessed in patients carrying the gene. No association with disease progression
+    was found (data not shown).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: Overall, we observed a transient increase in the percentage of KIR3DL1+, KIR2DL2/L3/S2+, KIR2DL1+ and KIR2DS4+
+      NK cells early after autoHSCT, predominantly within the CD56bright NK cell subset ( Figures 3A-D ).
+- claim_id: PMC12537779.c16
+  subject:
+    kind: measured_outcome
+    label: number of KIRs expressed per NK cell
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: leucocyte recovery after autologous transplantation
+    description: sample S2, taken on reaching more than 1000 leukocytes per microlitre, typically around day 12 after autologous
+      haematopoietic stem cell transplantation
+  direction: 'null'
+  context_id: ctx_auto
+  comparison:
+    type: two_group
+    comparator:
+      label: sample S1, taken before autologous transplantation
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  notes: On total NK cells. Within the CD56bright subset the frequency of cells carrying one, two or three KIRs did rise at
+    S2, which is entered separately.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3E
+    quote: No significant changes in KIR expression were observed on total NK cells after transplantation ( Figure 3E ).
+- claim_id: PMC12537779.c17
+  subject:
+    kind: measured_outcome
+    label: frequency of NK cells expressing one, two or three KIRs
+  predicate: differs_between
+  object:
+    kind: other
+    label: leucocyte recovery after autologous transplantation
+    description: sample S2, taken on reaching more than 1000 leukocytes per microlitre, typically around day 12 after autologous
+      haematopoietic stem cell transplantation
+  direction: increase
+  context_id: ctx_auto
+  comparison:
+    type: two_group
+    comparator:
+      label: sample S1, taken before autologous transplantation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  notes: Measured within the CD56bright subset. The immature NKG2A-positive CD57-negative and NKG2A-positive CD57-positive
+    CD56dim subsets also rose at S2.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3F
+    quote: However, within the CD56bright subset, we detected a significant increase in the frequency of cells expressing
+      one, two and tree KIRs at S2 ( Figure 3F ).
+- claim_id: PMC12537779.c18
+  subject:
+    kind: measured_outcome
+    label: number of KIRs expressed per NK cell
+  predicate: differs_between
+  object:
+    kind: other
+    label: immature NKG2A-positive CD57-negative CD56dim NK cells
+    description: CD56dim NK cells gated as NKG2A-positive and CD57-negative, the least mature CD56dim stage
+  direction: decrease
+  context_id: ctx_auto
+  comparison:
+    type: two_group
+    comparator:
+      label: mature NKG2A-negative CD57-positive CD56dim NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3G
+    quote: Immature CD56dim NK cells (NKG2A+CD57-) exhibited lower KIR expression compared to mature (NKG2A-CD57+) CD56dim
+      NK cells ( Figure 3G ).
+- claim_id: PMC12537779.c19
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: agonist anti-LAIR-1 antibody
+      description: agonist antibody against LAIR-1 added alongside anti-CD16 in a P815 redirected degranulation assay, against
+        an isotype control
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CD16-mediated degranulation ratio
+  direction: decrease
+  context_id: ctx_degran
+  comparison:
+    type: two_group
+    comparator:
+      label: sample S1, taken before autologous transplantation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e10
+  notes: Seven patients. The drop coincides with the rise in LAIR-1 expression at the same timepoint; the comparison is of
+    the anti-LAIR-1 to isotype degranulation ratio at S2 against the same ratio before transplantation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A, 4B
+    quote: At S2, NK cell CD16-mediated degranulation significantly decreased ( Figures 4A, B ), coinciding with increased
+      LAIR-1 expression ( Figure 1F ).
+- claim_id: PMC12537779.c20
+  subject:
+    kind: protein
+    id: ENSG00000167613
+    label: LAIR1
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: CD16-mediated degranulation ratio
+  direction: 'null'
+  context_id: ctx_degran
+  comparison:
+    type: continuous
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e11
+  notes: Spearman correlation of the LAIR-1 expression ratio against the degranulation ratio. The authors describe the correlation
+    as negative but it did not reach significance, so it is entered here as not associated.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C, 4D
+    quote: Moreover, we observed a negative correlation between LAIR-1 upregulation and the degranulation capacity, although
+      this did not reach statistical significance ( Figures 4C, D ).

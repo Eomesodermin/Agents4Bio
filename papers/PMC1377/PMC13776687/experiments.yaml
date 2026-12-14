@@ -48,6 +48,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: PK-15
+    id: CVCL_2160
 - context_id: ctx_ko_syncrip
   taxon: NCBITaxon:9823
   anatomy: []

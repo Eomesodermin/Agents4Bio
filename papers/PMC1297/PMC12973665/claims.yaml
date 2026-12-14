@@ -1,0 +1,459 @@
+schema_version: '0.4'
+paper_id: PMC12973665
+claims:
+- claim_id: PMC12973665.c01
+  subject:
+    kind: measured_outcome
+    label: proportions of major PBMC subsets
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: peripheral immune cells of Moyamoya patients
+    description: peripheral blood mononuclear cells from six patients with Moyamoya disease
+  direction: 'null'
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy control PBMCs
+      description: peripheral blood mononuclear cells from three healthy control individuals
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12973665.e01
+  notes: Fig. 1f, across the six annotated lineages. Six patients against three controls, so the comparison has very little power and the null should not be read as evidence of no difference.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1f
+    quote: We subsequently assessed the relative proportions of each cell type, which revealed no statistically significant differences in subpopulation proportions between the normal controls and MMD patients (Fig.
+- claim_id: PMC12973665.c02
+  subject:
+    kind: measured_outcome
+    label: number of genes differentially expressed in disease
+  predicate: differs_between
+  object:
+    kind: other
+    label: natural killer cells
+    description: the NK cell lineage of the peripheral blood single-cell dataset
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: other peripheral immune lineages
+      description: the CD4 T, CD8 T, B, dendritic cell and monocyte lineages of the same dataset
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12973665.e02
+  notes: Fig. 2a to 2d. A count of differentially expressed genes, which depends on how many cells each lineage contributes and is not itself a tested comparison. Monocytes came second.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2a
+    quote: Notably, NK cells exhibited the highest number of DEGs in MMD, followed by monocytes (Fig.
+- claim_id: PMC12973665.c03
+  subject:
+    kind: gene_set
+    label: shared upregulated genes in Moyamoya
+    defined_as: the 373 genes upregulated consistently across the peripheral immune lineages of Moyamoya patients relative to controls
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0002521
+    label: leukocyte differentiation
+  direction: present
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: background gene set
+      description: all genes tested in the gene ontology enrichment analysis
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12973665.e02
+  notes: Fig. 2e; chromatin remodelling, EGFR signalling and protein synthesis were named alongside it. No adjusted p values are given in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2e
+    quote: Through gene functional enrichment analysis, we identified that 373 genes were consistently upregulated in the peripheral immune cells of MMD patients, with a predominant association to chromatin remodeling, the EGFR signaling pathway, leukocyte differentiation and protein synthesis (Fig.
+- claim_id: PMC12973665.c04
+  subject:
+    kind: gene_set
+    label: lymphocyte upregulated genes in Moyamoya
+    defined_as: genes upregulated in CD4 T cells, CD8 T cells and B cells of Moyamoya patients relative to controls
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0050851
+    label: antigen receptor-mediated signaling pathway
+  direction: present
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: background gene set
+      description: all genes tested in the gene ontology enrichment analysis
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12973665.e02
+  notes: Fig. 2e; lymphocyte differentiation was enriched in the same cells. The authors read this as abnormal adaptive activation, which the enrichment alone does not establish.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2e
+    quote: In CD4 + T cells, CD8 + T cells, and B cells, the DEGs that exhibited the most significant enrichment in MMD patients were related to lymphocyte differentiation and antigen receptor-mediated signaling (Fig.
+- claim_id: PMC12973665.c05
+  subject:
+    kind: gene_set
+    label: downregulated genes in Moyamoya
+    defined_as: genes downregulated across the peripheral immune lineages of Moyamoya patients relative to controls
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0006412
+    label: translation
+  direction: present
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: background gene set
+      description: all genes tested in the gene ontology enrichment analysis
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12973665.e02
+  notes: Fig. 2f; genomic maintenance and mitochondrial metabolism terms came with it. Ribosomal and mitochondrial gene programmes are sensitive to dissociation and sequencing depth, so this pattern is hard to separate from technical differences between the two batches.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2f
+    quote: Concurrently, the gene enrichment analysis of downregulated genes across various peripheral immune cells revealed that significant DEGs were involved in genomic maintenance, protein synthesis, and mitochondrial metabolism.
+- claim_id: PMC12973665.c06
+  subject:
+    kind: measured_outcome
+    label: intermediate monocyte proportion among myeloid cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: peripheral immune cells of Moyamoya patients
+    description: peripheral blood mononuclear cells from six patients with Moyamoya disease
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy control PBMCs
+      description: peripheral blood mononuclear cells from three healthy control individuals
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12973665.e03
+  notes: Fig. 3d, CD14-positive CD16-positive monocytes. No p value is given in the text, and the comparison is six patients against three controls.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3d
+    quote: Notably, we identified an increased proportion of Mono_CD14_CD16 and a decreased proportion of Mono_CD14 in MMD patients compared to normal controls, while other myeloid cell populations did not demonstrate significant differences (Fig.
+- claim_id: PMC12973665.c07
+  subject:
+    kind: measured_outcome
+    label: classical monocyte proportion among myeloid cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: peripheral immune cells of Moyamoya patients
+    description: peripheral blood mononuclear cells from six patients with Moyamoya disease
+  direction: decrease
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy control PBMCs
+      description: peripheral blood mononuclear cells from three healthy control individuals
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12973665.e03
+  notes: Fig. 3d; the other myeloid subsets did not differ. The classical and intermediate proportions are parts of the same whole, so the two moves are not independent.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3d
+    quote: Notably, we identified an increased proportion of Mono_CD14_CD16 and a decreased proportion of Mono_CD14 in MMD patients compared to normal controls, while other myeloid cell populations did not demonstrate significant differences (Fig.
+- claim_id: PMC12973665.c08
+  subject:
+    kind: gene_set
+    label: intermediate monocyte marker genes
+    defined_as: genes highly expressed in the CD14-positive CD16-positive monocyte subpopulation relative to the other myeloid subpopulations
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: cytokine secretion and MHC class II expression
+  direction: present
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: background gene set
+      description: all genes tested in the gene ontology enrichment analysis
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12973665.e03
+  notes: Fig. 3e. The authors give no GO identifiers or adjusted p values for these terms in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3e
+    quote: (3) The Mono_CD14_CD16 subpopulation showed a strong correlation with cytokine secretion and MHCII expression.
+- claim_id: PMC12973665.c09
+  subject:
+    kind: cell_type
+    id: CL:0000860
+    label: classical monocyte
+  predicate: precedes
+  object:
+    kind: cell_type
+    id: CL:0002393
+    label: intermediate monocyte
+  direction: present
+  context_id: ctx_pbmc
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - PMC12973665.e04
+  notes: Pseudotime ordering with stemness scores, Fig. 4a to 4c, run on the Moyamoya samples only because the control monocytes did not form a continuous trajectory. Pseudotime is an inferred ordering of one cross-sectional dataset, so the differentiation sequence is a hypothesis, and the authors write may. Intermediate monocytes were placed before non-classical monocytes in the same ordering.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4b
+    quote: The findings suggest that Mono_CD14 in MMD may initially differentiate into Mono_CD14_CD16, which subsequently differentiates into Mono_CD16.
+- claim_id: PMC12973665.c10
+  subject:
+    kind: gene_set
+    label: monocyte trajectory clusters C1 and C4
+    defined_as: the genes of pseudotime expression clusters C1 and C4 along the Moyamoya monocyte trajectory
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0007219
+    label: Notch signaling pathway
+  direction: present
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: background gene set
+      description: all genes tested in the gene ontology enrichment analysis
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12973665.e04
+  notes: Fig. 4e; granulocyte degranulation, cytokine signalling, innate immune response and Rap1 signalling were named with it. The gene clusters come from the pseudotime fit, so they inherit its assumptions.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4e
+    quote: The genes within Clusters C1 and C4, which may be linked to the differentiation of Mono_CD14_CD16, were found to be enriched in processes such as granulocyte degranulation, cytokine signaling, innate immune responses, and the Rap1 and Notch signaling pathways (Fig.
+- claim_id: PMC12973665.c11
+  subject:
+    kind: measured_outcome
+    label: inferred incoming TGFB1 signalling to intermediate monocytes
+  predicate: differs_between
+  object:
+    kind: other
+    label: peripheral immune cells of Moyamoya patients
+    description: peripheral blood mononuclear cells from six patients with Moyamoya disease
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy control PBMCs
+      description: peripheral blood mononuclear cells from three healthy control individuals
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12973665.e05
+  notes: Fig. 5b, CellChat ligand-receptor inference for TGFB1 with TGFBR1, TGFBR2 and ACVR1B. These scores are computed from transcript levels against a curated database, not measured signalling, and no test is reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5b
+    quote: Moreover, when Mono_CD14_CD16 cells were assessed as signal receivers, the TGFB1-(TGFBR1 + TGFBR2), TGFB1-(ACVR1B+TGFBR2), and TGFB1-(ACVR1B+TGFBR1) pathways were consistently enriched in the MMD (Fig.
+- claim_id: PMC12973665.c12
+  subject:
+    kind: gene
+    id: ENSG00000104918
+    label: RETN
+  predicate: differs_between
+  object:
+    kind: other
+    label: monocytes of Moyamoya patients
+    description: peripheral monocytes from the six patients with Moyamoya disease
+  direction: decrease
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: control monocytes
+      description: peripheral monocytes from the three control individuals
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12973665.e05
+  notes: Fig. 5c. No fold change or p value is reported, and the authors present RETN only as a candidate warranting further investigation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5c
+    quote: Notably, we observed a reduction in the expression of RETN in peripheral monocytes, while TGFBR2 expression was elevated among various peripheral immune cells in MMD (Fig.
+- claim_id: PMC12973665.c13
+  subject:
+    kind: gene
+    id: ENSG00000163513
+    label: TGFBR2
+  predicate: differs_between
+  object:
+    kind: other
+    label: peripheral immune cells of Moyamoya patients
+    description: peripheral blood mononuclear cells from six patients with Moyamoya disease
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy control PBMCs
+      description: peripheral blood mononuclear cells from three healthy control individuals
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12973665.e05
+  notes: Fig. 5d, across several peripheral immune lineages. No statistics are reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5d
+    quote: Notably, we observed a reduction in the expression of RETN in peripheral monocytes, while TGFBR2 expression was elevated among various peripheral immune cells in MMD (Fig.
+- claim_id: PMC12973665.c14
+  subject:
+    kind: gene
+    id: ENSG00000105329
+    label: TGFB1
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  direction: present
+  context_id: ctx_pbmc
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12973665.e06
+  notes: Fig. 6a to 6d bubble charts; megakaryocytes and monocytes were the other main sources named. This is a descriptive statement about where the transcript sits, not a comparison between patients and controls.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6a
+    quote: Our findings revealed that TGFB1 was predominantly expressed in megakaryocytes, monocytes, and NK cells, while IL1B was primarily produced by intermediate monocytes (Fig.
+- claim_id: PMC12973665.c15
+  subject:
+    kind: gene
+    id: ENSG00000125538
+    label: IL1B
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0002393
+    label: intermediate monocyte
+  direction: present
+  context_id: ctx_pbmc
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12973665.e06
+  notes: Fig. 6a to 6d; the authors call intermediate monocytes the primary producer.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6a
+    quote: Our findings revealed that TGFB1 was predominantly expressed in megakaryocytes, monocytes, and NK cells, while IL1B was primarily produced by intermediate monocytes (Fig.
+- claim_id: PMC12973665.c16
+  subject:
+    kind: gene
+    id: ENSG00000100985
+    label: MMP9
+  predicate: differs_between
+  object:
+    kind: other
+    label: monocytes and dendritic cells of Moyamoya patients
+    description: peripheral monocytes and dendritic cells from the six patients with Moyamoya disease
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: control monocytes and dendritic cells
+      description: peripheral monocytes and dendritic cells from the three control individuals
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12973665.e06
+  notes: Fig. 6e to 6h heatmaps; PDGFC moved the same way, and PDGFC and HGF rose in the classical and non-classical monocyte subsets. No statistics accompany these heatmaps.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6e
+    quote: The heatmap indicated that MMP9 and PDGFC exhibited increased expression levels in peripheral monocytes and dendritic cells, whereas PDGFC and HGF showed heightened expression in both Mon_CD14 and Mon_CD16 subsets among MMD patients (Fig.

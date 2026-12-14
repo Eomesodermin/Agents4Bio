@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13425591"
+kind: research
+pmid: "42533289"
+pmcid: "PMC13425591"
+doi: "10.1002/clt2.70189"
+title: "Gamma Delta T Cells in Shrimp Allergy Express a Unique Cytotoxic Cytokine Profile"
+year: 2026
+journal: "Clinical and Translational Allergy"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

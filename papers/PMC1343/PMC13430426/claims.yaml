@@ -262,6 +262,7 @@ claims:
   object:
     kind: measured_outcome
     label: systolic blood pressure
+    id: EFO:0006335
     unit: mmHg
   direction: 'null'
   context_id: ctx_ko4
@@ -294,6 +295,7 @@ claims:
   object:
     kind: measured_outcome
     label: systolic blood pressure
+    id: EFO:0006335
     unit: mmHg
   direction: increase
   context_id: ctx_ko11
@@ -326,6 +328,7 @@ claims:
   object:
     kind: measured_outcome
     label: systolic blood pressure
+    id: EFO:0006335
     unit: mmHg
   direction: increase
   context_id: ctx_ko18
@@ -357,6 +360,7 @@ claims:
   object:
     kind: measured_outcome
     label: systolic blood pressure
+    id: EFO:0006335
     unit: mmHg
   direction: decrease
   context_id: ctx_tg25
@@ -382,6 +386,7 @@ claims:
   subject:
     kind: measured_outcome
     label: systolic blood pressure
+    id: EFO:0006335
     unit: mmHg
   predicate: differs_between
   object:
@@ -417,6 +422,7 @@ claims:
   object:
     kind: measured_outcome
     label: systolic blood pressure
+    id: EFO:0006335
     unit: mmHg
   direction: increase
   context_id: ctx_ko11
@@ -449,6 +455,7 @@ claims:
   object:
     kind: measured_outcome
     label: systolic blood pressure
+    id: EFO:0006335
     unit: mmHg
   direction: decrease
   context_id: ctx_tg25
@@ -481,6 +488,7 @@ claims:
   object:
     kind: measured_outcome
     label: systolic blood pressure
+    id: EFO:0006335
     unit: mmHg
   direction: 'null'
   context_id: ctx_tg4
@@ -1335,6 +1343,7 @@ claims:
   object:
     kind: cellular_component
     label: mitochondrion
+    id: GO:0005739
   direction: increase
   context_id: ctx_huvec
   comparison:
@@ -2967,6 +2976,7 @@ claims:
   object:
     kind: measured_outcome
     label: systolic blood pressure
+    id: EFO:0006335
     unit: mmHg
   direction: decrease
   context_id: ctx_ko11
@@ -3248,6 +3258,7 @@ claims:
   object:
     kind: measured_outcome
     label: systolic blood pressure
+    id: EFO:0006335
     unit: mmHg
   direction: increase
   context_id: ctx_tg25

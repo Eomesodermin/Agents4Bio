@@ -1,0 +1,313 @@
+schema_version: "0.4"
+paper_id: PMC13824212
+claims:
+- claim_id: PMC13824212.c01
+  subject:
+    kind: protein
+    id: ENSG00000164035
+    label: EMCN
+  predicate: expressed_in
+  object:
+    kind: cell_line
+    label: DU145, PC-3, HL-60, THP-1, SKOV3, SW480 and SW620 tumour cell lines
+  direction: absent
+  context_id: ctx_lines
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13824212.e01
+  notes: Endomucin was the safety antigen the authors looked for, and flow cytometry found none of it on any of the seven lines, which is why SKOV3 had to be engineered to carry it.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: Flow cytometric analysis demonstrated undetectable levels of EMCN protein in DU145, PC-3, HL-60, THP-1, SKOV3, SW480, and SW620 cell lines (Figure 1B).
+- claim_id: PMC13824212.c02
+  subject:
+    kind: protein
+    id: ENSG00000103855
+    label: CD276
+  predicate: differs_between
+  object:
+    kind: cell_line
+    label: SKOV3 and SW620 cells
+  direction: increase
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: SW480 cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13824212.e02
+  notes: CD276 is the gene for the B7H3 antigen the activating CAR targets; the authors read the flow histograms as high, high and low without reporting a test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: Based on B7H3 expression-high in SKOV3 and SW620, and low in SW480-these cell lines were selected for further study (Figure 1C).
+- claim_id: PMC13824212.c03
+  subject:
+    kind: measured_outcome
+    label: CD107a degranulation of EMCN-iCAR NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: iCAR NK cells carrying the KIR3DL1 or Siglec-9 intracellular domain
+    description: EMCN-specific inhibitory CAR NK cells whose transmembrane and intracellular module comes from KIR3DL1 or from Siglec-9
+  direction: decrease
+  context_id: ctx_icar
+  comparison:
+    type: multi_level
+  conditions:
+  - role: under
+    entity:
+      kind: cell_line
+      label: SKOV3-EMCN target cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13824212.e04
+  notes: Screen of five inhibitory modules (KIR2DL1, KIR3DL1, TIGIT, Siglec-7, Siglec-9) across E/T ratios from 1:10 to 10:1; the authors report the ranking from the curves and give no statistics.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: EMCN-iCAR NK cells harboring the KIR3DL1 or Siglec-9 intracellular domains exhibited markedly greater inhibitory potency than the other constructs, effectively suppressing cytotoxicity against EMCN-expressing targets (Figure 2).
+- claim_id: PMC13824212.c04
+  subject:
+    kind: measured_outcome
+    label: CD107a degranulation of B7H3-EMCN CAR2 NK cells
+  predicate: differs_between
+  object:
+    kind: cell_line
+    label: SKOV3-EMCN cells
+  direction: decrease
+  context_id: ctx_dual
+  comparison:
+    type: two_group
+    comparator:
+      label: parental SKOV3 cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13824212.e05
+  notes: B7H3-EMCN CAR2 is the KIR3DL1-based dual CAR. The Siglec-9 dual CAR shown in the same panel did not change CD107a relative to the controls.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: CD107a staining showed that B7H3-EMCN CAR2 NK cells exerted marked cytotoxicity against SKOV3 cells but not against SKOV3-EMCN cells, whereas the Siglec-9-dual CAR NK cells showed no appreciable change in CD107a expression compared to controls (Figure 3B).
+- claim_id: PMC13824212.c05
+  subject:
+    kind: measured_outcome
+    label: intracellular TNF-alpha and IFN-gamma in CAR NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: B7H3-EMCN CAR2 NK cells
+    description: dual CAR NK cells whose inhibitory receptor carries the KIR3DL1 intracellular domain
+  direction: decrease
+  context_id: ctx_dual
+  comparison:
+    type: two_group
+    comparator:
+      label: Siglec-9-dual CAR NK cells
+  conditions:
+  - role: under
+    entity:
+      kind: cell_line
+      label: EMCN-positive SKOV3-EMCN target cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13824212.e06
+  notes: The figure legend prints stars for Figure 3 as a whole, so no p value can be tied to this comparison.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: Intracellular cytokine staining performed after co-culture at E/T ratios of 10:1 and 5:1 revealed that B7H3-EMCN CAR2 NK cells produced substantially less TNF-α and IFN-γ upon encountering EMCN+ target cells than did Siglec-9-dual CAR NK cells (Figure 3C), indicating that the KIR3DL1-based construct conferred stronger protection toward EMCN+ cells.
+- claim_id: PMC13824212.c06
+  subject:
+    kind: measured_outcome
+    label: target cell lysis by B7H3-EMCN CAR2 NK cells
+  predicate: differs_between
+  object:
+    kind: cell_line
+    label: SKOV3-EMCN cells
+  direction: decrease
+  context_id: ctx_dual
+  comparison:
+    type: two_group
+    comparator:
+      label: parental SKOV3 cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13824212.e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3D
+    quote: RTCA across a range of E/T ratios (1:1, 1:5, and 1:10) confirmed that B7H3-EMCN CAR2 NK cells efficiently lysed SKOV3 cells while sparing SKOV3-EMCN cells (Figure 3D).
+- claim_id: PMC13824212.c07
+  subject:
+    kind: measured_outcome
+    label: lysis of EMCN-negative SKOV3 cells by dual CAR NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: B7H3-EMCN CAR2 NK cells at an E/T ratio of 1:1
+    description: KIR3DL1-based dual CAR NK cells assayed against EMCN-negative SKOV3 targets at an effector-to-target ratio of 1:1
+  direction: decrease
+  context_id: ctx_dual
+  comparison:
+    type: two_group
+    comparator:
+      label: B7H3 CAR NK cells at an E/T ratio of 1:1
+  magnitude: 25% reduction of the antitumour effect at an E/T ratio of 1:1
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13824212.e08
+  notes: At the lower ratios of 1:5 and 1:10 the authors report nearly comparable cytolytic activity, so the cost of the inhibitory receptor appeared only at the highest effector dose.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3E
+    quote: Notably, at E/T ratios of 1:5 and 1:10, B7H3-EMCN CAR2 NK cells retained nearly comparable antitumor cytolytic activity to B7H3 CAR NK cells against EMCN-negative tumor targets while at E/T ratios of 1:1 B7H3-EMCN CAR2 NK cells showed a 25% reduction of anti-tumor effect, indicating that iCAR-mediated inhibition did not substantially compromise antitumor activity in the absence of the protective antigen.
+- claim_id: PMC13824212.c08
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: B7H3-EMCN CAR2 NK cells
+      description: single intravenous infusion of 1 x 10^7 KIR3DL1-based dual CAR NK cells on day 7 after tumour inoculation
+    dose:
+      label: 1 x 10^7 cells, single intravenous infusion
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: subcutaneous SKOV3 tumour volume
+    unit: mm^3
+  direction: decrease
+  context_id: ctx_vivo
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13824212.e09
+  notes: The Figure 4 legend prints three stars for p below 0.001 without saying which pair of groups it belongs to, so no p value is recorded here.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: B7H3-EMCN CAR2 NK cells markedly suppressed SKOV3 tumor growth relative to all other groups, while SKOV3-EMCN tumors were largely unaffected (Figure 4B).
+- claim_id: PMC13824212.c09
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: B7H3-EMCN CAR2 NK cells
+      description: single intravenous infusion of 1 x 10^7 KIR3DL1-based dual CAR NK cells on day 7 after tumour inoculation
+    dose:
+      label: 1 x 10^7 cells, single intravenous infusion
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: subcutaneous SKOV3-EMCN tumour volume
+    unit: mm^3
+  direction: "null"
+  context_id: ctx_vivo
+  comparison:
+    type: multi_level
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13824212.e09
+  notes: This is the safety read-out of the design, the EMCN-bearing graft standing in for normal tissue; the legend marks these comparisons ns.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: B7H3-EMCN CAR2 NK cells markedly suppressed SKOV3 tumor growth relative to all other groups, while SKOV3-EMCN tumors were largely unaffected (Figure 4B).
+- claim_id: PMC13824212.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: NK, B7H3 CAR NK or B7H3-EMCN CAR2 NK cells
+      description: single intravenous infusion of 1 x 10^7 unmodified NK cells, B7H3 CAR NK cells or KIR3DL1-based dual CAR NK cells
+    dose:
+      label: 1 x 10^7 cells, single intravenous infusion
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: mouse body weight
+  direction: "null"
+  context_id: ctx_vivo
+  comparison:
+    type: two_group
+    comparator:
+      label: PBS-treated mice
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13824212.e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: No significant weight loss was observed in mice treated with NK, B7H3 CAR NK, or B7H3-EMCN CAR2 NK cells compared with the PBS control (Figure 4C), indicating good tolerability.
+- claim_id: PMC13824212.c11
+  subject:
+    kind: measured_outcome
+    label: CAR-positive NK cells per 100 uL of peripheral blood
+  predicate: differs_between
+  object:
+    kind: other
+    label: third and fourth week after infusion
+    description: peripheral blood sampled in the later half of the four-week follow-up
+  direction: decrease
+  context_id: ctx_vivo
+  comparison:
+    type: time_course
+    time:
+      min: 0
+      max: 4
+      unit: weeks
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13824212.e11
+  notes: The authors note that tumour control held even as the transferred cells disappeared, which they read as an early wave of killing being enough.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: NK and CAR NK cells were detectable during the first two weeks post-infusion but gradually declined thereafter (Figure 4D).

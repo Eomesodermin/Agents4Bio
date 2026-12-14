@@ -11,6 +11,7 @@ claims:
   object:
     kind: measured_outcome
     label: cell growth
+    id: GO:0016049
     unit: OD600
   direction: decrease
   context_id: ctx_0233ko
@@ -95,6 +96,7 @@ claims:
   object:
     kind: measured_outcome
     label: cell growth
+    id: GO:0016049
     unit: OD600
   direction: decrease
   context_id: ctx_0233ko
@@ -178,6 +180,7 @@ claims:
   object:
     kind: measured_outcome
     label: cell growth
+    id: GO:0016049
     unit: OD600
   direction: 'null'
   context_id: ctx_co
@@ -235,6 +238,7 @@ claims:
   object:
     kind: measured_outcome
     label: cell growth
+    id: GO:0016049
     unit: OD600
   direction: decrease
   context_id: ctx_3653ko
@@ -364,6 +368,7 @@ claims:
   object:
     kind: measured_outcome
     label: cell growth
+    id: GO:0016049
     unit: OD600
   direction: decrease
   context_id: ctx_5235ko
@@ -448,6 +453,7 @@ claims:
   object:
     kind: measured_outcome
     label: cell growth
+    id: GO:0016049
     unit: OD600
   direction: decrease
   context_id: ctx_5235ko
@@ -609,6 +615,7 @@ claims:
   object:
     kind: measured_outcome
     label: cell growth
+    id: GO:0016049
     unit: OD600
   direction: decrease
   context_id: ctx_d0598
@@ -693,6 +700,7 @@ claims:
   object:
     kind: measured_outcome
     label: cell growth
+    id: GO:0016049
     unit: OD600
   direction: 'null'
   context_id: ctx_d4389
@@ -1072,6 +1080,7 @@ claims:
   object:
     kind: measured_outcome
     label: cell growth
+    id: GO:0016049
     unit: OD600
   direction: decrease
   context_id: ctx_2439kd
@@ -1300,6 +1309,7 @@ claims:
   object:
     kind: measured_outcome
     label: cell growth
+    id: GO:0016049
     unit: OD600
   direction: decrease
   context_id: ctx_x7
@@ -1422,6 +1432,7 @@ claims:
   object:
     kind: measured_outcome
     label: cell growth
+    id: GO:0016049
     unit: OD600
   direction: decrease
   context_id: ctx_x5
@@ -1532,6 +1543,7 @@ claims:
   object:
     kind: measured_outcome
     label: cell growth
+    id: GO:0016049
     unit: OD600
   direction: increase
   context_id: ctx_x4
@@ -1651,6 +1663,7 @@ claims:
   object:
     kind: measured_outcome
     label: cell growth
+    id: GO:0016049
     unit: OD600
   direction: 'null'
   context_id: ctx_x1
@@ -1746,6 +1759,7 @@ claims:
   object:
     kind: measured_outcome
     label: cell growth
+    id: GO:0016049
     unit: OD600
   direction: decrease
   context_id: ctx_x2
@@ -3189,6 +3203,7 @@ claims:
   object:
     kind: measured_outcome
     label: cell growth
+    id: GO:0016049
   direction: increase
   context_id: ctx_s09
   conditions:

@@ -66,6 +66,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_tcga
   comparison:
@@ -96,6 +97,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_tcga
   comparison:
@@ -1490,6 +1492,7 @@ claims:
     measures:
       kind: cellular_component
       label: autophagosome
+      id: GO:0005776
   direction: increase
   context_id: ctx_hgc
   comparison:

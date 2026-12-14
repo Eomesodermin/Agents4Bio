@@ -1,0 +1,907 @@
+schema_version: '0.4'
+paper_id: PMC12591318
+claims:
+- claim_id: PMC12591318.c01
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: co-culture with primary NK cells
+      description: 24 h co-culture of melanoma cells with IL-2-activated primary NK cells at a 1:1 ratio
+    time:
+      value: 24
+      unit: hours
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: susceptibility of melanoma cells to NK-cell-mediated killing
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: NK-naive melanoma cells of the same passage
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12591318.e01
+  notes: Holds for the primary-lesion lines WM1366 and WM793 and the metastasis-derived 1205Lu and WM3734, regardless of starting susceptibility. Supplementary Figure S1J,K shows the resistance fading over 72 h once the NK cells are removed.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1B-I
+    quote: In this study, we observed that melanoma cells co‐cultured with NK‐cells for 24 h exhibited decreased susceptibility to NKmK.
+- claim_id: PMC12591318.c02
+  subject:
+    kind: measured_outcome
+    label: gene expression in tumour-infiltrating NK cells
+  predicate: differs_between
+  object:
+    kind: gene
+    id: ENSG00000111537
+    label: IFNG
+  direction: increase
+  context_id: ctx_patients
+  comparison:
+    type: two_group
+    comparator:
+      kind: gene
+      id: ENSG00000109943
+      label: CRTAM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12591318.e02
+  magnitude: log2 fold change IFN-gamma over CRTAM of 0.61
+  notes: Two-tailed Mann-Whitney U test on the merged single-cell data of 15 untreated melanoma patients; both pathways came out of the CellChat inference of NK-cell outgoing signals.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2G
+    quote: Our findings revealed that IFNγ gene expression was significantly higher than CRTAM in NK‐cells (Fig. 2G).
+- claim_id: PMC12591318.c03
+  subject:
+    kind: gene
+    id: ENSG00000111537
+    label: IFNG
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  direction: present
+  context_id: ctx_patients
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12591318.e02
+  notes: In the patient immune landscape, IFN-gamma signalling came from NK cells and cytotoxic T lymphocytes, and melanoma cells and dendritic cells were the predicted receivers.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2H
+    quote: Reviewing the gene expression of IFNγ within the immune compartment confirms high expression patterns in NK‐cells (Fig. 2H), as predicted previously (Fig. 2F).
+- claim_id: PMC12591318.c04
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: co-culture with primary NK cells
+      description: 24 h co-culture of melanoma cells with IL-2-activated primary NK cells at a 1:1 ratio
+    time:
+      value: 24
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: IFN-gamma in the co-culture medium
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: melanoma cells cultured without NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12591318.e03
+  notes: ELISA on the medium after 24 h; all four melanoma lines were exposed, with the amount differing between lines.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3B
+    quote: After 24 h co‐culture we determined the secreted IFNγ and found that during co‐culture, all four melanoma cell lines were exposed to IFNγ (Fig. 3B).
+- claim_id: PMC12591318.c05
+  subject:
+    kind: measured_outcome
+    label: IFN-gamma secreted during 24 h co-culture
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: NK-cell-mediated killing of NK-naive melanoma cells
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: continuous
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12591318.e03
+  magnitude: R squared of 0.92 across the four melanoma lines
+  notes: Correlation across only four cell lines; the figure legend gives R squared without a p value.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C
+    quote: However, the amount of secreted IFNγ varied per melanoma cell line, whereby IFNγ levels during co‐culture correlated with the initial NKmK susceptibility of the four melanoma cell types (Fig. 3C).
+- claim_id: PMC12591318.c06
+  subject:
+    kind: measured_outcome
+    label: IFN-gamma produced in a 4 h cytotoxicity assay
+  predicate: differs_between
+  object:
+    kind: other
+    label: co-cultures containing NK-exposed melanoma cells
+    description: melanoma cells that had already been co-cultured with NK cells for 24 h and are resistant to NK killing
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: co-cultures containing NK-naive melanoma cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12591318.e04
+  notes: Fresh primary NK cells from two donors were used for the challenge in both arms.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3D
+    quote: As demonstrated in Fig. 3D, we observed a strong reduction of IFNγ production in the co‐culture containing NK‐exposed, that is, resistant melanoma cells as compared to the co‐cultures containing NK‐naïve melanoma cells.
+- claim_id: PMC12591318.c07
+  subject:
+    kind: measured_outcome
+    label: intracellular IFN-gamma in primary NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: NK cells after co-culture with melanoma cells
+    description: primary NK cells recovered after a 4 h co-culture with WM793 melanoma cells
+  direction: decrease
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells from single culture
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12591318.e05
+  notes: Flow cytometry on NK cells from one culture; the authors read the loss of intracellular stores as secretion during the co-culture.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3E
+    quote: However, post‐co‐culture, NK‐cells lacked detectable intracellular IFNγ (Fig. 3E)
+- claim_id: PMC12591318.c08
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: IFN-gamma blocking antibody
+      description: 10 ug/mL anti-IFN-gamma monoclonal antibody added during the NK co-culture, with an Fc block on the NK cells
+    dose:
+      value: 10
+      unit: ug/mL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: susceptibility of melanoma cells to NK-cell-mediated killing
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: co-cultured cells given an isotype control antibody
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: co-culture with primary NK cells
+        description: 24 h co-culture of melanoma cells with IL-2-activated primary NK cells at a 1:1 ratio
+      time:
+        value: 24
+        unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12591318.e06
+  notes: Blocking IFN-gamma during the co-culture recovered killing of both 1205Lu and WM793; the NK cells carried an Fc block so CD16 could not engage the antibody.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4B-E
+    quote: However, the presence of the IFNγ‐blocking antibody caused a significant recovery of both the 1205Lu and WM792 melanoma cell susceptibility to NKmK (Fig. 4B–E).
+- claim_id: PMC12591318.c09
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000111537
+      label: IFNG
+    dose:
+      value: 350
+      unit: ng/mL
+    time:
+      value: 24
+      unit: hours
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: susceptibility of melanoma cells to NK-cell-mediated killing
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated melanoma cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12591318.e07
+  notes: Recombinant IFN-gamma alone reproduced the resistance that 24 h of NK co-culture produced, in both 1205Lu and WM793.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4F-I
+    quote: Notably, a very similar behavior, that is, resistance to NKmK, could be observed when the NK‐cell co‐culture was replaced by IFNγ (Fig. 4F–I).
+- claim_id: PMC12591318.c10
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000111537
+      label: IFNG
+    dose:
+      min: 0.035
+      max: 350
+      unit: ng/mL
+    time:
+      value: 24
+      unit: hours
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: susceptibility of 1205Lu cells to NK-cell-mediated killing
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: dose_response
+    comparator:
+      label: untreated 1205Lu cells
+    dose:
+      min: 0.035
+      max: 350
+      unit: ng/mL
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12591318.e08
+  notes: Four concentrations from 35 pg/mL to 350 ng/mL; the lower ones formed less resistance.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4J,K
+    quote: We further identified a concentration‐dependent effect of IFNγ on NKmK, with lower IFNγ concentrations inducing reduced resistance formation in 1205Lu melanoma cells (Fig. 4J,K).
+- claim_id: PMC12591318.c11
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000111537
+      label: IFNG
+    dose:
+      value: 350
+      unit: ng/mL
+    time:
+      value: 24
+      unit: hours
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: NK-cell-induced cell death in WM793 spheroids
+  direction: decrease
+  context_id: ctx_spheroid
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated WM793 spheroids
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12591318.e09
+  notes: Collagen-embedded 3D spheroids with primary NK cells from four donors, dead-cell signal normalised to spheroids without NK cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4L,M
+    quote: Obviously, pretreatment of WM793 spheroids with IFNγ significantly decreased NK‐cell‐induced cell death upon (Fig. 4L,M), thus corroborating our findings from the 2D assays.
+- claim_id: PMC12591318.c12
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000111537
+      label: IFNG
+    dose:
+      value: 350
+      unit: ng/mL
+    time:
+      value: 24
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: MHC class II genes and CIITA across melanoma lines
+  direction: increase
+  context_id: ctx_panel42
+  comparison:
+    type: two_group
+    comparator:
+      label: the same cell lines before IFN-gamma exposure
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12591318.e10
+  notes: Reanalysis of published RNA-seq of 42 melanoma cell lines, read through a list of NK-cell ligand genes; MHC I genes and several MHC-independent ligands moved as well.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5A
+    quote: However, we also identified numerous MHC II‐related genes, including their transcriptional master regulator, class II transactivator (CIITA), to be tightly controlled by IFNγ.
+- claim_id: PMC12591318.c13
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000111537
+      label: IFNG
+    dose:
+      value: 350
+      unit: ng/mL
+    time:
+      value: 24
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: MHC class II surface protein on melanoma cells
+  direction: increase
+  context_id: ctx_mel
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated melanoma cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12591318.e11
+  notes: Flow cytometry for HLA-DR, -DQ and -DP in 1205Lu and WM793.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5B
+    quote: Both cell lines exhibited a marked increase in MHC II surface protein expression following IFNγ treatment, thereby confirming the findings derived from the Grasso et al. dataset (Fig. 5B).
+- claim_id: PMC12591318.c14
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000111537
+      label: IFNG
+    dose:
+      min: 0.035
+      max: 350
+      unit: ng/mL
+    time:
+      value: 24
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: MHC class II surface protein on 1205Lu cells
+  direction: increase
+  context_id: ctx_mel
+  comparison:
+    type: dose_response
+    comparator:
+      label: untreated 1205Lu cells
+    dose:
+      min: 0.035
+      max: 350
+      unit: ng/mL
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12591318.e11
+  notes: Same four concentrations as the killing titration, so MHC II rose over the range where resistance formed.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5C
+    quote: we find the upregulation of MHC II surface expression to be dependent on the initial IFNγ concentration in 1205Lu (Fig. 5C)
+- claim_id: PMC12591318.c15
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000111537
+      label: IFNG
+    dose:
+      value: 350
+      unit: ng/mL
+    time:
+      value: 24
+      unit: hours
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000179583
+    label: CIITA
+  direction: increase
+  context_id: ctx_mel
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated melanoma cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12591318.e12
+  notes: RT-qPCR in 1205Lu and WM793, normalised to TBP.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5D,E
+    quote: In addition, RT‐qPCR analyses of IFNγ‐exposed melanoma cells revealed upregulated expression of CIITA and several MHC II‐related genes (DR‐A, DQ‐A, DP‐A, Fig. 5D,E).
+- claim_id: PMC12591318.c16
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000111537
+      label: IFNG
+    dose:
+      value: 350
+      unit: ng/mL
+    time:
+      value: 24
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: HLA-DRA, HLA-DQA and HLA-DPA mRNA
+  direction: increase
+  context_id: ctx_mel
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated melanoma cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12591318.e12
+  notes: Same RT-qPCR panel as the CIITA result.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5D,E
+    quote: In addition, RT‐qPCR analyses of IFNγ‐exposed melanoma cells revealed upregulated expression of CIITA and several MHC II‐related genes (DR‐A, DQ‐A, DP‐A, Fig. 5D,E).
+- claim_id: PMC12591318.c17
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: co-culture with primary NK cells
+      description: 24 h co-culture of melanoma cells with IL-2-activated primary NK cells at a 1:1 ratio
+    time:
+      value: 24
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: HLA-DRA, HLA-DQA and HLA-DPA mRNA
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: melanoma cells cultured without NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12591318.e13
+  notes: All four melanoma lines, with NK cells from 3 to 9 donors per line.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6A-D
+    quote: A RT‐qPCR‐based evaluation of different MHC II molecules indicated that all analyzed MHC II isotypes (DR‐A, DQ‐A, DP‐A) are upregulated after co‐culture with NK‐cells in all melanoma cell lines analyzed (Fig. 6A–D).
+- claim_id: PMC12591318.c18
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: co-culture with primary NK cells
+      description: 24 h co-culture of melanoma cells with IL-2-activated primary NK cells at a 1:1 ratio
+    time:
+      value: 24
+      unit: hours
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000179583
+    label: CIITA
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: melanoma cells cultured without NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12591318.e13
+  notes: Same RT-qPCR panels as the MHC II isotype result.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6A-D
+    quote: Similar as MHC II genes, CIITA was also significantly higher after co‐culture in the analyzed melanoma cells (Fig. 6A–D).
+- claim_id: PMC12591318.c19
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: co-culture with primary NK cells
+      description: 24 h co-culture of melanoma cells with IL-2-activated primary NK cells at a 1:1 ratio
+    time:
+      value: 24
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: MHC class II surface protein on melanoma cells
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: melanoma cells cultured without NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12591318.e14
+  notes: Basal MHC II differed widely between the four lines, but each rose after co-culture.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6E
+    quote: On a protein level, we confirmed the qPCR data and found that in the NK‐cell co‐cultured cells the MHC II surface expression is elevated as compared to the control cells.
+- claim_id: PMC12591318.c20
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: IFN-gamma blocking antibody
+      description: 10 ug/mL anti-IFN-gamma monoclonal antibody added during the NK co-culture, with an Fc block on the NK cells
+    dose:
+      value: 10
+      unit: ug/mL
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: MHC class II surface protein on melanoma cells
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: co-cultured cells given an isotype control antibody
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: co-culture with primary NK cells
+        description: 24 h co-culture of melanoma cells with IL-2-activated primary NK cells at a 1:1 ratio
+      time:
+        value: 24
+        unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12591318.e15
+  notes: MHC II fell back to the level of untreated control cells, which the authors take as the IFN-gamma dependence of the co-culture effect.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6F
+    quote: Blocking IFNγ activity during co‐culture reduced MHC II protein levels to those of untreated control cells, whereas cells treated with an isotype control antibody maintained elevated MHC II expression (Fig. 6F), indicating an IFNγ‐dependent mechanism.
+- claim_id: PMC12591318.c21
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:76004
+      label: dimethyl fumarate
+    dose:
+      value: 75
+      unit: uM
+    time:
+      value: 24
+      unit: hours
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: MHC class II surface protein on melanoma cells
+  direction: decrease
+  context_id: ctx_mel
+  comparison:
+    type: two_group
+    comparator:
+      label: cells given IFN-gamma alone
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000111537
+        label: IFNG
+      dose:
+        value: 350
+        unit: ng/mL
+      time:
+        value: 24
+        unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12591318.e16
+  notes: Expression came back to control level in both 1205Lu and WM793; Supplementary Figure S4A,B shows DMF alone changing neither MHC II nor killing.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7B
+    quote: Using DMF treatment, MHC II protein expression recovered back to control levels in both 1205Lu and WM793 compared to IFNγ treated cells (Fig. 7B).
+- claim_id: PMC12591318.c22
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:76004
+      label: dimethyl fumarate
+    dose:
+      value: 75
+      unit: uM
+    time:
+      value: 24
+      unit: hours
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: MHC class II isotype mRNA in melanoma cells
+  direction: decrease
+  context_id: ctx_mel
+  comparison:
+    type: two_group
+    comparator:
+      label: cells given IFN-gamma alone
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000111537
+        label: IFNG
+      dose:
+        value: 350
+        unit: ng/mL
+      time:
+        value: 24
+        unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12591318.e16
+  notes: CIITA mRNA itself fell only in 1205Lu, which the authors read as DMF blocking CIITA activity rather than its transcription; IFN-gamma-induced USF1, IRF1 and IRF2 were unaffected (Supplementary Figure S4C-E).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7C,D
+    quote: RT‐qPCR analysis revealed decreased gene expression of several MHC II isotypes after DMF treatment compared to IFNγ alone in 1205Lu and WM793 (Fig. 7C,D).
+- claim_id: PMC12591318.c23
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:76004
+      label: dimethyl fumarate
+    dose:
+      value: 75
+      unit: uM
+    time:
+      value: 24
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: susceptibility of melanoma cells to NK-cell-mediated killing
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: cells given IFN-gamma alone
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000111537
+        label: IFNG
+      dose:
+        value: 350
+        unit: ng/mL
+      time:
+        value: 24
+        unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12591318.e17
+  notes: Four NK-cell donors per line in 1205Lu and WM793.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7E-H
+    quote: Notably, not only MHC II expression was restored, but DMF treatment also prevented the melanoma resistant phenotype, leading to increased NKmK susceptibility (Fig. 7E–H).
+- claim_id: PMC12591318.c24
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:9150
+      label: simvastatin
+    dose:
+      value: 10
+      unit: uM
+    time:
+      value: 24
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: susceptibility of WM793 cells to NK-cell-mediated killing
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: cells given IFN-gamma alone
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000111537
+        label: IFNG
+      dose:
+        value: 350
+        unit: ng/mL
+      time:
+        value: 24
+        unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12591318.e18
+  notes: Three NK-cell donors; simvastatin is reported elsewhere to block IFN-gamma-induced MHC II through CIITA.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7I,J
+    quote: Our results clearly demonstrated that, like DMF, simvastatin effectively blocks IFNγ‐induced melanoma cell resistance to NKmK (Fig. 7I,J).
+- claim_id: PMC12591318.c25
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: co-culture with primary NK cells
+      description: 24 h co-culture of melanoma cells with IL-2-activated primary NK cells at a 1:1 ratio
+    time:
+      value: 24
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: MHC class II on melanoma cells through IFN-gamma and CIITA
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: melanoma cells cultured without NK cells
+  significance: not_reported
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12591318.e13
+  - PMC12591318.e14
+  - PMC12591318.e15
+  supported_by_claims:
+  - PMC12591318.c18
+  - PMC12591318.c19
+  - PMC12591318.c20
+  notes: The authors' summary of the co-culture, blocking and knockdown results. The CIITA knockdown itself is supplementary (Figure S3), where silencing lowered MHC II and raised killing in WM793 but changed nothing in the MHC II-negative 1205Lu.
+  rests_on: text
+  locator:
+    section: Results
+    quote: This process is IFNγ‐dependent and involves the upregulation of MHC II, primarily mediated by its master transcriptional regulator, CIITA.

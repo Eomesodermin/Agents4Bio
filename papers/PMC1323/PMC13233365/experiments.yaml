@@ -86,6 +86,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293T
+    id: CVCL_0063
 - context_id: ctx7
   taxon: NCBITaxon:10090
   anatomy:

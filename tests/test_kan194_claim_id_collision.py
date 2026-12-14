@@ -190,14 +190,24 @@ def test_stored_seed_papers_and_frozen_v02_fixture_pass(reg: Registry, tmp_path:
     for entry_dir in stored:
         assert validate_entry(entry_dir, REPO_ROOT, reg=reg) == [], entry_dir
 
+    assert entry_version(V02_FIXTURE) == "0.2"
     assert validate_entry(V02_FIXTURE, REPO_ROOT, reg=reg) == []
     # Also verify a copied v0.4 fixture passes `a4b check-paper --no-fetch` (exit 2 = format clean, text not fetched)
     copied = tmp_path / "PMC0000001"
     shutil.copytree(V02_FIXTURE, copied)
     for fname in ("paper.yaml", "experiments.yaml", "claims.yaml"):
         p = copied / fname
-        p.write_text(p.read_text(encoding="utf-8").replace('schema_version: "0.2"', 'schema_version: "0.4"'), encoding="utf-8")
+        text = p.read_text(encoding="utf-8").replace('schema_version: "0.2"', 'schema_version: "0.4"')
+        if fname == "claims.yaml":
+            old_obj = "object: {kind: measured_outcome, label: overall survival}"
+            assert old_obj in text
+            text = text.replace(
+                old_obj,
+                "object: {kind: measured_outcome, id: EFO:0000638, label: overall survival}",
+            )
+        p.write_text(text, encoding="utf-8")
     code = main(["check-paper", str(copied), "--no-fetch"])
     out = capsys.readouterr().out
     assert code == 2, out
     assert "FORMAT" not in out
+    assert validate_entry(V02_FIXTURE, REPO_ROOT, reg=reg) == []

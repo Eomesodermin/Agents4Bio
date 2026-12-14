@@ -42,6 +42,7 @@ _INDEX_EXTRA_MODULES = (
     "src/a4b/claim_identity.py",
     "src/a4b/claims_hash.py",
     "src/a4b/compiler.py",
+    "src/a4b/concepts.py",
     "src/a4b/data_tables.py",
     "src/a4b/gate_index.py",
     "src/a4b/map_postprocess.py",
@@ -49,6 +50,7 @@ _INDEX_EXTRA_MODULES = (
     "src/a4b/reviews.py",
     "src/a4b/verification.py",
     "web/build.py",
+    "web/concept_pages.py",
     "web/disease_pages.py",
     "web/map_network.py",
     "web/paper_pages.py",
@@ -153,8 +155,8 @@ def _row_link_and_edge_keys(
     family, _, signature, comparison, conditions = json.loads(row["claim_key"])
     subj_p = json.loads(row["subject_json"])
     obj_p = json.loads(row["object_json"])
-    subj_thing = claim_node(reg, subj_p, row["paper_id"])
-    obj_thing = claim_node(reg, obj_p, row["paper_id"])
+    subj_thing = claim_node(reg, subj_p, row["paper_id"], resolve_concept_labels=True)
+    obj_thing = claim_node(reg, obj_p, row["paper_id"], resolve_concept_labels=True)
     sa = {"node_id": subj_thing["id"], "end_key": claim_end(subj_p, subj_thing["id"], reg=reg)}
     oa = {"node_id": obj_thing["id"], "end_key": claim_end(obj_p, obj_thing["id"], reg=reg)}
     link_key, nids = claim_link_key(

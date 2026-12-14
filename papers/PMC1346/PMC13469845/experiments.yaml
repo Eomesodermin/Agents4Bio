@@ -70,6 +70,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: ARPE-19
+    id: CVCL_0145
   disease_state: null
 - context_id: ctx_arpe19_r345w
   taxon: NCBITaxon:9606

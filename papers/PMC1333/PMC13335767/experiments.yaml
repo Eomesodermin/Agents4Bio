@@ -243,6 +243,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: NRK-49F
+    id: CVCL_2144
   sex: not_reported
   age_or_stage: not_reported
   disease_state: null
@@ -260,6 +261,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: NRK-52E
+    id: CVCL_0468
   sex: not_reported
   age_or_stage: not_reported
   disease_state: null

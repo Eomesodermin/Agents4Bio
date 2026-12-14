@@ -1,0 +1,256 @@
+schema_version: "0.4"
+paper_id: PMC12912133
+models: []
+contexts:
+- context_id: ctx_colon_tissue
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001155
+    label: colon
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_crc_lines
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state:
+    kind: disease
+    id: MONDO:0005008
+    label: colorectal adenocarcinoma
+- context_id: ctx_cocult
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state: null
+experiments:
+- experiment_id: PMC12912133.e01
+  locator: Figure 1A
+  assay: UNRESOLVED:public RNA-seq expression mining
+  design: in_silico_reanalysis
+  context_id: ctx_colon_tissue
+  reported_n: 596
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: TCGA TARGET GTEx TOIL RSEM TPM dataset on the UCSC Xena platform
+  datasets:
+  - use: reused
+    described_as: TCGA COADREAD adenocarcinoma and GTEx normal colon expression from UCSC Xena
+    source_kind: web_tool
+    locatable: false
+- experiment_id: PMC12912133.e02
+  locator: Figure 1B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_crc_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12912133.e03
+  locator: Figure 1D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_crc_lines
+  reported_n: not reported
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: 8H8_SDIE
+      description: chimeric human IgG1 anti-CD276 monoclonal antibody carrying the S239D/I332E Fc substitutions
+    dose:
+      min: 0
+      max: 10
+      unit: ug/mL
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12912133.e04
+  locator: Figure 2A, Figure 2B, Figure 2C, Figure 2D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 4
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: 8H8_SDIE
+      description: chimeric human IgG1 anti-CD276 monoclonal antibody carrying the S239D/I332E Fc substitutions
+    dose:
+      value: 1
+      unit: ug/mL
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12912133.e05
+  locator: Figure 3A, Figure 3B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 4
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: 8H8_SDIE
+      description: chimeric human IgG1 anti-CD276 monoclonal antibody carrying the S239D/I332E Fc substitutions
+    dose:
+      value: 1
+      unit: ug/mL
+    time:
+      value: 4
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12912133.e06
+  locator: Figure 3C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 4
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: 8H8_SDIE
+      description: chimeric human IgG1 anti-CD276 monoclonal antibody carrying the S239D/I332E Fc substitutions
+    dose:
+      value: 1
+      unit: ug/mL
+    time:
+      value: 4
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12912133.e07
+  locator: Figure 3D, Figure 3E
+  assay: UNRESOLVED:multiplex bead-based cytokine assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 4
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: 8H8_SDIE
+      description: chimeric human IgG1 anti-CD276 monoclonal antibody carrying the S239D/I332E Fc substitutions
+    dose:
+      value: 1
+      unit: ug/mL
+    time:
+      value: 24
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12912133.e08
+  locator: Figure 4A
+  assay: UNRESOLVED:europium-based cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: not reported
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: 8H8_SDIE
+      description: chimeric human IgG1 anti-CD276 monoclonal antibody carrying the S239D/I332E Fc substitutions
+    dose:
+      value: 1
+      unit: ug/mL
+    time:
+      value: 2
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: 2 to 4 PBMC donors per cell line as stated in the Figure 4 legend
+- experiment_id: PMC12912133.e09
+  locator: Figure 4B, Figure 4C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: not reported
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: 8H8_SDIE
+      description: chimeric human IgG1 anti-CD276 monoclonal antibody carrying the S239D/I332E Fc substitutions
+    dose:
+      value: 1
+      unit: ug/mL
+    time:
+      value: 24
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: 3 to 4 PBMC donors per cell line as stated in the Figure 4 legend
+- experiment_id: PMC12912133.e10
+  locator: Figure 4D
+  assay: UNRESOLVED:impedance-based real-time cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 4
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: 8H8_SDIE
+      description: chimeric human IgG1 anti-CD276 monoclonal antibody carrying the S239D/I332E Fc substitutions
+    dose:
+      value: 1
+      unit: ug/mL
+    time:
+      value: 150
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

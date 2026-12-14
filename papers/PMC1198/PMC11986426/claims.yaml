@@ -1,0 +1,542 @@
+schema_version: '0.4'
+paper_id: PMC11986426
+claims:
+- claim_id: PMC11986426.c01
+  subject:
+    kind: measured_outcome
+    label: percentage of circulating CD4-positive T cells
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: stage IV melanoma patients
+    description: patients with metastatic, stage IV melanoma
+  direction: 'null'
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: stage III melanoma patients
+      description: patients with advanced, stage III melanoma
+  significance: not_significant
+  reported_stats:
+    p_value: 0.58
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11986426.e02
+  magnitude: 22.87 +/- 7.60 per cent against 21.98 +/- 8.33 per cent
+  notes: One of a panel of flow cytometry comparisons in Figure 1A, all of which were non-significant; the authors did not
+    correct for multiple testing and the study is explicitly exploratory.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: The flow cytometry analysis (FCA) of immune cell subpopulations between stage III (n=57) and stage IV (n=43) melanoma
+      patients did not reveal any statistically significant differences.
+- claim_id: PMC11986426.c02
+  subject:
+    kind: measured_outcome
+    label: PD-1 mean fluorescence intensity on CD4-positive T cells
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: stage IV melanoma patients
+    description: patients with metastatic, stage IV melanoma
+  direction: 'null'
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: stage III melanoma patients
+      description: patients with advanced, stage III melanoma
+  significance: not_significant
+  reported_stats:
+    p_value: 0.35
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11986426.e02
+  notes: Figure 1A and 1B; the same comparison between early progressors and long responders was also non-significant (p =
+    0.2).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: The flow cytometry analysis (FCA) of immune cell subpopulations between stage III (n=57) and stage IV (n=43) melanoma
+      patients did not reveal any statistically significant differences.
+- claim_id: PMC11986426.c03
+  subject:
+    kind: measured_outcome
+    label: serum lactate dehydrogenase
+  predicate: differs_between
+  object:
+    kind: other
+    label: early progressors to immune checkpoint inhibitors
+    description: patients who relapsed or progressed under immunotherapy within 12 months, n = 32 in the cohort and n = 12
+      in the sequenced subset
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: long responders to immune checkpoint inhibitors
+      description: patients with no progression or death in the first 12 months of immunotherapy, n = 68 in the cohort and
+        n = 12 in the sequenced subset
+  significance: significant
+  reported_stats:
+    p_value: 0.01
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11986426.e01
+  magnitude: median 242 IU against 229.5 IU
+  notes: Baseline lactate dehydrogenase at blood collection, Table 1. The proportion above the upper normal limit also differed
+    (44 per cent against 24 per cent, p = 0.005).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: 'As expected, the values of LDH (median LDH: 242IU vs.'
+- claim_id: PMC11986426.c04
+  subject:
+    kind: other
+    label: early progression under immune checkpoint inhibitors
+    description: relapse or progression within the first 12 months of immunotherapy, used to stratify the cohort retrospectively
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    id: EFO:0000638
+    label: overall survival
+  direction: decrease
+  context_id: ctx_cohort
+  comparison:
+    type: survival
+    comparator:
+      kind: other
+      label: long responders to immune checkpoint inhibitors
+      description: patients with no progression or death in the first 12 months of immunotherapy, n = 68 in the cohort and
+        n = 12 in the sequenced subset
+  significance: significant
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11986426.e01
+  magnitude: median overall survival 14.3 months against not reached
+  notes: Log-rank test, Table 1. The grouping variable is itself derived from progression within 12 months, so this is close
+    to a definitional association rather than an independent prognostic finding.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 1
+    quote: In consistence with other melanoma studies (40), the RFS/PFS was a surrogate marker of OS (median OS 14.3 in early
+      progressors vs.
+- claim_id: PMC11986426.c05
+  subject:
+    kind: gene_set
+    label: stage IV upregulated CD4 T cell genes
+    defined_as: the 189 genes upregulated in peripheral CD4-positive T cells of stage IV compared with stage III melanoma
+      patients
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0006954
+    label: inflammatory response
+  direction: present
+  context_id: ctx_cd4
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: background gene set
+      description: all genes tested in the gene ontology enrichment analysis
+  significance: significant
+  magnitude: log p-value = -9.2
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11986426.e03
+  notes: Figure 2B gene ontology analysis of the gene clusters in Figure 2A'. The authors report only a log p value and no
+    adjustment method.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: 'As a consequence, we noted that genes upregulated in stage IV were functionally implicated in distinct relevant
+      GO categories such as inflammatory response (log p-value=-9.2: ADGRE5/2, CYBA, GRN, HMOX1, IRF5, ITGAM, etc.), adaptive
+      immune system''s processes (log p-value=-7.7: CD1C, CD74, CYBB, NCF2, CTSA, S100A8/9, BCL3, FCER1G, etc.), T-cell activation
+      in immune response (log p-value=-6.3: BCL3, CD1C, CD74, FCER1G, FGL2, etc.) in gene cluster 3, lipids'' metabolism (log
+      p-value=-2.5: ARF3, GPX1, MVD, OCRL, PCCB, CTSA, PNPLA2, etc.), lipid catabolic process (log p-value=-2.6: NAGLU, PNPLA2,
+      GBA'
+- claim_id: PMC11986426.c06
+  subject:
+    kind: gene_set
+    label: stage IV upregulated CD4 T cell genes
+    defined_as: the 189 genes upregulated in peripheral CD4-positive T cells of stage IV compared with stage III melanoma
+      patients
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0042110
+    label: T cell activation
+  direction: present
+  context_id: ctx_cd4
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: background gene set
+      description: all genes tested in the gene ontology enrichment analysis
+  significance: significant
+  magnitude: log p-value = -6.3
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11986426.e03
+  notes: Figure 2B; the hits named are BCL3, CD1C, CD74, FCER1G and FGL2. The authors label the term T-cell activation in
+    immune response.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: 'As a consequence, we noted that genes upregulated in stage IV were functionally implicated in distinct relevant
+      GO categories such as inflammatory response (log p-value=-9.2: ADGRE5/2, CYBA, GRN, HMOX1, IRF5, ITGAM, etc.), adaptive
+      immune system''s processes (log p-value=-7.7: CD1C, CD74, CYBB, NCF2, CTSA, S100A8/9, BCL3, FCER1G, etc.), T-cell activation
+      in immune response (log p-value=-6.3: BCL3, CD1C, CD74, FCER1G, FGL2, etc.) in gene cluster 3, lipids'' metabolism (log
+      p-value=-2.5: ARF3, GPX1, MVD, OCRL, PCCB, CTSA, PNPLA2, etc.), lipid catabolic process (log p-value=-2.6: NAGLU, PNPLA2,
+      GBA'
+- claim_id: PMC11986426.c07
+  subject:
+    kind: gene_set
+    label: stage IV upregulated CD4 T cell genes
+    defined_as: the 189 genes upregulated in peripheral CD4-positive T cells of stage IV compared with stage III melanoma
+      patients
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0016042
+    label: lipid catabolic process
+  direction: present
+  context_id: ctx_cd4
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: background gene set
+      description: all genes tested in the gene ontology enrichment analysis
+  significance: significant
+  magnitude: log p-value = -2.6
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11986426.e03
+  notes: Figure 2B, gene cluster 1; a weak enrichment compared with the immune terms.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: 'As a consequence, we noted that genes upregulated in stage IV were functionally implicated in distinct relevant
+      GO categories such as inflammatory response (log p-value=-9.2: ADGRE5/2, CYBA, GRN, HMOX1, IRF5, ITGAM, etc.), adaptive
+      immune system''s processes (log p-value=-7.7: CD1C, CD74, CYBB, NCF2, CTSA, S100A8/9, BCL3, FCER1G, etc.), T-cell activation
+      in immune response (log p-value=-6.3: BCL3, CD1C, CD74, FCER1G, FGL2, etc.) in gene cluster 3, lipids'' metabolism (log
+      p-value=-2.5: ARF3, GPX1, MVD, OCRL, PCCB, CTSA, PNPLA2, etc.), lipid catabolic process (log p-value=-2.6: NAGLU, PNPLA2,
+      GBA'
+- claim_id: PMC11986426.c08
+  subject:
+    kind: gene_set
+    label: stage III upregulated CD4 T cell genes
+    defined_as: the 92 genes upregulated in peripheral CD4-positive T cells of stage III compared with stage IV melanoma patients
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0006974
+    label: DNA damage response
+  direction: present
+  context_id: ctx_cd4
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: background gene set
+      description: all genes tested in the gene ontology enrichment analysis
+  significance: significant
+  magnitude: log p-value = -2.8
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11986426.e03
+  notes: Figure 2B; the authors write cellular response to DNA damage response, with hits RPA1/3, STK11, SUMO1, XPC and TIPIN.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: 'In patients with stage III, GO pathways of cellular response to DNA damage response (log p-value=-2.8: RPA1/3,
+      STK11, SUMO1, XPC,TIPIN, etc.), response to ultraviolet (UV) damage (log p-value=-2.7: CASP7, STK11, TAF1, XPC, TIPIN,
+      etc.), double-strand break (DSB)(log p-value=-2.3: RPA1, MTA1, HELQ, etc.), protein glycosylation (log p-value=-2.5:
+      FKTN, COG3, POMGNT2, etc.) and vesicle-mediated transport (log p-value=-3.56: ARCN1, OCRL, SEC22B, HSPH1, SCOC, COG3,
+      etc.) were more enriched.'
+- claim_id: PMC11986426.c09
+  subject:
+    kind: gene_set
+    label: early progressor upregulated CD4 T cell genes
+    defined_as: the 101 genes upregulated in peripheral CD4-positive T cells of early progressors compared with long responders
+      to immune checkpoint inhibitors
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0002252
+    label: immune effector process
+  direction: present
+  context_id: ctx_cd4
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: background gene set
+      description: all genes tested in the gene ontology enrichment analysis
+  significance: significant
+  magnitude: log p-value = -13.7
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11986426.e04
+  notes: Figure 3B, the strongest enrichment reported in the paper. The hit list in the figure and in the abstract includes
+    NKG7 alongside HLA class II genes, TYROBP, SLC11A1, SPON2 and HAVCR2.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: 'We first focused on genes of early progressors (gene clusters 4 + 5 + 6 in Figure 3A'' ) and found that these
+      were mainly involved in the following functions: Immune effector process/PD-1 signaling/Positive regulation of T-cell
+      activation/Co-stimulation by the CD28 and IFN signaling (respective log p-value=-13.7, -10.2, -7.7, -10.3 and -8.5:
+      sharing some common genes HLA-DQA1/DQB1, HLA-DRA, HLA-DRB1/DRB5), as well as regulation of IL-1 production (log p-value=-3.3:
+      CD33, EGR1, TYROBP, AIM2, HAVCR2) and IL-18 signaling/ERBB1 downstream pathway (respective log p-value=-3.3, -2.4 respectively:
+      BCL2'
+- claim_id: PMC11986426.c10
+  subject:
+    kind: gene_set
+    label: early progressor upregulated CD4 T cell genes
+    defined_as: the 101 genes upregulated in peripheral CD4-positive T cells of early progressors compared with long responders
+      to immune checkpoint inhibitors
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0050870
+    label: positive regulation of T cell activation
+  direction: present
+  context_id: ctx_cd4
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: background gene set
+      description: all genes tested in the gene ontology enrichment analysis
+  significance: significant
+  magnitude: log p-value = -7.7
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11986426.e04
+  notes: Figure 3B. PD-1 signalling (-10.2), CD28 co-stimulation (-10.3) and interferon signalling (-8.5) are enriched in
+    the same gene clusters and share the HLA class II hits, so these terms are not independent of one another.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: 'We first focused on genes of early progressors (gene clusters 4 + 5 + 6 in Figure 3A'' ) and found that these
+      were mainly involved in the following functions: Immune effector process/PD-1 signaling/Positive regulation of T-cell
+      activation/Co-stimulation by the CD28 and IFN signaling (respective log p-value=-13.7, -10.2, -7.7, -10.3 and -8.5:
+      sharing some common genes HLA-DQA1/DQB1, HLA-DRA, HLA-DRB1/DRB5), as well as regulation of IL-1 production (log p-value=-3.3:
+      CD33, EGR1, TYROBP, AIM2, HAVCR2) and IL-18 signaling/ERBB1 downstream pathway (respective log p-value=-3.3, -2.4 respectively:
+      BCL2'
+- claim_id: PMC11986426.c11
+  subject:
+    kind: gene
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: other
+    label: early progressors to immune checkpoint inhibitors
+    description: patients who relapsed or progressed under immunotherapy within 12 months, n = 32 in the cohort and n = 12
+      in the sequenced subset
+  direction: increase
+  context_id: ctx_cd4
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: long responders to immune checkpoint inhibitors
+      description: patients with no progression or death in the first 12 months of immunotherapy, n = 68 in the cohort and
+        n = 12 in the sequenced subset
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11986426.e04
+  notes: NKG7 is named among the hits of gene cluster 5 for immune effector process, inflammatory response, regulation of
+    T cell proliferation, T cell activation and CD28 co-stimulation in Figure 3B, and the clusters 4 to 6 it belongs to are
+    the ones the authors define as upregulated in early progressors. No per-gene fold change or p value is printed anywhere,
+    so the direction comes from the cluster assignment rather than from a reported NKG7 statistic. n = 12 against 12 patients,
+    no multiple-testing correction reported.
+  rests_on: both
+  locator:
+    section: Abstract
+    figure_or_table: Figure 3B
+    quote: 'For metastatic cases: inflammatory response(logp-value=-9.2:ADGRE5/2,CYBA,GRN,HMOX1,IRF5,ITGAM), adaptive immunity(logp-value=-7.7:CD1C,CD74,CYBB,NCF2,CTSA,S100A8/9,BCL3,FCER1G),
+      T-cell activation(logp-value=-6.3:BCL3,CD1C,CD74,FCER1G,FGL2)and lipid metabolism/catabolism(logp-value=-2.5/-2.6:ARF3,GPX1,MVD,OCRL,PCCB,CTSA,PNPLA2,NAGLU,GBA2,ABHD4);
+      while in early-progressors to ICIs: immune effector processing(logp-value=-13.7:BCL6,FGR,HLA-DQA1/DQB1,HLA-DRA,HLA-DRB1/DRB5,NKG7,SLC11A1,TYROBP,SPON2,HAVCR2),PD-1(logp-value=-10.2:HLA'
+- claim_id: PMC11986426.c12
+  subject:
+    kind: gene_set
+    label: long responder upregulated CD4 T cell genes
+    defined_as: the 47 genes upregulated in peripheral CD4-positive T cells of long responders compared with early progressors
+      to immune checkpoint inhibitors
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: focal adhesion via PI3K-Akt-mTOR signalling
+  direction: present
+  context_id: ctx_cd4
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: background gene set
+      description: all genes tested in the gene ontology enrichment analysis
+  significance: significant
+  magnitude: log p-value = -4.1
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11986426.e04
+  notes: Figure 3B; only three hits, FGFR1, ITGA5 and PFKFB3, support this term.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: 'In contrast, when we analyzed the genes expressed more in long-responders to ICIs (gene clusters 1 + 2 + 3, Figure
+      3A'' ), we found the activation of pathways for negative regulation of intracellular signal transduction (log p-value=-2.2:
+      DAG1, PER1) and focal adhesion via PI3K-Akt-mTOR-signaling (log p-value=-4.1: FGFR1, ITGA5, PFKFB3).'
+- claim_id: PMC11986426.c13
+  subject:
+    kind: gene_set
+    label: RFX complex and CIITA target promoters
+    defined_as: promoters of the gene cluster 5 genes HLA-DQA1, HLA-DQB1, HLA-DRA, HLA-DRB1 and HLA-DRB5
+  predicate: enriched_in
+  object:
+    kind: gene_set
+    label: RFXAP, RFX5, RFXANK, CIITA and ILF3 binding sites
+    defined_as: transcription factor binding site sets tested in the promoter enrichment analysis of Figure 3B'
+  direction: present
+  context_id: ctx_cd4
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: background gene set
+      description: all genes tested in the gene ontology enrichment analysis
+  significance: significant
+  magnitude: log p-value between -7.2 and -11
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11986426.e04
+  notes: Figure 3B'. The enrichment rests on the same five HLA class II genes as the gene ontology terms of the same cluster,
+    so it adds no independent evidence.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B'
+    quote: Indeed, the TF binding sites for RFXAP, RFX5, RFXANK, CIITA and ILF3 were significantly upregulated in cluster
+      5 including HLA-DQA1/DQB1, HLA-DRA, HLA-DRB1/DRB5 gene promoters ( Figure 3B' ).
+- claim_id: PMC11986426.c14
+  subject:
+    kind: gene_set
+    label: combined staging and response gene set
+    defined_as: all differentially expressed genes from the stage III against stage IV and the long responder against early
+      progressor comparisons, taken together
+  predicate: differs_between
+  object:
+    kind: other
+    label: stage IV melanoma patients
+    description: patients with metastatic, stage IV melanoma
+  direction: not_stated
+  context_id: ctx_cd4
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: stage III melanoma patients
+      description: patients with advanced, stage III melanoma
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11986426.e05
+  notes: Unsupervised k-means clustering on the combined gene list in Figure 4A separates stage IV patients into clusters
+    1, 2, 4 and 5 and stage III into clusters 3 and 6. The genes were selected on the same patients, so the separation is
+    not an independent validation, and the authors themselves say it should be interpreted with caution.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: In Figure 4A we observed a relatively robust clustering of a fraction of the diagnosed patients with stage IV patients
+      exclusively segregated to patients' cluster 1 + 2 + 4 + 5), while stage III patients were gathered in cluster 3 + 6.
+- claim_id: PMC11986426.c15
+  subject:
+    kind: gene_set
+    label: pre-treatment inflammatory response signature
+    defined_as: gene cluster g1 of Figure 4A, the inflammatory response genes measured in CD4-positive T cells before immunotherapy
+  predicate: differs_between
+  object:
+    kind: other
+    label: early progressors to immune checkpoint inhibitors
+    description: patients who relapsed or progressed under immunotherapy within 12 months, n = 32 in the cohort and n = 12
+      in the sequenced subset
+  direction: increase
+  context_id: ctx_cd4
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: long responders to immune checkpoint inhibitors
+      description: patients with no progression or death in the first 12 months of immunotherapy, n = 68 in the cohort and
+        n = 12 in the sequenced subset
+  significance: not_tested
+  reported_stats:
+    numerator: 3
+    denominator: 4
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC11986426.e05
+  notes: Three of the four stage IV patients carrying the inflammatory signature progressed early. Four patients is far too
+    few to test, and the authors present it as an observation of clinical interest rather than a result.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: First, we note that 3 out of 4 stage IV patients with inflammatory signature prior to ICI show early progression
+      phenotype ( Figure 4A , gene cluster g1 and patient cluster p5).

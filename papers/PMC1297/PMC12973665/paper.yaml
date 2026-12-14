@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC12973665"
+kind: research
+pmid: "41645291"
+pmcid: "PMC12973665"
+doi: "10.1186/s13023-026-04241-5"
+title: "Single-cell transcriptomic profiling of peripheral blood mononuclear cells reveals monocyte heterogeneity in patients with Moyamoya disease"
+year: 2026
+journal: "Orphanet Journal of Rare Diseases"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

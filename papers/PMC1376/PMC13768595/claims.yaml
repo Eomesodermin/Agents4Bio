@@ -14,6 +14,7 @@ claims:
   object:
     kind: measured_outcome
     label: systolic blood pressure
+    id: EFO:0006335
     unit: mmHg
   direction: increase
   context_id: ctx_rat
@@ -49,6 +50,7 @@ claims:
   object:
     kind: measured_outcome
     label: diastolic blood pressure
+    id: EFO:0006336
     unit: mmHg
   direction: increase
   context_id: ctx_rat
@@ -84,6 +86,7 @@ claims:
   object:
     kind: measured_outcome
     label: mean arterial pressure
+    id: EFO:0006340
     unit: mmHg
   direction: increase
   context_id: ctx_rat
@@ -119,6 +122,7 @@ claims:
   object:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
     unit: bpm
   direction: increase
   context_id: ctx_rat
@@ -324,6 +328,7 @@ claims:
   object:
     kind: measured_outcome
     label: systolic blood pressure
+    id: EFO:0006335
     unit: mmHg
   direction: decrease
   context_id: ctx_rat_kd
@@ -367,6 +372,7 @@ claims:
   object:
     kind: measured_outcome
     label: diastolic blood pressure
+    id: EFO:0006336
     unit: mmHg
   direction: decrease
   context_id: ctx_rat_kd
@@ -410,6 +416,7 @@ claims:
   object:
     kind: measured_outcome
     label: mean arterial pressure
+    id: EFO:0006340
     unit: mmHg
   direction: decrease
   context_id: ctx_rat_kd
@@ -453,6 +460,7 @@ claims:
   object:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
     unit: bpm
   direction: decrease
   context_id: ctx_rat_kd
@@ -577,6 +585,7 @@ claims:
   object:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
     unit: bpm
   direction: decrease
   context_id: ctx_rat
@@ -620,6 +629,7 @@ claims:
   object:
     kind: measured_outcome
     label: systolic blood pressure
+    id: EFO:0006335
     unit: mmHg
   direction: 'null'
   context_id: ctx_rat
@@ -662,6 +672,7 @@ claims:
   object:
     kind: measured_outcome
     label: diastolic blood pressure
+    id: EFO:0006336
     unit: mmHg
   direction: 'null'
   context_id: ctx_rat
@@ -704,6 +715,7 @@ claims:
   object:
     kind: measured_outcome
     label: mean arterial pressure
+    id: EFO:0006340
     unit: mmHg
   direction: 'null'
   context_id: ctx_rat
@@ -830,6 +842,7 @@ claims:
   object:
     kind: measured_outcome
     label: systolic blood pressure
+    id: EFO:0006335
     unit: mmHg
   direction: increase
   context_id: ctx_rat
@@ -870,6 +883,7 @@ claims:
   object:
     kind: measured_outcome
     label: systolic blood pressure
+    id: EFO:0006335
     unit: mmHg
   direction: decrease
   context_id: ctx_rat
