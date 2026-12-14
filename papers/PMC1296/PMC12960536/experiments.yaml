@@ -74,7 +74,7 @@ contexts:
     model_system: human_cell_line
     sex: not_reported
     age_or_stage: not_applicable
-    cell_line: {kind: cell_line, label: "LX-2"}
+    cell_line: {kind: cell_line, label: "LX-2", id: "CVCL_5792"}
     disease_state: null
 experiments:
   - experiment_id: PMC12960536.e01
