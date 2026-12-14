@@ -1,0 +1,476 @@
+schema_version: '0.4'
+paper_id: PMC12549889
+claims:
+- claim_id: PMC12549889.c01
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: cytokine-induced memory-like stimulation
+      description: stimulation with IL-12, IL-15 and IL-18 followed by a 7-day culture with IL-15
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: percentage of CD16-negative NK cells
+  direction: increase
+  context_id: ctx_ciml
+  comparison:
+    type: two_group
+    comparator:
+      label: the same donors' NK cells on day 0, before stimulation
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  reported_stats:
+    p_value: 0.004
+  magnitude: mean 8.16% plus or minus 5.48% on day 0 against 42.92% plus or minus 12.84% on day 7
+  backed_by:
+  - e01
+  notes: Wilcoxon signed-rank test across nine donors.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1B
+    quote: In all nine donors, the proportion of CD16− NK cells increased significantly between Day 0 and Day 7 (p = 0.004).
+- claim_id: PMC12549889.c02
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: cytokine-induced memory-like stimulation
+      description: stimulation with IL-12, IL-15 and IL-18 followed by a 7-day culture with IL-15
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: percentage of CD16-positive NK cells
+  direction: decrease
+  context_id: ctx_ciml
+  comparison:
+    type: two_group
+    comparator:
+      label: the same donors' NK cells on day 0, before stimulation
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  reported_stats:
+    p_value: 0.004
+  magnitude: mean 91.84% plus or minus 5.48% on day 0 against 57.08% plus or minus 12.84% on day 7
+  backed_by:
+  - e01
+  notes: The mirror image of the CD16-negative gain, from the same nine donors.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1C
+    quote: Consequently, the percentage of CD16+ NK cells declined significantly over the same time period (p = 0.004), decreasing
+      from 91.84% ±5.48% at baseline to 57.08% ±12.84% in CIML NK cells on Day 7 (Fig.
+- claim_id: PMC12549889.c03
+  subject:
+    kind: protein
+    id: ENSG00000150637
+    label: CD226
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD16-negative cytokine-induced memory-like NK cells
+    description: CD16-negative CD56-positive NK cells sorted or gated after 7 days of cytokine-induced memory-like culture
+  direction: increase
+  context_id: ctx_ciml
+  comparison:
+    type: two_group
+    comparator:
+      label: CD16-positive cytokine-induced memory-like NK cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  reported_stats:
+    p_value: 0.004
+  backed_by:
+  - e02
+  notes: NKp46, NKp44, NKp30, NKp80 and CD8 were also higher in the CD16-negative subset (p = 0.004 for NKp44, NKp30 and NKp80,
+    0.039 for NKp46, 0.008 for CD8); only DNAM-1 is entered here.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A
+    quote: In terms of activating receptor expression, CD16− CIML NK cells displayed significantly higher levels of DNAM-1,
+      NKp46, NKp44, NKp30, NKp80, and CD8 compared to CD16+ cells (p = 0.004 for DNAM-1, NKp44, NKp30, and NKp80; p = 0.039
+      for NKp46; p = 0.008 for CD8).
+- claim_id: PMC12549889.c04
+  subject:
+    kind: protein
+    id: ENSG00000205809
+    label: KLRC2
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD16-negative cytokine-induced memory-like NK cells
+    description: CD16-negative CD56-positive NK cells sorted or gated after 7 days of cytokine-induced memory-like culture
+  direction: decrease
+  context_id: ctx_ciml
+  comparison:
+    type: two_group
+    comparator:
+      label: CD16-positive cytokine-induced memory-like NK cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  reported_stats:
+    p_value: 0.004
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A
+    quote: However, NKG2C expression was significantly lower in CD16− CIML NK cells (p = 0.004).
+- claim_id: PMC12549889.c05
+  subject:
+    kind: protein
+    id: ENSG00000213809
+    label: KLRK1
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: CD16-negative cytokine-induced memory-like NK cells
+    description: CD16-negative CD56-positive NK cells sorted or gated after 7 days of cytokine-induced memory-like culture
+  direction: 'null'
+  context_id: ctx_ciml
+  comparison:
+    type: two_group
+    comparator:
+      label: CD16-positive cytokine-induced memory-like NK cells
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  notes: NKG2D expression did not differ between the two subsets.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A
+    quote: No significant differences were observed for NKG2D expression (Fig.
+- claim_id: PMC12549889.c06
+  subject:
+    kind: protein
+    id: ENSG00000134545
+    label: KLRC1
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD16-negative cytokine-induced memory-like NK cells
+    description: CD16-negative CD56-positive NK cells sorted or gated after 7 days of cytokine-induced memory-like culture
+  direction: increase
+  context_id: ctx_ciml
+  comparison:
+    type: two_group
+    comparator:
+      label: CD16-positive cytokine-induced memory-like NK cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  reported_stats:
+    p_value: 0.004
+  backed_by:
+  - e03
+  notes: TACTILE (CD96) was also higher at p = 0.004; only NKG2A is entered here.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B
+    quote: Regarding inhibitory receptor expression, CD16− CIML NK cells showed higher levels of NKG2A and TACTILE (p = 0.004
+      for both) but lower levels of TIGIT, TIM-3, PD-1, and KIR2D compared to CD16+ cells (p = 0.004 for TIGIT, PD-1, and
+      KIR2D; p = 0.008 for TIM-3) (Fig.
+- claim_id: PMC12549889.c07
+  subject:
+    kind: protein
+    id: ENSG00000181847
+    label: TIGIT
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD16-negative cytokine-induced memory-like NK cells
+    description: CD16-negative CD56-positive NK cells sorted or gated after 7 days of cytokine-induced memory-like culture
+  direction: decrease
+  context_id: ctx_ciml
+  comparison:
+    type: two_group
+    comparator:
+      label: CD16-positive cytokine-induced memory-like NK cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  reported_stats:
+    p_value: 0.004
+  backed_by:
+  - e03
+  notes: TIM-3 (p = 0.008), PD-1 and KIR2D (p = 0.004) were also lower in the CD16-negative subset; only TIGIT is entered
+    here.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B
+    quote: Regarding inhibitory receptor expression, CD16− CIML NK cells showed higher levels of NKG2A and TACTILE (p = 0.004
+      for both) but lower levels of TIGIT, TIM-3, PD-1, and KIR2D compared to CD16+ cells (p = 0.004 for TIGIT, PD-1, and
+      KIR2D; p = 0.008 for TIM-3) (Fig.
+- claim_id: PMC12549889.c08
+  subject:
+    kind: protein
+    id: ENSG00000115523
+    label: GNLY
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD16-negative cytokine-induced memory-like NK cells
+    description: CD16-negative CD56-positive NK cells sorted or gated after 7 days of cytokine-induced memory-like culture
+  direction: increase
+  context_id: ctx_ciml
+  comparison:
+    type: two_group
+    comparator:
+      label: CD16-positive cytokine-induced memory-like NK cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  reported_stats:
+    p_value: 0.004
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2C
+    quote: In terms of cytotoxic protein expression, CD16− CIML NK cells had significantly higher granulysin levels (p = 0.004),
+      but lower granzyme B levels (p = 0.018) compared to CD16+ cells.
+- claim_id: PMC12549889.c09
+  subject:
+    kind: protein
+    id: ENSG00000100453
+    label: GZMB
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD16-negative cytokine-induced memory-like NK cells
+    description: CD16-negative CD56-positive NK cells sorted or gated after 7 days of cytokine-induced memory-like culture
+  direction: decrease
+  context_id: ctx_ciml
+  comparison:
+    type: two_group
+    comparator:
+      label: CD16-positive cytokine-induced memory-like NK cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  reported_stats:
+    p_value: 0.018
+  backed_by:
+  - e04
+  notes: Perforin did not differ between the subsets, and median fluorescence intensities showed no differences.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2C
+    quote: In terms of cytotoxic protein expression, CD16− CIML NK cells had significantly higher granulysin levels (p = 0.004),
+      but lower granzyme B levels (p = 0.018) compared to CD16+ cells.
+- claim_id: PMC12549889.c10
+  subject:
+    kind: protein
+    id: ENSG00000134460
+    label: IL2RA
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: CD16-negative cytokine-induced memory-like NK cells
+    description: CD16-negative CD56-positive NK cells sorted or gated after 7 days of cytokine-induced memory-like culture
+  direction: 'null'
+  context_id: ctx_ciml
+  comparison:
+    type: two_group
+    comparator:
+      label: CD16-positive cytokine-induced memory-like NK cells
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  magnitude: CD25 on 77.92% plus or minus 11.98% of CD16-negative against 74.25% plus or minus 24.22% of CD16-positive cells
+  backed_by:
+  - e02
+  notes: CD69 was likewise equal and high in both subsets (92.55% against 92.70%), which the authors read as both subsets
+    being strongly activated.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A
+    quote: After 7 days of culture, no significant differences were observed in the expression of CD25 and CD69 between CD16−
+      and CD16+ CIML NK cells.
+- claim_id: PMC12549889.c11
+  subject:
+    kind: measured_outcome
+    label: specific degranulation measured as CD107a and CD107b
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD16-negative cytokine-induced memory-like NK cells
+    description: CD16-negative CD56-positive NK cells sorted or gated after 7 days of cytokine-induced memory-like culture
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: CD16-positive cytokine-induced memory-like NK cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  reported_stats:
+    p_value: 0.02
+  backed_by:
+  - e05
+  notes: The p value given is for K562; MaMel56 (0.022), IRNE, MaMel51 and MEWO (0.031) went the same way, while MaMel45 and
+    ESTDAB-146 elicited minimal degranulation in both subsets.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3
+    quote: CD16− CIML NK cells exhibited greater degranulation activity against K562, MaMel56, IRNE, MaMel51, and MEWO cell
+      lines compared to CD16+ cells (p = 0.020 for K562; p = 0.022 for MaMel56; p = 0.031 for IRNE, MaMel51, and MEWO).
+- claim_id: PMC12549889.c12
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: co-incubation with K562 cells
+      description: a 1 to 1 effector to target co-incubation of cytokine-induced memory-like NK cells with K562 cells during
+        the degranulation assay
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000203747
+    label: FCGR3A
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: control NK cells assayed without target cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  reported_stats:
+    p_value: 0.004
+  magnitude: CD16 on 24.70% plus or minus 9.83% of co-incubated cells against 40.70% plus or minus 6.97% of control cells
+  backed_by:
+  - e05
+  notes: 'The authors raise this as a caveat on Fig. 3: some CD16-positive cells may have lost CD16 during the assay. The
+    panel itself is supplementary; this claim rests on the Results text.'
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3
+    quote: 'In support of this, here we observed a significant downregulation of CD16 expression in CIML NK cells co-incubated
+      with K562 cells, compared to control (spontaneous degranulation) CIML NK cells (% of CD16 expression: 24.70% ±9.83%
+      and 40.70% ±6.97% respectively; p = 0.004).'
+- claim_id: PMC12549889.c13
+  subject:
+    kind: gene_set
+    label: proteins differentially abundant between CD16-negative and CD16-positive CIML NK cells
+    defined_as: the 35 proteins with a statistically significant difference between sorted CD16-negative and CD16-positive
+      cytokine-induced memory-like NK cells
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0042267
+    label: natural killer cell mediated cytotoxicity
+  direction: increase
+  context_id: ctx_ciml
+  comparison:
+    type: two_group
+    comparator:
+      label: the 4,750 proteins identified overall
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  magnitude: 14 of the 35 proteins mapped to this pathway
+  backed_by:
+  - e06
+  notes: Metascape enrichment over GO Biological Processes and KEGG; the figure plots transformed p values but the text gives
+    no number.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4A, 4B
+    quote: Notably, the analysis highlighted a significant overexpression of proteins associated with the "Natural Killer
+      Cell-Mediated Cytotoxicity" pathway (Fig.
+- claim_id: PMC12549889.c14
+  subject:
+    kind: protein
+    id: ENSG00000149294
+    label: NCAM1
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD16-negative cytokine-induced memory-like NK cells
+    description: CD16-negative CD56-positive NK cells sorted or gated after 7 days of cytokine-induced memory-like culture
+  direction: increase
+  context_id: ctx_ciml
+  comparison:
+    type: two_group
+    comparator:
+      label: CD16-positive cytokine-induced memory-like NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  notes: CAPG, GSTP1, CALM1, GSN, GZMK and LGALS1 were also higher in CD16-negative cells; 13 of the 35 proteins were more
+    abundant there. Significance is the FDR < 0.05 cut-off of the heatmap, with no per-protein value in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5A, 5B
+    quote: Among the 35 statistically significant changed proteins, 22 were less abundant in CD16− cells compared to CD16+
+      cells, while 13 were more abundant.
+- claim_id: PMC12549889.c15
+  subject:
+    kind: protein
+    id: ENSG00000203747
+    label: FCGR3A
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD16-positive cytokine-induced memory-like NK cells
+    description: CD16-positive CD56-positive NK cells sorted after 7 days of cytokine-induced memory-like culture
+  direction: increase
+  context_id: ctx_ciml
+  comparison:
+    type: two_group
+    comparator:
+      label: CD16-negative cytokine-induced memory-like NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  notes: FLG, PYHIN1, CD247, DCD, FAM98A, FLNA, KIR2DL3, ENTPD1, GZMB and FCER1G were also higher in CD16-positive cells;
+    22 of the 35 proteins were less abundant in CD16-negative cells. FCGR3A encodes CD16 itself, so this is an internal check
+    on the sort.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5A, 5B
+    quote: Among the 35 statistically significant changed proteins, 22 were less abundant in CD16− cells compared to CD16+
+      cells, while 13 were more abundant.
