@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC8432305"
+kind: research
+pmid: "34589304"
+pmcid: "PMC8432305"
+doi: "10.7717/peerj.12125"
+title: "Identification of immune related cells and crucial genes in the peripheral blood of ankylosing spondylitis by integrated bioinformatics analysis"
+year: 2021
+journal: "PeerJ"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: Eomesodermin
+  agent: claude-code
+  model: Opus 5

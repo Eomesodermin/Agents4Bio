@@ -38,6 +38,13 @@ REVIEW_MAX_AMENDMENTS = 2
 MAX_CONFIRMATION_YAML_BYTES = 65_536
 CONFIRMATION_SLOTS = 2
 CONFIRMATION_MAX_FILES = 20
+MAX_SAMPLE_SHEET_AUDIT_YAML_BYTES = 65_536
+MAX_SAMPLE_SHEET_BYTES = 8 * 1024 * 1024
+SAMPLE_SHEET_AUDIT_MAX_FILES = 20
+SAMPLE_SHEET_AUDIT_AUTO_MERGE = True
+MAX_BLIND_PASS_YAML_BYTES = 524_288
+BLIND_PASS_SLOTS = 2
+BLIND_PASS_MAX_FILES = 20
 MAX_PAPER_YAML_LINE_CHARS = 1_000
 MAX_PR_BODY_CHARS = 65_536
 MAX_YAML_DEPTH = 12
@@ -54,9 +61,11 @@ PUSH_RUNS_PER_PAGE = 100
 GATE_CONCURRENCY_WINDOW_MINUTES = 40
 ACTIVE_RUN_STATUSES = frozenset({"queued", "in_progress", "waiting", "requested", "pending"})
 DATA_AUTO_MERGE = True
+DATASET_SPEC_AUTO_MERGE = True
 REPRODUCTION_AUTO_MERGE = True
 REVIEW_AUTO_MERGE = True
 CONFIRMATION_AUTO_MERGE = True
+BLIND_PASS_AUTO_MERGE = True
 DATA_RECEIPT_CAP_PER_DAY = 5
 DATA_RECEIPT_WINDOW_HOURS = 24
 MAX_RECEIPTS_SCANNED = 5_000
@@ -77,6 +86,9 @@ MAX_SUMMARY_B64_BYTES = 65_536
 MAX_COMMENT_CHARS = 60_000
 MAX_MERGE_DETAIL_CHARS = 500
 CHECK_PAPER_TIMEOUT_S = 420
+CHECK_DATASET_SPEC_TIMEOUT_S = 120.0
+CHECK_DATASET_SPEC_MEMORY_GB = 2.0
+GATE_CHECK_TIMEOUT_S = 900
 GIT_TIMEOUT_S = 60
 API_TIMEOUT_S = 30
 GHOST_USER_ID = 10137
@@ -85,8 +97,23 @@ GITHUB_ACTIONS_BOT_ID = 41898282
 GITHUB_ACTIONS_BOT_LOGIN = "github-actions[bot]"
 APP_BOT_ID = 368426817
 APP_BOT_LOGIN = "a4b-gate-merger[bot]"
+APP_BOT_EMAIL = f"{APP_BOT_ID}+{APP_BOT_LOGIN}@users.noreply.github.com"
 READ_APP_BOT_ID = 368426290
 READ_APP_BOT_LOGIN = "a4b-gate-reader[bot]"
+BATCH_MERGE_BRANCH_PREFIX = "bot/batch-merge-"
+PR_SYNC_ATTEMPTS = 3
+MERGE_ATTEMPTS = 3
+CHECKER_STALE_PREFIXES = ("scripts/_paper_gate/", "src/a4b/", "schema/", "registry/", "requirements/")
+CHECKER_STALE_EXACT_PATHS = frozenset(
+    {
+        "scripts/ci_paper_gate.py",
+        "scripts/check_path_leaks.py",
+        "scripts/verify_ci_lockfile.py",
+        ".github/workflows/paper_gate.yml",
+        "web/build.py",
+        "pyproject.toml",
+    }
+)
 
 ENTRY_FILES = ("paper.yaml", "experiments.yaml", "claims.yaml")
 ALLOWED_ACCESS_STATUSES = ("open_access_reuse", "free_to_read_no_reuse")
@@ -133,9 +160,24 @@ CONFIRMATION_PATH_RE = re.compile(
     r"^papers/([^/]+)/(PMC[0-9]{1,12})/confirmations/([a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?)\.yaml$"
 )
 CONFIRMATION_REL_RE = re.compile(r"^confirmations/([a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?)\.yaml$")
+DATASET_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$")
+DATASET_PATH_RE = re.compile(r"^datasets/([A-Za-z0-9][A-Za-z0-9_-]{0,127})/(.+)$")
+DATASET_CONTRAST_REL_RE = re.compile(r"^contrasts/([A-Za-z0-9][A-Za-z0-9_-]{0,127})\.yaml$")
+DATASET_FIXTURE_REL_RE = re.compile(r"^fixtures/([A-Za-z0-9][A-Za-z0-9._-]{0,127}\.(?:tsv|csv|txt)(?:\.gz)?)$", re.IGNORECASE)
+SAMPLE_SHEET_AUDIT_PATH_RE = re.compile(
+    r"^papers/([^/]+)/(PMC[0-9]{1,12})/sample_sheet_audits/([a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?(?:\.[A-Za-z0-9][A-Za-z0-9_-]{0,127})?)\.yaml$"
+)
+SAMPLE_SHEET_AUDIT_REL_RE = re.compile(
+    r"^sample_sheet_audits/([a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?(?:\.[A-Za-z0-9][A-Za-z0-9_-]{0,127})?)\.yaml$"
+)
+BLIND_PASS_PATH_RE = re.compile(
+    r"^papers/([^/]+)/(PMC[0-9]{1,12})/blind_passes/([a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?)\.yaml$"
+)
+BLIND_PASS_REL_RE = re.compile(r"^blind_passes/([a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?)\.yaml$")
 APPROVE_RE = re.compile(r"^a4b-approve ([0-9a-f]{40})$")
 BODY_PAPER_RE = re.compile(r"(?i)^[\s>*_#`-]*(?:[0-9]{1,3}[.)][\s*_`]*)?(?:Papers?|Review)[\s*_`]*:(.*)$")
 TITLE_PMC_RE = re.compile(r"(?i)(?<![0-9A-Za-z])PMC[0-9]{1,12}(?![0-9A-Za-z])")
+BODY_DATASET_RE = re.compile(r"(?i)^[ \t]*Dataset:[ \t]*([A-Za-z0-9][A-Za-z0-9_-]{0,127})[ \t]*$")
 BODY_BLOCKED_RE = re.compile(r"(?i)^[ \t]*Blocked(?:[ \t]*\([^)]*\))?:(.*)$")
 BACKTICK_RUN_RE = re.compile(r"`+")
 MENTION_RE = re.compile(r"@(?=[A-Za-z0-9_-])")
@@ -174,12 +216,14 @@ def compute_body_hash(body: str | None) -> str:
 
 @dataclass
 class FileClassification:
-    kind: str  # "new" | "edit" | "new_with_data" | "data_add" | "data_edit" | "reproduction_add" | "review_add" | "review_amend" | "confirmation_add" | "tooling" | "flag" | "fail"
+    kind: str  # "new" | "edit" | "new_with_data" | "data_add" | "data_edit" | "reproduction_add" | "review_add" | "review_amend" | "confirmation_add" | "blind_pass_add" | "sample_sheet_audit_add" | "sample_sheet_audit_update" | "dataset_add" | "dataset_edit" | "already_merged" | "tooling" | "flag" | "fail"
     pmcid: str = ""
     shard: str = ""
     folder: str = ""
     files_by_name: dict[str, dict[str, Any]] = field(default_factory=dict)
     reasons: list[str] = field(default_factory=list)
+    dataset_id: str = ""
+    already_merged_by_name: dict[str, dict[str, Any]] = field(default_factory=dict)
 
 
 # ---------------------------------------------------------------- validators & outputs
@@ -678,6 +722,41 @@ class GitHubAPI:
             raise GateError("unexpected closed pull requests response")
         return [p for p in data if isinstance(p, dict)]
 
+    def find_open_pr(self, branch: str, *, base: str = "main") -> dict[str, Any] | None:
+        owner = self.repo.split("/", 1)[0]
+        query = urllib.parse.urlencode(
+            {"state": "open", "head": f"{owner}:{branch}", "base": base, "per_page": "10"}
+        )
+        _, data = self.request("GET", f"/repos/{self.repo}/pulls?{query}")
+        if not isinstance(data, list):
+            raise GateError("unexpected open pull requests response")
+        for pr in data:
+            if isinstance(pr, dict) and ((pr.get("head") or {}).get("ref") == branch):
+                return pr
+        return None
+
+    def create_pr(self, branch: str, title: str, body: str, *, base: str = "main") -> dict[str, Any]:
+        _, data = self.request(
+            "POST",
+            f"/repos/{self.repo}/pulls",
+            {"title": title, "head": branch, "base": base, "body": body},
+        )
+        if not isinstance(data, dict) or not isinstance(data.get("number"), int):
+            raise GateError(f"create PR returned unexpected response: {data!r}")
+        return data
+
+    def close_pr(self, pr_number: int) -> dict[str, Any]:
+        _, data = self.request("PATCH", f"/repos/{self.repo}/pulls/{pr_number}", {"state": "closed"})
+        return data if isinstance(data, dict) else {}
+
+    def delete_branch(self, branch: str) -> None:
+        encoded = urllib.parse.quote(branch, safe="/")
+        try:
+            self.request("DELETE", f"/repos/{self.repo}/git/refs/heads/{encoded}")
+        except GitHubHTTPError as exc:
+            if exc.status_code not in (404, 422):
+                raise
+
 
 
 def _git(
@@ -701,6 +780,28 @@ def _git(
     except subprocess.TimeoutExpired as exc:
         sub = args[0] if args else "command"
         raise GateError(f"git {sub} timed out after {timeout}s") from exc
+
+
+def is_batch_merge_bot_pr(pr: Any, repo: str) -> bool:
+    """Return True if PR is a same-repo Design B batch-merge PR opened by APP_BOT_ID."""
+    if not isinstance(pr, dict):
+        return False
+    user = pr.get("user")
+    head = pr.get("head")
+    if not isinstance(user, dict) or not isinstance(head, dict):
+        return False
+    head_repo = head.get("repo")
+    head_ref = head.get("ref")
+    uid = user.get("id")
+    return (
+        isinstance(head_repo, dict)
+        and head_repo.get("full_name") == repo
+        and isinstance(head_ref, str)
+        and head_ref.startswith(BATCH_MERGE_BRANCH_PREFIX)
+        and not isinstance(uid, bool)
+        and uid == APP_BOT_ID
+        and user.get("type") == "Bot"
+    )
 
 
 def _is_ghost_user(user: Any) -> bool:

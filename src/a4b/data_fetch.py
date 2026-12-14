@@ -23,7 +23,8 @@ from urllib.parse import urljoin, urlparse
 import urllib.request
 import zlib
 
-from a4b._common import USER_AGENT
+from a4b._common import USER_AGENT, read_regular_file
+from a4b.yaml_bounds import strict_bounded_load
 
 # Size policy tiers (bytes)
 MAX_COMMITTED_SAMPLE_SHEET_BYTES = 1 * 1024 * 1024  # 1 MiB (committed inside datasets/<ID>/)
@@ -961,7 +962,10 @@ def fetch_manifest_archive_members(
     manifest_path = ddir / "manifest.yaml"
     if not manifest_path.is_file():
         raise DataFetchError(f"Missing manifest.yaml in {ddir}")
-    manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+    try:
+        manifest = strict_bounded_load(read_regular_file(manifest_path, label="manifest.yaml").decode("utf-8"))
+    except (OSError, UnicodeDecodeError, ValueError, yaml.YAMLError) as exc:
+        raise DataFetchError(f"Malformed manifest.yaml in {ddir}: {exc}") from exc
     if not isinstance(manifest, dict) or not isinstance(manifest.get("sources"), list):
         raise DataFetchError(f"Malformed manifest.yaml in {ddir}")
 
