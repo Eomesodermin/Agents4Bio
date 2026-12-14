@@ -276,6 +276,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: increase
   context_id: ctx_ne4c
   asserted_strength: associational
@@ -317,6 +318,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: increase
   context_id: ctx_ne4c
   asserted_strength: associational

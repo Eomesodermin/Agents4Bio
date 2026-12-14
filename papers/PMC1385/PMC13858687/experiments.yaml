@@ -38,6 +38,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293T
+    id: CVCL_0063
 - context_id: ctx_shsy5y
   taxon: NCBITaxon:9606
   anatomy: []
@@ -48,6 +49,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: SH-SY5Y
+    id: CVCL_0019
 - context_id: ctx_shsy5y_swe
   taxon: NCBITaxon:9606
   anatomy: []

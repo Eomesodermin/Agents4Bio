@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13620086"
+kind: research
+pmid: "42406139"
+pmcid: "PMC13620086"
+doi: "10.1007/s00262-026-04487-9"
+title: "Conserved minimal CD8 cytotoxic immune-state unit in an IL18R1-associated immune program in hepatocellular carcinoma"
+year: 2026
+journal: "Cancer Immunology, Immunotherapy"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

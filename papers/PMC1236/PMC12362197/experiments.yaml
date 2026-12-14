@@ -8,6 +8,7 @@ models:
     entity:
       kind: gene
       label: mev-1
+      id: WBGene00003225
     detail: kn1
   delivery:
     mode: germline
@@ -33,6 +34,7 @@ experiments:
     entity:
       kind: gene
       label: ced-3
+      id: WBGene00000417
     detail: Embryonic RNAi by soaking
     delivery:
       mode: systemic
@@ -51,6 +53,7 @@ experiments:
     entity:
       kind: gene
       label: ced-3
+      id: WBGene00000417
     detail: Embryonic RNAi by soaking
     delivery:
       mode: systemic
@@ -69,6 +72,7 @@ experiments:
     entity:
       kind: gene
       label: ced-3
+      id: WBGene00000417
     detail: Continuous feeding RNAi
     delivery:
       mode: systemic
@@ -87,6 +91,7 @@ experiments:
     entity:
       kind: gene
       label: ced-3
+      id: WBGene00000417
     detail: Continuous feeding RNAi
     delivery:
       mode: systemic

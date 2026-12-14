@@ -46,7 +46,7 @@ contexts:
     taxon: NCBITaxon:9606
     anatomy: []
     cell_type: []
-    cell_line: {kind: cell_line, label: HEK293}
+    cell_line: {kind: cell_line, id: CVCL_0045, label: HEK293}
     model_system: human_cell_line
     sex: not_reported
     age_or_stage: not_reported

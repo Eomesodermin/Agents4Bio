@@ -1,0 +1,1338 @@
+schema_version: '0.4'
+paper_id: PMC10770166
+claims:
+- claim_id: PMC10770166.c01
+  subject:
+    kind: rna
+    label: CD276
+    id: ENSG00000103855
+  predicate: differs_between
+  object:
+    kind: disease
+    label: squamous cell lung carcinoma
+    id: MONDO:0005097
+  direction: increase
+  context_id: ctx_pt
+  comparison:
+    type: two_group
+    comparator:
+      label: normal lung samples, n = 51
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1A
+    quote: The Cancer Genome Atlas (TCGA) sequencing data showed that the B7H3 transcript, CD276 was highly expressed in LUSC,
+      while lower in normal tissues (Fig.
+  notes: TCGA cohort of 502 LUSC and 51 normal samples; the text gives no p value.
+- claim_id: PMC10770166.c02
+  subject:
+    kind: gene
+    label: CD276
+    id: ENSG00000103855
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: CD8-positive T cell infiltration in LUSC
+  direction: decrease
+  context_id: ctx_pt
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: R = -0.188
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1B
+    quote: According to ESTIMATE scores, the expression of CD276 was negatively associated with CD8 + T cells and activated
+      memory CD4 + T cells in LUSC (Fig.
+  notes: Timer2.0 deconvolution of TCGA LUSC; activated memory CD4-positive T cells showed the same negative association (R
+    = -0.138).
+- claim_id: PMC10770166.c03
+  subject:
+    kind: protein
+    label: CD276
+    id: ENSG00000103855
+  predicate: differs_between
+  object:
+    kind: disease
+    label: squamous cell lung carcinoma
+    id: MONDO:0005097
+  direction: increase
+  context_id: ctx_pt
+  comparison:
+    type: two_group
+    comparator:
+      label: normal lung tissue, 10 specimens
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1C
+    quote: IHC results indicated that B7H3 was highly expressed in LUSC and scarce in normal tissues (Fig.
+  notes: Immunohistochemical H-score across 10 specimens each of normal lung, LUAD, LUSC and SCLC.
+- claim_id: PMC10770166.c04
+  subject:
+    kind: protein
+    label: CD276
+    id: ENSG00000103855
+  predicate: differs_between
+  object:
+    kind: disease
+    label: squamous cell lung carcinoma
+    id: MONDO:0005097
+  direction: increase
+  context_id: ctx_pt
+  comparison:
+    type: two_group
+    comparator:
+      label: paired adjacent normal lung tissue
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1D
+    quote: This was further confirmed by TMA consisting of 48 pairs of LUSC and adjacent lung tissues (Supplementary Table
+      S2), showing that B7H3 was higher in LUSC than in adjacent normal tissues (Fig.
+  notes: Independent confirmation in a tissue microarray of 48 matched LUSC and adjacent normal pairs.
+- claim_id: PMC10770166.c05
+  subject:
+    kind: rna
+    label: CD276
+    id: ENSG00000103855
+  predicate: differs_between
+  object:
+    kind: other
+    label: lung squamous carcinoma cell lines
+    description: SK-MES-1, H520 and H1703 cells
+  direction: increase
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: BEAS-2B pulmonary epithelial cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1E
+    quote: The higher expression of B7H3 in LUSC cell lines (SK-MES-1, H520, and H1703) than in the pulmonary epithelial cell
+      BEAS-2B (B2B) was confirmed by qRT-PCR (Fig.
+  notes: qRT-PCR; immunofluorescence in Fig. 1F showed the same abundant expression in the three LUSC lines.
+- claim_id: PMC10770166.c06
+  subject:
+    kind: protein
+    label: CD276
+    id: ENSG00000103855
+  predicate: localizes_to
+  object:
+    kind: cellular_component
+    id: GO:0005886
+    label: plasma membrane
+  direction: present
+  context_id: ctx_lines
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1G
+    quote: B7H3 expression on the cell membrane of H1703 and H520 was further proved by flow cytometry (Fig.
+  notes: Surface staining by flow cytometry on H1703 and H520.
+- claim_id: PMC10770166.c07
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: B7H3-DAP12 chimeric antigen receptor
+      description: CAR joining a B7H3 single-chain variable fragment to KIR2DS2 with DAP12 and 4-1BB signalling, delivered
+        by lentivirus
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: specific lysis of LUSC target cells
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: non-transduced T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  magnitude: highest specific lysis at an effector-to-target ratio of 5:1 after 28 h
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2C
+    quote: When compared to non-transduced T cells (NTD), B7H3-DAP12-CAR-T effectively eliminated LUSC cells (Fig.
+  notes: Cytotoxicity rose with the effector-to-target ratio across 0:1, 1:1, 2:1 and 5:1; transduction efficiency approached
+    50% (Fig. 2B).
+- claim_id: PMC10770166.c08
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: B7H3-DAP12 chimeric antigen receptor
+      description: CAR joining a B7H3 single-chain variable fragment to KIR2DS2 with DAP12 and 4-1BB signalling, delivered
+        by lentivirus
+  predicate: increases
+  object:
+    kind: protein
+    label: IFNG
+    id: ENSG00000111537
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: non-transduced T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2D
+    quote: CAR-T secreted significantly higher levels of IFN-γ and IL-2 than NTD at E:T = 2:1.
+  notes: ELISA on supernatant after 48 h at an effector-to-target ratio of 2:1.
+- claim_id: PMC10770166.c09
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: B7H3-DAP12 chimeric antigen receptor
+      description: CAR joining a B7H3 single-chain variable fragment to KIR2DS2 with DAP12 and 4-1BB signalling, delivered
+        by lentivirus
+  predicate: increases
+  object:
+    kind: protein
+    label: IL2
+    id: ENSG00000109471
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: non-transduced T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2D
+    quote: CAR-T secreted significantly higher levels of IFN-γ and IL-2 than NTD at E:T = 2:1.
+  notes: Measured in the same ELISA as IFN-gamma.
+- claim_id: PMC10770166.c10
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: B7H3-DAP12 chimeric antigen receptor
+      description: CAR joining a B7H3 single-chain variable fragment to KIR2DS2 with DAP12 and 4-1BB signalling, delivered
+        by lentivirus
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proliferation of T cells stimulated by target cells
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: non-transduced T cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e11
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2E
+    quote: CAR-T cells were also co-cultured with target cells at E:T = 1:1 from day 9 to day 11, and exhibited more vigorously
+      proliferation when stimulated by target tumor cells than NTD (Fig.
+  notes: CFSE dilution over days 9 to 11 of culture at an effector-to-target ratio of 1:1.
+- claim_id: PMC10770166.c11
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: B7H3-DAP12 chimeric antigen receptor
+      description: CAR joining a B7H3 single-chain variable fragment to KIR2DS2 with DAP12 and 4-1BB signalling, delivered
+        by lentivirus
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: central memory T cell proportion
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: non-transduced T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e12
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2F
+    quote: After co-cultured with target cells for 2 days, CAR-T exhibited a higher ratio of Tcm than NTD (Fig.
+  notes: CD45RO-positive CCR7-positive fraction after 2 days of co-culture.
+- claim_id: PMC10770166.c12
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: B7H3-DAP12 CAR-T cell transfer
+      description: intravenous injection of 1e7 B7H3-DAP12-CAR-T cells into mice bearing subcutaneous 1703-B7H3 tumours
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: subcutaneous tumour volume and weight
+  direction: decrease
+  context_id: ctx_xeno
+  comparison:
+    type: two_group
+    comparator:
+      label: non-transduced T cell transfer
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e13
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2G
+    quote: Finally, the anti-tumor cytotoxicity of B7H3-DAP12-CAR-T cells was evaluated in vivo, and superior control of tumor
+      growth was achieved compared to NTD (Fig.
+  notes: Five mice per group; human 1703-B7H3 tumour cells and human CAR-T cells in NCG mice.
+- claim_id: PMC10770166.c13
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: methionine
+      id: CHEBI:16811
+    dose:
+      value: 25
+      unit: uM
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: specific lysis of LUSC target cells by CAR-T cells
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: 100 uM methionine
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e14
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3A
+    quote: The results showed that low Met concentration significantly reduced the specific lysis of CAR-T at each E:T ratio
+      (1:1, 2:1, and 5:1).
+  notes: Lower lysis at every effector-to-target ratio tested, 1:1, 2:1 and 5:1.
+- claim_id: PMC10770166.c14
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: methionine
+      id: CHEBI:16811
+    dose:
+      min: 10
+      max: 100
+      unit: uM
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: growth of LUSC cell lines
+  direction: decrease
+  context_id: ctx_lines
+  comparison:
+    type: dose_response
+    dose:
+      min: 10
+      max: 100
+      unit: uM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e15
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3B
+    quote: Conversely, LUSC cell lines remained resistant to changes of Met concentration, with growth being inhibited only
+      when Met was reduced to 10 μM shown by growth index and CCK-8 (Fig.
+  notes: 'The authors stress the opposite point, that LUSC lines are largely resistant: growth fell only when methionine was
+    dropped to 10 uM, not at 25 to 100 uM.'
+- claim_id: PMC10770166.c15
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: methionine
+      id: CHEBI:16811
+    dose:
+      min: 25
+      max: 100
+      unit: uM
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: specific lysis of LUSC target cells by CAR-T cells
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: dose_response
+    dose:
+      min: 25
+      max: 100
+      unit: uM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e16
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C
+    quote: The cell-killing ability of CAR-T in RPMI-1640 with less than 50 μM Met was significantly inhibited.
+  notes: Killing was significantly inhibited below 50 uM methionine at an effector-to-target ratio of 2:1.
+- claim_id: PMC10770166.c16
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: methionine
+      id: CHEBI:16811
+    dose:
+      min: 25
+      max: 100
+      unit: uM
+  predicate: decreases
+  object:
+    kind: protein
+    label: IFNG
+    id: ENSG00000111537
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: dose_response
+    dose:
+      min: 25
+      max: 100
+      unit: uM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e17
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3D
+    quote: The secretion of IFN-γ and IL-2 also decreased with descending Met concentrations (Fig.
+  notes: IL-2 secretion fell with descending methionine in the same ELISA.
+- claim_id: PMC10770166.c17
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: methionine
+      id: CHEBI:16811
+    dose:
+      value: 25
+      unit: uM
+  predicate: decreases
+  object:
+    kind: rna
+    label: PRF1
+    id: ENSG00000180644
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: 100 uM methionine
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e18
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3E
+    quote: Furthermore, the expression of cytokine genes including IFNG, IL-2, GZMB, GZMK, and TNF and colony stimulating
+      factor CSF2 and perforin PRF1 was downregulated in CAR-T at 25 μM Met (Fig.
+  notes: IFNG, IL2, GZMB, GZMK, TNF and CSF2 were reported downregulated in the same qRT-PCR panel.
+- claim_id: PMC10770166.c18
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: methionine
+      id: CHEBI:16811
+    dose:
+      min: 25
+      max: 100
+      unit: uM
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: central memory T cell proportion
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: dose_response
+    dose:
+      min: 25
+      max: 100
+      unit: uM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e20
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4B
+    quote: Flow cytometry showed that in day 10, the highest Tcm ratio was observed at 100 μM, whereas lower Tcm ratios were
+      observed at the low Met medium (Fig.
+  notes: Highest Tcm fraction at 100 uM methionine on day 10, lower in the low-methionine media.
+- claim_id: PMC10770166.c19
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: methionine
+      id: CHEBI:16811
+    dose:
+      value: 25
+      unit: uM
+  predicate: increases
+  object:
+    kind: protein
+    label: PDCD1
+    id: ENSG00000188389
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: 100 uM methionine
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e21
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4C
+    quote: The most pronounced exhaustion of CAR-T was observed in 25 μM Met.
+  notes: Exhaustion was read from PD1 and LAG3 surface staining across 25, 50, 75 and 100 uM methionine and was most pronounced
+    at 25 uM; LAG3 behaved the same way.
+- claim_id: PMC10770166.c20
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: S-adenosyl-L-methionine
+      id: CHEBI:15414
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: specific lysis of LUSC target cells by CAR-T cells
+  direction: increase
+  context_id: ctx_cocult
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: methionine
+        id: CHEBI:16811
+      dose:
+        value: 25
+        unit: uM
+  comparison:
+    type: two_group
+    comparator:
+      label: no added S-adenosylmethionine
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e22
+  magnitude: partial restoration
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4D, Fig. 4E
+    quote: Correspondingly, adding the downstream products SAM could partly restored the tumor killing and cytokines secreting
+      functions of CAR-T at 25 μM Met (Fig.
+  notes: Cytokine secretion was partly restored in the same experiment; the authors describe the rescue as partial.
+- claim_id: PMC10770166.c21
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: methionine-restricted diet
+      description: feed containing 0.12% methionine against 0.46% in the control feed
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CAR-T cell control of subcutaneous tumour growth
+  direction: decrease
+  context_id: ctx_xeno
+  comparison:
+    type: two_group
+    comparator:
+      label: control diet with 0.46% methionine
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e23
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4F, Fig. 4G
+    quote: Although feeding without MR did not affect the growth of subcutaneous tumors, the killing effects of CAR-T were
+      reduced under low Met concentration (Fig.
+  notes: Methionine restriction alone did not change tumour growth; intra-tumoral methionine was confirmed lower in the restricted
+    group.
+- claim_id: PMC10770166.c22
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: methionine
+      id: CHEBI:16811
+    dose:
+      value: 25
+      unit: uM
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: 5-methylcytosine content of CAR-T cell RNA
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: 100 uM methionine
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e24
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5A
+    quote: Furthermore, ELISA assays demonstrated decreased 5-methylcytosine (m5C) expression in CAR-T at 25 μM Met (Fig.
+  notes: ELISA after 2 days of co-culture; m5C-RIP sequencing found 1,748 genes with reduced m5C.
+- claim_id: PMC10770166.c23
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: methionine
+      id: CHEBI:16811
+    dose:
+      value: 25
+      unit: uM
+  predicate: decreases
+  object:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: 100 uM methionine
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e25
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5C
+    quote: These four genes were all downregulated in CAR-T at 25 μM Met (Fig.
+  notes: ULK1, BIRC5 and TOP2A were downregulated in the same qRT-PCR panel; the four genes were picked from the overlap of
+    the m5C-reduced, expression-reduced and immune gene lists.
+- claim_id: PMC10770166.c24
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: methionine
+      id: CHEBI:16811
+    dose:
+      value: 25
+      unit: uM
+  predicate: decreases
+  object:
+    kind: protein
+    label: NKG7
+    id: ENSG00000105374
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: 100 uM methionine
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e26
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5D
+    quote: Western blotting assay confirmed the decrease of NKG7 and ULK1 protein at 25 μM Met.
+  notes: Western blot; ULK1 protein and H3K79me2 were also reduced at 25 uM methionine.
+- claim_id: PMC10770166.c25
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: methionine
+      id: CHEBI:16811
+    dose:
+      value: 25
+      unit: uM
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: half-life of NKG7 mRNA in CAR-T cells
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: 100 uM methionine
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e27
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5E
+    quote: The half-life of NKG7 and ULK1 mRNA in CAR-T at 25 μM Met was significantly shorter than those at 100 μM, suggesting
+      that these mRNAs were degraded more quickly (Fig.
+  notes: Actinomycin D chase; ULK1 mRNA half-life was shortened in the same assay, and bisulfite sequencing confirmed loss
+    of m5C on both transcripts.
+- claim_id: PMC10770166.c26
+  subject:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  predicate: differs_between
+  object:
+    kind: disease
+    label: squamous cell lung carcinoma
+    id: MONDO:0005097
+  direction: decrease
+  context_id: ctx_pt
+  comparison:
+    type: two_group
+    comparator:
+      label: normal lung samples, n = 51
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e28
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5F
+    quote: According to TCGA, NKG7 was lowly expressed in LUSC compared to normal tissues (Fig.
+  notes: TCGA cohort of 502 LUSC and 51 normal samples; no p value is given in the text.
+- claim_id: PMC10770166.c27
+  subject:
+    kind: measured_outcome
+    label: CD8-positive T cell infiltration in LUSC
+  predicate: positively_associated_with
+  object:
+    kind: gene
+    label: NKG7
+    id: ENSG00000105374
+  direction: increase
+  context_id: ctx_pt
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e29
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: R = 0.698
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5G
+    quote: Timer2.0 revealed that in LUSC, NKG7 was positively associated with CD8 + T cells and negatively associated with
+      tumor purity (Fig.
+  notes: Timer2.0 deconvolution of bulk TCGA LUSC, so this is a correlation across tumours, not a measurement in sorted T
+    cells.
+- claim_id: PMC10770166.c28
+  subject:
+    kind: gene
+    label: NKG7
+    id: ENSG00000105374
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: tumour purity in LUSC
+  direction: decrease
+  context_id: ctx_pt
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e29
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: R = -0.347
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5G
+    quote: Timer2.0 revealed that in LUSC, NKG7 was positively associated with CD8 + T cells and negatively associated with
+      tumor purity (Fig.
+  notes: Reported in the same Timer2.0 panel as the CD8 T cell association.
+- claim_id: PMC10770166.c29
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: NKG7
+      id: ENSG00000105374
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: specific lysis of LUSC target cells by CAR-T cells
+  direction: increase
+  context_id: ctx_cocult
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: methionine
+        id: CHEBI:16811
+      dose:
+        value: 25
+        unit: uM
+  comparison:
+    type: two_group
+    comparator:
+      label: CAR-T cells without NKG7 overexpression
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e30
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5H
+    quote: Upregulating NKG7 in CAR-T by lentivirus transduction could promote the cytotoxicity at low Met concentration (Fig.
+  notes: Lentiviral NKG7 overexpression in B7H3-DAP12-CAR-T cells; the authors describe the restoration of cytotoxicity at
+    25 uM methionine as partial.
+- claim_id: PMC10770166.c30
+  subject:
+    kind: rna
+    label: SLC7A5
+    id: ENSG00000103257
+  predicate: differs_between
+  object:
+    kind: disease
+    label: squamous cell lung carcinoma
+    id: MONDO:0005097
+  direction: increase
+  context_id: ctx_pt
+  comparison:
+    type: two_group
+    comparator:
+      label: normal adjacent tissues, n = 51
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e31
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6A
+    quote: Analysis of the TCGA database showed that four SLCs were highly expressed in LUSC compared to normal tissues, including
+      SLC7A5, SLC7A8, SLC38A1, and SLC38A2, with SLC7A5 revealed the most remarkable difference (Fig.
+  notes: SLC7A8, SLC38A1 and SLC38A2 were also higher in LUSC; SLC7A5 showed the largest difference.
+- claim_id: PMC10770166.c31
+  subject:
+    kind: measured_outcome
+    label: CD8-positive T cell infiltration in LUSC
+  predicate: negatively_associated_with
+  object:
+    kind: gene
+    label: SLC7A5
+    id: ENSG00000103257
+  direction: decrease
+  context_id: ctx_pt
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e32
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: R = -0.224
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6D
+    quote: A significant negative correlation between SLC7A5 and CD8 + T cells in LUSC was confirmed by Timer2.0 database
+      (Fig.
+  notes: Timer2.0 deconvolution of TCGA LUSC.
+- claim_id: PMC10770166.c32
+  subject:
+    kind: rna
+    label: SLC7A5
+    id: ENSG00000103257
+  predicate: differs_between
+  object:
+    kind: other
+    label: lung squamous carcinoma cell lines
+    description: SK-MES-1, H520 and H1703 cells
+  direction: increase
+  context_id: ctx_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: BEAS-2B pulmonary epithelial cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e33
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6E, Fig. 6F
+    quote: qRT-PCR and western blot assays confirmed that SLC7A5 was highly expressed in LUSC cell lines compared to B2B (Fig.
+  notes: qRT-PCR and western blot; SLC38A1, SLC38A2 and SLC43A2 differed less between the lines and B2B.
+- claim_id: PMC10770166.c33
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: methionine
+      id: CHEBI:16811
+    dose:
+      value: 25
+      unit: uM
+  predicate: increases
+  object:
+    kind: protein
+    label: SLC7A5
+    id: ENSG00000103257
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: 100 uM methionine
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e34
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6F
+    quote: Western blot also showed at 25 μM Met, SLC7A5 was upregulated in both 1703-B7H3 and CAR-T cells (Fig.
+  notes: Western blot after 48 h of co-culture; SLC7A5 rose in both the 1703-B7H3 target cells and the CAR-T cells.
+- claim_id: PMC10770166.c34
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      label: SLC7A5
+      id: ENSG00000103257
+    detail: short hairpin RNA
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: methionine concentration in culture supernatant
+  direction: increase
+  context_id: ctx_lines_b7h3
+  comparison:
+    type: two_group
+    comparator:
+      label: control shRNA LUSC cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e35
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6G
+    quote: After 2 days of culturing, the Met concentration was higher in the supernatant of SLC7A5 downregulated cells, and
+      lower in the supernatant of SLC7A5 upregulated cells (Fig.
+  notes: Supernatant methionine fell instead when SLC7A5 was overexpressed; leucine was unchanged either way, which the authors
+    read as methionine-selective uptake.
+- claim_id: PMC10770166.c35
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      label: SLC7A5
+      id: ENSG00000103257
+    detail: short hairpin RNA in the LUSC target cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: specific lysis of LUSC target cells by CAR-T cells
+  direction: increase
+  context_id: ctx_cocult
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: methionine
+        id: CHEBI:16811
+      dose:
+        value: 25
+        unit: uM
+  comparison:
+    type: two_group
+    comparator:
+      label: control shRNA LUSC target cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e36
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7A
+    quote: CAR-T co-culturing with SLC7A5 knockdown LUSC cells showed increased specific lysis, which was more pronounced
+      at 25 μM Met.
+  notes: The gain was more pronounced at 25 uM than at 100 uM methionine, where the difference was limited; SLC7A5 knockdown
+    itself slightly slowed LUSC growth.
+- claim_id: PMC10770166.c36
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      label: SLC7A5
+      id: ENSG00000103257
+    detail: short hairpin RNA in the LUSC target cells
+  predicate: increases
+  object:
+    kind: protein
+    label: IFNG
+    id: ENSG00000111537
+  direction: increase
+  context_id: ctx_cocult
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: methionine
+        id: CHEBI:16811
+      dose:
+        value: 25
+        unit: uM
+  comparison:
+    type: two_group
+    comparator:
+      label: control shRNA LUSC target cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e37
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7B
+    quote: The production of IFN-γ and IL-2 was also significantly upregulated at 25 μM but not at 100 μM (Fig.
+  notes: IL-2 rose in the same ELISA; both cytokines stayed below their 100 uM levels.
+- claim_id: PMC10770166.c37
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      label: SLC7A5
+      id: ENSG00000103257
+    detail: short hairpin RNA in the LUSC target cells
+  predicate: no_effect_on
+  object:
+    kind: protein
+    label: IFNG
+    id: ENSG00000111537
+  direction: 'null'
+  context_id: ctx_cocult
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: methionine
+        id: CHEBI:16811
+      dose:
+        value: 100
+        unit: uM
+  comparison:
+    type: two_group
+    comparator:
+      label: control shRNA LUSC target cells
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e37
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7B
+    quote: The production of IFN-γ and IL-2 was also significantly upregulated at 25 μM but not at 100 μM (Fig.
+  notes: The authors attribute the absent effect at 100 uM to methionine already being sufficient in complete medium.
+- claim_id: PMC10770166.c38
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      label: SLC7A5
+      id: ENSG00000103257
+    detail: short hairpin RNA in the LUSC target cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: central memory T cell proportion
+  direction: increase
+  context_id: ctx_cocult
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: methionine
+        id: CHEBI:16811
+      dose:
+        value: 25
+        unit: uM
+  comparison:
+    type: two_group
+    comparator:
+      label: control shRNA LUSC target cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e38
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7C
+    quote: Co-culturing with SLC7A5 knockdown LUSC cells also resulted in a significantly increased proportion of Tcm phenotype
+      at 25 μM Met (Fig.
+  notes: Measured after 48 h of co-culture at an effector-to-target ratio of 2:1.
+- claim_id: PMC10770166.c39
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      label: SLC7A5
+      id: ENSG00000103257
+    detail: short hairpin RNA in the LUSC target cells
+  predicate: decreases
+  object:
+    kind: protein
+    label: PDCD1
+    id: ENSG00000188389
+  direction: decrease
+  context_id: ctx_cocult
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: methionine
+        id: CHEBI:16811
+      dose:
+        value: 25
+        unit: uM
+  comparison:
+    type: two_group
+    comparator:
+      label: control shRNA LUSC target cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e39
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7D
+    quote: Only at 25 μM Met, CAR-T co-culturing with shSLC7A5 LUSC cells exhibited lower PD1 and LAG3 than those with shNC
+      LUSC cells (Fig.
+  notes: LAG3 fell in the same experiment; the authors report the drop only at 25 uM methionine.
+- claim_id: PMC10770166.c40
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: SLC7A5
+      id: ENSG00000103257
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: specific lysis of LUSC target cells by CAR-T cells
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: unmodified B7H3-DAP12-CAR-T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e40
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7E
+    quote: In addition, upregulated SLC7A5 on CAR-T could promote their cell killing effects and cytokines secretion at either
+      25 or 100 μM Met (Fig.
+  notes: SLC7A5 was raised in the CAR-T cells, not the tumour cells, and improved killing and cytokine secretion at both 25
+    and 100 uM methionine.

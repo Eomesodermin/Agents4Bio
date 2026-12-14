@@ -2561,6 +2561,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleolus
+    id: GO:0005730
   direction: present
   context_id: ctx_smsc
   significance: not_tested
@@ -2586,6 +2587,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleolus
+    id: GO:0005730
   direction: decrease
   context_id: ctx_smsc
   comparison:
@@ -2624,6 +2626,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: increase
   context_id: ctx_smsc
   comparison:
@@ -2662,6 +2665,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleolus
+    id: GO:0005730
   direction: decrease
   context_id: ctx_smsc
   comparison:
