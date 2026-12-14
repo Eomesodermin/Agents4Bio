@@ -164,12 +164,47 @@ def test_merge_worker_workflow_uses_write_app_strictly_scoped_to_repo() -> None:
             assert env["GITHUB_TOKEN"] == "${{ steps.app_token.outputs.token }}"
 
 
+def test_paper_gate_sweep_workflow_uses_read_app_for_reads_and_github_token_for_dispatches() -> None:
+    raw, wf = _load_wf("paper_gate_sweep.yml")
+    assert "A4B_APP_ID" not in raw
+    assert "A4B_APP_PRIVATE_KEY" not in raw
+    assert set(re.findall(r"secrets\.\w+", raw)) == {"secrets.A4B_READ_APP_PRIVATE_KEY"}
+
+    job = wf["jobs"]["sweep"]
+    assert job["permissions"] == {"contents": "read", "pull-requests": "read", "actions": "write"}
+    tok_steps = _app_token_steps(job)
+    assert len(tok_steps) == 1
+    step = tok_steps[0]
+    assert step.get("id") == "app_token"
+    assert step.get("if") == "vars.A4B_READ_APP_ID != ''"
+    assert CREATE_APP_TOKEN_PIN_RE.fullmatch(step["uses"])
+    w = step.get("with") or {}
+    assert w == {
+        "app-id": "${{ vars.A4B_READ_APP_ID }}",
+        "private-key": "${{ secrets.A4B_READ_APP_PRIVATE_KEY }}",
+        "permission-contents": "read",
+        "permission-pull-requests": "read",
+        "permission-actions": "read",
+    }
+
+    expected_read_expr = "${{ steps.app_token.outputs.token || github.token }}"
+    for s in job["steps"]:
+        env = s.get("env") or {}
+        if s.get("id") == "sweep":
+            assert env["GITHUB_READ_TOKEN"] == expected_read_expr
+            assert env["GITHUB_TOKEN"] == "${{ github.token }}"
+        elif "GITHUB_TOKEN" in env:
+            assert env["GITHUB_TOKEN"] == expected_read_expr
+        if str(s.get("uses", "")).startswith("actions/cache"):
+            assert "app_token" not in yaml.safe_dump(s)
+            assert "A4B_READ_APP" not in yaml.safe_dump(s)
+
+
 def test_remaining_workflows_stay_strictly_on_github_token() -> None:
     for wf_name in (
         "trusted_verifications.yml",
         "pages.yml",
         "ci.yml",
-        "paper_gate_sweep.yml",
         "health_check.yml",
     ):
         raw, _ = _load_wf(wf_name)

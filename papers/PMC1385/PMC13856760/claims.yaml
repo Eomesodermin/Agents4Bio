@@ -9,6 +9,7 @@ claims:
   object:
     kind: cellular_component
     label: axon
+    id: GO:0030424
   direction: present
   context_id: ctx1
   claim_type: qualitative_result
@@ -32,6 +33,7 @@ claims:
   object:
     kind: cellular_component
     label: axon
+    id: GO:0030424
   direction: present
   context_id: ctx1
   claim_type: qualitative_result
@@ -523,6 +525,7 @@ claims:
   object:
     kind: cellular_component
     label: synaptic vesicle
+    id: GO:0008021
   direction: increase
   context_id: ctx1
   claim_type: qualitative_result

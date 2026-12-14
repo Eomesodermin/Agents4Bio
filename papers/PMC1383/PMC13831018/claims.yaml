@@ -256,6 +256,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: decrease
   context_id: ctx3
   claim_type: quantitative_result
@@ -1010,6 +1011,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: increase
   context_id: ctx4
   claim_type: quantitative_result
@@ -1549,6 +1551,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: increase
   context_id: ctx4
   claim_type: quantitative_result
@@ -2127,6 +2130,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: increase
   context_id: ctx4
   claim_type: quantitative_result

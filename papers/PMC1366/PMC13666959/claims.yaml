@@ -128,6 +128,7 @@ claims:
   object:
     kind: cellular_component
     label: chloroplast
+    id: GO:0009507
   direction: present
   context_id: protoplast
   claim_type: qualitative_result
@@ -1146,6 +1147,7 @@ claims:
   object:
     kind: pathway_or_process
     label: pentose phosphate pathway
+    id: R-HSA-71336
   direction: increase
   context_id: omics_seed
   claim_type: qualitative_result

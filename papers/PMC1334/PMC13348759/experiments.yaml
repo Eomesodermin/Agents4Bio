@@ -1,0 +1,38 @@
+schema_version: "0.4"
+paper_id: PMC13348759
+models: []
+contexts:
+- context_id: ctx_mm_pb
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000623"
+    label: natural killer cell
+  - kind: cell_type
+    id: "CL:0000939"
+    label: "CD16-positive, CD56-dim natural killer cell, human"
+  - kind: cell_type
+    id: "CL:0000938"
+    label: "CD16-negative, CD56-bright natural killer cell, human"
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: "MONDO:0009693"
+    label: plasma cell myeloma
+experiments:
+- experiment_id: PMC13348759.e01
+  locator: "Table 2, Fig. 3"
+  assay: "OBI:0000916"
+  design: case_control
+  context_id: ctx_mm_pb
+  reported_n: 34
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

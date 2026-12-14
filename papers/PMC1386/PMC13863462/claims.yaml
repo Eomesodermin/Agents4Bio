@@ -1,0 +1,411 @@
+schema_version: '0.4'
+paper_id: PMC13863462
+claims:
+- claim_id: PMC13863462.c01
+  subject:
+    kind: gene_set
+    label: activating NK cell ligands
+    defined_as: NKG2D ligands MICA, MICB, ULBP1, ULBP2, ULBP3, RAET1E, RAET1G and RAET1L together with the DNAM-1 ligands PVR and NECTIN2
+  predicate: differs_between
+  object:
+    kind: other
+    label: microsatellite-stable colorectal tumour tissue
+    description: TCGA COAD and READ microsatellite-stable primary tumours, n = 300 samples
+  direction: increase
+  context_id: ctx_tcga
+  comparison:
+    type: two_group
+    comparator:
+      label: adjacent solid tissue normal colorectal samples, n = 51
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13863462.e01
+  notes: Linear mixed-effects regression with a patient random intercept and Benjamini-Hochberg correction across the 16 comparisons shown; the authors read this as a ligand landscape permissive to NK cell recognition in MSS disease.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Extended Data Fig. 1
+    quote: Compared to normal colorectal tissue, MSS tumors showed increased expression of multiple activating NK cell ligands, including NKG2D ligands (MICB, ULBP1-3, ULBP5 and ULBP6) and DNAM-1 ligand (PVR), resulting in higher composite NK cell ligand scores.
+- claim_id: PMC13863462.c02
+  subject:
+    kind: gene_set
+    label: MHC class I expression score
+    defined_as: mean z-scored expression of HLA-A, HLA-B, HLA-C and B2M
+  predicate: differs_between
+  object:
+    kind: other
+    label: microsatellite-stable colorectal tumour tissue
+    description: TCGA COAD and READ microsatellite-stable primary tumours, n = 300 samples
+  direction: decrease
+  context_id: ctx_tcga
+  comparison:
+    type: two_group
+    comparator:
+      label: adjacent solid tissue normal colorectal samples, n = 51
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13863462.e01
+  notes: B2M alone was also significantly reduced in the same analysis.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Extended Data Fig. 1
+    quote: MSS tumors also showed a significantly lower MHC class I expression score (HLA-A/B/C + B2M) and significantly reduced B2M expression compared to normal colorectal tissue.
+- claim_id: PMC13863462.c03
+  subject:
+    kind: protein
+    id: ENSG00000146648
+    label: EGFR
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  direction: present
+  context_id: ctx_trial
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13863462.e02
+  reported_stats:
+    numerator: 8
+    denominator: 8
+  notes: Membranous or cytoplasmic staining by immunohistochemistry on the eight archival specimens that were available; the authors say the subset was too small to relate EGFR expression to outcome.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Extended Data Fig. 2
+    quote: Membranous and/or cytoplasmic EGFR expression was detected in 8 out of 8 evaluable samples, supporting the presence of the cetuximab target in all evaluable archival specimens (Extended Data Fig.
+- claim_id: PMC13863462.c04
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: cetuximab
+      description: anti-EGFR IgG1 monoclonal antibody added at 100 ug/ml to the co-culture
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell killing of HCT116 colorectal carcinoma cells
+  direction: increase
+  context_id: ctx_product
+  comparison:
+    type: two_group
+    comparator:
+      label: the same infusion products without cetuximab
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13863462.e03
+  notes: Impedance-based real-time killing by the clinical infusion products; killing of K562 cells without antibody confirmed natural cytotoxicity was intact.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Extended Data Fig. 3
+    quote: Cetuximab significantly enhanced NK cell-mediated cytotoxicity against HCT116, consistent with Fc receptor-dependent tumor targeting, while K562 killing confirmed preserved natural cytotoxic function (Extended Data Fig.
+- claim_id: PMC13863462.c05
+  subject:
+    kind: disease
+    id: MONDO:0600008
+    label: cytokine release syndrome
+  predicate: occurs_in
+  object:
+    kind: other
+    label: patients given cetuximab and a cord-blood NK cell infusion
+    description: the 15 trial patients who received lymphodepletion, one cetuximab dose and one cord-blood NK cell infusion
+  direction: present
+  context_id: ctx_trial
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13863462.e04
+  reported_stats:
+    numerator: 2
+    denominator: 15
+  notes: One grade 1 and one grade 2 case, both fever-driven; the grade 2 case resolved after a single dose of tocilizumab. No severe CRS, no immune effector cell-associated neurotoxicity syndrome and no graft-versus-host disease occurred; grade 3 to 4 lymphocytopenia was universal and neutropenia affected 6 of 15 (Table 2).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: Two patients developed CRS, one grade 1 and one grade 2, with the latter resolving after one dose of tocilizumab.
+- claim_id: PMC13863462.c06
+  subject:
+    kind: measured_outcome
+    label: ctDNA clearance at day 90 without radiographic recurrence
+  predicate: occurs_in
+  object:
+    kind: other
+    label: patients given cetuximab and a cord-blood NK cell infusion
+    description: the 15 trial patients who received lymphodepletion, one cetuximab dose and one cord-blood NK cell infusion
+  direction: present
+  context_id: ctx_trial
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13863462.e05
+  reported_stats:
+    numerator: 2
+    denominator: 15
+    ci:
+      low: 2.4
+      high: 36.3
+      level: 90
+  notes: 'This was the primary endpoint and it was not met: the regimen was prespecified as warranting further study only if the lower bound of the 90 per cent exact confidence interval exceeded 5 per cent. The two patients stayed ctDNA-negative for about 8.2 and 6.2 months.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3
+    quote: At day 90, 2 of 15 patients remained ctDNA-negative (13.3%; 90% confidence interval (CI), 2.4-36.3%) without radiographic recurrence.
+- claim_id: PMC13863462.c07
+  subject:
+    kind: measured_outcome
+    label: at least one undetectable ctDNA assessment after treatment
+  predicate: occurs_in
+  object:
+    kind: other
+    label: patients given cetuximab and a cord-blood NK cell infusion
+    description: the 15 trial patients who received lymphodepletion, one cetuximab dose and one cord-blood NK cell infusion
+  direction: present
+  context_id: ctx_trial
+  significance: not_tested
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13863462.e05
+  reported_stats:
+    numerator: 7
+    denominator: 15
+  notes: 11 of 15 patients had a reduction in ctDNA and 4 of 15 were ctDNA-negative by day 28; five patients had at least two consecutive negative assessments. Because the trial was single-arm the authors state that the contributions of lymphodepletion, cetuximab and the NK cells cannot be separated.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3
+    quote: A total of 11 of 15 patients experienced a reduction in ctDNA, and ctDNA became undetectable at least once in 7 of 15 patients.
+- claim_id: PMC13863462.c08
+  subject:
+    kind: measured_outcome
+    label: frequency of donor-derived NK cells in peripheral blood
+  predicate: differs_between
+  object:
+    kind: other
+    label: the first 1 to 3 days after infusion
+    description: peak of the donor NK cell frequency measured by spectral flow cytometry in 14 treated patients
+  direction: increase
+  context_id: ctx_trial
+  comparison:
+    type: time_course
+    time:
+      label: day 0 to week 4 after infusion, sampled at baseline, early post-infusion, weeks 1 to 2 and week 4
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13863462.e06
+  notes: Donor cells were identified by CD56 together with donor-specific mismatched HLA; the frequency contracted over the following 1 to 2 weeks, which the authors read as a short window of donor NK cell persistence. One of the 15 patients was not evaluable because no informative HLA mismatch was available.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4a
+    quote: By spectral flow cytometry, donor NK cells expanded rapidly following infusion, peaking within 1-3 days and subsequently contracting over the following 1 to 2 weeks (Fig.
+- claim_id: PMC13863462.c09
+  subject:
+    kind: measured_outcome
+    label: share of donor NK clusters DO-1 and DO-2
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients with an early molecular response
+    description: patients who were ctDNA-negative at day 28, 3 of the 10 patients evaluable by mass cytometry
+  direction: increase
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: patients without an early molecular response, n = 7
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13863462.e07
+  notes: DO-1 and DO-2 carried higher CD16, T-bet and SYK, while the dominant cluster in non-responders, DO-3, had lower activation markers and less CD16. The authors tested pooled single cells rather than patient-level values and state that the p values should not be read as evidence of a patient-level association.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4b, Fig. 4c, Fig. 4d
+    quote: Among donor-derived NK cells, pooled cell from patients with an early molecular response were enriched for DO-1 and DO-2, whereas pooled cells from patients without an early molecular response showed predominance of DO-3 (Fig.
+- claim_id: PMC13863462.c10
+  subject:
+    kind: measured_outcome
+    label: share of recipient NK cluster RE-5
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients with an early molecular response
+    description: patients who were ctDNA-negative at day 28, 3 of the 10 patients evaluable by mass cytometry
+  direction: increase
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: patients without an early molecular response, n = 7
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13863462.e07
+  notes: RE-5 expressed higher granzyme B, perforin, NKG2D, DNAM-1 and CD16, whereas non-responders were weighted towards the less activated clusters RE-1 to RE-3. Same pooled-cell caveat as for the donor clusters.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4e, Fig. 4f, Fig. 4g
+    quote: Pooled cells from patients with an early molecular response were enriched for RE-5, which expressed higher levels of granzyme B, perforin, NKG2D, DNAM-1 and CD16.
+- claim_id: PMC13863462.c11
+  subject:
+    kind: measured_outcome
+    label: frequencies of T cell, B cell and myeloid populations
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: ctDNA negativity at day 28
+  direction: 'null'
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: patients without an early molecular response, n = 9
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13863462.e08
+  notes: Patient-level comparison of the immune cell panel in 13 patients, 4 with and 9 without an early molecular response, by two-sided Mann-Whitney U test. A later enrichment of CD8-positive central and effector memory T cells was seen but was not what separated the response groups.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4h
+    quote: Clustering of the peripheral immune microenvironment, including T cells, B cells and myeloid populations, did not reveal substantial differences between patients with or without early molecular response (Fig.
+- claim_id: PMC13863462.c12
+  subject:
+    kind: measured_outcome
+    label: serum IFN-gamma, granzyme B and TNF
+  predicate: differs_between
+  object:
+    kind: other
+    label: day 14 after infusion
+    description: serum measured by multiplex bead-based assay at baseline, immediately after infusion, day 14 and day 28 in 13 patients
+  direction: increase
+  context_id: ctx_trial
+  comparison:
+    type: time_course
+    time:
+      label: baseline to day 14 and day 28 after infusion
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - PMC13863462.e09
+  notes: The rise was seen in a subset of patients and persisted to day 28 in some; two patients with an early molecular response had broader increases across at least 12 analytes including GM-CSF, IL-10, IL-6, MIP-1alpha and MIP-1beta. Little changed immediately after infusion.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4i, Fig. 4j
+    quote: Minimal changes were observed immediately after infusion, whereas IFNγ, granzyme B and tumor necrosis factor (TNF) increased by day 14 in a subset of patients and remained elevated at day 28 in some cases (Fig.
+- claim_id: PMC13863462.c13
+  subject:
+    kind: measured_outcome
+    label: serum cytokine and effector molecule concentrations
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: ctDNA negativity at day 28
+  direction: 'null'
+  context_id: ctx_trial
+  comparison:
+    type: two_group
+    comparator:
+      label: patients without an early molecular response
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13863462.e09
+  notes: Granzyme B, IL-13 and sCD137 at day 14 and granzyme B, IL-13 and IL-2 at day 28 had the lowest unadjusted p values, but no analyte survived correction and the authors call the analysis exploratory.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4k
+    quote: No analyte reached statistical significance after correction, and analyses were exploratory.
+- claim_id: PMC13863462.c14
+  subject:
+    kind: variant
+    label: FCGR3A V158F genotype of the recipient
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: ctDNA negativity at day 28
+  direction: 'null'
+  context_id: ctx_trial
+  comparison:
+    type: multi_level
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13863462.e10
+  notes: Early molecular response in 1 of 4 V/V, 0 of 2 V/F and 3 of 9 F/F recipients, with no clear pattern for the donor cord blood unit genotype either; the authors say the study was not powered for genotype-response associations.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Extended Data Fig. 6
+    quote: Recipient genotype was not clearly associated with response, with responses observed in 1 out of 4 patients with valine/valine (V/V), 0 out of 2 patients with valine/phenylalanine (V/F) and 3 out of 9 patients with phenylalanine/phenylalanine (F/F) (Extended Data Fig.
+- claim_id: PMC13863462.c15
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  predicate: associated_with
+  object:
+    kind: measured_outcome
+    label: early ctDNA clearance after antibody-redirected NK cell therapy
+  direction: not_stated
+  context_id: ctx_trial
+  claim_type: interpretation
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13863462.e05
+  - PMC13863462.e06
+  - PMC13863462.e07
+  supported_by_claims:
+  - PMC13863462.c06
+  - PMC13863462.c08
+  - PMC13863462.c09
+  - PMC13863462.c10
+  significance: not_tested
+  notes: The authors read the early molecular activity as a short-lived innate effector window in which CD16-positive cytotoxic NK cells from both the donor and the recipient compartment are activated together, and state plainly that this does not establish a patient-level association with molecular response.
+  rests_on: text
+  locator:
+    section: Discussion
+    quote: Together, these findings suggest that early molecular activity was associated with a short-lived innate effector window characterized by coordinated activation of CD16-positive cytotoxic NK cells from both donor and recipient compartments, but do not establish a patient-level association with molecular response.

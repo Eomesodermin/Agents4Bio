@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13454819"
+kind: research
+pmid: "42551983"
+pmcid: "PMC13454819"
+doi: "10.4142/jvs.24345"
+title: "Optimized ex vivo expansion and functional characterization of canine natural killer cells using genetically modified feeder cells"
+year: 2026
+journal: "Journal of Veterinary Science"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

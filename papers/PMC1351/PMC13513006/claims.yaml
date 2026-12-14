@@ -136,6 +136,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: ctx_cmko_lv
   claim_type: qualitative_result
@@ -628,6 +629,7 @@ claims:
   object:
     kind: measured_outcome
     label: tibia length
+    id: OBA:VT0004357
   direction: decrease
   context_id: ctx_cmko_p21
   claim_type: qualitative_result

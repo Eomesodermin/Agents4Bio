@@ -1,0 +1,328 @@
+schema_version: '0.4'
+paper_id: PMC12716741
+claims:
+- claim_id: PMC12716741.c01
+  subject:
+    kind: rna
+    label: LILRB4
+    id: ENSG00000186818
+  predicate: differs_between
+  object:
+    kind: other
+    label: Cluster 6 myeloma cells
+    description: one of seven myeloma tumour cell clusters found by dimensionality reduction and clustering of GSE223060
+  direction: increase
+  context_id: ctx_insilico
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the other myeloma tumour cell subsets
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 1A-D
+    quote: Among these, Cluster 6 exhibited significant upregulation of LILRB4 (Fig 1A, B), whereas minimal expression was
+      observed in the other MM tumor cell subsets (Fig 1C, D).
+- claim_id: PMC12716741.c02
+  subject:
+    kind: measured_outcome
+    label: copy number variation score
+  predicate: differs_between
+  object:
+    kind: other
+    label: Cluster 6 myeloma cells
+    description: the LILRB4-high myeloma tumour cell cluster from GSE223060
+  direction: increase
+  context_id: ctx_insilico
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: asserted_without_test
+  comparison:
+    type: two_group
+    comparator:
+      label: the other myeloma tumour cell subsets
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 1E
+    quote: Next, copy number variation (CNV) analysis of these tumor cells revealed that Cluster 6 also had higher cellular
+      CNV scores (Fig 1E).
+- claim_id: PMC12716741.c03
+  subject:
+    kind: gene_set
+    label: genes differentially expressed in LILRB4-positive myeloma cells
+    defined_as: differentially expressed genes of the LILRB4-high myeloma tumour cell subset relative to the other subsets
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: nitrogen metabolism
+  comparison:
+    type: two_group
+    comparator:
+      label: the other myeloma tumour cell subsets
+  direction: present
+  context_id: ctx_insilico
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  significance: asserted_without_test
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 1F
+    quote: Metabolic pathway enrichment analysis of differentially expressed genes in these tumor cell subsets showed a strong
+      association of LILRB4+ MM cells with nitrogen metabolism (Fig 1F), this may be associated with high gamma globulin synthesis
+      in MM.
+- claim_id: PMC12716741.c04
+  subject:
+    kind: rna
+    label: LILRB4
+    id: ENSG00000186818
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: disease-free survival
+  direction: decrease
+  context_id: ctx_insilico
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: survival
+  backed_by:
+  - e02
+  rests_on: both
+  notes: Log-rank test on TCGA expression and survival data.
+  locator:
+    section: Results
+    figure_or_table: Fig 1H
+    quote: Analysis of the TCGA database indicated that elevated LILRB4 expression was linked to shorter disease-free survival
+      (Fig 1H).
+- claim_id: PMC12716741.c05
+  subject:
+    kind: protein
+    label: LILRB4
+    id: ENSG00000186818
+  predicate: expressed_in
+  object:
+    kind: cell_line
+    label: MM1.S myeloma cell line
+  direction: present
+  context_id: ctx_mm
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  significance: not_tested
+  backed_by:
+  - e03
+  rests_on: both
+  notes: Western blot and flow cytometry agreed; RPMI-8226 was the comparison line.
+  locator:
+    section: Results
+    figure_or_table: Fig 1I,J
+    quote: LILRB4 was highly expressed in the MM1.S cell line (Fig 1I), and the flow cytometry results were consistent with
+      these observations (Fig 1J).
+- claim_id: PMC12716741.c06
+  subject:
+    kind: other
+    label: anti-LILRB4 x anti-CD16A BiKE
+    description: bispecific killer cell engager built from anti-LILRB4 and anti-CD16A scFv fragments fused to a human Fc domain
+  predicate: binds
+  object:
+    kind: protein
+    label: LILRB4
+    id: ENSG00000186818
+  direction: present
+  context_id: ctx_mm
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  significance: not_significant
+  backed_by:
+  - e04
+  rests_on: both
+  notes: Binding to MM1.S and to NK cells did not differ from the parental monoclonal antibodies; no antibody bound target-negative
+    K562 cells.
+  locator:
+    section: Results
+    figure_or_table: Fig 2D-F
+    quote: To further investigate the binding of BiKE to target cells, we employed indirect flow cytometry and found no significant
+      difference in the binding activity of BiKE to antigen targets on MM1.S and NK cells compared to monoclonal antibodies.
+- claim_id: PMC12716741.c07
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-LILRB4 x anti-CD16A BiKE
+      description: bispecific killer cell engager added to a 4 h PBMC and MM1.S co-culture
+  predicate: increases
+  object:
+    kind: protein
+    label: CD69
+    id: ENSG00000110848
+  direction: increase
+  context_id: ctx_nk
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: multi_level
+  backed_by:
+  - e05
+  rests_on: both
+  notes: Highest CD69 upregulation of all arms, above the parental monoclonal antibodies and the controls.
+  locator:
+    section: Results
+    figure_or_table: Fig 2G
+    quote: The BiKE group showed the highest upregulation of CD69 on NK cells compared to monoclonal antibodies and other
+      control groups (Fig 2G), indicating the strongest NK cell activation.
+- claim_id: PMC12716741.c08
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-LILRB4 x anti-CD16A BiKE
+      description: bispecific killer cell engager at 5 ug/mL in a 1:1 NK and MM1.S co-culture
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell-mediated killing of MM1.S cells
+  direction: increase
+  context_id: ctx_nk
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: dose_response
+    dose:
+      min: 0
+      max: 5
+      unit: ug/mL
+  magnitude: Average killing of about 45% at the high BiKE concentration.
+  backed_by:
+  - e06
+  rests_on: both
+  notes: A calcein release assay followed the same trend as the flow cytometry readout.
+  locator:
+    section: Results
+    figure_or_table: Fig 3C,D
+    quote: Flow cytometry analysis was performed immediately after live/dead staining, and results demonstrated that the high-concentration
+      BiKE treatment significantly enhanced NK cell-mediated killing of MM1.S cells (Fig 3C), with an average killing rate
+      of approximately 45% (Fig 3D).
+- claim_id: PMC12716741.c09
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: SR-717
+  predicate: increases
+  object:
+    kind: protein
+    label: IFNG
+    id: ENSG00000111537
+  direction: increase
+  context_id: ctx_nk
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: multi_level
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: anti-LILRB4 x anti-CD16A BiKE
+        description: bispecific killer cell engager present in the PBMC and MM1.S co-culture
+  backed_by:
+  - e07
+  rests_on: both
+  notes: CD107a and TNF-alpha positive NK cell frequencies rose in the same way; the BiKE alone already raised all three.
+  locator:
+    section: Results
+    figure_or_table: Fig 4B-D
+    quote: We found that in the presence of BiKE, the proportion of CD107a, TNF - α, and IFN - γ positive cells was significantly
+      upregulated, and the addition of SR-717 further enhanced the proportion of positive cells.
+- claim_id: PMC12716741.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-LILRB4 x anti-CD16A BiKE
+      description: 1 mg/kg bispecific killer cell engager given intravenously for 5 consecutive days alongside adoptively
+        transferred human NK cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: tumour bioluminescence flux
+  direction: decrease
+  context_id: ctx_mouse
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cell treatment alone
+  backed_by:
+  - e08
+  rests_on: both
+  notes: Disseminated xenograft of luciferase-labelled MM1.S cells in NKG mice; tumour signal fell by day 10 and grew more
+    slowly thereafter.
+  locator:
+    section: Results
+    figure_or_table: Fig 5B
+    quote: However, the antibody treatment group demonstrated a significantly slower tumor growth rate compared to the NK
+      cell-only treatment group.
+- claim_id: PMC12716741.c11
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: SR-717
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: overall survival of tumour-bearing mice
+  direction: increase
+  context_id: ctx_mouse
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: survival
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: anti-LILRB4 x anti-CD16A BiKE with adoptive NK cells
+        description: 1 mg/kg bispecific killer cell engager and 4 x 10^6 human NK cells given intravenously
+  backed_by:
+  - e08
+  rests_on: both
+  notes: Log-rank test at day 60, when the experiment was ended.
+  locator:
+    section: Results
+    figure_or_table: Fig 5C
+    quote: Statistical analysis revealed that the combination of SR-717 and BiKE significantly prolonged survival in mice
+      treated with NK cells, as compared to other groups (Fig 5C).

@@ -18,6 +18,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type: []
   model_system: in_silico
   sex: not_reported
@@ -37,6 +38,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type: []
   model_system: animal_in_vivo
   sex: not_reported
@@ -49,6 +51,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type: []
   model_system: animal_in_vivo
   sex: not_reported
@@ -61,6 +64,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type: []
   model_system: animal_in_vivo
   sex: not_reported
@@ -73,6 +77,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type: []
   model_system: animal_in_vivo
   sex: not_reported
@@ -85,6 +90,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type: []
   model_system: human_in_vivo
   sex: not_reported
@@ -98,6 +104,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type:
   - kind: cell_type
     label: hepatocyte
@@ -113,6 +120,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type:
   - kind: cell_type
     label: hepatocyte
@@ -126,6 +134,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: liver
+    id: UBERON:0002107
   cell_type:
   - kind: cell_type
     label: hepatocyte

@@ -32,6 +32,7 @@ claims:
   subject:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   predicate: negatively_associated_with
   object:
     kind: cell_type
@@ -447,6 +448,7 @@ claims:
   object:
     kind: measured_outcome
     label: cell death
+    id: GO:0008219
   direction: decrease
   context_id: ctx_panc1
   claim_type: qualitative_result
@@ -1189,6 +1191,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
   direction: 'null'
   context_id: ctx_mouse_pdac
   claim_type: qualitative_result

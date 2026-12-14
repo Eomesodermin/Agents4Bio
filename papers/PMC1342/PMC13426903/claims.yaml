@@ -112,6 +112,7 @@ claims:
     measures:
       kind: cell_line
       label: TPC-1
+      id: CVCL_6298
     unit: absorbance at 450 nm
   direction: decrease
   context_id: ctx_tpc1_oe
@@ -397,6 +398,7 @@ claims:
   object:
     kind: measured_outcome
     label: wound healing rate
+    id: OBA:0003675
     unit: percent
   direction: decrease
   magnitude: about 20% versus nearly 70% at 48 hours
@@ -1131,6 +1133,7 @@ claims:
   object:
     kind: measured_outcome
     label: wound healing rate
+    id: OBA:0003675
     unit: percent
   direction: increase
   context_id: ctx_tpc1_igf
@@ -1163,6 +1166,7 @@ claims:
   object:
     kind: measured_outcome
     label: wound healing rate
+    id: OBA:0003675
     unit: percent
   direction: decrease
   context_id: ctx_tpc1_igf
@@ -1202,6 +1206,7 @@ claims:
   object:
     kind: measured_outcome
     label: wound healing rate
+    id: OBA:0003675
     unit: percent
   direction: decrease
   context_id: ctx_tpc1_igf
@@ -2247,6 +2252,7 @@ claims:
   object:
     kind: measured_outcome
     label: wound healing rate
+    id: OBA:0003675
     unit: percent
   direction: decrease
   context_id: ctx_tpc1_resc
@@ -2279,6 +2285,7 @@ claims:
   object:
     kind: measured_outcome
     label: wound healing rate
+    id: OBA:0003675
     unit: percent
   direction: increase
   context_id: ctx_tpc1_resc

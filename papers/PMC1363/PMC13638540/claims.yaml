@@ -1,0 +1,432 @@
+schema_version: '0.4'
+paper_id: PMC13638540
+claims:
+- claim_id: PMC13638540.c01
+  subject:
+    kind: organism
+    id: NCBITaxon:5693
+    label: Trypanosoma cruzi
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000157873
+    label: TNFRSF14
+  direction: increase
+  context_id: ctx_hdf
+  comparison:
+    type: two_group
+    comparator:
+      label: paired mock-infected fibroblasts
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13638540.e01
+  reported_stats:
+    p_value: 0.0106
+  notes: Transcript fold changes of 1.18 to 1.85 across five donors at 48 hours after infection; the combined analysis with the BJ line gave p = 0.0027.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: Importantly, this effect remained significant when considering HDFs alone (paired t-test, p = 0.0106); a Wilcoxon signed-rank test on this subset showed a consistent increase in all five donors (p = 0.0625, the minimum possible exact p-value at n = 5).
+- claim_id: PMC13638540.c02
+  subject:
+    kind: organism
+    id: NCBITaxon:5693
+    label: Trypanosoma cruzi
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000157873
+    label: HVEM
+  direction: increase
+  context_id: ctx_bj
+  comparison:
+    type: time_course
+    comparator:
+      label: mock-treated BJ fibroblasts
+    time:
+      min: 24
+      max: 72
+      unit: hours
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13638540.e02
+  reported_stats:
+    p_value: 0.0056
+  notes: Surface HVEM measured by flow cytometry; no difference at 24 hours (p = 0.466), significant at 48 hours (p = 0.023) and 72 hours (p = 0.0056).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: HVEM upregulation became significant at 48 hpi (p = 0.023) and further increased by 72 hpi (p = 0.0056) Figure 1B), indicating that HVEM induction develops progressively over the course of infection.
+- claim_id: PMC13638540.c03
+  subject:
+    kind: organism
+    id: NCBITaxon:5693
+    label: Trypanosoma cruzi
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: binding of recombinant human CD160 to fibroblasts
+    measures:
+      kind: protein
+      id: ENSG00000117281
+      label: CD160
+  direction: increase
+  context_id: ctx_bj
+  comparison:
+    type: two_group
+    comparator:
+      label: mock-treated BJ fibroblasts
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13638540.e03
+  reported_stats:
+    p_value: 0.0002
+  notes: Measured 48 hours after infection as the frequency of hrCD160-His-bound fibroblasts.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Binding of hrCD160 was significantly increased on T. cruzi infected fibroblasts compared with mock controls (n = 8; two-tailed Mann-Whitney test, ***p = 0.0002).
+- claim_id: PMC13638540.c04
+  subject:
+    kind: other
+    label: CD160-blocking antibody
+    description: blocking monoclonal antibody against CD160 applied to NK cells before co-culture
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: frequency of CD107a+ NK cells after co-culture with infected fibroblasts
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  direction: decrease
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells without CD160 blockade
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13638540.e04
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  conditions:
+  - role: with
+    entity:
+      kind: organism
+      id: NCBITaxon:5693
+      label: Trypanosoma cruzi
+  notes: Degranulation also fell in co-cultures with mock-treated fibroblasts (p = 0.0014).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: CD160 blockade reduced NK cell degranulation (CD107a+) in co-cultures with mock-treated fibroblasts (paired t-test, p = 0.0014) and, to a greater extent, in co-cultures with infected fibroblasts, decreasing the frequency of CD107a+ NK cells by >60% (paired t-test, p < 0.0001) (Figure 3B).
+- claim_id: PMC13638540.c05
+  subject:
+    kind: other
+    label: CD160-blocking antibody
+    description: blocking monoclonal antibody against CD160 applied to NK cells before co-culture
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: granzyme B concentration in co-culture supernatant
+  direction: decrease
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells without CD160 blockade
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13638540.e05
+  reported_stats:
+    p_value: 0.0078
+  conditions:
+  - role: with
+    entity:
+      kind: organism
+      id: NCBITaxon:5693
+      label: Trypanosoma cruzi
+  notes: Granzyme A, perforin, granulysin and sFasL fell in the same co-cultures with p values from 0.0001 to 0.0078.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: 'CD160 blockade also significantly reduced secretion of the cytotoxic mediators granzyme A (mock: p = 0.0043; infected: p = 0.0078), granzyme B (mock: p = 0.0078; infected: p = 0.0078), perforin (mock: p = 0.0017; infected: p = 0.0033), granulysin (mock: p = 0.0078; infected: p = 0.0001), sFasL (mock: p = 0.0036; infected: p = 0.0078), and IFN-γ (mock: p = 0.0078; infected: p = 0.0004), in co-cultures with both infected and mock-treated fibroblasts (Figure 4).'
+- claim_id: PMC13638540.c06
+  subject:
+    kind: other
+    label: CD160-blocking antibody
+    description: blocking monoclonal antibody against CD160 applied to NK cells before co-culture
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: interferon gamma concentration in co-culture supernatant
+  direction: decrease
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells without CD160 blockade
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13638540.e05
+  reported_stats:
+    p_value: 0.0004
+  conditions:
+  - role: with
+    entity:
+      kind: organism
+      id: NCBITaxon:5693
+      label: Trypanosoma cruzi
+  notes: Infected co-cultures p = 0.0004, mock-treated co-cultures p = 0.0078, from the multiplex supernatant measurements.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: 'CD160 blockade also significantly reduced secretion of the cytotoxic mediators granzyme A (mock: p = 0.0043; infected: p = 0.0078), granzyme B (mock: p = 0.0078; infected: p = 0.0078), perforin (mock: p = 0.0017; infected: p = 0.0033), granulysin (mock: p = 0.0078; infected: p = 0.0001), sFasL (mock: p = 0.0036; infected: p = 0.0078), and IFN-γ (mock: p = 0.0078; infected: p = 0.0004), in co-cultures with both infected and mock-treated fibroblasts (Figure 4).'
+- claim_id: PMC13638540.c07
+  subject:
+    kind: rna
+    id: ENSMUSG00000042333
+    label: Tnfrsf14
+  predicate: differs_between
+  object:
+    kind: anatomy
+    id: UBERON:0002097
+    label: skin of body
+  direction: increase
+  context_id: ctx_skin
+  comparison:
+    type: two_group
+    comparator:
+      label: skin of naive mice
+    time:
+      value: 7
+      unit: days
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13638540.e06
+  reported_stats:
+    p_value: 0.048
+  notes: Median fold change 15.3 against 1.3 in naive skin; muscle of the same mice stayed low.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: HVEM mRNA was significantly increased in the skin of infected mice compared with naive controls (median fold-change 15.3 vs. 1.3; Mann-Whitney, n = 3 naive, n = 6 infected, p = 0.048, Figure 5A), whereas muscle tissue from the same mice showed substantially lower HVEM expression (Supplementary Figure 2B).
+- claim_id: PMC13638540.c08
+  subject:
+    kind: measured_outcome
+    label: skin NK cell CD107a degranulation
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: parasite burden in skin
+  direction: decrease
+  context_id: ctx_skin
+  comparison:
+    type: continuous
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13638540.e07
+  reported_stats:
+    p_value: 0.0628
+  notes: Spearman r = -0.5594 across 12 infected mice at 7 days after infection.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5B
+    quote: Skin NK cell degranulation (CD107a) showed an inverse correlation with skin parasite burden but this was not significant (Spearman correlation analysis, r = -0.5594, p = 0.0628).
+- claim_id: PMC13638540.c09
+  subject:
+    kind: measured_outcome
+    label: parasite burden in skeletal muscle
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: parasite burden in skin
+  direction: increase
+  context_id: ctx_skin
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13638540.e07
+  reported_stats:
+    p_value: 0.0011
+  notes: Spearman r = 0.8392 at 7 days after infection.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5B
+    quote: Skin parasite burden positively correlated with muscle parasite burden and this was significant (r = 0.8392, p = 0.0011).
+- claim_id: PMC13638540.c10
+  subject:
+    kind: measured_outcome
+    label: frequency of interferon-gamma-producing NK cells in blood
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  predicate: differs_between
+  object:
+    kind: organism
+    label: RAG-deficient CD160-deficient mice
+  direction: decrease
+  context_id: ctx_blood_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: infected RAG-deficient mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13638540.e08
+  reported_stats:
+    p_value: 0.015
+  notes: Measured at 7 days after infection; CD107a degranulation differed only as a non-significant trend (p = 0.2315).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: While NK cell degranulation showed only a non-significant reduction in RAG-/- CD160-/- mice compared with RAG-/- controls (p = 0.2315), IFN-γ production was significantly decreased (p = 0.0150), indicating impaired NK cell effector function in the absence of CD160 (Figure 6A).
+- claim_id: PMC13638540.c11
+  subject:
+    kind: measured_outcome
+    label: parasite burden
+  predicate: differs_between
+  object:
+    kind: anatomy
+    id: UBERON:0002097
+    label: skin of body
+  direction: increase
+  context_id: ctx_skin_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: skeletal muscle of the same mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13638540.e09
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  notes: p = 0.0091 in RAG-deficient mice and p < 0.0001 in the double-deficient mice; the two genotypes did not differ in skin (p = 0.115) or muscle (p = 0.888).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 6B
+    quote: 'Parasite burden was significantly higher in skin than in muscle for both genotypes (RAG-/-: **p = 0.0091; RAG-/- CD160-/-: ****p < 0.0001).'
+- claim_id: PMC13638540.c12
+  subject:
+    kind: measured_outcome
+    label: frequency of terminally mature CD11b+CD27- skin NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  predicate: differs_between
+  object:
+    kind: organism
+    label: infected RAG-deficient CD160-deficient mice
+  direction: increase
+  context_id: ctx_skin_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: infected RAG-deficient mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13638540.e10
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  magnitude: 82.2% of skin NK cells against 69.9% in controls
+  notes: 82.2% against 69.9% of skin NK cells; the three less mature subsets fell correspondingly (Figure 7A-C).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7D
+    quote: Following T. cruzi infection, RAG-/- CD160-/- mice showed a significant reduction in the CD11b−CD27− (p = 0.0271; Figure 7A), CD11b−CD27+ (p < 0.0001; Figure 7B), and CD11b+CD27+ (p = 0.0181; Figure 7C) subsets compared with RAG-/- controls, accompanied by a significant increase in the terminally mature CD11b+CD27− subset (82.2% vs. 69.9%, p < 0.0001; Figure 7D).
+- claim_id: PMC13638540.c13
+  subject:
+    kind: measured_outcome
+    label: frequency of CD11b-CD27+ skin NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: NK cells
+  predicate: differs_between
+  object:
+    kind: organism
+    label: infected RAG-deficient CD160-deficient mice
+  direction: decrease
+  context_id: ctx_skin_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: infected RAG-deficient mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13638540.e10
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  notes: The genotypes matched before infection; after infection this subset and the CD11b-CD27- (p = 0.0271) and CD11b+CD27+ (p = 0.0181) subsets were reduced.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 7B
+    quote: Following T. cruzi infection, RAG-/- CD160-/- mice showed a significant reduction in the CD11b−CD27− (p = 0.0271; Figure 7A), CD11b−CD27+ (p < 0.0001; Figure 7B), and CD11b+CD27+ (p = 0.0181; Figure 7C) subsets compared with RAG-/- controls, accompanied by a significant increase in the terminally mature CD11b+CD27− subset (82.2% vs. 69.9%, p < 0.0001; Figure 7D).
