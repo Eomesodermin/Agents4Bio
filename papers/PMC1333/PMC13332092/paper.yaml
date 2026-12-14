@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13332092"
+kind: research
+pmid: "42397418"
+pmcid: "PMC13332092"
+doi: "10.1007/s00262-026-04470-4"
+title: "EGFRxCD16 bispecific antibodies orchestrate superior NK cell-mediated lysis of ovarian cancer and NSCLC cell lines in combination with oncolytic viruses"
+year: 2026
+journal: "Cancer Immunology, Immunotherapy : CII"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
