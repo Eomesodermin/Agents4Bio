@@ -1,0 +1,389 @@
+schema_version: '0.4'
+paper_id: PMC13186022
+claims:
+- claim_id: PMC13186022.c01
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: anti-beta-galactosidase IgG and IgA titres in bronchoalveolar lavage fluid
+  direction: increase
+  context_id: ctx_lung_ifnar1
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice given the same intranasal Ad-LacZ regimen
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13186022.e01
+  notes: Two intranasal doses of 1.0e10 virus particles on days 0 and 14, sampled on day 21; the authors read this as type
+    I IFN signalling suppressing antigen-specific antibody specifically at the airway mucosal surface.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 1A and 1B
+    quote: The results show that IgG and IgA titers in BALF were significantly higher in type I IFN receptor-deficient (Ifnar1−/−)
+      mice than in wild-type (WT) mice, while IgG titers in serum were similar in both groups (Figures 1A-1C).
+- claim_id: PMC13186022.c02
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: serum anti-beta-galactosidase IgG titre
+  direction: 'null'
+  context_id: ctx_lung_ifnar1
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice given the same intranasal Ad-LacZ regimen
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13186022.e01
+  notes: Reported in the same sentence as the mucosal result; the contrast between compartments is the basis for calling the
+    effect mucosa-specific.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: The results show that IgG and IgA titers in BALF were significantly higher in type I IFN receptor-deficient (Ifnar1−/−)
+      mice than in wild-type (WT) mice, while IgG titers in serum were similar in both groups (Figures 1A-1C).
+- claim_id: PMC13186022.c03
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: lung beta-galactosidase transgene mRNA and enzyme activity
+  direction: increase
+  context_id: ctx_lung_ifnar1
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice given the same intranasal Ad-LacZ dose
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13186022.e02
+  - PMC13186022.e03
+  notes: Measured 48 h after a single intranasal dose; mRNA by RT-qPCR normalised to Gapdh and protein as lung beta-galactosidase
+    activity. Activity was compared with a Mann-Whitney U test, the rest of the study with two-way ANOVA and Tukey's test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 1D and 1E
+    quote: The results indicate that both mRNA and protein levels of β-gal were significantly higher in Ifnar1−/− mice than
+      in WT mice (Figures 1D and 1E).
+- claim_id: PMC13186022.c04
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSMUSG00000030149
+    label: Klrk1
+  direction: decrease
+  context_id: ctx_lung_ifnar1
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice given the same intranasal Ad-LacZ dose
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13186022.e04
+  qualifiers:
+    measured_on: mean fluorescence intensity of NKG2D on lung NK1.1-positive CD3e-negative cells
+  notes: Measured by flow cytometry three days after a single intranasal dose; NKG2D is used here as the NK cell activation
+    marker.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: We found that the expression of NKG2D, an activation marker, was significantly lower in Ifnar1−/− mice compared
+      to WT mice, while the number of NK cells was similar between both groups (Figures 2A and 2B).Figure 2Type I IFN signaling
+      enhances NK cell activity in the lung after i.n.
+- claim_id: PMC13186022.c05
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: number of NK cells in the lung
+  direction: 'null'
+  context_id: ctx_lung_ifnar1
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice given the same intranasal Ad-LacZ dose
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13186022.e04
+  notes: Activation changed while cell number did not, which is what the authors use to argue for activation of resident NK
+    cells rather than recruitment.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: We found that the expression of NKG2D, an activation marker, was significantly lower in Ifnar1−/− mice compared
+      to WT mice, while the number of NK cells was similar between both groups (Figures 2A and 2B).Figure 2Type I IFN signaling
+      enhances NK cell activity in the lung after i.n.
+- claim_id: PMC13186022.c06
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: lung Cxcl9, Cxcl10 and Cxcl11 mRNA after vaccination
+  direction: decrease
+  context_id: ctx_lung_ifnar1
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice given the same intranasal Ad-LacZ dose
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13186022.e05
+  notes: The three CXCR3 ligands rose in wild-type lungs 24 h after vaccination and did not rise in Ifnar1-deficient lungs.
+    Since NK cell numbers were unchanged, the authors conclude CXCR3-driven recruitment is not what matters here.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: The expression of CXCR3 ligands (Cxcl9, Cxcl10, and Cxcl11) was upregulated in the lungs of WT mice, but not of
+      Ifnar1−/− mice (Figure 3A).
+- claim_id: PMC13186022.c07
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: lung Gzmb and Ifng mRNA after vaccination
+  direction: decrease
+  context_id: ctx_lung_ifnar1
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice given the same intranasal Ad-LacZ dose
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13186022.e05
+  notes: Granzyme B and interferon gamma transcripts were not upregulated in Ifnar1-deficient lungs after vaccination, which
+    the authors take as blunted NK cell effector induction.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: Conversely, Gzmb and Ifng expression was not upregulated in the lungs of Ifnar1−/− mice following Ad-LacZ administration,
+      while Prf1 expression was not upregulated in either WT or Ifnar1−/− mice (Figure 3B).
+- claim_id: PMC13186022.c08
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: intranasal Ad-LacZ vaccination
+      description: adenovirus type 5 vector expressing beta-galactosidase, given intranasally at 1.0e10 virus particles per
+        mouse
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: lung Prf1 mRNA
+  direction: 'null'
+  context_id: ctx_lung_ifnar1
+  comparison:
+    type: two_group
+    comparator:
+      label: PBS-treated mice of the same genotype
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13186022.e05
+  notes: Perforin transcript did not rise in either genotype. In the Discussion the authors argue perforin mRNA is already
+    present at steady state and that protein-level measurement would be needed, so they do not read this as absent NK cell
+    activation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: Conversely, Gzmb and Ifng expression was not upregulated in the lungs of Ifnar1−/− mice following Ad-LacZ administration,
+      while Prf1 expression was not upregulated in either WT or Ifnar1−/− mice (Figure 3B).
+- claim_id: PMC13186022.c09
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-NK1.1 antibody
+      description: clone PK136 anti-NK1.1 antibody, 100 ug per mouse intraperitoneally from day -1 and every three days
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: anti-beta-galactosidase IgG and IgA titres in bronchoalveolar lavage fluid
+  direction: increase
+  context_id: ctx_lung_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: isotype control IgG2a-treated wild-type mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13186022.e06
+  notes: Depletion in the lung was confirmed by flow cytometry in the supplement. This is the loss-of-function test that ties
+    the mucosal antibody phenotype to NK cells rather than to type I IFN signalling in general.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 4A and 4B
+    quote: The results indicate that IgG and IgA titers in the BALF were significantly higher in NK cell-depleted mice compared
+      to control mice, while IgG titers in serum were similar in both groups (Figures 4A-4C).Figure 4Suppression of β-gal-specific
+      antibody production in BALF by NK cells following i.n.
+- claim_id: PMC13186022.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-NK1.1 antibody
+      description: clone PK136 anti-NK1.1 antibody, 100 ug per mouse intraperitoneally from day -1 and every three days
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: serum anti-beta-galactosidase IgG titre
+  direction: 'null'
+  context_id: ctx_lung_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: isotype control IgG2a-treated wild-type mice
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13186022.e06
+  notes: 'Mirrors the genotype experiment: the serum compartment was unaffected while the airway compartment changed.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: The results indicate that IgG and IgA titers in the BALF were significantly higher in NK cell-depleted mice compared
+      to control mice, while IgG titers in serum were similar in both groups (Figures 4A-4C).Figure 4Suppression of β-gal-specific
+      antibody production in BALF by NK cells following i.n.
+- claim_id: PMC13186022.c11
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-NK1.1 antibody
+      description: clone PK136 anti-NK1.1 antibody, 100 ug per mouse intraperitoneally from day -1 and every three days
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: lung beta-galactosidase transgene mRNA and enzyme activity
+  direction: increase
+  context_id: ctx_lung_wt
+  comparison:
+    type: two_group
+    comparator:
+      label: isotype control IgG2a-treated wild-type mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13186022.e07
+  notes: Measured 48 h after vaccination, the same readouts as the genotype comparison, so antigen expression tracks the presence
+    of NK cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 4D and 4E
+    quote: The results demonstrate that both mRNA and protein levels were significantly higher in NK cell-depleted mice than
+      in control mice (Figures 4D and 4E), suggesting that NK cells suppress β-gal gene expression in the lungs.
+- claim_id: PMC13186022.c12
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: antigen-specific antibody production at the airway mucosal surface
+  direction: decrease
+  context_id: ctx_lung_wt
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13186022.e06
+  - PMC13186022.e07
+  supported_by_claims:
+  - PMC13186022.c01
+  - PMC13186022.c03
+  - PMC13186022.c04
+  - PMC13186022.c09
+  - PMC13186022.c11
+  significance: not_tested
+  comparison:
+    type: two_group
+    comparator:
+      label: mice without NK cells after the same intranasal Adv vaccination
+  notes: 'The authors'' proposed chain: type I IFN signalling activates lung NK cells, which clear Adv-infected cells, lowering
+    transgene expression and so mucosal antibody. They note the study covers only the early phase, that alveolar macrophages
+    and interferon-stimulated genes were not tested, and that only a model antigen was used.'
+  rests_on: text
+  locator:
+    section: Results
+    quote: These findings imply that the early elimination of Adv-infected cells by NK cells reduces Ag gene expression in
+      the lungs, thereby suppressing Ag-specific antibody production in the BALF following i.n.

@@ -1,0 +1,133 @@
+schema_version: "0.4"
+paper_id: PMC13186022
+models:
+- model_id: m_ifnar1_ko
+  taxon: "NCBITaxon:10090"
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000022967
+      label: Ifnar1
+  delivery:
+    mode: germline
+  models_disease: []
+contexts:
+- context_id: ctx_lung_ifnar1
+  taxon: "NCBITaxon:10090"
+  model_id: m_ifnar1_ko
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0002048"
+    label: lung
+  cell_type: []
+  model_system: animal_in_vivo
+  strain_or_population: "C57BL/6J background, Ifnar1-deficient and wild-type littermate controls"
+  sex: female
+  age_or_stage: "6 to 8 weeks old"
+  disease_state: null
+- context_id: ctx_lung_wt
+  taxon: "NCBITaxon:10090"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0002048"
+    label: lung
+  cell_type: []
+  model_system: animal_in_vivo
+  strain_or_population: "C57BL/6J"
+  sex: female
+  age_or_stage: "6 to 8 weeks old"
+  disease_state: null
+experiments:
+- experiment_id: PMC13186022.e01
+  locator: "Figures 1A-1C"
+  assay: "OBI:0000661"
+  design: controlled_laboratory_experiment
+  context_id: ctx_lung_ifnar1
+  reported_n: 17
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: "PBS n = 11, wild-type plus Adv n = 16, Ifnar1-deficient plus Adv n = 17"
+- experiment_id: PMC13186022.e02
+  locator: "Figure 1D"
+  assay: "UNRESOLVED:RT-qPCR of lung transgene mRNA"
+  design: controlled_laboratory_experiment
+  context_id: ctx_lung_ifnar1
+  reported_n: 9
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: "wild-type n = 9, Ifnar1-deficient n = 7"
+- experiment_id: PMC13186022.e03
+  locator: "Figure 1E"
+  assay: "UNRESOLVED:beta-galactosidase activity assay of lung lysate"
+  design: controlled_laboratory_experiment
+  context_id: ctx_lung_ifnar1
+  reported_n: 9
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: "PBS n = 3, wild-type plus Adv n = 9, Ifnar1-deficient plus Adv n = 7"
+- experiment_id: PMC13186022.e04
+  locator: "Figures 2A and 2B"
+  assay: "OBI:0000916"
+  design: controlled_laboratory_experiment
+  context_id: ctx_lung_ifnar1
+  reported_n: 6
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: "PBS n = 3, Adv n = 6"
+- experiment_id: PMC13186022.e05
+  locator: "Figures 3A and 3B"
+  assay: "UNRESOLVED:RT-qPCR of lung chemokine and NK cell effector genes"
+  design: controlled_laboratory_experiment
+  context_id: ctx_lung_ifnar1
+  reported_n: 6
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: "PBS n = 3, Adv n = 6"
+- experiment_id: PMC13186022.e06
+  locator: "Figures 4A-4C"
+  assay: "OBI:0000661"
+  design: controlled_laboratory_experiment
+  context_id: ctx_lung_wt
+  reported_n: 9
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-NK1.1 antibody
+      description: clone PK136 given intraperitoneally to deplete NK cells, against an IgG2a isotype control
+    dose:
+      value: 100
+      unit: ug per mouse
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: "PBS n = 3, Adv n = 9"
+- experiment_id: PMC13186022.e07
+  locator: "Figures 4D and 4E"
+  assay: "UNRESOLVED:RT-qPCR and beta-galactosidase activity assay of lung"
+  design: controlled_laboratory_experiment
+  context_id: ctx_lung_wt
+  reported_n: 8
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-NK1.1 antibody
+      description: clone PK136 given intraperitoneally to deplete NK cells, against an IgG2a isotype control
+    dose:
+      value: 100
+      unit: ug per mouse
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: "isotype n = 8, anti-NK1.1 n = 8 for mRNA; PBS n = 3, Adv n = 8 for activity"
