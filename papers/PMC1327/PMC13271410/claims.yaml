@@ -1,0 +1,532 @@
+schema_version: '0.4'
+paper_id: PMC13271410
+claims:
+- claim_id: PMC13271410.c01
+  subject:
+    kind: measured_outcome
+    label: activated ISG-high NK cell frequency
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0100371
+    label: acute hepatitis C virus infection
+  direction: increase
+  context_id: ctx_acute
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls, n = 4
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13271410.e02
+  notes: Subclustering of the NK compartment gave a fourth cluster beside the three described human subsets NK1 to NK3; the UMAP density plots place it mainly in acute HCV. Only 4 patients and 4 controls were sequenced and no test statistic is given for the cluster frequency itself.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Figure 1F, Figure 1H
+    quote: Moreover, these activated NK cells were enriched in patients with acute HCV compared to healthy controls (Figure 1F and 1H).
+- claim_id: PMC13271410.c02
+  subject:
+    kind: gene_set
+    label: interferon-stimulated and activation transcripts of the activated NK cluster
+    defined_as: IFIT2, IFIT3 and ISG15 together with the functional transcripts CCL3, CCL4 and TNF
+  predicate: differs_between
+  object:
+    kind: other
+    label: the activated NK cell cluster
+    description: the fourth NK cell cluster found in the single-cell data beside NK1, NK2 and NK3
+  direction: increase
+  context_id: ctx_acute
+  comparison:
+    type: multi_level
+    comparator:
+      label: the NK1, NK2 and NK3 clusters
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13271410.e02
+  notes: Cluster-defining expression shown as feature overlays and a top-5 gene and protein dot plot.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Figure 1F, Figure 1G
+    quote: This additional cluster consisted of NK cells displaying a ISG and activation signature, as indicated by high expression of the transcripts IFIT2, IFIT3, and ISG15 as well as elevated functional markers such as CCL3, CCL4, and TNF (Figure 1F and 1G).
+- claim_id: PMC13271410.c03
+  subject:
+    kind: gene
+    id: ENSG00000119922
+    label: IFIT2
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0100371
+    label: acute hepatitis C virus infection
+  direction: increase
+  context_id: ctx_acute
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls, n = 4
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13271410.e02
+  reported_stats:
+    p_adjust_at_most: 0.05
+  notes: Differential expression within each of the NK1, NK2 and NK3 subsets separately, with genes called at FDR below 0.05 and average log2 fold change above 0.2 in the volcano plots.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Figure 1I
+    quote: However, when comparing each NK cell subset separately to healthy controls, an upregulation of ISGs, such as IFIT2, was observed in the NK1, 2, and 3 subsets (Figure 1I).
+- claim_id: PMC13271410.c04
+  subject:
+    kind: measured_outcome
+    label: frequencies of the major peripheral immune cell types
+  predicate: not_associated_with
+  object:
+    kind: disease
+    id: MONDO:0100371
+    label: acute hepatitis C virus infection
+  direction: 'null'
+  context_id: ctx_acute
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls, n = 4
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13271410.e01
+  notes: Stated as no difference in immune cell frequencies between acute HCV and healthy controls in the single-cell data; no test statistic is reported.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Figure 1D
+    quote: No differences in regard to immune cell frequencies were observed (Figure 1D).
+- claim_id: PMC13271410.c05
+  subject:
+    kind: measured_outcome
+    label: frequency of CD56-bright NK cells
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0100371
+    label: acute hepatitis C virus infection
+  direction: increase
+  context_id: ctx_acute
+  comparison:
+    type: multi_level
+    comparator:
+      label: healthy controls, n = 13, and patients with chronic HCV, n = 12
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13271410.e03
+  notes: Flow cytometry in 15 patients with acute HCV; activation level was raised in parallel, and the dimensionality reduction of the same data shows enrichment of CD56-bright and granzyme-B-high cells in acute HCV.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Figure 2A, Figure 2B, Figure 2C
+    quote: Looking at frequency and phenotype of NK cell subsets, a shift toward more frequent CD56bright NK cells and an elevated activation level could be observed in acute HCV compared to healthy controls and chronic HCV (Figure 2A-C, Supplementary Figure 2A-D).
+- claim_id: PMC13271410.c06
+  subject:
+    kind: rna
+    id: ENSG00000203747
+    label: FCGR3A
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0100371
+    label: acute hepatitis C virus infection
+  direction: decrease
+  context_id: ctx_acute
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13271410.e04
+  reported_stats:
+    p_adjust_at_most: 0.0001
+  notes: Wilcoxon test with Bonferroni correction on CITE-seq data. The authors note these differences were clearer at the cell level than at the patient level.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Figure 2D
+    quote: In line with the flow cytometric findings, we identified reduced transcript expression of FCGR3A (CD16) and elevated GZMB as well as elevated CD38 on protein level (Figure 2D).
+- claim_id: PMC13271410.c07
+  subject:
+    kind: rna
+    id: ENSG00000100453
+    label: GZMB
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0100371
+    label: acute hepatitis C virus infection
+  direction: increase
+  context_id: ctx_acute
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13271410.e04
+  reported_stats:
+    p_adjust_at_most: 0.0001
+  notes: Same CITE-seq comparison, which also found CD38 raised at the protein level.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Figure 2D
+    quote: In line with the flow cytometric findings, we identified reduced transcript expression of FCGR3A (CD16) and elevated GZMB as well as elevated CD38 on protein level (Figure 2D).
+- claim_id: PMC13271410.c08
+  subject:
+    kind: measured_outcome
+    label: degranulation and CCL4 production by CD56-bright NK cells
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0100371
+    label: acute hepatitis C virus infection
+  direction: increase
+  context_id: ctx_acute
+  comparison:
+    type: multi_level
+    comparator:
+      label: healthy controls, n = 13, and patients with chronic HCV, n = 12
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13271410.e05
+  reported_stats:
+    p_at_most: 0.05
+  notes: Measured as CD107a and MIP-1 beta after interleukin 12 and interleukin 18 stimulation and after K562 stimulation, by Kruskal-Wallis with Dunn's test. The effect was confined to CD56-bright cells, with no significant change in CD56-dim NK cells.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Figure 2F, Figure 2G, Figure 2H
+    quote: In line with the results from profiling the NK cell phenotype, we identified elevated degranulation and CCL4 (MIP-1β) production in response to cytokine stimulation and upon K562 stimulation in acute HCV (Figure 2F-H, Supplementary Figure 3F and 3G).
+- claim_id: PMC13271410.c09
+  subject:
+    kind: other
+    label: the NK1 cell state
+    description: the NK1 subset of the published three-subset human NK cell classification, from which the trajectory starts
+  predicate: precedes
+  object:
+    kind: other
+    label: the activated NK cell cluster
+    description: the ISG-high activated NK cell cluster at the end of the pseudotime trajectory
+  direction: present
+  context_id: ctx_acute
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - PMC13271410.e06
+  notes: Slingshot pseudotime, with IFIT3 rising along the trajectory, and gene set scores placing the activated cluster closest to NK1. This is a computational ordering of cells, not a tracked transition.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Figure 3A, Figure 3B, Figure 3C
+    quote: Along similar lines, the pseudotime trajectory also indicated a pathway from NK1 cells to the activated NK cells that was paralleled by increasing expression levels of IFIT3 (Figure 3B).
+- claim_id: PMC13271410.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: interleukin 12
+      description: recombinant interleukin 12 added to enriched NK cells for 5 days
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000172215
+    label: CXCR6
+  direction: increase
+  context_id: ctx_nk_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13271410.e07
+  reported_stats:
+    p_at_most: 0.05
+  notes: Analysis of variance against the untreated condition after 5 days of culture; interleukin 12 was the main driver of CXCR6 among the cytokines tested.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Figure 3D, Figure 3E
+    quote: A main driver for the elevated expression of CXCR6 was IL-12 (Figure 3D and 3E).
+- claim_id: PMC13271410.c11
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: interleukin 12
+      description: recombinant interleukin 12 added to enriched NK cells for 5 days
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000004468
+    label: CD38
+  direction: increase
+  context_id: ctx_nk_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: type I interferon
+        description: type I interferon added to the same 5-day NK cell culture
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13271410.e07
+  reported_stats:
+    p_at_most: 0.05
+  notes: Interleukin 12 on its own had only a minor effect on CD38; the combination of type I interferon and interleukin 12 significantly raised both CD38 and CXCR6.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Figure 3D, Figure 3E, Figure 3F
+    quote: However, while IL-12 alone had a minor impact on CD38 expression, combined stimulation with type I IFN and IL-12 led to a significant upregulation of CD38 and CXCR6 (Figure 3D-F, Supplementary Figure 4D and 4E).
+- claim_id: PMC13271410.c12
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: type I interferon
+      description: type I interferon alone added to enriched NK cells for 5 days
+  predicate: no_effect_on
+  object:
+    kind: protein
+    id: ENSG00000172215
+    label: CXCR6
+  direction: 'null'
+  context_id: ctx_nk_culture
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC13271410.e07
+  notes: The authors describe type I interferon alone as giving only slight alterations, in contrast to interleukin 12 and to the interferon plus interleukin 12 combination; no significance marker is placed on the interferon-alone condition.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Figure 3D, Figure 3E
+    quote: Of interest, type I IFN treatment alone only led to slight alterations (Figure 3D and 3E, Supplementary Figure 4D).
+- claim_id: PMC13271410.c13
+  subject:
+    kind: gene_set
+    label: NK cell activation transcripts
+    defined_as: PRF1, IFIT2 and NFKBIZ, with the NK cell-mediated cytotoxicity pathway downstream of them
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0100371
+    label: acute hepatitis C virus infection
+  direction: increase
+  context_id: ctx_acute
+  comparison:
+    type: two_group
+    comparator:
+      label: the same patients after antiviral-mediated viral clearance
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13271410.e08
+  reported_stats:
+    p_adjust_at_most: 0.05
+  notes: Longitudinal single-cell data with non-significant fold changes set to zero at adjusted p above 0.05; the shift was seen across most NK cell subsets, and the proportion of NK2 and activated NK cells fell in favour of NK1 after clearance.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Figure 4A, Figure 4B, Figure 4C
+    quote: In detail, transcripts related to NK cell activation (PRF1, IFIT2, NFKBIZ) as well as pathways downstream from those (NK cell-mediated cytotoxicity) were found to be elevated during acute infection compared to resolved infection (Figure 4A and 4B).
+- claim_id: PMC13271410.c14
+  subject:
+    kind: measured_outcome
+    label: frequency of CD56-bright NK cells
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0100371
+    label: acute hepatitis C virus infection
+  direction: increase
+  context_id: ctx_acute
+  comparison:
+    type: two_group
+    comparator:
+      label: the same patients after antiviral-mediated viral clearance
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13271410.e09
+  reported_stats:
+    p_at_most: 0.05
+  notes: Flow cytometry at four timepoints in 15, 15, 15 and 14 patients, by mixed-effects analysis with Holm-Sidak correction; CD56-dim frequencies rose as CD56-bright frequencies fell, and the PhenoGraph clusters enriched at the acute timepoint were CD56-bright and CD38-high Ki-67-positive.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Figure 4D, Figure 4E, Figure 4F, Figure 4H, Figure 4I, Figure 4J
+    quote: These findings could also be recapitulated in flow cytometric analysis, as indicated by an increase in frequency of CD56dim NK cells after clearance and a parallel reduction of CD56bright NK cell frequencies (Figure 4D-F, Supplementary Figure 5A).
+- claim_id: PMC13271410.c15
+  subject:
+    kind: gene_set
+    label: persistently activated NK cell transcript module 3
+    defined_as: module 3 of the differential expression analysis, marked by CD69 and IFIT2 and enriched for TNF signalling via NFKB
+  predicate: differs_between
+  object:
+    kind: other
+    label: NK1 to NK3 subsets during acute HCV and after clearance
+    description: the three major NK cell subsets sampled at the acute timepoint and again after antiviral-mediated clearance
+  direction: increase
+  context_id: ctx_acute
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13271410.e10
+  reported_stats:
+    p_adjust_at_most: 0.05
+  notes: The activation module 7, including IFIT3, GZMB and NFKBIA, normalised between the acute and cleared timepoints, whereas module 3 stayed raised at both; FCGR3A and PRF1 remained lower after clearance with negative enrichment for NK cell-mediated immunity.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Figure 5A, Figure 5B
+    quote: In detail, module 3 marked by elevated expression of activation-related transcripts such as CD69 and IFIT2 and positive enrichment for the pathway "TNF signaling via NFKB" was found in NK1-NK3 both during acute infection and at after clearance (Figure 5A and 5B).
+- claim_id: PMC13271410.c16
+  subject:
+    kind: protein
+    id: ENSG00000189430
+    label: NCR1
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients after clearance of acute HCV
+    description: the acute HCV cohort sampled after antiviral-mediated viral clearance, n = 14 in the flow cytometry analysis
+  direction: decrease
+  context_id: ctx_acute
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls, n = 13
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13271410.e10
+  - PMC13271410.e11
+  notes: Reduced NKp46 was seen on both transcript and protein level after clearance of acute infection and was not found in the chronic HCV cohort; the authors present it as a residual imprint of the acute infection.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Figure 5A, Figure 5C
+    quote: Last, after acute infection clearance, certain changes remained in comparison to healthy controls that were not detected in chronic HCV-for example, reduced expression of NKp46 found both on the transcript (NCR1) and protein level (Figure 5A and 5C).
+- claim_id: PMC13271410.c17
+  subject:
+    kind: protein
+    id: ENSG00000004468
+    label: CD38
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients after clearance of chronic HCV
+    description: the chronic HCV cohort sampled 24 weeks after treatment, n = 12
+  direction: increase
+  context_id: ctx_chronic
+  comparison:
+    type: two_group
+    comparator:
+      label: patients after clearance of acute HCV, n = 14
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13271410.e11
+  reported_stats:
+    p_at_most: 0.05
+  notes: Mann-Whitney comparison of the two cohorts after clearance, against healthy controls as the reference; CD38 stayed high after chronic infection while it fell significantly after acute infection, and NKp30 and NKp46 were likewise high in the cleared chronic group.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Figure 5C, Figure 5D, Figure 5E, Figure 5F
+    quote: Of interest, in comparison to healthy controls, chronic infection was marked by persistently elevated expression of CD38 after viral clearance in contrast to the significant decrease observed after clearance of acute HCV infection (Figure 5C-E, Supplementary Figure 6F).
+- claim_id: PMC13271410.c18
+  subject:
+    kind: other
+    label: interleukin 12 together with type I interferon
+    description: the cytokine pair the authors propose as the driver of NK cell activation in acute hepatitis C
+  predicate: associated_with
+  object:
+    kind: measured_outcome
+    label: rise of the activated NK cell subset in acute hepatitis C
+  direction: not_stated
+  context_id: ctx_acute
+  claim_type: interpretation
+  asserted_strength: associational
+  author_certainty: speculated
+  backed_by:
+  - PMC13271410.e02
+  - PMC13271410.e07
+  supported_by_claims:
+  - PMC13271410.c01
+  - PMC13271410.c10
+  - PMC13271410.c11
+  significance: not_tested
+  notes: The authors state this as a hypothesis, resting on the in vitro induction of CD38 and CXCR6 by interleukin 12 with type I interferon and on published reports that both cytokines are raised in acute HCV.
+  rests_on: text
+  locator:
+    section: DISCUSSION
+    quote: As these cytokines have been shown to be elevated in acute HCV [19], we hypothesize that IL-12 and type I IFNs are the key drivers for NK cell activation in acute HCV and in that way induce a subset of activated NK cells with elevated functionality and a possible liver homing capability.
