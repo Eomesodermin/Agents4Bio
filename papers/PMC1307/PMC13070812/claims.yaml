@@ -1,0 +1,473 @@
+schema_version: '0.4'
+paper_id: PMC13070812
+claims:
+- claim_id: PMC13070812.c01
+  subject:
+    kind: measured_outcome
+    label: lymphocyte percentage in blood over hospitalisation
+  predicate: differs_between
+  object:
+    kind: other
+    label: neonates with congenital tuberculosis
+    description: nine neonates with confirmed congenital tuberculosis from four neonatal intensive care units
+  direction: decrease
+  context_id: ctx_ctb_clinical
+  comparison:
+    type: two_group
+    comparator:
+      label: paired healthy control neonates
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13070812.e01
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: time by group interaction beta -0.849
+  notes: 'A longitudinal model: the effect is an interaction between time and group, so it describes a downward trajectory
+    in congenital tuberculosis rather than a single-timepoint difference. Nine cases against nine paired controls.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1D
+    quote: Significant time × group interactions were detected for L% (β=-0.849, P<0.001), platelet count (PLT; β=-6.570,
+      P = 0.002), monocyte percentage (MN%; β=-0.190, P = 0.001), CRP (β=2.886, P<0.001), and N% (β=1.067, P<0.001), demonstrating
+      distinct temporal trajectories between CTB and pHC neonates.
+- claim_id: PMC13070812.c02
+  subject:
+    kind: measured_outcome
+    label: C-reactive protein concentration over hospitalisation
+  predicate: differs_between
+  object:
+    kind: other
+    label: neonates with congenital tuberculosis
+    description: nine neonates with confirmed congenital tuberculosis from four neonatal intensive care units
+  direction: increase
+  context_id: ctx_ctb_clinical
+  comparison:
+    type: two_group
+    comparator:
+      label: paired healthy control neonates
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13070812.e01
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: time by group interaction beta 2.886
+  notes: Rose before symptoms worsened, alongside the neutrophil percentage (beta 1.067).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1D
+    quote: Significant time × group interactions were detected for L% (β=-0.849, P<0.001), platelet count (PLT; β=-6.570,
+      P = 0.002), monocyte percentage (MN%; β=-0.190, P = 0.001), CRP (β=2.886, P<0.001), and N% (β=1.067, P<0.001), demonstrating
+      distinct temporal trajectories between CTB and pHC neonates.
+- claim_id: PMC13070812.c03
+  subject:
+    kind: measured_outcome
+    label: platelet count over hospitalisation
+  predicate: differs_between
+  object:
+    kind: other
+    label: neonates with congenital tuberculosis
+    description: nine neonates with confirmed congenital tuberculosis from four neonatal intensive care units
+  direction: decrease
+  context_id: ctx_ctb_clinical
+  comparison:
+    type: two_group
+    comparator:
+      label: paired healthy control neonates
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13070812.e01
+  reported_stats:
+    p_value: 0.002
+  magnitude: time by group interaction beta -6.570
+  notes: Monocyte percentage moved the same way (beta -0.190, P = 0.001).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1D
+    quote: Significant time × group interactions were detected for L% (β=-0.849, P<0.001), platelet count (PLT; β=-6.570,
+      P = 0.002), monocyte percentage (MN%; β=-0.190, P = 0.001), CRP (β=2.886, P<0.001), and N% (β=1.067, P<0.001), demonstrating
+      distinct temporal trajectories between CTB and pHC neonates.
+- claim_id: PMC13070812.c04
+  subject:
+    kind: measured_outcome
+    label: white blood cell count over hospitalisation
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: neonates with congenital tuberculosis
+    description: nine neonates with confirmed congenital tuberculosis from four neonatal intensive care units
+  direction: 'null'
+  context_id: ctx_ctb_clinical
+  comparison:
+    type: two_group
+    comparator:
+      label: paired healthy control neonates
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13070812.e01
+  reported_stats:
+    p_value: 0.333
+  magnitude: time by group interaction beta 0.0743
+  notes: The one blood-count measure with no group difference in trajectory.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1D
+    quote: No significant time × group interaction was found for WBC (β=0.0743, P = 0.333).
+- claim_id: PMC13070812.c05
+  subject:
+    kind: measured_outcome
+    label: FoxP3+ regulatory T cell frequency
+  predicate: differs_between
+  object:
+    kind: other
+    label: neonates with congenital tuberculosis
+    description: nine neonates with confirmed congenital tuberculosis from four neonatal intensive care units
+  direction: decrease
+  context_id: ctx_ctb_clinical
+  comparison:
+    type: two_group
+    comparator:
+      label: paired healthy control neonates
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13070812.e02
+  reported_stats:
+    p_value: 0.016
+  magnitude: 2.06 percent against 9.39 percent
+  notes: Flow cytometry on only three patients with congenital tuberculosis (one contributing two timepoints) and five controls,
+    which the authors state openly.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: We found the total T, B, and natural killer (NK) cell frequencies were comparable between the two groups, but the
+      FoxP3+ regulatory T cell (Treg) frequency in CTB neonates (2.06%) was lower than that in pHC neonates (9.39%; p = 0.016)
+      (Figure 1E).
+- claim_id: PMC13070812.c06
+  subject:
+    kind: measured_outcome
+    label: natural killer cell frequency among lymphocytes
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: neonates with congenital tuberculosis
+    description: nine neonates with confirmed congenital tuberculosis from four neonatal intensive care units
+  direction: 'null'
+  context_id: ctx_ctb_clinical
+  comparison:
+    type: two_group
+    comparator:
+      label: paired healthy control neonates
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13070812.e02
+  notes: Total T, B and NK frequencies were all comparable by flow cytometry; only the Treg frequency differed. No p value
+    is given for the NK comparison. The later single-cell reduction of cytotoxic NK cells is therefore a within-NK subset
+    observation, not a change in total NK frequency.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: We found the total T, B, and natural killer (NK) cell frequencies were comparable between the two groups, but the
+      FoxP3+ regulatory T cell (Treg) frequency in CTB neonates (2.06%) was lower than that in pHC neonates (9.39%; p = 0.016)
+      (Figure 1E).
+- claim_id: PMC13070812.c07
+  subject:
+    kind: measured_outcome
+    label: natural killer cell effector function pathway activity
+  predicate: differs_between
+  object:
+    kind: other
+    label: neonates with congenital tuberculosis
+    description: nine neonates with confirmed congenital tuberculosis from four neonatal intensive care units
+  direction: decrease
+  context_id: ctx_ctb_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: paired healthy control neonates
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13070812.e03
+  notes: 'Gene set enrichment analysis of the single-cell profiles; T cell effector functions moved the same way. No enrichment
+    score or q value is given in the text. Single-cell data from one neonate with congenital tuberculosis, one paired healthy
+    control neonate and one adult tuberculosis patient: one biological replicate per group, which the authors describe as
+    a pilot, hypothesis-generating comparison.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2F
+    quote: By contrast, NK and T cell effector functions appeared globally repressed in the CTB infant (Figure 2F; Supplementary
+      Figures 3A-C, Supplementary Table 9).
+- claim_id: PMC13070812.c08
+  subject:
+    kind: measured_outcome
+    label: MHC class II gene expression in myeloid cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: the neonate with congenital tuberculosis
+    description: the single congenital tuberculosis infant whose PBMCs were sequenced
+  direction: decrease
+  context_id: ctx_ctb_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: the adult tuberculosis patient
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13070812.e04
+  notes: 'The authors read this as weaker co-stimulation for T and B cell activation. Single-cell data from one neonate with
+    congenital tuberculosis, one paired healthy control neonate and one adult tuberculosis patient: one biological replicate
+    per group, which the authors describe as a pilot, hypothesis-generating comparison.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2G
+    quote: We found that in myeloid cells, less expression of MHC II genes was observed in CTB compared with that in ATB,
+      which indicated that although TB infection could induce myeloid cell activity in the early stage of infection, compared
+      with adults, these activated cells showed decreased up regulation of co-stimulatory molecules (MHC II) that were necessary
+      for activation of T and B lymphocytes.
+- claim_id: PMC13070812.c09
+  subject:
+    kind: measured_outcome
+    label: proportion of cytotoxic CD8+ T cells among T cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: the neonate with congenital tuberculosis
+    description: the single congenital tuberculosis infant whose PBMCs were sequenced
+  direction: decrease
+  context_id: ctx_ctb_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: the paired healthy control neonate
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: speculated
+  backed_by:
+  - PMC13070812.e05
+  notes: 'Lower than in both the control neonate and the adult tuberculosis patient. A proportion read from one sample per
+    group with no test, which the authors call a limited comparison and a hypothetical defect. Single-cell data from one neonate
+    with congenital tuberculosis, one paired healthy control neonate and one adult tuberculosis patient: one biological replicate
+    per group, which the authors describe as a pilot, hypothesis-generating comparison.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3E
+    quote: In this limited comparison, the proportion of cytotoxic CD8+ T cells was lower in the CTB infant than in the pHC
+      and ATB individual (Figure 3E), which may suggest a hypothetical defect in controlling mycobacterial replication.
+- claim_id: PMC13070812.c10
+  subject:
+    kind: measured_outcome
+    label: proportion of regulatory T cells among T cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: the neonate with congenital tuberculosis
+    description: the single congenital tuberculosis infant whose PBMCs were sequenced
+  direction: decrease
+  context_id: ctx_ctb_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: the paired healthy control neonate
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: speculated
+  backed_by:
+  - PMC13070812.e05
+  notes: 'Directionally consistent with the flow cytometry Treg result in the larger clinical cohort, which is the stronger
+    evidence for that finding. Single-cell data from one neonate with congenital tuberculosis, one paired healthy control
+    neonate and one adult tuberculosis patient: one biological replicate per group, which the authors describe as a pilot,
+    hypothesis-generating comparison.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3E
+    quote: The frequency of Tregs appeared lower in the CTB and ATB samples than in the pHC sample (Figure 3E).
+- claim_id: PMC13070812.c11
+  subject:
+    kind: measured_outcome
+    label: proportion of exhausted CD8+ T cells among T cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: the neonate with congenital tuberculosis
+    description: the single congenital tuberculosis infant whose PBMCs were sequenced
+  direction: increase
+  context_id: ctx_ctb_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: the paired healthy control neonate
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: speculated
+  backed_by:
+  - PMC13070812.e05
+  notes: 'Higher in both the congenital and the adult tuberculosis sample. Single-cell data from one neonate with congenital
+    tuberculosis, one paired healthy control neonate and one adult tuberculosis patient: one biological replicate per group,
+    which the authors describe as a pilot, hypothesis-generating comparison.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3E
+    quote: We identified more exhausted T cells in patients with both CTB and ATB, which may indicate a dysfunctional state
+      of T cells during TB infection (Figure 3E).
+- claim_id: PMC13070812.c12
+  subject:
+    kind: measured_outcome
+    label: antigen processing and presentation pathway activity in myeloid cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: the neonate with congenital tuberculosis
+    description: the single congenital tuberculosis infant whose PBMCs were sequenced
+  direction: decrease
+  context_id: ctx_ctb_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: the adult tuberculosis patient
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13070812.e06
+  notes: 'Set against myeloid cells that were otherwise more activated than in the control neonate, which is the paper''s
+    innate-activation-with-impaired-priming reading. Single-cell data from one neonate with congenital tuberculosis, one paired
+    healthy control neonate and one adult tuberculosis patient: one biological replicate per group, which the authors describe
+    as a pilot, hypothesis-generating comparison.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4E
+    quote: However, compared with ATB, the pathway of antigen processing and presentation was much weaker (Figure 4E; Supplementary
+      Figures 3C, Supplementary Table 13).
+- claim_id: PMC13070812.c13
+  subject:
+    kind: measured_outcome
+    label: distribution of myeloid cell subsets
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: the neonate with congenital tuberculosis
+    description: the single congenital tuberculosis infant whose PBMCs were sequenced
+  direction: 'null'
+  context_id: ctx_ctb_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: the paired healthy control neonate
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: speculated
+  backed_by:
+  - PMC13070812.e06
+  notes: 'Described as appearing similar, with no test. Single-cell data from one neonate with congenital tuberculosis, one
+    paired healthy control neonate and one adult tuberculosis patient: one biological replicate per group, which the authors
+    describe as a pilot, hypothesis-generating comparison.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: The overall distribution of myeloid cell subsets appeared similar between the single CTB and pHC infants (Figure
+      4C).
+- claim_id: PMC13070812.c14
+  subject:
+    kind: measured_outcome
+    label: proportion of cytotoxic NK cells among NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: the neonate with congenital tuberculosis
+    description: the single congenital tuberculosis infant whose PBMCs were sequenced
+  direction: decrease
+  context_id: ctx_ctb_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: the paired healthy control neonate
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: speculated
+  backed_by:
+  - PMC13070812.e07
+  notes: 'Lower than in both the control neonate and the adult tuberculosis patient. This is the paper''s headline NK finding
+    and it rests on one infant with 3,211 NK cells in total across all three donors, with no statistical test; the flow cytometry
+    in the larger cohort found total NK frequency unchanged. Single-cell data from one neonate with congenital tuberculosis,
+    one paired healthy control neonate and one adult tuberculosis patient: one biological replicate per group, which the authors
+    describe as a pilot, hypothesis-generating comparison.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5C
+    quote: In this exploratory single-replicate comparison, the frequency of cytotoxic NK cells was lower in the CTB infant
+      than in the pHC and ATB individual (Figure 5C).
+- claim_id: PMC13070812.c15
+  subject:
+    kind: measured_outcome
+    label: interferon gamma response pathway activity
+  predicate: differs_between
+  object:
+    kind: other
+    label: cytotoxic NK cells
+    description: the cytotoxic NK subset defined by high GZMB and GNLY expression in the single-cell data
+  direction: increase
+  context_id: ctx_ctb_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: memory-like NK cells
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13070812.e07
+  notes: Gene set variation analysis between NK subsets pooled across the three donors, used by the authors to justify calling
+    the subset cytotoxic; immune effector pathways moved the same way.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5D
+    quote: Cytotoxic NK cells displayed strong IFN−γ response and immune effector pathway activation (Figure 5D).
