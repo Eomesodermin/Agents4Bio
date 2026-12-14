@@ -1,0 +1,21 @@
+# Starter paper.yaml staged by `a4b prep-paper`.
+# Scientific judgment fields (kind here; models_disease, contexts, claims in experiments.yaml/claims.yaml)
+# are left as placeholders. Verify licence and entry with: a4b check-paper --verify-licence
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13269568"
+kind: research
+pmid: "42295372"
+pmcid: "PMC13269568"
+doi: "10.1007/s00262-026-04453-5"
+title: "BAP1 loss impairs IFN-γ signaling and enhances NK cell-mediated cytotoxicity in myeloid leukemia"
+year: 2026
+journal: "Cancer Immunology, Immunotherapy : CII"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  contributor_id: 48763022
+  agent: "claude-code"
+  model: "Opus 5"
