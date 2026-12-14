@@ -1,0 +1,279 @@
+schema_version: '0.4'
+paper_id: PMC13577665
+claims:
+- claim_id: PMC13577665.c01
+  subject:
+    kind: measured_outcome
+    label: percentage of CD27+ NK cells in single-cell-derived NK clones
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: size of single-cell-derived NK clones at day 8 after infection
+  direction: decrease
+  context_id: ctx_clone
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13577665.e01
+  notes: Reanalysis of published single-cell adoptive transfer data from Flommersfeld et al. 2021.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 1b
+    quote: The larger size NK cell clones contained a greater proportion of the CD27- NK cells and thus produced a negative correlation between the clone size and the percentage of CD27+ NK cells in individual clones (Figure 1b).
+- claim_id: PMC13577665.c02
+  subject:
+    kind: measured_outcome
+    label: model-estimated proliferation rate
+  predicate: differs_between
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: CD27-Ly6C- intermediate NK cells
+  direction: increase
+  context_id: ctx_clone
+  comparison:
+    type: two_group
+    comparator:
+      label: CD27+Ly6C- immature NK cells
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13577665.e02
+  notes: Best-fit birth rate 1.613 per day (bootstrap interval 1.561-1.996) against 1.064 per day (1.051-1.215) for CD27+ cells. The fit was constrained so that CD27+ progeny outgrow CD27- progeny overall.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2c, Table 1
+    quote: However, the best fit parameters indicate that the first CD27- subset has a high proliferation rate, and the final CD27- subset has a high death rate.
+- claim_id: PMC13577665.c03
+  subject:
+    kind: measured_outcome
+    label: model-estimated death rate
+  predicate: differs_between
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: CD27-Ly6C+ terminally mature NK cells
+  direction: increase
+  context_id: ctx_clone
+  comparison:
+    type: two_group
+    comparator:
+      label: CD27-Ly6C- intermediate NK cells
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13577665.e02
+  notes: Best-fit death rate 1.370 per day (bootstrap interval 1.330-2.000) against 0.285 per day (0.261-0.433) for the intermediate stage.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2c, Table 1
+    quote: Our model shows that similar activity may be observed during the expansion phase as well, as we show higher death of Ly6C+ cells and a unidirectional maturation from Ly6C- → Ly6C+ cells.
+- claim_id: PMC13577665.c04
+  subject:
+    kind: measured_outcome
+    label: model-estimated net growth rate of Ly49H+ NK cells
+  predicate: differs_between
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: mature CD27- NK cells
+  direction: decrease
+  context_id: ctx_homeo
+  comparison:
+    type: two_group
+    comparator:
+      label: immature CD27+ NK cells
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13577665.e03
+  notes: -0.120 per day (-0.152 to -0.091) for CD27- against 0.097 per day (0.064-0.135) for CD27+ cells, in uninfected mice.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3a, Table 2
+    quote: The estimated rates for Ly49H+ cells (Table 2, Figure 3a) show that a CD27+ cell population would double every 6.9 days if there were no differentiation, whereas CD27- cells have a negative growth rate with a half-life of 5.6 days.
+- claim_id: PMC13577665.c05
+  subject:
+    kind: measured_outcome
+    label: daily replenishment of the NK cell pool from bone marrow
+  predicate: differs_between
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: Ly49H- NK cells
+  direction: increase
+  context_id: ctx_homeo
+  comparison:
+    type: two_group
+    comparator:
+      label: Ly49H+ NK cells
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13577665.e03
+  notes: 2.412% per day (2.028-2.915) against 1.366% per day (1.117-1.594); estimates from a fitted two-stage model.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3b, Table 2
+    quote: Comparing these rates to those of the Ly49H- NK pool reveals that Ly49H- NK cells are repopulated from bone marrow at almost twice the rate (~2.4%/day).
+- claim_id: PMC13577665.c06
+  subject:
+    kind: measured_outcome
+    label: model-estimated growth rate of Ly49H+ CD27+ NK cells
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:1013495
+    label: mouse cytomegalovirus infection
+  direction: increase
+  context_id: ctx_clone
+  comparison:
+    type: two_group
+    comparator:
+      label: homeostasis in uninfected mice
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13577665.e02
+  - PMC13577665.e03
+  notes: 'Compares fits to two separate published datasets: clones in spleen after adoptive transfer, and blood NK cells in reporter mice.'
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2c, Figure 3a, Table 1, Table 2
+    quote: Ly49H+ CD27+ cells grow ~10× faster in MCMV infection than in homeostatic conditions.
+- claim_id: PMC13577665.c07
+  subject:
+    kind: measured_outcome
+    label: model-estimated growth rate of CD27+Ly6C- NK cells during infection
+  predicate: differs_between
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: endogenous NK cells
+  direction: decrease
+  context_id: ctx_endo
+  comparison:
+    type: two_group
+    comparator:
+      label: adoptively transferred NK cells
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13577665.e04
+  notes: Endogenous fit held the CD27+ to CD27- differentiation rate fixed at 0.126 per day; the unconstrained fit gave unrealistic rates.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3c, Table 3
+    quote: The growth rate of CD27+Ly6C- cells is ~4 × faster for adoptively transferred cells, the growth rate of CD27-Ly6C- cells is 2–3× faster, and the death rate of mature cells is ~1.5× faster.
+- claim_id: PMC13577665.c08
+  subject:
+    kind: measured_outcome
+    label: model-estimated net growth rate of endogenous NK cells
+  predicate: differs_between
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: CD27-Ly6C- intermediate NK cells
+  direction: increase
+  context_id: ctx_endo
+  comparison:
+    type: two_group
+    comparator:
+      label: CD27+Ly6C- and CD27-Ly6C+ NK cells
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13577665.e04
+  notes: 0.537 per day against 0.236 (CD27+Ly6C-) and -0.484 (CD27-Ly6C+); the bootstrap intervals overlap (0.065-0.874 against 0.153-0.350).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3c, Table 3
+    quote: However, the resulting best fit to the endogenous NK cell population does show that the intermediate CD27-/Ly6C- cell population has the fastest growth rate, and the mature CD27-/Ly6C+ cells have a large death rate, confirming the qualitative results from the adoptive transfer experiments.
+- claim_id: PMC13577665.c09
+  subject:
+    kind: measured_outcome
+    label: fraction of dead cells among Ly49H+ NK cells
+  predicate: differs_between
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: mature CD27- NK cells
+  direction: increase
+  context_id: ctx_endo
+  comparison:
+    type: two_group
+    comparator:
+      label: immature CD27+ NK cells
+    time:
+      min: 4
+      max: 7
+      unit: days
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13577665.e05
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+    stars: 3
+  notes: Plotted as percent live cells; the gap is largest at day 4 and small at day 7. Two-way ANOVA.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4b
+    quote: Surprisingly, mature (CD27-) cells indeed had a greater fraction of dead cells than immature (CD27+) cells during expansion (days 4 and 7 post-infection) (Figure 4b).
+- claim_id: PMC13577665.c10
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: CD27+Ly6C- immature NK cells
+  predicate: precedes
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: CD27-Ly6C- intermediate NK cells
+  direction: present
+  context_id: ctx_clone
+  claim_type: interpretation
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - PMC13577665.e02
+  supported_by_claims:
+  - PMC13577665.c02
+  - PMC13577665.c03
+  notes: The order of stages is built into the fitted model and supported by its agreement with clone data.
+  rests_on: text
+  locator:
+    section: Discussion
+    figure_or_table: Figure 5
+    quote: We found Ly49H+ NK cells undergoing antigen-specific expansion follow a maturation scheme from (immature) CD27+Ly6C- → (mature I) CD27-Ly6C- → (mature II) CD27-Ly6C+, characterized by a highly proliferative mature CD27-Ly6C- phenotype and a more mature CD27-Ly6C+phenotype with higher rates of cell death (Figure 5).

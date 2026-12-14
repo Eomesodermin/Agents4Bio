@@ -1,0 +1,105 @@
+schema_version: '0.4'
+paper_id: PMC13577665
+models: []
+contexts:
+- context_id: ctx_clone
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: Ly49H+ NK cells
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not reported
+  disease_state:
+    kind: disease
+    id: MONDO:1013495
+    label: mouse cytomegalovirus infection
+- context_id: ctx_homeo
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: Ly49H+ NK cells
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not reported
+  disease_state: healthy
+  strain_or_population: fluorescent NK cell reporter mice
+- context_id: ctx_endo
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: Ly49H+ NK cells
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: not reported
+  disease_state:
+    kind: disease
+    id: MONDO:1013495
+    label: mouse cytomegalovirus infection
+  strain_or_population: C57BL/6
+experiments:
+- experiment_id: PMC13577665.e01
+  locator: Figure 1b
+  assay: OBI:0000916
+  design: in_silico_reanalysis
+  context_id: ctx_clone
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: source_data_file
+    accession_or_file: https://github.com/jayajitdas/NK-cell-clonal-dynamics
+- experiment_id: PMC13577665.e02
+  locator: Figure 2, Table 1
+  assay: UNRESOLVED:stochastic three-stage population model fitted to clonal burst data
+  design: in_silico_reanalysis
+  context_id: ctx_clone
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: source_data_file
+    accession_or_file: https://github.com/jayajitdas/NK-cell-clonal-dynamics
+- experiment_id: PMC13577665.e03
+  locator: Figure 3a, Figure 3b, Table 2
+  assay: UNRESOLVED:ordinary differential equation model fitted to flow cytometry data
+  design: in_silico_reanalysis
+  context_id: ctx_homeo
+  reported_n: 7-9 mice
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: https://github.com/jayajitdas/NK-cell-clonal-dynamics
+- experiment_id: PMC13577665.e04
+  locator: Figure 3c, Table 3
+  assay: UNRESOLVED:ordinary differential equation model fitted to mass cytometry data
+  design: in_silico_reanalysis
+  context_id: ctx_endo
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: source_data_file
+    accession_or_file: https://github.com/jayajitdas/NK-cell-clonal-dynamics
+- experiment_id: PMC13577665.e05
+  locator: Figure 4b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_endo
+  reported_n: 4-5 mice per timepoint
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: https://github.com/jayajitdas/NK-cell-clonal-dynamics
