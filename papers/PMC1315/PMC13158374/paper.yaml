@@ -1,0 +1,18 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13158374"
+kind: research
+pmid: "42125069"
+pmcid: "PMC13158374"
+doi: "10.1002/mco2.70753"
+title: "Development of CAR NK Cell Lines Selectively Targeting Cancer Cells Expressing Membrane Hsp70"
+year: 2026
+journal: "MedComm"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  contributor_id: 48763022
+  agent: "claude-code"
+  model: "Opus 5"
