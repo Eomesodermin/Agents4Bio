@@ -1,0 +1,122 @@
+schema_version: "0.4"
+paper_id: "PMC12752793"
+models:
+  - model_id: m_meso34_msln
+    taxon: "NCBITaxon:9606"
+    perturbations:
+      - action: overexpression
+        entity: {kind: gene, label: MSLN, id: ENSG00000102854}
+        detail: "Meso34 pleural mesothelioma cells transduced to overexpress human mesothelin"
+    delivery: {mode: in_culture}
+    models_disease: []
+contexts:
+  - context_id: ctx_cellfree
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: []
+    model_system: cell_free
+    sex: not_reported
+    age_or_stage: not_applicable
+    disease_state: null
+  - context_id: ctx_meso
+    taxon: "NCBITaxon:9606"
+    model_id: m_meso34_msln
+    anatomy: []
+    cell_type: []
+    model_system: human_cell_line
+    sex: not_reported
+    age_or_stage: not_applicable
+    cell_line: {kind: cell_line, label: "Meso34 and Meso34-hMSLN pleural mesothelioma cells"}
+    disease_state: {kind: disease, label: "pleural mesothelioma", id: "MONDO:0003308"}
+  - context_id: ctx_nk
+    taxon: "NCBITaxon:9606"
+    model_id: m_meso34_msln
+    anatomy: []
+    cell_type: [{kind: cell_type, id: "CL:0000623", label: natural killer cell}]
+    model_system: human_cell_line
+    sex: not_reported
+    age_or_stage: not_applicable
+    cell_line: {kind: cell_line, label: "NK92CD16h effectors with Meso34-hMSLN targets"}
+    disease_state: {kind: disease, label: "pleural mesothelioma", id: "MONDO:0003308"}
+experiments:
+  - experiment_id: e01
+    locator: "Figures 1B and 1C"
+    assay: "OBI:0000661"
+    design: controlled_laboratory_experiment
+    context_id: ctx_cellfree
+    reported_n: "not reported"
+    reported_unit: not_reported
+    variable: {action: other, entity: {kind: other, label: "successive rounds of ribosome display selection", description: "four rounds of ribosome display on recombinant hMSLN with EDTA or VHH A1 competitive elution"}, delivery: {mode: not_stated}}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: e02
+    locator: "Figures 2B and 2C"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_meso
+    reported_n: 3
+    reported_unit: independent_culture
+    variable: {action: treatment, entity: {kind: other, label: "biotinylated Affitin tetramers", description: "27 candidate anti-hMSLN Affitins tetramerized on fluorescent streptavidin"}, delivery: {mode: in_culture}}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: e03
+    locator: "Figures 3A and 3B"
+    assay: "OBI:0000923"
+    design: controlled_laboratory_experiment
+    context_id: ctx_cellfree
+    reported_n: "not reported"
+    reported_unit: not_reported
+    variable: {action: treatment, entity: {kind: other, label: "N7, N13, N18 and N23 Affitins", description: "purified monomeric Affitins injected over immobilised recombinant hMSLN 302-359"}, delivery: {mode: not_stated}}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: e04
+    locator: "Figure 4"
+    assay: "UNRESOLVED:confocal microscopy of Affitin tetramer staining"
+    design: controlled_laboratory_experiment
+    context_id: ctx_meso
+    reported_n: "not reported"
+    reported_unit: not_reported
+    variable: {action: treatment, entity: {kind: other, label: "N13 and N18 Affitin tetramers", description: "fluorescent tetramers applied to hMSLN+/hMSLN- cocultures under static or flow conditions"}, delivery: {mode: in_culture}}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: e05
+    locator: "Figures 5A and 5B"
+    assay: "OBI:0000923"
+    design: controlled_laboratory_experiment
+    context_id: ctx_cellfree
+    reported_n: "not reported"
+    reported_unit: not_reported
+    variable: {action: other, entity: {kind: other, label: "homodimerization of the N13 Affitin", description: "two N13 Affitins joined by a 20-amino-acid human muscle aldolase linker"}, delivery: {mode: not_stated}}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: e06
+    locator: "Figures 5C and 5D"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_meso
+    reported_n: 3
+    reported_unit: independent_culture
+    variable: {action: other, entity: {kind: other, label: "homodimerization of the N13 Affitin", description: "N13 monomer versus HMA-linked N13 homodimer titrated on Meso34 and Meso34-hMSLN cells"}, delivery: {mode: in_culture}}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: e07
+    locator: "Figure 5E"
+    assay: "UNRESOLVED:confocal microscopy of dimer binding under flow"
+    design: controlled_laboratory_experiment
+    context_id: ctx_meso
+    reported_n: "not reported"
+    reported_unit: not_reported
+    variable: {action: treatment, entity: {kind: other, label: "N13 Affitin homodimer", description: "1 uM N13 dimer applied under flow to cocultures of Meso34-hMSLN cells, fibroblasts and endothelial cells"}, delivery: {mode: in_culture}}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: e08
+    locator: "Figure 6C"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_meso
+    reported_n: 3
+    reported_unit: independent_culture
+    variable: {action: treatment, entity: {kind: other, label: "C21(N13)1 and C21(N13)2 BiKEs", description: "anti-CD16 C21 VHH fused to a monomeric or dimeric N13 Affitin"}, delivery: {mode: in_culture}}
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: e09
+    locator: "Figures 6D-6F; Table 2"
+    assay: "UNRESOLVED:chromium-51 release cytotoxicity assay"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk
+    reported_n: 3
+    reported_unit: independent_culture
+    variable: {action: treatment, entity: {kind: other, label: "C21(N13)1, C21(N13)2 or irrelevant C21(C5)2 BiKE", description: "bispecific NK engagers added to NK92CD16h and Meso34-hMSLN cocultures at 20:1, 10:1 and 1:1 E:T ratios"}, delivery: {mode: in_culture}}
+    data_availability: {kind: not_deposited, accession_or_file: null}

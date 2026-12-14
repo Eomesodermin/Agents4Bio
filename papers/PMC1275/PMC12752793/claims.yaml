@@ -1,0 +1,145 @@
+schema_version: "0.4"
+paper_id: "PMC12752793"
+claims:
+  - claim_id: PMC12752793.c01
+    subject: {action: other, entity: {kind: other, label: "successive rounds of ribosome display selection", description: "four rounds of ribosome display on recombinant human mesothelin with EDTA or VHH A1 competitive elution"}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "proportion of hMSLN-specific Affitin clones", unit: percent}
+    direction: increase
+    context_id: ctx_cellfree
+    comparison: {type: multi_level}
+    significance: asserted_without_test
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e01]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figures 1B and 1C", quote: "These results show that MSLN-specific Affitins were enriched during selection and suggest that our strategy drove the selection toward epitopes common to the one recognized by VHH A1."}
+    notes: "ELISA-positive clones rose from 55% to 65% with EDTA elution and from 30% to 88% with VHH A1 competitive elution between rounds 3 and 4."
+  - claim_id: PMC12752793.c02
+    subject: {kind: other, label: "anti-hMSLN Affitin tetramers", description: "biotinylated candidate Affitins tetramerized on fluorescent streptavidin"}
+    predicate: binds
+    object: {kind: protein, label: MSLN, id: ENSG00000102854}
+    direction: present
+    context_id: ctx_meso
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [e02]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 2C", quote: "Eleven of the 27 Affitin tetramers were able to bind to Meso34-MSLN PM cells with variable binding capacities (Figure 2C)."}
+  - claim_id: PMC12752793.c03
+    subject: {kind: other, label: "N13 and N18 Affitins", description: "two lead monomeric anti-mesothelin Affitins selected by ribosome display"}
+    predicate: binds
+    object: {kind: protein, label: MSLN, id: ENSG00000102854}
+    direction: present
+    context_id: ctx_cellfree
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [e03]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 3B", quote: "All Affitins showed affinities in the nanomolar range, with N13 and N18 displaying the highest affinities of 35.0 nM and 35.4 nM, respectively (Figure 3B)."}
+    notes: "Surface plasmon resonance against the recombinant hMSLN 302-359 fragment; N7 and N23 were weaker at 66.7 nM and 59.2 nM."
+  - claim_id: PMC12752793.c04
+    subject: {kind: other, label: "N13 and N18 Affitin tetramers", description: "fluorescent tetramers applied to cocultures of hMSLN-positive and hMSLN-negative Meso34 cells"}
+    predicate: binds
+    object: {kind: other, label: "hMSLN-expressing mesothelioma cells", description: "Meso34 pleural mesothelioma cells transduced to overexpress human mesothelin"}
+    direction: present
+    context_id: ctx_meso
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [e04]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 4", quote: "Pictures of the cocultures acquired by confocal microscopy show specific staining of fluorescent hMSLN+ cancer cells with the two tetramers in both static and dynamic culture conditions (Figure 4)."}
+    notes: "Staining was specific under both static incubation and flow conditions."
+  - claim_id: PMC12752793.c05
+    subject: {action: other, entity: {kind: other, label: "homodimerization of the N13 Affitin", description: "two N13 Affitins joined by a 20-amino-acid human muscle aldolase linker"}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "affinity for recombinant hMSLN 302-359"}
+    direction: increase
+    context_id: ctx_cellfree
+    comparison: {type: two_group, comparator: {label: "monomeric N13 Affitin"}}
+    significance: asserted_without_test
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e05]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figures 5A and 5B", quote: "Thus, the dimerization of N13 Affitin did not compromise its ability to bind hMSLN302-359 and even enhanced this capability by a factor of 61."}
+    notes: "Apparent KD of the dimer was 0.57 nM, driven mainly by an 84-fold reduction in the dissociation rate constant."
+  - claim_id: PMC12752793.c06
+    subject: {action: other, entity: {kind: other, label: "homodimerization of the N13 Affitin", description: "two N13 Affitins joined by a 20-amino-acid human muscle aldolase linker"}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "affinity for cellular hMSLN"}
+    direction: increase
+    context_id: ctx_meso
+    comparison: {type: two_group, comparator: {label: "monomeric N13 Affitin"}}
+    significance: asserted_without_test
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e06]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 5D", quote: "Interestingly, we obtained an approximately 1000-fold increase in the affinity of N13 for cellular hMSLN on the Meso34-hMSLN cell line due to dimerization, with a half-maximal effective concentration (EC50) of 2.22 nM (Figure 5D)."}
+  - claim_id: PMC12752793.c07
+    subject: {kind: other, label: "N13 Affitin homodimer", description: "HMA-linked homodimer of the N13 anti-mesothelin Affitin applied under flow"}
+    predicate: binds
+    object: {kind: other, label: "hMSLN-expressing mesothelioma cells", description: "Meso34 pleural mesothelioma cells transduced to overexpress human mesothelin, cocultured with fibroblasts and endothelial cells"}
+    direction: present
+    context_id: ctx_meso
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [e07]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 5E", quote: "The results show strong, specific binding of the dimer restricted to cancer cells expressing hMSLN, compared to healthy cells in the coculture (Figure 5E)."}
+    notes: "No binding was seen on the hMSLN-negative human fibroblasts or endothelial cells in the same coculture."
+  - claim_id: PMC12752793.c08
+    subject: {kind: other, label: "C21(N13)2 bispecific NK engager", description: "anti-CD16 C21 VHH fused to a homodimer of the N13 anti-mesothelin Affitin"}
+    predicate: binds
+    object: {kind: protein, label: MSLN, id: ENSG00000102854}
+    direction: present
+    context_id: ctx_meso
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [e08]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 6C", quote: "The C21(N13)2 BiKE showed improved binding capacity due to its dimeric N13, with an EC50 of 7.45 nM (Figure 6C)."}
+    notes: "The monomeric C21(N13)1 BiKE bound Meso34-hMSLN cells only weakly, above 100 nM."
+  - claim_id: PMC12752793.c09
+    subject: {action: treatment, entity: {kind: other, label: "irrelevant C21(C5)2 BiKE", description: "anti-CD16 C21 VHH fused to an anti-Staphylococcus aureus Affitin dimer"}}
+    predicate: no_effect_on
+    object: {kind: measured_outcome, label: "NK-mediated lysis of Meso34-hMSLN cells", unit: percent}
+    direction: "null"
+    context_id: ctx_nk
+    comparison: {type: dose_response, dose: {label: "range of BiKE concentrations at 20:1, 10:1 and 1:1 E:T ratios"}}
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e09]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 6D", quote: "aureus Affitin dimer (C21(C5)2).9 No cytotoxicity was observed with this irrelevant BiKE, as expected (Figure 6D)."}
+  - claim_id: PMC12752793.c10
+    subject: {action: treatment, entity: {kind: other, label: "C21(N13)2 bispecific NK engager", description: "anti-CD16 C21 VHH fused to a homodimer of the N13 anti-mesothelin Affitin"}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "NK-mediated lysis of Meso34-hMSLN cells", unit: percent}
+    direction: increase
+    context_id: ctx_nk
+    comparison: {type: two_group, comparator: {label: "C21(N13)1 monomeric BiKE"}}
+    significance: asserted_without_test
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e09]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figures 6E and 6F; Table 2", quote: "NK-mediated cytoxicity was, however, higher with the C21(N13)2 BiKE, reaching a maximum of around 40% cell lysis at a 20:1 ratio, compared to around 25% for the C21(N13)1 BiKE (Figures 6E and 6F; Table 2)."}
+    notes: "Table 2 gives maximal cytotoxicity 38.92% versus 26.14% at 20:1 and an ED50 improved about 11-fold for the dimeric BiKE."
