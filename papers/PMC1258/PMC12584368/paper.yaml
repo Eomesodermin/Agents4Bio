@@ -1,0 +1,17 @@
+# Starter paper.yaml staged by `a4b prep-paper`.
+# Scientific judgment fields (kind here; models_disease, contexts, claims in experiments.yaml/claims.yaml)
+# are left as placeholders. Verify licence and entry with: a4b check-paper --verify-licence
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC12584368"
+kind: research
+pmid: "41188939"
+pmcid: "PMC12584368"
+doi: "10.1186/s42238-025-00340-5"
+title: "Cannabidiol sensitizes triple-negative breast cancer cells to NK cell-mediated killing via EGFR inhibition and FAS upregulation"
+year: 2025
+journal: "Journal of Cannabis Research"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance: {contributor: Eomesodermin, agent: claude-code, model: Opus 5}
