@@ -1,0 +1,144 @@
+schema_version: "0.4"
+paper_id: PMC12984458
+models: []
+contexts:
+- context_id: ctx_scrna
+  taxon: NCBITaxon:9606
+  anatomy:
+  - {kind: anatomy, id: UBERON:0000033, label: head}
+  cell_type:
+  - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+  - {kind: cell_type, id: CL:0001064, label: malignant cell}
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state: {kind: disease, id: MONDO:0010150, label: head and neck squamous cell carcinoma}
+- context_id: ctx_bulk
+  taxon: NCBITaxon:9606
+  anatomy:
+  - {kind: anatomy, id: UBERON:0000033, label: head}
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state: {kind: disease, id: MONDO:0010150, label: head and neck squamous cell carcinoma}
+- context_id: ctx_ihc
+  taxon: NCBITaxon:9606
+  anatomy:
+  - {kind: anatomy, id: UBERON:0000033, label: head}
+  cell_type:
+  - {kind: cell_type, id: CL:0001064, label: malignant cell}
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state: {kind: disease, id: MONDO:0010150, label: head and neck squamous cell carcinoma}
+experiments:
+- experiment_id: PMC12984458.e01
+  locator: Figure 1A, Figure 1B, Figure 1C, Figure 1D, Figure 1E, Figure 1F, Figure 1G
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_scrna
+  reported_n: 28
+  reported_unit: patient
+  datasets:
+  - {dataset_id: GSE139324, repository: GEO, use: reused, described_as: published scRNA-seq data of HNSCC immune cells, source_kind: repository, locatable: true}
+  - {dataset_id: GSE164690, repository: GEO, use: reused, described_as: published scRNA-seq data of HNSCC tumours, source_kind: repository, locatable: true}
+  data_availability: {kind: deposited_accession, accession_or_file: "GSE139324 and GSE164690"}
+- experiment_id: PMC12984458.e02
+  locator: Figure 1H
+  assay: UNRESOLVED:functional enrichment analysis of differential genes
+  design: in_silico_reanalysis
+  context_id: ctx_scrna
+  reported_n: 28
+  reported_unit: patient
+  data_availability: {kind: deposited_accession, accession_or_file: "GSE139324 and GSE164690"}
+- experiment_id: PMC12984458.e03
+  locator: Figure 2A, Figure 2B, Figure 2C
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_scrna
+  reported_n: 28
+  reported_unit: patient
+  data_availability: {kind: deposited_accession, accession_or_file: "GSE139324 and GSE164690"}
+- experiment_id: PMC12984458.e04
+  locator: Figure 2D, Figure 2E, Figure 2F
+  assay: UNRESOLVED:pseudotime and CytoTRACE developmental potential analysis
+  design: in_silico_reanalysis
+  context_id: ctx_scrna
+  reported_n: 28
+  reported_unit: patient
+  data_availability: {kind: deposited_accession, accession_or_file: "GSE139324 and GSE164690"}
+- experiment_id: PMC12984458.e05
+  locator: Figure 3A, Figure 3B, Figure 3D, Figure 3E, Figure 3G
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_scrna
+  reported_n: 28
+  reported_unit: patient
+  data_availability: {kind: deposited_accession, accession_or_file: "GSE139324 and GSE164690"}
+- experiment_id: PMC12984458.e06
+  locator: Figure 3C, Figure 3F
+  assay: UNRESOLVED:bulk transcriptome immune infiltration and expression analysis
+  design: in_silico_reanalysis
+  context_id: ctx_bulk
+  reported_n: not reported
+  reported_unit: patient
+  datasets:
+  - {use: reused, described_as: TCGA-HNSC bulk expression and immune infiltration estimates accessed through TIMER 2.0 and TCIA, source_kind: web_tool, locatable: false}
+  data_availability: {kind: not_deposited, accession_or_file: TIMER 2.0 and TCIA portals}
+- experiment_id: PMC12984458.e07
+  locator: Figure 3H, Figure 3I
+  assay: UNRESOLVED:Kaplan-Meier survival analysis of infiltration scores
+  design: retrospective_cohort
+  context_id: ctx_bulk
+  reported_n: not reported
+  reported_unit: patient
+  data_availability: {kind: not_deposited, accession_or_file: TCGA-HNSC survival data}
+- experiment_id: PMC12984458.e08
+  locator: Figure 4A, Figure 4B
+  assay: UNRESOLVED:ligand-receptor cell-cell interaction analysis
+  design: in_silico_reanalysis
+  context_id: ctx_scrna
+  reported_n: 28
+  reported_unit: patient
+  data_availability: {kind: deposited_accession, accession_or_file: "GSE139324 and GSE164690"}
+- experiment_id: PMC12984458.e09
+  locator: Figure 4C, Figure 4D, Figure 4E, Figure 4G
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_scrna
+  reported_n: 28
+  reported_unit: patient
+  data_availability: {kind: deposited_accession, accession_or_file: "GSE139324 and GSE164690"}
+- experiment_id: PMC12984458.e10
+  locator: Figure 4F, Figure 4I
+  assay: UNRESOLVED:Kaplan-Meier survival analysis of gene expression
+  design: retrospective_cohort
+  context_id: ctx_bulk
+  reported_n: not reported
+  reported_unit: patient
+  data_availability: {kind: not_deposited, accession_or_file: TCGA-HNSC survival data}
+- experiment_id: PMC12984458.e11
+  locator: Figure 4H
+  assay: OBI:0001986
+  design: case_control
+  context_id: ctx_ihc
+  reported_n: 10
+  reported_unit: patient
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12984458.e12
+  locator: Figure 5A, Figure 5B, Figure 5C, Figure 5D
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_scrna
+  reported_n: 28
+  reported_unit: patient
+  data_availability: {kind: deposited_accession, accession_or_file: "GSE139324 and GSE164690"}
+- experiment_id: PMC12984458.e13
+  locator: Figure 5E
+  assay: UNRESOLVED:Kaplan-Meier survival analysis of infiltration scores
+  design: retrospective_cohort
+  context_id: ctx_bulk
+  reported_n: not reported
+  reported_unit: patient
+  data_availability: {kind: not_deposited, accession_or_file: TCGA-HNSC survival data}
