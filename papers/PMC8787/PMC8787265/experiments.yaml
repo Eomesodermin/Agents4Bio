@@ -1,0 +1,47 @@
+schema_version: "0.4"
+paper_id: "PMC8787265"
+models: []
+contexts:
+  - context_id: ctx_pbmc
+    taxon: "NCBITaxon:9606"
+    anatomy:
+      - {kind: anatomy, id: "UBERON:0000178", label: blood}
+    cell_type: []
+    model_system: human_in_vivo
+    strain_or_population: "adult liver transplant recipients late after transplantation and matched healthy controls, Erasmus University Medical Center"
+    sex: mixed
+    age_or_stage: adult
+    disease_state: null
+experiments:
+  - experiment_id: PMC8787265.e01
+    locator: "Figure 1A, Figure 1B"
+    assay: "OBI:0000893"
+    design: case_control
+    context_id: ctx_pbmc
+    reported_n: 52
+    reported_unit: patient
+    data_availability: {kind: not_deposited}
+  - experiment_id: PMC8787265.e02
+    locator: "Figure 1C"
+    assay: "OBI:0000893"
+    design: case_control
+    context_id: ctx_pbmc
+    reported_n: 52
+    reported_unit: patient
+    data_availability: {kind: not_deposited}
+  - experiment_id: PMC8787265.e03
+    locator: "Figure 2A-C"
+    assay: "OBI:0000893"
+    design: case_control
+    context_id: ctx_pbmc
+    reported_n: 37
+    reported_unit: patient
+    data_availability: {kind: not_deposited}
+  - experiment_id: PMC8787265.e04
+    locator: "Figure 3"
+    assay: "OBI:0000893"
+    design: case_control
+    context_id: ctx_pbmc
+    reported_n: 52
+    reported_unit: patient
+    data_availability: {kind: not_deposited}
