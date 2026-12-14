@@ -1,0 +1,317 @@
+schema_version: "0.4"
+paper_id: PMC13821452
+models:
+- model_id: m_tim3ko
+  taxon: NCBITaxon:9606
+  perturbations:
+  - action: knockout
+    entity: {kind: gene, id: ENSG00000135077, label: HAVCR2}
+    detail: Cas9 ribonucleoprotein electroporation of primary human peripheral blood NK cells, on average up to 40 per cent loss of TIM-3 expression
+  delivery: {mode: in_culture}
+  models_disease: []
+contexts:
+- context_id: ctx_nk_sources
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: [{kind: cell_type, id: CL:0000623, label: natural killer cell}]
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_nk_exvivo
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: [{kind: cell_type, id: CL:0000623, label: natural killer cell}]
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_nk_ko
+  taxon: NCBITaxon:9606
+  model_id: m_tim3ko
+  anatomy: []
+  cell_type: [{kind: cell_type, id: CL:0000623, label: natural killer cell}]
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_gbm43
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: [{kind: cell_type, id: CL:0001063, label: neoplastic cell}]
+  model_system: human_cell_line
+  cell_line: {kind: cell_line, label: GBM43}
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: {kind: disease, id: MONDO:0018177, label: glioblastoma}
+- context_id: ctx_cocult
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+  - {kind: cell_type, id: CL:0001063, label: neoplastic cell}
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_cocult_ko
+  taxon: NCBITaxon:9606
+  model_id: m_tim3ko
+  anatomy: []
+  cell_type:
+  - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+  - {kind: cell_type, id: CL:0001063, label: neoplastic cell}
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_spheroid
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+  - {kind: cell_type, id: CL:0001063, label: neoplastic cell}
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_patients
+  taxon: NCBITaxon:9606
+  anatomy: [{kind: anatomy, id: UBERON:0000955, label: brain}]
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: {kind: disease, id: MONDO:0018177, label: glioblastoma}
+- context_id: ctx_xeno
+  taxon: NCBITaxon:9606
+  host_taxon: NCBITaxon:10090
+  anatomy: [{kind: anatomy, id: UBERON:0000955, label: brain}]
+  cell_type: [{kind: cell_type, id: CL:0001063, label: neoplastic cell}]
+  model_system: animal_in_vivo
+  strain_or_population: NRG
+  sex: female
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_xeno_ko
+  taxon: NCBITaxon:9606
+  host_taxon: NCBITaxon:10090
+  model_id: m_tim3ko
+  anatomy: [{kind: anatomy, id: UBERON:0000955, label: brain}]
+  cell_type: [{kind: cell_type, id: CL:0001063, label: neoplastic cell}]
+  model_system: animal_in_vivo
+  strain_or_population: NRG
+  sex: female
+  age_or_stage: adult
+  disease_state: null
+experiments:
+- experiment_id: PMC13821452.e01
+  locator: Figure 1A,B
+  assay: UNRESOLVED:flow cytometry of TIM-3 surface expression
+  design: cross_sectional
+  context_id: ctx_nk_sources
+  reported_n: 6
+  reported_unit: patient
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13821452.e02
+  locator: Figure 1C,D
+  assay: UNRESOLVED:flow cytometry of TIM-3 ligand expression
+  design: controlled_laboratory_experiment
+  context_id: ctx_gbm43
+  reported_n: "not reported"
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13821452.e03
+  locator: Figure 1E
+  assay: UNRESOLVED:transcriptomic analysis of public tumour expression data
+  design: in_silico_reanalysis
+  context_id: ctx_patients
+  reported_n: "not reported"
+  reported_unit: patient
+  data_availability: {kind: not_deposited, accession_or_file: TCGA data accessed through TIMER2.0}
+- experiment_id: PMC13821452.e04
+  locator: Figure 1F
+  assay: UNRESOLVED:immune infiltration deconvolution of tumour expression data
+  design: in_silico_reanalysis
+  context_id: ctx_patients
+  reported_n: "not reported"
+  reported_unit: patient
+  data_availability: {kind: not_deposited, accession_or_file: TIMER2.0}
+- experiment_id: PMC13821452.e05
+  locator: Figure 1G
+  assay: UNRESOLVED:lactate dehydrogenase release cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: "not reported"
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity: {kind: other, label: "anti-TIM-3 and anti-Galectin-9 neutralizing antibodies", description: "blocking antibodies against TIM-3 (clone F38-2E2) and Galectin-9 added to a 4 h NK-GBM43 co-culture"}
+    dose: {value: 10, unit: ug/mL}
+    time: {value: 4, unit: hours}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13821452.e06
+  locator: Figure 2A,B
+  assay: UNRESOLVED:flow cytometry of TIM-3 surface expression
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_ko
+  reported_n: "not reported"
+  reported_unit: donor
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13821452.e07
+  locator: Figure 2C
+  assay: UNRESOLVED:flow cytometry of inhibitory receptor expression
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_ko
+  reported_n: "not reported"
+  reported_unit: donor
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13821452.e08
+  locator: Figure 2D
+  assay: UNRESOLVED:lactate dehydrogenase release cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult_ko
+  reported_n: "not reported"
+  reported_unit: donor
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13821452.e09
+  locator: Figure 2E
+  assay: UNRESOLVED:phosphoprotein ELISA for AKT, ERK and p70 S6K
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_ko
+  reported_n: "not reported"
+  reported_unit: donor
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13821452.e10
+  locator: Figure 2F
+  assay: UNRESOLVED:NK cell proliferation counting after electroporation
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_ko
+  reported_n: "not reported"
+  reported_unit: donor
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13821452.e11
+  locator: Figure 3A
+  assay: UNRESOLVED:flow cytometry of TIM-3 with IFN-gamma ELISA
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_exvivo
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: chemical, id: CHEBI:18388, label: apigenin}
+    time: {value: 24, unit: hours}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13821452.e12
+  locator: Figure 3B,C
+  assay: UNRESOLVED:flow cytometry of TIM-3 with IFN-gamma ELISA
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_exvivo
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: other, label: "single-target metabolic inhibitors", description: "etomoxir, BCH, oligomycin, CTPI-2, BMS303141 and glutamine or glucose deprivation, each applied for 24 h"}
+    time: {value: 24, unit: hours}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13821452.e13
+  locator: Figure 3D
+  assay: UNRESOLVED:flow cytometry of TIM-3 surface expression
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_exvivo
+  reported_n: "not reported"
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity: {kind: other, label: "mTOR inhibitors rapamycin, Torin1 and JR-AB2-011", description: "rapamycin (mTORC1), JR-AB2-011 (mTORC2) and Torin1 (both complexes) at a range of concentrations and exposure times"}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13821452.e14
+  locator: Figure 3E
+  assay: UNRESOLVED:CCK-8 viability assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_gbm43
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: other, label: "mTOR inhibitors rapamycin, Torin1 and JR-AB2-011", description: "inhibitors added to GBM43 cells for 24, 48 or 72 h"}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13821452.e15
+  locator: Figure 3F,G
+  assay: UNRESOLVED:lactate dehydrogenase release cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: other, label: "mTOR inhibitors added with NK cells", description: "Torin1, rapamycin or JR-AB2-011 added at the start of the NK-GBM43 co-culture"}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13821452.e16
+  locator: Figure 3H,I
+  assay: UNRESOLVED:IFN-gamma ELISA with cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult_ko
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity: {kind: chemical, id: CHEBI:84327, label: torin 1}
+    dose: {value: 1, unit: uM}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13821452.e17
+  locator: Figure 4C,D
+  assay: UNRESOLVED:real-time fluorescence imaging of spheroid lysis
+  design: controlled_laboratory_experiment
+  context_id: ctx_spheroid
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: chemical, id: CHEBI:84327, label: torin 1}
+    dose: {value: 1, unit: uM}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13821452.e18
+  locator: Figure 5B,C,D
+  assay: UNRESOLVED:bioluminescence imaging with survival follow-up
+  design: controlled_laboratory_experiment
+  context_id: ctx_xeno
+  reported_n: "not reported"
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity: {kind: other, label: "Torin1 with adoptively transferred human NK cells", description: "Torin1 20 mg/kg intraperitoneally four times a week, with 2 million electroporated control or TIM-3 knockout NK cells injected intracranially once a week for three weeks"}
+    delivery: {mode: systemic}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13821452.e19
+  locator: Figure 5E
+  assay: UNRESOLVED:mouse body weight measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx_xeno
+  reported_n: "not reported"
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity: {kind: other, label: "Torin1 with adoptively transferred human NK cells", description: "body weight followed across the PBS, Torin1, EP NK plus Torin1 and RNP NK plus Torin1 groups"}
+    delivery: {mode: systemic}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13821452.e20
+  locator: Figure 5F
+  assay: UNRESOLVED:immunofluorescence staining of brain tumour tissue
+  design: controlled_laboratory_experiment
+  context_id: ctx_xeno_ko
+  reported_n: "not reported"
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity: {kind: other, label: "Torin1 with adoptively transferred human NK cells", description: "brain tumours stained for TIM-3 and IFN-gamma after therapy with Torin1 with or without transferred control or TIM-3 knockout NK cells"}
+    delivery: {mode: systemic}
+  data_availability: {kind: not_deposited, accession_or_file: null}
