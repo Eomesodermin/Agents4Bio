@@ -33,6 +33,7 @@ claims:
       description: participant sex recorded at baseline
     - kind: measured_outcome
       label: body mass index
+      id: "EFO:0004340"
   significance: not_significant
   reported_stats:
     p_value: 0.68
@@ -112,6 +113,7 @@ claims:
       description: participant sex recorded at baseline
     - kind: measured_outcome
       label: body mass index
+      id: "EFO:0004340"
   significance: not_significant
   reported_stats:
     p_value: 0.06
@@ -159,6 +161,7 @@ claims:
       description: participant sex recorded at baseline
     - kind: measured_outcome
       label: body mass index
+      id: "EFO:0004340"
   significance: not_significant
   reported_stats:
     p_value: 0.67
@@ -206,6 +209,7 @@ claims:
       description: participant sex recorded at baseline
     - kind: measured_outcome
       label: body mass index
+      id: "EFO:0004340"
   significance: not_significant
   claim_type: qualitative_result
   asserted_strength: causal
@@ -252,6 +256,7 @@ claims:
   subject:
     kind: measured_outcome
     label: body mass index
+    id: "EFO:0004340"
   predicate: not_associated_with
   object:
     kind: measured_outcome
@@ -317,6 +322,7 @@ claims:
       description: participant sex recorded at baseline
     - kind: measured_outcome
       label: body mass index
+      id: "EFO:0004340"
   significance: not_significant
   reported_stats:
     p_value: 0.21
