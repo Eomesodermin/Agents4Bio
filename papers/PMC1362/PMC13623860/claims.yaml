@@ -1,0 +1,650 @@
+schema_version: '0.4'
+paper_id: PMC13623860
+claims:
+- claim_id: PMC13623860.c01
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: alternative commercial feeder cell line
+      description: irradiated K562-based feeder cells from Nuwacell Biotech or Yipin Biotech used in place of the authors'
+        own K562-4-1BBL-mbIL-21 feeder cells
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK expansion fold, purity, apoptosis and cytotoxicity
+  direction: 'null'
+  context_id: ctx_ucb_nk
+  comparison:
+    type: multi_level
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13623860.e01
+  notes: Three feeder systems, the authors' own and two commercial lines, were compared under identical culture conditions;
+    aggregates still formed in all three products.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: No significant differences were observed among the three groups in terms of expansion fold, purity, apoptosis rate,
+      or cytotoxic activity (Figure 1B; Supplementary Figures 1D-F).
+- claim_id: PMC13623860.c02
+  subject:
+    kind: measured_outcome
+    label: cell aggregation rate of the formulated NK cell product
+  predicate: differs_between
+  object:
+    kind: other
+    label: umbilical cord blood-derived NK cell product
+    description: feeder-expanded NK cells isolated from umbilical cord blood, stored at 4 degrees Celsius for 4 hours after
+      formulation
+  direction: increase
+  context_id: ctx_ucb_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: peripheral blood-derived NK cell product under equivalent storage
+    time:
+      value: 4
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13623860.e02
+  - PMC13623860.e16
+  notes: Peripheral blood aggregates were also smaller in size. The authors attribute the difference to the anticoagulant
+    used at collection, heparin for peripheral blood against sodium citrate for cord blood, but did not test this.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: Quantitative analysis further revealed that the aggregation rate of UCB-derived NK cells was substantially higher
+      than that of PB-derived NK cells (Figure 1E).
+- claim_id: PMC13623860.c03
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: harvest centrifugation at 800 x g
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cell aggregation rate of the formulated NK cell product
+  direction: increase
+  context_id: ctx_ucb_nk
+  comparison:
+    type: multi_level
+    time:
+      value: 4
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13623860.e03
+  notes: Lowering the force from 500 x g to 300 x g gave only a modest reduction and substantial aggregates remained.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A, Figure 2B
+    quote: Conversely, increasing the centrifugal force to 800×g resulted in a marked increase in the aggregation rate, consistent
+      with our expectations (Figures 2A, B).
+- claim_id: PMC13623860.c04
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: filtration through a smaller-pore cell strainer
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: size and number of aggregates in the NK cell product
+  direction: decrease
+  context_id: ctx_ucb_nk
+  comparison:
+    type: multi_level
+    time:
+      value: 4
+      unit: hours
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13623860.e04
+  notes: Strainers of 40, 70 and 100 micrometres were compared; the authors call the reduction moderate and note that aggregates
+    were not eliminated, and that finer strainers cost product yield.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C, Figure 2D
+    quote: While the use of a smaller-pore strainer moderately reduced the size and quantity of aggregates, it failed to eliminate
+      the problem completely (Figures 2C, D).
+- claim_id: PMC13623860.c05
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: higher final cell density at formulation
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cell aggregation rate of the formulated NK cell product
+  direction: increase
+  context_id: ctx_ucb_nk
+  comparison:
+    type: dose_response
+    dose:
+      min: 2
+      max: 4
+      unit: 10e7 cells per mL
+    time:
+      value: 4
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13623860.e05
+  notes: Aggregate size rose with density as well as aggregation rate.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2E, Figure 2F
+    quote: Both aggregation rate and size were indeed increased progressively with higher cell concentrations (Figures 2E,
+      F).
+- claim_id: PMC13623860.c06
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: human serum albumin
+      description: human serum albumin raised from 1.5 to 3 per cent in the formulation buffer
+    dose:
+      label: 1.5 or 3 per cent
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: cell aggregation rate of the formulated NK cell product
+  direction: 'null'
+  context_id: ctx_ucb_nk
+  comparison:
+    type: multi_level
+    time:
+      value: 4
+      unit: hours
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13623860.e06
+  notes: Products formulated without human serum albumin reached an aggregation rate of about 65 per cent at 4 hours, so albumin
+    was not simply inert; raising it above 1.5 per cent gave no further benefit.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2G, Figure 2H
+    quote: NK products without HSA exhibited an huge aggregation rate of approximately 65% at 4 h, while increasing the HSA
+      proportion did not reduce the aggregation rate obviously (Figures 2G, H).
+- claim_id: PMC13623860.c07
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: combined optimised harvest and formulation protocol
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: cell aggregation rate at 4 hours after formulation
+  direction: decrease
+  context_id: ctx_ucb_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cell products harvested under the previous unoptimised conditions
+    time:
+      value: 4
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13623860.e07
+  notes: The benefit did not last, since substantial aggregates returned at 12 and 24 hours of storage, which is why the authors
+    turned to the culture medium.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2I, Figure 2J
+    quote: Although this approach significantly reduced the initial aggregation at 4 h post-formulation compared with previous
+      NK cell products, substantial aggregates re-emerged after 12 and 24 hours (Figures 2I, J).
+- claim_id: PMC13623860.c08
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+    dose:
+      min: 0
+      max: 10
+      unit: IU/mL
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: NK cell expansion fold
+  direction: decrease
+  context_id: ctx_ucb_nk
+  comparison:
+    type: dose_response
+    dose:
+      min: 0
+      max: 10
+      unit: IU/mL
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13623860.e08
+  notes: Heparin at 5 and 10 IU/mL also produced macroscopic non-dissociable aggregates during the culture period itself,
+    unlike the transient clustering of activated NK cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: Consistent with this observation, NK cell proliferation was significantly impaired at higher heparin concentrations
+      (Figure 3B).
+- claim_id: PMC13623860.c09
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+    dose:
+      min: 0
+      max: 10
+      unit: IU/mL
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: purity of the expanded NK cell population
+  direction: decrease
+  context_id: ctx_ucb_nk
+  comparison:
+    type: dose_response
+    dose:
+      min: 0
+      max: 10
+      unit: IU/mL
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13623860.e08
+  notes: Cytotoxic activity and apoptosis did not differ significantly across heparin doses (Supplementary Figures 2A, B);
+    the authors suggest aggregated cells were lost during processing and so missed by those assays.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C, Figure 3D
+    quote: Moreover, elevated heparin levels reduced the purity of the expanded NK cell populations (Figures 3C, D), although
+      no significant differences were detected in cytotoxic activity or apoptosis (Supplementary Figures 2A, B).
+- claim_id: PMC13623860.c10
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+    dose:
+      label: 5 or 10 IU/mL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cell aggregation rate of the formulated NK cell product
+  direction: increase
+  context_id: ctx_ucb_nk
+  comparison:
+    type: multi_level
+    time:
+      value: 4
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13623860.e09
+  notes: Heparin at 1 IU/mL modestly reduced aggregation against the untreated control, so the anticoagulant helped only at
+    a dose too low to solve the problem.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3E, Figure 3F
+    quote: In contrast, the 5 IU/mL and 10 IU/mL heparin groups exhibited substantially higher aggregation rates (Figures
+      3E, F).
+- claim_id: PMC13623860.c11
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: reduced feeder cell number at the second stimulation
+      description: irradiated K562-4-1BBL-mbIL-21 feeder cells added on day 7 at NK-to-feeder ratios of 10:1, 20:1 or 40:1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK expansion fold, purity and cytotoxicity
+  direction: 'null'
+  context_id: ctx_ucb_nk
+  comparison:
+    type: multi_level
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13623860.e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A, Figure 4B, Figure 4C
+    quote: Reducing the number of feeder cells did not exert a significant influence on the expansion fold, purity, or cytotoxicity
+      of NK cells (Figures 4A-C).
+- claim_id: PMC13623860.c12
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: reduced feeder cell number at the second stimulation
+      description: irradiated K562-4-1BBL-mbIL-21 feeder cells added on day 7 at NK-to-feeder ratios of 10:1, 20:1 or 40:1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: aggregate incidence in the final NK cell product
+  direction: decrease
+  context_id: ctx_ucb_nk
+  comparison:
+    type: dose_response
+    dose:
+      label: NK-to-feeder ratios of 10:1, 20:1 and 40:1
+    time:
+      value: 4
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13623860.e11
+  notes: Aggregates were reduced but not abolished, which the authors read as residual feeder-derived factors or a second
+    mechanism.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D, Figure 4E
+    quote: Strikingly, aggregate incidence in the final NK cell product decreased markedly in a dose-dependent manner as feeder
+      cell numbers were lowered (Figures 4D, E).
+- claim_id: PMC13623860.c13
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cytokine-only feeder-free expansion
+      description: NK cells expanded with a cytokine induction kit and Alys505NK medium instead of irradiated feeder cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: aggregate formation in the NK cell product
+  direction: decrease
+  context_id: ctx_ucb_nk
+  comparison:
+    type: time_course
+    comparator:
+      label: feeder-expanded NK cell product
+    time:
+      min: 4
+      max: 24
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13623860.e12
+  notes: Cytokine-expanded products stayed essentially aggregate-free at 4, 12 and 24 hours of storage.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4F, Figure 4G
+    quote: NK cells expanded with cytokines alone were virtually free of aggregates, and no aggregation developed even after
+      prolonged storage (Figures 4F, G).
+- claim_id: PMC13623860.c14
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cytokine-only feeder-free expansion
+      description: NK cells expanded with a cytokine induction kit and Alys505NK medium instead of irradiated feeder cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: NK expansion yield, purity and cytotoxicity
+  direction: decrease
+  context_id: ctx_ucb_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: feeder-expanded NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13623860.e12
+  notes: Stated by the authors as an advantage of the feeder system; this is the reason they rejected dropping feeder cells
+    as a way to solve aggregation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4H, Figure 4I, Figure 4J
+    quote: Crucially, however, it cannot be ignored that NK cells expanded with feeder system conferred a substantial advantage
+      in terms of NK cell expansion yield, purity and cytotoxicity (Figures 4H-J).
+- claim_id: PMC13623860.c15
+  subject:
+    kind: measured_outcome
+    label: fibrinogen concentration
+    unit: micrograms per mL
+  predicate: differs_between
+  object:
+    kind: other
+    label: fibrinogen-depleted human platelet lysate
+    description: commercial fibrinogen-depleted human platelet lysate, stated fibrinogen concentration below 20 micrograms
+      per mL
+  direction: decrease
+  context_id: ctx_plasma
+  comparison:
+    type: multi_level
+    comparator:
+      label: untreated plasma and frozen-thawed plasma
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13623860.e13
+  notes: Measured by ELISA on 1:1000 diluted samples. The running text calls this panel Figure 5A while the figure legend
+    numbers the fibrinogen quantification as 5B and the micrographs as 5A; the entry follows the running text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: As expected, fibrinogen levels were significantly lower in fd-hPL compared to both u-P and ft-P (Figure 5A).
+- claim_id: PMC13623860.c16
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: fibrinogen-depleted human platelet lysate supplement
+      description: fibrinogen-depleted human platelet lysate used in place of autologous plasma in the expansion medium
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: aggregate formation in the NK cell product
+  direction: decrease
+  context_id: ctx_ucb_nk
+  comparison:
+    type: time_course
+    comparator:
+      label: untreated or frozen-thawed autologous plasma
+    time:
+      min: 4
+      max: 24
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13623860.e14
+  notes: No visible aggregates at 4, 12 or 24 hours after formulation, while plasma-supplemented products aggregated.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5F, Figure 5G
+    quote: Importantly, NK cells expanded with fd-hPL remained aggregate-free throughout storage, with no visible and dissociable
+      aggregates detected at 4, 12, or 24 hours post-formulation (Figures 5F, G).
+- claim_id: PMC13623860.c17
+  subject:
+    kind: measured_outcome
+    label: abundance of aggregates in the NK cell product
+  predicate: differs_between
+  object:
+    kind: other
+    label: NK cells expanded with untreated plasma
+    description: medium supplemented with untreated autologous plasma, the highest fibrinogen condition tested
+  direction: increase
+  context_id: ctx_ucb_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells expanded with frozen-thawed plasma
+    time:
+      value: 4
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13623860.e14
+  - PMC13623860.e13
+  notes: Repeated freeze-thaw lowers but does not remove plasma fibrinogen; the authors read the ranking untreated plasma
+    above frozen-thawed plasma above depleted lysate as fibrinogen dependence.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5B
+    quote: In contrast, aggregates exhibited significantly higher abundance in the u-P group compared to the ft-P group.
+- claim_id: PMC13623860.c18
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: fibrinogen-depleted human platelet lysate supplement
+      description: fibrinogen-depleted human platelet lysate used in place of autologous plasma in the expansion medium
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK expansion fold, purity and cytotoxicity
+  direction: 'null'
+  context_id: ctx_ucb_nk
+  comparison:
+    type: multi_level
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13623860.e15
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5C, Figure 5D, Figure 5E
+    quote: Regarding expansion efficacy, no significant differences were observed among these groups in terms of NK cell expansion
+      fold, purity, or cytotoxic activity (Figures 5C-E).
+- claim_id: PMC13623860.c19
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: fibrinogen-depleted human platelet lysate supplement
+      description: fibrinogen-depleted human platelet lysate used in place of autologous plasma in the expansion medium
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK activating receptor, CD107a and effector protein levels
+  direction: 'null'
+  context_id: ctx_ucb_nk
+  comparison:
+    type: multi_level
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13623860.e15
+  notes: Flow cytometry of CD16, NKp44, NKp46, NKG2D, CD107a, granzyme B and perforin on gated CD3-negative CD56-positive
+    cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5H
+    quote: Likewise, no significant differences were observed in the expression levels of surface activating receptors (CD16,
+      NKp44, NKp46, NKG2D), degranulation marker (CD107a), or intracellular cytotoxic effector proteins (granzyme B, perforin)
+      among NK cells cultured with the three supplements.
+- claim_id: PMC13623860.c20
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: fibrinogen in the culture supplement together with feeder cells
+      description: plasma fibrinogen acting with apoptotic debris from irradiated feeder cells, the mechanism the authors
+        summarise schematically
+  predicate: required_for
+  object:
+    kind: measured_outcome
+    label: non-dissociable aggregates in feeder-expanded NK products
+  direction: present
+  context_id: ctx_ucb_nk
+  significance: not_tested
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC13623860.e11
+  - PMC13623860.e12
+  - PMC13623860.e14
+  supported_by_claims:
+  - PMC13623860.c12
+  - PMC13623860.c13
+  - PMC13623860.c16
+  notes: Summary model in the schematic of Figure 6A; the authors state the aggregate composition was never characterised
+    directly, so this remains an inference from the feeder and fibrinogen experiments.
+  rests_on: text
+  locator:
+    section: Discussion
+    figure_or_table: Figure 6A
+    quote: Collectively, these results demonstrate that aggregate formation in NK cell products arises from the combined effects
+      of apoptotic debris derived from feeder cells and fibrinogen present in the plasma (summarized in Figure 6A) (38).

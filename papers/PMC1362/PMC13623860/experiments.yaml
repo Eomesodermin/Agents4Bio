@@ -1,0 +1,312 @@
+schema_version: "0.4"
+paper_id: PMC13623860
+models: []
+contexts:
+- context_id: ctx_ucb_nk
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0012168
+    label: umbilical cord blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: healthy
+- context_id: ctx_pb_nk
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: healthy
+- context_id: ctx_plasma
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001969
+    label: blood plasma
+  cell_type: []
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: healthy
+experiments:
+- experiment_id: PMC13623860.e01
+  locator: Figure 1B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ucb_nk
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: alternative commercial feeder cell line
+      description: irradiated K562-based feeder cells from Nuwacell Biotech or Yipin Biotech used in place of the authors' own K562-4-1BBL-mbIL-21 feeder cells
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13623860.e02
+  locator: Figure 1C, Figure 1D, Figure 1E
+  assay: UNRESOLVED:microscopic quantification of cell aggregation rate
+  design: controlled_laboratory_experiment
+  context_id: ctx_ucb_nk
+  reported_n: 3
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13623860.e03
+  locator: Figure 2A, Figure 2B
+  assay: UNRESOLVED:microscopic quantification of cell aggregation rate
+  design: controlled_laboratory_experiment
+  context_id: ctx_ucb_nk
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: other
+    entity:
+      kind: exposure
+      label: harvest centrifugation at 300, 500 or 800 x g
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13623860.e04
+  locator: Figure 2C, Figure 2D
+  assay: UNRESOLVED:microscopic quantification of cell aggregation rate
+  design: controlled_laboratory_experiment
+  context_id: ctx_ucb_nk
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: other
+    entity:
+      kind: exposure
+      label: filtration through a 40, 70 or 100 micrometre cell strainer
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13623860.e05
+  locator: Figure 2E, Figure 2F
+  assay: UNRESOLVED:microscopic quantification of cell aggregation rate
+  design: controlled_laboratory_experiment
+  context_id: ctx_ucb_nk
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: other
+    entity:
+      kind: exposure
+      label: higher final cell density at formulation
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13623860.e06
+  locator: Figure 2G, Figure 2H
+  assay: UNRESOLVED:microscopic quantification of cell aggregation rate
+  design: controlled_laboratory_experiment
+  context_id: ctx_ucb_nk
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: human serum albumin
+      description: human serum albumin added to the formulation buffer at 0, 1.5 or 3 per cent
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13623860.e07
+  locator: Figure 2I, Figure 2J
+  assay: UNRESOLVED:microscopic quantification of cell aggregation rate
+  design: controlled_laboratory_experiment
+  context_id: ctx_ucb_nk
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: other
+    entity:
+      kind: exposure
+      label: combined optimised harvest and formulation protocol
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13623860.e08
+  locator: Figure 3A, Figure 3B, Figure 3C, Figure 3D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ucb_nk
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+    dose:
+      min: 0
+      max: 10
+      unit: IU/mL
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13623860.e09
+  locator: Figure 3E, Figure 3F
+  assay: UNRESOLVED:microscopic quantification of cell aggregation rate
+  design: controlled_laboratory_experiment
+  context_id: ctx_ucb_nk
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:28304
+      label: heparin
+    dose:
+      min: 0
+      max: 10
+      unit: IU/mL
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13623860.e10
+  locator: Figure 4A, Figure 4B, Figure 4C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ucb_nk
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: NK-to-feeder ratio at the second feeder addition
+      description: irradiated K562-4-1BBL-mbIL-21 feeder cells added on day 7 at NK-to-feeder ratios of 10:1, 20:1 or 40:1
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13623860.e11
+  locator: Figure 4D, Figure 4E
+  assay: UNRESOLVED:microscopic quantification of cell aggregation rate
+  design: controlled_laboratory_experiment
+  context_id: ctx_ucb_nk
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: NK-to-feeder ratio at the second feeder addition
+      description: irradiated K562-4-1BBL-mbIL-21 feeder cells added on day 7 at NK-to-feeder ratios of 10:1, 20:1 or 40:1
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13623860.e12
+  locator: Figure 4F, Figure 4G, Figure 4H, Figure 4I, Figure 4J
+  assay: UNRESOLVED:microscopic quantification of cell aggregation rate with flow cytometry
+  design: controlled_laboratory_experiment
+  context_id: ctx_ucb_nk
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: cytokine-only feeder-free expansion
+      description: NK cells expanded with a cytokine induction kit and Alys505NK medium instead of irradiated feeder cells
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13623860.e13
+  locator: Figure 5A
+  assay: OBI:0000661
+  design: controlled_laboratory_experiment
+  context_id: ctx_plasma
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13623860.e14
+  locator: Figure 5B, Figure 5F, Figure 5G
+  assay: UNRESOLVED:microscopic quantification of cell aggregation rate
+  design: controlled_laboratory_experiment
+  context_id: ctx_ucb_nk
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: culture supplement replacing autologous plasma
+      description: untreated plasma, frozen-thawed plasma or fibrinogen-depleted human platelet lysate as the 5 per cent then 1 per cent medium supplement
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13623860.e15
+  locator: Figure 5C, Figure 5D, Figure 5E, Figure 5H
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ucb_nk
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: culture supplement replacing autologous plasma
+      description: untreated plasma, frozen-thawed plasma or fibrinogen-depleted human platelet lysate as the 5 per cent then 1 per cent medium supplement
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13623860.e16
+  locator: Figure 1C, Figure 1D, Figure 1E
+  assay: UNRESOLVED:microscopic quantification of cell aggregation rate
+  design: controlled_laboratory_experiment
+  context_id: ctx_pb_nk
+  reported_n: 3
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
