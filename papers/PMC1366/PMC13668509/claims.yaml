@@ -1,0 +1,348 @@
+schema_version: '0.4'
+paper_id: PMC13668509
+claims:
+- claim_id: PMC13668509.c01
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000775
+      label: neutrophil
+    detail: coculture with TNF-alpha-stimulated neutrophils to switch on PMN-MDSC activity
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CD4+ and CD8+ T cell proliferation
+  direction: decrease
+  context_id: ctx_abt
+  comparison:
+    type: multi_level
+    comparator:
+      label: T cells cultured without neutrophils and without TNF-alpha
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13668509.e01
+  reported_stats:
+    stars: 2
+    p_at_most: 0.01
+  magnitude: stars range from p below 0.01 to p below 0.0001 across the compared conditions
+  notes: Proliferation was read from CFSE dilution after four days with soluble anti-CD3 and anti-CD28. Neither TNF-alpha
+    without neutrophils nor unstimulated neutrophils had an immediate effect on these bulk CD4+ and CD8+ fractions; the suppression
+    needed TNF-alpha-activated neutrophils. Conditions were compared against the control without neutrophils and TNF-alpha
+    by RM one-way ANOVA with Dunnett's test. The figure prints stars rather than exact p values, so the weakest marked panel
+    sets the value recorded here.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: However, activation of PMN-MDSC activity through the addition of TNFα, consistently reduced CD4+ and CD8+ T cell
+      proliferation, confirming our previous findings (19) (Figure 1B).
+- claim_id: PMC13668509.c02
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000775
+      label: neutrophil
+    detail: coculture with TNF-alpha-stimulated neutrophils, using separately isolated CD4+ and CD8+ fractions
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: proliferation of separately isolated CD4+ and CD8+ T cells
+  direction: decrease
+  context_id: ctx_abt
+  comparison:
+    type: multi_level
+    comparator:
+      label: isolated T cells cultured without neutrophils and without TNF-alpha
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13668509.e02
+  notes: Run to rule out that the presence of one T cell type changed the vulnerability of the other. CD8+ T cells proliferated
+    slightly less than CD4+ T cells in this assay, but both were suppressed.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: Although CD8+ T cells proliferated slightly less compared to CD4+ T cells in this assay, T cell proliferation of
+      both these isolated T cell fractions was likewise suppressed by the TNFα-induced PMN-MDSC activity (Figure 1C).
+- claim_id: PMC13668509.c03
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000775
+      label: neutrophil
+    detail: coculture with TNF-alpha-stimulated neutrophils
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: trogocytosis of T cell membrane by neutrophils
+  direction: increase
+  context_id: ctx_abt
+  comparison:
+    type: two_group
+    comparator:
+      label: unstimulated neutrophils
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13668509.e03
+  notes: Seen by confocal microscopy over four hours and confirmed by imaging flow cytometry of labelled T cell membrane taken
+    up by neutrophils. Representative images only, with no quantification or test, and no donor number given for this panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: TNFα-stimulated neutrophils were found to perform trogocytosis when incubated with both CD4+ or CD8+ T cells.
+- claim_id: PMC13668509.c04
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000775
+      label: neutrophil
+    detail: coculture with TNF-alpha-stimulated neutrophils for four days
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: damaged CD4+ and CD8+ T cells by forward and side scatter
+  direction: increase
+  context_id: ctx_abt
+  comparison:
+    type: multi_level
+    comparator:
+      label: T cells cultured without neutrophils and without TNF-alpha
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13668509.e04
+  reported_stats:
+    stars: 1
+    p_at_most: 0.05
+  notes: Damaged cells appeared only when PMN-MDSC activity was switched on with TNF-alpha, both in the bulk CD3+ culture
+    and in the separately isolated fractions. Backgating placed the damaged cells among those with lower CD4 or CD8 surface
+    expression. Stars only, so the value recorded is the weakest marked panel; Figure 2B used a Friedman test with Dunn's
+    test and Figure 2C an RM one-way ANOVA with Dunnett's test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B, Figure 2C
+    quote: Similarly, isolation of CD4+ and CD8+ T cells as separate cell fractions, showed damaged T cells only upon activation
+      of PMN-MDSC activity by TNFα (Figure 2C).
+- claim_id: PMC13668509.c05
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000775
+      label: neutrophil
+    detail: coculture with TNF-alpha-stimulated neutrophils for four days
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: naive and memory CD4+ T cell proliferation
+  direction: decrease
+  context_id: ctx_abt_subsets
+  comparison:
+    type: multi_level
+    comparator:
+      label: T cells cultured without neutrophils and without TNF-alpha
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13668509.e05
+  reported_stats:
+    stars: 1
+    p_at_most: 0.05
+  notes: 'Damaged cells were found for both subsets as well. The two differ in what it takes: unstimulated neutrophils already
+    cut the proliferation of CD4 naive T cells, and TNF-alpha cut it further, while CD4 memory T cells fell only once the
+    neutrophils were stimulated. The authors report the same pattern for CD8 naive and memory T cells in Supplementary Figure
+    4. Stars only in the figure.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A, Figure 3B
+    quote: Proliferation of both CD4+ naive and CD4+ memory T cells was suppressed by PMN-MDSC activity and damaged T cells
+      were found (Figures 3A, B).
+- claim_id: PMC13668509.c06
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000775
+      label: neutrophil
+    detail: coculture with TNF-alpha-stimulated neutrophils for four days
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: regulatory T cell proliferation
+  direction: decrease
+  context_id: ctx_treg
+  comparison:
+    type: multi_level
+    comparator:
+      label: regulatory T cells cultured without neutrophils and without TNF-alpha
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13668509.e06
+  reported_stats:
+    stars: 4
+    p_at_most: 0.0001
+  notes: Damaged cells were formed as well. Treg proliferation was low on its own and rose when either TNF-alpha or neutrophils
+    were added alone, which the authors tie to the high TNFR2 expression of Tregs; the fall came with TNF-alpha-stimulated
+    neutrophils. Tregs were sorted as CD25-high CD127-dim GPA33+ and expanded for a week before the assay, unlike the other
+    lymphocytes.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: Adding TNFα-stimulated neutrophils did again decrease T cell proliferation and damaged T cells were formed (Figure
+      4A).
+- claim_id: PMC13668509.c07
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000775
+      label: neutrophil
+    detail: coculture with TNF-alpha-stimulated neutrophils for four days
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: gamma-delta T cell proliferation
+  direction: 'null'
+  context_id: ctx_gdt
+  comparison:
+    type: multi_level
+    comparator:
+      label: gamma-delta T cells cultured without neutrophils and without TNF-alpha
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13668509.e07
+  notes: No rise in damaged gamma-delta T cells either. Four donors, RM one-way ANOVA with Dunnett's test, and no star printed
+    on the panel. The authors read this against the earlier literature, where one study found gamma-delta suppression and
+    another did not, and note that the stimulation differed.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: In contrast to the conventional αβ-TCR positive T cells, T cell proliferation of the innate γδ T cells was not
+      suppressed by PMN-MDSC activity (Figure 4B).
+- claim_id: PMC13668509.c08
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000775
+      label: neutrophil
+    detail: coculture with TNF-alpha-stimulated neutrophils for four days
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK cell proliferation and damaged NK cell formation
+  direction: 'null'
+  context_id: ctx_nk
+  comparison:
+    type: multi_level
+    comparator:
+      label: NK cells cultured without neutrophils and without TNF-alpha
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13668509.e08
+  notes: Five to six donors per condition, RM one-way ANOVA with Dunnett's test, no star printed. NK cells were rested in
+    culture for a week before the assay; the authors state in the Discussion that NK cells used straight away were likewise
+    unaffected, though those data are not shown in a figure.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: PMN-MDSC activity did not affect NK cell proliferation, nor did it induce damaged NK cells (Figure 5A).
+- claim_id: PMC13668509.c09
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000775
+      label: neutrophil
+    detail: four days of coculture with TNF-alpha-stimulated neutrophils before the killing assay
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK cell killing of K562 target cells
+  direction: 'null'
+  context_id: ctx_nk_k562
+  comparison:
+    type: multi_level
+    comparator:
+      label: NK cells not precultured with neutrophils or TNF-alpha
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13668509.e09
+  notes: MHC-I-negative K562 targets at five NK cells per target for four hours, scored by live/dead near-IR staining, with
+    tumour cells alone for spontaneous death and Triton for maximum death. Five donors, Friedman test with Dunn's test, no
+    star printed. The authors note this runs against an earlier report of NK killing suppressed by neutrophils from G-CSF-mobilised
+    donors, and put the difference down to the neutrophil source and stimulus.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5B, Figure 5C
+    quote: NK cell cytotoxicity towards K562 target cells was unaltered (Figure 5C).
+- claim_id: PMC13668509.c10
+  subject:
+    kind: other
+    label: expression of the alpha-beta T cell receptor on a lymphocyte
+    description: carrying an alpha-beta T cell receptor, with the relatively high CD3, CD4 and CD8 that goes with it, as opposed
+      to the innate receptor repertoire of gamma-delta T cells and NK cells
+  predicate: associated_with
+  object:
+    kind: measured_outcome
+    label: susceptibility of a lymphocyte to PMN-MDSC activity
+  direction: not_stated
+  context_id: ctx_abt
+  significance: not_tested
+  claim_type: interpretation
+  asserted_strength: associational
+  author_certainty: speculated
+  backed_by:
+  - PMC13668509.e01
+  - PMC13668509.e06
+  - PMC13668509.e07
+  - PMC13668509.e08
+  supported_by_claims:
+  - PMC13668509.c01
+  - PMC13668509.c06
+  - PMC13668509.c07
+  - PMC13668509.c08
+  notes: 'The authors'' reading of the pattern across subsets: everything suppressed carried an alpha-beta TCR, and they hypothesise
+    that cell-cell contact decides it, since the machinery of PMN-MDSC activity sits in the neutrophil. Which proteins make
+    the difference is left open, and the claim is a hypothesis drawn across the subset panels rather than a tested one.'
+  rests_on: text
+  locator:
+    section: Discussion
+    quote: In this study, we showed that several αβ T cell subsets (CD4+ and CD8+; naive or memory, Tregs) are vulnerable
+      to PMN-MDSC activity, while innate γδ T cells and NK cells are not.
