@@ -1,0 +1,17 @@
+# Starter paper.yaml staged by `a4b prep-paper`.
+# Scientific judgment fields (kind here; models_disease, contexts, claims in experiments.yaml/claims.yaml)
+# are left as placeholders. Verify licence and entry with: a4b check-paper --verify-licence
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC12537779"
+kind: research
+pmid: "41126839"
+pmcid: "PMC12537779"
+doi: "10.3389/fimmu.2025.1629118"
+title: "Dynamics of NK cell subsets following autologous hematopoietic stem cell transplantation in adult oncologic patients"
+year: 2025
+journal: "Frontiers in Immunology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance: {contributor: Eomesodermin, agent: claude-code, model: Opus 5}
