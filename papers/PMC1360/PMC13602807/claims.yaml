@@ -1,0 +1,641 @@
+schema_version: '0.4'
+paper_id: PMC13602807
+claims:
+- claim_id: PMC13602807.c01
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: mesenchymal stem cell
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: peripheral blood NK cell count and frequency
+  direction: increase
+  context_id: ctx_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: the same patients at baseline, with the standard-treatment arm as a reference
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13602807.e01
+  notes: Allogeneic bone-marrow MSCs at 5.0e5 cells/kg once weekly for four weeks; counts and proportions rose at weeks 4
+    and 8 against baseline in the MSC arm and did not change in the standard-treatment arm. Patients were allocated by admission
+    order, not randomised.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A, Figure 1B
+    quote: Systematic immune cell profiling revealed that MSC therapy selectively expanded peripheral NK cells, increasing
+      both their absolute counts and proportions, whereas the standard medical therapy (SMT) showed no significant effect
+      on NK cell dynamics (Figure 1A, B).
+- claim_id: PMC13602807.c02
+  subject:
+    kind: measured_outcome
+    label: peripheral blood NK cell proportion
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: Model for End-Stage Liver Disease score
+  direction: decrease
+  context_id: ctx_patients
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13602807.e02
+  magnitude: r = -0.5319
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  conditions:
+  - role: only_in
+    entity:
+      kind: other
+      label: MSC-treated arm
+      description: the 21 patients who received allogeneic BM-MSCs on top of standard medical treatment
+  notes: The figure legend reports this as Pearson's r while the Methods state that correlations used Spearman's test; recorded
+    as a discrepancy.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: In the MSC‐treated group, NK cell proportions were negatively correlated with MELD scores (Figure 1C), whereas
+      the SMT showed no correlations (Figure 1D).
+- claim_id: PMC13602807.c03
+  subject:
+    kind: measured_outcome
+    label: peripheral blood NK cell proportion
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: Model for End-Stage Liver Disease score
+  direction: 'null'
+  context_id: ctx_patients
+  comparison:
+    type: continuous
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13602807.e02
+  magnitude: r = 0.005527
+  reported_stats:
+    p_value: 0.9709
+  conditions:
+  - role: only_in
+    entity:
+      kind: other
+      label: standard medical treatment arm
+      description: the 14 patients who received standard medical treatment without MSCs
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1D
+    quote: (D) No significant correlation between MELD score and NK cell proportion in SMT group (Pearson's r = 0.005527,
+      p = 0.9709, n = 14 patients).
+- claim_id: PMC13602807.c04
+  subject:
+    kind: measured_outcome
+    label: baseline peripheral blood NK cell frequency
+  predicate: differs_between
+  object:
+    kind: other
+    label: death before 12 weeks
+    description: patients who did not survive 12 weeks, pooled across the MSC and standard-treatment arms
+  direction: decrease
+  context_id: ctx_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: patients surviving at least 12 weeks
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13602807.e02
+  notes: Shown within the MSC arm (13 long-term against 8 short-term survivors, at baseline and week 4) and in the pooled
+    cohort of 22 against 14 patients. The authors call NK frequency a potential prognostic biomarker rather than an established
+    one.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E, Figure 1F
+    quote: 'This association was also observed in pooled baseline data from both the MSC‐treated and SMT groups: patients
+      surviving ≥12 weeks consistently exhibited higher NK cell frequencies than those who died before 12 weeks (<12 weeks;
+      Figure 1F).'
+- claim_id: PMC13602807.c05
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: mesenchymal stem cell
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000134545
+    label: KLRC1
+  direction: increase
+  context_id: ctx_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: the same patients at baseline
+    time:
+      value: 12
+      unit: weeks
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13602807.e03
+  qualifiers:
+    measured_on: percentage of NKG2A-positive cells among peripheral blood mononuclear cells
+  notes: In the standard-treatment arm NKG2A instead fell at week 4. The authors read the rise as a shift towards a less cytotoxic,
+    more regulated NK phenotype.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A, Figure 2B
+    quote: Among all of them, the percentage of NKG2A+ cells increased by week 12 in the MSC‐treated group (Figure 2A), whereas
+      the SMT‐treated group exhibited a decline in NKG2A expression at week 4 (Figure 2B).
+- claim_id: PMC13602807.c06
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: mesenchymal stem cell
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: perforin and FasL positive peripheral blood NK cells
+  direction: decrease
+  context_id: ctx_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: the same patients at baseline over 12 weeks of follow-up
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13602807.e03
+  notes: FasL reached significance by week 8 against weeks 2 and 4. The activating receptors NKG2D, NKp46 and NKp30 and the
+    KIR receptors did not change in either arm, which the paper reports in supplementary figures.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C, Figure 2E
+    quote: On the contrary, MSC treatment led to a progressive downregulation of cytotoxic marker perforin and FasL expression
+      in peripheral blood NK cells over a 12‐week period (Figure 2C, E).
+- claim_id: PMC13602807.c07
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: standard medical treatment
+      description: supportive care with entecavir antiviral therapy and management of complications, without MSC infusion
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: perforin and FasL positive peripheral blood NK cells
+  direction: increase
+  context_id: ctx_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: the same patients at baseline
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13602807.e03
+  notes: Perforin rose late, by week 12, and FasL at week 4 against weeks 0 and 2, the opposite direction to the MSC arm.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D, Figure 2F
+    quote: Conversely, the SMT group exhibited an increased expression of both markers during treatment (Figure 2D, F).
+- claim_id: PMC13602807.c08
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: mesenchymal stem cell
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: survival of ACLF mice within 48 hours
+  direction: increase
+  context_id: ctx_mouse_aclf
+  comparison:
+    type: survival
+    comparator:
+      label: saline-treated ACLF mice
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13602807.e04
+  magnitude: log-rank chi-square 7.36
+  reported_stats:
+    p_value: 0.0067
+  notes: Ten mice per group; the untreated model killed 7 of 10 mice within 48 h of the sub-lethal CCL4 dose.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: MSCs transplantation significantly improved survival within 48 h (p = 0.0067, Figure 3A).
+- claim_id: PMC13602807.c09
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: mesenchymal stem cell
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: serum ALT, AST and total bilirubin in ACLF mice
+  direction: decrease
+  context_id: ctx_mouse_aclf
+  comparison:
+    type: time_course
+    comparator:
+      label: saline-treated ACLF mice
+    time:
+      min: 6
+      max: 24
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13602807.e04
+  notes: ALT fell by 6 h, AST by 12 h and total bilirubin by 24 h; liver histology showed necrosis resolving from 6 h and
+    improving further between 12 and 24 h.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B, Figure 3C, Figure 3D, Figure 3E
+    quote: Compared to saline‐treated mice, MSCs administration resulted in a rapid decline in ALT levels at 6 h, followed
+      by significant reductions in AST at 12 h and total bilirubin (TB) at 24 h (Figure 3B-D).
+- claim_id: PMC13602807.c10
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: mesenchymal stem cell
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: BrdU-positive fraction of liver cells
+  direction: increase
+  context_id: ctx_mouse_aclf
+  comparison:
+    type: two_group
+    comparator:
+      label: saline-treated ACLF mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13602807.e05
+  notes: Taken as hepatocellular regeneration, measured 12 and 24 h after infusion. In the Discussion the authors concede
+    they cannot tell whether the dividing cells are hepatocytes or immune cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3F, Figure 3G
+    quote: Notably, BrdU‐labeled hepatocytes markedly increased at 12 and 24 h post‐MSCs infusion, indicating enhanced liver
+      regeneration (Figure 3F, G).
+- claim_id: PMC13602807.c11
+  subject:
+    kind: cell_type
+    id: CL:0000134
+    label: mesenchymal stem cell
+  predicate: localizes_to
+  object:
+    kind: anatomy
+    id: UBERON:0002107
+    label: liver
+  direction: present
+  context_id: ctx_mouse_aclf
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13602807.e05
+  notes: GFP-transgenic donor MSCs gave a strong liver signal 6 and 24 h after tail-vein injection and minimal signal in spleen
+    and kidney, read as homing to the injured liver.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3H
+    quote: Furthermore, strong GFP fluorescence was detected specifically in the liver-relative to the spleen and kidneys-indicating
+      the effective homing of MSCs to the injured hepatic tissue (Figure 3H).
+- claim_id: PMC13602807.c12
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: mesenchymal stem cell
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NKp46-positive NK cell frequency in blood and liver
+  direction: increase
+  context_id: ctx_mouse_aclf
+  comparison:
+    type: two_group
+    comparator:
+      label: saline-treated and untreated ACLF mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13602807.e06
+  notes: Blood NK frequency was reduced in ACLF mice against controls and was reversed by MSCs, while liver NK frequency did
+    not differ between ACLF and control mice and rose further with MSCs.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A, Figure 4B
+    quote: MSC transfusion significantly increased NK cell frequency in blood and liver but not spleen (Figure 4A-C).
+- claim_id: PMC13602807.c13
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: mesenchymal stem cell
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: splenic NKp46-positive NK cell frequency
+  direction: 'null'
+  context_id: ctx_mouse_aclf
+  comparison:
+    type: two_group
+    comparator:
+      label: saline-treated and untreated ACLF mice
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13602807.e06
+  notes: Splenic NK frequency was stable across all four groups; the authors use this contrast with the liver to argue for
+    an in-situ hepatic interaction.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: MSC transfusion significantly increased NK cell frequency in blood and liver but not spleen (Figure 4A-C).
+- claim_id: PMC13602807.c14
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: mesenchymal stem cell
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: DX5-negative share of liver NKp46-positive NK cells
+  direction: increase
+  context_id: ctx_mouse_aclf
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated ACLF mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13602807.e06
+  notes: ACLF alone already raised the DX5-negative share against controls and MSC transfusion amplified it further, with
+    a matching fall in the DX5-positive subset.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: Strikingly, MSC transfusion preferentially expanded the mice liver DX5− NK subset (Figure 4D) and correspondingly
+      decreased the frequency of DX5+ NK.
+- claim_id: PMC13602807.c15
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: mesenchymal stem cell
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSMUSG00000030167
+    label: Klrc1
+  direction: increase
+  context_id: ctx_mouse_aclf
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated ACLF mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13602807.e06
+  conditions:
+  - role: only_in
+    entity:
+      kind: cell_type
+      id: CL:0000623
+      label: liver NKp46-positive DX5-negative NK cells
+  qualifiers:
+    measured_on: percentage of NKG2A-positive cells within the DX5-negative liver NK subset
+  notes: NKG2A rose on the DX5-negative subset to the level of DX5-positive cells (p < 0.01 against untreated ACLF) and did
+    not change on DX5-positive cells, which the authors match to the human peripheral blood result.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4E, Figure 4F
+    quote: As expected, MSCs treatment upregulated NKG2A expression in DX5− NK cells to levels comparable to those of DX5+
+      NK cells (Figure 4E, F), which echoed our findings in human peripheral blood NK cells (Figure 2A).
+- claim_id: PMC13602807.c16
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: mesenchymal stem cell
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proliferation of DX5-negative liver NK cells
+  direction: increase
+  context_id: ctx_coculture
+  comparison:
+    type: two_group
+    comparator:
+      label: the same NK cells cultured without MSCs
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13602807.e07
+  conditions:
+  - role: only_in
+    entity:
+      kind: other
+      label: DX5-negative liver NK cells from ACLF mice
+      description: NKp46-positive DX5-negative liver NK cells sorted from CCL4-treated ACLF mice, pooled from three to five
+        animals per sort
+  notes: No proliferative effect on the same subset from normal mice, and none on DX5-positive liver NK cells from either
+    source.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: Strikingly, MSCs significantly enhanced the proliferation of DX5− liver NK cells from ACLF mice but not from normal
+      mice.
+- claim_id: PMC13602807.c17
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: mesenchymal stem cell
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: GM-CSF in DX5-negative liver NK cells
+  direction: increase
+  context_id: ctx_coculture
+  comparison:
+    type: two_group
+    comparator:
+      label: DX5-positive liver NK cells under the same co-culture
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13602807.e07
+  notes: Intracellular staining after co-culture of subsets sorted from ACLF mice.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5B
+    quote: Furthermore, MSC coculture specifically augmented GM‐CSF expression in DX5− liver NK cells but not in DX5+ counterparts
+      (Figure 5B).
+- claim_id: PMC13602807.c18
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      id: CL:0000134
+      label: mesenchymal stem cell
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSMUSG00000018916
+    label: Csf2
+  direction: increase
+  context_id: ctx_coculture
+  comparison:
+    type: two_group
+    comparator:
+      label: DX5-positive liver NK cells from the same MSC-treated mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13602807.e08
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: plate-bound anti-NKp46 antibody
+        description: agonistic anti-NKp46 crosslinking with IL-15 for 24 h
+  notes: Secreted GM-CSF by ELISA and Csf2 mRNA moved together. In saline-treated mice both subsets made negligible GM-CSF,
+    and IL-2, IFN-gamma and TNF-alpha were undetectable under NKp46 crosslinking in every group, so this is a GM-CSF-restricted
+    response.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5C, Figure 5D
+    quote: Upon NKp46 crosslinking, DX5− NK cells from the MSC‐treated group exhibited a marked increase in GM‐CSF secretion
+      compared to DX5+ NK cells, as measured in culture supernatants by ELISA (Figure 5C).
+- claim_id: PMC13602807.c19
+  subject:
+    kind: measured_outcome
+    label: conjugate formation with mesenchymal stem cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: DX5-negative liver NK cells
+    description: NKp46-positive DX5-negative liver NK cells, against the DX5-positive subset
+  direction: increase
+  context_id: ctx_coculture
+  comparison:
+    type: two_group
+    comparator:
+      label: DX5-positive liver NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13602807.e07
+  notes: Dual-dye flow cytometry after 30 min of forced contact; the authors offer the stronger adhesion as the reason the
+    DX5-negative subset responds to MSCs.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5E, Figure 5F
+    quote: Consistent with these functional differences, DX5− liver NK cells exhibited stronger conjugation with MSCs compared
+      to DX5+ liver NK cells.
+discrepancies:
+- discrepancy_id: PMC13602807.d01
+  kind: within_paper
+  claim_ids:
+  - PMC13602807.c02
+  statements:
+  - quote: Correlations were used by Spearman's test.
+    locator:
+      section: Materials and Methods
+  - quote: (C) Correlation between NK cell proportions and MELD scores in the MSC‐treated group (Pearson's r = −0.5319, p
+      < 0.0001, n = 21 patients).
+    locator:
+      section: Results
+      figure_or_table: "Figure 1C"
