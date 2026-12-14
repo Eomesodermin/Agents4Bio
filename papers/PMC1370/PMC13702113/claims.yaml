@@ -4,7 +4,7 @@ claims:
   - claim_id: PMC13702113.c01
     subject:
       action: treatment
-      entity: {kind: chemical, label: cannabidiol}
+      entity: {kind: chemical, label: cannabidiol, id: CHEBI:69478}
     predicate: decreases
     object: {kind: measured_outcome, label: number of living NK cells}
     direction: decrease
@@ -28,7 +28,7 @@ claims:
   - claim_id: PMC13702113.c02
     subject:
       action: treatment
-      entity: {kind: chemical, label: cannabidiol}
+      entity: {kind: chemical, label: cannabidiol, id: CHEBI:69478}
     predicate: decreases
     object: {kind: measured_outcome, label: metabolic activity of NK cells, unit: resorufin fluorescence}
     direction: decrease
@@ -50,7 +50,7 @@ claims:
   - claim_id: PMC13702113.c03
     subject:
       action: treatment
-      entity: {kind: chemical, label: cannabidiol}
+      entity: {kind: chemical, label: cannabidiol, id: CHEBI:69478}
     predicate: increases
     object: {kind: measured_outcome, label: proportion of apoptotic and necrotic NK cells}
     direction: increase
@@ -73,7 +73,7 @@ claims:
   - claim_id: PMC13702113.c04
     subject:
       action: treatment
-      entity: {kind: chemical, label: rimonabant}
+      entity: {kind: chemical, label: rimonabant, id: CHEBI:34967}
     predicate: decreases
     object: {kind: measured_outcome, label: cannabidiol-induced death of NK cells}
     direction: decrease
@@ -142,7 +142,7 @@ claims:
   - claim_id: PMC13702113.c07
     subject:
       action: treatment
-      entity: {kind: chemical, label: cannabidiol}
+      entity: {kind: chemical, label: cannabidiol, id: CHEBI:69478}
     predicate: no_effect_on
     object: {kind: measured_outcome, label: mitochondrial membrane potential of NK cells}
     direction: "null"
@@ -165,7 +165,7 @@ claims:
   - claim_id: PMC13702113.c08
     subject:
       action: treatment
-      entity: {kind: chemical, label: cannabidiol}
+      entity: {kind: chemical, label: cannabidiol, id: CHEBI:69478}
     predicate: decreases
     object: {kind: measured_outcome, label: mitochondrial membrane potential of NK cells}
     direction: decrease
@@ -210,7 +210,7 @@ claims:
   - claim_id: PMC13702113.c10
     subject:
       action: treatment
-      entity: {kind: chemical, label: cannabidiol}
+      entity: {kind: chemical, label: cannabidiol, id: CHEBI:69478}
     predicate: increases
     object: {kind: measured_outcome, label: TMRE retention by NK cells after 24 h}
     direction: increase
@@ -233,7 +233,7 @@ claims:
   - claim_id: PMC13702113.c11
     subject:
       action: treatment
-      entity: {kind: chemical, label: cannabidiol}
+      entity: {kind: chemical, label: cannabidiol, id: CHEBI:69478}
     predicate: no_effect_on
     object: {kind: measured_outcome, label: degranulation of NK cells against Jurkat target cells, unit: "% CD107a-positive cells"}
     direction: "null"
@@ -256,7 +256,7 @@ claims:
   - claim_id: PMC13702113.c12
     subject:
       action: treatment
-      entity: {kind: chemical, label: cannabidiol}
+      entity: {kind: chemical, label: cannabidiol, id: CHEBI:69478}
     predicate: no_effect_on
     object: {kind: measured_outcome, label: killing of Jurkat target cells by NK cells}
     direction: "null"
@@ -279,7 +279,7 @@ claims:
   - claim_id: PMC13702113.c13
     subject:
       action: treatment
-      entity: {kind: chemical, label: cannabidiol}
+      entity: {kind: chemical, label: cannabidiol, id: CHEBI:69478}
     predicate: decreases
     object: {kind: measured_outcome, label: killing of Jurkat target cells by NK cells}
     direction: decrease

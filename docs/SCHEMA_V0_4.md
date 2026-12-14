@@ -61,9 +61,9 @@ Once. On the model, as `models_disease`, for an engineered model. On the context
 
 ### Contexts
 
-A context is where a measurement was made. Required fields: `context_id` (unique within the file), `taxon`, `anatomy`, `cell_type`, `model_system`, `sex` and `age_or_stage`. Optional fields: `model_id`, `host_taxon`, `strain_or_population`, `putative_source_organ`, `cell_line` and `disease_state`.
+A context is where a measurement was made. Required fields: `context_id` (unique within the file), `taxon`, `anatomy`, `cell_type`, `model_system`, `sex` and `age_or_stage`. Optional fields: `model_id`, `host_taxon`, `co_taxa`, `strain_or_population`, `putative_source_organ`, `cell_line` and `disease_state`.
 
-- `taxon` is always given: any NCBI Taxonomy identifier, written `NCBITaxon:` and digits. `host_taxon` is the host species of a graft, when it differs.
+- `taxon` is always given: any NCBI Taxonomy identifier, written `NCBITaxon:` and digits. `host_taxon` is the host species of a graft, when it differs. `co_taxa` is an optional list of additional organism taxa (`NCBITaxon:` and digits) co-cultured or co-present in the context, such as a symbiont, pathogen or commensal alongside `taxon`.
 - `model_id`: the model the context belongs to. A patient sample has none.
 - `anatomy` and `cell_type` are lists of participants. No tissue is an empty list, not an empty string.
 - `cell_line`: one participant of kind `cell_line`.
@@ -163,28 +163,32 @@ A participant has a `kind`, a `label` as the paper wrote it, and an `id` when on
 
 | Kind | Identifier | Extra fields |
 | --- | --- | --- |
-| `gene`, `rna`, `protein` | A registry gene identifier of the participant's species. A gene, its RNA and its protein share one; the kind says which was read. | `form`; `taxon` when the context has a `host_taxon` or when naming a foreign-species transgene/gene |
+| `gene`, `rna`, `protein` | A registry gene identifier of the participant's species (`gene`, `rna`, `protein`); `protein` also accepts a `FamPlex` (`FPLX:*`) or `Complex Portal` (`CPX-*`) identifier for paralog-family or complex readouts. | `form`; `taxon` when the context has a `host_taxon`, declares a co-organism (`co_taxa` or an `organism` perturbation), or names a foreign-species transgene/gene |
 | `chemical` | ChEBI | |
 | `disease` | MONDO | |
 | `anatomy` | UBERON, PO (plant anatomy), or WBbt (*C. elegans*) | |
 | `cell_type` | CL | |
 | `phenotype` | MP, or seeded `EFO` (`EFO:0000246` age, `EFO:0022597` aging), `OBA` (`OBA:VT0005372`), or `WBPhenotype` (`WBPhenotype:0000061`) | `unit` (optional, e.g. `years`, `months`, `weeks`, `days`, `hours`) |
 | `organism` | NCBI Taxonomy, any species | |
-| `pathway_or_process` | Optional seeded active GO biological process (`GO:0090398`, `GO:0090399`, `GO:0008340`; obsolete `GO:0007568`/`0007569`/`0010149` and unseeded GO IDs are refused) | |
-| `complex`, `variant`, `cell_line`, `exposure`, `cellular_component` | None yet; entered without an `id` | |
+| `complex` | Optional Complex Portal (`CPX-*`), FamPlex (`FPLX:*`), or GO cellular component (`GO:*`) identifier | |
+| `cell_line` | Optional Cellosaurus (`CVCL_*`) identifier | |
+| `pathway_or_process` | Optional active GO biological process (`GO:*`) or Reactome pathway (`R-HSA-*`) identifier (obsolete `GO:0007568`/`0007569`/`0010149` are refused) | |
+| `cellular_component` | Optional GO cellular component (`GO:*`) identifier | |
+| `concept` | Optional accepted `CONCEPT:<SLUG>` from `concepts/*.yaml`; omit `id` when pending | Allowed on `claim.subject` / `claim.object` (and `open_question` when `id` is an accepted `CONCEPT:<SLUG>`); forbidden on `perturbation.entity`, `conditions[].entity`, `measured_outcome.measures`, and `method_performance.task.target_entity`. Use `GO:`/`MP:`/`EFO:`/`SIG:` whenever an exact ontology or signature term exists. |
+| `variant`, `exposure` | None yet; entered without an `id` | |
 | `gene_set` | From its named source | `source` and `id`, or `defined_as`; always a short `label` |
-| `measured_outcome` | None yet | `measures` (another participant), `unit` |
+| `measured_outcome` | Optional `OBA`, `EFO` trait/measurement, `MP`, or `GO` biological process identifier | `measures` (another participant), `unit` |
 | `other` | None | `description`, required |
 
-A participant that fits no kind is entered as `other` with a short description. A kind joins the list once three or more papers have needed it. Adding a kind is a minor version, and old entries stay valid.
+A participant that fits no kind is entered as `other` with a short description. A kind joins the list once three or more papers have needed it (with `concept` granted a scoping exception under `KAN-160`). Adding a kind is a minor version, and old entries stay valid.
 
-The species of a gene, RNA or protein is its context's `taxon`, or the participant's own `taxon` when the context has a `host_taxon` or introduces that gene as a foreign-species `overexpression` transgene (in the context's model or experiment `variable`). Its `id` must be one the registry holds for that species. The registry holds the genes of only some species. A gene, RNA or protein of any other species is written with its label and no `id`, and an `id` there is refused.
+The species of a gene, RNA or protein is its context's `taxon`, or the participant's own `taxon` when the context has a `host_taxon`, declares that species as a co-organism (`co_taxa` or an `organism` perturbation in the context's model or experiment `variable`), or introduces that gene as a foreign-species `overexpression` transgene (in the context's model or experiment `variable`). Its `id` must be one the registry holds for that species. The registry holds the genes of only some species. A gene, RNA or protein of any other species is written with its label and no `id`, and an `id` there is refused.
 
-A `form` holds `modifications`, an optional `isoform` label, and `relative_to_total: true` for a ratio of the modified form to the total protein (left out otherwise; it needs `modifications`). Each modification has a `type` and, when the paper gives them, a `residue` (one letter) and a `position`. Types: phosphorylation, ubiquitination, sumoylation, hydroxylation, acetylation, glycosylation, methylation, cleavage, other. A total readout has no form. Only a `measured_outcome` has `measures`, and only a `measured_outcome` or `phenotype` has a `unit`.
+A `form` holds `modifications`, an optional `isoform` label, and `relative_to_total: true` for a ratio of the modified form to the total protein (left out otherwise; it needs `modifications`). Each modification has a `type` and, when the paper gives them, a `residue` (one letter) and a `position`. Types: phosphorylation, ubiquitination, sumoylation, hydroxylation, acetylation, glycosylation, methylation, lipidation, cleavage, other. A total readout has no form. Only a `measured_outcome` has `measures`, and only a `measured_outcome` or `phenotype` has a `unit`.
 
 ### Perturbations
 
-A perturbation is `{action, entity, detail, dose, time}`. The actions are `knockout`, `knockdown`, `overexpression`, `mutation`, `treatment` and `other`. `detail` is free text, such as which sites were mutated, and a `mutation` must have one. Genetic actions (`knockout`, `knockdown`, `overexpression`, `mutation`) act on a `gene`, or on an `rna` when the target is a non-coding RNA such as a long non-coding RNA or a microRNA. The schema cannot tell coding from non-coding, so it allows `gene` or `rna` and the writer chooses by that rule. `treatment` applies an agent or exposure, never a `gene`, `disease`, `phenotype`, `measured_outcome`, `gene_set`, `pathway_or_process`, `cellular_component` or `variant`.
+A perturbation is `{action, entity, detail, dose, time}`. The actions are `knockout`, `knockdown`, `overexpression`, `mutation`, `treatment` and `other`. `detail` is free text, such as which sites were mutated, and a `mutation` must have one. Genetic actions (`knockout`, `knockdown`, `overexpression`, `mutation`) act on a `gene`, or on an `rna` when the target is a non-coding RNA such as a long non-coding RNA or a microRNA. The schema cannot tell coding from non-coding, so it allows `gene` or `rna` and the writer chooses by that rule. `treatment` applies an agent or exposure, never a `gene`, `disease`, `phenotype`, `measured_outcome`, `gene_set`, `pathway_or_process`, `cellular_component`, `variant` or `concept` (perturbations never act on a `concept`).
 
 ### Doses and times
 
@@ -203,7 +207,7 @@ In version 0.4, `claim_type` adds `"open_question"` (refused in versions `0.2` a
 
 - **`direction` must be `"not_stated"`:** directional values (`increase`, `decrease`, `"null"`, `bidirectional`, `present`, `absent`) are refused on `open_question`, and `open_question` may use any biological predicate (effect, associational, or descriptive) with `direction: not_stated`.
 - **No result fields:** `significance`, `reported_stats`, `magnitude`, and `comparison` are forbidden on `open_question`.
-- **Both `subject` and `object` must be identified entities:** both participants must carry a real, non-placeholder resolved identifier (`id`, or `entity.id` for a perturbation) in a catalogued kind (and `organism` IDs must resolve in the registry/taxonomy; `gene_set` must carry a real `source` and `id`; `pathway_or_process` accepts a seeded active `GO:` biological process identifier). Vague filler, placeholder IDs (`TBD`, `N/A`, etc.), or unresolved entities without `id` are refused. Because `kind: method` is reserved for `method_performance` claims and identifierless kinds (`measured_outcome`, `cellular_component`, `other`) cannot act as identified ends, field-wide methods barriers cannot currently be entered as `open_question` claims; method comparisons remain `claim_kind: method_performance`.
+- **Both `subject` and `object` must be identified entities:** both participants must carry a real, non-placeholder resolved identifier (`id`, or `entity.id` for a perturbation) in a catalogued kind (and `organism` IDs must resolve in the registry/taxonomy; `gene_set` must carry a real `source` and `id`). Vague filler, placeholder IDs (`TBD`, `N/A`, etc.), or unresolved entities without `id` are refused. Because `kind: method` is reserved for `method_performance` claims and identifierless kinds (`variant`, `exposure`, `other`) cannot act as identified ends, field-wide methods barriers cannot currently be entered as `open_question` claims; method comparisons remain `claim_kind: method_performance`.
 - **Same grounding and zero-quote-leak rules:** provide `locator` text grounding (`quote` on `open_access_reuse`, or `sentence_sha256` and `short_anchor` on non-reuse entries) matching the paper's sentence, even when `rests_on: figure` or `both`; paraphrase any `notes` in your own words without verbatim paper sentences.
 - **Limitations stay on findings:** study limitations (such as small sample size or single-sex cohorts) belong in `notes` on findings, never as `open_question` claims.
 - **Map, disease views, and points:** open questions sit on the same edge as findings, are never counted as supporting evidence for directional findings or marked answered, show `"Later papers with claims on this edge: N"`, appear per disease, and earn `0` points.

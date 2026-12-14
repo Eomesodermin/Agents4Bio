@@ -29,6 +29,8 @@ from a4b.verification import (
     _SAFE_PAPER_ID_RE,
     TRUSTED_VERIFICATIONS_DIRNAME,
     VERIFICATION_SCHEMA_VERSION,
+    check_claim_verifications,
+    completeness_summary_from_check,
     remove_claim_verifications,
 )
 
@@ -243,14 +245,11 @@ def _existing_artifact_doc(paper_id: str | None, verifications_dir: Path) -> dic
         doc = json.loads(dest.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return None
-    if not isinstance(doc, dict) or doc.get("schema_version") != VERIFICATION_SCHEMA_VERSION:
+    try:
+        validated_doc, _, _ = check_claim_verifications(doc, paper_id=paper_id, source=str(dest))
+    except ValueError:
         return None
-    if doc.get("paper_id") != paper_id:
-        return None
-    h = doc.get("claims_content_sha256")
-    if not isinstance(h, str) or not _HEX64_RE.fullmatch(h):
-        return None
-    return doc
+    return validated_doc
 
 
 def _existing_artifact_hash(paper_id: str | None, verifications_dir: Path) -> str | None:
@@ -259,6 +258,25 @@ def _existing_artifact_hash(paper_id: str | None, verifications_dir: Path) -> st
         return None
     h = doc.get("claims_content_sha256")
     return h if isinstance(h, str) and _HEX64_RE.fullmatch(h) else None
+
+
+def _current_blind_pass_hashes(edir: Path) -> dict[str, str] | None:
+    bp_dir = edir / "blind_passes"
+    if bp_dir.is_symlink():
+        return None
+    if not bp_dir.exists():
+        return {}
+    if not bp_dir.is_dir():
+        return None
+    out: dict[str, str] = {}
+    for p in sorted(bp_dir.iterdir()):
+        if p.is_symlink() or not p.is_file() or p.suffix != ".yaml":
+            return None
+        try:
+            out[p.name] = hashlib.sha256(p.read_bytes()).hexdigest()
+        except OSError:
+            return None
+    return out
 
 
 def discover_reconcile_targets(
@@ -292,11 +310,25 @@ def discover_reconcile_targets(
         if access_status not in (_OPEN_ACCESS, _NO_REUSE_ACCESS):
             targets.append(edir)
             continue
+        bp_hashes = _current_blind_pass_hashes(edir)
+        doc_bp = doc.get("blind_passes") if isinstance(doc, dict) else None
+        doc_bp_hashes = (
+            {
+                k: v.get("sha256")
+                for k, v in doc_bp.items()
+                if isinstance(v, dict) and v.get("grounding_verified") is True
+            }
+            if isinstance(doc_bp, dict)
+            else {}
+        )
         if (
             doc is not None
             and claims_sha is not None
             and doc.get("claims_content_sha256") == claims_sha
             and doc.get("access_status") == access_status
+            and doc.get("completeness") is not None
+            and bp_hashes is not None
+            and bp_hashes == doc_bp_hashes
         ):
             up_to_date += 1
         else:
@@ -499,8 +531,15 @@ def verify_and_write_paper(
                 if artifact_path.is_symlink() or not artifact_path.is_file():
                     raise RuntimeError(f"{effective_pid}: verification artifact was not written at {artifact_path}")
                 saved_doc = json.loads(artifact_path.read_text(encoding="utf-8"))
+                check_claim_verifications(saved_doc, paper_id=paper_id_meta, source=str(artifact_path))
                 if saved_doc.get("claims_content_sha256") != claims_sha:
                     raise RuntimeError(f"{effective_pid}: written artifact hash does not match claims.yaml")
+                comp_rec = saved_doc.get("completeness")
+                if comp_rec is None and "completeness" in out:
+                    try:
+                        comp_rec = completeness_summary_from_check(out.get("completeness"))
+                    except ValueError:
+                        comp_rec = completeness_summary_from_check({"status": "error"})
                 statuses = out.get("verification_status") or {}
                 mv_count = sum(1 for st in statuses.values() if st == "machine_verified")
                 uv_count = sum(1 for st in statuses.values() if st != "machine_verified")
@@ -513,6 +552,7 @@ def verify_and_write_paper(
                     "text_source": out.get("text_source"),
                     "paper_source": out.get("paper_source"),
                     "claims_content_sha256": claims_sha,
+                    "completeness": comp_rec,
                     "machine_verified": mv_count,
                     "unverified": uv_count,
                     "artifact": str(artifact_path),

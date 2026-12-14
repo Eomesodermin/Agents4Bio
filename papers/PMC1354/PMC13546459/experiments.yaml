@@ -11,6 +11,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: PANC-1
+    id: CVCL_0480
   disease_state:
     kind: disease
     label: pancreatic ductal adenocarcinoma
@@ -29,6 +30,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: PANC-1
+    id: CVCL_0480
   disease_state:
     kind: disease
     label: pancreatic ductal adenocarcinoma
@@ -47,6 +49,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: PANC-1
+    id: CVCL_0480
   disease_state:
     kind: disease
     label: pancreatic ductal adenocarcinoma

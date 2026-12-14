@@ -67,6 +67,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293T
+    id: CVCL_0063
 - context_id: ctx2
   taxon: NCBITaxon:9606
   anatomy: []
@@ -78,6 +79,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293T
+    id: CVCL_0063
 - context_id: ctx3
   taxon: NCBITaxon:9606
   anatomy: []
@@ -88,6 +90,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: Jurkat
+    id: CVCL_0065
 - context_id: ctx4
   taxon: NCBITaxon:9606
   anatomy: []
@@ -98,6 +101,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HeLa
+    id: CVCL_0030
 - context_id: ctx5
   taxon: NCBITaxon:9606
   anatomy: []
@@ -109,6 +113,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HeLa
+    id: CVCL_0030
 - context_id: ctx6
   taxon: NCBITaxon:9606
   anatomy: []
@@ -120,6 +125,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HeLa
+    id: CVCL_0030
 - context_id: ctx7
   taxon: NCBITaxon:9606
   anatomy: []
@@ -143,6 +149,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: THP-1
+    id: CVCL_0006
 - context_id: ctx9
   taxon: NCBITaxon:9606
   anatomy:
@@ -167,6 +174,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293T
+    id: CVCL_0063
 - context_id: ctx11
   taxon: NCBITaxon:9606
   anatomy: []
@@ -178,6 +186,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293T
+    id: CVCL_0063
 - context_id: ctx12
   taxon: NCBITaxon:9606
   anatomy: []

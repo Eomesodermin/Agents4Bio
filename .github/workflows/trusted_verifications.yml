@@ -19,6 +19,11 @@ on:
         required: false
         default: ""
         type: string
+      pmcids:
+        description: "Optional comma- or space-separated PMCIDs alias for batch paper_ids"
+        required: false
+        default: ""
+        type: string
       all:
         description: "Verify every paper under papers/"
         required: false
@@ -79,6 +84,7 @@ jobs:
           BEFORE_SHA: ${{ github.event.before }}
           AFTER_SHA: ${{ github.sha }}
           INPUT_PAPER_IDS: ${{ inputs.paper_ids }}
+          INPUT_PMCIDS: ${{ inputs.pmcids }}
           INPUT_ALL: ${{ inputs.all }}
           INPUT_RECONCILE: ${{ inputs.reconcile }}
         run: |
@@ -87,10 +93,11 @@ jobs:
             if [ "$INPUT_ALL" = "true" ]; then
               args+=(--all)
             else
-              if [ -n "$INPUT_PAPER_IDS" ]; then
-                args+=(--paper-id "$INPUT_PAPER_IDS")
+              TARGET_IDS="${INPUT_PAPER_IDS:-${INPUT_PMCIDS:-}}"
+              if [ -n "$TARGET_IDS" ]; then
+                args+=(--paper-id "$TARGET_IDS")
               fi
-              if [ "$INPUT_RECONCILE" = "true" ] || [ -z "$INPUT_PAPER_IDS" ]; then
+              if [ "$INPUT_RECONCILE" = "true" ] || [ -z "$TARGET_IDS" ]; then
                 args+=(--reconcile)
               fi
             fi

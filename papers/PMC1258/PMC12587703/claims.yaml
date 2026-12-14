@@ -1,0 +1,1272 @@
+schema_version: '0.4'
+paper_id: PMC12587703
+claims:
+- claim_id: PMC12587703.c01
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:64317
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: blood CD34-positive cell count
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: G-CSF mobilization without isoproterenol
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12587703.e01
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: granulocyte colony-stimulating factor
+        description: five-day G-CSF mobilization course completed before the isoproterenol infusion
+  notes: One-way ANOVA across the four sampling points with Bonferroni correction; no p value or effect size is given in the
+    text for this contrast. The discussion puts the rise at about 29%. Isoproterenol given before G-CSF did not move CD34
+    counts. Within-donor comparison in ten healthy volunteers (nine completed the G-CSF plus isoproterenol draw); donors are
+    the replicates.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1D
+    quote: The infusion of ISO had an additional effect, significantly increasing the total count of G-CSF-mobilized CD34
+      + cells and lymphocytes.
+- claim_id: PMC12587703.c02
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:64317
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: blood total lymphocyte count
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: G-CSF mobilization without isoproterenol
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12587703.e01
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: granulocyte colony-stimulating factor
+        description: five-day G-CSF mobilization course completed before the isoproterenol infusion
+  notes: The authors attribute the rise mainly to NK cells and gamma-delta T cells. Within-donor comparison in ten healthy
+    volunteers (nine completed the G-CSF plus isoproterenol draw); donors are the replicates.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1C
+    quote: The infusion of ISO had an additional effect, significantly increasing the total count of G-CSF-mobilized CD34
+      + cells and lymphocytes.
+- claim_id: PMC12587703.c03
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:64317
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: blood natural killer cell count
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: G-CSF mobilization without isoproterenol
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12587703.e01
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: granulocyte colony-stimulating factor
+        description: five-day G-CSF mobilization course completed before the isoproterenol infusion
+  notes: NK cells were named one of the two predominant contributors to the lymphocyte rise. Within-donor comparison in ten
+    healthy volunteers (nine completed the G-CSF plus isoproterenol draw); donors are the replicates.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1H
+    quote: Among the lymphocytes, NK cells and γδ T cells were the predominant contributors (Fig.
+- claim_id: PMC12587703.c04
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:64317
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: blood gamma-delta T cell count
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: G-CSF mobilization without isoproterenol
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12587703.e01
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: granulocyte colony-stimulating factor
+        description: five-day G-CSF mobilization course completed before the isoproterenol infusion
+  notes: Gamma-delta T cells were the other predominant contributor to the lymphocyte rise. Within-donor comparison in ten
+    healthy volunteers (nine completed the G-CSF plus isoproterenol draw); donors are the replicates.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1I
+    quote: Among the lymphocytes, NK cells and γδ T cells were the predominant contributors (Fig.
+- claim_id: PMC12587703.c05
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:64317
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: blood CD4 to CD8 T cell ratio
+  direction: decrease
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: G-CSF mobilization without isoproterenol
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12587703.e01
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: granulocyte colony-stimulating factor
+        description: five-day G-CSF mobilization course completed before the isoproterenol infusion
+  notes: The same sentence states that CD8 T cell counts did not differ significantly, so the ratio shift is driven by the
+    CD4 arm; no p value is given for the ratio itself. The discussion puts the fall at about 20%. Within-donor comparison
+    in ten healthy volunteers (nine completed the G-CSF plus isoproterenol draw); donors are the replicates.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1E
+    quote: Although no statistical differences were observed in the CD8 + T cells, the CD4:CD8 ratio decreased following ISO
+      infusion (Fig.
+- claim_id: PMC12587703.c06
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:64317
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: natural killer cell proportion of graft lymphocytes
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: G-CSF mobilization without isoproterenol
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12587703.e02
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: granulocyte colony-stimulating factor
+        description: five-day G-CSF mobilization course completed before the isoproterenol infusion
+  magnitude: 9.5% to 27.9% of graft lymphocytes
+  notes: 'Proportions, not counts: the abstract gives 9.5% to 27.9%. No test is reported for the proportions. Within-donor
+    comparison in ten healthy volunteers (nine completed the G-CSF plus isoproterenol draw); donors are the replicates.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1P
+    quote: Furthermore, ISO infusion improved the composition of G-CSF-mobilized PBHCs, by increasing the proportion of NK
+      cells and γδ T cells while decreasing les favorable components such as B cells, and CD4 + T cells (Fig.
+- claim_id: PMC12587703.c07
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:64317
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: gamma-delta T cell proportion of graft lymphocytes
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: G-CSF mobilization without isoproterenol
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12587703.e02
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: granulocyte colony-stimulating factor
+        description: five-day G-CSF mobilization course completed before the isoproterenol infusion
+  magnitude: 5.0% to 7.5% of graft lymphocytes
+  notes: The abstract gives 5.0% to 7.5%. No test is reported for the proportions. Within-donor comparison in ten healthy
+    volunteers (nine completed the G-CSF plus isoproterenol draw); donors are the replicates.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1P
+    quote: Furthermore, ISO infusion improved the composition of G-CSF-mobilized PBHCs, by increasing the proportion of NK
+      cells and γδ T cells while decreasing les favorable components such as B cells, and CD4 + T cells (Fig.
+- claim_id: PMC12587703.c08
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:64317
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: naive CD4 T cell proportion of graft lymphocytes
+  direction: decrease
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: G-CSF mobilization without isoproterenol
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12587703.e02
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: granulocyte colony-stimulating factor
+        description: five-day G-CSF mobilization course completed before the isoproterenol infusion
+  magnitude: 18.1% to 11.2% of graft lymphocytes
+  notes: The abstract gives 18.1% to 11.2%. Naive CD4 T cells are the subset the authors tie to acute GvHD risk. No test is
+    reported for the proportions. Within-donor comparison in ten healthy volunteers (nine completed the G-CSF plus isoproterenol
+    draw); donors are the replicates.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1P
+    quote: Furthermore, ISO infusion improved the composition of G-CSF-mobilized PBHCs, by increasing the proportion of NK
+      cells and γδ T cells while decreasing les favorable components such as B cells, and CD4 + T cells (Fig.
+- claim_id: PMC12587703.c09
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:64317
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: naive CD8 T cell proportion of graft lymphocytes
+  direction: decrease
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: G-CSF mobilization without isoproterenol
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12587703.e02
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: granulocyte colony-stimulating factor
+        description: five-day G-CSF mobilization course completed before the isoproterenol infusion
+  magnitude: 8.9% to 5.8% of graft lymphocytes
+  notes: The abstract gives 8.9% to 5.8%. No test is reported for the proportions. Within-donor comparison in ten healthy
+    volunteers (nine completed the G-CSF plus isoproterenol draw); donors are the replicates.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1P
+    quote: Furthermore, ISO infusion improved the composition of G-CSF-mobilized PBHCs, by increasing the proportion of NK
+      cells and γδ T cells while decreasing les favorable components such as B cells, and CD4 + T cells (Fig.
+- claim_id: PMC12587703.c10
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:64317
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: blood NK cell count per CD34-positive cell
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: G-CSF mobilization without isoproterenol
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12587703.e02
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: granulocyte colony-stimulating factor
+        description: five-day G-CSF mobilization course completed before the isoproterenol infusion
+  notes: Normalising to CD34 count matters because graft dose is set by CD34 content; the NK gain survives that normalisation
+    while the memory T cell gains of Figure 2 do not. No p value is given. Within-donor comparison in ten healthy volunteers
+    (nine completed the G-CSF plus isoproterenol draw); donors are the replicates.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1N
+    quote: Administration of ISO after G-CSF mobilization was found to increase the number of favorable cells-likely to induce
+      graft-versus-leukemia (GvL) effects, such as NK and γδ T cells-while decreasing the number of unfavorable cells-likely
+      to provoke GvHD, such as B cells-per CD34 + cell count (Fig.
+- claim_id: PMC12587703.c11
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:64317
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: blood B cell count per CD34-positive cell
+  direction: decrease
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: G-CSF mobilization without isoproterenol
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12587703.e02
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: granulocyte colony-stimulating factor
+        description: five-day G-CSF mobilization course completed before the isoproterenol infusion
+  notes: B cells are the population the authors class as unfavourable for GvHD. No p value is given. Within-donor comparison
+    in ten healthy volunteers (nine completed the G-CSF plus isoproterenol draw); donors are the replicates.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1O
+    quote: Administration of ISO after G-CSF mobilization was found to increase the number of favorable cells-likely to induce
+      graft-versus-leukemia (GvL) effects, such as NK and γδ T cells-while decreasing the number of unfavorable cells-likely
+      to provoke GvHD, such as B cells-per CD34 + cell count (Fig.
+- claim_id: PMC12587703.c12
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:64317
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: blood effector memory CD4 T cell count
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: G-CSF mobilization without isoproterenol
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12587703.e03
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: granulocyte colony-stimulating factor
+        description: five-day G-CSF mobilization course completed before the isoproterenol infusion
+  notes: The same sentence records that the effect was diminished once counts were normalised to CD34 number (Fig. 2E-H),
+    so this is a change in absolute count rather than in graft composition per CD34 cell. Within-donor comparison in ten healthy
+    volunteers (nine completed the G-CSF plus isoproterenol draw); donors are the replicates.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2C
+    quote: With respect to differentiated T cell subsets, the combined administration of G-CSF and ISO increased effector
+      memory (EM) CD4+ (Fig.
+- claim_id: PMC12587703.c13
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:64317
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: blood effector memory CD8 T cell count
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: G-CSF mobilization without isoproterenol
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12587703.e03
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: granulocyte colony-stimulating factor
+        description: five-day G-CSF mobilization course completed before the isoproterenol infusion
+  notes: As for the CD4 subset, the effect was diminished when normalised to CD34 number (Fig. 2M-P). Within-donor comparison
+    in ten healthy volunteers (nine completed the G-CSF plus isoproterenol draw); donors are the replicates.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2K
+    quote: With respect to differentiated T cell subsets, the combined administration of G-CSF and ISO increased effector
+      memory (EM) CD4+ (Fig.
+- claim_id: PMC12587703.c14
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:64317
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: blood EMRA CD8 T cell count
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: G-CSF mobilization without isoproterenol
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12587703.e03
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: granulocyte colony-stimulating factor
+        description: five-day G-CSF mobilization course completed before the isoproterenol infusion
+  notes: Terminally differentiated effector memory CD8 T cells. The effect was diminished when normalised to CD34 number.
+    Within-donor comparison in ten healthy volunteers (nine completed the G-CSF plus isoproterenol draw); donors are the replicates.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2L
+    quote: With respect to differentiated T cell subsets, the combined administration of G-CSF and ISO increased effector
+      memory (EM) CD4+ (Fig.
+- claim_id: PMC12587703.c15
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:64317
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  direction: increase
+  context_id: ctx_gdt
+  comparison:
+    type: two_group
+    comparator:
+      label: G-CSF mobilization without isoproterenol
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12587703.e06
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: granulocyte colony-stimulating factor
+        description: five-day G-CSF mobilization course completed before the isoproterenol infusion
+  notes: NKG7 is labelled on the positive side of the gamma-delta T cell volcano in Fig. 3B, with CST7, CD69, SOCS3, NFKBIA
+    and BATF. Significance is the adjusted p below 0.05 stated in the methods; no per-gene value is given. Pseudobulk aggregation
+    is not described, so the test appears to treat cells as replicates even though the design has ten donors.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3B
+    quote: To investigate the effects of ISO infusion on the transcriptome within G-CSF mobilized PBHCs, we performed scRNAseq
+      and identified 30 cell clusters following the Azimuth map for human PBHCs (Fig.
+- claim_id: PMC12587703.c16
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:64317
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  direction: increase
+  context_id: ctx_ilc
+  comparison:
+    type: two_group
+    comparator:
+      label: G-CSF mobilization without isoproterenol
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12587703.e07
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: granulocyte colony-stimulating factor
+        description: five-day G-CSF mobilization course completed before the isoproterenol infusion
+  notes: NKG7 is labelled on the positive side of the ILC volcano in Fig. 3B at a log fold change near 1, alongside GNLY,
+    GZMB, PRF1, CTSW, CST7 and IFITM2. The ILC cluster is the one with the largest effector-gene shift of the five panels.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3B
+    quote: To investigate the effects of ISO infusion on the transcriptome within G-CSF mobilized PBHCs, we performed scRNAseq
+      and identified 30 cell clusters following the Azimuth map for human PBHCs (Fig.
+- claim_id: PMC12587703.c17
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:64317
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  direction: increase
+  context_id: ctx_cd8tem
+  comparison:
+    type: two_group
+    comparator:
+      label: G-CSF mobilization without isoproterenol
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12587703.e05
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: granulocyte colony-stimulating factor
+        description: five-day G-CSF mobilization course completed before the isoproterenol infusion
+  notes: NKG7 is labelled on the positive side of the CD8 effector-memory volcano in Fig. 3B with SRGN, ENC1, CST7 and ACTB.
+    The text groups NK cells into the same sentence, but NKG7 is not among the labelled genes of the NK volcano, so I did
+    not enter an NKG7 claim for NK cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3B
+    quote: To investigate the effects of ISO infusion on the transcriptome within G-CSF mobilized PBHCs, we performed scRNAseq
+      and identified 30 cell clusters following the Azimuth map for human PBHCs (Fig.
+- claim_id: PMC12587703.c18
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:64317
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSG00000100453
+    label: GZMB
+  direction: increase
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: G-CSF mobilization without isoproterenol
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12587703.e04
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: granulocyte colony-stimulating factor
+        description: five-day G-CSF mobilization course completed before the isoproterenol infusion
+  notes: GZMB is labelled on the positive side of the NK cell volcano in Fig. 3B, with ACTB, ACTG1, SRGN, SLC2A3, PDE4D, ARL4C
+    and B3GNT7. The NK panel's labelled fold changes are small, under 0.5 on the log axis, much smaller than the ILC panel's.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3B
+    quote: To investigate the effects of ISO infusion on the transcriptome within G-CSF mobilized PBHCs, we performed scRNAseq
+      and identified 30 cell clusters following the Azimuth map for human PBHCs (Fig.
+- claim_id: PMC12587703.c19
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:64317
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSG00000115523
+    label: GNLY
+  direction: increase
+  context_id: ctx_ilc
+  comparison:
+    type: two_group
+    comparator:
+      label: G-CSF mobilization without isoproterenol
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12587703.e07
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: granulocyte colony-stimulating factor
+        description: five-day G-CSF mobilization course completed before the isoproterenol infusion
+  notes: GNLY is the most significant upregulated gene of the ILC volcano in Fig. 3B.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3B
+    quote: To investigate the effects of ISO infusion on the transcriptome within G-CSF mobilized PBHCs, we performed scRNAseq
+      and identified 30 cell clusters following the Azimuth map for human PBHCs (Fig.
+- claim_id: PMC12587703.c20
+  subject:
+    kind: gene_set
+    label: genes upregulated in NK cells after isoproterenol
+    defined_as: genes differentially upregulated in the NK cell cluster of G-CSF plus isoproterenol mobilized PBHCs against
+      G-CSF alone
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0042267
+    label: natural killer cell mediated cytotoxicity
+  direction: present
+  context_id: ctx_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: all annotated genes
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12587703.e04
+  notes: Gene set enrichment on GO and KEGG terms with FDR below 0.05 applied per database; the Fig. 3C heat map shows the
+    NK cell mediated cytotoxicity term (hsa04650) red for NK cells, CD8 TEM, gamma-delta T and ILC columns. No FDR value is
+    printed. Fig. 3D names the leading-edge genes behind the NK cytotoxicity, migration, phagocytosis and ribosome terms.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C, Fig. 3D
+    quote: Genes associated with increased cytotoxicity (GZMB, GNLY, PRF1), and anti-tumor activity (NKG7) were upregulated
+      in the cytotoxic lymphocytes, including CD8 + T cells, γδ T cells, NK cells, and ILCs.
+- claim_id: PMC12587703.c21
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:64317
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: graft-versus-host disease clinical score in mice
+  direction: 'null'
+  context_id: ctx_mouse_gvhd
+  comparison:
+    type: two_group
+    comparator:
+      label: G-CSF mobilization without isoproterenol
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12587703.e09
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: granulocyte colony-stimulating factor
+        description: five-day G-CSF mobilization course completed before the isoproterenol infusion
+  notes: Stated explicitly as no statistically significant difference in GvHD score, in the same sentence that reports the
+    body-weight difference. Linear mixed models with Bonferroni correction. This null sits against the paper's framing that
+    the grafts mitigate GvHD, which rests on body weight and survival rather than on the score itself.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 4B
+    quote: While no statistically significant differences were observed in GvHD scores, mice receiving G-CSF mobilized PBHCs
+      exhibited a significant decline in body weight throughout the experiment, whereas those receiving G-CSF + ISO mobilized
+      PBHCs maintained their body weight (Fig.
+- claim_id: PMC12587703.c22
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:64317
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: body weight of transplanted mice over 100 days
+  direction: increase
+  context_id: ctx_mouse_gvhd
+  comparison:
+    type: two_group
+    comparator:
+      label: G-CSF mobilization without isoproterenol
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12587703.e09
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: granulocyte colony-stimulating factor
+        description: five-day G-CSF mobilization course completed before the isoproterenol infusion
+  notes: The G-CSF only group declined in weight while the G-CSF plus isoproterenol group held weight; the direction is phrased
+    as preservation rather than gain. Linear mixed models with Bonferroni correction; no p value is given in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4B
+    quote: While no statistically significant differences were observed in GvHD scores, mice receiving G-CSF mobilized PBHCs
+      exhibited a significant decline in body weight throughout the experiment, whereas those receiving G-CSF + ISO mobilized
+      PBHCs maintained their body weight (Fig.
+- claim_id: PMC12587703.c23
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:64317
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: overall survival of transplanted mice to day 100
+  direction: 'null'
+  context_id: ctx_mouse_gvhd
+  comparison:
+    type: two_group
+    comparator:
+      label: G-CSF mobilization without isoproterenol
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12587703.e09
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: granulocyte colony-stimulating factor
+        description: five-day G-CSF mobilization course completed before the isoproterenol infusion
+  reported_stats:
+    p_value: 0.14
+  magnitude: 40% alive at day 100 against 10%
+  notes: 'Kaplan-Meier with p = 0.14, which the authors call a trend: 40% alive at day 100 against 10%. I entered it as a
+    null because the test did not reach the paper''s own threshold, even though the abstract and conclusion present prolonged
+    survival as a finding. The authors also report Cohen''s d = 0.66, 95% CI 0.29 to 2.37.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4B
+    quote: Overall survival using Kaplan-Meier analysis revealed a trend (p = 0.14), with 40% of the mice injected with G-CSF
+      + ISO PBHCs remaining alive by day 100 and exhibiting minimal signs of GvHD, compared to only 10% survival in the G-CSF
+      alone group (Fig.
+- claim_id: PMC12587703.c24
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:64317
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: human leukocyte engraftment in transplanted mice
+  direction: 'null'
+  context_id: ctx_mouse_gvhd
+  comparison:
+    type: two_group
+    comparator:
+      label: G-CSF mobilization without isoproterenol
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12587703.e09
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: granulocyte colony-stimulating factor
+        description: five-day G-CSF mobilization course completed before the isoproterenol infusion
+  notes: 'Reported as no difference in engraftment with p above 0.05. This matters for reading the other mouse results: the
+    two grafts engrafted comparably, so the differences are not an engraftment artefact.'
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 4B
+    quote: No difference in engraftment was observed between the groups (p >0.05).
+- claim_id: PMC12587703.c25
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:64317
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: in vitro cytolysis of K562 leukemia cells
+  direction: increase
+  context_id: ctx_cytotox
+  comparison:
+    type: two_group
+    comparator:
+      label: G-CSF mobilization without isoproterenol
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12587703.e08
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: granulocyte colony-stimulating factor
+        description: five-day G-CSF mobilization course completed before the isoproterenol infusion
+  magnitude: at least 20% higher cytotoxicity for each donor across all effector-to-target ratios and time points
+  notes: Co-culture with luciferase-tagged K562 cells at several effector-to-target ratios, read at 4 and 24 hours. The Results
+    give at least a 20% rise for every donor, while the abstract gives an 8-fold rise; the two numbers are not reconciled
+    anywhere in the paper and are recorded as a discrepancy. No p value is given.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4C
+    quote: 'Across all E: T ratios and time points, PBHCs collected after G-CSF + ISO mobilization exhibited at least a 20%
+      increase in cytotoxicity compared to PBHCs mobilized with G-CSF alone for each donor (Fig.'
+- claim_id: PMC12587703.c26
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:64317
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: leukemic burden by bioluminescence in mice
+  direction: decrease
+  context_id: ctx_mouse_gvl
+  comparison:
+    type: two_group
+    comparator:
+      label: G-CSF mobilization without isoproterenol
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC12587703.e10
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: granulocyte colony-stimulating factor
+        description: five-day G-CSF mobilization course completed before the isoproterenol infusion
+  notes: The authors word this as reduced BLI signal suggesting enhanced tumour control and report no statistic for the imaging
+    comparison, so the direction is their reading of the imaging data rather than a tested result.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4D
+    quote: Mice receiving G-CSF + ISO mobilized grafts exhibited reduced bioluminescence imaging (BLI) signal intensity compared
+      to those receiving G-CSF alone, suggesting enhanced tumor control.
+- claim_id: PMC12587703.c27
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:64317
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: mice alive with low leukemic burden at day 40
+  direction: increase
+  context_id: ctx_mouse_gvl
+  comparison:
+    type: two_group
+    comparator:
+      label: G-CSF mobilization without isoproterenol
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12587703.e10
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: granulocyte colony-stimulating factor
+        description: five-day G-CSF mobilization course completed before the isoproterenol infusion
+  magnitude: 42% against 21% of mice at day 40
+  notes: Low burden is defined as a BLI score below the 95% confidence interval of control mice given K562 alone; the methods
+    name weekly chi-square tests but no p value is given for the day-40 comparison. Overall survival did not differ between
+    the two graft groups, which the authors read as death from GvHD rather than tumour.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4D
+    quote: Additionally, by day 40, 42% of mice receiving G-CSF + ISO mobilized grafts were alive with low tumor burden, compared
+      to only 21% in the G-CSF group (Fig.
+discrepancies:
+- discrepancy_id: PMC12587703.d01
+  kind: within_paper
+  statements:
+  - quote: This resulted in an 8-fold increase in cytolysis against the K562 leukemia cell line compared to PBHC mobilized
+      by G-CSF only.
+    locator:
+      section: Abstract
+  - quote: 'Across all E: T ratios and time points, PBHCs collected after G-CSF + ISO mobilization exhibited at least a 20%
+      increase in cytotoxicity compared to PBHCs mobilized with G-CSF alone for each donor (Fig.'
+    locator:
+      section: Results
+  claim_ids:
+  - PMC12587703.c25

@@ -741,6 +741,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: 'null'
   context_id: ctx4

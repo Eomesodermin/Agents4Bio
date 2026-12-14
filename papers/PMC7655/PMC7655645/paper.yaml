@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC7655645"
+kind: research
+pmid: "33195466"
+pmcid: "PMC7655645"
+doi: "10.3389/fcvm.2020.580573"
+title: "Comprehensive Identification of Key Genes Involved in Development of Diabetes Mellitus-Related Atherogenesis Using Weighted Gene Correlation Network Analysis"
+year: 2020
+journal: "Frontiers in Cardiovascular Medicine"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

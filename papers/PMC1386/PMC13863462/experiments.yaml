@@ -1,0 +1,189 @@
+schema_version: "0.4"
+paper_id: PMC13863462
+models: []
+contexts:
+- context_id: ctx_trial
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001155
+    label: colon
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005575
+    label: colorectal cancer
+- context_id: ctx_tcga
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001155
+    label: colon
+  cell_type: []
+  model_system: human_in_vivo
+  strain_or_population: "TCGA COAD and READ cohorts, microsatellite-stable primary tumours and adjacent normal tissue"
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005575
+    label: colorectal cancer
+- context_id: ctx_product
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_primary_ex_vivo
+  strain_or_population: "cord-blood-derived NK cell infusion products co-cultured with human colorectal carcinoma or K562 target lines"
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+experiments:
+- experiment_id: PMC13863462.e01
+  locator: Extended Data Fig. 1
+  assay: UNRESOLVED:transcriptomic reanalysis of public RNA-seq data
+  design: in_silico_reanalysis
+  context_id: ctx_tcga
+  reported_n: 330
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: "UCSC Xena COADREAD HiSeqV2 cohort and TCGA PanCancer Atlas colorectal adenocarcinoma study"
+  datasets:
+  - use: reused
+    described_as: "TCGA COAD and READ batch-normalised RNA-seq expression and clinical annotation from UCSC Xena, with MSI scores from cBioPortal"
+    source_kind: atlas
+    locatable: false
+- experiment_id: PMC13863462.e02
+  locator: Extended Data Fig. 2
+  assay: OBI:0001986
+  design: cross_sectional
+  context_id: ctx_trial
+  reported_n: 8
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13863462.e03
+  locator: Extended Data Fig. 3
+  assay: UNRESOLVED:impedance-based real-time cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_product
+  reported_n: not reported
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: cetuximab
+      description: anti-EGFR IgG1 monoclonal antibody added to the NK cell and HCT116 co-culture
+    dose:
+      value: 100
+      unit: ug/ml
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13863462.e04
+  locator: Table 2
+  assay: UNRESOLVED:adverse event monitoring
+  design: non_randomised_intervention
+  context_id: ctx_trial
+  reported_n: 15
+  reported_unit: patient
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: cetuximab plus a single infusion of expanded cord-blood NK cells
+      description: fludarabine and cyclophosphamide lymphodepletion, one 500 mg/m2 cetuximab dose on day -1 and one infusion of preactivated expanded cord-blood NK cells on day 0
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13863462.e05
+  locator: Fig. 3
+  assay: UNRESOLVED:tumour-informed circulating tumour DNA sequencing
+  design: non_randomised_intervention
+  context_id: ctx_trial
+  reported_n: 15
+  reported_unit: patient
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: cetuximab plus a single infusion of expanded cord-blood NK cells
+      description: fludarabine and cyclophosphamide lymphodepletion, one 500 mg/m2 cetuximab dose on day -1 and one infusion of preactivated expanded cord-blood NK cells on day 0
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13863462.e06
+  locator: Fig. 4a
+  assay: OBI:0000916
+  design: non_randomised_intervention
+  context_id: ctx_trial
+  reported_n: 14
+  reported_unit: patient
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: cetuximab plus a single infusion of expanded cord-blood NK cells
+      description: fludarabine and cyclophosphamide lymphodepletion, one 500 mg/m2 cetuximab dose on day -1 and one infusion of preactivated expanded cord-blood NK cells on day 0
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13863462.e07
+  locator: Fig. 4b, Fig. 4c, Fig. 4d, Fig. 4e, Fig. 4f, Fig. 4g
+  assay: UNRESOLVED:mass cytometry
+  design: prospective_cohort
+  context_id: ctx_trial
+  reported_n: 10
+  reported_unit: patient
+  data_availability:
+    kind: source_data_file
+    accession_or_file: "Source data for Fig. 4"
+- experiment_id: PMC13863462.e08
+  locator: Fig. 4h
+  assay: UNRESOLVED:mass cytometry
+  design: prospective_cohort
+  context_id: ctx_trial
+  reported_n: 13
+  reported_unit: patient
+  data_availability:
+    kind: source_data_file
+    accession_or_file: "Source data for Fig. 4"
+- experiment_id: PMC13863462.e09
+  locator: Fig. 4i, Fig. 4j, Fig. 4k
+  assay: UNRESOLVED:multiplex bead-based serum cytokine assay
+  design: prospective_cohort
+  context_id: ctx_trial
+  reported_n: 13
+  reported_unit: patient
+  data_availability:
+    kind: source_data_file
+    accession_or_file: "Source data for Fig. 4"
+- experiment_id: PMC13863462.e10
+  locator: Extended Data Fig. 6
+  assay: UNRESOLVED:FCGR3A V158F genotyping
+  design: prospective_cohort
+  context_id: ctx_trial
+  reported_n: 15
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

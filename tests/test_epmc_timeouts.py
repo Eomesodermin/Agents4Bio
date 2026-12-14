@@ -24,7 +24,7 @@ def _wf() -> dict[str, Any]:
 def test_gate_check_timeouts_leave_room_in_the_gate_job() -> None:
     assert gate.CHECK_PAPER_TIMEOUT_S == 420
     worst_s = 2 * gate.CHECK_PAPER_TIMEOUT_S + gate.SITE_EXPORT_TIMEOUT_S + 5 * 60  # check-paper, check-data, export, setup
-    assert _wf()["jobs"]["gate"]["timeout-minutes"] == 25
+    assert _wf()["jobs"]["gate"]["timeout-minutes"] == 30
     assert _wf()["jobs"]["gate"]["timeout-minutes"] * 60 >= worst_s
 
 

@@ -1,4 +1,4 @@
-"""Term-proposal submission subcommand (`suggest-term`)."""
+"""Term-proposal submission and intake triage subcommands (`suggest-term`, `triage-intake`)."""
 
 from __future__ import annotations
 
@@ -40,9 +40,13 @@ def _add_suggest_term(sub: argparse._SubParsersAction) -> argparse.ArgumentParse
         default=None,
         help=(
             "Proposal type (synonym_or_alias_for_existing_id, new_ontology_term, "
-            "species_gene_table, map_inclusion_or_tier2_alias, protein_family_or_group)"
+            "new_concept_card, species_gene_table, map_inclusion_or_tier2_alias, protein_family_or_group)"
         ),
     )
+    p_st.add_argument("--short-definition", default=None, help="Candidate 20-600 char definition for new_concept_card")
+    p_st.add_argument("--source-id", default=None, help="Published DOI, PMCID, or PMID for new_concept_card")
+    p_st.add_argument("--source-citation", default=None, help="Published bibliographic citation for new_concept_card")
+    p_st.add_argument("--source-year", type=int, default=None, help="Publication year for new_concept_card source")
     p_st.add_argument(
         "--candidate-id",
         "--candidate-curie",
@@ -161,6 +165,10 @@ def _run_suggest_term(args: argparse.Namespace) -> int:
             force_reopen=args.force_reopen,
             offline_force=args.offline_force,
             use_cache=not args.no_cache,
+            short_definition=args.short_definition,
+            source_id=args.source_id,
+            source_citation=args.source_citation,
+            source_year=args.source_year,
         )
         assert_json_no_leaks(result, "suggest-term stdout")
     except (TermProposalError, SubmitError) as exc:
@@ -189,6 +197,23 @@ def _run_suggest_term(args: argparse.Namespace) -> int:
     return 0
 
 
+def _add_triage_intake(sub: argparse._SubParsersAction) -> argparse.ArgumentParser:
+    from a4b.triage_intake import add_triage_intake_arguments
+
+    p_ti = sub.add_parser(
+        "triage-intake",
+        help="Triage open GitHub issues alongside ranked a4b_map.sqlite unresolved_term_candidates",
+    )
+    return add_triage_intake_arguments(p_ti)
+
+
+def _run_triage_intake(args: argparse.Namespace) -> int:
+    from a4b.triage_intake import run_triage_intake_args
+
+    return run_triage_intake_args(args)
+
+
 COMMANDS: dict[str, CommandSpec] = {
     "suggest-term": (_add_suggest_term, _run_suggest_term),
+    "triage-intake": (_add_triage_intake, _run_triage_intake),
 }

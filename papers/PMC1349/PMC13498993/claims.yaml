@@ -17,6 +17,7 @@ claims:
   object:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
     unit: beats per minute
   direction: 'null'
   context_id: tricaine
@@ -84,6 +85,7 @@ claims:
   object:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
     unit: beats per minute
   direction: decrease
   context_id: caffeine
@@ -143,6 +145,7 @@ claims:
   subject:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
     unit: beats per minute
   predicate: differs_between
   object:
@@ -214,6 +217,7 @@ claims:
   object:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
     unit: beats per minute
   direction: decrease
   context_id: caffeine_tricaine
@@ -285,6 +289,7 @@ claims:
   object:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
     unit: beats per minute
   direction: decrease
   context_id: caffeine_tricaine
@@ -369,6 +374,7 @@ claims:
   object:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
     unit: beats per minute
   direction: increase
   context_id: caffeine_tricaine
@@ -454,6 +460,7 @@ claims:
   object:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
     unit: beats per minute
   direction: 'null'
   context_id: tricaine
@@ -518,6 +525,7 @@ claims:
   object:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
     unit: beats per minute
   direction: decrease
   context_id: caffeine
@@ -576,6 +584,7 @@ claims:
   subject:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
     unit: beats per minute
   predicate: differs_between
   object:
@@ -646,6 +655,7 @@ claims:
   object:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
     unit: beats per minute
   direction: decrease
   context_id: caffeine_tricaine
@@ -716,6 +726,7 @@ claims:
   object:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
     unit: beats per minute
   direction: decrease
   context_id: caffeine_tricaine
@@ -799,6 +810,7 @@ claims:
   object:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
     unit: beats per minute
   direction: 'null'
   context_id: caffeine_tricaine
