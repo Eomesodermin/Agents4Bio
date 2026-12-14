@@ -1,0 +1,349 @@
+schema_version: "0.4"
+paper_id: "PMC8787265"
+claims:
+- claim_id: PMC8787265.c01
+  subject:
+    kind: rna
+    id: ENSG00000111796
+    label: KLRB1
+  predicate: differs_between
+  object:
+    kind: other
+    label: operationally tolerant liver transplant recipients
+    description: 13 recipients completely weaned off immunosuppressive drugs without acute rejection (TOL)
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: liver transplant recipients on a regular immunosuppressive regimen
+      description: 24 stable recipients on dual or mono immunosuppression (CTRL)
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8787265.e01
+  reported_stats:
+    stars: 1
+  notes: One of nine transcripts separating tolerant from control recipients; KLRB1, FOXP3 and SLAMF7-1 rose stepwise from CTRL to MIN to TOL and healthy controls, which the authors read as a dose effect of immunosuppression rather than tolerance.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A, Figure 1B
+    quote: Gene expression of SMAD3, FOXP3, IL2RB, KLRB1, SLAMF7-1, SLAMF7-2, ZBTB21-1, ZBTB21-2 and CX3CR-2 was significantly different in TOL compared to CTRL ( Figures 1A, B ).
+- claim_id: PMC8787265.c02
+  subject:
+    kind: rna
+    id: ENSG00000049768
+    label: FOXP3
+  predicate: differs_between
+  object:
+    kind: other
+    label: operationally tolerant liver transplant recipients
+    description: 13 recipients completely weaned off immunosuppressive drugs without acute rejection (TOL)
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: liver transplant recipients on a regular immunosuppressive regimen
+      description: 24 stable recipients on dual or mono immunosuppression (CTRL)
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8787265.e01
+  reported_stats:
+    stars: 1
+  notes: The stepwise pattern across CTRL, MIN, TOL and healthy controls tracks the height of immunosuppressive trough levels.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A, Figure 1B
+    quote: This is most clearly observed in the stepwise increase of FOXP3, KLRB1, and SLAMF7-1 expression from CTRL to MIN to TOL and HC ( Figure 1B ).
+- claim_id: PMC8787265.c03
+  subject:
+    kind: rna
+    id: ENSG00000026751
+    label: SLAMF7
+  predicate: differs_between
+  object:
+    kind: other
+    label: operationally tolerant liver transplant recipients
+    description: 13 recipients completely weaned off immunosuppressive drugs without acute rejection (TOL)
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: liver transplant recipients on a regular immunosuppressive regimen
+      description: 24 stable recipients on dual or mono immunosuppression (CTRL)
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8787265.e04
+  reported_stats:
+    stars: 1
+  notes: Splice variants SLAMF7-1 and SLAMF7-2 only; SLAMF7-3 did not differ, which is the authors point about reporting variants separately.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: Expression of SLAMF7-1 and SLAMF7-2, but not SLAMF7-3 ( Figure 3 ), splice variants were significantly higher in TOL versus CTRL.
+- claim_id: PMC8787265.c04
+  subject:
+    kind: gene_set
+    label: previously reported tolerance-associated gene panel
+    defined_as: the twenty immune genes and their transcript variants selected from earlier studies of operational tolerance after liver transplantation
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: operationally tolerant liver transplant recipients
+    description: 13 recipients completely weaned off immunosuppressive drugs without acute rejection (TOL)
+  direction: 'null'
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy controls
+      description: 7 healthy adults matched to the transplant groups (HC)
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8787265.e01
+  notes: 'This null against healthy controls is the papers central result: the TOL versus CTRL differences track immunosuppression, not tolerance.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: However, none of the twenty selected genes significantly differed between TOL and HC.
+- claim_id: PMC8787265.c05
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: operationally tolerant liver transplant recipients
+    description: 13 recipients completely weaned off immunosuppressive drugs without acute rejection (TOL)
+  direction: 'null'
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: liver transplant recipients on a regular immunosuppressive regimen
+      description: 24 stable recipients on dual or mono immunosuppression (CTRL)
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8787265.e01
+  notes: Both NKG7 splice variants were among the ten transcripts that did not differ between any of the four groups in the main comparison, so NKG7 did not mark tolerance here. The CMV-stratified analysis in Figure 2C is a separate question.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: Expression of TET1, TET2, NRP1, HELIOS, NKG7-1, NKG7-2, IRF5, EGR2, OSBPL5 and CX3CR1-1 genes did not differ among groups ( Figure 1A ).
+- claim_id: PMC8787265.c06
+  subject:
+    kind: rna
+    id: ENSG00000150045
+    label: KLRF1
+  predicate: differs_between
+  object:
+    kind: other
+    label: liver transplant recipients on a minimal immunosuppressive regimen
+    description: 8 stable recipients on minimal mono immunosuppression (MIN)
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: operationally tolerant liver transplant recipients
+      description: 13 recipients completely weaned off immunosuppressive drugs without acute rejection (TOL)
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8787265.e01
+  reported_stats:
+    stars: 1
+  notes: KLRF1, SMAD2, CXCL8 and CD160 were higher in the minimal-regimen group than in tolerant, control and/or healthy groups but did not separate tolerant from control recipients. The authors suspect the virus-related primary liver disease of most MIN recipients, so this is a group difference rather than an effect of the regimen.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: Gene expression of KLRF1, SMAD2, CXCL8 and CD160 was significantly higher in MIN compared to TOL, CTRL and/or HC but did not differ between TOL and CTRL groups ( Figure 1A and Supplementary Figure 1 ).
+- claim_id: PMC8787265.c07
+  subject:
+    kind: rna
+    id: ENSG00000026751
+    label: SLAMF7
+  predicate: differs_between
+  object:
+    kind: other
+    label: cytomegalovirus seropositive tolerant recipients
+    description: operationally tolerant liver transplant recipients seropositive for cytomegalovirus at blood collection
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: cytomegalovirus seropositive control recipients
+      description: control liver transplant recipients on regular immunosuppression, seropositive for cytomegalovirus at blood collection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8787265.e03
+  reported_stats:
+    stars: 1
+  notes: All three SLAMF7 variants were higher in cytomegalovirus seropositive tolerant recipients than in seropositive controls and than in seronegative tolerant recipients, so prior infection raises SLAMF7 while immunosuppression blunts the rise.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: In contrast, gene expression of SLAMF7-1, SLAMF7-2 and SLAMF7-3 splice variants were significantly higher in CMV seropositive TOL compared to CMV seropositive CTRL and CMV seronegative TOL ( Figure 2B ).
+- claim_id: PMC8787265.c08
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: other
+    label: cytomegalovirus seropositive control recipients
+    description: control liver transplant recipients on regular immunosuppression, seropositive for cytomegalovirus at blood collection
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: cytomegalovirus seropositive tolerant recipients
+      description: operationally tolerant liver transplant recipients seropositive for cytomegalovirus at blood collection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8787265.e03
+  reported_stats:
+    stars: 1
+  notes: The NKG7-2 splice variant only. Within cytomegalovirus seropositive recipients it was higher in those on immunosuppression than in tolerant recipients.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: Expression of NKG7-2 splice variant tended to be higher in CMV seropositive CTRL compared to CMV seronegative CTRL and was significantly higher in CMV seropositive CTRL compared to CMV seropositive TOL.
+- claim_id: PMC8787265.c09
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: not_associated_with
+  object:
+    kind: disease
+    id: MONDO:0005132
+    label: cytomegalovirus infection
+  direction: 'null'
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: cytomegalovirus seronegative recipients
+      description: liver transplant recipients seronegative for cytomegalovirus at blood collection
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC8787265.e03
+  notes: The authors describe a tendency for the NKG7-1 variant to be higher in seropositive tolerant and control recipients, with no significant difference reported. Their summary that prior cytomegalovirus infection raises NKG7 rests on the significant seropositive-versus-seropositive comparison for NKG7-2 and on this trend, so it is entered as the non-significant result the figure shows.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: Expression of NKG7-1 tended to be higher in CMV seropositive TOL and CTRL versus their CMV seronegative counterpart ( Figure 2C ).
+- claim_id: PMC8787265.c10
+  subject:
+    kind: rna
+    id: ENSG00000166949
+    label: SMAD3
+  predicate: differs_between
+  object:
+    kind: other
+    label: operationally tolerant liver transplant recipients
+    description: 13 recipients completely weaned off immunosuppressive drugs without acute rejection (TOL)
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: liver transplant recipients on a regular immunosuppressive regimen
+      description: 24 stable recipients on dual or mono immunosuppression (CTRL)
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8787265.e03
+  reported_stats:
+    stars: 1
+  notes: SMAD3 separated tolerant from control recipients in both the seropositive and the seronegative stratum, unlike the other genes, where the seronegative strata were too small. The direction follows the tolerant-versus-control difference in Figure 1B.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: Expression of SMAD3 did significantly differ between TOL and CTRL CMV seronegative LTx recipients.
+- claim_id: PMC8787265.c11
+  subject:
+    kind: rna
+    id: ENSG00000168329
+    label: CX3CR1
+  predicate: differs_between
+  object:
+    kind: other
+    label: operationally tolerant liver transplant recipients
+    description: 13 recipients completely weaned off immunosuppressive drugs without acute rejection (TOL)
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: liver transplant recipients on a regular immunosuppressive regimen
+      description: 24 stable recipients on dual or mono immunosuppression (CTRL)
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC8787265.e04
+  reported_stats:
+    stars: 1
+  notes: The CX3CR1-2 splice variant only; CX3CR1-1 did not differ, in the main comparison or in the cytomegalovirus seropositive stratum.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: Expression of CX3CR1-2 was significantly higher in TOL compared to CTRL, whereas CX3CR1-1 expression was not.

@@ -23,6 +23,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: THP-1
+    id: CVCL_0006
 - context_id: ctx_hek293t
   taxon: NCBITaxon:9606
   anatomy: []
@@ -33,6 +34,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293T
+    id: CVCL_0063
 - context_id: ctx_mef
   taxon: NCBITaxon:10090
   anatomy:

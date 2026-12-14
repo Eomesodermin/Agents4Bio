@@ -46,6 +46,7 @@ def _load_valid() -> dict[str, Any]:
     docs["experiments"]["paper_id"] = PMCID
     docs["claims"]["paper_id"] = PMCID
     docs["claims"]["citations"] = []
+    docs["claims"]["claims"][2]["object"]["id"] = "EFO:0000638"
     return docs
 
 
@@ -113,17 +114,18 @@ def test_contributor_points_gives_zero_bonus_for_zero_claim_entry(tmp_path: Path
         "contributor": "fake_zero",
         "contributor_label": "fake_zero",
         "papers": 1,
+        "full_coverage_papers": 0,
         "claims": 0,
         "reviews": 0, "reruns": 0,
         "points": 0,
     }
-    assert by_who["fake_one"]["points"] == 11
-    assert pts["counts"]["points"] == 11
+    assert by_who["fake_one"]["points"] == 5
+    assert pts["counts"]["points"] == 5
     assert web_build._validate_points_doc(pts, REPO_ROOT) == pts
 
     bad = copy.deepcopy(pts)
-    bad["rows"][1]["points"] = 10
-    bad["counts"]["points"] = 21
+    bad["rows"][1]["points"] = 5
+    bad["counts"]["points"] = 10
     with pytest.raises(ValueError, match="expected 0"):
         web_build._validate_points_doc(bad, REPO_ROOT)
 

@@ -1,0 +1,210 @@
+schema_version: "0.4"
+paper_id: PMC13399741
+models:
+- model_id: m_trem2ko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000023992
+      label: Trem2
+  delivery:
+    mode: germline
+  models_disease: []
+contexts:
+- context_id: ctx_wt
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type: []
+  model_system: animal_in_vivo
+  strain_or_population: C57BL/6
+  sex: male
+  age_or_stage: 8-12 weeks old
+  disease_state: null
+- context_id: ctx_ko
+  taxon: NCBITaxon:10090
+  model_id: m_trem2ko
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type: []
+  model_system: animal_in_vivo
+  strain_or_population: "TREM2 knockout on a C57BL/6 background"
+  sex: male
+  age_or_stage: 8-12 weeks old
+  disease_state: null
+- context_id: ctx_recipient
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type:
+  - kind: cell_type
+    id: CL:0001065
+    label: innate lymphoid cell
+  model_system: animal_in_vivo
+  strain_or_population: "naive C57BL/6 recipients of 1 x 10^4 lineage-negative CD45-positive lung cells by tail vein"
+  sex: male
+  age_or_stage: 8-12 weeks old
+  disease_state: null
+experiments:
+- experiment_id: PMC13399741.e01
+  locator: Figure 1A, Figure 1B, Figure 1C
+  assay: UNRESOLVED:lung histology with injury and Ashcroft scoring and immunohistochemistry
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko
+  reported_n: 3
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:22907
+      label: bleomycin
+    detail: single intratracheal instillation, lungs assessed 14 days later
+    dose:
+      value: 1.5
+      unit: U/kg
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0002048
+        label: lung
+  data_availability:
+    kind: not_deposited
+    accession_or_file: "3 to 5 mice per group"
+- experiment_id: PMC13399741.e02
+  locator: Figure 2A
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko
+  reported_n: 3
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:22907
+      label: bleomycin
+    detail: single intratracheal instillation, lung ILCs counted on day 3
+    dose:
+      value: 1.5
+      unit: U/kg
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0002048
+        label: lung
+  data_availability:
+    kind: not_deposited
+    accession_or_file: "3 to 5 mice per group"
+- experiment_id: PMC13399741.e03
+  locator: Figure 2B, Figure 2C
+  assay: OBI:0001986
+  design: controlled_laboratory_experiment
+  context_id: ctx_ko
+  reported_n: 3
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:22907
+      label: bleomycin
+    detail: single intratracheal instillation, lungs assessed on days 3, 7 and 14
+    dose:
+      value: 1.5
+      unit: U/kg
+    delivery:
+      mode: site_delivered
+      site:
+      - kind: anatomy
+        id: UBERON:0002048
+        label: lung
+  data_availability:
+    kind: not_deposited
+    accession_or_file: "3 to 5 mice per group"
+- experiment_id: PMC13399741.e04
+  locator: Figure 3A, Figure 3B, Figure 3C, Figure 3D, Figure 3E, Figure 3F, Figure 3G
+  assay: UNRESOLVED:lung histology, immunohistochemistry and western blot
+  design: controlled_laboratory_experiment
+  context_id: ctx_recipient
+  reported_n: 3
+  reported_unit: animal
+  variable:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0001065
+      label: innate lymphoid cell
+    detail: "adoptive transfer of an ILC-enriched population from wild-type mice 3 days after bleomycin, followed by bleomycin in the recipient"
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: "3 to 5 mice per group"
+- experiment_id: PMC13399741.e05
+  locator: Figure 4A
+  assay: UNRESOLVED:immunofluorescence microscopy
+  design: controlled_laboratory_experiment
+  context_id: ctx_recipient
+  reported_n: 3
+  reported_unit: animal
+  variable:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0001065
+      label: innate lymphoid cell
+    detail: "adoptive transfer of an ILC-enriched population from TREM2 knockout or wild-type donors 3 days after bleomycin"
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: "3 to 5 mice per group"
+- experiment_id: PMC13399741.e06
+  locator: Figure 4B
+  assay: OBI:0000661
+  design: controlled_laboratory_experiment
+  context_id: ctx_recipient
+  reported_n: 3
+  reported_unit: animal
+  variable:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0001065
+      label: innate lymphoid cell
+    detail: "adoptive transfer of an ILC-enriched population from TREM2 knockout or wild-type donors 3 days after bleomycin"
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: "3 to 5 mice per group"
+- experiment_id: PMC13399741.e07
+  locator: Figure 5A, Figure 5B, Figure 5C, Figure 5D, Figure 5E, Figure 5F
+  assay: UNRESOLVED:lung histology, immunohistochemistry and western blot
+  design: controlled_laboratory_experiment
+  context_id: ctx_recipient
+  reported_n: 3
+  reported_unit: animal
+  variable:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0001065
+      label: innate lymphoid cell
+    detail: "adoptive transfer of an ILC-enriched population from TREM2 knockout or wild-type donors 3 days after bleomycin"
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: "3 to 5 mice per group"

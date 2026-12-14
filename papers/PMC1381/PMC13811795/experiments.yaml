@@ -18,6 +18,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: kidney
+    id: UBERON:0002113
   cell_type:
   - kind: cell_type
     label: epithelial cell
@@ -28,11 +29,13 @@ contexts:
   cell_line:
     kind: cell_line
     label: PK-15
+    id: CVCL_2160
 - context_id: ctx_2
   taxon: NCBITaxon:9823
   anatomy:
   - kind: anatomy
     label: kidney
+    id: UBERON:0002113
   cell_type:
   - kind: cell_type
     label: epithelial cell
@@ -43,6 +46,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: PK-15
+    id: CVCL_2160
   disease_state:
     kind: disease
     label: PCV2 infection
@@ -64,6 +68,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: peritoneal cavity
+    id: UBERON:0001179
   cell_type:
   - kind: cell_type
     label: peritoneal macrophage

@@ -179,6 +179,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx_u251
   claim_type: quantitative_result

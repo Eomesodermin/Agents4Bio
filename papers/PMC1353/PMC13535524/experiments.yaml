@@ -107,6 +107,7 @@ contexts:
   strain_or_population: NSG-IL-15 Tg mice bearing disseminated Daudi B-cell lymphoma
   cell_line:
     label: Daudi
+    id: CVCL_0008
     kind: cell_line
   disease_state:
     kind: disease
@@ -129,6 +130,7 @@ contexts:
   strain_or_population: NOG-IL-15 Tg mice bearing disseminated Daudi B-cell lymphoma
   cell_line:
     label: Daudi
+    id: CVCL_0008
     kind: cell_line
   disease_state:
     kind: disease
@@ -151,6 +153,7 @@ contexts:
   strain_or_population: FcgammaR-KO NOG-IL-15 Tg mice bearing disseminated Daudi B-cell lymphoma
   cell_line:
     label: Daudi
+    id: CVCL_0008
     kind: cell_line
   disease_state:
     kind: disease

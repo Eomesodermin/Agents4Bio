@@ -1166,6 +1166,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: ctx_hk2
   significance: not_tested
@@ -1337,6 +1338,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: decrease
   context_id: ctx_ms_cko
@@ -1374,6 +1376,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: increase
   context_id: ctx_ms_cko
@@ -3616,6 +3619,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx_hk2
   claim_type: interpretation
@@ -7361,6 +7365,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: decrease
   context_id: ctx_ms_stz
@@ -7398,6 +7403,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: increase
   context_id: ctx_ms_stz
@@ -7435,6 +7441,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: decrease
   context_id: ctx_ms_stz
@@ -9438,6 +9445,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx_hk2
   claim_type: interpretation

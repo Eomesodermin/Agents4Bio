@@ -1148,6 +1148,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx_cro_hep
   comparison:
@@ -2954,6 +2955,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx_cro_hep
   comparison:
@@ -5412,6 +5414,7 @@ claims:
   object:
     kind: cellular_component
     label: mitochondrion
+    id: GO:0005739
   direction: present
   context_id: ctx_hek
   significance: not_tested
@@ -5436,6 +5439,7 @@ claims:
   object:
     kind: cellular_component
     label: endoplasmic reticulum
+    id: GO:0005783
   direction: present
   context_id: ctx_hek
   significance: not_tested
@@ -8118,6 +8122,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx_cro_hep
   conditions:
@@ -10027,6 +10032,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx_cro_hep
   conditions:

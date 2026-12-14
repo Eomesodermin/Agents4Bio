@@ -7,7 +7,7 @@ contexts:
   anatomy: []
   cell_type: [{kind: cell_type, id: CL:0000623, label: natural killer cell}]
   model_system: human_cell_line
-  cell_line: {kind: cell_line, label: NK-92}
+  cell_line: {kind: cell_line, label: NK-92, id: CVCL_2142}
   sex: not_reported
   age_or_stage: not_applicable
   disease_state: null

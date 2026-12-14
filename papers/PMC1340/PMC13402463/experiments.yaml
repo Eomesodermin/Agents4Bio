@@ -29,6 +29,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: 4T1
+    id: CVCL_0125
   disease_state:
     kind: disease
     label: breast cancer
@@ -46,6 +47,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: MCF-7
+    id: CVCL_0031
   disease_state:
     kind: disease
     label: breast cancer
@@ -63,6 +65,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: MDA-MB-231
+    id: CVCL_0062
   disease_state:
     kind: disease
     label: breast cancer
@@ -81,6 +84,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: 4T1
+    id: CVCL_0125
   disease_state:
     kind: disease
     label: breast cancer

@@ -111,7 +111,7 @@ def test_raw_slice_removed_and_open_core_views_pass_verifier_in_isolated_stdlib_
 
 @pytest.mark.slow
 def test_stored_open_core_views_materialize_offline_and_export_site_data(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, session_reg: Registry, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     views_dir = tmp_path / "views"
     views_summary = materialize_open_core_views(STORED_VIEWS, views_dir)
@@ -123,17 +123,21 @@ def test_stored_open_core_views_materialize_offline_and_export_site_data(
     result = disease_query(views_dir, "MONDO:0001734", layer="open_core")
     assert [g["symbol"] for g in result["genes"][:2]] == ["TSC2", "TSC1"]
 
+    # Stage a small slice of real committed TSC papers so this stored-OT export test stays O(1) as papers/ grows.
+    sample_papers = tmp_path / "papers"
+    for shard, pmcid in (("PMC1072", "PMC10724693"), ("PMC9396", "PMC9396789")):
+        shutil.copytree(REPO_ROOT / "papers" / shard / pmcid, sample_papers / shard / pmcid)
+
     export_dir = tmp_path / "export"
     release_dir = tmp_path / "release"
     monkeypatch.setenv("SOURCE_DATE_EPOCH", "1764936000")
     monkeypatch.setenv("GITHUB_SHA", "ff3a342")
-    reg = Registry.load(REPO_ROOT)
     exp = export_site_data(
         ["MONDO:0001734"],
-        REPO_ROOT / "papers",
+        sample_papers,
         views_dir,
         export_dir,
-        reg=reg,
+        reg=session_reg,
         release_dir=release_dir,
         repo_root=REPO_ROOT,
     )

@@ -1,0 +1,863 @@
+schema_version: "0.4"
+paper_id: "PMC13835810"
+claims:
+- claim_id: PMC13835810.c01
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: acute graded cycling exercise to 80 percent of VO2max
+    detail: peripheral blood mononuclear cells collected during the final stage of the exercise bout, compared with the same donors at rest
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: circulating lymphocyte count
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: resting blood sample from the same donors
+      description: peripheral blood mononuclear cells drawn at rest before the exercise bout (DLI)
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13835810.e01
+  reported_stats:
+    stars: 4
+  magnitude: 1818 plus or minus 560 to 3540 plus or minus 996 lymphocytes per microlitre, a 94 plus or minus 36 percent mobilization
+  notes: Table 2; natural killer cells and EMRA CD8+ and CD4+ T cells showed the largest relative increases, and all subsets returned to or below baseline 1 hour after exercise.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: Acute exercise induced an approximately 3.7-fold increase in circulating monocytes and a 2-fold increase in circulating lymphocytes (Table 2).
+- claim_id: PMC13835810.c02
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: acute graded cycling exercise to 80 percent of VO2max
+    detail: peripheral blood mononuclear cells collected during the final stage of the exercise bout, compared with the same donors at rest
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000105374
+    label: NKG7
+  direction: increase
+  context_id: ctx_cd8_iv
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: resting blood sample from the same donors
+      description: peripheral blood mononuclear cells drawn at rest before the exercise bout (DLI)
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13835810.e02
+  reported_stats:
+    stars: 1
+  magnitude: approximately 70 percent of CD8+ T cells during exercise versus approximately 55 percent at rest
+  notes: Intracellular NKG7 staining; of the markers tested (NKG2D, NKG2A, NKG2C, NKG7) only NKG7 differed between resting and exercise-mobilized T cells. The percentages come from the abstract; the figure panel itself is not numbered in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1a
+    quote: Exercise increased the frequency of NKG7⁺ CD8⁺ T-cells while reducing NKG7 expression among CD4⁺ T-cells (Fig.
+- claim_id: PMC13835810.c03
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: acute graded cycling exercise to 80 percent of VO2max
+    detail: peripheral blood mononuclear cells collected during the final stage of the exercise bout, compared with the same donors at rest
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000105374
+    label: NKG7
+  direction: decrease
+  context_id: ctx_cd4_iv
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: resting blood sample from the same donors
+      description: peripheral blood mononuclear cells drawn at rest before the exercise bout (DLI)
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13835810.e03
+  reported_stats:
+    stars: 1
+  notes: The same sentence reports the opposite direction in the CD4+ compartment; no percentages are given in the text for CD4+ T cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1b
+    quote: Exercise increased the frequency of NKG7⁺ CD8⁺ T-cells while reducing NKG7 expression among CD4⁺ T-cells (Fig.
+- claim_id: PMC13835810.c04
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: acute graded cycling exercise to 80 percent of VO2max
+    detail: peripheral blood mononuclear cells collected during the final stage of the exercise bout, compared with the same donors at rest
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proportion of EMRA cells among CD8+ T cells
+  direction: increase
+  context_id: ctx_cd8_iv
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: resting blood sample from the same donors
+      description: peripheral blood mononuclear cells drawn at rest before the exercise bout (DLI)
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13835810.e02
+  reported_stats:
+    stars: 1
+  notes: Subsets defined by CD27 and CD45RA in 6 donors; naive cells fell in both the CD4+ and CD8+ compartments and the other subsets did not change significantly.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1c
+    quote: Acute exercise reduced the proportion of naïve cells within both CD4⁺ and CD8⁺ compartments and increased the proportion of CD8⁺ EMRA cells, while other subsets did not change significantly (Fig.
+- claim_id: PMC13835810.c05
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: acute graded cycling exercise to 80 percent of VO2max
+    detail: peripheral blood mononuclear cells collected during the final stage of the exercise bout, compared with the same donors at rest
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NKG7 expression in central memory CD8+ T cells
+  direction: increase
+  context_id: ctx_cd8_iv
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: resting blood sample from the same donors
+      description: peripheral blood mononuclear cells drawn at rest before the exercise bout (DLI)
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13835810.e02
+  reported_stats:
+    stars: 1
+  notes: NKG7 was constitutively highest in CD8+ EM and EMRA cells, but rose in central memory CD8+ T cells without a change in their relative abundance, so the authors read the overall rise as both preferential mobilization and higher per-cell expression.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1e
+    quote: However, NKG7 expression also increased within CD8⁺ CM T-cells despite no change in their relative abundance (Fig.
+- claim_id: PMC13835810.c06
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: acute graded cycling exercise to 80 percent of VO2max
+    detail: peripheral blood mononuclear cells collected during the final stage of the exercise bout, compared with the same donors at rest
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cytolysis of RS4;11 B-ALL target cells
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: resting donor lymphocytes plus blinatumomab
+      description: resting peripheral blood mononuclear cells (DLI) cocultured with target cells and blinatumomab
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13835810.e04
+  reported_stats:
+    stars: 2
+  magnitude: approximately 85 percent killing with exercise-mobilized cells versus approximately 62 percent with resting cells
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: blinatumomab
+      dose:
+        value: 66
+        unit: ng/mL
+  notes: 24-hour bioluminescent cytolysis assay across effector-to-target ratios up to 20:1; the percentages are from the abstract.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2a
+    quote: However, in the presence of Blina, exercise-mobilized PBMCs demonstrated significantly greater tumor cell killing than resting PBMCs against RS4;11 cells (Fig.
+- claim_id: PMC13835810.c07
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: acute graded cycling exercise to 80 percent of VO2max
+    detail: peripheral blood mononuclear cells collected during the final stage of the exercise bout, compared with the same donors at rest
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: cytolysis of RS4;11 B-ALL target cells
+  direction: 'null'
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: resting blood sample from the same donors
+      description: peripheral blood mononuclear cells drawn at rest before the exercise bout (DLI)
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13835810.e04
+  notes: Without blinatumomab neither product killed the CD19+ target appreciably, so the gain is engager-dependent rather than a general rise in cytotoxicity.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2a
+    quote: 'In the absence of Blina, cytotoxicity at 24 h was low and comparable between resting and exercise-mobilized PBMCs across a range of E: T ratios.'
+- claim_id: PMC13835810.c08
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: acute graded cycling exercise to 80 percent of VO2max
+    detail: peripheral blood mononuclear cells collected during the final stage of the exercise bout, compared with the same donors at rest
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cytolysis of RS4;11 B-ALL target cells
+  direction: increase
+  context_id: ctx_cd4_ex
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: resting donor lymphocytes plus blinatumomab
+      description: resting peripheral blood mononuclear cells (DLI) cocultured with target cells and blinatumomab
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13835810.e05
+  reported_stats:
+    stars: 1
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: blinatumomab
+      dose:
+        value: 66
+        unit: ng/mL
+  notes: Negatively selected CD4+ T cells from 5 donors; the text states the advantage held only in the presence of blinatumomab.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2b
+    quote: Consistent with whole PBMC assays, exercise-mobilized T-cells exhibited greater cytotoxicity than resting T-cells, but only in the presence of Blina.
+- claim_id: PMC13835810.c09
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: acute graded cycling exercise to 80 percent of VO2max
+    detail: peripheral blood mononuclear cells collected during the final stage of the exercise bout, compared with the same donors at rest
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cytolysis of RS4;11 B-ALL target cells
+  direction: increase
+  context_id: ctx_cd8_ex
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: resting donor lymphocytes plus blinatumomab
+      description: resting peripheral blood mononuclear cells (DLI) cocultured with target cells and blinatumomab
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13835810.e06
+  reported_stats:
+    stars: 1
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: blinatumomab
+      dose:
+        value: 66
+        unit: ng/mL
+  notes: Negatively selected CD8+ T cells from 5 donors; both CD4+ and CD8+ fractions killed effectively under blinatumomab.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2c
+    quote: Consistent with whole PBMC assays, exercise-mobilized T-cells exhibited greater cytotoxicity than resting T-cells, but only in the presence of Blina.
+- claim_id: PMC13835810.c10
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: acute graded cycling exercise to 80 percent of VO2max
+    detail: peripheral blood mononuclear cells collected during the final stage of the exercise bout, compared with the same donors at rest
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000185896
+    label: LAMP1
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: resting donor lymphocytes plus blinatumomab
+      description: resting peripheral blood mononuclear cells (DLI) cocultured with target cells and blinatumomab
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13835810.e07
+  reported_stats:
+    stars: 1
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: blinatumomab
+      dose:
+        value: 66
+        unit: ng/mL
+  notes: Surface CD107a (LAMP1) on total CD3+ T cells after overnight coculture with Jeko-1 or RS4;11 at 1:1; without blinatumomab degranulation was comparable between the two products.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3a, Fig. 3b
+    quote: Under these conditions, exercise-mobilized T-cells exhibited significantly greater degranulation than resting T-cells, as indicated by CD107a expression, TNF-α and IFN-γ (Fig.
+- claim_id: PMC13835810.c11
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: acute graded cycling exercise to 80 percent of VO2max
+    detail: peripheral blood mononuclear cells collected during the final stage of the exercise bout, compared with the same donors at rest
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000111537
+    label: IFNG
+  direction: increase
+  context_id: ctx_cd8_ex
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: resting donor lymphocytes plus blinatumomab
+      description: resting peripheral blood mononuclear cells (DLI) cocultured with target cells and blinatumomab
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13835810.e09
+  reported_stats:
+    stars: 1
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: blinatumomab
+      dose:
+        value: 66
+        unit: ng/mL
+  notes: Intracellular IFN-gamma in the CD8+ compartment was the strongest response; the text ranks CD8+ above CD4+ but gives no numbers.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3e, Fig. 3f
+    quote: The strongest response of IFN-γ production was observed in CD8⁺ T-cells, followed by CD4+, while exercise-mobilized CD4⁺ T-cells displayed increased TNF-α expression compared with resting T-cells (Fig.
+- claim_id: PMC13835810.c12
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: acute graded cycling exercise to 80 percent of VO2max
+    detail: peripheral blood mononuclear cells collected during the final stage of the exercise bout, compared with the same donors at rest
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000232810
+    label: TNF
+  direction: increase
+  context_id: ctx_cd4_ex
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: resting donor lymphocytes plus blinatumomab
+      description: resting peripheral blood mononuclear cells (DLI) cocultured with target cells and blinatumomab
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13835810.e08
+  reported_stats:
+    stars: 1
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: blinatumomab
+      dose:
+        value: 66
+        unit: ng/mL
+  notes: Intracellular TNF-alpha in CD4+ T cells from exercise-mobilized product exceeded resting product under blinatumomab.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3c, Fig. 3d
+    quote: The strongest response of IFN-γ production was observed in CD8⁺ T-cells, followed by CD4+, while exercise-mobilized CD4⁺ T-cells displayed increased TNF-α expression compared with resting T-cells (Fig.
+- claim_id: PMC13835810.c13
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: acute graded cycling exercise to 80 percent of VO2max
+    detail: peripheral blood mononuclear cells collected during the final stage of the exercise bout, compared with the same donors at rest
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000186827
+    label: TNFRSF4
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: resting donor lymphocytes plus blinatumomab
+      description: resting peripheral blood mononuclear cells (DLI) cocultured with target cells and blinatumomab
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13835810.e10
+  reported_stats:
+    stars: 1
+  magnitude: 10 to 15 percent greater upregulation of CD137 and OX40 according to the abstract
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: blinatumomab
+      dose:
+        value: 66
+        unit: ng/mL
+  notes: OX40 (TNFRSF4) on total CD3+ and CD4+ T cells over 0 to 72 hours of coculture with Jeko-1 plus blinatumomab; the statistical test was a main effect between the two blinatumomab-treated products, with untreated products shown only as reference.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4a
+    quote: Across the 72-h culture period with CD19⁺ target cells and Blina, OX40 and CD137 expression was significantly higher in exercise-mobilized CD3⁺ and CD4⁺ T cells than in their resting counterparts.
+- claim_id: PMC13835810.c14
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: acute graded cycling exercise to 80 percent of VO2max
+    detail: peripheral blood mononuclear cells collected during the final stage of the exercise bout, compared with the same donors at rest
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000049249
+    label: TNFRSF9
+  direction: increase
+  context_id: ctx_cd8_ex
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: resting donor lymphocytes plus blinatumomab
+      description: resting peripheral blood mononuclear cells (DLI) cocultured with target cells and blinatumomab
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13835810.e11
+  reported_stats:
+    stars: 1
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: blinatumomab
+      dose:
+        value: 66
+        unit: ng/mL
+  notes: In the CD8+ compartment CD137 (TNFRSF9) rose but OX40 did not, unlike the CD3+ and CD4+ compartments.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4b
+    quote: Among CD8⁺ T cells, exercise mobilization was associated with significantly higher CD137 expression but not OX40 expression.
+- claim_id: PMC13835810.c15
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: acute graded cycling exercise to 80 percent of VO2max
+    detail: peripheral blood mononuclear cells collected during the final stage of the exercise bout, compared with the same donors at rest
+  predicate: no_effect_on
+  object:
+    kind: protein
+    id: ENSG00000117560
+    label: FASLG
+  direction: 'null'
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: resting donor lymphocytes plus blinatumomab
+      description: resting peripheral blood mononuclear cells (DLI) cocultured with target cells and blinatumomab
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13835810.e10
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: blinatumomab
+      dose:
+        value: 66
+        unit: ng/mL
+  notes: FasL was measured on CD3+, CD4+ and CD8+ T cells across the 72-hour culture; CRTAM, TRAIL, NKG2A, NKG2C and NKG2D were not upregulated by blinatumomab at all.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4c
+    quote: FasL expression did not differ significantly between resting and exercise-mobilized T cells (Fig.
+- claim_id: PMC13835810.c16
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: acute graded cycling exercise to 80 percent of VO2max
+    detail: peripheral blood mononuclear cells collected during the final stage of the exercise bout, compared with the same donors at rest
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD8+ T cell share of the CD137+ lymphocyte population
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: resting blood sample from the same donors
+      description: peripheral blood mononuclear cells drawn at rest before the exercise bout (DLI)
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13835810.e12
+  reported_stats:
+    stars: 1
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: blinatumomab
+      dose:
+        value: 66
+        unit: ng/mL
+  notes: CD137+ cells analysed 24 hours after blinatumomab stimulation in 6 donors; exercise also raised the natural killer cell share of the CD137+ population.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5b
+    quote: Exercise mobilization skewed the CD137⁺ population toward a CD8-dominant phenotype (Fig.
+- claim_id: PMC13835810.c17
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: acute graded cycling exercise to 80 percent of VO2max
+    detail: peripheral blood mononuclear cells collected during the final stage of the exercise bout, compared with the same donors at rest
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000139187
+    label: KLRG1
+  direction: increase
+  context_id: ctx_cd8_ex
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: resting blood sample from the same donors
+      description: peripheral blood mononuclear cells drawn at rest before the exercise bout (DLI)
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13835810.e13
+  reported_stats:
+    stars: 1
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: blinatumomab
+      dose:
+        value: 66
+        unit: ng/mL
+  notes: On CD137+ CD8+ T cells KLRG1 rose while OX40, FasL, NKG2D, NKG2A, PD-1 and CTLA-4 did not; EM and EMRA subsets were enriched among CD137+ CD8+ T cells (Fig. 5c).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5d
+    quote: Exercise mobilization skewed the CD137⁺ population toward a CD8-dominant phenotype (Fig.
+- claim_id: PMC13835810.c18
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: acute graded cycling exercise to 80 percent of VO2max
+    detail: peripheral blood mononuclear cells collected during the final stage of the exercise bout, compared with the same donors at rest
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD8+ T cell frequency per 100 CD3+ T cells in the graft
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: resting blood sample from the same donors
+      description: peripheral blood mononuclear cells drawn at rest before the exercise bout (DLI)
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13835810.e14
+  reported_stats:
+    stars: 1
+  notes: Graft composition of the three donor products used in vivo; unconventional T cells, NK, NKT and NK dim cells were also higher and CD4+ T cells lower, while double-positive, gamma-delta T, B and NK bright cells were unchanged.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6b
+    quote: DLI-X products were enriched for cytotoxic lymphocyte populations, with higher frequencies of CD8 + T-cells, unconventional T-cells (defined as CD3+/CD4−/CD8−), NK, NKT (defined as CD56+/CD3+), and NK Dim cells, and lower frequencies of CD4 + T-cells compared with DLI when normalized per 100 T-cells.
+- claim_id: PMC13835810.c19
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: acute graded cycling exercise to 80 percent of VO2max
+    detail: peripheral blood mononuclear cells collected during the final stage of the exercise bout, compared with the same donors at rest
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: RS4;11 tumour burden by bioluminescence imaging
+  direction: decrease
+  context_id: ctx_xeno
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: resting donor lymphocytes plus blinatumomab
+      description: mice given resting donor lymphocytes (DLI) with the same blinatumomab schedule
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13835810.e15
+  magnitude: up to 35 percent greater control of tumour burden than resting lymphocytes plus blinatumomab, per the abstract
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: blinatumomab
+      dose:
+        value: 62.5
+        unit: ng per mouse per day
+  notes: Three independent experiments, one donor each, 4 mice per group (12 per group); linear mixed-effects model on log tumour burden with estimated marginal means and Tukey adjustment. Differences were largest around day 17 and tumour burden regrew after blinatumomab stopped, though it stayed lower in the exercise arm. Lymphocytes alone did not alter tumour progression.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6c
+    quote: Both DLI and DLI-X reduced tumor burden in combination with Blina, with a greater effect observed in the DLI-X + Blina group (Fig.
+- claim_id: PMC13835810.c20
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: acute graded cycling exercise to 80 percent of VO2max
+    detail: peripheral blood mononuclear cells collected during the final stage of the exercise bout, compared with the same donors at rest
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: overall survival of leukaemia-bearing mice
+  direction: 'null'
+  context_id: ctx_xeno
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: resting donor lymphocytes plus blinatumomab
+      description: mice given resting donor lymphocytes (DLI) with the same blinatumomab schedule
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13835810.e15
+  notes: 'Cox proportional hazards mixed-effects model with donor as a random effect: all groups receiving human effector cells outlived vehicle controls, but the exercise-mobilized and resting arms did not differ, with or without blinatumomab. So the tumour-burden advantage in Fig. 6c did not translate into a survival advantage.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6d
+    quote: 6e) Overall survival was reduced in tumor-bearing mice receiving vehicle compared with those treated with DLI or DLI-X, whereas no survival differences were observed among groups receiving DLI or DLI-X with or without Blina (Fig.
+- claim_id: PMC13835810.c21
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: acute graded cycling exercise to 80 percent of VO2max
+    detail: peripheral blood mononuclear cells collected during the final stage of the exercise bout, compared with the same donors at rest
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: clinical graft-versus-host disease score
+  direction: 'null'
+  context_id: ctx_xeno
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: resting donor lymphocytes plus blinatumomab
+      description: mice given resting donor lymphocytes (DLI) with the same blinatumomab schedule
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13835810.e15
+  notes: Clinical GvHD scored twice weekly; the authors read this as enhanced graft-versus-leukaemia activity without added GvHD.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6e
+    quote: GvHD morbidity scores did not differ between groups.
+- claim_id: PMC13835810.c22
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: acute graded cycling exercise to 80 percent of VO2max
+    detail: peripheral blood mononuclear cells collected during the final stage of the exercise bout, compared with the same donors at rest
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD8+ T cell share of circulating human CD3+ cells
+  direction: increase
+  context_id: ctx_xeno
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: resting donor lymphocytes plus blinatumomab
+      description: mice given resting donor lymphocytes (DLI) with the same blinatumomab schedule
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13835810.e15
+  reported_stats:
+    stars: 1
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: blinatumomab
+      dose:
+        value: 62.5
+        unit: ng per mouse per day
+  notes: Peripheral blood on day 17; total human CD45+ chimerism was similar between products, and the CD4+ share was correspondingly lower.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6f
+    quote: However, in the presence of Blina, DLI-X was associated with a higher proportion of CD8+T cells and a lower proportion of CD4+ T cells among circulating human CD3+ cells at day 17 (Fig.

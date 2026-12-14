@@ -197,6 +197,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: increase
   context_id: ctx6
   conditions:
@@ -244,6 +245,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: increase
   context_id: ctx6
   comparison:
@@ -367,6 +369,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: 'null'
   context_id: ctx7
   conditions:
@@ -406,6 +409,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: increase
   context_id: ctx9
   comparison:

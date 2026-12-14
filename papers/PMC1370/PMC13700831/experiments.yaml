@@ -7,6 +7,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: bone marrow
+    id: UBERON:0002371
   cell_type:
   - kind: cell_type
     label: bone marrow mesenchymal stromal cells

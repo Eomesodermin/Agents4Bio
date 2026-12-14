@@ -1,0 +1,52 @@
+schema_version: "0.4"
+paper_id: "PMC9608858"
+models: []
+contexts:
+  - context_id: ctx_mouse_lymphoid
+    taxon: "NCBITaxon:10090"
+    anatomy:
+      - {kind: anatomy, id: "UBERON:0002106", label: spleen}
+      - {kind: anatomy, id: "UBERON:0000029", label: "lymph node"}
+    cell_type: []
+    model_system: animal_primary_ex_vivo
+    strain_or_population: "murine spleen and lymph node immune cells from the published totalVI CITE-seq datasets"
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: healthy
+experiments:
+  - experiment_id: PMC9608858.e01
+    locator: "Figure 2, Table 2"
+    assay: "UNRESOLVED:incremental feature selection with cross-validated classification"
+    design: in_silico_reanalysis
+    context_id: ctx_mouse_lymphoid
+    reported_n: 14435
+    reported_unit: cell
+    datasets:
+      - {dataset_id: "totalVI_spleen_lymph_111", use: reused, described_as: "CITE-seq protein and gene expression of murine spleen and lymph node cells, training set", source_kind: web_tool, locatable: false}
+    data_availability: {kind: not_deposited}
+  - experiment_id: PMC9608858.e02
+    locator: "Table 2, Figure 3B"
+    assay: "UNRESOLVED:held-out evaluation of trained cell type classifiers"
+    design: in_silico_reanalysis
+    context_id: ctx_mouse_lymphoid
+    reported_n: 13776
+    reported_unit: cell
+    datasets:
+      - {dataset_id: "totalVI_spleen_lymph_206", use: reused, described_as: "CITE-seq protein and gene expression of murine spleen and lymph node cells, test set", source_kind: web_tool, locatable: false}
+    data_availability: {kind: not_deposited}
+  - experiment_id: PMC9608858.e03
+    locator: "Figure 3A"
+    assay: "UNRESOLVED:per cell type accuracy of cross-validated classifiers"
+    design: in_silico_reanalysis
+    context_id: ctx_mouse_lymphoid
+    reported_n: 14435
+    reported_unit: cell
+    data_availability: {kind: not_deposited}
+  - experiment_id: PMC9608858.e04
+    locator: "Figure 1, Figure 4, Table 3"
+    assay: "UNRESOLVED:feature ranking and decision tree rule extraction"
+    design: in_silico_reanalysis
+    context_id: ctx_mouse_lymphoid
+    reported_n: 14435
+    reported_unit: cell
+    data_availability: {kind: supplementary_table, accession_or_file: "Supplementary Table 3"}

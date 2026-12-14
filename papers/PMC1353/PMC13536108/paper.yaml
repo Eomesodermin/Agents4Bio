@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13536108"
+kind: research
+pmid: "42648752"
+pmcid: "PMC13536108"
+doi: "10.1136/jitc-2026-015396"
+title: "Ascites reprograms innate lymphoid immune cells in ovarian cancer by promoting ILC2 enrichment and dysfunctional NK-cell states"
+year: 2026
+journal: "Journal for Immunotherapy of Cancer"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

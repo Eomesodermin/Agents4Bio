@@ -302,6 +302,7 @@ claims:
   subject:
     kind: phenotype
     label: aging
+    id: EFO:0022597
   predicate: positively_associated_with
   object:
     kind: measured_outcome
