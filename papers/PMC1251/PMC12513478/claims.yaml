@@ -269,6 +269,7 @@ claims:
     measures:
       kind: cell_type
       label: natural killer cell
+      id: CL:0000623
   direction: increase
   context_id: ctx_dio_tumor
   comparison:
@@ -333,6 +334,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: increase
   context_id: ctx_dio_kp
   comparison:
@@ -430,6 +432,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: 'null'
   context_id: ctx_postsurgical
   comparison:
@@ -498,6 +501,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: increase
   context_id: ctx_ici
   comparison:

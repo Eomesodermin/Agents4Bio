@@ -128,6 +128,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: BEAS-2B
+    id: CVCL_0168
 - context_id: ctx_beas
   taxon: NCBITaxon:9606
   anatomy:
@@ -144,6 +145,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: BEAS-2B
+    id: CVCL_0168
   disease_state: null
 - context_id: ctx_mle_ali
   taxon: NCBITaxon:10090
@@ -162,6 +164,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: MLE-12
+    id: CVCL_3751
 - context_id: ctx_mle
   taxon: NCBITaxon:10090
   anatomy:
@@ -178,6 +181,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: MLE-12
+    id: CVCL_3751
   disease_state: null
 - context_id: ctx_hek
   taxon: NCBITaxon:9606
@@ -189,6 +193,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293T
+    id: CVCL_0063
   disease_state: null
 - context_id: ctx_gse
   taxon: NCBITaxon:10090

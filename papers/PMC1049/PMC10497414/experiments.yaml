@@ -20,6 +20,7 @@ models:
     entity:
       kind: cell_line
       label: MOLM-13
+      id: CVCL_2119
     detail: injected intravenously into mice to establish a disseminated CD123-positive tumour
   delivery:
     mode: site_delivered
@@ -93,6 +94,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: THP-1
+    id: CVCL_0006
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: not_reported

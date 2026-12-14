@@ -6,7 +6,7 @@ contexts:
     taxon: NCBITaxon:9606
     anatomy: [{kind: anatomy, label: tongue, id: "UBERON:0001723"}]
     cell_type: []
-    cell_line: {kind: cell_line, label: SAS}
+    cell_line: {kind: cell_line, id: CVCL_1675, label: SAS}
     model_system: human_cell_line
     sex: not_reported
     age_or_stage: not_reported

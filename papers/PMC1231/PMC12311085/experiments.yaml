@@ -1,0 +1,269 @@
+schema_version: "0.4"
+paper_id: PMC12311085
+models: []
+contexts:
+- context_id: ctx_spheroid
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state:
+    kind: disease
+    id: MONDO:0005005
+    label: clear cell renal carcinoma
+- context_id: ctx_cocult
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005005
+    label: clear cell renal carcinoma
+- context_id: ctx_organoid
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002113
+    label: kidney
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_organoid_or_stem
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state:
+    kind: disease
+    id: MONDO:0005005
+    label: clear cell renal carcinoma
+experiments:
+- experiment_id: PMC12311085.e01
+  locator: Fig. 1A, Fig. 1C, Fig. 1D
+  assay: UNRESOLVED:real-time and immunofluorescence imaging of spheroid infiltration
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 11
+  reported_unit: donor
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000134086
+      label: VHL
+    detail: 786-O ccRCC cells stably transfected with VHL (pVHL) against parental VHL-mutated 786-O cells
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12311085.e02
+  locator: Fig. 1B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 9
+  reported_unit: donor
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000134086
+      label: VHL
+    detail: 786-O ccRCC cells stably transfected with VHL (pVHL) against parental VHL-mutated 786-O cells
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12311085.e03
+  locator: Fig. 2A, Fig. 2B, Fig. 2C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 9
+  reported_unit: donor
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000134086
+      label: VHL
+    detail: phenotyping of NK cells infiltrating pVHL against 786-O spheroids at 48 h
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: n = 4 to 9 donors depending on the marker, as given in the Fig. 2 legend
+- experiment_id: PMC12311085.e04
+  locator: Fig. 2D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 8
+  reported_unit: donor
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000134086
+      label: VHL
+    detail: function of NK cells infiltrating pVHL against 786-O spheroids
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: n = 3 to 9 donors depending on the readout, as given in the Fig. 2 legend
+- experiment_id: PMC12311085.e05
+  locator: Fig. 3A, Fig. 3B, Fig. 3C
+  assay: UNRESOLVED:real-time imaging and flow cytometry of tumour cell viability
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000134086
+      label: VHL
+    detail: GFP-labelled pVHL against 786-O spheroids cultured with NK cells for up to 7 days
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12311085.e06
+  locator: Fig. 3D, Fig. 3E
+  assay: UNRESOLVED:caspase-3/7 and viability dye imaging of spheroids
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000134086
+      label: VHL
+    detail: pVHL against 786-O spheroids after 48 h of NK cell co-culture
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12311085.e07
+  locator: Fig. 3F, Fig. 3G
+  assay: UNRESOLVED:real-time and confocal imaging of kidney tumour hybrid organoids
+  design: controlled_laboratory_experiment
+  context_id: ctx_organoid
+  reported_n: not reported
+  reported_unit: donor
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000134086
+      label: VHL
+    detail: kidney organoids carrying pVHL or 786-O tumour cells, cultured with DIL-labelled NK cells
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12311085.e08
+  locator: Table 1
+  assay: UNRESOLVED:quantitative LC-MS/MS proteomics
+  design: controlled_laboratory_experiment
+  context_id: ctx_spheroid
+  reported_n: not reported
+  reported_unit: independent_culture
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000134086
+      label: VHL
+    detail: pVHL against 786-O tumour spheroids cultured alone
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: Table 1 and Supplementary Figure S3A
+- experiment_id: PMC12311085.e09
+  locator: Fig. 4A, Fig. 4B, Fig. 4C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 11
+  reported_unit: donor
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000134086
+      label: VHL
+    detail: hypoxia reagents and HIF-1alpha staining in pVHL against 786-O spheroids and their infiltrating NK cells
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: n = 3 to 11 depending on the panel, as given in the Fig. 4 legend
+- experiment_id: PMC12311085.e10
+  locator: Fig. 4D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 9
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: KC7F2
+      description: small-molecule HIF-1alpha inhibitor added to NK cells for 48 h and washed out before co-culture
+    dose:
+      value: 20
+      unit: uM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12311085.e11
+  locator: Fig. 4E
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult
+  reported_n: 6
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: PT2385
+      description: small-molecule HIF-2alpha inhibitor added to tumour cells during spheroid formation
+    dose:
+      value: 10
+      unit: uM
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

@@ -349,6 +349,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: ctx_gc
   claim_type: qualitative_result
@@ -372,6 +373,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: ctx_gc
   claim_type: qualitative_result

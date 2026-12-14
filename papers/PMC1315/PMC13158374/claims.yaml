@@ -1,0 +1,401 @@
+schema_version: '0.4'
+paper_id: PMC13158374
+claims:
+- claim_id: PMC13158374.c01
+  subject:
+    kind: protein
+    label: HSPA1A
+    id: ENSG00000204389
+  predicate: expressed_in
+  object:
+    kind: cell_line
+    label: Cal27, UD-5 and SAS HNSCC cell lines
+  direction: present
+  context_id: ctx_tumour
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  significance: not_tested
+  backed_by:
+  - e01
+  rests_on: both
+  magnitude: Surface Hsp70 on about 69% of Cal27, 67% of UD-5 and 59% of SAS cells, with MFI fold changes of 10.1, 3.9 and
+    6.4 over isotype control.
+  locator:
+    section: Results
+    figure_or_table: Figure 1C,D
+    quote: Flow cytometric analysis revealed mHsp70 expression by approximately 69%, 67%, and 59% of Cal27, UD‐5, and SAS
+      cells, respectively, with MFI values (fold change) of 10.1, 3.9, and 6.4 relative to the isotype control (Figure 1C,D).
+- claim_id: PMC13158374.c02
+  subject:
+    kind: other
+    label: Hsp70-derived TKD peptide
+    description: 14-mer peptide TKDNNLLGRFELSG from the C-terminal region of Hsp70
+  predicate: binds
+  object:
+    kind: other
+    label: anti-Hsp70 CAR scFv
+    description: single-chain variable fragment derived from the cmHsp70.1 monoclonal antibody used as the CAR antigen-recognition
+      domain
+  direction: present
+  context_id: ctx_insilico
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  significance: not_tested
+  backed_by:
+  - e02
+  rests_on: both
+  magnitude: Molecular dynamics simulations showed 6 to 16 hydrogen bonds between TKD and the scFv across the trajectory.
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Hydrogen bond analysis showed dynamic fluctuations ranging between 6 and 16 hydrogen bonds throughout the simulation,
+      indicating persistent stability of the TKD-scFv complex (Figure 2B).
+- claim_id: PMC13158374.c03
+  subject:
+    kind: other
+    label: anti-Hsp70 CAR
+    description: retrovirally delivered chimeric antigen receptor with a cmHsp70.1-derived scFv
+  predicate: expressed_in
+  object:
+    kind: cell_line
+    label: YT, KHYG1, NKL and NK92 NK cell lines
+  direction: present
+  context_id: ctx_nk
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  significance: not_tested
+  backed_by:
+  - e03
+  rests_on: both
+  magnitude: Transduction efficiency above 70% in every NK cell line tested.
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: Transduction efficiencies for anti‐Hsp70 CAR NK cells exceeded 70% across all tested NK cell lines (Figure 3B).
+- claim_id: PMC13158374.c04
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: anti-Hsp70 CAR
+      description: retroviral transduction of NK cell lines with the anti-Hsp70 chimeric antigen receptor
+  predicate: increases
+  object:
+    kind: protein
+    label: KLRD1
+    id: ENSG00000134539
+  direction: increase
+  context_id: ctx_nk
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: untransduced NK cells
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: Hsp70 peptide TKD plus low-dose IL-2
+        description: 3-day stimulation with 2 ug/mL Hsp70 peptide TKD and 160 IU/mL interleukin-2
+  reported_stats:
+    stars: 4
+  backed_by:
+  - e04
+  rests_on: both
+  notes: CD94 density was higher in anti-Hsp70 CAR NKL cells (p <= 0.0001) and in anti-Hsp70 CAR NK92 cells (p <= 0.05) than
+    in untransduced cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: Moreover, anti‐Hsp70 CAR NKL cells (****p ≤ 0.0001) and anti‐Hsp70 CAR NK92 cells (*p ≤ 0.05) exhibited a higher
+      CD94 expression density compared with Unt cells (Figure 3C).
+- claim_id: PMC13158374.c05
+  subject:
+    kind: measured_outcome
+    label: anti-Hsp70 CAR expression on viable YT and KHYG1 cells
+    unit: percent
+  predicate: differs_between
+  object:
+    kind: other
+    label: day 14 post-sorting
+    description: sorted CAR-transduced YT and KHYG1 cultures assessed 14 days after sorting
+  direction: decrease
+  context_id: ctx_nk
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: day 1 post-sorting
+  reported_stats:
+    stars: 2
+  magnitude: CAR expression fell to 40.8 +/- 6.6% in YT cells and 46.6 +/- 7.8% in KHYG1 cells, with viability falling to
+    36.4 +/- 11.5% and 45.9 +/- 26.8%.
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: However, on day 14, both viability and CAR expression declined to 36.4 ± 11.5% (YT viability, **p ≤ 0.01), 40.8
+      ± 6.6% (YT CAR, **p ≤ 0.01), 45.9 ± 26.8% (KHYG1 viability, *p ≤ 0.05), and 46.6 ± 7.8% (KHYG1 CAR, ***p ≤ 0.001).
+- claim_id: PMC13158374.c06
+  subject:
+    kind: measured_outcome
+    label: anti-Hsp70 CAR expression on viable NKL and NK92 cells
+    unit: percent
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: day 14 post-sorting
+    description: sorted CAR-transduced NKL and NK92 cultures assessed 14 days after sorting
+  direction: 'null'
+  context_id: ctx_nk
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: asserted_without_test
+  comparison:
+    type: two_group
+    comparator:
+      label: day 1 post-sorting
+  backed_by:
+  - e06
+  rests_on: both
+  notes: NKL and NK92 cells kept high viability, nearly undetectable membrane Hsp70 and stable high CAR expression at both
+    time points; doubling times were 2.11 +/- 0.18 days (CAR NKL) and 2.48 +/- 0.23 days (CAR NK92).
+  locator:
+    section: Results
+    figure_or_table: Figure 5A,B
+    quote: Both anti‐Hsp70 CAR‐transduced NKL and NK92 cell lines and their Unt counterparts showed a comparably high viability,
+      a nearly undetectable mHsp70 expression, and a stable high anti‐Hsp70 CAR expression on day 1 and day 14 (Figure 5A,B).
+- claim_id: PMC13158374.c07
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: anti-Hsp70 CAR
+      description: retroviral transduction of NKL and NK92 cells with the anti-Hsp70 chimeric antigen receptor
+  predicate: increases
+  object:
+    kind: protein
+    label: IFNG
+    id: ENSG00000111537
+  direction: increase
+  context_id: ctx_nk
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: untransduced NKL and NK92 cells
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: Hsp70 peptide TKD plus low-dose IL-2
+        description: 72 h stimulation with Hsp70 peptide TKD and low-dose interleukin-2
+  reported_stats:
+    stars: 3
+  backed_by:
+  - e07
+  rests_on: both
+  notes: IFN-gamma secretion rose in CAR NKL (p <= 0.01) and CAR NK92 (p <= 0.001) supernatants; perforin and granzyme B were
+    also higher.
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: Specifically, anti‐Hsp70 CAR NKL showed an increased secretion of IFN‐γ (**p ≤ 0.01) and perforin (*p ≤ 0.05),
+      whereas anti‐Hsp70 CAR NK92 cells demonstrated a more pronounced increase in IFN‐γ (***p ≤ 0.001), GrB (****p ≤ 0.0001),
+      and perforin (****p ≤ 0.0001) secretion (Figure 6A).
+- claim_id: PMC13158374.c08
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: anti-Hsp70 CAR
+      description: retroviral transduction of NKL and NK92 cells with the anti-Hsp70 chimeric antigen receptor
+  predicate: increases
+  object:
+    kind: protein
+    label: GZMB
+    id: ENSG00000100453
+  direction: increase
+  context_id: ctx_nk
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: untransduced NKL and NK92 cells
+  conditions:
+  - role: with
+    entity:
+      kind: cell_line
+      label: Cal27, UD-5 and SAS HNSCC target cells
+  reported_stats:
+    stars: 1
+  backed_by:
+  - e08
+  rests_on: both
+  notes: Granzyme B ELISpot responses after 6 h co-culture at an effector-to-target ratio of 1:1 were higher for CAR NKL and
+    CAR NK92 than for untransduced cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 6B
+    quote: The results showed that anti‐Hsp70 CAR NKL and NK92 cell lines induced a more robust GrB release than their Unt
+      counterparts (Figure 6B).
+- claim_id: PMC13158374.c09
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: anti-Hsp70 CAR
+      description: retroviral transduction of NKL and NK92 cells with the anti-Hsp70 chimeric antigen receptor
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: granzyme B and IFN-gamma ELISpot response
+  direction: 'null'
+  context_id: ctx_nk
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: not_tested
+  comparison:
+    type: two_group
+    comparator:
+      label: untransduced NKL and NK92 cells
+  conditions:
+  - role: with
+    entity:
+      kind: cell_line
+      label: THP-1 cells, which do not express membrane Hsp70
+  backed_by:
+  - e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6B
+    quote: In contrast, no detectable secretion of GrB or IFN‐γ was observed after a co‐culture with THP‐1 cells, which do
+      not express mHsp70 (Figure S8), thereby confirming the target specificity of anti‐Hsp70 CAR NK cells (Figure 6B).
+- claim_id: PMC13158374.c10
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: co-culture with anti-Hsp70 CAR NK cells
+      description: co-incubation of tumour cells with anti-Hsp70 CAR-transduced NKL or NK92 cells at an effector-to-target
+        ratio of 1:1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: SYTOX Blue-positive dead tumour cells
+  direction: increase
+  context_id: ctx_tumour
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: time_course
+    comparator:
+      label: co-culture with untransduced NKL or NK92 cells
+    time:
+      min: 0
+      max: 20
+      unit: hours
+  reported_stats:
+    stars: 3
+  backed_by:
+  - e09
+  rests_on: both
+  notes: Time-dependent killing of Cal27 (p <= 0.05), UD-5 (p <= 0.001) and SAS (p <= 0.05); no killing of membrane Hsp70-negative
+    THP-1 cells was seen.
+  locator:
+    section: Results
+    figure_or_table: Figure 7B
+    quote: In contrast, a clear time‐dependent increase in the proportion of SYTOX Blue‐positive dead cells was observed in
+      Cal27 (*p ≤ 0.05), UD‐5 (***p ≤ 0.001), and SAS (*p ≤ 0.05) cell lines after co‐incubation with both anti‐Hsp70 CAR
+      NKL or CAR NK92 cells in comparison to Unt NK cell controls (Figure 7B).
+- claim_id: PMC13158374.c11
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: co-culture with anti-Hsp70 CAR NK cells
+      description: 6 h co-incubation of tumour cells with anti-Hsp70 CAR-transduced NKL or NK92 cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: Annexin V/PI-positive tumour cells
+  direction: increase
+  context_id: ctx_tumour
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: asserted_without_test
+  comparison:
+    type: two_group
+    comparator:
+      label: co-culture with untransduced NKL or NK92 cells
+  backed_by:
+  - e10
+  rests_on: both
+  notes: Membrane Hsp70-positive Cal27, UD-5 and SAS cells were more susceptible than membrane Hsp70-low THP-1 cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 7C
+    quote: Annexin V/PI staining after a 6 h co‐incubation demonstrated efficient cell killing of the mHsp70‐positive Cal27,
+      UD‐5, and SAS cells by both anti‐Hsp70 CAR NKL cells and CAR NK92 cells (Figure 7C).
+- claim_id: PMC13158374.c12
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: co-culture with anti-Hsp70 CAR NK cells
+      description: 6 h co-incubation of tumour cells with anti-Hsp70 CAR-transduced NKL or NK92 cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: membrane Hsp70-positive viable tumour cells
+  direction: decrease
+  context_id: ctx_tumour
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated target cells
+  reported_stats:
+    stars: 2
+  backed_by:
+  - e11
+  rests_on: both
+  notes: Reductions in Cal27 (p <= 0.05), UD-5 (p <= 0.01) and SAS (p <= 0.01 with CAR NKL, p <= 0.001 with CAR NK92); THP-1
+    cells stayed membrane Hsp70-negative.
+  locator:
+    section: Results
+    figure_or_table: Figure 7D
+    quote: A relevant reduction in mHsp70‐expressing Cal27 (*p ≤ 0.05), UD‐5 (**p ≤ 0.01) and SAS (**p ≤ 0.01 upon co‐incubation
+      with anti‐Hsp70 CAR NKL; ***p ≤ 0.001 upon co‐incubation with CAR NK92) cells was observed, supporting the proposition
+      that anti‐Hsp70 CAR NK cells predominantly eliminate tumor cells expressing mHsp70, resulting in a remaining cancer
+      cell population with a low or absent mHsp70 expression.

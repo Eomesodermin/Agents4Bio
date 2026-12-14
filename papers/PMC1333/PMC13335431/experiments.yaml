@@ -66,6 +66,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HIEC-6
+    id: CVCL_6C21
   sex: not_reported
   age_or_stage: not_reported
   disease_state: null
@@ -80,6 +81,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293T
+    id: CVCL_0063
   sex: not_reported
   age_or_stage: embryonic
   disease_state: null

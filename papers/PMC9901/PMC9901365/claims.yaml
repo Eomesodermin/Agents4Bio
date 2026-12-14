@@ -1,0 +1,694 @@
+schema_version: '0.4'
+paper_id: PMC9901365
+claims:
+- claim_id: PMC9901365.c01
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000032446
+      label: Eomes
+    detail: Eomes knocked into one Tbx21 allele (Tbx21E), which is simultaneously a Tbx21 null allele
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSMUSG00000055170
+    label: Ifng
+  direction: increase
+  context_id: ctx_vitro
+  comparison:
+    type: two_group
+    comparator:
+      label: Tbx21-/- CD4 T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9901365.e01
+  conditions:
+  - role: with
+    entity:
+      action: knockout
+      entity:
+        kind: gene
+        id: ENSMUSG00000001444
+        label: Tbx21
+  notes: Eomes from the Tbx21E allele partly restores IFN-gamma in cells with no T-bet at all, which is the paper's evidence
+    that the two T-box factors overlap in Th1 effector function. Flow cytometry after anti-CD3 plus IL-12; stars only, no
+    p value in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1F
+    quote: Eomes could compensate for the loss of T-bet as Tbx21-/E CD4+ T cells produced significantly higher levels of IFN-γ
+      as Tbx21-/- CD4+ T cells ( Figure 1F , left).
+- claim_id: PMC9901365.c02
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000032446
+      label: Eomes
+    detail: Eomes knocked into one Tbx21 allele (Tbx21E), which is simultaneously a Tbx21 null allele
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSMUSG00000016529
+    label: Il10
+  direction: increase
+  context_id: ctx_vitro
+  comparison:
+    type: two_group
+    comparator:
+      label: Tbx21+/+ CD4 T cells
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9901365.e01
+  notes: 'The paper''s central in vitro observation: Eomes drives IL-10, and more so once T-bet is gone (Tbx21-/E above Tbx21+/E).
+    Described as marked upregulation with no statistic quoted in the text for this contrast.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1F
+    quote: Most interestingly, transgenic expression of Eomes in CD4+ T cells from Tbx21+/E mice led to marked upregulation
+      of IL-10, which was amplified in CD4+ T cells from Tbx21-/E mice and thus in the absence of T-bet ( Figure 1F , right).
+- claim_id: PMC9901365.c03
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000032446
+      label: Eomes
+    detail: Eomes knocked into one Tbx21 allele (Tbx21E), which is simultaneously a Tbx21 null allele
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: splenic SMARTA CD4 T cell number
+  direction: increase
+  context_id: ctx_vivo
+  comparison:
+    type: two_group
+    comparator:
+      label: Tbx21+/- CD4 T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9901365.e02
+  notes: Eomes rescues the clonal expansion lost to Tbx21 haploinsufficiency. The comparator is Tbx21+/- rather than wild
+    type, which is the control the authors added for haploinsufficiency; against Tbx21+/+ there is no claimed gain. Two independent
+    experiments, 4-5 mice per group.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: Corroborating our flow cytometry data we detected a significant reduction in Tbx21+/- SMARTA CD4+ T cells in the
+      spleen.
+- claim_id: PMC9901365.c04
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000032446
+      label: Eomes
+    detail: Eomes knocked into one Tbx21 allele (Tbx21E), which is simultaneously a Tbx21 null allele
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: Ly6C-positive SMARTA CD4 T cell number
+  direction: increase
+  context_id: ctx_vivo
+  comparison:
+    type: two_group
+    comparator:
+      label: Tbx21+/- CD4 T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9901365.e02
+  notes: Described as a partial rescue of the Ly6C-high Th1 effector phenotype. The authors also report that no genotype enriched
+    the Ly6c-negative PSGL-1-negative Tfh population.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2F
+    quote: Corroborating our flow cytometry data we detected a significant reduction in Tbx21+/- SMARTA CD4+ T cells in the
+      spleen.
+- claim_id: PMC9901365.c05
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000032446
+      label: Eomes
+    detail: Eomes knocked into one Tbx21 allele (Tbx21E), which is simultaneously a Tbx21 null allele
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: distribution of SMARTA CD4 T cells in spleen
+  direction: 'null'
+  context_id: ctx_vivo
+  comparison:
+    type: two_group
+    comparator:
+      label: Tbx21+/+ CD4 T cells
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9901365.e03
+  notes: Stated explicitly as no significant difference in distribution across genotypes by immunofluorescence counting inside
+    and outside B cell zones. A real reported null, and the reason the figure title says Eomes does not alter migration.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: Across all genotypes there was no significant difference in the distribution of SMARTA CD4+ T cells.
+- claim_id: PMC9901365.c06
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000032446
+      label: Eomes
+    detail: Eomes knocked into one Tbx21 allele (Tbx21E), which is simultaneously a Tbx21 null allele
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSMUSG00000016529
+    label: Il10
+  direction: increase
+  context_id: ctx_vivo
+  comparison:
+    type: two_group
+    comparator:
+      label: Tbx21+/+ CD4 T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9901365.e03
+  notes: 'In vivo counterpart of the Figure 1F result: only the Tbx21+/E genotype secreted IL-10 after PMA and ionomycin restimulation
+    at day 8 of LCMV infection. The authors call this unique to the Tbx21E allele.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: In addition, Tbx21+/E CD4+ T cells showed the unique ability of IL-10 secretion, which was therefore under the
+      direct transcriptional control of the Tbx21E allele ( Figure 3C , upper row).
+- claim_id: PMC9901365.c07
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000032446
+      label: Eomes
+    detail: Eomes knocked into one Tbx21 allele (Tbx21E), which is simultaneously a Tbx21 null allele
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSMUSG00000020399
+    label: Havcr2
+  direction: increase
+  context_id: ctx_vivo
+  comparison:
+    type: two_group
+    comparator:
+      label: Tbx21+/+ CD4 T cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9901365.e03
+  notes: TIM3, with CD27, is one of the Tr1 surface markers the authors found more abundant in Tbx21+/E cells. The same paragraph
+    records that CD49b was undetectable and PD-1 did not differ, so the Tr1 marker set was only partly reproduced. No p value
+    is given for TIM3.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3D
+    quote: Additionally, Tr1 surface markers like TIM3 and CD27 (10, 25) were more abundant in Tbx21+/E than in Tbx21+/+ or
+      Tbx21+/- CD4+ T cells ( Figure 3D ).
+- claim_id: PMC9901365.c08
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000032446
+      label: Eomes
+    detail: Eomes knocked into one Tbx21 allele (Tbx21E), which is simultaneously a Tbx21 null allele
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000016529
+    label: Il10
+  direction: increase
+  context_id: ctx_vivo
+  comparison:
+    type: two_group
+    comparator:
+      label: Tbx21+/+ CD4 T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9901365.e04
+  notes: From the 144-gene Eomes-specific intersection of Figure 4A column 2 (Tbx21+/E and Tbx21-/E against Tbx21+/+ and Tbx21+/-).
+    Because the intersection requires the change in the T-bet-free genotype too, the authors read it as T-bet not being required.
+    Four independent samples per genotype; no per-gene value is printed.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: Most interestingly, several Tr1 lineage marker genes were upregulated, including Il10, Il10ra and CD27.
+- claim_id: PMC9901365.c09
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000032446
+      label: Eomes
+    detail: Eomes knocked into one Tbx21 allele (Tbx21E), which is simultaneously a Tbx21 null allele
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000032089
+    label: Il10ra
+  direction: increase
+  context_id: ctx_vivo
+  comparison:
+    type: two_group
+    comparator:
+      label: Tbx21+/+ CD4 T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9901365.e04
+  notes: Also in the Eomes-specific intersection of Figure 4A column 2, with Il10 and Cd27.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: Most interestingly, several Tr1 lineage marker genes were upregulated, including Il10, Il10ra and CD27.
+- claim_id: PMC9901365.c10
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000032446
+      label: Eomes
+    detail: Eomes knocked into one Tbx21 allele (Tbx21E), which is simultaneously a Tbx21 null allele
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSMUSG00000015533
+    label: Itga2
+  direction: decrease
+  context_id: ctx_vivo
+  comparison:
+    type: two_group
+    comparator:
+      label: Tbx21+/+ CD4 T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9901365.e04
+  notes: 'CD49b, the canonical Tr1 surface marker, goes the wrong way for a Tr1 programme: down in Eomes-expressing genotypes.
+    This matches the flow cytometry, where CD49b was undetectable, and is the clearest limit on calling these cells Tr1.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: Intriguingly, the Tr1-associated surface marker CD49b, encoded by Itga2, was downregulated in Eomes-expressing
+      genotypes.
+- claim_id: PMC9901365.c11
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000032446
+      label: Eomes
+    detail: Eomes knocked into one Tbx21 allele (Tbx21E), which is simultaneously a Tbx21 null allele
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000037202
+    label: Prf1
+  direction: increase
+  context_id: ctx_vivo
+  comparison:
+    type: two_group
+    comparator:
+      label: Tbx21+/+ CD4 T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9901365.e04
+  notes: Perforin, from the Eomes-specific RNA-seq intersection. The qPCR validation in Figure 4D marks Prf1 as not significant
+    for both contrasts, which is recorded as a within-paper discrepancy.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: Besides IL-10 production and signalling, Eomes was also associated with cytotoxic effector molecules (5) as demonstrated
+      by the higher expression of Prf1 (encodes for perforin).
+- claim_id: PMC9901365.c12
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000032446
+      label: Eomes
+    detail: Eomes knocked into one Tbx21 allele (Tbx21E), which is simultaneously a Tbx21 null allele
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSMUSG00000015619
+    label: Gata3
+  direction: decrease
+  context_id: ctx_vivo
+  comparison:
+    type: two_group
+    comparator:
+      label: Tbx21+/+ CD4 T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9901365.e04
+  notes: Repression of the Th2 lineage-defining factor in Eomes-expressing genotypes, the authors' evidence that Eomes suppresses
+    alternative CD4 fates.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: Finally, we also found evidence that Eomes can suppress alternative T cell fates by the repression of Th2 lineage-defining
+      TF Gata3 in Eomes-expressing genotypes ( Figure 4B ).
+- claim_id: PMC9901365.c13
+  subject:
+    kind: gene_set
+    label: genes upregulated by Eomes in CD4 T cells
+    defined_as: genes differentially expressed in Tbx21+/E and Tbx21-/E against Tbx21+/+ and Tbx21+/- SMARTA CD4 T cells,
+      Figure 4A column 2
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0006119
+    label: oxidative phosphorylation
+  direction: decrease
+  context_id: ctx_vivo
+  comparison:
+    type: two_group
+    comparator:
+      label: all annotated genes
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9901365.e04
+  notes: KEGG enrichment with a Kolmogorov-Smirnov statistic; oxidative phosphorylation is one of the pathways the authors
+    list as downregulated by Eomes, with MAPK signalling, chemotaxis and cytokine responses. Upregulated pathways were cell
+    cycle, DNA replication, allograft rejection and graft-versus-host disease. No KS value or FDR is printed in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: In contrast, Eomes downregulated oxidative phosphorylation and MAPK signalling, as well as pathways of biomass
+      generation, chemotaxis and cytokine responses ( Figure 4C ).
+- claim_id: PMC9901365.c14
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000032446
+      label: Eomes
+    detail: Eomes knocked into one Tbx21 allele (Tbx21E), which is simultaneously a Tbx21 null allele
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000004612
+    label: Nkg7
+  direction: increase
+  context_id: ctx_vivo
+  comparison:
+    type: two_group
+    comparator:
+      label: Tbx21+/+ CD4 T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9901365.e05
+  notes: This is the NKG7 result of the paper. Nkg7 reached roughly four times the wild-type level in Tbx21+/E cells, marked
+    with one star. The Tbx21-/E bar is far lower and the Tbx21+/E against Tbx21-/E contrast is also starred, so Nkg7 induction
+    needs T-bet alongside Eomes rather than Eomes alone. That fits the authors' separate finding that Nkg7 falls in the 81-gene
+    joint T-bet and Eomes set of Figure 4A column 3, not in the Eomes-only set. RT-qPCR on in vitro stimulated SMARTA CD4
+    T cells; stars only, no p value.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: Transcriptional profiling of selected targets corroborated this and could also show that Il10ra, Gzma, Prf1 and
+      Nkg7 were enriched in SMARTA T cells from Tbx21+/E and Tbx21-/E mice ( Figure 4D ).
+- claim_id: PMC9901365.c15
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000032446
+      label: Eomes
+    detail: Eomes knocked into one Tbx21 allele (Tbx21E), which is simultaneously a Tbx21 null allele
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000004612
+    label: Nkg7
+  direction: increase
+  context_id: ctx_vivo
+  comparison:
+    type: two_group
+    comparator:
+      label: Tbx21-/E CD4 T cells, which express Eomes without T-bet
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9901365.e05
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  notes: The within-Eomes contrast, read from the starred bracket between the Tbx21+/E and Tbx21-/E bars of the Nkg7 panel.
+    Stated here as a separate claim because the Results sentence groups Nkg7 with genes enriched in both Eomes genotypes,
+    which the panel does not support for Nkg7. Gzmb behaves the same way; Gzma goes the other way, highest without T-bet.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: Transcriptional profiling of selected targets corroborated this and could also show that Il10ra, Gzma, Prf1 and
+      Nkg7 were enriched in SMARTA T cells from Tbx21+/E and Tbx21-/E mice ( Figure 4D ).
+- claim_id: PMC9901365.c16
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000032446
+      label: Eomes
+    detail: Eomes knocked into one Tbx21 allele (Tbx21E), which is simultaneously a Tbx21 null allele
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000015437
+    label: Gzmb
+  direction: increase
+  context_id: ctx_vivo
+  comparison:
+    type: two_group
+    comparator:
+      label: Tbx21+/+ CD4 T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9901365.e05
+  reported_stats:
+    stars: 3
+    read_from_figure: true
+  notes: Granzyme B by RT-qPCR, three stars against wild type and three stars against Tbx21-/E, so like Nkg7 it is highest
+    when T-bet and Eomes are both present. Supplementary Figure 1C shows IL-10 and granzyme B in the same cell.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: Transcriptional profiling of selected targets corroborated this and could also show that Il10ra, Gzma, Prf1 and
+      Nkg7 were enriched in SMARTA T cells from Tbx21+/E and Tbx21-/E mice ( Figure 4D ).
+- claim_id: PMC9901365.c17
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000032446
+      label: Eomes
+    detail: Eomes knocked into one Tbx21 allele (Tbx21E), which is simultaneously a Tbx21 null allele
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000023132
+    label: Gzma
+  direction: increase
+  context_id: ctx_vivo
+  comparison:
+    type: two_group
+    comparator:
+      label: Tbx21+/+ CD4 T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9901365.e05
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  notes: 'Granzyme A rises further in the absence of T-bet, the opposite pattern to Nkg7 and Gzmb: the Tbx21-/E bar is about
+    twice the Tbx21+/E bar and that contrast is starred too. Worth keeping separate from the other cytotoxic genes.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: Transcriptional profiling of selected targets corroborated this and could also show that Il10ra, Gzma, Prf1 and
+      Nkg7 were enriched in SMARTA T cells from Tbx21+/E and Tbx21-/E mice ( Figure 4D ).
+- claim_id: PMC9901365.c18
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000032446
+      label: Eomes
+    detail: Eomes knocked into one Tbx21 allele (Tbx21E), which is simultaneously a Tbx21 null allele
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSMUSG00000004612
+    label: Nkg7
+  direction: increase
+  context_id: ctx_vivo
+  comparison:
+    type: two_group
+    comparator:
+      label: Tbx21+/+ CD4 T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9901365.e06
+  notes: 'External replication: Nkg7 is among the 78 genes upregulated both here (Tbx21+/E against Tbx21+/+) and in the independent
+    Roessner et al. comparison of Eomes-positive against Eomes-negative CD4 T cells after homeostatic expansion in Rag2-null
+    hosts. 187 genes overlapped in all, 78 up and 107 down.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: Tr1-specific genes like Il10, Il10ra, Cd27, Prf1, Gzmk, Nkg7 and Ccl5 were clearly upregulated in both DEG sets.
+- claim_id: PMC9901365.c19
+  subject:
+    kind: gene_set
+    label: genes upregulated in Tbx21+/E CD4 T cells
+    defined_as: genes ranked higher in Tbx21+/E than in Tbx21+/+ SMARTA CD4 T cells on day 8 of LCMV infection
+  predicate: enriched_in
+  object:
+    kind: gene_set
+    label: IL-10-secreting IL-7R-negative human CD4 T cell signature
+    defined_as: genes upregulated in human IL-10-secreting IL-7R-negative CD4 T cells, from Gruarin et al.
+  direction: increase
+  context_id: ctx_vivo
+  comparison:
+    type: two_group
+    comparator:
+      label: Tbx21+/+ CD4 T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9901365.e06
+  notes: GSEA against a published human IL-10-producing CD4 signature. The same figure shows Th1, Th17 and Treg sets giving
+    a bimodal pattern the authors read as partial overlap, and a negative enrichment score for Th2; no enrichment score or
+    FDR is printed in the text, so only the IL-10 set is entered as a result.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5B
+    quote: Intriguingly, gene sets for IL-10 producing CD4+ T cells (10) were significantly enriched in Tbx21 + /E CD4+ T
+      cells ( Figure 5B ), which validated our reverse genetic approach.
+- claim_id: PMC9901365.c20
+  subject:
+    kind: gene_set
+    label: genes upregulated in Tbx21+/E CD4 T cells
+    defined_as: genes ranked higher in Tbx21+/E than in Tbx21+/+ SMARTA CD4 T cells on day 8 of LCMV infection
+  predicate: enriched_in
+  object:
+    kind: gene_set
+    label: Th2 CD4 T cell signature
+    defined_as: genes upregulated in murine Th2 CD4 T cells, from the published set cited as reference 20
+  direction: decrease
+  context_id: ctx_vivo
+  comparison:
+    type: two_group
+    comparator:
+      label: Tbx21+/+ CD4 T cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9901365.e06
+  notes: Negative enrichment score for the Th2 set, which the authors read as Eomes repressing the Th2 programme, consistent
+    with Gata3 repression in Figure 4B. No enrichment score or FDR value is given, so significance is recorded as not reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5F
+    quote: Finally, GSEA for Th2 gene sets showed a negative enrichment score implicating that genes that are down-regulated
+      in Eomes-expressing CD4+ T cells are up-regulated in Th2 ( Figure 5F ) CD4+ T cells, as demonstrated for GATA-3 ( Figure
+      4B and Supplementary Fig 2 ).
+discrepancies:
+- discrepancy_id: PMC9901365.d01
+  kind: within_paper
+  statements:
+  - quote: Transcriptional profiling of selected targets corroborated this and could also show that Il10ra, Gzma, Prf1 and
+      Nkg7 were enriched in SMARTA T cells from Tbx21+/E and Tbx21-/E mice ( Figure 4D ).
+    locator:
+      section: Results
+  - quote: In the Figure 4D qPCR panel for Prf1 both brackets, Tbx21+/+ against Tbx21+/E and Tbx21+/E against Tbx21-/E, are
+      labelled ns, and the Nkg7 and Gzmb panels show the Tbx21-/E bar markedly below the Tbx21+/E bar with that contrast starred.
+    locator:
+      section: Results
+      figure_or_table: Figure 4D
+    read_from_figure: true
+  claim_ids:
+  - PMC9901365.c11
+  - PMC9901365.c14
+  - PMC9901365.c15

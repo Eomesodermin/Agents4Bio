@@ -9,6 +9,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: MDA-MB-231
+    id: CVCL_0062
   model_system: human_cell_line
   disease_state:
     kind: disease
@@ -27,6 +28,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: MDA-MB-231
+    id: CVCL_0062
   model_system: human_cell_line
   disease_state:
     kind: disease
@@ -45,6 +47,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: MDA-MB-231
+    id: CVCL_0062
   model_system: human_cell_line
   disease_state:
     kind: disease
@@ -64,6 +67,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: MDA-MB-231
+    id: CVCL_0062
   model_system: human_cell_line
   disease_state:
     kind: disease
@@ -83,6 +87,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: MDA-MB-231
+    id: CVCL_0062
   model_system: human_cell_line
   disease_state:
     kind: disease
@@ -102,6 +107,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: MDA-MB-231
+    id: CVCL_0062
   model_system: human_cell_line
   disease_state:
     kind: disease
@@ -120,6 +126,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: MDA-MB-231
+    id: CVCL_0062
   model_system: human_cell_line
   disease_state:
     kind: disease
@@ -138,6 +145,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: MDA-MB-231
+    id: CVCL_0062
   model_system: human_cell_line
   disease_state:
     kind: disease
@@ -156,6 +164,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: MDA-MB-231
+    id: CVCL_0062
   model_system: human_cell_line
   disease_state:
     kind: disease
@@ -173,6 +182,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: MDA-MB-231
+    id: CVCL_0062
   model_system: human_cell_line
   disease_state:
     kind: disease

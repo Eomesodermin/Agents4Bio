@@ -13,6 +13,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: NK-92
+    id: CVCL_2142
   sex: not_reported
   age_or_stage: not_reported
   disease_state: null
@@ -28,6 +29,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: 143B
+    id: CVCL_2270
   strain_or_population: BALB/c nude
   sex: male
   age_or_stage: three weeks old at implantation

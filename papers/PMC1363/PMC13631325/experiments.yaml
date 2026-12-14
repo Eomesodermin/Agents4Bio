@@ -137,6 +137,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: NRK-52E
+    id: CVCL_0468
 - context_id: ctx_nrk52e_ko
   taxon: NCBITaxon:10116
   anatomy:
@@ -153,6 +154,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: NRK-52E
+    id: CVCL_0468
 experiments:
 - experiment_id: e01
   locator: Figure 1A-C

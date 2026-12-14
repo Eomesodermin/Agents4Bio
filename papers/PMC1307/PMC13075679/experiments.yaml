@@ -62,6 +62,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HuH-7
+    id: CVCL_0336
   disease_state:
     kind: disease
     label: hepatocellular carcinoma
@@ -80,6 +81,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HuH-7
+    id: CVCL_0336
 - context_id: ctx_xenograft
   taxon: NCBITaxon:10090
   anatomy:

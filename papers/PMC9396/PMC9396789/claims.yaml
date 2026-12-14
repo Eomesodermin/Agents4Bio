@@ -1314,7 +1314,7 @@ claims:
   - claim_id: PMC9396789.c54
     subject: {kind: rna, id: ENSG00000135722, label: FBXL8}
     predicate: negatively_associated_with
-    object: {kind: measured_outcome, label: overall survival}
+    object: {kind: measured_outcome, id: "EFO:0000638", label: overall survival}
     direction: decrease
     context_id: ctx_tcga_coad_survival
     comparison:

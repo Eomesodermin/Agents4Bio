@@ -982,6 +982,7 @@ claims:
   object:
     kind: cellular_component
     label: endoplasmic reticulum
+    id: GO:0005783
   direction: present
   context_id: ctxH
   comparison:
@@ -1200,6 +1201,7 @@ claims:
   object:
     kind: protein
     label: Erk
+    id: FPLX:ERK
     form:
       modifications:
       - type: phosphorylation
@@ -1235,6 +1237,7 @@ claims:
   object:
     kind: protein
     label: Akt
+    id: FPLX:AKT
     form:
       modifications:
       - type: phosphorylation

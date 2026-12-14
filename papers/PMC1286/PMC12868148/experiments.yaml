@@ -1,0 +1,289 @@
+schema_version: "0.4"
+paper_id: PMC12868148
+models: []
+contexts:
+- context_id: ctx_nk92
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: [{kind: cell_type, id: CL:0000623, label: natural killer cell}]
+  model_system: human_cell_line
+  cell_line: {kind: cell_line, label: NK-92, id: CVCL_2142}
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_pnk
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: [{kind: cell_type, id: CL:0000623, label: natural killer cell}]
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_cocult_nk92
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+  - {kind: cell_type, id: CL:0001063, label: neoplastic cell}
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_cocult_pnk
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+  - {kind: cell_type, id: CL:0001063, label: neoplastic cell}
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_mice
+  taxon: NCBITaxon:10090
+  anatomy: []
+  cell_type: [{kind: cell_type, id: CL:0001063, label: neoplastic cell}]
+  model_system: animal_in_vivo
+  strain_or_population: BALB/c bearing subcutaneous CT26 colon carcinoma
+  sex: female
+  age_or_stage: 6 weeks old at purchase
+  disease_state: null
+- context_id: ctx_spleen
+  taxon: NCBITaxon:10090
+  anatomy: []
+  cell_type: []
+  model_system: animal_primary_ex_vivo
+  strain_or_population: BALB/c bearing subcutaneous CT26 colon carcinoma
+  sex: female
+  age_or_stage: adult
+  disease_state: null
+experiments:
+- experiment_id: PMC12868148.e01
+  locator: Figure 1A
+  assay: "UNRESOLVED:calcein-AM release cytotoxicity assay"
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult_pnk
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: chemical, label: pteryxin}
+    dose: {min: 0, max: 20, unit: uM}
+    time: {value: 48, unit: hours}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12868148.e02
+  locator: Figure 1B
+  assay: "UNRESOLVED:calcein-AM release cytotoxicity assay"
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: chemical, label: pteryxin}
+    dose: {min: 0, max: 20, unit: uM}
+    time: {value: 48, unit: hours}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12868148.e03
+  locator: Figure 1C
+  assay: "UNRESOLVED:lactate dehydrogenase release cytotoxicity assay"
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: chemical, label: pteryxin}
+    dose: {min: 0, max: 20, unit: uM}
+    time: {value: 48, unit: hours}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12868148.e04
+  locator: Figure 2A
+  assay: "UNRESOLVED:quantitative real-time PCR"
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: chemical, label: pteryxin}
+    dose: {min: 0, max: 20, unit: uM}
+    time: {value: 48, unit: hours}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12868148.e05
+  locator: Figure 2B
+  assay: "UNRESOLVED:flow cytometry of activating receptors"
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: chemical, label: pteryxin}
+    dose: {min: 0, max: 20, unit: uM}
+    time: {value: 48, unit: hours}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12868148.e06
+  locator: Figure 2C
+  assay: "UNRESOLVED:flow cytometry of activating receptors"
+  design: controlled_laboratory_experiment
+  context_id: ctx_pnk
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: chemical, label: pteryxin}
+    dose: {min: 0, max: 20, unit: uM}
+    time: {value: 48, unit: hours}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12868148.e07
+  locator: Figure 3A,B
+  assay: "UNRESOLVED:quantitative real-time PCR with intracellular flow cytometry"
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: chemical, label: pteryxin}
+    dose: {min: 0, max: 20, unit: uM}
+    time: {value: 48, unit: hours}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12868148.e08
+  locator: Figure 3C
+  assay: "UNRESOLVED:intracellular flow cytometry of perforin and granzyme B"
+  design: controlled_laboratory_experiment
+  context_id: ctx_pnk
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: chemical, label: pteryxin}
+    dose: {min: 0, max: 20, unit: uM}
+    time: {value: 48, unit: hours}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12868148.e09
+  locator: Figure 3D
+  assay: "UNRESOLVED:CD107a degranulation assay"
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: chemical, label: pteryxin}
+    dose: {min: 0, max: 20, unit: uM}
+    time: {value: 48, unit: hours}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12868148.e10
+  locator: Figure 4A,B,C
+  assay: "UNRESOLVED:western blot of phosphorylated signalling proteins"
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: chemical, label: pteryxin}
+    dose: {min: 0, max: 20, unit: uM}
+    time: {value: 48, unit: hours}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12868148.e11
+  locator: Figure 4D
+  assay: "UNRESOLVED:calcein-AM release cytotoxicity assay"
+  design: controlled_laboratory_experiment
+  context_id: ctx_cocult_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: other, label: "ERK inhibitor PD98059 or AKT1/2 inhibitor", description: "10 uM PD98059 or an AKT1/2 inhibitor given to NK-92 cells before 20 uM pteryxin"}
+    dose: {value: 10, unit: uM}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12868148.e12
+  locator: Figure 4E,F
+  assay: "UNRESOLVED:western blot of perforin and granzyme B"
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: other, label: "ERK inhibitor PD98059 or AKT1/2 inhibitor", description: "10 uM PD98059 or an AKT1/2 inhibitor given to NK-92 cells before 20 uM pteryxin"}
+    dose: {value: 10, unit: uM}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12868148.e13
+  locator: Figure 5A,B
+  assay: "UNRESOLVED:subcutaneous tumour growth measurement"
+  design: controlled_laboratory_experiment
+  context_id: ctx_mice
+  reported_n: 4
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity: {kind: chemical, label: pteryxin}
+    dose: {min: 0, max: 20, unit: mg/kg}
+    delivery: {mode: systemic}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12868148.e14
+  locator: Figure 5C
+  assay: "UNRESOLVED:western blot of perforin and granzyme B"
+  design: controlled_laboratory_experiment
+  context_id: ctx_spleen
+  reported_n: 4
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity: {kind: chemical, label: pteryxin}
+    dose: {min: 0, max: 20, unit: mg/kg}
+    delivery: {mode: systemic}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12868148.e15
+  locator: Figure 5D
+  assay: "UNRESOLVED:lactate dehydrogenase release cytotoxicity assay"
+  design: controlled_laboratory_experiment
+  context_id: ctx_spleen
+  reported_n: 4
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity: {kind: chemical, label: pteryxin}
+    dose: {min: 0, max: 20, unit: mg/kg}
+    delivery: {mode: systemic}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12868148.e16
+  locator: Figure 6A,B
+  assay: "UNRESOLVED:subcutaneous tumour growth measurement"
+  design: controlled_laboratory_experiment
+  context_id: ctx_mice
+  reported_n: 3
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity: {kind: other, label: "anti-asialo GM1 antibody", description: "100 uL intraperitoneally on days -4, 4, 8 and 12 to deplete NK cells, in mice given pteryxin every three days and in controls"}
+    delivery: {mode: systemic}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12868148.e17
+  locator: Figure 6C
+  assay: "UNRESOLVED:flow cytometry of splenic NK cell frequency"
+  design: controlled_laboratory_experiment
+  context_id: ctx_spleen
+  reported_n: 3
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity: {kind: other, label: "anti-asialo GM1 antibody", description: "100 uL intraperitoneally on days -4, 4, 8 and 12; splenocytes then stained for CD3 and NKp46"}
+    delivery: {mode: systemic}
+  data_availability: {kind: not_deposited, accession_or_file: null}

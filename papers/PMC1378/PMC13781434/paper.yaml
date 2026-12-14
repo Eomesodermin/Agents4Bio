@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13781434"
+kind: research
+pmid: "43054772"
+pmcid: "PMC13781434"
+doi: "10.3389/fgene.2026.1999349"
+title: "Sequencing based dissection of inflammation associated natural killer cell remodeling in lung adenocarcinoma identifies state biomarkers and therapeutic vulnerabilities"
+year: 2026
+journal: "Frontiers in Genetics"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

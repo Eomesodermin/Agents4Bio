@@ -11,6 +11,7 @@ claims:
   object:
     kind: protein
     label: LDH
+    id: FPLX:LDH
   direction: increase
   context_id: ctx2
   claim_type: qualitative_result
@@ -571,6 +572,7 @@ claims:
   object:
     kind: protein
     label: LDH
+    id: FPLX:LDH
   direction: decrease
   context_id: ctx1
   claim_type: qualitative_result

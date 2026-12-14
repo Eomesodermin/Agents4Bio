@@ -29,6 +29,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HAP1
+    id: CVCL_Y019
 - context_id: ctx2
   taxon: NCBITaxon:9606
   anatomy: []
@@ -39,6 +40,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HAP1
+    id: CVCL_Y019
 - context_id: ctx3
   taxon: NCBITaxon:10090
   anatomy:

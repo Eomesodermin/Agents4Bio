@@ -1,0 +1,490 @@
+schema_version: '0.4'
+paper_id: PMC13395410
+claims:
+- claim_id: PMC13395410.c01
+  subject:
+    kind: measured_outcome
+    label: natural killer cell proportion
+  predicate: differs_between
+  object:
+    kind: other
+    label: TNBC tumours
+    description: triple-negative breast cancer tumour samples, 15 untreated patients in the single-cell cohort
+  direction: increase
+  context_id: ctx_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: non-TNBC tumours
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13395410.e01
+  notes: Read from the log2 TNBC/non-TNBC dot plot; myeloid cells moved the same way and cancer cells the other. No statistic
+    is given for these shifts. The atlas pools three published studies; the authors report norm-iLISI rising from 0.10 to
+    0.40 after integration and state that residual study-specific variation may remain. NKG7 appears in this paper only inside
+    marker-gene lists used to define or score the NK_FCGR3A state, and only in a supplementary survival panel. That is set
+    membership, so no claim about NKG7 itself was entered.
+  rests_on: both
+  locator:
+    section: Results
+    quote: In our integrated dataset, the proportions of myeloid cells and NK cells were increased, while the proportion of
+      cancer cells was decreased in TNBC relative to non-TNBC. Concurrently, we observed a significantly higher infiltration
+      of B cells in the TNBC group, a finding that is highly consistent with previous single-cell transcriptomic profiling
+      reports [27] (Fig 1D).
+    figure_or_table: Fig 1D
+- claim_id: PMC13395410.c02
+  subject:
+    kind: measured_outcome
+    label: B cell infiltration
+  predicate: differs_between
+  object:
+    kind: other
+    label: TNBC tumours
+    description: triple-negative breast cancer tumour samples, 15 untreated patients in the single-cell cohort
+  direction: increase
+  context_id: ctx_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: non-TNBC tumours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13395410.e01
+  notes: The text calls this difference significant but gives no test statistic.
+  rests_on: both
+  locator:
+    section: Results
+    quote: In our integrated dataset, the proportions of myeloid cells and NK cells were increased, while the proportion of
+      cancer cells was decreased in TNBC relative to non-TNBC. Concurrently, we observed a significantly higher infiltration
+      of B cells in the TNBC group, a finding that is highly consistent with previous single-cell transcriptomic profiling
+      reports [27] (Fig 1D).
+    figure_or_table: Fig 1D
+- claim_id: PMC13395410.c03
+  subject:
+    kind: gene_set
+    label: NK_ISG15 subtype signature
+    defined_as: genes with log2 fold change above 0.5 against the other NK clusters, adjusted p below 0.05 and detection in
+      at least 25% of NK_ISG15 cells
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: type I interferon-mediated signaling pathway
+    id: GO:0060337
+  direction: increase
+  context_id: ctx_sc_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: the other NK subtype signatures
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13395410.e02
+  notes: GO and KEGG annotation of the subtype signature; the text reports no enrichment statistic. NOD-like receptor signalling
+    was reported alongside it.
+  rests_on: both
+  locator:
+    section: Results
+    quote: However, NK_ISG15 cells were linked with type I interferon signaling and NOD-like receptor pathways, indicating
+      their involvement in innate immune responses [28] (Fig 2C).
+    figure_or_table: Fig 2C
+- claim_id: PMC13395410.c04
+  subject:
+    kind: other
+    label: NK_XCL1 subset
+    description: the XCL1-high chemokine-associated natural killer cell state identified among tumour-infiltrating NK cells
+  predicate: precedes
+  object:
+    kind: other
+    label: NK_FCGR3A subset
+    description: the FCGR3A-high cytotoxic natural killer cell state identified among tumour-infiltrating NK cells
+  direction: present
+  context_id: ctx_sc_nk
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - PMC13395410.e03
+  notes: Monocle pseudotime, corroborated by Slingshot. The authors state plainly that pseudotime reflects transcriptional
+    similarity rather than validated lineage, and that this should be read as a putative state transition; the claim is entered
+    at that strength and not as a developmental lineage.
+  rests_on: both
+  locator:
+    section: Results
+    quote: The inferred continuum suggested a trajectory-like arrangement from NK_XCL1 toward NK_FCGR3A cells (Fig 2D),
+    figure_or_table: Fig 2D
+- claim_id: PMC13395410.c05
+  subject:
+    kind: measured_outcome
+    label: BCL11B regulon activity
+  predicate: differs_between
+  object:
+    kind: other
+    label: NK_FCGR3A subset
+    description: the FCGR3A-high cytotoxic natural killer cell state identified among tumour-infiltrating NK cells
+  direction: increase
+  context_id: ctx_sc_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: the other NK subtypes
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13395410.e04
+  notes: pySCENIC regulon activity. KLF regulons moved the same way; STAT and IRF regulons were instead predominant in NK_ISG15
+    cells.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Our analysis revealed an upregulation of NF-κB in NK_XCL1, which may be associated with the regulation of perforin
+      (PRF1) expression in NK cells. BCL11B and KLFs—reported as crucial regulators in NK cell maturation—were upregulated
+      in NK_FCGR3A. In contrast, STATs and IRFs were predominant in NK_ISG15 cells, linking them to a strong interferon gene
+      signature (Fig 3A).
+    figure_or_table: Fig 3A
+- claim_id: PMC13395410.c06
+  subject:
+    kind: measured_outcome
+    label: NK_FCGR3A cell proportion
+  predicate: differs_between
+  object:
+    kind: other
+    label: TNBC tumours
+    description: triple-negative breast cancer tumour samples, 15 untreated patients in the single-cell cohort
+  direction: decrease
+  context_id: ctx_sc_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: non-TNBC tumours
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13395410.e05
+  reported_stats:
+    p_value: 0.035
+  notes: Proportions compared per patient across 15 TNBC and 10 non-TNBC samples, so this test is at the patient level. The
+    accompanying rise in NK_XCL1 and NK_ISG15 proportions is described as marginal and is not entered as a separate result.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Compared to non-TNBC, the TNBC group exhibited a marked decrease in the proportion of cytotoxic NK_FCGR3A cells
+      (P = 0.035), accompanied by a marginal increase in less cytotoxic NK_XCL1 and NK_ISG15 cells (Fig 4A).
+    figure_or_table: Fig 4A
+- claim_id: PMC13395410.c07
+  subject:
+    kind: gene_set
+    label: TNBC NK cell expression ranking
+    defined_as: NK cell genes ranked by differential expression between TNBC and non-TNBC tumours
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: negative regulation of immune system process
+    id: GO:0002683
+  direction: increase
+  context_id: ctx_sc_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: non-TNBC tumours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13395410.e06
+  notes: GSEA on NK cells. The text reports the enrichment as significant without giving a normalised enrichment score or
+    p value.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Importantly, gene set enrichment analysis (GSEA) [32] also reveals that the immune system was significantly negatively
+      regulated in TNBC NK-cells compared to non-TNBC NK-cells (Fig 4C).
+    figure_or_table: Fig 4C
+- claim_id: PMC13395410.c08
+  subject:
+    kind: rna
+    label: KLRC1
+    id: ENSG00000134545
+  predicate: differs_between
+  object:
+    kind: other
+    label: TNBC tumours
+    description: triple-negative breast cancer tumour samples, 15 untreated patients in the single-cell cohort
+  direction: increase
+  context_id: ctx_sc_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: non-TNBC tumours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13395410.e07
+  notes: Within NK_FCGR3A cells. KLRD1 moved the same way. The authors read these as the inhibitory receptors NKG2A and CD94;
+    that reading comes from cited work, not from a functional test here.
+  rests_on: both
+  locator:
+    section: Results
+    quote: NK_FCGR3A cells from the TNBC group exhibited significant upregulation of KLRC1 and KLRD1 genes [9,33], encoding
+      the C-type lectin inhibitory receptors NKG2A and CD94, respectively, which suppress cytotoxic function [17,34] (Fig
+      4D).
+    figure_or_table: Fig 4D
+- claim_id: PMC13395410.c09
+  subject:
+    kind: rna
+    label: KLRD1
+    id: ENSG00000134539
+  predicate: differs_between
+  object:
+    kind: other
+    label: TNBC tumours
+    description: triple-negative breast cancer tumour samples, 15 untreated patients in the single-cell cohort
+  direction: increase
+  context_id: ctx_sc_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: non-TNBC tumours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13395410.e07
+  rests_on: both
+  locator:
+    section: Results
+    quote: NK_FCGR3A cells from the TNBC group exhibited significant upregulation of KLRC1 and KLRD1 genes [9,33], encoding
+      the C-type lectin inhibitory receptors NKG2A and CD94, respectively, which suppress cytotoxic function [17,34] (Fig
+      4D).
+    figure_or_table: Fig 4D
+- claim_id: PMC13395410.c10
+  subject:
+    kind: measured_outcome
+    label: BCL11B regulon activity
+  predicate: differs_between
+  object:
+    kind: other
+    label: TNBC tumours
+    description: triple-negative breast cancer tumour samples, 15 untreated patients in the single-cell cohort
+  direction: decrease
+  context_id: ctx_sc_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: non-TNBC tumours
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13395410.e08
+  notes: Within NK_FCGR3A cells; KLF regulons moved the same way, while IRF and STAT regulons rose in NK_ISG15 cells.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Lastly, transcription factor analysis within the TNBC cohort highlighted a pronounced upregulation of IRFs and
+      STATs in NK_ISG15 cells, critical for driving interferon gene expression, coupled with a downregulation of BCL11B and
+      KLFs (maturation-associated transcription factors) in NK_FCGR3A cells (Fig 4F).
+    figure_or_table: Fig 4F
+- claim_id: PMC13395410.c11
+  subject:
+    kind: measured_outcome
+    label: number of significant NK cell ligand-receptor interactions
+  predicate: differs_between
+  object:
+    kind: other
+    label: TNBC tumours
+    description: triple-negative breast cancer tumour samples, 15 untreated patients in the single-cell cohort
+  direction: increase
+  context_id: ctx_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: non-TNBC tumours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13395410.e09
+  notes: CellPhoneDB counts of NK interactions with macrophages and dendritic cells. These are inferred from transcript co-expression,
+    not measured binding, and the text gives no statistic for the difference.
+  rests_on: both
+  locator:
+    section: Results
+    quote: In breast cancer, NK cells exhibited robust interactions with macrophages and DCs (S6A-B Fig), aligning with previous
+      research findings [10,37]. Notably, these interactions were significantly more pronounced in the TNBC group compared
+      to non-TNBC (Fig 5C).
+    figure_or_table: Fig 5C
+- claim_id: PMC13395410.c12
+  subject:
+    kind: rna
+    label: HLA-E
+    id: ENSG00000204592
+  predicate: differs_between
+  object:
+    kind: other
+    label: TNBC tumours
+    description: triple-negative breast cancer tumour samples, 15 untreated patients in the single-cell cohort
+  direction: increase
+  context_id: ctx_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: non-TNBC tumours
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13395410.e10
+  reported_stats:
+    p_value:
+      value: 6.87e-13
+      relation: equal
+  notes: In macrophages. This is a single-cell expression test, so the p value reflects cell numbers rather than the 25 patients.
+  rests_on: both
+  locator:
+    section: Results
+    quote: The formation of HLA-E-KLRC1 and HLA-E-CD94:NKG2A complexes, with HLA-E observed at significantly higher levels
+      in macrophages in TNBC (P = 6.87E-13), suggests a mechanism for the inhibition of NK_FCGR3A cell cytotoxicity in TNBC.
+    figure_or_table: Fig 6A
+- claim_id: PMC13395410.c13
+  subject:
+    kind: rna
+    label: KLRC2
+    id: ENSG00000205809
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: TNBC tumours
+    description: triple-negative breast cancer tumour samples, 15 untreated patients in the single-cell cohort
+  direction: 'null'
+  context_id: ctx_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: non-TNBC tumours
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13395410.e10
+  reported_stats:
+    p_value: 0.899
+  notes: The authors use this null, together with the lower affinity of NKG2C for HLA-E, to argue that the rise in the HLA-E-KLRC2
+    activating pathway does not offset the inhibitory interactions.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Despite a rise in the activation pathway HLA-E-KLRC2 (NKG2C) within the TNBC group, the low affinity of NKG2C for
+      HLA-E relative to NKG2A [38]—and the non-significant difference in KLRC2 expression between TNBC and non-TNBC groups
+      (t test P = 0.899)—implies a continuation of reduced cytotoxic activity in TNBC-associated NK_FCGR3A cells.
+    figure_or_table: Fig 6A
+- claim_id: PMC13395410.c14
+  subject:
+    kind: rna
+    label: ISG15
+    id: ENSG00000187608
+  predicate: differs_between
+  object:
+    kind: other
+    label: TNBC tumours
+    description: triple-negative breast cancer tumour samples, 15 untreated patients in the single-cell cohort
+  direction: increase
+  context_id: ctx_metabric
+  comparison:
+    type: two_group
+    comparator:
+      label: non-TNBC tumours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13395410.e11
+  notes: Bulk METABRIC expression across 320 TNBC and 2,189 non-TNBC patients. Bulk expression cannot attribute this to NK
+    cells.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Analysis revealed significantly higher expression of ISG15 and KLRC1 (NK_FCGR3A cells’ DEG) in the TNBC cohort
+      relative to the non-TNBC cohort (Fig 7A-B).
+    figure_or_table: Fig 7A
+- claim_id: PMC13395410.c15
+  subject:
+    kind: rna
+    label: KLRC1
+    id: ENSG00000134545
+  predicate: differs_between
+  object:
+    kind: other
+    label: TNBC tumours
+    description: triple-negative breast cancer tumour samples, 15 untreated patients in the single-cell cohort
+  direction: increase
+  context_id: ctx_metabric
+  comparison:
+    type: two_group
+    comparator:
+      label: non-TNBC tumours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13395410.e11
+  notes: Bulk METABRIC expression; the same caveat about cell-type attribution applies.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Analysis revealed significantly higher expression of ISG15 and KLRC1 (NK_FCGR3A cells’ DEG) in the TNBC cohort
+      relative to the non-TNBC cohort (Fig 7A-B).
+    figure_or_table: Fig 7B
+- claim_id: PMC13395410.c16
+  subject:
+    kind: measured_outcome
+    label: overall survival of breast cancer patients
+  predicate: differs_between
+  object:
+    kind: other
+    label: ISG15-high tumours
+    description: METABRIC breast tumours in the high ISG15 expression stratum
+  direction: decrease
+  context_id: ctx_metabric
+  comparison:
+    type: survival
+    comparator:
+      label: ISG15-low tumours
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13395410.e12
+  reported_stats:
+    p_value: 0.0018
+  notes: 773 breast cancer patients, all subtypes, not TNBC only.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Survival analysis revealed that the expression level of ISG15 in tumor samples was significantly negatively correlated
+      with patient survival in breast cancer (P = 0.0018) (Fig 7C).
+    figure_or_table: Fig 7C
