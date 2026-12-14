@@ -1,0 +1,555 @@
+schema_version: '0.4'
+paper_id: PMC12961421
+claims:
+- claim_id: PMC12961421.c01
+  subject:
+    kind: measured_outcome
+    label: frequency of T-bet fate-mapped RFP+ Lin- CD45+ cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: early-gestation decidua (GD 6-8)
+    description: decidua of B6.RosaRFP/TbetCre dams at gestational days 6 to 8
+  direction: increase
+  context_id: ctx_fm_mfi
+  comparison:
+    type: two_group
+    comparator:
+      label: virgin uterus of the same strain
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12961421.e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C, E
+    quote: At early gestation (GD 6-8), RFP+ cells expanded significantly in the decidua compared to the virgin uterus (Figure
+      1C, E).
+- claim_id: PMC12961421.c02
+  subject:
+    kind: measured_outcome
+    label: frequency of T-bet fate-mapped RFP+ Lin- CD45+ cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: decidua after early pregnancy
+    description: maternal decidual compartment at mid and late gestation, after the early-pregnancy peak
+  direction: decrease
+  context_id: ctx_fm_mfi
+  comparison:
+    type: time_course
+    time:
+      min: 6
+      max: 18
+      unit: days
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12961421.e01
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C, E
+    quote: Beyond early pregnancy however, data revealed a significant stepwise reduction in RFP+ cells in maternal (decidual)
+      but not fetal (placental) compartments (p < 0.05, Figure 1C, E).
+- claim_id: PMC12961421.c03
+  subject:
+    kind: measured_outcome
+    label: frequency of T-bet fate-mapped RFP+ Lin- CD45+ cells
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: advancing gestation in the placental compartment
+    description: gestational stage in the fetal (placental) compartment across gestational days 6 to 18
+  direction: 'null'
+  context_id: ctx_fm_mfi
+  comparison:
+    type: time_course
+    time:
+      min: 6
+      max: 18
+      unit: days
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12961421.e01
+  notes: The same sentence that reports the stepwise decidual decline states that the reduction was not seen in the fetal
+    placental compartment.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C, E
+    quote: Beyond early pregnancy however, data revealed a significant stepwise reduction in RFP+ cells in maternal (decidual)
+      but not fetal (placental) compartments (p < 0.05, Figure 1C, E).
+- claim_id: PMC12961421.c04
+  subject:
+    kind: protein
+    id: ENSMUSG00000028150
+    label: Rorc
+  predicate: expressed_in
+  object:
+    kind: other
+    label: T-bet fate-mapped RFP+ cells
+    description: Lin- CD45+ RFP+ cells of the B6.RosaRFP/TbetCre fate-mapping strain
+  direction: absent
+  context_id: ctx_fm_mfi
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12961421.e02
+  notes: Co-staining for T-bet and RORgt found no RFP+ RORgt+ cells; the authors report the RFP+ and RFP-negative gates as
+    mutually exclusive Tbet+RORgt-negative and Tbet-negative RORgt+ populations.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: As expected, RFP+ cells were largely T‐bet protein‐expressing (Figure 2A), confirming that the Cre‐driven reporter
+      effectively marks cells with T‐bet and notably, there were no RFP+RORγt+ cells.
+- claim_id: PMC12961421.c05
+  subject:
+    kind: protein
+    id: ENSMUSG00000001444
+    label: Tbx21
+  predicate: differs_between
+  object:
+    kind: other
+    label: decidual RFP+ cells at mid and late gestation
+    description: Lin- CD45+ RFP+ decidual cells at gestational days 12-14 and 16-18
+  direction: decrease
+  context_id: ctx_fm_mfi
+  comparison:
+    type: two_group
+    comparator:
+      label: RFP+ cells of virgin uterus and early gestation
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12961421.e02
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  notes: Measured as the frequency of T-bet protein-positive cells within the fate-mapped RFP+ gate; the decline is also reported
+    for the placenta.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B, C
+    quote: To our surprise we observed a progressive loss of T‐bet protein in decidual RFP+ cells as pregnancy advanced (GD12‐14
+      and GD16‐18, p < 0.0001; Figure 2B, C).
+- claim_id: PMC12961421.c06
+  subject:
+    kind: protein
+    id: ENSMUSG00000032446
+    label: Eomes
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: advancing gestation in fate-mapped cells
+    description: gestational stage from the virgin uterus through to late gestation in Lin- CD45+ RFP+ cells
+  direction: 'null'
+  context_id: ctx_fm_mfi
+  comparison:
+    type: time_course
+    time:
+      min: 6
+      max: 18
+      unit: days
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12961421.e02
+  notes: The authors describe Eomes protein as persistently expressed and the figure legend calls the frequency relatively
+    stable; no p value is given in the text for this comparison.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B, D
+    quote: In contrast, Eomes was persistently expressed across gestation (Figure 2B, D).
+- claim_id: PMC12961421.c07
+  subject:
+    kind: measured_outcome
+    label: frequency of RFP+ T-bet+ EOMES+ double-positive cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: decidua and placenta at GD12-16
+    description: decidual and placental Lin- CD45+ RFP+ cells at gestational days 12 to 16
+  direction: decrease
+  context_id: ctx_fm_mfi
+  comparison:
+    type: two_group
+    comparator:
+      label: virgin uterus and early gestation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12961421.e02
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Figure 2E
+    quote: (E) Frequency of double‐positive TbetCreRFP+Tbet+EOMES+ cells significantly declines in decidua and placenta at
+      GD12‐16.
+- claim_id: PMC12961421.c08
+  subject:
+    kind: protein
+    id: ENSMUSG00000001444
+    label: Tbx21
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: advancing gestation in Peyer's patch
+    description: gestational stage in Peyer's patch RFP+ cells of the same dams
+  direction: 'null'
+  context_id: ctx_fm_pp
+  comparison:
+    type: time_course
+    time:
+      min: 6
+      max: 18
+      unit: days
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12961421.e05
+  notes: The authors read this tissue as a control showing that T-bet loss is restricted to the maternal-fetal interface rather
+    than systemic.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure S3
+    quote: Loss of T‐ bet protein was not observed in RFP+ cells of Peyer's patches at matched gestational ages (Figure S3),
+      indicating that it is specific to decidua, and not a global change or processing artifact.
+- claim_id: PMC12961421.c09
+  subject:
+    kind: rna
+    id: ENSMUSG00000001444
+    label: Tbx21
+  predicate: differs_between
+  object:
+    kind: other
+    label: fate-mapped cells at later gestation
+    description: sorted RFP+ Lin- CD45+ uterine and decidual cells at mid and late gestation
+  direction: decrease
+  context_id: ctx_fm_mfi
+  comparison:
+    type: time_course
+    time:
+      min: 6
+      max: 18
+      unit: days
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12961421.e03
+  notes: The same heatmap shows partial transcriptional downregulation of Eomes and Rorc alongside the Tbx21 decrease, despite
+    continued Eomes, RORgt and GATA3 protein in the flow data.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A, B
+    quote: While flow cytometry demonstrated continued expression of Eomes, RORγt, and GATA3 in subsets containing those proteins
+      (Figure 2B, D, S1A, B), transcriptomic analysis revealed partial transcriptional downregulation of Eomes and Rorc, in
+      addition to the expected decrease in Tbx21 (gene encoding T‐bet) expression (Figure 3A, B).
+- claim_id: PMC12961421.c10
+  subject:
+    kind: rna
+    id: ENSMUSG00000055170
+    label: Ifng
+  predicate: differs_between
+  object:
+    kind: other
+    label: fate-mapped cells at mid-gestation (GD14.5)
+    description: sorted RFP+ Lin- CD45+ decidual cells at gestational day 14.5
+  direction: decrease
+  context_id: ctx_fm_mfi
+  comparison:
+    type: two_group
+    comparator:
+      label: early gestation, GD6.5
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12961421.e03
+  notes: 'Reported as a biphasic pattern for the whole IFN-gamma module (Ifng, Ifngr1, Ifngr2, Stat1, Irf1, Jak1): down from
+    early to mid-gestation, then partial or robust re-expression at GD18.5.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: 'Transcripts involved in IFN‐γ signaling, Ifng, Ifngr1, Ifngr2, Stat1, Irf1, and Jak1, exhibited a biphasic expression
+      pattern: they were downregulated from early to mid‐gestation (GD6.5-GD14.5), followed by partial or robust re‐expression
+      at late gestation (GD18.5), especially surprising given well known role of T‐bet as key transcription factor driving
+      IFN‐γ synthesis.'
+- claim_id: PMC12961421.c11
+  subject:
+    kind: gene_set
+    label: homing and tissue-residency transcripts
+    defined_as: Itga4, Itgal, Itgb1, Ccr7 and Cxcr4
+  predicate: differs_between
+  object:
+    kind: other
+    label: fate-mapped cells at mid-to-late gestation
+    description: sorted RFP+ Lin- CD45+ decidual cells at gestational days 14.5 and 18.5
+  direction: increase
+  context_id: ctx_fm_mfi
+  comparison:
+    type: time_course
+    time:
+      min: 6
+      max: 18
+      unit: days
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12961421.e03
+  notes: The authors read the integrin and chemokine-receptor upregulation as enhanced adhesive and localization capacity
+    within the decidua; Cxcr6 only trended up, Ccr5 declined and Cxcr3 stayed minimal.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: First, integrin‐encoding genes (Itga4, Itgal, Itgb1) and chemokine receptors (Ccr7, Cxcr4) were upregulated during
+      mid‐to‐late gestation, suggesting enhanced adhesive and localization capacity within the decidua.
+- claim_id: PMC12961421.c12
+  subject:
+    kind: rna
+    id: ENSMUSG00000015437
+    label: Gzmb
+  predicate: differs_between
+  object:
+    kind: other
+    label: fate-mapped cells at GD14.5-18.5
+    description: sorted RFP+ Lin- CD45+ decidual cells at gestational days 14.5 to 18.5
+  direction: decrease
+  context_id: ctx_fm_mfi
+  comparison:
+    type: two_group
+    comparator:
+      label: early gestation
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12961421.e03
+  notes: Prf1 follows the same trajectory in the same panel; Lta, Gzma and Tnf instead show early repression with partial
+    restoration at term.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: Prf1 and Gzmb were expressed at high levels early in gestation, followed by a marked decline by GD14.5‐18.5.
+- claim_id: PMC12961421.c13
+  subject:
+    kind: rna
+    id: ENSMUSG00000002885
+    label: Adgre5
+  predicate: differs_between
+  object:
+    kind: other
+    label: fate-mapped cells at mid-to-late gestation
+    description: sorted RFP+ Lin- CD45+ decidual cells at gestational days 14.5 and 18.5
+  direction: increase
+  context_id: ctx_fm_mfi
+  comparison:
+    type: two_group
+    comparator:
+      label: early gestation, GD6.5
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12961421.e03
+  notes: Sgk1, Fhl1 and a transcript the Results call Rasd2 are reported as elevated in the same analysis; the volcano plot
+    compares GD18.5 with GD6.5 and the adjusted p values are Bonferroni-corrected in Table S8. No numeric p value or fold
+    change is given in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3E
+    quote: Differential expression analysis revealed that several transcripts, Adgre5 (CD97), Sgk1, Fhl1, and Rasd2, were
+      consistently and significantly elevated at these stages (Figure 3E).
+- claim_id: PMC12961421.c14
+  subject:
+    kind: rna
+    id: ENSMUSG00000044167
+    label: Foxo1
+  predicate: differs_between
+  object:
+    kind: other
+    label: fate-mapped cells at later gestation
+    description: sorted RFP+ Lin- CD45+ decidual cells as gestation advances and Tbx21 falls
+  direction: increase
+  context_id: ctx_fm_mfi
+  comparison:
+    type: time_course
+    time:
+      min: 6
+      max: 18
+      unit: days
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12961421.e03
+  notes: Zeb2, Prdm1 and Arntl move the same way in the same transcription-factor heatmap.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3F
+    quote: This shift was further observed in the transcription factor profile (Figure 3F and S4D), where progressive downregulation
+      of Tbx21 coincided with increased expression of FoxO1, Zeb2, Prdm1, and Arntl.
+- claim_id: PMC12961421.c15
+  subject:
+    kind: measured_outcome
+    label: proportion of cytotoxic tissue-resident NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: late-gestation decidua (GD18.5)
+    description: decidual Lin- CD45+ cells profiled by single-cell RNA sequencing at late gestation
+  direction: decrease
+  context_id: ctx_wt_decidua
+  comparison:
+    type: two_group
+    comparator:
+      label: mid-gestation decidua, GD13.5
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12961421.e04
+  notes: One animal per time point and no statistical test; the authors state trNK-cytotoxic cells were detected only at GD13.5.
+    The Figure 4 legend labels the later time point GD 16.5 while the Results text and Methods call it GD 18.5.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4E, G
+    quote: Concurrent with the downregulation of T‐bet (Tbx21) from mid to late gestation, there was a marked shift in dNK
+      cell subset composition, characterized by the expansion of cNK‐like and tissue‐resident regulatory NK (trNK‐regulatory)
+      populations, accompanied by a decline in trNK‐cytotoxic cells (Figure 4E, G).
+- claim_id: PMC12961421.c16
+  subject:
+    kind: measured_outcome
+    label: proportion of regulatory tissue-resident NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: late-gestation decidua (GD18.5)
+    description: decidual Lin- CD45+ cells profiled by single-cell RNA sequencing at late gestation
+  direction: increase
+  context_id: ctx_wt_decidua
+  comparison:
+    type: two_group
+    comparator:
+      label: mid-gestation decidua, GD13.5
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12961421.e04
+  notes: Conventional-like NK cells expand over the same interval; one animal per time point and no statistical test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4E, G
+    quote: Concurrent with the downregulation of T‐bet (Tbx21) from mid to late gestation, there was a marked shift in dNK
+      cell subset composition, characterized by the expansion of cNK‐like and tissue‐resident regulatory NK (trNK‐regulatory)
+      populations, accompanied by a decline in trNK‐cytotoxic cells (Figure 4E, G).
+- claim_id: PMC12961421.c17
+  subject:
+    kind: rna
+    id: ENSMUSG00000038037
+    label: Socs1
+  predicate: expressed_in
+  object:
+    kind: other
+    label: regulatory tissue-resident decidual NK cells
+    description: the trNK-regulatory single-cell cluster of decidual Lin- CD45+ cells
+  direction: present
+  context_id: ctx_wt_decidua
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12961421.e04
+  notes: Ccr5 and Lta are listed with Socs1 as transcripts enriched in this cluster, which the authors read as an immunomodulatory
+    skewing.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4E, G
+    quote: Gene expression analysis revealed that trNK‐regulatory cells were enriched for transcripts associated with immune
+      regulation and homeostasis, including Socs1, Ccr5, and Lta, supporting their skewing toward their immunomodulatory phenotype.
+- claim_id: PMC12961421.c18
+  subject:
+    kind: protein
+    id: ENSMUSG00000001444
+    label: Tbx21
+  predicate: differs_between
+  object:
+    kind: other
+    label: decidual NK cells as pregnancy advances
+    description: decidual NK cells of the maternal-fetal interface across normal murine gestation
+  direction: decrease
+  context_id: ctx_fm_mfi
+  comparison:
+    type: time_course
+    time:
+      min: 6
+      max: 18
+      unit: days
+  significance: not_reported
+  claim_type: interpretation
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC12961421.e02
+  - PMC12961421.e03
+  - PMC12961421.e04
+  supported_by_claims:
+  - PMC12961421.c05
+  - PMC12961421.c09
+  - PMC12961421.c13
+  - PMC12961421.c15
+  notes: The authors interpret the combined protein, bulk and single-cell data as adaptation of decidual NK cells by transcriptional
+    compensation and subset redistribution rather than diversion into another ILC lineage.
+  rests_on: text
+  locator:
+    section: Discussion
+    quote: Using T‐bet fate mapping we were surprised to show that T‐bet expression in dNK cells is progressively downregulated
+      across normal pregnancy, uncovering unrecognized level of transcriptional plasticity within this subset.
