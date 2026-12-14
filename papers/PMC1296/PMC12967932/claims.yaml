@@ -1,0 +1,766 @@
+schema_version: '0.4'
+paper_id: PMC12967932
+claims:
+- claim_id: PMC12967932.c01
+  subject:
+    kind: protein
+    label: MICA
+    id: ENSG00000204520
+  predicate: expressed_in
+  object:
+    kind: cell_line
+    label: primary AML blasts from patient bone marrow
+  direction: absent
+  context_id: ctx_pat_bm
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  significance: not_tested
+  notes: The authors write that MICA and MICB were nearly undetectable on the AML cell
+    surface from all patients, so absence here is their own reading of the flow cytometry.
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 1A, B
+    quote: As data shown in Figures 1A, B, MICA and MICB were nearly undetectable on AML cell surface from all patients, with
+      ULBP1, ULBP2 and ULBP3 also low expressed.
+- claim_id: PMC12967932.c02
+  subject:
+    kind: gene
+    label: ULBP1
+    id: ENSG00000111981
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of AML patients
+  direction: 'null'
+  context_id: ctx_pat_pub
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: not_significant
+  comparison:
+    type: survival
+    comparator:
+      kind: other
+      label: AML patients with low ULBP1 expression
+      description: AML patients stratified into the low ULBP1 expression group
+  reported_stats:
+    p_value: 0.49
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: It was shown that although the survival time was not significantly different between ULBP1 low expression and high
+      expression AML patients (P = 0.49) (Figure 1C), patients with high level of ULBP2, ULBP2, MICA and MICB gained a longer
+      survival time than the low-expressed patients (Figures 1D-G), indicating that NKG2D ligands could be good predictors
+      for prognosis in AML patients.
+- claim_id: PMC12967932.c03
+  subject:
+    kind: gene
+    label: MICA
+    id: ENSG00000204520
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of AML patients
+  direction: increase
+  context_id: ctx_pat_pub
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: survival
+    comparator:
+      kind: other
+      label: AML patients with low MICA expression
+      description: AML patients stratified into the low MICA expression group
+  notes: The sentence contrasts the longer survival of the high-expression groups with
+    the non-significant ULBP1 result; the log-rank p values themselves are printed in the
+    figure panels and not restated in the text.
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 1D-G
+    quote: It was shown that although the survival time was not significantly different between ULBP1 low expression and high
+      expression AML patients (P = 0.49) (Figure 1C), patients with high level of ULBP2, ULBP2, MICA and MICB gained a longer
+      survival time than the low-expressed patients (Figures 1D-G), indicating that NKG2D ligands could be good predictors
+      for prognosis in AML patients.
+- claim_id: PMC12967932.c04
+  subject:
+    kind: protein
+    label: ULBP1
+    id: ENSG00000111981
+  predicate: expressed_in
+  object:
+    kind: cell_line
+    label: KG-1a-derived CD34+CD38- leukemia stem cells
+  direction: absent
+  context_id: ctx_lsc
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  significance: not_tested
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: It was found that, all five subtypes of ligands including ULBL1~3, and MICA/B were not detected on the surface
+      of LSCs, while the NKG2D ligands were expressed on AML cell lines including HL60 and Kasumi-1 (Figure 2A).
+- claim_id: PMC12967932.c05
+  subject:
+    kind: measured_outcome
+    label: NK92 MI cytotoxicity against target cells
+  predicate: differs_between
+  object:
+    kind: cell_line
+    label: KG-1a-derived CD34+CD38- leukemia stem cells
+  direction: decrease
+  context_id: ctx_lsc
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: asserted_without_test
+  comparison:
+    type: two_group
+    comparator:
+      kind: cell_line
+      label: HL60 AML cells
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 2B, C
+    quote: As shown in Figures 2B, C, compared with HL60 cells, NK92 MI cells exhibited poorer cytotoxicity against KG-1α;
+      especially when co-incubated with LSCs, NK92 MI cells nearly exhibited no cytotoxicity, indicating that LSCs lost their
+      ability to sensitize NK cells' activity.
+- claim_id: PMC12967932.c06
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: talazoparib tosylate
+  predicate: increases
+  object:
+    kind: rna
+    label: ULBP1
+    id: ENSG00000111981
+  direction: increase
+  context_id: ctx_lsc
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: vehicle-treated LSCs
+      description: LSCs from the untreated or vehicle arm of the compound screen
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: Intriguingly, PARP1/2 inhibitor Talazoparib Tosylate was demonstrated to significantly induce the transcription
+      of ULBP1, ULBP2 and ULBP3 (parts of results from the screening were shown in Figure 3A).
+- claim_id: PMC12967932.c07
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: talazoparib tosylate
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 24
+      unit: hours
+  predicate: increases
+  object:
+    kind: rna
+    label: ULBP1
+    id: ENSG00000111981
+  direction: increase
+  context_id: ctx_prim_lsc
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: asserted_without_test
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: untreated primary LSCs
+      description: primary patient-derived LSCs without PARP inhibitor treatment
+  backed_by:
+  - e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: In primary LSCs (Supplementary Figure S3), the transcriptional levels of NKG2D ligands were also found to be upregulated
+      (Figure 3B).
+- claim_id: PMC12967932.c08
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: talazoparib tosylate
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 24
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: primary NK cell cytotoxicity against LSCs
+  direction: increase
+  context_id: ctx_lsc
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: untreated LSC target cells
+      description: LSCs co-cultured with primary NK cells without PARP inhibitor pretreatment
+  conditions:
+  - role: abolished_by
+    entity:
+      action: other
+      entity:
+        kind: protein
+        label: KLRK1
+        id: ENSG00000213809
+      detail: blocking antibody against the NKG2D receptor on primary NK cells
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: As data shown in Figure 3C, under the treatment of PAPRi, LSCs significantly enhanced the cytotoxicity of primary
+      NK cells; however, the blockade of NKG2D receptor by primary antibody against NKG2D in primary NK cells obviously reversed
+      its cytotoxicity towards LSCs even with the treatment of PARPi, indicating that the improved cytotoxic activity for
+      primary NK cells against LSCs was dependent on the increasing expression of NKG2D ligands in LSCs, as well as the binding
+      of ligands to NKG2D receptor.
+- claim_id: PMC12967932.c09
+  subject:
+    kind: rna
+    label: PARP1
+    id: ENSG00000143799
+  predicate: negatively_associated_with
+  object:
+    kind: rna
+    label: ULBP1
+    id: ENSG00000111981
+  direction: decrease
+  context_id: ctx_pat_pub
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: not_reported
+  comparison:
+    type: continuous
+  backed_by:
+  - e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3D
+    quote: As data shown in Figure 3D, the transcription of ULBP1, ULBP2, ULBP3, MICA and MICB were negatively correlated
+      with PRAP1 in NKG2D ligands-negative cells.
+- claim_id: PMC12967932.c10
+  subject:
+    kind: rna
+    label: PARP1
+    id: ENSG00000143799
+  predicate: negatively_associated_with
+  object:
+    kind: rna
+    label: ULBP1
+    id: ENSG00000111981
+  direction: decrease
+  context_id: ctx_pat_bm
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: multi_level
+  backed_by:
+  - e09
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3E
+    quote: As data shown in Figure 3E, the transcription of ULBP1, ULBP2, ULBP3, MICA and MICB was decreased with the increasing
+      of PARP1, suggesting that PARP1 was also negatively correlated with NKG2D ligands in our AML samples.
+- claim_id: PMC12967932.c11
+  subject:
+    kind: protein
+    label: PARP1
+    id: ENSG00000143799
+  predicate: differs_between
+  object:
+    kind: disease
+    label: acute myeloid leukemia
+    id: MONDO:0018874
+  direction: increase
+  context_id: ctx_donor_cells
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: PBMCs from healthy donors
+      description: peripheral blood mononuclear cells isolated from healthy donors
+  backed_by:
+  - e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 3F, G
+    quote: As data shown in Figures 3F, G, compared with PBMCs from the healthy donors, PARP1 was significantly increased
+      in primary AML cells derived from BM in AML patients (Supplementary Figure S5).
+- claim_id: PMC12967932.c12
+  subject:
+    kind: gene
+    label: PARP1
+    id: ENSG00000143799
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of AML patients
+  direction: decrease
+  context_id: ctx_pat_pub
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: survival
+    comparator:
+      kind: other
+      label: AML patients with low PARP1 expression
+      description: AML patients stratified into the low PARP1 expression group
+  backed_by:
+  - e11
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3H
+    quote: Also, AML patients with PARP1 low expression had a longer survival compared with those PARP1 high expression patients
+      (Figure 3H), indicating that PARP1 was a poor prognostic factor for AML patients.
+- claim_id: PMC12967932.c13
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      label: PARP1
+      id: ENSG00000143799
+  predicate: increases
+  object:
+    kind: protein
+    label: ULBP1
+    id: ENSG00000111981
+  direction: increase
+  context_id: ctx_lsc
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: asserted_without_test
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: scramble shRNA control LSCs
+      description: LSCs transduced with a scramble shRNA control vector
+  backed_by:
+  - e12
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: The knock-down of PARP1 could obviously increase the expression level of ULBP1, ULBP2, and ULBP3 in LSCs (Figure
+      4B).
+- claim_id: PMC12967932.c14
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: talazoparib tosylate
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 6
+      unit: hours
+  predicate: increases
+  object:
+    kind: protein
+    label: H2AX
+    id: ENSG00000188486
+    form:
+      modifications:
+      - type: phosphorylation
+        residue: S
+        position: 139
+  direction: increase
+  context_id: ctx_lsc
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: asserted_without_test
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: vehicle-treated LSCs
+      description: LSCs treated with DMSO vehicle control
+  backed_by:
+  - e13
+  - e14
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: The immunofluorescence images showed that the inhibition of PARP1 increased γH2AX foci accumulation (Figure 4C).
+- claim_id: PMC12967932.c15
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: talazoparib tosylate
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 6
+      unit: hours
+  predicate: increases
+  object:
+    kind: protein
+    label: ATM
+    id: ENSG00000149311
+    form:
+      modifications:
+      - type: phosphorylation
+        residue: S
+        position: 1981
+  direction: increase
+  context_id: ctx_lsc
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: asserted_without_test
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: vehicle-treated LSCs
+      description: LSCs treated with DMSO vehicle control
+  backed_by:
+  - e14
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 4D, E
+    quote: In addition, WB analysis revealed that the inhibition of PARP1 elevated γH2AX expression, as well as the phosphorylated
+      forms ATM (Figures 4D, E; Supplementary Figure S7).
+- claim_id: PMC12967932.c16
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: talazoparib tosylate
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 6
+      unit: hours
+  predicate: increases
+  object:
+    kind: protein
+    label: ULBP1
+    id: ENSG00000111981
+  direction: increase
+  context_id: ctx_lsc
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: asserted_without_test
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: vehicle-treated LSCs
+      description: LSCs treated with DMSO vehicle control
+  conditions:
+  - role: abolished_by
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: CGK733
+      detail: ATM inhibitor co-treatment
+  backed_by:
+  - e15
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4F
+    quote: However, compared with the inhibition of PARP1 itself, the combined inhibition of ATM (CGK733) impeded the upregulation
+      of NKG2D ligands expression induced by PARP1 inhibitor (Figure 4F).
+- claim_id: PMC12967932.c17
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: talazoparib tosylate
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 6
+      unit: hours
+  predicate: increases
+  object:
+    kind: protein
+    label: CGAS
+    id: ENSG00000164430
+  direction: increase
+  context_id: ctx_lsc
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: vehicle-treated LSCs
+      description: LSCs treated with vehicle control for six hours
+  backed_by:
+  - e16
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 5A, B
+    quote: We therefore assessed their activation and found that the cGAS expression level and phosphorylated STING were significantly
+      increased upon the treatment of PARP1 inhibitor in LSCs; meanwhile, the downstream major signals including TBK1 and
+      IRF3 were also found to be activated with phosphorylated forms increased (Figures 5A, B; Supplementary Figure S8).
+- claim_id: PMC12967932.c18
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: talazoparib tosylate
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 6
+      unit: hours
+  predicate: increases
+  object:
+    kind: protein
+    label: STING1
+    id: ENSG00000184584
+    form:
+      modifications:
+      - type: phosphorylation
+        residue: S
+        position: 366
+  direction: increase
+  context_id: ctx_lsc
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: vehicle-treated LSCs
+      description: LSCs treated with vehicle control for six hours
+  backed_by:
+  - e16
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 5A, B
+    quote: We therefore assessed their activation and found that the cGAS expression level and phosphorylated STING were significantly
+      increased upon the treatment of PARP1 inhibitor in LSCs; meanwhile, the downstream major signals including TBK1 and
+      IRF3 were also found to be activated with phosphorylated forms increased (Figures 5A, B; Supplementary Figure S8).
+- claim_id: PMC12967932.c19
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: talazoparib tosylate
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 6
+      unit: hours
+  predicate: increases
+  object:
+    kind: protein
+    label: IRF3
+    id: ENSG00000126456
+    form:
+      modifications:
+      - type: phosphorylation
+        residue: S
+        position: 396
+  direction: increase
+  context_id: ctx_prim_lsc
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: untreated primary LSCs
+      description: patient-derived primary LSCs without PARP inhibitor treatment
+  backed_by:
+  - e17
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5C
+    quote: As shown in Figure 5C, the treatment of PARPi significantly increased γH2AX expression, as well as the phosphorylated-STING,
+      TBK1 and IRF3 in primary LSCs (Supplementary Figure S9), which were consistent with the results from LSCs cell line.
+- claim_id: PMC12967932.c20
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: talazoparib tosylate
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 6
+      unit: hours
+  predicate: no_effect_on
+  object:
+    kind: protein
+    label: ULBP1
+    id: ENSG00000111981
+  direction: 'null'
+  context_id: ctx_shSTING
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: asserted_without_test
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: untreated STING-knockdown LSCs
+      description: STING-knockdown LSCs without PARP inhibitor treatment
+  backed_by:
+  - e18
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5F
+    quote: Results from flow cytometry indicated that, in wild type LSCs, the treatment of PARP1 inhibitor could upregulate
+      NKG2D ligands expression on cell surface; while in STING or IRF3 knock-down cells, the upregulation effects were not
+      observed upon the inhibition of PARP1 (Figures 5F, G).
+- claim_id: PMC12967932.c21
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: talazoparib tosylate
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 6
+      unit: hours
+  predicate: no_effect_on
+  object:
+    kind: protein
+    label: ULBP1
+    id: ENSG00000111981
+  direction: 'null'
+  context_id: ctx_shIRF3
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: asserted_without_test
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: untreated IRF3-knockdown LSCs
+      description: IRF3-knockdown LSCs without PARP inhibitor treatment
+  backed_by:
+  - e19
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5G
+    quote: Results from flow cytometry indicated that, in wild type LSCs, the treatment of PARP1 inhibitor could upregulate
+      NKG2D ligands expression on cell surface; while in STING or IRF3 knock-down cells, the upregulation effects were not
+      observed upon the inhibition of PARP1 (Figures 5F, G).
+- claim_id: PMC12967932.c22
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      label: IRF3
+      id: ENSG00000126456
+    detail: constitutively active IRF3/5D form
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: ULBP1 promoter reporter activity
+  direction: increase
+  context_id: ctx_hek
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: empty vector transfected cells
+      description: HEK293T cells co-transfected with the pCMV-flag empty vector
+  backed_by:
+  - e20
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5H
+    quote: As shown in Figure 5H, transfection of IRF3/5D plasmid could significantly stimulate the activation of ULBP1, ULBP3,
+      MICA and MICB promoter, indicating that IRF3 is a potential transcriptional regulatory factor for the transcription
+      of NKG2D ligands.
