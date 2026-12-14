@@ -1,0 +1,300 @@
+schema_version: "0.4"
+paper_id: "PMC12145656"
+claims:
+  - claim_id: PMC12145656.c01
+    subject: {kind: rna, label: NKG7, id: ENSG00000105374}
+    predicate: expressed_in
+    object: {kind: cell_type, label: "C13-gamma-delta-GNLY cytotoxic gamma-delta T cells", id: "CL:0000798"}
+    direction: increase
+    context_id: ctx_sc
+    comparison: {type: multi_group, comparator: {label: "the other four circulating gamma-delta T cell clusters"}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e01]
+    reported_stats: {read_from_figure: true}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 1C", sentence_id: 203}
+    notes: "Read from the marker dot plot, where NKG7 together with GNLY is what names this cluster cytotoxic. No statistics are given for the cluster marker comparison."
+  - claim_id: PMC12145656.c02
+    subject: {kind: cell_type, label: "C14-gamma-delta-TIGIT exhausted gamma-delta T cells", id: "CL:0000798"}
+    predicate: differs_between
+    object: {kind: disease, label: "diffuse large B-cell lymphoma", id: "MONDO:0018905"}
+    direction: increase
+    context_id: ctx_sc
+    comparison: {type: two_group, comparator: {label: "healthy individuals"}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: suggested
+    backed_by: [e02]
+    reported_stats: {read_from_figure: true}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 1D, Fig. 1E", sentence_id: 207}
+    notes: "Most marked in relapsed or refractory patients. Six patients against two healthy individuals, so the proportions rest on eight donors in total; the flow cytometry cohort in Fig. 5 is the real test of this."
+  - claim_id: PMC12145656.c03
+    subject: {kind: cell_type, label: "C11-gamma-delta-GZMK memory gamma-delta T cells", id: "CL:0000798"}
+    predicate: differs_between
+    object: {kind: disease, label: "diffuse large B-cell lymphoma", id: "MONDO:0018905"}
+    direction: decrease
+    context_id: ctx_sc
+    comparison: {type: two_group, comparator: {label: "healthy individuals"}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: suggested
+    backed_by: [e02]
+    reported_stats: {read_from_figure: true}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 1D, Fig. 1E", sentence_id: 207}
+    notes: "The C12-gamma-delta-TNF subset fell in the same comparison."
+  - claim_id: PMC12145656.c04
+    subject: {kind: cell_type, label: "TIGIT-positive gamma-delta T cells", id: "CL:0000798"}
+    predicate: differs_between
+    object: {kind: disease, label: "diffuse large B-cell lymphoma", id: "MONDO:0018905"}
+    direction: increase
+    context_id: ctx_sc
+    comparison: {type: two_group, comparator: {label: "healthy individuals in a published large-scale single-cell dataset"}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e03]
+    reported_stats: {read_from_figure: true}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. S2C", sentence_id: 211}
+    notes: "An external healthy reference dataset in which the authors found a comparable TIGIT-positive subset, used to check that the subset is not an artefact of their two healthy donors."
+  - claim_id: PMC12145656.c05
+    subject: {kind: measured_outcome, label: "gamma-delta T cell cytotoxicity score", description: "module score over a cytotoxic gene set computed per cell"}
+    predicate: differs_between
+    object: {kind: disease, label: "diffuse large B-cell lymphoma", id: "MONDO:0018905"}
+    direction: increase
+    context_id: ctx_sc
+    comparison: {type: two_group, comparator: {label: "healthy individuals"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e04]
+    reported_stats: {stars: 2, read_from_figure: true}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 2A", sentence_id: 216}
+    notes: "The exhaustion score was likewise higher. Tested by Wilcoxon rank sum across single cells, not across the eight donors, so the p value counts cells rather than people and the eight-donor sample is the real unit of replication."
+  - claim_id: PMC12145656.c06
+    subject: {kind: gene_set, label: "genes upregulated in DLBCL gamma-delta T cells", defined_as: "the GSVA-scored KEGG pathway genes raised in patients' gamma-delta T cells relative to healthy individuals"}
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: "transforming growth factor beta receptor signaling pathway", id: "GO:0007179"}
+    direction: present
+    context_id: ctx_sc
+    comparison: {type: two_group, comparator: {label: "gamma-delta T cells of healthy individuals"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e05]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 2B", sentence_id: 218}
+    notes: "Cell apoptosis was the other raised pathway. The paper names the KEGG TGF-beta pathway; the registry term here is the GO process of the same name."
+  - claim_id: PMC12145656.c07
+    subject: {kind: gene_set, label: "genes downregulated in DLBCL gamma-delta T cells", defined_as: "the GSVA-scored KEGG pathway genes lowered in patients' gamma-delta T cells relative to healthy individuals"}
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: "T cell receptor signaling pathway", id: "GO:0050852"}
+    direction: present
+    context_id: ctx_sc
+    comparison: {type: two_group, comparator: {label: "gamma-delta T cells of healthy individuals"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e05]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 2B", sentence_id: 218}
+  - claim_id: PMC12145656.c08
+    subject: {kind: measured_outcome, label: "gamma-delta T cell exhaustion score", description: "module score over an exhaustion gene set computed per cell"}
+    predicate: differs_between
+    object: {kind: cell_type, label: "C14-gamma-delta-TIGIT exhausted gamma-delta T cells", id: "CL:0000798"}
+    direction: increase
+    context_id: ctx_sc
+    comparison: {type: multi_group, comparator: {label: "the other four circulating gamma-delta T cell clusters"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e06]
+    reported_stats: {stars: 4, read_from_figure: true}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 2C", sentence_id: 243}
+    notes: "C13-gamma-delta-GNLY and C14-gamma-delta-TIGIT both scored higher for cytotoxicity than the remaining subsets, but only C14 also scored higher for exhaustion, which is the paper's central point about this subset. Kruskal-Wallis across cells."
+  - claim_id: PMC12145656.c09
+    subject: {kind: rna, label: NKG7, id: ENSG00000105374}
+    predicate: expressed_in
+    object: {kind: cell_type, label: "C14-gamma-delta-TIGIT exhausted gamma-delta T cells", id: "CL:0000798"}
+    direction: increase
+    context_id: ctx_sc
+    comparison: {type: multi_group, comparator: {label: "the naive, memory and TNF gamma-delta T cell clusters"}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e06]
+    reported_stats: {read_from_figure: true}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 2D", sentence_id: 247}
+    notes: "NKG7 sits with KLRD1 and KLRG1 as effector genes high in both C13-GNLY and C14-TIGIT, alongside the cytotoxic genes PRF1 and GZMB; the inhibitory genes TOX, CD160 and TIGIT separate C14 from C13. This is the finding that puts NKG7 in a cell that is cytotoxic and exhausted at once."
+  - claim_id: PMC12145656.c10
+    subject: {kind: gene_set, label: "C14-gamma-delta-TIGIT and C13-gamma-delta-GNLY marker genes", defined_as: "genes defining the TIGIT and GNLY gamma-delta T cell clusters in the GSVA gene ontology analysis"}
+    predicate: enriched_in
+    object: {kind: pathway_or_process, label: "T cell mediated cytotoxicity", id: "GO:0001913"}
+    direction: present
+    context_id: ctx_sc
+    comparison: {type: multi_group, comparator: {label: "the other gamma-delta T cell clusters"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e05]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 2E", sentence_id: 252}
+    notes: "Natural killer cell mediated immunity, pyroptosis and cytolysis were shared as well; only C13-GNLY additionally carried gamma delta T cell differentiation."
+  - claim_id: PMC12145656.c11
+    subject: {kind: rna, label: NKG7, id: ENSG00000105374}
+    predicate: expressed_in
+    object: {kind: cell_type, label: "gamma-delta TIGIT.2 cells", id: "CL:0000798"}
+    direction: increase
+    context_id: ctx_sc
+    comparison: {type: two_group, comparator: {label: "gamma-delta TIGIT.1 cells"}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e08]
+    reported_stats: {read_from_figure: true}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 3C", sentence_id: 266}
+    notes: "On reclustering the TIGIT subset, the CX3CR1-high TIGIT.2 cells carry NKG7 with GNLY, GZMB, PRF1, KLRG1 and KLRD1 and also TIGIT, TOX, PDCD1 and LAG3, while the CXCR4-high TIGIT.1 cells carry TCF7, CD69, IFNG, GZMK and CD160. Read from a dot plot; the volcano statistics in 3B are not broken out per gene in the text."
+  - claim_id: PMC12145656.c12
+    subject: {kind: cell_type, label: "gamma-delta TIGIT.2 cells", id: "CL:0000798"}
+    predicate: differs_between
+    object: {kind: other, label: "relapsed or refractory DLBCL", description: "the two relapsed or refractory patients in the single-cell cohort"}
+    direction: increase
+    context_id: ctx_sc
+    comparison: {type: multi_group, comparator: {label: "healthy individuals and newly diagnosed patients"}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: suggested
+    backed_by: [e09]
+    reported_stats: {read_from_figure: true}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 3D", sentence_id: 268}
+    notes: "This rests on two relapsed or refractory donors, which the paper does not flag; entered as suggested for that reason."
+  - claim_id: PMC12145656.c13
+    subject: {kind: measured_outcome, label: "gamma-delta T cell exhaustion score", description: "module score over an exhaustion gene set computed per cell"}
+    predicate: differs_between
+    object: {kind: cell_type, label: "gamma-delta TIGIT.2 cells", id: "CL:0000798"}
+    direction: increase
+    context_id: ctx_sc
+    comparison: {type: two_group, comparator: {label: "gamma-delta TIGIT.1 cells"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e09]
+    reported_stats: {stars: 4, read_from_figure: true}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 3E, Fig. 3F", sentence_id: 270}
+    notes: "The cytotoxicity score was also higher in TIGIT.2. Wilcoxon rank sum across cells."
+  - claim_id: PMC12145656.c14
+    subject: {kind: cell_type, label: "C10-gamma-delta-TCF7 naive gamma-delta T cells", id: "CL:0000798"}
+    predicate: associated_with
+    object: {kind: cell_type, label: "gamma-delta TIGIT.2 cells", id: "CL:0000798"}
+    direction: not_stated
+    context_id: ctx_sc
+    comparison: {type: single_group}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: speculated
+    author_certainty: speculated
+    backed_by: [e10]
+    rests_on: text
+    locator: {section: Results, figure_or_table: "Fig. 4A, Fig. 4B, Fig. 4C", sentence_id: 337}
+    notes: "Pseudotime trajectory places the naive and GZMK clusters at the start and the TIGIT.2 cells at the end of one of three branches, which the authors read as a possible naive to exhausted transition. Entered as speculated: pseudotime orders cells by expression similarity at one time point and nothing here follows cells over time."
+  - claim_id: PMC12145656.c15
+    subject: {kind: cell_type, label: "gamma-delta T cells", id: "CL:0000798"}
+    predicate: differs_between
+    object: {kind: disease, label: "diffuse large B-cell lymphoma", id: "MONDO:0018905"}
+    direction: decrease
+    context_id: ctx_flow
+    comparison: {type: two_group, comparator: {label: "healthy individuals"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e11]
+    reported_stats: {p_value: 0.0004}
+    rests_on: text
+    locator: {section: Results, figure_or_table: "Fig. 5B", sentence_id: 344}
+    notes: "Measured as a share of CD3-positive T cells by flow cytometry in 29 patients and 30 healthy individuals, the one comparison in the paper with a per-donor sample worth the name."
+  - claim_id: PMC12145656.c16
+    subject: {kind: cell_type, label: "TIGIT-positive gamma-delta T cells", id: "CL:0000798"}
+    predicate: differs_between
+    object: {kind: disease, label: "diffuse large B-cell lymphoma", id: "MONDO:0018905"}
+    direction: increase
+    context_id: ctx_flow
+    comparison: {type: two_group, comparator: {label: "healthy individuals"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e11]
+    reported_stats: {p_value: 0.03}
+    rests_on: text
+    locator: {section: Results, figure_or_table: "Fig. 5C", sentence_id: 344}
+    notes: "The flow cytometry confirmation of the single-cell observation in Fig. 1."
+  - claim_id: PMC12145656.c17
+    subject: {kind: measured_outcome, label: "TIGIT expression on gamma-delta T cells", unit: percent}
+    predicate: negatively_associated_with
+    object: {kind: measured_outcome, label: "progression-free survival"}
+    direction: decrease
+    context_id: ctx_flow
+    comparison: {type: two_group, comparator: {label: "patients below the median TIGIT expression, n = 15"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e12]
+    reported_stats: {p_value: 0.037}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 5E", sentence_id: 349}
+    notes: "Kaplan-Meier split at a TIGIT cut-off of 68.6 percent, 14 high against 15 low. The cut-off is described as optimal, meaning it was chosen on these same data, and with 29 patients and no multivariable model this is a single exploratory split rather than a validated prognostic threshold."
+  - claim_id: PMC12145656.c18
+    subject: {kind: measured_outcome, label: "PD-1-positive fraction of gamma-delta T cells", unit: percent}
+    predicate: not_associated_with
+    object: {kind: cell_type, label: "gamma-delta TIGIT.2 cells", id: "CL:0000798"}
+    direction: "null"
+    context_id: ctx_flow
+    comparison: {type: two_group, comparator: {label: "gamma-delta TIGIT.1 cells, gated as TIGIT-positive CXCR4-positive"}}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e13]
+    rests_on: text
+    locator: {section: Results, figure_or_table: "Fig. S5A", sentence_id: 351}
+    notes: "By flow cytometry the two TIGIT subsets are separated on CXCR4 alone, so this gating is a proxy for the transcriptomic subsets and not the same definition. PD-1-positive fractions of both subsets were lower in healthy individuals than in patients."
+  - claim_id: PMC12145656.c19
+    subject: {kind: rna, label: PRF1, id: ENSG00000180644}
+    predicate: differs_between
+    object: {kind: disease, label: "diffuse large B-cell lymphoma", id: "MONDO:0018905"}
+    direction: decrease
+    context_id: ctx_flow
+    comparison: {type: two_group, comparator: {label: "healthy individuals"}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: suggested
+    backed_by: [e14]
+    rests_on: text
+    locator: {section: Results, figure_or_table: "Fig. S5D", sentence_id: 356}
+    notes: "Described by the authors as preliminary qPCR validation on whole PBMC, not sorted gamma-delta T cells; IFNG, TNF and CD69 fell with it, CXCR4 was higher and CX3CR1 lower. It sits awkwardly beside the raised single-cell cytotoxicity score, and the paper does not reconcile the two."
