@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13612562"
+kind: research
+pmid: "42798509"
+pmcid: "PMC13612562"
+doi: "10.3389/fcell.2026.1928725"
+title: "Single-cell transcriptomic characterization of the immunosuppressive tumor immune microenvironment in hepatocellular carcinoma: implications for SBRT-based radio-immunotherapy"
+year: 2026
+journal: "Frontiers in Cell and Developmental Biology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

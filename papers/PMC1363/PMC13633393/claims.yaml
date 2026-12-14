@@ -448,6 +448,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Signaling by FGFR1 in disease
+    id: R-HSA-5655302
   direction: present
   context_id: ctx_mm_heart_hfhsd
   claim_type: quantitative_result
@@ -478,6 +479,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Signaling by FGFR
+    id: R-HSA-190236
   direction: present
   context_id: ctx_mm_heart_hfhsd
   claim_type: quantitative_result
@@ -508,6 +510,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Signaling by receptor tyrosine kinases
+    id: R-HSA-9006934
   direction: present
   context_id: ctx_mm_heart_hfhsd
   claim_type: quantitative_result
@@ -538,6 +541,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Diseases of signal transduction by growth factor receptors and second messengers
+    id: R-HSA-5663202
   direction: present
   context_id: ctx_mm_heart_hfhsd
   claim_type: quantitative_result
@@ -568,6 +572,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Spry regulation of FGF signaling
+    id: R-HSA-1295596
   direction: present
   context_id: ctx_mm_heart_hfhsd
   claim_type: quantitative_result
@@ -598,6 +603,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Signaling by FGFR in disease
+    id: R-HSA-1226099
   direction: present
   context_id: ctx_mm_heart_hfhsd
   claim_type: quantitative_result
@@ -628,6 +634,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Signaling by PDGFR in disease
+    id: R-HSA-9671555
   direction: present
   context_id: ctx_mm_heart_hfhsd
   claim_type: quantitative_result

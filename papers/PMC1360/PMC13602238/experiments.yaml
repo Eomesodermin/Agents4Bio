@@ -147,6 +147,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HeLa
+    id: CVCL_0030
 - context_id: ctx_gc2
   taxon: NCBITaxon:10090
   anatomy: []
@@ -160,6 +161,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: GC-2spd(ts)
+    id: CVCL_6633
 experiments:
 - experiment_id: e01
   locator: Figure S1

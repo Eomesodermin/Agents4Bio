@@ -12,6 +12,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: PK-15
+    id: CVCL_2160
 - context_id: ctx_in_vivo_min
   taxon: NCBITaxon:9823
   anatomy:

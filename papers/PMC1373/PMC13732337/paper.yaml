@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13732337"
+kind: research
+pmid: "42985440"
+pmcid: "PMC13732337"
+doi: "10.32604/or.2026.084842"
+title: "CXCL9 Knockdown Inhibits Tumor Progression and Angiogenesis in Clear Cell Renal Cell Carcinoma via JAK-STAT3 Signaling Pathway"
+year: 2026
+journal: "Oncology Research"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

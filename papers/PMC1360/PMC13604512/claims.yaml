@@ -158,6 +158,7 @@ claims:
   object:
     kind: protein
     label: p38
+    id: FPLX:p38
     form:
       modifications:
       - type: phosphorylation
@@ -335,6 +336,7 @@ claims:
   object:
     kind: protein
     label: p38
+    id: FPLX:p38
     form:
       modifications:
       - type: phosphorylation

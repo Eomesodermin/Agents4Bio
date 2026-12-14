@@ -1,0 +1,144 @@
+schema_version: "0.4"
+paper_id: "PMC12288317"
+models: []
+contexts:
+- context_id: ctx_bm_both
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0002371"
+    label: bone marrow
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: "MONDO:0018874"
+    label: acute myeloid leukemia
+- context_id: ctx_aml_bm
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0002371"
+    label: bone marrow
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: "MONDO:0018874"
+    label: acute myeloid leukemia
+- context_id: ctx_aml_cohorts
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0002371"
+    label: bone marrow
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: "MONDO:0018874"
+    label: acute myeloid leukemia
+experiments:
+- experiment_id: PMC12288317.e01
+  locator: "Fig. 1B, Fig. 1C, Fig. 1D"
+  assay: "EFO:0008913"
+  design: case_control
+  context_id: ctx_bm_both
+  reported_n: 5
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12288317.e02
+  locator: "Fig. 1E, Fig. 1F, Fig. 1G"
+  assay: "UNRESOLVED:single-cell ATAC sequencing"
+  design: case_control
+  context_id: ctx_bm_both
+  reported_n: 5
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12288317.e03
+  locator: "Fig. 2A, Fig. 2B, Fig. 2C, Fig. 2D"
+  assay: "EFO:0008913"
+  design: cross_sectional
+  context_id: ctx_aml_bm
+  reported_n: 3
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12288317.e04
+  locator: "Fig. 3A, Fig. 3B, Fig. 3C"
+  assay: "UNRESOLVED:single-cell ATAC sequencing"
+  design: cross_sectional
+  context_id: ctx_aml_bm
+  reported_n: 3
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12288317.e05
+  locator: "Fig. 4A, Fig. 4B, Fig. 4C, Fig. 4D, Fig. 4E, Fig. 4F, Fig. 4G"
+  assay: "UNRESOLVED:paired single-cell RNA, TCR and ATAC sequencing"
+  design: cross_sectional
+  context_id: ctx_aml_bm
+  reported_n: 3
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12288317.e06
+  locator: "Fig. 5A, Fig. 5B, Fig. 5C, Fig. 5D, Fig. 5E"
+  assay: "UNRESOLVED:single-cell ATAC sequencing"
+  design: cross_sectional
+  context_id: ctx_aml_bm
+  reported_n: 3
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12288317.e07
+  locator: "Fig. 6A, Fig. 6B, Fig. 6C, Fig. 6D, Fig. 6E"
+  assay: "UNRESOLVED:joint single-cell RNA and ATAC sequencing"
+  design: cross_sectional
+  context_id: ctx_aml_bm
+  reported_n: 3
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12288317.e08
+  locator: "Fig. 7A, Fig. 7B, Fig. 7C, Fig. 7D"
+  assay: "UNRESOLVED:deconvolution and LASSO Cox survival modelling of bulk expression data"
+  design: in_silico_reanalysis
+  context_id: ctx_aml_cohorts
+  reported_n: not reported
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - dataset_id: GSE37642
+    repository: GEO
+    use: reused
+    described_as: German AMLCG1999 bulk expression training cohort, GPL96 and GPL570 platforms
+    source_kind: repository
+    locatable: true
+  - dataset_id: GSE106291
+    repository: GEO
+    use: reused
+    described_as: bulk AML expression validation cohort
+    source_kind: repository
+    locatable: true
+  - use: reused
+    described_as: TCGA LAML bulk expression validation cohort
+    source_kind: consortium
+    locatable: false

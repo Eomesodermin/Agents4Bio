@@ -48,6 +48,7 @@ claims:
   object:
     kind: measured_outcome
     label: fractional shortening
+    id: EFO:0009285
     unit: '%'
   direction: decrease
   context_id: ctx_mouse_heart
@@ -519,6 +520,7 @@ claims:
   object:
     kind: measured_outcome
     label: fractional shortening
+    id: EFO:0009285
     unit: '%'
   direction: increase
   context_id: ctx_mouse_aged_heart
@@ -991,6 +993,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx_hl1
   claim_type: qualitative_result

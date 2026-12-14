@@ -2769,6 +2769,7 @@ claims:
   subject:
     kind: protein
     label: STAT5
+    id: FPLX:STAT5
   predicate: decreases
   object:
     kind: rna

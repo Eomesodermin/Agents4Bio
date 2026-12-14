@@ -80,6 +80,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: AML12
+    id: CVCL_0140
   model_system: animal_cell_line
   sex: not_reported
   age_or_stage: not reported
@@ -167,6 +168,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: THLE-2
+    id: CVCL_3803
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: not reported

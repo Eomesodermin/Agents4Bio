@@ -1,0 +1,859 @@
+schema_version: '0.4'
+paper_id: PMC9945585
+claims:
+- claim_id: PMC9945585.c01
+  subject:
+    kind: rna
+    label: CXCL9
+    id: ENSG00000138755
+  predicate: differs_between
+  object:
+    kind: disease
+    label: uterine corpus endometrial carcinoma
+    id: MONDO:0000553
+  direction: increase
+  context_id: ctx_tcga
+  comparison:
+    type: two_group
+    comparator:
+      label: normal uterine corpus tissue
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e01
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  notes: TCGA plus GTEx comparison; the TCGA-only comparison in Figure 1B gave P=0.0003.
+  rests_on: both
+  locator:
+    section: Results
+    quote: The bioinformatics analysis was carried out to state that the CXCL9 expression was remarkably upregulated in UCEC
+      tumor, compared with control ones based on the TCGA+GTEx dataset (P< 0.0001, Figure 1A ), TCGA dataset ( Figure 1B ,
+      P=0.0003), GSE36389 ( Figure 1C , P=0.014) and tissues of our validation cohort ( Figure 1D , P= 0.011).
+    figure_or_table: Figure 1A
+- claim_id: PMC9945585.c02
+  subject:
+    kind: rna
+    label: CXCL9
+    id: ENSG00000138755
+  predicate: differs_between
+  object:
+    kind: disease
+    label: uterine corpus endometrial carcinoma
+    id: MONDO:0000553
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: control endometrial tissue
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e03
+  reported_stats:
+    p_value: 0.011
+  notes: RT-qPCR on FFPE material from the authors' own cohort; controls were endometrium from leiomyoma or inflammation specimens.
+  rests_on: both
+  locator:
+    section: Results
+    quote: The bioinformatics analysis was carried out to state that the CXCL9 expression was remarkably upregulated in UCEC
+      tumor, compared with control ones based on the TCGA+GTEx dataset (P< 0.0001, Figure 1A ), TCGA dataset ( Figure 1B ,
+      P=0.0003), GSE36389 ( Figure 1C , P=0.014) and tissues of our validation cohort ( Figure 1D , P= 0.011).
+    figure_or_table: Figure 1D
+- claim_id: PMC9945585.c03
+  subject:
+    kind: rna
+    label: CXCL9
+    id: ENSG00000138755
+  predicate: differs_between
+  object:
+    kind: other
+    label: POLE-mutant UCEC
+    description: TCGA UCEC tumours classified as POLE mutation-type
+  direction: increase
+  context_id: ctx_tcga
+  comparison:
+    type: two_group
+    comparator:
+      label: POLE wild-type UCEC
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e04
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  rests_on: both
+  locator:
+    section: Results
+    quote: Specifically, the CXCL9 was significantly overexpressed in POLEmutation (POLE mutation-type), compared with POLEwt
+      (POLE wild-type) ( Figure 1I , P < 0.001), but not between TP53mutation and TP53wt ( Figure 1J , P> 0.05).
+    figure_or_table: Figure 1I
+- claim_id: PMC9945585.c04
+  subject:
+    kind: rna
+    label: CXCL9
+    id: ENSG00000138755
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: TP53-mutant UCEC
+    description: TCGA UCEC tumours carrying a TP53 mutation
+  direction: 'null'
+  context_id: ctx_tcga
+  comparison:
+    type: two_group
+    comparator:
+      label: TP53 wild-type UCEC
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e04
+  reported_stats:
+    threshold_p: 0.05
+  rests_on: both
+  locator:
+    section: Results
+    quote: Specifically, the CXCL9 was significantly overexpressed in POLEmutation (POLE mutation-type), compared with POLEwt
+      (POLE wild-type) ( Figure 1I , P < 0.001), but not between TP53mutation and TP53wt ( Figure 1J , P> 0.05).
+    figure_or_table: Figure 1J
+- claim_id: PMC9945585.c05
+  subject:
+    kind: rna
+    label: CXCL9
+    id: ENSG00000138755
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: microsatellite instability score
+  direction: increase
+  context_id: ctx_tcga
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e04
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: r = 0.27
+  rests_on: both
+  locator:
+    section: Results
+    quote: Additionally, a tight correlation was depicted between the expression of CXCL9 and MSI score in UCEC ( Figure 1K
+      , P< 0.001, r=0.27).
+    figure_or_table: Figure 1K
+- claim_id: PMC9945585.c06
+  subject:
+    kind: measured_outcome
+    label: overall survival of UCEC patients
+  predicate: differs_between
+  object:
+    kind: other
+    label: CXCL9-high UCEC
+    description: TCGA UCEC tumours above the median CXCL9 expression cut-off
+  direction: increase
+  context_id: ctx_tcga
+  comparison:
+    type: survival
+    comparator:
+      label: CXCL9-low UCEC
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e05
+  reported_stats:
+    p_value: 8.36e-05
+  magnitude: HR = 0.48
+  notes: Groups were split at the median CXCL9 expression, so this is a group difference in a retrospective cohort, not an
+    effect of CXCL9.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Compared with the CXCL9low subgroup, CXCL9high indicates a better OS ( Figure 2E ; HR = 0.48, log-rank P=0.0000836)
+      and PFS ( Figure 2F ; HR =0.629, log-rank P= 0.0111) based on the predictive analysis of the TCGA-UCEC dataset.
+    figure_or_table: Figure 2E
+- claim_id: PMC9945585.c07
+  subject:
+    kind: measured_outcome
+    label: progression-free survival of UCEC patients
+  predicate: differs_between
+  object:
+    kind: other
+    label: CXCL9-high UCEC
+    description: TCGA UCEC tumours above the median CXCL9 expression cut-off
+  direction: increase
+  context_id: ctx_tcga
+  comparison:
+    type: survival
+    comparator:
+      label: CXCL9-low UCEC
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e05
+  reported_stats:
+    p_value: 0.0111
+  magnitude: HR = 0.629
+  rests_on: both
+  locator:
+    section: Results
+    quote: Compared with the CXCL9low subgroup, CXCL9high indicates a better OS ( Figure 2E ; HR = 0.48, log-rank P=0.0000836)
+      and PFS ( Figure 2F ; HR =0.629, log-rank P= 0.0111) based on the predictive analysis of the TCGA-UCEC dataset.
+    figure_or_table: Figure 2F
+- claim_id: PMC9945585.c08
+  subject:
+    kind: measured_outcome
+    label: overall survival of UCEC patients
+  predicate: differs_between
+  object:
+    kind: other
+    label: CXCL9-high UCEC
+    description: TCGA UCEC tumours above the median CXCL9 expression cut-off
+  direction: increase
+  context_id: ctx_tcga
+  comparison:
+    type: survival
+    comparator:
+      label: CXCL9-low UCEC
+    adjusted_for:
+    - kind: other
+      label: patient age group
+      description: patient age at or below 60 years versus above 60 years
+    - kind: other
+      label: clinical stage
+      description: FIGO stage I and II versus stage III and IV
+    - kind: other
+      label: histological subtype
+      description: endometrioid versus serous versus mixed histology
+    - kind: other
+      label: histologic grade
+      description: grade G1 and G2 versus grade G3
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e06
+  reported_stats:
+    p_value: 0.003
+    ci:
+      low: 0.206
+      high: 0.718
+      level: 95
+  magnitude: HR = 0.385
+  notes: Multivariable Cox model also adjusted for tumour invasion and residual tumour; the unadjusted hazard ratio was 0.546.
+  rests_on: both
+  locator:
+    section: Results
+    quote: In the multi-cox analysis, CXCL9 expression, age, and the clinical stage could be independent prognostic factors
+      for the OS of UCEC patients ( Table 2 , all P<0.05).
+    figure_or_table: Table 2
+- claim_id: PMC9945585.c09
+  subject:
+    kind: measured_outcome
+    label: ESTIMATE immune score
+  predicate: differs_between
+  object:
+    kind: other
+    label: CXCL9-high UCEC
+    description: TCGA UCEC tumours above the median CXCL9 expression cut-off
+  direction: increase
+  context_id: ctx_tcga
+  comparison:
+    type: two_group
+    comparator:
+      label: CXCL9-low UCEC
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e07
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  notes: Stromal and combined ESTIMATE scores differed in the same direction; the text does not state the direction, which
+    is read from Figure 3B.
+  rests_on: both
+  locator:
+    section: Results
+    quote: The ESTIMATE suggested that the enrichment of stromal score, immune score, and ESTIMATE score were dramatically
+      different in the UCEC with CXCL9high compared to the CXCL9low ( Figure 3B , all P<0.001).
+    figure_or_table: Figure 3B
+- claim_id: PMC9945585.c10
+  subject:
+    kind: rna
+    label: CXCL9
+    id: ENSG00000138755
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: tumor purity
+  direction: decrease
+  context_id: ctx_tcga
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e07
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: r = -0.212
+  rests_on: both
+  locator:
+    section: Results
+    quote: In Figure 3C , the TIMER demonstrated that CXCL9 expression level was negatively related to tumor purity (P <0.001,
+      r=-0.212) but positively associated with B cells (P<0.001, r=0.527), CD8+ T cells (P<0.001, r=0.435), CD4+ T cells (P<0.001,
+      r=0.42), macrophages (P<0.001, r=0.211), neutrophil (P<0.001, r=0.433), and DC (P<0.001, r=0.57).
+    figure_or_table: Figure 3C
+- claim_id: PMC9945585.c11
+  subject:
+    kind: measured_outcome
+    label: CD8-positive T cell infiltration
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: CXCL9
+    id: ENSG00000138755
+  direction: increase
+  context_id: ctx_tcga
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e07
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: r = 0.435
+  notes: TIMER deconvolution of bulk TCGA-UCEC expression data.
+  rests_on: both
+  locator:
+    section: Results
+    quote: In Figure 3C , the TIMER demonstrated that CXCL9 expression level was negatively related to tumor purity (P <0.001,
+      r=-0.212) but positively associated with B cells (P<0.001, r=0.527), CD8+ T cells (P<0.001, r=0.435), CD4+ T cells (P<0.001,
+      r=0.42), macrophages (P<0.001, r=0.211), neutrophil (P<0.001, r=0.433), and DC (P<0.001, r=0.57).
+    figure_or_table: Figure 3C
+- claim_id: PMC9945585.c12
+  subject:
+    kind: rna
+    label: CXCL9
+    id: ENSG00000138755
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: natural killer cell abundance
+  direction: increase
+  context_id: ctx_tcga
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e07
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: r = 0.49
+  notes: TISIDB estimate of natural killer cell abundance; natural killer T cell abundance gave r = 0.51.
+  rests_on: both
+  locator:
+    section: Results
+    quote: As shown in Figure 3D , the TISIDB asserted that CXCL9 expression was positively related to the abundance of Act
+      B (activated B cells; r = 0.57, P < 0.001), Act CD4 (activated CD4 T cells; r = 0.63, P< 0.001), Act CD8 (activated
+      CD8 T cells; r = 0.72, P< 0.001), Act DC (activated dendritic cells; r = 0.442, P < 0.001), NK (natural killer cells;
+      r = 0.49, P< 0.001), NKT (natural killer T cells; r = 0.51, P< 0.001), and Th1 (activated dendritic cells; r = 0.61,
+      P< 0.001) in UCEC.
+    figure_or_table: Figure 3D
+- claim_id: PMC9945585.c13
+  subject:
+    kind: rna
+    label: CXCL9
+    id: ENSG00000138755
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: mast cell abundance
+  direction: 'null'
+  context_id: ctx_tcga
+  comparison:
+    type: continuous
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e07
+  notes: ssGSEA; eosinophils were likewise not correlated. No statistics are given in the text for these two cell types.
+  rests_on: figure
+  locator:
+    section: Results
+    quote: The expression of CXCL9 was positively correlated with T cells, B cells, NK cells, DC cells, macrophages, etc.,
+      but not mast cells and eosinophils ( Figure 3A ).
+    figure_or_table: Figure 3A
+- claim_id: PMC9945585.c14
+  subject:
+    kind: gene_set
+    label: CXCL9-high UCEC expression ranking
+    defined_as: genes ranked by differential expression between CXCL9-high and CXCL9-low TCGA UCEC tumours
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: natural killer cell mediated cytotoxicity
+    id: GO:0042267
+  direction: increase
+  context_id: ctx_tcga
+  comparison:
+    type: two_group
+    comparator:
+      label: CXCL9-low UCEC
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e08
+  reported_stats:
+    p_value: 0.0
+  magnitude: NES = 2.59
+  notes: KEGG gene set in GSEA of CXCL9-high versus CXCL9-low tumours; the authors report P=0.
+  rests_on: both
+  locator:
+    section: Results
+    quote: The GSEA analysis of KEGG pathways pointed out that UCEC patients with CXCL9high were significantly correlated
+      with the antigen processing and presentation (NES=2.38, P=0), chemokine signaling pathway (NES=2.47, P=0), cytokine-cytokine
+      receptor interaction (NES=2.37, P=0), NK cell-mediated cytotoxicity (NES=2.59, P=0), and T cell receptor signaling pathway
+      (NES=2.29, P=0), which are widely known to augment the anti-tumor immunity.
+    figure_or_table: Figure 3F
+- claim_id: PMC9945585.c15
+  subject:
+    kind: gene_set
+    label: CXCL9-high UCEC expression ranking
+    defined_as: genes ranked by differential expression between CXCL9-high and CXCL9-low TCGA UCEC tumours
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: natural killer cell activation
+    id: GO:0030101
+  direction: increase
+  context_id: ctx_tcga
+  comparison:
+    type: two_group
+    comparator:
+      label: CXCL9-low UCEC
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e08
+  reported_stats:
+    p_value: 0.0
+  magnitude: NES = 2.61
+  rests_on: both
+  locator:
+    section: Results
+    quote: 'As presented in Figure 3F , the GSEA enrichment analysis of the GO: BP items showed that UCEC patients with CXCL9high
+      mainly were enrolled in the lymphocyte activation involved in immune response (NES=2.58, P =0), lymphocyte-mediated
+      immunity (NES=2.56, P =0), NK cell activation (NES=2.61, P=0), NK cell-mediated immunity (NES=2.52, P =0), and regulation
+      of T cell activation (NES=2.57, P =0).'
+    figure_or_table: Figure 3F
+- claim_id: PMC9945585.c16
+  subject:
+    kind: rna
+    label: CXCL9
+    id: ENSG00000138755
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  direction: increase
+  context_id: ctx_tcga
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e09
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  magnitude: Spearman r = 0.73
+  notes: Bulk-tumour co-expression in TCGA-UCEC. NKG7 is one of nine cytotoxicity molecules tested in Figure 4G; the paper
+    reports no experiment on NKG7 function.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Additionally, the cytotoxicity molecules, including SLAMF7, JCHAIN, NKG7, GBP5, LYZ, GZMA, GZMB, TNF3F9, and IFNG,
+      were positively related to the expression of CXCL9 mRNA expression ( Figure 4G ;
+    figure_or_table: Figure 4G
+- claim_id: PMC9945585.c17
+  subject:
+    kind: rna
+    label: CXCL9
+    id: ENSG00000138755
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: IFNG
+    id: ENSG00000111537
+  direction: increase
+  context_id: ctx_tcga
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e09
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  magnitude: Spearman r = 0.83
+  rests_on: both
+  locator:
+    section: Results
+    quote: Additionally, the cytotoxicity molecules, including SLAMF7, JCHAIN, NKG7, GBP5, LYZ, GZMA, GZMB, TNF3F9, and IFNG,
+      were positively related to the expression of CXCL9 mRNA expression ( Figure 4G ;
+    figure_or_table: Figure 4G
+- claim_id: PMC9945585.c18
+  subject:
+    kind: rna
+    label: CXCL9
+    id: ENSG00000138755
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: TIGIT
+    id: ENSG00000181847
+  direction: increase
+  context_id: ctx_tcga
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e09
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: Spearman r = 0.873
+  rests_on: both
+  locator:
+    section: Results
+    quote: Furthermore, several immunosuppressive-related genes, including CD274(PD-L1), CTLA4, HAVCR2, LAG3, PDCD1, PDCD1LG2,
+      and TIGIT, were positively associated with CXCL9 expression ( Figure 4H ;
+    figure_or_table: Figure 4H
+- claim_id: PMC9945585.c19
+  subject:
+    kind: rna
+    label: CXCL9
+    id: ENSG00000138755
+  predicate: not_associated_with
+  object:
+    kind: rna
+    label: SIGLEC15
+    id: ENSG00000197046
+  direction: 'null'
+  context_id: ctx_tcga
+  comparison:
+    type: continuous
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e09
+  notes: The text states SIGLEC15 was the one immunosuppressive gene not correlated with CXCL9; no coefficient is given for
+    it.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Furthermore, several immunosuppressive-related genes, including CD274(PD-L1), CTLA4, HAVCR2, LAG3, PDCD1, PDCD1LG2,
+      and TIGIT, were positively associated with CXCL9 expression ( Figure 4H ;
+    figure_or_table: Figure 4H
+- claim_id: PMC9945585.c20
+  subject:
+    kind: rna
+    label: CXCL9
+    id: ENSG00000138755
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: tumor mutational burden score
+  direction: increase
+  context_id: ctx_tcga
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e09
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  magnitude: r = 0.43
+  rests_on: both
+  locator:
+    section: Results
+    quote: Lastly, it implied that CXCL9 expression was positively correlated with the TMB score in UCEC ( Figure 4J ; r=0.43,
+      P<0.0001).
+    figure_or_table: Figure 4J
+- claim_id: PMC9945585.c21
+  subject:
+    kind: measured_outcome
+    label: overall survival of UCEC patients
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD8-high UCEC
+    description: TCGA UCEC tumours with high CD8-positive T cell abundance in the TIMER deconvolution
+  direction: increase
+  context_id: ctx_tcga
+  comparison:
+    type: survival
+    comparator:
+      label: CD8-low UCEC
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e10
+  reported_stats:
+    p_value: 0.022
+  notes: B cell abundance gave P=0.019 in the same analysis.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Then, the OS analysis of TIMER suggested that high immune cell abundance, especially B cell (P=0.019) and CD8+
+      T cell (P=0.022), indicates a beneficial clinical outcome ( Figure 4I ).
+    figure_or_table: Figure 4I
+- claim_id: PMC9945585.c22
+  subject:
+    kind: protein
+    label: CXCL9
+    id: ENSG00000138755
+  predicate: differs_between
+  object:
+    kind: disease
+    label: uterine corpus endometrial carcinoma
+    id: MONDO:0000553
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: control endometrial tissue
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e11
+  notes: Immunohistochemistry; the text gives no test statistic for this comparison.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Firstly, the protein expression of CXCL9 in tumor tissue was upregulated, compared with control tissue ( Figures
+      5A, B ) by IHC assay.
+    figure_or_table: Figure 5A, Figure 5B
+- claim_id: PMC9945585.c23
+  subject:
+    kind: measured_outcome
+    label: overall survival of UCEC patients
+  predicate: differs_between
+  object:
+    kind: other
+    label: CXCL9-high UCEC
+    description: validation-cohort UCEC tumours with an interstitial CXCL9 immunohistochemistry score of 4 to 12
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: survival
+    comparator:
+      label: CXCL9-low UCEC
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e12
+  reported_stats:
+    p_value: 0.0023
+  notes: Cumulative survival in the validation cohort, split on the interstitial CXCL9 immunohistochemistry score.
+  rests_on: both
+  locator:
+    section: Results
+    quote: It suggested that UCEC patients with high CXCL9 abundance in tumor interstitial tissue featured a significantly
+      better cumulative survival within the validation cohort ( Figure 5C , P=0.0023).
+    figure_or_table: Figure 5C
+- claim_id: PMC9945585.c24
+  subject:
+    kind: measured_outcome
+    label: overall survival of UCEC patients
+  predicate: differs_between
+  object:
+    kind: other
+    label: CXCL9-high UCEC
+    description: validation-cohort UCEC tumours with an interstitial CXCL9 immunohistochemistry score of 4 to 12
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: survival
+    comparator:
+      label: CXCL9-low UCEC
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e12
+  reported_stats:
+    p_value: 0.012
+    ci:
+      low: 0.062
+      high: 0.705
+      level: 95
+  magnitude: HR = 0.208
+  notes: Univariate Cox analysis of interstitial CXCL9 in the validation cohort; the multivariable model gave HR = 0.454 with
+    P = 0.0221.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Furthermore, based on the uni-cox and multi-cox regression analyses, interstitial CXCL9 expression was strongly
+      associated with UCEC patients
+    figure_or_table: Figure 5D
+- claim_id: PMC9945585.c25
+  subject:
+    kind: measured_outcome
+    label: CD56-positive natural killer cell infiltration
+  predicate: differs_between
+  object:
+    kind: other
+    label: CXCL9-high UCEC
+    description: validation-cohort UCEC tumours with an interstitial CXCL9 immunohistochemistry score of 4 to 12
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: CXCL9-low UCEC
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e13
+  notes: Immunohistochemistry in the validation cohort; CD8-positive and CD4-positive T cell infiltration were likewise higher.
+    No numeric test statistic is given in the text.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Thus, the expression of PD-L1, CD8A, CD4, and CD56, but not CD20, was higher in the CXCL9high group than in the
+      CXCL9low group ( Figure 6B ).
+    figure_or_table: Figure 6B
+- claim_id: PMC9945585.c26
+  subject:
+    kind: measured_outcome
+    label: CD20-positive B cell infiltration
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: CXCL9-high UCEC
+    description: validation-cohort UCEC tumours with an interstitial CXCL9 immunohistochemistry score of 4 to 12
+  direction: 'null'
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: CXCL9-low UCEC
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e13
+  rests_on: both
+  locator:
+    section: Results
+    quote: As presented in Figure 6A , tumors with significant infiltration of CXCL9+ cells showed significant intertumoral
+      CD8+ T cells, CD4+ T cells, and CD56+ NK cells, which were related to antitumor immunity but not CD20+ B cells.
+    figure_or_table: Figure 6A, Figure 6B
+- claim_id: PMC9945585.c27
+  subject:
+    kind: measured_outcome
+    label: CD56-positive cell abundance
+  predicate: positively_associated_with
+  object:
+    kind: protein
+    label: CXCL9
+    id: ENSG00000138755
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC9945585.e13
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  magnitude: r = 0.46
+  notes: Correlation of immunohistochemistry scores in the validation cohort.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Within the validation cohort, it suggested that CXCL9 expression was positively associated with PD-L1, CD4, CD8A
+      and CD56
+    figure_or_table: Figure 6F

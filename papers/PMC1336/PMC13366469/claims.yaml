@@ -277,6 +277,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: c_wt_fed
   claim_type: qualitative_result

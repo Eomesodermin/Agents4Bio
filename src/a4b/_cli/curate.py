@@ -155,16 +155,28 @@ def _run_fetch_figures(args: argparse.Namespace) -> int:
 def _add_submit(sub: argparse._SubParsersAction) -> argparse.ArgumentParser:
     p_sub = sub.add_parser(
         "submit",
-        help="Validate a paper entry, push the branch, and idempotently create or update its GitHub pull request",
+        help="Validate a paper entry (or batch entries), push the branch, and idempotently create or update its GitHub pull request",
     )
     p_sub.add_argument(
         "target",
-        nargs="?",
-        default=None,
-        help="Paper folder (papers/<shard>/PMC<id>) or PMCID; auto-detects a single changed paper in git status if omitted",
+        nargs="*",
+        default=[],
+        help="Paper folder (papers/<shard>/PMC<id>) or PMCID; auto-detects changed paper(s) if omitted",
     )
     p_sub.add_argument("--paper", default=None, help="Paper folder (papers/<shard>/PMC<id>) or PMCID")
     p_sub.add_argument("--papers-root", default="papers", help="Folder holding paper entries (used when a PMCID is given)")
+    p_sub.add_argument(
+        "--batch",
+        action="store_true",
+        help="Submit changed papers/<shard>/PMC<id>/ folders against origin/<base> onto one batch PR (currently 1 folder; up to 25 once enabled)",
+    )
+    p_sub.add_argument(
+        "--split-failing",
+        type=int,
+        default=None,
+        metavar="PR_NUMBER",
+        help="Create a clean split branch and PR with only the passing papers from batch PR #PR_NUMBER",
+    )
     p_sub.add_argument("--agent", default=None, help="Agent identifier (defaults to paper.yaml provenance.agent)")
     p_sub.add_argument("--model", default=None, help="Model identifier (defaults to paper.yaml provenance.model)")
     p_sub.add_argument("--base", default="main", help="Target base branch (default: main)")
@@ -191,26 +203,68 @@ def _add_submit(sub: argparse._SubParsersAction) -> argparse.ArgumentParser:
 
 
 def _run_submit(args: argparse.Namespace) -> int:
-    from a4b.submit import SubmitError, submit_pr
+    from a4b.submit import SubmitError, split_failing_pr, submit_batch, submit_pr
 
     try:
-        result = submit_pr(
-            args.target,
-            paper=args.paper,
-            papers_root=args.papers_root,
-            agent=args.agent,
-            model=args.model,
-            base=args.base,
-            title=args.title,
-            draft=args.draft,
-            ready=args.ready,
-            skip_check=args.skip_check,
-            text_file=args.text,
-            verify_licence=args.verify_licence,
-            no_update_branch=args.no_update_branch,
-            dry_run=args.dry_run,
-            repo=args.repo,
-        )
+        if args.split_failing is not None:
+            if args.target or args.paper is not None or args.batch:
+                raise SubmitError(
+                    "--split-failing cannot be combined with positional targets, --paper, or --batch"
+                )
+            result = split_failing_pr(
+                args.split_failing,
+                agent=args.agent,
+                model=args.model,
+                base=None if args.base == "main" else args.base,
+                title=args.title,
+                draft=args.draft,
+                ready=args.ready,
+                no_update_branch=args.no_update_branch,
+                dry_run=args.dry_run,
+                repo=args.repo,
+            )
+        elif args.batch:
+            if args.paper is not None:
+                raise SubmitError(
+                    "cannot combine --paper with --batch; pass positional targets or omit to auto-detect"
+                )
+            result = submit_batch(
+                args.target or None,
+                papers_root=args.papers_root,
+                agent=args.agent,
+                model=args.model,
+                base=args.base,
+                title=args.title,
+                draft=args.draft,
+                ready=args.ready,
+                skip_check=args.skip_check,
+                text_file=args.text,
+                verify_licence=args.verify_licence,
+                no_update_branch=args.no_update_branch,
+                dry_run=args.dry_run,
+                repo=args.repo,
+            )
+        else:
+            if len(args.target) > 1:
+                raise SubmitError("pass a single paper target unless --batch is specified")
+            single_target = args.target[0] if args.target else None
+            result = submit_pr(
+                single_target,
+                paper=args.paper,
+                papers_root=args.papers_root,
+                agent=args.agent,
+                model=args.model,
+                base=args.base,
+                title=args.title,
+                draft=args.draft,
+                ready=args.ready,
+                skip_check=args.skip_check,
+                text_file=args.text,
+                verify_licence=args.verify_licence,
+                no_update_branch=args.no_update_branch,
+                dry_run=args.dry_run,
+                repo=args.repo,
+            )
     except SubmitError as exc:
         print(f"submit failed: {exc}", file=sys.stderr)
         return exc.exit_code
