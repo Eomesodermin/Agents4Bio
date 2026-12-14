@@ -1,0 +1,167 @@
+schema_version: "0.4"
+paper_id: PMC13768478
+models: []
+contexts:
+- context_id: ctx_trial
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_in_vivo
+  strain_or_population: adults aged 19 to 75 years with two or more upper respiratory infections in the past 12 months, 91.7 per cent female, mean age 61.4 years
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0024355
+    label: history of recurrent upper respiratory tract infection
+experiments:
+- experiment_id: PMC13768478.e01
+  locator: Table 2
+  assay: UNRESOLVED:lactate dehydrogenase release cytotoxicity assay
+  design: randomised_controlled_trial
+  context_id: ctx_trial
+  reported_n: 101
+  reported_unit: patient
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: SH003 standardized herbal extract
+      description: tablets of a 1:1:1 30 per cent ethanol extract of Astragalus membranaceus, Angelica gigas and Trichosanthes kirilowii, against a maltodextrin placebo
+    dose:
+      value: 2
+      unit: g per day
+    time:
+      value: 8
+      unit: weeks
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13768478.e02
+  locator: Table 3, Table 4
+  assay: UNRESOLVED:lactate dehydrogenase release cytotoxicity assay
+  design: randomised_controlled_trial
+  context_id: ctx_trial
+  reported_n: 120
+  reported_unit: patient
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: SH003 standardized herbal extract
+      description: tablets of a 1:1:1 30 per cent ethanol extract of Astragalus membranaceus, Angelica gigas and Trichosanthes kirilowii, against a maltodextrin placebo
+    dose:
+      value: 2
+      unit: g per day
+    time:
+      value: 8
+      unit: weeks
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13768478.e03
+  locator: Table 5
+  assay: UNRESOLVED:serum cytokine immunoassay
+  design: randomised_controlled_trial
+  context_id: ctx_trial
+  reported_n: 101
+  reported_unit: patient
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: SH003 standardized herbal extract
+      description: tablets of a 1:1:1 30 per cent ethanol extract of Astragalus membranaceus, Angelica gigas and Trichosanthes kirilowii, against a maltodextrin placebo
+    dose:
+      value: 2
+      unit: g per day
+    time:
+      value: 8
+      unit: weeks
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13768478.e04
+  locator: Table 6
+  assay: UNRESOLVED:Wisconsin Upper Respiratory Symptom Survey questionnaire
+  design: randomised_controlled_trial
+  context_id: ctx_trial
+  reported_n: 101
+  reported_unit: patient
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: SH003 standardized herbal extract
+      description: tablets of a 1:1:1 30 per cent ethanol extract of Astragalus membranaceus, Angelica gigas and Trichosanthes kirilowii, against a maltodextrin placebo
+    dose:
+      value: 2
+      unit: g per day
+    time:
+      value: 8
+      unit: weeks
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13768478.e05
+  locator: Table 7
+  assay: UNRESOLVED:clinical laboratory inflammatory marker and stress questionnaire panel
+  design: randomised_controlled_trial
+  context_id: ctx_trial
+  reported_n: 101
+  reported_unit: patient
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: SH003 standardized herbal extract
+      description: tablets of a 1:1:1 30 per cent ethanol extract of Astragalus membranaceus, Angelica gigas and Trichosanthes kirilowii, against a maltodextrin placebo
+    dose:
+      value: 2
+      unit: g per day
+    time:
+      value: 8
+      unit: weeks
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13768478.e06
+  locator: Results, Safety Evaluation
+  assay: UNRESOLVED:adverse event reporting and clinical laboratory safety panel
+  design: randomised_controlled_trial
+  context_id: ctx_trial
+  reported_n: 120
+  reported_unit: patient
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: SH003 standardized herbal extract
+      description: tablets of a 1:1:1 30 per cent ethanol extract of Astragalus membranaceus, Angelica gigas and Trichosanthes kirilowii, against a maltodextrin placebo
+    dose:
+      value: 2
+      unit: g per day
+    time:
+      value: 8
+      unit: weeks
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
