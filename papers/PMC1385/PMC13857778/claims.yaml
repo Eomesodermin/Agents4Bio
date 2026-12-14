@@ -599,6 +599,7 @@ claims:
   object:
     kind: protein
     label: ACC
+    id: FPLX:ACC
     form:
       modifications:
       - type: phosphorylation
@@ -1245,6 +1246,7 @@ claims:
   object:
     kind: protein
     label: ACC
+    id: FPLX:ACC
     form:
       modifications:
       - type: phosphorylation

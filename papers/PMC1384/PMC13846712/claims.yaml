@@ -776,6 +776,7 @@ claims:
   subject:
     kind: measured_outcome
     label: age
+    id: EFO:0000246
   predicate: positively_associated_with
   object:
     kind: rna

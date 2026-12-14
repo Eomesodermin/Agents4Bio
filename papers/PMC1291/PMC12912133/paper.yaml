@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC12912133"
+kind: "research"
+pmid: "41710281"
+pmcid: "PMC12912133"
+doi: "10.2147/ITT.S533342"
+title: "Enhancing NK Cell Activity in Colorectal Cancer with an Fc-Optimized Antibody Targeting CD276 (B7-H3)"
+year: 2026
+journal: "ImmunoTargets and Therapy"
+access_status: "open_access_reuse"  # draft; verify with a4b check-paper --verify-licence
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

@@ -1,0 +1,520 @@
+schema_version: '0.4'
+paper_id: PMC13167445
+claims:
+- claim_id: PMC13167445.c01
+  subject:
+    kind: measured_outcome
+    label: neutrophil-to-lymphocyte ratio
+    id: EFO:0008447
+  predicate: differs_between
+  object:
+    kind: other
+    label: low NK cell activity group
+    description: health-screening participants whose whole-blood NK cell activity was below 250 pg/mL of IFN-gamma, n = 2452
+  direction: increase
+  context_id: ctx_screen
+  comparison:
+    type: two_group
+    comparator:
+      label: participants with NK cell activity of at least 250 pg/mL
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13167445.e01
+  notes: Mean NLR was 2.45 in the low-activity group against 1.75 in the non-low group; the univariable screening used Welch's t-tests with FDR-adjusted q-values.
+  rests_on: both
+  locator:
+    section: Discussion
+    figure_or_table: Figure 1, Table 1
+    quote: Individuals with lower NKA exhibited higher white blood cell (WBC), neutrophil, and platelet counts, as well as elevated NLR and PLR, whereas lymphocyte counts were lower.
+- claim_id: PMC13167445.c02
+  subject:
+    kind: measured_outcome
+    label: platelet-to-lymphocyte ratio
+    id: EFO:0008446
+  predicate: differs_between
+  object:
+    kind: other
+    label: low NK cell activity group
+    description: health-screening participants whose whole-blood NK cell activity was below 250 pg/mL of IFN-gamma, n = 2452
+  direction: increase
+  context_id: ctx_screen
+  comparison:
+    type: two_group
+    comparator:
+      label: participants with NK cell activity of at least 250 pg/mL
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13167445.e01
+  notes: Mean PLR was 10.25 in the low-activity group against 7.65 in the non-low group.
+  rests_on: both
+  locator:
+    section: Discussion
+    figure_or_table: Table 1
+    quote: Individuals with lower NKA exhibited higher white blood cell (WBC), neutrophil, and platelet counts, as well as elevated NLR and PLR, whereas lymphocyte counts were lower.
+- claim_id: PMC13167445.c03
+  subject:
+    kind: measured_outcome
+    label: platelet count
+    id: EFO:0004309
+  predicate: differs_between
+  object:
+    kind: other
+    label: low NK cell activity group
+    description: health-screening participants whose whole-blood NK cell activity was below 250 pg/mL of IFN-gamma, n = 2452
+  direction: increase
+  context_id: ctx_screen
+  comparison:
+    type: two_group
+    comparator:
+      label: participants with NK cell activity of at least 250 pg/mL
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13167445.e01
+  notes: Mean platelet count was about 270 against 249 thousand per microlitre; white blood cell and neutrophil counts were likewise higher in the low-activity group.
+  rests_on: both
+  locator:
+    section: Discussion
+    figure_or_table: Table 1
+    quote: Individuals with lower NKA exhibited higher white blood cell (WBC), neutrophil, and platelet counts, as well as elevated NLR and PLR, whereas lymphocyte counts were lower.
+- claim_id: PMC13167445.c04
+  subject:
+    kind: measured_outcome
+    label: lymphocyte count
+    id: EFO:0004587
+  predicate: differs_between
+  object:
+    kind: other
+    label: low NK cell activity group
+    description: health-screening participants whose whole-blood NK cell activity was below 250 pg/mL of IFN-gamma, n = 2452
+  direction: decrease
+  context_id: ctx_screen
+  comparison:
+    type: two_group
+    comparator:
+      label: participants with NK cell activity of at least 250 pg/mL
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13167445.e01
+  notes: Mean lymphocyte count was 29.58 in the low-activity group against 34.57 in the non-low group, in the units reported in Table 1.
+  rests_on: both
+  locator:
+    section: Discussion
+    figure_or_table: Table 1
+    quote: Individuals with lower NKA exhibited higher white blood cell (WBC), neutrophil, and platelet counts, as well as elevated NLR and PLR, whereas lymphocyte counts were lower.
+- claim_id: PMC13167445.c05
+  subject:
+    kind: measured_outcome
+    label: monocyte count
+    id: EFO:0005091
+  predicate: differs_between
+  object:
+    kind: other
+    label: low NK cell activity group
+    description: health-screening participants whose whole-blood NK cell activity was below 250 pg/mL of IFN-gamma, n = 2452
+  direction: decrease
+  context_id: ctx_screen
+  comparison:
+    type: two_group
+    comparator:
+      label: participants with NK cell activity of at least 250 pg/mL
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13167445.e01
+  notes: Monocyte count was among the 46 checkup variables flagged as significant in the univariable screening, and Table 1 gives a mean of 6.61 in the low-activity group against 7.23 in the non-low group.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1, Table 1
+    quote: 'Among these 54 variables, 46 were statistically significant: demographics (age, sex), vital (RHR, SBP, DBP), body composition (fat percentage, height, muscle mass, muscle percentage, weight, WHR, fat mass), hematologic indicators (basophil count, eosinophil count, Hct, Hgb, lymphocyte count, MCHC, monocyte count, neutrophil count, NLR, PLR, PLT, RBC, RDW, WBC), metabolic and biochemical indicators (albumin, ALP, calcium, Cl, LDL-c, phosphorus, total cholesterol, triglyceride), immunological and inflammatory markers (CRP, ESR, RF, VDRL), tumor markers (CA 19-9, CEA), urine analysis (urine PH, urine protein, urine specific gravity), and medication (antidiabetic medication).'
+- claim_id: PMC13167445.c06
+  subject:
+    kind: exposure
+    label: cigarette smoking
+  predicate: differs_between
+  object:
+    kind: other
+    label: low NK cell activity group
+    description: health-screening participants whose whole-blood NK cell activity was below 250 pg/mL of IFN-gamma, n = 2452
+  direction: increase
+  context_id: ctx_screen
+  comparison:
+    type: two_group
+    comparator:
+      label: participants with NK cell activity of at least 250 pg/mL
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13167445.e02
+  notes: Smoking status was one of 14 questionnaire items significantly associated with the binary activity status across all three thresholds; 18.6 per cent of the low-activity group smoked against 16.9 per cent of the non-low group. Smoking was not independently associated in the adjusted models, where it was itself a covariate.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2, Table 1
+    quote: 'Among these 32 variables, 14 were statistically significant across all scenarios: medical history (asthma, benign prostatic hyperplasia, family history of colorectal cancer, use of inhaled medications for asthma or chronic bronchitis), lifestyle (alcohol consumption, exercise, smoking status), and current symptom (dizziness, facial flushing, heat intolerance, myalgia, nocturia, postnasal drip, weight loss).'
+- claim_id: PMC13167445.c07
+  subject:
+    kind: measured_outcome
+    label: resting heart rate
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: low NK cell activity status
+  direction: increase
+  context_id: ctx_screen
+  comparison:
+    type: continuous
+    adjusted_for:
+    - label: age
+    - label: sex
+    - label: body mass index
+    - label: drinking status
+    - label: smoking status
+    - label: antihypertensive medication
+    - label: antidiabetic medication
+    - label: lipid-lowering medication
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13167445.e03
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+    ci:
+      low: 1.017
+      high: 1.025
+      level: 95
+  magnitude: odds ratio 1.021 per beat per minute
+  notes: Resting heart rate was the vital sign that stayed associated with low activity status in the category-specific adjusted model; systolic and diastolic blood pressure did not.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: 'The multivariable logistic regression revealed various independent predictors of low NKA status: vital sign (particularly RHR), adiposity-related body-composition indicators (WHR), hematologic markers (RDW, PLT, RBC, Basophil count, NLR, WBC), metabolic and biochemical indicators (ALP, CI, total protein, creatinine, triglyceride, calcium), inflammatory markers (ESR, CRP), tumor marker (CEA), urine findings (urine protein and urine pH), medical history (family history of colorectal cancer, benign prostatic hyperplasia), lifestyle (exercise (2~4 times per week), exercise (4+ times per week)), and current symptom (weight loss, myalgia).'
+- claim_id: PMC13167445.c08
+  subject:
+    kind: measured_outcome
+    label: serum carcinoembryonic antigen
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: low NK cell activity status
+  direction: increase
+  context_id: ctx_screen
+  comparison:
+    type: continuous
+    adjusted_for:
+    - label: age
+    - label: sex
+    - label: body mass index
+    - label: drinking status
+    - label: smoking status
+    - label: antihypertensive medication
+    - label: antidiabetic medication
+    - label: lipid-lowering medication
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13167445.e03
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+    ci:
+      low: 1.072
+      high: 1.162
+      level: 95
+  magnitude: odds ratio 1.116 per ng/mL
+  notes: CEA was the only tumour marker that remained associated after adjustment; CA 19-9 reached p = 0.059.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: 'The multivariable logistic regression revealed various independent predictors of low NKA status: vital sign (particularly RHR), adiposity-related body-composition indicators (WHR), hematologic markers (RDW, PLT, RBC, Basophil count, NLR, WBC), metabolic and biochemical indicators (ALP, CI, total protein, creatinine, triglyceride, calcium), inflammatory markers (ESR, CRP), tumor marker (CEA), urine findings (urine protein and urine pH), medical history (family history of colorectal cancer, benign prostatic hyperplasia), lifestyle (exercise (2~4 times per week), exercise (4+ times per week)), and current symptom (weight loss, myalgia).'
+- claim_id: PMC13167445.c09
+  subject:
+    kind: measured_outcome
+    label: erythrocyte sedimentation rate
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: low NK cell activity status
+  direction: increase
+  context_id: ctx_screen
+  comparison:
+    type: continuous
+    adjusted_for:
+    - label: age
+    - label: sex
+    - label: body mass index
+    - label: drinking status
+    - label: smoking status
+    - label: antihypertensive medication
+    - label: antidiabetic medication
+    - label: lipid-lowering medication
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13167445.e03
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+    ci:
+      low: 1.016
+      high: 1.027
+      level: 95
+  magnitude: odds ratio 1.022 per unit
+  notes: C-reactive protein behaved the same way in the same adjusted model, with an odds ratio of 1.209 and a p value of 0.014.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: 'The multivariable logistic regression revealed various independent predictors of low NKA status: vital sign (particularly RHR), adiposity-related body-composition indicators (WHR), hematologic markers (RDW, PLT, RBC, Basophil count, NLR, WBC), metabolic and biochemical indicators (ALP, CI, total protein, creatinine, triglyceride, calcium), inflammatory markers (ESR, CRP), tumor marker (CEA), urine findings (urine protein and urine pH), medical history (family history of colorectal cancer, benign prostatic hyperplasia), lifestyle (exercise (2~4 times per week), exercise (4+ times per week)), and current symptom (weight loss, myalgia).'
+- claim_id: PMC13167445.c10
+  subject:
+    kind: measured_outcome
+    label: urine protein
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: low NK cell activity status
+  direction: increase
+  context_id: ctx_screen
+  comparison:
+    type: continuous
+    adjusted_for:
+    - label: age
+    - label: sex
+    - label: body mass index
+    - label: drinking status
+    - label: smoking status
+    - label: antihypertensive medication
+    - label: antidiabetic medication
+    - label: lipid-lowering medication
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13167445.e03
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+    ci:
+      low: 1.458
+      high: 1.966
+      level: 95
+  magnitude: odds ratio 1.693
+  notes: Urine pH went the other way in the same model, with an odds ratio of 0.901.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: 'The multivariable logistic regression revealed various independent predictors of low NKA status: vital sign (particularly RHR), adiposity-related body-composition indicators (WHR), hematologic markers (RDW, PLT, RBC, Basophil count, NLR, WBC), metabolic and biochemical indicators (ALP, CI, total protein, creatinine, triglyceride, calcium), inflammatory markers (ESR, CRP), tumor marker (CEA), urine findings (urine protein and urine pH), medical history (family history of colorectal cancer, benign prostatic hyperplasia), lifestyle (exercise (2~4 times per week), exercise (4+ times per week)), and current symptom (weight loss, myalgia).'
+- claim_id: PMC13167445.c11
+  subject:
+    kind: measured_outcome
+    label: exercise two to four times per week
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: low NK cell activity status
+  direction: decrease
+  context_id: ctx_screen
+  comparison:
+    type: continuous
+    adjusted_for:
+    - label: age
+    - label: sex
+    - label: body mass index
+    - label: drinking status
+    - label: smoking status
+    - label: antihypertensive medication
+    - label: antidiabetic medication
+    - label: lipid-lowering medication
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13167445.e03
+  reported_stats:
+    p_value: 0.002
+    ci:
+      low: 0.751
+      high: 0.938
+      level: 95
+  magnitude: odds ratio 0.84 against the reference exercise category
+  notes: Exercising more than four times a week carried a similar odds ratio of 0.816, while exercising two to four times a month did not differ from the reference.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: 'The multivariable logistic regression revealed various independent predictors of low NKA status: vital sign (particularly RHR), adiposity-related body-composition indicators (WHR), hematologic markers (RDW, PLT, RBC, Basophil count, NLR, WBC), metabolic and biochemical indicators (ALP, CI, total protein, creatinine, triglyceride, calcium), inflammatory markers (ESR, CRP), tumor marker (CEA), urine findings (urine protein and urine pH), medical history (family history of colorectal cancer, benign prostatic hyperplasia), lifestyle (exercise (2~4 times per week), exercise (4+ times per week)), and current symptom (weight loss, myalgia).'
+- claim_id: PMC13167445.c12
+  subject:
+    kind: measured_outcome
+    label: self-reported weight loss
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: low NK cell activity status
+  direction: increase
+  context_id: ctx_screen
+  comparison:
+    type: continuous
+    adjusted_for:
+    - label: age
+    - label: sex
+    - label: body mass index
+    - label: drinking status
+    - label: smoking status
+    - label: antihypertensive medication
+    - label: antidiabetic medication
+    - label: lipid-lowering medication
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13167445.e03
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+    ci:
+      low: 1.233
+      high: 1.979
+      level: 95
+  magnitude: odds ratio 1.562
+  notes: Myalgia was the other symptom that stayed associated after adjustment, with an odds ratio of 1.176; dizziness, nocturia, facial flushing, postnasal drip and heat intolerance did not.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: 'The multivariable logistic regression revealed various independent predictors of low NKA status: vital sign (particularly RHR), adiposity-related body-composition indicators (WHR), hematologic markers (RDW, PLT, RBC, Basophil count, NLR, WBC), metabolic and biochemical indicators (ALP, CI, total protein, creatinine, triglyceride, calcium), inflammatory markers (ESR, CRP), tumor marker (CEA), urine findings (urine protein and urine pH), medical history (family history of colorectal cancer, benign prostatic hyperplasia), lifestyle (exercise (2~4 times per week), exercise (4+ times per week)), and current symptom (weight loss, myalgia).'
+- claim_id: PMC13167445.c13
+  subject:
+    kind: measured_outcome
+    label: platelet-to-lymphocyte ratio
+    id: EFO:0008446
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: low NK cell activity status
+  direction: 'null'
+  context_id: ctx_screen
+  comparison:
+    type: continuous
+    adjusted_for:
+    - label: age
+    - label: sex
+    - label: body mass index
+    - label: drinking status
+    - label: smoking status
+    - label: antihypertensive medication
+    - label: antidiabetic medication
+    - label: lipid-lowering medication
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13167445.e03
+  reported_stats:
+    p_value: 0.35
+    ci:
+      low: 0.907
+      high: 1.035
+      level: 95
+  magnitude: odds ratio 0.969
+  notes: PLR was significant in the univariable screening but not in the adjusted hematologic model, where platelet count, red cell distribution width, red blood cell count, basophil count, NLR and white blood cell count were the independent terms.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: 'The multivariable logistic regression revealed various independent predictors of low NKA status: vital sign (particularly RHR), adiposity-related body-composition indicators (WHR), hematologic markers (RDW, PLT, RBC, Basophil count, NLR, WBC), metabolic and biochemical indicators (ALP, CI, total protein, creatinine, triglyceride, calcium), inflammatory markers (ESR, CRP), tumor marker (CEA), urine findings (urine protein and urine pH), medical history (family history of colorectal cancer, benign prostatic hyperplasia), lifestyle (exercise (2~4 times per week), exercise (4+ times per week)), and current symptom (weight loss, myalgia).'
+- claim_id: PMC13167445.c14
+  subject:
+    kind: measured_outcome
+    label: neutrophil count
+    id: EFO:0004833
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: model-attributed probability of low NK cell activity
+  direction: increase
+  context_id: ctx_screen
+  comparison:
+    type: continuous
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13167445.e05
+  notes: SHAP attribution of the best-performing TabPFN classifier ranked neutrophil count, PLR and platelet count as its three most influential inputs, with higher values pushing the prediction towards the low-activity class. Attribution is not a significance test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: Higher values of neutrophil count, PLR, and PLT were associated with increased SHAP values toward the positive class (i.e., low immune status), indicating that elevated levels of these hematologic indicators contributed to predicting lower immune activity (Class 1).
+- claim_id: PMC13167445.m01
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: TabPFN tabular prior-data fitted network on 60 checkup and questionnaire features
+  task:
+    label: binary classification of low NK cell activity below 250 pg/mL
+  comparison_outcome: standalone
+  metrics:
+  - name: AUROC
+    higher_is_better: true
+    method_value: 0.716
+  - name: PRAUC
+    higher_is_better: true
+    method_value: 0.458
+  - name: recall
+    higher_is_better: true
+    method_value: 0.676
+  - name: specificity
+    higher_is_better: true
+    method_value: 0.645
+  significance: not_tested
+  evaluation_split: cross_validation
+  split_notes: subject-wise 5-fold cross-validation with age-stratified folds on the same 11,007-record cohort, with no external validation
+  context_id: ctx_screen
+  backed_by:
+  - PMC13167445.e04
+  is_authors_own_method: false
+  notes: TabPFN gave the highest AUROC of the ten models the authors ran, with a standard deviation of 0.014; the other nine fell between 0.703 and 0.713, and the authors call the discrimination modest.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 3, Figure 3
+    quote: As presented in Table 3, TabPFN achieved the highest AUROC (0.716 (± 0.014)) with recall and specificity of 0.676 and 0.645, respectively.

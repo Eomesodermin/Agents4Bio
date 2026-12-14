@@ -24,6 +24,12 @@ import urllib.request
 import yaml
 
 from a4b import catalogue
+from a4b.concepts import (
+    CONCEPT_ID_RE,
+    has_forbidden_chars as _concept_has_forbidden_chars,
+    is_concept_blocklisted_or_short,
+    normalize_concept_label,
+)
 from a4b.desk_client import _gh_error_line
 from a4b.grounding import MAX_ANCHOR_WORDS, word_runs
 from a4b.map_sqlite import _load_leak_matcher, _runtime_forbidden_tokens
@@ -35,11 +41,27 @@ from a4b.paper_text import (
     fetch_open_access_text,
 )
 from a4b.registry import CURATED_SYNONYM_BLOCKLIST, Registry, find_repo_root, is_plant_taxon
-from a4b.submit import validate_paper_id, validate_repo
+
+
+def _validate_paper_id(value: Any) -> str:
+    from a4b.submit import validate_paper_id
+
+    return validate_paper_id(value)
+
+
+def _validate_repo(value: Any) -> str:
+    from a4b.submit import validate_repo
+
+    return validate_repo(value)
+
 
 USER_AGENT = catalogue.USER_AGENT
 GITHUB_API = "https://api.github.com"
+CROSSREF_API = "https://api.crossref.org"
+EUROPEPMC_API = "https://www.ebi.ac.uk/europepmc/webservices/rest"
+PUBMED_API = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 _ALLOWED_GITHUB_SCHEMES = ("https",)
+_ALLOWED_SOURCE_SCHEMES = ("https",)
 UPSTREAM_REPO = "Harlan144/Agents4Bio"
 PROPOSAL_LABEL = "term-proposal"
 REJECTED_LABELS = frozenset({"term-proposal:rejected", "wontfix"})
@@ -57,6 +79,7 @@ VALID_ACCESS_STATUSES = frozenset({OPEN_ACCESS_REUSE, FREE_TO_READ_NO_REUSE})
 PROPOSAL_TYPES = (
     "synonym_or_alias_for_existing_id",
     "new_ontology_term",
+    "new_concept_card",
     "species_gene_table",
     "map_inclusion_or_tier2_alias",
     "protein_family_or_group",
@@ -79,6 +102,7 @@ TARGET_KINDS = (
     "measured_outcome",
     "exposure",
     "complex",
+    "concept",
 )
 
 ID_KINDS = frozenset({
@@ -92,6 +116,7 @@ ID_KINDS = frozenset({
     "phenotype",
     "organism",
     "gene_set",
+    "concept",
 })
 
 REGISTRY_TYPE_BY_KIND: dict[str, str] = {
@@ -104,6 +129,7 @@ REGISTRY_TYPE_BY_KIND: dict[str, str] = {
     "cell_type": "cell_type",
     "phenotype": "phenotype",
     "assay": "assay",
+    "concept": "concept",
 }
 
 GENE_KINDS = frozenset({"gene", "rna", "protein"})
@@ -151,7 +177,8 @@ _PMCID_RE = re.compile(r"\b(PMC[0-9]{1,12})\b")
 _TOKEN_RE = re.compile(r"^[!-~]+$")
 _EXPLICIT_SECRET_RE = re.compile(
     r"(?:"
-    r"(?i:\bbearer\s+\S+|(?:gh[pousr]_|github_pat_|sk-|xox[baprs]-)[A-Za-z0-9_-]{6,})"
+    r"(?i:\bbearer\s+\S+|(?<![A-Za-z0-9])(?:gh[pousr]_|github_pat_|xox[baprs]-)[A-Za-z0-9_-]{6,})"
+    r"|(?<![A-Za-z0-9])sk-[A-Za-z0-9_-]{16,}"
     r"|\beyJ[A-Za-z0-9_-]{4,}\.eyJ[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]{4,}\b"
     r"|\b(?:AKIA|ASIA|AROA|AIDA|ANPA|ANVA|APKA)[A-Z0-9]{16}\b"
     r")"
@@ -203,6 +230,8 @@ class TermProposalItem:
     dedup_key: str = ""
     curie_key: str | None = None
     keys: tuple[str, ...] = field(default_factory=tuple)
+    short_definition: str | None = None
+    source: dict[str, Any] | None = None
 
 
 class _RefuseRedirect(urllib.request.HTTPRedirectHandler):
@@ -310,6 +339,12 @@ def validate_candidate_curie(
     cleaned = _clean_single_line(curie, "candidate_curie", required=False, max_len=200)
     if not cleaned or cleaned.upper() == "NONE":
         return None
+    if kind == "concept":
+        if CONCEPT_ID_RE.fullmatch(cleaned):
+            return cleaned
+        raise TermProposalError(
+            f"candidate_curie {cleaned!r} must match ^CONCEPT:[A-Z0-9][A-Z0-9_.-]{{1,39}}$ for kind 'concept'"
+        )
     if cleaned.startswith("WBbt:"):
         if kind != "anatomy" or not re.fullmatch(r"^WBbt:[0-9]{7}$", cleaned):
             raise TermProposalError(
@@ -683,6 +718,10 @@ def _infer_proposal_type(
     candidate_curie: str | None,
     reg: Registry,
 ) -> str:
+    if kind == "concept":
+        if candidate_curie and reg.get(candidate_curie) is not None:
+            return "synonym_or_alias_for_existing_id"
+        return "new_concept_card"
     if candidate_curie and candidate_curie.startswith("FPLX:"):
         return "protein_family_or_group"
     if kind in {"gene_set", "pathway_or_process", "cellular_component", "measured_outcome", "exposure", "complex"}:
@@ -692,6 +731,219 @@ def _infer_proposal_type(
     if candidate_curie and reg.get(candidate_curie) is not None:
         return "synonym_or_alias_for_existing_id"
     return "new_ontology_term"
+
+
+_DOI_SRC_RE = re.compile(r"^10\.[0-9]{4,9}/\S+$")
+_PMCID_SRC_RE = re.compile(r"^PMC[0-9]{1,12}$")
+_PMID_SRC_RE = re.compile(r"^[0-9]{1,12}$")
+_JATS_TAG_RE = re.compile(r"<[^>]+>")
+
+
+def _normalize_concept_source(
+    source: dict[str, Any] | None = None,
+    *,
+    source_id: str | None = None,
+    source_citation: str | None = None,
+    source_year: int | None = None,
+) -> dict[str, Any]:
+    if source is not None and not isinstance(source, dict):
+        raise TermProposalError("concept card source must be a mapping")
+    raw = dict(source or {})
+    ident = _clean_single_line(raw.get("identifier") or source_id, "source.identifier", required=True, max_len=200)
+    citation = _clean_single_line(raw.get("citation") or source_citation, "source.citation", required=True, max_len=600)
+    raw_year = raw.get("year") if "year" in raw else source_year
+    if isinstance(raw_year, bool) or not isinstance(raw_year, int):
+        try:
+            year = int(str(raw_year).strip())
+        except (TypeError, ValueError) as exc:
+            raise TermProposalError("source.year must be an integer between 1800 and 2100") from exc
+    else:
+        year = raw_year
+    if not (1800 <= year <= 2100):
+        raise TermProposalError(f"source.year {year} out of valid range [1800, 2100]")
+    assert ident is not None and citation is not None
+    raw_itype = raw.get("identifier_type")
+    if raw_itype is not None:
+        itype = str(raw_itype).strip().lower()
+    elif _PMCID_SRC_RE.fullmatch(ident):
+        itype = "pmcid"
+    elif _PMID_SRC_RE.fullmatch(ident):
+        itype = "pmid"
+    elif _DOI_SRC_RE.fullmatch(ident):
+        itype = "doi"
+    else:
+        raise TermProposalError(f"cannot infer source.identifier_type for {ident!r}; provide doi, pmcid, or pmid")
+    if itype == "doi" and not _DOI_SRC_RE.fullmatch(ident):
+        raise TermProposalError(f"invalid DOI in source.identifier: {ident!r}")
+    if itype == "pmcid" and not _PMCID_SRC_RE.fullmatch(ident):
+        raise TermProposalError(f"invalid PMCID in source.identifier: {ident!r}")
+    if itype == "pmid" and not _PMID_SRC_RE.fullmatch(ident):
+        raise TermProposalError(f"invalid PMID in source.identifier: {ident!r}")
+    return {"citation": citation, "identifier_type": itype, "identifier": ident, "year": year}
+
+
+def _http_get_public_json(url: str, *, timeout: int = REQUEST_TIMEOUT_SECONDS) -> Any:
+    parsed = urllib.parse.urlparse(url)
+    try:
+        _ = parsed.port
+    except ValueError as exc:
+        raise TermProposalError("invalid port in bibliographic API URL") from exc
+    if parsed.scheme not in _ALLOWED_SOURCE_SCHEMES or not parsed.netloc:
+        raise TermProposalError(f"refusing disallowed bibliographic API URL {url!r}")
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+    try:
+        with urllib.request.build_opener(_RefuseRedirect).open(req, timeout=timeout) as resp:
+            raw = resp.read(MAX_RESPONSE_BYTES + 1)
+    except urllib.error.HTTPError as exc:
+        raise TermProposalError(f"bibliographic API returned HTTP {exc.code} for {parsed.hostname}") from None
+    except (OSError, http.client.HTTPException) as exc:
+        raise TermProposalError(f"bibliographic API request failed: {type(exc).__name__}") from None
+    if len(raw) > MAX_RESPONSE_BYTES:
+        raise TermProposalError("bibliographic API response exceeded byte limit")
+    try:
+        return json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError) as exc:
+        raise TermProposalError("bibliographic API returned invalid JSON") from exc
+
+
+def verify_concept_source(
+    source: dict[str, Any],
+    *,
+    texts_to_scan: list[str] | None = None,
+    source_text: str | None = None,
+    fetch_full_text: bool = True,
+) -> dict[str, Any]:
+    """Verify a published concept source (DOI/PMCID/PMID), year match, and >=9-word originality."""
+    norm_src = _normalize_concept_source(source)
+    itype = norm_src["identifier_type"]
+    ident = norm_src["identifier"]
+    expected_year = norm_src["year"]
+
+    pub_year: int | None = None
+    abstract_text = ""
+    full_text: str | None = source_text if (source_text and source_text.strip()) else None
+
+    if itype == "doi":
+        url = f"{CROSSREF_API.rstrip('/')}/works/{urllib.parse.quote(ident, safe='')}"
+        payload = _http_get_public_json(url)
+        msg = payload.get("message") if isinstance(payload, dict) else None
+        if not isinstance(msg, dict):
+            raise TermProposalError(f"DOI {ident!r} not found in CrossRef", fatal=True)
+        work_type = str(msg.get("type") or "").lower()
+        subtype = str(msg.get("subtype") or "").lower()
+        if work_type == "posted-content" or subtype == "preprint":
+            raise TermProposalError(f"DOI {ident!r} is an unpublished preprint/posted-content; published source required", fatal=True)
+        for date_key in ("published-print", "published-online", "published", "issued"):
+            parts = (msg.get(date_key) or {}).get("date-parts") if isinstance(msg.get(date_key), dict) else None
+            if isinstance(parts, list) and parts and isinstance(parts[0], list) and parts[0]:
+                try:
+                    pub_year = int(parts[0][0])
+                    break
+                except (TypeError, ValueError):
+                    pass
+        raw_abs = msg.get("abstract")
+        if isinstance(raw_abs, str) and raw_abs.strip():
+            abstract_text = _JATS_TAG_RE.sub(" ", raw_abs).strip()
+        if full_text is None and fetch_full_text:
+            epmc_url = (
+                f"{EUROPEPMC_API.rstrip('/')}/search?"
+                + urllib.parse.urlencode({"query": f'DOI:"{ident}"', "format": "json", "resultType": "core"})
+            )
+            epmc_doc = _http_get_public_json(epmc_url)
+            results = (epmc_doc.get("resultList") or {}).get("result") if isinstance(epmc_doc, dict) else None
+            if isinstance(results, list) and results:
+                rec = results[0]
+                if not abstract_text and isinstance(rec.get("abstractText"), str):
+                    abstract_text = _JATS_TAG_RE.sub(" ", rec["abstractText"]).strip()
+                if str(rec.get("isOpenAccess") or "").upper() == "Y" and rec.get("pmcid"):
+                    try:
+                        full_text, _ = fetch_open_access_text(str(rec["pmcid"]), None)
+                    except PaperTextError:
+                        full_text = None
+    elif itype == "pmcid":
+        epmc_url = (
+            f"{EUROPEPMC_API.rstrip('/')}/search?"
+            + urllib.parse.urlencode({"query": f"PMCID:{ident}", "format": "json", "resultType": "core"})
+        )
+        epmc_doc = _http_get_public_json(epmc_url)
+        results = (epmc_doc.get("resultList") or {}).get("result") if isinstance(epmc_doc, dict) else None
+        if not isinstance(results, list) or not results:
+            raise TermProposalError(f"PMCID {ident!r} not found in Europe PMC", fatal=True)
+        rec = results[0]
+        if str(rec.get("source") or "").upper() == "PPR":
+            raise TermProposalError(f"PMCID {ident!r} is a preprint (SRC:PPR); published source required", fatal=True)
+        if rec.get("pubYear") is not None:
+            try:
+                pub_year = int(str(rec["pubYear"])[:4])
+            except ValueError:
+                pub_year = None
+        if isinstance(rec.get("abstractText"), str):
+            abstract_text = _JATS_TAG_RE.sub(" ", rec["abstractText"]).strip()
+        if full_text is None and fetch_full_text and str(rec.get("isOpenAccess") or "").upper() == "Y":
+            try:
+                full_text, _ = fetch_open_access_text(ident, None)
+            except PaperTextError:
+                full_text = None
+    else:  # pmid
+        pm_url = (
+            f"{PUBMED_API.rstrip('/')}/esummary.fcgi?"
+            + urllib.parse.urlencode({"db": "pubmed", "id": ident, "retmode": "json"})
+        )
+        pm_doc = _http_get_public_json(pm_url)
+        res_map = pm_doc.get("result") if isinstance(pm_doc, dict) else None
+        rec = res_map.get(ident) if isinstance(res_map, dict) else None
+        if not isinstance(rec, dict) or rec.get("error"):
+            raise TermProposalError(f"PMID {ident!r} not found in PubMed", fatal=True)
+        pub_types = [str(pt).lower() for pt in (rec.get("pubtype") or [])]
+        if any("preprint" in pt for pt in pub_types):
+            raise TermProposalError(f"PMID {ident!r} is a preprint; published source required", fatal=True)
+        m_yr = re.search(r"\b(1[89][0-9]{2}|20[0-9]{2}|2100)\b", str(rec.get("pubdate") or ""))
+        if m_yr:
+            pub_year = int(m_yr.group(1))
+        epmc_url = (
+            f"{EUROPEPMC_API.rstrip('/')}/search?"
+            + urllib.parse.urlencode({"query": f"EXT_ID:{ident} AND SRC:MED", "format": "json", "resultType": "core"})
+        )
+        epmc_doc = _http_get_public_json(epmc_url)
+        results = (epmc_doc.get("resultList") or {}).get("result") if isinstance(epmc_doc, dict) else None
+        if isinstance(results, list) and results:
+            erec = results[0]
+            if isinstance(erec.get("abstractText"), str):
+                abstract_text = _JATS_TAG_RE.sub(" ", erec["abstractText"]).strip()
+            if full_text is None and fetch_full_text and str(erec.get("isOpenAccess") or "").upper() == "Y" and erec.get("pmcid"):
+                try:
+                    full_text, _ = fetch_open_access_text(str(erec["pmcid"]), None)
+                except PaperTextError:
+                    full_text = None
+
+    if pub_year is None:
+        raise TermProposalError(f"could not determine publication year for {itype} {ident!r}", fatal=True)
+    if pub_year != expected_year:
+        raise TermProposalError(
+            f"source year mismatch for {itype} {ident!r}: declared {expected_year}, published {pub_year}",
+            fatal=True,
+        )
+
+    for src_label, src_txt in (("source abstract", abstract_text), ("source full text", full_text or "")):
+        if not src_txt.strip():
+            continue
+        src_runs = word_runs(src_txt, 9, paper=True)
+        if src_runs:
+            for field_text in (texts_to_scan or ()):
+                if field_text and (word_runs(field_text, 9, paper=False) & src_runs):
+                    raise TermProposalError(
+                        f"concept card text shares >= 9 consecutive words with cited {src_label}",
+                        fatal=True,
+                    )
+
+    return {
+        "verified": True,
+        "identifier_type": itype,
+        "identifier": ident,
+        "published_year": pub_year,
+        "abstract_checked": bool(abstract_text.strip()),
+        "full_text_checked": bool(full_text and full_text.strip()),
+    }
 
 
 def validate_and_build_item(
@@ -712,6 +964,13 @@ def validate_and_build_item(
     paper_text: str | None = None,
     text_cache_dir: Path | None = None,
     repo_root: Path | None = None,
+    short_definition: str | None = None,
+    source: dict[str, Any] | None = None,
+    source_id: str | None = None,
+    source_citation: str | None = None,
+    source_year: int | None = None,
+    source_text: str | None = None,
+    verify_source: bool = True,
 ) -> TermProposalItem:
     """Validate a single term proposal against all local registry, ontology, paralog, and quote rules."""
     for raw_val, field_name in (
@@ -726,11 +985,14 @@ def validate_and_build_item(
         (quote, "quote"),
         (sentence_sha256, "sentence_sha256"),
         (short_anchor, "short_anchor"),
+        (short_definition, "short_definition"),
+        (source_id, "source_id"),
+        (source_citation, "source_citation"),
     ):
         if isinstance(raw_val, str) and raw_val:
             assert_no_leaks(raw_val, field_name, repo_root=repo_root)
 
-    clean_pmcid = validate_paper_id(pmcid)
+    clean_pmcid = _validate_paper_id(pmcid)
     clean_kind = _clean_single_line(kind, "kind", required=True, max_len=100)
     assert clean_kind is not None
     if clean_kind == "other":
@@ -748,9 +1010,9 @@ def validate_and_build_item(
         if not clean_label:
             raise TermProposalError("label after 'UNRESOLVED:' must not be empty")
 
-    if is_blocklisted_label(clean_label):
+    if is_blocklisted_label(clean_label) or (clean_kind == "concept" and is_concept_blocklisted_or_short(clean_label)):
         raise TermProposalError(
-            f"label {clean_label!r} matches the generic comparator/experimental blocklist and cannot be proposed"
+            f"label {clean_label!r} is blocklisted or <= 4 chars and cannot be proposed for {clean_kind!r}"
         )
 
     clean_taxon = _clean_single_line(taxon, "taxon", required=False, max_len=100)
@@ -805,6 +1067,34 @@ def validate_and_build_item(
             "use --sentence-sha256 + --short-anchor or paraphrase in --reason",
             fatal=True,
         )
+
+    # Concept-card payload checks (`new_concept_card` / `concept`)
+    clean_short_def: str | None = None
+    norm_source: dict[str, Any] | None = None
+    if clean_kind == "concept":
+        if len(clean_label) <= 4 or len(normalize_term_label(clean_label)) <= 4:
+            raise TermProposalError(
+                f"refusing short concept label {clean_label!r} (<= 4 chars)"
+            )
+        if resolved_type == "new_concept_card":
+            clean_short_def = _clean_multiline(short_definition, "short_definition", required=True, max_len=600)
+            assert clean_short_def is not None
+            if len(clean_short_def) < 20:
+                raise TermProposalError("short_definition must be at least 20 characters")
+            if _concept_has_forbidden_chars(clean_short_def, allow_newlines=True):
+                raise TermProposalError("short_definition contains forbidden control or format characters")
+            if access_status != OPEN_ACCESS_REUSE and _QUOTED_SNIPPET_RE.search(clean_short_def):
+                raise TermProposalError(
+                    f"short_definition must not contain quotation-marked snippets when access_status is {access_status!r}",
+                    fatal=True,
+                )
+            norm_source = _normalize_concept_source(
+                source,
+                source_id=source_id,
+                source_citation=source_citation,
+                source_year=source_year,
+            )
+            assert_json_no_leaks(norm_source, "concept source", repo_root=repo_root)
 
     # Paralog & short-abbreviation guard for gene/rna/protein
     if clean_kind in GENE_KINDS and resolved_type != "species_gene_table":
@@ -875,6 +1165,9 @@ def validate_and_build_item(
                 )
 
     # Full non-reuse 9-word overlap check (fail closed if text cannot be loaded or fetched)
+    scan_fields = [clean_label, clean_reason, clean_anchor or ""]
+    if clean_short_def:
+        scan_fields.append(clean_short_def)
     if access_status != OPEN_ACCESS_REUSE:
         resolved_paper_text = _ensure_non_reuse_paper_text(
             clean_pmcid,
@@ -887,9 +1180,27 @@ def validate_and_build_item(
             quote=clean_quote,
             reason=clean_reason,
             short_anchor=clean_anchor,
-            texts_to_scan=[clean_label, clean_reason, clean_anchor or ""],
+            texts_to_scan=scan_fields,
             paper_text=resolved_paper_text,
         )
+
+    if resolved_type == "new_concept_card" and norm_source is not None:
+        if verify_source:
+            verify_concept_source(
+                norm_source,
+                texts_to_scan=scan_fields,
+                source_text=source_text,
+                fetch_full_text=True,
+            )
+        elif source_text and source_text.strip():
+            src_runs = word_runs(source_text, 9, paper=True)
+            if src_runs:
+                for field_text in scan_fields:
+                    if field_text and (word_runs(field_text, 9, paper=False) & src_runs):
+                        raise TermProposalError(
+                            "concept card text shares >= 9 consecutive words with cited source text",
+                            fatal=True,
+                        )
 
     dedup_key, curie_key, keys = compute_dedup_keys(clean_kind, clean_label, clean_curie)
     return TermProposalItem(
@@ -907,6 +1218,8 @@ def validate_and_build_item(
         dedup_key=dedup_key,
         curie_key=curie_key,
         keys=keys,
+        short_definition=clean_short_def,
+        source=norm_source,
     )
 
 
@@ -977,7 +1290,7 @@ def _cache_file_path(repo: str, api_base: str) -> Path | None:
 
 def _invalidate_issue_cache(repo: str, api_base: str | None = None) -> None:
     try:
-        clean_repo = validate_repo(repo)
+        clean_repo = _validate_repo(repo)
     except Exception:
         return
     path = _cache_file_path(clean_repo, api_base or GITHUB_API)
@@ -1037,6 +1350,40 @@ def _write_issue_cache(path: Path | None, issues: list[dict[str, Any]]) -> None:
         return
 
 
+_MAX_METADATA_JSON_CHARS = 65_536
+_MAX_METADATA_JSON_DEPTH = 256
+
+
+def _safe_parse_metadata_json(raw: str) -> Any:
+    if len(raw) > _MAX_METADATA_JSON_CHARS:
+        return []
+    depth = 0
+    in_str = False
+    esc = False
+    for ch in raw:
+        if esc:
+            esc = False
+            continue
+        if in_str:
+            if ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch in "[{":
+            depth += 1
+            if depth > _MAX_METADATA_JSON_DEPTH:
+                return []
+        elif ch in "]}" and depth > 0:
+            depth -= 1
+    try:
+        return json.loads(raw)
+    except (ValueError, RecursionError):
+        return []
+
+
 def parse_issue_metadata(issue: dict[str, Any]) -> dict[str, Any]:
     """Extract normalized dedup keys, pmcid, state, author, and labels from a GitHub issue payload."""
     number = int(issue.get("number") or 0)
@@ -1071,19 +1418,13 @@ def parse_issue_metadata(issue: dict[str, Any]) -> dict[str, Any]:
             if k_low == "pmcid" and not pmcids and re.fullmatch(r"PMC[0-9]{1,12}", v_str):
                 pmcids.add(v_str)
             elif k_low == "keys":
-                try:
-                    parsed = json.loads(v_str)
-                except ValueError:
-                    parsed = []
+                parsed = _safe_parse_metadata_json(v_str)
                 if isinstance(parsed, list):
                     for key in parsed:
                         if isinstance(key, str) and key.strip():
                             meta_keys.append(key.strip().casefold())
             elif k_low == "items":
-                try:
-                    parsed_items = json.loads(v_str)
-                except ValueError:
-                    parsed_items = []
+                parsed_items = _safe_parse_metadata_json(v_str)
                 if isinstance(parsed_items, list):
                     for item in parsed_items:
                         if not isinstance(item, dict):
@@ -1185,7 +1526,7 @@ def _fetch_term_proposal_issues(
     use_cache: bool = True,
 ) -> tuple[list[dict[str, Any]], bool]:
     """Fetch open + closed `term-proposal` issues; returns (parsed_issues, from_cache)."""
-    clean_repo = validate_repo(repo)
+    clean_repo = _validate_repo(repo)
     cache_path = _cache_file_path(clean_repo, GITHUB_API) if use_cache else None
     cached = _read_issue_cache(cache_path)
     if cached is not None:
@@ -1291,7 +1632,7 @@ def _issue_has_pmcid_sighting(repo: str, issue: dict[str, Any], pmcid: str) -> b
         return True
     if issue["number"] <= 0:
         return False
-    clean_repo = validate_repo(repo)
+    clean_repo = _validate_repo(repo)
     for page in range(1, MAX_ISSUE_PAGES + 1):
         url = f"{GITHUB_API}/repos/{clean_repo}/issues/{issue['number']}/comments?per_page=100&page={page}"
         payload = _http_get_json(url)
@@ -1317,7 +1658,7 @@ def _post_sighting_comment(repo: str, issue: dict[str, Any], pmcid: str) -> bool
         "issue",
         "comment",
         "--repo",
-        validate_repo(repo),
+        _validate_repo(repo),
         "--body",
         comment_body,
         "--",
@@ -1389,6 +1730,8 @@ def render_issue_body(
             "sentence_sha256": it.sentence_sha256,
             "short_anchor": it.short_anchor,
             "justification": it.reason,
+            **({"short_definition": it.short_definition} if it.short_definition else {}),
+            **({"source": it.source} if it.source else {}),
         })
 
     keys_json = _escape_json_for_html_comment(json.dumps(all_keys, ensure_ascii=False))
@@ -1433,6 +1776,15 @@ def render_issue_body(
             "### Dedup key",
             _escape_markdown_prose(it.dedup_key),
         ])
+        if it.short_definition or it.source:
+            lines.extend(["", "### Concept card details"])
+            if it.short_definition:
+                lines.append(f"- short_definition: {_escape_markdown_prose(it.short_definition)}")
+            if it.source:
+                lines.append(
+                    f"- source: `{it.source['identifier_type']}:{it.source['identifier']}` "
+                    f"({it.source['year']}) — {_escape_markdown_prose(it.source['citation'])}"
+                )
         if it.sentence_sha256 or it.short_anchor:
             lines.extend(["", "### Locator fingerprint"])
             if it.sentence_sha256:
@@ -1487,7 +1839,7 @@ def render_issue_body(
 
 
 def build_prefilled_issue_url(repo: str, title: str, body: str) -> str:
-    clean_repo = validate_repo(repo)
+    clean_repo = _validate_repo(repo)
     params = urllib.parse.urlencode({
         "template": "term_proposal.yml",
         "labels": PROPOSAL_LABEL,
@@ -1523,7 +1875,7 @@ def extract_unresolved_from_paper(paper_dir: Path) -> tuple[str, str, list[dict[
     if paper_dir.is_symlink() or not paper_dir.is_dir():
         raise TermProposalError(f"paper directory {paper_dir.name} must be an existing directory, not a symlink")
     paper_doc = _read_yaml_no_alias(paper_dir / "paper.yaml")
-    pmcid = validate_paper_id(paper_doc.get("pmcid") or paper_doc.get("paper_id"))
+    pmcid = _validate_paper_id(paper_doc.get("pmcid") or paper_doc.get("paper_id"))
     access_status = _resolve_access_status(pmcid, paper_dir=paper_dir)
     exp_doc = _read_yaml_no_alias(paper_dir / "experiments.yaml")
     claims_doc = _read_yaml_no_alias(paper_dir / "claims.yaml")
@@ -1667,7 +2019,7 @@ def _submit_or_preview(
         }
 
     proc = _run_gh(
-        ["issue", "create", "--repo", validate_repo(repo), "--title", title, "--body-file", "-", "--label", PROPOSAL_LABEL],
+        ["issue", "create", "--repo", _validate_repo(repo), "--title", title, "--body-file", "-", "--label", PROPOSAL_LABEL],
         input_text=body,
     )
     if proc.returncode != 0:
@@ -1756,9 +2108,16 @@ def suggest_term(
     reg: Registry | None = None,
     repo_root: Path | None = None,
     text_cache_dir: Path | None = None,
+    short_definition: str | None = None,
+    source: dict[str, Any] | None = None,
+    source_id: str | None = None,
+    source_citation: str | None = None,
+    source_year: int | None = None,
+    source_text: str | None = None,
+    verify_source: bool | None = None,
 ) -> dict[str, Any]:
     """Validate, deduplicate, and create (or preview) a single or consolidated `term-proposal` GitHub issue."""
-    clean_repo = validate_repo(repo)
+    clean_repo = _validate_repo(repo)
     resolved_root = repo_root
     if resolved_root is None:
         try:
@@ -1783,17 +2142,19 @@ def suggest_term(
                 use_cache=use_cache,
                 repo_root=resolved_root,
                 text_cache_dir=text_cache_dir,
+                verify_source=verify_source,
             )
 
         if not pmcid or not kind or not label:
             raise TermProposalError("single-term mode requires --pmcid, --kind, and --label (or pass --from-paper)", exit_code=2)
-        clean_pmcid = validate_paper_id(pmcid)
+        clean_pmcid = _validate_paper_id(pmcid)
         resolved_access = _resolve_access_status(
             clean_pmcid,
             explicit_access_status=access_status,
             repo_root=resolved_root,
         )
         paper_text = _load_cached_paper_text(clean_pmcid, text_cache_dir=text_cache_dir) if resolved_access != OPEN_ACCESS_REUSE else None
+        effective_verify_source = (not offline_force) if verify_source is None else verify_source
         item = validate_and_build_item(
             reg=active_reg,
             pmcid=clean_pmcid,
@@ -1811,6 +2172,13 @@ def suggest_term(
             paper_text=paper_text,
             text_cache_dir=text_cache_dir,
             repo_root=resolved_root,
+            short_definition=short_definition,
+            source=source,
+            source_id=source_id,
+            source_citation=source_citation,
+            source_year=source_year,
+            source_text=source_text,
+            verify_source=effective_verify_source,
         )
 
         # Leak check inputs before touching GitHub
@@ -1957,6 +2325,7 @@ def _suggest_from_paper(
     use_cache: bool,
     repo_root: Path | None,
     text_cache_dir: Path | None,
+    verify_source: bool | None = None,
 ) -> dict[str, Any]:
     pmcid, access_status, raw_candidates = extract_unresolved_from_paper(paper_dir)
     overrides = _load_proposals_overrides(proposals_file)
@@ -1975,6 +2344,7 @@ def _suggest_from_paper(
             or ov.get("justification")
             or f"Unresolved {kind} term encountered in {pmcid} after Registry.load() lookup."
         )
+        effective_verify_source = (not offline_force) if verify_source is None else verify_source
         try:
             item = validate_and_build_item(
                 reg=reg,
@@ -1993,6 +2363,13 @@ def _suggest_from_paper(
                 paper_text=paper_text,
                 text_cache_dir=text_cache_dir,
                 repo_root=repo_root,
+                short_definition=ov.get("short_definition"),
+                source=ov.get("source"),
+                source_id=ov.get("source_id"),
+                source_citation=ov.get("source_citation"),
+                source_year=ov.get("source_year"),
+                source_text=ov.get("source_text"),
+                verify_source=effective_verify_source,
             )
         except TermProposalError as exc:
             if exc.fatal:

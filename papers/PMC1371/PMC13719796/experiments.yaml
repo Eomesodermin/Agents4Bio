@@ -85,6 +85,7 @@ contexts:
   age_or_stage: not_reported
   cell_line:
     kind: cell_line
+    id: CVCL_9720
     label: HepaRG
 - context_id: ctx_heparg_kd
   model_id: m_sh_smurf1_cells
@@ -99,6 +100,7 @@ contexts:
   age_or_stage: not_reported
   cell_line:
     kind: cell_line
+    id: CVCL_9720
     label: HepaRG
 - context_id: ctx_heparg_oe
   model_id: m_oe_smurf1_cells
@@ -113,6 +115,7 @@ contexts:
   age_or_stage: not_reported
   cell_line:
     kind: cell_line
+    id: CVCL_9720
     label: HepaRG
 experiments:
 - experiment_id: e01

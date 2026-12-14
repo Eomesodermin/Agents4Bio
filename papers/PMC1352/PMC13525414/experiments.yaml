@@ -154,6 +154,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293T
+    id: CVCL_0063
   disease_state: null
 - context_id: ctx_human_serum
   taxon: NCBITaxon:9606

@@ -1,0 +1,487 @@
+schema_version: '0.4'
+paper_id: PMC12545948
+claims:
+- claim_id: PMC12545948.c01
+  subject:
+    kind: protein
+    id: ENSG00000172270
+    label: BSG
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  direction: present
+  context_id: ctx_lines
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12545948.e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1A, Fig. 1B
+    quote: CD147 was consistently expressed across all tested cell lines, with comparable levels observed in MCF7, MDA-MB-453, and MDA-MB-231, but showed the highest level in HCC38 cells (Fig.
+  significance: not_tested
+  notes: Surface staining on MCF7, MDA-MB-453, MDA-MB-231 and HCC38; relative geometric mean fluorescence was comparable in the first three lines and highest in HCC38.
+- claim_id: PMC12545948.c02
+  subject:
+    kind: protein
+    id: ENSG00000076706
+    label: MCAM
+  predicate: differs_between
+  object:
+    kind: other
+    label: triple-negative breast cancer cell lines
+    description: MDA-MB-231 and HCC38 cells
+  direction: increase
+  context_id: ctx_lines
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12545948.e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1A, Fig. 1C
+    quote: CD146 expression was uniquely detected in TNBC cell lines (MDA-MB-231, and HCC38) (Fig.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: MCF7 and MDA-MB-453 cells
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: One-way ANOVA with Tukey's test on triplicate samples; CD146 was the only one of the four markers absent from the non-TNBC lines.
+- claim_id: PMC12545948.c03
+  subject:
+    kind: protein
+    id: ENSG00000135318
+    label: NT5E
+  predicate: differs_between
+  object:
+    kind: other
+    label: MDA-MB-231 cells
+    description: triple-negative breast cancer cell line MDA-MB-231
+  direction: increase
+  context_id: ctx_lines
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12545948.e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1A, Fig. 1D
+    quote: CD73 showed the highest expression in MDA-MB-231 cells, whereas its expression was minimal in MCF7, and HCC38 cells (Fig.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: MCF7 and HCC38 cells
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: CD73 was minimal in MCF7 and HCC38.
+- claim_id: PMC12545948.c04
+  subject:
+    kind: other
+    label: MHC class I
+    description: surface major histocompatibility complex class I molecules detected with an anti-MHC class I monoclonal antibody
+  predicate: differs_between
+  object:
+    kind: other
+    label: triple-negative breast cancer cell lines
+    description: MDA-MB-231 and HCC38 cells
+  direction: increase
+  context_id: ctx_lines
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12545948.e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1A, Fig. 1E
+    quote: Interestingly, MHC class I-a critical inhibitory ligand for NK cells-was most abundantly expressed in TNBC cell lines with the highest expression in HCC38 cells compared to the other cell lines (Fig.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: MCF7 and MDA-MB-453 cells
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Highest in HCC38; the authors read this as a resistance barrier that the antibody later overcomes.
+- claim_id: PMC12545948.c05
+  subject:
+    kind: other
+    label: HuM6-1B9
+    description: humanized anti-CD147 monoclonal antibody HuM6-1B9
+  predicate: binds
+  object:
+    kind: protein
+    id: ENSG00000172270
+    label: BSG
+  direction: present
+  context_id: ctx_lines
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12545948.e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A, Fig. 2B, Fig. 2C, Fig. 2D
+    quote: This analysis revealed KD values of 5.842 nM for MCF7 cells, 7.910 nM for MDA-MB-453 cells, 4.982 nM for MDA-MB-231 cells, and 4.523 nM for HCC38, indicating a high binding affinity of HuM6-1B9 on these breast cancer cell lines.Fig.
+  significance: not_tested
+  notes: Flow cytometric titration with nonlinear regression gave KD 5.842 nM (MCF7), 7.910 nM (MDA-MB-453), 4.982 nM (MDA-MB-231) and 4.523 nM (HCC38).
+- claim_id: PMC12545948.c06
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: HuM6-1B9
+      description: humanized anti-CD147 monoclonal antibody HuM6-1B9
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: viability of MDA-MB-231 spheroids co-cultured with PBMC
+  direction: decrease
+  context_id: ctx_spheroid
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12545948.e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3A
+    quote: The results demonstrated that HuM6-1B9 markedly enhanced PBMC-mediated cytotoxicity, as indicated by a significant reduction in cell viability (%) (Fig.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: spheroids co-cultured with PBMC without antibody
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Resazurin assay after 72 h; PBMC were added to Matrigel-embedded spheroids and PBMC infiltration is shown in a supplementary figure.
+- claim_id: PMC12545948.c07
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: HuM6-1B9
+      description: humanized anti-CD147 monoclonal antibody HuM6-1B9
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: red-to-green fluorescence ratio of spheroids, a measure of cell death
+  direction: increase
+  context_id: ctx_spheroid
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12545948.e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3B, Fig. 3C
+    quote: 3B and C, HuM6-1B9 treatment substantially increased the red-to-green fluorescence intensity ratio, confirming its efficacy in promoting spheroid cell death in the presence of PBMCs.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: spheroids co-cultured with PBMC without antibody
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: LIVE/DEAD staining read on a high-content imaging system after 72 h, with representative confocal images in Fig. 3C.
+- claim_id: PMC12545948.c08
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: HuM6-1B9
+      description: humanized anti-CD147 monoclonal antibody HuM6-1B9
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK-cell killing of breast cancer target cells
+  direction: increase
+  context_id: ctx_cocult
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12545948.e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4A, Fig. 4B, Fig. 4C, Fig. 4D
+    quote: The results demonstrated that HuM6-1B9 significantly augmented NK cell-mediated cytotoxicity in all tested breast cancer cell lines, including MCF7 (Fig.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: co-cultures with medium alone
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Primary NK cells at an effector-to-target ratio of 3:1 with CFSE-labelled targets; a human IgG isotype gave no enhancement, and MDA-MB-231 cells, resistant to NK killing without the antibody, became susceptible.
+- claim_id: PMC12545948.c09
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: HuM6-1B9
+      description: humanized anti-CD147 monoclonal antibody HuM6-1B9
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD56-positive CD107a-positive NK cells
+  direction: increase
+  context_id: ctx_cocult
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12545948.e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5A, Fig. 5B
+    quote: The results demonstrated that HuM6-1B9 significantly promoted NK cell degranulation to against MDA-MB-231 cells, compared to the medium control (Fig.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: co-cultures with medium alone
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Four hours of co-culture with MDA-MB-231 targets, NK cells from three healthy donors.
+- claim_id: PMC12545948.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: HuM6-1B9
+      description: humanized anti-CD147 monoclonal antibody HuM6-1B9
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: IFN-gamma in co-culture supernatant
+  direction: increase
+  context_id: ctx_cocult
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12545948.e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5C
+    quote: Additionally, co-culturing of primary NK cells with MDA-MB-231 cells in the presence of HuM6-1B9 resulted in a significant increase in IFN-γ secretion in culture supernatant compared with the hIgG control.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the human IgG isotype control
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: NK cells with the antibody but without target cells gave only low IFN-gamma in two of the donors.
+- claim_id: PMC12545948.c11
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: HuM6-1B9
+      description: humanized anti-CD147 monoclonal antibody HuM6-1B9
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: caspase-3/7-positive apoptotic target cells
+  direction: increase
+  context_id: ctx_cocult
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12545948.e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6A, Fig. 6B
+    quote: Quantitative analysis of caspase-3/7-activity-positive cells further demonstrated that HuM6-1B9 significantly increased the percentage of apoptotic target cells in a time- and concentration-dependent manner (Fig.
+  significance: significant
+  comparison:
+    type: time_course
+    time:
+      min: 0
+      max: 6
+      unit: hours
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Live-cell imaging of MDA-MB-231 cells labelled with a caspase-3/7 dye and co-cultured with primary NK cells, scored at 0, 4 and 6 h against medium and human IgG controls at 10 ug/mL.
+- claim_id: PMC12545948.c12
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: HuM6-1B9
+      description: humanized anti-CD147 monoclonal antibody HuM6-1B9
+    time:
+      value: 24
+      unit: hours
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: MIC-A/B-positive MDA-MB-231 cells
+  direction: 'null'
+  context_id: ctx_lines
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12545948.e09
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7A, Fig. 7B
+    quote: Consistently, the percentage of MIC-A/B⁺ cells did not significantly differ among conditions (Fig.
+  significance: not_significant
+  comparison:
+    type: two_group
+    comparator:
+      label: medium alone and human IgG
+  notes: So the antibody does not act by raising these activating NKG2D ligands.
+- claim_id: PMC12545948.c13
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-CD16 blocking monoclonal antibody
+      description: monoclonal antibody blocking FcgammaRIII on NK cells before co-culture
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: NK-cell killing of MDA-MB-231 cells with HuM6-1B9
+  direction: decrease
+  context_id: ctx_cocult
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12545948.e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7C
+    quote: Blocking FcγRIII markedly reduced NK cell-mediated cytotoxicity (Fig.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: unblocked NK cells in the same assay
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: HuM6-1B9
+        description: humanized anti-CD147 monoclonal antibody HuM6-1B9
+  notes: The authors read this as showing the enhancement runs primarily through Fc-FcgammaRIII engagement.
+- claim_id: PMC12545948.c14
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: pembrolizumab
+      description: anti-PD-1 immune checkpoint antibody used to pretreat NK cells
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK-cell killing of MDA-MB-231 cells with HuM6-1B9
+  direction: 'null'
+  context_id: ctx_cocult
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12545948.e11
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7D
+    quote: The result showed that pretreatment of NK cells with pembrolizumab (anti-PD-1) prior to co-culture with HuM6-1B9-treated MDA-MB-231 cells did not further increase ADCC activity (Fig.
+  significance: not_significant
+  comparison:
+    type: two_group
+    comparator:
+      label: HuM6-1B9 without PD-1 blockade
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: HuM6-1B9
+        description: humanized anti-CD147 monoclonal antibody HuM6-1B9
+  notes: NK cells were pretreated with pembrolizumab before co-culture with antibody-treated MDA-MB-231 cells.
+- claim_id: PMC12545948.c15
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: HuM6-1B9
+      description: humanized anti-CD147 monoclonal antibody HuM6-1B9
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: migration and invasion of MDA-MB-231 cells
+  direction: 'null'
+  context_id: ctx_lines
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12545948.e12
+  - PMC12545948.e13
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 8A, Fig. 8B
+    quote: These findings suggest that targeting CD147 with HuM6-1B9 does not affect the migration and invasion of MDA-MB-231 breast cancer cells.Fig.
+  significance: not_significant
+  comparison:
+    type: two_group
+    comparator:
+      label: medium and human IgG controls
+  notes: Transwell assays at 1 and 10 ug/mL; the authors present this as evidence that the antibody does not promote metastatic behaviour.

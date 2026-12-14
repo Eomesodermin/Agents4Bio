@@ -1,0 +1,625 @@
+schema_version: '0.4'
+paper_id: PMC13291139
+claims:
+- claim_id: PMC13291139.c01
+  subject:
+    kind: measured_outcome
+    label: NKT cell infiltration score
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    id: EFO:0000638
+    label: overall survival
+  direction: increase
+  context_id: ctx_crc_bulk
+  comparison:
+    type: survival
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13291139.e01
+  notes: Univariate Cox regression on deconvolved infiltration in TCGA-COAD, Figure 1A, with the Kaplan-Meier split in Figure
+    1B. No hazard ratio or p value is given in the text, and the Kaplan-Meier split is on a cutoff derived from the same data.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: Among them, high infiltration of MSC and naive B cells contributed to worse OS, whereas that of classical dendritic
+      and NKT cells made for better OS.
+- claim_id: PMC13291139.c02
+  subject:
+    kind: measured_outcome
+    label: NKT cell infiltration score
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    id: EFO:0000638
+    label: overall survival
+  direction: increase
+  context_id: ctx_crc_bulk
+  comparison:
+    type: survival
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13291139.e02
+  notes: Independent replication in GSE39582 using xCell, Figures 1C and 1D. Entered separately from the TCGA result because
+    it is a different cohort and a different deconvolution method.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1D
+    quote: Notably, patients with higher NKT cell infiltration presented more favorable prognosis in both data sets (Figures
+      1B, D).
+- claim_id: PMC13291139.c03
+  subject:
+    kind: measured_outcome
+    label: regulatory T cell infiltration score
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    id: EFO:0000638
+    label: overall survival
+  direction: decrease
+  context_id: ctx_crc_bulk
+  comparison:
+    type: survival
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13291139.e02
+  notes: Figure 1C, univariate survival analysis in GSE39582; no hazard ratio or p value in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: Univariate survival analysis revealed that Treg cells lead to poor prognosis.
+- claim_id: PMC13291139.c04
+  subject:
+    kind: measured_outcome
+    label: NKT cell infiltration score
+  predicate: differs_between
+  object:
+    kind: other
+    label: immunotherapy responders
+    description: patients classed as responders to durvalumab in the GSE173839 trial cohort
+  direction: increase
+  context_id: ctx_ici
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: immunotherapy non-responders
+      description: patients classed as non-responders in the same cohort
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13291139.e03
+  notes: Figure 1E. The authors describe the abundance as relatively higher and report no test. GSE173839 is a breast cancer
+    trial cohort, not colorectal, so this does not test the claim in colorectal cancer; the paper does not flag that.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: Additionally, in the GSE173839 cohort that received devarumab treatment, the abundance of NKT cells was found to
+      be relatively higher among those who responded to immunotherapy positively (Figure 1E).
+- claim_id: PMC13291139.c05
+  subject:
+    kind: measured_outcome
+    label: T-helper 1 cell proportion among T cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: colorectal tumour tissue
+    description: tumour tissue of the six colorectal cancer samples profiled by single-cell RNA sequencing
+  direction: increase
+  context_id: ctx_crc_sc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: matched normal colon tissue
+      description: normal tissue samples in the same single-cell dataset
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13291139.e04
+  notes: Figure 2I; naive T and Treg proportions rose in the same comparison. Six patients, proportions read off a stacked
+    bar chart with no test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2I
+    quote: The results revealed that the content of CD4T and CD8T cells in normal samples is higher, whereas that of Naive
+      T, Treg, and Th1 cells increased apparently in CRC tissues (Figure 2I).
+- claim_id: PMC13291139.c06
+  subject:
+    kind: measured_outcome
+    label: CD8 T cell proportion among T cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: colorectal tumour tissue
+    description: tumour tissue of the six colorectal cancer samples profiled by single-cell RNA sequencing
+  direction: decrease
+  context_id: ctx_crc_sc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: matched normal colon tissue
+      description: normal tissue samples in the same single-cell dataset
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13291139.e04
+  notes: Figure 2I; the CD4 T cell proportion moved the same way.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2I
+    quote: The results revealed that the content of CD4T and CD8T cells in normal samples is higher, whereas that of Naive
+      T, Treg, and Th1 cells increased apparently in CRC tissues (Figure 2I).
+- claim_id: PMC13291139.c07
+  subject:
+    kind: gene
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: other
+    label: intermediate pseudotime T cell states
+    description: T cells at intermediate-to-late positions on the inferred differentiation trajectory, where NKT cells sit
+  direction: increase
+  context_id: ctx_crc_sc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: naive T cells at the trajectory start
+      description: T cells at the beginning of the inferred pseudotime ordering
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13291139.e05
+  notes: Figure 3C. The rise and the slight fall at the terminal ends are described from the fitted pseudotime curve with
+    no test. Pseudotime is an inferred ordering of cells in one cross-sectional dataset, not a measurement over real time,
+    so this says nothing about NKG7 dynamics in a differentiating cell. Elsewhere in the paper NKG7 is used only as a marker
+    to define the NKT cluster, which is set membership rather than a result.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: Furthermore, plotting gene expression along pseudotime revealed that the expression level of NKG7, a marker gene
+      of NKT cells, was low at the beginning of the trajectory, increased gradually as cells transitioned toward intermediate
+      states, and then decreased slightly at the terminal ends (Figure 3C).
+- claim_id: PMC13291139.c08
+  subject:
+    kind: gene
+    id: ENSG00000163600
+    label: ICOS
+  predicate: differs_between
+  object:
+    kind: other
+    label: terminal pseudotime T cell states
+    description: T cells at the terminal ends of the inferred differentiation trajectory
+  direction: increase
+  context_id: ctx_crc_sc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: earlier pseudotime T cell states
+      description: T cells before the terminal ends of the same trajectory
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13291139.e05
+  notes: Figure 3D. The authors write significantly elevated but report no test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3D
+    quote: In contrast, the expression of ICOS, a marker associated with Th1 cells, was significantly elevated only at the
+      terminal stage of the inferred trajectory (Figure 3D).
+- claim_id: PMC13291139.c09
+  subject:
+    kind: cell_type
+    id: CL:0000814
+    label: mature NK T cell
+  predicate: occurs_in
+  object:
+    kind: other
+    label: spatial spots containing Th1 cells
+    description: spots of the colorectal spatial transcriptomics section deconvolved as containing T-helper 1 cells
+  direction: present
+  context_id: ctx_crc_spatial
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - PMC13291139.e06
+  notes: Figure 4C, one section from one patient, with cell identities inferred by SPOTlight deconvolution rather than measured
+    per cell. The authors offer the regulatory relationship as a possibility only.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: Among them, NKT and Th1 cells were discovered to be co-localized in space, between which a certain regulatory relationship
+      might exist (Figure 4C).
+- claim_id: PMC13291139.c10
+  subject:
+    kind: measured_outcome
+    label: NKT cell signature score
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: Th1 cell signature score
+  direction: increase
+  context_id: ctx_crc_bulk
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13291139.e07
+  notes: Spearman correlation of ssGSEA scores, significant in six of nine datasets (Figures 4E to 4J) and a non-significant
+    positive trend in the other three (Figures 4K to 4M). Correlation coefficients are not given in the text. Both scores
+    are derived from overlapping marker gene lists in the same bulk samples, so part of the correlation is built in.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4E
+    quote: The results of Spearman correlation analysis showed that there is a positive correlation between the infiltration
+      degree of NKT and Th1 cells in six datasets containing GSE20916, GSE21510, GSE5206, GSE33113, GSE39582, and TCGA-COAD
+      (Figures 4E-J).
+- claim_id: PMC13291139.c11
+  subject:
+    kind: measured_outcome
+    label: incoming COLLAGEN pathway signalling strength
+  predicate: differs_between
+  object:
+    kind: cell_type
+    id: CL:0000814
+    label: mature NK T cell
+  direction: increase
+  context_id: ctx_crc_sc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: other T cell subsets
+      description: the CD4 T, CD8 T, naive T, Th1 and Treg subsets of the same dataset
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13291139.e08
+  notes: Figure 5H. CellChat scores are inferred from ligand and receptor transcript levels against a curated database, not
+    measured signalling, and no test is reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5H
+    quote: Of note, CellChat analysis indicated that NKT cells possess the strongest ability to receive cellular communication
+      signals from other cells through the COLLAGEN pathway (Figure 5H).
+- claim_id: PMC13291139.c12
+  subject:
+    kind: protein
+    id: ENSG00000164692
+    label: COL1A2
+  predicate: binds
+  object:
+    kind: protein
+    id: ENSG00000026508
+    label: CD44
+  direction: present
+  context_id: ctx_crc_sc
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - PMC13291139.e08
+  notes: Figure 5I. This is a CellChat database ligand-receptor pair called from co-expression, with no binding measured in
+    this paper. The sentence also reverses the usual assignment, calling COL1A2 the receptor and CD44 the ligand.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5I
+    quote: Furthermore, it was found that COL1A2, the receptor of NKT cell subsets, is capable of binding to the ligand of
+      Th1 cell CD44 to realize communication between the two cell types via activating COLLAGEN signaling (Figure 5I).
+- claim_id: PMC13291139.c13
+  subject:
+    kind: measured_outcome
+    label: NTRG score
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    id: EFO:0000638
+    label: overall survival
+  direction: decrease
+  context_id: ctx_crc_bulk
+  comparison:
+    type: survival
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13291139.e09
+  notes: Figures 6D to 6G; progression-free interval, disease-free interval and disease-specific survival moved the same way.
+    No hazard ratio or p value is given in the text. The seven genes were selected on TCGA-COAD survival, so this is not an
+    independent test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6D
+    quote: It was presented that patients with a higher NTRG score had worse OS, PFI, DFI, and DSS (Figures 6D-G).
+- claim_id: PMC13291139.c14
+  subject:
+    kind: measured_outcome
+    label: NTRG score
+  predicate: predicts
+  object:
+    kind: measured_outcome
+    id: EFO:0000638
+    label: overall survival
+  direction: present
+  context_id: ctx_crc_bulk
+  comparison:
+    type: survival
+  significance: not_reported
+  reported_stats:
+    auc: 0.9
+    approximate: true
+    read_from_figure: true
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13291139.e09
+  notes: Time-dependent receiver operating characteristic analysis between 500 and 4,000 days, Figure 6H, reported as approximately
+    0.9. Evaluated on the cohort the score was built from, with no external validation, so the value is optimistic.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6H
+    quote: The ROC of the NTRG score remained approximately 0.9 from 500 to 4,000 days (Figure 6H).
+- claim_id: PMC13291139.c15
+  subject:
+    kind: measured_outcome
+    label: immunotherapy response rate
+  predicate: differs_between
+  object:
+    kind: other
+    label: high NTRG score patients
+    description: patients above the NTRG score cutoff in the IMvigor210 cohort
+  direction: increase
+  context_id: ctx_ici
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: low NTRG score patients
+      description: patients below the NTRG score cutoff in the same cohort
+  significance: not_reported
+  magnitude: 41.28 per cent against 18.25 per cent
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13291139.e10
+  notes: Figure 6I, with the same direction in GSE173839 (52.73 per cent against 15.56 per cent, Figure 6J). No test is reported
+    for either. IMvigor210 is a urothelial carcinoma cohort and GSE173839 a breast cancer cohort, so neither validates the
+    score in colorectal cancer. This also runs opposite to the survival finding, which the authors discuss as a paradox.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6I
+    quote: In the IMvigor210 dataset, 41.28% of the patients with a higher NTRG score showed sensitivity to immunotherapy.
+- claim_id: PMC13291139.c16
+  subject:
+    kind: measured_outcome
+    label: M2 macrophage infiltration score
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: NTRG score
+  direction: increase
+  context_id: ctx_crc_bulk
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13291139.e11
+  notes: Spearman correlation of xCell scores with the NTRG score in TCGA-COAD, Figure 7B; NK and CD8 effector memory scores
+    correlated positively in the same analysis. No coefficients are given in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7B
+    quote: The consequence showed that the NTRG score positively contributes to NK, CD8 Tem, and macrophage M2 cell infiltration
+      but negatively correlates with cDC, CMP, and HSC cell infiltration (Figure 7B).
+- claim_id: PMC13291139.c17
+  subject:
+    kind: measured_outcome
+    label: microsatellite instability score
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: NTRG score
+  direction: increase
+  context_id: ctx_crc_bulk
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13291139.e11
+  notes: Figure 7D. The companion comparison with tumour mutational burden in Figure 7C was a positive trend without significance.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7D
+    quote: Despite of the positive correlation trend with TMB without significance, the NTRG score was testified to be positively
+      relevant to MSI (Figures 7C, D).
+- claim_id: PMC13291139.c18
+  subject:
+    kind: measured_outcome
+    label: NTRG score
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: tumour mutational burden
+  direction: 'null'
+  context_id: ctx_crc_bulk
+  comparison:
+    type: continuous
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13291139.e11
+  notes: Figure 7C; the authors describe a positive trend that did not reach significance.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7C
+    quote: Despite of the positive correlation trend with TMB without significance, the NTRG score was testified to be positively
+      relevant to MSI (Figures 7C, D).
+- claim_id: PMC13291139.c19
+  subject:
+    kind: protein
+    id: ENSG00000134545
+    label: KLRC1
+  predicate: differs_between
+  object:
+    kind: other
+    label: colorectal tumour tissue
+    description: colorectal cancer tissue from six patients stained by immunohistochemistry
+  direction: decrease
+  context_id: ctx_crc_ihc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: paired paracancerous tissue
+      description: matched normal tissue adjacent to the tumour in the same six patients
+  significance: significant
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13291139.e12
+  notes: Semiquantitative immunohistochemistry scoring, Figure 8B, n = 12 sections from six pairs. KLRC1 is the only NK or
+    T cell gene of the seven and it moves opposite to the five matrix genes.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 8B
+    quote: Notably, a lower expression of KLRC1 and relatively higher levels of BGN, Collagen I, IGFBP7, Lumican, and SPARC
+      in CRC compared with paracancer tissues were proven (Figures 8A, B).
+- claim_id: PMC13291139.c20
+  subject:
+    kind: gene_set
+    label: NTRG matrix genes
+    defined_as: BGN, collagen I, IGFBP7, lumican and SPARC, the five extracellular matrix members of the seven-gene NTRG signature,
+      measured as protein by immunohistochemistry
+  predicate: differs_between
+  object:
+    kind: other
+    label: colorectal tumour tissue
+    description: colorectal cancer tissue from six patients stained by immunohistochemistry
+  direction: increase
+  context_id: ctx_crc_ihc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: paired paracancerous tissue
+      description: matched normal tissue adjacent to the tumour in the same six patients
+  significance: significant
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13291139.e12
+  notes: Figure 8B, same sections as the KLRC1 claim.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 8B
+    quote: Notably, a lower expression of KLRC1 and relatively higher levels of BGN, Collagen I, IGFBP7, Lumican, and SPARC
+      in CRC compared with paracancer tissues were proven (Figures 8A, B).
+- claim_id: PMC13291139.c21
+  subject:
+    kind: protein
+    id: ENSG00000113140
+    label: SPARC
+  predicate: differs_between
+  object:
+    kind: other
+    label: tumour tissue of immunotherapy non-responders
+    description: cancerous tissue from the six patients classed as non-responders by progression-free survival
+  direction: increase
+  context_id: ctx_crc_ihc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: tumour tissue of immunotherapy responders
+      description: cancerous tissue from the six patients classed as responders
+  significance: significant
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13291139.e12
+  notes: Figure 8C, six patients per arm. This runs opposite to the IMvigor210 and GSE173839 result, where a high NTRG score
+    went with better response.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 8C
+    quote: It was found in the Non-response group that SPARC expresses more abundantly in cancerous tissues (Figure 8C), whereas
+      lower content of IGFBP7 and higher level of Lumican were detected in normal tissues compared with the Response group
+      (Figure 8D).

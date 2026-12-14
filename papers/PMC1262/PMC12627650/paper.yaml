@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC12627650"
+kind: "research"
+pmid: "41254082"
+pmcid: "PMC12627650"
+doi: "10.1038/s41698-025-01140-z"
+title: "Mechanistic insights into IL-6-mediated NK cell dysfunction in NSCLC via the IRE1α-XBP1s-STAT3-UBE2S axis"
+year: 2025
+journal: "NPJ Precision Oncology"
+access_status: "open_access_reuse"  # draft; verify with a4b check-paper --verify-licence
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

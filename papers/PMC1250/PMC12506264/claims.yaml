@@ -1,0 +1,318 @@
+schema_version: '0.4'
+paper_id: PMC12506264
+claims:
+- claim_id: PMC12506264.c01
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: experimental PRRSV infection of pregnant gilts
+      description: experimental infection with porcine reproductive and respiratory syndrome virus, against sham-infected
+        control gilts
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequency of NKp46-defined NK cell subsets in maternal blood
+  direction: 'null'
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: sham-infected control gilts
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  reported_stats:
+    threshold_p: 0.1
+  backed_by:
+  - e01
+  notes: Median frequencies of total NK cells and of each NKp46-defined subset were alike in infected and control gilts at
+    every timepoint. Endometrium and fetal placenta at necropsy likewise showed no within-tissue difference. The authors work
+    to a P < 0.1 threshold throughout.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: Median frequencies did not differ significantly between the two groups over time, indicating that PRRSV infection
+      did not result in measurable changes in the relative abundance of these NK cell populations in peripheral blood during
+      the period examined (Figure 1B).
+- claim_id: PMC12506264.c02
+  subject:
+    kind: measured_outcome
+    label: size of the NKp46-positive NK cell subpopulation
+  predicate: differs_between
+  object:
+    kind: anatomy
+    id: UBERON:0001295
+    label: endometrium
+  direction: increase
+  context_id: ctx_tissue
+  comparison:
+    type: two_group
+    comparator:
+      label: maternal blood and fetal placenta
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  reported_stats:
+    threshold_p: 0.1
+  backed_by:
+  - e02
+  notes: On centred log ratio transformed compositional data, in both control and infected animals. The same endometrial uterine
+    NK cells had the smallest NKp46-high subpopulation. False discovery rate correction across all 18 subpopulation contrasts.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: Following clr transformation of the NKp46-defined subpopulation data, a comparison between the three tissues showed
+      that ME uNK cells had the highest population sizes in the NKp46+ subpopulation and the lowest in the NKp46high subpopulation
+      in both the control and PRRSV-infected samples relative to the NK cell populations in the other tissues examined (Figure
+      1C).
+- claim_id: PMC12506264.c03
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: experimental PRRSV infection of pregnant gilts
+      description: experimental infection with porcine reproductive and respiratory syndrome virus, against sham-infected
+        control gilts
+  predicate: increases
+  object:
+    kind: protein
+    label: Ki-67
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: time_course
+    time:
+      min: 7
+      max: 14
+      unit: days
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  reported_stats:
+    threshold_p: 0.1
+  magnitude: median above 80% of blood NK cells Ki-67 positive in infected gilts at 7 days post infection
+  backed_by:
+  - e03
+  notes: Linear mixed effects model on the maternal blood longitudinal series, significant from 7 days post infection through
+    necropsy for total NK cells and all three NKp46-defined subsets. The Ki-67 gene is not in this registry's pig gene table,
+    so the protein is entered by label alone.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A, 2C
+    quote: We similarly summarized the data from the mBld PBMC longitudinal studyand found a significant increase in Ki-67
+      positive NK cells in all PRRSV-infected group samples from 7 dpi through necropsy in the case of total NK cells and
+      all NKp46-defined subgroups (Figure 2C).
+- claim_id: PMC12506264.c04
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: experimental PRRSV infection of pregnant gilts
+      description: experimental infection with porcine reproductive and respiratory syndrome virus, against sham-infected
+        control gilts
+  predicate: increases
+  object:
+    kind: protein
+    label: Ki-67
+  direction: increase
+  context_id: ctx_tissue
+  comparison:
+    type: two_group
+    comparator:
+      label: sham-infected control gilts
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  reported_stats:
+    threshold_p: 0.1
+  backed_by:
+  - e04
+  notes: Across every NKp46 subset and all three tissues at necropsy. The per-sample plots in Fig 2A show wide individual
+    variation, most of all in infected fetal placenta, which the authors say limited significance before the model was fitted.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: We summarized the proportion of Ki-67 positive NK cells for all day-of-necropsy samples within each Nkp46 subset
+      and tissue and compared the PRRSV-infected and control group samples and found a significant increase in Ki-67 positive
+      NK cells in the PRRSV-infected group samples for all (Figure 2B).
+- claim_id: PMC12506264.c05
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: experimental PRRSV infection of pregnant gilts
+      description: experimental infection with porcine reproductive and respiratory syndrome virus, against sham-infected
+        control gilts
+  predicate: no_effect_on
+  object:
+    kind: protein
+    id: ENSSSCG00000010271
+    label: PRF1
+  direction: 'null'
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: sham-infected control gilts
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  reported_stats:
+    threshold_p: 0.1
+  backed_by:
+  - e05
+  notes: Perforin median fluorescence intensity in total, NKp46-negative and NKp46-positive blood NK cells. Within NKp46-high
+    cells the infected median rose from 7 days post infection but not significantly, and high variability in both groups prevented
+    any group difference being detected. Endometrium and fetal placenta also showed no significant difference.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A, 3B
+    quote: In the mBld PBMC longitudinal study, we did not observe significant differences in the MFI of perforin across groups
+      within total, NKp46−, or NKp46+ NK cells (Figure 3A).
+- claim_id: PMC12506264.c06
+  subject:
+    kind: measured_outcome
+    label: CD107a degranulation of NK cells against K562 cells
+  predicate: differs_between
+  object:
+    kind: anatomy
+    id: UBERON:0001987
+    label: placenta
+  direction: decrease
+  context_id: ctx_degran
+  comparison:
+    type: two_group
+    comparator:
+      label: endometrial uterine NK cells and maternal blood NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  reported_stats:
+    threshold_p: 0.1
+  backed_by:
+  - e06
+  notes: In control gilts. The endometrium to fetal placenta difference lost significance in the infected group because endometrial
+    degranulation itself fell, but the trend held; fetal placenta barely moved between groups.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: A comparison of degranulation on the day of necropsy by tissue found the FP samples to be significantly lower than
+      either ME uNK cells or mBld NK cells in the control samples (Figure 4B).
+- claim_id: PMC12506264.c07
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: experimental PRRSV infection of pregnant gilts
+      description: experimental infection with porcine reproductive and respiratory syndrome virus, against sham-infected
+        control gilts
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: CD107a degranulation of maternal blood NK cells
+  direction: 'null'
+  context_id: ctx_degran
+  comparison:
+    type: two_group
+    comparator:
+      label: sham-infected control gilts
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  reported_stats:
+    threshold_p: 0.1
+  backed_by:
+  - e06
+  notes: Between 0 and 14 days post infection CD107a fluctuated slightly with no significant change between any group or timepoint,
+    and the rise to necropsy happened in control gilts as well.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: Within the timeframe of 0 dpi to 14 dpi for mBld PBMC samples, a slight fluctuation in CD107a levels on NK cells
+      was noted, however, there was no statistically significant change between any sample groups or timepoints.
+- claim_id: PMC12506264.c08
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: experimental PRRSV infection of pregnant gilts
+      description: experimental infection with porcine reproductive and respiratory syndrome virus, against sham-infected
+        control gilts
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: frequency of IFN-gamma positive NK cells
+  direction: 'null'
+  context_id: ctx_tissue
+  comparison:
+    type: two_group
+    comparator:
+      label: sham-infected control gilts
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  reported_stats:
+    threshold_p: 0.1
+  backed_by:
+  - e07
+  notes: The authors describe a clear downward trend in maternal blood and endometrium that did not reach significance. Fetal
+    placenta showed comparable levels in both groups.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A, 5C
+    quote: Although a clear trend (reduction in frequencies) was observed for mBld and ME NK cells, differences were not significant
+      (Figure 5C).
+- claim_id: PMC12506264.c09
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: experimental PRRSV infection of pregnant gilts
+      description: experimental infection with porcine reproductive and respiratory syndrome virus, against sham-infected
+        control gilts
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSSSCG00000032963
+    label: IFNG
+  direction: decrease
+  context_id: ctx_tissue
+  comparison:
+    type: two_group
+    comparator:
+      label: sham-infected control gilts
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  reported_stats:
+    threshold_p: 0.1
+  backed_by:
+  - e08
+  notes: Median fluorescence intensity, and only in the NKp46-negative endometrial uterine NK cells; the other tissues and
+    subsets trended down without reaching the authors' P < 0.1 threshold.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5B, 5D
+    quote: When looking at the MFI of IFN-γ expression we can see a trend towards reduced values of PRRSV-infected samples
+      compared to controls in most samples, however, only the NKp46− ME uNK cells showed a significant difference between
+      treatment groups (Figure 5D).Figure 5Expression of IFN-γ in NK cells isolated from maternal blood, ME, and FP tissue
+      samples collected on day of necropsy.

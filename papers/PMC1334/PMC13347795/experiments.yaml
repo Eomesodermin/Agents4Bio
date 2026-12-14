@@ -25,6 +25,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HeLa
+    id: CVCL_0030
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: Cultured HeLa cells, passage and donor age not reported. For CCK-8 assays, 2,000 cells
@@ -41,6 +42,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HeLa
+    id: CVCL_0030
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: Cultured HeLa cells, passage and donor age not reported. For CCK-8 assays, 2,000 cells
@@ -58,6 +60,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HeLa
+    id: CVCL_0030
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: Total lysates from cultured HeLa cells at the indicated untreated or post-exposure time
@@ -74,6 +77,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HeLa
+    id: CVCL_0030
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: Total lysates from cultured HeLa cells at the indicated untreated or post-exposure time
@@ -91,6 +95,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HeLa
+    id: CVCL_0030
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: Fixed and permeabilized HeLa cells from the upper or repeat immunofluorescence experiment,
@@ -107,6 +112,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HeLa
+    id: CVCL_0030
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: Fixed and permeabilized HeLa cells from the upper or repeat immunofluorescence experiment,
@@ -124,6 +130,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HeLa
+    id: CVCL_0030
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: HeLa cells harvested after matched untreated conditions or doxorubicin exposure, then
@@ -141,6 +148,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HeLa
+    id: CVCL_0030
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: HeLa cells harvested after matched untreated conditions or doxorubicin exposure, then

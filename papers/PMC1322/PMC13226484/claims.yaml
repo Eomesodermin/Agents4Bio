@@ -1,0 +1,572 @@
+schema_version: '0.4'
+paper_id: PMC13226484
+claims:
+- claim_id: PMC13226484.c01
+  subject:
+    kind: measured_outcome
+    label: NKT cell proportion
+  predicate: differs_between
+  object:
+    kind: other
+    label: later prenatal thymus
+    description: thymic samples at later post-conception weeks within the 7 to 23 PCW series
+  direction: decrease
+  context_id: ctx_thymus
+  comparison:
+    type: time_course
+    time:
+      min: 7
+      max: 23
+      unit: post-conception weeks
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13226484.e01
+  notes: NKT cells are present at 7 PCW and their proportion falls thereafter. Proportions of an integrated atlas with no
+    test reported. A reanalysis of five published datasets integrated into one atlas of 216,463 cells. Differential tests
+    are per-cell Wilcoxon with Benjamini-Hochberg correction, so they test cells rather than donors or studies.
+  rests_on: both
+  locator:
+    section: Results
+    quote: NKT cells appeared as early as 7 PCW, with their proportion declining dramatically thereafter (Figure 1D).
+    figure_or_table: Figure 1D
+- claim_id: PMC13226484.c02
+  subject:
+    kind: measured_outcome
+    label: double-negative thymocyte proportion
+  predicate: differs_between
+  object:
+    kind: other
+    label: thymus after 17 post-conception weeks
+    description: thymic samples from 17 PCW onwards
+  direction: decrease
+  context_id: ctx_thymus
+  comparison:
+    type: time_course
+    time:
+      min: 7
+      max: 23
+      unit: post-conception weeks
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13226484.e01
+  notes: DP cells and their descendants became predominant over the same interval. A reanalysis of five published datasets
+    integrated into one atlas of 216,463 cells. Differential tests are per-cell Wilcoxon with Benjamini-Hochberg correction,
+    so they test cells rather than donors or studies.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Between 16 and 17 PCW, DN cells declined sharply, while DP cells and their descendants became the predominant populations
+      in the thymus (Figure 1D).
+    figure_or_table: Figure 1D
+- claim_id: PMC13226484.c03
+  subject:
+    kind: other
+    label: alpha-beta T entry thymocytes
+    description: the alpha-beta T(entry) cluster, first observed at 9 post-conception weeks
+  predicate: precedes
+  object:
+    kind: other
+    label: single-positive CD4 and CD8 T cells
+    description: mature CD4-positive and CD8-positive single-positive thymocyte clusters, first observed at 11 post-conception
+      weeks
+  direction: present
+  context_id: ctx_thymus
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13226484.e01
+  notes: 'Order of first appearance across gestational age in the integrated atlas: 9 PCW against 11 PCW.'
+  rests_on: both
+  locator:
+    section: Results
+    quote: CD4+ and CD8+ T cells arose at 11 PCW, later than αβ T(entry), which was observed at 9 PCW (Figure 1D).
+    figure_or_table: Figure 1D
+- claim_id: PMC13226484.c04
+  subject:
+    kind: rna
+    label: RAG1
+    id: ENSG00000166349
+  predicate: differs_between
+  object:
+    kind: other
+    label: pre-selection DP thymocytes
+    description: proliferating and quiescent double-positive thymocyte clusters expressing RAG1 and RAG2
+  direction: increase
+  context_id: ctx_thymus
+  comparison:
+    type: two_group
+    comparator:
+      label: selection intermediates
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13226484.e02
+  notes: Selection intermediates had ceased RAG1 and RAG2 expression. A reanalysis of five published datasets integrated into
+    one atlas of 216,463 cells. Differential tests are per-cell Wilcoxon with Benjamini-Hochberg correction, so they test
+    cells rather than donors or studies.
+  rests_on: both
+  locator:
+    section: Results
+    quote: DP (P) and DP (Q) showed high expression of RAG1 and RAG2, consistent with a pre−selection identity (Figures 2B,
+      C).
+    figure_or_table: Figure 2B, Figure 2C
+- claim_id: PMC13226484.c05
+  subject:
+    kind: rna
+    label: CD69
+    id: ENSG00000110848
+  predicate: differs_between
+  object:
+    kind: other
+    label: selection intermediates
+    description: the Sel. int. DP, Sel. int. CD4 and Sel. int. CD8 clusters of the alpha-beta T entry compartment
+  direction: increase
+  context_id: ctx_thymus
+  comparison:
+    type: two_group
+    comparator:
+      label: pre-selection DP thymocytes
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13226484.e02
+  notes: CD69 and TOX are described as upregulated TCR signalling targets in all three selection intermediates. A reanalysis
+    of five published datasets integrated into one atlas of 216,463 cells. Differential tests are per-cell Wilcoxon with Benjamini-Hochberg
+    correction, so they test cells rather than donors or studies.
+  rests_on: both
+  locator:
+    section: Results
+    quote: In contrast, Sel. int. DP, Sel. int. CD4, and Sel. int. CD8 ceased expression of RAG1, RAG2, upregulated TCR signaling
+      targets CD69 and TOX, lacked expression of mature markers (SELL, S1PR1, KLF2), and showed lower expression of human
+      leukocyte antigen (HLA) genes (B2M, HLA-A, HLA-B, HLA-C) compared to single-positive T cells, implying they had undergone
+      selection (Figures 2B, C).
+    figure_or_table: Figure 2B, Figure 2C
+- claim_id: PMC13226484.c06
+  subject:
+    kind: rna
+    label: HLA-A
+    id: ENSG00000206503
+  predicate: differs_between
+  object:
+    kind: other
+    label: selection intermediates
+    description: the Sel. int. DP, Sel. int. CD4 and Sel. int. CD8 clusters of the alpha-beta T entry compartment
+  direction: decrease
+  context_id: ctx_thymus
+  comparison:
+    type: two_group
+    comparator:
+      label: single-positive T cells
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13226484.e02
+  notes: Reported together with B2M, HLA-B and HLA-C. A reanalysis of five published datasets integrated into one atlas of
+    216,463 cells. Differential tests are per-cell Wilcoxon with Benjamini-Hochberg correction, so they test cells rather
+    than donors or studies.
+  rests_on: both
+  locator:
+    section: Results
+    quote: In contrast, Sel. int. DP, Sel. int. CD4, and Sel. int. CD8 ceased expression of RAG1, RAG2, upregulated TCR signaling
+      targets CD69 and TOX, lacked expression of mature markers (SELL, S1PR1, KLF2), and showed lower expression of human
+      leukocyte antigen (HLA) genes (B2M, HLA-A, HLA-B, HLA-C) compared to single-positive T cells, implying they had undergone
+      selection (Figures 2B, C).
+    figure_or_table: Figure 2C
+- claim_id: PMC13226484.c07
+  subject:
+    kind: measured_outcome
+    label: BACH2 regulon activity
+  predicate: differs_between
+  object:
+    kind: other
+    label: selection intermediate CD4 cluster
+    description: the CD4-only coreceptor selection intermediate of the alpha-beta T entry compartment
+  direction: increase
+  context_id: ctx_thymus
+  comparison:
+    type: two_group
+    comparator:
+      label: the other selection intermediates
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13226484.e03
+  notes: SCENIC regulon activity. The authors read BACH2 as a CD4 differentiation regulon from cited work, not from a functional
+    test here.
+  rests_on: both
+  locator:
+    section: Results
+    quote: A regulon associated with CD4+ T cell differentiation (BACH2) was highly enriched in the Sel. int. CD4 cluster
+      (26).
+    figure_or_table: Figure 3A
+- claim_id: PMC13226484.c08
+  subject:
+    kind: measured_outcome
+    label: EOMES regulon activity
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD8-positive, alpha-beta T cell
+    id: CL:0000625
+  direction: increase
+  context_id: ctx_thymus
+  comparison:
+    type: two_group
+    comparator:
+      label: CD4-positive alpha-beta T cells
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13226484.e03
+  rests_on: both
+  locator:
+    section: Results
+    quote: By contrast, EOMES, a master regulator of CD8+ T cells (31), was more enriched in CD8+ T cluster.
+    figure_or_table: Figure 3C
+- claim_id: PMC13226484.c09
+  subject:
+    kind: measured_outcome
+    label: AP-1 family regulon activity
+  predicate: differs_between
+  object:
+    kind: other
+    label: selection intermediate CD8 cluster
+    description: the CD8A-only coreceptor selection intermediate of the alpha-beta T entry compartment
+  direction: increase
+  context_id: ctx_thymus
+  comparison:
+    type: two_group
+    comparator:
+      label: the other selection intermediates
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13226484.e03
+  notes: JUN, JUNB and JUND regulons. The text says the enrichment is significant but gives no statistic.
+  rests_on: both
+  locator:
+    section: Results
+    quote: In contrast, the Sel. int. CD8 cluster showed significant enrichment of AP-1 family regulons (JUN, JUNB, JUND),
+      which play vital roles in T cell differentiation, activation, and proliferation (27–29).
+    figure_or_table: Figure 3A
+- claim_id: PMC13226484.c10
+  subject:
+    kind: rna
+    label: CD69
+    id: ENSG00000110848
+  predicate: differs_between
+  object:
+    kind: other
+    label: selection intermediates
+    description: the Sel. int. DP, Sel. int. CD4 and Sel. int. CD8 clusters of the alpha-beta T entry compartment
+  direction: increase
+  context_id: ctx_thymus
+  comparison:
+    type: two_group
+    comparator:
+      label: pre-selection DP thymocytes
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13226484.e04
+  notes: Reported alongside ITM2A, CD5 and CD28. The text says significantly higher without giving the adjusted p value. A
+    reanalysis of five published datasets integrated into one atlas of 216,463 cells. Differential tests are per-cell Wilcoxon
+    with Benjamini-Hochberg correction, so they test cells rather than donors or studies.
+  rests_on: both
+  locator:
+    section: Results
+    quote: The expression of TCR-driven activation genes, including CD69, ITM2A, CD5 and CD28, was significantly higher in
+      selection intermediates than in pre-selection DP cells (Figure 4A).
+    figure_or_table: Figure 4A
+- claim_id: PMC13226484.c11
+  subject:
+    kind: rna
+    label: CD5
+    id: ENSG00000110448
+  predicate: differs_between
+  object:
+    kind: other
+    label: selection intermediate CD4 cluster
+    description: the CD4-only coreceptor selection intermediate of the alpha-beta T entry compartment
+  direction: increase
+  context_id: ctx_thymus
+  comparison:
+    type: two_group
+    comparator:
+      label: selection intermediate CD8 cluster
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13226484.e04
+  notes: The text describes higher levels for the TCR-related gene set without a statistic for this comparison.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Notably, Sel. int. CD4 expressed these TCR-related genes at higher levels than Sel. int. CD8 (Figure 4A).
+    figure_or_table: Figure 4A
+- claim_id: PMC13226484.c12
+  subject:
+    kind: rna
+    label: CD40LG
+    id: ENSG00000102245
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: ITM2A
+    id: ENSG00000078596
+  direction: increase
+  context_id: ctx_thymus
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13226484.e05
+  notes: Per-cell co-expression across the lineage trajectory. The text calls the correlation significant but gives no coefficient
+    or p value. A reanalysis of five published datasets integrated into one atlas of 216,463 cells. Differential tests are
+    per-cell Wilcoxon with Benjamini-Hochberg correction, so they test cells rather than donors or studies.
+  rests_on: both
+  locator:
+    section: Results
+    quote: A significant positive correlation was observed between expression of the CD4 lineage gene CD40LG and the activation
+      marker ITM2A, with frequent co-expression of these genes in individual cells (Figure 4C).
+    figure_or_table: Figure 4C
+- claim_id: PMC13226484.c13
+  subject:
+    kind: rna
+    label: ITM2A
+    id: ENSG00000078596
+  predicate: negatively_associated_with
+  object:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  direction: decrease
+  context_id: ctx_thymus
+  comparison:
+    type: continuous
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13226484.e05
+  notes: NKG7 rises only after the activation marker ITM2A has subsided, giving a negative per-cell correlation. The authors
+    report no coefficient or p value, and this is a correlation in single-cell data, not evidence that activation controls
+    NKG7. A reanalysis of five published datasets integrated into one atlas of 216,463 cells. Differential tests are per-cell
+    Wilcoxon with Benjamini-Hochberg correction, so they test cells rather than donors or studies.
+  rests_on: both
+  locator:
+    section: Results
+    quote: By contrast, upregulation of the CD8 lineage marker NKG7 occurred only after expression of the activation marker
+      ITM2A had subsided, resulting in a negative correlation between them (Figure 4C).
+    figure_or_table: Figure 4C
+- claim_id: PMC13226484.c14
+  subject:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD8-positive, alpha-beta T cell
+    id: CL:0000625
+  direction: increase
+  context_id: ctx_thymus
+  comparison:
+    type: two_group
+    comparator:
+      label: selection intermediates
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13226484.e06
+  notes: NKG7 expression is described as largely restricted to mature CD8-positive T cells, with RUNX3 and PRF1 in the same
+    pattern, while CD4 lineage genes already appear in the Sel. int. CD4 cluster. A reanalysis of five published datasets
+    integrated into one atlas of 216,463 cells. Differential tests are per-cell Wilcoxon with Benjamini-Hochberg correction,
+    so they test cells rather than donors or studies.
+  rests_on: both
+  locator:
+    section: Results
+    quote: CD4 lineage genes, including ZBTB7B, CD40LG, and ICOS, were expressed by Sel. int. CD4 (Figure 4D), whereas expression
+      of CD8 lineage genes such as RUNX3, NKG7, and PRF1 was largely restricted to CD8+ T cells (Figure 4E).
+    figure_or_table: Figure 4E
+- claim_id: PMC13226484.c15
+  subject:
+    kind: rna
+    label: ITM2A
+    id: ENSG00000078596
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD4 lineage trajectory
+    description: the Slingshot pseudotime path running from DP cells to CD4-positive single-positive T cells
+  direction: increase
+  context_id: ctx_thymus
+  comparison:
+    type: two_group
+    comparator:
+      label: CD8 lineage trajectory
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13226484.e07
+  rests_on: both
+  locator:
+    section: Results
+    quote: For CD4+ T lineage, ITM2A was consistently upregulated across the developmental trajectory compared to CD8+ T lineage
+      (Figure 5B).
+    figure_or_table: Figure 5B
+- claim_id: PMC13226484.c16
+  subject:
+    kind: rna
+    label: RAG1
+    id: ENSG00000166349
+  predicate: differs_between
+  object:
+    kind: other
+    label: late pseudotime
+    description: later positions along the Slingshot pseudotime of thymocyte development
+  direction: decrease
+  context_id: ctx_thymus
+  comparison:
+    type: time_course
+    time:
+      min: 7
+      max: 23
+      unit: post-conception weeks
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13226484.e07
+  notes: Early downregulation of RAG1 along pseudotime, reported as a check that the inferred ordering reproduces known dynamics.
+  rests_on: both
+  locator:
+    section: Results
+    quote: The inferred pseudotime recapitulated the temporal order of known expression dynamics (12, 47), including early
+      downregulation of TCR recombination marker RAG1, successive downregulation of early marker CCR9, and late upregulation
+      of the maturation marker SELL (Figure 5B).
+    figure_or_table: Figure 5B
+- claim_id: PMC13226484.c17
+  subject:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  predicate: differs_between
+  object:
+    kind: other
+    label: late pseudotime
+    description: later positions along the Slingshot pseudotime of both the CD4 and the CD8 lineage
+  direction: increase
+  context_id: ctx_thymus
+  comparison:
+    type: time_course
+    time:
+      min: 7
+      max: 23
+      unit: post-conception weeks
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13226484.e08
+  notes: NKG7 is named as a member of expression pattern 2, which the authors describe as gradually upregulated along both
+    lineages. The direction is asserted for the pattern as a whole; no per-gene statistic is given for NKG7. A reanalysis
+    of five published datasets integrated into one atlas of 216,463 cells. Differential tests are per-cell Wilcoxon with Benjamini-Hochberg
+    correction, so they test cells rather than donors or studies.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Genes in pattern 2 were gradually upregulated along both T cell lineages and were enriched for functions related
+      to response to virus (GZMA, NKG7) and regulation of immune effector process (RUNX3, STAT1, ISG15).
+    figure_or_table: Figure 5C
+- claim_id: PMC13226484.c18
+  subject:
+    kind: measured_outcome
+    label: number of predicted interactions with stromal cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: selection intermediate CD8 cluster
+    description: the CD8A-only coreceptor selection intermediate of the alpha-beta T entry compartment
+  direction: increase
+  context_id: ctx_thymus
+  comparison:
+    type: two_group
+    comparator:
+      label: the other selection intermediates
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13226484.e09
+  notes: CellPhoneDB ligand-receptor co-expression. These are inferred interactions from transcript co-expression, not measured
+    binding.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Notably, Sel. int. CD8 cells displayed stronger interactions with stromal cells compared to the other selection
+      intermediates (Figure 6B).
+    figure_or_table: Figure 6B
+- claim_id: PMC13226484.c19
+  subject:
+    kind: measured_outcome
+    label: number of predicted interactions with stromal cells
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD8-positive, alpha-beta T cell
+    id: CL:0000625
+  direction: increase
+  context_id: ctx_thymus
+  comparison:
+    type: two_group
+    comparator:
+      label: CD4-positive alpha-beta T cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13226484.e10
+  notes: CellPhoneDB ligand-receptor co-expression, inferred rather than measured.
+  rests_on: both
+  locator:
+    section: Results
+    quote: Moreover, CD8+ T cells exhibited more extensive interactions with these stromal cells than CD4+ T cells (Figure
+      6C).
+    figure_or_table: Figure 6C

@@ -1,0 +1,297 @@
+schema_version: "0.4"
+paper_id: "PMC13269568"
+claims:
+- claim_id: PMC13269568.c01
+  subject: {action: knockout, entity: {kind: gene, id: ENSG00000163930, label: BAP1}}
+  predicate: increases
+  object: {kind: measured_outcome, label: susceptibility of K562 cells to NK cell cytotoxicity}
+  direction: increase
+  context_id: ctx_screen
+  comparison: {type: two_group, comparator: {label: the other targeting guide RNAs in the Brunello library screen}}
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by: [PMC13269568.e01]
+  notes: Reanalysis of published genome-wide CRISPR screens; BAP1 recurred among depleted genes and all four BAP1 guides in the authors' own screen sat on the depleted side after 20 h of co-incubation with NK cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 1a, Fig. 1b"
+    quote: Accordingly, all four BAP1-directed guide RNAs in the Brunello library were associated with high susceptibility to NK cell cytotoxicity in our CRISPR screen (Fig.
+- claim_id: PMC13269568.c02
+  subject: {action: knockout, entity: {kind: gene, id: ENSG00000163930, label: BAP1}}
+  predicate: no_effect_on
+  object: {kind: measured_outcome, label: NK cell killing of K562 target cells over 3 h}
+  direction: "null"
+  context_id: ctx_nk_k562
+  comparison: {type: two_group, comparator: {label: wild-type K562 cells in the same well}}
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13269568.e02]
+  notes: Dual-target assay with differentially labelled wild-type and knockout cells and overnight-activated NK cells at a 1:1 effector to target ratio, without IFN-gamma pre-treatment.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 1c"
+    quote: No difference between WT and BAP1 KO K562 cells in NK cell susceptibility was observed in these 3h assays (Fig.
+- claim_id: PMC13269568.c03
+  subject: {action: knockout, entity: {kind: gene, id: ENSG00000163930, label: BAP1}}
+  predicate: increases
+  object: {kind: measured_outcome, label: NK cell killing of K562 target cells over 3 h}
+  direction: increase
+  context_id: ctx_nk_k562
+  comparison: {type: two_group, comparator: {label: wild-type K562 cells in the same well}}
+  conditions:
+  - role: under
+    entity: {action: treatment, entity: {kind: protein, id: ENSG00000111537, label: IFNG}, detail: 50 ng/ml recombinant human IFN-gamma for 20 h before the assay}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13269568.e03]
+  notes: Three independent BAP1 knockout clones were compared with wild-type cells; the effect appeared only after IFN-gamma pre-treatment.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 1c"
+    quote: In accordance with the screen results, this pre-treatment resulted in predominant killing of BAP1-deficient cells (Fig.
+- claim_id: PMC13269568.c04
+  subject: {action: knockout, entity: {kind: gene, id: ENSG00000163930, label: BAP1}}
+  predicate: no_effect_on
+  object: {kind: measured_outcome, label: NK cell degranulation against K562 cells}
+  direction: "null"
+  context_id: ctx_nk_k562
+  comparison: {type: two_group, comparator: {label: wild-type K562 cells}}
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13269568.e04]
+  notes: Surface CD107a on NK cells after 3 h of co-incubation with untreated target cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 1d"
+    quote: Accordingly, no difference in NK cell degranulation was observed after short-term experiments without pre-stimulation against BAP1 KO and WT K562 cells (Fig.
+- claim_id: PMC13269568.c05
+  subject: {action: knockout, entity: {kind: gene, id: ENSG00000163930, label: BAP1}}
+  predicate: increases
+  object: {kind: measured_outcome, label: NK cell degranulation against K562 cells}
+  direction: increase
+  context_id: ctx_nk_k562
+  comparison: {type: two_group, comparator: {label: wild-type K562 cells}}
+  conditions:
+  - role: under
+    entity: {action: treatment, entity: {kind: protein, id: ENSG00000111537, label: IFNG}, detail: 50 ng/ml recombinant human IFN-gamma for 20 h before the assay}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13269568.e05]
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 1e"
+    quote: 1d), whereas a significant increase in NK degranulation was observed against BAP1 KO cells versus WT cells after pre-stimulation with IFN-γ (Fig.
+- claim_id: PMC13269568.c06
+  subject: {action: knockout, entity: {kind: gene, id: ENSG00000163930, label: BAP1}}
+  predicate: decreases
+  object: {kind: measured_outcome, label: abundance of IFN-gamma-induced proteins in K562 cells}
+  direction: decrease
+  context_id: ctx_k562_ko
+  comparison: {type: two_group, comparator: {label: wild-type K562 cells given the same IFN-gamma treatment}}
+  conditions:
+  - role: under
+    entity: {action: treatment, entity: {kind: protein, id: ENSG00000111537, label: IFNG}, detail: recombinant human IFN-gamma pre-treatment}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13269568.e06]
+  notes: Tandem mass tag proteomics of four independent cultures per condition; pathway analysis of the proteins downregulated only after IFN-gamma pointed to antigen presentation, and guanylate-binding protein family members were among them.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 2b, Fig. 2c"
+    quote: Notably, a substantial number of proteins induced by IFN-γ were significantly downregulated in BAP1 KO cells as compared to WT cells (Fig.
+- claim_id: PMC13269568.c07
+  subject: {action: knockout, entity: {kind: gene, id: ENSG00000163930, label: BAP1}}
+  predicate: decreases
+  object: {kind: measured_outcome, label: IFN-gamma-induced surface HLA class I on K562 cells}
+  direction: decrease
+  context_id: ctx_k562_ko
+  comparison: {type: two_group, comparator: {label: wild-type K562 cells given the same IFN-gamma treatment}}
+  conditions:
+  - role: under
+    entity: {action: treatment, entity: {kind: protein, id: ENSG00000111537, label: IFNG}, detail: recombinant human IFN-gamma pre-treatment}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13269568.e07]
+  notes: Flow cytometry of HLA class I, with qPCR of HLA transcripts in the supplement; wild-type cells upregulated these molecules strongly after IFN-gamma while knockout cells did not.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 2e"
+    quote: By contrast, BAP1 KO cells exhibited an impaired response to IFN-γ treatment, consistent with the reduced induction of IFN-γ-responsive proteins observed in the proteomic analysis (Fig.
+- claim_id: PMC13269568.c08
+  subject: {action: knockout, entity: {kind: gene, id: ENSG00000163930, label: BAP1}}
+  predicate: decreases
+  object: {kind: protein, id: ENSG00000090339, label: ICAM1}
+  direction: decrease
+  context_id: ctx_k562_ko
+  comparison: {type: two_group, comparator: {label: wild-type K562 cells given the same IFN-gamma treatment}}
+  conditions:
+  - role: under
+    entity: {action: treatment, entity: {kind: protein, id: ENSG00000111537, label: IFNG}, detail: recombinant human IFN-gamma pre-treatment}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13269568.e08, PMC13269568.e06]
+  notes: Surface CD54 (ICAM1) by flow cytometry and the same protein in the proteomic data; the authors read the weaker ICAM1 induction as reduced adhesion to NK cells, which may partly offset the loss of HLA class I inhibition.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 2f, Fig. 2g"
+    quote: The diminished upregulation of ICAM1 in BAP1 KO cells (Fig.
+- claim_id: PMC13269568.c09
+  subject: {action: knockout, entity: {kind: gene, id: ENSG00000163930, label: BAP1}}
+  predicate: no_effect_on
+  object: {kind: protein, id: ENSG00000115415, label: STAT1}
+  direction: "null"
+  context_id: ctx_k562_ko
+  comparison: {type: two_group, comparator: {label: wild-type K562 cells without IFN-gamma}}
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13269568.e09]
+  notes: Total STAT1 staining in untreated cells; basal phosphorylated STAT1 was likewise unchanged.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 3a"
+    quote: Analysis of STAT1 expression and phosphorylation revealed that total STAT1 and basal pSTAT1 levels were unaffected by loss of BAP1 (Fig.
+- claim_id: PMC13269568.c10
+  subject: {action: knockout, entity: {kind: gene, id: ENSG00000163930, label: BAP1}}
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000115415
+    label: STAT1
+    form: {modifications: [{type: phosphorylation, residue: Y, position: 701}]}
+  direction: decrease
+  context_id: ctx_k562_ko
+  comparison: {type: two_group, comparator: {label: wild-type K562 cells given the same IFN-gamma treatment}}
+  conditions:
+  - role: under
+    entity: {action: treatment, entity: {kind: protein, id: ENSG00000111537, label: IFNG}, detail: recombinant human IFN-gamma treatment}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13269568.e10]
+  notes: Phosphoflow cytometry; STAT1 Y701 phosphorylation peaked 5 min after IFN-gamma in the time course of Fig. 3c.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 3b"
+    quote: BAP1 KO cells consistently displayed significantly reduced pSTAT1 staining after IFN-γ treatment as compared to WT cells (Fig.
+- claim_id: PMC13269568.c11
+  subject: {action: knockout, entity: {kind: gene, id: ENSG00000163930, label: BAP1}}
+  predicate: decreases
+  object: {kind: gene, id: ENSG00000027697, label: IFNGR1}
+  direction: decrease
+  context_id: ctx_k562_ko
+  comparison: {type: two_group, comparator: {label: wild-type K562 cells}}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13269568.e11, PMC13269568.e12]
+  notes: Lower surface IFN-gamma-R1 in three knockout clones by flow cytometry and lower IFNGR1 transcript by qPCR; the authors read this as the proximal lesion in IFN-gamma signalling.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 3d, Fig. 3e"
+    quote: Accordingly, cell surface staining analysis and qPCR revealed that the expression of IFN-γ receptor 1 (IFN-γ-R1) was significantly lower in BAP1 KO cells both at protein (Fig.
+- claim_id: PMC13269568.c12
+  subject: {kind: measured_outcome, label: mRNA of IFN-gamma response and antigen presentation genes}
+  predicate: differs_between
+  object:
+    kind: other
+    label: AML patients carrying an ASXL1 mutation
+    description: acute myeloid leukemia patients with an ASXL1 mutation in the OHSU bulk RNA sequencing dataset
+  direction: increase
+  context_id: ctx_aml_patients
+  comparison: {type: two_group, comparator: {label: ASXL1 wild-type AML patients in the same dataset}}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by: [PMC13269568.e13]
+  notes: Mann-Whitney U test with Benjamini-Hochberg correction on a public dataset. The authors caution that bulk expression mixes malignant and non-malignant compartments and does not account for blast fraction. BAP1 transcript itself did not differ between the groups.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 4a"
+    quote: Exploring a publicly available dataset of bulk RNA sequencing data in AML patients with defined mutations [38], AML patients harboring ASXL1 mutations showed increased mRNA levels of genes involved in IFN-γ response and antigen presentation as compared to ASXL1 wild-type (ASXL1-WT) patients (Fig.
+- claim_id: PMC13269568.c13
+  subject: {action: knockdown, entity: {kind: gene, id: ENSG00000163930, label: BAP1}}
+  predicate: decreases
+  object: {kind: gene, id: ENSG00000204592, label: HLA-E}
+  direction: decrease
+  context_id: ctx_meg01_kd
+  comparison: {type: two_group, comparator: {label: negative control siRNA-transfected MEG-01 cells}}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13269568.e14]
+  notes: Surface and transcript HLA-E in the ASXL1-mutant MEG-01 line. None of the ASXL1 wild-type lines PLB-985, OCI-AML2 or OCI-AML3 reproduced the surface HLA-E effect.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 4c"
+    quote: Consistent with observations in ASXL1-MT K562 cells, BAP1 knockdown in MEG-01 cells resulted in a significant reduction in HLA-E and IFN-γ-R1 expression as compared to negative control-transfected cells (Fig.
+- claim_id: PMC13269568.c14
+  subject: {action: knockdown, entity: {kind: gene, id: ENSG00000163930, label: BAP1}}
+  predicate: decreases
+  object: {kind: gene, id: ENSG00000027697, label: IFNGR1}
+  direction: decrease
+  context_id: ctx_meg01_kd
+  comparison: {type: two_group, comparator: {label: negative control siRNA-transfected MEG-01 cells}}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13269568.e15]
+  notes: Surface IFN-gamma-R1 staining and IFNGR1 transcript. A reduction in surface IFN-gamma-R1 was also seen in the ASXL1 wild-type line OCI-AML2.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 4d"
+    quote: Consistent with observations in ASXL1-MT K562 cells, BAP1 knockdown in MEG-01 cells resulted in a significant reduction in HLA-E and IFN-γ-R1 expression as compared to negative control-transfected cells (Fig.
+- claim_id: PMC13269568.c15
+  subject: {action: knockdown, entity: {kind: gene, id: ENSG00000163930, label: BAP1}}
+  predicate: increases
+  object: {kind: measured_outcome, label: NK cell degranulation against MEG-01 cells}
+  direction: increase
+  context_id: ctx_nk_meg01
+  comparison: {type: two_group, comparator: {label: negative control siRNA-transfected MEG-01 cells}}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC13269568.e16]
+  notes: CD107a on NK cells co-incubated with untreated and IFN-gamma pre-treated MEG-01 cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 4e"
+    quote: In line with this, BAP1 depletion in MEG-01 cells triggered increased NK degranulation relative to control cells (Fig.

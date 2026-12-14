@@ -1,0 +1,128 @@
+schema_version: "0.4"
+paper_id: "PMC13158374"
+models: []
+contexts:
+  - context_id: ctx_tumour
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: []
+    model_system: human_cell_line
+    sex: not_reported
+    age_or_stage: not_reported
+    cell_line: {kind: cell_line, label: "Cal27, UD-5 and SAS HNSCC cell lines"}
+    disease_state: {kind: disease, label: "head and neck squamous cell carcinoma", id: "MONDO:0010150"}
+  - context_id: ctx_nk
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: [{kind: cell_type, label: "natural killer cell", id: "CL:0000623"}]
+    model_system: human_cell_line
+    sex: not_reported
+    age_or_stage: not_reported
+    cell_line: {kind: cell_line, label: "YT, KHYG1, NKL and NK92 NK cell lines"}
+    disease_state: null
+  - context_id: ctx_insilico
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: []
+    model_system: in_silico
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: null
+experiments:
+  - experiment_id: e01
+    locator: "Figure 1A-E"
+    assay: "UNRESOLVED:flow cytometry and confocal microscopy of surface Hsp70"
+    design: controlled_laboratory_experiment
+    context_id: ctx_tumour
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: e02
+    locator: "Figure 2A-E"
+    assay: "UNRESOLVED:molecular dynamics simulation"
+    design: simulation
+    context_id: ctx_insilico
+    reported_n: 3
+    reported_unit: not_reported
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: e03
+    locator: "Figure 3B"
+    assay: "UNRESOLVED:flow cytometry of CAR transduction efficiency"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable: {action: other, entity: {kind: other, label: "anti-Hsp70 CAR", description: "retrovirally delivered chimeric antigen receptor with a cmHsp70.1-derived scFv, CD8alpha hinge, CD28 transmembrane and co-stimulatory domains and a CD3zeta signalling moiety"}, delivery: {mode: in_culture}}
+  - experiment_id: e04
+    locator: "Figure 3C"
+    assay: "UNRESOLVED:multiparameter flow cytometry of NK receptors"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable: {action: other, entity: {kind: other, label: "anti-Hsp70 CAR", description: "retrovirally delivered anti-Hsp70 chimeric antigen receptor"}, delivery: {mode: in_culture}}
+  - experiment_id: e05
+    locator: "Figure 4A,B"
+    assay: "UNRESOLVED:flow cytometry of viability and CAR expression"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable: {action: other, entity: {kind: other, label: "anti-Hsp70 CAR", description: "retrovirally delivered anti-Hsp70 chimeric antigen receptor"}, delivery: {mode: in_culture}}
+  - experiment_id: e06
+    locator: "Figure 5A-D"
+    assay: "UNRESOLVED:flow cytometry of viability and CAR expression"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable: {action: other, entity: {kind: other, label: "anti-Hsp70 CAR", description: "retrovirally delivered anti-Hsp70 chimeric antigen receptor"}, delivery: {mode: in_culture}}
+  - experiment_id: e07
+    locator: "Figure 6A"
+    assay: "UNRESOLVED:multiplex cytokine bead assay"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable: {action: other, entity: {kind: other, label: "anti-Hsp70 CAR", description: "retrovirally delivered anti-Hsp70 chimeric antigen receptor"}, delivery: {mode: in_culture}}
+  - experiment_id: e08
+    locator: "Figure 6B"
+    assay: "UNRESOLVED:double-colour ELISpot of GrB and IFN-gamma"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk
+    reported_n: 4
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable: {action: other, entity: {kind: other, label: "anti-Hsp70 CAR", description: "retrovirally delivered anti-Hsp70 chimeric antigen receptor"}, delivery: {mode: in_culture}}
+  - experiment_id: e09
+    locator: "Figure 7A,B"
+    assay: "UNRESOLVED:live-cell imaging cytotoxicity assay"
+    design: controlled_laboratory_experiment
+    context_id: ctx_tumour
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable: {action: other, entity: {kind: other, label: "co-culture with anti-Hsp70 CAR NK cells", description: "co-incubation of tumour target cells with anti-Hsp70 CAR-transduced NKL or NK92 cells at an effector-to-target ratio of 1:1"}, delivery: {mode: in_culture}}
+  - experiment_id: e10
+    locator: "Figure 7C"
+    assay: "UNRESOLVED:Annexin V/PI apoptosis flow cytometry"
+    design: controlled_laboratory_experiment
+    context_id: ctx_tumour
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable: {action: other, entity: {kind: other, label: "co-culture with anti-Hsp70 CAR NK cells", description: "6 h co-incubation of tumour target cells with anti-Hsp70 CAR-transduced NKL or NK92 cells"}, delivery: {mode: in_culture}}
+  - experiment_id: e11
+    locator: "Figure 7D"
+    assay: "UNRESOLVED:flow cytometry of surface Hsp70 on surviving tumour cells"
+    design: controlled_laboratory_experiment
+    context_id: ctx_tumour
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable: {action: other, entity: {kind: other, label: "co-culture with anti-Hsp70 CAR NK cells", description: "6 h co-incubation of tumour target cells with anti-Hsp70 CAR-transduced NKL or NK92 cells"}, delivery: {mode: in_culture}}

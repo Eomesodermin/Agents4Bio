@@ -1,0 +1,451 @@
+schema_version: "0.4"
+paper_id: PMC12730462
+claims:
+- claim_id: PMC12730462.c01
+  subject:
+    kind: measured_outcome
+    label: specific lysis by NK cells at 50 to 1
+    unit: per cent
+  predicate: differs_between
+  object:
+    kind: other
+    label: WM-1366 and WM-3248 melanoma lines
+    description: the two vertical growth phase lines the authors call low NK-sensitive, one NRAS mutant and one highly invasive BRAF mutant
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: WM-278 and WM-115 melanoma lines
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12730462.e01
+  notes: At 50 to 1, lysis was 91.90 and 86.38 per cent for WM-278 and WM-115 against 24.61 and 26.32 per cent for WM-1366 and WM-3248. At a 6 to 1 ratio all four lines fell in a similar range of 21.30 to 26.15 per cent, so the split appears only at high effector numbers.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1
+    quote: 'In contrast, a much lower calcein release was observed at the same E:T ratio for the two other melanoma cell lines: WM-1366: 24.61 ± 4.29% and WM-3248: 26.32 ± 0.68%.'
+- claim_id: PMC12730462.c02
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: blocking anti-TRAIL antibody
+      description: anti-TRAIL monoclonal antibody clone 2E5 on NK cells before co-culture
+    dose:
+      value: 100
+      unit: ng/mL
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: NK-mediated lysis of melanoma cells
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells in the same co-culture
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12730462.e02
+  notes: The same panel tested FAS blockade on the target cells and concanavalin A on the NK cells to block the granule route; the authors conclude from it that killing of both the sensitive WM-278 and the resistant WM-1366 line runs through TRAIL.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: The results demonstrate that killing of both the highly NK-sensitive melanoma cell line WM-278 and the low NK-sensitive melanoma cell line WM-1366 is mediated by TRAIL (Figure 2).
+- claim_id: PMC12730462.c03
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000121858
+      label: TNFSF10
+    detail: siRNA knockdown of TRAIL in NK cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: NK-mediated lysis of melanoma cells
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells transfected with non-target siRNA
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12730462.e03
+  notes: Knockdown efficiency is shown in Supplementary Figure S3; the cytotoxicity readout is the same calcein release assay at 6 to 1 and 50 to 1.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: Following transfection, NK cell cytotoxicity was markedly reduced, providing strong evidence that the TRAIL signaling pathway is a key effector pathway in NK cell-mediated melanoma cell death.
+- claim_id: PMC12730462.c04
+  subject:
+    kind: protein
+    label: TRAIL receptor 1 or TRAIL receptor 2
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000148
+    label: melanocyte
+  direction: present
+  context_id: ctx_mel
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12730462.e04
+  notes: Surface staining against isotype controls in all four melanoma lines, confirmed by Western blot in Supplementary Figure S4. The paper reports only that each line carries at least one of the two receptors, not which.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: All four cell lines expressed either one of the two TRAIL receptors.
+- claim_id: PMC12730462.c05
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: recombinant human TRAIL
+      description: soluble recombinant human TRAIL applied to melanoma cells for 24 hours without NK cells
+    dose:
+      min: 100
+      max: 2000
+      unit: ng/mL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: lysis of melanoma cells
+  direction: increase
+  context_id: ctx_mel
+  comparison:
+    type: dose_response
+    dose:
+      min: 100
+      max: 2000
+      unit: ng/mL
+    time:
+      value: 24
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12730462.e05
+  notes: At the lowest dose of 100 ng/mL, 21.92 to 37.89 per cent of cells were killed across the four lines.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: All four melanoma cell lines were sensitive to TRAIL-induced killing.
+- claim_id: PMC12730462.c06
+  subject:
+    kind: measured_outcome
+    label: specific lysis induced by recombinant TRAIL
+    unit: per cent
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: melanoma cell line identity
+    description: whether the line is one the authors class as highly NK-sensitive or as low NK-sensitive
+  direction: "null"
+  context_id: ctx_mel
+  comparison:
+    type: multi_level
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12730462.e05
+  notes: This null is what rules out TRAIL receptor signalling as the reason the two lines resist NK cells, and what sends the authors to the checkpoint.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: There were no significant changes in specific lysis in between the four different melanoma cell lines (Figure 4B), excluding differences in sensitivity to TRAIL as a cause for the differential killing of highly NK- and low NK-sensitive melanoma cells.
+- claim_id: PMC12730462.c07
+  subject:
+    kind: protein
+    id: ENSG00000120217
+    label: CD274
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000148
+    label: melanocyte
+  direction: present
+  context_id: ctx_mel
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12730462.e06
+  notes: Surface PD-L1 was found on the two low NK-sensitive lines WM-1366 and WM-3248, by flow cytometry against isotype controls and by immunoblot in Supplementary Figure S5.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5
+    quote: Interestingly, PD-L1 was expressed in both low NK- sensitive cell lines but not in the two highly NK-sensitive cell lines (Figure 5, Supplementary Figure S5).
+- claim_id: PMC12730462.c08
+  subject:
+    kind: protein
+    id: ENSG00000120217
+    label: CD274
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000148
+    label: melanocyte
+  direction: absent
+  context_id: ctx_mel
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12730462.e06
+  notes: The two highly NK-sensitive lines WM-115 and WM-278 carried no detectable surface PD-L1 before IFN-beta treatment, which is the contrast the rest of the paper is built on.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5
+    quote: Interestingly, PD-L1 was expressed in both low NK- sensitive cell lines but not in the two highly NK-sensitive cell lines (Figure 5, Supplementary Figure S5).
+- claim_id: PMC12730462.c09
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: nivolumab
+      description: anti-PD-1 antibody preincubated with the NK cells before co-culture
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK-mediated lysis of WM-1366 and WM-3248 cells
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells in the same co-culture
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12730462.e07
+  notes: Blocking the Fc receptor on the NK cells before nivolumab made no significant difference (Supplementary Figure S6), which the authors take as evidence the effect is PD-1 blockade and not antibody-mediated NK activation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: Figure 6A shows that preincubation of NK cells with anti-PD-1 antibody markedly increased the sensitivity of melanoma cell lines WM-1366 and WM-3248 to killing by NK cells, whereas nivolumab did not influence the killing of the PD-L1-negative cell lines WM-115 and WM-278.
+- claim_id: PMC12730462.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: nivolumab
+      description: anti-PD-1 antibody preincubated with the NK cells before co-culture
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK-mediated lysis of WM-115 and WM-278 cells
+  direction: "null"
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells in the same co-culture
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12730462.e07
+  notes: These two lines carry no PD-L1 at baseline, so the null is the specificity control for the checkpoint explanation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: Figure 6A shows that preincubation of NK cells with anti-PD-1 antibody markedly increased the sensitivity of melanoma cell lines WM-1366 and WM-3248 to killing by NK cells, whereas nivolumab did not influence the killing of the PD-L1-negative cell lines WM-115 and WM-278.
+- claim_id: PMC12730462.c11
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000120217
+      label: CD274
+    detail: siRNA knockdown of PD-L1 in WM-1366 and WM-3248 melanoma cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK-mediated lysis of WM-1366 and WM-3248 cells
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: melanoma cells transfected with non-target siRNA
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12730462.e08
+  notes: Silencing on the tumour side reproduces what nivolumab does on the NK side, which is the paper's argument that the nivolumab effect runs through PD-L1 and PD-1.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6B
+    quote: Silencing in melanoma cells WM-1366 and WM-3248 led to downregulation of PD-L1 expression and increased their sensitivity to NK cell-mediated killing (Figure 6B and Supplemental Figure S5).
+- claim_id: PMC12730462.c12
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: interferon beta
+      description: recombinant human IFN-beta on both NK and melanoma cells for 24 hours before co-culture
+    dose:
+      value: 1000
+      unit: U/mL
+    time:
+      value: 24
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK-mediated lysis of WM-115 and WM-278 cells
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK and melanoma cells in the same co-culture
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12730462.e09
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7A
+    quote: Incubation of cells with IFNβ significantly increased killing of highly NK- sensitive melanoma cells WM-115 and WM-278 by NK cells.
+- claim_id: PMC12730462.c13
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: interferon beta
+      description: recombinant human IFN-beta on both NK and melanoma cells for 24 hours before co-culture
+    dose:
+      value: 1000
+      unit: U/mL
+    time:
+      value: 24
+      unit: hours
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: NK-mediated lysis of WM-1366 and WM-3248 cells
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK and melanoma cells in the same co-culture
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12730462.e09
+  notes: The paper reports the effect on these two lines as either absent or a significant reduction, with the significant reductions at the 6 to 1 and 50 to 1 ratios. The authors link it to IFN-beta raising PD-L1 on the tumour cells and PD-1 on the NK cells (Supplementary Figure S7).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7A
+    quote: 'In contrast, killing of low NK- sensitive melanoma cell lines WM-1366 and WM-3248 was either not affected or significantly reduced at E:T ratios of 6:1 and 50:1 (Figure 7A).'
+- claim_id: PMC12730462.c14
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: nivolumab
+      description: anti-PD-1 antibody on IFN-beta activated NK cells before co-culture
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK-mediated lysis of WM-115 and WM-278 cells
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: IFN-beta pretreated cells without nivolumab
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: interferon beta
+        description: recombinant human IFN-beta at 1000 U/mL for 24 hours on both NK and melanoma cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12730462.e10
+  notes: Without IFN-beta, nivolumab did nothing to these two PD-L1-negative lines; the interferon is what creates the checkpoint for the antibody to block.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7B
+    quote: Whereas nivolumab had no effect in cells WM-115 and WM-278 not pretreated with IFNβ, killing was significantly further enhanced in the presence of IFNβ (Figure 7B), underlining that the sensitization of IFNβ to killing by NK cells could be further augmented by inhibition of the counter effect of IFNβ on the upregulation of the PD-L1/PD-1 checkpoint.
+- claim_id: PMC12730462.c15
+  subject:
+    kind: protein
+    id: ENSG00000120217
+    label: CD274
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: NK-mediated lysis of melanoma cells
+  direction: decrease
+  context_id: ctx_cocult
+  significance: not_tested
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12730462.e07
+  - PMC12730462.e08
+  - PMC12730462.e10
+  supported_by_claims:
+  - PMC12730462.c09
+  - PMC12730462.c11
+  - PMC12730462.c14
+  notes: The summary model drawn in Figure 8, with PD-L1 on the tumour engaging PD-1 on the NK cell to lower cytotoxicity and nivolumab restoring it. Entered as the interpretation claim for that schematic, which shows no data of its own.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 8
+    quote: PD-L1 can engage PD-1 receptors on NK cells and subsequently reduce NK cell cytotoxicity (red arrow).

@@ -1,0 +1,20 @@
+schema_version: "0.1"
+contrast_id: "GSE261899.treatmentCAP_vs_etoh"
+dataset_id: "GSE261899"
+question_title: "Which gene knockouts modify chloramphenicol-induced growth arrest compared with EtOH vehicle in HEK293 cells?"
+variable:
+  kind: "drug"
+  target: "UNRESOLVED:chloramphenicol"
+  method: "MAGeCK-MLE gene summary for chloramphenicol treatment vs EtOH vehicle"
+variable_type: "two_group"
+group_column: "condition"
+case_value: "treatmentCAP"
+reference_value: "EtOH"
+composition_marker_column: null
+donor_pool_id: null
+shared_control_group_id: null
+unit_of_replication: "independent_culture"
+context:
+  taxon: "NCBITaxon:9606"
+  cell_line: "HEK293"
+  model_system: "human_cell_line"

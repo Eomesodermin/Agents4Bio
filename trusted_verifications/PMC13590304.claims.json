@@ -546,7 +546,15 @@
       "status": "machine_verified"
     }
   },
-  "claims_content_sha256": "c5ef940dc77ee9c8ac469eac2536296cbbccb52205fe2c16f00574f159c6dc67",
+  "claims_content_sha256": "a934409048c676edafff05059028247112391aa4069d5a0961901884f434e61c",
+  "completeness": {
+    "all_main_figures_tables_covered": false,
+    "n_figures": 8,
+    "n_tables": 0,
+    "n_uncovered_figures": 1,
+    "n_uncovered_tables": 0,
+    "status": "checked"
+  },
   "identity": "checked against the article's own identifiers",
   "paper_id": "PMC13590304",
   "paper_source": "pmc-mirror:PMC13590304.1",

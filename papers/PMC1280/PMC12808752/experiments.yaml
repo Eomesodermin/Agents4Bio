@@ -1,0 +1,328 @@
+schema_version: "0.4"
+paper_id: "PMC12808752"
+models:
+- model_id: m_ehmt2_kd_mouse
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockdown
+    entity: {kind: gene, id: ENSMUSG00000013787, label: Ehmt2}
+    detail: shRNA knockdown in EMT6 breast cancer or Panc02 pancreatic cancer cells before implantation
+  delivery: {mode: in_culture}
+  models_disease: []
+contexts:
+- context_id: ctx_um
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: [{kind: cell_type, id: CL:0001063, label: neoplastic cell}, {kind: cell_type, id: CL:0000623, label: natural killer cell}]
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: {kind: disease, id: MONDO:0006486, label: uveal melanoma}
+- context_id: ctx_nk92
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: [{kind: cell_type, id: CL:0000623, label: natural killer cell}]
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_um_patients
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: {kind: disease, id: MONDO:0006486, label: uveal melanoma}
+- context_id: ctx_tnbc
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: [{kind: cell_type, id: CL:0001063, label: neoplastic cell}, {kind: cell_type, id: CL:0000623, label: natural killer cell}]
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: {kind: disease, id: MONDO:0005494, label: triple-negative breast carcinoma}
+- context_id: ctx_pdac
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: [{kind: cell_type, id: CL:0001063, label: neoplastic cell}, {kind: cell_type, id: CL:0000623, label: natural killer cell}]
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: {kind: disease, id: MONDO:0005184, label: pancreatic ductal adenocarcinoma}
+- context_id: ctx_emt6_balbc
+  taxon: NCBITaxon:10090
+  model_id: m_ehmt2_kd_mouse
+  anatomy: [{kind: anatomy, id: UBERON:0001911, label: mammary gland}]
+  cell_type: [{kind: cell_type, id: CL:0001063, label: neoplastic cell}]
+  model_system: animal_in_vivo
+  strain_or_population: BALB/c
+  sex: female
+  age_or_stage: adult
+  disease_state: {kind: disease, id: MONDO:0005494, label: triple-negative breast carcinoma}
+- context_id: ctx_panc02_b6
+  taxon: NCBITaxon:10090
+  model_id: m_ehmt2_kd_mouse
+  anatomy: []
+  cell_type: [{kind: cell_type, id: CL:0001063, label: neoplastic cell}]
+  model_system: animal_in_vivo
+  strain_or_population: C57BL/6
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: {kind: disease, id: MONDO:0005184, label: pancreatic ductal adenocarcinoma}
+- context_id: ctx_panc02_rag2
+  taxon: NCBITaxon:10090
+  model_id: m_ehmt2_kd_mouse
+  anatomy: []
+  cell_type: [{kind: cell_type, id: CL:0001063, label: neoplastic cell}]
+  model_system: animal_in_vivo
+  strain_or_population: Rag2 knockout
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: {kind: disease, id: MONDO:0005184, label: pancreatic ductal adenocarcinoma}
+- context_id: ctx_nsg
+  taxon: NCBITaxon:10090
+  anatomy: []
+  cell_type: [{kind: cell_type, id: CL:0001063, label: neoplastic cell}]
+  model_system: animal_in_vivo
+  strain_or_population: NSG
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+experiments:
+- experiment_id: PMC12808752.e01
+  locator: "Fig. 1C"
+  assay: "UNRESOLVED:LDH-based NK cell cytotoxicity assay"
+  design: controlled_laboratory_experiment
+  context_id: ctx_um
+  variable: {action: treatment, entity: {kind: chemical, id: CHEBI:233643, label: UNC0642}, detail: EHMT2 inhibitor, dose: {value: 1, unit: uM}, time: {value: 48, unit: h}, delivery: {mode: in_culture}}
+  reported_n: 5
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12808752.e02
+  locator: "Fig. 1E, Fig. 1G"
+  assay: "UNRESOLVED:LDH-based NK cell cytotoxicity assay"
+  design: controlled_laboratory_experiment
+  context_id: ctx_um
+  variable: {action: knockdown, entity: {kind: gene, id: ENSG00000204371, label: EHMT2}, detail: shRNA in Mel92.1 and MP41 cells, delivery: {mode: in_culture}}
+  reported_n: 6
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12808752.e03
+  locator: "Fig. 2C, Fig. 2D"
+  assay: "UNRESOLVED:RT-qPCR"
+  design: controlled_laboratory_experiment
+  context_id: ctx_um
+  variable: {action: treatment, entity: {kind: chemical, id: CHEBI:233643, label: UNC0642}, detail: EHMT2 inhibitor, dose: {value: 1, unit: uM}, time: {value: 48, unit: h}, delivery: {mode: in_culture}}
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability: {kind: deposited_accession, accession_or_file: "Dataset EV1"}
+- experiment_id: PMC12808752.e04
+  locator: "Fig. 2F, Fig. 2G"
+  assay: "UNRESOLVED:CUT and RUN with qPCR"
+  design: controlled_laboratory_experiment
+  context_id: ctx_um
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12808752.e05
+  locator: "Fig. 2H"
+  assay: "UNRESOLVED:Kaplan-Meier overall survival analysis"
+  design: retrospective_cohort
+  context_id: ctx_um_patients
+  reported_n: 80
+  reported_unit: patient
+  data_availability: {kind: deposited_accession, accession_or_file: "TCGA uveal melanoma dataset"}
+  datasets:
+  - {use: reused, described_as: "TCGA uveal melanoma expression and survival data", source_kind: consortium, locatable: false}
+- experiment_id: PMC12808752.e06
+  locator: "Fig. 2J"
+  assay: "UNRESOLVED:LDH-based NK cell cytotoxicity assay"
+  design: controlled_laboratory_experiment
+  context_id: ctx_um
+  variable: {action: overexpression, entity: {kind: gene, id: ENSG00000160862, label: AZGP1}, detail: V5-tagged AZGP1 open reading frame, delivery: {mode: in_culture}}
+  reported_n: 6
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12808752.e07
+  locator: "Fig. 2K"
+  assay: "UNRESOLVED:LDH-based NK cell cytotoxicity assay"
+  design: controlled_laboratory_experiment
+  context_id: ctx_um
+  variable: {action: knockdown, entity: {kind: gene, id: ENSG00000160862, label: AZGP1}, detail: shRNA in UNC0642-treated cells, delivery: {mode: in_culture}}
+  reported_n: 5
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12808752.e08
+  locator: "Fig. 3A, Fig. 3B, Fig. 3C"
+  assay: "UNRESOLVED:immunoblot"
+  design: controlled_laboratory_experiment
+  context_id: ctx_um
+  reported_n: "not reported"
+  reported_unit: not_reported
+  data_availability: {kind: source_data_file, accession_or_file: "Source data for Fig. 3"}
+- experiment_id: PMC12808752.e09
+  locator: "Fig. 3E"
+  assay: "UNRESOLVED:LDH-based NK cell cytotoxicity assay"
+  design: controlled_laboratory_experiment
+  context_id: ctx_um
+  variable: {action: knockdown, entity: {kind: gene, id: ENSG00000105329, label: TGFB1}, detail: shRNA in Mel92.1 and MP41 cells, delivery: {mode: in_culture}}
+  reported_n: 6
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12808752.e10
+  locator: "Fig. 3G, Fig. 3I"
+  assay: "UNRESOLVED:LDH-based NK cell cytotoxicity assay"
+  design: controlled_laboratory_experiment
+  context_id: ctx_um
+  variable: {action: overexpression, entity: {kind: gene, id: ENSG00000105329, label: TGFB1}, detail: V5-tagged TGF-beta1 open reading frame in EHMT2 inhibitor-treated cells, delivery: {mode: in_culture}}
+  reported_n: 6
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12808752.e11
+  locator: "Fig. 3L"
+  assay: "UNRESOLVED:LDH-based NK cell cytotoxicity assay"
+  design: controlled_laboratory_experiment
+  context_id: ctx_um
+  variable: {action: treatment, entity: {kind: other, label: TGF-beta1-neutralizing antibody 1D11, description: monoclonal antibody added to conditioned media before NK cell exposure}, delivery: {mode: in_culture}}
+  reported_n: 6
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12808752.e12
+  locator: "Fig. 4A, Fig. 4B, Fig. 4C"
+  assay: "UNRESOLVED:immunoblot"
+  design: controlled_laboratory_experiment
+  context_id: ctx_um
+  reported_n: "not reported"
+  reported_unit: not_reported
+  data_availability: {kind: source_data_file, accession_or_file: "Source data for Fig. 4"}
+- experiment_id: PMC12808752.e13
+  locator: "Fig. 4E"
+  assay: "UNRESOLVED:LDH-based NK cell cytotoxicity assay"
+  design: controlled_laboratory_experiment
+  context_id: ctx_um
+  variable: {action: knockdown, entity: {kind: gene, id: ENSG00000204516, label: MICB}, detail: shRNA in UNC0642-treated cells, delivery: {mode: in_culture}}
+  reported_n: 6
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12808752.e14
+  locator: "Fig. 4F"
+  assay: "UNRESOLVED:LDH-based NK cell cytotoxicity assay"
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  variable: {action: treatment, entity: {kind: protein, id: ENSG00000105329, label: TGFB1}, detail: recombinant TGF-beta1 on NK92MI cells, dose: {value: 10, unit: ng/ml}, time: {value: 24, unit: h}, delivery: {mode: in_culture}}
+  reported_n: 6
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12808752.e15
+  locator: "Fig. 4G, Fig. 4H"
+  assay: "UNRESOLVED:RT-qPCR and ELISA"
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  variable: {action: treatment, entity: {kind: protein, id: ENSG00000105329, label: TGFB1}, detail: recombinant TGF-beta1 on NK92MI cells, dose: {value: 10, unit: ng/ml}, time: {value: 24, unit: h}, delivery: {mode: in_culture}}
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12808752.e16
+  locator: "Fig. 5D, Fig. 5E"
+  assay: "UNRESOLVED:RT-qPCR"
+  design: controlled_laboratory_experiment
+  context_id: ctx_um
+  variable: {action: treatment, entity: {kind: chemical, id: CHEBI:233643, label: UNC0642}, detail: EHMT2 inhibitor, dose: {value: 1, unit: uM}, time: {value: 72, unit: h}, delivery: {mode: in_culture}}
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12808752.e17
+  locator: "Fig. 5H, Fig. 5I"
+  assay: "UNRESOLVED:NK cell migration assay by flow cytometry"
+  design: controlled_laboratory_experiment
+  context_id: ctx_um
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12808752.e18
+  locator: "Fig. 6A"
+  assay: "UNRESOLVED:LDH-based NK cell cytotoxicity assay"
+  design: controlled_laboratory_experiment
+  context_id: ctx_tnbc
+  variable: {action: treatment, entity: {kind: chemical, id: CHEBI:233643, label: UNC0642}, detail: EHMT2 inhibitor, dose: {value: 1, unit: uM}, time: {value: 48, unit: h}, delivery: {mode: in_culture}}
+  reported_n: 6
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12808752.e19
+  locator: "Fig. 6C"
+  assay: "UNRESOLVED:LDH-based NK cell cytotoxicity assay"
+  design: controlled_laboratory_experiment
+  context_id: ctx_pdac
+  variable: {action: treatment, entity: {kind: chemical, id: CHEBI:233643, label: UNC0642}, detail: EHMT2 inhibitor, dose: {value: 1, unit: uM}, time: {value: 48, unit: h}, delivery: {mode: in_culture}}
+  reported_n: 6
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC12808752.e20
+  locator: "Fig. 6E, Fig. 6F, Fig. 6G"
+  assay: "UNRESOLVED:orthotopic tumour growth and tumour-infiltrating immune cell flow cytometry"
+  design: controlled_laboratory_experiment
+  context_id: ctx_emt6_balbc
+  reported_n: "not reported"
+  reported_unit: animal
+  data_availability: {kind: source_data_file, accession_or_file: "Source data for Fig. 6"}
+- experiment_id: PMC12808752.e21
+  locator: "Fig. 6H, Fig. 6I, Fig. 6M, Fig. 6N"
+  assay: "UNRESOLVED:tumour growth measurement in immunodeficient mice"
+  design: controlled_laboratory_experiment
+  context_id: ctx_nsg
+  reported_n: "not reported"
+  reported_unit: animal
+  data_availability: {kind: source_data_file, accession_or_file: "Source data for Fig. 6"}
+- experiment_id: PMC12808752.e22
+  locator: "Fig. 6J, Fig. 6K, Fig. 6L"
+  assay: "UNRESOLVED:subcutaneous tumour growth and tumour-infiltrating immune cell flow cytometry"
+  design: controlled_laboratory_experiment
+  context_id: ctx_panc02_b6
+  reported_n: "not reported"
+  reported_unit: animal
+  data_availability: {kind: source_data_file, accession_or_file: "Source data for Fig. 6"}
+- experiment_id: PMC12808752.e23
+  locator: "Fig. 7A, Fig. 7B, Fig. 7C, Fig. 7D"
+  assay: "UNRESOLVED:subcutaneous tumour growth with antibody-mediated NK cell depletion"
+  design: controlled_laboratory_experiment
+  context_id: ctx_panc02_b6
+  variable: {action: treatment, entity: {kind: other, label: anti-NK1.1 depleting antibody, description: "antibody given to deplete NK cells, with IgG isotype as control"}, delivery: {mode: systemic}}
+  reported_n: 6
+  reported_unit: animal
+  data_availability: {kind: source_data_file, accession_or_file: "Source data for Fig. 7"}
+- experiment_id: PMC12808752.e24
+  locator: "Fig. 7E, Fig. 7F, Fig. 7G"
+  assay: "UNRESOLVED:subcutaneous tumour growth with antibody-mediated NK cell depletion"
+  design: controlled_laboratory_experiment
+  context_id: ctx_panc02_rag2
+  variable: {action: treatment, entity: {kind: other, label: anti-NK1.1 depleting antibody, description: antibody given to deplete NK cells in Rag2 knockout mice}, delivery: {mode: systemic}}
+  reported_n: 6
+  reported_unit: animal
+  data_availability: {kind: source_data_file, accession_or_file: "Source data for Fig. 7"}
+- experiment_id: PMC12808752.e25
+  locator: "Fig. 8A, Fig. 8B, Fig. 8C, Fig. 8D"
+  assay: "UNRESOLVED:subcutaneous tumour growth with drug treatment"
+  design: controlled_laboratory_experiment
+  context_id: ctx_panc02_b6
+  variable: {action: treatment, entity: {kind: chemical, label: BRD4770}, detail: EHMT2 inhibitor given to tumour-bearing mice, delivery: {mode: systemic}}
+  reported_n: "not reported"
+  reported_unit: animal
+  data_availability: {kind: source_data_file, accession_or_file: "Source data for Fig. 8"}
+- experiment_id: PMC12808752.e26
+  locator: "Fig. 8E, Fig. 8F, Fig. 8G"
+  assay: "UNRESOLVED:subcutaneous tumour growth with drug treatment"
+  design: controlled_laboratory_experiment
+  context_id: ctx_panc02_b6
+  variable: {action: treatment, entity: {kind: chemical, label: vactosertib}, detail: TGF-beta receptor 1 kinase inhibitor given to tumour-bearing mice, delivery: {mode: systemic}}
+  reported_n: "not reported"
+  reported_unit: animal
+  data_availability: {kind: source_data_file, accession_or_file: "Source data for Fig. 8"}
+- experiment_id: PMC12808752.e27
+  locator: "Fig. 8H, Fig. 8I, Fig. 8J, Fig. 8K"
+  assay: "UNRESOLVED:tumour growth measurement in immunodeficient mice"
+  design: controlled_laboratory_experiment
+  context_id: ctx_nsg
+  reported_n: "not reported"
+  reported_unit: animal
+  data_availability: {kind: source_data_file, accession_or_file: "Source data for Fig. 8"}

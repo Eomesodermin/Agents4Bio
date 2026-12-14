@@ -1,0 +1,218 @@
+schema_version: '0.4'
+paper_id: PMC13083201
+claims:
+- claim_id: PMC13083201.c01
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity against K562 cells
+    unit: percent
+  predicate: differs_between
+  object:
+    kind: other
+    label: day 8 of batch expansion
+    description: end of an 8-day NK-92 batch cultivation in static T-flasks
+  direction: decrease
+  context_id: ctx_nk92
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  significance: asserted_without_test
+  comparison:
+    type: time_course
+    comparator:
+      label: day 2 of batch expansion
+    time:
+      min: 2
+      max: 8
+      unit: days
+  magnitude: 43.7% +/- 2.92% on day 2 against 1.23% +/- 0.08% on day 8.
+  backed_by:
+  - e01
+  rests_on: both
+  notes: Cytotoxic capacity peaked on day 5 and fell sharply thereafter; viability stayed near 90% through exponential growth.
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: Cytotoxicity against K562 cells peaked early at 43.7% ± 2.92% on day 2, but decreased rapidly afterward, reaching
+      a minimal of only 1.23% ± 0.08% by day 8 (Figure 1B).
+- claim_id: PMC13083201.c02
+  subject:
+    kind: other
+    label: proportion of fresh cultivation medium
+    description: share of fresh medium added at the start of the cytotoxicity recovery phase
+  predicate: associated_with
+  object:
+    kind: measured_outcome
+    label: recovered cytotoxicity
+    unit: percent
+  direction: not_stated
+  context_id: ctx_nk92
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: multi_level
+  backed_by:
+  - e02
+  rests_on: both
+  notes: Medium composition was the strongest factor in the PLS model, ahead of recovery duration; temperature mattered little
+    and oxygen level was dropped. The sentence cites Figures 3A,B while the caption places these panels in Figure 2.
+  locator:
+    section: Results
+    figure_or_table: Figure 2B,C
+    quote: PLS regression modeling identified the cultivation medium composition (i.e., proportion of fresh cultivation medium
+      added) as the most important factor contributing to cytotoxicity and cytotoxic capacity recovery, followed by recovery
+      duration (Figures 3A,B).
+- claim_id: PMC13083201.c03
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity on day 3 of recovery
+    unit: percent
+  predicate: differs_between
+  object:
+    kind: other
+    label: recovery in fresh cultivation medium
+    description: cytotoxicity recovery phase run with fresh cultivation medium
+  direction: increase
+  context_id: ctx_nk92
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: recovery in spent cultivation medium
+  magnitude: 42% +/- 3.3% in fresh medium against 32.2% +/- 3.8% in mixed and 5.1% +/- 0.6% in spent medium.
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: This peak was significantly higher in cells cultivated in fresh cultivation medium (42% ± 3.3%) compared to mixed
+      (32.2% ± 3.8%) and spent medium (5.1% ± 0.6%) (Figure 3C).
+- claim_id: PMC13083201.c04
+  subject:
+    kind: measured_outcome
+    label: cytotoxic cell yield on day 3 of recovery
+  predicate: differs_between
+  object:
+    kind: other
+    label: recovery in mixed cultivation medium
+    description: cytotoxicity recovery phase run with a mixture of fresh and spent cultivation medium
+  direction: increase
+  context_id: ctx_nk92
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: asserted_without_test
+  comparison:
+    type: two_group
+    comparator:
+      label: recovery in fresh cultivation medium
+  magnitude: 108,767 +/- 15,671 cytotoxic cells against 88,534 +/- 9,927, about 22.9% more.
+  backed_by:
+  - e03
+  rests_on: both
+  notes: Spent medium peaked a day earlier at 12,217 +/- 1,240 cytotoxic cells.
+  locator:
+    section: Results
+    figure_or_table: Figure 3D
+    quote: On day 3, cells recovered in mixed cultivation reached a total of 108,767 ± 15,671 cytotoxic cells, which was approximately
+      22.9% more than observed with the cells cultivated in fresh cultivation medium (88,534 ± 9,927 cells) (Figure 3D).
+- claim_id: PMC13083201.c05
+  subject:
+    kind: chemical
+    label: lactate
+    id: CHEBI:24996
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: cytotoxicity on day 3 of recovery
+    unit: percent
+  direction: decrease
+  context_id: ctx_nk92
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: asserted_without_test
+  comparison:
+    type: continuous
+  magnitude: Pearson r = -0.94 against lactate at the start of recovery, and r = 0.96 against pH.
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3I,J
+    quote: However, cytotoxicity on day 3 exhibited a strong negative correlation with lactate concentration at the start
+      of recovery (r = −0.94), as well as a positive correlation with pH (r = 0.96), consistent with the acidic nature of
+      lactate accumulation.
+- claim_id: PMC13083201.c06
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity in the stirred-tank bioreactor
+    unit: percent
+  predicate: differs_between
+  object:
+    kind: other
+    label: the fed-batch phase from day 4 to day 6
+    description: period of the bioreactor run in which lactate was held at 11.9 +/- 0.1 mM
+  direction: decrease
+  context_id: ctx_nk92
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: asserted_without_test
+  comparison:
+    type: time_course
+    comparator:
+      label: the day 4 cytotoxicity peak
+    time:
+      min: 4
+      max: 6
+      unit: days
+  magnitude: From a peak of 56.4% +/- 0.5% on day 4 down to 30.4% +/- 2.0%.
+  backed_by:
+  - e04
+  rests_on: both
+  notes: The authors read this as lactate itself, rather than low pH, driving the loss, since pH and lactate were controlled.
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: Despite this control, cytotoxicity decreased to 30.4% ± 2.0% during this period, confirming the inhibitory effect
+      of lactate rather than a decreased pH, as previously inferred from correlation analyses.
+- claim_id: PMC13083201.c07
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: optimised cytotoxicity recovery phase
+      description: recovery in 90% fresh cultivation medium at 37.2 C in the same bioreactor after fed-batch expansion
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: space-time yield at harvest
+  direction: increase
+  context_id: ctx_nk92
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: harvest at the end of the expansion phase
+  backed_by:
+  - e05
+  rests_on: both
+  notes: Cytotoxicity in the recovery phase peaked at 43.1% +/- 8.2% on day 2 and cytotoxic capacity reached 6.69 x 10^7 cells
+    on day 3, while viability at harvest was comparable between the two phases.
+  locator:
+    section: Results
+    figure_or_table: Figure 4G,H
+    quote: While the viability at harvest was comparable between the expansion and recovery phases (Figure 4G), the STY was
+      significantly higher following the recovery process, highlighting its great advantage for improved cell function (Figure
+      2H).

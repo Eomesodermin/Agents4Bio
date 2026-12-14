@@ -1,0 +1,502 @@
+schema_version: "0.4"
+paper_id: PMC13754671
+claims:
+- claim_id: PMC13754671.c01
+  subject:
+    kind: gene
+    id: ENSG00000140443
+    label: IGF1R
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0018874
+    label: acute myeloid leukemia
+  direction: increase
+  context_id: ctx_bm_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: bone marrow of newly diagnosed MDS patients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13754671.e01
+  notes: NanoString nCounter profiling of bulk bone marrow from three MDS and three secondary MDS-AML patients; the authors stress that bulk profiling cannot say which cell population carries the difference.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 1A, 1B
+    quote: The sequencing results showed that IGF-1R expression was significantly upregulated in bone marrow cells from MDS-AML patients (Figures 1A, B), suggesting a potential role for IGF-1R in the development of MDS and its progression to AML.
+- claim_id: PMC13754671.c02
+  subject:
+    kind: protein
+    id: ENSG00000140443
+    label: IGF1R
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0018881
+    label: myelodysplastic syndrome
+  direction: increase
+  context_id: ctx_bm_flow
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13754671.e02
+  qualifiers:
+    cell_population: CD34-positive bone marrow cells
+  notes: Surface staining on separately gated marrow populations, 20 donors per group; of the subsets measured (CD34+ cells, NK cells, Treg, CD4+ and CD8+ T cells, MDSC) only CD34+ cells differed appreciably.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 1C, 1D
+    quote: Compared to HC, MDS patients exhibited increased IGF-1R expression on the surfaces of CD34+ cells.
+- claim_id: PMC13754671.c03
+  subject:
+    kind: protein
+    id: ENSG00000140443
+    label: IGF1R
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0018874
+    label: acute myeloid leukemia
+  direction: increase
+  context_id: ctx_bm_flow
+  comparison:
+    type: two_group
+    comparator:
+      label: newly diagnosed MDS patients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13754671.e02
+  qualifiers:
+    cell_population: CD34-positive bone marrow cells
+  notes: The same flow cytometry cohort, so surface IGF-1R on CD34+ cells rises stepwise from healthy donors through MDS to AML.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 1C, 1D
+    quote: AML patients also showed increased IGF-1R expression on the surfaces of CD34+ cells compared to MDS patients (Figures 1C, D).
+- claim_id: PMC13754671.c04
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      id: ENSG00000017427
+      label: IGF1
+    dose:
+      value: 100
+      unit: ng/mL
+    time:
+      value: 48
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: EdU-positive proliferating MDS cells
+  direction: increase
+  context_id: ctx_mds_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13754671.e03
+  magnitude: "SKM-1 from 36.13 to 51.26 per cent and KG-1 from 45.34 to 60.87 per cent EdU-positive"
+  notes: Means with SD from three independent cultures, compared by one-way ANOVA with Tukey's test; no p value is printed in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 2A, 2B, 2C
+    quote: The experimental results showed that exogenous IGF-1 promoted the proliferation of MDS cells, increasing the proliferation rate of SKM-1 cells from (36.13 ± 5.89) % to (51.26 ± 5.48) %, and the proliferation rate of KG-1 cells from (45.34 ± 5.04) % to (60.87 ± 6.00) %.
+- claim_id: PMC13754671.c05
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:91402
+      label: linsitinib
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 48
+      unit: hours
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: EdU-positive proliferating MDS cells
+  direction: decrease
+  context_id: ctx_mds_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: cells given IGF-1 alone
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        id: ENSG00000017427
+        label: IGF1
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13754671.e04
+  magnitude: "down to 22.53 per cent for SKM-1 and 28.37 per cent for KG-1"
+  notes: OSI-906 is a dual IGF-1R and insulin receptor inhibitor, so the readout is not receptor-exclusive; it was added after the exogenous IGF-1.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 2A, 2B, 2C
+    quote: After adding OSI-906, the proportions of proliferating cells decreased to (22.53 ± 4.65) % and (28.37 ± 2.50) %, respectively.
+- claim_id: PMC13754671.c06
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:91402
+      label: linsitinib
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 48
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: apoptotic MDS cells by annexin V staining
+  direction: increase
+  context_id: ctx_mds_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13754671.e05
+  magnitude: "SKM-1 from 8.71 to 65.19 per cent and KG-1 from 3.99 to 40.41 per cent apoptotic"
+  notes: Annexin V and propidium iodide staining after 48 h of OSI-906.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 2D, 2E, 2F
+    quote: Meanwhile, the results of the apoptosis assay indicated that inhibition of IGF-1R significantly increased the apoptosis rate of MDS cells.
+- claim_id: PMC13754671.c07
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:91402
+      label: linsitinib
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 48
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: DNA strand breaks in MDS cells
+  direction: increase
+  context_id: ctx_mds_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13754671.e06
+  - PMC13754671.e07
+  notes: Read as more TUNEL-positive nuclei and longer comet tails in both SKM-1 and KG-1; comet tails were scored for at least 50 cells per group across three experiments.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 3A, 3B, 3C, 3D
+    quote: We found that inhibition of IGF-1R resulted in DNA damage in MDS cells, as evidenced by increased Tunel staining positivity and elongated comet tails in the comet assay (Figures 3A-D).
+- claim_id: PMC13754671.c08
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:91402
+      label: linsitinib
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 48
+      unit: hours
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000253729
+    label: PRKDC
+    form:
+      modifications:
+      - type: phosphorylation
+  direction: decrease
+  context_id: ctx_mds_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13754671.e08
+  notes: Western blot band quantification; the authors read the loss of phospho-PRKDC together with the gain in phospho-ATM and phospho-ATR as an altered DNA damage response.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 3E, 3F
+    quote: Subsequent Western blot results indicated that inhibition of IGF-1R led to reduced expression of p-PRKDC, while p-ATM and p-ATR expression were upregulated (Figures 3E, F).
+- claim_id: PMC13754671.c09
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:91402
+      label: linsitinib
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 48
+      unit: hours
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000149311
+    label: ATM
+    form:
+      modifications:
+      - type: phosphorylation
+  direction: increase
+  context_id: ctx_mds_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13754671.e08
+  notes: Phospho-ATR rose in the same blots; only ATM is entered here to keep one claim per protein.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 3E, 3F
+    quote: Subsequent Western blot results indicated that inhibition of IGF-1R led to reduced expression of p-PRKDC, while p-ATM and p-ATR expression were upregulated (Figures 3E, F).
+- claim_id: PMC13754671.c10
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:91402
+      label: linsitinib
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 48
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: MICA/B-positive MDS cells
+  direction: increase
+  context_id: ctx_mds_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13754671.e09
+  magnitude: "SKM-1 from 3.61 to 12.41 per cent and KG-1 from 3.11 to 17.64 per cent MICA/B-positive"
+  notes: Surface staining by flow cytometry; MICA and MICB were read with one antibody and are reported together.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 3G, 3H
+    quote: The MICA/B positivity rate on the surface of SKM-1 cells increased from (3.61 ± 1.49) % to (12.41 ± 3.65) %; the MICA/B positivity rate on the surface of KG-1 cells increased from (3.11 ± 1.32) % to (17.64 ± 2.94) % (Figures 3G, H).
+- claim_id: PMC13754671.c11
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:91402
+      label: linsitinib
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 72
+      unit: hours
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000213809
+    label: KLRK1
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated co-cultures
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13754671.e10
+  magnitude: NKG2D-positive NK-92 cells rose from 28.56 to 66.98 per cent
+  notes: Measured inside the CD3-negative CD56-positive gate; the inhibitor was added to the whole co-culture, so it acted on the NK-92 cells as well as on the SKM-1 targets.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 4B, 4C
+    quote: The results showed that after inhibiting IGF-1R, the NKG2D-positive rate increased from (28.56 ± 5.53)% to (66.98 ± 10.58)% (Figures 4B, C), by the mean time, the CD107a-positive rate of NK-92 cells in the co-culture system increased from (27.45 ± 11.27)% to (66.43 ± 13.97)%, and the perforin-positive rate increased from (15.69 ± 6.50)% to (61.93 ± 12.60)% (Figures 4D, E), which indicates increased expression of NK cell effector markers.
+- claim_id: PMC13754671.c12
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:91402
+      label: linsitinib
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 72
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD107a- and perforin-positive NK-92 cells
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated co-cultures
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13754671.e10
+  magnitude: CD107a from 27.45 to 66.43 per cent and perforin from 15.69 to 61.93 per cent
+  notes: Degranulation and perforin staining in the same co-cultures, read inside the CD3-negative CD56-positive gate.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 4D, 4E
+    quote: The results showed that after inhibiting IGF-1R, the NKG2D-positive rate increased from (28.56 ± 5.53)% to (66.98 ± 10.58)% (Figures 4B, C), by the mean time, the CD107a-positive rate of NK-92 cells in the co-culture system increased from (27.45 ± 11.27)% to (66.43 ± 13.97)%, and the perforin-positive rate increased from (15.69 ± 6.50)% to (61.93 ± 12.60)% (Figures 4D, E), which indicates increased expression of NK cell effector markers.
+- claim_id: PMC13754671.c13
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:91402
+      label: linsitinib
+    dose:
+      value: 1
+      unit: uM
+    time:
+      value: 72
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: apoptotic SKM-1 cells in NK cell co-culture
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated co-cultures
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13754671.e11
+  magnitude: from 24.63 to 54.29 per cent apoptotic SKM-1 cells
+  notes: Annexin V and PI staining inside the CD117-positive target gate after 72 h of co-culture at an effector to target ratio of 1 to 4.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 4F, 4G
+    quote: The apoptosis rate of SKM-1 cells in the co-culture system also increased from (24.63 ± 1.85)% to (54.29 ± 7.31)% (Figures 4F, G).
+- claim_id: PMC13754671.c14
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:91402
+      label: linsitinib
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell killing of MDS cells via the MICA/B-NKG2D axis
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated co-cultures
+  significance: not_tested
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC13754671.e09
+  - PMC13754671.e10
+  - PMC13754671.e11
+  supported_by_claims:
+  - PMC13754671.c10
+  - PMC13754671.c11
+  - PMC13754671.c12
+  - PMC13754671.c13
+  notes: The authors call the axis supported rather than proven, and list as a limitation that no MICA/B or NKG2D blocking or knockdown was done, that the inhibitor acted on both cell types in the co-culture, and that only cell lines were used.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: These findings indicate that IGF-1R inhibition upregulates MICA/B on MDS cells and increases NKG2D expression and effector function in NK cells, supporting the involvement of the MICA/B-NKG2D axis in the enhanced NK cell-mediated killing observed in the co-culture system.

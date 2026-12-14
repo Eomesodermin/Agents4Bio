@@ -588,6 +588,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: increase
   context_id: ctx1
   claim_type: qualitative_result
@@ -616,6 +617,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx1
   claim_type: qualitative_result
@@ -653,6 +655,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: 'null'
   context_id: ctx1
   claim_type: qualitative_result

@@ -1,0 +1,225 @@
+schema_version: '0.4'
+paper_id: PMC13769550
+claims:
+- claim_id: PMC13769550.c01
+  subject:
+    kind: protein
+    id: ENSMUSG00000025351
+    label: Cd63
+  predicate: component_of
+  object:
+    kind: other
+    label: 4T1-derived exosome preparation
+    description: vesicles of 30 to 150 nm isolated from 4T1 conditioned medium by PEG precipitation
+  direction: present
+  context_id: ctx_exo
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13769550.e01
+  notes: Western blot detected CD63, CD81 and CD9 in the preparation and flow cytometry found CD63-positive vesicles above the unstained control; electron microscopy showed cup-shaped vesicles in the expected size range.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1C, Fig. 1D
+    quote: the identity of the isolated vesicles was confirmed by western blot analysis (Fig. 1C) and flow cytometry for CD63 (Fig. 1D), which demonstrated the robust presence of the classical exosomal protein markers CD63, CD81, and CD9
+- claim_id: PMC13769550.c02
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: 4T1-derived exosomes
+      description: exosomes isolated from serum-free conditioned medium of the 4T1 murine breast cancer line, called Texosomes by the authors
+    dose:
+      value: 50
+      unit: ug/mL
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: NKG2D on NKp46-positive splenocytes
+  direction: decrease
+  context_id: ctx_spleno
+  comparison:
+    type: two_group
+    comparator:
+      label: concanavalin A-activated splenocytes without Texosomes
+    time:
+      value: 24
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13769550.e02
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  notes: Flow cytometry of the NKG2D-positive fraction inside the NKp46-positive gate after 24 h of co-culture at 50 ug/mL; three BALB/c mice, each measured in triplicate. The authors state that bulk splenocyte cultures without functional NK assays do not establish a direct inhibitory mechanism.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A, Fig. 2B
+    quote: After 24 h of co-culture, NKG2D expression was significantly diminished (P < 0.01) in the Texosome-treated group compared with the untreated group (Fig. 2A).
+- claim_id: PMC13769550.c03
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: 4T1-derived exosomes
+      description: exosomes isolated from serum-free conditioned medium of the 4T1 murine breast cancer line, called Texosomes by the authors
+    dose:
+      value: 50
+      unit: ug/mL
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: proliferation of concanavalin A-stimulated splenocytes
+  direction: decrease
+  context_id: ctx_spleno
+  comparison:
+    type: two_group
+    comparator:
+      label: concanavalin A-stimulated splenocytes without Texosomes
+    time:
+      value: 72
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13769550.e03
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  notes: CFSE dilution after 72 h. Unstimulated splenocytes kept a single high CFSE peak, confirming no division at baseline.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3
+    quote: Splenocyte proliferation was lower in cultures treated with 4T1-derived Texosomes 50 μg/mL than in untreated control cultures (Fig. 3; P < 0.001).
+- claim_id: PMC13769550.c04
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: 4T1-derived exosomes
+      description: exosomes isolated from serum-free conditioned medium of the 4T1 murine breast cancer line, called Texosomes by the authors
+    dose:
+      value: 50
+      unit: ug/mL
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSMUSG00000030149
+    label: Klrk1
+  direction: decrease
+  context_id: ctx_spleno
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated control splenocyte cultures
+    time:
+      value: 48
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13769550.e04
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  notes: qRT-PCR of bulk splenocytes after 48 h, fold change against GAPDH by the 2^-ddCt method.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4
+    quote: Compared with untreated control cultures, NKG2D expression was lower in Texosome-treated splenocytes (P < 0.001), as were FasL (P < 0.05) and IFN-γ (P < 0.01) (Fig. 4).
+- claim_id: PMC13769550.c05
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: 4T1-derived exosomes
+      description: exosomes isolated from serum-free conditioned medium of the 4T1 murine breast cancer line, called Texosomes by the authors
+    dose:
+      value: 50
+      unit: ug/mL
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSMUSG00000000817
+    label: Fasl
+  direction: decrease
+  context_id: ctx_spleno
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated control splenocyte cultures
+    time:
+      value: 48
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13769550.e04
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Same qRT-PCR panel as the NKG2D transcript measurement; this was the weakest of the three transcript changes.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4
+    quote: Compared with untreated control cultures, NKG2D expression was lower in Texosome-treated splenocytes (P < 0.001), as were FasL (P < 0.05) and IFN-γ (P < 0.01) (Fig. 4).
+- claim_id: PMC13769550.c06
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: 4T1-derived exosomes
+      description: exosomes isolated from serum-free conditioned medium of the 4T1 murine breast cancer line, called Texosomes by the authors
+    dose:
+      value: 50
+      unit: ug/mL
+  predicate: decreases
+  object:
+    kind: rna
+    id: ENSMUSG00000055170
+    label: Ifng
+  direction: decrease
+  context_id: ctx_spleno
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated control splenocyte cultures
+    time:
+      value: 48
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13769550.e04
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  notes: Same qRT-PCR panel; transcripts were measured in bulk splenocytes, so the cell type producing the change is not resolved.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4
+    quote: Compared with untreated control cultures, NKG2D expression was lower in Texosome-treated splenocytes (P < 0.001), as were FasL (P < 0.05) and IFN-γ (P < 0.01) (Fig. 4).
