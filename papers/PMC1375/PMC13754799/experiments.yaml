@@ -1,0 +1,201 @@
+schema_version: '0.4'
+paper_id: PMC13754799
+models: []
+contexts:
+- context_id: ctx_sclc_patients
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0008433
+    label: small cell lung carcinoma
+- context_id: ctx_sclc_lines
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type: []
+  model_system: human_cell_line
+  cell_line:
+    kind: cell_line
+    label: NCI-H446, SHP-77 and SW_1271 small cell lung cancer lines
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0008433
+    label: small cell lung carcinoma
+- context_id: ctx_nk_coculture
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_cell_line
+  cell_line:
+    kind: cell_line
+    label: SCLC lines co-cultured with expanded healthy-donor NK cells
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: MONDO:0008433
+    label: small cell lung carcinoma
+experiments:
+- experiment_id: PMC13754799.e01
+  locator: Fig. 1B
+  assay: UNRESOLVED:immunohistochemistry on tumour microarray with survival follow-up
+  design: retrospective_cohort
+  context_id: ctx_sclc_patients
+  reported_n: 138
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main figures only
+- experiment_id: PMC13754799.e02
+  locator: Fig. 1F, Fig. 1G
+  assay: UNRESOLVED:immunohistochemistry of consecutive tumour sections
+  design: cross_sectional
+  context_id: ctx_sclc_patients
+  reported_n: 138
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main figures only
+- experiment_id: PMC13754799.e03
+  locator: Fig. 2A, Fig. 2B, Fig. 2C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_sclc_lines
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main figures only
+- experiment_id: PMC13754799.e04
+  locator: Fig. 2D, Fig. 2E, Fig. 2F, Fig. 2G, Fig. 2H, Fig. 2I
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_sclc_lines
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000149294
+      label: NCAM1
+    detail: stable lentiviral shNCAM1 knockdown compared with lentiviral NCAM1 overexpression and vector control
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main figures only
+- experiment_id: PMC13754799.e05
+  locator: Fig. 3B, Fig. 3C, Fig. 3D
+  assay: UNRESOLVED:NK cell cytotoxicity and real-time cell lysis assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_coculture
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000149294
+      label: NCAM1
+    detail: lentiviral NCAM1 overexpression or shNCAM1 knockdown in the target SCLC lines
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main figures only
+- experiment_id: PMC13754799.e06
+  locator: Fig. 3G, Fig. 3H
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_coculture
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000149294
+      label: NCAM1
+    detail: shNCAM1 target cells compared with control target cells
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main figures only
+- experiment_id: PMC13754799.e07
+  locator: Fig. 4D, Fig. 4E, Fig. 4F
+  assay: UNRESOLVED:NK cell cytotoxicity and flow cytometric conjugate formation assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_coculture
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000149294
+      label: NCAM1
+    detail: SW_1271 cells stably expressing L1CAM alone or NCAM1 together with L1CAM
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main figures only
+- experiment_id: PMC13754799.e08
+  locator: Fig. 5B, Fig. 5C
+  assay: UNRESOLVED:co-immunoprecipitation followed by western blotting
+  design: controlled_laboratory_experiment
+  context_id: ctx_sclc_lines
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main figures only
+- experiment_id: PMC13754799.e09
+  locator: Fig. 5J, Fig. 5K, Fig. 5L
+  assay: UNRESOLVED:NK cell cytotoxicity and sphere formation assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_coculture
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000101421
+      label: CHMP4B
+    detail: CHMP4B overexpression or siCHMP4B silencing, alone or combined with NCAM1 silencing or overexpression
+    delivery:
+      mode: in_culture
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main figures only
+- experiment_id: PMC13754799.e10
+  locator: Fig. 6B, Fig. 6D, Fig. 6E, Fig. 6F
+  assay: UNRESOLVED:multiplex immunofluorescent immunohistochemistry on tumour microarray
+  design: retrospective_cohort
+  context_id: ctx_sclc_patients
+  reported_n: 111
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: data shown in the main figures only
