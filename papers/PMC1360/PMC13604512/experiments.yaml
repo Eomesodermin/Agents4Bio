@@ -25,6 +25,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: MH-S
+    id: CVCL_3855
 - context_id: ctx_mouse_lung
   taxon: NCBITaxon:10090
   anatomy:

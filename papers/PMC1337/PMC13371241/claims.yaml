@@ -226,6 +226,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: decrease
   context_id: ctx_wt_kidney
@@ -259,6 +260,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: increase
   context_id: ctx_ko_kidney

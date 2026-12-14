@@ -87,6 +87,7 @@ claims:
   object:
     kind: cellular_component
     label: extracellular region
+    id: GO:0005576
   direction: present
   context_id: ctx_insilico
   claim_type: interpretation

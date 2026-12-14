@@ -10,6 +10,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: DBTRG-05MG
+    id: CVCL_1169
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: not_reported

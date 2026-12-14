@@ -1,0 +1,188 @@
+schema_version: '0.4'
+paper_id: PMC12362017
+models: []
+contexts:
+- context_id: ctx1
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    label: blood
+    id: UBERON:0000178
+  cell_type:
+  - kind: cell_type
+    label: CD16-negative, CD56-bright natural killer cell, human
+    id: CL:0000938
+  - kind: cell_type
+    label: CD16-positive, CD56-dim natural killer cell, human
+    id: CL:0000939
+  - kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: healthy
+- context_id: ctx2
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    label: blood
+    id: UBERON:0000178
+  cell_type:
+  - kind: cell_type
+    label: CD16-negative, CD56-bright natural killer cell, human
+    id: CL:0000938
+  - kind: cell_type
+    label: CD16-positive, CD56-dim natural killer cell, human
+    id: CL:0000939
+  - kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    label: chronic hepatitis B virus infection
+    id: MONDO:0005366
+- context_id: ctx3
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    label: blood
+    id: UBERON:0000178
+  cell_type:
+  - kind: cell_type
+    label: CD16-negative, CD56-bright natural killer cell, human
+    id: CL:0000938
+  - kind: cell_type
+    label: CD16-positive, CD56-dim natural killer cell, human
+    id: CL:0000939
+  - kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    label: chronic hepatitis C virus infection
+    id: MONDO:0005354
+experiments:
+- experiment_id: e01
+  locator: Figure 1A-D
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx1
+  reported_n: 2
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: EGAS00001007771
+- experiment_id: e02
+  locator: Figure 1E
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx1
+  reported_n: 7
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e03
+  locator: Figure 2A-C
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx2
+  reported_n: 2
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: EGAS00001007771
+- experiment_id: e04
+  locator: Figure 2D,E
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx2
+  reported_n: 7
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e10
+  locator: Figure 2D,E
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx3
+  reported_n: 7
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e05
+  locator: Figure 3A
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx1
+  reported_n: not reported
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: interferon alpha-2
+      taxon: NCBITaxon:9606
+    detail: stimulation with type-I (IFNa2, IFNb), type-II (IFNg) or type-III (IFNl1, IFNl3) interferon compared with mock
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e06
+  locator: Figure 4A,B
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx1
+  reported_n: 2
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: EGAS00001007771
+- experiment_id: e07
+  locator: Figure 4C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx1
+  reported_n: not reported
+  reported_unit: donor
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: in vitro differentiation of CD56bright NK cells
+      description: FACS-sorted CD56bright NK cells expanded with interleukin-2 for 21 days until a cCD56dim phenotype emerged
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e08
+  locator: Figure 4D,E
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx1
+  reported_n: 2
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: EGAS00001007771
+- experiment_id: e09
+  locator: Figure 5A-D
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx1
+  reported_n: 2
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: EGAS00001007771

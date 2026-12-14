@@ -41,6 +41,30 @@
     },
     "donor_pool_id": { "type": ["string", "null"] },
     "shared_control_group_id": { "type": ["string", "null"] },
+    "cross_dataset_links": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "donor_pool_id": {
+          "type": "object",
+          "required": ["linked_dataset_id", "reason"],
+          "additionalProperties": false,
+          "properties": {
+            "linked_dataset_id": { "type": "string", "minLength": 1 },
+            "reason": { "type": "string", "minLength": 1 }
+          }
+        },
+        "shared_control_group_id": {
+          "type": "object",
+          "required": ["linked_dataset_id", "reason"],
+          "additionalProperties": false,
+          "properties": {
+            "linked_dataset_id": { "type": "string", "minLength": 1 },
+            "reason": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
     "unit_of_replication": {
       "enum": ["donor", "animal", "independent_culture", "litter", "cage", "well", "cell", "population"]
     },

@@ -10,6 +10,7 @@ claims:
   object:
     kind: pathway_or_process
     label: TNF signaling
+    id: R-HSA-75893
   direction: increase
   context_id: ctx1
   claim_type: qualitative_result

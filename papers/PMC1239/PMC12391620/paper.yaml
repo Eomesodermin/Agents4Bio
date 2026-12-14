@@ -1,0 +1,20 @@
+# Starter paper.yaml staged by `a4b prep-paper`.
+# Scientific judgment fields (kind here; models_disease, contexts, claims in experiments.yaml/claims.yaml)
+# are left as placeholders. Verify licence and entry with: a4b check-paper --verify-licence
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC12391620"
+kind: method_or_resource
+pmid: "40256918"
+pmcid: "PMC12391620"
+doi: "10.1002/smtd.202500236"
+title: "Modular Droplet‐Based Microfluidic Platform for Functional Phenotypic Screening of Natural Killer Cells"
+year: 2025
+journal: "Small Methods"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

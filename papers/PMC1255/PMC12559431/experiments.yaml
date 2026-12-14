@@ -1,0 +1,276 @@
+schema_version: "0.4"
+paper_id: "PMC12559431"
+models:
+  - model_id: m_pymt_met
+    taxon: "NCBITaxon:10090"
+    perturbations: []
+    delivery: {mode: systemic}
+    models_disease:
+      - disease: {kind: disease, label: "lung metastasis of PyMT mammary carcinoma", id: "MONDO:0024880"}
+        quote: "we used a model of experimental lung metastasis based on the intravenous (i.v) injection of luciferase (luc)+ PyMT-B6, a cell line derived from the MMTV-Polyomavirus Middle T (PyMT) mammary tumor model on the C57BL/6 background30, in which metastases occur almost exclusively in the lung."
+  - model_id: m_rag2
+    taxon: "NCBITaxon:10090"
+    perturbations:
+      - {action: knockout, entity: {kind: gene, id: "ENSMUSG00000032864", label: Rag2}}
+      - {action: knockout, entity: {kind: gene, id: "ENSMUSG00000031304", label: Il2rg}}
+    delivery: {mode: germline}
+    models_disease: []
+  - model_id: m_rag2_met
+    taxon: "NCBITaxon:10090"
+    perturbations:
+      - {action: knockout, entity: {kind: gene, id: "ENSMUSG00000032864", label: Rag2}}
+      - {action: knockout, entity: {kind: gene, id: "ENSMUSG00000031304", label: Il2rg}}
+    delivery: {mode: germline}
+    models_disease:
+      - disease: {kind: disease, label: "lung metastasis of PyMT mammary carcinoma", id: "MONDO:0024880"}
+        quote: "PyMT cells (5 × 104) were injected i.v. into Rag2-/-Il2rg-/- mice."
+contexts:
+  - context_id: ctx_lung_naive
+    taxon: "NCBITaxon:10090"
+    anatomy: [{kind: anatomy, id: "UBERON:0002048", label: lung}]
+    cell_type: [{kind: cell_type, id: "CL:0000623", label: natural killer cell}]
+    model_system: animal_in_vivo
+    sex: not_reported
+    age_or_stage: adult
+    strain_or_population: "C57BL/6"
+    disease_state: healthy
+  - context_id: ctx_met_wt
+    taxon: "NCBITaxon:10090"
+    model_id: m_pymt_met
+    anatomy: [{kind: anatomy, id: "UBERON:0002048", label: lung}]
+    cell_type: [{kind: cell_type, id: "CL:0000623", label: natural killer cell}]
+    model_system: animal_in_vivo
+    sex: not_reported
+    age_or_stage: adult
+    strain_or_population: "C57BL/6"
+  - context_id: ctx_rag2_naive
+    taxon: "NCBITaxon:10090"
+    model_id: m_rag2
+    anatomy: [{kind: anatomy, id: "UBERON:0002048", label: lung}]
+    cell_type: [{kind: cell_type, id: "CL:0000623", label: natural killer cell}]
+    model_system: animal_in_vivo
+    sex: not_reported
+    age_or_stage: adult
+    disease_state: null
+  - context_id: ctx_rag2_met
+    taxon: "NCBITaxon:10090"
+    model_id: m_rag2_met
+    anatomy: [{kind: anatomy, id: "UBERON:0002048", label: lung}]
+    cell_type: [{kind: cell_type, id: "CL:0000623", label: natural killer cell}]
+    model_system: animal_in_vivo
+    sex: not_reported
+    age_or_stage: adult
+  - context_id: ctx_adhesion
+    taxon: "NCBITaxon:10090"
+    anatomy: []
+    cell_type:
+      - {kind: cell_type, id: "CL:0000623", label: natural killer cell}
+      - {kind: cell_type, id: "CL:0000115", label: endothelial cell}
+    model_system: animal_cell_line
+    sex: not_reported
+    age_or_stage: not_applicable
+    disease_state: null
+  - context_id: ctx_insilico_mouse
+    taxon: "NCBITaxon:10090"
+    anatomy: [{kind: anatomy, id: "UBERON:0002048", label: lung}]
+    cell_type:
+      - {kind: cell_type, id: "CL:0000623", label: natural killer cell}
+      - {kind: cell_type, id: "CL:1001567", label: lung endothelial cell}
+    model_system: in_silico
+    sex: not_reported
+    age_or_stage: adult
+    disease_state: healthy
+  - context_id: ctx_nsclc
+    taxon: "NCBITaxon:9606"
+    anatomy:
+      - {kind: anatomy, id: "UBERON:0002048", label: lung}
+      - {kind: anatomy, id: "UBERON:0000178", label: blood}
+    cell_type: [{kind: cell_type, id: "CL:0000623", label: natural killer cell}]
+    model_system: human_in_vivo
+    sex: not_reported
+    age_or_stage: adult
+    disease_state: {kind: disease, id: "MONDO:0005233", label: non-small cell lung carcinoma}
+experiments:
+  - experiment_id: e01
+    locator: "Fig. 1B"
+    assay: "UNRESOLVED:ex vivo bioluminescence imaging of lung metastatic load"
+    design: controlled_laboratory_experiment
+    context_id: ctx_met_wt
+    reported_n: "3-4"
+    reported_unit: animal
+    data_availability: {kind: source_data_file}
+    variable:
+      action: treatment
+      entity: {kind: other, label: "anti-NK1.1 depleting antibody", description: "200 micrograms of anti-NK1.1 antibody given intravenously 24 h before, 24 h after or 7 days after tumour cell inoculation"}
+      delivery: {mode: systemic}
+  - experiment_id: e02
+    locator: "Fig. 1D"
+    assay: "UNRESOLVED:ex vivo bioluminescence imaging of lung metastatic load"
+    design: controlled_laboratory_experiment
+    context_id: ctx_met_wt
+    reported_n: "3-4"
+    reported_unit: animal
+    data_availability: {kind: source_data_file}
+    variable:
+      action: treatment
+      entity: {kind: other, label: "anti-NK1.1 depleting antibody", description: "200 micrograms of anti-NK1.1 antibody given intravenously 24 h before tumour cell injection"}
+      delivery: {mode: systemic}
+  - experiment_id: e03
+    locator: "Fig. 1E, 1F"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_lung_naive
+    reported_n: "3-4"
+    reported_unit: animal
+    data_availability: {kind: source_data_file}
+  - experiment_id: e04
+    locator: "Fig. 1G"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_met_wt
+    reported_n: "4-5"
+    reported_unit: animal
+    data_availability: {kind: source_data_file}
+  - experiment_id: e05
+    locator: "Fig. 1H, 1I"
+    assay: "EFO:0022944"
+    design: controlled_laboratory_experiment
+    context_id: ctx_met_wt
+    reported_n: "not reported"
+    reported_unit: animal
+    data_availability: {kind: not_deposited}
+  - experiment_id: e06
+    locator: "Fig. 2A, 2B, 2C, 2D"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_lung_naive
+    reported_n: "2-4"
+    reported_unit: animal
+    data_availability: {kind: source_data_file}
+  - experiment_id: e07
+    locator: "Fig. 2E, 2F, 2G, 2H, 2I, 2J"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_rag2_naive
+    reported_n: "3-4"
+    reported_unit: animal
+    data_availability: {kind: source_data_file}
+    variable:
+      action: other
+      entity: {kind: other, label: "adoptive co-transfer of sorted NK cell subsets", description: "FACS-sorted CD45.1 CD27high and CD45.2 CD11bhigh NK cells transferred at a 1 to 1 ratio and tracked 12 h and 72 h later"}
+      delivery: {mode: systemic}
+  - experiment_id: e08
+    locator: "Fig. 3A, 3B"
+    assay: "EFO:0008913"
+    design: in_silico_reanalysis
+    context_id: ctx_insilico_mouse
+    reported_n: "not reported"
+    reported_unit: not_reported
+    data_availability: {kind: not_deposited}
+    datasets:
+      - {use: reused, described_as: "published single-cell RNA sequencing datasets of murine pulmonary endothelium and pulmonary NK cells", source_kind: repository, locatable: false}
+  - experiment_id: e09
+    locator: "Fig. 3C"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_lung_naive
+    reported_n: 4
+    reported_unit: animal
+    data_availability: {kind: source_data_file}
+  - experiment_id: e10
+    locator: "Fig. 3D"
+    assay: "EFO:0022944"
+    design: controlled_laboratory_experiment
+    context_id: ctx_lung_naive
+    reported_n: "not reported"
+    reported_unit: animal
+    data_availability: {kind: not_deposited}
+  - experiment_id: e11
+    locator: "Fig. 3E, 3F, 3G"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_lung_naive
+    reported_n: "3-5"
+    reported_unit: animal
+    data_availability: {kind: source_data_file}
+    variable:
+      action: treatment
+      entity: {kind: other, label: "anti-LFA-1 and anti-VLA-4 blocking antibodies", description: "anti-LFA-1, anti-VLA-4, both antibodies together or isotype control given intravenously 12 h before analysis"}
+      delivery: {mode: systemic}
+  - experiment_id: e12
+    locator: "Fig. 3H"
+    assay: "UNRESOLVED:in vitro NK cell adhesion assay on an endothelial monolayer"
+    design: controlled_laboratory_experiment
+    context_id: ctx_adhesion
+    reported_n: "3-9"
+    reported_unit: well
+    data_availability: {kind: source_data_file}
+    variable:
+      action: treatment
+      entity: {kind: other, label: "anti-LFA-1 and anti-VLA-4 blocking antibodies", description: "sorted NK cells pre-treated with anti-LFA-1, anti-VLA-4, both antibodies together or isotype control before a 30 min incubation on MS1 endothelial cells"}
+      delivery: {mode: in_culture}
+  - experiment_id: e13
+    locator: "Fig. 3J"
+    assay: "UNRESOLVED:ex vivo bioluminescence imaging of lung metastatic load"
+    design: controlled_laboratory_experiment
+    context_id: ctx_met_wt
+    reported_n: "3-5"
+    reported_unit: animal
+    data_availability: {kind: source_data_file}
+    variable:
+      action: treatment
+      entity: {kind: other, label: "anti-LFA-1 and anti-VLA-4 blocking antibodies", description: "anti-LFA-1, anti-VLA-4, both antibodies together, anti-NK1.1 or isotype control given intravenously 12 h before tumour cell injection"}
+      delivery: {mode: systemic}
+  - experiment_id: e14
+    locator: "Fig. 4A, 4B, 4C, 4D, 4E, 4F"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_met_wt
+    reported_n: "4-5"
+    reported_unit: animal
+    data_availability: {kind: source_data_file}
+  - experiment_id: e15
+    locator: "Fig. 4G, 4H, 4I, 4J"
+    assay: "EFO:0008913"
+    design: controlled_laboratory_experiment
+    context_id: ctx_met_wt
+    reported_n: 5
+    reported_unit: animal
+    data_availability: {kind: deposited_accession, accession_or_file: "GSE301222"}
+    datasets:
+      - {dataset_id: "GSE301222", repository: "GEO", use: deposited, described_as: "single-cell RNA sequencing of sorted NK cells from naive and metastatic lungs and matched blood", source_kind: repository, locatable: true}
+  - experiment_id: e16
+    locator: "Fig. 4K, 4L, 4M, 4N, 4O"
+    assay: "EFO:0008913"
+    design: in_silico_reanalysis
+    context_id: ctx_nsclc
+    reported_n: 7
+    reported_unit: patient
+    data_availability: {kind: not_deposited}
+    datasets:
+      - {use: reused, described_as: "published single-cell RNA sequencing of blood and tumour NK cells from patients with non-small cell lung cancer", source_kind: repository, locatable: false}
+  - experiment_id: e17
+    locator: "Fig. 5B, 5C, 5D, 5E, 5F, 5G"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_rag2_met
+    reported_n: "3-5"
+    reported_unit: animal
+    data_availability: {kind: source_data_file}
+    variable:
+      action: other
+      entity: {kind: other, label: "adoptive co-transfer of sorted NK cell subsets", description: "FACS-sorted CD45.1 CD27high and CD45.2 CD11bhigh NK cells transferred at a 1 to 1 ratio into metastasis-bearing mice and tracked 1 and 6 days later"}
+      delivery: {mode: systemic}
+  - experiment_id: e18
+    locator: "Fig. 5I, 5J, 5K, 5L, 5M, 5N, 5O"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_rag2_met
+    reported_n: "3-5"
+    reported_unit: animal
+    data_availability: {kind: source_data_file}
+    variable:
+      action: knockout
+      entity: {kind: gene, id: "ENSMUSG00000032440", label: Tgfbr2}
+      detail: "Ncr1Cre Tgfbr2fl donor NK cells transferred together with CD45.1 wild-type NK cells at a 1 to 1 ratio"
+      delivery: {mode: conditional, driver: {label: "Ncr1-iCre", cell_type: [{kind: cell_type, id: "CL:0000623", label: natural killer cell}]}}

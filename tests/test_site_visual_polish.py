@@ -65,8 +65,17 @@ def test_home_compact_contributors_vs_full_points_leaderboard(tmp_path: Path, ex
     assert home_headers == ["Contributor", "Papers", "Points"]
 
     points_sec = points_html.split('<section id="points"', 1)[1].split("</section>", 1)[0]
-    points_headers = re.findall(r"<th>([^<]+)</th>", points_sec)[:6]
-    assert points_headers == ["Contributor", "Papers entered", "Claims entered", "Reviews", "Reruns", "Points"]
+    points_headers = re.findall(r"<th>([^<]+)</th>", points_sec)[:8]
+    assert points_headers == [
+        "Contributor",
+        "Papers entered",
+        "Full coverage",
+        "Claims entered",
+        "Data tables",
+        "Reviews",
+        "Reruns",
+        "Points",
+    ]
 
 
 def test_map_two_stat_kpi_row_and_nowrap_date(tmp_path: Path, export_dir: Path) -> None:

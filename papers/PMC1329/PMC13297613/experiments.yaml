@@ -43,6 +43,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: CCD-18Co
+    id: CVCL_2379
 - context_id: ctx_insilico
   taxon: NCBITaxon:9606
   anatomy: []

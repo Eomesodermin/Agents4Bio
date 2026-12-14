@@ -45,6 +45,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: MCF-7
+    id: CVCL_0031
 - context_id: ctx_ht29_ko
   taxon: NCBITaxon:9606
   anatomy:

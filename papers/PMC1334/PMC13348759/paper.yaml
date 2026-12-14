@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13348759"
+kind: research
+pmid: "42427930"
+pmcid: "PMC13348759"
+doi: "10.46989/001c.163405"
+title: "Natural killer cells from patients relapsing on daratumumab therapy express an exhausted-associated phenotype"
+year: 2026
+journal: "Clinical Hematology International"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

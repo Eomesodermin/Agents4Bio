@@ -302,13 +302,13 @@ def _disease_values(ctx: dict[str, Any], model: dict[str, Any] | None) -> tuple[
 
 
 def context_signature(ctx: dict[str, Any], model: dict[str, Any] | None) -> str:
-    """Equal for two contexts, of any papers, with the same species, host, disease (of the sample or of the model),
-    tissues, cell types, cell line, model perturbations and model delivery. Sex, age, strain and model_system are
-    left out."""
+    """Equal for two contexts, of any papers, with the same species, host, co-cultured taxa, disease (of the sample
+    or of the model), tissues, cell types, cell line, model perturbations and model delivery. Sex, age, strain and
+    model_system are left out."""
     state, modelled = _disease_values(ctx, model)
     delivery = model["delivery"] if model else {}
     driver = delivery.get("driver", {})
-    return json.dumps({
+    sig: dict[str, Any] = {
         "taxon": ctx["taxon"], "host_taxon": ctx.get("host_taxon"), "disease": sorted({*modelled, *([state] if state else [])}),
         "anatomy": sorted(_ident(a) for a in ctx["anatomy"]), "cell_type": sorted(_ident(c) for c in ctx["cell_type"]),
         "cell_line": _ident(ctx["cell_line"]) if ctx.get("cell_line") else None,
@@ -316,7 +316,10 @@ def context_signature(ctx: dict[str, Any], model: dict[str, Any] | None) -> str:
         if model else None,
         "delivery": [delivery.get("mode"), sorted(_ident(x) for x in delivery.get("site", [])), driver.get("label"),
                      sorted(_ident(x) for x in driver.get("cell_type", []))],
-    }, sort_keys=True)
+    }
+    if ctx.get("co_taxa"):
+        sig["co_taxa"] = sorted(set(ctx["co_taxa"]))
+    return json.dumps(sig, sort_keys=True)
 
 
 def predicate_family(claim: dict[str, Any], repo_root: Path | None = None) -> str:
@@ -380,9 +383,13 @@ def _label_of(participant: dict[str, Any]) -> str:
 
 def term_of(participant: dict[str, Any]) -> str:
     """The identifier of a participant, or of the thing a perturbation acts on; UNRESOLVED:<label> without one, with
-    what a measured outcome measures (UNRESOLVED:IC50 of <drug>)."""
+    what a measured outcome measures (UNRESOLVED:IC50 of <drug> or <id> of <measured>)."""
     entity = participant["entity"] if "action" in participant else participant
-    return entity.get("id") or UNRESOLVED + _label_of(entity)
+    eid = entity.get("id")
+    if not eid:
+        return UNRESOLVED + _label_of(entity)
+    measured = entity.get("measures")
+    return f"{eid} of {term_of(measured)}" if isinstance(measured, dict) else eid
 
 
 def _view_participant(participant: dict[str, Any]) -> dict[str, Any]:
