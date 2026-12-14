@@ -1,0 +1,358 @@
+schema_version: '0.4'
+paper_id: PMC12894996
+models:
+- model_id: m_cpa
+  taxon: NCBITaxon:10090
+  perturbations: []
+  delivery:
+    mode: site_delivered
+    site:
+    - kind: anatomy
+      id: UBERON:0000955
+      label: brain
+  models_disease:
+  - disease:
+      kind: disease
+      id: MONDO:0002546
+      label: schwannoma
+    quote: To simulate the intracranial microenvironment of VSs, tumor cells were injected into the CPA region of the right hemisphere56,57.
+- model_id: m_sn
+  taxon: NCBITaxon:10090
+  perturbations: []
+  delivery:
+    mode: site_delivered
+    site:
+    - kind: anatomy
+      id: UBERON:0001322
+      label: sciatic nerve
+  models_disease:
+  - disease:
+      kind: disease
+      id: MONDO:0002546
+      label: schwannoma
+    quote: To mimic the microenvironment associated with peripheral schwannomas, we injected schwannoma cells into the sciatic nerve of the mice46.
+contexts:
+- context_id: ctx_cpa
+  taxon: NCBITaxon:10090
+  model_id: m_cpa
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000955
+    label: brain
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0002546
+    label: schwannoma
+- context_id: ctx_sn
+  taxon: NCBITaxon:10090
+  model_id: m_sn
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001322
+    label: sciatic nerve
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0002546
+    label: schwannoma
+- context_id: ctx_eff
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  - kind: cell_type
+    id: CL:0000625
+    label: CD8-positive, alpha-beta T cell
+  model_system: animal_primary_ex_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_vs
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001648
+    label: vestibulocochlear nerve
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0007039
+    label: NF2-related schwannomatosis
+experiments:
+- experiment_id: PMC12894996.e01
+  locator: Fig. 1B, Fig. 1C, Fig. 1E
+  assay: EFO:0022944
+  design: controlled_laboratory_experiment
+  context_id: ctx_cpa
+  reported_n: 12
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-VEGF antibody B20.4.4
+      description: VEGF-neutralising monoclonal antibody B20.4.4 given intraperitoneally at 2.5 mg/kg once weekly
+    delivery:
+      mode: systemic
+- experiment_id: PMC12894996.e02
+  locator: Fig. 1I
+  assay: EFO:0022944
+  design: controlled_laboratory_experiment
+  context_id: ctx_cpa
+  reported_n: 12
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-VEGF antibody B20.4.4
+      description: VEGF-neutralising monoclonal antibody B20.4.4 given intraperitoneally at 2.5 mg/kg once weekly
+    delivery:
+      mode: systemic
+- experiment_id: PMC12894996.e03
+  locator: Fig. 1J
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cpa
+  reported_n: 21
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-VEGF antibody B20.4.4
+      description: VEGF-neutralising monoclonal antibody B20.4.4 given intraperitoneally at 2.5 mg/kg once weekly
+    delivery:
+      mode: systemic
+- experiment_id: PMC12894996.e04
+  locator: Fig. 2B
+  assay: UNRESOLVED:caliper tumour diameter measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx_sn
+  reported_n: 72
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC12894996.e05
+  locator: Fig. 2C
+  assay: OBI:0000699
+  design: controlled_laboratory_experiment
+  context_id: ctx_cpa
+  reported_n: 72
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC12894996.e06
+  locator: Fig. 2D
+  assay: UNRESOLVED:auditory brainstem response threshold audiometry
+  design: controlled_laboratory_experiment
+  context_id: ctx_cpa
+  reported_n: 90
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC12894996.e07
+  locator: Fig. 3A
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cpa
+  reported_n: 39
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC12894996.e08
+  locator: Fig. 3B
+  assay: OBI:0000661
+  design: controlled_laboratory_experiment
+  context_id: ctx_cpa
+  reported_n: 24
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC12894996.e09
+  locator: Fig. 3C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cpa
+  reported_n: 23
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-VEGF antibody B20.4.4
+      description: VEGF-neutralising monoclonal antibody B20.4.4 given intraperitoneally at 2.5 mg/kg once weekly
+    delivery:
+      mode: systemic
+- experiment_id: PMC12894996.e10
+  locator: Fig. 3E
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_sn
+  reported_n: 25
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC12894996.e11
+  locator: Fig. 3F
+  assay: UNRESOLVED:caliper tumour diameter measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx_sn
+  reported_n: 96
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC12894996.e12
+  locator: Fig. 3G
+  assay: UNRESOLVED:calcein release cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_eff
+  reported_n: 12
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-VEGF antibody B20.4.4
+      description: VEGF-neutralising monoclonal antibody B20.4.4 given intraperitoneally at 2.5 mg/kg once weekly
+    delivery:
+      mode: systemic
+- experiment_id: PMC12894996.e13
+  locator: Fig. 3H
+  assay: UNRESOLVED:quantitative reverse transcription PCR
+  design: controlled_laboratory_experiment
+  context_id: ctx_cpa
+  reported_n: 12
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-VEGF antibody B20.4.4
+      description: VEGF-neutralising monoclonal antibody B20.4.4 given intraperitoneally at 2.5 mg/kg once weekly
+    delivery:
+      mode: systemic
+- experiment_id: PMC12894996.e14
+  locator: Fig. 3J
+  assay: UNRESOLVED:caliper tumour diameter measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx_sn
+  reported_n: 120
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC12894996.e15
+  locator: Fig. 4A, Fig. 4B
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx_vs
+  reported_n: 3
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE315579
+  datasets:
+  - dataset_id: GSE315579
+    repository: GEO
+    use: deposited
+    described_as: single-cell RNA sequencing of lymphocytes from NF2-SWN vestibular schwannomas
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC12894996.e16
+  locator: Fig. 4C, Fig. 4D
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx_vs
+  reported_n: 4
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE315579
+  datasets:
+  - dataset_id: GSE315579
+    repository: GEO
+    use: deposited
+    described_as: single-cell RNA sequencing of bevacizumab-treated and treatment-naive vestibular schwannomas
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC12894996.e17
+  locator: Fig. 5B
+  assay: UNRESOLVED:caliper tumour diameter measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx_sn
+  reported_n: 72
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC12894996.e18
+  locator: Fig. 5C
+  assay: OBI:0000699
+  design: controlled_laboratory_experiment
+  context_id: ctx_cpa
+  reported_n: 72
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC12894996.e19
+  locator: Fig. 5D
+  assay: UNRESOLVED:auditory brainstem response threshold audiometry
+  design: controlled_laboratory_experiment
+  context_id: ctx_cpa
+  reported_n: 54
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
+- experiment_id: PMC12894996.e20
+  locator: Fig. 5E
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_cpa
+  reported_n: 30
+  reported_unit: animal
+  data_availability:
+    kind: source_data_file
+    accession_or_file: Source Data file
