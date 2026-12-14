@@ -60,6 +60,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HaEpi
+    id: CVCL_Z589
 - context_id: ctx_ko_brain
   taxon: NCBITaxon:29058
   anatomy:

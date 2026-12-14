@@ -569,6 +569,7 @@ claims:
   object:
     kind: cellular_component
     label: plasma membrane
+    id: GO:0005886
   direction: present
   context_id: tagged_germline
   claim_type: qualitative_result

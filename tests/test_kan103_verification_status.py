@@ -1439,6 +1439,7 @@ def test_gate_refuses_edit_clearing_disputed_status_across_id_changes(
     (repo / "scripts").mkdir(parents=True)
     (repo / "scripts" / "check_path_leaks.py").write_text("# stub\n", encoding="utf-8")
     (repo / "imports" / "open_targets_open_core" / "MONDO_0001734").mkdir(parents=True, exist_ok=True)
+    (repo / "imports" / "open_targets_open_core" / "MONDO_0001734" / ".gitkeep").write_text("", encoding="utf-8")
     (repo / "imports" / "open_targets_open_core" / "diseases.txt").write_text("MONDO_0001734\n", encoding="utf-8")
 
     def _git(cwd: Path, *args: str) -> str:

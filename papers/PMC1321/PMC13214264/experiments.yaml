@@ -28,6 +28,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: SW1353
+    id: CVCL_0543
 - context_id: ctx_mouse
   taxon: NCBITaxon:10090
   anatomy:

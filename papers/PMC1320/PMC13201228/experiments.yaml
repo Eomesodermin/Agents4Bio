@@ -1,0 +1,81 @@
+schema_version: '0.4'
+paper_id: PMC13201228
+models: []
+contexts:
+- context_id: ctx_cohort
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  model_system: human_in_vivo
+  strain_or_population: 'high-risk Chinese Han individuals from Jiangsu Province: paid blood donors and dialysis patients'
+  sex: mixed
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_dp
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  model_system: human_in_vivo
+  strain_or_population: dialysis patients recruited from nine hospitals in Jiangsu Province, China
+  sex: mixed
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_insilico
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+experiments:
+- experiment_id: PMC13201228.e01
+  locator: Table 2
+  assay: UNRESOLVED:TaqMan allelic discrimination SNP genotyping
+  design: case_control
+  context_id: ctx_cohort
+  reported_n: 1881
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13201228.e02
+  locator: Table 3
+  assay: UNRESOLVED:TaqMan allelic discrimination SNP genotyping
+  design: case_control
+  context_id: ctx_dp
+  reported_n: 441
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13201228.e03
+  locator: Table 2
+  assay: UNRESOLVED:TaqMan allelic discrimination SNP genotyping
+  design: case_control
+  context_id: ctx_cohort
+  reported_n: 856
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13201228.e04
+  locator: Figure 1
+  assay: UNRESOLVED:RNAfold mRNA secondary structure prediction
+  design: simulation
+  context_id: ctx_insilico
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13201228.e05
+  locator: Figure 2
+  assay: UNRESOLVED:ENCODE histone modification annotation in the UCSC genome browser
+  design: in_silico_reanalysis
+  context_id: ctx_insilico
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

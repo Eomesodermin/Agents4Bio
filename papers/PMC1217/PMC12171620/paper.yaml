@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC12171620"
+kind: research
+pmid: "40529122"
+pmcid: "PMC12171620"
+doi: "10.3389/fmed.2025.1548177"
+title: "Single-cell sequencing reveals cellular differences and potential mechanisms in congenital pulmonary airway malformation"
+year: 2025
+journal: "Frontiers in Medicine"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: Eomesodermin
+  agent: claude-code
+  model: Opus 5

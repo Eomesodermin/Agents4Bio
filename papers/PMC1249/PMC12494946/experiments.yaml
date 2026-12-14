@@ -1,0 +1,91 @@
+schema_version: "0.4"
+paper_id: "PMC12494946"
+models: []
+contexts:
+  - context_id: ctx_nk
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: [{kind: cell_type, id: "CL:0000623", label: natural killer cell}]
+    model_system: human_primary_ex_vivo
+    sex: not_reported
+    age_or_stage: adult
+    putative_source_organ: "peripheral blood"
+    disease_state: healthy
+experiments:
+  - experiment_id: e01
+    locator: "Fig. 1"
+    assay: "UNRESOLVED:quantitative reverse transcription PCR"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk
+    reported_n: 2
+    reported_unit: donor
+    data_availability: {kind: supplementary_table, accession_or_file: "Supplementary Table 4"}
+    variable:
+      action: other
+      entity: {kind: other, label: "one month of NK cell culture", description: "NK cells held in culture for one month, compared with freshly isolated NK cells from the same donors"}
+      delivery: {mode: in_culture}
+  - experiment_id: e02
+    locator: "Fig. 2"
+    assay: "UNRESOLVED:quantitative reverse transcription PCR"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk
+    reported_n: 3
+    reported_unit: donor
+    data_availability: {kind: supplementary_table, accession_or_file: "Supplementary Table 4"}
+    variable:
+      action: treatment
+      entity: {kind: protein, id: "ENSG00000109471", label: IL2}
+      detail: "24 h stimulation with IL-2 and IL-15, or with IL-12 and IL-18, against unstimulated cells"
+      delivery: {mode: in_culture}
+  - experiment_id: e03
+    locator: "Fig. 3"
+    assay: "UNRESOLVED:quantitative reverse transcription PCR"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk
+    reported_n: 2
+    reported_unit: donor
+    data_availability: {kind: supplementary_table, accession_or_file: "Supplementary Table 5"}
+    variable:
+      action: knockdown
+      entity: {kind: rna, id: "ENSG00000277027", label: RMRP}
+      detail: "500 nM antisense oligonucleotide gapmer taken up by gymnosis over 3 days, against untransfected cells and a negative control gapmer"
+      delivery: {mode: in_culture}
+  - experiment_id: e04
+    locator: "Fig. 3"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk
+    reported_n: "not reported"
+    reported_unit: donor
+    data_availability: {kind: not_deposited}
+    variable:
+      action: knockdown
+      entity: {kind: rna, id: "ENSG00000277027", label: RMRP}
+      detail: "500 nM antisense oligonucleotide gapmer taken up by gymnosis, then a combined degranulation, cytokine and chemokine assay against K562 target cells"
+      delivery: {mode: in_culture}
+  - experiment_id: e05
+    locator: "Fig. 4A, 4D"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk
+    reported_n: "not reported"
+    reported_unit: donor
+    data_availability: {kind: not_deposited}
+    variable:
+      action: knockdown
+      entity: {kind: rna, id: "ENSG00000277027", label: RMRP}
+      detail: "500 nM antisense oligonucleotide gapmer taken up by gymnosis, then spectral flow cytometry with two surface receptor panels"
+      delivery: {mode: in_culture}
+  - experiment_id: e06
+    locator: "Fig. 4B, 4C"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk
+    reported_n: 4
+    reported_unit: donor
+    data_availability: {kind: not_deposited}
+    variable:
+      action: knockdown
+      entity: {kind: rna, id: "ENSG00000277027", label: RMRP}
+      detail: "500 nM antisense oligonucleotide gapmer taken up by gymnosis, read out after 3 and after 4 days"
+      delivery: {mode: in_culture}

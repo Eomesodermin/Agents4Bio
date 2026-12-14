@@ -40,7 +40,7 @@ contexts:
   anatomy: []
   cell_type: [{kind: cell_type, id: CL:0001063, label: neoplastic cell}]
   model_system: human_cell_line
-  cell_line: {kind: cell_line, label: GBM43}
+  cell_line: {kind: cell_line, label: GBM43, id: CVCL_E5GD}
   sex: not_reported
   age_or_stage: not_applicable
   disease_state: {kind: disease, id: MONDO:0018177, label: glioblastoma}

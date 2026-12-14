@@ -112,6 +112,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HT22
+    id: CVCL_0321
   putative_source_organ: hippocampus
   model_system: animal_cell_line
   sex: not_reported

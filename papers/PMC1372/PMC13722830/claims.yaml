@@ -3457,6 +3457,7 @@ claims:
   object:
     kind: cellular_component
     label: endoplasmic reticulum
+    id: GO:0005783
   direction: present
   claim_type: qualitative_result
   asserted_strength: descriptive

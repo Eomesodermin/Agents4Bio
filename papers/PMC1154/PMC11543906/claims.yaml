@@ -1,0 +1,559 @@
+schema_version: '0.4'
+paper_id: PMC11543906
+claims:
+- claim_id: PMC11543906.c01
+  subject:
+    kind: gene
+    label: S1PR1
+  predicate: differs_between
+  object:
+    kind: other
+    label: mature single-positive thymocytes
+    description: mature CD4 or CD8 single-positive thymocytes that have completed positive and negative selection
+  direction: increase
+  context_id: ctx_thymus
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: earlier thymocyte stages
+      description: double-negative, double-positive and DP-SP transition thymocytes of the same dataset
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11543906.e01
+  notes: Read off the Fig. 1C UMAP feature plot; no test or effect size is reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1C
+    quote: Subsequently, mature SP thymocytes that successfully underwent both a positive and a negative selection processes
+      exhibited upregulated S1PR1, which is associated with exiting the thymus at the cortical-medullary junction [28].
+- claim_id: PMC11543906.c02
+  subject:
+    kind: gene
+    label: CD1D
+  predicate: differs_between
+  object:
+    kind: other
+    label: DP-early thymocytes
+    description: early double-positive thymocytes of the cynomolgus macaque thymus
+  direction: increase
+  context_id: ctx_thymus
+  comparison:
+    type: multi_level
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11543906.e01
+  notes: Relative expression across the defined cell states in the Fig. 1D heatmap, shown as z-scores with no test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1D
+    quote: By contrast, CD1D expression was high during the DP-early stage, whereas B2M (MHC class-I) expression was the lowest
+      during the DP-late stage.
+- claim_id: PMC11543906.c03
+  subject:
+    kind: gene
+    label: B2M
+  predicate: differs_between
+  object:
+    kind: other
+    label: DP-late thymocytes
+    description: late double-positive thymocytes of the cynomolgus macaque thymus
+  direction: decrease
+  context_id: ctx_thymus
+  comparison:
+    type: multi_level
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11543906.e01
+  notes: B2M is the lowest of all defined cell states at DP-late in the Fig. 1D heatmap; the authors read this together with
+    high CD1D as a window for selecting non-classical MHC-restricted T cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1D
+    quote: By contrast, CD1D expression was high during the DP-early stage, whereas B2M (MHC class-I) expression was the lowest
+      during the DP-late stage.
+- claim_id: PMC11543906.c04
+  subject:
+    kind: gene_set
+    label: TRGV and TRDV segments
+    defined_as: the T-cell receptor gamma and delta variable gene segments measured in the single-cell transcriptomes
+  predicate: expressed_in
+  object:
+    kind: other
+    label: DN-late thymocytes
+    description: late double-negative thymocytes of the cynomolgus macaque thymus
+  direction: present
+  context_id: ctx_thymus
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11543906.e02
+  notes: The authors call the expression exclusive to this stage in the Fig. 2A heatmap; no test is given.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A
+    quote: TRGV and TRDV were exclusively expressed at the DN-late stage, indicating their role in γδT cell selection.
+- claim_id: PMC11543906.c05
+  subject:
+    kind: gene
+    label: RAG2
+  predicate: differs_between
+  object:
+    kind: other
+    label: DP-late thymocytes
+    description: late double-positive thymocytes of the cynomolgus macaque thymus
+  direction: decrease
+  context_id: ctx_thymus
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: DP-early thymocytes
+      description: early double-positive thymocytes of the same dataset
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11543906.e02
+  notes: Violin plots in Fig. 2B; the authors describe the depletion as marked but report no test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B
+    quote: However, we observed a marked depletion of RAG2 expression at the DP-late stage (Fig.
+- claim_id: PMC11543906.c06
+  subject:
+    kind: gene_set
+    label: DP-late marker genes
+    defined_as: genes differentially expressed in the DP-late cell state relative to the other defined thymocyte states
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0050852
+    label: T cell receptor signaling pathway
+  direction: present
+  context_id: ctx_thymus
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: background gene set
+      description: all genes tested in the gene ontology over-representation analysis
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11543906.e03
+  notes: Fig. 2C shows the top gene ontology terms for the DP-late state coloured by adjusted p value; the adjusted p values
+    themselves are not given in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2C
+    quote: Interestingly, RAG2 expression reduction at the DP-late stage was strongly associated with successful TCR signaling,
+      as revealed by Gene Ontology (GO) functional analysis (Fig.
+- claim_id: PMC11543906.c07
+  subject:
+    kind: gene
+    label: SH2D2A
+  predicate: differs_between
+  object:
+    kind: other
+    label: strongly-signaled and DP-late thymocytes
+    description: the strongly-signaled cell state together with DP-late thymocytes of the cynomolgus macaque thymus
+  direction: decrease
+  context_id: ctx_thymus
+  comparison:
+    type: multi_level
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11543906.e02
+  notes: The authors call the downregulation significant in the text but report no test or p value for the Fig. 2F violin
+    plot.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2F
+    quote: This population, along with DP-late cells, showed significant SH2D2A downregulation, which is associated with sensitivity
+      to cell death during thymic selection [38] (Fig.
+- claim_id: PMC11543906.c08
+  subject:
+    kind: gene
+    label: THEMIS
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD5-negative DP-late and strongly-signaled thymocytes
+    description: thymocytes without detected CD5 transcripts within the DP-late and strongly-signaled cell states
+  direction: increase
+  context_id: ctx_thymus
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: CD5-positive thymocytes
+      description: thymocytes with detected CD5 transcripts within the same two cell states
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11543906.e02
+  notes: Z-score comparison in Fig. 2I; no p value or effect size is given.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2I
+    quote: As expected, THEMIS expression was higher in CD5− than in CD5+ cells, but BCL2 expression was higher in CD5+ than
+      in CD5− thymocytes (Fig.
+- claim_id: PMC11543906.c09
+  subject:
+    kind: gene
+    label: BCL2
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD5-positive DP-late and strongly-signaled thymocytes
+    description: thymocytes with detected CD5 transcripts within the DP-late and strongly-signaled cell states
+  direction: increase
+  context_id: ctx_thymus
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: CD5-negative thymocytes
+      description: thymocytes without detected CD5 transcripts within the same two cell states
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11543906.e02
+  notes: Z-score comparison in Fig. 2I; the authors read the higher BCL2 as a possible escape from negative selection, but
+    the data are correlative single-cell transcript levels.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2I
+    quote: As expected, THEMIS expression was higher in CD5− than in CD5+ cells, but BCL2 expression was higher in CD5+ than
+      in CD5− thymocytes (Fig.
+- claim_id: PMC11543906.c10
+  subject:
+    kind: gene
+    label: PDCD1
+  predicate: differs_between
+  object:
+    kind: other
+    label: BCL6-positive agonist selection clusters
+    description: Louvain clusters 9, 26 and 51, assigned by the authors to the agonist selection pathway
+  direction: increase
+  context_id: ctx_thymus
+  comparison:
+    type: multi_level
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11543906.e04
+  notes: Fig. 3D shows PDCD1-positive BCL6-positive cells on the UMAP; no test accompanies this panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3D
+    quote: In the coordinates assigned to BCL6+ cells, PDCD1, described as an agonist-selection marker [5,46], was very highly
+      expressed compared with other clusters (Fig.
+- claim_id: PMC11543906.c11
+  subject:
+    kind: gene
+    label: PDCD1
+  predicate: differs_between
+  object:
+    kind: other
+    label: regulatory T cell clusters
+    description: the FOXP3-positive Treg clusters of the cynomolgus macaque thymus
+  direction: decrease
+  context_id: ctx_thymus
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: agonist-selected clusters
+      description: the clusters the authors assign to the agonist selection pathway
+  significance: significant
+  reported_stats:
+    stars: 2
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11543906.e04
+  notes: Fig. 3G bar chart of average PDCD1 expression, with the double asterisk the legend defines as p below 0.05; PDCD1
+    in Treg is still above that of CD4 single-positive cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3G
+    quote: PDCD1 expression was lower in Treg than in agonist-selected cell populations but higher than that of CD4 SP cell
+      populations (Fig.
+- claim_id: PMC11543906.c12
+  subject:
+    kind: gene
+    label: FOXP3
+  predicate: differs_between
+  object:
+    kind: other
+    label: Treg cluster 40
+    description: Louvain cluster 40, which the authors call a differentiating Treg population
+  direction: decrease
+  context_id: ctx_thymus
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: Treg cluster 32
+      description: Louvain cluster 32, the other PDCD1-high FOXP3-positive Treg cluster
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11543906.e04
+  notes: Fig. 3I. The same sentence also claims higher IL2RA in cluster 40, but the IL2RA bars in that panel are nearly equal
+    (about 0.27 against 0.26) and carry no test, so I did not enter that half.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3I
+    quote: Moreover, cells in cluster 40 showed higher IL2RA and lower FOXP3 expression than cluster 32 and could, therefore,
+      be characterized as a differentiating Treg cell type.
+- claim_id: PMC11543906.c13
+  subject:
+    kind: gene
+    label: EOMES
+  predicate: expressed_in
+  object:
+    kind: other
+    label: memory-like thymocytes
+    description: the memory-like thymocyte population of the cynomolgus macaque thymus, defined by CXCR3 and EOMES expression
+  direction: present
+  context_id: ctx_thymus
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11543906.e05
+  notes: Fig. 4A UMAP feature plot; EOMES marks the memory-like island together with CXCR3.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4A
+    quote: Among thymocytes reaching the maturation stage, we identified a large population of memory-like cells, characterized
+      by the expression of CXCR3 and EOMES, which constitute signature markers of the memory cell type (Fig.
+- claim_id: PMC11543906.c14
+  subject:
+    kind: gene
+    label: CXCR3
+  predicate: expressed_in
+  object:
+    kind: other
+    label: memory-like thymocytes
+    description: the memory-like thymocyte population of the cynomolgus macaque thymus, defined by CXCR3 and EOMES expression
+  direction: present
+  context_id: ctx_thymus
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11543906.e05
+  notes: Fig. 4A UMAP feature plot.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4A
+    quote: Among thymocytes reaching the maturation stage, we identified a large population of memory-like cells, characterized
+      by the expression of CXCR3 and EOMES, which constitute signature markers of the memory cell type (Fig.
+- claim_id: PMC11543906.c15
+  subject:
+    kind: gene_set
+    label: memory-like marker genes
+    defined_as: genes differentially expressed in memory-like thymocytes relative to the other defined thymocyte states
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0045087
+    label: innate immune response
+  direction: present
+  context_id: ctx_thymus
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: background gene set
+      description: all genes tested in the gene ontology over-representation analysis
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11543906.e06
+  notes: Fig. 4B also highlights lymphocyte activation, T cell activation and leukocyte mediated cytotoxicity among the top
+    20 terms; adjusted p values are shown only as dot colours.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4B
+    quote: GO functional analysis showed that this cell type was associated with activation, cytotoxicity, and innate immune
+      response (Fig.
+- claim_id: PMC11543906.c16
+  subject:
+    kind: gene_set
+    label: memory-like marker genes
+    defined_as: genes differentially expressed in memory-like thymocytes relative to the other defined thymocyte states
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0001909
+    label: leukocyte mediated cytotoxicity
+  direction: present
+  context_id: ctx_thymus
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: background gene set
+      description: all genes tested in the gene ontology over-representation analysis
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11543906.e06
+  notes: One of the four terms the authors box in Fig. 4B; adjusted p values are shown only as dot colours.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4B
+    quote: GO functional analysis showed that this cell type was associated with activation, cytotoxicity, and innate immune
+      response (Fig.
+- claim_id: PMC11543906.c17
+  subject:
+    kind: gene
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: other
+    label: memory-like thymocytes
+    description: the memory-like thymocyte population of the cynomolgus macaque thymus, defined by CXCR3 and EOMES expression
+  direction: increase
+  context_id: ctx_thymus
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: conventional single-positive thymocytes
+      description: the CD4hiCD8lo, Treg and single-positive thymocytes that developed through the conventional selection pathway,
+        pooled as SPcon
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11543906.e05
+  notes: NKG7 is one of the most strongly separated genes in the Fig. 4C volcano plot of SPcon against memory-like thymocytes,
+    at a large positive log2 fold change and about 120 on the minus log10 p scale, and the Fig. 4F heatmap shows it high only
+    in the memory-like clusters 57, 12, 3 and 42. The exact fold change and p value are not printed. Transcript level only,
+    from one animal; no protein or functional readout.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4C
+    quote: DEG analysis of this cell type revealed high expression of effector markers such as GZMK, NKG7, and GNLY, as well
+      as distinct gene signatures associated with of innate-like cell features, including KLRB1, KLRC1, ZNF683, and TYROBP
+      expression (Fig.
+- claim_id: PMC11543906.c18
+  subject:
+    kind: gene_set
+    label: innate-like marker genes
+    defined_as: KLRB1, KLRC1, ZNF683 and TYROBP, the innate-cell-associated markers the authors name for the memory-like population
+  predicate: differs_between
+  object:
+    kind: other
+    label: memory-like thymocytes
+    description: the memory-like thymocyte population of the cynomolgus macaque thymus, defined by CXCR3 and EOMES expression
+  direction: increase
+  context_id: ctx_thymus
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: conventional single-positive thymocytes
+      description: the CD4hiCD8lo, Treg and single-positive thymocytes that developed through the conventional selection pathway,
+        pooled as SPcon
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11543906.e05
+  notes: Fig. 4C volcano plot; GZMK and GNLY separate with NKG7 among the effector markers in the same panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4C
+    quote: DEG analysis of this cell type revealed high expression of effector markers such as GZMK, NKG7, and GNLY, as well
+      as distinct gene signatures associated with of innate-like cell features, including KLRB1, KLRC1, ZNF683, and TYROBP
+      expression (Fig.
+- claim_id: PMC11543906.c19
+  subject:
+    kind: gene
+    label: PDCD1
+  predicate: differs_between
+  object:
+    kind: other
+    label: memory-like thymocytes
+    description: the memory-like thymocyte population of the cynomolgus macaque thymus, defined by CXCR3 and EOMES expression
+  direction: increase
+  context_id: ctx_thymus
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: conventional single-positive thymocytes
+      description: the CD4hiCD8lo, Treg and single-positive thymocytes that developed through the conventional selection pathway,
+        pooled as SPcon
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11543906.e05
+  notes: Fig. 4D plots average PDCD1 expression along the developmental trajectory; memory-like cells sit near the agonist
+    selection pathway and above Treg and conventional single-positive cells. No test accompanies this panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4D
+    quote: We found that PDCD1 was expressed at distinctly high levels in the memory-like cell type.

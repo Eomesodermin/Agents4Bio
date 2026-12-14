@@ -15,6 +15,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: MDA-MB-231
+    id: CVCL_0062
   disease_state:
     kind: disease
     label: triple-negative breast cancer
@@ -66,6 +67,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: 4T1
+    id: CVCL_0125
   disease_state:
     kind: disease
     label: triple-negative breast cancer
@@ -84,6 +86,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: 4T1
+    id: CVCL_0125
   disease_state:
     kind: disease
     label: triple-negative breast cancer
@@ -125,6 +128,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: THP-1
+    id: CVCL_0006
 experiments:
 - experiment_id: e01
   locator: Figure 1F-G
