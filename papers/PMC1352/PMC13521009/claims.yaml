@@ -30,7 +30,7 @@ claims:
     rests_on: both
     locator: {section: Results, figure_or_table: "Figures 1A and 1B", quote: "Here, MSLN expression was significantly higher on the tumor compared to healthy tissue, whereas CD70 was elevated in tumors, however not significantly (Figures 1A and 1B)."}
   - claim_id: PMC13521009.c03
-    subject: {kind: measured_outcome, label: "overall survival"}
+    subject: {kind: measured_outcome, label: "overall survival", id: "EFO:0000638"}
     predicate: differs_between
     object: {kind: other, label: "high MSLN and high CD70 expression", description: "TCGA-PAAD patients in the upper quartile for both MSLN and CD70 transcript levels"}
     direction: decrease
