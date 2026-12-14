@@ -1,0 +1,512 @@
+schema_version: '0.4'
+paper_id: PMC13399741
+claims:
+- claim_id: PMC13399741.c01
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000023992
+      label: Trem2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: lung injury score
+  direction: increase
+  context_id: ctx_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice given bleomycin
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:22907
+        label: bleomycin
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13399741.e01
+  reported_stats:
+    p_at_most: 0.05
+  notes: Haematoxylin and eosin histology 14 days after intratracheal bleomycin, with more inflammatory cell infiltration
+    and alveolar epithelial hyperplasia in the knockout; pairwise Student t-tests on 3 to 5 mice per group.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: Fourteen days post‐BLM exposure, the TREM2 KO mice presented significantly increased lung inflammation and fibrosis,
+      as indicated by histological assessment and elevated lung injury scores (Figure 1A).
+- claim_id: PMC13399741.c02
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000023992
+      label: Trem2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: Ashcroft fibrosis score
+  direction: increase
+  context_id: ctx_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice given bleomycin
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:22907
+        label: bleomycin
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13399741.e01
+  reported_stats:
+    p_at_most: 0.05
+  notes: Masson's trichrome staining of lung sections 14 days after bleomycin.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: Additionally, TREM2 KO increased BLM‐induced fibrosis, as indicated by Masson's trichrome staining and the Ashcroft
+      score (Figure 1B).
+- claim_id: PMC13399741.c03
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000023992
+      label: Trem2
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSMUSG00000001506
+    label: Col1a1
+  direction: increase
+  context_id: ctx_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice given bleomycin
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:22907
+        label: bleomycin
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13399741.e01
+  reported_stats:
+    p_at_most: 0.05
+  notes: Immunohistochemistry for collagen-1 as percentage positive area 14 days after bleomycin; bleomycin alone already
+    raised collagen-1 against PBS.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: IHC of lung tissue revealed increased collagen‐1 levels 14 days after BLM treatment, with a notable increase in
+      the TREM2‐KO mice, further confirming that TREM2 KO exacerbated BLM‐induced fibrosis (Figure 1C).
+- claim_id: PMC13399741.c04
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000023992
+      label: Trem2
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proportion of innate lymphoid cells in the lung
+  direction: increase
+  context_id: ctx_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice given bleomycin
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:22907
+        label: bleomycin
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13399741.e02
+  reported_stats:
+    p_at_most: 0.05
+  notes: Lineage-negative CD45-positive cells counted on day 3 after bleomycin; the population was later shown to be about
+    82 per cent ILCs with 55.7 per cent GATA3-positive (Figure S2).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: In mice with BLM‐induced pulmonary fibrosis, there was a notable accumulation of ILCs in the lungs, with the TREM2‐KO
+      mice showing a significant increase in the ILC proportion (Figure 2A).
+- claim_id: PMC13399741.c05
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000023992
+      label: Trem2
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSMUSG00000015619
+    label: Gata3
+  direction: increase
+  context_id: ctx_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice given bleomycin
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:22907
+        label: bleomycin
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13399741.e03
+  reported_stats:
+    p_at_most: 0.05
+  notes: Immunohistochemistry on days 3, 7 and 14; the signal peaked on day 3 and fell thereafter, which is why day 3 was
+    chosen for the donor ILCs. GATA3 is read here as an ILC2 marker.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Both signals were markedly stronger in TREM2‐KO mice (Figure 2B,C), peaking on Day 3 and declining thereafter.
+- claim_id: PMC13399741.c06
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSMUSG00000023992
+      label: Trem2
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSMUSG00000028150
+    label: Rorc
+  direction: increase
+  context_id: ctx_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice given bleomycin
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:22907
+        label: bleomycin
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13399741.e03
+  reported_stats:
+    p_at_most: 0.05
+  notes: Same immunohistochemistry series, with RORgt taken as an ILC3 marker and the same day-3 peak.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: Both signals were markedly stronger in TREM2‐KO mice (Figure 2B,C), peaking on Day 3 and declining thereafter.
+- claim_id: PMC13399741.c07
+  subject:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0001065
+      label: innate lymphoid cell
+    detail: adoptive transfer of a lung ILC-enriched population from bleomycin-treated wild-type donors
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: lung injury and Ashcroft fibrosis scores
+  direction: increase
+  context_id: ctx_recipient
+  comparison:
+    type: two_group
+    comparator:
+      label: bleomycin-treated mice without ILC transfer
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13399741.e04
+  reported_stats:
+    p_at_most: 0.05
+  notes: 1 x 10^4 cells per recipient by tail vein, pooled from three donors; histology and Masson's trichrome at 3 and 7
+    days after bleomycin. GATA3 staining was also higher in the transferred group.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B, Figure 3C
+    quote: Significant increases in lung inflammation and fibrosis were noted in the mice following the adoptive transfer
+      of the ILC‐enriched population.
+- claim_id: PMC13399741.c08
+  subject:
+    action: other
+    entity:
+      kind: cell_type
+      id: CL:0001065
+      label: innate lymphoid cell
+    detail: adoptive transfer of a lung ILC-enriched population from bleomycin-treated wild-type donors
+  predicate: increases
+  object:
+    kind: gene_set
+    label: lung fibrotic effector proteins
+    defined_as: collagen-1, TGF-beta and alpha-smooth muscle actin measured in whole-lung homogenate
+  direction: increase
+  context_id: ctx_recipient
+  comparison:
+    type: two_group
+    comparator:
+      label: bleomycin-treated mice without ILC transfer
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13399741.e04
+  reported_stats:
+    p_at_most: 0.05
+  notes: Western blot of lung homogenate normalised to beta-actin, matching the immunohistochemistry for TGF-beta, alpha-SMA
+    and collagen-1 in Figure 3D to 3F.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3G
+    quote: The protein levels of collagen‐1, TGF‐β, and α‐SMA were elevated in the mice that underwent the adoptive transfer
+      of the ILC‐enriched population.
+- claim_id: PMC13399741.c09
+  subject:
+    kind: protein
+    id: ENSMUSG00000015619
+    label: Gata3
+  predicate: differs_between
+  object:
+    kind: other
+    label: recipients of ILCs from TREM2 knockout donors
+    description: naive mice given an ILC-enriched population from bleomycin-treated TREM2 knockout donors
+  direction: increase
+  context_id: ctx_recipient
+  comparison:
+    type: two_group
+    comparator:
+      label: recipients of ILCs from wild-type donors
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13399741.e05
+  notes: Immunofluorescence of lung sections; the figure legend reports the difference qualitatively and no test statistic
+    is given for this panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: Additionally, this increase in GATA 3 levels was more pronounced in the mice that received ILC‐enriched population
+      derived from TREM2‐KO mice than in those that received ILC‐enriched population extracted from WT mice.
+- claim_id: PMC13399741.c10
+  subject:
+    kind: protein
+    id: ENSMUSG00000028150
+    label: Rorc
+  predicate: differs_between
+  object:
+    kind: other
+    label: recipients of ILCs from TREM2 knockout donors
+    description: naive mice given an ILC-enriched population from bleomycin-treated TREM2 knockout donors
+  direction: not_stated
+  context_id: ctx_recipient
+  comparison:
+    type: two_group
+    comparator:
+      label: recipients of ILCs from wild-type donors
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13399741.e05
+  notes: The text says the rise seen for GATA3 was not seen for RORgt, and the legend goes further and reports no RORgt signal
+    in either transfer group. I kept the direction not_stated because the two statements do not agree on whether the marker
+    was absent or merely unchanged.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: However, this increase was not observed in RORγt expression, a critical factor in the development of ILC3s [31].
+- claim_id: PMC13399741.c11
+  subject:
+    kind: protein
+    id: ENSMUSG00000029378
+    label: Areg
+  predicate: differs_between
+  object:
+    kind: other
+    label: recipients of ILCs from TREM2 knockout donors
+    description: naive mice given an ILC-enriched population from bleomycin-treated TREM2 knockout donors
+  direction: increase
+  context_id: ctx_recipient
+  comparison:
+    type: two_group
+    comparator:
+      label: recipients of ILCs from wild-type donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13399741.e06
+  reported_stats:
+    p_at_most: 0.05
+  notes: ELISA on whole-lung extract, with the difference reported at 3 days after transfer; amphiregulin is presented as
+    an ILC2 product acting on fibroblasts.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: Notably, AREG levels were greater in the mice that received ILCs derived from TREM2 knockout (KO) mice than in
+      those that received ILCs extracted from wild‐type (WT) mice, particularly at 3 days after receiving ILCs.
+- claim_id: PMC13399741.c12
+  subject:
+    kind: measured_outcome
+    label: lung injury and Ashcroft fibrosis scores
+  predicate: differs_between
+  object:
+    kind: other
+    label: recipients of ILCs from TREM2 knockout donors
+    description: naive mice given an ILC-enriched population from bleomycin-treated TREM2 knockout donors
+  direction: increase
+  context_id: ctx_recipient
+  comparison:
+    type: two_group
+    comparator:
+      label: recipients of ILCs from wild-type donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13399741.e07
+  reported_stats:
+    p_at_most: 0.05
+  notes: Haematoxylin and eosin histology and Masson's trichrome, with the difference largest 3 days after transfer.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A, Figure 5B
+    quote: Additionally, Masson's trichrome staining and the Ashcroft score indicated more advanced pulmonary fibrosis in
+      the mice with ILC‐enriched population from TREM2 KO mice (Figure 5B).
+- claim_id: PMC13399741.c13
+  subject:
+    kind: gene_set
+    label: lung fibrotic effector proteins
+    defined_as: collagen-1, TGF-beta and alpha-smooth muscle actin measured in whole-lung homogenate
+  predicate: differs_between
+  object:
+    kind: other
+    label: recipients of ILCs from TREM2 knockout donors
+    description: naive mice given an ILC-enriched population from bleomycin-treated TREM2 knockout donors
+  direction: increase
+  context_id: ctx_recipient
+  comparison:
+    type: two_group
+    comparator:
+      label: recipients of ILCs from wild-type donors
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13399741.e07
+  reported_stats:
+    p_at_most: 0.05
+  notes: Immunohistochemistry for TGF-beta, alpha-SMA and collagen-1 in Figure 5C to 5E and western blot of lung homogenate
+    in Figure 5F, both read at day 3 after transfer.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5C, Figure 5D, Figure 5E, Figure 5F
+    quote: Compared with the mice that received ILC‐enriched population from WT mice, those with ILCs from TREM2‐KO mice presented
+      greater expression of TGF‐β (Figure 5C), α‐SMA (Figure 5D), and collagen‐1 (Figure 5E), as shown by IHC staining.
+- claim_id: PMC13399741.c14
+  subject:
+    kind: gene
+    id: ENSMUSG00000023992
+    label: Trem2
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: innate lymphoid cell activity driving bleomycin-induced fibrosis
+  direction: decrease
+  context_id: ctx_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: wild-type mice given bleomycin
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        id: CHEBI:22907
+        label: bleomycin
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13399741.e01
+  - PMC13399741.e02
+  - PMC13399741.e07
+  supported_by_claims:
+  - PMC13399741.c01
+  - PMC13399741.c04
+  - PMC13399741.c12
+  significance: not_tested
+  notes: The authors' overall reading of the knockout and transfer experiments together. The transfer experiments move an
+    ILC-enriched population rather than sorted ILCs, so the activity cannot be attributed to a single ILC subset.
+  rests_on: text
+  locator:
+    section: ABSTRACT
+    quote: In conclusion, TREM2 decreases ILC activity to reduce BLM‐induced pulmonary fibrosis.
