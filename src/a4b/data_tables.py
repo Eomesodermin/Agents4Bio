@@ -31,7 +31,7 @@ import zipfile
 import jsonschema
 import yaml
 
-from a4b._common import import_datasets_module, read_regular_file
+from a4b._common import epmc_request_slot, import_datasets_module, read_regular_file
 from a4b.paper_text import article_ids
 from a4b.yaml_bounds import BoundedSafeLoader
 from a4b.registry import Registry, find_repo_root
@@ -42,6 +42,61 @@ USER_AGENT = "Python-urllib/3"
 CANONICAL_FORMAT = "a4b_canonical_tsv_v1"
 FLOAT_SIGFIGS = 8
 CANONICAL_HEADER = "feature_id\teffect_metric\teffect_value\tse\tp_value\tp_adjust\tsource_row_index\n"
+CANONICAL_HEADER_WITH_STAT = (
+    "feature_id\teffect_metric\teffect_value\tse\tp_value\tp_adjust\t"
+    "stat_metric\tz_score\tstat_value\tsource_row_index\n"
+)
+VALID_EFFECT_METRICS = frozenset({"log2FC", "beta", "odds_ratio", "hazard_ratio", "smd", "corr_r", "other"})
+SIGNED_STAT_METRICS = frozenset({
+    "t",
+    "t_stat",
+    "t_statistic",
+    "moderated_t",
+    "z",
+    "z_score",
+    "signed_z",
+    "wald",
+    "wald_stat",
+    "wald_z",
+    "signed_rank_z",
+    "log2fc",
+    "logfc",
+    "log2_fold_change",
+    "effect_size",
+    "beta",
+    "slope",
+    "coef",
+    "r",
+    "rho",
+    "pearson_r",
+    "spearman_rho",
+    "signed",
+})
+UNSIGNED_STAT_METRICS = frozenset({
+    "chi2",
+    "chisq",
+    "chi_square",
+    "chi_squared",
+    "f",
+    "f_stat",
+    "f_statistic",
+    "w",
+    "wilcoxon_w",
+    "u",
+    "mann_whitney_u",
+    "h",
+    "kruskal_h",
+    "kruskal_wallis_h",
+    "lr",
+    "lrt",
+    "likelihood_ratio",
+    "neg_log10_p",
+    "minus_log10_p",
+    "unsigned",
+})
+Z_SCORE_STAT_METRICS = frozenset({"z", "z_score", "signed_z"})
+QUANTITATIVE_COLUMN_KEYS = ("effect_value", "p_value", "p_adjust", "z_score", "stat_value")
+P_VALUE_TWO_SIDED_001_Z_CUTOFF = 0.001
 
 # Hostile-input & repository-scale hard caps
 MAX_RAW_BYTES = 50 * 1024 * 1024  # 50 MB
@@ -158,8 +213,34 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 _NoAliasSafeLoader = BoundedSafeLoader
 
 
+class _StrictDataYamlLoader(BoundedSafeLoader):
+    """Bounded SafeLoader that refuses duplicate and unhashable mapping keys."""
+
+    def construct_mapping(self, node: yaml.MappingNode, deep: bool = False) -> dict[Any, Any]:
+        mapping: dict[Any, Any] = {}
+        for key_node, value_node in node.value:
+            key = self.construct_object(key_node, deep=deep)
+            try:
+                if key in mapping:
+                    raise yaml.constructor.ConstructorError(
+                        "while constructing a mapping",
+                        node.start_mark,
+                        f"found duplicate key {key!r}",
+                        key_node.start_mark,
+                    )
+            except TypeError as exc:
+                raise yaml.constructor.ConstructorError(
+                    "while constructing a mapping",
+                    node.start_mark,
+                    f"unhashable mapping key {key_node.value!r}",
+                    key_node.start_mark,
+                ) from exc
+            mapping[key] = self.construct_object(value_node, deep=deep)
+        return mapping
+
+
 def _safe_load_no_aliases(text: str) -> Any:
-    return yaml.load(text, Loader=_NoAliasSafeLoader)
+    return yaml.load(text, Loader=_StrictDataYamlLoader)
 
 
 def _read_regular_file_bounded(path: Path, max_bytes: int, label: str) -> bytes:
@@ -653,6 +734,223 @@ def _detect_file_format(filename: str, sheet: str | None) -> str:
     raise DataTableError(f"Unsupported table file extension for declarative ingest: {filename!r}")
 
 
+def _normalize_stat_metric(stat_metric: Any) -> str:
+    if not isinstance(stat_metric, str):
+        return ""
+    norm = _normalize_text(stat_metric).lower()
+    return re.sub(r"[\s-]+", "_", norm)
+
+
+def _is_signed_stat_metric(stat_metric: Any) -> bool:
+    return _normalize_stat_metric(stat_metric) in SIGNED_STAT_METRICS
+
+
+def _is_unsigned_stat_metric(stat_metric: Any) -> bool:
+    return _normalize_stat_metric(stat_metric) in UNSIGNED_STAT_METRICS
+
+
+def _table_is_signed_summary(columns: Mapping[str, Any]) -> bool:
+    stat_metric = columns.get("stat_metric")
+    if isinstance(columns.get("effect_value"), str) and _normalize_text(columns["effect_value"]):
+        return not _is_unsigned_stat_metric(stat_metric)
+    if isinstance(columns.get("z_score"), str) and _normalize_text(columns["z_score"]):
+        return stat_metric is None or _normalize_stat_metric(stat_metric) in Z_SCORE_STAT_METRICS
+    if isinstance(columns.get("stat_value"), str) and _normalize_text(columns["stat_value"]):
+        return _is_signed_stat_metric(stat_metric)
+    return False
+
+
+def record_is_signed_summary(rec: Mapping[str, Any]) -> bool:
+    """Fail-closed signedness check for a Stage-1 author summary record."""
+    if rec.get("is_signed_summary") is False or rec.get("is_signed_summary") == 0:
+        return False
+    stat_metric = rec.get("stat_metric")
+    if rec.get("effect_value") is not None:
+        return not _is_unsigned_stat_metric(stat_metric)
+    if rec.get("z_score") is not None:
+        return stat_metric is None or _normalize_stat_metric(stat_metric) in Z_SCORE_STAT_METRICS
+    if rec.get("stat_value") is not None:
+        return _is_signed_stat_metric(stat_metric)
+    if rec.get("p_value") is not None or rec.get("p_adjust") is not None:
+        return False
+    return bool(rec.get("is_signed_summary"))
+
+
+def _validate_columns_spec(columns: Any) -> list[str]:
+    """Validate `table_spec['columns']` for full or partial author summary tables."""
+    errs: list[str] = []
+    if not isinstance(columns, Mapping):
+        return ["columns must be a mapping"]
+    feat_col = columns.get("feature")
+    if not isinstance(feat_col, str) or not _normalize_text(feat_col):
+        errs.append("columns.feature must be a non-empty string")
+
+    for opt_key in ("effect_value", "se", "p_value", "p_adjust", "z_score", "stat_value", "stat_metric", "author_hit_flag"):
+        val = columns.get(opt_key)
+        if val is not None and (not isinstance(val, str) or not _normalize_text(val)):
+            errs.append(f"columns.{opt_key} must be a non-empty string or null")
+
+    mapped_quant = [
+        k for k in QUANTITATIVE_COLUMN_KEYS
+        if isinstance(columns.get(k), str) and bool(_normalize_text(columns[k]))
+    ]
+    if not mapped_quant:
+        errs.append(
+            "columns must map at least one quantitative summary column "
+            "(effect_value, p_value, p_adjust, z_score, or stat_value)"
+        )
+
+    has_effect = isinstance(columns.get("effect_value"), str) and bool(_normalize_text(columns["effect_value"]))
+    eff_metric = columns.get("effect_metric")
+    if has_effect:
+        if not isinstance(eff_metric, str) or _normalize_text(eff_metric) not in VALID_EFFECT_METRICS:
+            errs.append(
+                f"columns.effect_metric must be one of {sorted(VALID_EFFECT_METRICS)} when effect_value is mapped"
+            )
+    elif eff_metric is not None:
+        if not isinstance(eff_metric, str) or _normalize_text(eff_metric) not in VALID_EFFECT_METRICS:
+            errs.append(
+                f"columns.effect_metric must be null or one of {sorted(VALID_EFFECT_METRICS)}"
+            )
+
+    has_z = isinstance(columns.get("z_score"), str) and bool(_normalize_text(columns["z_score"]))
+    has_stat = isinstance(columns.get("stat_value"), str) and bool(_normalize_text(columns["stat_value"]))
+    if has_z and has_stat:
+        errs.append("columns cannot map both z_score and stat_value; specify one")
+    stat_metric = columns.get("stat_metric")
+    if stat_metric is not None:
+        if not (has_z or has_stat):
+            errs.append("columns.stat_metric requires columns.z_score or columns.stat_value")
+        elif has_z and _normalize_stat_metric(stat_metric) not in Z_SCORE_STAT_METRICS:
+            errs.append(
+                f"columns.z_score cannot be paired with stat_metric {stat_metric!r} "
+                f"(expected one of {sorted(Z_SCORE_STAT_METRICS)})"
+            )
+    return errs
+
+
+def _validate_summary_rows(
+    rows: list[dict[str, Any]],
+    columns: Mapping[str, Any],
+    *,
+    context_label: str = "claim_evidence",
+    require_direction_check: bool = True,
+) -> list[str]:
+    errs: list[str] = []
+    table_signed = _table_is_signed_summary(columns)
+    mapped_cols = {
+        k: (isinstance(columns.get(k), str) and bool(_normalize_text(columns[k])))
+        for k in ("effect_value", "se", "p_value", "p_adjust", "z_score", "stat_value")
+    }
+    mapped_quant_keys = [k for k in QUANTITATIVE_COLUMN_KEYS if mapped_cols.get(k, False)]
+    col_eff_metric = columns.get("effect_metric")
+    has_col_eff_metric = isinstance(col_eff_metric, str) and bool(_normalize_text(col_eff_metric))
+    col_stat_metric = columns.get("stat_metric")
+    has_col_stat_metric = isinstance(col_stat_metric, str) and bool(_normalize_text(col_stat_metric))
+    has_z = mapped_cols["z_score"]
+    has_stat = mapped_cols["stat_value"]
+
+    for idx, row in enumerate(rows):
+        if not isinstance(row, Mapping):
+            errs.append(f"{context_label}[{idx}] must be a mapping")
+            continue
+        for key in ("effect_value", "se", "p_value", "p_adjust", "z_score", "stat_value"):
+            if not _is_finite_number(row.get(key)):
+                errs.append(f"{context_label} {key} {str(row.get(key))[:40]!r} is not a finite number")
+            elif row.get(key) is not None and not mapped_cols[key]:
+                errs.append(f"{context_label}[{idx}]: {key} supplied without columns.{key} mapping")
+        for pkey in ("p_value", "p_adjust"):
+            pval = row.get(pkey)
+            if pval is not None and _is_finite_number(pval):
+                fval = float(pval)
+                if not (0.0 <= fval <= 1.0):
+                    errs.append(f"{context_label} {pkey} {fval!r} is outside [0, 1]")
+        if row.get("effect_value") is not None and row.get("effect_metric") is None:
+            errs.append(f"{context_label}[{idx}]: effect_value requires non-null effect_metric")
+        row_eff_metric = row.get("effect_metric")
+        if row_eff_metric is not None:
+            if not has_col_eff_metric:
+                errs.append(f"{context_label}[{idx}]: effect_metric supplied without columns.effect_metric")
+            elif _normalize_text(str(row_eff_metric)) != _normalize_text(str(col_eff_metric)):
+                errs.append(
+                    f"{context_label}[{idx}]: effect_metric {row_eff_metric!r} does not match "
+                    f"columns.effect_metric {col_eff_metric!r}"
+                )
+        row_stat_metric = row.get("stat_metric")
+        if row_stat_metric is not None:
+            if not (has_z or has_stat):
+                errs.append(
+                    f"{context_label}[{idx}]: stat_metric supplied without columns.z_score or columns.stat_value"
+                )
+            elif has_col_stat_metric:
+                if _normalize_text(str(row_stat_metric)) != _normalize_text(str(col_stat_metric)):
+                    errs.append(
+                        f"{context_label}[{idx}]: stat_metric {row_stat_metric!r} does not match "
+                        f"columns.stat_metric {col_stat_metric!r}"
+                    )
+            elif has_z:
+                if _normalize_stat_metric(row_stat_metric) not in Z_SCORE_STAT_METRICS:
+                    errs.append(
+                        f"{context_label}[{idx}]: stat_metric {row_stat_metric!r} is incompatible with z_score column"
+                    )
+            else:
+                errs.append(f"{context_label}[{idx}]: stat_metric supplied without columns.stat_metric")
+
+        has_quant = any(row.get(k) is not None for k in mapped_quant_keys)
+        if not has_quant:
+            errs.append(
+                f"{context_label}[{idx}] must carry at least one mapped quantitative value "
+                f"({', '.join(mapped_quant_keys) or 'none mapped'})"
+            )
+        if require_direction_check:
+            da = row.get("direction_agreement")
+            if da in ("agrees", "disagrees"):
+                effective_stat_metric = row_stat_metric if row_stat_metric is not None else col_stat_metric
+                row_signed = (
+                    (row.get("effect_value") is not None and not _is_unsigned_stat_metric(effective_stat_metric))
+                    or (
+                        row.get("z_score") is not None
+                        and (
+                            effective_stat_metric is None
+                            or _normalize_stat_metric(effective_stat_metric) in Z_SCORE_STAT_METRICS
+                        )
+                    )
+                    or (row.get("stat_value") is not None and _is_signed_stat_metric(effective_stat_metric))
+                )
+                if not table_signed or not row_signed:
+                    errs.append(
+                        f"{context_label}[{idx}]: unsigned author summary (no effect_value or signed statistic) "
+                        f"cannot assert directional direction_agreement={da!r}"
+                    )
+    return errs
+
+
+def _validate_claim_evidence_rows(
+    claim_rows: list[dict[str, Any]],
+    columns: Mapping[str, Any],
+    *,
+    context_label: str = "claim_evidence",
+) -> list[str]:
+    return _validate_summary_rows(
+        claim_rows,
+        columns,
+        context_label=context_label,
+        require_direction_check=True,
+    )
+
+
+def _row_rank_tiebreak(r: dict[str, Any]) -> float:
+    if r.get("effect_value") is not None:
+        return -abs(float(r["effect_value"]))
+    if r.get("z_score") is not None:
+        return -abs(float(r["z_score"]))
+    if r.get("stat_value") is not None:
+        return -abs(float(r["stat_value"]))
+    if r.get("p_value") is not None:
+        return float(r["p_value"])
+    return 0.0
+
+
 def _extract_top_unclaimed(
     emitted_rows: list[dict[str, Any]],
     *,
@@ -660,16 +958,24 @@ def _extract_top_unclaimed(
     has_p_adjust: bool,
     has_p_value: bool,
     has_author_hit_flag: bool,
+    has_z_score: bool = False,
+    has_stat_value: bool = False,
+    stat_metric: str | None = None,
     max_rows: int = MAX_TOP_UNCLAIMED_ROWS,
 ) -> list[dict[str, Any]]:
     """Extract noise-resistant top_unclaimed[] rows (<= 50) per design note §7."""
     eligible = [r for r in emitted_rows if r["feature_id"] not in claimed_feature_ids]
+    stat_is_z = (
+        has_stat_value
+        and isinstance(stat_metric, str)
+        and _normalize_stat_metric(stat_metric) in Z_SCORE_STAT_METRICS
+    )
     if has_p_adjust:
         filtered = [r for r in eligible if r["p_adjust"] is not None and r["p_adjust"] <= 0.05]
         filtered.sort(
             key=lambda r: (
                 r["p_adjust"],
-                -abs(r["effect_value"]),
+                _row_rank_tiebreak(r),
                 r["feature_id"].encode("utf-8"),
                 r["source_row_index"],
             )
@@ -679,7 +985,7 @@ def _extract_top_unclaimed(
         filtered.sort(
             key=lambda r: (
                 r["p_value"],
-                -abs(r["effect_value"]),
+                _row_rank_tiebreak(r),
                 r["feature_id"].encode("utf-8"),
                 r["source_row_index"],
             )
@@ -688,7 +994,33 @@ def _extract_top_unclaimed(
         filtered = [r for r in eligible if r.get("_author_hit", False)]
         filtered.sort(
             key=lambda r: (
-                -abs(r["effect_value"]),
+                _row_rank_tiebreak(r),
+                r["feature_id"].encode("utf-8"),
+                r["source_row_index"],
+            )
+        )
+    elif has_z_score:
+        filtered = [
+            r for r in eligible
+            if r.get("z_score") is not None
+            and math.erfc(abs(float(r["z_score"])) / math.sqrt(2.0)) <= P_VALUE_TWO_SIDED_001_Z_CUTOFF
+        ]
+        filtered.sort(
+            key=lambda r: (
+                -abs(float(r["z_score"])),
+                r["feature_id"].encode("utf-8"),
+                r["source_row_index"],
+            )
+        )
+    elif stat_is_z:
+        filtered = [
+            r for r in eligible
+            if r.get("stat_value") is not None
+            and math.erfc(abs(float(r["stat_value"])) / math.sqrt(2.0)) <= P_VALUE_TWO_SIDED_001_Z_CUTOFF
+        ]
+        filtered.sort(
+            key=lambda r: (
+                -abs(float(r["stat_value"])),
                 r["feature_id"].encode("utf-8"),
                 r["source_row_index"],
             )
@@ -698,7 +1030,7 @@ def _extract_top_unclaimed(
 
     top: list[dict[str, Any]] = []
     for rank, r in enumerate(filtered[:max_rows], start=1):
-        top.append({
+        entry: dict[str, Any] = {
             "rank": rank,
             "feature_id": r["feature_id"],
             "feature_label": r["feature_label"],
@@ -708,7 +1040,14 @@ def _extract_top_unclaimed(
             "p_value": r["p_value"],
             "p_adjust": r["p_adjust"],
             "source_row_index": r["source_row_index"],
-        })
+        }
+        if has_z_score:
+            entry["z_score"] = r.get("z_score")
+        if has_stat_value:
+            entry["stat_value"] = r.get("stat_value")
+        if (has_z_score or has_stat_value) and r.get("stat_metric") is not None:
+            entry["stat_metric"] = r["stat_metric"]
+        top.append(entry)
     return top
 
 
@@ -730,6 +1069,9 @@ def ingest_table(
     """Run Stage 1 declarative ingest on a local table file and return the complete `tables[]` record."""
     source = table_spec["source"]
     columns = table_spec["columns"]
+    col_errs = _validate_columns_spec(columns)
+    if col_errs:
+        raise DataTableError("; ".join(col_errs))
     row_filters = table_spec.get("row_filters", {})
     drop_blank_feature = bool(row_filters.get("drop_blank_feature", True))
     dup_policy = row_filters.get("duplicate_feature_policy", "error")
@@ -803,14 +1145,29 @@ def ingest_table(
         return col_index[norm]
 
     feat_idx = _require_col(columns["feature"], "feature")
-    eff_idx = _require_col(columns["effect_value"], "effect_value")
+    eff_idx = _require_col(columns["effect_value"], "effect_value") if columns.get("effect_value") else None
     se_idx = _require_col(columns["se"], "se") if columns.get("se") else None
     p_idx = _require_col(columns["p_value"], "p_value") if columns.get("p_value") else None
     padj_idx = _require_col(columns["p_adjust"], "p_adjust") if columns.get("p_adjust") else None
+    z_idx = _require_col(columns["z_score"], "z_score") if columns.get("z_score") else None
+    stat_idx = _require_col(columns["stat_value"], "stat_value") if columns.get("stat_value") else None
     flag_idx = _require_col(columns["author_hit_flag"], "author_hit_flag") if columns.get("author_hit_flag") else None
 
-    effect_metric_raw = _normalize_text(str(columns["effect_metric"]))
-    effect_metric = re.sub(r"[\t\r\n]+", " ", effect_metric_raw)
+    raw_effect_metric = columns.get("effect_metric")
+    effect_metric: str | None = None
+    if raw_effect_metric is not None:
+        effect_metric_raw = _normalize_text(str(raw_effect_metric))
+        effect_metric = re.sub(r"[\t\r\n]+", " ", effect_metric_raw)
+
+    raw_stat_metric = columns.get("stat_metric")
+    stat_metric: str | None = None
+    if raw_stat_metric is not None:
+        stat_metric_raw = _normalize_text(str(raw_stat_metric))
+        stat_metric = re.sub(r"[\t\r\n]+", " ", stat_metric_raw)
+    elif z_idx is not None:
+        stat_metric = "z_score"
+    stat_is_unsigned = _is_unsigned_stat_metric(stat_metric)
+    has_stat_cols = (z_idx is not None) or (stat_idx is not None)
     decimal_sep = source.get("decimal_separator") or "."
     feature_namespace = table_spec["feature_namespace"]
     taxon = table_spec["taxon"]
@@ -834,7 +1191,9 @@ def ingest_table(
     mapped_feature_rows = 0
     valid_rows: list[dict[str, Any]] = []
 
-    needed_indices = [i for i in (feat_idx, eff_idx, se_idx, p_idx, padj_idx, flag_idx) if i is not None]
+    needed_indices = [
+        i for i in (feat_idx, eff_idx, se_idx, p_idx, padj_idx, z_idx, stat_idx, flag_idx) if i is not None
+    ]
     min_row_len = max(needed_indices) + 1
 
     for src_row_idx, row_vals in raw_rows:
@@ -884,13 +1243,35 @@ def ingest_table(
             by_reason["parse_error"] += 1
             continue
 
-        eff_val, eff_err = _parse_numeric_cell(_cell(eff_idx), decimal_separator=decimal_sep)
-        if eff_err == "parse_error":
-            by_reason["parse_error"] += 1
-            continue
-        if eff_err == "non_finite" or eff_val is None:
-            by_reason["non_finite_effect"] += 1
-            continue
+        eff_val: float | None = None
+        if eff_idx is not None:
+            eff_val, eff_err = _parse_numeric_cell(_cell(eff_idx), decimal_separator=decimal_sep)
+            if eff_err == "parse_error":
+                by_reason["parse_error"] += 1
+                continue
+            if eff_err == "non_finite" or eff_val is None:
+                by_reason["non_finite_effect"] += 1
+                continue
+
+        z_val: float | None = None
+        if z_idx is not None:
+            z_val, z_err = _parse_numeric_cell(_cell(z_idx), decimal_separator=decimal_sep)
+            if z_err == "parse_error":
+                by_reason["parse_error"] += 1
+                continue
+            if z_err == "non_finite" or z_val is None:
+                by_reason["non_finite_effect"] += 1
+                continue
+
+        stat_val: float | None = None
+        if stat_idx is not None:
+            stat_val, stat_err = _parse_numeric_cell(_cell(stat_idx), decimal_separator=decimal_sep)
+            if stat_err == "parse_error":
+                by_reason["parse_error"] += 1
+                continue
+            if stat_err == "non_finite" or stat_val is None or (stat_is_unsigned and stat_val < 0.0):
+                by_reason["non_finite_effect"] += 1
+                continue
 
         se_val: float | None = None
         if se_idx is not None:
@@ -928,7 +1309,7 @@ def ingest_table(
             continue
 
         mapped_feature_rows += 1
-        valid_rows.append({
+        row_rec: dict[str, Any] = {
             "feature_id": canonical_id,
             "feature_label": canonical_label,
             "effect_metric": effect_metric,
@@ -938,7 +1319,14 @@ def ingest_table(
             "p_adjust": padj_val,
             "source_row_index": src_row_idx,
             "_author_hit": _is_truthy_flag(_cell(flag_idx)) if flag_idx is not None else False,
-        })
+        }
+        if z_idx is not None:
+            row_rec["z_score"] = z_val
+        if stat_idx is not None:
+            row_rec["stat_value"] = stat_val
+        if has_stat_cols and stat_metric is not None:
+            row_rec["stat_metric"] = stat_metric
+        valid_rows.append(row_rec)
 
     # Duplicate feature handling
     by_feat: dict[str, list[dict[str, Any]]] = {}
@@ -956,7 +1344,7 @@ def ingest_table(
         else:
             def _dup_rank(r: dict[str, Any]) -> tuple[float, float, int]:
                 sig = r["p_adjust"] if r["p_adjust"] is not None else (r["p_value"] if r["p_value"] is not None else math.inf)
-                return (sig, -abs(r["effect_value"]), r["source_row_index"])
+                return (sig, _row_rank_tiebreak(r), r["source_row_index"])
 
             group.sort(key=_dup_rank)
             emitted_rows.append(group[0])
@@ -967,18 +1355,35 @@ def ingest_table(
 
     # Streaming canonical TSV SHA-256
     hasher = hashlib.sha256()
-    hasher.update(CANONICAL_HEADER.encode("utf-8"))
-    for r in emitted_rows:
-        line = (
-            f"{r['feature_id']}\t"
-            f"{r['effect_metric']}\t"
-            f"{format_float_sigfigs(r['effect_value'])}\t"
-            f"{'' if r['se'] is None else format_float_sigfigs(r['se'])}\t"
-            f"{'' if r['p_value'] is None else format_float_sigfigs(r['p_value'])}\t"
-            f"{'' if r['p_adjust'] is None else format_float_sigfigs(r['p_adjust'])}\t"
-            f"{r['source_row_index']}\n"
-        )
-        hasher.update(line.encode("utf-8"))
+    if has_stat_cols:
+        hasher.update(CANONICAL_HEADER_WITH_STAT.encode("utf-8"))
+        for r in emitted_rows:
+            line = (
+                f"{r['feature_id']}\t"
+                f"{'' if r['effect_metric'] is None else r['effect_metric']}\t"
+                f"{'' if r['effect_value'] is None else format_float_sigfigs(r['effect_value'])}\t"
+                f"{'' if r['se'] is None else format_float_sigfigs(r['se'])}\t"
+                f"{'' if r['p_value'] is None else format_float_sigfigs(r['p_value'])}\t"
+                f"{'' if r['p_adjust'] is None else format_float_sigfigs(r['p_adjust'])}\t"
+                f"{'' if stat_metric is None else stat_metric}\t"
+                f"{'' if r.get('z_score') is None else format_float_sigfigs(r['z_score'])}\t"
+                f"{'' if r.get('stat_value') is None else format_float_sigfigs(r['stat_value'])}\t"
+                f"{r['source_row_index']}\n"
+            )
+            hasher.update(line.encode("utf-8"))
+    else:
+        hasher.update(CANONICAL_HEADER.encode("utf-8"))
+        for r in emitted_rows:
+            line = (
+                f"{r['feature_id']}\t"
+                f"{'' if r['effect_metric'] is None else r['effect_metric']}\t"
+                f"{'' if r['effect_value'] is None else format_float_sigfigs(r['effect_value'])}\t"
+                f"{'' if r['se'] is None else format_float_sigfigs(r['se'])}\t"
+                f"{'' if r['p_value'] is None else format_float_sigfigs(r['p_value'])}\t"
+                f"{'' if r['p_adjust'] is None else format_float_sigfigs(r['p_adjust'])}\t"
+                f"{r['source_row_index']}\n"
+            )
+            hasher.update(line.encode("utf-8"))
     output_sha256 = hasher.hexdigest()
 
     if blank_feature_count > 0:
@@ -989,9 +1394,12 @@ def ingest_table(
     mapping_denom = total_source_rows - blank_feature_count
     mapping_rate = round((mapped_feature_rows / mapping_denom), 4) if mapping_denom > 0 else 0.0
 
-    claim_rows = list(claim_evidence or [])
+    claim_rows = [dict(r) if isinstance(r, Mapping) else r for r in (claim_evidence or [])]
     if len(claim_rows) > MAX_CLAIM_EVIDENCE_ROWS:
         raise DataTableError(f"claim_evidence has {len(claim_rows)} rows, exceeding cap of {MAX_CLAIM_EVIDENCE_ROWS}")
+    ce_errs = _validate_claim_evidence_rows(claim_rows, columns)
+    if ce_errs:
+        raise DataTableError("; ".join(ce_errs))
     claimed_fids = {r["feature_id"] for r in claim_rows}
 
     top_unclaimed = _extract_top_unclaimed(
@@ -1000,10 +1408,29 @@ def ingest_table(
         has_p_adjust=padj_idx is not None,
         has_p_value=p_idx is not None,
         has_author_hit_flag=flag_idx is not None,
+        has_z_score=z_idx is not None,
+        has_stat_value=stat_idx is not None,
+        stat_metric=stat_metric,
     )
 
     if emitted_out is not None:
         emitted_out.extend(emitted_rows)
+
+    out_columns: dict[str, Any] = {
+        "feature": columns["feature"],
+        "effect_metric": effect_metric,
+        "effect_value": columns.get("effect_value"),
+        "se": columns.get("se"),
+        "p_value": columns.get("p_value"),
+        "p_adjust": columns.get("p_adjust"),
+        "author_hit_flag": columns.get("author_hit_flag"),
+    }
+    if z_idx is not None:
+        out_columns["z_score"] = columns.get("z_score")
+    if stat_idx is not None:
+        out_columns["stat_value"] = columns.get("stat_value")
+    if has_stat_cols and stat_metric is not None:
+        out_columns["stat_metric"] = stat_metric
 
     return {
         "table_id": table_spec["table_id"],
@@ -1025,15 +1452,7 @@ def ingest_table(
             "encoding": source.get("encoding"),
             "decimal_separator": decimal_sep,
         },
-        "columns": {
-            "feature": columns["feature"],
-            "effect_metric": effect_metric,
-            "effect_value": columns["effect_value"],
-            "se": columns.get("se"),
-            "p_value": columns.get("p_value"),
-            "p_adjust": columns.get("p_adjust"),
-            "author_hit_flag": columns.get("author_hit_flag"),
-        },
+        "columns": out_columns,
         "row_filters": {
             "drop_blank_feature": drop_blank_feature,
             "duplicate_feature_policy": dup_policy,
@@ -1303,10 +1722,11 @@ def fetch_epmc_fulltext_xml(
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     deadline = time.monotonic() + timeout
     try:
-        with opener.open(req, timeout=timeout) as resp:
-            return _stream_read_bounded(
-                resp, max_bytes, f"Europe PMC XML for {pmcid}", deadline=deadline
-            )
+        with epmc_request_slot():
+            with opener.open(req, timeout=timeout) as resp:
+                return _stream_read_bounded(
+                    resp, max_bytes, f"Europe PMC XML for {pmcid}", deadline=deadline
+                )
     except urllib.error.HTTPError as exc:
         raise _classify_epmc_http_error(exc, pmcid) from exc
     except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as exc:
@@ -1563,6 +1983,8 @@ def _load_checked_yaml(path: Path, max_bytes: int, schema: dict[str, Any], label
 def _is_finite_number(value: Any) -> bool:
     if value is None:
         return True
+    if isinstance(value, bool):
+        return False
     try:
         return math.isfinite(float(value))
     except (OverflowError, TypeError, ValueError):
@@ -1626,6 +2048,7 @@ def check_data_entry(
     repo_root: Path | None = None,
     verify_sources: bool = False,
     source_fetcher: Callable[[str], bytes] | None = None,
+    table_id: str | None = None,
 ) -> dict[str, Any]:
     """Validate `data.yaml` and any `reproductions/*.yaml` in a paper directory."""
     pdir = Path(paper_dir)
@@ -1759,13 +2182,25 @@ def check_data_entry(
         elif fp["mapping_rate"] < 0.80:
             warnings.append(f"MARK table {tid}: mapping_rate {fp['mapping_rate']} < 0.80")
 
-        for section in ("claim_evidence", "top_unclaimed"):
-            for row in tbl[section]:
-                for key in ("effect_value", "se", "p_value", "p_adjust"):
-                    if not _is_finite_number(row.get(key)):
-                        errors.append(
-                            f"table {tid}: {section} {key} {str(row.get(key))[:40]!r} is not a finite number"
-                        )
+        for col_err in _validate_columns_spec(tbl["columns"]):
+            errors.append(f"table {tid}: {col_err}")
+
+        errors.extend(
+            _validate_summary_rows(
+                tbl["claim_evidence"],
+                tbl["columns"],
+                context_label=f"table {tid} claim_evidence",
+                require_direction_check=True,
+            )
+        )
+        errors.extend(
+            _validate_summary_rows(
+                tbl["top_unclaimed"],
+                tbl["columns"],
+                context_label=f"table {tid} top_unclaimed",
+                require_direction_check=False,
+            )
+        )
 
         ce_hash = canonical_json_sha256(tbl["claim_evidence"])
         if fp["claim_evidence_sha256"] != ce_hash:
@@ -1796,6 +2231,11 @@ def check_data_entry(
             f"data.yaml has {total_slice_rows} total claim_evidence + top_unclaimed rows, "
             f"exceeding paper cap of {MAX_TOTAL_SLICE_ROWS_PER_PAPER}"
         )
+    if table_id is not None:
+        if not isinstance(table_id, str) or not table_id.strip():
+            errors.append("table_id must be a non-empty string")
+        elif table_id not in seen_table_ids:
+            errors.append(f"table_id {table_id!r} not found in data.yaml")
 
     # Validate reproductions/*.yaml
     repro_dir = pdir / "reproductions"
@@ -2246,10 +2686,11 @@ def fetch_epmc_supplement_zip(
         deadline = time.monotonic() + timeout
         attempt_opener = urllib.request.build_opener(_NoRedirect(), *_make_deadline_handlers(deadline))
         try:
-            with attempt_opener.open(req, timeout=timeout) as resp:
-                return _stream_read_bounded(
-                    resp, max_bytes, f"Europe PMC supplement package for {pmcid}", deadline=deadline
-                )
+            with epmc_request_slot():
+                with attempt_opener.open(req, timeout=timeout) as resp:
+                    return _stream_read_bounded(
+                        resp, max_bytes, f"Europe PMC supplement package for {pmcid}", deadline=deadline
+                    )
         except urllib.error.HTTPError as exc:
             raise _classify_epmc_http_error(exc, pmcid, "supplementaryFiles") from exc
         except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as exc:
@@ -2322,9 +2763,13 @@ def _claim_row_problems(tid: str, claim_rows: list[dict[str, Any]], emitted: lis
             continue
         if ce["feature_label"] != row["feature_label"] or ce["effect_metric"] != row["effect_metric"]:
             problems.append(f"{where}: feature label or effect metric differs from the authors' table")
-        for key in ("effect_value", "se", "p_value", "p_adjust"):
-            if not _close_or_both_none(ce[key], row[key]):
-                problems.append(f"{where}: {key} {ce[key]!r} differs from the authors' table value {row[key]!r}")
+        for key in ("effect_value", "se", "p_value", "p_adjust", "z_score", "stat_value"):
+            if not _close_or_both_none(ce.get(key), row.get(key)):
+                problems.append(f"{where}: {key} {ce.get(key)!r} differs from the authors' table value {row.get(key)!r}")
+        if ce.get("stat_metric") is not None and ce.get("stat_metric") != row.get("stat_metric"):
+            problems.append(
+                f"{where}: stat_metric {ce.get('stat_metric')!r} differs from the authors' table {row.get('stat_metric')!r}"
+            )
     return problems
 
 
@@ -2442,33 +2887,45 @@ def recompute_data_dir(
     return _end("ok")
 
 
-def stage1_claim_evidence_for_dirs(
+def stage1_tables_and_observations_for_dirs(
     paper_dirs: list[Path] | tuple[Path, ...] | set[Path],
     *,
     repo_root: Path | None = None,
     excluded_out: list[dict[str, str]] | None = None,
     claim_statuses: Mapping[str, str] | None = None,
-) -> dict[tuple[str, str], list[dict[str, Any]]]:
-    """Collect validated Stage-1 `data.yaml` claim_evidence rows keyed by `(paper_id, qualified_claim_id)`.
+    strict: bool = False,
+) -> tuple[
+    list[dict[str, Any]],
+    list[dict[str, Any]],
+    dict[tuple[str, str], list[dict[str, Any]]],
+    list[dict[str, str]],
+]:
+    """Collect validated Stage-1 `data.yaml` tables, normalized rows, and claim evidence.
 
-    Only folders whose `data.yaml` passes `check_data_entry` are read; invalid entries are excluded (and
-    recorded in `excluded_out` when given) rather than silently accepted. When `claim_statuses` is provided,
-    claim-level `"disputed"` status (e.g., from `reviews/*.yaml`) is propagated onto the emitted record while
-    preserving the table's Stage-1 receipt status in `stage1_verification_status`.
+    Refuses symlinks, malformed `data.yaml`, schema mismatches, or missing schemas cleanly: when `strict=True`,
+    raises `DataTableError` on any invalid entry instead of skipping it.
     """
+    table_rows: list[dict[str, Any]] = []
+    obs_rows: list[dict[str, Any]] = []
     evidence: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    excluded: list[dict[str, str]] = []
+
     for raw_dir in sorted({Path(d) for d in paper_dirs}, key=lambda p: str(p)):
+        if raw_dir.is_symlink():
+            reason = f"paper folder {raw_dir} is a symlink (refused)"
+            if strict:
+                raise DataTableError(reason)
+            excluded.append({"paper_id": raw_dir.name, "folder": str(raw_dir), "reason": reason})
+            continue
         data_path = raw_dir / "data.yaml"
         if not data_path.exists() and not data_path.is_symlink():
             continue
         verdict = check_data_entry(raw_dir, repo_root=repo_root)
         if not verdict["passed"]:
-            if excluded_out is not None:
-                excluded_out.append({
-                    "paper_id": raw_dir.name,
-                    "folder": str(raw_dir),
-                    "reason": "; ".join(verdict["errors"]),
-                })
+            reason = "; ".join(verdict["errors"])
+            if strict:
+                raise DataTableError(f"{raw_dir}: {reason}")
+            excluded.append({"paper_id": raw_dir.name, "folder": str(raw_dir), "reason": reason})
             continue
         raw_bytes = _read_regular_file_bounded(data_path, MAX_DATA_YAML_BYTES, "data.yaml")
         data_doc = _safe_load_no_aliases(raw_bytes.decode("utf-8"))
@@ -2476,8 +2933,42 @@ def stage1_claim_evidence_for_dirs(
         statuses = verdict.get("verification_status") or {}
         for tbl in data_doc.get("tables") or ():
             tid = str(tbl["table_id"])
+            stage = str(tbl.get("stage") or "author_table_only")
             tstatus = str((statuses.get(tid) or {}).get("status") or "not_yet_reproduced")
-            for ce in tbl.get("claim_evidence") or ():
+            cols = tbl.get("columns") or {}
+            src = tbl.get("source") or {}
+            fp = tbl.get("output_fingerprint") or {}
+            is_signed = _table_is_signed_summary(cols)
+            ce_list = list(tbl.get("claim_evidence") or ())
+            tu_list = list(tbl.get("top_unclaimed") or ())
+            table_rows.append({
+                "paper_id": paper_id,
+                "table_id": tid,
+                "stage": stage,
+                "evidence_tier": "author_summary",
+                "context_id": tbl.get("context_id"),
+                "experiment_id": tbl.get("experiment_id"),
+                "taxon": tbl.get("taxon"),
+                "feature_namespace": tbl.get("feature_namespace"),
+                "source_kind": src.get("kind"),
+                "source_uri": src.get("source_uri"),
+                "verification_status": tstatus,
+                "effect_metric": cols.get("effect_metric"),
+                "has_effect_value": int(bool(cols.get("effect_value"))),
+                "has_z_score": int(bool(cols.get("z_score"))),
+                "has_stat_value": int(bool(cols.get("stat_value"))),
+                "has_p_value": int(bool(cols.get("p_value"))),
+                "has_p_adjust": int(bool(cols.get("p_adjust"))),
+                "is_signed_summary": int(is_signed),
+                "columns_json": json.dumps(cols, sort_keys=True),
+                "emitted_rows": int(fp.get("emitted_rows") or 0),
+                "mapped_feature_rows": int(fp.get("mapped_feature_rows") or 0),
+                "mapping_rate": float(fp.get("mapping_rate") or 0.0),
+                "output_sha256": fp.get("sha256"),
+                "n_claim_evidence": len(ce_list),
+                "n_top_unclaimed": len(tu_list),
+            })
+            for ce in ce_list:
                 raw_cid = str(ce["claim_id"])
                 cid = qualified_id(paper_id, raw_cid)
                 claim_vstat = (
@@ -2486,11 +2977,22 @@ def stage1_claim_evidence_for_dirs(
                     else None
                 )
                 effective_vstat = "disputed" if claim_vstat == "disputed" else tstatus
+                stat_metric_val = ce.get("stat_metric") if ce.get("stat_metric") is not None else cols.get("stat_metric")
+                if stat_metric_val is None and ce.get("z_score") is not None:
+                    stat_metric_val = "z_score"
                 rec: dict[str, Any] = {
                     "source": "stage1_data_table",
+                    "stage": stage,
+                    "evidence_tier": "author_summary",
                     "paper_id": paper_id,
                     "claim_id": cid,
+                    "raw_claim_id": raw_cid,
                     "table_id": tid,
+                    "context_id": tbl.get("context_id"),
+                    "experiment_id": tbl.get("experiment_id"),
+                    "taxon": tbl.get("taxon"),
+                    "feature_id": ce.get("feature_id"),
+                    "feature_label": ce.get("feature_label"),
                     "stage1_verification_status": tstatus,
                     "verification_status": effective_vstat,
                     "direction_agreement": str(ce["direction_agreement"]),
@@ -2500,10 +3002,108 @@ def stage1_claim_evidence_for_dirs(
                     "modality_match": ce.get("modality_match"),
                     "effect_metric": ce.get("effect_metric"),
                     "effect_value": ce.get("effect_value"),
+                    "se": ce.get("se"),
                     "p_value": ce.get("p_value"),
                     "p_adjust": ce.get("p_adjust"),
+                    "z_score": ce.get("z_score"),
+                    "stat_value": ce.get("stat_value"),
+                    "stat_metric": stat_metric_val,
+                    "is_signed_summary": is_signed,
+                    "source_row_index": ce.get("source_row_index"),
                 }
                 if claim_vstat is not None:
                     rec["claim_verification_status"] = claim_vstat
                 evidence.setdefault((paper_id, cid), []).append(rec)
+                obs_rows.append({
+                    "paper_id": paper_id,
+                    "table_id": tid,
+                    "stage": stage,
+                    "evidence_tier": "author_summary",
+                    "row_kind": "claim_evidence",
+                    "claim_id": cid,
+                    "rank": None,
+                    "feature_id": ce.get("feature_id"),
+                    "feature_label": ce.get("feature_label"),
+                    "context_id": tbl.get("context_id"),
+                    "experiment_id": tbl.get("experiment_id"),
+                    "taxon": tbl.get("taxon"),
+                    "effect_metric": ce.get("effect_metric"),
+                    "effect_value": ce.get("effect_value"),
+                    "se": ce.get("se"),
+                    "p_value": ce.get("p_value"),
+                    "p_adjust": ce.get("p_adjust"),
+                    "z_score": ce.get("z_score"),
+                    "stat_value": ce.get("stat_value"),
+                    "stat_metric": stat_metric_val,
+                    "is_signed_summary": int(is_signed),
+                    "direction_agreement": str(ce["direction_agreement"]),
+                    "link_type": ce.get("link_type"),
+                    "variable_match": ce.get("variable_match"),
+                    "context_match": ce.get("context_match"),
+                    "modality_match": ce.get("modality_match"),
+                    "source_row_index": ce.get("source_row_index"),
+                    "stage1_verification_status": tstatus,
+                    "verification_status": effective_vstat,
+                })
+            for tu in tu_list:
+                stat_metric_val = tu.get("stat_metric") if tu.get("stat_metric") is not None else cols.get("stat_metric")
+                if stat_metric_val is None and tu.get("z_score") is not None:
+                    stat_metric_val = "z_score"
+                obs_rows.append({
+                    "paper_id": paper_id,
+                    "table_id": tid,
+                    "stage": stage,
+                    "evidence_tier": "author_summary",
+                    "row_kind": "top_unclaimed",
+                    "claim_id": None,
+                    "rank": tu.get("rank"),
+                    "feature_id": tu.get("feature_id"),
+                    "feature_label": tu.get("feature_label"),
+                    "context_id": tbl.get("context_id"),
+                    "experiment_id": tbl.get("experiment_id"),
+                    "taxon": tbl.get("taxon"),
+                    "effect_metric": tu.get("effect_metric"),
+                    "effect_value": tu.get("effect_value"),
+                    "se": tu.get("se"),
+                    "p_value": tu.get("p_value"),
+                    "p_adjust": tu.get("p_adjust"),
+                    "z_score": tu.get("z_score"),
+                    "stat_value": tu.get("stat_value"),
+                    "stat_metric": stat_metric_val,
+                    "is_signed_summary": int(is_signed),
+                    "direction_agreement": None,
+                    "link_type": None,
+                    "variable_match": None,
+                    "context_match": None,
+                    "modality_match": None,
+                    "source_row_index": tu.get("source_row_index"),
+                    "stage1_verification_status": tstatus,
+                    "verification_status": tstatus,
+                })
+
+    if excluded_out is not None:
+        excluded_out.extend(excluded)
+    return table_rows, obs_rows, evidence, excluded
+
+
+def stage1_claim_evidence_for_dirs(
+    paper_dirs: list[Path] | tuple[Path, ...] | set[Path],
+    *,
+    repo_root: Path | None = None,
+    excluded_out: list[dict[str, str]] | None = None,
+    claim_statuses: Mapping[str, str] | None = None,
+    strict: bool = False,
+) -> dict[tuple[str, str], list[dict[str, Any]]]:
+    """Collect validated Stage-1 `data.yaml` claim_evidence rows keyed by `(paper_id, qualified_claim_id)`.
+
+    Only folders whose `data.yaml` passes `check_data_entry` are read; invalid entries are excluded (and
+    recorded in `excluded_out` when given) unless `strict=True`, which raises `DataTableError`.
+    """
+    _, _, evidence, _ = stage1_tables_and_observations_for_dirs(
+        paper_dirs,
+        repo_root=repo_root,
+        excluded_out=excluded_out,
+        claim_statuses=claim_statuses,
+        strict=strict,
+    )
     return evidence

@@ -1,0 +1,224 @@
+schema_version: "0.4"
+paper_id: "PMC9135966"
+models: []
+contexts:
+- context_id: ctx_pbmc
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: "CL:2000001"
+    label: peripheral blood mononuclear cell
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: "MONDO:0005306"
+    label: ankylosing spondylitis
+- context_id: ctx_nk
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000623"
+    label: natural killer cell
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: "MONDO:0005306"
+    label: ankylosing spondylitis
+- context_id: ctx_cd8tem
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000913"
+    label: effector memory CD8-positive, alpha-beta T cell
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: "MONDO:0005306"
+    label: ankylosing spondylitis
+- context_id: ctx_cd14mono
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: "CL:0001054"
+    label: CD14-positive monocyte
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: "MONDO:0005306"
+    label: ankylosing spondylitis
+- context_id: ctx_treg
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000815"
+    label: regulatory T cell
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: "MONDO:0005306"
+    label: ankylosing spondylitis
+- context_id: ctx_mait
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000940"
+    label: mucosal-associated invariant T cell
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: "MONDO:0005306"
+    label: ankylosing spondylitis
+experiments:
+- experiment_id: PMC9135966.e01
+  locator: "Figure 1A, Figure 1B"
+  assay: "EFO:0008913"
+  design: case_control
+  context_id: ctx_pbmc
+  reported_n: 39
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE194315
+  datasets:
+  - dataset_id: GSE194315
+    repository: GEO
+    use: deposited
+    described_as: single-cell RNA and antibody-derived tag sequencing of PBMCs from 10 ankylosing spondylitis patients and 29 healthy controls
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC9135966.e02
+  locator: Figure 2
+  assay: "EFO:0008913"
+  design: case_control
+  context_id: ctx_nk
+  reported_n: 39
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE194315
+- experiment_id: PMC9135966.e03
+  locator: Figure 2
+  assay: "EFO:0008913"
+  design: case_control
+  context_id: ctx_cd8tem
+  reported_n: 39
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE194315
+- experiment_id: PMC9135966.e04
+  locator: Figure 2
+  assay: "EFO:0008913"
+  design: case_control
+  context_id: ctx_cd14mono
+  reported_n: 39
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE194315
+- experiment_id: PMC9135966.e05
+  locator: Figure 2
+  assay: "EFO:0008913"
+  design: case_control
+  context_id: ctx_mait
+  reported_n: 39
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE194315
+- experiment_id: PMC9135966.e06
+  locator: Figure 3
+  assay: "UNRESOLVED:antibody-derived tag cell surface protein profiling"
+  design: case_control
+  context_id: ctx_nk
+  reported_n: 39
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE194315
+- experiment_id: PMC9135966.e07
+  locator: Figure 3
+  assay: "UNRESOLVED:antibody-derived tag cell surface protein profiling"
+  design: case_control
+  context_id: ctx_cd8tem
+  reported_n: 39
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE194315
+- experiment_id: PMC9135966.e08
+  locator: Figure 3
+  assay: "UNRESOLVED:antibody-derived tag cell surface protein profiling"
+  design: case_control
+  context_id: ctx_treg
+  reported_n: 39
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE194315
+- experiment_id: PMC9135966.e09
+  locator: Figure 3
+  assay: "UNRESOLVED:antibody-derived tag cell surface protein profiling"
+  design: case_control
+  context_id: ctx_cd14mono
+  reported_n: 39
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE194315
+- experiment_id: PMC9135966.e10
+  locator: Figure 3
+  assay: "UNRESOLVED:antibody-derived tag cell surface protein profiling"
+  design: case_control
+  context_id: ctx_mait
+  reported_n: 39
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE194315
+- experiment_id: PMC9135966.e11
+  locator: "Figure 4A, Figure 4B, Figure 4C, Figure 4D, Figure 4E, Figure 4F, Figure 4G, Figure 4H, Figure 4I"
+  assay: "UNRESOLVED:machine learning classification of subjects"
+  design: in_silico_reanalysis
+  context_id: ctx_pbmc
+  reported_n: 39
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE194315

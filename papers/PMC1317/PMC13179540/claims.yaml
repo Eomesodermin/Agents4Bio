@@ -12,6 +12,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
+    id: EFO:0009427
     label: embryonic lethality
     unit: percent of maternal brood
   direction: 'null'
@@ -73,6 +74,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
+    id: EFO:0009427
     label: embryonic lethality
     unit: percent of maternal brood
   direction: decrease
@@ -137,6 +139,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
+    id: EFO:0009427
     label: embryonic lethality
     unit: percent of maternal brood
   direction: decrease
@@ -197,6 +200,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
+    id: EFO:0009427
     label: embryonic lethality
     unit: percent of maternal brood
   direction: increase
@@ -262,6 +266,7 @@ claims:
   predicate: no_effect_on
   object:
     kind: measured_outcome
+    id: EFO:0009427
     label: embryonic lethality
     unit: percent of maternal brood
   direction: 'null'
@@ -324,6 +329,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
+    id: EFO:0009427
     label: embryonic lethality
     unit: percent of maternal brood
   direction: decrease
@@ -388,6 +394,7 @@ claims:
   predicate: decreases
   object:
     kind: measured_outcome
+    id: EFO:0009427
     label: embryonic lethality
     unit: percent of maternal brood
   direction: decrease
@@ -448,6 +455,7 @@ claims:
   predicate: increases
   object:
     kind: measured_outcome
+    id: EFO:0009427
     label: embryonic lethality
     unit: percent of maternal brood
   direction: increase

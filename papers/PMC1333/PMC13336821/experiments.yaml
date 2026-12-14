@@ -102,6 +102,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293T
+    id: CVCL_0063
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: not reported

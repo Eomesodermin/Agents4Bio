@@ -1,0 +1,357 @@
+schema_version: '0.4'
+paper_id: PMC13782358
+claims:
+- claim_id: PMC13782358.c01
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: GW4869
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSMUSG00000034855
+    label: Cxcl10
+  direction: increase
+  context_id: ctx_mbt2
+  comparison:
+    type: two_group
+    comparator:
+      label: vehicle-treated MBT-2 cells with IFN-gamma
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13782358.e01
+  conditions:
+  - role: requires
+    entity:
+      kind: protein
+      id: ENSMUSG00000055170
+      label: Ifng
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  notes: CXCL10 secretion into the supernatant was barely detectable without IFN-gamma, so the effect was only measurable
+    in the IFN-gamma-stimulated arm.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 1a
+    quote: Although CXCL10 was barely detectable in the absence of IFN-γ stimulation, GW4869 significantly enhanced IFN-γ-induced
+      CXCL10 secretion (Fig.
+- claim_id: PMC13782358.c02
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: GW4869
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSMUSG00000034855
+    label: Cxcl10
+  direction: increase
+  context_id: ctx_mbt2
+  comparison:
+    type: dose_response
+    dose:
+      min: 0
+      max: 10
+      unit: µM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13782358.e02
+  conditions:
+  - role: requires
+    entity:
+      kind: protein
+      id: ENSMUSG00000055170
+      label: Ifng
+  notes: Concentrations of 0, 2.5, 5, 7.5 and 10 micromolar were tested in IFN-gamma-stimulated cells; the text calls the
+    increase clearly dose-dependent without giving values.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 1b
+    quote: Although CXCL10 was barely detectable in the absence of IFN-γ stimulation, GW4869 significantly enhanced IFN-γ-induced
+      CXCL10 secretion (Fig.
+- claim_id: PMC13782358.c03
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: GW4869
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: total extracellular vesicle protein yield
+  direction: increase
+  context_id: ctx_mbt2
+  comparison:
+    type: dose_response
+    dose:
+      min: 0
+      max: 10
+      unit: µM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13782358.e03
+  notes: The authors call this unexpected for a sphingomyelinase inhibitor; total particle counts rose in parallel and a new
+    150-400 nm size peak appeared (Fig. 2b-d).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 2a
+    quote: Unexpectedly, protein quantification using the BCA assay revealed that GW4869 treatment led to a significant, concentration-dependent
+      increase in the total EV protein yield compared to the untreated control (Fig.
+- claim_id: PMC13782358.c04
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: GW4869
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSMUSG00000016496
+    label: Cd274
+  direction: decrease
+  context_id: ctx_mbt2
+  comparison:
+    type: two_group
+    comparator:
+      label: vehicle-treated MBT-2 cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13782358.e04
+  notes: Cell-surface PD-L1 measured as relative median fluorescence intensity by flow cytometry; no exact value is given
+    in the text.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3a
+    quote: The results showed that GW4869 significantly downregulated cell surface PD-L1 expression (Fig.
+- claim_id: PMC13782358.c05
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: GW4869
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell cytotoxicity against MBT-2 cells
+  direction: increase
+  context_id: ctx_nk_coculture
+  comparison:
+    type: two_group
+    comparator:
+      label: vehicle-pre-treated MBT-2 target cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13782358.e05
+  notes: Lactate dehydrogenase release at a 1.5:1 effector-to-target ratio; GW4869 was washed out before co-culture so NK
+    cells were never directly exposed. Adding anti-PD-L1 antibody enhanced killing further.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3b
+    quote: Both the cytotoxic activity against MBT-2 cells and the expression of the degranulation marker LAMP-1 in NK cells
+      significantly increased following GW4869 treatment (Fig.
+- claim_id: PMC13782358.c06
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: GW4869
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSMUSG00000031447
+    label: Lamp1
+  direction: increase
+  context_id: ctx_nk_coculture
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells co-cultured with vehicle-pre-treated MBT-2 cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13782358.e06
+  notes: Surface LAMP-1 (CD107a) on CD3-CD49b+ NK cells read as per cent positive; adding anti-PD-L1 antibody gave no further
+    significant rise.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3c
+    quote: Both the cytotoxic activity against MBT-2 cells and the expression of the degranulation marker LAMP-1 in NK cells
+      significantly increased following GW4869 treatment (Fig.
+- claim_id: PMC13782358.c07
+  subject:
+    kind: measured_outcome
+    label: NK cell activation in MBT-2 co-culture
+  predicate: differs_between
+  object:
+    kind: other
+    label: CXCR3 neutralisation
+    description: NK cells pre-incubated with an anti-CXCR3 neutralising antibody in GW4869-treated co-cultures
+  direction: decrease
+  context_id: ctx_nk_coculture
+  comparison:
+    type: two_group
+    comparator:
+      label: isotype control antibody
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13782358.e07
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: GW4869
+  notes: Anti-PD-L1 antibody was left out of these assays to isolate the chemokine axis.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3d
+    quote: The CXCR3 blockade significantly attenuated NK cell activation in the co-culture system (Fig.
+- claim_id: PMC13782358.c08
+  subject:
+    kind: measured_outcome
+    label: NK cell activation by GW4869-conditioned medium
+  predicate: differs_between
+  object:
+    kind: other
+    label: CXCR3 neutralisation
+    description: NK cells pre-incubated with an anti-CXCR3 neutralising antibody before conditioned-medium stimulation
+  direction: decrease
+  context_id: ctx_nk_coculture
+  comparison:
+    type: two_group
+    comparator:
+      label: isotype control antibody
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13782358.e07
+  notes: Activation driven by supernatant from GW4869-treated MBT-2 cells fell back to the level of the control group, which
+    the authors read as soluble CXCL10 acting through CXCR3.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3e
+    quote: Notably, the activation of NK cells treated with the supernatant from GW4869-stimulated MBT-2 cells was abrogated
+      to levels comparable with those in the control group (Fig.
+- claim_id: PMC13782358.c09
+  subject:
+    kind: gene
+    id: ENSG00000169245
+    label: CXCL10
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of urothelial carcinoma patients
+  direction: increase
+  context_id: ctx_uc_human
+  comparison:
+    type: survival
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13782358.e08
+  notes: Patients above the median CXCL10 expression lived longer; the hazard ratio and confidence interval appear only in
+    the figure panel, so they are not transcribed here.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 4a
+    quote: Kaplan-Meier analysis revealed that patients with high CXCL10 expression exhibited significantly prolonged OS compared
+      to those with low CXCL10 expression (Fig.
+- claim_id: PMC13782358.c10
+  subject:
+    kind: gene
+    id: ENSG00000169245
+    label: CXCL10
+  predicate: positively_associated_with
+  object:
+    kind: gene
+    id: ENSG00000189430
+    label: NCR1
+  direction: increase
+  context_id: ctx_uc_human
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13782358.e09
+  notes: Spearman correlation of log2 TPM values in tumour tissue; the coefficient and p value are shown only in the figure
+    panel. NCR1 stands in for infiltrating NK cells.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 4b
+    quote: We observed a robust and statistically significant positive correlation between the expression levels of CXCL10
+      and NCR1 in the tumor tissues (Fig.
+- claim_id: PMC13782358.c11
+  subject:
+    kind: gene
+    id: ENSG00000189430
+    label: NCR1
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of urothelial carcinoma patients
+  direction: increase
+  context_id: ctx_uc_human
+  comparison:
+    type: survival
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13782358.e08
+  conditions:
+  - role: only_in
+    entity:
+      kind: other
+      label: high CXCL10 subgroup
+      description: patients with CXCL10 expression above the cohort median
+  notes: In the low-CXCL10 subgroup NCR1 expression showed no significant association with overall survival (Fig. 4c), so
+    the survival benefit tracked only with an active CXCL10 axis.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 4d
+    quote: Conversely, in the high CXCL10 subgroup (above the median), high NCR1 expression was strongly associated with a
+      markedly superior prognosis (Fig.

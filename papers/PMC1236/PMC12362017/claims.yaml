@@ -1,0 +1,460 @@
+schema_version: '0.4'
+paper_id: PMC12362017
+claims:
+- claim_id: PMC12362017.c01
+  subject:
+    kind: rna
+    label: IFITM3
+    id: ENSG00000142089
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD16-negative, CD56-bright natural killer cell, human
+    id: CL:0000938
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: cell_type
+      label: CD16-positive, CD56-dim natural killer cell, human
+      id: CL:0000939
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1D
+    quote: In particular, CD56bright NK cells expressed higher levels of IFITM1/2/3, RPL22, IRF1, and BST2 reminiscent of the ISG signature intrinsically expressed by pluripotent stem cells.16 Indeed, CD56bright NK cells also showed an enrichment of this previously reported stem-like ISG signature (Figure S1D).
+  notes: CD56bright NK cells also expressed higher IFITM1, IFITM2, RPL22, IRF1 and BST2, which the authors read as a stem-like ISG signature.
+- claim_id: PMC12362017.c02
+  subject:
+    kind: protein
+    label: IFITM3
+    id: ENSG00000142089
+    taxon: NCBITaxon:9606
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD16-negative, CD56-bright natural killer cell, human
+    id: CL:0000938
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: cell_type
+      label: CD16-positive, CD56-dim natural killer cell, human
+      id: CL:0000939
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: Similar to the transcriptomic data, IFITM3 and IRF1 were highly expressed in CD56bright NK cells with a gradually decreased expression in cCD56dim NK cells, followed by adCD56dim NK cells (Figure 1E; corresponding gene expression Figure 1D).
+- claim_id: PMC12362017.c03
+  subject:
+    kind: protein
+    label: IRF1
+    id: ENSG00000125347
+    taxon: NCBITaxon:9606
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD16-negative, CD56-bright natural killer cell, human
+    id: CL:0000938
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: cell_type
+      label: CD16-positive, CD56-dim natural killer cell, human
+      id: CL:0000939
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: Similar to the transcriptomic data, IFITM3 and IRF1 were highly expressed in CD56bright NK cells with a gradually decreased expression in cCD56dim NK cells, followed by adCD56dim NK cells (Figure 1E; corresponding gene expression Figure 1D).
+- claim_id: PMC12362017.c04
+  subject:
+    kind: protein
+    label: ISG20
+    id: ENSG00000172183
+    taxon: NCBITaxon:9606
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD16-positive, CD56-dim natural killer cell, human
+    id: CL:0000939
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: cell_type
+      label: CD16-negative, CD56-bright natural killer cell, human
+      id: CL:0000938
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: In contrast, IFIT2 and ISG20 showed slightly higher expression levels in cCD56dim and adCD56dim NK cells compared to CD56bright NK cells (Figure 1E, as a trend or statistically significant, respectively).
+  notes: ISG20 reached significance while IFIT2 showed the same direction only as a trend.
+- claim_id: PMC12362017.c05
+  subject:
+    kind: protein
+    label: IFIT2
+    id: ENSG00000119922
+    taxon: NCBITaxon:9606
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD16-positive, CD56-dim natural killer cell, human
+    id: CL:0000939
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: cell_type
+      label: CD16-negative, CD56-bright natural killer cell, human
+      id: CL:0000938
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: In contrast, IFIT2 and ISG20 showed slightly higher expression levels in cCD56dim and adCD56dim NK cells compared to CD56bright NK cells (Figure 1E, as a trend or statistically significant, respectively).
+  notes: The authors call the IFIT2 difference a trend, in contrast to the statistically significant ISG20 difference.
+- claim_id: PMC12362017.c06
+  subject:
+    kind: protein
+    label: IFITM3
+    id: ENSG00000142089
+    taxon: NCBITaxon:9606
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD16-negative, CD56-bright natural killer cell, human
+    id: CL:0000938
+  direction: increase
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      kind: cell_type
+      label: CD16-positive, CD56-dim natural killer cell, human
+      id: CL:0000939
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: Similar to the HD cohort, IFITM3 and IRF1 were highly expressed in CD56bright NK cells and diminished in cCD56dim and/or adCD56dim NK cells of chronically HBV- or HCV-infected patients.
+  notes: The same gradient held in chronically HBV- and HCV-infected patients as in healthy donors.
+- claim_id: PMC12362017.c07
+  subject:
+    kind: protein
+    label: ISG20
+    id: ENSG00000172183
+    taxon: NCBITaxon:9606
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD16-positive, CD56-dim natural killer cell, human
+    id: CL:0000939
+  direction: increase
+  context_id: ctx3
+  comparison:
+    type: two_group
+    comparator:
+      kind: cell_type
+      label: CD16-negative, CD56-bright natural killer cell, human
+      id: CL:0000938
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: Whereas, IFIT2 and ISG20 were reduced in CD56bright NK cells compared to cCD56dim NK cells (Figures 2D, S3C, and S3D).
+  notes: The same reduction in CD56bright cells was reported in chronic HBV infection.
+- claim_id: PMC12362017.c08
+  subject:
+    kind: gene_set
+    label: NK cell interferon-stimulated gene patterns
+    defined_as: the four ISG expression patterns defined across CD56bright, cCD56dim, adCD56dim I and adCD56dim II NK cell clusters in healthy donors
+  predicate: not_associated_with
+  object:
+    kind: disease
+    label: chronic hepatitis B virus infection
+    id: MONDO:0005366
+  direction: 'null'
+  context_id: ctx2
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy donors
+      description: human cytomegalovirus seropositive healthy donors profiled in the same way
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: Four NK cell clusters (CD56bright, cCD56dim, and adCD56dim I and II) were found in chronic HBV and HCV infection, similar to HD (Figures 2A, 2B, and S3A).
+  notes: The same four NK cell clusters and their ISG patterns were recovered in chronic HBV and HCV infection, with the largest variation inside the CD56bright cluster.
+- claim_id: PMC12362017.c09
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: interferon alpha-2
+      taxon: NCBITaxon:9606
+    detail: type-I interferon stimulation compared with mock
+  predicate: no_effect_on
+  object:
+    kind: protein
+    label: IFITM3
+    id: ENSG00000142089
+    taxon: NCBITaxon:9606
+  direction: 'null'
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: mock stimulation
+      description: NK cells carried through the same in vitro stimulation without interferon
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: We did not observe any increased expression levels of IFITM3, IRF1, IFIT2, and ISG20 upon type-I (IFNα2, IFNβ), -II (IFNγ) and -III (IFNλ1, IFNλ3) IFN stimulation in NK cells from HD and patients with chronic viral infections (Figures 3A, S4E, and S5A).
+  notes: IRF1, IFIT2 and ISG20 were likewise unchanged, and the same held for type-II and type-III interferons, although STAT1 and STAT4 were phosphorylated, so the receptors were functional.
+- claim_id: PMC12362017.c10
+  subject:
+    kind: cell_type
+    label: CD16-negative, CD56-bright natural killer cell, human
+    id: CL:0000938
+  predicate: precedes
+  object:
+    kind: cell_type
+    label: CD16-positive, CD56-dim natural killer cell, human
+    id: CL:0000939
+  direction: present
+  context_id: ctx1
+  significance: not_tested
+  claim_type: interpretation
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - e06
+  rests_on: both
+  supported_by_claims:
+  - PMC12362017.c11
+  - PMC12362017.c12
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: Trajectory analysis indicated that CD56bright NK cells give rise to cCD56dim and adCD56dim I and II NK cells and thus suggested a progenitor/progeny relationship of these cells.
+  notes: Trajectory inference on the single-cell data placed CD56bright cells upstream of cCD56dim and both adaptive clusters, which the authors read as a progenitor-progeny relationship.
+- claim_id: PMC12362017.c11
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: in vitro differentiation of CD56bright NK cells
+      description: FACS-sorted CD56bright NK cells expanded with interleukin-2 for 21 days until a cCD56dim phenotype emerged
+  predicate: decreases
+  object:
+    kind: protein
+    label: IFITM3
+    id: ENSG00000142089
+    taxon: NCBITaxon:9606
+  direction: decrease
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: ex vivo CD56bright NK cells
+      description: freshly isolated CD56bright NK cells before in vitro expansion
+    time:
+      value: 21
+      unit: days
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: Strikingly, in vitro differentiation was linked to a reduction of IFITM3 expression, and subsequently, in vitro differentiated cCD56dim NK cells showed similar IFITM3 expression to the ex vivo IFITM3 expression level in cCD56dim NK cells.
+  notes: After 21 days the differentiated cells reached the IFITM3 level of ex vivo cCD56dim NK cells. IRF1 fell in the same way.
+- claim_id: PMC12362017.c12
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: in vitro differentiation of CD56bright NK cells
+      description: FACS-sorted CD56bright NK cells expanded with interleukin-2 for 21 days until a cCD56dim phenotype emerged
+  predicate: increases
+  object:
+    kind: protein
+    label: ISG20
+    id: ENSG00000172183
+    taxon: NCBITaxon:9606
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: ex vivo CD56bright NK cells
+      description: freshly isolated CD56bright NK cells before in vitro expansion
+    time:
+      value: 21
+      unit: days
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: In addition, we observed that IRF1 expression was also reduced during the in vitro differentiation of NK cells, while IFIT2 and ISG20 expression were upregulated.
+  notes: IFIT2 rose alongside ISG20 during in vitro differentiation.
+- claim_id: PMC12362017.c13
+  subject:
+    kind: rna
+    label: IFITM3
+    id: ENSG00000142089
+  predicate: positively_associated_with
+  object:
+    kind: rna
+    label: TCF7
+    id: ENSG00000081059
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: continuous
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4E
+    quote: Another important transcription factor of CD56bright NK cells is TCF1, which we found to be co-expressed with IFITM3, a surrogate marker ISG of pattern 1, in CD56bright NK cells (Figure 4E).
+  notes: TCF7 encodes TCF1. Both were co-expressed in CD56bright NK cells and both fell in cCD56dim and adCD56dim cells, and the same pairing was recapitulated during in vitro differentiation.
+- claim_id: PMC12362017.c14
+  subject:
+    kind: gene
+    label: IFITM3
+    id: ENSG00000142089
+  predicate: component_of
+  object:
+    kind: other
+    label: ISG-cellular protein interaction network in NK cells
+    description: the network of 434 detected interactions between 28 interferon-stimulated genes and 359 cellular proteins co-expressed in NK cells
+  direction: present
+  context_id: ctx1
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5C
+    quote: Of note, IFITM3 was implicated in all biological processes within the five categories.
+  notes: 'IFITM3 appeared in all five categories of biological process the authors defined: metabolic processes, cellular transport, protein interaction, translation and defense. About 85% of the 434 interactions mapped to general biological processes rather than antiviral defense.'
+- claim_id: PMC12362017.c15
+  subject:
+    kind: gene_set
+    label: ISGs and interactors in metabolic and ER-Golgi transport pathways
+    defined_as: interferon-stimulated genes co-expressed with their known cellular interaction partners annotated to regulation of metabolic activity and ER-Golgi transport
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD16-negative, CD56-bright natural killer cell, human
+    id: CL:0000938
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: cell_type
+      label: CD16-positive, CD56-dim natural killer cell, human
+      id: CL:0000939
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5D
+    quote: Taking combinatorial ISG expression into account (Figure 5D), the co-expression of ISGs and known interaction partners involved in the regulation of metabolic activity and ER-Golgi transport was most prominent in CD56bright NK cells.
+  notes: cCD56dim cells instead paired ISGs with gap junction pathway interactors, and adaptive NK cells with cell cycle control proteins.

@@ -40,6 +40,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: AF22
+    id: CVCL_A5CW
   model_system: human_organoid_or_stem
   sex: not_reported
   age_or_stage: human iPSC-derived neuroepithelial stem cell line

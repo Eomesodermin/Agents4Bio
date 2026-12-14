@@ -31,6 +31,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: AML12
+    id: CVCL_0140
 - context_id: ctx_human_graft
   taxon: NCBITaxon:9606
   anatomy:

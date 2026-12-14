@@ -1500,6 +1500,7 @@ claims:
       entity:
         kind: chemical
         label: Rosiglitazone
+        id: CHEBI:50122
       dose:
         value: 0.2
         unit: µM
@@ -1542,6 +1543,7 @@ claims:
       entity:
         kind: chemical
         label: Rosiglitazone
+        id: CHEBI:50122
       dose:
         value: 2
         unit: µM
@@ -1803,6 +1805,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Triglyceride biosynthetic process
+    id: GO:0019432
   direction: present
   context_id: snx_early_sgbs_mature_adipocytes
   claim_type: qualitative_result
@@ -1833,6 +1836,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Positive regulation of cold-induced thermogenesis
+    id: GO:0120162
   direction: present
   context_id: snx_early_sgbs_mature_adipocytes
   claim_type: qualitative_result
@@ -1863,6 +1867,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Fatty acid oxidation
+    id: GO:0019395
   direction: present
   context_id: snx_early_sgbs_mature_adipocytes
   claim_type: qualitative_result
@@ -1893,6 +1898,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Positive regulation of fat cell differentiation
+    id: GO:0045600
   direction: present
   context_id: snx_early_sgbs_mature_adipocytes
   claim_type: qualitative_result
@@ -1923,6 +1929,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Regulation of angiogenesis
+    id: GO:0045765
   direction: present
   context_id: snx_early_sgbs_mature_adipocytes
   claim_type: qualitative_result
@@ -2013,6 +2020,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Fatty acid elongation
+    id: GO:0030497
   direction: present
   context_id: snx_early_sgbs_mature_adipocytes
   claim_type: qualitative_result

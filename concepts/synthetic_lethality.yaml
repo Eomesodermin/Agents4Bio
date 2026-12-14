@@ -1,0 +1,20 @@
+concept_id: "CONCEPT:SYNTHETIC_LETHALITY"
+name: "Synthetic lethality"
+short_definition: "Genetic interaction in which perturbation of either of two genes or pathways alone preserves cell or organism viability, whereas simultaneous perturbation of both causes lethality."
+status: "accepted"
+source:
+  citation: "Hartwell, L. H., Szankasi, P., Roberts, C. J., Murray, A. W., & Friend, S. H. (1997). Integrating genetic approaches into the discovery of anticancer drugs. Science, 278(5340), 1064-1068."
+  identifier_type: "doi"
+  identifier: "10.1126/science.278.5340.1064"
+  year: 1997
+synonyms:
+  - "synthetic lethal interaction"
+testable_definition:
+  falsification_criterion: "Falsified if single perturbation of either target alone produces the same magnitude of viability loss, or if combined perturbation fails to exceed an additive or Bliss expectation."
+  directional_expectations:
+    - "Single perturbations preserve viability (no_effect_on or mild decrease); combined perturbation strongly decreases viability."
+provenance:
+  proposed_in_paper: "seed"
+  proposed_by: "seed"
+  proposal_issue: 0
+  created_at: "2026-12-11"

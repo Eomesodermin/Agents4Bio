@@ -41,6 +41,7 @@ claims:
   object:
     kind: measured_outcome
     label: volumetric bone mineral density
+    id: EFO:0007620
   direction: increase
   context_id: ctx2
   claim_type: qualitative_result
@@ -584,6 +585,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: decrease
   context_id: ctx3
   claim_type: qualitative_result

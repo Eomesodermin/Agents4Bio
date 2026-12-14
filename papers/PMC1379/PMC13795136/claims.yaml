@@ -9,6 +9,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: ctx1
   claim_type: qualitative_result
@@ -674,6 +675,7 @@ claims:
   object:
     kind: cellular_component
     label: microtubule cytoskeleton
+    id: GO:0015630
   direction: present
   context_id: ctx4
   claim_type: quantitative_result

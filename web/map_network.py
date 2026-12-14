@@ -838,6 +838,7 @@ _KNOWN_RAW_KINDS = frozenset(
         "cellular_component",
         "gene_set",
         "measured_outcome",
+        "concept",
         "other",
     }
 )
@@ -976,6 +977,10 @@ def build_map_links_payload(
         if int(lk.get("open_question_count") or 0) > 0:
             rec["oq"] = int(lk["open_question_count"])
             rec["lpc"] = int(lk.get("later_papers_with_claims") or 0)
+        if lk.get("is_conceptual"):
+            rec["ic"] = True
+        if lk.get("conceptual_tier"):
+            rec["ct"] = str(lk["conceptual_tier"])
         rows.append(rec)
 
     return {
@@ -1131,7 +1136,7 @@ _LINK_ROW_REQUIRED_KEYS = {
     "papers",
     "more_p",
 }
-_LINK_ROW_ALLOWED_KEYS = _LINK_ROW_REQUIRED_KEYS | {"pids", "oq", "lpc", "sm", "tm"}
+_LINK_ROW_ALLOWED_KEYS = _LINK_ROW_REQUIRED_KEYS | {"pids", "oq", "lpc", "sm", "tm", "ic", "ct"}
 _LINK_PAPER_KEYS = {"id", "y", "ds", "more_ds", "c", "more_c"}
 
 
@@ -1210,5 +1215,9 @@ def validate_map_links_payload(
         for oq_k in ("oq", "lpc"):
             if oq_k in rec and (not _is_int(rec[oq_k]) or rec[oq_k] < 0):
                 raise ValueError(f"map/links.json links[{i}][{oq_k!r}] must be non-negative int")
+        if "ic" in rec and not isinstance(rec["ic"], bool):
+            raise ValueError(f"map/links.json links[{i}]['ic'] must be bool")
+        if "ct" in rec and rec["ct"] not in ("conceptual_backing", "operationalized_edge"):
+            raise ValueError(f"map/links.json links[{i}]['ct'] invalid: {rec['ct']!r}")
 
     _check_serialized_size(payload, max_bytes, "map/links.json")

@@ -40,6 +40,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293T
+    id: CVCL_0063
 - taxon: NCBITaxon:9606
   anatomy: []
   cell_type:

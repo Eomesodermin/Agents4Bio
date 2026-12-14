@@ -10,7 +10,7 @@ import sys
 
 from a4b._cli._common import NOT_A_0_2_PHENOTYPE_ID, CommandSpec
 from a4b.registry import Registry
-from a4b.schema_v02 import id_pattern
+from a4b.schema_v02 import REGISTRY_TYPE_BY_KIND, id_pattern
 
 
 def _annotate_phenotype_ids(hits: list[dict], pattern: str) -> list[dict]:
@@ -66,6 +66,38 @@ def _parse_batch_query(raw_q: str, default_kind: str | None, valid_kinds: set[st
     return default_kind, raw_q
 
 
+def _resolve_types_arg(types_arg: str, valid_kinds: set[str], valid_kinds_list: list[str]) -> tuple[str, ...]:
+    raw_items = [t.strip() for t in types_arg.split(",") if t.strip()]
+    if not raw_items:
+        raise ValueError("--types must list at least one registry term type")
+    if "taxon" in raw_items:
+        raise ValueError("kind cannot be taxon; organisms are found with lookup-taxon")
+    bad = [t for t in raw_items if t not in valid_kinds]
+    if bad:
+        raise ValueError(f"kind must be one of {', '.join(valid_kinds_list)}, got {bad[0]!r}")
+    return tuple(sorted(set(raw_items)))
+
+
+def _resolve_lookup_filter(
+    kind_spec: str | None,
+    default_types: tuple[str, ...] | None,
+    valid_kinds: set[str],
+    valid_kinds_list: list[str],
+) -> str | tuple[str, ...] | None:
+    if kind_spec is None:
+        return default_types
+    if kind_spec == "taxon":
+        raise ValueError("kind cannot be taxon; organisms are found with lookup-taxon")
+    if kind_spec in REGISTRY_TYPE_BY_KIND:
+        mapped = sorted(REGISTRY_TYPE_BY_KIND[kind_spec] & valid_kinds)
+        if mapped:
+            return mapped[0] if len(mapped) == 1 else tuple(mapped)
+        return tuple(sorted(REGISTRY_TYPE_BY_KIND[kind_spec]))
+    if kind_spec in valid_kinds:
+        return kind_spec
+    raise ValueError(f"kind must be one of {', '.join(valid_kinds_list)}, got {kind_spec!r}")
+
+
 def _resolve_lookup_queries(args: argparse.Namespace) -> list[str]:
     if not args.batch:
         if len(args.queries) != 1:
@@ -93,42 +125,105 @@ def _lookup_cmd(args: argparse.Namespace) -> int:
 
     reg = Registry.load(taxonomy_dir=args.taxonomy_dir)
     pattern = id_pattern("phenotype")
+    measured_outcome_pattern = id_pattern("measured_outcome")
 
-    if args.batch:
+    if args.kind is not None and args.types is not None:
+        print("a4b lookup: --kind and --types cannot be combined", file=sys.stderr)
+        return 2
+
+    need_valid_kinds = args.batch or args.kind is not None or args.types is not None
+    valid_kinds_list: list[str] = []
+    valid_kinds: set[str] = set()
+    default_types: tuple[str, ...] | None = None
+    if need_valid_kinds:
         valid_kinds_list = reg.term_types()
         valid_kinds = set(valid_kinds_list)
-        if args.kind == "taxon":
-            print("kind cannot be taxon; organisms are found with lookup-taxon", file=sys.stderr)
-            return 2
-        if args.kind is not None and args.kind not in valid_kinds:
-            print(f"kind must be one of {', '.join(valid_kinds_list)}, got {args.kind!r}", file=sys.stderr)
-            return 2
-        query_specs = [(raw_q, *_parse_batch_query(raw_q, args.kind, valid_kinds)) for raw_q in queries]
+        if args.types is not None:
+            try:
+                default_types = _resolve_types_arg(args.types, valid_kinds, valid_kinds_list)
+            except ValueError as e:
+                print(e, file=sys.stderr)
+                return 2
+        if args.kind is not None:
+            try:
+                _resolve_lookup_filter(args.kind, None, valid_kinds, valid_kinds_list)
+            except ValueError as e:
+                print(e, file=sys.stderr)
+                return 2
+
+    if args.batch:
+        batch_prefixes = valid_kinds | set(REGISTRY_TYPE_BY_KIND)
+        query_specs = [(raw_q, *_parse_batch_query(raw_q, args.kind, batch_prefixes)) for raw_q in queries]
     else:
         query_specs = [(queries[0], args.kind, queries[0])]
 
     batch_results: list[dict] = []
     for raw_q, effective_kind, term in query_specs:
-        fetch_limit = max(limit * 4, 25) if args.compact and effective_kind in (None, "phenotype") else limit
+        lookup_kind: str | tuple[str, ...] | None = None
+        if need_valid_kinds:
+            try:
+                lookup_kind = _resolve_lookup_filter(effective_kind, default_types, valid_kinds, valid_kinds_list)
+            except ValueError as e:
+                print(e, file=sys.stderr)
+                return 2
+        fetch_limit = (
+            max(limit * 4, 25)
+            if args.compact and effective_kind in (None, "phenotype", "measured_outcome")
+            else limit
+        )
         try:
-            hits = reg.lookup(term, taxon=args.taxon, limit=fetch_limit, kind=effective_kind)
+            hits = reg.lookup(term, taxon=args.taxon, limit=fetch_limit, kind=lookup_kind)
         except ValueError as e:
             print(e, file=sys.stderr)
             return 2
         hits = _annotate_phenotype_ids(hits, pattern)
+        pending_concepts = (
+            reg.lookup_proposed_concepts(term)
+            if effective_kind in (None, "concept") and hasattr(reg, "lookup_proposed_concepts")
+            else []
+        )
         if args.compact:
-            valid_hits = [h for h in hits if NOT_A_0_2_PHENOTYPE_ID not in h][:limit]
+            valid_hits = [
+                h for h in hits
+                if NOT_A_0_2_PHENOTYPE_ID not in h
+                and (effective_kind != "measured_outcome" or re.search(measured_outcome_pattern, str(h.get("id", ""))))
+            ][:limit]
             if args.batch:
                 print(f"# {raw_q}")
-            if not valid_hits:
+            if not valid_hits and not pending_concepts:
                 print("(no matches)")
             else:
                 for h in valid_hits:
                     print(_format_compact_hit(h, term))
+                for pc in pending_concepts:
+                    print(f"PENDING ({pc['concept_id']}) | concept | {pc['name']} | status: proposed (omit id)")
         elif args.batch:
-            batch_results.append({"query": raw_q, "kind": effective_kind, "hits": hits})
+            entry: dict = {"query": raw_q, "kind": effective_kind, "hits": hits}
+            if pending_concepts:
+                entry["proposed_concepts"] = [
+                    {"concept_id": pc["concept_id"], "name": pc["name"], "status": "proposed", "synonyms": pc.get("synonyms", [])}
+                    for pc in pending_concepts
+                ]
+            batch_results.append(entry)
         else:
-            print(json.dumps(hits, indent=2))
+            if pending_concepts:
+                payload = [
+                    *hits,
+                    *[
+                        {
+                            "id": pc["concept_id"],
+                            "type": "concept",
+                            "name": pc["name"],
+                            "synonyms": pc.get("synonyms", []),
+                            "status": "proposed",
+                            "pending_notice": "Proposed concept card; omit id in claims.yaml and reuse this canonical label.",
+                        }
+                        for pc in pending_concepts
+                    ],
+                ]
+                print(json.dumps(payload, indent=2))
+            else:
+                print(json.dumps(hits, indent=2))
             return 0
 
     if args.batch and not args.compact:
@@ -141,10 +236,11 @@ def _add_lookup(sub: argparse._SubParsersAction) -> argparse.ArgumentParser:
     p_lu.add_argument("queries", nargs="*", help="term to search (or multiple queries / '-' for stdin with --batch)")
     p_lu.add_argument("--taxon", default=None)
     p_lu.add_argument("--kind", default=None,
-                      help="return only terms of this registry type (gene, chemical, disease, anatomy, cell_type, "
-                           "phenotype, assay, ...; an unknown one is refused with the full list); --limit then counts "
-                           "terms of that type alone. A gene, a transcript and a protein are all found with gene; "
-                           "organisms are found with lookup-taxon")
+                      help="return only terms for this participant kind or registry type (gene, protein, measured_outcome, "
+                           "chemical, disease, anatomy, cell_type, phenotype, complex, cell_line, pathway_or_process, "
+                           "cellular_component, assay, trait, ...); organisms are found with lookup-taxon")
+    p_lu.add_argument("--types", default=None,
+                      help="comma-separated registry term types to filter by (e.g. trait,phenotype,pathway_or_process)")
     p_lu.add_argument("--limit", type=int, default=None,
                       help="maximum candidates per query (default: 10, or 3 with --compact)")
     p_lu.add_argument("--batch", action="store_true",
