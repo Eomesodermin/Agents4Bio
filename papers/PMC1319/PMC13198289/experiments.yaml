@@ -1,0 +1,401 @@
+schema_version: "0.4"
+paper_id: PMC13198289
+models:
+- model_id: m_npkmicb
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: overexpression
+    entity: {kind: gene, id: ENSG00000204516, label: MICB, taxon: NCBITaxon:9606}
+    detail: lentiviral transduction of the mouse prostate cancer line NPK for constitutive expression of human MICB allele 005
+  delivery: {mode: in_culture}
+  models_disease: []
+- model_id: m_b16mic
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: overexpression
+    entity: {kind: gene, id: ENSG00000204516, label: MICB, taxon: NCBITaxon:9606}
+    detail: B16F10 melanoma cells engineered in a previous study to express human MICB
+  - action: overexpression
+    entity: {kind: gene, id: ENSG00000204520, label: MICA, taxon: NCBITaxon:9606}
+    detail: B16F10 melanoma cells engineered in a previous study to express human MICA allele 009
+  delivery: {mode: in_culture}
+  models_disease: []
+- model_id: m_c1498micb
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: overexpression
+    entity: {kind: gene, id: ENSG00000204516, label: MICB, taxon: NCBITaxon:9606}
+    detail: mouse C1498 leukaemia line engineered to express human MICB
+  delivery: {mode: in_culture}
+  models_disease: []
+- model_id: m_molm13micb
+  taxon: NCBITaxon:9606
+  perturbations:
+  - action: overexpression
+    entity: {kind: gene, id: ENSG00000204516, label: MICB, taxon: NCBITaxon:9606}
+    detail: human MOLM13 acute myeloid leukaemia line transduced with a lentivirus for constitutive MICB expression
+  delivery: {mode: in_culture}
+  models_disease: []
+contexts:
+- context_id: ctx_cellfree
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  model_system: cell_free
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_lines
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - {kind: cell_type, id: CL:0001063, label: neoplastic cell}
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_du145_nk
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+  - {kind: cell_type, id: CL:0001063, label: neoplastic cell}
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: {kind: disease, id: MONDO:0008315, label: prostate cancer}
+- context_id: ctx_aml_nk
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+  - {kind: cell_type, id: CL:0001063, label: neoplastic cell}
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: {kind: disease, id: MONDO:0018874, label: acute myeloid leukemia}
+- context_id: ctx_aml_primary
+  taxon: NCBITaxon:9606
+  anatomy:
+  - {kind: anatomy, id: UBERON:0000178, label: blood}
+  cell_type:
+  - {kind: cell_type, id: CL:0001063, label: neoplastic cell}
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: {kind: disease, id: MONDO:0018874, label: acute myeloid leukemia}
+- context_id: ctx_npk_b6
+  taxon: NCBITaxon:10090
+  anatomy:
+  - {kind: anatomy, id: UBERON:0002048, label: lung}
+  cell_type:
+  - {kind: cell_type, id: CL:0001063, label: neoplastic cell}
+  model_system: animal_in_vivo
+  strain_or_population: C57BL/6 wild-type
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: {kind: disease, id: MONDO:0008315, label: prostate cancer}
+- context_id: ctx_npkmicb_b6
+  taxon: NCBITaxon:10090
+  model_id: m_npkmicb
+  anatomy:
+  - {kind: anatomy, id: UBERON:0002048, label: lung}
+  cell_type:
+  - {kind: cell_type, id: CL:0001063, label: neoplastic cell}
+  model_system: animal_in_vivo
+  strain_or_population: C57BL/6 wild-type
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: {kind: disease, id: MONDO:0008315, label: prostate cancer}
+- context_id: ctx_npkmicb_hfcr
+  taxon: NCBITaxon:10090
+  model_id: m_npkmicb
+  anatomy:
+  - {kind: anatomy, id: UBERON:0002048, label: lung}
+  cell_type:
+  - {kind: cell_type, id: CL:0001063, label: neoplastic cell}
+  model_system: animal_in_vivo
+  strain_or_population: Fc gamma receptor-humanized (hFcR)
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: {kind: disease, id: MONDO:0008315, label: prostate cancer}
+- context_id: ctx_npkmicb_lines
+  taxon: NCBITaxon:10090
+  model_id: m_npkmicb
+  anatomy: []
+  cell_type:
+  - {kind: cell_type, id: CL:0001063, label: neoplastic cell}
+  model_system: animal_cell_line
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_b16_hfcr
+  taxon: NCBITaxon:10090
+  model_id: m_b16mic
+  anatomy:
+  - {kind: anatomy, id: UBERON:0002048, label: lung}
+  cell_type:
+  - {kind: cell_type, id: CL:0001063, label: neoplastic cell}
+  model_system: animal_in_vivo
+  strain_or_population: Fc gamma receptor-humanized (hFcR)
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: {kind: disease, id: MONDO:0005105, label: melanoma}
+- context_id: ctx_c1498_hfcr
+  taxon: NCBITaxon:10090
+  model_id: m_c1498micb
+  anatomy:
+  - {kind: anatomy, id: UBERON:0002371, label: bone marrow}
+  - {kind: anatomy, id: UBERON:0000178, label: blood}
+  cell_type:
+  - {kind: cell_type, id: CL:0001063, label: neoplastic cell}
+  model_system: animal_in_vivo
+  strain_or_population: Fc gamma receptor-humanized (hFcR)
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: {kind: disease, id: MONDO:0018874, label: acute myeloid leukemia}
+- context_id: ctx_molm13_nog
+  taxon: NCBITaxon:9606
+  host_taxon: NCBITaxon:10090
+  model_id: m_molm13micb
+  anatomy:
+  - {kind: anatomy, id: UBERON:0000178, label: blood}
+  cell_type:
+  - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+  - {kind: cell_type, id: CL:0001063, label: neoplastic cell}
+  model_system: animal_in_vivo
+  strain_or_population: FcResolv hIL-15 NOG host reconstituted with human primary NK cells
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: {kind: disease, id: MONDO:0018874, label: acute myeloid leukemia}
+experiments:
+- experiment_id: PMC13198289.e01
+  locator: Figure 1A
+  assay: OBI:0000661
+  design: controlled_laboratory_experiment
+  context_id: ctx_cellfree
+  reported_n: 3
+  reported_unit: not_reported
+  variable:
+    action: treatment
+    entity: {kind: protein, label: GAALIE-mutant anti-MICA/B antibody 7C6-GAALIE}
+    detail: 7C6 carrying the G236A, A330L and I332E (GAALIE) substitutions in the human IgG1 Fc
+    delivery: {mode: not_stated}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13198289.e02
+  locator: Figure 1C
+  assay: OBI:0000661
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: protein, label: anti-MICA/B antibody 7C6 as GAALIE-mutant or wild-type human IgG1}
+    dose: {value: 10, unit: ug/mL}
+    time: {value: 24, unit: hours}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13198289.e03
+  locator: Figure 1D, Figure 1E
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: protein, label: anti-MICA/B antibody 7C6 as GAALIE-mutant or wild-type human IgG1}
+    time: {value: 24, unit: hours}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13198289.e04
+  locator: Figure 1F, Figure 1G
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_du145_nk
+  reported_n: 2
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity: {kind: protein, label: anti-MICA/B antibody 7C6 as GAALIE-mutant or wild-type human IgG1}
+    detail: DU-145 target cells pre-treated for 24 h, then co-cultured with NK cells at a 5:1 effector-to-target ratio
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13198289.e05
+  locator: Figure 1H
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_du145_nk
+  reported_n: 2
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity: {kind: protein, label: anti-human NKG2D blocking antibody}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13198289.e06
+  locator: Figure 2A, Figure 2B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: chemical, id: CHEBI:61080, label: romidepsin}
+    detail: romidepsin combined with 7C6 as wild-type human IgG1 or GAALIE at 10 ug/mL for 24 h
+    time: {value: 24, unit: hours}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13198289.e07
+  locator: Figure 2C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_aml_nk
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity: {kind: protein, label: anti-MICA/B antibody 7C6 as GAALIE-mutant or wild-type human IgG1}
+    detail: romidepsin-treated MOLM13 cells used as target cells in NK cell-mediated killing assays
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13198289.e08
+  locator: Figure 2D, Figure 2E
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_aml_primary
+  reported_n: 4
+  reported_unit: patient
+  variable:
+    action: treatment
+    entity: {kind: chemical, id: CHEBI:61080, label: romidepsin}
+    detail: romidepsin combined with the anti-MICA/B antibody 7C6 for 24 h
+    time: {value: 24, unit: hours}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13198289.e09
+  locator: Figure 3C, Figure 3D
+  assay: UNRESOLVED:Indian ink infusion and stereomicroscopic counting of lung metastases
+  design: controlled_laboratory_experiment
+  context_id: ctx_npk_b6
+  reported_n: 29
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity: {kind: protein, label: anti-NK1.1 depleting antibody or anti-mouse NKG2D blocking antibody}
+    detail: given on days -1 and 0 and once per week relative to NPK inoculation
+    delivery: {mode: systemic}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13198289.e10
+  locator: Figure 3E
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_npkmicb_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity: {kind: protein, label: anti-MICA/B antibody 7C6 as mouse IgG2a}
+    time: {value: 24, unit: hours}
+    delivery: {mode: in_culture}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13198289.e11
+  locator: Figure 3F, Figure 3G, Figure 3H, Figure 3I
+  assay: UNRESOLVED:lung metastasis counting, serum MICB ELISA and survival analysis
+  design: controlled_laboratory_experiment
+  context_id: ctx_npkmicb_b6
+  reported_n: 20
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity: {kind: protein, label: anti-MICA/B antibody 7C6 as mouse IgG2a}
+    detail: 0.2 mg per mouse on days 1 and 2, then 0.1 mg per mouse once per week
+    delivery: {mode: systemic}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13198289.e12
+  locator: Figure 4A, Figure 4B
+  assay: UNRESOLVED:lung metastasis counting and serum MICB ELISA
+  design: controlled_laboratory_experiment
+  context_id: ctx_npkmicb_b6
+  reported_n: 30
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity: {kind: protein, label: Fc-inert DANA-mutant version of the anti-MICA/B antibody 7C6}
+    detail: 7C6-DANA compared with 7C6-mIgG2a and isotype, with or without anti-NKG2D blockade
+    delivery: {mode: systemic}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13198289.e13
+  locator: Figure 4C, Figure 4D, Figure 4E, Figure 4F
+  assay: UNRESOLVED:lung metastasis counting, serum MICB ELISA and survival analysis
+  design: controlled_laboratory_experiment
+  context_id: ctx_npkmicb_hfcr
+  reported_n: 32
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity: {kind: protein, label: anti-MICA/B antibody 7C6 as GAALIE-mutant or wild-type human IgG1}
+    detail: 0.2 mg per mouse on days 1 and 2, then 0.1 mg per mouse once per week
+    delivery: {mode: systemic}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13198289.e14
+  locator: Figure 5A, Figure 5B
+  assay: UNRESOLVED:Indian ink infusion and stereomicroscopic counting of lung metastases
+  design: controlled_laboratory_experiment
+  context_id: ctx_b16_hfcr
+  reported_n: 57
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity: {kind: protein, label: anti-MICA/B antibody 7C6 as GAALIE-mutant or wild-type human IgG1}
+    detail: 0.2 mg per mouse per injection in the B16F10-MICA and B16F10-MICB metastasis models
+    delivery: {mode: systemic}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13198289.e15
+  locator: Figure 5C, Figure 5D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_c1498_hfcr
+  reported_n: 48
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity: {kind: protein, label: anti-MICA/B antibody 7C6 as GAALIE-mutant or wild-type human IgG1}
+    detail: 0.2 mg per mouse per injection in the C1498-MICB leukaemia model
+    delivery: {mode: systemic}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13198289.e16
+  locator: Figure 5E, Figure 5F
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_molm13_nog
+  reported_n: 37
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity: {kind: protein, label: anti-MICA/B antibody 7C6 as GAALIE-mutant or wild-type human IgG1}
+    detail: 0.2 mg per mouse, in mice reconstituted with fresh human NK cells from two donors
+    delivery: {mode: systemic}
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13198289.e17
+  locator: Figures S3A-S3E
+  assay: OBI:0001177
+  design: controlled_laboratory_experiment
+  context_id: ctx_du145_nk
+  reported_n: not reported
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity: {kind: protein, label: anti-MICA/B antibody 7C6 as GAALIE-mutant or wild-type human IgG1}
+    detail: RNA sequencing of human NK cells co-cultured with pre-treated DU-145 cells
+    delivery: {mode: in_culture}
+  datasets:
+  - dataset_id: GSE317314
+    repository: GEO
+    use: deposited
+    described_as: RNA sequencing of human NK cells co-cultured with DU-145 pre-treated with 7C6 as hIgG1 or GAALIE or with isotype
+    source_kind: repository
+    locatable: true
+  data_availability: {kind: deposited_accession, accession_or_file: GSE317314}
