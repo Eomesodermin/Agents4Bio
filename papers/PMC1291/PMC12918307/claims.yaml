@@ -1,0 +1,385 @@
+schema_version: '0.4'
+paper_id: PMC12918307
+claims:
+- claim_id: PMC12918307.c01
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: culture at 1% oxygen for 48 hours
+      description: hypoxic culture modelling tumour microenvironment oxygen levels, against 21% oxygen normoxic controls
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: NK cell cytotoxicity against K562 target cells
+  direction: decrease
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: the same cells cultured at 21% oxygen
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12918307.e01
+  notes: NK-92 effectors were pre-conditioned at 1% oxygen for 48 hours while K562 targets stayed at 21% oxygen, so the effect is attributed to the effector cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: Hypoxia significantly impaired NK cell cytotoxicity towards K562 target cells, confirming that low oxygen compromises their effector function (Figure 1A).
+- claim_id: PMC12918307.c02
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: culture at 1% oxygen for 48 hours
+      description: hypoxic culture modelling tumour microenvironment oxygen levels, against 21% oxygen normoxic controls
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: mitochondrial membrane potential
+  direction: decrease
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: the same cells cultured at 21% oxygen
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12918307.e02
+  notes: Measured by TMRM staining after 48 hours.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: Moreover, mitochondrial membrane potential, a proxy for mitochondrial activity, was significantly lower in NK cells cultured under hypoxia (Figure 1B), while mitochondrial ROS (mtROS) levels were strongly elevated (Figure 1D).
+- claim_id: PMC12918307.c03
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: culture at 1% oxygen for 48 hours
+      description: hypoxic culture modelling tumour microenvironment oxygen levels, against 21% oxygen normoxic controls
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: mitochondrial reactive oxygen species
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: the same cells cultured at 21% oxygen
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12918307.e02
+  notes: The text calls the mtROS rise strong but prints no separate statistic for it in the sentence; the figure legend gives the significance markers for the panel set as a whole.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1D
+    quote: Moreover, mitochondrial membrane potential, a proxy for mitochondrial activity, was significantly lower in NK cells cultured under hypoxia (Figure 1B), while mitochondrial ROS (mtROS) levels were strongly elevated (Figure 1D).
+- claim_id: PMC12918307.c04
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: culture at 1% oxygen for 48 hours
+      description: hypoxic culture modelling tumour microenvironment oxygen levels, against 21% oxygen normoxic controls
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: mitochondrial volume occupancy
+  direction: decrease
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: the same cells cultured at 21% oxygen
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12918307.e03
+  notes: At 24 hours there was no change; the loss appears only at 48 hours, and cell volume itself was unchanged, so this is not a shrinkage artefact. Each point is one cell from four imaging replicates, so the reported unit is cells rather than cultures.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: The total mitochondrial content (expressed as volume occupancy) was not affected after 24 h, but a significant reduction was observed at 48 h, while cell volume was unchanged (Figure 1C, S2A).
+- claim_id: PMC12918307.c05
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: culture at 1% oxygen for 48 hours
+      description: hypoxic culture modelling tumour microenvironment oxygen levels, against 21% oxygen normoxic controls
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: puromycin incorporation as a measure of protein translation
+  direction: decrease
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: the same cells cultured at 21% oxygen
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12918307.e05
+  magnitude: approximately 4.5-fold reduction in puromycin median fluorescence intensity
+  notes: The accompanying SCENITH glycolytic capacity, glucose dependency and mitochondrial dependence shifts in Figure 1I were not statistically significant and are not claimed separately.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1H
+    quote: Hypoxia caused an approximately 4.5-fold reduction in puromycin MFI in control-treated cells, indicating a marked suppression of global protein translation, and thus ATP production, which is expected in a hypoxic environment [38] (Figure 1H, S2C).
+- claim_id: PMC12918307.c06
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: culture at 1% oxygen for 48 hours
+      description: hypoxic culture modelling tumour microenvironment oxygen levels, against 21% oxygen normoxic controls
+  predicate: decreases
+  object:
+    kind: gene_set
+    label: mTORC1 signalling hallmark gene set
+    defined_as: the HALLMARK_MTORC1_SIGNALING gene set as used in the authors' hallmark gene set enrichment analysis
+  direction: decrease
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: the same cells cultured at 21% oxygen
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12918307.e04
+  notes: Hallmark GSEA on bulk RNA-seq of three replicates; interferon response and OXPHOS fell with it, while the mitochondrial dynamics and surveillance signature rose, and the hypoxia hallmark was enriched as expected.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1F, Figure 1G
+    quote: Conversely, genes associated with mTORC1 signaling, interferon responses, and OXPHOS were significantly downregulated, while mitochondrial dynamics and surveillance genes were upregulated (Figure 1F, G).
+- claim_id: PMC12918307.c07
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: culture at 1% oxygen for 48 hours
+      description: hypoxic culture modelling tumour microenvironment oxygen levels, against 21% oxygen normoxic controls
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CD70-CAR-IL-15 NK cell cytotoxicity against CD70-positive tumour cells
+  direction: decrease
+  context_id: ctx_car
+  comparison:
+    type: two_group
+    comparator:
+      label: the same cells cultured at 21% oxygen
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12918307.e07
+  notes: Tested against HeLa, Panc-1 and Raji; suppression was strongest for Raji and HeLa and modest for Panc-1. The point is that IL-15 co-expression does not rescue the hypoxic defect.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: Hypoxia significantly reduced CD70-CAR-IL-15 NK cell-mediated killing across all targets (Figure 2D).
+- claim_id: PMC12918307.c08
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: Mdivi-1 (mitochondrial division inhibitor 1)
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell cytotoxicity against K562 target cells under hypoxia
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated hypoxic NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12918307.e08
+  - PMC12918307.e09
+  notes: The authors themselves flag that Mdivi-1 specificity has been questioned and that it may hit metabolic pathways beyond fission, which is why they moved to a genetic knockout.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B, Figure 3C
+    quote: Indeed, blocking this fission factor through Mdivi-1 treatment restored K562 killing under hypoxia and prevented the loss of mitochondrial content (Figure 3B, C).
+- claim_id: PMC12918307.c09
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: DNM1L
+      id: ENSG00000087470
+      taxon: NCBITaxon:9606
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK cell proliferation rate
+  direction: 'null'
+  context_id: ctx_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: DRP1 wild-type NK-92 cells
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12918307.e10
+  notes: A tolerability check rather than a positive finding; the same figure confirms reduced phospho-DRP1 protein by flow cytometry.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3F, Figure 3G
+    quote: Importantly, DRP1-ablation maintained proliferation in NK cells at comparable rate to wild-type controls (Figure 3F, G).
+- claim_id: PMC12918307.c10
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: culture at 1% oxygen for 48 hours
+      description: hypoxic culture modelling tumour microenvironment oxygen levels, against 21% oxygen normoxic controls
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: mitochondrial volume occupancy
+  direction: 'null'
+  context_id: ctx_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: the same cells cultured at 21% oxygen
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12918307.e11
+  notes: The contrast with the wild-type loss in Figure 1C is the paper's central rescue, but the two are separate experiments rather than a knockout-against-wild-type comparison in one panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: DRP1KO NK cells maintained mitochondrial integrity under hypoxic conditions, with mitochondrial occupancy preserved at levels comparable to normoxia (Figure 4A, S5A).
+- claim_id: PMC12918307.c11
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: culture at 1% oxygen for 48 hours
+      description: hypoxic culture modelling tumour microenvironment oxygen levels, against 21% oxygen normoxic controls
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: mitochondrial reactive oxygen species
+  direction: increase
+  context_id: ctx_ko
+  comparison:
+    type: two_group
+    comparator:
+      label: the same cells cultured at 21% oxygen
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12918307.e12
+  notes: DRP1 loss does not rescue the mtROS rise, even though membrane potential stayed stable in the same panel set; the antioxidant gene signature also trended down as in wild-type cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: Mitochondrial membrane potential remained stable under hypoxia (Figure 4B), while mtROS levels were still elevated in hypoxia (Figure 4C).
+- claim_id: PMC12918307.c12
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: culture at 1% oxygen for 48 hours
+      description: hypoxic culture modelling tumour microenvironment oxygen levels, against 21% oxygen normoxic controls
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: DRP1-knockout CAR NK cell cytotoxicity against HeLa, Panc-1 and Raji cells
+  direction: 'null'
+  context_id: ctx_ko_car
+  comparison:
+    type: two_group
+    comparator:
+      label: the same cells cultured at 21% oxygen
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12918307.e14
+  notes: The preserved killing is the functional counterpart of the wild-type loss in Figure 2D, in the same three target lines with the same CD70-CAR-IL-15 construct.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: DRP1KO CAR NK cells maintained robust cytotoxic effector function across all three tested tumor cell lines (HeLa, Panc-1 and Raji), showing no impairment under hypoxia compared to normoxia (Figure 5A).
+- claim_id: PMC12918307.c13
+  subject:
+    action: knockout
+    entity:
+      kind: gene
+      label: DNM1L
+      id: ENSG00000087470
+      taxon: NCBITaxon:9606
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: normalised cancer-associated fibroblast signal in PDAC microtumours
+  direction: decrease
+  context_id: ctx_micro
+  comparison:
+    type: two_group
+    comparator:
+      label: DRP1 wild-type CD70-CAR-IL-15 NK cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC12918307.e15
+  magnitude: normalised growth rate 0.4840 plus or minus 0.1993 against 0.8420 plus or minus 0.09068
+  notes: Only one of three patient-derived organoid models responded, and the n of 3 is technical replicates within that one patient, not three patients, so this is a single-donor observation. Patient 1 was resistant to both NK products and Patient 2 was sensitive to both. The authors link the responding organoid to a glycolytic, hypoxia-adapted transcriptional programme, which is a post-hoc association across three donors.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5C
+    quote: In one out of three tested patient samples (Patient 3), DRP1KO CAR NK cells significantly reduced green CAF signal (mean normalized growth rate = 0.4840 ± 0.1993) compared to DRP1WT CAR NK cells (mean = 0.8420 ± 0.09068) and the no-NK control (normalized to 1).
