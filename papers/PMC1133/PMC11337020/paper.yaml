@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC11337020"
+kind: research
+pmid: "39169943"
+pmcid: "PMC11337020"
+doi: "10.3389/fonc.2024.1408614"
+title: "Single-cell RNA and T-cell receptor sequencing unveil mycosis fungoides heterogeneity and a possible gene signature"
+year: 2024
+journal: "Frontiers in Oncology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: Eomesodermin
+  agent: claude-code
+  model: Opus 5

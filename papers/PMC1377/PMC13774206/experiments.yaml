@@ -35,6 +35,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: H82R
+    id: CVCL_RS66
   disease_state:
     kind: disease
     label: small cell lung cancer
@@ -78,6 +79,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: H82R
+    id: CVCL_RS66
   disease_state:
     kind: disease
     label: small cell lung cancer

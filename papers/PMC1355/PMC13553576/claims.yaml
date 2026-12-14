@@ -433,6 +433,7 @@ claims:
   object:
     kind: cell_line
     label: HaEpi
+    id: CVCL_Z589
   direction: present
   context_id: ctx_haepi
   claim_type: qualitative_result
@@ -457,6 +458,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: ctx_haepi
   claim_type: qualitative_result
@@ -524,6 +526,7 @@ claims:
     measures:
       kind: cell_line
       label: HaEpi
+      id: CVCL_Z589
     unit: fold relative to GFP control
   direction: increase
   context_id: ctx_haepi

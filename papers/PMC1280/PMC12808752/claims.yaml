@@ -1,0 +1,494 @@
+schema_version: "0.4"
+paper_id: "PMC12808752"
+claims:
+- claim_id: PMC12808752.c01
+  subject: {action: treatment, entity: {kind: chemical, id: CHEBI:233643, label: UNC0642}, detail: EHMT2 inhibitor at 1 uM for 48 h, dose: {value: 1, unit: uM}}
+  predicate: increases
+  object: {kind: measured_outcome, label: NK cell-mediated cytotoxicity against uveal melanoma cells}
+  direction: increase
+  context_id: ctx_um
+  comparison: {type: two_group, comparator: {label: DMSO-treated uveal melanoma cells}}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e01]
+  notes: Two chemically distinct EHMT2 inhibitors, UNC0642 and A366, gave the same result in four uveal melanoma lines, in LDH and Calcein-AM assays and across effector-to-target ratios. Both inhibitors also hit EHMT1, but EHMT1 knockdown had no consistent effect.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 1C"
+    quote: These studies showed that two different EHMT2 inhibitors, UNC0642 and A366, consistently enhanced the NK cell-mediated cytotoxicity in all tested UM cell lines
+- claim_id: PMC12808752.c02
+  subject: {action: knockdown, entity: {kind: gene, id: ENSG00000204371, label: EHMT2}}
+  predicate: increases
+  object: {kind: measured_outcome, label: NK cell-mediated cytotoxicity against uveal melanoma cells}
+  direction: increase
+  context_id: ctx_um
+  comparison: {type: two_group, comparator: {label: nonspecific shRNA-expressing uveal melanoma cells}}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e02]
+  notes: CRISPR knockout of EHMT2 in the same two lines reproduced the effect in an EV figure.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 1E, Fig. 1G"
+    quote: In complete agreement with the results obtained with EHMT2 inhibitors, EHMT2 knockdown also enhanced NK cell-mediated cytotoxicity against UM cells compared to nonspecific (NS) shRNA-expressing UM cells
+- claim_id: PMC12808752.c03
+  subject: {action: treatment, entity: {kind: chemical, id: CHEBI:233643, label: UNC0642}, detail: EHMT2 inhibitor at 1 uM for 48 h, dose: {value: 1, unit: uM}}
+  predicate: increases
+  object: {kind: gene, id: ENSG00000160862, label: AZGP1}
+  direction: increase
+  context_id: ctx_um
+  comparison: {type: two_group, comparator: {label: DMSO-treated uveal melanoma cells}}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e03]
+  notes: AZGP1 came out of RNA-seq as one of eight genes upregulated by both inhibitors in both lines, and was the most consistent on RT-qPCR and immunoblot.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 2C, Fig. 2D, Fig. 2E"
+    quote: also known as Zinc-α2-glycoprotein (ZAG), was the most consistently upregulated gene in both A366- and UNC0642-treated UM cell lines (Mel92.1 and MP41) at both the mRNA and protein levels
+- claim_id: PMC12808752.c04
+  subject: {kind: protein, id: ENSG00000204371, label: EHMT2}
+  predicate: binds
+  object: {kind: other, label: AZGP1 gene promoter, description: promoter region of the AZGP1 gene assayed by CUT and RUN}
+  direction: present
+  context_id: ctx_um
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e04]
+  notes: The ACTINB promoter served as a negative control and showed no enrichment; the H3K9me2 mark followed the same pattern.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 2F, Fig. 2G"
+    quote: We found that EHMT2 was significantly enriched on the AZGP1 promoter but not on the negative control ACTINB gene promoter
+- claim_id: PMC12808752.c05
+  subject: {kind: gene, id: ENSG00000160862, label: AZGP1}
+  predicate: positively_associated_with
+  object: {kind: measured_outcome, label: overall survival of uveal melanoma patients}
+  direction: increase
+  context_id: ctx_um_patients
+  comparison: {type: survival, comparator: {label: the 40 patients with lower AZGP1 mRNA expression}}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e05]
+  notes: TCGA uveal melanoma cohort split at the median into 40 high and 40 low AZGP1 patients, with a log-rank test and a Cox proportional hazards model.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 2H"
+    quote: Notably, patient sample data analysis revealed that increased AZGP1 expression was also associated with better overall patient survival in UM patients
+- claim_id: PMC12808752.c06
+  subject: {action: overexpression, entity: {kind: gene, id: ENSG00000160862, label: AZGP1}}
+  predicate: increases
+  object: {kind: measured_outcome, label: NK cell-mediated cytotoxicity against uveal melanoma cells}
+  direction: increase
+  context_id: ctx_um
+  comparison: {type: two_group, comparator: {label: empty vector-expressing uveal melanoma cells}}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e06]
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 2I, Fig. 2J"
+    quote: We found that ectopic expression of AZGP1 promoted NK cell-mediated eradication of UM cells
+- claim_id: PMC12808752.c07
+  subject: {action: knockdown, entity: {kind: gene, id: ENSG00000160862, label: AZGP1}}
+  predicate: decreases
+  object: {kind: measured_outcome, label: NK cell-mediated cytotoxicity against uveal melanoma cells}
+  direction: decrease
+  context_id: ctx_um
+  comparison: {type: two_group, comparator: {label: nonspecific shRNA cells given the same UNC0642 treatment}}
+  conditions:
+  - role: under
+    entity: {action: treatment, entity: {kind: chemical, id: CHEBI:233643, label: UNC0642}, detail: EHMT2 inhibitor at 1 uM for 48 h}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e07]
+  notes: This is the necessity arm for AZGP1; together with the overexpression result the authors call AZGP1 induction necessary and sufficient for the effect of EHMT2 inhibition.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 2K"
+    quote: We found that knocking down AZGP1 significantly inhibited NK cell-mediated cytotoxicity following UNC0642 treatment in UM cells
+- claim_id: PMC12808752.c08
+  subject: {action: treatment, entity: {kind: chemical, id: CHEBI:233643, label: UNC0642}, detail: EHMT2 inhibitor at 1 uM for 48 h, dose: {value: 1, unit: uM}}
+  predicate: decreases
+  object: {kind: protein, id: ENSG00000105329, label: TGFB1}
+  direction: decrease
+  context_id: ctx_um
+  comparison: {type: two_group, comparator: {label: DMSO-treated uveal melanoma cells}}
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e08]
+  notes: Immunoblots, with the same fall in TGF-beta1 after EHMT2 knockdown and after AZGP1 overexpression; the panels are not quantified with a test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 3A, Fig. 3B, Fig. 3C"
+    quote: Consistent with the results of RNA-seq, we were able to validate the downregulation of TGF-β1 in UM cells following EHMT2 inhibitor treatment (UNC0642 or A366), following EHMT2 knockdown, or following ectopic expression of AZGP1
+- claim_id: PMC12808752.c09
+  subject: {action: knockdown, entity: {kind: gene, id: ENSG00000105329, label: TGFB1}}
+  predicate: increases
+  object: {kind: measured_outcome, label: NK cell-mediated cytotoxicity against uveal melanoma cells}
+  direction: increase
+  context_id: ctx_um
+  comparison: {type: two_group, comparator: {label: nonspecific shRNA-expressing uveal melanoma cells}}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e09]
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 3D, Fig. 3E"
+    quote: We found that TGF-β1 knockdown in UM cell lines (Mel92.1 and MP41) resulted in increased NK cell-mediated UM cell eradication
+- claim_id: PMC12808752.c10
+  subject: {action: overexpression, entity: {kind: gene, id: ENSG00000105329, label: TGFB1}}
+  predicate: decreases
+  object: {kind: measured_outcome, label: NK cell-mediated cytotoxicity against uveal melanoma cells}
+  direction: decrease
+  context_id: ctx_um
+  comparison: {type: two_group, comparator: {label: vector-expressing cells given the same EHMT2 inhibitor}}
+  conditions:
+  - role: under
+    entity: {action: treatment, entity: {kind: chemical, id: CHEBI:233643, label: UNC0642}, detail: EHMT2 inhibitor at 1 uM for 48 h}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e10]
+  notes: Forced TGF-beta1 kept the cells resistant even when EHMT2 was inhibited, placing TGF-beta1 downstream of EHMT2. Double knockdown of TGF-beta1 reversed AZGP1-knockdown resistance in an EV panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 3F, Fig. 3G, Fig. 3H, Fig. 3I"
+    quote: We found that the ectopic expression of TGF-β1 in UM cells (Mel92.1 and MP41) rendered them more resistant to NK cell-mediated cytotoxicity even after EHMT2 inhibitor treatment, compared to control UM cells expressing vector alone
+- claim_id: PMC12808752.c11
+  subject: {action: treatment, entity: {kind: other, label: TGF-beta1-neutralizing antibody 1D11, description: monoclonal antibody added to tumour-cell conditioned media before NK cells were exposed to it}}
+  predicate: increases
+  object: {kind: measured_outcome, label: NK cell-mediated cytotoxicity against uveal melanoma cells}
+  direction: increase
+  context_id: ctx_um
+  comparison: {type: two_group, comparator: {label: conditioned media treated with a control IgG antibody}}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e11]
+  notes: The paracrine arm of the mechanism. Conditioned media from inhibitor-treated or AZGP1-expressing cells was likewise less suppressive, and media from TGF-beta1-expressing cells more suppressive.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 3L"
+    quote: We found that the conditioned media treated with TGF-β1-neutralizing antibody was no longer as effective in suppressing NK cell-mediated cytotoxicity as the conditioned media collected from UM cells treated with control IgG
+- claim_id: PMC12808752.c12
+  subject: {action: treatment, entity: {kind: chemical, id: CHEBI:233643, label: UNC0642}, detail: EHMT2 inhibitor at 1 uM for 48 h, dose: {value: 1, unit: uM}}
+  predicate: increases
+  object: {kind: protein, id: ENSG00000204516, label: MICB}
+  direction: increase
+  context_id: ctx_um
+  comparison: {type: two_group, comparator: {label: DMSO-treated uveal melanoma cells}}
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e12]
+  notes: The other NKG2D ligand measured, ULBP3, moved the same way. TGF-beta1 knockdown reproduced the rise and forced TGF-beta1 blocked it, which is how the authors place the ligands downstream of TGF-beta1.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 4A, Fig. 4B, Fig. 4C"
+    quote: We found that the expression of NKG2D ligands ULBP3 and MICB were consistently upregulated following treatment with EHMT2 inhibitors in UM cells
+- claim_id: PMC12808752.c13
+  subject: {action: knockdown, entity: {kind: gene, id: ENSG00000204516, label: MICB}}
+  predicate: decreases
+  object: {kind: measured_outcome, label: NK cell-mediated cytotoxicity against uveal melanoma cells}
+  direction: decrease
+  context_id: ctx_um
+  comparison: {type: two_group, comparator: {label: nonspecific shRNA cells given the same UNC0642 treatment}}
+  conditions:
+  - role: under
+    entity: {action: treatment, entity: {kind: chemical, id: CHEBI:233643, label: UNC0642}, detail: EHMT2 inhibitor at 1 uM for 48 h}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e13]
+  notes: ULBP3 knockdown gave the same block in MP41, but in Mel92.1 only one of the two ULBP3 shRNAs did, with the second partly effective.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 4D, Fig. 4E"
+    quote: We found that the knockdown of MICB prevented the increase in NK cell-mediated cytotoxicity when EHMT2 was inhibited
+- claim_id: PMC12808752.c14
+  subject: {action: treatment, entity: {kind: protein, id: ENSG00000105329, label: TGFB1}, detail: recombinant TGF-beta1 at 10 ng/ml for 24 h on NK92MI cells, dose: {value: 10, unit: ng/ml}}
+  predicate: decreases
+  object: {kind: measured_outcome, label: NK cell-mediated cytotoxicity against uveal melanoma cells}
+  direction: decrease
+  context_id: ctx_nk92
+  comparison: {type: two_group, comparator: {label: untreated NK92MI cells}}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e14]
+  notes: Here the cytokine is applied to the effector cells rather than the tumour cells, showing TGF-beta1 acts on NK cells directly.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 4F"
+    quote: We found that recombinant TGF-β1 treatment resulted in reduced NK cell-mediated cytotoxicity
+- claim_id: PMC12808752.c15
+  subject: {action: treatment, entity: {kind: protein, id: ENSG00000105329, label: TGFB1}, detail: recombinant TGF-beta1 at 10 ng/ml for 24 h on NK92MI cells, dose: {value: 10, unit: ng/ml}}
+  predicate: decreases
+  object: {kind: gene, id: ENSG00000111537, label: IFNG}
+  direction: decrease
+  context_id: ctx_nk92
+  comparison: {type: two_group, comparator: {label: untreated NK92MI cells}}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e15]
+  notes: Measured as both IFN-gamma mRNA by RT-qPCR and secreted protein by ELISA. In the same figure T-bet, Eomes, NKp30 and NKG2D fell on immunoblot, while CD49a, CD103, CD56 and CXCR6 rose, which the authors read as a shift towards an ILC1-like state.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 4G, Fig. 4H"
+    quote: We found that recombinant TGF-β1 treatment resulted in reduced NK cell-mediated cytotoxicity (Fig.
+- claim_id: PMC12808752.c16
+  subject: {action: treatment, entity: {kind: chemical, id: CHEBI:233643, label: UNC0642}, detail: EHMT2 inhibitor at 1 uM for 72 h, dose: {value: 1, unit: uM}}
+  predicate: increases
+  object: {kind: measured_outcome, label: "chemokine mRNA (CXCL5 / CCL15 / CXCL10 / CCL27 / CXCL8)"}
+  direction: increase
+  context_id: ctx_um
+  comparison: {type: two_group, comparator: {label: DMSO-treated uveal melanoma cells}}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e16]
+  notes: The candidates came from a 38-chemokine antibody array on conditioned media and were confirmed by RT-qPCR in two lines with both inhibitors. The TGF-beta inhibitor vactosertib raised only CCL27 and CXCL10.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 5D, Fig. 5E"
+    quote: We found that CXCL5, CCL15, CXCL10, CCL27, and CXCL8 was consistently upregulated in both UM cell lines in response to treatment with both EHMT2 inhibitors
+- claim_id: PMC12808752.c17
+  subject: {action: treatment, entity: {kind: chemical, id: CHEBI:233643, label: UNC0642}, detail: EHMT2 inhibitor used to condition the tumour-cell media, dose: {value: 3, unit: uM}}
+  predicate: increases
+  object: {kind: measured_outcome, label: migration of NK cells towards tumour-cell conditioned media}
+  direction: increase
+  context_id: ctx_um
+  comparison: {type: two_group, comparator: {label: conditioned media from DMSO-treated cells}}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e17]
+  notes: Conditioned media from vactosertib-treated cells did the same, which the authors take as TGF-beta1 suppressing NK cell migration.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 5H, Fig. 5I"
+    quote: Furthermore, conditioned media collected from UM cell lines (Mel92.1 and MP41) treated with UNC0642
+- claim_id: PMC12808752.c18
+  subject: {action: treatment, entity: {kind: chemical, id: CHEBI:233643, label: UNC0642}, detail: EHMT2 inhibitor at 1 uM for 48 h, dose: {value: 1, unit: uM}}
+  predicate: increases
+  object: {kind: measured_outcome, label: NK cell-mediated cytotoxicity against breast cancer cells}
+  direction: increase
+  context_id: ctx_tnbc
+  comparison: {type: two_group, comparator: {label: DMSO-treated triple-negative breast cancer cells}}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e18]
+  notes: The same cells also raised AZGP1 and lowered TGF-beta1 on immunoblot, matching the uveal melanoma mechanism.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 6A, Fig. 6B"
+    quote: We found that TNBC cells treated with EHMT2 inhibitors (A366 and UNC0642) showed increased sensitivity to NK cell-mediated cytotoxicity
+- claim_id: PMC12808752.c19
+  subject: {action: treatment, entity: {kind: chemical, id: CHEBI:233643, label: UNC0642}, detail: EHMT2 inhibitor at 1 uM for 48 h, dose: {value: 1, unit: uM}}
+  predicate: increases
+  object: {kind: measured_outcome, label: NK cell-mediated cytotoxicity against pancreatic cancer cells}
+  direction: increase
+  context_id: ctx_pdac
+  comparison: {type: two_group, comparator: {label: DMSO-treated pancreatic cancer cells}}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e19]
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 6C, Fig. 6D"
+    quote: We found that, in the case of pancreatic cancer also, treatment with EHMT2 inhibitors (A366 and UNC0642) resulted in increased NK cell-mediated cytotoxicity
+- claim_id: PMC12808752.c20
+  subject: {action: knockdown, entity: {kind: gene, id: ENSMUSG00000013787, label: Ehmt2}}
+  predicate: decreases
+  object: {kind: measured_outcome, label: EMT6 mammary tumour burden in syngeneic mice}
+  direction: decrease
+  context_id: ctx_emt6_balbc
+  comparison: {type: two_group, comparator: {label: nonspecific shRNA EMT6 tumours in BALB/c mice}}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e20]
+  notes: Ki-67 staining fell in the same tumours. The matching Panc02 experiment in C57BL/6 mice showed the same tumour suppression.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 6E, Fig. 6F"
+    quote: We found that Ehmt2 knockdown enhanced EMT6-driven tumor clearance in syngeneic BALB/c mice
+- claim_id: PMC12808752.c21
+  subject: {action: knockdown, entity: {kind: gene, id: ENSMUSG00000013787, label: Ehmt2}}
+  predicate: increases
+  object: {kind: measured_outcome, label: NK cells infiltrating the tumour}
+  direction: increase
+  context_id: ctx_emt6_balbc
+  comparison: {type: two_group, comparator: {label: nonspecific shRNA tumours}}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e20, PMC12808752.e22]
+  notes: CD8 and CD4 T-cell infiltration did not differ. In the Panc02 model the extra NK cells were present even at a time point when tumour volumes were still comparable, which argues the infiltration is not a consequence of smaller tumours.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 6G, Fig. 6L"
+    quote: NK cell and T-cell infiltration was assessed, revealing that Ehmt2 shRNA-expressing tumors exhibited significantly higher levels of infiltrated NK cells
+- claim_id: PMC12808752.c22
+  subject: {action: knockdown, entity: {kind: gene, id: ENSMUSG00000013787, label: Ehmt2}}
+  predicate: no_effect_on
+  object: {kind: measured_outcome, label: Panc02 tumour growth in immunodeficient mice}
+  direction: "null"
+  context_id: ctx_nsg
+  comparison: {type: two_group, comparator: {label: nonspecific shRNA tumours in NSG mice}}
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e21]
+  notes: In the EMT6 model some reduction did appear in NSG mice, but less than in immunocompetent hosts, so the null is clean only for Panc02.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 6M, Fig. 6N"
+    quote: Furthermore, no tumor suppression was observed in immunodeficient NSG mice
+- claim_id: PMC12808752.c23
+  subject: {action: treatment, entity: {kind: other, label: anti-NK1.1 depleting antibody, description: antibody given to tumour-bearing C57BL/6 mice to deplete NK cells}}
+  predicate: increases
+  object: {kind: measured_outcome, label: Panc02 tumour growth in Ehmt2 knockdown tumours}
+  direction: increase
+  context_id: ctx_panc02_b6
+  comparison: {type: two_group, comparator: {label: IgG isotype-treated mice bearing the same tumours}}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e23]
+  notes: Tumour progression was compared by area under the curve with a two-tailed t-test, and the depletion itself was confirmed in spleen by flow cytometry. The same rescue was seen in the EMT6 model with anti-Asialo-GM1.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 7A, Fig. 7B, Fig. 7C"
+    quote: NK cell depletion restored the growth of Panc02 tumors expressing Ehmt2 shRNAs
+- claim_id: PMC12808752.c24
+  subject: {action: treatment, entity: {kind: other, label: anti-NK1.1 depleting antibody, description: "antibody given to Rag2 knockout mice, which lack T and B cells but keep NK cells"}}
+  predicate: increases
+  object: {kind: measured_outcome, label: Panc02 tumour growth in Ehmt2 knockdown tumours}
+  direction: increase
+  context_id: ctx_panc02_rag2
+  comparison: {type: two_group, comparator: {label: IgG isotype-treated Rag2 knockout mice}}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e24]
+  notes: The Rag2 knockout host isolates NK cells from T and B cells, so the rescue shows NK cells alone can carry the effect.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 7E, Fig. 7F, Fig. 7G"
+    quote: Furthermore, NK cell depletion in these mice restored tumor growth of Panc02 tumors expressing Ehmt2 shRNAs
+- claim_id: PMC12808752.c25
+  subject: {action: treatment, entity: {kind: chemical, label: BRD4770}, detail: EHMT2 inhibitor given to tumour-bearing C57BL/6 mice}
+  predicate: decreases
+  object: {kind: measured_outcome, label: Panc02 tumour growth in syngeneic mice}
+  direction: decrease
+  context_id: ctx_panc02_b6
+  comparison: {type: two_group, comparator: {label: vehicle-treated tumour-bearing mice}}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e25]
+  notes: BRD4770 replaced UNC0642 and A366, which were too toxic in vivo. Treated tumours had more infiltrating NK cells and less H3K9me2.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 8A, Fig. 8B, Fig. 8C, Fig. 8D"
+    quote: Furthermore, consistent with our results from Ehmt2 knockdown-based studies, we found that BRD4770 blocked the growth of Panc02 tumors in C57BL/6 mice
+- claim_id: PMC12808752.c26
+  subject: {action: treatment, entity: {kind: chemical, label: vactosertib}, detail: TGF-beta receptor 1 kinase inhibitor given to tumour-bearing C57BL/6 mice}
+  predicate: decreases
+  object: {kind: measured_outcome, label: Panc02 tumour growth in syngeneic mice}
+  direction: decrease
+  context_id: ctx_panc02_b6
+  comparison: {type: two_group, comparator: {label: vehicle-treated tumour-bearing mice}}
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e26]
+  notes: Vactosertib-treated tumours also had more infiltrating NK cells. Neither BRD4770 nor vactosertib slowed tumour growth in immunodeficient NSG mice.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 8E, Fig. 8F, Fig. 8G"
+    quote: We found that the vactosertib blocked Panc02 tumor growth in C57BL/6 mice
+- claim_id: PMC12808752.c27
+  subject: {action: treatment, entity: {kind: chemical, label: BRD4770}, detail: EHMT2 inhibitor given to tumour-bearing NSG mice}
+  predicate: no_effect_on
+  object: {kind: measured_outcome, label: Panc02 tumour growth in immunodeficient mice}
+  direction: "null"
+  context_id: ctx_nsg
+  comparison: {type: two_group, comparator: {label: vehicle-treated NSG mice}}
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by: [PMC12808752.e27]
+  notes: The same null held for vactosertib, which is the authors' argument that both drugs work through the host immune system rather than directly on the tumour cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: "Fig. 8H, Fig. 8I, Fig. 8J, Fig. 8K"
+    quote: Finally, consistent with the important role of immune cells in the observed tumor suppression from EHMT2 inhibition and TGF-β1 inhibition in immunocompetent mice, treatment with either BRD4770

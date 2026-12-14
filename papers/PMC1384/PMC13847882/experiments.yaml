@@ -156,6 +156,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: MKN45
+    id: CVCL_0434
   disease_state:
     kind: disease
     label: gastric cancer

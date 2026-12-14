@@ -1,0 +1,447 @@
+schema_version: '0.4'
+paper_id: PMC13056611
+claims:
+- claim_id: PMC13056611.c01
+  subject:
+    kind: measured_outcome
+    label: BKPyV-specific CD8 T cell proliferation
+  predicate: differs_between
+  object:
+    kind: other
+    label: presumed BK polyomavirus-associated nephropathy
+    description: kidney transplant recipients with BK polyomavirus DNAemia and presumed BK polyomavirus-associated nephropathy
+  direction: decrease
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: transplant recipients without BK polyomavirus DNAemia
+  significance: significant
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13056611.e01
+  notes: Proliferation measured as CFSE-low CD8 T cells after stimulation with BKPyV VP1 or large T antigen peptides.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1A
+    quote: BKPyV-specific CD8 T-cell proliferation was lower in the pBKPyVAN group than in controls (p<0.0001) (Figure 1A).
+- claim_id: PMC13056611.c02
+  subject:
+    kind: measured_outcome
+    label: CD8 T cell proliferation to CEF peptides or SEB
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: presumed BK polyomavirus-associated nephropathy
+    description: kidney transplant recipients with BK polyomavirus DNAemia and presumed BK polyomavirus-associated nephropathy
+  direction: 'null'
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: transplant recipients without BK polyomavirus DNAemia
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13056611.e01
+  notes: The authors read the preserved CEF and SEB responses as evidence that the proliferation defect is selective for BKPyV-specific CD8 T cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1A
+    quote: The specific CD8 T-cell response was similar in the two groups, and no difference in CD8 T-cell proliferation was observed following stimulation with SEB (Figure 1A), highlighting the selective impairment of BKPyV-specific CD8 T-cells in transplant recipients with pBKPyVAN.
+- claim_id: PMC13056611.c03
+  subject:
+    kind: rna
+    label: KLRC1
+    id: ENSG00000134545
+  predicate: differs_between
+  object:
+    kind: other
+    label: BKPyV-specific CD8 T cells
+    description: CD8 T cells sorted after stimulation with BK polyomavirus VP1 or large T antigen peptides
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: EBV-specific CD8 T cells from the same patients
+  significance: significant
+  reported_stats:
+    p_adjust_at_most: 0.05
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13056611.e02
+  magnitude: absolute fold-change above 2
+  notes: One of 120 differentially expressed genes, 100 of them higher in BKPyV-specific cells. The authors note KLRC1 encodes NKG2A, an inhibitory receptor of natural killer cells and a CD8 T cell subset that binds HLA-E.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1B, Fig. 1C
+    quote: For 100 of these genes, including H2AC18, FURIN, P2RY14, KLRC1, TIMP1, CXCL13, IL2RA, KIR3DX1, LAYN, MYO7A, and SPRY1, upregulation was observed in BKPyV-specific CD8 T-cells.
+- claim_id: PMC13056611.c04
+  subject:
+    kind: rna
+    label: CXCL13
+    id: ENSG00000156234
+  predicate: differs_between
+  object:
+    kind: other
+    label: BKPyV-specific CD8 T cells
+    description: CD8 T cells sorted after stimulation with BK polyomavirus VP1 or large T antigen peptides
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: EBV-specific CD8 T cells from the same patients
+  significance: significant
+  reported_stats:
+    p_adjust_at_most: 0.05
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13056611.e02
+  notes: CXCL13 and KLRC1 were the two largest contributors to the principal component analysis separating BKPyV- from EBV-specific CD8 T cells in Fig. 1D.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1C, Fig. 1D
+    quote: The two major contributors to this distinction were the CXCL13 transcript, which encodes a chemokine that attracts B cells and T helper to germinal centers, and the KLRC1 transcript.
+- claim_id: PMC13056611.c05
+  subject:
+    kind: measured_outcome
+    label: KLRC1 expression signature score
+  predicate: differs_between
+  object:
+    kind: other
+    label: BK polyomavirus-associated nephropathy biopsies
+    description: kidney allograft biopsy specimens with histologically confirmed BK polyomavirus-associated nephropathy
+  direction: increase
+  context_id: ctx_biopsy
+  comparison:
+    type: two_group
+    comparator:
+      label: normal biopsies from patients without BK polyomavirus DNAemia
+  significance: significant
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13056611.e03
+  notes: Signature of 346 transcripts positively correlated with KLRC1 in the GSE47199 biopsy set; unsupervised clustering and principal component analysis separated BKPyVAN from the other samples.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2D, Fig. 2E
+    quote: Overexpression of the KLRC1 signature in BKPyVAN samples was confirmed (Figures 2D, E), especially in comparison with normal biopsy specimens from patients without BKPyV-DNAemia (p<0.0001) and normal biopsy specimens from patients with BKPyV-DNAemia (p = 0.008).
+- claim_id: PMC13056611.c06
+  subject:
+    kind: measured_outcome
+    label: KLRC1 expression signature score
+  predicate: differs_between
+  object:
+    kind: other
+    label: BK polyomavirus-associated nephropathy biopsies
+    description: kidney allograft biopsy specimens with histologically confirmed BK polyomavirus-associated nephropathy
+  direction: increase
+  context_id: ctx_biopsy
+  comparison:
+    type: two_group
+    comparator:
+      label: normal biopsies from patients with BK polyomavirus DNAemia
+  significance: significant
+  reported_stats:
+    p_value: 0.008
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13056611.e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2D, Fig. 2E
+    quote: Overexpression of the KLRC1 signature in BKPyVAN samples was confirmed (Figures 2D, E), especially in comparison with normal biopsy specimens from patients without BKPyV-DNAemia (p<0.0001) and normal biopsy specimens from patients with BKPyV-DNAemia (p = 0.008).
+- claim_id: PMC13056611.c07
+  subject:
+    kind: gene_set
+    label: KLRC1-correlated transcripts
+    defined_as: transcripts whose expression correlated positively with KLRC1 in allograft biopsies of the GSE47199 set
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: MHC protein binding and inhibitory receptor signalling
+  direction: present
+  context_id: ctx_biopsy
+  comparison:
+    type: two_group
+    comparator:
+      label: the remaining annotated transcriptome
+  significance: significant
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13056611.e03
+  notes: Gene ontology analysis also returned peptide antigen recognition and LILRB inhibitory receptor signalling; reported in Supplementary Figures 2A-C.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 2
+    quote: KLRC1-correlated transcripts were enriched in molecular functions including MHC binding, peptide antigen recognition, and inhibitory receptor signaling (LILRB)(p<0.05) (Supplementary Figures 2A-C).
+- claim_id: PMC13056611.c08
+  subject:
+    kind: measured_outcome
+    label: density of NKG2A-positive cells in the tubulointerstitium
+  predicate: differs_between
+  object:
+    kind: other
+    label: BK polyomavirus-associated nephropathy biopsies
+    description: kidney allograft biopsy specimens with histologically confirmed BK polyomavirus-associated nephropathy
+  direction: increase
+  context_id: ctx_biopsy
+  comparison:
+    type: two_group
+    comparator:
+      label: normal stable allograft biopsies
+  significance: significant
+  reported_stats:
+    p_value:
+      value: 0.008
+      relation: below
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13056611.e04
+  notes: Six BKPyVAN and five stable biopsies, Mann-Whitney U test. The Results text gives P < 0.008 while the Fig. 3 legend gives P < 0.01 for the same panel; the text value is recorded here. NKG2A-positive mononuclear cells were described close to tubular structures and in inflammatory infiltrates.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3A-3D
+    quote: Immunohistochemistry revealed a significantly higher density of NKG2A+ cells in the tubulointerstitial compartment of BKPyVAN biopsy specimens than in normal controls (Figures 3A-D). NKG2A+ mononuclear cells were observed close to tubular epithelial structures and in inflammatory infiltrates. Quantitative analysis confirmed higher NKG2A+ cell infiltration rates in BKPyVAN (P<0.008, Mann-Whitney U test), suggesting a localized immune response potentially regulated by NKG2A (Figure 3D).
+- claim_id: PMC13056611.c09
+  subject:
+    kind: measured_outcome
+    label: density of NKG2A-positive cells in the tubulointerstitium
+  predicate: differs_between
+  object:
+    kind: other
+    label: T cell-mediated rejection biopsies
+    description: kidney allograft biopsy specimens with T cell-mediated rejection
+  direction: increase
+  context_id: ctx_biopsy
+  comparison:
+    type: two_group
+    comparator:
+      label: normal stable allograft biopsies
+  significance: significant
+  reported_stats:
+    p_value: 0.0152
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13056611.e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C, Fig. 3D
+    quote: NKG2A levels were also higher in TCMR (T cell-mediated rejection) than in biopsy specimens (Figure 3C, D) (p = 0.0152).
+- claim_id: PMC13056611.c10
+  subject:
+    kind: measured_outcome
+    label: number of CD8-positive NKG2A-positive T cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: BK polyomavirus-associated nephropathy biopsies
+    description: kidney allograft biopsy specimens with histologically confirmed BK polyomavirus-associated nephropathy
+  direction: increase
+  context_id: ctx_biopsy
+  comparison:
+    type: two_group
+    comparator:
+      label: normal stable allograft biopsies
+  significance: significant
+  reported_stats:
+    p_value: 0.0043
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13056611.e04
+  notes: Counted per 10,000 cells by multiplex immunofluorescence; the authors read the peritubular and interstitial abundance as antigen-driven expansion of inhibitory CD8 T cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3A, Fig. 3B, Fig. 3E
+    quote: Multiplex immunofluorescence analysis showed significantly larger numbers of CD8+NKG2A+ T-cells in BKPyV+ biopsies than in controls (Figures 3A, B, E; p = 0.0043 Mann-Whitney U test).
+- claim_id: PMC13056611.c11
+  subject:
+    kind: measured_outcome
+    label: number of CD8-positive NKG2A-positive T cells
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: T cell-mediated rejection biopsies
+    description: kidney allograft biopsy specimens with T cell-mediated rejection
+  direction: 'null'
+  context_id: ctx_biopsy
+  comparison:
+    type: two_group
+    comparator:
+      label: normal stable allograft biopsies
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13056611.e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C, Fig. 3E
+    quote: Conversely, no enrichment in CD8+NKG2A+ T-cells was observed in TCMR (Figures 3A, C, E, p=ns).
+- claim_id: PMC13056611.c12
+  subject:
+    kind: protein
+    label: PDCD1
+    id: ENSG00000188389
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: CD8-positive, alpha-beta T cell
+    id: CL:0000625
+  direction: present
+  context_id: ctx_biopsy
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13056611.e04
+  magnitude: 56.25% of CD8-positive NKG2A-positive T cells
+  notes: PD1 co-expression on the NKG2A-positive CD8 T cells of BKPyVAN biopsies, which the authors read as an exhaustion marker; shown in Supplementary Figure 3.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Figure 3
+    quote: Moreover, 56.25% of CD8+NKG2A+ T-cells were co-expressing PD1, a marker of T cell exhaustion (Supplementary Figure 3).
+- claim_id: PMC13056611.c13
+  subject:
+    kind: measured_outcome
+    label: tubulointerstitial HLA-E positive cell number
+  predicate: differs_between
+  object:
+    kind: other
+    label: T cell-mediated rejection biopsies
+    description: kidney allograft biopsy specimens with T cell-mediated rejection
+  direction: increase
+  context_id: ctx_biopsy
+  comparison:
+    type: two_group
+    comparator:
+      label: stable allograft biopsies
+  significance: significant
+  reported_stats:
+    p_value: 0.008
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13056611.e05
+  notes: HLA-E was described in glomeruli and some tubular epithelial cells of normal kidney and as markedly upregulated on tubular epithelium in BKPyV-positive biopsies.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4A, Fig. 4B
+    quote: Quantitative analysis revealed significant tubulo-interstitial expression of HLA-E in TCMR and a tendency for BKPyVAN rather than a stable kidney (p = 0.008 and p = 0.056, respectively) (Figure 4B).
+- claim_id: PMC13056611.c14
+  subject:
+    kind: measured_outcome
+    label: tubulointerstitial HLA-E positive cell number
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: BK polyomavirus-associated nephropathy biopsies
+    description: kidney allograft biopsy specimens with histologically confirmed BK polyomavirus-associated nephropathy
+  direction: 'null'
+  context_id: ctx_biopsy
+  comparison:
+    type: two_group
+    comparator:
+      label: stable allograft biopsies
+  significance: not_significant
+  reported_stats:
+    p_value: 0.056
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13056611.e05
+  notes: The authors call this a tendency rather than a difference, in contrast to the significant increase in T cell-mediated rejection.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4B
+    quote: Quantitative analysis revealed significant tubulo-interstitial expression of HLA-E in TCMR and a tendency for BKPyVAN rather than a stable kidney (p = 0.008 and p = 0.056, respectively) (Figure 4B).
+- claim_id: PMC13056611.c15
+  subject:
+    kind: cell_type
+    label: CD8-positive, alpha-beta T cell
+    id: CL:0000625
+  predicate: localizes_to
+  object:
+    kind: anatomy
+    label: kidney
+    id: UBERON:0002113
+  direction: present
+  context_id: ctx_biopsy
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13056611.e06
+  notes: NKG2A-positive CD8 T cells were imaged next to HLA-E-positive cells in tubulointerstitial infiltrates of BKPyVAN biopsies, which the authors read as an active HLA-E/NKG2A axis in the infected allograft.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5A, Fig. 5B
+    quote: In BKPyVAN, higher-resolution multiplex immunofluorescence imaging revealed the presence of CD8+NKG2A+ T cells close to HLA-E-positive cells in tubule-interstitial infiltrates (Figures 5A, B), suggesting functional interactions between these CD8 T-cells and HLA-E-expressing cells.
+discrepancies:
+- discrepancy_id: PMC13056611.d01
+  kind: within_paper
+  statements:
+  - quote: Normalized microarray data from the GSE47199 dataset (16) were retrieved from the NCBI GEO database (https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE47199) of data obtained with the Affymetrix Human Gene 1.0 ST Array platform.
+    locator:
+      section: Materials and methods
+  - quote: Graphical representation of differential KLRC1 expression between stable transplanted kidney and BKPyVAN samples (GSE47166).
+    locator:
+      section: Results
+      figure_or_table: Fig. 2
+  claim_ids:
+  - PMC13056611.c05
+  - PMC13056611.c06

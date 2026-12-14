@@ -585,6 +585,7 @@ claims:
   object:
     kind: measured_outcome
     label: Body weight
+    id: EFO:0004338
     unit: g
   direction: decrease
   context_id: hfd
@@ -627,6 +628,7 @@ claims:
   object:
     kind: measured_outcome
     label: Body weight
+    id: EFO:0004338
     unit: g
   direction: decrease
   context_id: hfd
@@ -669,6 +671,7 @@ claims:
   object:
     kind: measured_outcome
     label: Body weight
+    id: EFO:0004338
     unit: g
   direction: decrease
   context_id: hfd
@@ -711,6 +714,7 @@ claims:
   object:
     kind: measured_outcome
     label: Body weight
+    id: EFO:0004338
     unit: g
   direction: decrease
   context_id: hfd
@@ -753,6 +757,7 @@ claims:
   object:
     kind: measured_outcome
     label: Body weight
+    id: EFO:0004338
     unit: g
   direction: decrease
   context_id: hfd
@@ -2656,6 +2661,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Fatty acid metabolism
+    id: R-HSA-8978868
   direction: increase
   context_id: mfn1_ranked
   claim_type: qualitative_result
@@ -2712,6 +2718,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Oxidative phosphorylation
+    id: GO:0006119
   direction: increase
   context_id: mfn1_ranked
   claim_type: qualitative_result
@@ -2740,6 +2747,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Mitochondrial fatty acid beta-oxidation
+    id: R-HSA-77289
   direction: increase
   context_id: mfn1_ranked
   claim_type: qualitative_result
@@ -2986,6 +2994,7 @@ claims:
     entity:
       kind: chemical
       label: CCCP
+      id: CHEBI:3259
   predicate: increases
   object:
     kind: measured_outcome
@@ -3138,6 +3147,7 @@ claims:
     entity:
       kind: chemical
       label: CCCP
+      id: CHEBI:3259
   predicate: increases
   object:
     kind: protein
@@ -3181,6 +3191,7 @@ claims:
     entity:
       kind: chemical
       label: CCCP
+      id: CHEBI:3259
   predicate: increases
   object:
     kind: protein
@@ -3224,6 +3235,7 @@ claims:
     entity:
       kind: chemical
       label: CCCP
+      id: CHEBI:3259
   predicate: increases
   object:
     kind: protein
@@ -3382,6 +3394,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Oxidative phosphorylation
+    id: GO:0006119
   direction: present
   context_id: enrich
   claim_type: quantitative_result

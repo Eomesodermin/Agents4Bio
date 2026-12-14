@@ -40,6 +40,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: AGS
+    id: CVCL_0139
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: not reported
@@ -57,6 +58,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HGC-27
+    id: CVCL_1279
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: not reported
@@ -72,6 +74,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HGC-27
+    id: CVCL_1279
   strain_or_population: BALB/c nude mice
   model_system: animal_in_vivo
   sex: male

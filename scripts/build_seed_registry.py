@@ -6,9 +6,16 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import sys
 import urllib.error
 import urllib.request
 import yaml
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT / "src"))
+
+from a4b.concepts import concept_cards_to_registry_data, load_concept_cards  # noqa: E402
 
 
 MOUSE_SYMBOLS = [
@@ -99,11 +106,13 @@ def main() -> None:
         {"id": "GO:0008340", "type": "pathway_or_process", "name": "determination of adult lifespan", "synonyms": []},
         {"id": "UniProt:P08243", "type": "protein", "taxon": "NCBITaxon:9606", "name": "ASNS_HUMAN", "synonyms": ["human ASNS protein"]},
 
-        # Concepts & Signatures
-        {"id": "CONCEPT:ATF4_STRESS_AXIS", "type": "concept", "name": "ATF4 Amino-Acid Stress Transcriptional Program", "synonyms": []},
+        # Concepts & Signatures (loaded dynamically from concepts/*.yaml)
         {"id": "DEF:ATF4_MEAN_Z_V1", "type": "operational_definition", "name": "Replicate-level mean z-scored ATF4 target expression", "synonyms": []},
         {"id": "SIG:ATF4_TARGETS_V1", "type": "signature", "name": "Canonical ATF4 target gene set v1", "synonyms": []},
     ]
+    concept_cards = load_concept_cards(repo_root / "concepts", repo_root=repo_root)
+    concept_terms, concept_relations, _, _ = concept_cards_to_registry_data(concept_cards)
+    terms.extend(concept_terms)
 
     resolved_ids: dict[tuple[str, str], str] = {}
 
@@ -170,7 +179,7 @@ def main() -> None:
         {"subject": "CL:0000182", "predicate": "part_of", "object": "UBERON:0002107", "source": "UBERON"},
         {"subject": "WBPhenotype:0000061", "predicate": "phenotype_equivalent", "object": "MP:0010768", "source": "uPheno"},
         {"subject": "OBA:VT0005372", "predicate": "phenotype_equivalent", "object": "MP:0010768", "source": "uPheno"},
-        {"subject": "DEF:ATF4_MEAN_Z_V1", "predicate": "operationalizes", "object": "CONCEPT:ATF4_STRESS_AXIS", "source": "a4b"},
+        *concept_relations,
     ]
 
     sex_controls = {

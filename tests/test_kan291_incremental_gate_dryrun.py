@@ -30,18 +30,21 @@ from a4b.diseases import VIEWS_REL, load_disease_curies, load_disease_folders  #
 from a4b.gate_index import CORPUS_INDEX_ENV, CORPUS_INDEX_VERSION, CorpusIndex  # noqa: E402
 from a4b.registry import Registry  # noqa: E402
 from a4b.reviews import check_review, planted_check, review_task  # noqa: E402
+from a4b.schema_v02 import is_method_performance_claim, safe_yaml_load  # noqa: E402
 from a4b.verification import write_claim_verifications  # noqa: E402
 from conftest import write_paper_entry  # noqa: E402
-from ot_synth_fixture import SYNTH_DISEASE, SYNTH_GENE_A, SYNTH_GENE_B, with_synth_ot_registry  # noqa: E402
+from ot_synth_fixture import SYNTH_DISEASE, SYNTH_GENE_A, SYNTH_GENE_B  # noqa: E402
 from test_kan187_paper_gate import _git, _init_repo_with_main  # noqa: E402
 
 
 pytestmark = pytest.mark.usefixtures("no_network")
 
+MAX_REPRESENTATIVE_PAPERS = 8
+
 
 @pytest.fixture(scope="module")
-def synth_reg_mod() -> Registry:
-    return with_synth_ot_registry(Registry.load(REPO_ROOT))
+def synth_reg_mod(synth_reg: Registry) -> Registry:
+    return synth_reg
 
 
 def _stage_repo_with_ot(tmp_path: Path, views_dir: Path, *, with_git: bool = True) -> Path:
@@ -377,86 +380,266 @@ def test_corpus_index_security_and_incremental_git_update(
     idx3.close()
 
 
-# ---------------------------------------------------------------- b) Parity on every committed paper in papers/
+# ---------------------------------------------------------------- b) Parity on committed papers in papers/
+
+
+def _normalize_license_class(raw: Any) -> str:
+    if not isinstance(raw, str) or not raw.strip():
+        return "missing"
+    low = re.sub(r"\s+", " ", raw.strip().lower())
+    for prefix in ("cc0", "cc-by-4.0", "cc by 4.0", "cc-by-3.0", "cc by 3.0", "cc-by-2.0", "cc by 2.0", "cc-by", "cc by"):
+        if low.startswith(prefix):
+            return prefix.replace(" ", "-")
+    return low.split("(", 1)[0].strip()[:40] or "other"
+
+
+def _select_representative_committed_papers(
+    committed_papers: list[Path],
+    full_excluded: set[str],
+    *,
+    max_papers: int = MAX_REPRESENTATIVE_PAPERS,
+) -> list[Path]:
+    """Deterministically pick a bounded, stratified subset of committed papers for full end-to-end gate parity.
+
+    Running full `_stage_and_check_entry` (13+ disease views + map SQLite + web/build.py) on every committed
+    paper scales O(N) per paper (4+ hours at N=448, growing further at N=1,000+). Instead, we verify CorpusIndex
+    index-level status parity across 100% of committed papers and run full end-to-end `_stage_and_check_entry`
+    parity on up to `max_papers` deterministic representatives covering:
+      1. Excluded entries (up to 2, first & last sorted) so negative verdicts are always exercised.
+      2. Structural edge cases: data.yaml, reviews/*.yaml, reproductions/confirmations, open_question claims,
+         method_performance claims, retracted papers, and YAML parse errors.
+      3. Distinct `access_status`, `schema_version`, and normalized license classes.
+      4. Claim-count extrema (min and max claim counts).
+      5. Evenly spaced stride across sorted `committed_papers` (including first and last) up to `max_papers`.
+    """
+    if max_papers <= 0 or len(committed_papers) <= max_papers:
+        return list(committed_papers)
+
+    meta: list[dict[str, Any]] = []
+    for idx, paper_yaml in enumerate(committed_papers):
+        pdir = paper_yaml.parent
+        pmcid = pdir.name
+        paper_doc: dict[str, Any] = {}
+        claims_list: list[dict[str, Any]] = []
+        parse_err = False
+        try:
+            loaded_p = safe_yaml_load(paper_yaml.read_text(encoding="utf-8"))
+            if isinstance(loaded_p, dict):
+                paper_doc = loaded_p
+            cpath = pdir / "claims.yaml"
+            if cpath.is_file():
+                loaded_c = safe_yaml_load(cpath.read_text(encoding="utf-8"))
+                if isinstance(loaded_c, dict) and isinstance(loaded_c.get("claims"), list):
+                    claims_list = [c for c in loaded_c["claims"] if isinstance(c, dict)]
+        except (OSError, UnicodeDecodeError, yaml.YAMLError, ValueError):
+            parse_err = True
+
+        has_reviews = (pdir / "reviews").is_dir() and any((pdir / "reviews").glob("*.yaml"))
+        has_repro_or_conf = any(
+            (pdir / sub).is_dir() and any((pdir / sub).glob("*.yaml")) for sub in ("reproductions", "confirmations")
+        )
+        meta.append(
+            {
+                "idx": idx,
+                "path": paper_yaml,
+                "pmcid": pmcid,
+                "excluded": pmcid in full_excluded,
+                "parse_err": parse_err,
+                "access_status": str(paper_doc.get("access_status") or ""),
+                "schema_version": str(paper_doc.get("schema_version") or ""),
+                "license_class": _normalize_license_class(paper_doc.get("license")),
+                "retracted": paper_doc.get("retracted") is True,
+                "has_data": (pdir / "data.yaml").is_file(),
+                "has_reviews": has_reviews,
+                "has_repro_or_conf": has_repro_or_conf,
+                "has_open_question": any(site_mod._is_open_question_item(c) for c in claims_list),
+                "has_method_perf": any(is_method_performance_claim(c) for c in claims_list),
+                "n_claims": len(claims_list),
+            }
+        )
+
+    picked: list[int] = []
+    seen: set[int] = set()
+
+    def _add(item_idx: int) -> None:
+        if len(picked) < max_papers and item_idx not in seen:
+            seen.add(item_idx)
+            picked.append(item_idx)
+
+    # 1. Excluded entries (first & last sorted)
+    excl = [m["idx"] for m in meta if m["excluded"]]
+    if excl:
+        _add(excl[0])
+        _add(excl[-1])
+
+    # 2. Structural edge cases
+    for flag in ("parse_err", "retracted", "has_reviews", "has_repro_or_conf", "has_open_question", "has_method_perf", "has_data"):
+        for m in meta:
+            if m[flag]:
+                _add(m["idx"])
+                break
+
+    # 3. Distinct access_status, schema_version, and license_class values
+    for key in ("access_status", "schema_version", "license_class"):
+        seen_vals: set[str] = {meta[i][key] for i in picked}
+        for m in meta:
+            val = m[key]
+            if val and val not in seen_vals:
+                seen_vals.add(val)
+                _add(m["idx"])
+
+    # 4. Claim-count extrema (smallest & largest)
+    _add(min(meta, key=lambda m: (m["n_claims"], m["idx"]))["idx"])
+    _add(max(meta, key=lambda m: (m["n_claims"], -m["idx"]))["idx"])
+
+    # 5. Deterministic evenly spaced stride fill (including first and last)
+    n = len(committed_papers)
+    _add(0)
+    _add(n - 1)
+    remaining = max_papers - len(picked)
+    if remaining > 0:
+        for slot in range(1, remaining + 1):
+            candidate = (slot * (n - 1)) // (remaining + 1)
+            for offset in range(n):
+                pos = (candidate + offset) % n
+                if pos not in seen:
+                    _add(pos)
+                    break
+
+    return [committed_papers[i] for i in sorted(picked)]
+
+
+def test_representative_subset_selector_is_deterministic_bounded_and_stratified(tmp_path: Path) -> None:
+    papers_root = tmp_path / "papers"
+    paths: list[Path] = []
+    specs = [
+        ("PMC9100001", "open_access_reuse", "CC BY 4.0", False, False, 2),
+        ("PMC9100002", "open_access_reuse", "CC BY 4.0", False, False, 5),
+        ("PMC9100003", "free_to_read_no_reuse", "publisher_no_reuse", False, False, 3),
+        ("PMC9100004", "open_access_reuse", "CC BY 3.0", False, True, 4),
+        ("PMC9100005", "open_access_reuse", "CC0 1.0", True, False, 1),
+        ("PMC9100006", "open_access_reuse", "CC BY 4.0", False, False, 9),
+        ("PMC9100007", "open_access_reuse", "CC BY 4.0", False, False, 2),
+        ("PMC9100008", "open_access_reuse", "CC BY 4.0", False, False, 2),
+        ("PMC9100009", "open_access_reuse", "CC BY 4.0", False, False, 2),
+        ("PMC9100010", "open_access_reuse", "CC BY 4.0", False, False, 2),
+        ("PMC9100011", "open_access_reuse", "CC BY 4.0", False, False, 2),
+        ("PMC9100012", "open_access_reuse", "CC BY 4.0", False, False, 2),
+    ]
+    for pmcid, acc, lic, retracted, has_data, n_claims in specs:
+        pdir = write_paper_entry(
+            papers_root,
+            pmcid,
+            schema_version="0.4",
+            n_claims=n_claims,
+            access_status=acc,
+            license_str=lic,
+            retracted=retracted,
+        )
+        if has_data:
+            (pdir / "data.yaml").write_text("tables: []\n", encoding="utf-8")
+        paths.append(pdir / "paper.yaml")
+
+    sel1 = _select_representative_committed_papers(paths, {"PMC9100009"}, max_papers=8)
+    sel2 = _select_representative_committed_papers(paths, {"PMC9100009"}, max_papers=8)
+    assert sel1 == sel2
+    assert len(sel1) == 8
+    selected_ids = {p.parent.name for p in sel1}
+    assert {"PMC9100009", "PMC9100003", "PMC9100004", "PMC9100005", "PMC9100006"} <= selected_ids
 
 
 @pytest.mark.slow
 def test_incremental_gate_verdicts_match_full_dryrun_on_all_committed_papers(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, session_reg: Registry, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Verify per-paper dry-run verdicts match full export+build on every committed paper in `papers/`."""
+    """Verify full CorpusIndex verdict parity across all committed papers plus end-to-end gate dry-run parity on a bounded representative subset."""
     monkeypatch.setenv("SOURCE_DATE_EPOCH", "1765065600")
     monkeypatch.setenv("GITHUB_SHA", "0" * 40)
 
     committed_papers = sorted((REPO_ROOT / "papers").glob("*/*/paper.yaml"))
     assert len(committed_papers) >= 17
 
-    reg = Registry.load(REPO_ROOT)
-    try:
-        # Stage a clean repo copy in tmp_path containing all committed papers and real OT views.
-        repo = tmp_path / "repo"
-        for rel in ("imports", "schema", "papers"):
-            shutil.copytree(REPO_ROOT / rel, repo / rel)
-        (repo / "scripts").mkdir(parents=True, exist_ok=True)
-        shutil.copy2(REPO_ROOT / "scripts" / "check_path_leaks.py", repo / "scripts" / "check_path_leaks.py")
-        shutil.copy2(REPO_ROOT / "LICENSE-DATA.md", repo / "LICENSE-DATA.md")
-        (repo / "registry").mkdir(parents=True, exist_ok=True)
-        shutil.copy2(REPO_ROOT / "registry" / "seed_terms.yaml", repo / "registry" / "seed_terms.yaml")
+    reg = session_reg
+    # Stage a clean repo copy in tmp_path containing all committed papers and real OT views.
+    repo = tmp_path / "repo"
+    for rel in ("imports", "schema", "papers"):
+        shutil.copytree(REPO_ROOT / rel, repo / rel)
+    (repo / "scripts").mkdir(parents=True, exist_ok=True)
+    shutil.copy2(REPO_ROOT / "scripts" / "check_path_leaks.py", repo / "scripts" / "check_path_leaks.py")
+    shutil.copy2(REPO_ROOT / "LICENSE-DATA.md", repo / "LICENSE-DATA.md")
+    (repo / "registry").mkdir(parents=True, exist_ok=True)
+    shutil.copy2(REPO_ROOT / "registry" / "seed_terms.yaml", repo / "registry" / "seed_terms.yaml")
 
-        views_dir = tmp_path / "views"
-        materialize_open_core_views(
-            [repo / VIEWS_REL / folder for folder in load_disease_folders(repo)], views_dir
+    views_dir = tmp_path / "views"
+    materialize_open_core_views(
+        [repo / VIEWS_REL / folder for folder in load_disease_folders(repo)], views_dir
+    )
+    disease_curies = load_disease_curies(repo)
+
+    # Build CorpusIndex once on the full committed corpus.
+    idx_path = tmp_path / "gate_corpus_index.sqlite"
+    monkeypatch.setenv(CORPUS_INDEX_ENV, str(idx_path))
+    idx = CorpusIndex.open_or_build(repo, reg, index_path=idx_path)
+    idx.close()
+
+    _stub_gate_subprocesses(monkeypatch, reg)
+
+    # Full dry run once on the full corpus (validates every committed paper together).
+    full_export_dir = tmp_path / "full_export"
+    full_release_dir = tmp_path / "full_release"
+    full_dist_dir = tmp_path / "full_dist"
+    full_summary = site_mod.export_site_data(
+        disease_curies,
+        repo / "papers",
+        views_dir,
+        full_export_dir,
+        reg=reg,
+        release_dir=full_release_dir,
+        repo_root=repo,
+    )
+    gate._run_site_build_dry_run(repo, full_export_dir, full_dist_dir, full_release_dir)
+    full_excluded = {item["paper_id"] for item in full_summary.get("excluded_entries") or []}
+
+    # 1. Verify CorpusIndex status parity across 100% of committed papers (O(N), milliseconds).
+    with sqlite3.connect(f"file:{idx_path}?mode=ro", uri=True) as iconn:
+        indexed_rows = iconn.execute("SELECT folder_name, paper_id, status FROM paper_folders").fetchall()
+    indexed_folders = {str(r[0]) for r in indexed_rows}
+    expected_folders = {p.parent.name for p in committed_papers}
+    assert indexed_folders == expected_folders
+    indexed_excluded = {str(r[1]) for r in indexed_rows if r[2] == "excluded"}
+    assert indexed_excluded == full_excluded
+
+    # 2. Check a deterministic, bounded representative subset end-to-end through _stage_and_check_entry
+    #    (set A4B_KAN291_ALL_PAPERS=1 locally to force an exhaustive sweep over every committed paper).
+    if os.environ.get("A4B_KAN291_ALL_PAPERS") == "1":
+        target_papers = committed_papers
+    else:
+        target_papers = _select_representative_committed_papers(
+            committed_papers, full_excluded, max_papers=MAX_REPRESENTATIVE_PAPERS
         )
-        disease_curies = load_disease_curies(repo)
+        assert len(target_papers) == min(len(committed_papers), MAX_REPRESENTATIVE_PAPERS)
 
-        # Build CorpusIndex once on the full committed corpus.
-        idx_path = tmp_path / "gate_corpus_index.sqlite"
-        monkeypatch.setenv(CORPUS_INDEX_ENV, str(idx_path))
-        idx = CorpusIndex.open_or_build(repo, reg, index_path=idx_path)
-        idx.close()
+    for paper_yaml in target_papers:
+        pdir = paper_yaml.parent
+        pmcid = pdir.name
+        shard = pdir.parent.name
+        rel_folder = f"papers/{shard}/{pmcid}"
+        raw_blobs: dict[str, bytes] = {}
+        for fpath in sorted(pdir.rglob("*")):
+            if fpath.is_file():
+                raw_blobs[fpath.relative_to(pdir).as_posix()] = fpath.read_bytes()
 
-        _stub_gate_subprocesses(monkeypatch, reg)
-
-        # Full dry run once on the full corpus (validates every committed paper together).
-        full_export_dir = tmp_path / "full_export"
-        full_release_dir = tmp_path / "full_release"
-        full_dist_dir = tmp_path / "full_dist"
-        full_summary = site_mod.export_site_data(
-            disease_curies,
-            repo / "papers",
-            views_dir,
-            full_export_dir,
-            reg=reg,
-            release_dir=full_release_dir,
-            repo_root=repo,
+        cls = gate.FileClassification(
+            kind="edit",
+            pmcid=pmcid,
+            shard=shard,
+            folder=rel_folder,
+            files_by_name={k: {"filename": f"{rel_folder}/{k}", "status": "modified"} for k in raw_blobs},
         )
-        gate._run_site_build_dry_run(repo, full_export_dir, full_dist_dir, full_release_dir)
-        full_excluded = {item["paper_id"] for item in full_summary.get("excluded_entries") or []}
-
-        # Check every committed paper incrementally as an edit/entry PR through _stage_and_check_entry.
-        for paper_yaml in committed_papers:
-            pdir = paper_yaml.parent
-            pmcid = pdir.name
-            shard = pdir.parent.name
-            rel_folder = f"papers/{shard}/{pmcid}"
-            raw_blobs: dict[str, bytes] = {}
-            for fpath in sorted(pdir.rglob("*")):
-                if fpath.is_file():
-                    raw_blobs[fpath.relative_to(pdir).as_posix()] = fpath.read_bytes()
-
-            cls = gate.FileClassification(
-                kind="edit",
-                pmcid=pmcid,
-                shard=shard,
-                folder=rel_folder,
-                files_by_name={k: {"filename": f"{rel_folder}/{k}", "status": "modified"} for k in raw_blobs},
-            )
-            out, errs = gate._stage_and_check_entry(repo, cls, raw_blobs)
-            inc_ok = out is not None and not errs
-            full_ok = pmcid not in full_excluded
-            assert inc_ok == full_ok, f"verdict mismatch for {pmcid}: inc_ok={inc_ok} errs={errs} full_ok={full_ok}"
-    finally:
-        reg.close()
+        out, errs = gate._stage_and_check_entry(repo, cls, raw_blobs)
+        inc_ok = out is not None and not errs
+        full_ok = pmcid not in full_excluded
+        assert inc_ok == full_ok, f"verdict mismatch for {pmcid}: inc_ok={inc_ok} errs={errs} full_ok={full_ok}"
 
 
 # ---------------------------------------------------------------- c) Regression checks for KAN-291 review findings

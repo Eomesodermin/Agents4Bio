@@ -10,6 +10,7 @@ claims:
   object:
     kind: cellular_component
     label: mitochondrion
+    id: GO:0005739
   direction: increase
   context_id: c_hek
   claim_type: qualitative_result
@@ -54,6 +55,7 @@ claims:
   object:
     kind: cellular_component
     label: mitochondrion
+    id: GO:0005739
   direction: increase
   context_id: c_shsy_pd
   claim_type: qualitative_result
@@ -426,6 +428,7 @@ claims:
   object:
     kind: cellular_component
     label: mitochondrion
+    id: GO:0005739
   direction: 'null'
   context_id: c_hek
   claim_type: qualitative_result

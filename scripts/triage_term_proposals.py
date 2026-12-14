@@ -244,6 +244,25 @@ def _evaluate_candidate(
             None,
         )
 
+    if kind == "concept":
+        if len(sample_label.strip()) <= 4 or len(canonical_label.strip()) <= 4:
+            return (
+                "reject_short_concept_token",
+                f"short concept label {sample_label!r} (<= 4 chars) is disallowed",
+                None,
+            )
+        if effective_paper_count >= 2:
+            return (
+                "concept_card_ready",
+                f"meets concept card threshold ({effective_paper_count} >= 2 independent papers)",
+                None,
+            )
+        return (
+            "concept_card_below_threshold",
+            f"below concept card threshold ({effective_paper_count} < 2 independent papers)",
+            None,
+        )
+
     # Curated synonym candidate for an existing v1 ID?
     if candidate_curie and ("synonym_or_alias_for_existing_id" in proposal_types or not proposal_types):
         v1_rec = reg.v1_term(candidate_curie) if hasattr(reg, "v1_term") else reg._db_get(candidate_curie, taxa=False)
