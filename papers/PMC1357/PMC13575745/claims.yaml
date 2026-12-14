@@ -1,0 +1,631 @@
+schema_version: '0.4'
+paper_id: PMC13575745
+claims:
+- claim_id: PMC13575745.c01
+  subject:
+    kind: other
+    label: A43-Fc
+    description: herpesvirus-encoded soluble CD48 homolog A43 ectodomain fused to human IgG1 Fc
+  predicate: binds
+  object:
+    kind: protein
+    id: ENSG00000122223
+    label: CD244
+  direction: present
+  context_id: ctx_lines
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13575745.e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: As shown in Figure 1A, A43-Fc, consisting of the viral ectodomain of the viral protein fused to the human IgG1 Fc (designated as Fc), bound COS-7 cells transiently expressing human CD244 (COS-7 CD244 cells), but not untransfected COS-7 cells.
+  significance: not_tested
+  notes: A43-Fc stained COS-7 cells transfected with CD244 and the CD244-positive NK line YT, and its binding exceeded that of human CD48-Fc, while an unrelated Fc protein gave no signal.
+- claim_id: PMC13575745.c02
+  subject:
+    kind: other
+    label: A43-Fc
+    description: herpesvirus-encoded soluble CD48 homolog A43 ectodomain fused to human IgG1 Fc
+  predicate: binds
+  object:
+    kind: protein
+    id: ENSG00000116824
+    label: CD2
+  direction: present
+  context_id: ctx_lines
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13575745.e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: Indeed, A43-Fc bound to COS-7 cells transiently transfected with human CD2 (COS-7 CD2 cells).
+  significance: not_tested
+  notes: A43-Fc also bound Jurkat T cells, which express endogenous CD2, though less strongly than the native ligand CD58-Fc; neither CD48-Fc nor the control Fc bound.
+- claim_id: PMC13575745.c03
+  subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSG00000117091
+      label: CD48
+    detail: the twelve A43-guided substitutions carried by C5-Fc
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: binding of the Fc-fusion protein to CD244 and CD2
+  direction: increase
+  context_id: ctx_lines
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13575745.e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: Both variants exhibited markedly elevated binding to CD244 and acquired robust binding to CD2, with C5-Fc showing the best interactions, overall.
+  significance: not_reported
+  comparison:
+    type: two_group
+    comparator:
+      label: unmutated human CD48-Fc
+  notes: Flow cytometry on CD244-positive YT and CD2-positive Jurkat cells; C4-Fc (eight substitutions) and C5-Fc (twelve substitutions) both gained CD2 binding, and C5-Fc was the strongest overall. No statistical test is reported for this panel.
+- claim_id: PMC13575745.c04
+  subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSG00000117091
+      label: CD48
+    detail: Q27A, the alanine-substituted control mutant S4-Fc
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: binding of the Fc-fusion protein to CD244 and CD2
+  direction: 'null'
+  context_id: ctx_lines
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13575745.e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: Among single-residue mutants, only S1-Fc (Q27E) presented a substantial increase in binding to both CD244 and CD2, whereas the mutant S4-Fc (Q27A) showed no improvement over CD48-Fc, underscoring the critical role of Q27 for the dual ligand recognition.
+  significance: not_reported
+  comparison:
+    type: two_group
+    comparator:
+      label: unmutated human CD48-Fc
+  notes: Only the Q27E single mutant S1-Fc improved binding to both receptors, so the authors read Q27 as critical for dual ligand recognition.
+- claim_id: PMC13575745.c05
+  subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSG00000117091
+      label: CD48
+    detail: the twelve A43-guided substitutions carried by C5-Fc
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: binding of the Fc-fusion protein to CD244 and CD2
+  direction: increase
+  context_id: ctx_lines
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13575745.e03
+  - PMC13575745.e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3B, Figure 3C
+    quote: EC50 values for C5-Fc were approximately 7.6-fold and 2-fold lower than those of C4-Fc in YT and Jurkat cells, respectively.
+  significance: not_reported
+  comparison:
+    type: two_group
+    comparator:
+      label: C4-Fc, which carries eight of the same substitutions
+  notes: In the ELISA with immobilised receptors the C5-Fc EC50 was 2-fold (CD244) and 2.6-fold (CD2) lower than C4-Fc.
+- claim_id: PMC13575745.c06
+  subject:
+    kind: other
+    label: C5-Fc
+    description: engineered human CD48-Fc mutant carrying twelve A43-guided substitutions, fused to human IgG1 Fc
+  predicate: binds
+  object:
+    kind: protein
+    id: ENSG00000122223
+    label: CD244
+  direction: present
+  context_id: ctx_cellfree
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13575745.e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3D
+    quote: C5-Fc interacted with CD244 with an association rate (Ka) of 5.72 x 106 M-1 s-1 and a dissociation rate (Kd) of 1.39 x 10−3 s-1, yielding an equilibrium dissociation constant (KD) of 0.2 nM.
+  significance: not_tested
+  notes: Surface plasmon resonance gave Ka 5.72 x 10^6 per M per s, Kd 1.39 x 10^-3 per s and KD 0.2 nM for C5-Fc on CD244, a 10.8-fold higher affinity and 16.5-times slower dissociation than CD48-Fc. On CD2 C5-Fc reached KD 62 nM against 23 nM for CD58-Fc, while CD48-Fc showed no detectable CD2 binding.
+- claim_id: PMC13575745.c07
+  subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSG00000117091
+      label: CD48
+    detail: the twelve A43-guided substitutions carried by C5
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: ZRANK predicted binding energy of the receptor complex
+  direction: decrease
+  context_id: ctx_silico
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13575745.e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: As shown in Figure 4D, both C5:CD244 and C5:CD2 complexes exhibited markedly lower binding energies than the corresponding CD48 complexes, indicating a substantially increased interaction.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the corresponding modelled CD48 complexes
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Violin plots of ZRANK binding-energy distributions; the modelled C5:CD244 and C5:CD2 interfaces measure 1554 and 1602 square angstrom and only Q27E sits in the interface core.
+- claim_id: PMC13575745.c08
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: C5-Fc
+      description: engineered human CD48-Fc mutant carrying twelve A43-guided substitutions, fused to human IgG1 Fc
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: binding of CD48-mFc to CD244 and of CD58-mFc to CD2
+  direction: decrease
+  context_id: ctx_lines
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13575745.e07
+  - PMC13575745.e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A, Figure 5B
+    quote: Flow cytometry analysis revealed strong dose-response inhibition of both CD48:CD244 and CD58:CD2 interactions by C5-Fc (Figure 5A).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: CD48-Fc at the same concentrations
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Competition on YT and Jurkat cells and in competition ELISA with immobilised CD244-Fc or CD2-Fc; C5-Fc blocked CD58:CD2 binding slightly more strongly than CD58-Fc itself, and the unrelated Fc protein had no effect.
+- claim_id: PMC13575745.c09
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: C5-Fc#
+      description: C5-Fc with an Fc-silenced human IgG1 region carrying L234A and L235A
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: conjugates formed between YT cells and CD48-expressing K562 cells
+  direction: decrease
+  context_id: ctx_lines
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13575745.e09
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5C
+    quote: Notably, C5-Fc# caused a strong reduction in conjugates formed between YT and K562-CD48 cells, whereas CD48-Fc# produced a weaker inhibition and the unrelated Fc# protein had no effect.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: CD48-Fc# at the same concentration
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: YT conjugate formation depended strictly on CD48 expression by the K562 targets; CD48-Fc# inhibited more weakly and the control Fc# protein not at all.
+- claim_id: PMC13575745.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: C5-Fc#
+      description: C5-Fc with an Fc-silenced human IgG1 region carrying L234A and L235A
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: conjugates formed between Jurkat cells and CD58-expressing K562 cells
+  direction: decrease
+  context_id: ctx_lines
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13575745.e09
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5D
+    quote: Similarly, C5-Fc# substantially blocked conjugate formation between Jurkat cells and CD58+ K562 cells, with an inhibitory capacity comparable to CD58-Fc#, while the Ctl-Fc# protein had no impact on this process (Figure 5D).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the unrelated Ctl-Fc# protein
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Inhibition was comparable to that of CD58-Fc#.
+- claim_id: PMC13575745.c11
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: C5-Fc#
+      description: C5-Fc with an Fc-silenced human IgG1 region carrying L234A and L235A
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: killing of CD48-expressing K562 target cells by YT cells
+  direction: decrease
+  context_id: ctx_lines
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13575745.e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: Importantly, C5-Fc# markedly reduced the killing of CD48+ targets at both E:T ratios tested and was substantially more inhibitory than CD48-Fc#, whereas Ctl-Fc# showed no effect.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: CD48-Fc# at the same concentration
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Calcein release at two effector-to-target ratios; YT cells killed CD48-transfected K562 cells far better than parental K562, confirming the CD244 dependence.
+- claim_id: PMC13575745.c12
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: C5-Fc#
+      description: C5-Fc with an Fc-silenced human IgG1 region carrying L234A and L235A
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: killing of K562 target cells by NK-92 cells
+  direction: decrease
+  context_id: ctx_lines
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13575745.e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6B
+    quote: Despite the relatively low expression of CD2 on NK-92 cells, C5-Fc# consistently produced a modest inhibition of NK-92-mediated lysis at both E:T ratios.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: CD48-Fc# at the same concentration
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: K562 cells express CD58 endogenously and NK-92 cells carry little CD2, so the effect is modest; it was slightly larger than with CD58-Fc#.
+- claim_id: PMC13575745.c13
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: C5-Fc#
+      description: C5-Fc with an Fc-silenced human IgG1 region carrying L234A and L235A
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: proliferation of responder T cells in a mixed lymphocyte reaction
+  direction: decrease
+  context_id: ctx_pbl
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13575745.e11
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6C
+    quote: As shown in Figure 6C (left panel), responder proliferation varied across donor pairs but was consistently diminished by C5-Fc#.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: CD48-Fc# exposed co-cultures
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Eight donor pairs, CFSE dilution, Wilcoxon signed-rank test; CD4 and CD8 subsets fell alike and inhibition exceeded that of CD58-Fc#.
+- claim_id: PMC13575745.c14
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: C5-Fc#
+      description: C5-Fc with an Fc-silenced human IgG1 region carrying L234A and L235A
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: IFN-gamma and TNF-alpha in mixed lymphocyte reaction supernatants
+  direction: decrease
+  context_id: ctx_pbl
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13575745.e12
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6D
+    quote: C5-Fc# markedly decreased secretion of both cytokines across all donors, with particularly strong reduction of IFNγ (Figure 6D).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: CD48-Fc# exposed co-cultures
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Nine donor pairs for IFN-gamma and seven for TNF-alpha, measured by ELISA on day 6; the reduction was strongest for IFN-gamma and the control Fc# protein had no significant effect.
+- claim_id: PMC13575745.c15
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: C5-Fc#
+      description: C5-Fc with an Fc-silenced human IgG1 region carrying L234A and L235A
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: blinatumomab-redirected killing of Raji target cells by PBMC
+  direction: decrease
+  context_id: ctx_pbl
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13575745.e13
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6E
+    quote: The addition of C5-Fc# significantly reduced target cell killing compared with the condition lacking Fc#-fusion protein, whereas Ctl-Fc# protein had no effect on target cell killing (Figure 6E).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: co-cultures without Fc#-fusion protein
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: CD19-positive Raji targets with PBMC effectors at 10:1 and a CD3xCD19 bispecific antibody; the control Fc# protein had no effect.
+- claim_id: PMC13575745.c16
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: C5-Fc#
+      description: C5-Fc with an Fc-silenced human IgG1 region carrying L234A and L235A
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: Jurkat cells showing CD3 relocalization at the immunological synapse
+  direction: decrease
+  context_id: ctx_lines
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13575745.e14
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7A
+    quote: Pre-exposure to C5-Fc# substantially reduced the proportion of conjugates displaying CD3 polarization, with inhibition exceeding that of CD58-Fc# and absent in Ctl-Fc# (Figure 7A, panels m-o, and graph in the bottom row).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: conjugates formed without Fc# protein
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  conditions:
+  - role: only_in
+    entity:
+      kind: other
+      label: superantigen-pulsed Raji antigen-presenting cells
+      description: Raji B cells pulsed with Staphylococcus enterotoxin E before conjugate formation
+  notes: Inhibition exceeded that of CD58-Fc# and was absent with the control Fc# protein; without superantigen conjugates were rare and CD3 stayed diffuse.
+- claim_id: PMC13575745.c17
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: C5-Fc#
+      description: C5-Fc with an Fc-silenced human IgG1 region carrying L234A and L235A
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: IL-2 secretion by superantigen-stimulated Jurkat cells
+  direction: decrease
+  context_id: ctx_lines
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13575745.e15
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7B
+    quote: SEE induced robust IL-2 secretion (Figure 7B, left graph), whereas C5-Fc# suppressed IL-2 release in a dose-dependent manner, similar to CD58-Fc#.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: co-cultures without Fc# protein
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Similar in size to CD58-Fc#, while Ctl-Fc# and CD48-Fc# had no detectable effect.
+- claim_id: PMC13575745.c18
+  subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSG00000117091
+      label: CD48
+    detail: reversion of the F34Y and K86D substitutions of C5-Fc# to the native CD48 residues, giving R1-Fc#
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: predicted self-adjusted immunogenicity risk score
+  direction: decrease
+  context_id: ctx_silico
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13575745.e16
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 8B
+    quote: In particular, R1-Fc# exhibited a self-adjusted risk score of 0, reflecting complete removal of the two potential hots pots regions (Figure 8B).
+  significance: not_tested
+  comparison:
+    type: two_group
+    comparator:
+      label: C5-Fc#
+  notes: In silico prediction only; the two predicted hot spots of C5-Fc# mapped to residues 27-41 and 78-89 and its non-adjusted and self-adjusted scores were 3.175386 and 0.4189657.
+- claim_id: PMC13575745.c19
+  subject:
+    action: mutation
+    entity:
+      kind: gene
+      id: ENSG00000117091
+      label: CD48
+    detail: reversion of both the F34Y and K86D substitutions, giving R1-Fc#
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: binding of the Fc-fusion protein to CD244 and CD2
+  direction: decrease
+  context_id: ctx_lines
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13575745.e17
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 8D
+    quote: As illustrated in Figure 8D (left panel), mH-Fc# and mI-Fc#, which incorporated "back mutations" in only one of the two potential hot spots retained binding levels to YT cells comparable to C5-Fc#, particularly mI-Fc#, whereas R1-Fc#, in which both potential hot spots were reverted, displayed a decreased interaction across all tested concentrations.
+  significance: not_reported
+  comparison:
+    type: two_group
+    comparator:
+      label: C5-Fc#
+  notes: mI-Fc#, which reverts only K86D, kept binding close to C5-Fc# on both YT and Jurkat cells, so the loss is attributed mainly to reverting the tyrosine at position 34.
+- claim_id: PMC13575745.c20
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: mI-Fc#
+      description: CD48-Fc# mutant in which the K86D substitution of C5-Fc# was reverted to the native CD48 residue
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: T-cell proliferation and IFN-gamma production in a mixed lymphocyte reaction
+  direction: decrease
+  context_id: ctx_pbl
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13575745.e18
+  - PMC13575745.e19
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 8E, Figure 8F
+    quote: Consistent with the binding data, mI-Fc# significantly reduced T-cell proliferation to an extent comparable to C5-Fc#, while mH-Fc# and R1-Fc# had weaker effects (Figure 8E).
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: co-cultures without Fc# protein
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  notes: Six donor pairs for proliferation and ten for IFN-gamma; mH-Fc# and R1-Fc# were weaker, so mI-Fc# is the authors' preferred less immunogenic derivative.
