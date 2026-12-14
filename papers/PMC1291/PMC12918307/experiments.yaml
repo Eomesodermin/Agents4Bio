@@ -55,6 +55,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: NK-92
+    id: "CVCL_2142"
   disease_state: null
 - context_id: ctx_ko
   taxon: NCBITaxon:9606
@@ -70,6 +71,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: NK-92
+    id: "CVCL_2142"
   disease_state: null
 - context_id: ctx_car
   taxon: NCBITaxon:9606
@@ -85,6 +87,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: NK-92
+    id: "CVCL_2142"
   disease_state: null
 - context_id: ctx_ko_car
   taxon: NCBITaxon:9606
@@ -100,6 +103,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: NK-92
+    id: "CVCL_2142"
   disease_state: null
 - context_id: ctx_tcga
   taxon: NCBITaxon:9606
