@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13656541"
+kind: research
+pmid: "42710663"
+pmcid: "PMC13656541"
+doi: "10.1016/j.jbc.2026.113543"
+title: "Siglec-7 orchestrates mitochondrial dynamics and metabolic reprogramming to restrain human NK cell cytotoxic function"
+year: 2026
+journal: "The Journal of Biological Chemistry"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
