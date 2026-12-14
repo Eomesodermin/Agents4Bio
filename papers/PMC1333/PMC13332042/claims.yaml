@@ -1,0 +1,362 @@
+schema_version: "0.4"
+paper_id: "PMC13332042"
+claims:
+- claim_id: PMC13332042.c01
+  subject:
+    kind: measured_outcome
+    label: pathologic complete response rate
+  predicate: differs_between
+  object:
+    kind: other
+    label: genomically unstable subtype tumours
+    description: GU subtype tumours by the Lund taxonomy in the Lund cohort
+  direction: increase
+  context_id: ctx_mibc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: basal squamous subtype tumours
+      description: Ba/Sq subtype tumours by the Lund taxonomy in the same cohort
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13332042.e01
+  reported_stats:
+    p_value: 0.026
+  notes: Lund cohort only. The same direction in SWOG S1314 did not reach significance (p = 0.203) and the Seiler2017 cohort showed no such pattern, so the subtype effect on raw response rate is not consistent across cohorts.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1D
+    quote: Subtype specific differences were most evident in the Lund and SWOG S1314 cohorts, where patients with the GU subtype responded better than those with a Ba/Sq subtype (p = 0.026 and p = 0.203, respectively) (Fig.
+- claim_id: PMC13332042.c02
+  subject:
+    kind: measured_outcome
+    label: pathologic complete response rate
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: Lund taxonomy molecular subtype
+    description: the five main Lund taxonomy subtypes assigned in the Seiler2017 cohort
+  direction: 'null'
+  context_id: ctx_mibc
+  comparison:
+    type: multi_level
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13332042.e01
+  reported_stats:
+    p_value: 0.717
+  notes: The Seiler2017 cohort is the largest of the three and does not reproduce the GU advantage seen in Lund.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1F
+    quote: This pattern was not observed in the Seiler2017 cohort (p = 0.717) (Fig.
+- claim_id: PMC13332042.c03
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: other
+    label: Ba/Sq tumours with complete pathologic response
+    description: basal/squamous subtype tumours whose cystectomy specimen showed ypT0N0 after neoadjuvant chemotherapy
+  direction: increase
+  context_id: ctx_mibc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: Ba/Sq tumours with residual disease
+      description: basal/squamous subtype tumours with residual disease at cystectomy after neoadjuvant chemotherapy
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13332042.e02
+  notes: NKG7 is the top-ranked gene for chemotherapy sensitivity in the Ba/Sq subtype by the weighted meta rank-score across the three cohorts, alongside GZMB and GZMH. The rank-score combines per-cohort ranks rather than producing a single p value, so no significance is reported here. The same genes showed no association with pT0N0 in the cystectomy-only control cohort, which argues the signal is chemotherapy response rather than low disease burden.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2D, Table 1
+    quote: 'Two clear patterns emerged from the analysis: proliferation genes (e.g., FOXM1, CDKN3, and KIF20A) were associated with NAC sensitivity in the Uro subtype, whereas genes expressed by cytotoxic immune cells (e.g., GZMB, GZMH and NKG7) predicted a favorable response in the Ba/Sq subtype.'
+- claim_id: PMC13332042.c04
+  subject:
+    kind: rna
+    id: ENSG00000111206
+    label: FOXM1
+  predicate: differs_between
+  object:
+    kind: other
+    label: Uro tumours with complete pathologic response
+    description: urothelial-like subtype tumours whose cystectomy specimen showed ypT0N0 after neoadjuvant chemotherapy
+  direction: increase
+  context_id: ctx_mibc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: Uro tumours with residual disease
+      description: urothelial-like subtype tumours with residual disease at cystectomy after neoadjuvant chemotherapy
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13332042.e02
+  notes: FOXM1 is one of the top meta rank-score genes for response in the Uro subtype, with CDKN3, KIF20A, KNSTRN and SMCO4. Proliferation rather than immunity marks response in this subtype.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B, Table 1
+    quote: 'Two clear patterns emerged from the analysis: proliferation genes (e.g., FOXM1, CDKN3, and KIF20A) were associated with NAC sensitivity in the Uro subtype, whereas genes expressed by cytotoxic immune cells (e.g., GZMB, GZMH and NKG7) predicted a favorable response in the Ba/Sq subtype.'
+- claim_id: PMC13332042.c05
+  subject:
+    kind: gene_set
+    label: genes associated with chemotherapy sensitivity in the Uro subtype
+    defined_as: the 5 percent of genes with the lowest meta rank-score in the urothelial-like subtype
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0007049
+    label: cell cycle
+  direction: increase
+  context_id: ctx_mibc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: full cohort response-associated genes
+      description: the 5 percent of genes with the lowest meta rank-score across all subtypes combined
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13332042.e03
+  magnitude: about 4 to 20 fold enrichment in the top 20 terms with FDR adjusted p of 10^-8 to 10^-12, against about 2 to 8 fold and 10^-3 to 10^-6 in the full cohort
+  notes: Gene ontology biological process analysis; GSEA independently returned 128 significantly enriched proliferation gene sets in this subtype.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3B
+    quote: 'Similar proliferation-related genes were further enriched in the Uro subtype, with approximately doubled levels of enrichment (top 20 terms: ~2-8 fold in the full cohort versus ~4-20 fold in Uro) and markedly stronger FDR adjusted p-values (10−3-10−6 for full cohort versus 10−8-10−12 for Uro, Fig.'
+- claim_id: PMC13332042.c06
+  subject:
+    kind: gene_set
+    label: genes associated with chemotherapy sensitivity in the Ba/Sq subtype
+    defined_as: the 5 percent of genes with the lowest meta rank-score in the basal squamous subtype
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0006955
+    label: immune response
+  direction: increase
+  context_id: ctx_mibc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: GU subtype response-associated genes
+      description: the equivalent gene set in the genomically unstable subtype, which showed no statistically robust enrichment
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13332042.e03
+  magnitude: about 2 to 4 fold enrichment in the top 20 terms with FDR adjusted p of 10^-20 to 10^-40
+  notes: Immunity and cytotoxicity terms; GSEA returned 147 significantly enriched gene sets in this subtype and none in GU. The same pattern held for the top 1 percent of genes and under the MIBC consensus classification, though with weaker p values.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3D
+    quote: '3C), whereas the Ba/Sq subtype showed strong enrichment (top 20 terms: ~2-4-fold enrichment and FDR-adjusted p = 10−20-10−40) for immunity- and cytotoxicity-related processes (Fig.'
+- claim_id: PMC13332042.c07
+  subject:
+    kind: protein
+    id: ENSG00000105374
+    label: NKG7
+  predicate: component_of
+  object:
+    kind: other
+    label: T and NK cell interactome of Ba/Sq response genes
+    description: the STRING protein interaction network built from the 1 percent of genes with the lowest meta rank-score in the basal squamous subtype
+  direction: present
+  context_id: ctx_mibc
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13332042.e03
+  notes: The network also carried CD3E, CD8A, IFNG, PRF1, GZMH, CD247, CTLA4 and IDO1. It was less dense than the proliferation network of the Uro subtype, and the genes associated with non-response formed no coherent network in any subtype.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3F
+    quote: An interactome related to T/NK-cell immunity was also seen for response-associated genes in the Ba/Sq subtype (Fig.
+- claim_id: PMC13332042.c08
+  subject:
+    kind: gene_set
+    label: response-associated genes in the Uro subtype
+    defined_as: genes ranked by meta rank-score for association with pathologic complete response within the urothelial-like subtype
+  predicate: associated_with
+  object:
+    kind: measured_outcome
+    label: pathologic complete response to neoadjuvant chemotherapy
+  direction: not_stated
+  context_id: ctx_mibc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: permuted response labels
+      description: 100 permutations of the meta rank-score with response labels randomly reassigned
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13332042.e04
+  magnitude: more than 200 genes exceeded the 95th percentile of the permuted null, against 150 in the full cohort and about 40 in the Ba/Sq subtype
+  notes: Resampling test. No cohort showed any excess in the non-response direction, which is why the authors treat resistance as pleiotropic.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4D
+    quote: Subtype-specific analyses revealed that in the Uro subtype, more than 200 genes were more strongly associated with NAC response than expected by chance (Fig.
+- claim_id: PMC13332042.c09
+  subject:
+    kind: gene_set
+    label: response-associated genes in the GU subtype
+    defined_as: genes ranked by meta rank-score for association with pathologic complete response within the genomically unstable subtype
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: pathologic complete response to neoadjuvant chemotherapy
+  direction: 'null'
+  context_id: ctx_mibc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: permuted response labels
+      description: 100 permutations of the meta rank-score with response labels randomly reassigned
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13332042.e04
+  notes: Even the lowest-scoring genes stayed within the null distribution, and the gene ontology and GSEA analyses likewise found nothing in this subtype. The authors conclude few if any genes predict response in GU tumours.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4F
+    quote: In contrast, the GU subtype showed no significant deviations from the null distribution, even among the genes with the lowest score (Fig.
+- claim_id: PMC13332042.c10
+  subject:
+    kind: protein
+    id: ENSG00000134057
+    label: CCNB1
+  predicate: differs_between
+  object:
+    kind: other
+    label: Uro tumours with complete pathologic response
+    description: urothelial-like subtype tumours whose cystectomy specimen showed ypT0N0 after neoadjuvant chemotherapy
+  direction: increase
+  context_id: ctx_mibc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: Uro tumours with residual disease
+      description: urothelial-like subtype tumours with residual disease at cystectomy after neoadjuvant chemotherapy
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13332042.e05
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  notes: Density of CCNB1-positive cancer cells on the Lund tissue microarray, scored only in the intended subtype and absent in non-Uro tumours. Independent of chemotherapy regimen, and no association in the cystectomy-only cohort.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5B
+    quote: The density of CCNB1-positive cancer cells was associated with NAC response in the Uro subtype only (p ≤ 0.0001) (Fig.
+- claim_id: PMC13332042.c11
+  subject:
+    kind: protein
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: other
+    label: Ba/Sq tumours with complete pathologic response
+    description: basal/squamous subtype tumours whose cystectomy specimen showed ypT0N0 after neoadjuvant chemotherapy
+  direction: increase
+  context_id: ctx_mibc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: Ba/Sq tumours with residual disease
+      description: basal/squamous subtype tumours with residual disease at cystectomy after neoadjuvant chemotherapy
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13332042.e05
+  reported_stats:
+    p_value: 0.003
+  notes: Density of NKG7-positive immune cells, not tumour cells, on the Lund tissue microarray; the authors flag that the Ba/Sq subtype had few responders. No association in the cystectomy-only cohort. The supplementary ROC analysis in the same training data gave an AUC of 0.944, which is not an independent validation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5D
+    quote: Finally, despite few responders in the Ba/Sq subtype, the density of NKG7-positive immune cells was significantly associated with NAC response in this subset (p = 0.003) (Fig.
+- claim_id: PMC13332042.c12
+  subject:
+    kind: protein
+    id: ENSG00000196352
+    label: CD55
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: GU tumours with residual disease
+    description: genomically unstable subtype tumours with residual disease at cystectomy after neoadjuvant chemotherapy
+  direction: 'null'
+  context_id: ctx_mibc
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: GU tumours with complete pathologic response
+      description: genomically unstable subtype tumours with ypT0N0 at cystectomy
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13332042.e05
+  notes: CD55 stained both cancer and non-cancer cells and trended toward non-response without reaching significance, with no effect in other subtypes. In the cystectomy-only cohort a moderate association appeared in non-GU tumours and in the opposite direction. ALDH1A1 showed no association in any subtype or compartment.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5C
+    quote: CD55, which was expressed in both cancer and non-cancer cells, showed a non-significant trend toward non-response in the GU subtype, with no effect in the other subtypes (Fig.

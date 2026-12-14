@@ -1,0 +1,111 @@
+schema_version: '0.4'
+paper_id: PMC13769550
+models: []
+contexts:
+- context_id: ctx_exo
+  taxon: NCBITaxon:10090
+  anatomy: []
+  cell_type: []
+  model_system: animal_cell_line
+  cell_line:
+    kind: cell_line
+    label: 4T1
+    id: CVCL_0125
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_spleno
+  taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002106
+    label: spleen
+  cell_type: []
+  model_system: animal_primary_ex_vivo
+  strain_or_population: BALB/c
+  sex: not_reported
+  age_or_stage: 6-8 weeks old
+  disease_state: null
+experiments:
+- experiment_id: PMC13769550.e01
+  locator: Fig. 1
+  assay: UNRESOLVED:electron microscopy, western blot and flow cytometry of isolated vesicles
+  design: controlled_laboratory_experiment
+  context_id: ctx_exo
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13769550.e02
+  locator: Fig. 2
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_spleno
+  reported_n: 3
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: 4T1-derived exosomes
+      description: exosomes isolated from serum-free conditioned medium of the 4T1 murine breast cancer line, called Texosomes by the authors
+    dose:
+      value: 50
+      unit: ug/mL
+    time:
+      value: 24
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13769550.e03
+  locator: Fig. 3
+  assay: UNRESOLVED:CFSE dye dilution proliferation assay by flow cytometry
+  design: controlled_laboratory_experiment
+  context_id: ctx_spleno
+  reported_n: 3
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: 4T1-derived exosomes
+      description: exosomes isolated from serum-free conditioned medium of the 4T1 murine breast cancer line, called Texosomes by the authors
+    dose:
+      value: 50
+      unit: ug/mL
+    time:
+      value: 72
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13769550.e04
+  locator: Fig. 4
+  assay: UNRESOLVED:quantitative reverse transcription PCR
+  design: controlled_laboratory_experiment
+  context_id: ctx_spleno
+  reported_n: 3
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: 4T1-derived exosomes
+      description: exosomes isolated from serum-free conditioned medium of the 4T1 murine breast cancer line, called Texosomes by the authors
+    dose:
+      value: 50
+      unit: ug/mL
+    time:
+      value: 48
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

@@ -130,8 +130,8 @@ def data_evidence(paper_dir: Path, real_ids: set[str]) -> dict[str, list[dict[st
                     "file": src["supplement_filename"] or src["archive_member"] or src["accession"],
                     "sheet": src["sheet"],
                     "cell_range": src["cell_range"],
-                    "columns": {k: cols[k] for k in ("feature", "effect_value", "p_value", "p_adjust")},
-                    "row": {k: ce[k] for k in ("source_row_index", "feature_label", "effect_value", "p_value", "p_adjust")},
+                    "columns": {k: cols.get(k) for k in ("feature", "effect_value", "z_score", "stat_value", "p_value", "p_adjust") if k in cols or k in ("feature", "effect_value", "p_value", "p_adjust")},
+                    "row": {k: ce.get(k) for k in ("source_row_index", "feature_label", "effect_value", "z_score", "stat_value", "p_value", "p_adjust") if k in ce or k in ("source_row_index", "feature_label", "effect_value", "p_value", "p_adjust")},
                 })
     except (KeyError, TypeError, AttributeError) as exc:
         raise ReviewError(f"{path}: malformed tables ({type(exc).__name__}: {exc})") from exc

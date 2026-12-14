@@ -1921,6 +1921,7 @@ claims:
       entity:
         kind: chemical
         label: Hydrogen peroxide
+        id: CHEBI:16240
 - claim_id: Z26.c060
   subject:
     action: overexpression
@@ -1960,6 +1961,7 @@ claims:
       entity:
         kind: chemical
         label: Hydrogen peroxide
+        id: CHEBI:16240
 - claim_id: Z26.c061
   subject:
     action: overexpression
@@ -2002,6 +2004,7 @@ claims:
       entity:
         kind: chemical
         label: Hydrogen peroxide
+        id: CHEBI:16240
 - claim_id: Z26.c062
   subject:
     action: overexpression
@@ -2044,6 +2047,7 @@ claims:
       entity:
         kind: chemical
         label: Hydrogen peroxide
+        id: CHEBI:16240
 - claim_id: Z26.c063
   subject:
     action: overexpression

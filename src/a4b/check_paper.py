@@ -30,6 +30,9 @@ from a4b.verification import _SAFE_PAPER_ID_RE, remove_claim_verifications
 NEWEST = VERSIONS[-1]
 ENTRY_FILE_NAMES = tuple(f"{name}.yaml" for name in ENTRY_FILES)
 REVIEW_FILE_NAME_RE = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?\.yaml")
+SAMPLE_SHEET_AUDIT_FILE_NAME_RE = re.compile(
+    r"[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?(?:\.[A-Za-z0-9][A-Za-z0-9_-]{0,127})?\.yaml"
+)
 ENTRY_FILES_TEXT = ", ".join(ENTRY_FILE_NAMES[:-1]) + " and " + ENTRY_FILE_NAMES[-1]
 
 
@@ -92,8 +95,9 @@ def _reproductions_problems(folder: Path, repro_dir: Path) -> list[str]:
 
 
 def _login_yaml_dir_problems(subdir: Path, label: str) -> list[str]:
-    """Validate optional `reviews/` or `confirmations/` subfolder: regular `<lowercase login>.yaml` files only."""
+    """Validate optional `reviews/`, `confirmations/`, `blind_passes/`, or `sample_sheet_audits/` subfolder: regular `<lowercase login>.yaml` files only."""
     problems: list[str] = []
+    name_re = SAMPLE_SHEET_AUDIT_FILE_NAME_RE if label == "sample_sheet_audits" else REVIEW_FILE_NAME_RE
     children = sorted(os.listdir(subdir))
     for child_name in children:
         cmode = os.lstat(subdir / child_name).st_mode
@@ -103,13 +107,13 @@ def _login_yaml_dir_problems(subdir: Path, label: str) -> list[str]:
             problems.append(f"{label}/{child_name}: is a folder, not a regular .yaml file")
         elif not stat.S_ISREG(cmode):
             problems.append(f"{label}/{child_name}: is not a regular .yaml file")
-        elif not REVIEW_FILE_NAME_RE.fullmatch(child_name):
+        elif not name_re.fullmatch(child_name):
             problems.append(f"{label}/{child_name}: must be a plain <lowercase login>.yaml file")
     return problems
 
 
 def _extra_entries(folder: Path) -> list[str]:
-    """One refusal for each file, folder or link in an entry folder that is not an entry file, Stage-1 data artifact, review, or confirmation."""
+    """One refusal for each file, folder or link in an entry folder that is not an entry file, Stage-1 data artifact, review, confirmation, blind pass, or sample-sheet audit."""
     problems = []
     for name in sorted(os.listdir(folder)):
         if name in ENTRY_FILE_NAMES:
@@ -120,7 +124,7 @@ def _extra_entries(folder: Path) -> list[str]:
         if name == "reproductions" and not stat.S_ISLNK(mode) and stat.S_ISDIR(mode):
             problems.extend(_reproductions_problems(folder, folder / name))
             continue
-        if name in ("reviews", "confirmations") and not stat.S_ISLNK(mode) and stat.S_ISDIR(mode):
+        if name in ("reviews", "confirmations", "blind_passes", "sample_sheet_audits") and not stat.S_ISLNK(mode) and stat.S_ISDIR(mode):
             problems.extend(_login_yaml_dir_problems(folder / name, name))
             continue
         kind = "a symbolic link" if stat.S_ISLNK(mode) else "a folder" if stat.S_ISDIR(mode) else "a file"
@@ -222,6 +226,13 @@ def _v02_preflight(folder: Path, paper: dict[str, Any]) -> tuple[list[str], bool
         if not dres.get("passed"):
             data_errs = [f"data: {err}" for err in (dres.get("errors") or [])] or ["data: data.yaml failed check-data"]
             return data_errs, False
+    audits_dir = folder / "sample_sheet_audits"
+    if audits_dir.exists() or audits_dir.is_symlink():
+        from a4b.sample_sheet_audit import validate_paper_sample_sheet_audits
+
+        audit_errs = validate_paper_sample_sheet_audits(folder)
+        if audit_errs:
+            return [f"sample_sheet_audit: {err}" for err in audit_errs], False
     return [], False
 
 

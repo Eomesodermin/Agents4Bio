@@ -143,6 +143,7 @@ claims:
   object:
     kind: cellular_component
     label: membrane
+    id: GO:0016020
   direction: present
   context_id: c_am_root
   claim_type: qualitative_result
@@ -350,6 +351,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: c_tobacco_leaf
   claim_type: qualitative_result
@@ -373,6 +375,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: c_tobacco_leaf
   claim_type: qualitative_result
@@ -1198,6 +1201,7 @@ claims:
   object:
     kind: cellular_component
     label: plasma membrane
+    id: GO:0005886
   direction: present
   context_id: c_tobacco_leaf
   claim_type: qualitative_result
@@ -1700,6 +1704,7 @@ claims:
   object:
     kind: pathway_or_process
     label: fatty acid metabolism
+    id: R-HSA-8978868
   direction: increase
   context_id: c_am_root
   claim_type: qualitative_result
@@ -3663,6 +3668,7 @@ claims:
   object:
     kind: cellular_component
     label: nucleus
+    id: GO:0005634
   direction: present
   context_id: c_tobacco_leaf
   claim_type: qualitative_result

@@ -59,9 +59,9 @@ claims:
     quote: As previously observed in bulk RNA-seq data23, the transcriptomes of self and nonself KIR+ NK cells were highly similar even at the single-cell level and thus merged for subsequent analysis (Fig.
 - claim_id: PMC11291284.c03
   subject:
-    kind: other
+    kind: measured_outcome
+    id: EFO:0007037
     label: cytomegalovirus seropositivity
-    description: serological evidence of past cytomegalovirus infection in the blood donors
   predicate: associated_with
   object:
     kind: measured_outcome

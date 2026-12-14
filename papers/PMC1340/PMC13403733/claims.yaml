@@ -8280,6 +8280,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight gain
+    id: EFO:0004566
     unit: g
   direction: decrease
   context_id: c.mash_animal
@@ -8317,6 +8318,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight gain
+    id: EFO:0004566
     unit: g
   direction: 'null'
   context_id: c.mash_animal

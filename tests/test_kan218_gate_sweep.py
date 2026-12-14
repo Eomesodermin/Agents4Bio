@@ -167,7 +167,9 @@ def test_sweep_and_gate_workflow_security_invariants() -> None:
     raw_sweep = SWEEP_YML.read_text(encoding="utf-8")
     wf_sweep = yaml.safe_load(raw_sweep)
     assert wf_sweep["permissions"] == {}
-    assert "secrets." not in raw_sweep
+    assert set(re.findall(r"secrets\.\w+", raw_sweep)) == {"secrets.A4B_READ_APP_PRIVATE_KEY"}
+    assert "A4B_APP_PRIVATE_KEY" not in raw_sweep
+    assert "A4B_APP_ID" not in raw_sweep
     triggers = wf_sweep.get("on") or wf_sweep.get(True)
     assert set(triggers) == {"schedule", "workflow_dispatch"}
     job = wf_sweep["jobs"]["sweep"]
@@ -484,26 +486,25 @@ def test_24h_window_expiry_allows_retry_next_day() -> None:
 
 def test_starvation_oldest_first_and_idle_vs_active_dispatch_limit() -> None:
     prs = [
-        _pr(1, SHA_1, user={"id": 1, "login": "a"}, updated_at=NOW - timedelta(hours=10)),
-        _pr(2, SHA_1, user={"id": 2, "login": "b"}, updated_at=NOW - timedelta(hours=5)),
-        _pr(3, SHA_1, user={"id": 3, "login": "c"}, updated_at=NOW - timedelta(hours=1)),
+        _pr(i, SHA_1, user={"id": i, "login": f"u{i}"}, updated_at=NOW - timedelta(hours=10 - i))
+        for i in range(1, 10)
     ]
-    # Idle (no active gate runs) -> dispatches 2 oldest PRs
+    # Idle (no active gate runs) -> dispatches 8 oldest PRs
     api_idle = FakeSweepAPI(prs=prs, active_runs=[])
     out_idle = sweep.run_sweep(api_idle, now=NOW)
-    assert out_idle["effective_max_dispatches"] == 2
-    assert [d["pr_number"] for d in out_idle["dispatched"]] == [1, 2]
+    assert out_idle["effective_max_dispatches"] == 8
+    assert [d["pr_number"] for d in out_idle["dispatched"]] == list(range(1, 9))
     assert out_idle["dispatch_capped"] is True
-    assert out_idle["skipped"] == [{"pr_number": 3, "reason": "dispatch cap reached"}]
+    assert out_idle["skipped"] == [{"pr_number": 9, "reason": "dispatch cap reached"}]
 
-    # Active gate run on unrelated PR #99 -> dispatches 1 oldest PR
+    # Active gate run on unrelated PR #99 -> dispatches 4 oldest PRs
     api_busy = FakeSweepAPI(
         prs=prs,
         active_runs=[_run(99, SHA_2, event="pull_request_target", status="in_progress", conclusion=None)],
     )
     out_busy = sweep.run_sweep(api_busy, now=NOW)
-    assert out_busy["effective_max_dispatches"] == 1
-    assert [d["pr_number"] for d in out_busy["dispatched"]] == [1]
+    assert out_busy["effective_max_dispatches"] == 4
+    assert [d["pr_number"] for d in out_busy["dispatched"]] == [1, 2, 3, 4]
     assert out_busy["dispatch_capped"] is True
 
 
@@ -648,17 +649,21 @@ def test_fairness_ordering_defeats_comment_and_edit_starvation_probe01() -> None
         },
     )
 
-    # Case A (idle, 2 slots): attacker has 2 PRs (#101, #102) listed BEFORE victim (#103, newest updated_at).
-    # Per-author 1-slot limit guarantees attacker gets at most 1 slot and victim gets the 2nd slot on sweep 1.
+    # Case A (idle, 8 slots): attacker has 5 PRs (#101..#105) listed BEFORE victim (#106, newest updated_at).
+    # Pass 1 gives attacker 1 slot and victim the 2nd slot on sweep 1; Pass 2 gives attacker 3 more up to cap 4.
     prs_idle = [
-        _pr(101, SHA_1, "Paper: PMC1234561\nv1\n", updated_at=NOW - timedelta(hours=5), user=attacker),
-        _pr(102, SHA_1, "Paper: PMC1234562\nv1\n", updated_at=NOW - timedelta(hours=4), user=attacker),
-        _pr(103, SHA_1, victim_body, updated_at=NOW, user=victim),
-    ]
-    api_idle = FakeSweepAPI(prs=prs_idle, comments_by_pr={103: [_sticky_comment(victim_sticky)]})
+        _pr(100 + i, SHA_1, f"Paper: PMC123456{i}\nv1\n", updated_at=NOW - timedelta(hours=6 - i), user=attacker)
+        for i in range(1, 6)
+    ] + [_pr(106, SHA_1, victim_body, updated_at=NOW, user=victim)]
+    api_idle = FakeSweepAPI(prs=prs_idle, comments_by_pr={106: [_sticky_comment(victim_sticky)]})
     out_idle = sweep.run_sweep(api_idle, now=NOW)
-    assert [d["pr_number"] for d in out_idle["dispatched"]] == [101, 103]
-    assert any(s == {"pr_number": 102, "reason": "author already dispatched this sweep"} for s in out_idle["skipped"])
+    assert [d["pr_number"] for d in out_idle["dispatched"]] == [101, 106, 102, 103, 104]
+    assert out_idle["skipped"] == [{"pr_number": 105, "reason": "author already dispatched this sweep"}]
+
+    api_two = FakeSweepAPI(prs=prs_idle, comments_by_pr={106: [_sticky_comment(victim_sticky)]})
+    out_two = sweep.run_sweep(api_two, max_dispatches=2, now=NOW)
+    assert [d["pr_number"] for d in out_two["dispatched"]] == [101, 106]
+    assert any(s == {"pr_number": 102, "reason": "author already dispatched this sweep"} for s in out_two["skipped"])
 
     # Case B (busy, 1 slot per sweep): attacker keeps editing descriptions on #101/#102 and commenting on #103
     # before every sweep; author-first ordering sends victim #103 right after the attacker's first dispatch.
@@ -694,7 +699,7 @@ def test_fairness_ordering_defeats_comment_and_edit_starvation_probe01() -> None
         _pr(203, SHA_1, user={"login": "bob-bio"}),
     ]
     api_login = FakeSweepAPI(prs=prs_login)
-    out_login = sweep.run_sweep(api_login, now=NOW)
+    out_login = sweep.run_sweep(api_login, max_dispatches=2, now=NOW)
     assert [d["pr_number"] for d in out_login["dispatched"]] == [201, 203]
     assert any(s == {"pr_number": 202, "reason": "author already dispatched this sweep"} for s in out_login["skipped"])
 
@@ -819,7 +824,7 @@ def test_ordering_uses_run_title_author_so_closed_prs_still_count() -> None:
         dispatch_runs=runs,
     )
     out = sweep.run_sweep(api, now=NOW)
-    assert [d["pr_number"] for d in out["dispatched"]] == [100, 50]
+    assert [d["pr_number"] for d in out["dispatched"]] == [100, 50, 51]
 
 
 def test_ordering_counts_cancelled_and_running_dispatches() -> None:
