@@ -1,0 +1,172 @@
+schema_version: "0.4"
+paper_id: PMC12954936
+models: []
+contexts:
+- context_id: ctx_discovery
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  strain_or_population: discovery cohort of surgical ICU patients with sepsis or posttraumatic SIRS and presurgical controls
+  sex: mixed
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_validation
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  strain_or_population: independent validation cohort of surgical ICU patients with sepsis or posttraumatic SIRS
+  sex: mixed
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_flow
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  strain_or_population: third ICU cohort with sepsis or SIRS plus healthy donors, whole blood
+  sex: mixed
+  age_or_stage: adult
+  disease_state: null
+experiments:
+- experiment_id: PMC12954936.e01
+  locator: Fig. 1
+  assay: UNRESOLVED:gene set enrichment analysis of microarray expression over KEGG pathways
+  design: in_silico_reanalysis
+  context_id: ctx_discovery
+  reported_n: 45
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE123730
+  datasets:
+  - dataset_id: GSE123730
+    repository: GEO
+    use: reused
+    described_as: NK cell microarray dataset of the discovery cohort with 24,733 probes
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC12954936.e02
+  locator: Fig. 2A, Fig. 2B
+  assay: UNRESOLVED:gene set enrichment analysis of microarray expression over Gene Ontology terms
+  design: in_silico_reanalysis
+  context_id: ctx_discovery
+  reported_n: 45
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE123730
+  datasets:
+  - dataset_id: GSE123730
+    repository: GEO
+    use: reused
+    described_as: NK cell microarray dataset of the discovery cohort
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC12954936.e03
+  locator: Fig. 3A, Fig. 3B, Fig. 3C, Fig. 3D
+  assay: UNRESOLVED:microarray differential expression analysis with limma
+  design: cross_sectional
+  context_id: ctx_discovery
+  reported_n: 45
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE123730
+  datasets:
+  - dataset_id: GSE123730
+    repository: GEO
+    use: reused
+    described_as: NK cell microarray dataset of the discovery cohort
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC12954936.e04
+  locator: Fig. 4A
+  assay: UNRESOLVED:hierarchical clustering of a 37-gene microarray signature
+  design: cross_sectional
+  context_id: ctx_discovery
+  reported_n: 45
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: 10.11588/DATA/IMEOVD
+- experiment_id: PMC12954936.e05
+  locator: Fig. 4B
+  assay: UNRESOLVED:QuantiGene Plex branched DNA signal amplification assay
+  design: cross_sectional
+  context_id: ctx_validation
+  reported_n: 33
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: 10.11588/DATA/IMEOVD
+- experiment_id: PMC12954936.e06
+  locator: Fig. 4C, Fig. 4D
+  assay: UNRESOLVED:Spearman correlation of signature gene levels with clinical scores
+  design: cross_sectional
+  context_id: ctx_validation
+  reported_n: 33
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: 10.11588/DATA/IMEOVD
+- experiment_id: PMC12954936.e07
+  locator: Fig. 5A, Fig. 5B
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx_flow
+  reported_n: 40
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: IL-15 alone or IL-15 with IL-18
+      description: whole blood stimulated for 15 minutes with interleukin 15 alone or together with interleukin 18 before phospho-specific flow cytometry
+    time:
+      value: 15
+      unit: minutes
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: 10.11588/DATA/IMEOVD
+- experiment_id: PMC12954936.e08
+  locator: Fig. 5C
+  assay: UNRESOLVED:Spearman correlation of NK cell phosphoprotein levels with SOFA score
+  design: cross_sectional
+  context_id: ctx_flow
+  reported_n: 30
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: 10.11588/DATA/IMEOVD
+- experiment_id: PMC12954936.e09
+  locator: Fig. 5D, Fig. 5E
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx_flow
+  reported_n: 61
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: 10.11588/DATA/IMEOVD
