@@ -1,0 +1,549 @@
+schema_version: '0.4'
+paper_id: PMC13535524
+models: []
+contexts:
+- context_id: ctx1
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    label: blood
+    id: UBERON:0000178
+  cell_type:
+  - kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  strain_or_population: healthy blood donors
+  disease_state: healthy
+- context_id: ctx2
+  taxon: NCBITaxon:9606
+  host_taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    label: blood
+    id: UBERON:0000178
+  cell_type:
+  - kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 6-12 weeks old at study start
+  strain_or_population: NSG mice engrafted with amplified human NK cells
+  disease_state: null
+- context_id: ctx3
+  taxon: NCBITaxon:9606
+  host_taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    label: blood
+    id: UBERON:0000178
+  - kind: anatomy
+    label: spleen
+    id: UBERON:0002106
+  cell_type:
+  - kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 6-12 weeks old at study start
+  strain_or_population: NSG-IL-15 Tg mice engrafted with amplified human NK cells
+  disease_state: null
+- context_id: ctx4
+  taxon: NCBITaxon:9606
+  host_taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    label: blood
+    id: UBERON:0000178
+  - kind: anatomy
+    label: spleen
+    id: UBERON:0002106
+  cell_type:
+  - kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 6-12 weeks old at study start
+  strain_or_population: NOG-IL-15 Tg mice engrafted with amplified human NK cells
+  disease_state: null
+- context_id: ctx5
+  taxon: NCBITaxon:9606
+  host_taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    label: blood
+    id: UBERON:0000178
+  - kind: anatomy
+    label: spleen
+    id: UBERON:0002106
+  cell_type:
+  - kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 6-12 weeks old at study start
+  strain_or_population: FcgammaR-KO NOG-IL-15 Tg mice engrafted with amplified human NK cells
+  disease_state: null
+- context_id: ctx6
+  taxon: NCBITaxon:9606
+  host_taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    label: blood
+    id: UBERON:0000178
+  cell_type:
+  - kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 6-12 weeks old at study start
+  strain_or_population: NSG-IL-15 Tg mice bearing disseminated Daudi B-cell lymphoma
+  cell_line:
+    label: Daudi
+    kind: cell_line
+  disease_state:
+    kind: disease
+    label: Burkitt lymphoma
+    id: MONDO:0007243
+- context_id: ctx7
+  taxon: NCBITaxon:9606
+  host_taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    label: blood
+    id: UBERON:0000178
+  cell_type:
+  - kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 6-12 weeks old at study start
+  strain_or_population: NOG-IL-15 Tg mice bearing disseminated Daudi B-cell lymphoma
+  cell_line:
+    label: Daudi
+    kind: cell_line
+  disease_state:
+    kind: disease
+    label: Burkitt lymphoma
+    id: MONDO:0007243
+- context_id: ctx8
+  taxon: NCBITaxon:9606
+  host_taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    label: blood
+    id: UBERON:0000178
+  cell_type:
+  - kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 6-12 weeks old at study start
+  strain_or_population: FcgammaR-KO NOG-IL-15 Tg mice bearing disseminated Daudi B-cell lymphoma
+  cell_line:
+    label: Daudi
+    kind: cell_line
+  disease_state:
+    kind: disease
+    label: Burkitt lymphoma
+    id: MONDO:0007243
+- context_id: ctx9
+  taxon: NCBITaxon:9606
+  host_taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    label: blood
+    id: UBERON:0000178
+  cell_type:
+  - kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 6-12 weeks old at study start
+  strain_or_population: NOG-IL-15 Tg mice bearing disseminated MM.1R multiple myeloma
+  cell_line:
+    label: MM.1R
+    kind: cell_line
+  disease_state:
+    kind: disease
+    label: plasma cell myeloma
+    id: MONDO:0009693
+- context_id: ctx10
+  taxon: NCBITaxon:9606
+  host_taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    label: blood
+    id: UBERON:0000178
+  cell_type:
+  - kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: 6-12 weeks old at study start
+  strain_or_population: FcgammaR-KO NOG-IL-15 Tg mice bearing disseminated MM.1R multiple myeloma
+  cell_line:
+    label: MM.1R
+    kind: cell_line
+  disease_state:
+    kind: disease
+    label: plasma cell myeloma
+    id: MONDO:0009693
+experiments:
+- experiment_id: e01
+  locator: Figures 1B-D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx1
+  reported_n: 2
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: 14-day in vitro NK amplification
+      description: coculture of purified blood NK cells with irradiated K562-CD137L-CD86 feeder cells in medium supplemented with human IL-15 and IL-21 for 14 days
+    time:
+      value: 14
+      unit: days
+    delivery:
+      mode: in_culture
+- experiment_id: e02
+  locator: Figure 2A
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx3
+  reported_n: 3
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e03
+  locator: Figure 2B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx4
+  reported_n: 3-6 per group
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e04
+  locator: Figure 2C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx4
+  reported_n: 6
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: other
+    entity:
+      kind: exposure
+      label: whole-body X-ray irradiation
+    dose:
+      value: 1.5
+      unit: Gy
+    delivery:
+      mode: systemic
+- experiment_id: e05
+  locator: Figure 2C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx3
+  reported_n: 3
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: other
+    entity:
+      kind: exposure
+      label: whole-body X-ray irradiation
+    dose:
+      value: 1.5
+      unit: Gy
+    delivery:
+      mode: systemic
+- experiment_id: e06
+  locator: Figure 2D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx4
+  reported_n: 12
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e07
+  locator: Figure 2F
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx4
+  reported_n: pooled from 3 independent experiments and NK donors
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e08
+  locator: Figure 3B
+  assay: OBI:0000699
+  design: controlled_laboratory_experiment
+  context_id: ctx6
+  reported_n: 8
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-CD20 monoclonal antibody
+      description: rituximab biosimilar given intraperitoneally at 10 mg/kg every 3 days, alone or with adoptively transferred human NK cells
+    dose:
+      value: 10
+      unit: mg/kg
+    delivery:
+      mode: systemic
+- experiment_id: e09
+  locator: Figure 3C
+  assay: OBI:0000699
+  design: controlled_laboratory_experiment
+  context_id: ctx7
+  reported_n: 8
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-CD20 monoclonal antibody
+      description: rituximab biosimilar given intraperitoneally at 10 mg/kg every 3 days, alone or with adoptively transferred human NK cells
+    dose:
+      value: 10
+      unit: mg/kg
+    delivery:
+      mode: systemic
+- experiment_id: e10
+  locator: Figure 4C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx1
+  reported_n: 1
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: cytokine-free resting of amplified NK cells
+      description: amplified human NK cells washed and cultured without cytokines for the final 2-4 days before adoptive transfer
+    time:
+      min: 2
+      max: 4
+      unit: days
+    delivery:
+      mode: in_culture
+- experiment_id: e11
+  locator: Figures 4D, E
+  assay: UNRESOLVED:body weight monitoring and plasma IFN-gamma measurement
+  design: controlled_laboratory_experiment
+  context_id: ctx4
+  reported_n: 4
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: cytokine-free resting of amplified NK cells
+      description: amplified human NK cells washed and cultured without cytokines for the final 2-4 days before adoptive transfer
+    time:
+      min: 2
+      max: 4
+      unit: days
+    delivery:
+      mode: in_culture
+- experiment_id: e12
+  locator: Figures 4F, G
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx4
+  reported_n: 4
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: cytokine-free resting of amplified NK cells
+      description: amplified human NK cells washed and cultured without cytokines for the final 2-4 days before adoptive transfer
+    time:
+      min: 2
+      max: 4
+      unit: days
+    delivery:
+      mode: in_culture
+- experiment_id: e13
+  locator: Figure 4H
+  assay: OBI:0000699
+  design: controlled_laboratory_experiment
+  context_id: ctx7
+  reported_n: 9
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: cytokine-free resting of amplified NK cells
+      description: amplified human NK cells rested for 2 days before transfer into Daudi-bearing mice treated with anti-CD20 antibody
+    time:
+      value: 2
+      unit: days
+    delivery:
+      mode: in_culture
+- experiment_id: e14
+  locator: Figure 5B
+  assay: OBI:0000699
+  design: controlled_laboratory_experiment
+  context_id: ctx9
+  reported_n: 9
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: SAR446523
+      description: IgG1-based ADCC-enhanced antibody with an engineered Fc domain targeting GPRC5D, dosed intraperitoneally every 3 days
+    dose:
+      min: 0.25
+      max: 10
+      unit: mg/kg
+    delivery:
+      mode: systemic
+- experiment_id: e15
+  locator: Figure 5D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx4
+  reported_n: 3
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: SAR444245
+      description: non-alpha engineered human IL-2, given twice at 6 mg/kg
+    dose:
+      value: 6
+      unit: mg/kg
+    delivery:
+      mode: systemic
+- experiment_id: e16
+  locator: Figure 6A
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx5
+  reported_n: 4
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e17
+  locator: Figure 6B
+  assay: OBI:0000699
+  design: controlled_laboratory_experiment
+  context_id: ctx7
+  reported_n: 9
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-CD20 monoclonal antibody
+      description: rituximab biosimilar given intraperitoneally at 10 mg/kg every 3 days, alone or with adoptively transferred human NK cells
+    dose:
+      value: 10
+      unit: mg/kg
+    delivery:
+      mode: systemic
+- experiment_id: e18
+  locator: Figure 6C
+  assay: OBI:0000699
+  design: controlled_laboratory_experiment
+  context_id: ctx8
+  reported_n: 9
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-CD20 monoclonal antibody
+      description: rituximab biosimilar given intraperitoneally at 10 mg/kg every 3 days, alone or with adoptively transferred human NK cells
+    dose:
+      value: 10
+      unit: mg/kg
+    delivery:
+      mode: systemic
+- experiment_id: e19
+  locator: Figure 6D
+  assay: OBI:0000699
+  design: controlled_laboratory_experiment
+  context_id: ctx10
+  reported_n: 10
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-CD38 monoclonal antibody
+      description: daratumumab biosimilar given intraperitoneally at 10 mg/kg every 3 days, alone or with adoptively transferred human NK cells
+    dose:
+      value: 10
+      unit: mg/kg
+    delivery:
+      mode: systemic

@@ -1,0 +1,625 @@
+schema_version: '0.4'
+paper_id: PMC13535524
+claims:
+- claim_id: PMC13535524.c01
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: 14-day in vitro NK amplification
+      description: coculture of purified blood NK cells with irradiated K562-CD137L-CD86 feeder cells in medium supplemented with human IL-15 and IL-21 for 14 days
+  predicate: increases
+  object:
+    kind: protein
+    label: NKp46
+    id: ENSG00000189430
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: asserted_without_test
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: There are higher proportions of cells expressing NKp46, NKp30, NKG2A, NKG2D, CD69, HLA-DR, CD96, CD200R, CD94, TRAIL and TIGIT compared to purified huNK cells, as illustrated in the heatmap (Figure 1C) and in t-SNE plots showing that purified and amplified huNK cells form 2 distinct clusters based on the differential expression of NK markers (Figure 1D).
+  notes: Amplified NK cells also showed higher proportions of cells positive for NKp30, NKG2A, NKG2D, CD69 and other markers than freshly purified NK cells.
+  comparison:
+    type: two_group
+    comparator:
+      label: freshly purified human NK cells before amplification
+- claim_id: PMC13535524.c02
+  subject:
+    kind: measured_outcome
+    label: proportion of human CD45+CD56+ NK cells in blood
+  predicate: differs_between
+  object:
+    kind: other
+    label: NSG-IL-15 Tg mice
+    description: immunodeficient NSG mice transgenic for human IL-15, engrafted with amplified human NK cells
+  direction: increase
+  context_id: ctx3
+  comparison:
+    type: two_group
+    comparator:
+      label: NSG mice without the human IL-15 transgene
+    time:
+      min: 4
+      max: 7
+      unit: days
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: Higher proportions of circulating huNK cells on day 4 and day 7 post engraftment was observed in NSG-huIL-15 Tg mice (10) as compared to NSG mice, highlighting the importance of circulating huIL-15 for huNK cell maintenance in vivo (Figure 2A).
+- claim_id: PMC13535524.c03
+  subject:
+    kind: measured_outcome
+    label: absolute number of human CD45+CD56+ NK cells in blood
+  predicate: differs_between
+  object:
+    kind: other
+    label: NOG-IL-15 Tg mice
+    description: immunodeficient NOG mice transgenic for human IL-15, reported plasma huIL-15 of 100-150 pM
+  direction: increase
+  context_id: ctx4
+  comparison:
+    type: two_group
+    comparator:
+      label: NSG-IL-15 Tg mice
+    time:
+      value: 21
+      unit: days
+  significance: significant
+  reported_stats:
+    stars: 2
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: In both strains, huNK cells were detectable in similar numbers in the spleen but were more persistent and present in greater numbers in circulation in NOG-IL-15 Tg mice vs NSG-IL-15 Tg mice at day 21.
+  notes: Spleen numbers were similar between the two strains; the difference was in circulating NK cells.
+- claim_id: PMC13535524.c04
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: whole-body X-ray irradiation
+    dose:
+      value: 1.5
+      unit: Gy
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: absolute number of human CD45+CD56+ NK cells in blood
+  direction: increase
+  context_id: ctx4
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: While irradiation of mice did not impact the number of circulating huNK cells in NSG-IL-15 Tg mice, higher and sustained numbers of huNK cells were observed in the blood of irradiated NOG-IL-15 Tg mice up to 3 weeks after transfer (Figure 2C).
+  comparison:
+    type: two_group
+    comparator:
+      label: non-irradiated mice
+- claim_id: PMC13535524.c05
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: whole-body X-ray irradiation
+    dose:
+      value: 1.5
+      unit: Gy
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: absolute number of human CD45+CD56+ NK cells in blood
+  direction: 'null'
+  context_id: ctx3
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: While irradiation of mice did not impact the number of circulating huNK cells in NSG-IL-15 Tg mice, higher and sustained numbers of huNK cells were observed in the blood of irradiated NOG-IL-15 Tg mice up to 3 weeks after transfer (Figure 2C).
+  comparison:
+    type: two_group
+    comparator:
+      label: non-irradiated mice
+- claim_id: PMC13535524.c06
+  subject:
+    kind: protein
+    label: CD69
+    id: ENSG00000110848
+    taxon: NCBITaxon:9606
+  predicate: differs_between
+  object:
+    kind: other
+    label: human NK cells recovered after adoptive transfer
+    description: human NK cells in the blood of NOG-IL-15 Tg mice at days 7 to 28 after transfer, compared with the amplified NK cells before transfer
+  direction: decrease
+  context_id: ctx4
+  comparison:
+    type: time_course
+    time:
+      min: 7
+      max: 28
+      unit: days
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2F
+    quote: These cells also maintained expression of a broad range of functional NK markers, including CD16, DNAM-1, NKp30, NKp46, NKG2D and NKG2A, and decreased expression of activation markers CD69 and Tim-3, suggesting that there may be a decrease in the level of activation observed in huNK cells over time in vivo in both huIL-15 Tg mouse strains (Figures 2E, F).
+  reported_stats:
+    read_from_figure: true
+  notes: Heatmap values fall from 86.55% CD69-positive amplified NK cells to 1.63% at day 7 in NOG-IL-15 Tg mice.
+- claim_id: PMC13535524.c07
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      label: amplified human NK cells
+      id: CL:0000623
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: overall survival
+  direction: increase
+  context_id: ctx6
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: anti-CD20 monoclonal antibody
+        description: rituximab biosimilar given intraperitoneally at 10 mg/kg every 3 days
+      dose:
+        value: 10
+        unit: mg/kg
+  comparison:
+    type: survival
+    comparator:
+      label: anti-CD20 mAb alone
+  significance: significant
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  - e09
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 3B, C
+    quote: Nevertheless, the addition of huNK cells significantly improved the antitumor activity of anti-CD20 mAb with an increased OS and ILS (Figures 3B, C; Supplementary Figure 2C) in both huIL-15 Tg mouse strains.
+- claim_id: PMC13535524.c08
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-CD20 monoclonal antibody
+      description: rituximab biosimilar given intraperitoneally at 10 mg/kg every 3 days
+    dose:
+      value: 10
+      unit: mg/kg
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: overall survival
+  direction: increase
+  context_id: ctx6
+  comparison:
+    type: survival
+    comparator:
+      label: isotype control
+  significance: significant
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  - e09
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figures 3B, C
+    quote: Interestingly, anti-CD20 mAb treatment showed robust antitumor activity with an improved overall survival (OS) and increased lifespan (ILS) in all models, even without NK-humanization (Figures 3B, C; Supplementary Figures 2B, C).
+  notes: Authors attribute this NK-independent activity to murine myeloid effector cells expressing murine Fc gamma receptors.
+- claim_id: PMC13535524.c09
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cytokine-free resting of amplified NK cells
+      description: amplified human NK cells washed and cultured without cytokines for the final 2-4 days before adoptive transfer
+  predicate: decreases
+  object:
+    kind: protein
+    label: CD69
+    id: ENSG00000110848
+  direction: decrease
+  context_id: ctx1
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: These “rested” huNK cells displayed decreased expression of CD69, but maintained expression of CD16, NKp46, CD38 and NKG2D, as compared to “non-rested” control amplified huNK cells (Figure 4C).
+  notes: CD16, NKp46, CD38 and NKG2D expression was maintained after resting.
+  comparison:
+    type: two_group
+    comparator:
+      label: control non-rested amplified human NK cells
+- claim_id: PMC13535524.c10
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cytokine-free resting of amplified NK cells
+      description: amplified human NK cells washed and cultured without cytokines for the final 2-4 days before adoptive transfer
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: body weight loss after human NK cell transfer
+  direction: decrease
+  context_id: ctx4
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e11
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: Rested huNK cells transferred into irradiated NOG-IL-15 Tg mice were well-tolerated and did not induce weight loss as opposed to control huNK cells (Figure 4D).
+  comparison:
+    type: two_group
+    comparator:
+      label: control non-rested amplified human NK cells
+- claim_id: PMC13535524.c11
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cytokine-free resting of amplified NK cells
+      description: amplified human NK cells washed and cultured without cytokines for the final 2-4 days before adoptive transfer
+  predicate: decreases
+  object:
+    kind: protein
+    label: IFNG
+    id: ENSG00000111537
+    taxon: NCBITaxon:9606
+  direction: decrease
+  context_id: ctx4
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e11
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4E
+    quote: Control huNK cells secreted elevated levels of plasmatic IFNγ, while hIFNg was not detected in the plasma of mice grafted with rested huNK cells (Figure 4E).
+  notes: Human IFN-gamma was undetectable in plasma of mice given rested NK cells, while control NK cells gave elevated plasma levels.
+  comparison:
+    type: two_group
+    comparator:
+      label: control non-rested amplified human NK cells
+- claim_id: PMC13535524.c12
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cytokine-free resting of amplified NK cells
+      description: amplified human NK cells washed and cultured without cytokines for the final 2-4 days before adoptive transfer
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: overall survival
+  direction: 'null'
+  context_id: ctx7
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: anti-CD20 monoclonal antibody
+        description: rituximab biosimilar given intraperitoneally at 10 mg/kg every 3 days
+      dose:
+        value: 10
+        unit: mg/kg
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e13
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4H
+    quote: Furthermore, the resting process did not impact huNK cell functional ADCC abilities as illustrated in an efficacy study in a B cell lymphoma model (Figure 4H).
+  comparison:
+    type: two_group
+    comparator:
+      label: control non-rested amplified human NK cells
+- claim_id: PMC13535524.c13
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SAR446523
+      description: IgG1-based ADCC-enhanced antibody with an engineered Fc domain targeting GPRC5D, dosed intraperitoneally every 3 days
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: overall survival
+  direction: increase
+  context_id: ctx9
+  comparison:
+    type: dose_response
+    dose:
+      min: 0.25
+      max: 10
+      unit: mg/kg
+  significance: significant
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e14
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5B
+    quote: SAR446523 was active in this model, and we observed dose dependent activity with lower OS for the 0.25 mg/kg and 1 mg/kg doses compared to improved survival with treatment at the higher doses of 5 and 10 mg/kg.
+- claim_id: PMC13535524.c14
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: SAR444245
+      description: non-alpha engineered human IL-2 given twice at 6 mg/kg
+    dose:
+      value: 6
+      unit: mg/kg
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proportion of CD69-positive human NK cells
+  direction: increase
+  context_id: ctx4
+  significance: significant
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e15
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5D
+    quote: However, increased CD69 positive cells were observed after SAR444245 treatment in all tested strains, highlighting that a non-alpha IL-2 can activate NK cells in vivo, even in presence of circulating huIL-15.
+  notes: Increased CD69-positive NK cells were seen in NSG, NSG-IL-15 Tg and NOG-IL-15 Tg mice.
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated mice
+- claim_id: PMC13535524.c15
+  subject:
+    kind: measured_outcome
+    label: absolute number of human CD45+CD56+ NK cells
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: FcgammaR-KO NOG-IL-15 Tg mice
+    description: NOG-IL-15 Tg mice carrying a functional knock-out of murine Fc gamma receptors
+  direction: 'null'
+  context_id: ctx5
+  comparison:
+    type: two_group
+    comparator:
+      label: NOG-IL-15 Tg mice
+    time:
+      min: 7
+      max: 28
+      unit: days
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e16
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: Similar number of huNK cells were detected in blood, spleen, and bone marrow at days 7, 14, 21, 28 after adoptive transfer in irradiated FcγR-KO NOG-IL-15 Tg as compared to NOG-IL-15 Tg mice (Figure 6A).
+- claim_id: PMC13535524.c16
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      label: amplified human NK cells
+      id: CL:0000623
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: increased lifespan (ILS)
+  direction: increase
+  context_id: ctx7
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: anti-CD20 monoclonal antibody
+        description: rituximab biosimilar given intraperitoneally at 10 mg/kg every 3 days
+      dose:
+        value: 10
+        unit: mg/kg
+  comparison:
+    type: survival
+    comparator:
+      label: anti-CD20 mAb alone
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e17
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6B
+    quote: Additive effects of huNK cells to the baseline murine effector cells antitumor activity can be seen for the CD20 Ab with an ILS of 96% without huNK cells and ILS of >180% with huNK cells, in NOG-IL-15 Tg mice (Figure 6B).
+  notes: Reported ILS was 96% with anti-CD20 mAb alone and above 180% when human NK cells were added.
+- claim_id: PMC13535524.c17
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      label: amplified human NK cells
+      id: CL:0000623
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: increased lifespan (ILS)
+  direction: increase
+  context_id: ctx8
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: anti-CD20 monoclonal antibody
+        description: rituximab biosimilar given intraperitoneally at 10 mg/kg every 3 days
+      dose:
+        value: 10
+        unit: mg/kg
+  comparison:
+    type: survival
+    comparator:
+      label: anti-CD20 mAb alone
+  significance: significant
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e18
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6C
+    quote: In FcγR-KO mice, we observed no activity of the anti-CD20 mAb alone (ILS of 25%) as murine cells can no longer be recruited, but an improved ILS of 77% in the presence of huNK cells, illustrating their role as principal effector cells mediating antitumor activity in this model (Figure 6C).
+  notes: In Fc gamma receptor knock-out hosts the antibody alone gave an ILS of 25% and reached 77% with human NK cells.
+- claim_id: PMC13535524.c18
+  subject:
+    action: treatment
+    entity:
+      kind: cell_type
+      label: amplified human NK cells
+      id: CL:0000623
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: increased lifespan (ILS)
+  direction: increase
+  context_id: ctx10
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: anti-CD38 monoclonal antibody
+        description: daratumumab biosimilar given intraperitoneally at 10 mg/kg every 3 days
+      dose:
+        value: 10
+        unit: mg/kg
+  comparison:
+    type: survival
+    comparator:
+      label: anti-CD38 mAb alone
+  significance: significant
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e19
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6D
+    quote: Similarly, in a disseminated multiple myeloma model (MM1.R), we observed that in FcγR-KO NOG huIL-15 Tg mice, anti-CD38 mAb alone showed no activity while a robust antitumor activity is only observed in the presence of huNK cells (ILS 8% vs 110%) (Figure 6D).
+  notes: Reported ILS was 8% for anti-CD38 mAb alone and 110% with human NK cells.
