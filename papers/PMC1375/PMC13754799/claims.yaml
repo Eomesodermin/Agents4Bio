@@ -1,0 +1,346 @@
+schema_version: '0.4'
+paper_id: PMC13754799
+claims:
+- claim_id: PMC13754799.c01
+  subject:
+    kind: protein
+    id: ENSG00000149294
+    label: NCAM1
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival
+    id: EFO:0000638
+    unit: months
+  direction: decrease
+  context_id: ctx_sclc_patients
+  comparison:
+    type: survival
+    adjusted_for:
+    - label: stage
+    - label: smoking history
+    - label: treatment
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13754799.e01
+  reported_stats:
+    ci:
+      low: 1.002
+      high: 1.009
+      level: 95
+  notes: Multivariable Cox regression gave a hazard ratio of 1.005 (95% CI 1.002-1.009); the printed p value reads "P = 004", which is a typographic error, so no p value was entered. Progression-free survival was also shorter in the NCAM1-high group.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 1B
+    quote: 'Multivariable Cox regression analysis further confirmed the adverse effect of NCAM1 in SCLC prognosis after adjusting for stage, smoking history, and treatment (OS: hazard ratios, 1.005, 95% confidence intervals, 1.002-1.009, P = 004).'
+- claim_id: PMC13754799.c02
+  subject:
+    kind: protein
+    id: ENSG00000149294
+    label: NCAM1
+  predicate: positively_associated_with
+  object:
+    kind: protein
+    id: ENSG00000181449
+    label: SOX2
+  direction: increase
+  context_id: ctx_sclc_patients
+  comparison:
+    type: continuous
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13754799.e02
+  notes: CD133 (PROM1) protein was also positively correlated with NCAM1 in the same consecutive sections.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 1F, Fig. 1G
+    quote: Furthermore, the protein levels of NCAM1 were also positively correlated with SOX2 and CD133 expression (Fig.
+- claim_id: PMC13754799.c03
+  subject:
+    kind: protein
+    id: ENSG00000181449
+    label: SOX2
+  predicate: differs_between
+  object:
+    kind: other
+    label: NCAM1-positive SCLC cells
+    description: NCAM1-positive subpopulation of NCI-H446, SHP-77 and SW_1271 cells identified by flow cytometry
+  direction: increase
+  context_id: ctx_sclc_lines
+  comparison:
+    type: two_group
+    comparator:
+      label: NCAM1-negative subpopulation of the same cell lines
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13754799.e03
+  notes: Reciprocally, NCAM1 MFI was higher in SOX2-positive than in SOX2-negative subsets of all lines.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B
+    quote: Additionally, the mean fluorescence intensity (MFI) of SOX2 was markedly elevated in NCAM1+ relative to NCAM1− subpopulations across all tested cell lines (Fig.
+- claim_id: PMC13754799.c04
+  subject:
+    kind: gene
+    id: ENSG00000149294
+    label: NCAM1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proportion of CD24+CD44+ and SOX2+ stem-like SCLC cells
+  direction: increase
+  context_id: ctx_sclc_lines
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13754799.e04
+  notes: NCAM1 silencing lowered, and NCAM1 overexpression raised, the CD24+CD44+ and SOX2+ fractions; ABCG2, SOX2 and CD133 protein and sphere formation moved in the same direction.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 2F, Fig. 2G, Fig. 2H, Fig. 2I
+    quote: Consistently, silencing of tumor-supportive NCAM1 also decreased the proportions of CD24+CD44+ and SOX2+ stem cells of SCLC compared with those of the control group (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: vector control and shNCAM1 control cells
+- claim_id: PMC13754799.c05
+  subject:
+    kind: gene
+    id: ENSG00000149294
+    label: NCAM1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: NK cell lysis of SCLC target cells
+  direction: decrease
+  context_id: ctx_nk_coculture
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13754799.e05
+  notes: NCAM1-silenced targets were lysed faster at every effector-to-target ratio and in live-cell imaging; rescuing NCAM1 in silenced cells reduced tumour cell apoptosis again.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3B, Fig. 3C
+    quote: Cytotoxicity assays and realtime cellular analyses revealed that overexpression of NCAM1 impaired the tumor lysis capacity of NK cells and exhibited higher activity of tumor proliferation (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: vector control target cells
+- claim_id: PMC13754799.c06
+  subject:
+    kind: gene
+    id: ENSG00000149294
+    label: NCAM1
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: granzyme B and perforin content of NKG2D-positive NK cells
+  direction: 'null'
+  context_id: ctx_nk_coculture
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13754799.e06
+  notes: The authors read this as NCAM1 acting on target-cell resistance rather than on the NK cells themselves.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3G, Fig. 3H
+    quote: No significant difference in NK cell cytotoxicity (represented by GZMB and perforin) was observed after co-culturing with NCAM1-silenced and control tumor cells (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: control target cells
+- claim_id: PMC13754799.c07
+  subject:
+    kind: gene
+    id: ENSG00000149294
+    label: NCAM1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CD56-positive NK cell lysis of L1CAM-expressing SW_1271 cells
+  direction: decrease
+  context_id: ctx_nk_coculture
+  conditions:
+  - role: with
+    entity:
+      kind: gene
+      id: ENSG00000198910
+      label: L1CAM
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13754799.e07
+  notes: CD56-negative NK cells lysed the lines irrespective of NCAM1 and L1CAM, which the authors read as a cis-interaction of NCAM1 with L1CAM on the tumour cell.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 4D
+    quote: While compared to SW_1271L1CAM, SW_1271NCAM1/L1CAM cells were resistance to react to CD56+ NK cytotoxicity (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: SW_1271 cells expressing L1CAM alone
+- claim_id: PMC13754799.c08
+  subject:
+    kind: gene
+    id: ENSG00000149294
+    label: NCAM1
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: proportion of conjugates formed between CD56-positive NK cells and tumour cells
+  direction: decrease
+  context_id: ctx_nk_coculture
+  conditions:
+  - role: with
+    entity:
+      kind: gene
+      id: ENSG00000198910
+      label: L1CAM
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13754799.e07
+  notes: Mixing separate NCAM1-expressing and L1CAM-expressing cells did not change adhesion, so the masking acts only on the same cell surface.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 4E, Fig. 4F
+    quote: Flow analyses suggested that SW_1271NCAM1/L1CAM cells formed fewer conjugated cells compared to those of SW_1271L1CAM cells (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: SW_1271 cells expressing L1CAM alone
+- claim_id: PMC13754799.c09
+  subject:
+    kind: protein
+    id: ENSG00000149294
+    label: NCAM1
+  predicate: binds
+  object:
+    kind: protein
+    id: ENSG00000101421
+    label: CHMP4B
+  direction: present
+  context_id: ctx_sclc_lines
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13754799.e08
+  notes: Reciprocal co-immunoprecipitation in SHP-77 and NCI-H446 cells also confirmed binding to TSG101, and NCAM1 overexpression strengthened the NCAM1-CHMP4B interaction.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 5B
+    quote: As expected, the interactions of NCAM1 with CHMP4B and TSG101 were confirmed in SHP-77 and NCI-H446 cell lines by co-immunoprecipitation (co-IP), irrespective of whether the antibody targeted NCAM1, CHMP4B or TSG101 (Fig.
+- claim_id: PMC13754799.c10
+  subject:
+    kind: gene
+    id: ENSG00000101421
+    label: CHMP4B
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: NK cell lysis of SHP-77 cells
+  direction: decrease
+  context_id: ctx_nk_coculture
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13754799.e09
+  notes: Overexpressing CHMP4B in NCAM1-silenced cells restored cytotoxicity, and CHMP4B overexpression also raised sphere formation, which fell when NCAM1 was silenced at the same time.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 5J, Fig. 5L
+    quote: CHMP4B-overexpressing cells achieved the maximum resistance to react to immunotoxicity, while overexpressing CHMP4B in NCAM1-silencing cells modestly but significantly restored cytotoxicity compared to that of CHMP4B-overexpressing cells (Fig.
+  comparison:
+    type: two_group
+    comparator:
+      label: vector control SHP-77 cells
+- claim_id: PMC13754799.c11
+  subject:
+    kind: measured_outcome
+    label: overall survival
+    id: EFO:0000638
+    unit: months
+  predicate: differs_between
+  object:
+    kind: other
+    label: NCAM1-high CHMP4B-high SCLC tumours
+    description: tumours scored high for both NCAM1 and CHMP4B on multiplex immunofluorescent staining of the microarray
+  direction: decrease
+  context_id: ctx_sclc_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: NCAM1-low CHMP4B-low tumours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13754799.e10
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 6B
+    quote: Analyses of these assays further manifested that patients with NCAM1highCHMP4Bhigh expression had a significantly shortened OS compared to patients with NCAM1lowCHMP4Blow subgroup (Fig.
+- claim_id: PMC13754799.c12
+  subject:
+    kind: measured_outcome
+    label: density of NKG2D+GZMB+ cells within 30 micrometres of tumour cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: NCAM1-high CHMP4B-high tumour cells
+    description: tumour cells scored high for both NCAM1 and CHMP4B on multiplex immunofluorescent staining
+  direction: decrease
+  context_id: ctx_sclc_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: NCAM1-low CHMP4B-low tumour cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13754799.e10
+  notes: NKG2D+GZMB+ cells were also more frequent overall in NCAM1-low CHMP4B-low specimens, and their infiltration went with longer overall survival.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 6E, Fig. 6F
+    quote: The infiltration density of NKG2D+GZMB+ cells within 30 µm of tumor cell with NCAM1highCHMP4Bhigh expression was also reduced compared to tumor cells with NCAM1lowCHMP4Blow expression (Fig.

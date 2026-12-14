@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 import json
 import os
 from pathlib import Path
@@ -19,6 +20,15 @@ DEFAULT_VERIFICATION_STATUS = "unverified"
 VERIFICATION_SCHEMA_VERSION = "claim-verification-0.1"
 TRUSTED_VERIFICATIONS_DIRNAME = "trusted_verifications"
 MAX_VERIFICATION_JSON_BYTES = 1_000_000
+COMPLETENESS_STATUSES = ("checked", "not_checked", "error")
+COMPLETENESS_KEYS = frozenset({
+    "status",
+    "n_figures",
+    "n_tables",
+    "n_uncovered_figures",
+    "n_uncovered_tables",
+    "all_main_figures_tables_covered",
+})
 
 VERIFICATION_LABELS: dict[str, str] = {
     "unverified": "not yet verified",
@@ -97,6 +107,148 @@ def machine_statuses_from_check(entry: dict[str, Any], out: dict[str, Any]) -> d
     return statuses
 
 
+def _require_non_bool_int(val: Any, label: str) -> int:
+    if isinstance(val, bool) or not isinstance(val, int) or val < 0:
+        raise ValueError(f"{label} must be a non-negative integer, got {val!r}")
+    return val
+
+
+def validate_completeness_record(comp: Any, *, source: str = "completeness") -> dict[str, Any]:
+    """Validate a persisted non-quoting `completeness` summary block loudly."""
+    if not isinstance(comp, dict):
+        raise ValueError(f"{source}: completeness must be a JSON object")
+    actual_keys = set(comp.keys())
+    if actual_keys != COMPLETENESS_KEYS:
+        missing = sorted(COMPLETENESS_KEYS - actual_keys)
+        extra = sorted(actual_keys - COMPLETENESS_KEYS)
+        parts = []
+        if missing:
+            parts.append(f"missing {missing}")
+        if extra:
+            parts.append(f"extra {extra}")
+        raise ValueError(f"{source}: completeness has unexpected keys ({', '.join(parts)})")
+    status = comp["status"]
+    if not isinstance(status, str) or status not in COMPLETENESS_STATUSES:
+        raise ValueError(f"{source}: invalid completeness status {status!r}")
+    n_figures = _require_non_bool_int(comp["n_figures"], f"{source}: completeness.n_figures")
+    n_tables = _require_non_bool_int(comp["n_tables"], f"{source}: completeness.n_tables")
+    n_uncovered_figures = _require_non_bool_int(
+        comp["n_uncovered_figures"], f"{source}: completeness.n_uncovered_figures"
+    )
+    n_uncovered_tables = _require_non_bool_int(
+        comp["n_uncovered_tables"], f"{source}: completeness.n_uncovered_tables"
+    )
+    if n_uncovered_figures > n_figures:
+        raise ValueError(
+            f"{source}: completeness.n_uncovered_figures ({n_uncovered_figures}) exceeds n_figures ({n_figures})"
+        )
+    if n_uncovered_tables > n_tables:
+        raise ValueError(
+            f"{source}: completeness.n_uncovered_tables ({n_uncovered_tables}) exceeds n_tables ({n_tables})"
+        )
+    all_cov = comp["all_main_figures_tables_covered"]
+    if not isinstance(all_cov, bool):
+        raise ValueError(
+            f"{source}: completeness.all_main_figures_tables_covered must be a boolean, got {all_cov!r}"
+        )
+    expected_cov = (
+        status == "checked"
+        and (n_figures + n_tables) >= 1
+        and n_uncovered_figures == 0
+        and n_uncovered_tables == 0
+    )
+    if all_cov is not expected_cov:
+        raise ValueError(
+            f"{source}: completeness.all_main_figures_tables_covered ({all_cov}) disagrees with "
+            f"status={status!r}, n_figures={n_figures}, n_tables={n_tables}, "
+            f"n_uncovered_figures={n_uncovered_figures}, n_uncovered_tables={n_uncovered_tables}"
+        )
+    return {
+        "status": status,
+        "n_figures": n_figures,
+        "n_tables": n_tables,
+        "n_uncovered_figures": n_uncovered_figures,
+        "n_uncovered_tables": n_uncovered_tables,
+        "all_main_figures_tables_covered": all_cov,
+    }
+
+
+def completeness_summary_from_check(raw: Any, *, source: str = "completeness") -> dict[str, Any]:
+    """Extract a strictly non-quoting 6-field completeness summary from check_completeness output or None."""
+    if raw is None:
+        return {
+            "status": "not_checked",
+            "n_figures": 0,
+            "n_tables": 0,
+            "n_uncovered_figures": 0,
+            "n_uncovered_tables": 0,
+            "all_main_figures_tables_covered": False,
+        }
+    if not isinstance(raw, Mapping):
+        raise ValueError(f"{source}: completeness must be a mapping or None")
+    status = raw.get("status")
+    if not isinstance(status, str) or status not in COMPLETENESS_STATUSES:
+        raise ValueError(f"{source}: invalid completeness status {status!r}")
+
+    if status == "checked":
+        if "n_figures" not in raw or "n_tables" not in raw:
+            raise ValueError(f"{source}: checked completeness must include n_figures and n_tables")
+        n_figures = _require_non_bool_int(raw["n_figures"], f"{source}: n_figures")
+        n_tables = _require_non_bool_int(raw["n_tables"], f"{source}: n_tables")
+        if "n_uncovered_figures" in raw:
+            n_uncovered_figures = _require_non_bool_int(raw["n_uncovered_figures"], f"{source}: n_uncovered_figures")
+        elif "uncovered_figures" in raw and isinstance(raw["uncovered_figures"], (list, tuple, set, frozenset)):
+            n_uncovered_figures = len(raw["uncovered_figures"])
+        else:
+            raise ValueError(f"{source}: checked completeness must include n_uncovered_figures or uncovered_figures")
+        if "n_uncovered_tables" in raw:
+            n_uncovered_tables = _require_non_bool_int(raw["n_uncovered_tables"], f"{source}: n_uncovered_tables")
+        elif "uncovered_tables" in raw and isinstance(raw["uncovered_tables"], (list, tuple, set, frozenset)):
+            n_uncovered_tables = len(raw["uncovered_tables"])
+        else:
+            raise ValueError(f"{source}: checked completeness must include n_uncovered_tables or uncovered_tables")
+    else:
+        n_figures = _require_non_bool_int(raw.get("n_figures", 0), f"{source}: n_figures")
+        n_tables = _require_non_bool_int(raw.get("n_tables", 0), f"{source}: n_tables")
+        if "n_uncovered_figures" in raw:
+            n_uncovered_figures = _require_non_bool_int(raw["n_uncovered_figures"], f"{source}: n_uncovered_figures")
+        elif "uncovered_figures" in raw and isinstance(raw["uncovered_figures"], (list, tuple, set, frozenset)):
+            n_uncovered_figures = len(raw["uncovered_figures"])
+        else:
+            n_uncovered_figures = 0
+        if "n_uncovered_tables" in raw:
+            n_uncovered_tables = _require_non_bool_int(raw["n_uncovered_tables"], f"{source}: n_uncovered_tables")
+        elif "uncovered_tables" in raw and isinstance(raw["uncovered_tables"], (list, tuple, set, frozenset)):
+            n_uncovered_tables = len(raw["uncovered_tables"])
+        else:
+            n_uncovered_tables = 0
+
+    expected_cov = (
+        status == "checked"
+        and (n_figures + n_tables) >= 1
+        and n_uncovered_figures == 0
+        and n_uncovered_tables == 0
+    )
+    if "all_main_figures_tables_covered" in raw:
+        provided_cov = raw["all_main_figures_tables_covered"]
+        if not isinstance(provided_cov, bool):
+            raise ValueError(f"{source}: all_main_figures_tables_covered must be a boolean")
+        if provided_cov is not expected_cov:
+            raise ValueError(
+                f"{source}: all_main_figures_tables_covered ({provided_cov}) disagrees with status/uncovered counts"
+            )
+
+    summary = {
+        "status": status,
+        "n_figures": n_figures,
+        "n_tables": n_tables,
+        "n_uncovered_figures": n_uncovered_figures,
+        "n_uncovered_tables": n_uncovered_tables,
+        "all_main_figures_tables_covered": expected_cov,
+    }
+    return validate_completeness_record(summary, source=source)
+
+
 def write_claim_verifications(
     entry_dir: str | Path,
     verifications_dir: str | Path,
@@ -105,8 +257,10 @@ def write_claim_verifications(
     text_source: str,
     paper_source: str,
     identity: str,
+    completeness: Mapping[str, Any] | None = None,
+    blind_pass_verifications: dict[str, dict[str, Any]] | None = None,
 ) -> Path:
-    """Persist machine grounding statuses outside contributor-editable `papers/`."""
+    """Persist machine grounding statuses and non-quoting completeness outside contributor-editable `papers/`."""
     edir = Path(entry_dir)
     vdir = Path(verifications_dir)
     if vdir.is_symlink():
@@ -145,6 +299,8 @@ def write_claim_verifications(
             "grounded_quote": st == "machine_verified",
         }
 
+    comp_summary = completeness_summary_from_check(completeness, source=f"{paper_id}.claims.json")
+
     payload: dict[str, Any] = {
         "schema_version": VERIFICATION_SCHEMA_VERSION,
         "paper_id": paper_id,
@@ -153,8 +309,23 @@ def write_claim_verifications(
         "text_source": text_source,
         "paper_source": paper_source,
         "identity": identity,
+        "completeness": comp_summary,
         "claims": claims_payload,
     }
+    if blind_pass_verifications:
+        bp_payload: dict[str, dict[str, Any]] = {}
+        for fname in sorted(blind_pass_verifications):
+            rec = blind_pass_verifications[fname]
+            if not isinstance(fname, str) or not fname or "/" in fname or "\\" in fname:
+                raise ValueError(f"invalid blind pass filename {fname!r}")
+            sha = rec.get("sha256") if isinstance(rec, dict) else None
+            if not isinstance(sha, str) or not _HEX64_RE.fullmatch(sha):
+                raise ValueError(f"invalid blind pass sha256 for {fname!r}")
+            bp_payload[fname] = {
+                "sha256": sha,
+                "grounding_verified": bool(rec.get("grounding_verified")),
+            }
+        payload["blind_passes"] = bp_payload
 
     dest = vdir / f"{paper_id}.claims.json"
     if dest.is_symlink():
@@ -189,19 +360,71 @@ def remove_claim_verifications(paper_id: str, verifications_dir: str | Path) -> 
     return True
 
 
-def read_machine_verifications(
+def check_claim_verifications(
+    doc: Any,
+    *,
+    paper_id: str | None = None,
+    source: str = "claim-verification",
+) -> tuple[dict[str, Any], set[str], dict[str, Any] | None]:
+    """Validate a parsed `<paper_id>.claims.json` payload and return `(doc, machine_verified_qids, completeness)`."""
+    if not isinstance(doc, dict):
+        raise ValueError(f"{source}: verification artifact must be a JSON object")
+    if doc.get("schema_version") != VERIFICATION_SCHEMA_VERSION:
+        raise ValueError(f"{source}: unexpected schema_version {doc.get('schema_version')!r}")
+    doc_pid = doc.get("paper_id")
+    if not isinstance(doc_pid, str) or not _SAFE_PAPER_ID_RE.fullmatch(doc_pid):
+        raise ValueError(f"{source}: missing or invalid paper_id {doc_pid!r}")
+    if paper_id is not None and doc_pid != paper_id:
+        raise ValueError(f"{source}: paper_id {doc_pid!r} does not match {paper_id!r}")
+
+    expected_hash = doc.get("claims_content_sha256")
+    if not isinstance(expected_hash, str) or not _HEX64_RE.fullmatch(expected_hash):
+        raise ValueError(f"{source}: missing or invalid claims_content_sha256")
+
+    completeness: dict[str, Any] | None = None
+    if "completeness" in doc:
+        completeness = validate_completeness_record(doc["completeness"], source=source)
+
+    claims_map = doc.get("claims")
+    if not isinstance(claims_map, dict):
+        raise ValueError(f"{source}: claims must be an object")
+
+    verified: set[str] = set()
+    for cid, rec in claims_map.items():
+        if not isinstance(cid, str) or not cid:
+            raise ValueError(f"{source}: invalid claim key {cid!r}")
+        if isinstance(rec, str):
+            st = rec
+        elif isinstance(rec, dict):
+            st = rec.get("status")
+        else:
+            raise ValueError(f"{source}: invalid claim record for {cid!r}")
+        if st not in VERIFICATION_STATUSES:
+            raise ValueError(f"{source}: invalid status {st!r} for {cid!r}")
+        if st == "machine_verified":
+            verified.add(qualified_id(doc_pid, cid))
+    return doc, verified, completeness
+
+
+def load_claim_verifications(
     paper_id: str,
-    verifications_dir: Path,
+    verifications_dir: str | Path,
     *,
     claims_raw: bytes | None = None,
     access_status: str | None = None,
-) -> set[str]:
-    """Return qualified claim IDs marked `machine_verified` in `<verifications_dir>/<paper_id>.claims.json`."""
-    if not _SAFE_PAPER_ID_RE.fullmatch(paper_id):
-        return set()
-    if verifications_dir.is_symlink():
-        raise ValueError(f"verifications_dir must not be a symbolic link: {verifications_dir}")
-    path = verifications_dir / f"{paper_id}.claims.json"
+) -> dict[str, Any] | None:
+    """Load, validate, and hash-bind `<verifications_dir>/<paper_id>.claims.json`.
+
+    Returns `None` when the artifact is absent or `paper_id` is unsafe. Validates file structure
+    and `completeness` loudly before hash-binding; fails closed (`fresh=False`, empty `machine_verified`,
+    `completeness=None`) when `claims_raw` is missing/mismatched or `access_status` is ineligible/mismatched.
+    """
+    if not isinstance(paper_id, str) or not _SAFE_PAPER_ID_RE.fullmatch(paper_id):
+        return None
+    vdir = Path(verifications_dir)
+    if vdir.is_symlink():
+        raise ValueError(f"verifications_dir must not be a symbolic link: {vdir}")
+    path = vdir / f"{paper_id}.claims.json"
     try:
         raw = read_regular_file(
             path,
@@ -211,49 +434,110 @@ def read_machine_verifications(
             size_error=lambda _sz: ValueError(f"verification artifact exceeds {MAX_VERIFICATION_JSON_BYTES} bytes: {path}"),
         )
     except FileNotFoundError:
-        return set()
+        return None
     doc = json.loads(raw.decode("utf-8"))
-    if not isinstance(doc, dict):
-        raise ValueError(f"{path}: verification artifact must be a JSON object")
-    if doc.get("schema_version") != VERIFICATION_SCHEMA_VERSION:
-        raise ValueError(f"{path}: unexpected schema_version {doc.get('schema_version')!r}")
-    if doc.get("paper_id") != paper_id:
-        raise ValueError(f"{path}: paper_id {doc.get('paper_id')!r} does not match {paper_id!r}")
+    validated_doc, verified_qids, raw_completeness = check_claim_verifications(
+        doc, paper_id=paper_id, source=str(path)
+    )
 
-    expected_hash = doc.get("claims_content_sha256")
-    if not isinstance(expected_hash, str) or not _HEX64_RE.fullmatch(expected_hash):
-        raise ValueError(f"{path}: missing or invalid claims_content_sha256")
-    if claims_raw is None:
-        return set()
-    current_hash = _claims_content_digest(claims_raw)
-    if current_hash is None or current_hash != expected_hash:
-        return set()
+    expected_hash = validated_doc["claims_content_sha256"]
+    doc_access = validated_doc.get("access_status")
+    is_fresh = False
+    if claims_raw is not None:
+        current_hash = _claims_content_digest(claims_raw)
+        if current_hash is not None and current_hash == expected_hash:
+            access_ok = not ("access_status" in validated_doc and doc_access not in (_OPEN_ACCESS, _NO_REUSE_ACCESS))
+            if access_ok and access_status is not None:
+                access_ok = access_status in (_OPEN_ACCESS, _NO_REUSE_ACCESS) and doc_access == access_status
+            is_fresh = access_ok
 
-    doc_access = doc.get("access_status")
-    if "access_status" in doc and doc_access not in (_OPEN_ACCESS, _NO_REUSE_ACCESS):
-        return set()
-    if access_status is not None:
-        if access_status not in (_OPEN_ACCESS, _NO_REUSE_ACCESS) or doc_access != access_status:
-            return set()
+    return {
+        "paper_id": paper_id,
+        "claims_content_sha256": expected_hash,
+        "access_status": doc_access,
+        "fresh": is_fresh,
+        "machine_verified": verified_qids if is_fresh else set(),
+        "completeness": raw_completeness if is_fresh else None,
+        "raw_completeness": raw_completeness,
+        "doc": validated_doc,
+    }
 
-    claims_map = doc.get("claims")
-    if not isinstance(claims_map, dict):
-        raise ValueError(f"{path}: claims must be an object")
+
+def read_trusted_completeness(
+    paper_id: str,
+    verifications_dir: str | Path,
+    *,
+    claims_raw: bytes | None = None,
+    access_status: str | None = None,
+) -> dict[str, Any] | None:
+    """Return validated, hash-bound completeness dict if fresh and present, else `None`."""
+    loaded = load_claim_verifications(
+        paper_id,
+        verifications_dir,
+        claims_raw=claims_raw,
+        access_status=access_status,
+    )
+    if loaded is None:
+        return None
+    return loaded["completeness"]
+
+
+def read_machine_verifications(
+    paper_id: str,
+    verifications_dir: Path,
+    *,
+    claims_raw: bytes | None = None,
+    access_status: str | None = None,
+) -> set[str]:
+    """Return qualified claim IDs marked `machine_verified` in `<verifications_dir>/<paper_id>.claims.json`."""
+    loaded = load_claim_verifications(
+        paper_id,
+        verifications_dir,
+        claims_raw=claims_raw,
+        access_status=access_status,
+    )
+    if loaded is None:
+        return set()
+    return loaded["machine_verified"]
+
+
+def read_blind_pass_verifications(
+    paper_id: str,
+    verifications_dir: Path,
+    *,
+    bp_hashes: dict[str, str] | None = None,
+    claims_raw: bytes | None = None,
+    access_status: str | None = None,
+) -> set[str]:
+    """Return blind pass filenames whose text grounding is verified in `<verifications_dir>/<paper_id>.claims.json`."""
+    loaded = load_claim_verifications(
+        paper_id,
+        verifications_dir,
+        claims_raw=claims_raw,
+        access_status=access_status,
+    )
+    if loaded is None or not loaded["fresh"]:
+        return set()
+    doc = loaded["doc"]
+    path = Path(verifications_dir) / f"{paper_id}.claims.json"
+    if doc.get("text_source") not in _FETCHED_TEXT_SOURCES:
+        return set()
+    bp_map = doc.get("blind_passes")
+    if bp_map is None:
+        return set()
+    if not isinstance(bp_map, dict):
+        raise ValueError(f"{path}: blind_passes must be an object")
 
     verified: set[str] = set()
-    for cid, rec in claims_map.items():
-        if not isinstance(cid, str) or not cid:
-            raise ValueError(f"{path}: invalid claim key {cid!r}")
-        if isinstance(rec, str):
-            st = rec
-        elif isinstance(rec, dict):
-            st = rec.get("status")
-        else:
-            raise ValueError(f"{path}: invalid claim record for {cid!r}")
-        if st not in VERIFICATION_STATUSES:
-            raise ValueError(f"{path}: invalid status {st!r} for {cid!r}")
-        if st == "machine_verified":
-            verified.add(qualified_id(paper_id, cid))
+    for fname, rec in bp_map.items():
+        if not isinstance(fname, str) or not fname or not isinstance(rec, dict):
+            continue
+        sha = rec.get("sha256")
+        if rec.get("grounding_verified") is not True or not isinstance(sha, str) or not _HEX64_RE.fullmatch(sha):
+            continue
+        if bp_hashes is not None and bp_hashes.get(fname) != sha:
+            continue
+        verified.add(fname)
     return verified
 
 

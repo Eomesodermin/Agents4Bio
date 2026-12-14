@@ -1,0 +1,380 @@
+schema_version: '0.4'
+paper_id: PMC12360647
+claims:
+- claim_id: PMC12360647.c01
+  subject:
+    kind: measured_outcome
+    label: spatial organisation of T cells and myeloid cells in granulomas
+  predicate: differs_between
+  object:
+    kind: other
+    label: individual granuloma
+    description: each of the 28 imaged granulomas, selected at random across three size ranges from six animals
+  direction: not_stated
+  context_id: ctx1
+  comparison:
+    type: multi_level
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 1D
+    quote: Imaging revealed significant heterogeneity in granuloma organization, three granulomas representing this heterogeneity are depicted in Fig 1D.
+  notes: T cells sat in an outer ring, scattered through the lesion, or around the inner core depending on the granuloma; myeloperoxidase-positive neutrophils were either confined to the core or dispersed.
+- claim_id: PMC12360647.c02
+  subject:
+    kind: measured_outcome
+    label: proportion of NK cells among granuloma cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: low lung pathology
+    description: granulomas from animals whose lung pathology score was in the low group, based on extent, size and number of granulomas
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: intermediate or high lung pathology
+      description: granulomas from animals in the intermediate or high lung pathology score groups
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 2E
+    quote: Grouping cellular composition data based on this individual severity of lung disease revealed that granulomas from animals with limited lung pathology are enriched for NK cells, while intermediate pathology was associated an increased lymphoid compartment with highest proportions of T and B cells (Fig 2E).
+- claim_id: PMC12360647.c03
+  subject:
+    kind: measured_outcome
+    label: proportion of T and B cells among granuloma cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: intermediate lung pathology
+    description: granulomas from animals in the intermediate lung pathology score group
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: low or high lung pathology
+      description: granulomas from animals in the low or high lung pathology score groups
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 2E
+    quote: Grouping cellular composition data based on this individual severity of lung disease revealed that granulomas from animals with limited lung pathology are enriched for NK cells, while intermediate pathology was associated an increased lymphoid compartment with highest proportions of T and B cells (Fig 2E).
+  notes: The authors describe the intermediate group as having an increased lymphoid compartment with the highest proportions of T and B cells.
+- claim_id: PMC12360647.c04
+  subject:
+    kind: measured_outcome
+    label: proportion of macrophages among granuloma cells
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: lung pathology score group
+  direction: 'null'
+  context_id: ctx1
+  comparison:
+    type: multi_level
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 2E
+    quote: No significant differences were observed in the proportion of epithelial cells, macrophages, γδ T cells or ILC between these groups (Figs 2E and S3A-D).
+  notes: Epithelial cells, gamma-delta T cells and ILC were likewise unchanged across the three pathology groups.
+- claim_id: PMC12360647.c05
+  subject:
+    kind: measured_outcome
+    label: frequency of NK cells in bronchoalveolar lavage at endpoint
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: proportion of NK cells among granuloma cells
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 2F
+    quote: There was a significant positive correlation between the frequency of NK cells in the granulomas and in the BAL at endpoint (6 weeks post IGRA conversion) but not for any of the other subsets at these timepoints (Figs 2F and S3E).
+  notes: No other cell subset correlated between granuloma and bronchoalveolar lavage at these timepoints.
+- claim_id: PMC12360647.c06
+  subject:
+    kind: measured_outcome
+    label: frequency of NK cells in blood before infection
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: proportion of NK cells among granuloma cells
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: continuous
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 2G
+    quote: NK cell frequencies in PBMC prior to infection showed a trend of correlation with the NK cell frequency in granulomas at endpoint (Fig 2G).
+  notes: The authors report only a trend of correlation for pre-infection PBMC NK cell frequency.
+- claim_id: PMC12360647.c07
+  subject:
+    kind: measured_outcome
+    label: bacterial load in the primary lung lobe
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: proportion of NK cells among granuloma cells
+  direction: decrease
+  context_id: ctx1
+  comparison:
+    type: continuous
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 2H
+    quote: Furthermore, the proportion of NK cells in the granulomas shows a negative correlation with the bacterial load in the primary lobe (Fig 2H).
+  notes: The text states a negative correlation without giving a coefficient or p-value.
+- claim_id: PMC12360647.c08
+  subject:
+    kind: measured_outcome
+    label: frequency of NK cell-macrophage interactions
+  predicate: differs_between
+  object:
+    kind: other
+    label: low lung pathology
+    description: granulomas from animals whose lung pathology score was in the low group, based on extent, size and number of granulomas
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: intermediate or high lung pathology
+      description: granulomas from animals in the intermediate or high lung pathology score groups
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 3B
+    quote: Interestingly, NK cell-macrophage interactions were enriched in low pathology granulomas, suggesting this interaction may contribute to protective responses.
+  notes: Interaction significance was set by a permutation score with a cut-off of Z > 1.96, equivalent to p < 0.05.
+- claim_id: PMC12360647.c09
+  subject:
+    kind: measured_outcome
+    label: frequency of gamma-delta T cell interactions with T and NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: high lung pathology
+    description: granulomas from animals in the high lung pathology score group
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: low or intermediate lung pathology
+      description: granulomas from animals in the low or intermediate lung pathology score groups
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 3B
+    quote: Granulomas from animals with intermediate lung pathology showed more epithelial cell interactions with T and NK cells, and high pathology granulomas had increased γδ T cell interactions with both conventional T cells and NK cells.
+  notes: Intermediate pathology granulomas instead showed more epithelial cell interactions with T and NK cells.
+- claim_id: PMC12360647.c10
+  subject:
+    kind: measured_outcome
+    label: share of NK-macrophage interactions with macrophages only
+  predicate: differs_between
+  object:
+    kind: other
+    label: low lung pathology
+    description: granulomas from animals whose lung pathology score was in the low group, based on extent, size and number of granulomas
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: intermediate or high lung pathology
+      description: granulomas from animals in the intermediate or high lung pathology score groups
+  significance: asserted_without_test
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 3F
+    quote: Meanwhile, the occurrence of neighborhood 1 in intermediate and high pathology granuloma was approximately half of that in low pathology granuloma (3,69% and 4,49% compared to 9,75%) and neighborhood 2 was exclusively found in low pathology granuloma.
+  magnitude: 9.75% in low pathology granulomas versus 3.69% and 4.49% in intermediate and high pathology granulomas
+  notes: The neighbourhood of an NK cell flanked by equal numbers of NK cells and macrophages was found only in low pathology granulomas, and the macrophage-only neighbourhood had a negative Z-score in the intermediate and high groups.
+- claim_id: PMC12360647.c11
+  subject:
+    kind: measured_outcome
+    label: proportion of Mac3 CD14+ CD68lo macrophages in granulomas
+  predicate: differs_between
+  object:
+    kind: other
+    label: high lung pathology
+    description: granulomas from animals in the high lung pathology score group
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: low or intermediate lung pathology
+      description: granulomas from animals in the low or intermediate lung pathology score groups
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 4C
+    quote: The frequency of these macrophage and neutrophil subsets did not differ between granulomas by severity of lung pathology, with the exception of the Mac3 macrophage subset, which was increased in high pathology granulomas compared to low and intermediate pathology granulomas (Fig 4C and 4D).
+  notes: Mac3 was the only one of the four macrophage and four neutrophil subsets whose frequency differed by pathology group.
+- claim_id: PMC12360647.c12
+  subject:
+    kind: measured_outcome
+    label: share of NK cell interactions with CD68+ Mac1 and Mac2 macrophages
+  predicate: differs_between
+  object:
+    kind: other
+    label: low lung pathology
+    description: granulomas from animals whose lung pathology score was in the low group, based on extent, size and number of granulomas
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: intermediate or high lung pathology
+      description: granulomas from animals in the intermediate or high lung pathology score groups
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 4E
+    quote: Perhaps most notably, the majority of NK-macrophage interactions in low pathology granulomas was with Mac1 and Mac2, which are the CD68+ macrophage subsets (Fig 4E and 4F, respectively).
+  notes: Mac1 is CD11b+ CD14+ CD16int CD68hi HLADR+ and Mac2 is CD68+ CD14lo; both are CD68-positive subsets.
+- claim_id: PMC12360647.c13
+  subject:
+    kind: measured_outcome
+    label: frequency of NK cell interactions with Mac4 macrophages
+  predicate: differs_between
+  object:
+    kind: other
+    label: high lung pathology
+    description: granulomas from animals in the high lung pathology score group
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: low or intermediate lung pathology
+      description: granulomas from animals in the low or intermediate lung pathology score groups
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 4H
+    quote: While NK-Mac3 interactions did not differ between granuloma from different groups, NK-Mac4 interactions occurred more frequently in the high pathology group granulomas (Fig 4Gand 4H).
+  notes: NK cell interactions with Mac3 did not differ between pathology groups.
+- claim_id: PMC12360647.c14
+  subject:
+    kind: cell_type
+    label: macrophage
+    id: CL:0000235
+  predicate: localizes_to
+  object:
+    kind: other
+    label: clusters within the granuloma
+    description: spatially grouped aggregates of Mac1 macrophages inside the granuloma, as opposed to cells scattered through the lesion
+  direction: present
+  context_id: ctx1
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 4J
+    quote: In all granulomas, regardless of level of pathology, macrophages belonging to subset 1 are found in clusters, while the other subsets appear scattered throughout the granulomas (Fig 4J).
+  notes: Applies to the Mac1 subset in every granuloma regardless of pathology level; the other three macrophage subsets were scattered.

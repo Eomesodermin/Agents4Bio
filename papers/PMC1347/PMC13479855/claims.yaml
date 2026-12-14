@@ -4136,6 +4136,7 @@ claims:
   object:
     kind: cellular_component
     label: lysosome
+    id: GO:0005764
   direction: present
   context_id: ctx_nrcm
   significance: asserted_without_test

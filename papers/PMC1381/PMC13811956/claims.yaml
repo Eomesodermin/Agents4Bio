@@ -42,6 +42,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: 'null'
   context_id: ctx1
   claim_type: quantitative_result
@@ -99,6 +100,7 @@ claims:
   object:
     kind: cell_line
     label: TPC-1
+    id: CVCL_6298
   direction: increase
   context_id: ctx2
   claim_type: quantitative_result
@@ -388,6 +390,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: decrease
   context_id: ctx2
   claim_type: quantitative_result
@@ -424,6 +427,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: decrease
   context_id: ctx3
   claim_type: quantitative_result
@@ -983,6 +987,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: increase
   context_id: ctx3
   claim_type: quantitative_result
@@ -1246,6 +1251,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: increase
   context_id: ctx2
   claim_type: quantitative_result
@@ -1291,6 +1297,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: increase
   context_id: ctx3
   claim_type: quantitative_result
@@ -2339,6 +2346,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: increase
   context_id: ctx2
   claim_type: quantitative_result
@@ -2730,6 +2738,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: increase
   context_id: ctx2
   claim_type: quantitative_result
@@ -2775,6 +2784,7 @@ claims:
   object:
     kind: measured_outcome
     label: mitochondrial membrane potential
+    id: OBA:0000105
   direction: increase
   context_id: ctx3
   claim_type: quantitative_result

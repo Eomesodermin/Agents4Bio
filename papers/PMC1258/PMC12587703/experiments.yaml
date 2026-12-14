@@ -1,0 +1,342 @@
+schema_version: "0.4"
+paper_id: "PMC12587703"
+models: []
+contexts:
+- context_id: ctx_blood
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state: healthy
+- context_id: ctx_nk
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000623"
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state: healthy
+- context_id: ctx_cd8tem
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000625"
+    label: CD8-positive, alpha-beta T cell
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state: healthy
+- context_id: ctx_gdt
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000798"
+    label: gamma-delta T cell
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state: healthy
+- context_id: ctx_ilc
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: "CL:0001065"
+    label: innate lymphoid cell
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state: healthy
+- context_id: ctx_cytotox
+  taxon: "NCBITaxon:9606"
+  anatomy: []
+  cell_type: []
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_mouse_gvhd
+  taxon: "NCBITaxon:9606"
+  host_taxon: "NCBITaxon:10090"
+  anatomy: []
+  cell_type: []
+  model_system: animal_in_vivo
+  strain_or_population: NSG host transplanted with human G-CSF or G-CSF plus isoproterenol mobilized PBHCs
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+- context_id: ctx_mouse_gvl
+  taxon: "NCBITaxon:9606"
+  host_taxon: "NCBITaxon:10090"
+  anatomy: []
+  cell_type: []
+  model_system: animal_in_vivo
+  strain_or_population: NSG-IL15 host transplanted with human PBHCs and challenged with K562-luc cells
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    id: "MONDO:0011996"
+    label: chronic myeloid leukemia
+experiments:
+- experiment_id: PMC12587703.e01
+  locator: "Fig. 1A, Fig. 1B, Fig. 1C, Fig. 1D, Fig. 1E, Fig. 1F, Fig. 1G, Fig. 1H, Fig. 1I, Fig. 1J"
+  assay: "OBI:0000916"
+  design: non_randomised_intervention
+  context_id: ctx_blood
+  reported_n: 10
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: "CHEBI:64317"
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+    delivery:
+      mode: systemic
+- experiment_id: PMC12587703.e02
+  locator: "Fig. 1K, Fig. 1L, Fig. 1M, Fig. 1N, Fig. 1O, Fig. 1P"
+  assay: "OBI:0000916"
+  design: non_randomised_intervention
+  context_id: ctx_blood
+  reported_n: 10
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: "CHEBI:64317"
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+    delivery:
+      mode: systemic
+- experiment_id: PMC12587703.e03
+  locator: "Fig. 2A, Fig. 2B, Fig. 2C, Fig. 2D, Fig. 2I, Fig. 2J, Fig. 2K, Fig. 2L"
+  assay: "OBI:0000916"
+  design: non_randomised_intervention
+  context_id: ctx_blood
+  reported_n: 10
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: "CHEBI:64317"
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+    delivery:
+      mode: systemic
+- experiment_id: PMC12587703.e04
+  locator: "Fig. 3A, Fig. 3B, Fig. 3C, Fig. 3D"
+  assay: "EFO:0008913"
+  design: non_randomised_intervention
+  context_id: ctx_nk
+  reported_n: 10
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE309253
+  datasets:
+  - dataset_id: GSE309253
+    repository: GEO
+    use: deposited
+    described_as: single-cell RNA sequencing of G-CSF and G-CSF plus isoproterenol mobilized peripheral blood hematopoietic cells
+    source_kind: repository
+    locatable: true
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: "CHEBI:64317"
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+    delivery:
+      mode: systemic
+- experiment_id: PMC12587703.e05
+  locator: Fig. 3B
+  assay: "EFO:0008913"
+  design: non_randomised_intervention
+  context_id: ctx_cd8tem
+  reported_n: 10
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE309253
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: "CHEBI:64317"
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+    delivery:
+      mode: systemic
+- experiment_id: PMC12587703.e06
+  locator: Fig. 3B
+  assay: "EFO:0008913"
+  design: non_randomised_intervention
+  context_id: ctx_gdt
+  reported_n: 10
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE309253
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: "CHEBI:64317"
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+    delivery:
+      mode: systemic
+- experiment_id: PMC12587703.e07
+  locator: Fig. 3B
+  assay: "EFO:0008913"
+  design: non_randomised_intervention
+  context_id: ctx_ilc
+  reported_n: 10
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE309253
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: "CHEBI:64317"
+      label: isoprenaline
+    detail: 20-minute intravenous isoproterenol infusion given after five days of G-CSF mobilization
+    dose:
+      value: 50
+      unit: ng/kg/min
+    time:
+      value: 20
+      unit: minutes
+    delivery:
+      mode: systemic
+- experiment_id: PMC12587703.e08
+  locator: Fig. 4C
+  assay: "UNRESOLVED:luciferase-based in vitro cytotoxicity assay"
+  design: controlled_laboratory_experiment
+  context_id: ctx_cytotox
+  reported_n: 10
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: "CHEBI:64317"
+      label: isoprenaline
+    detail: donor received the isoproterenol infusion before the graft was collected and co-cultured with K562-luc cells
+    delivery:
+      mode: systemic
+- experiment_id: PMC12587703.e09
+  locator: "Fig. 4A, Fig. 4B"
+  assay: "UNRESOLVED:xenogeneic graft-versus-host disease monitoring"
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_gvhd
+  reported_n: 14
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: "CHEBI:64317"
+      label: isoprenaline
+    detail: donor received the isoproterenol infusion before the transplanted graft was collected
+    delivery:
+      mode: systemic
+- experiment_id: PMC12587703.e10
+  locator: Fig. 4D
+  assay: "UNRESOLVED:bioluminescence imaging of leukemic burden"
+  design: controlled_laboratory_experiment
+  context_id: ctx_mouse_gvl
+  reported_n: 14
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: "CHEBI:64317"
+      label: isoprenaline
+    detail: donor received the isoproterenol infusion before the transplanted graft was collected
+    delivery:
+      mode: systemic

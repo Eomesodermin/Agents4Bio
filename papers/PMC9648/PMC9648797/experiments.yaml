@@ -1,0 +1,55 @@
+schema_version: "0.4"
+paper_id: "PMC9648797"
+models:
+  - model_id: m_cs
+    taxon: "NCBITaxon:10090"
+    perturbations:
+      - action: other
+        entity: {kind: other, label: "cigarette smoke exposure", description: "chronic cigarette smoke exposure used to model chronic obstructive pulmonary disease in mice, as described in the source dataset GSE125521"}
+    delivery:
+      mode: systemic
+    models_disease:
+      - disease: {kind: disease, label: "chronic obstructive pulmonary disease", id: "MONDO:0005002"}
+        quote: "To further identify the expression characteristics related to aging in COPD model mice, we obtained a dataset from GEO and compared the DEGs between aged and young COPD mice, and the detailed information regarding the included subjects can be accessed in Supplementary File 2."
+contexts:
+  - context_id: ctx_micro
+    taxon: "NCBITaxon:9606"
+    anatomy:
+      - {kind: anatomy, id: "UBERON:0002048", label: lung}
+    cell_type: []
+    model_system: human_in_vivo
+    strain_or_population: "GSE76925 and GSE47460 COPD lung tissue, 11 young and 66 aged patients"
+    sex: mixed
+    age_or_stage: adult
+    disease_state: {kind: disease, label: "chronic obstructive pulmonary disease", id: "MONDO:0005002"}
+  - context_id: ctx_mouse
+    taxon: "NCBITaxon:10090"
+    model_id: m_cs
+    anatomy:
+      - {kind: anatomy, id: "UBERON:0002048", label: lung}
+    cell_type: []
+    model_system: animal_in_vivo
+    strain_or_population: "GSE125521 cigarette-smoke-exposed mice, 3 young and 3 aged"
+    sex: not_reported
+    age_or_stage: adult
+    disease_state: null
+  - context_id: ctx_qpcr
+    taxon: "NCBITaxon:9606"
+    anatomy:
+      - {kind: anatomy, id: "UBERON:0002048", label: lung}
+    cell_type: []
+    model_system: human_in_vivo
+    strain_or_population: "lung tissue from 16 young and 16 aged COPD patients recruited for this study"
+    sex: mixed
+    age_or_stage: adult
+    disease_state: {kind: disease, label: "chronic obstructive pulmonary disease", id: "MONDO:0005002"}
+experiments:
+  - {experiment_id: e01, locator: "Figure 1A", assay: "UNRESOLVED:expression profiling by microarray", design: in_silico_reanalysis, context_id: ctx_micro, reported_n: 77, reported_unit: patient, datasets: [{dataset_id: "GSE76925", repository: "GEO", use: reused, described_as: "COPD lung tissue microarray", source_kind: repository, locatable: true}, {dataset_id: "GSE47460", repository: "GEO", use: reused, described_as: "COPD lung tissue microarray", source_kind: repository, locatable: true}], data_availability: {kind: deposited_accession, accession_or_file: "GSE76925"}}
+  - {experiment_id: e02, locator: "Figure 1B, Figure 1C, Figure 1D, Figure 1E", assay: "UNRESOLVED:gene set enrichment analysis", design: in_silico_reanalysis, context_id: ctx_micro, reported_n: 77, reported_unit: patient, data_availability: {kind: deposited_accession, accession_or_file: "GSE47460"}}
+  - {experiment_id: e03, locator: "Figure 2A", assay: "UNRESOLVED:expression profiling by microarray", design: in_silico_reanalysis, context_id: ctx_mouse, reported_n: 6, reported_unit: animal, datasets: [{dataset_id: "GSE125521", repository: "GEO", use: reused, described_as: "lung tissue of cigarette-smoke-exposed mice", source_kind: repository, locatable: true}], data_availability: {kind: deposited_accession, accession_or_file: "GSE125521"}}
+  - {experiment_id: e04, locator: "Figure 2B, Figure 2C, Figure 2D, Figure 2E", assay: "UNRESOLVED:gene set enrichment analysis", design: in_silico_reanalysis, context_id: ctx_mouse, reported_n: 6, reported_unit: animal, data_availability: {kind: deposited_accession, accession_or_file: "GSE125521"}}
+  - {experiment_id: e05, locator: "Figure 3B, Table 2", assay: "UNRESOLVED:expression profiling by microarray", design: in_silico_reanalysis, context_id: ctx_micro, reported_n: 77, reported_unit: patient, data_availability: {kind: deposited_accession, accession_or_file: "GSE76925"}}
+  - {experiment_id: e06, locator: "Figure 3C, Table 2", assay: "UNRESOLVED:expression profiling by microarray", design: in_silico_reanalysis, context_id: ctx_mouse, reported_n: 6, reported_unit: animal, data_availability: {kind: deposited_accession, accession_or_file: "GSE125521"}}
+  - {experiment_id: e07, locator: "Table 3", assay: "UNRESOLVED:spirometry", design: cross_sectional, context_id: ctx_qpcr, reported_n: 32, reported_unit: patient, data_availability: {kind: not_deposited, accession_or_file: null}}
+  - {experiment_id: e08, locator: "Figure 4", assay: "UNRESOLVED:quantitative reverse transcription PCR", design: cross_sectional, context_id: ctx_qpcr, reported_n: 32, reported_unit: patient, data_availability: {kind: not_deposited, accession_or_file: null}}
+  - {experiment_id: e09, locator: "Figure 5", assay: "UNRESOLVED:quantitative reverse transcription PCR", design: cross_sectional, context_id: ctx_qpcr, reported_n: 32, reported_unit: patient, data_availability: {kind: not_deposited, accession_or_file: null}}

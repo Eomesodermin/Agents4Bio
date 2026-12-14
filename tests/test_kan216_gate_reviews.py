@@ -192,7 +192,18 @@ def _stub_real_stage(monkeypatch: pytest.MonkeyPatch, repo: Path) -> dict[str, A
     (repo / "scripts").mkdir(exist_ok=True)
     (repo / "scripts" / "check_path_leaks.py").write_text("# stub\n", encoding="utf-8")
     (repo / "imports" / "open_targets_open_core" / "MONDO_0001734").mkdir(parents=True, exist_ok=True)
+    (repo / "imports" / "open_targets_open_core" / "MONDO_0001734" / ".gitkeep").write_text("", encoding="utf-8")
     (repo / "imports" / "open_targets_open_core" / "diseases.txt").write_text("MONDO_0001734\n", encoding="utf-8")
+    if (repo / ".git").exists():
+        st = subprocess.run(
+            ["git", "-C", str(repo), "status", "--porcelain", "--", "scripts", "imports"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if st.returncode == 0 and st.stdout.strip():
+            _git(repo, "add", "scripts", "imports")
+            _git(repo, "commit", "-qm", "Add stub scripts and OT fixtures")
     seen: dict[str, Any] = {"cmds": []}
     real_run = subprocess.run
 

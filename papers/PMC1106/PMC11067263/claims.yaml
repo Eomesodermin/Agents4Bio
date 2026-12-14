@@ -1,0 +1,535 @@
+schema_version: '0.4'
+paper_id: PMC11067263
+claims:
+- claim_id: PMC11067263.c01
+  subject:
+    kind: measured_outcome
+    label: proportion of T cells among peripheral blood cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: responders to anti-PD-1 therapy
+    description: patients with complete response, partial response, or stable disease lasting more than 6 months by RECIST
+  direction: increase
+  context_id: ctx_blood_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: non-responders
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11067263.e01
+  notes: 'B cells, NK cells and mononuclear phagocytes rose with T cells in the same comparison. Single-cell arm: three responders against three non-responders, 56,805 cells. The reported tests are run across cells rather than across patients, so the significance does not carry donor-level replication; the flow cytometry and tissue arms are where the per-patient evidence sits.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1D
+    quote: The percentages of T Cells, B Cells, NK, and MPs were significantly increased in responders (Fig.
+- claim_id: PMC11067263.c02
+  subject:
+    kind: measured_outcome
+    label: proportion of natural killer cells among peripheral blood cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: responders to anti-PD-1 therapy
+    description: patients with complete response, partial response, or stable disease lasting more than 6 months by RECIST
+  direction: increase
+  context_id: ctx_blood_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: non-responders
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11067263.e01
+  notes: 'Entered separately from the T cell claim because the NK compartment is followed up in the supplement, where responder NK cells carry higher CX3CR1 and MIF. Counts are very unequal between the groups, 4,253 NK cells from responders against 917 from non-responders, which the proportion test does not account for. Single-cell arm: three responders against three non-responders, 56,805 cells. The reported tests are run across cells rather than across patients, so the significance does not carry donor-level replication; the flow cytometry and tissue arms are where the per-patient evidence sits.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1D
+    quote: The percentages of T Cells, B Cells, NK, and MPs were significantly increased in responders (Fig.
+- claim_id: PMC11067263.c03
+  subject:
+    kind: measured_outcome
+    label: proportion of CD8-positive MAIT cells among T cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: responders to anti-PD-1 therapy
+    description: patients with complete response, partial response, or stable disease lasting more than 6 months by RECIST
+  direction: increase
+  context_id: ctx_blood_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: non-responders
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11067263.e02
+  notes: 'The paper''s founding observation, from the single-cell data. Single-cell arm: three responders against three non-responders, 56,805 cells. The reported tests are run across cells rather than across patients, so the significance does not carry donor-level replication; the flow cytometry and tissue arms are where the per-patient evidence sits.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2D
+    quote: The proportion of CD8+MAIT cells was significantly higher in responders than in non-responders, indicating that CD8+MAIT cells may be associated with the efficacy of PD-1/PD-L1 blockade in patients with NSCLC (Fig.
+- claim_id: PMC11067263.c04
+  subject:
+    kind: rna
+    id: ENSG00000172215
+    label: CXCR6
+  predicate: differs_between
+  object:
+    kind: other
+    label: responders to anti-PD-1 therapy
+    description: patients with complete response, partial response, or stable disease lasting more than 6 months by RECIST
+  direction: increase
+  context_id: ctx_blood_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: non-responders
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11067263.e02
+  notes: 'Differential expression within CD8+ MAIT cells; GPR65 and DPP4 moved the same way. No fold change or p value is given for CXCR6 in the text, only the authors'' thresholds of expression in more than 10 percent of cells and average log fold change above 0.25. Single-cell arm: three responders against three non-responders, 56,805 cells. The reported tests are run across cells rather than across patients, so the significance does not carry donor-level replication; the flow cytometry and tissue arms are where the per-patient evidence sits.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2E
+    quote: Consistent with the results from the T-cell clusters, GPR65, CXCR6, and DPP4 were also highly expressed in responders (Fig.
+- claim_id: PMC11067263.c05
+  subject:
+    kind: measured_outcome
+    label: percentage of CD8-positive MAIT cells among CD8 T cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: responders to anti-PD-1 therapy
+    description: patients with complete response, partial response, or stable disease lasting more than 6 months by RECIST
+  direction: increase
+  context_id: ctx_blood_flow
+  comparison:
+    type: two_group
+    comparator:
+      label: non-responders
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11067263.e03
+  reported_stats:
+    p_value: 0.0057
+  magnitude: 18.7 percent against 10.0 percent
+  notes: Flow cytometry in an independent cohort of 18 responders and 12 non-responders, which is the strongest evidence in the paper because the unit is the patient. The two groups are balanced on stage, histology, smoking and PD-L1 status by Table 1.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2G, Fig. 2H
+    quote: CD8+MAIT cells accounted for a significantly higher proportion of PBMCs-derived CD8+T cells in responders than in non-responders (18.7% VS 10.0%, P = 0.0057) (Fig.
+- claim_id: PMC11067263.c06
+  subject:
+    kind: measured_outcome
+    label: percentage of CD8-positive MAIT cells among CD8 T cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: responders to anti-PD-1 therapy
+    description: patients with complete response, partial response, or stable disease lasting more than 6 months by RECIST
+  direction: increase
+  context_id: ctx_tumour
+  comparison:
+    type: two_group
+    comparator:
+      label: non-responders
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11067263.e04
+  reported_stats:
+    p_value: 0.0347
+  magnitude: 30.1 percent against 15.7 percent
+  notes: Multiplex immunofluorescence of baseline tumour sections from 18 responders and 14 non-responders. The identification rests on CD8 and TCR V-alpha-7.2 staining alone, without CD161 or a tetramer.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2I, Fig. 2J
+    quote: Consistently, the percentage of CD8+MAIT cells in the tumor tissues of responders was significantly higher (30.1% VS 15.7%, P = 0.0347) (Fig.
+- claim_id: PMC11067263.c07
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity gene signature score of CD8-positive MAIT cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: responders to anti-PD-1 therapy
+    description: patients with complete response, partial response, or stable disease lasting more than 6 months by RECIST
+  direction: increase
+  context_id: ctx_blood_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: non-responders
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11067263.e05
+  notes: 'Signature score across cells of six patients. Single-cell arm: three responders against three non-responders, 56,805 cells. The reported tests are run across cells rather than across patients, so the significance does not carry donor-level replication; the flow cytometry and tissue arms are where the per-patient evidence sits.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3A
+    quote: Compared to non-responders, responders had significantly higher expression of cytotoxicity-related genes in CD8+MAIT cells(Fig.
+- claim_id: PMC11067263.c08
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: other
+    label: responders to anti-PD-1 therapy
+    description: patients with complete response, partial response, or stable disease lasting more than 6 months by RECIST
+  direction: increase
+  context_id: ctx_blood_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: non-responders
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11067263.e05
+  notes: 'One of the paper''s two NKG7 results: higher in responder-derived CD8+ MAIT cells. CCL4, KLRG1, PRF1, NCR3, GZMB and KLRK1 move with it and are not entered as six more identical claims. No fold change or p value is given for NKG7 itself, only the authors'' differential expression thresholds. Single-cell arm: three responders against three non-responders, 56,805 cells. The reported tests are run across cells rather than across patients, so the significance does not carry donor-level replication; the flow cytometry and tissue arms are where the per-patient evidence sits.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3B
+    quote: 3A), including CCL4, KLRG1, PRF1, NCR3, NKG7, GZMB, and KLRK1(Fig.
+- claim_id: PMC11067263.c09
+  subject:
+    kind: measured_outcome
+    label: outgoing cell-cell communication strength of CD8 MAIT cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: responders to anti-PD-1 therapy
+    description: patients with complete response, partial response, or stable disease lasting more than 6 months by RECIST
+  direction: increase
+  context_id: ctx_blood_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: non-responders
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC11067263.e05
+  notes: Inferred from ligand and receptor transcript expression, not a measured interaction, and no test or value accompanies the comparison. The authors describe it as relatively stronger. Entered as suggested for that reason.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C, Fig. 3D
+    quote: CD8+MAIT had relatively strong cell-cell communication, and CD8+MAIT from responders had stronger outgoing signal strength than that from non-responders (Fig.
+- claim_id: PMC11067263.c10
+  subject:
+    kind: rna
+    id: ENSG00000172215
+    label: CXCR6
+  predicate: differs_between
+  object:
+    kind: other
+    label: the CD8-positive MAIT cell cluster
+    description: the CD8+ MAIT subtype among the seven T cell subtypes of the single-cell dataset
+  direction: increase
+  context_id: ctx_blood_sc
+  comparison:
+    type: multi_level
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC11067263.e06
+  notes: Read from pseudo-time and violin plots across the seven T cell subtypes; the text reports no statistic for the between-subtype comparison. The authors also state CXCR6 was barely expressed in non-responder MAIT cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4A, Fig. 4B, Fig. 4C
+    quote: Using pseudo-time analysis, we confirmed that CXCR6 expression was relatively higher in the CD8+MAIT cluster (Fig.
+- claim_id: PMC11067263.c11
+  subject:
+    kind: measured_outcome
+    label: percentage of CXCR6-positive cells among CD8 MAIT cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: responders to anti-PD-1 therapy
+    description: patients with complete response, partial response, or stable disease lasting more than 6 months by RECIST
+  direction: increase
+  context_id: ctx_blood_flow
+  comparison:
+    type: two_group
+    comparator:
+      label: non-responders
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11067263.e07
+  reported_stats:
+    p_value: 0.0119
+  magnitude: 42.1 percent against 26.7 percent
+  notes: Flow cytometry in the same 18 against 12 cohort, CD186 staining. The figure legend prints P = 0.041 for this panel while the text gives P = 0.0119; the text value is recorded and the discrepancy noted here, since the two cannot both be right.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4D, Fig. 4E
+    quote: Flow cytometry revealed that the proportion of CD186+ (CXCR6+) CD8+MAIT cells was much higher in responders-derived CD8+MAIT cells compared to those from non-responders (42.1% VS 26.7%, P = 0.0119) (Fig.
+- claim_id: PMC11067263.c12
+  subject:
+    kind: measured_outcome
+    label: percentage of CXCR6-positive cells among tumour CD8 MAIT cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: responders to anti-PD-1 therapy
+    description: patients with complete response, partial response, or stable disease lasting more than 6 months by RECIST
+  direction: increase
+  context_id: ctx_tumour
+  comparison:
+    type: two_group
+    comparator:
+      label: non-responders
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11067263.e08
+  reported_stats:
+    p_value: 0.0274
+  magnitude: 47.44 percent against 26.72 percent
+  notes: Multiplex immunofluorescence of baseline tumour sections, 18 responders against 14 non-responders.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4F, Fig. 4G
+    quote: An elevated percentage of tumor-infiltrating CXCR6+CD8+MAIT cells was observed (18 responders and 14 non-responders; 47.44% VS 26.72%, P = 0.0274) (Fig.
+- claim_id: PMC11067263.c13
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity gene signature score of CD8-positive MAIT cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: CXCR6-high CD8-positive MAIT cells
+    description: circulating CD8+ MAIT cells in the high CXCR6 expression group of the single-cell dataset, 99 percent of which came from responders
+  direction: increase
+  context_id: ctx_blood_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: CXCR6-low CD8 MAIT cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11067263.e09
+  notes: 'The split is on CXCR6 expression within the single-cell data, and 99 percent of the CXCR6-high cells come from responders, so this comparison is close to the responder against non-responder comparison rather than independent of it. The notes on the claim say so because the paper presents the two as separate findings. Single-cell arm: three responders against three non-responders, 56,805 cells. The reported tests are run across cells rather than across patients, so the significance does not carry donor-level replication; the flow cytometry and tissue arms are where the per-patient evidence sits.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5A, Fig. 5D
+    quote: Cytotoxicity scoring analysis confirmed that CXCR6 high-expressing CD8+MAIT cells exhibited significant enrichment of cytotoxicity-related genes compared to CXCR6 low-expressing CD8+MAIT cells (Fig.
+- claim_id: PMC11067263.c14
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: other
+    label: CXCR6-high CD8-positive MAIT cells
+    description: circulating CD8+ MAIT cells in the high CXCR6 expression group of the single-cell dataset, 99 percent of which came from responders
+  direction: increase
+  context_id: ctx_blood_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: CXCR6-low CD8 MAIT cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11067263.e09
+  notes: The paper's second NKG7 result. CST7, GNLY, KLRG1 and PRF1 move with it. Because 99 percent of CXCR6-high cells are responder cells, this is largely the same cells as the responder NKG7 claim and not an independent confirmation; the figure legend gives only P below 0.05 and no per-gene value.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5E
+    quote: 5D), including CST7, GNLY, KLRG1, NKG7, and PRF1 (Fig.
+- claim_id: PMC11067263.c15
+  subject:
+    kind: measured_outcome
+    label: progression-free survival
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients with a high circulating CD8 MAIT fraction
+    description: patients whose CD8+ MAIT to CD8 T cell ratio is at or above the cohort median of 15.1 percent
+  direction: increase
+  context_id: ctx_blood_flow
+  comparison:
+    type: survival
+    comparator:
+      label: patients below the median
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11067263.e10
+  reported_stats:
+    p_value: 0.0245
+  notes: Kaplan-Meier with a log-rank test; median not reached against 5.3 months. The 15.1 percent cut-off is the median of these same 30 patients, so it is an exploratory split and not a validated threshold, and no hazard ratio or interval is reported for it.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6A
+    quote: Figure 6A showed that patients with a CD8+MAIT cells to CD8+T cells ratio ≥15.1% had a better PFS than those with a ratio <15.1% (NR vs.
+- claim_id: PMC11067263.c16
+  subject:
+    kind: measured_outcome
+    label: progression-free survival
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients with a high CXCR6-positive MAIT fraction
+    description: patients whose CXCR6+ CD8 MAIT to CD8 MAIT ratio is at or above the cohort median of 35.9 percent
+  direction: increase
+  context_id: ctx_blood_flow
+  comparison:
+    type: survival
+    comparator:
+      label: patients below the median
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11067263.e10
+  reported_stats:
+    p_value: 0.0008
+  notes: Median not reached against 5.5 months. Same median-split caveat as the CD8 MAIT claim, on the same 30 patients, so the two survival claims are not independent of each other.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6B
+    quote: Figure 6B showed that patients with a CXCR6+CD8+MAIT cells to CD8+MAIT cells ratio ≥ 35.9% had improved PFS than those with a ratio < 35.9% (NR vs.
+- claim_id: PMC11067263.c17
+  subject:
+    kind: measured_outcome
+    label: overall survival
+    id: EFO:0000638
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: patients with a high circulating CD8 MAIT fraction
+    description: patients whose CD8+ MAIT to CD8 T cell ratio is at or above the cohort median of 15.1 percent
+  direction: 'null'
+  context_id: ctx_blood_flow
+  comparison:
+    type: survival
+    comparator:
+      label: patients below the median
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC11067263.e10
+  notes: Entered as a null because it is a result the paper reports rather than an omission. Neither median split moved overall survival. The authors attribute this to short follow-up, which ended 30 November 2023, and median overall survival was not reached in any group, so the study is uninformative about overall survival rather than negative about it.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6C, Fig. 6D
+    quote: Kaplan-Meier survival analysis did not show significant changes in OS of patients with CD8+MAIT cells to CD8+T cells ratio ≥15.1% and < 15.1%, CXCR6+CD8+MAIT cells to CD8+MAIT cells ratio ≥35.9% and < 35.9% because of the short survival follow-up time (Fig.
+- claim_id: PMC11067263.c18
+  subject:
+    kind: measured_outcome
+    label: relative contribution of the CXCL16-CXCR6 pair to signalling
+  predicate: differs_between
+  object:
+    kind: other
+    label: responders to anti-PD-1 therapy
+    description: patients with complete response, partial response, or stable disease lasting more than 6 months by RECIST
+  direction: increase
+  context_id: ctx_blood_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: non-responders
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC11067263.e11
+  notes: 'Ligand-receptor contribution inferred from transcript expression, with no test or value in the text. The authors read it, together with the monocyte interaction analysis, as evidence that monocyte CXCL16 engages MAIT cell CXCR6; nothing in this paper blocks or supplies either molecule, so the axis is proposed rather than shown. Single-cell arm: three responders against three non-responders, 56,805 cells. The reported tests are run across cells rather than across patients, so the significance does not carry donor-level replication; the flow cytometry and tissue arms are where the per-patient evidence sits.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7A
+    quote: Relative contribution of CXCL16-CXCR6 to cell-cell communication was higher in responder-derived CD8+MAIT cells (Fig.
+- claim_id: PMC11067263.c19
+  subject:
+    kind: measured_outcome
+    label: inferred CXCL16-CXCR6 interaction with monocytes
+  predicate: differs_between
+  object:
+    kind: other
+    label: responders to anti-PD-1 therapy
+    description: patients with complete response, partial response, or stable disease lasting more than 6 months by RECIST
+  direction: increase
+  context_id: ctx_blood_sc
+  comparison:
+    type: two_group
+    comparator:
+      label: non-responders
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC11067263.e11
+  notes: Classical and non-classical monocytes were the only circulating cell type predicted to engage CD8+ MAIT cells through this pair, and the prediction held only in responder-derived cells. This is an inference from co-expression in six patients and is entered as suggested.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7B, Fig. 7C
+    quote: Classical/non-classical monocytes could interact with responders-derived CD8+MAIT cells via CXCL16-CXCR6, while non-responders-derived CD8+MAIT cells did not (Fig.

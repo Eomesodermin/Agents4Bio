@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC12716741"
+kind: research
+pmid: "41417876"
+pmcid: "PMC12716741"
+doi: "10.1371/journal.pone.0339375"
+title: "The combination of LILRB4-targeting NK cell engagers and cGAS–STING agonists enhances the anti–multiple myeloma immune activity of NK cells"
+year: 2025
+journal: "PLOS One"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

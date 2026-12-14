@@ -1,0 +1,808 @@
+schema_version: '0.4'
+paper_id: PMC12868148
+claims:
+- claim_id: PMC12868148.c01
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+    time:
+      value: 48
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cytotoxicity of primary NK cells against K562 cells
+  direction: increase
+  context_id: ctx_cocult_pnk
+  comparison:
+    type: dose_response
+    comparator:
+      label: untreated NK cells at 0 uM pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12868148.e01
+  notes: Calcein-AM release after 48 h pteryxin and a 2 h co-culture at effector to target ratios of 1.25:1, 2.5:1 and 5:1; the dose ceiling of 20 uM came from a CCK-8 viability screen that found loss of viability at 40 uM and above.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: The pteryxin treatment resulted in dose-dependent enhancement of the cytotoxic activity across all tested E:T ratios (Figure 1A).
+- claim_id: PMC12868148.c02
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+    time:
+      value: 48
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cytotoxicity of NK-92 cells against K562 cells
+  direction: increase
+  context_id: ctx_cocult_nk92
+  comparison:
+    type: dose_response
+    comparator:
+      label: untreated NK cells at 0 uM pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12868148.e02
+  notes: Same calcein-AM readout in the NK-92 line, with its own CCK-8 dose ceiling in Supplementary Figure S1B.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: The pteryxin-treated NK-92 cells exhibited enhanced cytotoxicity against the K562 cells (Figure 1B).
+- claim_id: PMC12868148.c03
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+    time:
+      value: 48
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: cytotoxicity of NK-92 cells against colon cancer lines
+  direction: increase
+  context_id: ctx_cocult_nk92
+  comparison:
+    type: dose_response
+    comparator:
+      label: untreated NK cells at 0 uM pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12868148.e03
+  notes: LDH release against SW480, SW620, HT-29 and KMRC at a fixed 5:1 effector to target ratio.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: Here, pteryxin was observed to significantly enhance NK-92-mediated cytotoxic responses against all tested tumor cell lines (Figure 1C).
+- claim_id: PMC12868148.c04
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+    time:
+      value: 48
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: mRNA of six NK cell activating receptors
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: dose_response
+    comparator:
+      label: untreated NK cells at 0 uM pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12868148.e04
+  notes: qRT-PCR for NKp46, NKp44, NKp30, NKG2D, DNAM-1 and 2B4, normalised to beta-actin.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: Quantitative RT-PCR analysis revealed that the mRNA expression levels of NKp46, NKp44, NKp30, NKG2D, DNAM-1, and 2B4 were upregulated in a dose-dependent manner following pteryxin treatment (Figure 2A).
+- claim_id: PMC12868148.c05
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+    time:
+      value: 48
+      unit: hours
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000204475
+    label: NCR3
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: dose_response
+    comparator:
+      label: untreated NK cells at 0 uM pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12868148.e05
+  notes: Surface staining by flow cytometry; NKp30 rose markedly while NKp44, NKp46 and 2B4 rose slightly in the same panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Consistently, the flow cytometry analysis demonstrated a marked increase in NKp30 receptor expression and slight increases in NKp44, NKp46, and 2B4 receptor expression in a dose-dependent manner (Figure 2B).
+- claim_id: PMC12868148.c06
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+    time:
+      value: 48
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: surface NKp30, NKp46 and 2B4 on primary NK cells
+  direction: increase
+  context_id: ctx_pnk
+  comparison:
+    type: dose_response
+    comparator:
+      label: untreated NK cells at 0 uM pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12868148.e06
+  notes: Mean fluorescence intensity in primary human NK cells, mirroring the NK-92 panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: Moreover, pteryxin also induced NKp30, NKp46, and 2B4 receptor expression in the pNK cells in a dose-dependent manner (Figure 2C).
+- claim_id: PMC12868148.c07
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+    time:
+      value: 48
+      unit: hours
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000180644
+    label: PRF1
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: dose_response
+    comparator:
+      label: untreated NK cells at 0 uM pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12868148.e07
+  notes: Both the mRNA by qRT-PCR and the intracellular protein by flow cytometry rose with dose.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A,B
+    quote: Both perforin and granzyme B mRNA levels were significantly upregulated in a dose-dependent manner along with substantial increases in their corresponding protein expression (Figures 3A,B).
+- claim_id: PMC12868148.c08
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+    time:
+      value: 48
+      unit: hours
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000100453
+    label: GZMB
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: dose_response
+    comparator:
+      label: untreated NK cells at 0 uM pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12868148.e07
+  notes: Same panel as the perforin result.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A,B
+    quote: Both perforin and granzyme B mRNA levels were significantly upregulated in a dose-dependent manner along with substantial increases in their corresponding protein expression (Figures 3A,B).
+- claim_id: PMC12868148.c09
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+    time:
+      value: 48
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: perforin and granzyme B in primary NK cells
+  direction: increase
+  context_id: ctx_pnk
+  comparison:
+    type: dose_response
+    comparator:
+      label: untreated NK cells at 0 uM pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12868148.e08
+  notes: Intracellular flow cytometry in primary human NK cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: Similar patterns of upregulation were observed in the pNK cells following pteryxin treatment (Figure 3C).
+- claim_id: PMC12868148.c10
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+    time:
+      value: 48
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of CD107a positive CD56 positive NK cells
+  direction: increase
+  context_id: ctx_cocult_nk92
+  comparison:
+    type: dose_response
+    comparator:
+      label: untreated NK cells at 0 uM pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12868148.e09
+  notes: Described as a modest increase; measured after a 3 h co-culture with K562 cells at a 1:1 ratio.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3D
+    quote: A modest increase in the frequency of the CD107a+CD56+ cells was observed in response to pteryxin treatment (Figure 3D).
+- claim_id: PMC12868148.c11
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+    time:
+      value: 48
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: phosphorylation of ERK and AKT in NK-92 cells
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: dose_response
+    comparator:
+      label: untreated NK cells at 0 uM pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12868148.e10
+  notes: Western blot of phospho-ERK1/2 and phospho-AKT S473 against total protein; the same rise was seen in primary NK cells in Supplementary Figure S2A.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: Pteryxin treatment induced dose-dependent increases in the phosphorylation of ERK and AKT, whereas the phosphorylation levels of p38 and JNK remained largely unchanged (Figure 4A).
+- claim_id: PMC12868148.c12
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+    time:
+      value: 48
+      unit: hours
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: phosphorylation of p38 and JNK in NK-92 cells
+  direction: 'null'
+  context_id: ctx_nk92
+  comparison:
+    type: dose_response
+    comparator:
+      label: untreated NK cells at 0 uM pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12868148.e10
+  notes: Reported as largely unchanged in the same blot; no test is given for these two lanes.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: Pteryxin treatment induced dose-dependent increases in the phosphorylation of ERK and AKT, whereas the phosphorylation levels of p38 and JNK remained largely unchanged (Figure 4A).
+- claim_id: PMC12868148.c13
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+    time:
+      value: 48
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: phosphorylation of mTOR, PI3K and MEK1/2
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: dose_response
+    comparator:
+      label: untreated NK cells at 0 uM pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: uM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12868148.e10
+  notes: mTOR and PI3K sit upstream of AKT, MEK1/2 upstream of ERK; the Figure 4C panel also shows vav-1.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B,C
+    quote: Moreover, pteryxin promoted the phosphorylation of mTOR and PI3K as upstream regulators of AKT (Figure 4B) as well as MEK1/2 as an upstream mediator of ERK (Figure 4C).
+- claim_id: PMC12868148.c14
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: ERK inhibitor PD98059 or AKT1/2 inhibitor
+      description: 10 uM PD98059 or an AKT1/2 inhibitor added to NK-92 cells before pteryxin
+    dose:
+      value: 10
+      unit: uM
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: cytotoxicity of NK-92 cells against K562 cells
+  direction: decrease
+  context_id: ctx_cocult_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: pteryxin-treated NK-92 cells without an inhibitor
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: pteryxin
+      dose:
+        value: 20
+        unit: uM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12868148.e11
+  notes: Both inhibitors were given before pteryxin, then a 3 h co-culture at a 5:1 ratio.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: Notably, both inhibitors significantly attenuated the pteryxin-induced cytotoxic activity of the NK-92 cells (Figure 4D).
+- claim_id: PMC12868148.c15
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: ERK inhibitor PD98059 or AKT1/2 inhibitor
+      description: 10 uM PD98059 or an AKT1/2 inhibitor added to NK-92 cells before pteryxin
+    dose:
+      value: 10
+      unit: uM
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000180644
+    label: PRF1
+  direction: decrease
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: pteryxin-treated NK-92 cells without an inhibitor
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: pteryxin
+      dose:
+        value: 20
+        unit: uM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12868148.e12
+  notes: Western blot normalised to actin; the same blot carries granzyme B and the ERK and AKT phospho-levels.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4E,F
+    quote: Moreover, perforin expression levels were reduced by the ERK/AKT inhibitors (Figure 4E).
+- claim_id: PMC12868148.c16
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: mg/kg
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CT26 tumour weight and volume
+  direction: decrease
+  context_id: ctx_mice
+  comparison:
+    type: dose_response
+    comparator:
+      label: mice given 0 mg/kg pteryxin
+    dose:
+      min: 0
+      max: 20
+      unit: mg/kg
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12868148.e13
+  notes: Pteryxin was given intraperitoneally every three days from day 0 and tumours were measured on day 18; the Discussion reports no observable toxicity at 20 mg/kg.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5B
+    quote: Both tumor weight and volume showed significant reductions in a dose-dependent manner (Figure 5B).
+- claim_id: PMC12868148.c17
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pteryxin
+    dose:
+      label: 5, 10 or 20 mg/kg every three days
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: perforin and granzyme B in splenocytes
+  direction: increase
+  context_id: ctx_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: splenocytes from untreated tumour-bearing mice
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12868148.e14
+  notes: Western blot of splenocyte lysate; the sentence reports higher levels without naming a test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5C
+    quote: The expression levels of perforin and granzyme B were higher in the splenocytes of pteryxin-administered mice (Figure 5C).
+- claim_id: PMC12868148.c18
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pteryxin
+    dose:
+      label: 5, 10 or 20 mg/kg every three days
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: splenocyte cytotoxicity against YAC-1 cells
+  direction: increase
+  context_id: ctx_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: splenocytes from untreated tumour-bearing mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12868148.e15
+  notes: LDH assay after a 24 h co-culture with the YAC-1 mouse leukaemia line, the standard mouse NK target.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5D
+    quote: Furthermore, when the splenocytes were cocultured with YAC-1, a mouse leukemia cell line, the cytotoxicity was enhanced in the splenocytes from pteryxin-administered mice compared to the control group (Figure 5D).
+- claim_id: PMC12868148.c19
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pteryxin
+    dose:
+      label: 5, 10 or 20 mg/kg every three days
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CT26 tumour weight and volume
+  direction: decrease
+  context_id: ctx_mice
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated tumour-bearing mice
+  conditions:
+  - role: abolished_by
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: anti-asialo GM1 antibody
+        description: 100 uL of anti-asialo GM1 antibody intraperitoneally on days -4, 4, 8 and 12 to deplete NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12868148.e16
+  notes: The depletion arm is the NK dependence test; the authors note in the limitations that anti-asialo GM1 also hits basophils and some innate lymphoid cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6B
+    quote: However, the anticancer effects of pteryxin were completely abrogated in mice depleted of NK cells using the anti-asGM1 antibody (Figure 6B).
+- claim_id: PMC12868148.c20
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pteryxin
+    dose:
+      label: 5, 10 or 20 mg/kg every three days
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: frequency of CD3 negative NKp46 positive splenic NK cells
+  direction: increase
+  context_id: ctx_spleen
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated tumour-bearing mice
+  conditions:
+  - role: abolished_by
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: anti-asialo GM1 antibody
+        description: 100 uL of anti-asialo GM1 antibody intraperitoneally on days -4, 4, 8 and 12 to deplete NK cells
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12868148.e17
+  notes: Described as a slight increase; the population disappeared in the mice given the depleting antibody with pteryxin.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6C
+    quote: FACS analysis showed a slight increase in the frequency of CD3-NKp46+ NK cells in the spleens of pteryxin-treated mice.
+- claim_id: PMC12868148.c21
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: pteryxin
+    dose:
+      label: up to 20 uM
+    time:
+      value: 48
+      unit: hours
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell cytotoxicity through ERK and AKT signalling
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells
+  significance: not_reported
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC12868148.e10
+  - PMC12868148.e11
+  - PMC12868148.e12
+  supported_by_claims:
+  - PMC12868148.c11
+  - PMC12868148.c14
+  - PMC12868148.c15
+  notes: The authors' reading of the phospho-blots together with the two inhibitor experiments; they word it as the pathways being at least partly associated with the effect.
+  rests_on: text
+  locator:
+    section: Results
+    quote: These results suggest that pteryxin enhances the cytotoxic activity of the NK cells by inducing perforin through the ERK/AKT signaling pathways.

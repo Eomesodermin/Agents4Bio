@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13618007"
+kind: research
+pmid: "42807856"
+pmcid: "PMC13618007"
+doi: "10.7150/ijbs.128764"
+title: "CAF-derived BHB modulates FXR1-Kbhb and NK-cell lipid metabolism in osteosarcoma"
+year: 2026
+journal: "International Journal of Biological Sciences"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

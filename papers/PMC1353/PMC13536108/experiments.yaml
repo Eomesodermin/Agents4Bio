@@ -1,0 +1,205 @@
+schema_version: "0.4"
+paper_id: PMC13536108
+models: []
+contexts:
+- context_id: ctx_nk_sc
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0007795
+    label: ascitic fluid
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: female
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_nk_flow
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0007795
+    label: ascitic fluid
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: female
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_ilc
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0007795
+    label: ascitic fluid
+  cell_type: []
+  model_system: human_primary_ex_vivo
+  sex: female
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005140
+    label: ovarian carcinoma
+- context_id: ctx_nk_culture
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: healthy
+- context_id: ctx_fluid
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0007795
+    label: ascitic fluid
+  cell_type: []
+  model_system: human_in_vivo
+  sex: female
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005140
+    label: ovarian carcinoma
+experiments:
+- experiment_id: PMC13536108.e01
+  locator: figure 1A, figure 1B, figure 1C, figure 1D
+  assay: EFO:0008913
+  design: case_control
+  context_id: ctx_nk_sc
+  reported_n: 9
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13536108.e02
+  locator: figure 2A, figure 2B, figure 2C, figure 2D, figure 2E, figure 2F, figure 2G
+  assay: EFO:0008913
+  design: case_control
+  context_id: ctx_nk_sc
+  reported_n: 9
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13536108.e03
+  locator: figure 3A, figure 3B, figure 3E, figure 3F, figure 3G, figure 3H
+  assay: EFO:0008913
+  design: case_control
+  context_id: ctx_nk_sc
+  reported_n: 9
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13536108.e04
+  locator: figure 3C, figure 3D, figure 4B, figure 4C, figure 4D, figure 4E
+  assay: OBI:0000916
+  design: case_control
+  context_id: ctx_nk_flow
+  reported_n: not reported
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13536108.e05
+  locator: figure 4A
+  assay: EFO:0008913
+  design: case_control
+  context_id: ctx_nk_sc
+  reported_n: 9
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13536108.e06
+  locator: figure 5A, figure 5B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_culture
+  reported_n: not reported
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: cell-free ovarian cancer ascites
+      description: cell-free ascitic fluid from patients with ovarian cancer, added to healthy donor NK cell cultures
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13536108.e07
+  locator: figure 5C, figure 5D
+  assay: UNRESOLVED:NK cell cytotoxicity and degranulation assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_culture
+  reported_n: not reported
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: cell-free ovarian cancer ascites
+      description: cell-free ascitic fluid from patients with ovarian cancer, added to healthy donor NK cell cultures
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13536108.e08
+  locator: figure 6A, figure 6B, figure 6H
+  assay: OBI:0000916
+  design: case_control
+  context_id: ctx_ilc
+  reported_n: not reported
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13536108.e09
+  locator: figure 6C, figure 6G
+  assay: UNRESOLVED:aptamer-based proteomic profiling
+  design: case_control
+  context_id: ctx_fluid
+  reported_n: not reported
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13536108.e10
+  locator: figure 6D, figure 6E, figure 6F
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_culture
+  reported_n: not reported
+  reported_unit: donor
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:91108
+      label: SB 431542
+    dose:
+      value: 10
+      unit: micromolar
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

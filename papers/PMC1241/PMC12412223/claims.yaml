@@ -1,0 +1,786 @@
+schema_version: "0.4"
+paper_id: PMC12412223
+claims:
+- claim_id: PMC12412223.c01
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000120217
+      label: CD274
+    detail: PD-L1 expressed on K562 target cells by lentiviral transduction
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CD107a and intracellular IFN-gamma in NK92-PD-1 cells
+  direction: decrease
+  context_id: ctx_nk92_k562
+  comparison:
+    type: two_group
+    comparator:
+      label: K562 target cells without PD-L1
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12412223.e01
+  notes: The authors use this as the demonstration that the PD-1 pathway is functional on their PD-1-transduced NK92 line.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: NK92-PD-1 activation was decreased in co-culture with K562 cells expressing PD-L1, and increased in the presence of an anti-PD-L1 antibody, demonstrating a functional PD-1 inhibitory pathway on NK92-PD-1 cells ( Figure 1A ).
+- claim_id: PMC12412223.c02
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: anti-PD-L1 blocking antibody
+      description: antibody blocking PD-L1 on the K562 target cells during the 4 hour co-culture
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD107a and intracellular IFN-gamma in NK92-PD-1 cells
+  direction: increase
+  context_id: ctx_nk92_k562
+  comparison:
+    type: two_group
+    comparator:
+      label: the same co-culture without anti-PD-L1
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12412223.e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: NK92-PD-1 activation was decreased in co-culture with K562 cells expressing PD-L1, and increased in the presence of an anti-PD-L1 antibody, demonstrating a functional PD-1 inhibitory pathway on NK92-PD-1 cells ( Figure 1A ).
+- claim_id: PMC12412223.c03
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: PPI-ImmTAAI
+      description: bispecific molecule with a TCR arm specific for the HLA-A*02-presented PPI15-24 peptide and a PD-1 agonist effector arm, tethered to the target cell
+    dose:
+      min: 0.1
+      max: 10
+      unit: nM
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CD107a and intracellular IFN-gamma in NK92-PD-1 cells
+  direction: decrease
+  context_id: ctx_nk92_k562
+  comparison:
+    type: dose_response
+    dose:
+      min: 0.1
+      max: 10
+      unit: nM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12412223.e02
+  notes: At 10 nM, mean CD107a fell from 37 to 24 per cent and IFN-gamma from 32 to 20 per cent, a relative 37 per cent and 45 per cent decrease; the comparator is the nontargeted ctr-ImmTAAI, and effector and target survival were unaffected.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1D
+    quote: There was a dose-dependent inhibition of NK92-PD-1 activation, starting at 0.1 nM PPI-ImmTAAI and reaching a 37% decrease in CD107a expression and a 45% in IFN-γ production at 10 nM PPI-ImmTAAI ( Figure 1D ).
+- claim_id: PMC12412223.c04
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: PPI-ImmTAAI
+      description: bispecific PD-1 agonist tethered to K562-HLA-A*02-PPI target cells
+    dose:
+      min: 1
+      max: 10
+      unit: nM
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: killing of K562-HLA-A*02-PPI target cells
+  direction: decrease
+  context_id: ctx_nk92_k562
+  comparison:
+    type: dose_response
+    dose:
+      min: 1
+      max: 10
+      unit: nM
+    time:
+      value: 20
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12412223.e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E, Figure 1F
+    quote: The ability of NK92-PD-1 to kill the target cells was reduced in the presence of 1 nM PPI-ImmTAAI and reached a 35% decrease at 10 nM ( Figures 1E, F ).
+- claim_id: PMC12412223.c05
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: PPI-ImmTAAI
+      description: bispecific PD-1 agonist tethered to K562-HLA-A*02-PPI target cells
+    dose:
+      value: 10
+      unit: nM
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: granzyme B in the culture supernatant
+    unit: pg/mL
+  direction: decrease
+  context_id: ctx_nk92_k562
+  comparison:
+    type: two_group
+    comparator:
+      label: nontargeted ctr-ImmTAAI at the same concentration
+    time:
+      value: 20
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12412223.e04
+  notes: Mean extracellular granzyme B fell from 65,442 to 39,537 pg/mL.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: In the presence of PPI-ImmTAAI, GzB extracellular concentration significantly decreased from 65,442 to 39,537 pg/mL (average, Figure 2A ).
+- claim_id: PMC12412223.c06
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: PPI-ImmTAAI
+      description: bispecific PD-1 agonist tethered to K562-HLA-A*02-PPI target cells
+    dose:
+      min: 0.0001
+      max: 10
+      unit: nM
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: IFN-gamma, TNF-alpha and GM-CSF in the supernatant
+  direction: decrease
+  context_id: ctx_nk92_k562
+  comparison:
+    type: dose_response
+    dose:
+      min: 0.0001
+      max: 10
+      unit: nM
+    time:
+      value: 20
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12412223.e04
+  notes: Maximal decreases of 82 per cent for IFN-gamma (IC50 0.1 nM), 67 per cent for TNF-alpha (IC50 0.17 nM) and 67 per cent for GM-CSF (IC50 0.16 nM).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B, Figure 2C
+    quote: Moreover, PPI-ImmTAAI led to a broad decrease of inflammatory cytokine production by activated NK92-PD-1; 82% for IFN-γ (0.1 nM IC50), 67% for tumour necrosis factor alpha (TNF-α; 0.17 nM IC50), and 67% for granulocyte–macrophage colony-stimulating factor (GM-CSF; 0.16 nM IC50) ( Figures 2B, C ).
+- claim_id: PMC12412223.c07
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: supernatant from activated NK92-PD-1 cells
+      description: supernatant of NK92-PD-1 cells activated for 20 hours with K562-HLA-A*02-PPI target cells, added to dermal fibroblasts
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CXCL1 produced by dermal fibroblasts
+  direction: increase
+  context_id: ctx_nhdf
+  comparison:
+    type: multi_level
+    comparator:
+      label: fibroblasts or NK92-PD-1 supernatant alone
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12412223.e05
+  notes: CXCL1 is used here as a fibroblast activation marker, standing in for the inflammatory environment downstream of NK activation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: We observed an increase in fibroblast CXCL1, a marker of activation (57), after co-culture with activated NK92-PD-1 supernatants ( Figure 2D ).
+- claim_id: PMC12412223.c08
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: PPI-ImmTAAI present during NK92-PD-1 activation
+      description: bispecific PD-1 agonist present while the NK92-PD-1 supernatant was generated, before transfer onto fibroblasts
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CXCL1 produced by dermal fibroblasts
+    unit: pg/mL
+  direction: decrease
+  context_id: ctx_nhdf
+  comparison:
+    type: two_group
+    comparator:
+      label: supernatant generated with nontargeted ctr-ImmTAAI
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12412223.e05
+  notes: 490 pg/mL against 690 pg/mL.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2E
+    quote: A significant reduction of NHDF CXCL1 production was seen when the PPI-ImmTAAI was present during the NK92-PD-1 activation compared to a nontargeted ImmTAAI ( Figure 2E , 490 pg/mL versus 690 pg/mL).
+- claim_id: PMC12412223.c09
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: PPI-ImmTAAI present during NK92-PD-1 activation
+      description: bispecific PD-1 agonist present while the NK92-PD-1 supernatant was generated, before transfer onto EndoC-beta cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: EndoC-beta cell number over 88 hours
+  direction: increase
+  context_id: ctx_nk92_endoc
+  comparison:
+    type: two_group
+    comparator:
+      label: supernatant generated with nontargeted ctr-ImmTAAI
+    time:
+      value: 88
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12412223.e06
+  notes: Supernatant from activated NK92-PD-1 cells slowed beta-cell growth; the agonist relieved that growth inhibition without the NK cells being present in the beta-cell culture.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2F, Figure 2G
+    quote: This growth-inhibitory effect was reduced with supernatants from NK92-PD-1 cells activated in the presence of PPI-ImmTAAI ( Figures 2F, G ).
+- claim_id: PMC12412223.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: soluble untargeted PD-1 agonist
+      description: unbound PPI-ImmTAAI or the picomolar-affinity anti-PD-1 agonist antibody rosnilimab, with no target cell to crosslink on
+    dose:
+      label: up to 10 nM
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: CD107a on NK92-PD-1 cells on plate-bound anti-NKp30
+  direction: "null"
+  context_id: ctx_nk92_plate
+  comparison:
+    type: multi_level
+    comparator:
+      label: nontargeted ctr-ImmTAAI
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12412223.e07
+  notes: The authors read this as meaning systemic PD-1 agonist antibodies are unlikely to touch NK-cell activation, and that crosslinking on a target cell is what makes the agonist work.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A, Figure 3B
+    quote: In the absence of a crosslinking interaction, none of the molecules tested inhibited NK92-PD-1 activation with plate-bound NKp30 antibody ( Figures 3A, B ).
+- claim_id: PMC12412223.c11
+  subject:
+    kind: other
+    label: PPI-ImmTAAI bound to the target cell membrane
+    description: fluorescently labelled PPI-ImmTAAI-AF488 on K562-HLA-A*02-PPI cells
+  predicate: localizes_to
+  object:
+    kind: cellular_component
+    label: immunological synapse with the NK cell
+  direction: increase
+  context_id: ctx_nk92_k562
+  comparison:
+    type: two_group
+    comparator:
+      label: the opposite side of the same target cell membrane, or contact with PD-1-negative NK92 cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12412223.e08
+  notes: Measured as the ratio of green fluorescence at the contact point to the opposite membrane of each target cell; the accumulation needed PD-1 on the NK92 cell, since contact with untransduced NK92 left the staining even.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C, Figure 3D, Figure 3E
+    quote: However, the PPI-ImmTAAI-AF488 accumulated at the NK92/K562 interface when NK92 expressed PD-1 ( Figure 3C , bottom), as shown by a significant increase in AF488 fluorescence at the synapse formed by NK92-PD-1 and K562-HLA-A*02-PPI compared to the opposite side of the target cell membrane ( Figures 3D, E ).
+- claim_id: PMC12412223.c12
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: PPI-ImmTAAI
+      description: bispecific PD-1 agonist present during the 20 hour activation with K562-HLA-A*02-PPI target cells
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000100453
+    label: GZMB
+  direction: decrease
+  context_id: ctx_nk92_k562
+  comparison:
+    type: two_group
+    comparator:
+      label: nontargeted ctr-ImmTAAI
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12412223.e09
+  notes: GZMB is one of eight activation genes the authors name as downregulated, with TNFRSF9, CD82, MAP2K3, SERPINB9, POU2F2, NFKB1 and TFRC; only 23 genes reached significance between the two activated arms.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: Specific key genes involved in NK-cell activation, such as TNFRSF9, CD82, MAP2K3, SERPINB9, GZMB, POU2F2, NFKB1, and TFRC (58–64), were downregulated in the presence of PPI-ImmTAAI compared to ctr-ImmTAAI ( Figure 4C ).
+- claim_id: PMC12412223.c13
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: PPI-ImmTAAI
+      description: bispecific PD-1 agonist present during the 20 hour activation with K562-HLA-A*02-PPI target cells
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000198846
+    label: TOX
+  direction: increase
+  context_id: ctx_nk92_k562
+  comparison:
+    type: two_group
+    comparator:
+      label: nontargeted ctr-ImmTAAI
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12412223.e09
+  notes: MMP25 was upregulated alongside TOX; the authors read both as markers of a less mature or less cytotoxic NK state rather than measuring that state here.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4C
+    quote: Upregulated genes in the presence of PPI-ImmTAAI compared to ctr-ImmTAAI included TOX, a transcription factor highly expressed in immature NK cells (65), and MMP25, a matrix metalloproteinase which decreases antibody-dependent cellular cytotoxicity (ADCC) by downregulating CD16 expression (66).
+- claim_id: PMC12412223.c14
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: PPI-ImmTAAI
+      description: bispecific PD-1 agonist present during the 20 hour activation with K562-HLA-A*02-PPI target cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: enrichment of 93 gene sets by GSEA
+  direction: decrease
+  context_id: ctx_nk92_k562
+  comparison:
+    type: two_group
+    comparator:
+      label: nontargeted ctr-ImmTAAI
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12412223.e09
+  notes: The downregulated sets span metabolism, transcription, proliferation, inflammation and immune cell activation. Entered as one grouped claim since the paper lists no individual pathway statistics in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: Gene set enrichment analysis (GSEA) revealed 93 pathways significantly downregulated in PPI-ImmTAAI-treated cells compared to NK92-PD-1 cells activated in the presence of ctr-ImmTAAI, including pathways involved in metabolism, transcription, proliferation, inflammation, and immune cell activation (67) ( Figure 4D ; Supplementary Figure S4F ).
+- claim_id: PMC12412223.c15
+  subject:
+    kind: other
+    label: PPI-ImmTAAI
+    description: bispecific molecule whose TCR arm recognises the PPI15-24 peptide on HLA-A*02
+  predicate: binds
+  object:
+    kind: cell_type
+    id: CL:0000169
+    label: type B pancreatic cell
+  direction: present
+  context_id: ctx_pancreas
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12412223.e10
+  notes: Staining colocalised with insulin in islets of HLA-A*02 donors, and was absent from pancreas of a non-HLA-A*02 donor and from an HLA-A*02 colorectal cancer sample. The paper gives no donor numbers for this panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: Histochemistry labelling of different human tissues showed that PPI-ImmTAAI specifically bound to pancreatic-β islets of HLA-A*02 donors and colocalised with insulin staining.
+- claim_id: PMC12412223.c16
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: PPI-ImmTAAI
+      description: bispecific PD-1 agonist tethered to EndoC-beta target cells
+    dose:
+      value: 10
+      unit: nM
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CD107a on NK92-PD-1 cells
+  direction: decrease
+  context_id: ctx_nk92_endoc
+  comparison:
+    type: two_group
+    comparator:
+      label: nontargeted ctr-ImmTAAI at the same concentration
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12412223.e11
+  notes: A 54 per cent decrease at 10 nM, against a beta-cell line that presents the PPI peptide naturally rather than a peptide-pulsed line.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5B, Figure 5C
+    quote: The targeted PD-1 agonist PPI-ImmTAAI inhibited NK92-PD-1 cell activation, as shown by a 54% decrease of the CD107a degranulation marker ( Figures 5B, C , 10 nM ImmTAAI molecules).
+- claim_id: PMC12412223.c17
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: PPI-ImmTAAI
+      description: bispecific PD-1 agonist tethered to EndoC-beta target cells during a 70 hour co-culture
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: number of live EndoC-beta cells after 70 hours
+  direction: increase
+  context_id: ctx_nk92_endoc
+  comparison:
+    type: two_group
+    comparator:
+      label: nontargeted ctr-ImmTAAI
+    time:
+      value: 70
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12412223.e12
+  notes: The untargeted control molecule gave no protection, so the effect tracks the tethering rather than the PD-1 agonist arm alone.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5D, Figure 5E, Figure 5F
+    quote: PPI-ImmTAAI protected EndoC-β cells ( Figures 5D–G ), whereas untargeted ctr-ImmTAAI provided no protection of EndoC-β cells in co-culture with NK92-PD-1 ( Figures 5D, F ).
+- claim_id: PMC12412223.c18
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: PPI-ImmTAAI
+      description: bispecific PD-1 agonist tethered to EndoC-beta target cells during a 70 hour co-culture
+    dose:
+      min: 0.1
+      max: 10
+      unit: nM
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: IFN-gamma in the co-culture supernatant
+  direction: decrease
+  context_id: ctx_nk92_endoc
+  comparison:
+    type: dose_response
+    dose:
+      min: 0.1
+      max: 10
+      unit: nM
+    time:
+      value: 70
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12412223.e12
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5G, Figure 5H
+    quote: IFN-γ production was reduced in the presence of 0.1 nM PPI-ImmTAAI, with a maximal reduction of 48% achieved at 10 nM ( Figures 5G, H ).
+- claim_id: PMC12412223.c19
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: PPI-ImmTAAI
+      description: bispecific PD-1 agonist tethered to EndoC-beta target cells during a 70 hour co-culture with NK92-PD-1 cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: glucose-stimulated insulin secreted by surviving EndoC-beta cells
+  direction: increase
+  context_id: ctx_nk92_endoc
+  comparison:
+    type: two_group
+    comparator:
+      label: nontargeted ctr-ImmTAAI
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12412223.e13
+  notes: Measured after a glucose challenge following the killing assay, so it reflects both the number of surviving beta cells and their function.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5I, Figure 5J
+    quote: In the presence of PPI-ImmTAAI, EndoC-β cells produced significantly more insulin compared to cells incubated with ctr-ImmTAAI ( Figures 5I, J ).
+- claim_id: PMC12412223.c20
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: PPI-ImmTAAI
+      description: bispecific PD-1 agonist tethered to EndoC-beta cells, 10 nM, in a 4 hour co-culture with IL-2 preactivated primary NK cells
+    dose:
+      value: 10
+      unit: nM
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CD107a on PD-1-positive primary NK cells
+  direction: decrease
+  context_id: ctx_nk_primary
+  comparison:
+    type: two_group
+    comparator:
+      label: nontargeted ctr-ImmTAAI at 10 nM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12412223.e14
+  notes: Five healthy donors; only a small fraction of circulating NK cells carries PD-1, which is why the authors went on to transduce NK cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: PPI-ImmTAAI decreased PD-1+ NK-cell activation ( Figure 6A ) but had no effect on the PD-1− population ( Figure 6B ).
+- claim_id: PMC12412223.c21
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: PPI-ImmTAAI
+      description: bispecific PD-1 agonist tethered to EndoC-beta cells, 10 nM, in a 4 hour co-culture with IL-2 preactivated primary NK cells
+    dose:
+      value: 10
+      unit: nM
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: CD107a on PD-1-negative primary NK cells
+  direction: "null"
+  context_id: ctx_nk_primary
+  comparison:
+    type: two_group
+    comparator:
+      label: nontargeted ctr-ImmTAAI at 10 nM
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12412223.e14
+  notes: The PD-1-negative null is the specificity control for the molecule and holds in the transduced NK cells as well (Supplementary Figures S6B, C).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6B
+    quote: PPI-ImmTAAI decreased PD-1+ NK-cell activation ( Figure 6A ) but had no effect on the PD-1− population ( Figure 6B ).
+- claim_id: PMC12412223.c22
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000188389
+      label: PDCD1
+    detail: lentiviral transduction of IL-2 preactivated primary NK cells with PD-1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: percentage of PD-1-positive NK cells
+  direction: increase
+  context_id: ctx_nk_primary_pd1
+  comparison:
+    type: two_group
+    comparator:
+      label: untransduced primary NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12412223.e15
+  notes: Mean of seven donors, from 1.5 to 28.1 per cent.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6C
+    quote: To increase the percentage of NK cells expressing PD-1, we transduced primary NK cells with PD-1, allowing the PD-1+ population to increase from 1.5% to 28.1% (mean of seven donors, Figure 6C ).
+- claim_id: PMC12412223.c23
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: PPI-ImmTAAI
+      description: bispecific PD-1 agonist tethered to EndoC-beta cells in a 4 hour co-culture with PD-1-transduced primary NK cells
+    dose:
+      value: 10
+      unit: nM
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: IFN-gamma in the co-culture supernatant
+  direction: decrease
+  context_id: ctx_nk_primary_pd1
+  comparison:
+    type: two_group
+    comparator:
+      label: nontargeted ctr-ImmTAAI at 10 nM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12412223.e16
+  notes: Seen even though PD-1-negative cells still outnumbered PD-1-positive ones in the culture.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6D
+    quote: Although there were a far greater number of PD-1− than PD-1+ NK cells in the system, we observed a significant decrease in IFN-γ supernatant levels in the presence of PPI-ImmTAAI ( Figure 6D ) and found the proportion of IFN-γ decrease to be significantly correlated with the percentage of PD-1+ NK cells ( Figure 6E ).
+- claim_id: PMC12412223.c24
+  subject:
+    kind: measured_outcome
+    label: percentage of PD-1-positive NK cells
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: proportional decrease in IFN-gamma with PPI-ImmTAAI
+  direction: increase
+  context_id: ctx_nk_primary_pd1
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12412223.e16
+  reported_stats:
+    p_value: 0.0184
+  notes: Simple linear regression across seven donor samples, r squared 0.7031, as reported in the figure legend.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6E
+    quote: Although there were a far greater number of PD-1− than PD-1+ NK cells in the system, we observed a significant decrease in IFN-γ supernatant levels in the presence of PPI-ImmTAAI ( Figure 6D ) and found the proportion of IFN-γ decrease to be significantly correlated with the percentage of PD-1+ NK cells ( Figure 6E ).
+- claim_id: PMC12412223.c25
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: PPI-ImmTAAI
+      description: bispecific PD-1 agonist tethered to EndoC-beta cells in a 4 hour co-culture with PD-1-transduced primary NK cells
+    dose:
+      min: 10
+      max: 100
+      unit: nM
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CD107a and intracellular IFN-gamma in PD-1-positive NK cells
+  direction: decrease
+  context_id: ctx_nk_primary_pd1
+  comparison:
+    type: dose_response
+    dose:
+      min: 10
+      max: 100
+      unit: nM
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12412223.e16
+  notes: CD107a fell from 50 to 38 per cent and intracellular IFN-gamma from 17 to 12 per cent at 10 nM, reaching relative reductions of 25 and 24 per cent at 100 nM.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6F, Figure 6G
+    quote: PPI-ImmTAAI had no effect on the PD-1− NK-cell population ( Supplementary Figure S6B, C ), whereas PD-1+ NK-cell activation was significantly inhibited, as shown by the CD107a expression decrease from 50% to 38% (mean, Figure 6F ), reaching a relative 25% reduction with 100 nM PPI-ImmTAAI ( Figure 6G ).

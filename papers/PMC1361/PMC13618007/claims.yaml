@@ -1,0 +1,434 @@
+schema_version: '0.4'
+paper_id: PMC13618007
+claims:
+- claim_id: PMC13618007.c01
+  subject:
+    kind: other
+    label: CAF-conditioned medium
+    description: conditioned medium from cocultures of osteosarcoma cancer-associated fibroblasts with osteosarcoma cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: colocalisation of HLA-E on osteosarcoma cells with NKG2C on NK cells
+    measures:
+      kind: gene
+      id: ENSG00000205809
+      label: KLRC2
+  direction: decrease
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: NK-tumour coculture without CAF-conditioned medium
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13618007.e01
+  reported_stats:
+    stars: 4
+  notes: Flow cytometry in the same figure put NK-cell activation at 10.42% and 9.96% after CAF-conditioned medium, against
+    19.5% and 40.2% in the untreated cocultures.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 1I
+    quote: Immunofluorescence analysis showed the reduced colocalization of HLA-E and NKG2C in the presence of CAF-CM, thus
+      indicating the impaired recognition of tumor cells by NK cells (Fig. 1I).
+- claim_id: PMC13618007.c02
+  subject:
+    kind: other
+    label: CAF-conditioned medium
+    description: conditioned medium from patient-derived osteosarcoma cancer-associated fibroblasts
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: oxygen consumption rate of NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: decrease
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells without CAF-conditioned medium
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13618007.e02
+  reported_stats:
+    stars: 2
+  notes: The same assay showed a significant rise in extracellular acidification rate, so the authors read the shift as a
+    move toward glycolysis; electron microscopy and MitoTracker in the same figure showed damaged mitochondria.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A-2B
+    quote: CAF-CM significantly increased ECAR while reducing OCR, with OCR levels remaining relatively stable over time (Fig.
+      2A-2B).
+- claim_id: PMC13618007.c03
+  subject:
+    kind: other
+    label: CAF-conditioned medium
+    description: conditioned medium from patient-derived osteosarcoma cancer-associated fibroblasts
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: fatty acid oxidation in NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: decrease
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells without CAF-conditioned medium
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13618007.e03
+  reported_stats:
+    stars: 3
+  notes: BODIPY staining in the same figure showed more than a twofold drop in lipid droplet content, and SREBF1 and PPARG
+    transcript and protein levels fell as well.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3B
+    quote: Consistently, FAO assays demonstrated significantly reduced FAO levels in NK cells treated with CAFs (Fig. 3B),
+      thus suggesting that CAFs impair both lipid acquisition and oxidation capacity.
+- claim_id: PMC13618007.c04
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:70778
+      label: GW 7647
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000111537
+    label: IFNG
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: CAF-conditioned-medium-treated NK cells without GW7647
+  conditions:
+  - role: under
+    entity:
+      kind: other
+      label: CAF-conditioned medium
+      description: conditioned medium from patient-derived osteosarcoma cancer-associated fibroblasts
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13618007.e04
+  reported_stats:
+    stars: 4
+  notes: The PPAR-alpha agonist also restored HLA-E/NKG2C colocalisation, which the authors take as evidence that impaired
+    fatty acid oxidation underlies the CAF-driven loss of NK-cell recognition.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 3I
+    quote: Meanwhile, GW7647 treatment also significantly restored IFN-γ secretion in NK cells (Fig. 3I).
+- claim_id: PMC13618007.c05
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:10983
+      label: (R)-3-hydroxybutyrate
+    dose:
+      value: 5
+      unit: mM
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000213809
+    label: KLRK1
+  direction: decrease
+  context_id: ctx_nk92
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13618007.e05
+  notes: BHB at 5 mM lowered CD314 (NKG2D, encoded by KLRK1) more than acetyl-CoA at 100 microM or lactate at 10 mM, and also
+    gave the weakest HLA-E/NKG2C colocalisation of the three metabolites.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 4D
+    quote: Flow cytometry analysis revealed that NK cells treated with BHB exhibited significantly lower CD314 expression
+      than the other treatment groups (Fig. 4D), thus indicating reduced NK-cell activation.
+- claim_id: PMC13618007.c06
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:10983
+      label: (R)-3-hydroxybutyrate
+    dose:
+      value: 5
+      unit: mM
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: fatty acid oxidation in NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: decrease
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13618007.e06
+  notes: In the same figure BHB lowered SREBF1 and PPARG expression, cut NK-cell killing of osteosarcoma cells in CCK-8 assays
+    and reduced IFN-gamma and perforin secretion.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 4E
+    quote: FAO analysis revealed a significant reduction in FAO in NK cells treated with BHB (Fig. 4E).
+- claim_id: PMC13618007.c07
+  subject:
+    kind: other
+    label: CAF-conditioned medium
+    description: peritumoral injection of CAF-conditioned medium in osteosarcoma xenograft mice
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: subcutaneous osteosarcoma xenograft volume
+    unit: mm3
+  direction: increase
+  context_id: ctx_xeno_tumour
+  comparison:
+    type: two_group
+    comparator:
+      label: peritumoral PBS injection
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13618007.e07
+  notes: Growth curves diverged after day 12, and serum BHB was significantly higher in the CAF-conditioned-medium group;
+    an orthotopic tibial model showed the same volume difference plus reduced trabecular bone.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 5B
+    quote: Tumor volumes were significantly larger in the CAF-CM group compared with the controls (Fig. 5B).
+- claim_id: PMC13618007.c08
+  subject:
+    kind: other
+    label: CAF-conditioned medium
+    description: peritumoral injection of CAF-conditioned medium in osteosarcoma xenograft mice
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: proportion of CD314-positive cells in the tumour
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: decrease
+  context_id: ctx_xeno_host
+  comparison:
+    type: two_group
+    comparator:
+      label: peritumoral PBS injection
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13618007.e08
+  notes: Readouts come from host murine NK cells, as the authors state. Nile red staining in the same figure showed weaker
+    lipid signal overlapping NKG2C-positive cells, and whole-tumour lysates had less granzyme A and perforin.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 5E
+    quote: Flow cytometric analysis showed a reduced proportion of CD314-positive cells in tumors from CAF-CM-treated mice
+      (Fig. 5E).
+- claim_id: PMC13618007.c09
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:10983
+      label: (R)-3-hydroxybutyrate
+    dose:
+      value: 5
+      unit: mM
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000114416
+    label: FXR1
+    form:
+      modifications:
+      - type: other
+      relative_to_total: true
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13618007.e09
+  notes: The modification is lysine beta-hydroxybutyrylation (Kbhb). Mass spectrometry of Kbhb-enriched proteins picked FXR1
+    out of eight overlapping hits, and CAF-conditioned medium raised FXR1 Kbhb as well.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 6I
+    quote: Functional assays demonstrated that FXR1 overexpression significantly enhanced NK cell FAO (Fig. 6H), whereas reverse
+      IP revealed elevated Kbhb modification of FXR1 upon BHB or CAF-CM treatment (Fig. 6I), thus confirming successful overexpression
+      and posttranslational modification.
+- claim_id: PMC13618007.c10
+  subject:
+    kind: gene
+    id: ENSG00000100393
+    label: EP300
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: fatty acid oxidation in NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: decrease
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: non-targeting siRNA control
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC13618007.e10
+  notes: Read from an siRNA knockdown, so the direction is inferred. The authors caution that P300 is a broad acyltransferase
+    and that the rise in fatty acid oxidation may not be a specific reversal of BHB-driven suppression, since BHB-treated
+    si-NC and si-P300 cells were not compared directly.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 6N
+    quote: Notably, P300 knockdown significantly increased FAO activity in NK cells compared with the si-NC group (Fig. 6N),
+      consistent with an inhibitory role of P300 in the regulation of NK-cell FAO.
+- claim_id: PMC13618007.c11
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:10983
+      label: (R)-3-hydroxybutyrate
+    dose:
+      value: 5
+      unit: mM
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000180644
+    label: PRF1
+  direction: decrease
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells expressing wild-type FXR1
+  conditions:
+  - role: abolished_by
+    entity:
+      kind: gene
+      id: ENSG00000114416
+      label: FXR1
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13618007.e11
+  notes: The abolishing perturbation is the FXR1 K56R point mutant, which cannot carry Kbhb at that residue; it reversed the
+    BHB-driven fall in both perforin and IFN-gamma. Earlier panels mapped Kbhb to the FXR1 1-120 fragment containing K56 and
+    showed the mutant binds P300 poorly.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 7K-7L
+    quote: The results showed that K56R mutation significantly reversed the downregulation of IFN-γ and perforin expression
+      induced by BHB treatment (Fig. 7K-7L), indicating that BHB mediates its inhibitory effect on NK cell function through
+      the induction of FXR1-K56 Kbhb modification.
+- claim_id: PMC13618007.c12
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:10983
+      label: (R)-3-hydroxybutyrate
+    dose:
+      value: 5
+      unit: mM
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: H3K9bhb enrichment at the SIRT2 promoter
+    measures:
+      kind: gene
+      id: ENSG00000068903
+      label: SIRT2
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated NK cells
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13618007.e12
+  notes: CAF-conditioned medium had the same effect, and SIRT2 expression rose alongside; immunoprecipitation in the same
+    figure showed stronger SIRT2-FXR1 binding after BHB or CAF-conditioned medium.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Fig. 8G
+    quote: ChIP-qPCR analysis revealed increased H3K9bhb enrichment at the SIRT2 promoter after BHB or CAF-CM treatment, consistent
+      with the observed increase in SIRT2 expression (Fig. 8G).

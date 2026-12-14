@@ -779,6 +779,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
   direction: 'null'
   context_id: ctx_mouse_ortho
   claim_type: qualitative_result
@@ -980,6 +981,7 @@ claims:
   object:
     kind: cellular_component
     label: plasma membrane
+    id: GO:0005886
   direction: increase
   context_id: ctx_a549
   claim_type: qualitative_result
@@ -1526,6 +1528,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_human_lc
   claim_type: qualitative_result

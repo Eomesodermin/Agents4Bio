@@ -2724,6 +2724,7 @@ claims:
   subject:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   predicate: differs_between
   object:
@@ -2762,6 +2763,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: increase
   context_id: ctx_mouse
@@ -2795,6 +2797,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: decrease
   context_id: ctx_mouse
@@ -5859,6 +5862,7 @@ claims:
   subject:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   predicate: differs_between
   object:
@@ -5896,6 +5900,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: increase
   context_id: ctx_mouse
@@ -5928,6 +5933,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: decrease
   context_id: ctx_mouse

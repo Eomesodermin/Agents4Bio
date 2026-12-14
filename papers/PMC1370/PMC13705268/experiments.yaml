@@ -25,6 +25,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HeLa
+    id: CVCL_0030
   disease_state:
     kind: disease
     label: cervical cancer
@@ -39,6 +40,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HT-1080
+    id: CVCL_0317
   disease_state:
     kind: disease
     label: fibrosarcoma
@@ -48,6 +50,7 @@ contexts:
   anatomy:
   - kind: anatomy
     label: colon
+    id: UBERON:0001155
   cell_type: []
   model_system: human_cell_line
   sex: not_reported
