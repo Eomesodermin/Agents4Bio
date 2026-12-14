@@ -1,0 +1,425 @@
+schema_version: '0.4'
+paper_id: PMC13332092
+claims:
+- claim_id: PMC13332092.c01
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: ONCOS-102 oncolytic adenovirus
+      description: AdV5/3-D24-E3-based oncolytic adenovirus carrying a GM-CSF transgene
+  predicate: increases
+  object:
+    kind: protein
+    label: CSF2
+    id: ENSG00000164400
+  direction: increase
+  context_id: ctx_tumour
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: multi_level
+    time:
+      value: 24
+      unit: hours
+  backed_by:
+  - e01
+  rests_on: both
+  notes: GM-CSF was induced at MOI 100 and ICOS-L at MOI 10; by 48 h ONCOS-102 and ONCOS-204 at MOI 100 drove GM-CSF above
+    100 ug/mL and ICOS-L on more than 75% of A549 cells.
+  locator:
+    section: Results
+    figure_or_table: Fig. 1a,b
+    quote: '1a-b): 24 h after infection with OVs, a significant level of GM-CSF was observed at MOI 100 and ICOSL expression
+      at MOI 10.'
+- claim_id: PMC13332092.c02
+  subject:
+    kind: protein
+    label: EGFR
+    id: ENSG00000146648
+  predicate: expressed_in
+  object:
+    kind: cell_line
+    label: H1975 and A549 lung tumour cell lines
+  direction: present
+  context_id: ctx_tumour
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  significance: not_tested
+  backed_by:
+  - e02
+  rests_on: both
+  magnitude: Highest surface EGFR of the panel, with gMFI above 2000; SK-OV-3 showed the lowest expression relative to control.
+  locator:
+    section: Results
+    figure_or_table: Fig. 1c
+    quote: '1c): Lung tumor cells lines, (i.e., H1975 and A549 cells) exhibited the highest expression level (gMFI > 2000)
+      of EGFR while the ovarian cancer cell line SK-OV-3 showed the largest spread of EGFR expression and the lowest expression
+      in proportion to the control.Fig.'
+- claim_id: PMC13332092.c03
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: EGFRxCD16 bispecific antibody
+      description: custom-made bispecific antibody engaging EGFR on tumour cells and CD16 on NK cells, used at 250 ng/mL
+  predicate: increases
+  object:
+    kind: protein
+    label: LAMP1
+    id: ENSG00000185896
+  direction: increase
+  context_id: ctx_nk
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: multi_level
+  backed_by:
+  - e03
+  rests_on: both
+  magnitude: 250 ng/mL gave a 40-60% increase in the frequency of CD107a-positive NK cells.
+  locator:
+    section: Results
+    figure_or_table: Fig. 1f
+    quote: To assess the functional impact of OVs and associated transgenes on NK cells when combining OVs and EGFRxCD16 BsAb,
+      a suboptimal concentration of 250 ng/ml BsAb was determined to correspond to a 40-60% increase in degranulation, characterized
+      by CD107a frequency in NK cells (Fig.
+- claim_id: PMC13332092.c04
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: EGFRxCD16 bispecific antibody
+      description: 250 ng/mL EGFRxCD16 bispecific antibody during 24 h co-culture with EGFR-positive tumour cells
+  predicate: decreases
+  object:
+    kind: protein
+    label: FCGR3A
+    id: ENSG00000203747
+  direction: decrease
+  context_id: ctx_nk
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: co-culture with tumour cells without the bispecific antibody
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  backed_by:
+  - e04
+  rests_on: both
+  notes: The frequency of NKG2D-positive NK cells also fell; the authors discuss CD16 shedding and possible steric hindrance
+    with the detection antibody.
+  locator:
+    section: Results
+    figure_or_table: Fig. 2b,c
+    quote: However, supplementation of BsAb significantly decreased the frequency of CD16 + and NKG2D + NK cells while increasing
+      the frequency of CD38 + NK cells (p < 0.05, Fig.
+- claim_id: PMC13332092.c05
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: EGFRxCD16 bispecific antibody
+      description: 250 ng/mL EGFRxCD16 bispecific antibody during 24 h co-culture with EGFR-positive tumour cells
+  predicate: increases
+  object:
+    kind: protein
+    label: CD38
+    id: ENSG00000004468
+  direction: increase
+  context_id: ctx_nk
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: co-culture with tumour cells without the bispecific antibody
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2b,c
+    quote: However, supplementation of BsAb significantly decreased the frequency of CD16 + and NKG2D + NK cells while increasing
+      the frequency of CD38 + NK cells (p < 0.05, Fig.
+- claim_id: PMC13332092.c06
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: EGFRxCD16 bispecific antibody
+      description: 250 ng/mL EGFRxCD16 bispecific antibody during 24 h co-culture with EGFR-positive tumour cells
+  predicate: decreases
+  object:
+    kind: protein
+    label: CX3CR1
+    id: ENSG00000168329
+  direction: decrease
+  context_id: ctx_nk
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: co-culture with tumour cells without the bispecific antibody
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  backed_by:
+  - e04
+  rests_on: both
+  notes: Both the frequency of CX3CR1-positive NK cells and surface CX3CR1 level fell.
+  locator:
+    section: Results
+    figure_or_table: Fig. 2d,e
+    quote: We also observed a reduced frequency and surface expression of CX3CR1 on NK cells (p < 0.05, Fig.
+- claim_id: PMC13332092.c07
+  subject:
+    kind: protein
+    label: FCGR3A
+    id: ENSG00000203747
+  predicate: differs_between
+  object:
+    kind: cell_type
+    label: CD56dim natural killer cells
+  direction: increase
+  context_id: ctx_nk
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: CD56bright natural killer cells
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2f,g
+    quote: Since CD56dim exhibited a higher frequency of CD16 than CD56bright cells (p < 0.05, Fig.
+- claim_id: PMC13332092.c08
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: EGFRxCD16 bispecific antibody
+      description: 250 ng/mL EGFRxCD16 bispecific antibody during 4 h co-culture with EGFR-positive tumour cells
+  predicate: increases
+  object:
+    kind: protein
+    label: IFNG
+    id: ENSG00000111537
+  direction: increase
+  context_id: ctx_nk
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: co-culture with tumour cells without the bispecific antibody
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  backed_by:
+  - e05
+  rests_on: both
+  notes: The frequencies of FasL-positive, TNF-producing and CD107a-positive NK cells also rose, while CD69 did not change.
+  locator:
+    section: Results
+    figure_or_table: Fig. 3b,c
+    quote: '1f): The addition of the BsAb did not increase the frequency of CD69 + NK cells; however, in addition to the known
+      increased frequency of CD107a + NK cells, the BsAb also induced a significantly increased proportion of FasL + and cytokine
+      (TNF and IFNγ)-producing NK cells (p < 0.05, Fig.'
+- claim_id: PMC13332092.c09
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: EGFRxCD16 bispecific antibody
+      description: 250 ng/mL EGFRxCD16 bispecific antibody during 4 h co-culture with EGFR-positive tumour cells
+  predicate: decreases
+  object:
+    kind: protein
+    label: TBX21
+    id: ENSG00000073861
+  direction: decrease
+  context_id: ctx_nk
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: co-culture with tumour cells without the bispecific antibody
+  backed_by:
+  - e05
+  rests_on: both
+  notes: Most marked with A549 target cells; Eomes expression did not change.
+  locator:
+    section: Results
+    figure_or_table: Fig. 3e,f
+    quote: Transcription factor changes were also caused by the BsAb, resulting in a decreased frequency of T-bet + NK cells,
+      especially when co-cultured with A549 tumor cells (Fig.
+- claim_id: PMC13332092.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: co-culture with ONCOS-102-infected A549 cells
+      description: NK cells co-cultured for 24 h with A549 tumour cells pre-infected with the GM-CSF-encoding oncolytic adenovirus
+        ONCOS-102
+  predicate: decreases
+  object:
+    kind: protein
+    label: CX3CR1
+    id: ENSG00000168329
+  direction: decrease
+  context_id: ctx_nk
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: multi_level
+  backed_by:
+  - e06
+  rests_on: both
+  notes: Seen in CD56dim NK cells only, not in the CD56bright subset and not with the other tumour lines; NKG2D frequency
+    also fell.
+  locator:
+    section: Results
+    figure_or_table: Fig. 4a
+    quote: '4), a few differences were noted: First, CD56dim NK cell CX3CR1 frequency and expression were significantly reduced
+      when co-cultured with ONCOS-102-infected A549 tumor cells in comparison with controls (Fig.'
+- claim_id: PMC13332092.c11
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: co-culture with oncolytic virus-infected tumour cells
+      description: 4 h co-culture of NK cells with tumour cells pre-infected with ONCOS-102, ONCOS-204 or vehicle adenovirus
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK cell degranulation and cytokine production
+  direction: 'null'
+  context_id: ctx_nk
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: not_significant
+  comparison:
+    type: multi_level
+  backed_by:
+  - e06
+  rests_on: both
+  notes: Transcription factor profiles were likewise unchanged.
+  locator:
+    section: Results
+    figure_or_table: Fig. 4f-i
+    quote: After a 4-h co-culture with OV-infected tumor cells, NK cells did not show signs of improved or decreased activation
+      (Fig.
+- claim_id: PMC13332092.c12
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: co-culture with ONCOS-102-infected SK-OV-3 cells
+      description: NK cells co-cultured for 24 h with ONCOS-102-infected SK-OV-3 ovarian tumour cells in the presence of the
+        EGFRxCD16 bispecific antibody
+  predicate: increases
+  object:
+    kind: protein
+    label: TIGIT
+    id: ENSG00000181847
+  direction: increase
+  context_id: ctx_nk
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: multi_level
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: EGFRxCD16 bispecific antibody
+        description: 250 ng/mL EGFRxCD16 bispecific antibody present throughout the co-culture
+  backed_by:
+  - e07
+  rests_on: both
+  notes: The frequency of CD16-positive CD56dim NK cells rose in the same condition; no other significant functional changes
+    were seen across the cell lines.
+  locator:
+    section: Results
+    figure_or_table: Fig. 5c,d
+    quote: 5b) and ONCOS-102-infected SK-OV-3 cells induced an increased frequency of CD16 + and TIGIT + CD56dim NK cells
+      (Fig.
+- claim_id: PMC13332092.c13
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: EGFRxCD16 bispecific antibody plus ONCOS-102 infection
+      description: 24 h co-culture of sorted NK cells with ONCOS-102-infected tumour cells in the presence of the EGFRxCD16
+        bispecific antibody
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: tumour cell viability
+  direction: decrease
+  context_id: ctx_tumour
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: multi_level
+  reported_stats:
+    p_value:
+      value: 0.01
+      relation: below
+  backed_by:
+  - e08
+  rests_on: both
+  notes: Greatest reduction against SK-OV-3 and H1975 cells, the latter gaining little from the bispecific antibody alone;
+    A549 viability was about 60% with ONCOS-102 with or without the antibody.
+  locator:
+    section: Results
+    figure_or_table: Fig. 6b-e
+    quote: When normalized to the baseline (tumor cells co-cultured with sorted NK alone, see M&M), the combination of EGFRxCD16
+      BsAb and modified OVs-particularly ONCOS-102-yielded the greatest reduction in tumor viability compared to EGFRxCD16
+      BsAb alone (p < 0.01, Fig.
