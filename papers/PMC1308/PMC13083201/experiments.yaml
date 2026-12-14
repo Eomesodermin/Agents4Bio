@@ -1,0 +1,57 @@
+schema_version: "0.4"
+paper_id: "PMC13083201"
+models: []
+contexts:
+  - context_id: ctx_nk92
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: [{kind: cell_type, label: "natural killer cell", id: "CL:0000623"}]
+    model_system: human_cell_line
+    sex: not_reported
+    age_or_stage: not_reported
+    cell_line: {kind: cell_line, label: "NK-92"}
+    disease_state: null
+experiments:
+  - experiment_id: e01
+    locator: "Figure 1A-F"
+    assay: "UNRESOLVED:batch cultivation with cytotoxicity and metabolite monitoring"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk92
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: e02
+    locator: "Figure 2A-E"
+    assay: "UNRESOLVED:design of experiments with partial least squares modelling"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk92
+    reported_n: 64
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable: {action: other, entity: {kind: other, label: "cytotoxicity recovery conditions", description: "medium composition, recovery duration, temperature and oxygen level varied across a design of experiments space after batch expansion"}, delivery: {mode: in_culture}}
+  - experiment_id: e03
+    locator: "Figure 3A-J"
+    assay: "UNRESOLVED:time-resolved cytotoxicity and growth measurement"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk92
+    reported_n: 4
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable: {action: other, entity: {kind: other, label: "recovery medium composition", description: "fresh, mixed or spent cultivation medium used for the cytotoxicity recovery phase after batch expansion"}, delivery: {mode: in_culture}}
+  - experiment_id: e04
+    locator: "Figure 4A,C,E"
+    assay: "UNRESOLVED:fed-batch stirred-tank bioreactor cultivation"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk92
+    reported_n: 3
+    reported_unit: well
+    data_availability: {kind: not_deposited, accession_or_file: null}
+  - experiment_id: e05
+    locator: "Figure 4B,D,F-H"
+    assay: "UNRESOLVED:cytotoxicity recovery phase in a stirred-tank bioreactor"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk92
+    reported_n: 3
+    reported_unit: well
+    data_availability: {kind: not_deposited, accession_or_file: null}
+    variable: {action: other, entity: {kind: other, label: "optimised cytotoxicity recovery phase", description: "recovery in 90% fresh cultivation medium at 37.2 C in the same bioreactor after fed-batch expansion"}, delivery: {mode: in_culture}}
