@@ -1,0 +1,207 @@
+schema_version: '0.4'
+paper_id: PMC12789010
+models: []
+contexts:
+- context_id: ctx_nk
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_khyg1
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+experiments:
+- experiment_id: PMC12789010.e01
+  locator: Fig. 1B
+  assay: UNRESOLVED:western blot
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk
+  reported_n: 2
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000057657
+      label: PRDM1
+    detail: CRISPR deletion of part of PRDM1 exon 4, disrupting the PR domain (functional knockout)
+    delivery:
+      mode: in_culture
+- experiment_id: PMC12789010.e02
+  locator: Fig. 1C
+  assay: UNRESOLVED:cell counting
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000057657
+      label: PRDM1
+    detail: CRISPR deletion of part of PRDM1 exon 4, disrupting the PR domain (functional knockout)
+    delivery:
+      mode: in_culture
+- experiment_id: PMC12789010.e03
+  locator: Fig. 1D, Fig. 1E
+  assay: UNRESOLVED:bulk RNA sequencing
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk
+  reported_n: not reported
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA1121024
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000057657
+      label: PRDM1
+    detail: CRISPR deletion of part of PRDM1 exon 4, disrupting the PR domain (functional knockout)
+    delivery:
+      mode: in_culture
+  datasets:
+  - dataset_id: PRJNA1121024
+    repository: SRA
+    use: deposited
+    described_as: RNA-seq, ChIP-seq and ATAC-seq data from human NK-cells
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC12789010.e04
+  locator: Fig. 1E
+  assay: UNRESOLVED:bulk RNA sequencing
+  design: controlled_laboratory_experiment
+  context_id: ctx_khyg1
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA1121024
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000057657
+      label: PRDM1
+    detail: SMASh-tagged PRDM1alpha induced by withdrawal of asunaprevir in KHYG1 cells
+    delivery:
+      mode: in_culture
+- experiment_id: PMC12789010.e05
+  locator: Fig. 1F
+  assay: UNRESOLVED:luciferase-based cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000057657
+      label: PRDM1
+    detail: CRISPR deletion of part of PRDM1 exon 4, disrupting the PR domain (functional knockout)
+    delivery:
+      mode: in_culture
+- experiment_id: PMC12789010.e06
+  locator: Fig. 2A, Fig. 2B, Fig. 2C, Fig. 2D, Fig. 2E
+  assay: UNRESOLVED:ChIP sequencing
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA1121024
+- experiment_id: PMC12789010.e07
+  locator: Fig. 3A, Fig. 3B, Fig. 3C, Fig. 3D, Fig. 3E
+  assay: UNRESOLVED:integration of ChIP-seq, RNA-seq and ATAC-seq
+  design: in_silico_reanalysis
+  context_id: ctx_nk
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA1121024
+- experiment_id: PMC12789010.e08
+  locator: Fig. 4A, Fig. 4B, Fig. 4C, Fig. 4D, Fig. 4E
+  assay: UNRESOLVED:ATAC sequencing
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk
+  reported_n: not reported
+  reported_unit: independent_culture
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA1121024
+- experiment_id: PMC12789010.e09
+  locator: Fig. 5A, Fig. 5B, Fig. 5C, Fig. 5D, Fig. 5E
+  assay: UNRESOLVED:transcription factor footprinting of ATAC-seq data
+  design: in_silico_reanalysis
+  context_id: ctx_nk
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PRJNA1121024
+- experiment_id: PMC12789010.e10
+  locator: Fig. 5F
+  assay: UNRESOLVED:cell counting
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: T5224
+      description: small-molecule AP-1 inhibitor used at 5 uM, alongside transduction with the dominant-negative AP-1 construct A-FOS
+    delivery:
+      mode: in_culture
+- experiment_id: PMC12789010.e11
+  locator: Fig. 6A, Fig. 6B
+  assay: UNRESOLVED:RIME chromatin-bound interactome mass spectrometry
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PXD068794
+- experiment_id: PMC12789010.e12
+  locator: Fig. 6C, Fig. 6D
+  assay: UNRESOLVED:APEX2 proximity biotinylation mass spectrometry
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: PXD068794
