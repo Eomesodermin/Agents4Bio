@@ -1,0 +1,202 @@
+schema_version: "0.4"
+paper_id: "PMC12719299"
+claims:
+  - claim_id: PMC12719299.c01
+    subject: {kind: measured_outcome, label: "proportion of NK cells among PBMCs"}
+    predicate: differs_between
+    object: {kind: disease, label: interstitial lung disease, id: "MONDO:0015925"}
+    direction: decrease
+    context_id: ctx_scrna
+    comparison: {type: two_group, comparator: {kind: other, label: "anti-MDA5 positive dermatomyositis without ILD", description: "the three patients without interstitial lung disease on high resolution CT"}}
+    significance: asserted_without_test
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: suggested
+    backed_by: [e01]
+    magnitude: "16.2 percent versus 41.2 percent"
+    notes: "Three patients per group. The authors later state that the limited single-cell sample size precluded statistical significance for the NK cell proportion."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figures 1C, D", quote: "Comparative analysis revealed a relative depletion of NK cells in the ILD group compared to the non-ILD group (16.2% vs."}
+  - claim_id: PMC12719299.c02
+    subject: {kind: measured_outcome, label: "proportion of monocytes among PBMCs"}
+    predicate: differs_between
+    object: {kind: disease, label: interstitial lung disease, id: "MONDO:0015925"}
+    direction: increase
+    context_id: ctx_scrna
+    comparison: {type: two_group, comparator: {kind: other, label: "anti-MDA5 positive dermatomyositis without ILD", description: "the three patients without interstitial lung disease on high resolution CT"}}
+    significance: asserted_without_test
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: suggested
+    backed_by: [e01]
+    magnitude: "24.0 percent versus 14.2 percent"
+    notes: "B cells were likewise more frequent in the ILD group, at 23.3 against 12.6 percent."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figures 1C, D", quote: "Comparative analysis revealed a relative depletion of NK cells in the ILD group compared to the non-ILD group (16.2% vs."}
+  - claim_id: PMC12719299.c03
+    subject: {kind: measured_outcome, label: "interferon alpha response enrichment score"}
+    predicate: differs_between
+    object: {kind: disease, label: interstitial lung disease, id: "MONDO:0015925"}
+    direction: increase
+    context_id: ctx_scrna
+    comparison: {type: two_group, comparator: {kind: other, label: "anti-MDA5 positive dermatomyositis without ILD", description: "the three patients without interstitial lung disease"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e02]
+    reported_stats: {p_adjust_at_most: 0.001}
+    magnitude: "normalised enrichment score 1.77"
+    notes: "Gene set enrichment analysis over all cells; the interferon gamma response was also reported as significantly upregulated, as were oxidative phosphorylation, apoptosis and TNF signalling via NF-kB."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figures 2A, B", quote: "Notably, the IFN-\u03b1 response pathway (Figure 2) was significantly upregulated in the ILD group (NES = 1.77, adjusted p-value <0.001), with key genes such as IFI27, IFITM3, and TXNIP highlighted in the analysis."}
+  - claim_id: PMC12719299.c04
+    subject: {kind: rna, label: ISG15, id: ENSG00000187608}
+    predicate: differs_between
+    object: {kind: disease, label: interstitial lung disease, id: "MONDO:0015925"}
+    direction: increase
+    context_id: ctx_scrna
+    comparison: {type: two_group, comparator: {kind: other, label: "anti-MDA5 positive dermatomyositis without ILD", description: "the three patients without interstitial lung disease"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e03]
+    notes: "ISG15 is one of fifteen core genes from the protein interaction analysis of the 115 shared differentially expressed genes; MX1, MX2, IFIT3, IFITM1, IFITM3, IRF7, LY6E and CMPK2 moved the same way in the same panel."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 2F", quote: "Expression levels of these genes were significantly higher in the ILD group compared to the non-ILD group (Figure 2F)."}
+  - claim_id: PMC12719299.c05
+    subject: {kind: measured_outcome, label: "HRCT score of lung involvement"}
+    predicate: positively_associated_with
+    object: {kind: measured_outcome, label: "serum interferon alpha concentration"}
+    direction: increase
+    context_id: ctx_serum
+    comparison: {type: continuous}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e04]
+    reported_stats: {p_at_most: 0.05}
+    notes: "An independent cohort. TNF alpha, IL-1 beta, IL-2, IL-4, IL-5, IL-10 and IL-12p70 correlated with the HRCT score in the same panel; the paper gives the correlation coefficients only in the figure."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 2G", quote: "Additionally, we collected an independent cohort of PBMCs samples to explore the correlation between serum cytokine levels and HRCT scores, and revealed a positive correlation with multiple cytokines, including TNF-\u03b1, IFN-\u03b1, IL-1\u03b2, IL-2, IL-4, IL-5, IL-10, and IL-12P70 (p < 0.05)."}
+  - claim_id: PMC12719299.c06
+    subject: {kind: measured_outcome, label: "interferon alpha gene set score in NK cells"}
+    predicate: differs_between
+    object: {kind: disease, label: interstitial lung disease, id: "MONDO:0015925"}
+    direction: increase
+    context_id: ctx_scrna
+    comparison: {type: two_group, comparator: {kind: other, label: "anti-MDA5 positive dermatomyositis without ILD", description: "the three patients without interstitial lung disease"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e05]
+    notes: "UCell scores by Mann-Whitney U test. The interferon alpha gene set was most enriched in NK cells and monocytes; mast cells showed no significant group difference and megakaryocytes scored lower in the ILD group."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figures 3B, C", quote: "Comparative analysis between groups (Figures 3B, C) revealed that the IFN-\u03b1 gene set scores were significantly higher in the ILD group of anti-MDA5+DM patients compared to the non-ILD group."}
+  - claim_id: PMC12719299.c07
+    subject: {kind: measured_outcome, label: "interferon gamma gene set score in NK cells"}
+    predicate: differs_between
+    object: {kind: disease, label: interstitial lung disease, id: "MONDO:0015925"}
+    direction: increase
+    context_id: ctx_scrna
+    comparison: {type: two_group, comparator: {kind: other, label: "anti-MDA5 positive dermatomyositis without ILD", description: "the three patients without interstitial lung disease"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e06]
+    notes: "The interferon gamma gene set was likewise concentrated in NK cells and monocytes."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figures 3E, F", quote: "Figures 3E, F indicated that IFN-\u03b3 gene set scores were significantly higher in the ILD group compared to the non-ILD group."}
+  - claim_id: PMC12719299.c08
+    subject: {kind: measured_outcome, label: "apoptosis gene set score in NK cell subsets"}
+    predicate: differs_between
+    object: {kind: disease, label: interstitial lung disease, id: "MONDO:0015925"}
+    direction: increase
+    context_id: ctx_scrna
+    comparison: {type: two_group, comparator: {kind: other, label: "anti-MDA5 positive dermatomyositis without ILD", description: "the three patients without interstitial lung disease"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e07]
+    notes: "Both CD56dimCD16bright and CD56brightCD16dim subsets. The NK cell proportion itself was only a trend in this cohort, which the authors attribute to the sample size."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figures 4F, G", quote: "Although the limited sample size in our single-cell RNA sequencing data precluded statistical significance, further analysis of NK subsets revealed elevated apoptotic signaling in both NK cell subsets in the ILD group (Figures 4F, G)."}
+  - claim_id: PMC12719299.c09
+    subject: {kind: measured_outcome, label: "proportion of CD56dim NK cells"}
+    predicate: differs_between
+    object: {kind: disease, label: interstitial lung disease, id: "MONDO:0015925"}
+    direction: decrease
+    context_id: ctx_validation
+    comparison: {type: two_group, comparator: {kind: other, label: "anti-MDA5 positive dermatomyositis without ILD", description: "patients of the independent validation cohort without interstitial lung disease"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e08]
+    notes: "Flow cytometry in an independent cohort; the authors read it as a more pronounced depletion of NK cells carried mainly by the CD56dim subset."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 4H", quote: "As shown in Figure 4H, among patients with anti-MDA5+ DM, those with ILD exhibit a more pronounced depletion of NK cells compared to those without ILD, primarily characterized by a reduction in CD56dim NK cells."}
+  - claim_id: PMC12719299.c10
+    subject: {kind: measured_outcome, label: "proportion of apoptotic NK cells"}
+    predicate: differs_between
+    object: {kind: disease, label: interstitial lung disease, id: "MONDO:0015925"}
+    direction: increase
+    context_id: ctx_validation
+    comparison: {type: two_group, comparator: {kind: other, label: "anti-MDA5 positive dermatomyositis without ILD", description: "patients of the independent validation cohort without interstitial lung disease"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e08]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 4H", quote: "Furthermore, there was a significantly higher proportion of apoptotic NK cells in the ILD group."}
+  - claim_id: PMC12719299.c11
+    subject: {action: treatment, entity: {kind: other, label: "plasma from ILD patients", description: "plasma from anti-MDA5 positive dermatomyositis patients with interstitial lung disease, applied to healthy-donor PBMCs"}}
+    predicate: increases
+    object: {kind: rna, label: ISG15, id: ENSG00000187608}
+    direction: increase
+    context_id: ctx_donor_pbmc
+    comparison: {type: two_group, comparator: {kind: other, label: "plasma from patients without ILD", description: "plasma from anti-MDA5 positive dermatomyositis patients without interstitial lung disease"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e09]
+    notes: "MX2, IFIT3, EIF2AK2, BCL2 and the gene the authors write as BAX2 moved in the same direction in the same panel; tested by Mann-Whitney U."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 5A", quote: "Experimental results (Figure 5A) showed that PBMCs exposed to the ILD environment exhibited significantly increased expression of interferon pathway genes (ISG15, MX2, and IFIT3), EIF2AK2 (encoding protein kinase R), and apoptosis-related genes (BCL2, BAX2) compared to the non-ILD group."}
+  - claim_id: PMC12719299.c12
+    subject: {action: treatment, entity: {kind: protein, label: IFNA1, id: ENSG00000197919}, dose: {value: 100, unit: "ng/ml"}, time: {value: 72, unit: hours}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "apoptosis of NK-92 cells"}
+    direction: increase
+    context_id: ctx_nk92
+    comparison: {type: two_group, comparator: {kind: other, label: "NK-92 cells without interferon alpha", description: "the zero nanogram per millilitre arm of the same stimulation experiment"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e10]
+    notes: "Six independent replicates per concentration and time. The authors describe a dose and time trend of which only part reached significance, and note that viability was unaffected across concentrations and time points, so the apoptosis is not general toxicity."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 5B", quote: "Flow cytometry analysis (Figure 5B) after 72 hours of IFN-\u03b1 stimulation revealed significant apoptosis in NK cells, particularly at a high concentration of 100 ng/ml."}
+  - claim_id: PMC12719299.c13
+    subject: {action: treatment, entity: {kind: other, label: "plasma from ILD patients", description: "plasma from anti-MDA5 positive dermatomyositis patients with interstitial lung disease, applied to NK-92 cells"}}
+    predicate: increases
+    object: {kind: measured_outcome, label: "proportion of CD107a-positive NK-92 cells"}
+    direction: increase
+    context_id: ctx_nk92
+    comparison: {type: two_group, comparator: {kind: other, label: "plasma from healthy donors and from patients without ILD", description: "the healthy-donor and non-ILD plasma arms of the same experiment"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e11]
+    notes: "The proportions of NKG2D-positive and IFN gamma-positive NK-92 cells rose in the same panel, which the authors read as enhanced activation under disease-relevant conditions."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 5C", quote: "As shown in Figure 5C, stimulation with plasma from ILD patients led to increased proportions of NK-92 cells expressing the activating receptor NKG2D, the degranulation marker CD107a, and the cytokine IFN-\u03b3, suggesting enhanced NK cell activation and function under disease-relevant conditions."}

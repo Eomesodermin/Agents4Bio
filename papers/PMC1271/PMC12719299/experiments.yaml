@@ -1,0 +1,149 @@
+schema_version: "0.4"
+paper_id: "PMC12719299"
+models: []
+contexts:
+  - context_id: ctx_scrna
+    taxon: "NCBITaxon:9606"
+    anatomy: [{kind: anatomy, label: blood, id: "UBERON:0000178"}]
+    cell_type: [{kind: cell_type, label: natural killer cell, id: "CL:0000623"}]
+    model_system: human_in_vivo
+    sex: mixed
+    age_or_stage: adult
+    disease_state: {kind: disease, label: "anti-MDA5 positive dermatomyositis"}
+  - context_id: ctx_serum
+    taxon: "NCBITaxon:9606"
+    anatomy: [{kind: anatomy, label: blood, id: "UBERON:0000178"}]
+    cell_type: []
+    model_system: human_in_vivo
+    sex: not_reported
+    age_or_stage: adult
+    disease_state: {kind: disease, label: "anti-MDA5 positive dermatomyositis"}
+  - context_id: ctx_validation
+    taxon: "NCBITaxon:9606"
+    anatomy: [{kind: anatomy, label: blood, id: "UBERON:0000178"}]
+    cell_type: [{kind: cell_type, label: natural killer cell, id: "CL:0000623"}]
+    model_system: human_primary_ex_vivo
+    sex: not_reported
+    age_or_stage: adult
+    disease_state: {kind: disease, label: "anti-MDA5 positive dermatomyositis"}
+  - context_id: ctx_donor_pbmc
+    taxon: "NCBITaxon:9606"
+    anatomy: [{kind: anatomy, label: blood, id: "UBERON:0000178"}]
+    cell_type: []
+    model_system: human_primary_ex_vivo
+    sex: not_reported
+    age_or_stage: adult
+    disease_state: healthy
+  - context_id: ctx_nk92
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: [{kind: cell_type, label: natural killer cell, id: "CL:0000623"}]
+    model_system: human_cell_line
+    cell_line: {kind: cell_line, label: "NK-92", id: "CVCL_2142"}
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: null
+experiments:
+  - experiment_id: e01
+    locator: "Figures 1C, D"
+    assay: "EFO:0008913"
+    design: case_control
+    context_id: ctx_scrna
+    reported_n: 6
+    reported_unit: patient
+    data_availability: {kind: deposited_accession, accession_or_file: "OEP00006720"}
+    datasets:
+      - {dataset_id: "OEP00006720", repository: "NODE", use: deposited, described_as: "single-cell RNA sequencing of PBMCs from six treatment-naive anti-MDA5 positive dermatomyositis patients", source_kind: repository, locatable: true}
+  - experiment_id: e02
+    locator: "Figures 2A, B"
+    assay: "EFO:0008913"
+    design: case_control
+    context_id: ctx_scrna
+    reported_n: 6
+    reported_unit: patient
+    data_availability: {kind: deposited_accession, accession_or_file: "OEP00006720"}
+  - experiment_id: e03
+    locator: "Figure 2F"
+    assay: "EFO:0008913"
+    design: case_control
+    context_id: ctx_scrna
+    reported_n: 6
+    reported_unit: patient
+    data_availability: {kind: deposited_accession, accession_or_file: "OEP00006720"}
+  - experiment_id: e04
+    locator: "Figure 2G"
+    assay: "UNRESOLVED:serum cytokine measurement"
+    design: cross_sectional
+    context_id: ctx_serum
+    reported_n: "not reported"
+    reported_unit: patient
+    data_availability: {kind: not_deposited}
+  - experiment_id: e05
+    locator: "Figures 3B, C"
+    assay: "EFO:0008913"
+    design: case_control
+    context_id: ctx_scrna
+    reported_n: 6
+    reported_unit: patient
+    data_availability: {kind: deposited_accession, accession_or_file: "OEP00006720"}
+  - experiment_id: e06
+    locator: "Figures 3E, F"
+    assay: "EFO:0008913"
+    design: case_control
+    context_id: ctx_scrna
+    reported_n: 6
+    reported_unit: patient
+    data_availability: {kind: deposited_accession, accession_or_file: "OEP00006720"}
+  - experiment_id: e07
+    locator: "Figures 4F, G"
+    assay: "EFO:0008913"
+    design: case_control
+    context_id: ctx_scrna
+    reported_n: 6
+    reported_unit: patient
+    data_availability: {kind: deposited_accession, accession_or_file: "OEP00006720"}
+  - experiment_id: e08
+    locator: "Figure 4H"
+    assay: "OBI:0000916"
+    design: case_control
+    context_id: ctx_validation
+    reported_n: "not reported"
+    reported_unit: patient
+    data_availability: {kind: not_deposited}
+  - experiment_id: e09
+    locator: "Figure 5A"
+    assay: "UNRESOLVED:RT-qPCR"
+    design: controlled_laboratory_experiment
+    context_id: ctx_donor_pbmc
+    reported_n: "not reported"
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable:
+      action: treatment
+      entity: {kind: other, label: "plasma from anti-MDA5 positive dermatomyositis patients with ILD", description: "patient plasma used to stimulate healthy-donor PBMCs, compared with plasma from patients without ILD"}
+      delivery: {mode: in_culture}
+  - experiment_id: e10
+    locator: "Figure 5B"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk92
+    reported_n: 6
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable:
+      action: treatment
+      entity: {kind: protein, label: IFNA1, id: ENSG00000197919}
+      detail: "recombinant interferon alpha added to NK-92 cultures at a range of concentrations and times"
+      delivery: {mode: in_culture}
+  - experiment_id: e11
+    locator: "Figure 5C"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk92
+    reported_n: 6
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable:
+      action: treatment
+      entity: {kind: other, label: "plasma from anti-MDA5 positive dermatomyositis patients with ILD", description: "patient plasma used to stimulate NK-92 cells, compared with plasma from healthy donors and from patients without ILD"}
+      delivery: {mode: in_culture}
