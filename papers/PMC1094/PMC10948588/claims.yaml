@@ -1,0 +1,438 @@
+schema_version: '0.4'
+paper_id: PMC10948588
+claims:
+- claim_id: PMC10948588.c01
+  subject:
+    kind: measured_outcome
+    label: number of CD4-positive T cells in brain tissue
+  predicate: differs_between
+  object:
+    kind: disease
+    label: radiation-induced brain injury
+  direction: increase
+  context_id: ctx_patient_brain
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control brain tissue
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10948588.e01
+  notes: Four patients against a reanalysed public healthy-control dataset (GSE181279); both the proximal (R0) and distal (R2) lesion samples are raised. The word significant is the authors'; no test, p value or per-donor point is given in the text for this comparison, and the unit of replication is four patients.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E, Figure 1F
+    quote: As shown in Figure 1E,F, compared with the HCs, the CD4+ T cells were significantly accumulated in the brain tissue (both R0 and R2) of RIBI patients.
+- claim_id: PMC10948588.c02
+  subject:
+    kind: measured_outcome
+    label: density of CD4-immunoreactive cells in brain tissue
+  predicate: differs_between
+  object:
+    kind: disease
+    label: radiation-induced brain injury
+  direction: increase
+  context_id: ctx_patient_brain
+  comparison:
+    type: two_group
+    comparator:
+      label: brain tissue of non-RIBI patients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10948588.e02
+  notes: Immunohistochemistry on the lesion core, quantified in Figure 2C. The number of patients and controls stained is not given in the text or the legend, and no p value is printed in the sentence.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B, Figure 2C
+    quote: In the patient level, IHC staining showed a significant increase of CD4+ T cells in the lesion core of RIBI patients compared with the brain of HCs (Figure 2B,C).
+- claim_id: PMC10948588.c03
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: gamma knife irradiation of the unilateral thalamus
+  predicate: increases
+  object:
+    kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  direction: increase
+  context_id: ctx_mouse_brain
+  comparison:
+    type: time_course
+    time:
+      min: 1
+      max: 8
+      unit: weeks
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10948588.e03
+  notes: Immunofluorescence of the lesion site at 1, 2, 4 and 8 weeks against non-irradiated controls. CD4 cells are absent at 1 week, appear from 2 weeks and rise thereafter. The text gives no statistic for the time course and the number of mice per timepoint is not stated.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D, Figure 2E
+    quote: While almost no CD4+ T cells were displayed in the brain from 1 week post‐irradiated mice like the control group, the CD4+ T lymphocytes started to accumulate in the lesion site from 2 weeks after irradiation and the cell number increased over time (Figure 2D,E).
+- claim_id: PMC10948588.c04
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: gamma knife irradiation of the unilateral thalamus
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: proportion of CD4-positive cells among CD45-high brain cells
+  direction: increase
+  context_id: ctx_mouse_brain
+  comparison:
+    type: two_group
+    comparator:
+      label: non-irradiated control mice
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10948588.e04
+  notes: Flow cytometry of brain single-cell suspensions at 8 weeks, unpaired two-tailed Student's t-test per the legend. The same rise holds within the whole single-cell gate. The exact number of mice per group is not stated in the text, only that each point is an individual animal.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2F
+    quote: Comparison between the two groups confirmed a statistically significant higher proportion of CD4+ cells in the irradiation group than in the control group (Figure 2F).
+- claim_id: PMC10948588.c05
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: other
+    label: the CD4-positive cytotoxic T cell cluster
+    description: CD4_cluster1 of the six CD4 subclusters, defined in this paper as CD4+ CTLs by high NKG7, GNLY, GZMH, FGFBP2 and GZMB
+  direction: increase
+  context_id: ctx_patient_brain
+  comparison:
+    type: two_group
+    comparator:
+      label: the other CD4 subclusters
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10948588.e05
+  reported_stats:
+    threshold_p: 0.01
+  notes: 'This is the paper''s measured NKG7 result in patients: higher in the cytotoxic CD4 cluster than in the other CD4 subsets, at the authors'' thresholds of adjusted p below 0.01 and log2 fold change above 1. No fold change or p value is given for NKG7 itself. NKG7 also appears in the Figure 3C marker heatmap used to name the cluster, which is set membership rather than a result. The Wilcoxon test runs across cells from four patients, not across patients, so the significance does not carry donor-level replication.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3D, Figure 3E
+    quote: The differentially expressed gene (DEG) analysis revealed that compared with the non‐CTL, the cytotoxicity‐related genes including NKG7, GZMH, GNLY, FGFBP2, GZMB, and PRF1 were significantly abundant in the CD4+ CTL cluster, accompanied by upregulated chemokine and chemokine receptors including CCL5, CX3CR1, and CCL4L2.
+- claim_id: PMC10948588.c06
+  subject:
+    kind: rna
+    id: ENSG00000180644
+    label: PRF1
+  predicate: differs_between
+  object:
+    kind: other
+    label: the CD4-positive cytotoxic T cell cluster
+    description: CD4_cluster1 of the six CD4 subclusters, defined in this paper as CD4+ CTLs by high NKG7, GNLY, GZMH, FGFBP2 and GZMB
+  direction: increase
+  context_id: ctx_patient_brain
+  comparison:
+    type: two_group
+    comparator:
+      label: the other CD4 subclusters
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10948588.e05
+  reported_stats:
+    threshold_p: 0.01
+  notes: Same differential expression test as the NKG7 claim; GZMH, GNLY, FGFBP2 and GZMB behave the same way and are not entered as separate claims. CCL5, CX3CR1 and CCL4L2 were also raised, and COTL1, LDHB, CD27, LTB, AQP3, SELL and ZFP36 lowered. The Wilcoxon test runs across cells from four patients, not across patients, so the significance does not carry donor-level replication.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3D, Figure 3E
+    quote: The differentially expressed gene (DEG) analysis revealed that compared with the non‐CTL, the cytotoxicity‐related genes including NKG7, GZMH, GNLY, FGFBP2, GZMB, and PRF1 were significantly abundant in the CD4+ CTL cluster, accompanied by upregulated chemokine and chemokine receptors including CCL5, CX3CR1, and CCL4L2.
+- claim_id: PMC10948588.c07
+  subject:
+    kind: gene_set
+    label: genes upregulated in the CD4-positive cytotoxic T cell cluster
+    defined_as: genes with log2 fold change above 0.25 and adjusted p below 0.05 in CD4_cluster1 against the other CD4 subclusters by Wilcoxon test
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0019835
+    label: cytolysis
+  direction: present
+  context_id: ctx_patient_brain
+  comparison:
+    type: two_group
+    comparator:
+      label: all annotated human genes
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10948588.e06
+  reported_stats:
+    threshold_p: 0.01
+  notes: clusterProfiler enrichGO over-representation with the authors' cut-offs of p below 0.01 and q below 0.05. The bar plot gives no per-term value in the text. T-cell receptor signalling, positive regulation of cell activation, MHC class II protein complex assembly and leukocyte-mediated immunity were also enriched.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3F
+    quote: Based on these significant molecules of CD4+ CTLs, the pathway analysis was conducted and showed enrichment in cytolysis, leukocyte cell-cell adhesion, T‐cell receptor signaling pathway, positive regulation of cell activation, MHC class II protein complex assembly, and leukocyte‐mediated immunity pathways (Figure 3F).
+- claim_id: PMC10948588.c08
+  subject:
+    kind: gene_set
+    label: genes upregulated in the CD4-positive cytotoxic T cell cluster
+    defined_as: genes with log2 fold change above 0.25 and adjusted p below 0.05 in CD4_cluster1 against the other CD4 subclusters by Wilcoxon test
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0007159
+    label: leukocyte cell-cell adhesion
+  direction: present
+  context_id: ctx_patient_brain
+  comparison:
+    type: two_group
+    comparator:
+      label: all annotated human genes
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10948588.e06
+  reported_stats:
+    threshold_p: 0.01
+  notes: clusterProfiler enrichGO over-representation with the authors' cut-offs of p below 0.01 and q below 0.05. The bar plot gives no per-term value in the text. T-cell receptor signalling, positive regulation of cell activation, MHC class II protein complex assembly and leukocyte-mediated immunity were also enriched.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3F
+    quote: Based on these significant molecules of CD4+ CTLs, the pathway analysis was conducted and showed enrichment in cytolysis, leukocyte cell-cell adhesion, T‐cell receptor signaling pathway, positive regulation of cell activation, MHC class II protein complex assembly, and leukocyte‐mediated immunity pathways (Figure 3F).
+- claim_id: PMC10948588.c09
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity signature score of CD4-positive T cells
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: pseudotime ordering of CD4-positive T cells
+  direction: increase
+  context_id: ctx_patient_brain
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10948588.e07
+  notes: Monocle2 orders cells by transcriptional similarity at a single timepoint and follows nothing over time, so this is a gradient across cells and not a differentiation measured in sequence. The inhibitory receptor score rises on the same axis. No statistic accompanies the trend; the figure shows a local regression band.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: We also observed a gradual increase of cytotoxic and inhibitory scores accompanied by the differentiation of CD4+ T cells (Figure 4B).
+- claim_id: PMC10948588.c10
+  subject:
+    kind: rna
+    id: ENSG00000100453
+    label: GZMB
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: pseudotime ordering of CD4-positive T cells
+  direction: increase
+  context_id: ctx_patient_brain
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10948588.e07
+  notes: GNLY and PRF1 behave the same way on the same axis and are not entered separately. Read from the per-cell scatter; no statistic is given.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: Consistently, the expression of GZMB, GNLY, and PRF1, marked molecules of CD4+ CTLs, was increased along the latter half of pseudotime, while the expression of co‐stimulatory molecule CD28 was decreased and almost negative in the terminal differentiation state (Figure 4D).
+- claim_id: PMC10948588.c11
+  subject:
+    kind: rna
+    id: ENSG00000178562
+    label: CD28
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: pseudotime ordering of CD4-positive T cells
+  direction: decrease
+  context_id: ctx_patient_brain
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10948588.e07
+  notes: CD28 falls to almost nothing at the end of the trajectory, which is the authors' basis for calling the cluster terminally differentiated. Read from the per-cell scatter; no statistic is given.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: Consistently, the expression of GZMB, GNLY, and PRF1, marked molecules of CD4+ CTLs, was increased along the latter half of pseudotime, while the expression of co‐stimulatory molecule CD28 was decreased and almost negative in the terminal differentiation state (Figure 4D).
+- claim_id: PMC10948588.c12
+  subject:
+    kind: protein
+    id: ENSMUSG00000015437
+    label: Gzmb
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000624
+    label: CD4-positive, alpha-beta T cell
+  direction: present
+  context_id: ctx_mouse_brain
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10948588.e08
+  notes: Intracellular flow cytometry in four irradiated mice at 8 weeks, with immunofluorescence co-localisation of GZMB and CD4 in brain sections as support. No control group is shown for this panel and no proportion is given in the text, so the claim says only that the population is present. The authors also report minimal GZMB in CD4 Foxp3 Tregs, which is why they read it as a cytotoxic CD4 subset rather than a Treg.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5B, Figure 5C, Figure 5D
+    quote: We applied flow cytometry to evaluate the GZMB expression in CD4+ T cells (shown in flowchart Figure 5A), and the result confirmed the presence of CD4+ CTLs in mouse brains at 8 weeks after gamma knife irradiation (Figure 5B,C).
+- claim_id: PMC10948588.c13
+  subject:
+    kind: measured_outcome
+    label: TCR clonotype size
+  predicate: differs_between
+  object:
+    kind: other
+    label: the CD4-positive cytotoxic T cell cluster
+    description: CD4_cluster1 of the six CD4 subclusters, defined in this paper as CD4+ CTLs by high NKG7, GNLY, GZMH, FGFBP2 and GZMB
+  direction: increase
+  context_id: ctx_patient_brain
+  comparison:
+    type: two_group
+    comparator:
+      label: the other CD4 subclusters
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10948588.e09
+  notes: Clonality is defined as shared CDR3 amino acid sequences in both TCR alpha and beta chains. Read from the UMAP coloured by clonotype frequency; no test and no clone counts are given in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6A, Figure 6C
+    quote: According to UMAP projection, the CD4+ CTL cluster was confirmed to exhibit prominent clonal expansion at the lesion site of RIBI patients, marked with low expression of CD28 molecules but high expression of cytolytic molecules such as GZMB and GNLY (Figure 6A-C).
+- claim_id: PMC10948588.c14
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: other
+    label: clonally expanded CD4-positive T cells
+    description: CD4 T cells of the lesion sharing CDR3 amino acid sequences in both TCR chains, excluding the Treg cluster
+  direction: increase
+  context_id: ctx_patient_brain
+  comparison:
+    type: two_group
+    comparator:
+      label: unexpanded CD4-positive T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10948588.e09
+  reported_stats:
+    threshold_p: 0.01
+  notes: The authors' thresholds are adjusted p below 0.01 and log2 fold change above 1; no per-gene value is given. GZMH, GNLY, FGFBP2, PLEK, GZMB, PRF1, CST7, CCL4, EFHD2, HLA-DPB1, HLA-DQA1, TRAV13-1 and CCL5 move with NKG7, and LTB and FOS fall. This is a second NKG7 result in the same four patients and the same cells, so it is not independent of the cluster comparison.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6B
+    quote: And the results showed that molecules related to cytotoxic function and immune response including GZMH, GNLY, NKG7, FGFBP2, PLEK, GZMB, PRF1, CST7, CCL4, EFHD2, HLA‐DPB1, HLA‐DQA1, TRAV13‐1, and CCL5 were enriched in the clonally expanded CD4+ T cells, while LTB and FOS genes were downregulated compared with unexpanded CD4+ T cells (Figure 6B).
+- claim_id: PMC10948588.c15
+  subject:
+    kind: measured_outcome
+    label: STARTRAC clonal expansion and migration indexes
+  predicate: differs_between
+  object:
+    kind: other
+    label: the CD4-positive cytotoxic T cell cluster
+    description: CD4_cluster1 of the six CD4 subclusters, defined in this paper as CD4+ CTLs by high NKG7, GNLY, GZMH, FGFBP2 and GZMB
+  direction: increase
+  context_id: ctx_patient_brain
+  comparison:
+    type: multi_level
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC10948588.e09
+  notes: Highest of the six CD4 subclusters on both indexes. The bar plot carries no error bars or test in the text, and the indexes are computed over the pooled cells of four patients.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6D
+    quote: In addition, the STARTRAC migration and expansion indexes revealed that CD4+ CTLs were capable of the highest mobility and proliferative frequency among all CD4 clusters (Figure 6D).
+- claim_id: PMC10948588.c16
+  subject:
+    kind: measured_outcome
+    label: TBX21 regulon activity
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: cytotoxicity score of CD4-positive T cells
+  direction: increase
+  context_id: ctx_patient_brain
+  comparison:
+    type: continuous
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC10948588.e10
+  notes: SCENIC regulon activity correlated with the cytotoxicity score across cells; RORB and EOMES behave the same way and are not entered separately. No correlation coefficient or p value is given. The authors call these master regulators, which is an interpretation of a correlation in single-cell data and is not tested by any perturbation here.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6F, Figure 6G
+    quote: With correlation analysis between known regulons (transcriptional factors and their targets) and cytotoxicity in CD4+ T cells, we found that TBX21, RORB, and EOMES TFs showed positive correlations with cytotoxicity of CD4+ T cells and acted as master regulators to distinguish CD4+ CTLs from other CD4 subsets (Figure 6F,G).

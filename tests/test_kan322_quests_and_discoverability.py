@@ -82,7 +82,7 @@ def test_flagship_50plus_quests_in_real_manifest_and_schema(tmp_path: Path) -> N
     assert validated["counts"]["completed"] >= 1
 
 
-def test_flagship_quests_no_overlap_with_local_public_snapshot() -> None:
+def test_flagship_quests_remain_valid_against_local_public_snapshot() -> None:
     snap_papers_dir = next(
         (
             candidate
@@ -98,14 +98,34 @@ def test_flagship_quests_no_overlap_with_local_public_snapshot() -> None:
         pytest.skip("local public_snapshot/papers checkout not present")
     snapshot_papers = {p.name for p in snap_papers_dir.glob("PMC*/PMC*") if p.is_dir()}
     assert snapshot_papers
-    by_slug = {q["slug"]: q for q in load_quests(QUESTS_YAML)}
+
+    loaded = load_quests(QUESTS_YAML)
+    papers_by_id = {
+        pid: {"paper_id": pid, "title": pid, "url": None, "entry_rel": None, "contributor": None}
+        for pid in sorted(snapshot_papers)
+    }
+    summary = summarize_quests(loaded, papers_by_id=papers_by_id)
+    validated = web_build._validate_quests_doc(summary, REPO_ROOT, "real quests.yaml against public_snapshot")
+    by_slug = {q["slug"]: q for q in loaded}
+    summary_by_slug = {row["slug"]: row for row in validated["quests"]}
+
     for slug in (
         "cellular-senescence-sasp",
         "alzheimers-microglia-neuroinflammation",
         "mitochondrial-dysfunction-uprmt",
     ):
-        overlap = sorted(set(by_slug[slug]["pmcids"]) & snapshot_papers)
-        assert not overlap, f"{slug} overlaps public_snapshot/papers/: {overlap}"
+        quest = by_slug[slug]
+        row = summary_by_slug[slug]
+        overlap = set(quest["pmcids"]) & snapshot_papers
+        remaining = len(quest["pmcids"]) - len(overlap)
+        expected_completed = min(len(overlap), quest["goal_count"])
+        assert row["entered_count"] == len(overlap)
+        assert row["total"] == quest["goal_count"]
+        assert row["completed"] == expected_completed
+        assert row["pct"] == round(100.0 * expected_completed / quest["goal_count"], 1)
+        assert row["status"] == ("completed" if len(overlap) >= quest["goal_count"] else "active")
+        assert sum(1 for target in row["targets"] if target["status"] == "entered") == len(overlap)
+        assert sum(1 for target in row["targets"] if target["status"] == "open") == remaining
 
 
 def test_website_feature_discoverability_across_pages(

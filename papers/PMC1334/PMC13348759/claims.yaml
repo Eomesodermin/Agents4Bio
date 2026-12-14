@@ -1,0 +1,303 @@
+schema_version: '0.4'
+paper_id: PMC13348759
+claims:
+- claim_id: PMC13348759.c01
+  subject:
+    kind: measured_outcome
+    label: percentage of NK cells among lymphocytes
+  predicate: differs_between
+  object:
+    kind: other
+    label: daratumumab-refractory multiple myeloma
+    description: patients progressing during treatment with a daratumumab-containing regimen, n = 21
+  direction: decrease
+  context_id: ctx_mm_pb
+  comparison:
+    type: two_group
+    comparator:
+      label: treatment-naive newly diagnosed multiple myeloma patients, n = 13
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13348759.e01
+  magnitude: median 5.2% versus 21.2%
+  reported_stats:
+    p_value: 0.002
+  rests_on: text
+  locator:
+    section: Results
+    quote: We found that the percentage of NK cells out of the total number of lymphocytes was significantly lower in the
+      DRMM group compared to the NDMM (median 5.2% versus 21.2%, p=0.002).
+- claim_id: PMC13348759.c02
+  subject:
+    kind: measured_outcome
+    label: percentage of CD56dim cells among NK cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: daratumumab-refractory multiple myeloma
+    description: patients progressing during treatment with a daratumumab-containing regimen, n = 21
+  direction: decrease
+  context_id: ctx_mm_pb
+  comparison:
+    type: two_group
+    comparator:
+      label: treatment-naive newly diagnosed multiple myeloma patients, n = 13
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13348759.e01
+  magnitude: median 85.5% versus 97.9%
+  reported_stats:
+    p_value: 0.0001
+  rests_on: text
+  locator:
+    section: Results
+    quote: In addition, the percentage of CD56dim NK cells was significantly lower in the DRMM compared to the NDMM (median
+      85.5% versus 97.9%, p=0.0001).
+- claim_id: PMC13348759.c03
+  subject:
+    kind: protein
+    id: ENSG00000203747
+    label: FCGR3A
+  predicate: differs_between
+  object:
+    kind: other
+    label: daratumumab-refractory multiple myeloma
+    description: patients progressing during treatment with a daratumumab-containing regimen, n = 21
+  direction: decrease
+  context_id: ctx_mm_pb
+  comparison:
+    type: two_group
+    comparator:
+      label: treatment-naive newly diagnosed multiple myeloma patients, n = 13
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13348759.e01
+  magnitude: median 64.7% versus 95.1% of NK cells CD16-positive
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  qualifiers:
+    measured_on: percentage of total NK cells expressing CD16
+  notes: The staining intensity of CD16 on NK cells was also lower in the refractory group, with a median fluorescence intensity
+    of 126,851 against 466,000 (p=0.0001).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2, Fig. 3
+    quote: The percentage of NK cells expressing CD16 was statistically lower in DRMM compared to NDMM (median 64.7% versus
+      95.1%, p=<0.0001) (Table 2 and Fig.
+- claim_id: PMC13348759.c04
+  subject:
+    kind: protein
+    id: ENSG00000203747
+    label: FCGR3A
+  predicate: differs_between
+  object:
+    kind: other
+    label: daratumumab-refractory multiple myeloma
+    description: patients progressing during treatment with a daratumumab-containing regimen, n = 21
+  direction: decrease
+  context_id: ctx_mm_pb
+  comparison:
+    type: two_group
+    comparator:
+      label: treatment-naive newly diagnosed multiple myeloma patients, n = 13
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13348759.e01
+  magnitude: median 77.2% versus 97.2% of CD56dim NK cells CD16-positive
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  qualifiers:
+    measured_on: CD56dim NK cell subset
+  notes: Within the CD16-positive CD56dim cells the median fluorescence intensity of CD16 was also lower in the refractory
+    group, 168,195 against 477,000 (p=0.0006).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: 'The same pattern was seen when analyzing CD56dim subset: only 77.2% of the CD56dim NK cells expressed CD16 in
+      the DRMM group compared to 97.2% in the NDMM group (p=0.0001).'
+- claim_id: PMC13348759.c05
+  subject:
+    kind: protein
+    id: ENSG00000150637
+    label: CD226
+  predicate: differs_between
+  object:
+    kind: other
+    label: daratumumab-refractory multiple myeloma
+    description: patients progressing during treatment with a daratumumab-containing regimen, n = 21
+  direction: decrease
+  context_id: ctx_mm_pb
+  comparison:
+    type: two_group
+    comparator:
+      label: treatment-naive newly diagnosed multiple myeloma patients, n = 13
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13348759.e01
+  magnitude: median 93.7% versus 87.4% positive and median fluorescence intensity 35,183 versus 26,634
+  reported_stats:
+    p_value: 0.022
+  notes: The authors report the difference as larger in the CD56dim subset, 93.9% against 83.5% positive (p=0.003) and a median
+    fluorescence intensity of 35,115 against 23,016 (p=0.0001). In the CD56bright subset Table 2 records no significant difference.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2, Fig. 3
+    quote: DNAM-1 was expressed on more NK cells and at a higher level in NDMM compared to DRMM (median 93.7% versus 87.4%,
+      p=0.022;MFI 35,183 versus 26,634, p=0.0015).
+- claim_id: PMC13348759.c06
+  subject:
+    kind: protein
+    id: ENSG00000181847
+    label: TIGIT
+  predicate: differs_between
+  object:
+    kind: other
+    label: daratumumab-refractory multiple myeloma
+    description: patients progressing during treatment with a daratumumab-containing regimen, n = 21
+  direction: increase
+  context_id: ctx_mm_pb
+  comparison:
+    type: two_group
+    comparator:
+      label: treatment-naive newly diagnosed multiple myeloma patients, n = 13
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13348759.e01
+  magnitude: median 46.6% versus 21.8% of NK cells TIGIT-positive
+  reported_stats:
+    p_value: 0.005
+  qualifiers:
+    measured_on: percentage of total NK cells expressing TIGIT
+  notes: In the CD56dim subset the gap was larger, 55.6% against 24.1% (p=0.001). Table 2 records no significant difference
+    in the CD56bright subset.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2, Fig. 3
+    quote: While the level of TIGIT expression on NK cells from NDMM and DRMM were comparable (MFI16,137 versus 14,733, p=0.272),
+      the percentage of NK cells expressing this marker was significantly higher in the DRMM group (median 46.6% versus 21.8%,
+      p=0.005) (Table 2 and Fig.
+- claim_id: PMC13348759.c07
+  subject:
+    kind: protein
+    id: ENSG00000181847
+    label: TIGIT
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: daratumumab-refractory multiple myeloma
+    description: patients progressing during treatment with a daratumumab-containing regimen, n = 21
+  direction: 'null'
+  context_id: ctx_mm_pb
+  comparison:
+    type: two_group
+    comparator:
+      label: treatment-naive newly diagnosed multiple myeloma patients, n = 13
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13348759.e01
+  magnitude: median fluorescence intensity 16,137 versus 14,733
+  reported_stats:
+    p_value: 0.272
+  qualifiers:
+    measured_on: median fluorescence intensity of TIGIT on total NK cells
+  notes: The surface density of TIGIT per cell did not differ, so the TIGIT result rests on the fraction of positive cells
+    rather than on how much each cell carries.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: While the level of TIGIT expression on NK cells from NDMM and DRMM were comparable (MFI16,137 versus 14,733, p=0.272),
+      the percentage of NK cells expressing this marker was significantly higher in the DRMM group (median 46.6% versus 21.8%,
+      p=0.005) (Table 2 and Fig.
+- claim_id: PMC13348759.c08
+  subject:
+    kind: protein
+    id: ENSG00000188389
+    label: PDCD1
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: daratumumab-refractory multiple myeloma
+    description: patients progressing during treatment with a daratumumab-containing regimen, n = 21
+  direction: 'null'
+  context_id: ctx_mm_pb
+  comparison:
+    type: two_group
+    comparator:
+      label: treatment-naive newly diagnosed multiple myeloma patients, n = 13
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13348759.e01
+  magnitude: 1 to 2 per cent of NK cells positive in both groups
+  reported_stats:
+    p_value: 0.0558
+  notes: Table 2 gives medians of 1.23% against 1.59% positive cells on total NK cells and 1.19% against 2.23% on the CD56dim
+    subset, neither significant; PD-1 on CD56bright NK cells was below the limit of quantification.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: We found no difference in its expression level, either when looking at the total NK cell compartment or in the
+      CD56dim subset.
+- claim_id: PMC13348759.c09
+  subject:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  predicate: associated_with
+  object:
+    kind: other
+    label: resistance to daratumumab-containing therapy
+    description: clinical progression on a daratumumab-containing regimen in multiple myeloma
+  direction: not_stated
+  context_id: ctx_mm_pb
+  claim_type: interpretation
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13348759.e01
+  supported_by_claims:
+  - PMC13348759.c03
+  - PMC13348759.c05
+  - PMC13348759.c06
+  significance: not_tested
+  notes: The authors read the inhibitory-skewed receptor pattern as a possible contributor to or reflection of resistance,
+    and stress that the study is exploratory, with small groups, no longitudinal sampling, an older comparator group and no
+    functional assay.
+  rests_on: text
+  locator:
+    section: Discussion
+    quote: Collectively, these data point to phenotypic alterations of NK cells from DARA-refractory patients, suggesting
+      a possible role for NK cells in reflecting, or perhaps even contributing, to treatment resistance.

@@ -78,6 +78,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: AGS
+    id: CVCL_0139
   disease_state:
     kind: disease
     label: gastric cancer
@@ -95,6 +96,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HGC-27
+    id: CVCL_1279
   disease_state:
     kind: disease
     label: gastric cancer

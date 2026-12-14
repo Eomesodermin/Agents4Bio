@@ -39,6 +39,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: MC3T3-E1
+    id: CVCL_0409
 - context_id: ctx_hek293t
   taxon: NCBITaxon:9606
   anatomy: []

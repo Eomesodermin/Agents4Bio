@@ -37,6 +37,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: CL1-5
+    id: CVCL_D521
   disease_state:
     kind: disease
     label: lung_cancer
@@ -50,6 +51,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: SW480
+    id: CVCL_0546
   disease_state:
     kind: disease
     label: colon_cancer

@@ -257,9 +257,13 @@ def test_paper_gate_workflow_security_invariants() -> None:
     }
     assert jobs["gate"]["needs"] == ["preflight", "pushbound"]
     push = jobs["pushbound"]
-    assert push["if"] == (
+    assert " ".join(push["if"].split()) == (
         "github.event_name == 'pull_request_target' && github.event.sender.type != 'Bot' && "
-        "!github.event.pull_request.draft"
+        "!github.event.pull_request.draft && "
+        "!(github.event.pull_request.head.repo.full_name == github.repository && "
+        "startsWith(github.event.pull_request.head.ref, 'bot/batch-merge-') && "
+        "github.event.pull_request.user.id == 368426817 && "
+        "github.event.pull_request.user.type == 'Bot')"
     )
     assert push["permissions"] == {"contents": "read", "pull-requests": "read", "actions": "read"}
     assert push["concurrency"] == {
@@ -284,7 +288,11 @@ def test_paper_gate_workflow_security_invariants() -> None:
         "(needs.pushbound.result == 'skipped' || "
         "(needs.pushbound.result == 'success' && needs.pushbound.outputs.proceed == 'true')) && "
         "((github.event_name == 'pull_request_target' && github.event.sender.type != 'Bot' && "
-        "!github.event.pull_request.draft) || "
+        "!github.event.pull_request.draft && "
+        "!(github.event.pull_request.head.repo.full_name == github.repository && "
+        "startsWith(github.event.pull_request.head.ref, 'bot/batch-merge-') && "
+        "github.event.pull_request.user.id == 368426817 && "
+        "github.event.pull_request.user.type == 'Bot')) || "
         "(github.event_name == 'issue_comment' && github.event.issue.pull_request != null && "
         "github.event.comment.user.type != 'Bot' && "
         "contains(fromJSON('[\"OWNER\",\"MEMBER\",\"COLLABORATOR\",\"CONTRIBUTOR\"]'), github.event.comment.author_association) && "

@@ -1,0 +1,222 @@
+schema_version: '0.4'
+paper_id: PMC12397261
+models: []
+contexts:
+- context_id: ctx1
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  cell_line:
+    kind: cell_line
+    label: Cal33
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    label: head and neck squamous cell carcinoma
+    id: MONDO:0010150
+- context_id: ctx2
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  cell_line:
+    kind: cell_line
+    label: HSC4
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    label: head and neck squamous cell carcinoma
+    id: MONDO:0010150
+- context_id: ctx3
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  cell_line:
+    kind: cell_line
+    label: UM-SCC-47
+    id: CVCL_7759
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    label: head and neck squamous cell carcinoma
+    id: MONDO:0010150
+- context_id: ctx4
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  cell_line:
+    kind: cell_line
+    label: UD-SCC-2
+    id: CVCL_E325
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state:
+    kind: disease
+    label: head and neck squamous cell carcinoma
+    id: MONDO:0010150
+- context_id: ctx5
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    label: blood
+    id: UBERON:0000178
+  cell_type:
+  - kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  strain_or_population: healthy blood donors
+  disease_state: healthy
+experiments:
+- experiment_id: e01
+  locator: Fig. 1A
+  assay: UNRESOLVED:clonogenic colony forming assay with conditioned medium
+  design: controlled_laboratory_experiment
+  context_id: ctx1
+  reported_n: 4
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: AZD0156
+    detail: 500 nM ATM inhibitor with or without 2 x 2 Gy radiotherapy
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e02
+  locator: Fig. 1A
+  assay: UNRESOLVED:clonogenic colony forming assay with conditioned medium
+  design: controlled_laboratory_experiment
+  context_id: ctx2
+  reported_n: 4
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: AZD0156
+    detail: 500 nM ATM inhibitor with or without 2 x 2 Gy radiotherapy
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e03
+  locator: Fig. 1B
+  assay: UNRESOLVED:clonogenic colony forming assay with conditioned medium
+  design: controlled_laboratory_experiment
+  context_id: ctx3
+  reported_n: 4
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: VE-822
+    detail: 5 nM ATR inhibitor with or without 2 x 2 Gy radiotherapy
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e04
+  locator: Fig. 2
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx1
+  reported_n: 4
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: AZD0156
+    detail: 500 nM ATM inhibitor with or without 2 x 2 Gy radiotherapy, C12-FDG staining on day 10
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e05
+  locator: Fig. 2
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx2
+  reported_n: 4
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: AZD0156
+    detail: 500 nM ATM inhibitor with or without 2 x 2 Gy radiotherapy, C12-FDG staining on day 10
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e06
+  locator: Fig. 2
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx4
+  reported_n: 4
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: AZD0156
+    detail: 500 nM ATM inhibitor with or without 2 x 2 Gy radiotherapy, C12-FDG staining on day 10
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e07
+  locator: Fig. 3
+  assay: UNRESOLVED:multiplex ELISA of culture supernatant cytokines
+  design: controlled_laboratory_experiment
+  context_id: ctx1
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: chemical
+      label: AZD0156
+    detail: 500 nM ATM inhibitor with or without 2 x 2 Gy radiotherapy
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e08
+  locator: Fig. 4
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx5
+  reported_n: 3
+  reported_unit: donor
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: co-culture with pre-treated HNSCC cells
+      description: IL-2-stimulated NK cells co-cultured for 24 h at a 1:1 effector-to-target ratio with HNSCC cells pre-treated with kinase inhibitor and/or radiotherapy
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

@@ -837,3 +837,60 @@ def test_non_open_pr_and_permanent_failure_fail_loudly_without_retries(
         submit.submit_pr(str(folder), skip_check=True, cwd=tmp_path)
     assert no_sleep == []
 
+
+def test_update_preserves_playbook_line_without_duplication(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, no_sleep: list[float]
+) -> None:
+    folder = _make_paper_entry(tmp_path, "PMC0000001")
+    edit_bodies: list[str] = []
+
+    def fake_run(cmd: list[str], **kw: Any) -> subprocess.CompletedProcess[str]:
+        if cmd[:3] == ["git", "rev-parse", "--abbrev-ref"]:
+            return _cp(cmd, 0, stdout="PMC0000001\n")
+        if cmd[:2] == ["git", "push"]:
+            return _cp(cmd, 0)
+        if cmd[:3] == ["gh", "pr", "view"]:
+            return _cp(
+                cmd,
+                0,
+                stdout=json.dumps({
+                    "number": 77,
+                    "url": "https://github.com/Harlan144/Agents4Bio/pull/77",
+                    "state": "OPEN",
+                    "isDraft": False,
+                    "title": "t",
+                    "body": "Paper: PMC0000001\nAgent: codex\nModel: gpt-5\nPlaybook: curate @ deadbeef1234\n",
+                    "mergeStateStatus": "CLEAN",
+                    "comments": [],
+                }),
+            )
+        if cmd[:3] == ["gh", "pr", "edit"]:
+            edit_bodies.append(cmd[cmd.index("--body") + 1])
+            return _cp(cmd, 0)
+        raise AssertionError(f"unexpected command: {cmd}")
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    res = submit.submit_pr(str(folder), skip_check=True, cwd=tmp_path)
+    assert res["body"].count("Playbook:") == 1
+    assert "Playbook: curate @ deadbeef1234" in edit_bodies[-1]
+
+    # When resolved_body already includes Playbook:, _push_and_upsert_pr must not append a second one
+    edit_bodies.clear()
+    res2 = submit._push_and_upsert_pr(
+        repo_root=tmp_path,
+        clean_base="main",
+        clean_repo=None,
+        branch="PMC0000001",
+        resolved_title="t",
+        resolved_body="Paper: PMC0000001\nAgent: codex\nModel: gpt-5\nPlaybook: curate @ 999999999999\n",
+        draft=False,
+        ready=False,
+        no_update_branch=True,
+        max_attempts=1,
+        base_delay=0.1,
+        max_delay=0.1,
+        extra_result={},
+    )
+    assert res2["body"].count("Playbook:") == 1
+    assert "Playbook: curate @ 999999999999" in edit_bodies[-1]
+

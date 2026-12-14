@@ -1,0 +1,76 @@
+schema_version: '0.4'
+paper_id: PMC12360647
+models: []
+contexts:
+- context_id: ctx1
+  taxon: NCBITaxon:9544
+  anatomy:
+  - kind: anatomy
+    label: lung
+    id: UBERON:0002048
+  cell_type:
+  - kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  - kind: cell_type
+    label: macrophage
+    id: CL:0000235
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  strain_or_population: macaques endobronchially infected with low-dose Mycobacterium tuberculosis Erdman
+  disease_state:
+    kind: disease
+    label: tuberculosis
+    id: MONDO:0018076
+experiments:
+- experiment_id: e01
+  locator: Fig 1D
+  assay: EFO:0022997
+  design: cross_sectional
+  context_id: ctx1
+  reported_n: 28
+  reported_unit: event
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: figshare_efba49c2eee333c15b35
+- experiment_id: e02
+  locator: Fig 2E
+  assay: EFO:0022997
+  design: cross_sectional
+  context_id: ctx1
+  reported_n: 28
+  reported_unit: event
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: figshare_efba49c2eee333c15b35
+- experiment_id: e03
+  locator: Fig 2F-H
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx1
+  reported_n: 6
+  reported_unit: animal
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: figshare_efba49c2eee333c15b35
+- experiment_id: e04
+  locator: Fig 3B-F
+  assay: EFO:0022997
+  design: cross_sectional
+  context_id: ctx1
+  reported_n: 28
+  reported_unit: event
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: figshare_efba49c2eee333c15b35
+- experiment_id: e05
+  locator: Fig 4C-J
+  assay: EFO:0022997
+  design: cross_sectional
+  context_id: ctx1
+  reported_n: 28
+  reported_unit: event
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: figshare_efba49c2eee333c15b35

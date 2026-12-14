@@ -1,0 +1,290 @@
+schema_version: '0.4'
+paper_id: PMC13201228
+claims:
+- claim_id: PMC13201228.c01
+  subject:
+    kind: variant
+    label: KIR3DL1/3DS1 rs613491 CC genotype
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005231
+    label: hepatitis C virus infection
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: HCV-uninfected high-risk controls
+    adjusted_for:
+    - kind: other
+      label: sex
+      description: participant sex
+    - kind: phenotype
+      label: age
+      id: EFO:0000246
+    - kind: variant
+      label: IL28B rs12979860 genotype
+    - kind: variant
+      label: IL28B rs8099917 genotype
+    - kind: other
+      label: route of infection
+      description: paid blood donation or dialysis
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13201228.e01
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+    ci:
+      low: 1.9
+      high: 5.17
+      level: 95
+  magnitude: adjusted OR = 3.13
+  notes: Odds ratio for the CC genotype against the TT reference genotype, infected group (spontaneous clearance plus persistent infection, n = 856) against uninfected controls (n = 1025); it survived Bonferroni correction to P < 0.01.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: individuals carrying the rs613491 CC genotype had increased susceptibility to HCV infection (adjusted OR = 3.13, 95%CI=1.90-5.17, P < 0.001)
+- claim_id: PMC13201228.c02
+  subject:
+    kind: variant
+    label: HLA-B rs1131170 CC genotype
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005231
+    label: hepatitis C virus infection
+  direction: increase
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: HCV-uninfected high-risk controls
+    adjusted_for:
+    - kind: other
+      label: sex
+      description: participant sex
+    - kind: phenotype
+      label: age
+      id: EFO:0000246
+    - kind: variant
+      label: IL28B rs12979860 genotype
+    - kind: variant
+      label: IL28B rs8099917 genotype
+    - kind: other
+      label: route of infection
+      description: paid blood donation or dialysis
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13201228.e01
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+    ci:
+      low: 2.79
+      high: 6.33
+      level: 95
+  magnitude: adjusted OR = 4.20
+  notes: Odds ratio for the CC genotype against the AA reference genotype; the recessive model gave OR = 4.68 (95% CI 3.12-7.04). The authors caution that the size of this estimate may partly reflect case-control sampling in high-risk populations.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: while individuals carrying the rs1131170 CC genotype had increased susceptibility to HCV (adjusted OR = 4.20, 95%CI=2.79-6.33, P<0.001)
+- claim_id: PMC13201228.c03
+  subject:
+    kind: variant
+    label: HLA-B rs1131170 AC genotype
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005231
+    label: hepatitis C virus infection
+  direction: decrease
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: HCV-uninfected high-risk controls
+    adjusted_for:
+    - kind: other
+      label: sex
+      description: participant sex
+    - kind: phenotype
+      label: age
+      id: EFO:0000246
+    - kind: variant
+      label: IL28B rs12979860 genotype
+    - kind: variant
+      label: IL28B rs8099917 genotype
+    - kind: other
+      label: route of infection
+      description: paid blood donation or dialysis
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13201228.e01
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+    ci:
+      low: 0.49
+      high: 0.81
+      level: 95
+  magnitude: adjusted OR = 0.63
+  notes: Heterozygotes were less often infected than AA homozygotes; the authors read this as a possible heterozygote advantage in antigen presentation, which they call speculation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: individuals carrying the rs1131170 AC genotype had decreased susceptibility to HCV infection (adjusted OR = 0.63, 95%CI=0.49-0.81, P < 0.001)
+- claim_id: PMC13201228.c04
+  subject:
+    kind: variant
+    label: KIR3DL1/3DS1 rs613491 CC genotype
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005231
+    label: hepatitis C virus infection
+  direction: increase
+  context_id: ctx_dp
+  comparison:
+    type: two_group
+    comparator:
+      label: HCV-uninfected dialysis patients
+    adjusted_for:
+    - kind: other
+      label: sex
+      description: participant sex
+    - kind: phenotype
+      label: age
+      id: EFO:0000246
+    - kind: variant
+      label: IL28B rs12979860 genotype
+    - kind: variant
+      label: IL28B rs8099917 genotype
+    - kind: other
+      label: route of infection
+      description: paid blood donation or dialysis
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13201228.e02
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+    ci:
+      low: 2.23
+      high: 13.58
+      level: 95
+  magnitude: adjusted OR = 5.51
+  notes: Stratified analysis of the dialysis subgroup, mutant homozygotes against carriers of a wild-type allele (8 of 321 controls, 15 of 109 infected). The same stratified table reports significant associations for rs613491 and rs1131170 in every age, sex and infection-route subgroup tested.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: carriers of the mutant alleles of these SNPs had significantly increased risk in some subgroups (all P < 0.05, showed in Table 3)
+- claim_id: PMC13201228.c05
+  subject:
+    kind: variant
+    label: the five candidate KIR3DL1/3DS1 and HLA-B SNPs
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: spontaneous clearance of HCV infection
+  direction: 'null'
+  context_id: ctx_cohort
+  comparison:
+    type: two_group
+    comparator:
+      label: patients with persistent HCV infection
+    adjusted_for:
+    - kind: other
+      label: sex
+      description: participant sex
+    - kind: phenotype
+      label: age
+      id: EFO:0000246
+    - kind: variant
+      label: IL28B rs12979860 genotype
+    - kind: variant
+      label: IL28B rs8099917 genotype
+    - kind: other
+      label: route of infection
+      description: paid blood donation or dialysis
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13201228.e03
+  notes: Comparison of the 311 patients who cleared the virus with the 545 with persistent infection across four genetic models. The authors note that this group gives only about 65 per cent power for an odds ratio of 2.0, and that rs1131170 CC showed a borderline uncorrected protective effect (OR = 0.62, P = 0.034).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 2
+    quote: revealed no significant associations between any of the five candidate SNPs (KIR3DL1/3DS1 rs613491, KIR3DL1/3DS1 rs605219, KIR3DL1/3DS1 rs620977, HLA-B rs3819288, HLA-B rs1131170) and HCV spontaneous clearance (all P > 0.05, Table 2)
+- claim_id: PMC13201228.c06
+  subject:
+    kind: variant
+    label: HLA-B rs1131170 C allele
+  predicate: modifies
+  object:
+    kind: rna
+    id: ENSG00000234745
+    label: HLA-B
+  direction: present
+  context_id: ctx_insilico
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: suggested
+  backed_by:
+  - PMC13201228.e04
+  magnitude: minimum free energy -90.40 kcal/mol for the C allele against -92.60 kcal/mol for the A allele
+  notes: RNAfold prediction of the optimal secondary structure of HLA-B mRNA; the authors state that these in silico results are predictive and need functional validation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1
+    quote: The results, depicted in Figure 1, reveal significant differences between the wild type and mutant type of rs1131170, indicating alterations in the HLA-B mRNA secondary structure.
+- claim_id: PMC13201228.c07
+  subject:
+    kind: variant
+    label: KIR3DL1/3DS1 rs613491
+  predicate: occurs_in
+  object:
+    kind: other
+    label: chromatin carrying H3K4 and H3K27 activity marks
+    description: ENCODE regions with elevated H3K4 methylation and H3K27 acetylation peaks in seven cell lines plus the HepG2 liver line
+  direction: present
+  context_id: ctx_insilico
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13201228.e05
+  notes: Annotation of ENCODE tracks in the UCSC genome browser; the figure legend names H3K4me1 and H3K27ac in GM12878, H1-hESC, HSMM, HUVEC, K562, NHEK and NHLF cells, while the Results text calls the marks H3K4Me3 and H3K27Ac. The authors read the overlap as evidence that the variant may sit in a regulatory element of KIR3DL1/3DS1.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: Rs613491 was found to be located on elevated peaks of H3K4Me3 and H3K27Ac markers in seven cell lines.

@@ -1,0 +1,134 @@
+schema_version: "0.4"
+paper_id: PMC7655645
+models: []
+contexts:
+- context_id: ctx_blood
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_pbmc
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    id: CL:2000001
+    label: peripheral blood mononuclear cell
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+experiments:
+- experiment_id: PMC7655645.e01
+  locator: Figure 1A, Figure 1B, Figure 1C
+  assay: EFO:0002768
+  design: in_silico_reanalysis
+  context_id: ctx_blood
+  reported_n: 63
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE34198
+  datasets:
+  - dataset_id: GSE34198
+    repository: GEO
+    use: reused
+    described_as: whole blood gene expression microarray profiles of healthy controls and of patients with diabetes mellitus with or without coronary heart disease
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC7655645.e02
+  locator: Figure 2A, Figure 2B
+  assay: UNRESOLVED:gene ontology and pathway over-representation analysis
+  design: in_silico_reanalysis
+  context_id: ctx_blood
+  reported_n: 63
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE34198
+- experiment_id: PMC7655645.e03
+  locator: Figure 2C, Figure 2D
+  assay: UNRESOLVED:gene set enrichment analysis
+  design: in_silico_reanalysis
+  context_id: ctx_blood
+  reported_n: 63
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE34198
+- experiment_id: PMC7655645.e04
+  locator: Figure 3A, Figure 3B
+  assay: UNRESOLVED:protein-protein interaction network construction
+  design: in_silico_reanalysis
+  context_id: ctx_blood
+  reported_n: 63
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC7655645.e05
+  locator: Figure 4A
+  assay: EFO:0002768
+  design: cross_sectional
+  context_id: ctx_blood
+  reported_n: 63
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE34198
+- experiment_id: PMC7655645.e06
+  locator: Figure 4B
+  assay: UNRESOLVED:receiver operating characteristic curve analysis
+  design: in_silico_reanalysis
+  context_id: ctx_blood
+  reported_n: 63
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE34198
+- experiment_id: PMC7655645.e07
+  locator: Figure 5A, Figure 5B, Figure 5C, Figure 5D
+  assay: EFO:0002768
+  design: cross_sectional
+  context_id: ctx_pbmc
+  reported_n: 88
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE90074
+  datasets:
+  - dataset_id: GSE90074
+    repository: GEO
+    use: reused
+    described_as: peripheral blood mononuclear cell gene expression microarray profiles used as an independent validation set
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC7655645.e08
+  locator: Figure 5E
+  assay: UNRESOLVED:receiver operating characteristic curve analysis
+  design: in_silico_reanalysis
+  context_id: ctx_pbmc
+  reported_n: 88
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE90074
+- experiment_id: PMC7655645.e09
+  locator: Figure 6
+  assay: UNRESOLVED:xCell cell type enrichment analysis of bulk expression data
+  design: in_silico_reanalysis
+  context_id: ctx_blood
+  reported_n: not reported
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE34198

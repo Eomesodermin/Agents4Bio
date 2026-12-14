@@ -786,6 +786,7 @@ claims:
   object:
     kind: cellular_component
     label: microtubule
+    id: GO:0005874
   direction: decrease
   context_id: ctx1
   claim_type: qualitative_result
@@ -815,6 +816,7 @@ claims:
   object:
     kind: cellular_component
     label: stress fiber
+    id: GO:0001725
   direction: decrease
   context_id: ctx1
   claim_type: qualitative_result
