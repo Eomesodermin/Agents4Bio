@@ -1,0 +1,527 @@
+schema_version: '0.4'
+paper_id: PMC12581496
+claims:
+- claim_id: PMC12581496.c01
+  subject:
+    kind: measured_outcome
+    label: preoperative peripheral blood NK cell count
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of MPM patients
+  direction: 'null'
+  context_id: ctx_pre
+  comparison:
+    type: multi_level
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12581496.e01
+  reported_stats:
+    p_value: 0.533
+  magnitude: hazard ratio 0.674
+  notes: Three groups split at 155 and 550 cells per microlitre, with only three patients in the increased group; the authors call the higher-NK trend non-significant.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1B
+    quote: No significant difference was observed in OS among the three preoperative PB-NK cell groups (decreased, normal, and increased) (P = 0.533).
+- claim_id: PMC12581496.c02
+  subject:
+    kind: measured_outcome
+    label: change in peripheral blood NK cell count
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of MPM patients
+  direction: 'null'
+  context_id: ctx_post
+  comparison:
+    type: multi_level
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12581496.e02
+  reported_stats:
+    p_value: 0.472
+  magnitude: hazard ratio 7.728
+  notes: Change groups defined as below -10%, within 10% and above 10%; only three of the 64 patients had died at the last follow-up, so the survival analysis is very sparse.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B
+    quote: No significant difference was observed in OS among the groups with decreased, stable, and increased postoperative PB-NK cells (P = 0.472).
+- claim_id: PMC12581496.c03
+  subject:
+    kind: measured_outcome
+    label: preoperative peripheral blood CD8-positive T cell count
+    unit: cells/uL
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of MPM patients
+  direction: increase
+  context_id: ctx_pre
+  comparison:
+    type: survival
+    comparator:
+      label: patients with fewer than 240 CD8+ T cells per microlitre
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12581496.e07
+  reported_stats:
+    p_value: 0.001
+    ci:
+      low: 0.002
+      high: 0.186
+      level: 95
+  magnitude: hazard ratio 0.018 for 240 or more against fewer than 240 CD8+ T cells per microlitre
+  notes: Cox multivariable model in 80 patients with nine deaths, so the confidence interval is extremely wide.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: 'Factors with P < 0.05 in univariate survival analysis were included in Cox multivariate analysis which identified 4 independent prognostic factors associated with prognosis: the PSS score (P = 0.015), lymph node metastasis (P = 0.015), intraoperative blood loss (P = 0.013), and CD8+ T lymphocytes (P = 0.001) (Table 6).'
+- claim_id: PMC12581496.c04
+  subject:
+    kind: other
+    label: lymph node metastasis
+    description: lymph node metastasis recorded at cytoreductive surgery, present in 9 of 80 patients
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of MPM patients
+  direction: decrease
+  context_id: ctx_pre
+  comparison:
+    type: survival
+    comparator:
+      label: patients without lymph node metastasis
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12581496.e07
+  reported_stats:
+    p_value: 0.015
+    ci:
+      low: 1.504
+      high: 45.432
+      level: 95
+  magnitude: hazard ratio 8.266
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: 'Factors with P < 0.05 in univariate survival analysis were included in Cox multivariate analysis which identified 4 independent prognostic factors associated with prognosis: the PSS score (P = 0.015), lymph node metastasis (P = 0.015), intraoperative blood loss (P = 0.013), and CD8+ T lymphocytes (P = 0.001) (Table 6).'
+- claim_id: PMC12581496.c05
+  subject:
+    kind: protein
+    label: IL17A
+    id: ENSG00000112115
+    taxon: NCBITaxon:9606
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of MPM patients
+  direction: increase
+  context_id: ctx_post
+  comparison:
+    type: survival
+    comparator:
+      label: patients with postoperative IL-17 at or below 28.25 pg/mL
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12581496.e08
+  reported_stats:
+    p_value: 0.013
+    ci:
+      low: 0.002
+      high: 0.47
+      level: 95
+  magnitude: hazard ratio 0.029 for postoperative IL-17 above 28.25 pg/mL
+  notes: Only two of the 64 postoperative patients were above the IL-17 threshold, so this hazard ratio rests on very few events.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 6
+    quote: Upon incorporation into Cox regression analysis, the results indicated that the clinicopathological factor independently correlated with MPM prognosis was the postoperative IL-17 value (P = 0.013) (Table 6).
+- claim_id: PMC12581496.c06
+  subject:
+    kind: measured_outcome
+    label: intraoperative plasma transfusion volume
+    unit: mL
+  predicate: associated_with
+  object:
+    kind: measured_outcome
+    label: preoperative peripheral blood NK cell group
+  direction: not_stated
+  context_id: ctx_pre
+  comparison:
+    type: two_group
+    comparator:
+      label: plasma transfusion of 600 mL or less
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12581496.e05
+  reported_stats:
+    p_value: 0.013
+    ci:
+      low: 0.079
+      high: 0.741
+      level: 95
+  magnitude: odds ratio 0.242 for more than 600 mL against 600 mL or less
+  notes: Multivariable logistic regression; the table does not state which NK group the odds ratio is modelling, so the direction is left unstated.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 5
+    quote: The results indicated that plasma infusion volume (P = 0.013) was an independent correlated factor for preoperative NK cell reduction (Table 5).
+- claim_id: PMC12581496.c07
+  subject:
+    kind: measured_outcome
+    label: Karnofsky performance status score
+  predicate: associated_with
+  object:
+    kind: measured_outcome
+    label: postoperative change in peripheral blood NK cell count
+  direction: not_stated
+  context_id: ctx_post
+  comparison:
+    type: two_group
+    comparator:
+      label: Karnofsky score below 90
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12581496.e06
+  reported_stats:
+    p_value: 0.048
+    ci:
+      low: 0.028
+      high: 0.987
+      level: 95
+  magnitude: odds ratio 0.166 for a Karnofsky score of 90 or more
+  notes: Table 5 labels both rows as the preoperative PB-NK cell group, while the text assigns this one to the postoperative group; the claim follows the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 5
+    quote: Furthermore, the patient's overall clinical status, as indicated by KPS score (P = 0.048), was determined to be an independent associated factor for postoperative NK cell exhaustion (Table 5).
+- claim_id: PMC12581496.c08
+  subject:
+    kind: measured_outcome
+    label: peripheral blood total lymphocyte count
+    unit: cells/uL
+  predicate: associated_with
+  object:
+    kind: measured_outcome
+    label: preoperative peripheral blood NK cell group
+  direction: not_stated
+  context_id: ctx_pre
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12581496.e03
+  reported_stats:
+    p_value: 0.011
+  notes: Chi-square comparison of dichotomised counts across the three preoperative NK groups.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: The immune cell-related parameters independently correlated with the changes in PB-NK cells before surgery included the total lymphocyte count (P = 0.011) and the CD4+/CD8+ T lymphocyte ratio (P = 0.018).
+- claim_id: PMC12581496.c09
+  subject:
+    kind: measured_outcome
+    label: CD4 to CD8 T lymphocyte ratio
+  predicate: associated_with
+  object:
+    kind: measured_outcome
+    label: preoperative peripheral blood NK cell group
+  direction: not_stated
+  context_id: ctx_pre
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12581496.e03
+  reported_stats:
+    p_value: 0.018
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: The immune cell-related parameters independently correlated with the changes in PB-NK cells before surgery included the total lymphocyte count (P = 0.011) and the CD4+/CD8+ T lymphocyte ratio (P = 0.018).
+- claim_id: PMC12581496.c10
+  subject:
+    kind: protein
+    label: IL6
+    id: ENSG00000136244
+    taxon: NCBITaxon:9606
+  predicate: associated_with
+  object:
+    kind: measured_outcome
+    label: postoperative change in peripheral blood NK cell count
+  direction: not_stated
+  context_id: ctx_post
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12581496.e04
+  reported_stats:
+    p_value: 0.016
+  notes: IL-4, IL-5 and IL-8 were significant in the same comparison; the cytokines were dichotomised at assay cut-offs and compared across the three NK change groups.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 4
+    quote: Post-surgery, the immune cell-related parameters independently associated with changes in peripheral blood NK cells included IL-4 (P = 0.020), IL-5 (P = 0.007), IL-6 (P = 0.016), and IL-8 (P = 0.018).
+- claim_id: PMC12581496.c11
+  subject:
+    kind: measured_outcome
+    label: postoperative peripheral blood NK cell count
+    unit: cells/uL
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: change in peripheral blood NK cell count
+  direction: increase
+  context_id: ctx_post
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12581496.e09
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+    ci:
+      low: 0.282
+      high: 0.491
+      level: 95
+  magnitude: beta 0.386 units of NK change per unit
+  notes: Weighted least squares model on 120 paired measurements from 64 patients; the table's own legend swaps the definitions of Post_NK and Pre_NK, so the labels here follow the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 7
+    quote: The model revealed that an increase of one unit in the Post_NK level was associated with an increase of 0.386 units in NK_Change (P < 0.001).
+- claim_id: PMC12581496.c12
+  subject:
+    kind: measured_outcome
+    label: preoperative peripheral blood NK cell count
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: change in peripheral blood NK cell count
+  direction: decrease
+  context_id: ctx_post
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12581496.e09
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+    ci:
+      low: -0.521
+      high: -0.261
+      level: 95
+  magnitude: beta -0.391
+  notes: The authors themselves note this partly reflects the mathematical constraint of defining change against baseline.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 7
+    quote: A higher baseline NK level (Pre_NK) was independently associated with a decrease in NK cell change (NK_Change) (β = −0.391, P < 0.001), reflecting both mathematical constraint and biological baseline effects.
+- claim_id: PMC12581496.c13
+  subject:
+    kind: measured_outcome
+    label: centered peritoneal cancer index
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: change in peripheral blood NK cell count
+  direction: decrease
+  context_id: ctx_post
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12581496.e09
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+    ci:
+      low: -1.69
+      high: -0.591
+      level: 95
+  magnitude: beta -1.143
+  notes: The sentence says an increasing index was associated with an increase in NK change, but the coefficient it quotes and Table 7 are both negative; the claim follows the sign of the coefficient.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 7
+    quote: An increase in PCI_centered was independently associated with an increase in NK cell changes (β = −1.143, P < 0.001).
+- claim_id: PMC12581496.c14
+  subject:
+    kind: measured_outcome
+    label: postoperative peripheral blood CD8-positive T cell count
+    unit: cells/uL
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: change in peripheral blood NK cell count
+  direction: increase
+  context_id: ctx_post
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12581496.e09
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+    ci:
+      low: 0.026
+      high: 0.074
+      level: 95
+  magnitude: beta 0.050
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 7
+    quote: The level of CD8 + T cells (Post_CD8) exhibited a synergistic effect with the change in NK cells (NK_Change) (β = 0.050, P < 0.001).
+- claim_id: PMC12581496.c15
+  subject:
+    kind: measured_outcome
+    label: months since the previous NK cell measurement
+    unit: months
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: change in peripheral blood NK cell count
+  direction: increase
+  context_id: ctx_post
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12581496.e09
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+    ci:
+      low: 5.48
+      high: 10.656
+      level: 95
+  magnitude: beta 8.068 units per month
+  notes: Treatment group was dropped from the model because it was strongly collinear with this time variable, so the time coefficient also absorbs treatment.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 7
+    quote: For each additional follow-up month (Timepoint), NK_Change increased by 8.068 units (P < 0.001).
+- claim_id: PMC12581496.c16
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: weighted least squares model of peripheral blood NK cell change
+  task:
+    label: predicting the change in peripheral blood NK cell count after CRS plus HIPEC
+  comparison_outcome: standalone
+  metrics:
+  - name: adjusted R-squared
+    higher_is_better: true
+    method_value: 0.81
+  - name: cross-validation RMSE
+    higher_is_better: false
+    method_value: 88.755
+  significance: significant
+  evaluation_split: cross_validation
+  context_id: ctx_post
+  backed_by:
+  - PMC12581496.e09
+  is_authors_own_method: true
+  notes: The authors report the model explaining 81% of the variance with an F statistic of 94.01; the cross-validation root mean square error of 88.755 cells per microlitre is large against the NK counts being modelled, and the residual standard error of 1.440 is reported alongside a figure of 252.8 for an earlier model, which the paper does not define.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 7
+    quote: 'All regression coefficients and statistical metrics exhibited significant statistical significance: the adjusted R² was 0.810 (indicating that 81.0% of the variance was explained); the residual standard error (RSE) was 1.440, representing a substantial improvement compared to the original model (RSE = 252.8); the F-statistic was 94.01 (P < 0.001), confirming the global significance of the model.'
+- claim_id: PMC12581496.c17
+  subject:
+    kind: measured_outcome
+    label: intraoperative plasma transfusion volume
+    unit: mL
+  predicate: associated_with
+  object:
+    kind: measured_outcome
+    label: preoperative peripheral blood NK cell group
+  direction: not_stated
+  context_id: ctx_pre
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12581496.e03
+  reported_stats:
+    p_value: 0.004
+  notes: Chi-square across the three preoperative NK groups with the volume dichotomised at 600 mL; length of hospital stay was also significant (P = 0.023), and no surgical parameter was associated with the postoperative NK change.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: Plasma transfusion volume (P = 0.004) and length of hospital stay (P = 0.023) were independently associated with changes in preoperative PB-NK cells.

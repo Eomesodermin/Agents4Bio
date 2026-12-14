@@ -180,7 +180,10 @@ def test_plant_ontology_anatomy_and_curie_scoping(reg: Registry) -> None:
     bad_kind = _valid_v04_entry()
     bad_kind["claims"]["claims"][1]["object"] = {"kind": "gene", "id": "PO:0025034", "label": "leaf"}
     errs_kind = validate_entry_docs(bad_kind, reg=reg)
-    assert any("gene, rna and protein take a registry gene identifier" in e for e in errs_kind), errs_kind
+    assert any(
+        "gene and rna take a registry gene identifier; protein also takes a FamPlex family or Complex Portal complex identifier" in e
+        for e in errs_kind
+    ), errs_kind
 
 
 # ------------------------------------------------------------------ #185: WormBase Anatomy (WBbt)
@@ -710,12 +713,15 @@ def _anatomy_strict_entry(
     ("taxon", "label", "expected_id", "location"),
     [
         (HUMAN_TAXON, "leaf", None, "context"),
-        (BRASSICA_RAPA_TAXON, "leaf", None, "context"),
+        (CHIMP_TAXON, "leaf", None, "context"),
+        (BRASSICA_RAPA_TAXON, "leaf", "PO:0025034", "context"),
         (HUMAN_TAXON, "leaf", None, "model_site"),
-        (BRASSICA_RAPA_TAXON, "leaf", None, "model_site"),
+        (CHIMP_TAXON, "leaf", None, "model_site"),
+        (BRASSICA_RAPA_TAXON, "leaf", "PO:0025034", "model_site"),
         (HUMAN_TAXON, "leaf", None, "exp_site"),
         (HUMAN_TAXON, "leaf", None, "claim"),
-        (BRASSICA_RAPA_TAXON, "leaf", None, "claim"),
+        (CHIMP_TAXON, "leaf", None, "claim"),
+        (BRASSICA_RAPA_TAXON, "leaf", "PO:0025034", "claim"),
         (ARABIDOPSIS_TAXON, "leaf", "PO:0025034", "context"),
         (RICE_TAXON, "leaf", "PO:0025034", "context"),
         (ARABIDOPSIS_TAXON, "leaf", "PO:0025034", "model_site"),

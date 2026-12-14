@@ -42,6 +42,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_km
   claim_type: quantitative_result
@@ -400,6 +401,7 @@ claims:
   object:
     kind: cellular_component
     label: focal adhesion
+    id: GO:0005925
   direction: decrease
   context_id: ctx_sw480
   claim_type: quantitative_result
@@ -434,6 +436,7 @@ claims:
   object:
     kind: cellular_component
     label: focal adhesion
+    id: GO:0005925
   direction: increase
   context_id: ctx_sw480
   claim_type: quantitative_result
@@ -782,6 +785,7 @@ claims:
   object:
     kind: cellular_component
     label: focal adhesion
+    id: GO:0005925
   direction: decrease
   context_id: ctx_hct116_sw480
   claim_type: qualitative_result

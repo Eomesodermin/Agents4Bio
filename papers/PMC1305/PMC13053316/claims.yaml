@@ -1464,6 +1464,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx_mk
   claim_type: interpretation
@@ -3279,6 +3280,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx_hk2
   claim_type: interpretation
@@ -5650,6 +5652,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: decrease
   context_id: ctx_hk2
   claim_type: interpretation

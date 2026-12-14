@@ -1,0 +1,669 @@
+schema_version: '0.4'
+paper_id: PMC13707261
+claims:
+- claim_id: PMC13707261.c01
+  subject:
+    kind: measured_outcome
+    label: percentage of circulating MAIT cells among T cells
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005011
+    label: Crohn disease
+  direction: decrease
+  context_id: ctx_cd_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13707261.e01
+  notes: Tetramer-identified MAIT cells in 30 patients against 20 healthy blood donors. The text gives no p value for this comparison; the legend reports a Friedman test with Dunn's correction. The authors note the result repeats earlier work.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1A, Fig. 1B
+    quote: Circulating MAIT cells in patients with CD were reduced, consistent with previous studies (Fig.
+- claim_id: PMC13707261.c02
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: 5-OP-RU
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: percentage of MAIT cells expressing IL-10
+  direction: increase
+  context_id: ctx_cd_pbmc
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: complex
+        label: interleukin-12
+  comparison:
+    type: two_group
+    comparator:
+      label: unstimulated MAIT cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13707261.e02
+  notes: 24 h stimulation of thawed PBMC with 5-OP-RU at 16 nM and IL-12 at 10 ng/mL, intracellular staining. The induction holds in patients as well as controls, which is the point of the panel; the size of the response differs and is entered separately.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1C, Fig. 1D
+    quote: S1A).17,20 Expression of IL-10 was induced following 5-OP-RU plus IL-12 stimulation, and this pattern was maintained in CD patients (Fig.
+- claim_id: PMC13707261.c03
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: 5-OP-RU
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: percentage of MAIT cells expressing IL-17A
+  direction: increase
+  context_id: ctx_cd_pbmc
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: complex
+        label: interleukin-18
+  comparison:
+    type: two_group
+    comparator:
+      label: unstimulated MAIT cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13707261.e02
+  notes: IFN-gamma and TNF shift the same way under this stimulation and are not entered as separate claims; both were induced at intermediate levels by 5-OP-RU with IL-12 instead.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1E, Fig. 1F, Fig. 1G
+    quote: Stimulation with 5-OP-RU plus IL-18, or with 5-OP-RU plus IL-18 combined with IL-12, shifted MAIT cells toward the production of IL-17A, IFN-γ, and TNF in both HC and CD patients (Fig.
+- claim_id: PMC13707261.c04
+  subject:
+    kind: measured_outcome
+    label: MAIT cell cytokine and granzyme B expression after stimulation
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005011
+    label: Crohn disease
+  direction: decrease
+  context_id: ctx_cd_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13707261.e03
+  notes: IL-10, IL-17A, IFN-gamma, TNF, granzyme B and CD107a are all lower in patients across stimulations, by Wilcoxon test per the legend. The text reports no individual p values, so the claim carries the direction and the significance call only.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1H
+    quote: MAIT cell functionality was overall reduced in CD compared to HC with significantly lower levels of IL-10, IL-17A, IFN-γ, TNF, GzmB, and degranulation marker CD107a expression (Fig.
+- claim_id: PMC13707261.c05
+  subject:
+    kind: measured_outcome
+    label: percentage of MAIT cells expressing IL-10
+  predicate: differs_between
+  object:
+    kind: other
+    label: active Crohn's disease
+    description: patients with a Harvey-Bradshaw Index of 5 or more, n = 11
+  direction: decrease
+  context_id: ctx_cd_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: 5-OP-RU
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13707261.e04
+  notes: The reduction at the single-cytokine level is seen only in the active group, not in remission, which is the paper's central claim. Eleven active patients against 20 controls; the legend gives a Friedman test with Dunn's correction and stars rather than values. Ten of 30 patients were on treatment and are marked but not excluded.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2B
+    quote: At the single-cytokine level, a significant reduction of IL-10 production by MAIT cells was observed only in patients with active CD following stimulation with 5-OP-RU alone or combined with IL-12 (Fig.
+- claim_id: PMC13707261.c06
+  subject:
+    kind: measured_outcome
+    label: percentage of MAIT cells expressing IL-17A
+  predicate: differs_between
+  object:
+    kind: other
+    label: active Crohn's disease
+    description: patients with a Harvey-Bradshaw Index of 5 or more, n = 11
+  direction: decrease
+  context_id: ctx_cd_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: 5-OP-RU
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: complex
+        label: interleukin-12
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: complex
+        label: interleukin-18
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13707261.e04
+  notes: Only the triple stimulation gives a significant fall, and the remission group shows a non-significant trend in the same direction, which the claim does not upgrade.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2C
+    quote: Furthermore, IL-17A secretion was significantly reduced in active CD in response to 5-OP-RU combined with IL-12 + IL-18 stimulation (Fig.
+- claim_id: PMC13707261.c07
+  subject:
+    kind: measured_outcome
+    label: percentage of IL-10 and granzyme B double-positive MAIT cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: active Crohn's disease
+    description: patients with a Harvey-Bradshaw Index of 5 or more, n = 11
+  direction: decrease
+  context_id: ctx_cd_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: 5-OP-RU
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: complex
+        label: interleukin-12
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13707261.e04
+  reported_stats:
+    p_value: 0.0039
+  notes: Table 2. This co-expressing population falls only in active disease; the remission group is not significant for the same combination, while the triple-positive IL-10 IFN-gamma granzyme B population falls in both groups.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Table 2
+- claim_id: PMC13707261.c08
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: 5-OP-RU
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: TIM-3 expression on MAIT cells
+  direction: increase
+  context_id: ctx_cd_pbmc
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: complex
+        label: interleukin-12
+  comparison:
+    type: two_group
+    comparator:
+      label: unstimulated MAIT cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13707261.e05
+  notes: The induction holds in healthy controls and in both disease states. PD-1 and LAG-3 were induced by every stimulation mode in all three groups.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3A, Fig. 3B, Fig. 3E
+    quote: MAIT cells stimulated by 5-OP-RU and IL-12 upregulated TIM-3 expression in HC as well as in active and remission CD patients (Fig.
+- claim_id: PMC13707261.c09
+  subject:
+    kind: measured_outcome
+    label: induced LAG-3 expression on MAIT cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: active Crohn's disease
+    description: patients with a Harvey-Bradshaw Index of 5 or more, n = 11
+  direction: decrease
+  context_id: ctx_cd_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy controls
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: 5-OP-RU
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13707261.e05
+  notes: Kruskal-Wallis with Dunn's correction per the legend; no value in the text. PD-1 showed only a non-significant trend in the same direction, which is left as a null rather than entered as a decrease.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3D, Fig. 3F
+    quote: However, the level of LAG-3 expression induced was less in active CD following stimulation with 5-OP-RU alone or in combination with IL-18 (Fig.
+- claim_id: PMC13707261.c10
+  subject:
+    kind: measured_outcome
+    label: percentage of MAIT cells expressing IL-10
+  predicate: differs_between
+  object:
+    kind: other
+    label: inhibitory receptor positive MAIT cells
+    description: MAIT cells expressing TIM-3, LAG-3 or PD-1 after 5-OP-RU and IL-12 stimulation
+  direction: increase
+  context_id: ctx_cd_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: receptor negative MAIT cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13707261.e05
+  notes: Paired comparison within donors by Wilcoxon test. The fall in IL-10 in active disease was confined to the TIM-3 positive fraction, which the entry does not fold into this claim.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3H
+    quote: IL-10 levels were elevated in MAIT cells expressing inhibitory receptors compared to their non-expressing counterparts (Fig.
+- claim_id: PMC13707261.c11
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005011
+    label: Crohn disease
+  direction: increase
+  context_id: ctx_ileum
+  comparison:
+    type: two_group
+    comparator:
+      label: control ileal MAIT cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13707261.e06
+  reported_stats:
+    threshold_p: 0.05
+  notes: 'This is the paper''s only NKG7 result and the reason the paper is on the list: NKG7 transcript higher in ileal MAIT cells of patients than of controls. Reanalysis of a public dataset (GSE157477) of two patients against two controls operated for colon cancer or polyp removal; MAIT cells are identified by co-expression of SLC4A10, KLRB1, IL7R and CD8A rather than by sorting or tetramer. The Wilcoxon test with Benjamini-Hochberg correction runs across cells from two donors per group, so the adjusted p value carries no donor-level replication, and only the authors'' thresholds of adjusted p below 0.05 and log fold change above 0.5 are reported, with no per-gene value.'
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4B
+    quote: Transcripts associated with anti-microbial effector function (GNLY, NKG7), and activation (CD48) were elevated in MAIT cells from CD patients (Fig.
+- claim_id: PMC13707261.c12
+  subject:
+    kind: rna
+    id: ENSG00000115523
+    label: GNLY
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005011
+    label: Crohn disease
+  direction: increase
+  context_id: ctx_ileum
+  comparison:
+    type: two_group
+    comparator:
+      label: control ileal MAIT cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13707261.e06
+  reported_stats:
+    threshold_p: 0.05
+  notes: CD48, an activation transcript, moved with GNLY and NKG7. Reanalysis of a public dataset (GSE157477) of two patients against two controls operated for colon cancer or polyp removal; MAIT cells are identified by co-expression of SLC4A10, KLRB1, IL7R and CD8A rather than by sorting or tetramer. The Wilcoxon test with Benjamini-Hochberg correction runs across cells from two donors per group, so the adjusted p value carries no donor-level replication, and only the authors' thresholds of adjusted p below 0.05 and log fold change above 0.5 are reported, with no per-gene value.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4B
+    quote: Transcripts associated with anti-microbial effector function (GNLY, NKG7), and activation (CD48) were elevated in MAIT cells from CD patients (Fig.
+- claim_id: PMC13707261.c13
+  subject:
+    kind: rna
+    id: ENSG00000100100
+    label: PIK3IP1
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005011
+    label: Crohn disease
+  direction: decrease
+  context_id: ctx_ileum
+  comparison:
+    type: two_group
+    comparator:
+      label: control ileal MAIT cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13707261.e06
+  reported_stats:
+    threshold_p: 0.05
+  notes: Entered from the control-high side of the same differential expression test, so the direction is a fall in patients. TSC22D3, PDCD4, BTG1, TLE1, TXNIP and ETS1 move the same way and are not entered separately. Same two-against-two limitation as the NKG7 claim.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4C
+    quote: In the healthy controls, transcripts associated with regulation (PIK3IP1 and TSC22D3), quiescence through transcription or cell cycle suppression (PDCD4, BTG1, TLE1, TXNIP), and the transcription factor ETS1 were elevated (Fig.
+- claim_id: PMC13707261.c14
+  subject:
+    kind: measured_outcome
+    label: MAIT cell inflammatory signature score
+  predicate: differs_between
+  object:
+    kind: other
+    label: lamina propria MAIT cells
+    description: MAIT cells of the intestinal lamina propria compartment in the reanalysed ileal dataset
+  direction: increase
+  context_id: ctx_ileum
+  comparison:
+    type: two_group
+    comparator:
+      label: intra-epithelial MAIT cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13707261.e07
+  notes: The authors call this a trend and report no test, so the claim is entered as suggested with significance not reported rather than as a difference. The regulatory IL-10 signature trends the other way, toward the epithelium. The signatures themselves come from the authors' earlier blood MAIT dataset.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4D, Fig. 4E, Fig. 4F
+    quote: Furthermore, the inflammatory signature showed a trend towards higher expression in the lamina propria, whereas the regulatory score exhibited a trend towards enrichment in the epithelium (Fig.
+- claim_id: PMC13707261.c15
+  subject:
+    kind: rna
+    id: ENSG00000145649
+    label: GZMA
+  predicate: differs_between
+  object:
+    kind: other
+    label: intra-epithelial MAIT cells
+    description: MAIT cells of the intra-epithelial compartment in Crohn's disease ileum
+  direction: increase
+  context_id: ctx_ileum
+  comparison:
+    type: two_group
+    comparator:
+      label: lamina propria MAIT cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13707261.e07
+  reported_stats:
+    threshold_p: 0.05
+  notes: Thresholds of log fold change above 0.3 and adjusted p below 0.05 within the patient samples only. ITGA1, CXCR6, ENTPD1 and CD52 move with GZMA. Two patients.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4G
+    quote: DGE analysis of differences between the tissue sites in CD samples (log fold change >0.3, adjusted P-value <0.05), indicated that MAIT cells in the intra-epithelial compartment were enriched in transcripts associated with cytotoxicity (GZMA), tissue residency (ITGA1 encoding CD49a and CXCR6), regulation (ENTPD1, CD52 that can bind Siglec 10 and induce cell suppression32) (Fig.
+- claim_id: PMC13707261.c16
+  subject:
+    kind: rna
+    id: ENSG00000110848
+    label: CD69
+  predicate: differs_between
+  object:
+    kind: other
+    label: lamina propria MAIT cells
+    description: MAIT cells of the intestinal lamina propria compartment in Crohn's disease ileum
+  direction: increase
+  context_id: ctx_ileum
+  comparison:
+    type: two_group
+    comparator:
+      label: intra-epithelial MAIT cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13707261.e07
+  reported_stats:
+    threshold_p: 0.05
+  notes: TNFAIP3, CXCR4, GPR183 and activation transcription factors move with CD69. Same two-patient limitation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4H
+    quote: MAIT cells from the lamina propria preferentially expressed genes associated with activation (CD69, TNFAIP3), trafficking (CXCR4, GPR183 which was shown in mice to be essential to recruit lymphocytes in colitis,33) and transcription factors involved in activation (REL, CREM, FOS family, NFKB family, JUND,) (Fig.
+- claim_id: PMC13707261.c17
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: upadacitinib
+    dose:
+      min: 0.01
+      max: 1
+      unit: micromolar
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: percentage of MAIT cells expressing IFN-gamma
+  direction: decrease
+  context_id: ctx_hc_pbmc_drug
+  comparison:
+    type: dose_response
+    dose:
+      min: 0.01
+      max: 1
+      unit: micromolar
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13707261.e08
+  notes: Healthy donor Va7.2-enriched cells co-cultured with 5-OP-RU-pulsed THP-1 cells, DMSO as comparator. TNF, IL-10, IL-22 and granzyme B fall the same way under either stimulation and are not entered separately. The number of donors is not stated.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5A, Fig. 5C
+    quote: The JAK inhibitor upadacitinib inhibited IFN-γ, TNF, IL-10, IL-22, and GzmB production by MAIT cells irrespective of the stimulation at doses ranging from 0.01 μM to 1 μM (Fig.
+- claim_id: PMC13707261.c18
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: upadacitinib
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: percentage of MAIT cells expressing IL-17A
+  direction: increase
+  context_id: ctx_hc_pbmc_drug
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: 5-OP-RU
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: complex
+        label: interleukin-18
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO vehicle control
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13707261.e08
+  notes: The one direction in which this JAK inhibitor raises a MAIT cell output rather than lowering it; GM-CSF behaves the same way. Worth keeping separate from the general suppression claim rather than averaging the two.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5B, Fig. 5D
+    quote: However, upadacitinib increased the expression of IL-17A and GM-CSF by MAIT cells upon 5-OP-RU and IL-18 stimulation (Fig.
+- claim_id: PMC13707261.c19
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:6775
+      label: mesalamine
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: percentage of MAIT cells expressing TNF
+  direction: increase
+  context_id: ctx_hc_pbmc_drug
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: 5-OP-RU
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: complex
+        label: interleukin-18
+  comparison:
+    type: dose_response
+    dose:
+      min: 10
+      max: 100
+      unit: micromolar
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13707261.e08
+  notes: An anti-inflammatory drug raising MAIT cell TNF, which the authors call unexpected; IL-17A and IL-22 rise with it, and IFN-gamma rose at 1 micromolar under 5-OP-RU with IL-12. The authors describe the increase as modest.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5B, Fig. 5C, Fig. 5D
+    quote: Mesalazine, an anti-inflammatory drug targeting the eicosanoid and prostaglandin pathway,34 unexpectedly promoted modestly increased MAIT cell expression of TNF, IL-17A, and IL-22 in response to 5-OP-RU and IL-18 stimulation at doses in the range of 10 μM to 100 μM (Fig.
+- claim_id: PMC13707261.c20
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      id: CHEBI:8378
+      label: prednisolone
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: TIM-3, PD-1 and LAG-3 expression on MAIT cells
+  direction: decrease
+  context_id: ctx_hc_pbmc_drug
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO vehicle control
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13707261.e09
+  notes: Upadacitinib blocks the same three receptors, while mesalazine and azathioprine leave them unchanged. Wilcoxon test per the legend, donor number not stated.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5E, Fig. 5F, Fig. 5G
+    quote: Prednisolone and upadacitinib inhibited the upregulation TIM-3, PD-1, and LAG-3 on the cell surface of stimulated MAIT cells (Fig.

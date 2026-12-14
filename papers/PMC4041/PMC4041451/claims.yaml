@@ -99,6 +99,7 @@ claims:
     predicate: localizes_to
     object:
       kind: cellular_component
+      id: GO:0005737
       label: cytoplasm
     direction: increase
     context_id: ctx_kb_tsc2_oe
@@ -125,6 +126,7 @@ claims:
     predicate: localizes_to
     object:
       kind: cellular_component
+      id: GO:0005634
       label: nucleus
     direction: increase
     context_id: ctx_kb_tsc2_oe
@@ -2656,6 +2658,7 @@ claims:
     predicate: increases
     object:
       kind: complex
+      id: FPLX:mTORC2
       label: mTORC2
     direction: increase
     context_id: ctx_kb_tsc2_oe

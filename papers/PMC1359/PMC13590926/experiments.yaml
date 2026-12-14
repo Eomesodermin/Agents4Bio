@@ -45,6 +45,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HeLa
+    id: CVCL_0030
   disease_state:
     kind: disease
     label: cervical cancer
@@ -62,6 +63,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: SiHa
+    id: CVCL_0032
   disease_state:
     kind: disease
     label: cervical cancer

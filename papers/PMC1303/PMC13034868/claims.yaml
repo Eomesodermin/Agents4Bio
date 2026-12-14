@@ -553,6 +553,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
     unit: months
   direction: decrease
   context_id: ctx_tcga_coad

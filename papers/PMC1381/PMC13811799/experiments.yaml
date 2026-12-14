@@ -37,6 +37,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HaCaT
+    id: CVCL_0038
 - context_id: ctx_human_skin
   taxon: NCBITaxon:9606
   anatomy:

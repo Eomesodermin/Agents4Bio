@@ -65,6 +65,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_tissue_rcc
   comparison:
@@ -100,6 +101,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_tissue_rccdr
   comparison:
@@ -958,6 +960,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
     unit: g
   direction: 'null'
   context_id: ctx_xeno

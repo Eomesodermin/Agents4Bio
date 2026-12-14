@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13571118"
+kind: research
+pmid: "42733470"
+pmcid: "PMC13571118"
+doi: "10.1016/j.isci.2026.117362"
+title: "Hippuric acid contributes to NK-cell activation with dependence on TLR2 in chronic hepatitis B complicated by MASLD"
+year: 2026
+journal: "iScience"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

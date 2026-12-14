@@ -25,6 +25,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from typing import Callable, NamedTuple, TypeVar
 
+from a4b._common import epmc_backoff_seconds, epmc_request_slot
 from a4b.grounding import sentence_sha256, sentence_short_anchor, split_sentences
 from a4b.paper_search import CC_URL
 
@@ -323,16 +324,20 @@ def _mirror_article(pmcid: str) -> ArticleRecord | None:
 def _europepmc_article(pmcid: str) -> ArticleRecord:
     url = f"{REST}/{pmcid}/fullTextXML"
     last: Exception | None = None
+    backoff_next = False
     for attempt in range(TRIES):
         if attempt:
-            time.sleep(PAUSE_SECONDS)
+            time.sleep(epmc_backoff_seconds(attempt, PAUSE_SECONDS) if backoff_next else PAUSE_SECONDS)
+        backoff_next = False
         try:
-            xml = _http_get(url)
+            with epmc_request_slot():
+                xml = _http_get(url)
             text, ids, cc_urls = jats_to_text(xml), article_ids(xml), article_cc_urls(xml)
             break
         except urllib.error.HTTPError as exc:
             if exc.code == 404:
                 raise NoFullText(f"{pmcid}: Europe PMC has no full text for this paper") from exc
+            backoff_next = exc.code in (429, 503)
             last = exc
         except (OSError, http.client.HTTPException, ET.ParseError) as exc:
             last = exc

@@ -1,0 +1,323 @@
+schema_version: '0.4'
+paper_id: PMC13454819
+claims:
+- claim_id: PMC13454819.c01
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: GE-ARH77 feeder cells in DMEM/F12-based medium
+      description: gamma-irradiated ARH77 cells carrying membrane-bound B7H6, CD137L, IL-15 and IL-15 receptor alpha, used
+        as feeder cells in a 2:1 DMEM and Ham's F-12 mixture
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: fold expansion of canine NK cells
+  direction: increase
+  context_id: ctx_cnk
+  comparison:
+    type: two_group
+    comparator:
+      label: GE-K562 feeder cells in the same DMEM/F12-based medium
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13454819.e01
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: 928.53-fold at day 14, 3,177.77-fold at day 21 and 8,515.48-fold at day 28 with GE-ARH77, against 232.93, 1,716.93
+    and 2,468.97-fold with GE-K562
+  notes: Nine dogs, Kruskal-Wallis followed by pairwise Mann-Whitney with Bonferroni correction. The advantage held at every
+    time point in DMEM/F12. Values are medians with the donor range in the text; the spread is wide, for instance 870.6 to
+    17,564.1 at day 28.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1
+    quote: In DMEM/F12 medium, GE-ARH77 cells consistently exhibited significantly higher expansion rates than GE-K562 cells
+      (p < 0.05).
+- claim_id: PMC13454819.c02
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: GE-ARH77 feeder cells in RPMI-1640-based medium
+      description: the same genetically modified ARH77 feeder cells used in RPMI-1640-based medium instead of the DMEM/F12
+        mixture
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: fold expansion of canine NK cells
+  direction: 'null'
+  context_id: ctx_cnk
+  comparison:
+    type: two_group
+    comparator:
+      label: GE-K562 feeder cells in the same RPMI-1640-based medium
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13454819.e01
+  notes: In RPMI the ranking swapped over time, GE-ARH77 ahead at week 2, level at week 3 and behind at week 4, with no comparison
+    reaching significance. The authors also report that expansion failed outright for some donors in RPMI medium, shown in
+    Supplementary Fig. 2.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1
+    quote: However, no significant differences were observed between the groups in the RPMI medium.
+- claim_id: PMC13454819.c03
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: GE-ARH77 feeder cells in DMEM/F12-based medium
+      description: 28-day coculture of canine PBMCs with gamma-irradiated GE-ARH77 feeder cells in the DMEM/F12-based medium
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD5-negative NKp46-positive fraction of cultured cells
+  direction: increase
+  context_id: ctx_cnk
+  comparison:
+    type: time_course
+    comparator:
+      label: the starting PBMC fraction at day 0
+    time:
+      min: 0
+      max: 28
+      unit: days
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13454819.e02
+  magnitude: from 0.77% in PBMCs to 84.38% by day 28
+  notes: The other phenotype gates moved the same way under this condition, with CD3-CD5- reaching 89.44%, CD5-CD21- 95.06%,
+    CD5-TCR-alpha-beta-negative 90.72%, CD5-TCR-gamma-delta-negative 87.16% and non-B non-T cells 96.90% by day 28. Five dogs,
+    and no p value is printed on Fig. 2 or Fig. 3. The authors note that RPMI conditions reached higher percentages for some
+    markers while giving lower fold expansion, and that canine NK cells lack a single specific marker, so non-B non-T cells
+    stand in for purity after day 0.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A, Fig. 3
+    quote: The CD5−NKp46+ population increased from an initial 0.77% to 84.38% by day 28, indicating a robust NK cell development.
+- claim_id: PMC13454819.c04
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: DMEM/F12-based medium
+      description: the 2:1 DMEM and Ham's F-12 mixture used for the 14-day expansion, against RPMI-1640-based medium with
+        the same feeder cells
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSCAFG00845013680
+    label: IFNG
+  direction: increase
+  context_id: ctx_cnk
+  comparison:
+    type: two_group
+    comparator:
+      label: RPMI-1640-based medium with the same feeder cells
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13454819.e03
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: 112.1-fold over PBMCs with GE-ARH77 and 128.3-fold with GE-K562 in DMEM/F12, against 23.0-fold and 56.9-fold
+    in RPMI
+  notes: Day 14, qRT-PCR normalised to beta-actin and read against the starting PBMCs, five dogs.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4
+    quote: IFN-γ expression was markedly increased in DMEM/F12 medium groups, as GE-ARH77 cells and GE-K562 cells showed 112.1-fold
+      and 128.3-fold increases compared to PBMCs, respectively, in the medium.
+- claim_id: PMC13454819.c05
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: DMEM/F12-based medium
+      description: the 2:1 DMEM and Ham's F-12 mixture used for the 14-day expansion, against RPMI-1640-based medium with
+        the same feeder cells
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSCAFG00845008476
+    label: GZMB
+  direction: increase
+  context_id: ctx_cnk
+  comparison:
+    type: two_group
+    comparator:
+      label: RPMI-1640-based medium with the same feeder cells
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13454819.e03
+  magnitude: 41.3-fold over PBMCs with GE-ARH77 and 45.1-fold with GE-K562 in DMEM/F12, against 23.3-fold and 35.3-fold in
+    RPMI
+  notes: The text calls the elevation notable but gives no p value for the medium comparison on this gene, and the figure
+    marks significance only against the PBMC baseline, so no significance is recorded for the DMEM/F12 against RPMI contrast.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4
+    quote: 'Similarly, granzyme B expression was notably elevated in DMEM/F12 medium, with GE-ARH77 and GE-K562 cells showing
+      a 41.3- and 45.1-fold increase compared to PBMCs, whereas the RPMI medium groups showed a lower increase (GE-ARH77 cells:
+      23.3-fold, GE-K562 cells: 35.3-fold).'
+- claim_id: PMC13454819.c06
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: GE-ARH77 feeder cells in DMEM/F12-based medium
+      description: 14-day coculture with gamma-irradiated GE-ARH77 feeder cells in the DMEM/F12-based medium
+  predicate: increases
+  object:
+    kind: rna
+    id: ENSCAFG00845025568
+    label: KLRA1
+  direction: increase
+  context_id: ctx_cnk
+  comparison:
+    type: two_group
+    comparator:
+      label: the starting PBMCs
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13454819.e03
+  magnitude: 10.0-fold over PBMCs, against 5.7-fold and 4.9-fold in RPMI
+  notes: Ly49 in the paper's wording, recorded here as the canine KLRA1 gene. NKG2D rose under every condition and NKp30 reached
+    2.6-fold under this one; the authors read the set as evidence that the condition keeps NK receptor programmes up during
+    expansion.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4
+    quote: 'Among the NK cell receptors, Ly49 was significantly upregulated in D/F12, with GE-ARH77 cells showing a 10.0-fold
+      increase compared to PBMCs, which was higher than that in the RPMI medium (GE-ARH77 cells: 5.7-fold, GE-K562 cells:
+      4.9-fold).'
+- claim_id: PMC13454819.c07
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: ex vivo expansion with genetically modified feeder cells
+      description: 14-day coculture of canine PBMCs with gamma-irradiated GE-ARH77 or GE-K562 feeder cells in either medium
+  predicate: decreases
+  object:
+    kind: rna
+    label: NKp44
+  direction: decrease
+  context_id: ctx_cnk
+  comparison:
+    type: two_group
+    comparator:
+      label: the starting PBMCs
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13454819.e03
+  notes: The one receptor in the panel that fell, and it fell under all four conditions. The paper names it NKp44 only; the
+    canine gene is left unresolved here because the registry holds no NCR2 entry for the dog. The text calls the decrease
+    slight and prints no p value for it.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4
+    quote: NKp30 expression was enhanced in DMEM/F12 medium with GE-ARH77 cells (2.6-fold increase), whereas NKp44 showed
+      slightly decreased expression across all conditions.
+- claim_id: PMC13454819.c08
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: DMEM/F12-based medium
+      description: the 2:1 DMEM and Ham's F-12 mixture used for the 14-day expansion, against RPMI-1640-based medium with
+        either feeder line
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: killing of CTAC target cells by expanded canine NK cells
+  direction: increase
+  context_id: ctx_cnk_ctac
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells expanded in RPMI-1640-based medium
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13454819.e04
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  magnitude: 80.69% with GE-ARH77 and 75.53% with GE-K562 in DMEM/F12, against 55.85% and 60.07% in RPMI
+  notes: Eight dogs, five effectors per target for three hours against canine thyroid adenocarcinoma cells, read by CCK-8
+    absorbance. The medium made the difference whichever feeder line was used.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5
+    quote: Canine NK cells expanded in DMEM/F12 medium demonstrated significantly higher cytotoxicity than those cultured
+      in RPMI medium, regardless of the feeder cell type used.
+- claim_id: PMC13454819.c09
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: GE-ARH77 feeder cells rather than GE-K562
+      description: the choice of genetically modified feeder line within one medium, for NK cells expanded 14 days before
+        the killing assay
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: killing of CTAC target cells by expanded canine NK cells
+  direction: 'null'
+  context_id: ctx_cnk_ctac
+  comparison:
+    type: two_group
+    comparator:
+      label: GE-K562 feeder cells in the same medium
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13454819.e04
+  notes: So the medium, not the feeder line, set the cytotoxicity. This sits beside the expansion result, where the feeder
+    line did matter in DMEM/F12.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5
+    quote: Statistical analysis revealed a significant difference in cytotoxicity between the DMEM/F12 and RPMI medium groups
+      was significant (p < 0.05), whereas no significant differences were observed between GE-ARH77 cells and GE-K562 cells
+      as feeder cells within the same media group.
