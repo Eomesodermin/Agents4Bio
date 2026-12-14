@@ -1,0 +1,415 @@
+schema_version: '0.4'
+paper_id: PMC13597543
+claims:
+- claim_id: PMC13597543.c01
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: AZD0156
+    dose:
+      value: 1
+      unit: uM
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK-cell-induced death of HSC4 tumour cells
+  direction: increase
+  context_id: ctx_hpvneg
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13597543.e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2b
+    quote: In HSC4, however, a significant increase in NK cell-induced tumor cell killing of tumor cells treated with ATMi, RT, or RT + ATMi was observed.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO-treated HSC4 cells co-cultured with NK cells
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  conditions:
+  - role: with
+    entity:
+      kind: cell_type
+      id: CL:0000623
+      label: primary human NK cells co-cultured at a 1:1 ratio for 24 h
+  notes: HSC4 is HPV-negative; the same significant gain was seen for radiotherapy alone and for radiotherapy combined with ATM inhibition. One-tailed Mann-Whitney U test, five donors.
+- claim_id: PMC13597543.c02
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: VE-822
+    dose:
+      value: 0.1
+      unit: uM
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK-cell-induced death of HSC4 tumour cells
+  direction: 'null'
+  context_id: ctx_hpvneg
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13597543.e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2b
+    quote: This was not seen for pretreatment of the HSC4 cells with ATRi or RT + ATRi.
+  significance: not_significant
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO-treated HSC4 cells co-cultured with NK cells
+  conditions:
+  - role: with
+    entity:
+      kind: cell_type
+      id: CL:0000623
+      label: primary human NK cells co-cultured at a 1:1 ratio for 24 h
+  notes: Covers ATR inhibition alone and ATR inhibition combined with radiotherapy; this contrast between ATM and ATR inhibition is the paper's central message.
+- claim_id: PMC13597543.c03
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: AZD0156
+    dose:
+      value: 1
+      unit: uM
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK-cell-induced death of HPV-positive HNSCC tumour cells
+  direction: 'null'
+  context_id: ctx_hpvpos
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13597543.e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2b
+    quote: For the two HPV-positive cell lines UM-SCC-47 and UD-SCC‑2, no significant effect of the NK cell cytotoxicity was found in either treatment group.
+  significance: not_significant
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO-treated cells of the same line co-cultured with NK cells
+  conditions:
+  - role: with
+    entity:
+      kind: cell_type
+      id: CL:0000623
+      label: primary human NK cells co-cultured at a 1:1 ratio for 24 h
+  notes: Applies to UM-SCC-47 and UD-SCC-2 across every treatment group, DNA damage response inhibitors and radiotherapy alike, four donors each.
+- claim_id: PMC13597543.c04
+  subject:
+    action: treatment
+    entity:
+      kind: exposure
+      label: hypofractionated radiotherapy, two fractions of 5 Gy
+    dose:
+      value: 10
+      unit: Gy
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: death of Cal33 tumour cells
+  direction: increase
+  context_id: ctx_tumour
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13597543.e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2b
+    quote: Regarding the HPV-negative cell lines, Cal33 showed a significant increase in tumor cell death induced by the DDRi in combination with RT compared to RT alone, but also no significant effect on NK cell-induced tumor cell killing.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: radiotherapy alone
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: chemical
+        label: AZD0156
+      dose:
+        value: 1
+        unit: uM
+  notes: This increase is treatment-induced death of the tumour cells themselves; in the same line the DDR inhibitors gave no significant gain in NK-cell-induced killing.
+- claim_id: PMC13597543.c05
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: AZD0156
+    dose:
+      value: 1
+      unit: uM
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: granzyme B and granulysin in co-culture supernatant
+  direction: decrease
+  context_id: ctx_hpvneg
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13597543.e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3
+    quote: For the HSC4 cell line, a significant downregulation of granzyme B and granulysin by ATMi was discovered.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO-treated HSC4 co-cultures
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  conditions:
+  - role: with
+    entity:
+      kind: cell_type
+      id: CL:0000623
+      label: primary human NK cells co-cultured at a 1:1 ratio for 24 h
+  notes: Measured with a 13-target bead-based panel on HSC4 co-culture supernatants, three donors; five of the thirteen targets were below the detection limit.
+- claim_id: PMC13597543.c06
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: VE-822
+    dose:
+      value: 0.1
+      unit: uM
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: granulysin and IFN-gamma in co-culture supernatant
+  direction: decrease
+  context_id: ctx_hpvneg
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13597543.e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3
+    quote: Further, again in the RT + ATRi treatment of HSC4, a significant downregulation of INF‑γ was observed.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: HSC4 co-cultures given radiotherapy alone
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: exposure
+        label: hypofractionated radiotherapy, two fractions of 5 Gy
+      dose:
+        value: 10
+        unit: Gy
+  notes: For granulysin in HSC4 only the radiotherapy plus ATR inhibition arm reached significance, not radiotherapy plus ATM inhibition. The NK cells were present in all these co-cultures.
+- claim_id: PMC13597543.c07
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: AZD0156
+    dose:
+      value: 1
+      unit: uM
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: granulysin in co-culture supernatant
+  direction: decrease
+  context_id: ctx_hpvneg
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13597543.e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3
+    quote: A significant downregulation was observed for granulysin through ATMi and RT + ATMi in co-culture of NK cells with Cal33 tumor cells.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO-treated Cal33 co-cultures
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  conditions:
+  - role: with
+    entity:
+      kind: cell_type
+      id: CL:0000623
+      label: primary human NK cells co-cultured at a 1:1 ratio for 24 h
+  notes: Holds for ATM inhibition alone and combined with radiotherapy in the second HPV-negative line.
+- claim_id: PMC13597543.c08
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: VE-822
+    dose:
+      value: 0.1
+      unit: uM
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: IL-6 in co-culture supernatant
+  direction: increase
+  context_id: ctx_hpvneg
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13597543.e04
+  - PMC13597543.e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3
+    quote: Interleukin‑6 was the only target which showed significant differences in both HPV-negative and HPV-positive cell lines, as it was upregulated through ATRi in a co-culture with HSC4 but downregulated through RT + ATMi in a co-culture with UM-SCC-47.
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: DMSO-treated HSC4 co-cultures
+  reported_stats:
+    p_value:
+      value: 0.05
+      relation: below
+  conditions:
+  - role: with
+    entity:
+      kind: cell_type
+      id: CL:0000623
+      label: primary human NK cells co-cultured at a 1:1 ratio for 24 h
+  notes: IL-6 was the only target with significant changes in both HPV-negative and HPV-positive lines; in UM-SCC-47 radiotherapy plus ATM inhibition lowered it instead.
+- claim_id: PMC13597543.c09
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: durvalumab
+      description: anti-PD-L1 immune checkpoint antibody added to the co-culture at 6.02 mg/mL
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK-cell-induced death of HSC4 tumour cells
+  direction: 'null'
+  context_id: ctx_hpvneg
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13597543.e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4a
+    quote: However, no increase in the NK cell killing ability was detectable in this setting.
+  significance: not_significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the same co-cultures without the checkpoint antibody
+  conditions:
+  - role: with
+    entity:
+      kind: cell_type
+      id: CL:0000623
+      label: primary human NK cells co-cultured at a 1:1 ratio for 24 h
+  notes: Tested in HSC4, the line with the largest NK-dependent killing in Fig. 2b, four donors.
+- claim_id: PMC13597543.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: monalizumab
+      description: anti-NKG2A immune checkpoint antibody added to the co-culture at 7.72 mg/mL
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK-cell-induced death of HSC4 tumour cells
+  direction: 'null'
+  context_id: ctx_hpvneg
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13597543.e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4b
+    quote: Here again, NK cells led to an increased cell death of tumor cells but addition of monalizumab show only minimal differences (Fig.
+  significance: not_significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the same co-cultures without the checkpoint antibody
+  conditions:
+  - role: with
+    entity:
+      kind: cell_type
+      id: CL:0000623
+      label: primary human NK cells co-cultured at a 1:1 ratio for 24 h
+  notes: The authors attribute the lack of significance to high standard deviations between runs, and note that radiotherapy plus a DDR inhibitor gave the highest overall killing in both checkpoint setups. The abstract describes the same monalizumab result as a modest increase.
+discrepancies:
+- discrepancy_id: PMC13597543.d01
+  kind: within_paper
+  statements:
+  - quote: Conversely, treatment with monalizumab (anti-NKG2A) resulted in a modest increase.
+    locator:
+      section: Abstract
+  - quote: Here again, NK cells led to an increased cell death of tumor cells but addition of monalizumab show only minimal differences (Fig.
+    locator:
+      section: Results
+      figure_or_table: Fig. 4b
+  claim_ids:
+  - PMC13597543.c10
