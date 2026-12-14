@@ -1,0 +1,282 @@
+schema_version: "0.4"
+paper_id: PMC13802102
+claims:
+- claim_id: PMC13802102.c01
+  subject:
+    kind: measured_outcome
+    label: percentage of NK cells among circulating lymphocytes
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: immune-protective anaesthetic strategy
+    description: epidural local anaesthetic with paracetamol, dexmedetomidine and propofol anaesthesia
+  direction: "null"
+  context_id: ctx_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: conventional anaesthetic strategy
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13802102.e01
+  reported_stats:
+    p_value: 0.096
+  notes: Means were 15.33% against 13.87% at baseline (p = 0.342), 14.15% against 11.11% at 24 h (p = 0.884) and 14.53% against 12.40% at 48 h (p = 0.096); the 48 h p value is recorded here.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: "No significant differences in NK cell mean percentages were observed (T0: 15.33% vs. 13.87% p = 0.342; T1: 14.15% vs. 11.11% p = 0.884; T2: 14.53% vs. 12.40% p = 0.096) (Figure 2)."
+- claim_id: PMC13802102.c02
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: conventional anaesthetic strategy
+      description: intraoperative and postoperative opioid analgesia with sevoflurane anaesthesia
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: percentage of NKG2A-positive KIR-positive double-positive NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: decrease
+  context_id: ctx_patients
+  comparison:
+    type: time_course
+    time:
+      min: 0
+      max: 48
+      unit: hours
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13802102.e02
+  reported_stats:
+    p_value: 0.02
+    ci:
+      low: 0.05
+      high: 1.42
+      level: 95
+  magnitude: a fall of 0.69 percentage points at 48 h relative to baseline
+  notes: No comparable change appeared in the immune-protective arm. The reported confidence interval is for the absolute size of the fall, not a signed difference.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3B
+    quote: "In the conventional strategy group, a significant decrease in the percentage of NKG2A+KIR+ (double-positive; DP) NK cells was observed at T2 compared with T0 (−0.69 percentage points; 95% CI, 0.05–1.42; p = 0.02), as shown in Figure 3B."
+- claim_id: PMC13802102.c03
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: conventional anaesthetic strategy
+      description: intraoperative and postoperative opioid analgesia with sevoflurane anaesthesia
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: percentage of NKG2C-negative terminally differentiated NK cells
+    measures:
+      kind: cell_type
+      id: CL:0000623
+      label: natural killer cell
+  direction: decrease
+  context_id: ctx_patients
+  comparison:
+    type: time_course
+    time:
+      min: 0
+      max: 48
+      unit: hours
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13802102.e02
+  reported_stats:
+    p_value: 0.008
+    ci:
+      low: 1.15
+      high: 4.15
+      level: 95
+  magnitude: a fall of 2.22 percentage points against baseline and of 2.61 percentage points against the 24 h sample
+  notes: The statistics recorded here are for the 48 h against 24 h comparison; the 48 h against baseline comparison gave a 2.22 percentage point fall (95% CI 0.72 to 6.40, p = 0.02). The immune-protective arm showed no such change.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: "Additionally, the conventional group showed a significant reduction in the NKG2C− (terminally differentiated) NK cell subset at T2 compared with both T0 (−2.22 percentage points; 95% CI, 0.72–6.40; p = 0.02) and T1 (−2.61 percentage points; 95% CI, 1.15–4.15; p = 0.008) (Figure 3C)."
+- claim_id: PMC13802102.c04
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: conventional anaesthetic strategy
+      description: intraoperative and postoperative opioid analgesia with sevoflurane anaesthesia
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000185896
+    label: LAMP1
+  direction: increase
+  context_id: ctx_patients
+  comparison:
+    type: time_course
+    time:
+      min: 0
+      max: 48
+      unit: hours
+  qualifiers:
+    cell_subset: NKG2A-positive KIR-positive double-positive NK cells
+    measurement: cell-surface median fluorescence intensity
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13802102.e03
+  reported_stats:
+    p_value: 0.04
+    ci:
+      low: 12.5
+      high: 47.0
+      level: 95
+  magnitude: a 44.9% rise in surface CD107a median fluorescence intensity from baseline to 48 h
+  notes: CD107a (LAMP-1) surface staining is used as a degranulation marker. The rise was confined to the double-positive subset and was absent in the immune-protective arm.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: "As shown in Figure 4B, the median fluorescence intensity (MFI) of surface CD107a increased by +44.9% (95% CI, 12.5–47.0; p = 0.04) from T0 to T2 exclusively in the DP NK cell subset in patients exposed to the conventional anesthetic strategy, whereas no significant changes were observed in patients receiving the immune-protective strategy."
+- claim_id: PMC13802102.c05
+  subject:
+    kind: protein
+    id: ENSG00000185896
+    label: LAMP1
+  predicate: differs_between
+  object:
+    kind: other
+    label: immune-protective anaesthetic strategy
+    description: epidural local anaesthetic with paracetamol, dexmedetomidine and propofol anaesthesia
+  direction: decrease
+  context_id: ctx_patients
+  comparison:
+    type: two_group
+    comparator:
+      label: conventional anaesthetic strategy
+    time:
+      min: 0
+      max: 24
+      unit: hours
+  qualifiers:
+    cell_subset: CD56-negative CD16-high NK cells
+    measurement: change in cell-surface expression between baseline and 24 h
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13802102.e03
+  reported_stats:
+    p_value: 0.03
+    ci:
+      low: 16.5
+      high: 31.7
+      level: 95
+  magnitude: a 12.12% greater fall in surface CD107a under the immune-protective strategy
+  notes: No other NK subset differed between the two strategies on this readout.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: "Furthermore, when comparing both strategies, the expression level of CD107a on CD56−CD16high NK cells decreased between T0 and T1 to a greater extent (−12.12%; 95% CI, 16.5–31.7; p = 0.03) in patients who received the immune-protective strategy compared with the conventional strategy."
+- claim_id: PMC13802102.c06
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: conventional anaesthetic strategy
+      description: intraoperative and postoperative opioid analgesia with sevoflurane anaesthesia
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000100453
+    label: GZMB
+  direction: decrease
+  context_id: ctx_patients
+  comparison:
+    type: time_course
+    time:
+      min: 0
+      max: 48
+      unit: hours
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13802102.e04
+  reported_stats:
+    p_value: 0.01
+    ci:
+      low: 1.16
+      high: 7.21
+      level: 95
+  magnitude: a fall of 4.19 percentage points in granzyme-B-positive NK cells at 24 h, still 3.38 points below baseline at 48 h
+  notes: Measured as intracellular staining in total NK cells. The immune-protective arm showed no change. Statistics recorded here are for the 24 h comparison; at 48 h the fall was 3.38 percentage points (95% CI 0.82 to 5.94, p = 0.02).
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5
+    quote: "The percentage of GrzB expression was significantly decreased in the NK cells of patients who received the conventional anesthetic strategy, showing a −4.19 percentage points decrease (95% CI, 1.16–7.21; p = 0.01) at T1 compared with T0, which remained reduced at T2 with a −3.38 percentage points (95% CI, 0.82–5.94; p = 0.02) decrease, whereas no change was observed in the immune-protective group (Figure 5)."
+- claim_id: PMC13802102.c07
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: conventional anaesthetic strategy
+      description: intraoperative and postoperative opioid analgesia with sevoflurane anaesthesia
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000180644
+    label: PRF1
+  direction: decrease
+  context_id: ctx_patients
+  comparison:
+    type: time_course
+    time:
+      min: 0
+      max: 48
+      unit: hours
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13802102.e04
+  reported_stats:
+    p_value: 0.04
+    ci:
+      low: 1.41
+      high: 8.98
+      level: 95
+  magnitude: a fall of 4.56 percentage points in perforin-positive NK cells at 48 h
+  notes: Intracellular staining in total NK cells; no significant fall in the immune-protective arm. The authors call the whole study exploratory, since only 14 of a planned 366 patients were analysed.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 5
+    quote: "Furthermore, perforin expression in NK cells in patients receiving the conventional anesthetic strategy decreased by −4.56 percentage points at T2 (95% CI, 1.41–8.98; p = 0.04) compared with T0 (Figure 5)."
