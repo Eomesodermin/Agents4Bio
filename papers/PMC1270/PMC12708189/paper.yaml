@@ -1,0 +1,17 @@
+# Starter paper.yaml staged by `a4b prep-paper`.
+# Scientific judgment fields (kind here; models_disease, contexts, claims in experiments.yaml/claims.yaml)
+# are left as placeholders. Verify licence and entry with: a4b check-paper --verify-licence
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC12708189"
+kind: research
+pmid: "41398832"
+pmcid: "PMC12708189"
+doi: "10.1097/MD.0000000000046649"
+title: "APOA1BP and natural killer cells as diagnostic and pathophysiological biomarkers in schizophrenia-associated cognitive impairment: A multi-cohort bioinformatics analysis"
+year: 2025
+journal: "Medicine"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance: {contributor: Eomesodermin, agent: claude-code, model: "Opus 5"}
