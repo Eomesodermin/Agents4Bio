@@ -1,0 +1,190 @@
+schema_version: '0.4'
+paper_id: PMC12391620
+claims:
+- claim_id: PMC12391620.c01
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: negative pressure droplet generator
+  task:
+    label: loss-less encapsulation of primary cells into picolitre droplets
+  comparison_outcome: standalone
+  metrics:
+  - name: minimum cell suspension volume in microlitres
+    higher_is_better: false
+    method_value: 1
+  - name: cells encapsulated per 4 microlitres of suspension
+    higher_is_better: true
+    method_value: 10000
+  significance: not_tested
+  evaluation_split: authors_own_data
+  context_id: ctx1
+  backed_by:
+  - e01
+  rests_on: both
+  is_authors_own_method: true
+  locator:
+    section: Results and Discussion
+    figure_or_table: Figure 1
+    quote: Our newly designed, easy‐to‐implement negative pressure (NP) microfluidic device allows loss‐less encapsulation of cells (Figure 1; Figure S1, Supporting Information).
+  notes: The device pipettes sample directly into on-chip inlet niches and pulls it through by negative pressure at the outlet, which the authors say removes the dead volume of tubing and reservoirs.
+- claim_id: PMC12391620.c02
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: cell count convolutional neural network model
+  task:
+    label: counting live and dead target and effector cells in each droplet
+  comparison_outcome: standalone
+  metrics:
+  - name: accuracy
+    higher_is_better: true
+    method_value: 0.9
+  significance: not_tested
+  evaluation_split: held_out_internal
+  context_id: ctx1
+  backed_by:
+  - e02
+  rests_on: both
+  is_authors_own_method: true
+  locator:
+    section: Results and Discussion
+    figure_or_table: Figure 2A
+    quote: The cell count model reached overall accuracies of ≈90% at predicting the cell number for each cell type, meaning that cell counts in 90% of the droplets have been correctly predicted.
+  notes: Validated against 1100 manually annotated droplets from an experiment that was not used for training; accuracy fell as the number of cells per droplet rose.
+- claim_id: PMC12391620.c03
+  subject:
+    kind: measured_outcome
+    label: fraction of dead target cells after 8 h of co-encapsulation
+  predicate: differs_between
+  object:
+    kind: other
+    label: NK cell donor
+    description: the individual healthy blood donor from whom the primary NK cells were isolated
+  direction: not_stated
+  context_id: ctx1
+  comparison:
+    type: multi_level
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results and Discussion
+    figure_or_table: Figure 2C
+    quote: We identified differences in cytotoxicity between different NK cell donors, highlighting the donor‐to‐donor variability of NK cells.
+- claim_id: PMC12391620.c04
+  subject:
+    kind: measured_outcome
+    label: fraction of NK cells that killed no target cell
+  predicate: differs_between
+  object:
+    kind: other
+    label: NK cells that killed at least one target cell
+    description: NK cells scored as having triggered one or more apoptosis events within 8 h of co-encapsulation
+  direction: decrease
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: NK cells that killed no target cell
+      description: NK cells that triggered no apoptosis event within 8 h of co-encapsulation
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results and Discussion
+    figure_or_table: Figure 2D
+    quote: While the general donor‐to‐donor trend persisted, as expected, for each donor the majority of NK cells did not kill any target within 8 h of co‐encapsulation (Figure 2D).
+  notes: For every donor most NK cells killed no target within 8 h; the remainder killed 1, 2 or 3 targets.
+- claim_id: PMC12391620.c05
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: MultiCell-Sort
+  task:
+    label: selecting droplets holding one NK cell with two to four target cells
+  comparison_outcome: outperforms
+  metrics:
+  - name: purity of correctly matched droplets
+    higher_is_better: true
+    method_value: 0.76
+  - name: fold enrichment of the desired droplet population
+    higher_is_better: true
+    method_value: 4
+  significance: not_tested
+  evaluation_split: authors_own_data
+  context_id: ctx1
+  backed_by:
+  - e04
+  rests_on: both
+  is_authors_own_method: true
+  locator:
+    section: Results and Discussion
+    figure_or_table: Figure 3C
+    quote: We achieved a high purity of 76% correctly matched droplets, which marks a fourfold enrichment of the desired droplet population compared to the parental droplet population (Figure 3C).
+  comparator:
+    kind: method
+    label: unsorted parental droplet population
+  notes: Purity was scored by re-imaging the sorted droplets with the same CNN pipeline. The symmetric two-electrode design sorted at 100 Hz.
+- claim_id: PMC12391620.c06
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: MultiCell-Sort gating on droplets with target cells and no apoptosis signal
+  task:
+    label: selecting non-cytotoxic NK cells after 6 h of co-encapsulation
+  comparison_outcome: standalone
+  metrics:
+  - name: fraction of sorted NK cells that killed no target
+    higher_is_better: true
+    method_value: 0.94
+  significance: not_tested
+  evaluation_split: authors_own_data
+  context_id: ctx1
+  backed_by:
+  - e05
+  rests_on: both
+  is_authors_own_method: true
+  locator:
+    section: Results and Discussion
+    figure_or_table: Figure 4B
+    quote: Using the CNN image analysis, we confirmed that 94% of the sorted non‐cytotoxic NK cells indeed did not kill even once.
+- claim_id: PMC12391620.c07
+  claim_kind: method_performance
+  method:
+    kind: method
+    label: MultiCell-Sort gating on droplets with one NK cell and two or more dead cells
+  task:
+    label: selecting serial killer NK cells after 6 h of co-encapsulation
+  comparison_outcome: outperforms
+  metrics:
+  - name: fraction of sorted NK cells that are serial killers
+    higher_is_better: true
+    method_value: 0.6
+  - name: fold enrichment of serial killing NK cells
+    higher_is_better: true
+    method_value: 6.7
+  significance: not_tested
+  evaluation_split: authors_own_data
+  context_id: ctx1
+  backed_by:
+  - e05
+  rests_on: both
+  is_authors_own_method: true
+  locator:
+    section: Results and Discussion
+    figure_or_table: Figure 4C
+    quote: Compared to the original parent population that contained ≈9% of serial killing NK cells this presents a 6.7‐fold enrichment in the serial killing NK cells.
+  comparator:
+    kind: method
+    label: unsorted parent NK cell population
+  notes: The unsorted parent population held about 9% serial killers; gating on a single NK cell per droplet excluded collective killing by several NK cells.

@@ -376,6 +376,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx_gbm_human
   claim_type: quantitative_result

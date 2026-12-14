@@ -1,0 +1,62 @@
+schema_version: "0.4"
+paper_id: "PMC13332042"
+models: []
+contexts:
+  - context_id: ctx_mibc
+    taxon: "NCBITaxon:9606"
+    anatomy:
+      - {kind: anatomy, id: "UBERON:0001255", label: "urinary bladder"}
+    cell_type: []
+    model_system: human_in_vivo
+    strain_or_population: "muscle-invasive bladder cancer patients given neoadjuvant chemotherapy in the Lund, SWOG S1314 and Seiler2017 cohorts, plus a radical cystectomy only control cohort"
+    sex: mixed
+    age_or_stage: adult
+    disease_state: {kind: disease, id: "MONDO:0004986", label: "urinary bladder carcinoma"}
+experiments:
+  - experiment_id: PMC13332042.e01
+    locator: "Fig. 1C-F"
+    assay: "UNRESOLVED:pathologic complete response assessment at cystectomy"
+    design: retrospective_cohort
+    context_id: ctx_mibc
+    reported_n: 571
+    reported_unit: patient
+    datasets:
+      - {dataset_id: "GSE169455", repository: "GEO", use: reused, described_as: "Lund cohort expression profiles of neoadjuvant chemotherapy treated bladder tumours", source_kind: repository, locatable: true}
+      - {dataset_id: "GSE87304", repository: "GEO", use: reused, described_as: "Seiler2017 cohort expression profiles", source_kind: repository, locatable: true}
+    data_availability: {kind: deposited_accession, accession_or_file: "GSE169455"}
+  - experiment_id: PMC13332042.e02
+    locator: "Fig. 2A-D, Table 1"
+    assay: "UNRESOLVED:microarray differential expression analysis with meta rank-score"
+    design: in_silico_reanalysis
+    context_id: ctx_mibc
+    reported_n: 571
+    reported_unit: patient
+    datasets:
+      - {dataset_id: "GSE169455", repository: "GEO", use: reused, described_as: "Lund cohort expression profiles of neoadjuvant chemotherapy treated bladder tumours", source_kind: repository, locatable: true}
+      - {dataset_id: "GSE83586", repository: "GEO", use: reused, described_as: "Lund cohort expression profiles", source_kind: repository, locatable: true}
+      - {dataset_id: "GSE87304", repository: "GEO", use: reused, described_as: "Seiler2017 cohort expression profiles", source_kind: repository, locatable: true}
+    data_availability: {kind: supplementary_table, accession_or_file: "Data S1"}
+  - experiment_id: PMC13332042.e03
+    locator: "Fig. 3A-F"
+    assay: "UNRESOLVED:gene ontology and protein interaction network analysis"
+    design: in_silico_reanalysis
+    context_id: ctx_mibc
+    reported_n: 571
+    reported_unit: patient
+    data_availability: {kind: supplementary_table, accession_or_file: "Data S1"}
+  - experiment_id: PMC13332042.e04
+    locator: "Fig. 4A-F"
+    assay: "UNRESOLVED:permutation resampling of the meta rank-score"
+    design: in_silico_reanalysis
+    context_id: ctx_mibc
+    reported_n: 571
+    reported_unit: patient
+    data_availability: {kind: supplementary_table, accession_or_file: "Data S3"}
+  - experiment_id: PMC13332042.e05
+    locator: "Fig. 5A-D"
+    assay: "OBI:0001986"
+    design: retrospective_cohort
+    context_id: ctx_mibc
+    reported_n: 149
+    reported_unit: patient
+    data_availability: {kind: not_deposited}

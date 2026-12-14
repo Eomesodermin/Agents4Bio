@@ -56,6 +56,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293T
+    id: CVCL_0063
 experiments:
 - experiment_id: e01
   locator: Figure 1A

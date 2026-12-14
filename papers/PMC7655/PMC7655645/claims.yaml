@@ -1,0 +1,599 @@
+schema_version: '0.4'
+paper_id: PMC7655645
+claims:
+- claim_id: PMC7655645.c01
+  subject:
+    kind: gene_set
+    label: light green WGCNA module
+    defined_as: co-expression module of differentially expressed genes identified by weighted gene correlation network analysis
+      of GSE34198 whole blood profiles
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: diabetes mellitus-related atherogenesis stage
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: multi_level
+  significance: significant
+  reported_stats:
+    p_value: 0.005
+  magnitude: r = 0.41
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7655645.e01
+  notes: Module-trait correlation across the ordered healthy control, diabetes mellitus and diabetes mellitus with coronary
+    heart disease groups; of the 18 modules this one had the strongest positive correlation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: The light green module was involved in immune- and T cell activity-related biological processes, and displayed
+      the most significant positive correlation between modules and DM-related atherogenesis (r = 0.41, p = 0.005) (Figure
+      1C).
+- claim_id: PMC7655645.c02
+  subject:
+    kind: gene_set
+    label: light green WGCNA module
+    defined_as: co-expression module of differentially expressed genes identified by weighted gene correlation network analysis
+      of GSE34198 whole blood profiles
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0046631
+    label: alpha-beta T cell activation
+  direction: present
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: background gene set
+      description: all genes tested in the over-representation analysis of the differentially expressed gene universe
+  significance: significant
+  reported_stats:
+    threshold_p: 0.05
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7655645.e02
+  notes: Read from the Figure 2A bar chart of enriched biological processes, which lists alpha-beta T cell activation, T cell
+    differentiation and T cell receptor signalling among the module's terms. The Results text names a different set of terms
+    for this panel; see discrepancy PMC7655645.d01.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: The light green module contained genes significantly involved in biological processes related to cytoskeletal anchoring
+      at plasma membrane, protein localization to cell cortex and protein deneddylation (Figure 2A).
+- claim_id: PMC7655645.c03
+  subject:
+    kind: gene_set
+    label: light green WGCNA module
+    defined_as: co-expression module of differentially expressed genes identified by weighted gene correlation network analysis
+      of GSE34198 whole blood profiles
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0050852
+    label: T cell receptor signaling pathway
+  direction: present
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: background gene set
+      description: all genes tested in the over-representation analysis of the differentially expressed gene universe
+  significance: significant
+  reported_stats:
+    threshold_p: 0.05
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7655645.e02
+  notes: Read from the Figure 2A bar chart; the panel also lists antigen processing and presentation via MHC class II and
+    type II interferon production.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Figure 2A
+    quote: The light green module contained genes significantly involved in biological processes related to cytoskeletal anchoring
+      at plasma membrane, protein localization to cell cortex and protein deneddylation (Figure 2A).
+- claim_id: PMC7655645.c04
+  subject:
+    kind: gene_set
+    label: light green WGCNA module
+    defined_as: co-expression module of differentially expressed genes identified by weighted gene correlation network analysis
+      of GSE34198 whole blood profiles
+  predicate: enriched_in
+  object:
+    kind: cellular_component
+    id: GO:0005764
+    label: lysosome
+  direction: present
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: background gene set
+      description: all genes tested in the KEGG pathway over-representation analysis of the differentially expressed gene
+        universe
+  significance: significant
+  reported_stats:
+    threshold_p: 0.05
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7655645.e02
+  notes: KEGG lysosome pathway over-representation among module genes.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Moreover, the light green module was significantly involved in pathways involving lysosomes, apoptosis, Ras signaling
+      pathways and inositol phosphate metabolism (Figure 2B).
+- claim_id: PMC7655645.c05
+  subject:
+    kind: gene_set
+    label: light green WGCNA module
+    defined_as: co-expression module of differentially expressed genes identified by weighted gene correlation network analysis
+      of GSE34198 whole blood profiles
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0006915
+    label: apoptotic process
+  direction: present
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: background gene set
+      description: all genes tested in the KEGG pathway over-representation analysis of the differentially expressed gene
+        universe
+  significance: significant
+  reported_stats:
+    threshold_p: 0.05
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7655645.e02
+  notes: KEGG apoptosis pathway over-representation among module genes; the same panel also shows Ras signalling and inositol
+    phosphate metabolism.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2B
+    quote: Moreover, the light green module was significantly involved in pathways involving lysosomes, apoptosis, Ras signaling
+      pathways and inositol phosphate metabolism (Figure 2B).
+- claim_id: PMC7655645.c06
+  subject:
+    kind: gene_set
+    label: KEGG lysosome gene set
+    defined_as: the KEGG lysosome gene set from the c2.cp.kegg.v7.0 collection used in gene set enrichment analysis
+  predicate: differs_between
+  object:
+    kind: other
+    label: diabetes mellitus or diabetes mellitus with coronary heart disease whole blood
+    description: whole blood samples from patients with diabetes mellitus or with both diabetes mellitus and coronary heart
+      disease, treated as one group in the gene set enrichment analysis ranking
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy control whole blood
+      description: whole blood samples from the 33 healthy control participants of GSE34198
+  significance: significant
+  reported_stats:
+    threshold_p: 0.05
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7655645.e03
+  notes: Gene set enrichment analysis running score is positive on the diabetes mellitus and diabetes mellitus with coronary
+    heart disease side of the ranking in Figure 2D; no enrichment score or p value is given in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: DM and DMCHD samples showed enrichment in gastrulation and protein trimerization (Figure 2C), as well as lysosome
+      and apoptosis pathways (Figure 2D).
+- claim_id: PMC7655645.c07
+  subject:
+    kind: gene_set
+    label: KEGG apoptosis gene set
+    defined_as: the KEGG apoptosis gene set from the c2.cp.kegg.v7.0 collection used in gene set enrichment analysis
+  predicate: differs_between
+  object:
+    kind: other
+    label: diabetes mellitus or diabetes mellitus with coronary heart disease whole blood
+    description: whole blood samples from patients with diabetes mellitus or with both diabetes mellitus and coronary heart
+      disease, treated as one group in the gene set enrichment analysis ranking
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: healthy control whole blood
+      description: whole blood samples from the 33 healthy control participants of GSE34198
+  significance: significant
+  reported_stats:
+    threshold_p: 0.05
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7655645.e03
+  notes: Gene set enrichment analysis running score in Figure 2D; no enrichment score or p value is given in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2D
+    quote: DM and DMCHD samples showed enrichment in gastrulation and protein trimerization (Figure 2C), as well as lysosome
+      and apoptosis pathways (Figure 2D).
+- claim_id: PMC7655645.c08
+  subject:
+    kind: gene_set
+    label: diabetes mellitus-related atherogenesis gene set
+    defined_as: the 19 light green module genes with gene significance above 0.2 and module membership above 0.7, namely RTKN,
+      DCP1B, PDZD4, CACNA2D2, TSEN54, PVRIG, PLEKHF1, NKG7, ZAP70, NUDCD3, SLAMF6, CCDC107, NAG6, ZDHHC14, EOMES, VIL2, WDR54,
+      DMAP1 and PMPCA
+  predicate: differs_between
+  object:
+    kind: other
+    label: whole blood of patients with diabetes and coronary heart disease
+    description: whole blood from patients with both diabetes mellitus and coronary heart disease, the last of the three ordered
+      groups healthy control, diabetes mellitus and diabetes mellitus with coronary heart disease
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: multi_level
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7655645.e05
+  notes: The authors state the increase for the 19 genes as a group and show per-gene box plots in Figure 4A without any statistical
+    test; the shift for several genes, NKG7 among them, is small. They explicitly say they cannot tell whether it is causal.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: Their expression progressively increased in healthy control, DM and DMCHD (Figure 4A), the differential expression
+      of these genes in three different groups healthy control, DM, DMCHD might be the reason which lead to DM patients with
+      coronary heart disease, but whether this is the cause of this result needs further exploration.
+- claim_id: PMC7655645.c09
+  subject:
+    kind: measured_outcome
+    label: diabetes mellitus-related atherogenesis GSVA score
+  predicate: predicts
+  object:
+    kind: disease
+    id: MONDO:0005010
+    label: coronary artery disorder
+  direction: present
+  context_id: ctx_blood
+  comparison:
+    type: two_group
+    comparator:
+      kind: other
+      label: patients with diabetes mellitus alone
+      description: patients with diabetes mellitus who did not have coronary heart disease, the negative class of the receiver
+        operating characteristic analysis
+  significance: not_reported
+  reported_stats:
+    auc: 0.743
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7655645.e06
+  notes: Gene set variation analysis score over the 19 gene set, evaluated on the same GSE34198 data the gene set was derived
+    from, so the area under the curve is not an independent estimate.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: ROC curves showed that the DM-related atherogenesis GSVA score can predict DMCHD, with an area under the ROC curve
+      of 0.743 (Figure 4B).
+- claim_id: PMC7655645.c10
+  subject:
+    kind: gene
+    id: ENSG00000115085
+    label: ZAP70
+  predicate: differs_between
+  object:
+    kind: other
+    label: blood mononuclear cells of patients with diabetes and coronary heart disease
+    description: peripheral blood mononuclear cells from patients with both diabetes mellitus and coronary heart disease in
+      the GSE90074 validation set, the last of three ordered groups
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7655645.e07
+  notes: The authors call the increase significant but give no p value or effect size in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: We confirmed that ZAP70, PLEKHF1, and TSEN54 expression significantly progressively increased in healthy control,
+      DM and DMCHD (Figures 5A-D), these genes were considered to be the progression genes of DM complicated with CHD.
+- claim_id: PMC7655645.c11
+  subject:
+    kind: gene
+    id: ENSG00000166289
+    label: PLEKHF1
+  predicate: differs_between
+  object:
+    kind: other
+    label: blood mononuclear cells of patients with diabetes and coronary heart disease
+    description: peripheral blood mononuclear cells from patients with both diabetes mellitus and coronary heart disease in
+      the GSE90074 validation set, the last of three ordered groups
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7655645.e07
+  notes: The authors call the increase significant but give no p value or effect size in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: We confirmed that ZAP70, PLEKHF1, and TSEN54 expression significantly progressively increased in healthy control,
+      DM and DMCHD (Figures 5A-D), these genes were considered to be the progression genes of DM complicated with CHD.
+- claim_id: PMC7655645.c12
+  subject:
+    kind: gene
+    id: ENSG00000182173
+    label: TSEN54
+  predicate: differs_between
+  object:
+    kind: other
+    label: blood mononuclear cells of patients with diabetes and coronary heart disease
+    description: peripheral blood mononuclear cells from patients with both diabetes mellitus and coronary heart disease in
+      the GSE90074 validation set, the last of three ordered groups
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: multi_level
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7655645.e07
+  notes: The authors call the increase significant but give no p value or effect size in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: We confirmed that ZAP70, PLEKHF1, and TSEN54 expression significantly progressively increased in healthy control,
+      DM and DMCHD (Figures 5A-D), these genes were considered to be the progression genes of DM complicated with CHD.
+- claim_id: PMC7655645.c13
+  subject:
+    kind: measured_outcome
+    label: xCell enrichment score for B cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: whole blood of patients with diabetes and coronary heart disease
+    description: whole blood from patients with both diabetes mellitus and coronary heart disease, the last of the three ordered
+      groups compared by analysis of variance
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: multi_level
+  significance: significant
+  reported_stats:
+    p_value: 0.0089
+    read_from_figure: true
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7655645.e09
+  notes: xCell deconvolution of bulk whole blood expression; the p value is printed on the Figure 6 B-cells panel and not
+    in the text. Group sizes for the panels are not reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6
+    quote: B cells and Macrophages (M2) showed an increasing trend, while eosinophils, common lymphoid progenitor cell (CLP),
+      and granulocyte macrophage progenitor (GMP) showed a downward trend.
+- claim_id: PMC7655645.c14
+  subject:
+    kind: measured_outcome
+    label: xCell enrichment score for M2 macrophages
+  predicate: differs_between
+  object:
+    kind: other
+    label: whole blood of patients with diabetes and coronary heart disease
+    description: whole blood from patients with both diabetes mellitus and coronary heart disease, the last of the three ordered
+      groups compared by analysis of variance
+  direction: increase
+  context_id: ctx_blood
+  comparison:
+    type: multi_level
+  significance: significant
+  reported_stats:
+    p_value: 0.022
+    read_from_figure: true
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7655645.e09
+  notes: p value printed on the Figure 6 Macrophages M2 panel; not given in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6
+    quote: B cells and Macrophages (M2) showed an increasing trend, while eosinophils, common lymphoid progenitor cell (CLP),
+      and granulocyte macrophage progenitor (GMP) showed a downward trend.
+- claim_id: PMC7655645.c15
+  subject:
+    kind: measured_outcome
+    label: xCell enrichment score for common lymphoid progenitors
+  predicate: differs_between
+  object:
+    kind: other
+    label: whole blood of patients with diabetes and coronary heart disease
+    description: whole blood from patients with both diabetes mellitus and coronary heart disease, the last of the three ordered
+      groups compared by analysis of variance
+  direction: decrease
+  context_id: ctx_blood
+  comparison:
+    type: multi_level
+  significance: significant
+  reported_stats:
+    p_value: 0.0033
+    read_from_figure: true
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7655645.e09
+  notes: p value printed on the Figure 6 CLP panel; not given in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6
+    quote: B cells and Macrophages (M2) showed an increasing trend, while eosinophils, common lymphoid progenitor cell (CLP),
+      and granulocyte macrophage progenitor (GMP) showed a downward trend.
+- claim_id: PMC7655645.c16
+  subject:
+    kind: measured_outcome
+    label: xCell enrichment score for eosinophils
+  predicate: differs_between
+  object:
+    kind: other
+    label: whole blood of patients with diabetes and coronary heart disease
+    description: whole blood from patients with both diabetes mellitus and coronary heart disease, the last of the three ordered
+      groups compared by analysis of variance
+  direction: decrease
+  context_id: ctx_blood
+  comparison:
+    type: multi_level
+  significance: significant
+  reported_stats:
+    p_value: 0.017
+    read_from_figure: true
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7655645.e09
+  notes: p value printed on the Figure 6 Eosinophils panel; not given in the text.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6
+    quote: B cells and Macrophages (M2) showed an increasing trend, while eosinophils, common lymphoid progenitor cell (CLP),
+      and granulocyte macrophage progenitor (GMP) showed a downward trend.
+- claim_id: PMC7655645.c17
+  subject:
+    kind: measured_outcome
+    label: xCell enrichment score for granulocyte macrophage progenitors
+  predicate: differs_between
+  object:
+    kind: other
+    label: whole blood of patients with diabetes and coronary heart disease
+    description: whole blood from patients with both diabetes mellitus and coronary heart disease, the last of the three ordered
+      groups compared by analysis of variance
+  direction: decrease
+  context_id: ctx_blood
+  comparison:
+    type: multi_level
+  significance: not_significant
+  reported_stats:
+    p_value: 0.067
+    read_from_figure: true
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7655645.e09
+  notes: The text groups granulocyte macrophage progenitors with the downward trends, but the analysis of variance p value
+    printed on the Figure 6 GMP panel is 0.067, above the 0.05 threshold the authors use elsewhere.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6
+    quote: B cells and Macrophages (M2) showed an increasing trend, while eosinophils, common lymphoid progenitor cell (CLP),
+      and granulocyte macrophage progenitor (GMP) showed a downward trend.
+- claim_id: PMC7655645.c18
+  subject:
+    kind: measured_outcome
+    label: xCell enrichment score for gamma delta T cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: whole blood of patients with diabetes and coronary heart disease
+    description: whole blood from patients with both diabetes mellitus and coronary heart disease, the last of the three ordered
+      groups compared by analysis of variance
+  direction: not_stated
+  context_id: ctx_blood
+  comparison:
+    type: multi_level
+  significance: significant
+  reported_stats:
+    p_value: 0.04
+    read_from_figure: true
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC7655645.e09
+  notes: The text says only that gamma delta T cells differ between the groups and gives no direction; the Figure 6 Tgd panel
+    prints an analysis of variance p value of 0.04 and shows the lowest median in the diabetes with coronary heart disease
+    group.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6
+    quote: Osteoblast, Gamma delta T cells (Tgd cells), and endothelial cells are also different in control, DM and DMCHD
+      (Figure 6).
+discrepancies:
+- discrepancy_id: PMC7655645.d01
+  kind: within_paper
+  statements:
+  - quote: The light green module contained genes significantly involved in biological processes related to cytoskeletal anchoring
+      at plasma membrane, protein localization to cell cortex and protein deneddylation (Figure 2A).
+    locator:
+      section: Results
+      figure_or_table: Figure 2A
+  - quote: The Figure 2A bar chart of enriched biological processes lists formation of primary germ layer, gastrulation, epithelial
+      to mesenchymal transition, type II interferon production, alpha-beta T cell activation, T cell receptor signalling and
+      antigen presentation via MHC class II, and none of the three terms the sentence names.
+    locator:
+      section: Results
+      figure_or_table: Figure 2A
+    read_from_figure: true
+  claim_ids:
+  - PMC7655645.c02
+  - PMC7655645.c03

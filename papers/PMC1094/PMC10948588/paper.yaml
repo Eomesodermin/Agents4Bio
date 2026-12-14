@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC10948588"
+kind: research
+pmid: "38499993"
+pmcid: "PMC10948588"
+doi: "10.1111/cns.14682"
+title: "Terminally differentiated cytotoxic CD4+ T cells were clonally expanded in the brain lesion of radiation-induced brain injury"
+year: 2024
+journal: "CNS Neuroscience & Therapeutics"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: Eomesodermin
+  agent: claude-code
+  model: Opus 5

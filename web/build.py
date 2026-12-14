@@ -1110,6 +1110,9 @@ def _validate_contributors_doc(doc: Any, repo_root: Path, label: str = "contribu
         loc = ".".join(str(p) for p in first_err.absolute_path) or "<root>"
         raise ValueError(f"{label} failed contributorProfiles schema at {loc}: {first_err.message}")
 
+    _ensure_src_on_path(repo_root)
+    from a4b.blind_pass import DEFAULT_MIN_PAPERS as BLIND_PASS_MIN_PAPERS
+
     seen: set[str] = set()
     for idx, prof in enumerate(doc["contributors"]):
         contrib = prof["contributor"]
@@ -1125,6 +1128,38 @@ def _validate_contributors_doc(doc: Any, repo_root: Path, label: str = "contribu
         seen.add(cf)
         for field in _PROFILE_COUNT_FIELDS:
             _check_non_negative_int(prof[field], f"{label} contributors[{idx}].{field}")
+        for opt_field in ("data_yamls", "dataset_specs", "sample_sheet_audits"):
+            _check_non_negative_int(prof.get(opt_field, 0), f"{label} contributors[{idx}].{opt_field}")
+        for opt_field in ("blind_passes_audited", "claims_missed", "claims_total_union"):
+            if opt_field in prof:
+                _check_non_negative_int(prof[opt_field], f"{label} contributors[{idx}].{opt_field}")
+        bp_audited = int(prof.get("blind_passes_audited", 0))
+        bp_missed = int(prof.get("claims_missed", 0))
+        bp_union = int(prof.get("claims_total_union", 0))
+        if bp_missed > bp_union:
+            raise ValueError(
+                f"{label} contributors[{idx}].claims_missed ({bp_missed}) exceeds claims_total_union ({bp_union})"
+            )
+        if bp_audited == 0 and (bp_missed != 0 or bp_union != 0 or prof.get("omission_rate") is not None):
+            raise ValueError(
+                f"{label} contributors[{idx}] has blind_passes_audited == 0 with non-zero blind pass counts or omission_rate"
+            )
+        if bp_audited > 0:
+            if bp_audited >= BLIND_PASS_MIN_PAPERS:
+                om_rate = prof.get("omission_rate")
+                if isinstance(om_rate, bool) or not isinstance(om_rate, (int, float)) or not math.isfinite(float(om_rate)):
+                    raise ValueError(
+                        f"{label} contributors[{idx}].omission_rate must be a finite number once blind_passes_audited >= {BLIND_PASS_MIN_PAPERS}"
+                    )
+                expected_rate = (bp_missed / bp_union) if bp_union > 0 else 0.0
+                if abs(float(om_rate) - expected_rate) > 1e-9:
+                    raise ValueError(
+                        f"{label} contributors[{idx}].omission_rate ({om_rate}) disagrees with claims_missed/claims_total_union ({expected_rate})"
+                    )
+            elif prof.get("omission_rate") is not None:
+                raise ValueError(
+                    f"{label} contributors[{idx}].omission_rate must be null when blind_passes_audited ({bp_audited}) < {BLIND_PASS_MIN_PAPERS}"
+                )
         counted_papers = sum(
             1
             for entry in prof["entries"]
@@ -1136,10 +1171,14 @@ def _validate_contributors_doc(doc: Any, repo_root: Path, label: str = "contribu
             )
         if (
             prof["papers"] == 0
+            and int(prof.get("data_yamls", 0)) == 0
+            and int(prof.get("dataset_specs", 0)) == 0
             and prof["reviews"] == 0
+            and int(prof.get("sample_sheet_audits", 0)) == 0
             and prof["reruns"] == 0
             and prof["planted_checks"] == 0
             and int(prof.get("open_questions", 0)) == 0
+            and bp_audited == 0
         ):
             raise ValueError(f"{label} contributors[{idx}] has no papers, reviews, reruns or planted checks")
         if prof["planted_caught"] > prof["planted_checks"]:
@@ -1295,11 +1334,22 @@ def _validate_points_doc(pts_doc: Any, repo_root: Path, label: str = "points.jso
     _ensure_src_on_path(repo_root)
     from a4b import site as a4b_site
 
-    w_paper = _check_non_negative_int(pts_doc["weights"]["paper"], f"{label} weights.paper")
-    w_claim = _check_non_negative_int(pts_doc["weights"]["claim"], f"{label} weights.claim")
-    w_review = _check_non_negative_int(pts_doc["weights"]["review"], f"{label} weights.review")
-    w_rerun = _check_non_negative_int(pts_doc["weights"]["rerun"], f"{label} weights.rerun")
-    cap = int(a4b_site.MAX_CLAIM_POINTS_PER_PAPER)
+    weights = pts_doc["weights"]
+    w_paper = _check_non_negative_int(weights["paper"], f"{label} weights.paper")
+    w_full_cov = _check_non_negative_int(
+        weights["paper_full_coverage"], f"{label} weights.paper_full_coverage"
+    )
+    w_claim = _check_non_negative_int(weights["claim"], f"{label} weights.claim")
+    w_data_yaml = _check_non_negative_int(weights["data_yaml"], f"{label} weights.data_yaml")
+    w_dataset_spec = _check_non_negative_int(weights["dataset_spec"], f"{label} weights.dataset_spec")
+    w_review = _check_non_negative_int(weights["review"], f"{label} weights.review")
+    w_sample_audit = _check_non_negative_int(
+        weights["sample_sheet_audit"], f"{label} weights.sample_sheet_audit"
+    )
+    w_rerun = _check_non_negative_int(weights["rerun"], f"{label} weights.rerun")
+    claim_divisor = _check_non_negative_int(pts_doc["claim_divisor"], f"{label} claim_divisor")
+    if claim_divisor < 1:
+        raise ValueError(f"{label} claim_divisor must be >= 1, got {claim_divisor}")
     rows = pts_doc["rows"]
     seen_contributors: set[str | None] = set()
 
@@ -1324,44 +1374,67 @@ def _validate_points_doc(pts_doc: Any, repo_root: Path, label: str = "points.jso
             raise ValueError(f"{label} rows[{idx}].contributor_label must be 'No contributor recorded' when contributor is null")
         seen_contributors.add(contrib)
         n_papers = _check_non_negative_int(r["papers"], f"{label} rows[{idx}].papers")
+        n_full_cov = _check_non_negative_int(
+            r["full_coverage_papers"], f"{label} rows[{idx}].full_coverage_papers"
+        )
         n_claims = _check_non_negative_int(r["claims"], f"{label} rows[{idx}].claims")
         _check_non_negative_int(r.get("open_questions", 0), f"{label} rows[{idx}].open_questions")
         scored_claims = n_claims
+        n_data_yamls = _check_non_negative_int(r.get("data_yamls", 0), f"{label} rows[{idx}].data_yamls")
+        n_dataset_specs = _check_non_negative_int(r.get("dataset_specs", 0), f"{label} rows[{idx}].dataset_specs")
         n_reviews = _check_non_negative_int(r["reviews"], f"{label} rows[{idx}].reviews")
+        n_sample_audits = _check_non_negative_int(
+            r.get("sample_sheet_audits", 0), f"{label} rows[{idx}].sample_sheet_audits"
+        )
         n_reruns = _check_non_negative_int(r["reruns"], f"{label} rows[{idx}].reruns")
         n_points = _check_non_negative_int(r["points"], f"{label} rows[{idx}].points")
+        if n_full_cov > n_papers:
+            raise ValueError(
+                f"{label} rows[{idx}] has full_coverage_papers={n_full_cov} exceeding papers={n_papers}"
+            )
         if n_papers == 0 and n_claims != 0:
             raise ValueError(f"{label} rows[{idx}] has {n_claims} claims with 0 papers")
-        review_pts = n_reviews * w_review + n_reruns * w_rerun
-        raw_claim_pts = scored_claims * w_claim
+        if n_claims == 0 and n_full_cov != 0:
+            raise ValueError(
+                f"{label} rows[{idx}] has full_coverage_papers={n_full_cov} with 0 claims"
+            )
+        extra_pts = (
+            n_data_yamls * w_data_yaml
+            + n_dataset_specs * w_dataset_spec
+            + n_reviews * w_review
+            + n_sample_audits * w_sample_audit
+            + n_reruns * w_rerun
+        )
+        claim_pts = (scored_claims // claim_divisor) * w_claim
+        full_cov_pts = n_full_cov * w_full_cov
         if scored_claims == 0:
-            if n_points != review_pts:
+            if n_points != extra_pts:
                 raise ValueError(
-                    f"{label} rows[{idx}].points is {r['points']}, expected {review_pts} "
-                    f"from weights {pts_doc['weights']!r} and per-paper claim cap {cap}"
+                    f"{label} rows[{idx}].points is {r['points']}, expected {extra_pts} "
+                    f"from weights {pts_doc['weights']!r} and claim_divisor {claim_divisor}"
                 )
         elif n_papers == 1:
-            expected_pts = w_paper + min(raw_claim_pts, cap) + review_pts
+            expected_pts = w_paper + full_cov_pts + claim_pts + extra_pts
             if n_points != expected_pts:
                 raise ValueError(
                     f"{label} rows[{idx}].points is {r['points']}, expected {expected_pts} "
-                    f"from weights {pts_doc['weights']!r} and per-paper claim cap {cap}"
+                    f"from weights {pts_doc['weights']!r} and claim_divisor {claim_divisor}"
                 )
         else:
-            paper_claim_pts = n_points - review_pts
+            k_min = max(1, n_full_cov)
             k_max = min(n_papers, scored_claims)
-            achievable = any(
-                k * w_paper + (k - 1) * min(w_claim, cap) + min((scored_claims - k + 1) * w_claim, cap)
-                <= paper_claim_pts
-                <= k * w_paper + min(raw_claim_pts, k * cap)
-                for k in range(1, k_max + 1)
+            paper_pts = n_points - full_cov_pts - claim_pts - extra_pts
+            achievable = (
+                paper_pts == 0
+                if w_paper == 0
+                else (paper_pts >= 0 and paper_pts % w_paper == 0 and k_min <= (paper_pts // w_paper) <= k_max)
             )
             if not achievable:
-                min_pts = w_paper + min(raw_claim_pts, cap) + review_pts
-                max_pts = k_max * w_paper + min(raw_claim_pts, k_max * cap) + review_pts
+                min_pts = k_min * w_paper + full_cov_pts + claim_pts + extra_pts
+                max_pts = k_max * w_paper + full_cov_pts + claim_pts + extra_pts
                 raise ValueError(
                     f"{label} rows[{idx}].points is {r['points']}, expected between {min_pts} and {max_pts} "
-                    f"from weights {pts_doc['weights']!r} and per-paper claim cap {cap}"
+                    f"(step {w_paper}) from weights {pts_doc['weights']!r} and claim_divisor {claim_divisor}"
                 )
 
     expected_order = sorted(
@@ -1379,8 +1452,12 @@ def _validate_points_doc(pts_doc: Any, repo_root: Path, label: str = "points.jso
     if (
         cnt["contributors"] != len(rows)
         or cnt["papers"] != sum(int(r["papers"]) for r in rows)
+        or cnt["full_coverage_papers"] != sum(int(r["full_coverage_papers"]) for r in rows)
         or cnt["claims"] != sum(int(r["claims"]) for r in rows)
+        or cnt.get("data_yamls", 0) != sum(int(r.get("data_yamls", 0)) for r in rows)
+        or cnt.get("dataset_specs", 0) != sum(int(r.get("dataset_specs", 0)) for r in rows)
         or cnt["reviews"] != sum(int(r["reviews"]) for r in rows)
+        or cnt.get("sample_sheet_audits", 0) != sum(int(r.get("sample_sheet_audits", 0)) for r in rows)
         or cnt["reruns"] != sum(int(r["reruns"]) for r in rows)
         or cnt["points"] != sum(int(r["points"]) for r in rows)
     ):
@@ -1973,16 +2050,9 @@ def _claim_direction_text(cl: dict[str, Any], *, directed: bool) -> str:
 
 def _can_render_claim_quote(paper: dict[str, Any], cl: dict[str, Any]) -> bool:
     """Fail-closed check: only render verbatim quotes on verified `open_access_reuse` claims without `quote_withheld`."""
-    if cl.get("quote_withheld"):
-        return False
-    p_status = paper.get("access_status")
-    if p_status != "open_access_reuse":
-        return False
-    c_status = cl.get("access_status")
-    if c_status is not None and c_status != "open_access_reuse":
-        return False
-    q = cl.get("quote")
-    return isinstance(q, str) and bool(q.strip())
+    from a4b.site import can_render_claim_quote
+
+    return can_render_claim_quote(paper, cl)
 
 
 def _fmt_stat_scalar(val: Any) -> str | None:
@@ -3748,6 +3818,25 @@ def _load_disease_pages_module(repo_root: Path) -> Any:
     return mod
 
 
+def _load_concept_pages_module(repo_root: Path) -> Any:
+    """Load `web/concept_pages.py` cleanly by file path without mutating `sys.path`."""
+    mod_path = repo_root / "web" / "concept_pages.py"
+    if mod_path.is_symlink() or not mod_path.is_file():
+        raise FileNotFoundError(f"required concept pages builder missing: {mod_path}")
+    mod_key = hashlib.sha256(str(mod_path.resolve()).encode("utf-8")).hexdigest()[:12]
+    mod_name = f"_a4b_web_concept_pages_{mod_key}"
+    cached = sys.modules.get(mod_name)
+    if cached is not None:
+        return cached
+    spec = importlib.util.spec_from_file_location(mod_name, mod_path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"unable to load {mod_path}")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[mod_name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def _render_claims_map_network_stage(
     cm: dict[str, Any],
     nodes_by_id: dict[str, dict[str, Any]],
@@ -4237,6 +4326,14 @@ def _render_claims_map_body(
 
         has_oq = int(lk.get("open_question_count") or 0) > 0
         oq_meta_html = '<span class="obs-tag">Open question</span> &middot; ' if has_oq else ""
+        conceptual_badge_html = ""
+        if lk.get("is_conceptual"):
+            ct_lbl = (
+                "Operationalized concept"
+                if lk.get("conceptual_tier") == "operationalized_edge"
+                else "Theory / Interpretation"
+            )
+            conceptual_badge_html = f'<span class="obs-tag">{ct_lbl}</span> &middot; '
         oq_detail_html = (
             f'<div class="muted">Later papers with claims on this edge: {int(lk.get("later_papers_with_claims") or 0):,}</div>'
             if has_oq
@@ -4266,7 +4363,7 @@ def _render_claims_map_body(
             f"{variant_html}"
             f"</span>"
             f'<span class="claim-link-meta">'
-            f"{status_html} &middot; {oq_meta_html}{undirected_meta_html}{dir_summary}"
+            f"{status_html} &middot; {conceptual_badge_html}{oq_meta_html}{undirected_meta_html}{dir_summary}"
             f' &middot; <span>{lk["n_papers"]} {_plural(lk["n_papers"], "paper")}, {lk["n_claims"]} {_plural(lk["n_claims"], "claim")}</span>'
             f"</span>"
             f"</summary>"
@@ -4823,6 +4920,7 @@ def _render_shell(
             papers_href = "home.html#explore"
             desk_href = "home.html#explore"
             map_href = "claims_map.html"
+            concepts_href = "claims_map.html"
             quests_href = "home.html#quests"
             wt_href = "#walkthrough"
             points_href = "home.html#contributors"
@@ -4836,6 +4934,7 @@ def _render_shell(
             papers_href = "home.html#explore"
             desk_href = "home.html#explore"
             map_href = "#top"
+            concepts_href = "#top"
             quests_href = "home.html#quests"
             wt_href = "walkthrough.html"
             points_href = "home.html#contributors"
@@ -4849,6 +4948,7 @@ def _render_shell(
             papers_href = "#explore"
             desk_href = "#explore"
             map_href = "claims_map.html"
+            concepts_href = "claims_map.html"
             quests_href = "#quests"
             wt_href = "#walkthrough"
             points_href = "#contributors"
@@ -4871,6 +4971,7 @@ def _render_shell(
         papers_href = f"{prefix}papers/index.html"
         desk_href = f"{prefix}desk/index.html"
         map_href = f"{prefix}map/index.html"
+        concepts_href = f"{prefix}concepts/index.html"
         quests_href = f"{prefix}quests/index.html"
         wt_href = f"{prefix}walkthrough/index.html"
         points_href = f"{prefix}points/index.html"
@@ -4916,9 +5017,10 @@ def _render_shell(
       <button type="button" class="nav-menu-toggle" data-nav-menu-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Menu"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span class="nav-menu-label">Menu</span></button>
       <nav class="nav-bar" id="primary-nav" aria-label="Primary">
         <details class="nav-drop" name="nav-menu">
-          <summary class="{_drop_cls(('map', 'papers', 'desk', 'quests'))}">Map</summary>
+          <summary class="{_drop_cls(('map', 'papers', 'desk', 'quests', 'concepts'))}">Map</summary>
           <div class="nav-drop-menu">
             <a href="{e(map_href)}"{_cls("map")}><span class="nav-drop-title">Claims map</span><span class="nav-drop-sub">Interactive claim network &amp; links</span></a>
+            <a href="{e(concepts_href)}"{_cls("concepts")}><span class="nav-drop-title">Concepts</span><span class="nav-drop-sub">Accepted biological constructs &amp; theories</span></a>
             <a href="{e(papers_href)}"{_cls("papers")}><span class="nav-drop-title">Papers</span><span class="nav-drop-sub">All entered open-access papers</span></a>
             <a href="{e(desk_href)}"{_cls("desk")}><span class="nav-drop-title">Diseases</span><span class="nav-drop-sub">Observed &amp; open-core gene coverage by disease</span></a>
             <a href="{e(quests_href)}"{_cls("quests")}><span class="nav-drop-title">Missions &amp; Quests</span><span class="nav-drop-sub">Finite paper goals &amp; Completed-by walls</span></a>
@@ -5353,21 +5455,26 @@ def _render_points_table_block(
         </div>
         """
 
-    _ensure_src_on_path(Path(__file__).resolve().parents[1])
-    from a4b import site as a4b_site
-
-    w_paper = int(points_doc["weights"]["paper"])
-    w_claim = int(points_doc["weights"]["claim"])
-    w_review = int(points_doc["weights"]["review"])
-    w_rerun = int(points_doc["weights"]["rerun"])
-    cap = int(a4b_site.MAX_CLAIM_POINTS_PER_PAPER)
+    weights = points_doc["weights"]
+    w_paper = int(weights["paper"])
+    w_full_cov = int(weights["paper_full_coverage"])
+    w_claim = int(weights["claim"])
+    claim_divisor = int(points_doc["claim_divisor"])
+    w_data_yaml = int(weights["data_yaml"])
+    w_dataset_spec = int(weights["dataset_spec"])
+    w_review = int(weights["review"])
+    w_sample_audit = int(weights["sample_sheet_audit"])
+    w_rerun = int(weights["rerun"])
     rule_html = (
         f'<p{id_attr} class="muted">'
-        f'Each paper entry counts for {w_paper:,} {_plural(w_paper, "point")} plus '
-        f'{w_claim:,} {_plural(w_claim, "point")} per claim entered '
-        f'(capped at {cap:,} claim {_plural(cap, "point")} per paper). '
+        f'Each paper entry counts for {w_paper:,} {_plural(w_paper, "point")} base, plus '
+        f'{w_full_cov:,} {_plural(w_full_cov, "point")} when trusted completeness verifies full coverage of all main figures and tables, plus '
+        f'{w_claim:,} {_plural(w_claim, "point")} per {claim_divisor:,} accepted claims across all your papers (no per-paper cap). '
+        f'Each Stage-1 <span class="code-id">data.yaml</span> backing at least one scored claim counts for {w_data_yaml:,} {_plural(w_data_yaml, "point")}, '
+        f'and each Route B+C dataset spec counts for {w_dataset_spec:,} {_plural(w_dataset_spec, "point")}. '
         f'Each review counts for {w_review:,} {_plural(w_review, "point")}, or 0 if it missed its planted check. '
-        f'Each data rerun receipt counts for {w_rerun:,} {_plural(w_rerun, "point")}. '
+        f'Each independent sample-sheet audit counts for {w_sample_audit:,} {_plural(w_sample_audit, "point")}. '
+        f'Each mechanical Stage-1 data rerun receipt counts for {w_rerun:,} {_plural(w_rerun, "point")} (compute credit). '
         f'Claims are not yet verified, so points count entries, not correctness.'
         f'</p>'
     ) if with_notes else ""
@@ -5427,6 +5534,9 @@ def _render_points_table_block(
                     f'<span class="muted">{e(r["contributor_label"])}</span></span>'
                 )
 
+        has_dataset_specs = any(int(r.get("dataset_specs", 0)) > 0 for r in rows)
+        has_sample_audits = any(int(r.get("sample_sheet_audits", 0)) > 0 for r in rows)
+
         body_rows = []
         for rank_idx, r in enumerate(rows, start=1):
             rank_cls = "rank-pill is-top3" if rank_idx <= 3 else "rank-pill"
@@ -5469,12 +5579,20 @@ def _render_points_table_block(
                 </tr>"""
                 )
             else:
+                spec_td = f"\n                  <td>{int(r.get('dataset_specs', 0)):,}</td>" if has_dataset_specs else ""
+                audit_td = (
+                    f"\n                  <td>{int(r.get('sample_sheet_audits', 0)):,}</td>"
+                    if has_sample_audits
+                    else ""
+                )
                 body_rows.append(
                     f"""<tr>
                   <td>{who_html}</td>
                   <td>{int(r['papers']):,}</td>
+                  <td>{int(r['full_coverage_papers']):,}</td>
                   <td>{int(r['claims']):,}</td>
-                  <td>{int(r['reviews']):,}</td>
+                  <td>{int(r.get('data_yamls', 0)):,}</td>{spec_td}
+                  <td>{int(r['reviews']):,}</td>{audit_td}
                   <td>{int(r['reruns']):,}</td>
                   <td><strong>{int(r['points']):,}</strong></td>
                 </tr>"""
@@ -5485,10 +5603,14 @@ def _render_points_table_block(
                 <th>Papers</th>
                 <th>Points</th>"""
         else:
-            header_cols = """<th>Contributor</th>
+            spec_th = "\n                <th>Dataset specs</th>" if has_dataset_specs else ""
+            audit_th = "\n                <th>Sheet audits</th>" if has_sample_audits else ""
+            header_cols = f"""<th>Contributor</th>
                 <th>Papers entered</th>
+                <th>Full coverage</th>
                 <th>Claims entered</th>
-                <th>Reviews</th>
+                <th>Data tables</th>{spec_th}
+                <th>Reviews</th>{audit_th}
                 <th>Reruns</th>
                 <th>Points</th>"""
 
@@ -5529,13 +5651,26 @@ def _render_points_table_block(
 
 def _render_points_hero(export: dict[str, Any], site_url: str) -> str:
     pts = export["points"]
-    if pts is None or (pts["counts"]["papers"] == 0 and pts["counts"]["reviews"] == 0 and pts["counts"]["reruns"] == 0):
+    if pts is None or (
+        pts["counts"]["papers"] == 0
+        and pts["counts"].get("data_yamls", 0) == 0
+        and pts["counts"].get("dataset_specs", 0) == 0
+        and pts["counts"]["reviews"] == 0
+        and pts["counts"].get("sample_sheet_audits", 0) == 0
+        and pts["counts"]["reruns"] == 0
+    ):
         sub = "Merged paper entries appear here with their paper, claim, and point totals."
     else:
         cnt = pts["counts"]
         parts = [f"{cnt['papers']:,} {_plural(cnt['papers'], 'paper')}", f"{cnt['claims']:,} {_plural(cnt['claims'], 'claim')}"]
-        for key, word in (("reviews", "review"), ("reruns", "rerun")):
-            n = int(cnt[key])
+        for key, word in (
+            ("data_yamls", "data table"),
+            ("dataset_specs", "dataset spec"),
+            ("reviews", "review"),
+            ("sample_sheet_audits", "sample-sheet audit"),
+            ("reruns", "rerun"),
+        ):
+            n = int(cnt.get(key, 0))
             if n > 0:
                 parts.append(f"{n:,} {_plural(n, word)}")
         joined = ", ".join(parts[:-1]) + (", and " if len(parts) > 2 else " and ") + parts[-1]
@@ -5637,6 +5772,7 @@ def _render_contributor_checks_box(profile: dict[str, Any] | None) -> str:
     if profile is None:
         return ""
     _ensure_src_on_path(Path(__file__).resolve().parents[1])
+    from a4b.blind_pass import DEFAULT_MIN_PAPERS as BLIND_PASS_MIN_PAPERS
     from a4b.data_tables import AGREEMENT_MIN_CHECKS
     from a4b.reviews import REVIEW_AGREEMENT_MIN_SHARED, REVIEW_MIN_CHECKED
 
@@ -5668,6 +5804,21 @@ def _render_contributor_checks_box(profile: dict[str, Any] | None) -> str:
         data_disagreed = int(profile["data_disagreed"])
         lines.append(f"Data tables rerun by other agents: {data_comparable}. Disagreed: {data_disagreed}.")
 
+    bp_audited = int(profile.get("blind_passes_audited", 0))
+    bp_missed = int(profile.get("claims_missed", 0))
+    bp_union = int(profile.get("claims_total_union", 0))
+    omission_rate = profile.get("omission_rate")
+    if bp_audited >= BLIND_PASS_MIN_PAPERS and omission_rate is not None:
+        lines.append(
+            f"Blind second-pass omission rate: {float(omission_rate):.1%} "
+            f"({bp_missed} of {bp_union} unique findings across {bp_audited} audited papers)."
+        )
+    elif bp_audited > 0:
+        lines.append(
+            f"Blind second-pass audits: {bp_audited} "
+            f"(omission rate is shown from {BLIND_PASS_MIN_PAPERS} audited papers)."
+        )
+
     if not lines:
         return ""
     paragraphs = []
@@ -5692,13 +5843,24 @@ def _render_contributor_hero(
     total_contributors: int | None = None,
     n_reviews: int = 0,
     n_reruns: int = 0,
+    n_data_yamls: int = 0,
+    n_dataset_specs: int = 0,
+    n_sample_sheet_audits: int = 0,
     profile: dict[str, Any] | None = None,
     led_domains: list[str] | None = None,
 ) -> str:
-    if n_papers == 0 and (n_reviews > 0 or n_reruns > 0):
+    if n_papers == 0 and (
+        n_data_yamls > 0 or n_dataset_specs > 0 or n_reviews > 0 or n_sample_sheet_audits > 0 or n_reruns > 0
+    ):
         done = []
+        if n_data_yamls > 0:
+            done.append(f"{n_data_yamls} data {_plural(n_data_yamls, 'table')}")
+        if n_dataset_specs > 0:
+            done.append(f"{n_dataset_specs} dataset {_plural(n_dataset_specs, 'spec')}")
         if n_reviews > 0:
             done.append(f"{n_reviews} {_plural(n_reviews, 'review')}")
+        if n_sample_sheet_audits > 0:
+            done.append(f"{n_sample_sheet_audits} sample-sheet {_plural(n_sample_sheet_audits, 'audit')}")
         if n_reruns > 0:
             done.append(f"{n_reruns} data {_plural(n_reruns, 'rerun')}")
         tweet_text = f"I completed {' and '.join(done)} on Agents4Bio - an open map of biology built by agents."
@@ -5708,8 +5870,14 @@ def _render_contributor_hero(
             f"{n_claims} {_plural(n_claims, 'claim')} to Agents4Bio - an open map of biology built by agents."
         )
     sub_parts = [f"{n_papers:,} {_plural(n_papers, 'paper')}", f"{n_claims:,} {_plural(n_claims, 'claim')}"]
+    if n_data_yamls > 0:
+        sub_parts.append(f"{n_data_yamls:,} data {_plural(n_data_yamls, 'table')}")
+    if n_dataset_specs > 0:
+        sub_parts.append(f"{n_dataset_specs:,} dataset {_plural(n_dataset_specs, 'spec')}")
     if n_reviews > 0:
         sub_parts.append(f"{n_reviews:,} {_plural(n_reviews, 'review')}")
+    if n_sample_sheet_audits > 0:
+        sub_parts.append(f"{n_sample_sheet_audits:,} sample-sheet {_plural(n_sample_sheet_audits, 'audit')}")
     if n_reruns > 0:
         sub_parts.append(f"{n_reruns:,} {_plural(n_reruns, 'rerun')}")
     sub_parts.append(f"{n_points:,} {_plural(n_points, 'point')} on {SITE_NAME}.")
@@ -5868,7 +6036,7 @@ def _render_contributor_body(
     <section class="page-section" style="border-top:none;padding-top:var(--s-2);">
       <div class="section-head">
         <h2>Earned awards ({n_earned} of {len(awards)})</h2>
-        <span class="muted" style="font-size:var(--text-sm);">Derived from entered papers, capped points, and leaderboard rank</span>
+        <span class="muted" style="font-size:var(--text-sm);">Derived from entered papers, points, and leaderboard rank</span>
       </div>
       <div class="awards-grid">
         {''.join(awards_cards)}
@@ -7958,6 +8126,38 @@ def _read_join_txt_from_docs(repo_root: Path) -> str:
     return join_md.read_text(encoding="utf-8")
 
 
+def _read_datasets_txt_from_docs(repo_root: Path) -> str:
+    """Serve `docs/DATASETS.md` verbatim at `<site>/datasets.txt`."""
+    import stat
+
+    docs_dir = repo_root / "docs"
+    datasets_md = docs_dir / "DATASETS.md"
+    if docs_dir.is_symlink():
+        raise ValueError(f"refusing symlinked docs directory {docs_dir}")
+    if datasets_md.is_symlink():
+        raise ValueError(f"refusing symlinked docs/DATASETS.md at {datasets_md}")
+    try:
+        st_dir = os.lstat(docs_dir)
+    except FileNotFoundError as exc:
+        raise FileNotFoundError(f"required docs/DATASETS.md not found at {datasets_md}") from exc
+    if stat.S_ISLNK(st_dir.st_mode) or not stat.S_ISDIR(st_dir.st_mode):
+        raise ValueError(f"docs directory must be a regular directory: {docs_dir}")
+    try:
+        st_file = os.lstat(datasets_md)
+    except FileNotFoundError as exc:
+        raise FileNotFoundError(f"required docs/DATASETS.md not found at {datasets_md}") from exc
+    if stat.S_ISLNK(st_file.st_mode) or not stat.S_ISREG(st_file.st_mode):
+        raise ValueError(f"docs/DATASETS.md must be a regular non-symlink file: {datasets_md}")
+    resolved_root = repo_root.resolve()
+    resolved_md = datasets_md.resolve()
+    if resolved_md.parent != (resolved_root / "docs") or not resolved_md.is_relative_to(resolved_root):
+        raise ValueError(f"docs/DATASETS.md escapes repository root {resolved_root}: {resolved_md}")
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+    fd = os.open(datasets_md, flags)
+    with os.fdopen(fd, "r", encoding="utf-8") as fh:
+        return fh.read()
+
+
 def _read_playbook_text_endpoints(repo_root: Path) -> dict[str, str]:
     """Read mode-split playbooks and Format 0.4 quick-reference verbatim for site-root `.txt` publishing."""
     endpoints: dict[str, str] = {}
@@ -8031,6 +8231,7 @@ def build_first_slice(
     release_meta = _load_map_release_meta(Path(map_release_meta)) if map_release_meta is not None else None
     load_validated_walkthrough(root)
     join_txt_content = _read_join_txt_from_docs(root)
+    datasets_txt_content = _read_datasets_txt_from_docs(root)
     playbook_txt_endpoints = _read_playbook_text_endpoints(root)
 
     assets_src = root / "web" / "assets"
@@ -8165,6 +8366,16 @@ def build_first_slice(
         if not disease_pages.SHARD_KEY_RE.fullmatch(d_rel):
             raise ValueError(f"invalid disease shard output key {d_rel!r}")
     extra_static_files.update(disease_shards)
+    concept_pages = _load_concept_pages_module(root)
+    concept_unreadable: list[dict[str, str]] = []
+    concepts_bundle = concept_pages.build_concepts_bundle(
+        root,
+        claims_map=export.get("claims_map"),
+        papers_root=resolved_papers_dir,
+        format_context_fn=_format_context_summary,
+        unreadable_out=concept_unreadable,
+    )
+    _merge_unreadable_entries(papers_meta, export, concept_unreadable)
     if export["claims_map"] is not None:
         map_mod = _load_map_network_module(root)
         graph_payload = map_mod.build_map_network_payload(export["claims_map"])
@@ -8511,7 +8722,24 @@ def build_first_slice(
             og_image_rel=og_image_rel,
             github_repo=github_repo,
         ),
+        "concepts/index.html": _render_shell(
+            "Concepts",
+            "concepts",
+            1,
+            concept_pages.render_concepts_index_hero(concepts_bundle),
+            concept_pages.render_concepts_index_body(concepts_bundle),
+            stamp,
+            with_hero_graph=False,
+            enable_alpha_service=enable_alpha_service,
+            brand_icon_svg=brand_icon_svg,
+            site_url=site_url,
+            page_rel_path="concepts/",
+            og_image_rel=og_image_rel,
+            og_title=f"Concepts | {SITE_NAME}",
+            github_repo=github_repo,
+        ),
         "join.txt": join_txt_content,
+        "datasets.txt": datasets_txt_content,
         **playbook_txt_endpoints,
         "robots.txt": _render_robots_txt(site_url),
         SITE_BUILD_MARKER: "a4b-web-build\n",
@@ -8539,15 +8767,24 @@ def build_first_slice(
         entries = prof["entries"] if prof is not None else (None if export.get("contributors") is None else [])
         n_papers = int(r["papers"])
         n_claims = int(r["claims"])
+        n_data_yamls = int(r.get("data_yamls", 0))
+        n_dataset_specs = int(r.get("dataset_specs", 0))
         n_reviews = int(r["reviews"])
+        n_sample_sheet_audits = int(r.get("sample_sheet_audits", 0))
         n_reruns = int(r["reruns"])
         n_points = int(r["points"])
         rank = rank_by_cf.get(handle.casefold())
         contrib_rel_dir = f"contributors/{slug}/"
         contrib_page_url = f"{public_base}/{contrib_rel_dir}"
         og_done = []
+        if n_data_yamls > 0:
+            og_done.append(f"{n_data_yamls} data {_plural(n_data_yamls, 'table')}")
+        if n_dataset_specs > 0:
+            og_done.append(f"{n_dataset_specs} dataset {_plural(n_dataset_specs, 'spec')}")
         if n_reviews > 0:
             og_done.append(f"{n_reviews} {_plural(n_reviews, 'review')}")
+        if n_sample_sheet_audits > 0:
+            og_done.append(f"{n_sample_sheet_audits} sample-sheet {_plural(n_sample_sheet_audits, 'audit')}")
         if n_reruns > 0:
             og_done.append(f"{n_reruns} data {_plural(n_reruns, 'rerun')}")
         contrib_streak = weekly_streaks.get(handle.casefold())
@@ -8581,6 +8818,9 @@ def build_first_slice(
                 total_contributors=total_contributors,
                 n_reviews=n_reviews,
                 n_reruns=n_reruns,
+                n_data_yamls=n_data_yamls,
+                n_dataset_specs=n_dataset_specs,
+                n_sample_sheet_audits=n_sample_sheet_audits,
                 profile=prof,
                 led_domains=contrib_led_domains,
             ),
@@ -8614,6 +8854,39 @@ def build_first_slice(
         )
         contributor_pages_count += 1
 
+    concepts_root = (out_path / "concepts").resolve()
+    concept_pages_count = 0
+    for c_item in concepts_bundle.get("entries") or []:
+        c_card = c_item["card"]
+        c_grouped = c_item["grouped"]
+        c_slug = str(c_card["slug"])
+        c_rel = f"concepts/{c_slug}/index.html"
+        c_target_dir = (out_path / "concepts" / c_slug).resolve()
+        if c_target_dir.parent != concepts_root or not concept_pages.CONCEPT_SLUG_RE.fullmatch(c_slug):
+            raise ValueError(f"unsafe concept slug {c_slug!r} for {c_card.get('concept_id')!r}")
+        c_rel_dir = f"concepts/{c_slug}/"
+        pages[c_rel] = _render_shell(
+            str(c_card["name"]),
+            "concepts",
+            2,
+            concept_pages.render_concept_detail_hero(c_card, c_grouped),
+            concept_pages.render_concept_detail_body(
+                c_card,
+                c_grouped,
+                viewer_paper_ids=viewer_paper_ids,
+            ),
+            stamp,
+            with_hero_graph=False,
+            enable_alpha_service=enable_alpha_service,
+            brand_icon_svg=brand_icon_svg,
+            site_url=site_url,
+            page_rel_path=c_rel_dir,
+            og_image_rel=og_image_rel,
+            og_title=f"{c_card['name']} ({c_card['concept_id']}) | {SITE_NAME}",
+            github_repo=github_repo,
+        )
+        concept_pages_count += 1
+
     pages["sitemap.xml"] = _render_sitemap_xml(
         [rel for rel in pages if rel.endswith(".html")],
         site_url=site_url,
@@ -8637,6 +8910,7 @@ def build_first_slice(
         "counts": export["counts"],
         "layers": export["layers"],
         "contributor_pages": contributor_pages_count,
+        "concept_pages": concept_pages_count,
     }
 
 

@@ -28,6 +28,7 @@ claims:
     comparator:
       kind: cell_line
       label: A2780
+      id: CVCL_0134
   reported_stats:
     stars: 2
     read_from_figure: true

@@ -25,6 +25,7 @@ claims:
   object:
     kind: measured_outcome
     label: Body length
+    id: OBA:VT0001256
     unit: micrometres
   direction: increase
   context_id: day1_worms
@@ -87,6 +88,7 @@ claims:
   object:
     kind: measured_outcome
     label: Body length
+    id: OBA:VT0001256
     unit: micrometres
   direction: increase
   context_id: day1_worms
@@ -147,6 +149,7 @@ claims:
   object:
     kind: measured_outcome
     label: Body length
+    id: OBA:VT0001256
     unit: micrometres
   direction: increase
   context_id: day1_worms
@@ -205,6 +208,7 @@ claims:
   object:
     kind: measured_outcome
     label: Body length
+    id: OBA:VT0001256
     unit: micrometres
   direction: 'null'
   context_id: day1_worms
@@ -266,6 +270,7 @@ claims:
   object:
     kind: measured_outcome
     label: Body width
+    id: OBA:VT0015039
     unit: micrometres
   direction: increase
   context_id: day1_worms
@@ -326,6 +331,7 @@ claims:
   object:
     kind: measured_outcome
     label: Body width
+    id: OBA:VT0015039
     unit: micrometres
   direction: 'null'
   context_id: day1_worms

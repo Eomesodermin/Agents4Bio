@@ -1,0 +1,871 @@
+schema_version: '0.4'
+paper_id: PMC13781434
+claims:
+- claim_id: PMC13781434.c01
+  subject:
+    kind: measured_outcome
+    label: NK-cell fraction among immune cells
+  predicate: differs_between
+  object:
+    kind: disease
+    label: lung adenocarcinoma
+    id: MONDO:0005061
+  direction: decrease
+  context_id: ctx_luad_sc_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: matched uninvolved lung tissue
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781434.e01
+  reported_stats:
+    p_value: 0.002927
+  magnitude: mean tumour-minus-normal difference -0.1326
+  notes: Paired patient-level comparison in GSE131907; NK abundance fell in all 10 matched patients.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: NK abundance decreased in all 10 patients, with a mean tumor-minus-normal difference of −0.1326 (10 negative, 0 positive; exact P = 0.002927; Figure 1).
+- claim_id: PMC13781434.c02
+  subject:
+    kind: measured_outcome
+    label: CD16-positive terminal NK-cell fraction within the NK compartment
+  predicate: differs_between
+  object:
+    kind: disease
+    label: lung adenocarcinoma
+    id: MONDO:0005061
+  direction: decrease
+  context_id: ctx_luad_sc_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: matched uninvolved lung tissue
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781434.e01
+  reported_stats:
+    p_value: 0.002927
+  magnitude: mean difference -0.2273
+  notes: Decreased in all 10 matched pairs of the discovery cohort.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: The CD16-positive terminal fraction decreased in all 10 matched pairs (mean difference, −0.2273; P = 0.002927), whereas the CD16-negative tissue-adapted fraction increased in all 10 (mean difference, +0.1121; P = 0.002927).
+- claim_id: PMC13781434.c03
+  subject:
+    kind: measured_outcome
+    label: CD16-negative tissue-adapted NK-cell fraction within the NK compartment
+  predicate: differs_between
+  object:
+    kind: disease
+    label: lung adenocarcinoma
+    id: MONDO:0005061
+  direction: increase
+  context_id: ctx_luad_sc_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: matched uninvolved lung tissue
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781434.e01
+  reported_stats:
+    p_value: 0.002927
+  magnitude: mean difference +0.1121
+  notes: The authors stress that this fraction is conditional on residual NK cells, so it marks relative enrichment rather than an absolute rise in CD16-negative NK-cell numbers.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1C
+    quote: The CD16-positive terminal fraction decreased in all 10 matched pairs (mean difference, −0.2273; P = 0.002927), whereas the CD16-negative tissue-adapted fraction increased in all 10 (mean difference, +0.1121; P = 0.002927).
+- claim_id: PMC13781434.c04
+  subject:
+    kind: measured_outcome
+    label: strictly defined NK-cell fraction among immune cells
+  predicate: differs_between
+  object:
+    kind: disease
+    label: lung adenocarcinoma
+    id: MONDO:0005061
+  direction: decrease
+  context_id: ctx_luad_sc_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: matched background lung tissue
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781434.e02
+  reported_stats:
+    p_value: 0.002197
+  magnitude: mean difference -0.1231
+  notes: Independent replication cohort; decreased in 10 of 12 patients, increased in one, unchanged in one.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1D
+    quote: Strict NK abundance decreased in 10 patients, increased in one, and was unchanged in one (mean difference, −0.1231; P = 0.002197); under the relaxed definition, NK abundance decreased in 11 of 12 patients (−0.1370; P = 0.002197).
+- claim_id: PMC13781434.c05
+  subject:
+    kind: measured_outcome
+    label: CD16-positive terminal NK-cell fraction within the NK compartment
+  predicate: differs_between
+  object:
+    kind: disease
+    label: lung adenocarcinoma
+    id: MONDO:0005061
+  direction: decrease
+  context_id: ctx_luad_sc_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: matched background lung tissue
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781434.e02
+  reported_stats:
+    p_value: 0.001464
+  magnitude: mean difference -0.2192
+  notes: Decreased in all 11 state-evaluable patients of the replication cohort.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1E
+    quote: Among 11 patients with sufficient state-resolved NK cells in both tissues, the CD16-positive terminal fraction decreased in all 11 (−0.2192; P = 0.001464), whereas the CD16-negative tissue-adapted fraction increased in all 11 (+0.2078; P = 0.001464).
+- claim_id: PMC13781434.c06
+  subject:
+    kind: measured_outcome
+    label: CD16-negative tissue-adapted NK-cell fraction within the NK compartment
+  predicate: differs_between
+  object:
+    kind: disease
+    label: lung adenocarcinoma
+    id: MONDO:0005061
+  direction: increase
+  context_id: ctx_luad_sc_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: matched background lung tissue
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781434.e02
+  reported_stats:
+    p_value: 0.001464
+  magnitude: mean difference +0.2078
+  notes: Increased in all 11 state-evaluable patients; relative enrichment within the NK compartment.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1F
+    quote: Among 11 patients with sufficient state-resolved NK cells in both tissues, the CD16-positive terminal fraction decreased in all 11 (−0.2192; P = 0.001464), whereas the CD16-negative tissue-adapted fraction increased in all 11 (+0.2078; P = 0.001464).
+- claim_id: PMC13781434.c07
+  subject:
+    kind: rna
+    label: XCL1
+    id: ENSG00000143184
+  predicate: differs_between
+  object:
+    kind: disease
+    label: lung adenocarcinoma
+    id: MONDO:0005061
+  direction: increase
+  context_id: ctx_luad_sc_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: matched uninvolved lung tissue
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781434.e03
+  reported_stats:
+    p_adjust: 0.00385
+  magnitude: log2 fold change +1.357
+  notes: Paired NK pseudobulk DESeq2 analysis of the discovery cohort.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: XCL1 (log2 fold change [LFC] +1.357; FDR = 0.00385) and KLRC1 (+1.162; FDR = 4.76 × 10^-5) were upregulated in tumor NK cells, whereas PRF1 (−0.544; FDR = 0.000532) and FGFBP2 (−0.725; FDR = 0.0267) were downregulated.
+- claim_id: PMC13781434.c08
+  subject:
+    kind: rna
+    label: KLRC1
+    id: ENSG00000134545
+  predicate: differs_between
+  object:
+    kind: disease
+    label: lung adenocarcinoma
+    id: MONDO:0005061
+  direction: increase
+  context_id: ctx_luad_sc_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: matched uninvolved lung tissue
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781434.e03
+  reported_stats:
+    p_adjust: 4.76e-05
+  magnitude: log2 fold change +1.162
+  notes: Discovery cohort NK pseudobulk; replicated at +1.17 in E-MTAB-13526.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: XCL1 (log2 fold change [LFC] +1.357; FDR = 0.00385) and KLRC1 (+1.162; FDR = 4.76 × 10^-5) were upregulated in tumor NK cells, whereas PRF1 (−0.544; FDR = 0.000532) and FGFBP2 (−0.725; FDR = 0.0267) were downregulated.
+- claim_id: PMC13781434.c09
+  subject:
+    kind: rna
+    label: PRF1
+    id: ENSG00000180644
+  predicate: differs_between
+  object:
+    kind: disease
+    label: lung adenocarcinoma
+    id: MONDO:0005061
+  direction: decrease
+  context_id: ctx_luad_sc_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: matched uninvolved lung tissue
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781434.e03
+  reported_stats:
+    p_adjust: 0.000532
+  magnitude: log2 fold change -0.544
+  notes: Discovery cohort NK pseudobulk; only a nominal decrease in the replication cohort.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: XCL1 (log2 fold change [LFC] +1.357; FDR = 0.00385) and KLRC1 (+1.162; FDR = 4.76 × 10^-5) were upregulated in tumor NK cells, whereas PRF1 (−0.544; FDR = 0.000532) and FGFBP2 (−0.725; FDR = 0.0267) were downregulated.
+- claim_id: PMC13781434.c10
+  subject:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  predicate: differs_between
+  object:
+    kind: disease
+    label: lung adenocarcinoma
+    id: MONDO:0005061
+  direction: decrease
+  context_id: ctx_luad_sc_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: matched background lung tissue
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781434.e03
+  magnitude: log2 fold change -0.28
+  notes: Replication cohort NK pseudobulk, listed among the 634 FDR-significant genes; no gene-level FDR is given in the text for NKG7.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: Independent pseudobulk analysis of E-MTAB-13526 identified 634 FDR-significant genes and reproduced higher expression of XCL1 (+2.21), XCL2, KLRC1 (+1.17), CXCR3, CD44, and LTB, together with lower expression of FGFBP2 (−0.75), FCGR3A (−0.46), and NKG7 (−0.28).
+- claim_id: PMC13781434.c11
+  subject:
+    kind: rna
+    label: FCGR3A
+    id: ENSG00000203747
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD16-negative tissue-adapted NK cells
+    description: reference-mapped CD16-negative tissue-adapted NK cells from NSCLC tumours in the GSE304741 multiome cohort
+  direction: decrease
+  context_id: ctx_nsclc_multiome_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: CD16-positive terminal NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781434.e04
+  notes: FCGR3A was among the genes lower along the tumour-associated and tissue-adapted axis across both tissue RNA cohorts and the multiome state contrast.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A,B
+    quote: The strongest four-layer concordance comprised higher XCL1, XCL2, KLRC1, CXCR3, CD44, ID3, and GZMK and lower FGFBP2, FCGR3A, and PRF1 along the tumor-associated/tissue-adapted axis (Figure 3).
+- claim_id: PMC13781434.c12
+  subject:
+    kind: rna
+    label: GZMK
+    id: ENSG00000113088
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD16-negative tissue-adapted NK cells
+    description: reference-mapped CD16-negative tissue-adapted NK cells from NSCLC tumours in the GSE304741 multiome cohort
+  direction: increase
+  context_id: ctx_nsclc_multiome_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: CD16-positive terminal NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781434.e04
+  notes: GZMK was among the genes higher along the tissue-adapted axis in the four-layer concordance set.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A,B
+    quote: The strongest four-layer concordance comprised higher XCL1, XCL2, KLRC1, CXCR3, CD44, ID3, and GZMK and lower FGFBP2, FCGR3A, and PRF1 along the tumor-associated/tissue-adapted axis (Figure 3).
+- claim_id: PMC13781434.c13
+  subject:
+    kind: measured_outcome
+    label: PRF1 promoter chromatin accessibility
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD16-negative tissue-adapted NK cells
+    description: CD16-negative tissue-adapted NK cells from the GSE304741 multiome cohort, compared within each patient
+  direction: decrease
+  context_id: ctx_nsclc_multiome_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: CD16-positive terminal NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781434.e05
+  notes: Lower in all 11 patients after BH correction across 19 prespecified promoters; the cohort has no matched normal lung, so this is a between-state and not a tumour-induced difference.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: PRF1 and GZMB showed lower accessibility in all 11 patients, with FGFBP2 and FCGR3A also significantly reduced.
+- claim_id: PMC13781434.c14
+  subject:
+    kind: measured_outcome
+    label: CXCR3 promoter chromatin accessibility
+  predicate: differs_between
+  object:
+    kind: other
+    label: CD16-negative tissue-adapted NK cells
+    description: CD16-negative tissue-adapted NK cells from the GSE304741 multiome cohort, compared within each patient
+  direction: increase
+  context_id: ctx_nsclc_multiome_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: CD16-positive terminal NK cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781434.e05
+  notes: Higher in all 11 patients; one of 15 of 19 prespecified promoters that differed after BH correction.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B
+    quote: XCL2, CXCR3, CD44, ITM2C, ID3, ITGA1, GZMK, and TOX2 showed higher accessibility in CD16-negative NK cells in all 11 patients, with XCL1, KLRC1, and CXCR6 also significantly increased.
+- claim_id: PMC13781434.c15
+  subject:
+    kind: measured_outcome
+    label: PROGENy TGF-beta pathway activity in NK cells
+  predicate: differs_between
+  object:
+    kind: disease
+    label: lung adenocarcinoma
+    id: MONDO:0005061
+  direction: not_stated
+  context_id: ctx_luad_sc_nk
+  comparison:
+    type: two_group
+    comparator:
+      label: matched uninvolved lung tissue
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781434.e06
+  reported_stats:
+    p_adjust_at_most: 0.05
+  notes: TGF-beta was one of five pathways shifting concordantly with FDR below 0.05 across all three contrasts; the text gives no sign for the shift, and the authors note PROGENy footprints do not establish cell-autonomous drivers.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: Five pathways-EGFR, hypoxia, TGFβ, estrogen, and MAPK-showed concordant shifts with FDR<0.05 across GSE131907 tumor-normal, E-MTAB-13526 tumor-background, and GSE304741 CD16-negative-CD16-positive contrasts.
+- claim_id: PMC13781434.c16
+  subject:
+    kind: measured_outcome
+    label: TCGA-LUAD NK-cell abundance score
+  predicate: differs_between
+  object:
+    kind: disease
+    label: lung adenocarcinoma
+    id: MONDO:0005061
+  direction: decrease
+  context_id: ctx_luad_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: matched uninvolved lung tissue
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781434.e07
+  reported_stats:
+    p_value: 2.0e-06
+  magnitude: -0.8517 standard deviation units, 48 of 58 pairs negative
+  notes: Paired tumour-normal Monte Carlo sign-flip test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: In paired samples, NK abundance decreased by a mean of −0.8517 SD units (48/58 negative; Monte Carlo sign-flip P = 2.0 × 10^-6), and the terminal cytotoxic program decreased by −0.9397 (48/58 negative; P = 2.0 × 10^-6; Figure 5A).
+- claim_id: PMC13781434.c17
+  subject:
+    kind: measured_outcome
+    label: TCGA-LUAD terminal cytotoxic program score
+  predicate: differs_between
+  object:
+    kind: disease
+    label: lung adenocarcinoma
+    id: MONDO:0005061
+  direction: decrease
+  context_id: ctx_luad_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: matched uninvolved lung tissue
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781434.e07
+  reported_stats:
+    p_value: 2.0e-06
+  magnitude: -0.9397 standard deviation units, 48 of 58 pairs negative
+  notes: Six-gene program comprising FGFBP2, FCGR3A, PRF1, NKG7, GNLY and GZMB.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: In paired samples, NK abundance decreased by a mean of −0.8517 SD units (48/58 negative; Monte Carlo sign-flip P = 2.0 × 10^-6), and the terminal cytotoxic program decreased by −0.9397 (48/58 negative; P = 2.0 × 10^-6; Figure 5A).
+- claim_id: PMC13781434.c18
+  subject:
+    kind: measured_outcome
+    label: TCGA-LUAD tissue-adapted program score
+  predicate: not_associated_with
+  object:
+    kind: disease
+    label: lung adenocarcinoma
+    id: MONDO:0005061
+  direction: 'null'
+  context_id: ctx_luad_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: matched uninvolved lung tissue
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781434.e07
+  reported_stats:
+    p_value: 0.1667
+  magnitude: mean -0.1212 standard deviation units
+  notes: No significant absolute change in bulk tissue, in contrast to the relative within-NK enrichment seen in single-cell data.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: The tissue-adapted program showed no significant absolute increase (mean, −0.1212; P = 0.1667).
+- claim_id: PMC13781434.c19
+  subject:
+    kind: measured_outcome
+    label: tissue-adapted minus terminal state balance
+  predicate: differs_between
+  object:
+    kind: disease
+    label: lung adenocarcinoma
+    id: MONDO:0005061
+  direction: increase
+  context_id: ctx_luad_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: matched uninvolved lung tissue
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781434.e07
+  reported_stats:
+    p_value: 2.0e-06
+  magnitude: +0.8185 standard deviation units in 56 of 58 patients
+  notes: The authors attribute the shift mainly to selective terminal loss rather than tissue-adapted expansion.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: However, the tissue-adapted-minus-terminal balance increased by +0.8185 in 56 of 58 patients (P = 2.0 × 10^-6), indicating that the relative state shift was driven mainly by selective terminal loss rather than expansion of the tissue-adapted program.
+- claim_id: PMC13781434.c20
+  subject:
+    kind: measured_outcome
+    label: pretreatment terminal cytotoxic program score
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients with clinical benefit from checkpoint blockade
+    description: pretreatment NSCLC patients classified as having clinical benefit by the submitted RECIST response or six-month progression-free survival endpoint
+  direction: increase
+  context_id: ctx_nsclc_ici
+  comparison:
+    type: two_group
+    comparator:
+      label: patients without clinical benefit
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781434.e08
+  reported_stats:
+    ci:
+      low: 0.0386
+      high: 0.851
+      level: 95
+    p_value: 0.03186
+  magnitude: random-effects Hedges g = 0.4448
+  notes: Three primary LUAD or non-squamous NSCLC cohorts, I2 = 0 percent; NK abundance itself was not significant (g = 0.1376, P = 0.502).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5B
+    quote: Across the three primary cohorts, the terminal cytotoxic program was higher in patients with clinical benefit (random-effects Hedges g = 0.4448; 95% CI 0.0386-0.8510; P = 0.03186; I2 = 0%; Figure 5B).
+- claim_id: PMC13781434.c21
+  subject:
+    kind: measured_outcome
+    label: abundance-adjusted tissue-adapted to terminal state balance
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients with clinical benefit from checkpoint blockade
+    description: pretreatment NSCLC patients classified as having clinical benefit by the submitted RECIST response or six-month progression-free survival endpoint
+  direction: decrease
+  context_id: ctx_nsclc_ici
+  comparison:
+    type: two_group
+    comparator:
+      label: patients without clinical benefit
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781434.e08
+  reported_stats:
+    ci:
+      low: -0.8939
+      high: -0.0793
+      level: 95
+    p_value: 0.0192
+  magnitude: random-effects Hedges g = -0.4866
+  notes: Residualised against NK abundance; the authors call this an association with cohort-specific benefit endpoints, not a validated predictive biomarker.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5C
+    quote: Both the raw tissue-adapted-minus-terminal balance (g = −0.4623; 95% CI −0.8691 to −0.0555; P = 0.02593) and the NK-abundance-adjusted state balance (g = −0.4866; 95% CI −0.8939 to −0.0793; P = 0.01920; I2 = 0%; Figure 5C) were lower in the benefit group.
+- claim_id: PMC13781434.c22
+  subject:
+    kind: measured_outcome
+    label: TCGA-LUAD NK-cell abundance score
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of lung adenocarcinoma patients
+  direction: 'null'
+  context_id: ctx_luad_bulk
+  comparison:
+    type: survival
+    adjusted_for:
+    - kind: other
+      label: patient age at diagnosis
+      description: age at diagnosis in years
+    - kind: other
+      label: sex
+      description: recorded patient sex
+    - kind: other
+      label: pathological stage
+      description: TCGA pathological tumour stage
+    - kind: other
+      label: smoking pack-years
+      description: cumulative smoking exposure in pack-years
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781434.e09
+  reported_stats:
+    ci:
+      low: 0.815
+      high: 1.1
+      level: 95
+    p_value: 0.475
+  magnitude: hazard ratio 0.947 per standard deviation
+  notes: Cox model over 503 patients and 182 deaths; neither raw nor abundance-adjusted state balance was significant either.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5D
+    quote: NK abundance was not associated with overall survival (HR per SD, 0.947; 95% CI 0.815-1.100; P = 0.475).
+- claim_id: PMC13781434.c23
+  subject:
+    kind: measured_outcome
+    label: deconvolved NK-cell fraction in Visium spots
+  predicate: not_associated_with
+  object:
+    kind: disease
+    label: lung adenocarcinoma
+    id: MONDO:0005061
+  direction: 'null'
+  context_id: ctx_luad_bulk
+  comparison:
+    type: two_group
+    comparator:
+      label: matched background lung tissue
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13781434.e10
+  reported_stats:
+    p_value: 0.1875
+  magnitude: mean tumour-minus-background difference -0.0159
+  notes: Lower in four of five patients, which the authors treat as directional agreement with the single-cell result rather than spatial validation; the deconvolved state ratio shifted opposite to the single-cell state result.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6C
+    quote: Using the same-study E-MTAB-13526 reference, tumor NK abundance was lower in four of five patients (mean tumor-minus-background difference, −0.0159; exact P = 0.1875; Figure 6).
+- claim_id: PMC13781434.c24
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: TGFB1
+      id: ENSG00000105329
+      taxon: NCBITaxon:9606
+    dose:
+      value: 5
+      unit: ng/mL
+    time:
+      value: 30
+      unit: min
+  predicate: increases
+  object:
+    kind: protein
+    label: SMAD2
+    id: ENSG00000175387
+    taxon: NCBITaxon:9606
+    form:
+      modifications:
+      - type: phosphorylation
+      relative_to_total: true
+  direction: increase
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated control NK-92 cells
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC13781434.e11
+  notes: Representative immunoblots from three independent experiments; band intensities were not quantified by densitometry and no statistical test was performed.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7A
+    quote: After 30 min of TGF-β1 stimulation, p-SMAD2 bands appeared more intense, whereas total SMAD2 levels remained visually comparable across treatment groups.
+- claim_id: PMC13781434.c25
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: TGFB1
+      id: ENSG00000105329
+      taxon: NCBITaxon:9606
+    dose:
+      value: 5
+      unit: ng/mL
+    time:
+      value: 48
+      unit: hours
+  predicate: decreases
+  object:
+    kind: protein
+    label: PRF1
+    id: ENSG00000180644
+    taxon: NCBITaxon:9606
+  direction: decrease
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated control NK-92 cells
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC13781434.e12
+  notes: Visibly weaker perforin bands after 48 h of TGF-beta1; qualitative immunoblot only, with no functional cytotoxicity assay.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7B
+    quote: At 48 h, separately treated NK-92 cultures showed visibly weaker perforin and granzyme B bands following TGF-β1 exposure.
+- claim_id: PMC13781434.c26
+  subject:
+    action: treatment
+    entity:
+      kind: protein
+      label: TGFB1
+      id: ENSG00000105329
+      taxon: NCBITaxon:9606
+    dose:
+      value: 5
+      unit: ng/mL
+    time:
+      value: 48
+      unit: hours
+  predicate: decreases
+  object:
+    kind: protein
+    label: GZMB
+    id: ENSG00000100453
+    taxon: NCBITaxon:9606
+  direction: decrease
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated control NK-92 cells
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC13781434.e12
+  notes: Visibly weaker granzyme B bands after 48 h of TGF-beta1; qualitative immunoblot only.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7B
+    quote: At 48 h, separately treated NK-92 cultures showed visibly weaker perforin and granzyme B bands following TGF-β1 exposure.
+- claim_id: PMC13781434.c27
+  subject:
+    action: treatment
+    entity:
+      kind: chemical
+      label: SB 431542
+      id: CHEBI:91108
+    dose:
+      value: 10
+      unit: uM
+  predicate: decreases
+  object:
+    kind: protein
+    label: SMAD2
+    id: ENSG00000175387
+    taxon: NCBITaxon:9606
+    form:
+      modifications:
+      - type: phosphorylation
+      relative_to_total: true
+  direction: decrease
+  context_id: ctx_nk92
+  comparison:
+    type: two_group
+    comparator:
+      label: TGF-beta1 treatment alone
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC13781434.e11
+  conditions:
+  - role: with
+    entity:
+      action: treatment
+      entity:
+        kind: protein
+        label: TGFB1
+        id: ENSG00000105329
+        taxon: NCBITaxon:9606
+  notes: One-hour pretreatment with the TGF-beta type I receptor inhibitor before TGF-beta1; band intensity was read by eye only.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7A
+    quote: Compared with TGF-β1 treatment alone, SB431542 pretreatment was associated with reduced p-SMAD2 band intensity and stronger perforin and granzyme B bands, with patterns approaching those of the control group.

@@ -154,6 +154,18 @@ def _bot_pr(
     }
 
 
+def _bot_pr_detail(
+    commit_sha: str,
+    *,
+    merged_by: dict[str, Any] | None = APP_BOT,
+    **kwargs: Any,
+) -> dict[str, Any]:
+    detail = _bot_pr(commit_sha, **kwargs)
+    if merged_by is not None:
+        detail["merged_by"] = dict(merged_by)
+    return detail
+
+
 def _make_bare_pr_remote(
     tmp_path: Path,
     base_repo: Path,
@@ -197,12 +209,12 @@ def test_valid_bot_batch_merge_pr_resolves_contributor_and_never_reads_orig_file
     )
     add_sha = _commit_with_message(repo, {f"{FOLDER}/{k}": v for k, v in blobs.items()}, msg)
     api = _BatchAttributionFakeAPI(
-        prs_by_number={142: {"number": 142, "user": ALICE}},
+        prs_by_number={142: {"number": 142, "user": ALICE}, 200: _bot_pr_detail(add_sha)},
         commit_pulls={add_sha: [_bot_pr(add_sha)]},
-        forbid_list_pr_files_on={142},
+        forbid_list_pr_files_on={142, 200},
     )
     assert gate.lookup_original_contributor_id(api, repo, FOLDER) == ALICE["id"]
-    assert api.get_pr_calls == [142]
+    assert api.get_pr_calls == [200, 142]
 
 
 def test_valid_bot_batch_merge_pr_resolves_review_yaml_and_survives_exact_move(tmp_path: Path) -> None:
@@ -227,6 +239,8 @@ def test_valid_bot_batch_merge_pr_resolves_review_yaml_and_survives_exact_move(t
         prs_by_number={
             10: {"number": 10, "user": ALICE},
             11: {"number": 11, "user": BOB},
+            201: _bot_pr_detail(paper_sha, number=201, head_ref="bot/batch-merge-10-111111111111"),
+            202: _bot_pr_detail(review_sha, number=202, head_ref="bot/batch-merge-11-222222222222"),
         },
         commit_pulls={
             paper_sha: [_bot_pr(paper_sha, number=201, head_ref="bot/batch-merge-10-111111111111")],
@@ -486,7 +500,7 @@ def test_first_parent_merge_commit_with_valid_bot_pr_and_trailers_resolves(tmp_p
     assert side_sha != merge_sha
 
     api = _BatchAttributionFakeAPI(
-        prs_by_number={142: {"number": 142, "user": ALICE}},
+        prs_by_number={142: {"number": 142, "user": ALICE}, 200: _bot_pr_detail(merge_sha)},
         commit_pulls={merge_sha: [_bot_pr(merge_sha)]},
     )
     assert gate.lookup_original_contributor_id(api, repo, FOLDER) == ALICE["id"]
@@ -543,7 +557,7 @@ def test_multiple_merged_prs_on_same_commit_sha_fail_closed(tmp_path: Path) -> N
         assert api.get_pr_calls == []
 
     api_unique = _BatchAttributionFakeAPI(
-        prs_by_number={142: {"number": 142, "user": ALICE}},
+        prs_by_number={142: {"number": 142, "user": ALICE}, 200: _bot_pr_detail(add_sha)},
         commit_pulls={add_sha: [unmerged_p, bot_p, other_sha_p]},
     )
     assert gate.lookup_original_contributor_id(api_unique, repo, FOLDER) == ALICE["id"]
@@ -560,7 +574,7 @@ def test_trailers_parsed_only_from_final_non_blank_paragraph(tmp_path: Path) -> 
     )
     ok_sha = _commit_with_message(repo, {f"{FOLDER}/paper.yaml": _sample_blobs()["paper.yaml"]}, ok_msg)
     ok_api = _BatchAttributionFakeAPI(
-        prs_by_number={142: {"number": 142, "user": ALICE}},
+        prs_by_number={142: {"number": 142, "user": ALICE}, 200: _bot_pr_detail(ok_sha)},
         commit_pulls={ok_sha: [_bot_pr(ok_sha)]},
     )
     assert gate.lookup_original_contributor_id(ok_api, repo, FOLDER) == ALICE["id"]
@@ -620,7 +634,7 @@ def test_dependent_edit_routes_to_merge_when_valid_and_flag_when_failed_closed(t
 
     ok_api = _BatchAttributionFakeAPI(
         pr=edit_pr,
-        prs_by_number={142: {"number": 142, "user": ALICE}, 310: edit_pr},
+        prs_by_number={142: {"number": 142, "user": ALICE}, 200: _bot_pr_detail(add_sha), 310: edit_pr},
         files=files,
         commit_pulls={add_sha: [_bot_pr(add_sha)]},
         forbid_list_pr_files_on={142},
@@ -774,11 +788,12 @@ def test_source_pr_missing_or_unprocessable_http_errors_return_none(tmp_path: Pa
     )
     add_sha = _commit_with_message(repo, {f"{FOLDER}/paper.yaml": _sample_blobs()["paper.yaml"]}, msg)
     api = _BatchAttributionFakeAPI(
+        prs_by_number={200: _bot_pr_detail(add_sha)},
         commit_pulls={add_sha: [_bot_pr(add_sha)]},
         pr_errors={142: status_code},
     )
     assert gate.lookup_original_contributor_id(api, repo, FOLDER) is None
-    assert api.get_pr_calls == [142]
+    assert api.get_pr_calls == [200, 142]
 
 
 @pytest.mark.parametrize("status_code", [403, 500])
@@ -791,13 +806,14 @@ def test_source_pr_transient_or_auth_http_errors_propagate(tmp_path: Path, statu
     )
     add_sha = _commit_with_message(repo, {f"{FOLDER}/paper.yaml": _sample_blobs()["paper.yaml"]}, msg)
     api = _BatchAttributionFakeAPI(
+        prs_by_number={200: _bot_pr_detail(add_sha)},
         commit_pulls={add_sha: [_bot_pr(add_sha)]},
         pr_errors={142: status_code},
     )
     with pytest.raises(gate.GitHubHTTPError) as exc_info:
         gate.lookup_original_contributor_id(api, repo, FOLDER)
     assert exc_info.value.status_code == status_code
-    assert api.get_pr_calls == [142]
+    assert api.get_pr_calls == [200, 142]
 
 
 @pytest.mark.parametrize(

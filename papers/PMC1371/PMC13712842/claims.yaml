@@ -618,6 +618,7 @@ claims:
   object:
     kind: cellular_component
     label: mitochondrion
+    id: GO:0005739
   direction: present
   context_id: ctx1
   claim_type: qualitative_result
@@ -640,6 +641,7 @@ claims:
   object:
     kind: cellular_component
     label: mitochondrion
+    id: GO:0005739
   direction: present
   context_id: ctx1
   claim_type: qualitative_result

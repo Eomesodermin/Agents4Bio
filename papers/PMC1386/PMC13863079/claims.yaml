@@ -551,6 +551,7 @@ claims:
   object:
     kind: protein
     label: SOD
+    id: FPLX:SOD
   direction: decrease
   context_id: ctx2
   claim_type: qualitative_result
