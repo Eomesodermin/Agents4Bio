@@ -1,0 +1,168 @@
+schema_version: "0.4"
+paper_id: "PMC12702745"
+claims:
+  - claim_id: PMC12702745.c01
+    subject: {kind: measured_outcome, label: "frequency of CD39-positive NK cells"}
+    predicate: differs_between
+    object: {kind: variant, label: "rs10748643 AG genotype"}
+    direction: increase
+    context_id: ctx_leukocytes
+    comparison: {type: two_group, comparator: {kind: variant, label: "rs10748643 AA genotype"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e01]
+    notes: "23 AA, 24 AG and 7 GG donors; two-tailed unpaired t-test. The authors describe a further upward trend from AG to GG that did not reach significance, which they put down to the small GG group."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 1B", quote: "The differential CD39 expression between AA and AG genotypes was observed and confirmed in T and NK cells (Figure 1B)."}
+  - claim_id: PMC12702745.c02
+    subject: {kind: measured_outcome, label: "frequency of CD39-positive memory T cells"}
+    predicate: differs_between
+    object: {kind: variant, label: "rs10748643 AG genotype"}
+    direction: increase
+    context_id: ctx_leukocytes
+    comparison: {type: two_group, comparator: {kind: variant, label: "rs10748643 AA genotype"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e01]
+    notes: "Memory CD4 and CD8 T cells, measured in the same panel as the NK cells."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 1B", quote: "The differential CD39 expression between AA and AG genotypes was observed and confirmed in T and NK cells (Figure 1B)."}
+  - claim_id: PMC12702745.c03
+    subject: {kind: measured_outcome, label: "CD39 fluorescence intensity in monocytes"}
+    predicate: not_associated_with
+    object: {kind: variant, label: "rs10748643 genotype"}
+    direction: "null"
+    context_id: ctx_leukocytes
+    comparison: {type: two_group, comparator: {kind: variant, label: "rs10748643 AA genotype"}}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e02]
+    notes: "Granulocytes and B cells behaved the same way; these are the cell types the authors describe as having constitutive CD39 expression."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 1C", quote: "Most importantly, SNP rs10748643 seems to only regulate CD39 expression on T and NK cells (Figure 1B), not on granulocytes, monocytes, and B cells (Figure 1C)."}
+  - claim_id: PMC12702745.c04
+    subject: {kind: rna, label: ENTPD1, id: ENSG00000138185}
+    predicate: differs_between
+    object: {kind: variant, label: "rs10748643 genotype"}
+    direction: increase
+    context_id: ctx_tcells
+    comparison: {type: multi_level}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e03]
+    notes: "Resting T cells across the AA, AG and GG genotypes, with the G allele on the higher side, mirroring the protein data. The authors read the protein and mRNA agreement as ruling out translational regulation."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 1D", quote: "In addition, we need to emphasize that the differential expression of CD39 protein between AA, AG, and GG genotypes was reproduced by real-time quantitative polymerase chain reaction (qPCR) detecting ENTPD1 mRNA level across three genotypes (Figure 1D)."}
+  - claim_id: PMC12702745.c05
+    subject: {kind: measured_outcome, label: "chromatin accessibility at the ENTPD1 locus"}
+    predicate: differs_between
+    object: {kind: other, label: "monocytes and B cells", description: "the immune cell types with constitutive CD39 expression, set against resting T and NK cells with inducible expression"}
+    direction: increase
+    context_id: ctx_public_atac
+    comparison: {type: two_group, comparator: {kind: other, label: "resting T and NK cells", description: "the cell types in which CD39 expression is inducible rather than constitutive"}}
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [e04]
+    notes: "Read off public ATAC sequencing tracks from the CISTROME database, with no test reported."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 2", quote: "Conversely, that region is quite closed in resting T and NK cells (Figure 2)."}
+  - claim_id: PMC12702745.c06
+    subject: {kind: measured_outcome, label: "ENTPD1 mRNA variant levels in B cells"}
+    predicate: not_associated_with
+    object: {kind: variant, label: "rs10748643 genotype"}
+    direction: "null"
+    context_id: ctx_bcells
+    comparison: {type: multi_level}
+    significance: not_significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e06]
+    notes: "Variant 6 was the one exception in B cells. The authors use the contrast with T cells to argue against a splicing mechanism."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 3D", quote: "In contrast, almost all variants are significantly impacted by SNP mutation in T cells (Figures 3C, D)."}
+  - claim_id: PMC12702745.c07
+    subject: {kind: measured_outcome, label: "ENTPD1 mRNA variant levels in T cells"}
+    predicate: differs_between
+    object: {kind: variant, label: "rs10748643 genotype"}
+    direction: not_stated
+    context_id: ctx_tcells
+    comparison: {type: multi_level}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e05]
+    notes: "Almost all detectable variants were affected in T cells, by one-way ANOVA across the three genotypes. Variants 2, 4 and 7 were not detectable in T cells, and the text does not give a direction variant by variant."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 3D", quote: "In contrast, almost all variants are significantly impacted by SNP mutation in T cells (Figures 3C, D)."}
+  - claim_id: PMC12702745.c08
+    subject: {action: treatment, entity: {kind: other, label: "anti-CD3 and anti-CD28 Dynabead stimulation", description: "bead-bound anti-CD3 and anti-CD28 antibodies used to activate purified primary T cells"}}
+    predicate: decreases
+    object: {kind: rna, label: NFIC, id: ENSG00000141905}
+    direction: decrease
+    context_id: ctx_tcells
+    comparison: {type: two_group, comparator: {kind: other, label: "resting T cells", description: "the same donors' T cells before stimulation"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e07]
+    notes: "ENTPD1 transcription rose in the same experiment; the authors read the opposite movement as inhibitory regulation of CD39 by NFIC. Paired t-test."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 4E", quote: "The stimulation of T cells with anti-CD3/CD28 Dynabeads increased CD39 transcription but decreased NFIC expression (Figure 4E)."}
+  - claim_id: PMC12702745.c09
+    subject: {kind: rna, label: ENTPD1, id: ENSG00000138185}
+    predicate: negatively_associated_with
+    object: {kind: rna, label: NFIC, id: ENSG00000141905}
+    direction: decrease
+    context_id: ctx_tcells
+    comparison: {type: continuous}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e08]
+    notes: "Simple linear regression across isolated T and B cells from peripheral blood; the text reports significance without a coefficient."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 4F", quote: "Consistently, we found the solid negative correlation between CD39 and NFIC expression in isolated T and B cells (Figure 4F)."}
+  - claim_id: PMC12702745.c10
+    subject: {action: knockdown, entity: {kind: gene, label: NFIC, id: ENSG00000141905}, detail: "lentiviral shRNA in activated primary T cells"}
+    predicate: increases
+    object: {kind: protein, label: ENTPD1, id: ENSG00000138185}
+    direction: increase
+    context_id: ctx_tcells
+    comparison: {type: two_group, comparator: {kind: other, label: "control shRNA transduced T cells", description: "primary T cells transduced with the control lentivirus of the same system"}}
+    significance: asserted_without_test
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e09]
+    notes: "CD39 is the protein product of ENTPD1; the text reports the rise without a test for this panel."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 4G", quote: "The data showed that NFIC knockdown upregulated CD39 expression in human T cells (Figure 4G)."}
+  - claim_id: PMC12702745.c11
+    subject: {kind: measured_outcome, label: "NFIC binding at the rs10748643 site"}
+    predicate: differs_between
+    object: {kind: variant, label: "rs10748643 G allele"}
+    direction: decrease
+    context_id: ctx_tcells
+    comparison: {type: two_group, comparator: {kind: variant, label: "rs10748643 A allele"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e10]
+    notes: "CUT and Tag with an anti-NFIC antibody on activated T cells from AA and AG donors, six samples over three repeats. NFIC bound both alleles, with lower affinity for G."
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Figure 4I", quote: "However, the binding affinity drops significantly when the nucleotide at the SNP site mutates from A to G (Figure 4I)."}
