@@ -489,6 +489,7 @@ claims:
   object:
     kind: cellular_component
     label: cell surface
+    id: GO:0009986
   direction: present
   context_id: ctx_tr_pbl
   claim_type: qualitative_result

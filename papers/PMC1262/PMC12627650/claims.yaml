@@ -1,0 +1,668 @@
+schema_version: '0.4'
+paper_id: PMC12627650
+claims:
+- claim_id: PMC12627650.c01
+  subject:
+    kind: measured_outcome
+    label: cytotoxicity of peripheral blood NK cells against A549 cells
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005233
+    label: non-small cell lung carcinoma
+  direction: decrease
+  context_id: ctx_pnk
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12627650.e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1a
+    quote: Lactate dehydrogenase (LDH) release assays revealed that the cytotoxic activity of pNK cells against the NSCLC target cell line A549 was suppressed compared to that of pNK cells from healthy volunteers (Fig. 1a), and the expression of the NK cell function-related gene PRF1 (perforin) was significantly reduced in lung adenocarcinoma (LUAD) and lung squamous cell carcinoma (LUSC) (Supplementary Fig. 1c).
+  comparison:
+    type: two_group
+    comparator:
+      label: peripheral blood NK cells from healthy volunteers
+  notes: Purified CD3-CD56+ NK cells, average purity 96.39 per cent.
+- claim_id: PMC12627650.c02
+  subject:
+    kind: rna
+    id: ENSG00000204475
+    label: NCR3
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005061
+    label: lung adenocarcinoma
+  direction: decrease
+  context_id: ctx_patients
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12627650.e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1c
+    quote: Additionally, the activating receptor-associated genes in the tumor-infiltrating NK (TiNK) cells were broadly downregulated, particularly the activating receptor NKp30 (NCR3) (Fig. 1c).
+  comparison:
+    type: two_group
+    comparator:
+      label: NK cells from adjacent normal lung tissue
+  notes: Single-cell RNA-seq of tumour and paired adjacent lung from three LUAD patients; the NK cluster itself was also smaller in tumours (Fig. 1b).
+- claim_id: PMC12627650.c03
+  subject:
+    kind: protein
+    id: ENSG00000204475
+    label: NCR3
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005233
+    label: non-small cell lung carcinoma
+  direction: decrease
+  context_id: ctx_pnk
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12627650.e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1d, Fig. 1e, Fig. 1f
+    quote: Consistently, flow cytometry results also confirmed that pNK cells from NSCLC patients exhibited a significant reduction in NKp30 expression (Fig. 1d-f).
+  comparison:
+    type: two_group
+    comparator:
+      label: peripheral blood NK cells from healthy volunteers
+- claim_id: PMC12627650.c04
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: soluble B7H6
+      description: soluble NKp30 ligand used to block NKp30 before co-culture
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: killing of A549 cells by NK cells
+  direction: decrease
+  context_id: ctx_nk92
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12627650.e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 1g, Fig. 1h
+    quote: The findings demonstrated a significant reduction in the cytolytic capacity of NK92 cells toward the NSCLC A549 cell line subsequent to NKp30 blockade with soluble B7H6 (Fig. 1g).
+  comparison:
+    type: two_group
+    comparator:
+      label: NK92 cells without B7H6 blockade
+  notes: Primary peripheral blood NK cells showed the same loss of killing after NKp30 blockade (Fig. 1h).
+- claim_id: PMC12627650.c05
+  subject:
+    kind: protein
+    id: ENSG00000136244
+    label: IL6
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005233
+    label: non-small cell lung carcinoma
+  direction: increase
+  context_id: ctx_patients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12627650.e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 2c
+    quote: These findings revealed that only the IL-6 level in the peripheral blood plasma of NSCLC patients was significantly elevated compared to samples from healthy volunteers (Fig. 2c), whereas no differences were observed in the levels of other cytokines with the potential to impact NK cell function, such as IL-4, IL-8, IL-10, or IL-13.
+  comparison:
+    type: two_group
+    comparator:
+      label: plasma from 13 healthy volunteers
+  notes: Luminex plasma panel in 11 patients and 13 volunteers; IFN-gamma, TNF-alpha, IL-1beta, IL-2 and IL-12 were unchanged. IL6 transcription was also raised in tumour cells (Fig. 2b).
+- claim_id: PMC12627650.c06
+  subject:
+    kind: rna
+    id: ENSG00000204475
+    label: NCR3
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of NSCLC patients
+  direction: increase
+  context_id: ctx_patients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12627650.e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3b
+    quote: Compared to NSCLC patients with high NKp30 expression level, those with low NKp30 expression level exhibited shorter median survival (Fig. 3b).
+  comparison:
+    type: survival
+    comparator:
+      label: patients with low NCR3 expression
+  notes: Kaplan-Meier analysis of public data with a log-rank test; NCR3 was also lower in LUAD and LUSC than in normal tissue (Fig. 3a).
+- claim_id: PMC12627650.c07
+  subject:
+    kind: rna
+    id: ENSG00000136244
+    label: IL6
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: overall survival of NSCLC patients
+  direction: decrease
+  context_id: ctx_patients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12627650.e07
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3c
+    quote: Kaplan-Meier survival analysis showed that patients with high IL-6 level in the body had a shorter median survival than NSCLC patients with lower IL-6 level on the clinically critical 0–120-month window (Fig. 3c), suggesting that IL-6 is a short-to-medium term prognostic biomarker for NSCLC patients.
+  comparison:
+    type: survival
+    comparator:
+      label: patients with low IL6 expression
+- claim_id: PMC12627650.c08
+  subject:
+    kind: protein
+    id: ENSG00000136244
+    label: IL6
+  predicate: negatively_associated_with
+  object:
+    kind: protein
+    id: ENSG00000204475
+    label: NCR3
+  direction: decrease
+  context_id: ctx_patients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12627650.e08
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 3d
+    quote: Pearson correlation analysis showed a negative correlation between the expression level of NKp30 on pNK cells and the plasma levels of IL-6 in 9 NSCLC patients (Fig. 3d).
+  comparison:
+    type: continuous
+  notes: Plasma IL-6 against NKp30 on peripheral blood NK cells in nine patients.
+- claim_id: PMC12627650.c09
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: hypoxia
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000136244
+    label: IL6
+  direction: increase
+  context_id: ctx_tumour_lines
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12627650.e09
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4b, Fig. 4c
+    quote: We found that lung cancer cell lines secreted a large amount of IL-6 under hypoxic conditions (Fig. 4b).
+  comparison:
+    type: two_group
+    comparator:
+      label: normoxic culture
+  notes: Tunicamycin or thapsigargin, which induce ER stress, raised IL-6 secretion in the same way (Fig. 4c), with BIP and IRE1alpha confirming the unfolded protein response.
+- claim_id: PMC12627650.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: tumour-conditioned medium
+      description: supernatant from A549 or PC-9 cells grown under hypoxia or treated with tunicamycin or thapsigargin
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000204475
+    label: NCR3
+  direction: decrease
+  context_id: ctx_nk92
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12627650.e10
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4d, Fig. 4e
+    quote: Flow cytometry results showed that CM from hypoxia-exposed lung cancer cells more significantly reduced the expression of NKp30 on the surface of NK-92 compared to normal culture (Fig. 4d, Supplementary Fig. 2c, d).
+  comparison:
+    type: two_group
+    comparator:
+      label: conditioned medium from normoxic tumour cells
+  notes: Conditioned medium from tunicamycin- or thapsigargin-treated A549 and PC-9 cells gave the same drop (Fig. 4e).
+- claim_id: PMC12627650.c11
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: tocilizumab
+      description: IL-6 receptor neutralising antibody added to NK cells cultured in tumour-conditioned medium
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000204475
+    label: NCR3
+  direction: increase
+  context_id: ctx_nk92
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12627650.e11
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4f, Fig. 4g
+    quote: Flow cytometry results showed that the reduced NKp30 expression on the surface of NK cells was significantly restored after Tocilizumab treatment, compared to the A549 CM group (Fig. 4f).
+  comparison:
+    type: two_group
+    comparator:
+      label: A549 conditioned medium without tocilizumab
+  notes: Tocilizumab also partly reversed the loss of NK killing caused by conditioned medium (Fig. 4g); PC-9 conditioned medium behaved the same way.
+- claim_id: PMC12627650.c12
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: hypoxia
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: IRE1alpha-XBP1s pathway activation
+  direction: increase
+  context_id: ctx_tumour_lines
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12627650.e13
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5d
+    quote: The results showed that the IRE1α-XBP1s pathway in NSCLC cells was significantly activated following long-term hypoxia treatment (Fig. 5d, Supplementary Fig. 5a).
+  comparison:
+    type: time_course
+    comparator:
+      label: normoxic culture
+    time:
+      label: indicated times under 1 per cent oxygen
+  notes: IRE1alpha and XBP1s staining was also higher in NSCLC tumour tissue than ATF6 and PERK (Fig. 5e), and UPR marker genes were broadly raised in tumours (Fig. 5a, Fig. 5b).
+- claim_id: PMC12627650.c13
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: 4u8C
+      description: IRE1alpha-XBP1s pathway inhibitor given to hypoxic or ER-stressed tumour cells
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000136244
+    label: IL6
+  direction: decrease
+  context_id: ctx_tumour_lines
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12627650.e13
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5f, Fig. 5g, Fig. 5h
+    quote: Additionally, the ability of tumor cells to secrete substantial quantities of IL-6, triggered by hypoxia and ER stress inducer, was suppressed in an in vitro model following the utilization of the IRE1α-XBP1s pathway inhibitor, 4μ8C (Fig. 5f-h).
+  comparison:
+    type: two_group
+    comparator:
+      label: hypoxic or ER-stressed tumour cells without 4u8C
+  notes: Knocking down HIF1A did not change IL-6 transcription or secretion under hypoxia, so the authors read IL-6 induction as HIF1alpha-independent (Supplementary Fig. 5d-f).
+- claim_id: PMC12627650.c14
+  subject:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000100219
+      label: XBP1
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: IL6 promoter luciferase activity
+  direction: increase
+  context_id: ctx_tumour_lines
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12627650.e14
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 5i
+    quote: Furthermore, an XBP1-binding site in the IL-6 promoter was identified, and luciferase reporter assays showed that the binding site located at -1201 to -300 was responsible for XBP1s-mediated transcriptional activity (Fig. 5i).
+  comparison:
+    type: two_group
+    comparator:
+      label: control vector
+- claim_id: PMC12627650.c15
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: tumour-conditioned medium
+      description: supernatant from A549 or PC-9 cells grown under hypoxia or treated with tunicamycin or thapsigargin
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000204475
+    label: NCR3
+  direction: decrease
+  context_id: ctx_nk92
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12627650.e15
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6a, Fig. 6b
+    quote: In comparison to NK92 cells cultured in CM derived from conventionally maintained A549 cells, NK92 cells exposed to CM from A549 cells treated with TM/TG exhibited a significant reduction in NKp30 protein expression (Fig. 6a).
+  comparison:
+    type: two_group
+    comparator:
+      label: conditioned medium from untreated A549 cells
+- claim_id: PMC12627650.c16
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: tumour-conditioned medium
+      description: supernatant from A549 or PC-9 cells grown under hypoxia or treated with tunicamycin or thapsigargin
+  predicate: no_effect_on
+  object:
+    kind: rna
+    id: ENSG00000204475
+    label: NCR3
+  direction: 'null'
+  context_id: ctx_nk92
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12627650.e15
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6c, Fig. 6d
+    quote: Notably, this decrease in protein levels was not accompanied by a corresponding change in NKp30 mRNA expression (Fig. 6c).
+  comparison:
+    type: two_group
+    comparator:
+      label: conditioned medium from untreated A549 cells
+  notes: The mismatch between protein and transcript is what led the authors to post-transcriptional regulation; PC-9 conditioned medium behaved the same way.
+- claim_id: PMC12627650.c17
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: tumour-conditioned medium
+      description: supernatant from A549 or PC-9 cells grown under hypoxia or treated with tunicamycin or thapsigargin
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: NKp30 protein stability in NK cells
+  direction: decrease
+  context_id: ctx_nk92
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12627650.e16
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 6e, Fig. 6f
+    quote: The results revealed that NKp30 degradation in NK92 cells was accelerated by A549 CM following CHX treatment (Fig. 6e), whereas this degradation was inhibited by MG-132 (Fig. 6f), suggesting that IL-6 in the CM may reduce NKp30 expression by promoting its accelerated degradation.
+  comparison:
+    type: time_course
+    comparator:
+      label: normal medium with cycloheximide
+    time:
+      label: indicated times after cycloheximide
+  notes: Proteasome inhibition with MG-132 blocked the loss, and upregulated genes in tumour-infiltrating NK cells were enriched for ubiquitin-mediated proteolysis (Fig. 6g).
+- claim_id: PMC12627650.c18
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: tumour-conditioned medium
+      description: supernatant from A549 or PC-9 cells grown under hypoxia or treated with tunicamycin or thapsigargin
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000108106
+    label: UBE2S
+  direction: increase
+  context_id: ctx_nk92
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12627650.e17
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7b, Fig. 7c
+    quote: Correspondingly, protein expression analysis demonstrated a significant elevation of UBE2S in NK cells cultured in CM (Fig. 7c).
+  comparison:
+    type: two_group
+    comparator:
+      label: NK92 cells in normal medium
+  notes: UBE2S transcripts rose in the same cells (Fig. 7b), UBE2S was up in tumour-infiltrating NK cells by single-cell data and immunofluorescence (Fig. 7a, Fig. 7d), and high UBE2S marked shorter survival in public data.
+- claim_id: PMC12627650.c19
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000108106
+      label: UBE2S
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: ubiquitination of NKp30 in NK cells
+  direction: decrease
+  context_id: ctx_nk92
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12627650.e18
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7e
+    quote: Moreover, immunoprecipitation assays demonstrated that NKp30 underwent substantial ubiquitination in NK cells following CM treatment, an effect that was markedly attenuated upon UBE2S knockdown (Fig. 7e).
+  comparison:
+    type: two_group
+    comparator:
+      label: control NK92 cells in the same conditioned medium
+  notes: Co-immunoprecipitation blots with no statistics reported for this panel.
+- claim_id: PMC12627650.c20
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: tumour-conditioned medium
+      description: supernatant from A549 or PC-9 cells grown under hypoxia or treated with tunicamycin or thapsigargin
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000168610
+    label: STAT3
+    form:
+      modifications:
+      - type: phosphorylation
+      relative_to_total: true
+  direction: increase
+  context_id: ctx_nk92
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12627650.e19
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7f, Fig. 7g, Fig. 7h, Fig. 7i
+    quote: The findings demonstrated a significant increase in STAT3 phosphorylation in NK92 cells after 2 h of incubation with CM derived from A549 TM or A549 TG cells, relative to the control group (Fig. 7f, Supplementary Fig. 6c).
+  comparison:
+    type: two_group
+    comparator:
+      label: NK92 cells in normal medium
+  notes: Hypoxic A549 conditioned medium and all PC-9 preparations gave the same rise.
+- claim_id: PMC12627650.c21
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: tocilizumab
+      description: IL-6 receptor neutralising antibody at 10 ug/mL on NK cells in conditioned medium
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000108106
+    label: UBE2S
+  direction: decrease
+  context_id: ctx_nk92
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12627650.e19
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7j
+    quote: This intervention resulted in a significant reversal of both STAT3 phosphorylation and UBE2S upregulation (Fig. 7j).
+  comparison:
+    type: two_group
+    comparator:
+      label: conditioned medium without tocilizumab
+- claim_id: PMC12627650.c22
+  subject:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000168610
+      label: STAT3
+  predicate: decreases
+  object:
+    kind: protein
+    id: ENSG00000108106
+    label: UBE2S
+  direction: decrease
+  context_id: ctx_nk92
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12627650.e20
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 7k
+    quote: Furthermore, knockdown of STAT3 through siRNA markedly decreased UBE2S expression in CM-treated NK cells (Fig. 7k).
+  comparison:
+    type: two_group
+    comparator:
+      label: control siRNA in the same conditioned medium
+- claim_id: PMC12627650.c23
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: tocilizumab
+      description: IL-6 receptor neutralising antibody given to tumour-bearing mice receiving NK92 cells
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: PC-9 subcutaneous tumour volume
+  direction: decrease
+  context_id: ctx_xeno
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12627650.e21
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Supplementary Fig. 7a, Supplementary Fig. 7b
+    quote: The data demonstrated that administration of the IL-6 receptor-neutralizing antibody Tocilizumab significantly suppressed tumor volume expansion (Supplementary Fig. 7a, b).
+  comparison:
+    type: two_group
+    comparator:
+      label: untreated tumour-bearing mice given NK92 cells
+  notes: The effect was lost when NKp30 was blocked with soluble B7H6; tocilizumab also raised NKp30 and granzyme B on tumour-infiltrating NK92 cells. All panels of this section sit in Supplementary Figure 7.

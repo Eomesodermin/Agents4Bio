@@ -20,7 +20,7 @@ claims:
   - claim_id: PMC5730846.c02
     subject: {kind: protein, id: ENSG00000103197, label: Tsc2}
     predicate: binds
-    object: {kind: protein, label: Hsp90}
+    object: {kind: protein, id: FPLX:HSP90, label: Hsp90}
     direction: present
     context_id: ctx_hek293
     significance: not_tested
@@ -186,7 +186,7 @@ claims:
   - claim_id: PMC5730846.c12
     subject: {action: treatment, entity: {kind: chemical, label: GB}, dose: {value: 1, unit: uM}}
     predicate: decreases
-    object: {kind: protein, label: Akt}
+    object: {kind: protein, id: FPLX:AKT, label: Akt}
     direction: decrease
     context_id: ctx_hek293
     comparison: {type: time_course, time: {min: 0, max: 24, unit: h}}
@@ -205,6 +205,7 @@ claims:
     predicate: decreases
     object:
       kind: protein
+      id: FPLX:AKT
       label: Akt
       form:
         modifications:
@@ -259,7 +260,7 @@ claims:
   - claim_id: PMC5730846.c16
     subject: {action: treatment, entity: {kind: chemical, label: SNX2112}, dose: {value: 2, unit: uM}}
     predicate: decreases
-    object: {kind: protein, label: Akt}
+    object: {kind: protein, id: FPLX:AKT, label: Akt}
     direction: decrease
     context_id: ctx_hek293
     comparison: {type: time_course, time: {min: 0, max: 24, unit: h}}
@@ -278,6 +279,7 @@ claims:
     predicate: decreases
     object:
       kind: protein
+      id: FPLX:AKT
       label: Akt
       form:
         modifications:
@@ -419,7 +421,7 @@ claims:
   - claim_id: PMC5730846.c24
     subject: {kind: protein, id: ENSG00000165699, label: Tsc1}
     predicate: binds
-    object: {kind: protein, label: Hsp90}
+    object: {kind: protein, id: FPLX:HSP90, label: Hsp90}
     direction: present
     context_id: ctx_hek293
     significance: not_tested
@@ -534,7 +536,7 @@ claims:
   - claim_id: PMC5730846.c31
     subject: {kind: protein, id: ENSG00000165699, label: Tsc1}
     predicate: binds
-    object: {kind: protein, label: Akt}
+    object: {kind: protein, id: FPLX:AKT, label: Akt}
     direction: present
     context_id: ctx_hek293
     significance: not_tested
@@ -812,7 +814,7 @@ claims:
   - claim_id: PMC5730846.c47
     subject: {action: knockout, entity: {kind: gene, id: ENSMUSG00000026812, label: TSC1}}
     predicate: increases
-    object: {kind: measured_outcome, label: ATPase activity, measures: {kind: protein, label: Hsp90}}
+    object: {kind: measured_outcome, label: ATPase activity, measures: {kind: protein, id: FPLX:HSP90, label: Hsp90}}
     direction: increase
     context_id: ctx_mouse_brain_tsc1_cko
     comparison: {type: two_group, comparator: {label: Tsc1-WT littermate controls}}
@@ -1400,7 +1402,7 @@ claims:
   - claim_id: PMC5730846.c81
     subject: {kind: protein, label: L117P-Tsc1-HA}
     predicate: binds
-    object: {kind: protein, label: Hsp90}
+    object: {kind: protein, id: FPLX:HSP90, label: Hsp90}
     direction: present
     context_id: ctx_tsc1_ko_mef
     significance: not_tested
@@ -1416,7 +1418,7 @@ claims:
   - claim_id: PMC5730846.c82
     subject: {action: knockout, entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}}
     predicate: decreases
-    object: {kind: measured_outcome, label: ATP-agarose binding, measures: {kind: protein, label: Hsp90}}
+    object: {kind: measured_outcome, label: ATP-agarose binding, measures: {kind: protein, id: FPLX:HSP90, label: Hsp90}}
     direction: decrease
     context_id: ctx_tsc1_ko_mef
     comparison: {type: two_group, comparator: {label: wild-type MEF cells}}
@@ -1433,7 +1435,7 @@ claims:
   - claim_id: PMC5730846.c83
     subject: {action: overexpression, entity: {kind: gene, id: ENSG00000165699, label: Tsc1-HA}}
     predicate: increases
-    object: {kind: measured_outcome, label: ATP-agarose binding, measures: {kind: protein, label: Hsp90}}
+    object: {kind: measured_outcome, label: ATP-agarose binding, measures: {kind: protein, id: FPLX:HSP90, label: Hsp90}}
     direction: increase
     context_id: ctx_hek293
     comparison: {type: two_group, comparator: {label: empty vector control}}
@@ -1450,7 +1452,7 @@ claims:
   - claim_id: PMC5730846.c84
     subject: {action: overexpression, entity: {kind: gene, id: ENSG00000165699, label: Tsc1-D-FLAG}, detail: "fragment D (aa 998-1164)"}
     predicate: increases
-    object: {kind: measured_outcome, label: ATP-agarose binding, measures: {kind: protein, label: Hsp90}}
+    object: {kind: measured_outcome, label: ATP-agarose binding, measures: {kind: protein, id: FPLX:HSP90, label: Hsp90}}
     direction: increase
     context_id: ctx_hek293
     comparison: {type: two_group, comparator: {label: empty vector control}}
@@ -1467,7 +1469,7 @@ claims:
   - claim_id: PMC5730846.c85
     subject: {action: knockout, entity: {kind: gene, id: ENSMUSG00000026812, label: Tsc1}}
     predicate: decreases
-    object: {kind: measured_outcome, label: biotinylated GB binding, measures: {kind: protein, label: Hsp90}}
+    object: {kind: measured_outcome, label: biotinylated GB binding, measures: {kind: protein, id: FPLX:HSP90, label: Hsp90}}
     direction: decrease
     context_id: ctx_tsc1_ko_mef
     conditions:
@@ -1486,7 +1488,7 @@ claims:
   - claim_id: PMC5730846.c86
     subject: {action: overexpression, entity: {kind: gene, id: ENSG00000165699, label: Tsc1-HA}}
     predicate: increases
-    object: {kind: measured_outcome, label: biotinylated GB binding, measures: {kind: protein, label: Hsp90}}
+    object: {kind: measured_outcome, label: biotinylated GB binding, measures: {kind: protein, id: FPLX:HSP90, label: Hsp90}}
     direction: increase
     context_id: ctx_hek293
     conditions:
@@ -1505,7 +1507,7 @@ claims:
   - claim_id: PMC5730846.c87
     subject: {action: overexpression, entity: {kind: gene, id: ENSG00000165699, label: Tsc1-D-FLAG}, detail: "fragment D (aa 998-1164)"}
     predicate: increases
-    object: {kind: measured_outcome, label: biotinylated GB binding, measures: {kind: protein, label: Hsp90}}
+    object: {kind: measured_outcome, label: biotinylated GB binding, measures: {kind: protein, id: FPLX:HSP90, label: Hsp90}}
     direction: increase
     context_id: ctx_hek293
     conditions:
@@ -2065,7 +2067,7 @@ claims:
       figure_or_table: "Figure 6I"
       quote: "Lastly, silencing of TSC1 by siRNA in c‐Abl−/− MEF cells restored Aha1 binding with Hsp90 (Fig 6I, Appendix Table S1)."
   - claim_id: PMC5730846.c119
-    subject: {kind: protein, label: Hsp90}
+    subject: {kind: protein, id: FPLX:HSP90, label: Hsp90}
     predicate: required_for
     object: {kind: protein, id: ENSG00000103197, label: Tsc2}
     direction: present

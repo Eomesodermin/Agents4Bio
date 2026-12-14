@@ -184,6 +184,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx_skmel3
   claim_type: qualitative_result
@@ -221,6 +222,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx_skmel3
   claim_type: qualitative_result
@@ -266,6 +268,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx_skmel3
   claim_type: quantitative_result
@@ -309,6 +312,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx_skmel3
   claim_type: quantitative_result
@@ -356,6 +360,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx_a375
   claim_type: qualitative_result
@@ -393,6 +398,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx_a375
   claim_type: qualitative_result
@@ -438,6 +444,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx_a375
   claim_type: quantitative_result
@@ -479,6 +486,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx_a375
   claim_type: quantitative_result

@@ -175,6 +175,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: NL20
+    id: CVCL_3756
   disease_state: null
   putative_source_organ: lung
 - context_id: ctx_hct116

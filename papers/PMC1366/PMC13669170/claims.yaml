@@ -680,6 +680,7 @@ claims:
   object:
     kind: measured_outcome
     label: body weight
+    id: EFO:0004338
   direction: 'null'
   context_id: ctx_xenograft
   claim_type: qualitative_result
@@ -963,6 +964,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: ctx_hcc_cells
   claim_type: qualitative_result

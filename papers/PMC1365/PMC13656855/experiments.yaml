@@ -15,6 +15,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: LX-2
+    id: CVCL_5792
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: not_applicable (immortalised cell line)

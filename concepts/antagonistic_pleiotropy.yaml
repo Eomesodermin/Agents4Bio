@@ -1,0 +1,21 @@
+concept_id: "CONCEPT:ANTAGONISTIC_PLEIOTROPY"
+name: "Antagonistic pleiotropy"
+short_definition: "Evolutionary genetic principle in which a single allele or gene variant confers a fitness benefit in one trait, life stage, or environment while imposing a fitness cost in another."
+status: "accepted"
+source:
+  citation: "Williams, G. C. (1957). Pleiotropy, Natural Selection, and the Evolution of Senescence. Evolution, 11(4), 398-411."
+  identifier_type: "doi"
+  identifier: "10.1111/j.1558-5646.1957.tb02911.x"
+  year: 1957
+synonyms:
+  - "antagonistic pleiotropic trade-off"
+  - "pleiotropic fitness trade-off"
+testable_definition:
+  falsification_criterion: "Falsified for a candidate locus when the beneficial and deleterious phenotypes segregate to independent linked loci rather than one pleiotropic allele, or when both traits change in the same fitness direction across backgrounds."
+  directional_expectations:
+    - "Single genetic variant or perturbation exhibits opposite-sign fitness or physiological effects across two measured traits or environments."
+provenance:
+  proposed_in_paper: "seed"
+  proposed_by: "seed"
+  proposal_issue: 0
+  created_at: "2026-12-11"

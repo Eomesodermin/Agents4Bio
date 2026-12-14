@@ -1,0 +1,106 @@
+schema_version: "0.4"
+paper_id: "PMC8602203"
+models: []
+contexts:
+- context_id: ctx_blood
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0000178"
+    label: blood
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: "MONDO:0005027"
+    label: epilepsy
+experiments:
+- experiment_id: PMC8602203.e01
+  locator: "Figure 2C, Figure 2D, Figure 2E"
+  assay: "UNRESOLVED:weighted gene co-expression network analysis"
+  design: in_silico_reanalysis
+  context_id: ctx_blood
+  reported_n: 141
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE143272
+  datasets:
+  - dataset_id: GSE143272
+    repository: GEO
+    use: reused
+    described_as: whole blood expression profiles of drug-naive and antiepileptic-drug-treated epilepsy patients and healthy subjects
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC8602203.e02
+  locator: "Figure 3A, Figure 3B, Figure 3C, Figure 3D, Figure 3E, Figure 3F, Figure 3G, Figure 3H, Figure 3I, Figure 3J"
+  assay: "UNRESOLVED:LASSO and support vector machine feature selection"
+  design: in_silico_reanalysis
+  context_id: ctx_blood
+  reported_n: 24
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE143272
+- experiment_id: PMC8602203.e03
+  locator: "Figure 4A"
+  assay: "EFO:0002768"
+  design: case_control
+  context_id: ctx_blood
+  reported_n: 141
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE143272
+- experiment_id: PMC8602203.e04
+  locator: "Figure 4B"
+  assay: "UNRESOLVED:support vector machine classification"
+  design: in_silico_reanalysis
+  context_id: ctx_blood
+  reported_n: 24
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE143272
+- experiment_id: PMC8602203.e05
+  locator: "Figure 4C, Figure 4D"
+  assay: "UNRESOLVED:clinical subgroup comparison"
+  design: cross_sectional
+  context_id: ctx_blood
+  reported_n: 24
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE143272
+- experiment_id: PMC8602203.e06
+  locator: "Figure 5A"
+  assay: "UNRESOLVED:Pearson correlation analysis"
+  design: in_silico_reanalysis
+  context_id: ctx_blood
+  reported_n: 141
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE143272
+- experiment_id: PMC8602203.e07
+  locator: "Figure 5B"
+  assay: "UNRESOLVED:protein-protein interaction network analysis"
+  design: in_silico_reanalysis
+  context_id: ctx_blood
+  reported_n: 141
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC8602203.e08
+  locator: "Figure 6A, Figure 6B"
+  assay: "UNRESOLVED:Ingenuity Pathway Analysis"
+  design: in_silico_reanalysis
+  context_id: ctx_blood
+  reported_n: 141
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

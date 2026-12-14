@@ -338,6 +338,7 @@ claims:
   object:
     kind: protein
     label: ERK
+    id: FPLX:ERK
     form:
       modifications:
       - type: phosphorylation
@@ -373,6 +374,7 @@ claims:
   object:
     kind: protein
     label: ERK
+    id: FPLX:ERK
     form:
       modifications:
       - type: phosphorylation
@@ -407,6 +409,7 @@ claims:
   object:
     kind: protein
     label: ERK
+    id: FPLX:ERK
     form:
       modifications:
       - type: phosphorylation
@@ -440,6 +443,7 @@ claims:
   object:
     kind: protein
     label: ERK
+    id: FPLX:ERK
     form:
       modifications:
       - type: phosphorylation
@@ -533,6 +537,7 @@ claims:
   object:
     kind: protein
     label: ERK
+    id: FPLX:ERK
     form:
       modifications:
       - type: phosphorylation
@@ -605,6 +610,7 @@ claims:
   object:
     kind: protein
     label: ERK
+    id: FPLX:ERK
     form:
       modifications:
       - type: phosphorylation
@@ -645,6 +651,7 @@ claims:
   object:
     kind: protein
     label: ERK
+    id: FPLX:ERK
     form:
       modifications:
       - type: phosphorylation
@@ -684,6 +691,7 @@ claims:
   object:
     kind: protein
     label: ERK
+    id: FPLX:ERK
     form:
       modifications:
       - type: phosphorylation
@@ -724,6 +732,7 @@ claims:
   object:
     kind: protein
     label: ERK
+    id: FPLX:ERK
     form:
       modifications:
       - type: phosphorylation
@@ -799,6 +808,7 @@ claims:
   object:
     kind: protein
     label: ERK
+    id: FPLX:ERK
     form:
       modifications:
       - type: phosphorylation
@@ -903,6 +913,7 @@ claims:
   object:
     kind: protein
     label: ERK
+    id: FPLX:ERK
     form:
       modifications:
       - type: phosphorylation

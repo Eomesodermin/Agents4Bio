@@ -2168,6 +2168,7 @@ claims:
   object:
     kind: pathway_or_process
     label: collagen formation
+    id: R-HSA-1474290
   direction: present
   context_id: ctx_prmt6ko
   comparison:

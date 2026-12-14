@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC9648797"
+kind: research
+pmid: "36309899"
+pmcid: "PMC9648797"
+doi: "10.18632/aging.204358"
+title: "Identification and validation of genetic signature associated with aging in chronic obstructive pulmonary disease"
+year: 2022
+journal: "Aging (Albany NY)"
+access_status: "open_access_reuse"
+license: "CC-BY-3.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

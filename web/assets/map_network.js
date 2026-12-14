@@ -11,6 +11,7 @@
     cell_type: 'Cell type',
     tissue: 'Tissue',
     gene_set: 'Gene set',
+    concept: 'Concept',
     other: 'Other'
   };
   var KIND_GROUPS = {
@@ -21,6 +22,7 @@
     cell_type: 'cell_tissue',
     tissue: 'cell_tissue',
     gene_set: 'other',
+    concept: 'other',
     other: 'other'
   };
   var DIR_META = [
@@ -41,7 +43,7 @@
     perturbation: 1, gene: 1, rna: 1, protein: 1, chemical: 1, disease: 1,
     anatomy: 1, cell_type: 1, phenotype: 1, organism: 1, complex: 1, variant: 1,
     cell_line: 1, exposure: 1, pathway_or_process: 1, cellular_component: 1,
-    gene_set: 1, measured_outcome: 1, other: 1
+    gene_set: 1, measured_outcome: 1, concept: 1, other: 1
   };
   var MOD_ORDER = ['gene', 'rna', 'protein'];
 
@@ -1363,6 +1365,10 @@
 
             var meta = mk('div', 'map-conn-meta');
             if (isEdge) meta.appendChild(mk('span', 'map-stat-pill is-edge', 'Edge (' + rec.np + 'p)'));
+            if (rec.ic) {
+              var tierLabel = rec.ct === 'operationalized_edge' ? 'Operationalized concept' : 'Theory / Interpretation';
+              meta.appendChild(mk('span', 'map-stat-pill', tierLabel));
+            }
             var dc = rec.d === 'increase' ? 0 : (rec.d === 'decrease' ? 1 : (rec.d === 'null' ? 2 : ((rec.d === 'absent' && typeof DIR_META !== 'undefined' && DIR_META[4]) ? 4 : 3)));
             var dm = dirMetaFor(dc, !!rec.dir);
             meta.appendChild(mk('span', 'map-dir-tag ' + dm.cls, rec.da ? dm.text : 'x directions differ'));

@@ -1,0 +1,527 @@
+schema_version: '0.4'
+paper_id: PMC12171620
+claims:
+- claim_id: PMC12171620.c01
+  subject:
+    kind: measured_outcome
+    label: cell density of lung tissue
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0017250
+    label: congenital pulmonary airway malformation type 2
+  direction: increase
+  context_id: ctx_cpam
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy lung tissue
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12171620.e01
+  notes: Histopathology of the resected right upper lobe of one infant; cystic and non-cystic lesion regions both showed cellular
+    proliferation and fibrosis. No quantification or test of cell density is reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: In CPAM-affected tissue, both cystic and non-cystic regions demonstrate cellular proliferation, with cell density
+      exceeding that of healthy lung tissue and manifesting fibrosis, leading to a disorganized cellular arrangement.
+- claim_id: PMC12171620.c02
+  subject:
+    kind: pathway_or_process
+    label: chronic inflammatory infiltration by lymphocytes and macrophages
+  predicate: occurs_in
+  object:
+    kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  direction: present
+  context_id: ctx_cpam
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12171620.e01
+  notes: Lymphocytes and macrophages were seen in the fibrotic areas of the CPAM lesion on haematoxylin-eosin sections; cells
+    were identified on morphology alone, with no immunostaining or counts.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: Furthermore, these CPAM-affected tissues also show signs of chronic inflammation, characterized by infiltration
+      of lymphocytes and macrophages (Figure 2).
+- claim_id: PMC12171620.c03
+  subject:
+    kind: measured_outcome
+    label: epithelial cell fraction of sequenced lung cells
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0017250
+    label: congenital pulmonary airway malformation type 2
+  direction: increase
+  context_id: ctx_cpam
+  comparison:
+    type: two_group
+    comparator:
+      label: histologically normal lung tissue of the same infant
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12171620.e02
+  magnitude: 35.44% of cells in lesion tissue against 11.76% in normal tissue
+  notes: Proportions come from one patient, so the comparison rests on a single biological replicate; the methods name chi-square
+    tests for cell proportions but no p value is given for this comparison.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: Among them, epithelial cells had the highest proportion with 35.44%.
+- claim_id: PMC12171620.c04
+  subject:
+    kind: measured_outcome
+    label: T cell fraction of sequenced lung cells
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0017250
+    label: congenital pulmonary airway malformation type 2
+  direction: decrease
+  context_id: ctx_cpam
+  comparison:
+    type: two_group
+    comparator:
+      label: histologically normal lung tissue of the same infant
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12171620.e02
+  magnitude: 9.98% of cells in lesion tissue against 34.6% in normal tissue
+  notes: T cells were the most abundant cell type in the normal sample and third most abundant in the lesion; one patient
+    only, and no test is reported for this comparison.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: This was followed by MPS with 11.12%, T cells with 9.98%, fibroblasts with 9.66%, B cells with 9.05%, erythrocytes
+      with 8.17%, endothelial cells with 4.57%, plasma cells with 3.36%, neutrophils with 3.21%, mast cells with 2.73% and
+      mural cells with 2.7%.
+- claim_id: PMC12171620.c05
+  subject:
+    kind: measured_outcome
+    label: macrophage fraction of sequenced lung cells
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0017250
+    label: congenital pulmonary airway malformation type 2
+  direction: decrease
+  context_id: ctx_cpam
+  comparison:
+    type: two_group
+    comparator:
+      label: histologically normal lung tissue of the same infant
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12171620.e02
+  magnitude: 11.12% of cells in lesion tissue against 29.34% in normal tissue
+  notes: The authors write the population as MPS or microphage cells; one patient only, and no test is reported for this comparison.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: This was followed by MPS with 11.12%, T cells with 9.98%, fibroblasts with 9.66%, B cells with 9.05%, erythrocytes
+      with 8.17%, endothelial cells with 4.57%, plasma cells with 3.36%, neutrophils with 3.21%, mast cells with 2.73% and
+      mural cells with 2.7%.
+- claim_id: PMC12171620.c06
+  subject:
+    kind: measured_outcome
+    label: erythrocyte fraction of sequenced lung cells
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0017250
+    label: congenital pulmonary airway malformation type 2
+  direction: increase
+  context_id: ctx_cpam
+  comparison:
+    type: two_group
+    comparator:
+      label: histologically normal lung tissue of the same infant
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12171620.e02
+  magnitude: 8.17% of cells in lesion tissue; erythrocytes were not among the nine cell types identified in normal tissue
+  notes: Erythrocytes were called a CPAM-specific cell subset; the normal sample is not stated to contain zero erythrocytes,
+    only that the type was not among those identified there.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: It is worth noting that CPAM samples showed an increase in the presence of erythrocytes, plasma cells and mast
+      cells, and a lack of pDCs compared to normal healthy samples.
+- claim_id: PMC12171620.c07
+  subject:
+    kind: measured_outcome
+    label: plasma cell fraction of sequenced lung cells
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0017250
+    label: congenital pulmonary airway malformation type 2
+  direction: increase
+  context_id: ctx_cpam
+  comparison:
+    type: two_group
+    comparator:
+      label: histologically normal lung tissue of the same infant
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12171620.e02
+  magnitude: 3.36% of cells in lesion tissue; plasma cells were not among the nine cell types identified in normal tissue
+  notes: Single patient; B cells were reported separately in both samples, at 9.05% in lesion and 4.54% in normal tissue.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: It is worth noting that CPAM samples showed an increase in the presence of erythrocytes, plasma cells and mast
+      cells, and a lack of pDCs compared to normal healthy samples.
+- claim_id: PMC12171620.c08
+  subject:
+    kind: measured_outcome
+    label: mast cell fraction of sequenced lung cells
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0017250
+    label: congenital pulmonary airway malformation type 2
+  direction: increase
+  context_id: ctx_cpam
+  comparison:
+    type: two_group
+    comparator:
+      label: histologically normal lung tissue of the same infant
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12171620.e02
+  magnitude: 2.73% of cells in lesion tissue; mast cells were not among the nine cell types identified in normal tissue
+  notes: Single patient, no test reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: It is worth noting that CPAM samples showed an increase in the presence of erythrocytes, plasma cells and mast
+      cells, and a lack of pDCs compared to normal healthy samples.
+- claim_id: PMC12171620.c09
+  subject:
+    kind: measured_outcome
+    label: plasmacytoid dendritic cell fraction of lung cells
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0017250
+    label: congenital pulmonary airway malformation type 2
+  direction: decrease
+  context_id: ctx_cpam
+  comparison:
+    type: two_group
+    comparator:
+      label: histologically normal lung tissue of the same infant
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12171620.e02
+  magnitude: 0.61% of cells in normal tissue; pDCs were not among the 11 cell types identified in lesion tissue
+  notes: The authors describe this as a lack of pDCs in CPAM. pDCs were the rarest type in the normal sample, so the absence
+    may reflect sampling depth in a single patient.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: It is worth noting that CPAM samples showed an increase in the presence of erythrocytes, plasma cells and mast
+      cells, and a lack of pDCs compared to normal healthy samples.
+- claim_id: PMC12171620.c10
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000084
+    label: T cell
+  direction: present
+  context_id: ctx_cpam
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12171620.e03
+  notes: NKG7 was ranked first among the top 10 differentially expressed genes of the T cell cluster in the CPAM lesion sample.
+    The differential expression test is between cell populations, not between lesion and normal tissue, so this is a T cell
+    marker result and not a measurement of an NKG7 change in CPAM. Methods give Wilcoxon rank-sum tests with Bonferroni adjustment
+    and an adjusted p threshold of 0.05; no per-gene value is reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: The results showed that in CPAM samples, the top 10 differentially expressed genes in T cells were mainly NKG7,
+      CCL5, GNLY, TRBC1, TRBC2, GZMB, CST7, CD7, KLRB1, and GZMA.
+- claim_id: PMC12171620.c11
+  subject:
+    kind: rna
+    id: ENSG00000149021
+    label: SCGB1A1
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000066
+    label: epithelial cell
+  direction: present
+  context_id: ctx_cpam
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12171620.e03
+  notes: SCGB1A1 was ranked first among the top 10 differentially expressed genes of the epithelial cluster in the CPAM lesion
+    sample, ahead of other airway secretory genes such as SCGB3A2 and SCGB3A1.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: In CPAM samples, the top 10 differentially expressed genes in epithelial cells were mainly SCGB1A1, CAPS, SCGB3A2,
+      SCGB3A1, C20ORF85, AGR3, C9ORF24, FAM183A, TPPP3, and RSPH1.
+- claim_id: PMC12171620.c12
+  subject:
+    kind: rna
+    id: ENSG00000157404
+    label: KIT
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000097
+    label: mast cell
+  direction: present
+  context_id: ctx_cpam
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12171620.e03
+  notes: KIT was fifth among the top 10 differentially expressed genes of the CPAM-specific mast cell cluster, alongside the
+    tryptases TPSAB1 and TPSD1, CPA3 and MS4A2.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: In mast cells, the differentially expressed genes mainly included TPSB1, TPSAB1, CPA3, CTSG, KIT, SLC18A2, TPSD1,
+      GATA2, MS4A2, and HPGD.
+- claim_id: PMC12171620.c13
+  subject:
+    kind: rna
+    id: ENSG00000168484
+    label: SFTPC
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000066
+    label: epithelial cell
+  direction: present
+  context_id: ctx_normal
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12171620.e04
+  notes: SFTPC was ranked first among the top 10 differentially expressed genes of the epithelial cluster in the histologically
+    normal sample, with other surfactant genes SFTPB and SFTPA1 next.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5
+    quote: On the other hand, in healthy samples, the top 10 differentially expressed genes in epithelial cells were mainly
+      SFTPC, SFTPB, SFTPA1, SLPI, SCGB1A1, NAPSA, SCGB3A2, SFTPA2, SLC34A2, and PGC.
+- claim_id: PMC12171620.c14
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0000084
+    label: T cell
+  direction: present
+  context_id: ctx_normal
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12171620.e04
+  notes: NKG7 was second among the top 10 differentially expressed genes of the T cell cluster in the histologically normal
+    sample, so it marks T cells in both tissues rather than only in the lesion.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5
+    quote: In contrast, in healthy samples, the top 10 differentially expressed genes in T cells were mainly CCL5, NKG7, GNLY,
+      CST7, GZMA, PRF1, TRBC1, CTSW, TRBC2, and GZMB.
+- claim_id: PMC12171620.c15
+  subject:
+    kind: gene_set
+    label: genes upregulated in normal lung tissue cell types
+    defined_as: cell-type-specific upregulated genes from the histologically normal lung sample of this infant
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: oxidative phosphorylation (KEGG pathway)
+  direction: present
+  context_id: ctx_normal
+  comparison:
+    type: two_group
+    comparator:
+      label: all annotated genes
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12171620.e05
+  notes: clusterProfiler KEGG over-representation analysis; oxidative phosphorylation was among the five most significant
+    pathways in the normal sample, along with lysosome, phagosome, prion disease and Parkinson disease. Significance threshold
+    was an adjusted p below 0.05; no value is reported for this pathway.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6A
+    quote: Using clusterProfiler software for KEGG pathway enrichment analysis of gene sets, the results show that in healthy
+      samples, the most significant pathways are lysosome, phagosome, prion disease, oxidative phosphorylation, and Parkinson's
+      disease.
+- claim_id: PMC12171620.c16
+  subject:
+    kind: gene_set
+    label: genes upregulated in CPAM lesion tissue cell types
+    defined_as: cell-type-specific upregulated genes from the CPAM lesion sample of this infant
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    label: adherens junction (KEGG pathway)
+  direction: present
+  context_id: ctx_cpam
+  comparison:
+    type: two_group
+    comparator:
+      label: all annotated genes
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12171620.e06
+  notes: clusterProfiler KEGG over-representation analysis; adherens junction was among the five most significant pathways
+    in the lesion sample, along with lysosome, phagosome, focal adhesion and protein processing in the endoplasmic reticulum.
+    Lysosome and phagosome were top pathways in the normal sample too, so adhesion and endoplasmic reticulum terms are what
+    separate the lesion. No value is reported for this pathway.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7A
+    quote: In the CPAM tissue region, the most significant pathways include lysosome, adherens junction, phagosome, focal
+      adhesion, and protein processing in the endoplasmic reticulum (Figures 6A, 7A).
+- claim_id: PMC12171620.c17
+  subject:
+    kind: gene_set
+    label: genes upregulated in CPAM lesion tissue cell types
+    defined_as: cell-type-specific upregulated genes from the CPAM lesion sample of this infant
+  predicate: enriched_in
+  object:
+    kind: pathway_or_process
+    id: GO:0042110
+    label: T cell activation
+  direction: present
+  context_id: ctx_cpam
+  comparison:
+    type: two_group
+    comparator:
+      label: all annotated genes
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12171620.e06
+  notes: Gene Ontology biological process over-representation; T cell activation, B cell activation and antigen receptor-mediated
+    signalling were reported as significantly enriched in the lesion sample. No per-term value is reported, and the enrichment
+    reflects the cytotoxic and T cell receptor genes that mark the T cell cluster.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 7C
+    quote: GO analysis indicates that in the realm of biological processes (BP), processes related to immune responses, such
+      as T cell activation, B cell activation, and antigen receptor-mediated signaling pathways, are significantly enriched
+      in CPAM tissues.
+- claim_id: PMC12171620.c18
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0017250
+    label: congenital pulmonary airway malformation type 2
+  direction: increase
+  context_id: ctx_cpam
+  comparison:
+    type: two_group
+    comparator:
+      label: histologically normal lung tissue of the same infant
+  significance: asserted_without_test
+  claim_type: interpretation
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC12171620.e03
+  - PMC12171620.e04
+  supported_by_claims:
+  - PMC12171620.c10
+  - PMC12171620.c14
+  notes: The authors state in the abstract and discussion that NKG7, with CCL5 and GNLY, is more highly expressed in CPAM
+    samples and read this as greater inflammatory severity, and they name NKG7 a potential CPAM target. No lesion-versus-normal
+    test or effect size for NKG7 is reported anywhere in the paper, and NKG7 sits in the T cell top-10 list for both tissues,
+    so the direction rests on the authors' assertion rather than a shown measurement. One patient.
+  rests_on: text
+  locator:
+    section: Discussion
+    quote: Genes such as CCL5, NKG7, and GNLY show significant differential expression in both sample groups, and these genes
+      are associated with immune response and cytotoxic activity, with higher expression levels in CPAM samples, possibly
+      reflecting an increase in the severity of inflammatory responses (14-16).

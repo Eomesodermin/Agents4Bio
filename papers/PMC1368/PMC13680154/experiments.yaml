@@ -66,6 +66,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: NK-92
+    id: CVCL_2142
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: not_applicable
@@ -81,6 +82,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: NK-92
+    id: CVCL_2142
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: not_applicable

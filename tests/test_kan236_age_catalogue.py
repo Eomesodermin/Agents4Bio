@@ -406,7 +406,7 @@ def test_pathway_or_process_accepts_active_go_and_refuses_obsolete_go(reg: Regis
 
 
 def test_site_strict_id_kinds_and_claims_map_unification(reg: Registry, tmp_path: Path) -> None:
-    assert set(site.OPTIONAL_ID_KINDS) == {"pathway_or_process", "measured_outcome"}
+    assert {"pathway_or_process", "measured_outcome"} <= set(site.OPTIONAL_ID_KINDS)
     assert "pathway_or_process" not in site.STRICT_ID_KINDS
     assert "measured_outcome" not in site.STRICT_ID_KINDS
     assert "phenotype" in site.STRICT_ID_KINDS

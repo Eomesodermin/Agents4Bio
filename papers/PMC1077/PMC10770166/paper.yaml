@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC10770166"
+kind: research
+pmid: "38182561"
+pmcid: "PMC10770166"
+doi: "10.1038/s41419-023-06376-w"
+title: "Effects of methionine deficiency on B7H3-DAP12-CAR-T cells in the treatment of lung squamous cell carcinoma"
+year: 2024
+journal: "Cell Death & Disease"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

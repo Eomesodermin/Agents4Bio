@@ -1,0 +1,405 @@
+schema_version: '0.4'
+paper_id: PMC13059162
+claims:
+- claim_id: PMC13059162.c01
+  subject:
+    kind: rna
+    label: hsa-miR-142-3p
+  predicate: differs_between
+  object:
+    kind: disease
+    label: psoriasis
+    id: MONDO:0005083
+  direction: increase
+  context_id: ctx_skin
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: asserted_without_test
+  comparison:
+    type: two_group
+    comparator:
+      label: paired non-lesional skin of the same patients
+  backed_by:
+  - e01
+  rests_on: both
+  notes: miR-146a-5p, miR-574-5p, miR-32-3p, miR-187-3p, miR-3911 and miR-1180-3p rose alongside it, on top of the already
+    known miR-203a-3p.
+  locator:
+    section: Results
+    figure_or_table: Fig. 1A
+    quote: By investigating the expression of other GU-rich miRNAs in these same biopsies, we detected a marked upregulation
+      in lesional skin of miR142-3p, miR146a-5p, miR574-5p, miR32-3p, miR187-3p, miR3911 and miR1180-3p in addition to miR203a-3p
+      (Fig.
+- claim_id: PMC13059162.c02
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: psoriatic microRNA mix (pso-miR)
+      description: 10 ug/mL mix of synthetic GU-rich microRNAs upregulated in psoriatic lesional skin
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell lysis of K562 target cells
+    unit: percent
+  direction: increase
+  context_id: ctx_pbmc
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: vehicle-treated PBMCs
+  conditions:
+  - role: abolished_by
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: Enpatoran
+        description: selective dual TLR7/8 antagonist used at 1 uM
+  backed_by:
+  - e02
+  rests_on: both
+  notes: CD107a degranulation, CD69 and IFN-gamma followed the same pattern, all blocked by Enpatoran.
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A,B
+    quote: Within PBMCs, pso-miR stimulated NK cell cytotoxicity against K562 target cells, a prototypical NK-sensitive leukemia
+      cell line (Fig.
+- claim_id: PMC13059162.c03
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: psoriatic microRNA mix (pso-miR)
+      description: 10 ug/mL mix of synthetic psoriatic microRNAs applied to highly purified NK cells
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: NK cell activation and cytotoxicity
+  direction: 'null'
+  context_id: ctx_nk
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: not_significant
+  comparison:
+    type: two_group
+    comparator:
+      label: vehicle-treated purified NK cells
+  backed_by:
+  - e09
+  rests_on: both
+  notes: Purified NK cells added back to autologous PBMCs responded like untouched NK cells, ruling out a purification artefact.
+  locator:
+    section: Results
+    figure_or_table: Fig. 2A-E
+    quote: However, pso-miR failed to activate purified NK cells (Fig.
+- claim_id: PMC13059162.c04
+  subject:
+    kind: rna
+    label: TLR7
+    id: ENSG00000196664
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  direction: absent
+  context_id: ctx_nk
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  significance: not_tested
+  backed_by:
+  - e03
+  rests_on: both
+  notes: TLR8 was likewise absent, at mRNA and protein level, with pDCs and monocyte-derived DCs as positive controls.
+  locator:
+    section: Results
+    figure_or_table: Fig. 2F
+    quote: In line with our results, we demonstrate that highly purified NK cells do not express TLR7 and TLR8, both at the
+      mRNA (Fig.
+- claim_id: PMC13059162.c05
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: B18R type I interferon decoy receptor
+      description: soluble vaccinia virus decoy receptor that neutralises type I interferons, used at 1 ug/mL
+  predicate: decreases
+  object:
+    kind: protein
+    label: IFNG
+    id: ENSG00000111537
+  direction: decrease
+  context_id: ctx_pbmc
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: multi_level
+  conditions:
+  - role: under
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: psoriatic microRNA mix (pso-miR)
+        description: 10 ug/mL mix of synthetic psoriatic microRNAs applied to PBMCs
+  backed_by:
+  - e04
+  rests_on: both
+  notes: Anti-IL-12, anti-IL-18 and the blocker mix cut IFN-gamma too, while anti-IL-15 did not. B18R hit CD56dim NK cells
+    hardest, anti-IL-12 the CD56bright subset. Only B18R reduced CD107a on its own, and anti-BDCA2 blockade of pDCs reproduced
+    the effect.
+  locator:
+    section: Results
+    figure_or_table: Fig. 3C
+    quote: A significant inhibition of IFN-γ production was observed in PBMCs treated with B18R, a decoy receptor for type
+      I IFNs, anti-IL-12, anti-IL-18 and the mix of all blocking reagents, but not with anti-IL-15 (Fig.
+- claim_id: PMC13059162.c06
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: psoriatic microRNA mix (pso-miR)
+      description: 10 ug/mL mix of synthetic psoriatic microRNAs applied to purified plasmacytoid dendritic cells
+  predicate: increases
+  object:
+    kind: protein
+    label: IFNA1
+    id: ENSG00000197919
+  direction: increase
+  context_id: ctx_acc
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: vehicle-treated plasmacytoid dendritic cells
+  backed_by:
+  - e05
+  rests_on: both
+  notes: pDCs made no IL-12 or IL-18; total monocytes made both, with non-classical monocytes the main IL-12 source and classical
+    monocytes the main IL-18 source.
+  locator:
+    section: Results
+    figure_or_table: Fig. 4A
+    quote: According to our previous work with different TLR7-activating miRNAs [22, 23], we confirm that pso-miR induce a
+      strong release of IFN-α by purified pDCs in a TLR7-dependent manner (Fig.
+- claim_id: PMC13059162.c07
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: psoriatic microRNA mix (pso-miR)
+      description: 10 ug/mL mix of synthetic psoriatic microRNAs applied to purified monocytes
+  predicate: increases
+  object:
+    kind: protein
+    label: IL18
+    id: ENSG00000150782
+  direction: increase
+  context_id: ctx_acc
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: vehicle-treated monocytes
+  conditions:
+  - role: abolished_by
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: Enpatoran
+        description: selective dual TLR7/8 antagonist used at 1 uM
+  backed_by:
+  - e05
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig. 4B
+    quote: Total monocytes produced both IL-12 and IL-18 following pso-miR stimulation in a TLR7/8-dependent manner (Fig.
+- claim_id: PMC13059162.c08
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: psoriatic microRNA mix (pso-miR)
+      description: 10 ug/mL mix of synthetic psoriatic microRNAs applied to a pDC, NK cell and monocyte coculture
+  predicate: increases
+  object:
+    kind: protein
+    label: IFNG
+    id: ENSG00000111537
+  direction: increase
+  context_id: ctx_acc
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: the same coculture left unstimulated
+  conditions:
+  - role: abolished_by
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: Enpatoran
+        description: selective dual TLR7/8 antagonist used at 1 uM
+  backed_by:
+  - e06
+  rests_on: both
+  notes: NK cells in the three-cell coculture also degranulated, and the coculture released IFN-alpha, IL-12 and IL-18.
+  locator:
+    section: Results
+    figure_or_table: Fig. 5B,C
+    quote: In accordance, NK cells cocultured with pDCs and monocytes produced significant amounts of IFN-γ (Fig.
+- claim_id: PMC13059162.c09
+  subject:
+    kind: cell_type
+    label: CD56dim natural killer cells
+  predicate: occurs_in
+  object:
+    kind: disease
+    label: psoriasis
+    id: MONDO:0005083
+  direction: present
+  context_id: ctx_skin
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  significance: not_tested
+  backed_by:
+  - e07
+  rests_on: both
+  notes: Found in lesional skin alongside the better known, more abundant CD56bright subset; both carried CXCR4, CD25 and
+    CD69 at similar levels.
+  locator:
+    section: Results
+    figure_or_table: Fig. 6B
+    quote: Among these, we demonstrate the presence of a so far overlooked component of CD56dim NK cells, in addition to the
+      previously described and more abundant CD56bright cells (Fig.
+- claim_id: PMC13059162.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: psoriatic microRNA mix (pso-miR)
+      description: 10 ug/mL mix of synthetic psoriatic microRNAs applied to PBMCs from healthy donors
+  predicate: increases
+  object:
+    kind: protein
+    label: IFNG
+    id: ENSG00000111537
+  direction: increase
+  context_id: ctx_pbmc
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: vehicle-treated PBMCs
+  conditions:
+  - role: only_in
+    entity:
+      kind: cell_type
+      label: CD8-positive, alpha-beta T cell
+      id: CL:0000625
+  - role: abolished_by
+    entity:
+      action: treatment
+      entity:
+        kind: other
+        label: Enpatoran
+        description: selective dual TLR7/8 antagonist used at 1 uM
+  backed_by:
+  - e08
+  rests_on: both
+  magnitude: 8% to 12% of CD3+CD8+ T cells accumulated IFN-gamma; CD4+ T cells did not.
+  notes: CD69 rose on the same cells, and the cytokine blockers cut IFN-gamma as they did in NK cells.
+  locator:
+    section: Results
+    figure_or_table: Fig. 7A-C
+    quote: When analyzing the expression of intracellular IFN-γ in PBMCs from healthy donors, we serendipitously noticed that
+      a fraction of CD3+CD8+ T cells (8%-12%), but not CD3+CD4+ T cells, accumulated this cytokine (Fig.
+- claim_id: PMC13059162.c11
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: psoriatic microRNA mix (pso-miR)
+      description: 10 ug/mL mix of synthetic psoriatic microRNAs applied to PBMCs
+  predicate: increases
+  object:
+    kind: rna
+    label: IL12A
+    id: ENSG00000168811
+  direction: increase
+  context_id: ctx_pbmc
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: asserted_without_test
+  comparison:
+    type: multi_level
+  backed_by:
+  - e04
+  rests_on: both
+  notes: Type I interferon and IL-18 transcripts rose as well, IL-15 did not, and the IFN-gamma transcript came up later,
+    consistent with NK activation following accessory cell cytokines.
+  locator:
+    section: Results
+    figure_or_table: Fig. 3A
+    quote: 3Ashows that pso-miR rapidly induced the transcription of mRNAs for type I IFNs (IFN-\documentclass[12pt]{minimal}
+      \usepackage{amsmath} \usepackage{wasysym} \usepackage{amsfonts} \usepackage{amssymb} \usepackage{amsbsy} \usepackage{mathrsfs}
+      \usepackage{upgreek} \setlength{\oddsidemargin}{-69pt} \begin{document}$$\alpha $$\end{document} and IFN-\documentclass[12pt]{minimal}
+      \usepackage{amsmath} \usepackage{wasysym} \usepackage{amsfonts} \usepackage{amssymb} \usepackage{amsbsy} \usepackage{mathrsfs}
+      \usepackage{upgreek} \setlength{\oddsidemargin}{-69pt} \begin{document}$$\beta $$\end{document}), IL-12 and IL-18 but
+      not of IL-15.
+- claim_id: PMC13059162.c12
+  subject:
+    kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  predicate: differs_between
+  object:
+    kind: disease
+    label: psoriasis
+    id: MONDO:0005083
+  direction: increase
+  context_id: ctx_skin
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  significance: significant
+  comparison:
+    type: two_group
+    comparator:
+      label: non-lesional skin of the same patients
+  backed_by:
+  - e07
+  rests_on: both
+  notes: Lesional skin carried far more infiltrating CD45-positive leukocytes overall, CD56+CD3- NK cells among them.
+  locator:
+    section: Results
+    figure_or_table: Fig. 6A
+    quote: In agreement with previous results [62], skin biopsies from lesional psoriatic patients (LS) revealed the presence
+      of huge amount of infiltrating CD45+ cells as compared to non-lesional skin (NLS), including CD56+CD3- NK cells (Fig.
