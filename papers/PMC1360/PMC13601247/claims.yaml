@@ -40,6 +40,7 @@ claims:
   object:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   direction: decrease
   context_id: ctx1
   claim_type: quantitative_result

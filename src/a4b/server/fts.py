@@ -54,6 +54,7 @@ ALLOWED_SEARCH_KINDS: frozenset[str] = frozenset(
         "measured_outcome",
         "gene_set",
         "drug_or_perturbation",
+        "concept",
         "other",
     }
 )
@@ -67,6 +68,7 @@ _NODE_KIND_SET: frozenset[str] = frozenset(
         "measured_outcome",
         "gene_set",
         "drug_or_perturbation",
+        "concept",
         "other",
     }
 )
@@ -408,7 +410,12 @@ def _build_link_payload(
     return rec, title_text, meta_text
 
 
-def build_fts_index(map_db_path: str | Path, out_fts_path: str | Path) -> dict[str, Any]:
+def build_fts_index(
+    map_db_path: str | Path,
+    out_fts_path: str | Path,
+    *,
+    concepts_dir: str | Path | None = None,
+) -> dict[str, Any]:
     """Build a separate read-only FTS5 SQLite index from `a4b_map.sqlite`."""
     src_db = Path(map_db_path)
     dst_fts = Path(out_fts_path)
@@ -451,6 +458,20 @@ def build_fts_index(map_db_path: str | Path, out_fts_path: str | Path) -> dict[s
     doc_id = 1
 
     # Nodes first in doc_id order; rank_score orders search results cleanly.
+    concept_meta_by_id: dict[str, dict[str, Any]] = {}
+    from a4b.concepts import load_concept_cards
+    from a4b.registry import find_repo_root
+
+    resolved_cdir: Path | None = Path(concepts_dir) if concepts_dir is not None else None
+    if resolved_cdir is None:
+        try:
+            resolved_cdir = find_repo_root() / "concepts"
+        except FileNotFoundError:
+            resolved_cdir = None
+    if resolved_cdir is not None and resolved_cdir.is_dir():
+        for cc in load_concept_cards(resolved_cdir):
+            concept_meta_by_id[cc["concept_id"]] = cc
+
     for nd in nodes_rows:
         payload = {
             "node_id": str(nd["node_id"]),
@@ -469,16 +490,17 @@ def build_fts_index(map_db_path: str | Path, out_fts_path: str | Path) -> dict[s
         title_text = " ".join(
             x for x in (str(nd["label"]), str(nd["registry_id"] or ""), str(nd["node_id"])) if x
         )
-        meta_text = " ".join(
-            x
-            for x in (
-                str(nd["kind"]),
-                str(nd["kind_label"]),
-                str(nd["namespace"] or ""),
-                str(nd["taxon"] or ""),
-            )
-            if x
-        )
+        cc_meta = concept_meta_by_id.get(str(nd["registry_id"] or "")) if str(nd["kind"]) == "concept" else None
+        meta_parts = [
+            str(nd["kind"]),
+            str(nd["kind_label"]),
+            str(nd["namespace"] or ""),
+            str(nd["taxon"] or ""),
+        ]
+        if cc_meta is not None:
+            meta_parts.append(str(cc_meta.get("short_definition") or ""))
+            meta_parts.extend(str(s) for s in (cc_meta.get("synonyms") or ()))
+        meta_text = " ".join(x for x in meta_parts if x)
         doc_rows.append(
             (
                 doc_id,

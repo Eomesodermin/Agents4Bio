@@ -107,6 +107,7 @@ claims:
   object:
     kind: cellular_component
     label: lipid droplet
+    id: GO:0005811
   direction: present
   context_id: ctx_tcga_paad
   claim_type: qualitative_result

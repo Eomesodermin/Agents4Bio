@@ -1255,9 +1255,9 @@ def test_r4_f4_f7_f8_author_cell_donor_lookup_and_dose_target_float(tmp_path: Pa
     # F7: cdoc["donor_pool_id"] is a pool ID value, not a column name lookup
     days = np.tile([0.0, 2.0, 4.0], 4)
     s_dp = pd.DataFrame(
-        {"sample_id": sids, "replicate_unit_id": sids, "cohort_tag": np.repeat(["P1", "P2"], 6), "day": days}
+        {"sample_id": sids, "replicate_unit_id": sids, "R4F7_cohort_tag": np.repeat(["P1", "P2"], 6), "day": days}
     )
-    c_dp = _base_contrast("R4F7", "tc", "time_course", "day", time_column="day", donor_pool_id="cohort_tag")
+    c_dp = _base_contrast("R4F7", "tc", "time_course", "day", time_column="day", donor_pool_id="R4F7_cohort_tag")
     root_dp, ds_dp = _make_dataset(tmp_path, "R4F7", "tc", s_dp, mat_d, c_dp)
     run_dataset_models(ds_dp, tmp_path / "out_r4f7", repo_root=root_dp, execute_untrusted=True)
     obs_dp = pd.read_parquet(tmp_path / "out_r4f7" / "R4F7.tc.parquet")

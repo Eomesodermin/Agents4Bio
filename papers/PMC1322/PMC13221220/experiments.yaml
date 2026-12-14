@@ -65,6 +65,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HT-1080
+    id: CVCL_0317
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: not_reported
@@ -88,6 +89,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293T
+    id: CVCL_0063
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: not_reported
@@ -99,6 +101,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293
+    id: CVCL_0045
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: not_reported
@@ -110,6 +113,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: RCC4
+    id: CVCL_0498
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: not_reported
@@ -121,6 +125,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: MDA-MB-231
+    id: CVCL_0062
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: not_reported
@@ -143,6 +148,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: 786-O
+    id: CVCL_1051
   model_system: human_cell_line
   sex: not_reported
   age_or_stage: not_reported
@@ -171,6 +177,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: C2C12
+    id: CVCL_0188
   model_system: animal_cell_line
   sex: not_reported
   age_or_stage: differentiated myotube

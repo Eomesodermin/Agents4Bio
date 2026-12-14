@@ -9,6 +9,7 @@ claims:
   object:
     kind: cell_line
     label: PANC-1
+    id: CVCL_0480
   direction: increase
   context_id: panc_baseline
   claim_type: qualitative_result
@@ -49,6 +50,7 @@ claims:
   object:
     kind: cell_line
     label: PANC-1
+    id: CVCL_0480
   direction: decrease
   context_id: panc_baseline
   claim_type: qualitative_result
@@ -92,6 +94,7 @@ claims:
   object:
     kind: cell_line
     label: PANC-1
+    id: CVCL_0480
   direction: decrease
   context_id: panc_baseline
   claim_type: qualitative_result
@@ -135,6 +138,7 @@ claims:
   object:
     kind: cell_line
     label: PANC-1
+    id: CVCL_0480
   direction: increase
   context_id: panc_baseline
   claim_type: qualitative_result
@@ -178,6 +182,7 @@ claims:
   object:
     kind: cell_line
     label: PANC-1
+    id: CVCL_0480
   direction: increase
   context_id: panc_baseline
   claim_type: qualitative_result
@@ -221,6 +226,7 @@ claims:
   object:
     kind: cell_line
     label: PANC-1
+    id: CVCL_0480
   direction: increase
   context_id: panc_baseline
   claim_type: qualitative_result
@@ -264,6 +270,7 @@ claims:
   object:
     kind: cell_line
     label: PANC-1
+    id: CVCL_0480
   direction: increase
   context_id: panc_baseline
   claim_type: qualitative_result
@@ -306,6 +313,7 @@ claims:
   object:
     kind: cell_line
     label: PANC-1
+    id: CVCL_0480
   direction: increase
   context_id: panc_baseline
   claim_type: qualitative_result
@@ -350,6 +358,7 @@ claims:
   object:
     kind: cell_line
     label: PANC-1
+    id: CVCL_0480
   direction: increase
   context_id: panc_baseline
   claim_type: qualitative_result
@@ -391,6 +400,7 @@ claims:
   object:
     kind: cell_line
     label: PANC-1
+    id: CVCL_0480
   direction: increase
   context_id: panc_baseline
   claim_type: qualitative_result
@@ -435,6 +445,7 @@ claims:
   object:
     kind: cell_line
     label: PANC-1
+    id: CVCL_0480
   direction: increase
   context_id: panc_baseline
   claim_type: qualitative_result

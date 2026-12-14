@@ -2194,6 +2194,7 @@ claims:
   object:
     kind: measured_outcome
     label: mRNA stability
+    id: OBA:0000093
     measures:
       kind: rna
       label: HMGB1
@@ -2260,6 +2261,7 @@ claims:
   object:
     kind: measured_outcome
     label: mRNA stability
+    id: OBA:0000093
     measures:
       kind: rna
       label: HMGB1

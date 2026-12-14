@@ -29,6 +29,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HeLa
+    id: CVCL_0030
   disease_state: null
 - context_id: ctx_hek293t
   taxon: NCBITaxon:9606
@@ -40,6 +41,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293T
+    id: CVCL_0063
   disease_state: null
 - context_id: ctx_bel7402
   taxon: NCBITaxon:9606
@@ -73,6 +75,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: C2C12
+    id: CVCL_0188
   disease_state: null
 - context_id: ctx_invitro
   taxon: NCBITaxon:9606

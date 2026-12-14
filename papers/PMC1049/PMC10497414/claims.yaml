@@ -316,6 +316,7 @@ claims:
     entity:
       kind: cell_line
       label: MOLM-13
+      id: CVCL_2119
   significance: not_reported
   claim_type: qualitative_result
   asserted_strength: causal

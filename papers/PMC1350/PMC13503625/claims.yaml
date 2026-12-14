@@ -2130,6 +2130,7 @@ claims:
   object:
     kind: complex
     label: fibrinogen
+    id: FPLX:Fibrinogen
   direction: decrease
   context_id: ctx_lung
   comparison:

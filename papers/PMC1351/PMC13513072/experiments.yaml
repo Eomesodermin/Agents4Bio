@@ -186,6 +186,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: 3T3-L1
+    id: CVCL_0123
   model_system: animal_cell_line
   sex: not_reported
   age_or_stage: day 7–8 differentiated adipocytes
@@ -202,6 +203,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: 3T3-L1
+    id: CVCL_0123
   model_system: animal_cell_line
   sex: not_reported
   age_or_stage: day 7 differentiated adipocytes

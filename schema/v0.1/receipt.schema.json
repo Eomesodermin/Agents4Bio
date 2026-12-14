@@ -45,6 +45,11 @@
       "type": ["string", "null"],
       "minLength": 1,
       "pattern": "\\S"
+    },
+    "exclusions_file": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "pattern": "\\S"
     }
   }
 }

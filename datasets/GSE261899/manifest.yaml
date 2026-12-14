@@ -1,0 +1,99 @@
+# GSE261899: Genome-wide CRISPR knockout screen in HEK293 cells under actinonin,
+# chloramphenicol, and concanamycin A (Nat Commun 2025, PMC12769673; PMID: 41339359).
+#
+# Deposited table defect summary (verified by scripts/check_gse261899_date_cells.py):
+# - 19,112 genes x 26 columns across 4 MAGeCK-MLE conditions (EtOH, treatmentAct,
+#   treatmentCAP, treatmentACTCa); 1,148 non-numeric cells in 882 genes.
+# - 1,146 date-corrupted z cells across EtOH|z (149), treatmentAct|z (573),
+#   treatmentCAP|z (206), and treatmentACTCa|z (218), including latin-1 German month
+#   strings ("Mèrz", byte 0xe8).
+# - 1,145 of 1,146 corrupted z cells are rebuilt from intact wald-p-value via
+#   scipy.stats.norm.isf(p / 2.0) signed by intact beta; 1 cell (TSC2 treatmentAct|z)
+#   is excluded as NaN because treatmentAct|beta ("17-Jan") is also date-corrupted.
+# - 1 comma-decimal cell (FBXL12 treatmentCAP|wald-p-value = "3,00E-07") is parsed
+#   to 3.00e-07 and verified against intact treatmentCAP|z = -5.1234.
+schema_version: '0.1'
+registry_version: 2026.12.ensembl-verified-v0.2
+dataset_id: GSE261899
+taxon: NCBITaxon:9606
+modality: OBI:0003659
+declared_scale: summary_statistics
+unit_of_replication: independent_culture
+replicate_unit_evidence: paper_text
+expected_sample_count: 4
+sources:
+- kind: remote_file
+  url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261899/suppl/GSE261899_CRISPR_vATPase_output_.mle.gene_summary.txt.gz
+  local_name: mle_gene_summary.txt.gz
+  sha256: 5638b61283b69d23ccb751e9f566e98f2f3715196f5a966c84ab09d0040bed99
+  bytes: 1529974
+exclusions: []
+positive_controls: []
+defects:
+- kind: spreadsheet_date_mangling
+  columns:
+  - EtOH|z
+  - treatmentAct|z
+  - treatmentCAP|z
+  - treatmentACTCa|z
+  affected_cells: 1146
+  affected_features: 881
+  evidence: >-
+    Deposited MAGeCK-MLE table contains 1,146 Excel date-mangled strings across the
+    four z columns (149 EtOH|z, 573 treatmentAct|z, 206 treatmentCAP|z, 218
+    treatmentACTCa|z; including latin-1 byte 0xe8 in German month "Mèrz").
+    scripts/check_gse261899_date_cells.py verifies z = M.hhNN -> Mon-NN (1,126/1,139
+    within 0.001 and 1,136/1,139 within 0.006 of norm.isf(wald_p / 2)) and D.000M ->
+    DD. Mon (5/7 within 0.001); control: 75,302 intact z cells include 38,274 negative
+    values of the same shape (0 converted) and 1 intact positive cell; 77%-83% of
+    positively selected genes (beta > 0, |z| >= 1.19) are affected.
+  handling: reconstructed
+  reconstruction:
+    target_columns:
+    - EtOH|z
+    - treatmentAct|z
+    - treatmentCAP|z
+    - treatmentACTCa|z
+    method: wald_p_two_sided_normal_isf_signed_by_beta
+    value_status_label: reconstructed
+    cells_reconstructed: 1145
+    unrecoverable_action: excluded
+    note: >-
+      1,145 of 1,146 date-corrupted z cells are reconstructed from intact
+      wald-p-value and intact beta; 1 cell (TSC2 treatmentAct|z='Mèrz 17') is
+      excluded as NaN because treatmentAct|beta='17-Jan' is also date-corrupted
+      and cannot supply an intact sign.
+- kind: spreadsheet_date_mangling
+  columns:
+  - treatmentAct|beta
+  affected_cells: 1
+  affected_features: 1
+  evidence: >-
+    TSC2 treatmentAct|beta contains Excel date string '17-Jan' (verified via
+    a4b.sdk.coerce_numeric); neither magnitude nor sign is recoverable from the
+    deposited gene summary table.
+  handling: excluded
+- kind: comma_decimal
+  columns:
+  - treatmentCAP|wald-p-value
+  affected_cells: 1
+  affected_features: 1
+  evidence: >-
+    FBXL12 treatmentCAP|wald-p-value is formatted as German/European decimal-comma
+    string '"3,00E-07"'; verified against intact treatmentCAP|z=-5.1234
+    (scipy.stats.norm.isf(3.00e-07 / 2) = 5.123447).
+  handling: reconstructed
+  reconstruction:
+    target_column: treatmentCAP|wald-p-value
+    method: european_comma_decimal_to_dot_float
+    value_status_label: reconstructed
+    cells_reconstructed: 1
+tools_used:
+- name: numpy
+  version: '2.5.5'
+- name: pandas
+  version: '3.1.2'
+- name: scipy
+  version: '1.18.1'
+parser:
+  entrypoint: parse.py:load_dataset

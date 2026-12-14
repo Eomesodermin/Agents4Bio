@@ -720,8 +720,8 @@ def test_export_site_data_exports_v03_entries_with_zero_exclusions_and_counts_po
     cmap = json.loads((out_dir / site.CLAIMS_MAP_FILE).read_text(encoding="utf-8"))
     assert cmap["counts"]["claims"] == 13
 
-    # contributor_points counts 10 (paper) + 13 (bio) + 4 (method) = 27 points
+    # contributor_points counts 5 (paper) + (13 + 4) // 20 = 5 points
     pts = json.loads((out_dir / site.POINTS_FILE).read_text(encoding="utf-8"))
     assert pts["counts"]["papers"] == 1
     assert pts["counts"]["claims"] == 17
-    assert pts["counts"]["points"] == 27
+    assert pts["counts"]["points"] == 5

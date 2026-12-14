@@ -266,6 +266,7 @@ claims:
   object:
     kind: pathway_or_process
     label: apoptosis
+    id: R-HSA-109581
   direction: increase
   context_id: ctx6
   claim_type: qualitative_result
@@ -761,6 +762,7 @@ claims:
   object:
     kind: protein
     label: PI3K
+    id: FPLX:PI3K
     form:
       modifications:
       - type: phosphorylation
@@ -861,6 +863,7 @@ claims:
   object:
     kind: protein
     label: PI3K
+    id: FPLX:PI3K
     form:
       modifications:
       - type: phosphorylation

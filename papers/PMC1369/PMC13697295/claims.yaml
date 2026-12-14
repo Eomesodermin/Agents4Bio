@@ -311,6 +311,7 @@ claims:
   object:
     kind: measured_outcome
     label: systolic blood pressure
+    id: EFO:0006335
   direction: decrease
   context_id: ctx_rat_hfhf
   claim_type: qualitative_result
@@ -368,6 +369,7 @@ claims:
   object:
     kind: measured_outcome
     label: HOMA-IR
+    id: EFO:0004501
   direction: decrease
   context_id: ctx_rat_hfhf
   claim_type: qualitative_result
@@ -608,6 +610,7 @@ claims:
   object:
     kind: measured_outcome
     label: systolic blood pressure
+    id: EFO:0006335
   direction: increase
   context_id: ctx_rat_hfhf
   claim_type: qualitative_result
@@ -677,6 +680,7 @@ claims:
   object:
     kind: measured_outcome
     label: HOMA-IR
+    id: EFO:0004501
   direction: increase
   context_id: ctx_rat_hfhf
   claim_type: qualitative_result
@@ -1448,6 +1452,7 @@ claims:
   object:
     kind: measured_outcome
     label: systolic blood pressure
+    id: EFO:0006335
   direction: increase
   context_id: ctx_rat_hfhf
   claim_type: qualitative_result
@@ -1517,6 +1522,7 @@ claims:
   object:
     kind: measured_outcome
     label: HOMA-IR
+    id: EFO:0004501
   direction: increase
   context_id: ctx_rat_hfhf
   claim_type: qualitative_result

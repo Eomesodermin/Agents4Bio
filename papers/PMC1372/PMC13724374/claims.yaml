@@ -484,6 +484,7 @@ claims:
   object:
     kind: measured_outcome
     label: Interventricular septum thickness
+    id: OBA:0006021
     unit: mm
   direction: 'null'
   context_id: npas_early_normal_diet_npas2_ko
@@ -520,6 +521,7 @@ claims:
   object:
     kind: measured_outcome
     label: Interventricular septum thickness
+    id: OBA:0006021
     unit: mm
   direction: increase
   context_id: npas_early_diabetic_npas2_ko
@@ -557,6 +559,7 @@ claims:
   object:
     kind: measured_outcome
     label: Heart rate
+    id: OBA:1001087
     unit: beats/minute
   direction: 'null'
   context_id: npas_early_normal_diet_npas2_ko
@@ -589,6 +592,7 @@ claims:
   object:
     kind: measured_outcome
     label: Heart rate
+    id: OBA:1001087
     unit: beats/minute
   direction: 'null'
   context_id: npas_early_diabetic_npas2_ko
@@ -3726,6 +3730,7 @@ claims:
   object:
     kind: measured_outcome
     label: Heart rate
+    id: OBA:1001087
     unit: bpm
   direction: 'null'
   context_id: npas_late_mouse_wt
@@ -4063,6 +4068,7 @@ claims:
   object:
     kind: measured_outcome
     label: Heart rate
+    id: OBA:1001087
     unit: bpm
   direction: 'null'
   context_id: npas_late_mouse_cko
@@ -4289,6 +4295,7 @@ claims:
   object:
     kind: measured_outcome
     label: Heart rate
+    id: OBA:1001087
     unit: bpm
   direction: 'null'
   context_id: npas_late_mouse_cko

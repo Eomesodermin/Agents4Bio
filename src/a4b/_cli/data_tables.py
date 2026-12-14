@@ -52,6 +52,11 @@ def _add_check_data(sub: argparse._SubParsersAction) -> argparse.ArgumentParser:
         action="store_true",
         help="Fetch Europe PMC fullTextXML (read-only) to verify supplement filenames and repository accessions",
     )
+    p_ckd.add_argument(
+        "--table-id",
+        default=None,
+        help="Verify that a specific table_id exists and passes in data.yaml",
+    )
     p_ckd.add_argument("--json", action="store_true", help="Print JSON output")
     return p_ckd
 
@@ -59,7 +64,7 @@ def _add_check_data(sub: argparse._SubParsersAction) -> argparse.ArgumentParser:
 def _run_check_data(args: argparse.Namespace) -> int:
     from a4b.data_tables import check_data_entry
 
-    res = check_data_entry(args.paper_dir, verify_sources=args.verify_sources)
+    res = check_data_entry(args.paper_dir, verify_sources=args.verify_sources, table_id=args.table_id)
     if args.json:
         print(json.dumps(res, indent=2))
     else:

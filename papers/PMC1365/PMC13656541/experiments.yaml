@@ -27,6 +27,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: NK-92MI
+    id: CVCL_3755
   sex: not_reported
   age_or_stage: not_reported
   disease_state: null
