@@ -1,0 +1,151 @@
+schema_version: "0.4"
+paper_id: "PMC11288856"
+models: []
+contexts:
+- context_id: ctx_bm_bulk
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0002371"
+    label: bone marrow
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: not_specified
+  disease_state:
+    kind: disease
+    id: "MONDO:0018874"
+    label: acute myeloid leukemia
+- context_id: ctx_bm_sc
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0002371"
+    label: bone marrow
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000084"
+    label: T cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: not_specified
+  disease_state:
+    kind: disease
+    id: "MONDO:0018874"
+    label: acute myeloid leukemia
+- context_id: ctx_aml_cohorts
+  taxon: "NCBITaxon:9606"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0002371"
+    label: bone marrow
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: not_specified
+  disease_state:
+    kind: disease
+    id: "MONDO:0018874"
+    label: acute myeloid leukemia
+experiments:
+- experiment_id: PMC11288856.e01
+  locator: "Figure 1"
+  assay: "EFO:0002770"
+  design: cross_sectional
+  context_id: ctx_bm_bulk
+  reported_n: 62
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: NODE OEP000629
+  datasets:
+  - dataset_id: OEP000629
+    repository: NODE
+    use: reused
+    described_as: bulk RNA-seq of bone marrow mononuclear cells from newly diagnosed t(8;21) AML patients, from the authors' earlier report
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC11288856.e02
+  locator: "Figure 2, Figure 3A"
+  assay: "EFO:0008913"
+  design: case_series
+  context_id: ctx_bm_sc
+  reported_n: 1
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: NODE OEP000629
+  datasets:
+  - dataset_id: OEP000629
+    repository: NODE
+    use: reused
+    described_as: single-cell RNA-seq of bone marrow mononuclear cells from patient AML-016 at diagnosis, relapse and the post-relapse drug-resistant stage
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC11288856.e03
+  locator: "Figure 3B, Figure 3C"
+  assay: "EFO:0008913"
+  design: case_series
+  context_id: ctx_bm_sc
+  reported_n: 1
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: NODE OEP000629
+- experiment_id: PMC11288856.e04
+  locator: "Figure 5A"
+  assay: "EFO:0002770"
+  design: prospective_cohort
+  context_id: ctx_aml_cohorts
+  reported_n: 417
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE37642
+  datasets:
+  - dataset_id: GSE37642_GPL96
+    repository: GEO
+    use: reused
+    described_as: German AMLCG 1999 expression array cohort used as the training set for the 14-gene signature
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC11288856.e05
+  locator: "Figure 5B"
+  assay: "EFO:0002770"
+  design: prospective_cohort
+  context_id: ctx_aml_cohorts
+  reported_n: 136
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE37642
+- experiment_id: PMC11288856.e06
+  locator: "Figure 5C"
+  assay: "EFO:0002770"
+  design: prospective_cohort
+  context_id: ctx_aml_cohorts
+  reported_n: 250
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE106291
+- experiment_id: PMC11288856.e07
+  locator: "Figure 6A"
+  assay: "EFO:0002770"
+  design: prospective_cohort
+  context_id: ctx_aml_cohorts
+  reported_n: 140
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: TCGA LAML
+- experiment_id: PMC11288856.e08
+  locator: "Figure 6B"
+  assay: "EFO:0002770"
+  design: prospective_cohort
+  context_id: ctx_aml_cohorts
+  reported_n: 200
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: Beat AML

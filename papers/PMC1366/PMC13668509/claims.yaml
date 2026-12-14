@@ -226,6 +226,7 @@ claims:
   object:
     kind: measured_outcome
     label: gamma-delta T cell proliferation
+    id: GO:0046630
   direction: 'null'
   context_id: ctx_gdt
   comparison:

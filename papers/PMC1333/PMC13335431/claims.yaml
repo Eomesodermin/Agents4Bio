@@ -78,6 +78,7 @@ claims:
   object:
     kind: measured_outcome
     label: colon length
+    id: OBA:VT0010193
     unit: cm
   direction: decrease
   context_id: ctx_mouse_dss
@@ -130,6 +131,7 @@ claims:
   object:
     kind: measured_outcome
     label: colon length
+    id: OBA:VT0010193
     unit: cm
   direction: decrease
   context_id: ctx_mouse_dss

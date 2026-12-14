@@ -1,0 +1,679 @@
+schema_version: '0.4'
+paper_id: PMC13585170
+claims:
+- claim_id: PMC13585170.c01
+  subject:
+    kind: measured_outcome
+    label: tumour epithelial cell fraction of sequenced cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: epidural compartment
+    description: tumour immediately external to the dura, resected at T4-T9 in the same operation
+  direction: increase
+  context_id: ctx_met
+  comparison:
+    type: two_group
+    comparator:
+      label: intradural compartment
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13585170.e01
+  magnitude: approximately 18% of epidural cells against approximately 2% of intradural cells, read from the bar chart
+  reported_stats:
+    read_from_figure: true
+    approximate: true
+  notes: 'Read from the stacked bar of Figure 2C, which prints no values: tumour epithelial cells make up roughly a fifth
+    of epidural cells and only a sliver of intradural cells. The text reports only that cell-type frequencies varied by compartment,
+    without direction or numbers. One patient, 1,076 epidural and 1,594 intradural cells.'
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Figure 2C
+    quote: Quantification of cell-type frequencies revealed compartment-associated variations in the abundance of immune and
+      tumor cell populations, notwithstanding their close anatomical proximity (Figure 2C).
+- claim_id: PMC13585170.c02
+  subject:
+    kind: rna
+    id: ENSG00000105374
+    label: NKG7
+  predicate: differs_between
+  object:
+    kind: other
+    label: epidural compartment
+    description: tumour immediately external to the dura, resected at T4-T9 in the same operation
+  direction: increase
+  context_id: ctx_met
+  comparison:
+    type: two_group
+    comparator:
+      label: intradural compartment
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13585170.e02
+  notes: NKG7 showed the largest dot and the most intense scaled expression of the five effector genes in epidural cytotoxic
+    T and NK cells, at roughly 80% of cells expressing against a small grey dot intradurally. The comparison is between the
+    two compartments of one patient; the dot plot carries no p value and the text reports none, and the authors state these
+    transcript levels do not establish cytolytic function. The cytotoxic T and NK cells were not separated from one another,
+    so this is a mixed cytotoxic lymphocyte population.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2E
+    quote: Epidural cytotoxic T/NK cells exhibited an increased expression of canonical cytotoxic effector genes, including
+      GZMB, PRF1, NKG7, GNLY, and KLRD1, compared to their intradural counterparts (Figure 2E).
+- claim_id: PMC13585170.c03
+  subject:
+    kind: rna
+    id: ENSG00000100453
+    label: GZMB
+  predicate: differs_between
+  object:
+    kind: other
+    label: epidural compartment
+    description: tumour immediately external to the dura, resected at T4-T9 in the same operation
+  direction: increase
+  context_id: ctx_met
+  comparison:
+    type: two_group
+    comparator:
+      label: intradural compartment
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13585170.e02
+  notes: GZMB was one of five canonical effector genes higher in epidural cytotoxic T and NK cells on the Figure 2E dot plot.
+    The comparison is between the two compartments of one patient; the dot plot carries no p value and the text reports none,
+    and the authors state these transcript levels do not establish cytolytic function. The cytotoxic T and NK cells were not
+    separated from one another, so this is a mixed cytotoxic lymphocyte population.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2E
+    quote: Epidural cytotoxic T/NK cells exhibited an increased expression of canonical cytotoxic effector genes, including
+      GZMB, PRF1, NKG7, GNLY, and KLRD1, compared to their intradural counterparts (Figure 2E).
+- claim_id: PMC13585170.c04
+  subject:
+    kind: rna
+    id: ENSG00000180644
+    label: PRF1
+  predicate: differs_between
+  object:
+    kind: other
+    label: epidural compartment
+    description: tumour immediately external to the dura, resected at T4-T9 in the same operation
+  direction: increase
+  context_id: ctx_met
+  comparison:
+    type: two_group
+    comparator:
+      label: intradural compartment
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13585170.e02
+  notes: PRF1 was one of five canonical effector genes higher in epidural cytotoxic T and NK cells on the Figure 2E dot plot.
+    The comparison is between the two compartments of one patient; the dot plot carries no p value and the text reports none,
+    and the authors state these transcript levels do not establish cytolytic function. The cytotoxic T and NK cells were not
+    separated from one another, so this is a mixed cytotoxic lymphocyte population.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2E
+    quote: Epidural cytotoxic T/NK cells exhibited an increased expression of canonical cytotoxic effector genes, including
+      GZMB, PRF1, NKG7, GNLY, and KLRD1, compared to their intradural counterparts (Figure 2E).
+- claim_id: PMC13585170.c05
+  subject:
+    kind: rna
+    id: ENSG00000134539
+    label: KLRD1
+  predicate: differs_between
+  object:
+    kind: other
+    label: epidural compartment
+    description: tumour immediately external to the dura, resected at T4-T9 in the same operation
+  direction: increase
+  context_id: ctx_met
+  comparison:
+    type: two_group
+    comparator:
+      label: intradural compartment
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13585170.e02
+  notes: KLRD1, which encodes CD94, was one of five canonical effector genes higher in epidural cytotoxic T and NK cells on
+    the Figure 2E dot plot. The comparison is between the two compartments of one patient; the dot plot carries no p value
+    and the text reports none, and the authors state these transcript levels do not establish cytolytic function. The cytotoxic
+    T and NK cells were not separated from one another, so this is a mixed cytotoxic lymphocyte population.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2E
+    quote: Epidural cytotoxic T/NK cells exhibited an increased expression of canonical cytotoxic effector genes, including
+      GZMB, PRF1, NKG7, GNLY, and KLRD1, compared to their intradural counterparts (Figure 2E).
+- claim_id: PMC13585170.c06
+  subject:
+    kind: rna
+    id: ENSG00000115523
+    label: GNLY
+  predicate: differs_between
+  object:
+    kind: other
+    label: epidural compartment
+    description: tumour immediately external to the dura, resected at T4-T9 in the same operation
+  direction: increase
+  context_id: ctx_met
+  comparison:
+    type: two_group
+    comparator:
+      label: intradural compartment
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13585170.e02
+  notes: GNLY was one of five canonical effector genes higher in epidural cytotoxic T and NK cells on the Figure 2E dot plot.
+    The comparison is between the two compartments of one patient; the dot plot carries no p value and the text reports none,
+    and the authors state these transcript levels do not establish cytolytic function. The cytotoxic T and NK cells were not
+    separated from one another, so this is a mixed cytotoxic lymphocyte population.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2E
+    quote: Epidural cytotoxic T/NK cells exhibited an increased expression of canonical cytotoxic effector genes, including
+      GZMB, PRF1, NKG7, GNLY, and KLRD1, compared to their intradural counterparts (Figure 2E).
+- claim_id: PMC13585170.c07
+  subject:
+    kind: rna
+    id: ENSG00000173372
+    label: C1QA
+  predicate: differs_between
+  object:
+    kind: other
+    label: intradural compartment
+    description: tumour obtained after durotomy from grossly visible intradural leptomeningeal disease at T4-5
+  direction: increase
+  context_id: ctx_met
+  comparison:
+    type: two_group
+    comparator:
+      label: epidural compartment
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13585170.e02
+  notes: C1QA and C1QB marked the macrophage population that predominated intradurally; on the Figure 2G dot plot both are
+    intensely coloured intradurally and grey epidurally. No p value is given.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2G
+    quote: One population, enriched for C1QA/C1QB, was predominantly observed in the intradural specimen, whereas a second
+      population, characterized by the expression of genes involved in inflammation and antigen presentation-such as IL1B,
+      OSM, PLAU, TREM1, HLA-DRA, CD74, and APOE-was more abundant in the epidural compartment (Figure 2G).
+- claim_id: PMC13585170.c08
+  subject:
+    kind: rna
+    id: ENSG00000019582
+    label: CD74
+  predicate: differs_between
+  object:
+    kind: other
+    label: epidural compartment
+    description: tumour immediately external to the dura, resected at T4-T9 in the same operation
+  direction: increase
+  context_id: ctx_met
+  comparison:
+    type: two_group
+    comparator:
+      label: intradural compartment
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13585170.e02
+  notes: CD74 was among the antigen-presentation genes marking the epidural inflammatory macrophage population, alongside
+    HLA-DRA, IL1B, OSM, PLAU and TREM1. Note the opposite direction in tumour epithelial cells, where CD74 was higher intradurally.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2G
+    quote: One population, enriched for C1QA/C1QB, was predominantly observed in the intradural specimen, whereas a second
+      population, characterized by the expression of genes involved in inflammation and antigen presentation-such as IL1B,
+      OSM, PLAU, TREM1, HLA-DRA, CD74, and APOE-was more abundant in the epidural compartment (Figure 2G).
+- claim_id: PMC13585170.c09
+  subject:
+    kind: rna
+    id: ENSG00000125538
+    label: IL1B
+  predicate: differs_between
+  object:
+    kind: other
+    label: epidural compartment
+    description: tumour immediately external to the dura, resected at T4-T9 in the same operation
+  direction: increase
+  context_id: ctx_met
+  comparison:
+    type: two_group
+    comparator:
+      label: intradural compartment
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13585170.e02
+  notes: IL1B was one of the inflammatory genes distinguishing the epidural macrophage population on the Figure 2G dot plot;
+    its dot is small, so few cells express it. No p value is given.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2G
+    quote: One population, enriched for C1QA/C1QB, was predominantly observed in the intradural specimen, whereas a second
+      population, characterized by the expression of genes involved in inflammation and antigen presentation-such as IL1B,
+      OSM, PLAU, TREM1, HLA-DRA, CD74, and APOE-was more abundant in the epidural compartment (Figure 2G).
+- claim_id: PMC13585170.c10
+  subject:
+    kind: measured_outcome
+    label: share of C1Q-high macrophages from each compartment
+  predicate: differs_between
+  object:
+    kind: other
+    label: intradural compartment
+    description: tumour obtained after durotomy from grossly visible intradural leptomeningeal disease at T4-5
+  direction: increase
+  context_id: ctx_met
+  comparison:
+    type: two_group
+    comparator:
+      label: epidural compartment
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13585170.e02
+  magnitude: 83.8% of C1Q-high macrophages were intradural against 16.2% epidural
+  reported_stats:
+    read_from_figure: true
+  notes: Percentages are printed on the Figure 2H bar. The denominator is the C1Q-high macrophage state, not each compartment's
+    macrophages, so this says where that state's cells came from rather than what fraction of intradural macrophages are C1Q-high.
+    Macrophage numbers in this immune subset are small.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Figure 2H
+    quote: One population, enriched for C1QA/C1QB, was predominantly observed in the intradural specimen, whereas a second
+      population, characterized by the expression of genes involved in inflammation and antigen presentation-such as IL1B,
+      OSM, PLAU, TREM1, HLA-DRA, CD74, and APOE-was more abundant in the epidural compartment (Figure 2G).
+- claim_id: PMC13585170.c11
+  subject:
+    kind: measured_outcome
+    label: share of inflammatory APC macrophages by compartment
+  predicate: differs_between
+  object:
+    kind: other
+    label: epidural compartment
+    description: tumour immediately external to the dura, resected at T4-T9 in the same operation
+  direction: increase
+  context_id: ctx_met
+  comparison:
+    type: two_group
+    comparator:
+      label: intradural compartment
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13585170.e02
+  magnitude: 72.9% of inflammatory antigen-presenting macrophages were epidural against 27.1% intradural
+  reported_stats:
+    read_from_figure: true
+  notes: Percentages are printed on the Figure 2H bar. As for the C1Q-high state, the denominator is the macrophage state
+    and not the compartment.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Figure 2H
+    quote: One population, enriched for C1QA/C1QB, was predominantly observed in the intradural specimen, whereas a second
+      population, characterized by the expression of genes involved in inflammation and antigen presentation-such as IL1B,
+      OSM, PLAU, TREM1, HLA-DRA, CD74, and APOE-was more abundant in the epidural compartment (Figure 2G).
+- claim_id: PMC13585170.c12
+  subject:
+    kind: rna
+    id: ENSG00000119888
+    label: EPCAM
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  direction: present
+  context_id: ctx_met
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13585170.e03
+  notes: EPCAM was one of the canonical epithelial and luminal markers used to call the tumour clusters, with KRT8, KRT18,
+    KRT19, MUC1, ESR1 and PGR; the dot plot shows it concentrated in clusters 5, 8 and 10. This is annotation evidence, not
+    a test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A
+    quote: Tumor epithelial populations were characterized by the expression of EPCAM, KRT8, KRT18, KRT19, MUC1, ESR1, and
+      PGR.
+- claim_id: PMC13585170.c13
+  subject:
+    kind: rna
+    id: ENSG00000019582
+    label: CD74
+  predicate: differs_between
+  object:
+    kind: other
+    label: intradural compartment
+    description: tumour obtained after durotomy from grossly visible intradural leptomeningeal disease at T4-5
+  direction: increase
+  context_id: ctx_met
+  comparison:
+    type: two_group
+    comparator:
+      label: epidural compartment
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13585170.e03
+  notes: CD74 was the gene the authors singled out; the volcano plot places it above the significance line on the intradural
+    side. Seurat FindMarkers with a Wilcoxon rank-sum test and an adjusted p below 0.05; the per-gene adjusted p is shown
+    only as a position on the volcano plot and no value is stated. The test is over cells from one patient, so cells and not
+    patients are the replicates.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C, Figure 3D, Figure 3E, Figure 3F, Figure 3G
+    quote: Intradural tumor cells exhibited heightened expression of genes associated with antigen presentation and immune
+      interaction, notably including CD74, as well as elevated levels of CXCL14, CTSL, and IFITM1, underscoring transcriptional
+      divergence between the two compartments despite their anatomical continuity (Figure 3C-G).
+- claim_id: PMC13585170.c14
+  subject:
+    kind: rna
+    id: ENSG00000145824
+    label: CXCL14
+  predicate: differs_between
+  object:
+    kind: other
+    label: intradural compartment
+    description: tumour obtained after durotomy from grossly visible intradural leptomeningeal disease at T4-5
+  direction: increase
+  context_id: ctx_met
+  comparison:
+    type: two_group
+    comparator:
+      label: epidural compartment
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13585170.e03
+  notes: CXCL14 is among the most significant genes on the volcano plot, near the top right. Seurat FindMarkers with a Wilcoxon
+    rank-sum test and an adjusted p below 0.05; the per-gene adjusted p is shown only as a position on the volcano plot and
+    no value is stated. The test is over cells from one patient, so cells and not patients are the replicates.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C, Figure 3D, Figure 3E, Figure 3F, Figure 3G
+    quote: Intradural tumor cells exhibited heightened expression of genes associated with antigen presentation and immune
+      interaction, notably including CD74, as well as elevated levels of CXCL14, CTSL, and IFITM1, underscoring transcriptional
+      divergence between the two compartments despite their anatomical continuity (Figure 3C-G).
+- claim_id: PMC13585170.c15
+  subject:
+    kind: rna
+    id: ENSG00000185885
+    label: IFITM1
+  predicate: differs_between
+  object:
+    kind: other
+    label: intradural compartment
+    description: tumour obtained after durotomy from grossly visible intradural leptomeningeal disease at T4-5
+  direction: increase
+  context_id: ctx_met
+  comparison:
+    type: two_group
+    comparator:
+      label: epidural compartment
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13585170.e03
+  notes: IFITM1, an interferon-induced gene, sits on the intradural side of the volcano plot. Seurat FindMarkers with a Wilcoxon
+    rank-sum test and an adjusted p below 0.05; the per-gene adjusted p is shown only as a position on the volcano plot and
+    no value is stated. The test is over cells from one patient, so cells and not patients are the replicates.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C, Figure 3D, Figure 3E, Figure 3F, Figure 3G
+    quote: Intradural tumor cells exhibited heightened expression of genes associated with antigen presentation and immune
+      interaction, notably including CD74, as well as elevated levels of CXCL14, CTSL, and IFITM1, underscoring transcriptional
+      divergence between the two compartments despite their anatomical continuity (Figure 3C-G).
+- claim_id: PMC13585170.c16
+  subject:
+    kind: rna
+    id: ENSG00000135047
+    label: CTSL
+  predicate: differs_between
+  object:
+    kind: other
+    label: intradural compartment
+    description: tumour obtained after durotomy from grossly visible intradural leptomeningeal disease at T4-5
+  direction: increase
+  context_id: ctx_met
+  comparison:
+    type: two_group
+    comparator:
+      label: epidural compartment
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13585170.e03
+  notes: CTSL sits just above the significance line on the intradural side of the volcano plot. Seurat FindMarkers with a
+    Wilcoxon rank-sum test and an adjusted p below 0.05; the per-gene adjusted p is shown only as a position on the volcano
+    plot and no value is stated. The test is over cells from one patient, so cells and not patients are the replicates.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C, Figure 3D, Figure 3E, Figure 3F, Figure 3G
+    quote: Intradural tumor cells exhibited heightened expression of genes associated with antigen presentation and immune
+      interaction, notably including CD74, as well as elevated levels of CXCL14, CTSL, and IFITM1, underscoring transcriptional
+      divergence between the two compartments despite their anatomical continuity (Figure 3C-G).
+- claim_id: PMC13585170.c17
+  subject:
+    kind: measured_outcome
+    label: antigen presentation module score of tumour cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: intradural compartment
+    description: tumour obtained after durotomy from grossly visible intradural leptomeningeal disease at T4-5
+  direction: increase
+  context_id: ctx_met
+  comparison:
+    type: two_group
+    comparator:
+      label: epidural compartment
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13585170.e04
+  reported_stats:
+    stars: 3
+    read_from_figure: true
+  notes: Antigen-presentation genes HLA-A, HLA-B, HLA-C, HLA-DRA, HLA-DRB1, CD74, B2M, TAP1 and TAP2, scored per cell with
+    Seurat AddModuleScore. Two-sided Wilcoxon rank-sum test on per-cell scores; the panel prints stars and no p value, and
+    the cells come from one patient.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3H
+    quote: Intradural tumor cells showed elevated scores in antigen-presentation and interferon-response modules, whereas
+      epidural tumor cells exhibited comparatively higher enrichment of epithelial/luminal differentiation programs.
+- claim_id: PMC13585170.c18
+  subject:
+    kind: measured_outcome
+    label: interferon response module score of tumour cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: intradural compartment
+    description: tumour obtained after durotomy from grossly visible intradural leptomeningeal disease at T4-5
+  direction: increase
+  context_id: ctx_met
+  comparison:
+    type: two_group
+    comparator:
+      label: epidural compartment
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13585170.e04
+  reported_stats:
+    stars: 3
+    read_from_figure: true
+  notes: Interferon-stimulated genes IFITM1, IFITM3, IFI6, IFI27, ISG15, MX1, OAS1, STAT1 and IRF7. Two-sided Wilcoxon rank-sum
+    test on per-cell scores; the panel prints stars and no p value, and the cells come from one patient.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3H
+    quote: Intradural tumor cells showed elevated scores in antigen-presentation and interferon-response modules, whereas
+      epidural tumor cells exhibited comparatively higher enrichment of epithelial/luminal differentiation programs.
+- claim_id: PMC13585170.c19
+  subject:
+    kind: measured_outcome
+    label: epithelial luminal module score of tumour cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: epidural compartment
+    description: tumour immediately external to the dura, resected at T4-T9 in the same operation
+  direction: increase
+  context_id: ctx_met
+  comparison:
+    type: two_group
+    comparator:
+      label: intradural compartment
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13585170.e04
+  reported_stats:
+    stars: 1
+    read_from_figure: true
+  notes: Epithelial and luminal markers EPCAM, KRT8, KRT18, KRT19, MUC1, ESR1, PGR and CD24. This is the only one of the five
+    modules marked with a single star. Two-sided Wilcoxon rank-sum test on per-cell scores; the panel prints stars and no
+    p value, and the cells come from one patient.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3H
+    quote: Intradural tumor cells showed elevated scores in antigen-presentation and interferon-response modules, whereas
+      epidural tumor cells exhibited comparatively higher enrichment of epithelial/luminal differentiation programs.
+- claim_id: PMC13585170.c20
+  subject:
+    kind: measured_outcome
+    label: stress and hypoxia module score of tumour cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: intradural compartment
+    description: tumour obtained after durotomy from grossly visible intradural leptomeningeal disease at T4-5
+  direction: increase
+  context_id: ctx_met
+  comparison:
+    type: two_group
+    comparator:
+      label: epidural compartment
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13585170.e04
+  reported_stats:
+    stars: 3
+    read_from_figure: true
+  notes: Hypoxia-adaptation genes HIF1A, VEGFA, CA9, LDHA, SLC2A1, BNIP3 and EGLN3. The text says only that this signature
+    varied across compartments; the direction is taken from the violin plot. Two-sided Wilcoxon rank-sum test on per-cell
+    scores; the panel prints stars and no p value, and the cells come from one patient.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Figure 3H
+    quote: Additionally, signatures associated with stress/hypoxia and extracellular matrix remodeling varied across compartments,
+      indicating that the local anatomical context correlates with distinct transcriptional states of the tumor.
+- claim_id: PMC13585170.c21
+  subject:
+    kind: measured_outcome
+    label: ECM remodelling module score of tumour cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: intradural compartment
+    description: tumour obtained after durotomy from grossly visible intradural leptomeningeal disease at T4-5
+  direction: increase
+  context_id: ctx_met
+  comparison:
+    type: two_group
+    comparator:
+      label: epidural compartment
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13585170.e04
+  reported_stats:
+    stars: 3
+    read_from_figure: true
+  notes: Matrix genes COL1A1, COL1A2, COL3A1, FN1, SPARC, MMP2, MMP9 and TIMP1. The text says only that this signature varied
+    across compartments; the direction is taken from the violin plot. Scores are near zero in both compartments, so the difference
+    is small in absolute terms. Two-sided Wilcoxon rank-sum test on per-cell scores; the panel prints stars and no p value,
+    and the cells come from one patient.
+  rests_on: figure
+  locator:
+    section: Results
+    figure_or_table: Figure 3H
+    quote: Additionally, signatures associated with stress/hypoxia and extracellular matrix remodeling varied across compartments,
+      indicating that the local anatomical context correlates with distinct transcriptional states of the tumor.

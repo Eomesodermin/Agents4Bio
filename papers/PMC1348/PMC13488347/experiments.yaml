@@ -12,6 +12,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: Bomac
+    id: CVCL_B6PF
   model_system: animal_cell_line
   sex: not_reported
   age_or_stage: not_reported

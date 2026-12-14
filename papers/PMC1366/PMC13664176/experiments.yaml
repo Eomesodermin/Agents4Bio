@@ -57,6 +57,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: BxPC-3
+    id: CVCL_0186
   disease_state:
     kind: disease
     label: pancreatic cancer
@@ -74,6 +75,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: CFPAC-1
+    id: CVCL_1119
   disease_state:
     kind: disease
     label: pancreatic cancer
@@ -91,6 +93,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: PANC-1
+    id: CVCL_0480
   disease_state:
     kind: disease
     label: pancreatic cancer
@@ -108,6 +111,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: MIA PaCa-2
+    id: CVCL_0428
   disease_state:
     kind: disease
     label: pancreatic cancer
@@ -125,6 +129,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: AsPC-1
+    id: CVCL_0152
   disease_state:
     kind: disease
     label: pancreatic cancer

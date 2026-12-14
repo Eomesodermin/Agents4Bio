@@ -5601,6 +5601,7 @@ claims:
   object:
     kind: pathway_or_process
     label: leukocyte migration
+    id: GO:0050900
   direction: present
   comparison:
     type: two_group
@@ -5631,6 +5632,7 @@ claims:
   object:
     kind: pathway_or_process
     label: cell chemotaxis
+    id: GO:0060326
   direction: present
   comparison:
     type: two_group
@@ -5661,6 +5663,7 @@ claims:
   object:
     kind: pathway_or_process
     label: positive regulation of cell adhesion
+    id: GO:0045785
   direction: present
   comparison:
     type: two_group
@@ -5691,6 +5694,7 @@ claims:
   object:
     kind: pathway_or_process
     label: leukocyte chemotaxis
+    id: GO:0030595
   direction: present
   comparison:
     type: two_group
@@ -5721,6 +5725,7 @@ claims:
   object:
     kind: pathway_or_process
     label: ameboidal-type cell migration
+    id: GO:0001667
   direction: present
   comparison:
     type: two_group
@@ -5751,6 +5756,7 @@ claims:
   object:
     kind: pathway_or_process
     label: regulation of GTPase activity
+    id: GO:0043087
   direction: present
   comparison:
     type: two_group
@@ -5781,6 +5787,7 @@ claims:
   object:
     kind: pathway_or_process
     label: regulation of cell-cell adhesion
+    id: GO:0022407
   direction: present
   comparison:
     type: two_group
@@ -5811,6 +5818,7 @@ claims:
   object:
     kind: pathway_or_process
     label: regulation of inflammatory response
+    id: GO:0050727
   direction: present
   comparison:
     type: two_group
@@ -5841,6 +5849,7 @@ claims:
   object:
     kind: pathway_or_process
     label: regulation of neuron projection development
+    id: GO:0010975
   direction: present
   comparison:
     type: two_group
@@ -5871,6 +5880,7 @@ claims:
   object:
     kind: pathway_or_process
     label: positive regulation of cytokine production
+    id: GO:0001819
   direction: present
   comparison:
     type: two_group
@@ -6021,6 +6031,7 @@ claims:
   object:
     kind: pathway_or_process
     label: Phagocytosis
+    id: GO:0006909
   direction: present
   comparison:
     type: two_group
@@ -6113,6 +6124,7 @@ claims:
     entity:
       kind: gene
       label: Txnip
+      id: ENSMUSG00000038393
     detail: small interfering RNA si-Txnip
   predicate: decreases
   object:
@@ -6157,6 +6169,7 @@ claims:
     entity:
       kind: gene
       label: Txnip
+      id: ENSMUSG00000038393
     detail: small interfering RNA si-Txnip
   predicate: decreases
   object:
@@ -6199,6 +6212,7 @@ claims:
     entity:
       kind: gene
       label: Nfe2l2
+      id: ENSMUSG00000015839
     detail: small interfering RNA si-Nfe2l2
   predicate: decreases
   object:
@@ -6243,6 +6257,7 @@ claims:
     entity:
       kind: gene
       label: Nfe2l2
+      id: ENSMUSG00000015839
     detail: small interfering RNA si-Nfe2l2
   predicate: decreases
   object:
@@ -6285,6 +6300,7 @@ claims:
     entity:
       kind: gene
       label: Txnip
+      id: ENSMUSG00000038393
     detail: small interfering RNA si-Txnip
   predicate: increases
   object:
@@ -6328,6 +6344,7 @@ claims:
     entity:
       kind: gene
       label: Txnip
+      id: ENSMUSG00000038393
     detail: small interfering RNA si-Txnip
   predicate: increases
   object:
@@ -6371,6 +6388,7 @@ claims:
     entity:
       kind: gene
       label: Txnip
+      id: ENSMUSG00000038393
     detail: small interfering RNA si-Txnip
   predicate: increases
   object:
@@ -6414,6 +6432,7 @@ claims:
     entity:
       kind: gene
       label: Txnip
+      id: ENSMUSG00000038393
     detail: small interfering RNA si-Txnip
   predicate: increases
   object:
@@ -6455,6 +6474,7 @@ claims:
     entity:
       kind: gene
       label: Txnip
+      id: ENSMUSG00000038393
     detail: small interfering RNA si-Txnip
   predicate: increases
   object:
@@ -6496,6 +6516,7 @@ claims:
     entity:
       kind: gene
       label: Txnip
+      id: ENSMUSG00000038393
     detail: small interfering RNA si-Txnip
   predicate: increases
   object:
@@ -6537,6 +6558,7 @@ claims:
     entity:
       kind: gene
       label: Txnip
+      id: ENSMUSG00000038393
     detail: small interfering RNA si-Txnip
   predicate: increases
   object:
@@ -6580,6 +6602,7 @@ claims:
     entity:
       kind: gene
       label: Txnip
+      id: ENSMUSG00000038393
     detail: small interfering RNA si-Txnip
   predicate: increases
   object:
@@ -6621,6 +6644,7 @@ claims:
     entity:
       kind: gene
       label: Nfe2l2
+      id: ENSMUSG00000015839
     detail: small interfering RNA si-Nfe2l2
   predicate: decreases
   object:
@@ -6664,6 +6688,7 @@ claims:
     entity:
       kind: gene
       label: Nfe2l2
+      id: ENSMUSG00000015839
     detail: small interfering RNA si-Nfe2l2
   predicate: decreases
   object:
@@ -6707,6 +6732,7 @@ claims:
     entity:
       kind: gene
       label: Nfe2l2
+      id: ENSMUSG00000015839
     detail: small interfering RNA si-Nfe2l2
   predicate: decreases
   object:
@@ -7068,6 +7094,7 @@ claims:
     entity:
       kind: gene
       label: Txnip
+      id: ENSMUSG00000038393
     detail: small interfering RNA si-Txnip
   predicate: increases
   object:
@@ -7091,6 +7118,7 @@ claims:
       entity:
         kind: gene
         label: Nfe2l2
+        id: ENSMUSG00000015839
       detail: small interfering RNA si-Nfe2l2 transfected into MC3T3-E1 cells
   comparison:
     type: two_group
@@ -7118,6 +7146,7 @@ claims:
     entity:
       kind: gene
       label: Txnip
+      id: ENSMUSG00000038393
     detail: small interfering RNA si-Txnip
   predicate: no_effect_on
   object:
@@ -7141,6 +7170,7 @@ claims:
       entity:
         kind: gene
         label: Nfe2l2
+        id: ENSMUSG00000015839
       detail: small interfering RNA si-Nfe2l2 transfected into MC3T3-E1 cells
   comparison:
     type: two_group
@@ -7168,6 +7198,7 @@ claims:
     entity:
       kind: gene
       label: Txnip
+      id: ENSMUSG00000038393
     detail: small interfering RNA si-Txnip
   predicate: no_effect_on
   object:
@@ -7191,6 +7222,7 @@ claims:
       entity:
         kind: gene
         label: Nfe2l2
+        id: ENSMUSG00000015839
       detail: small interfering RNA si-Nfe2l2 transfected into MC3T3-E1 cells
   comparison:
     type: two_group
@@ -7244,6 +7276,7 @@ claims:
       entity:
         kind: gene
         label: Nfe2l2
+        id: ENSMUSG00000015839
       detail: small interfering RNA si-Nfe2l2 transfected into MC3T3-E1 cells
   comparison:
     type: two_group
@@ -7296,6 +7329,7 @@ claims:
       entity:
         kind: gene
         label: Nfe2l2
+        id: ENSMUSG00000015839
       detail: small interfering RNA si-Nfe2l2 transfected into MC3T3-E1 cells
   comparison:
     type: two_group
@@ -7348,6 +7382,7 @@ claims:
       entity:
         kind: gene
         label: Nfe2l2
+        id: ENSMUSG00000015839
       detail: small interfering RNA si-Nfe2l2 transfected into MC3T3-E1 cells
   comparison:
     type: two_group
@@ -7374,6 +7409,7 @@ claims:
     entity:
       kind: gene
       label: Txnip
+      id: ENSMUSG00000038393
     detail: small interfering RNA si-Txnip
   predicate: no_effect_on
   object:
@@ -7397,6 +7433,7 @@ claims:
       entity:
         kind: gene
         label: Nfe2l2
+        id: ENSMUSG00000015839
       detail: small interfering RNA si-Nfe2l2 transfected into MC3T3-E1 cells
   comparison:
     type: two_group
@@ -7424,6 +7461,7 @@ claims:
     entity:
       kind: gene
       label: Txnip
+      id: ENSMUSG00000038393
     detail: small interfering RNA si-Txnip
   predicate: no_effect_on
   object:
@@ -7447,6 +7485,7 @@ claims:
       entity:
         kind: gene
         label: Nfe2l2
+        id: ENSMUSG00000015839
       detail: small interfering RNA si-Nfe2l2 transfected into MC3T3-E1 cells
   comparison:
     type: two_group
@@ -7474,6 +7513,7 @@ claims:
     entity:
       kind: gene
       label: Txnip
+      id: ENSMUSG00000038393
     detail: small interfering RNA si-Txnip
   predicate: no_effect_on
   object:
@@ -7497,6 +7537,7 @@ claims:
       entity:
         kind: gene
         label: Nfe2l2
+        id: ENSMUSG00000015839
       detail: small interfering RNA si-Nfe2l2 transfected into MC3T3-E1 cells
   comparison:
     type: two_group
@@ -7550,6 +7591,7 @@ claims:
       entity:
         kind: gene
         label: Nfe2l2
+        id: ENSMUSG00000015839
       detail: small interfering RNA si-Nfe2l2 transfected into MC3T3-E1 cells
   comparison:
     type: two_group
@@ -7603,6 +7645,7 @@ claims:
       entity:
         kind: gene
         label: Nfe2l2
+        id: ENSMUSG00000015839
       detail: small interfering RNA si-Nfe2l2 transfected into MC3T3-E1 cells
   comparison:
     type: two_group
@@ -7656,6 +7699,7 @@ claims:
       entity:
         kind: gene
         label: Nfe2l2
+        id: ENSMUSG00000015839
       detail: small interfering RNA si-Nfe2l2 transfected into MC3T3-E1 cells
   comparison:
     type: two_group
