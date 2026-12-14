@@ -1,0 +1,225 @@
+schema_version: "0.4"
+paper_id: "PMC13265330"
+models: []
+contexts:
+- context_id: ctx_gwas
+  taxon: "NCBITaxon:9606"
+  anatomy: []
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  strain_or_population: "European-ancestry participants of the Million Veteran Program, FinnGen and UK Biobank whole-genome sequencing cohorts"
+  disease_state:
+    kind: disease
+    id: "MONDO:0005306"
+    label: ankylosing spondylitis
+- context_id: ctx_immune_insilico
+  taxon: "NCBITaxon:9606"
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000623"
+    label: natural killer cell
+  - kind: cell_type
+    id: "CL:0000625"
+    label: "CD8-positive, alpha-beta T cell"
+  - kind: cell_type
+    id: "CL:0000798"
+    label: gamma-delta T cell
+  - kind: cell_type
+    id: "CL:0000815"
+    label: regulatory T cell
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_seq_insilico
+  taxon: "NCBITaxon:9606"
+  anatomy: []
+  cell_type: []
+  model_system: in_silico
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_jurkat
+  taxon: "NCBITaxon:9606"
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000084"
+    label: T cell
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_applicable
+  cell_line:
+    kind: cell_line
+    id: "CVCL_0065"
+    label: Jurkat
+  disease_state: null
+experiments:
+- experiment_id: PMC13265330.e01
+  locator: "Figure 2"
+  assay: "UNRESOLVED:genome-wide association study meta-analysis"
+  design: meta_analysis
+  context_id: ctx_gwas
+  reported_n: 1266132
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "GWAS Catalog summary statistics"
+- experiment_id: PMC13265330.e02
+  locator: "Results"
+  assay: "UNRESOLVED:cross-trait LD score regression"
+  design: in_silico_reanalysis
+  context_id: ctx_gwas
+  reported_n: 1266132
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "GWAS Catalog summary statistics"
+- experiment_id: PMC13265330.e03
+  locator: "Figure 2"
+  assay: "UNRESOLVED:causal transcriptome-wide association study"
+  design: in_silico_reanalysis
+  context_id: ctx_gwas
+  reported_n: 1266132
+  reported_unit: patient
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "GWAS Catalog summary statistics"
+- experiment_id: PMC13265330.e04
+  locator: "Results"
+  assay: "UNRESOLVED:gene set pathway enrichment analysis"
+  design: in_silico_reanalysis
+  context_id: ctx_gwas
+  reported_n: 64
+  reported_unit: not_reported
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: "Supplementary Tables S1-S6"
+- experiment_id: PMC13265330.e05
+  locator: "Figure 3"
+  assay: "UNRESOLVED:Bayesian colocalization analysis"
+  design: in_silico_reanalysis
+  context_id: ctx_gwas
+  reported_n: 235
+  reported_unit: not_reported
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "GWAS Catalog summary statistics"
+- experiment_id: PMC13265330.e06
+  locator: "Figure 4"
+  assay: "UNRESOLVED:statistical fine-mapping"
+  design: in_silico_reanalysis
+  context_id: ctx_gwas
+  reported_n: 124827
+  reported_unit: not_reported
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "GWAS Catalog summary statistics"
+- experiment_id: PMC13265330.e07
+  locator: "Figure 5"
+  assay: "UNRESOLVED:in-silico gene perturbation"
+  design: simulation
+  context_id: ctx_immune_insilico
+  reported_n: 70360
+  reported_unit: cell
+  variable:
+    action: knockout
+    entity:
+      kind: gene
+      id: ENSG00000198933
+      label: TBKBP1
+    detail: "Geneformer V2 in-silico deletion of the gene token"
+    delivery:
+      mode: not_stated
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: "CELLxGENE Census"
+- experiment_id: PMC13265330.e08
+  locator: "Figure 6"
+  assay: "UNRESOLVED:sequence model variant effect prediction"
+  design: simulation
+  context_id: ctx_seq_insilico
+  reported_n: 5
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13265330.e09
+  locator: "Figure 7A"
+  assay: "OBI:0000854"
+  design: controlled_laboratory_experiment
+  context_id: ctx_jurkat
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000198933
+      label: TBKBP1
+    detail: "OriGene SR306520 siRNA, 10 nM"
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13265330.e10
+  locator: "Figure 7D"
+  assay: "UNRESOLVED:reverse transcription quantitative PCR"
+  design: controlled_laboratory_experiment
+  context_id: ctx_jurkat
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000198933
+      label: TBKBP1
+    detail: "OriGene SR306520 siRNA, 10 nM"
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13265330.e11
+  locator: "Figure 7E"
+  assay: "UNRESOLVED:reverse transcription quantitative PCR"
+  design: controlled_laboratory_experiment
+  context_id: ctx_jurkat
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000143184
+      label: XCL1
+    detail: "Sigma-Aldrich MISSION esiRNA EHU109771, 30 nM"
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13265330.e12
+  locator: "Figure 7F"
+  assay: "UNRESOLVED:reverse transcription quantitative PCR"
+  design: controlled_laboratory_experiment
+  context_id: ctx_jurkat
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000145850
+      label: TIMD4
+    detail: "Thermo Fisher Silencer Select siRNAs s40812, s40813 and s40814, 10 nM"
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
