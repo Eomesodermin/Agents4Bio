@@ -1,0 +1,20 @@
+# Starter paper.yaml staged by `a4b prep-paper`.
+# Scientific judgment fields (kind here; models_disease, contexts, claims in experiments.yaml/claims.yaml)
+# are left as placeholders. Verify licence and entry with: a4b check-paper --verify-licence
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13499851"
+kind: research
+pmid: "41840317"
+pmcid: "PMC13499851"
+doi: "10.1007/s12094-026-04317-5"
+title: "The prognostic value of methylated ctDNA, soluble PD-L1, and NK-cell activity on the risk of relapse after curative radiotherapy of non-small cell lung cancer"
+year: 2026
+journal: "Clinical & Translational Oncology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
