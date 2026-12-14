@@ -1,0 +1,123 @@
+schema_version: '0.4'
+paper_id: PMC12886383
+models:
+- model_id: m_pymt
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: other
+    entity:
+      kind: other
+      label: MMTV-PyMT transgene
+      description: polyomavirus middle T antigen expressed from the mouse mammary tumour virus long terminal repeat, driving mammary tumour development
+  delivery:
+    mode: germline
+  models_disease:
+  - disease:
+      kind: disease
+      id: MONDO:0004989
+      label: breast carcinoma
+    quote: Female mice expressing the PyMT transgene with confirmed mammary tumors were analyzed.
+contexts:
+- context_id: ctx_tumor
+  taxon: NCBITaxon:10090
+  model_id: m_pymt
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0001911
+    label: mammary gland
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  - kind: cell_type
+    id: CL:0001065
+    label: innate lymphoid cell
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0004989
+    label: breast carcinoma
+- context_id: ctx_lung
+  taxon: NCBITaxon:10090
+  model_id: m_pymt
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  - kind: cell_type
+    id: CL:0001065
+    label: innate lymphoid cell
+  model_system: animal_in_vivo
+  sex: female
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0004989
+    label: breast carcinoma
+experiments:
+- experiment_id: PMC12886383.e01
+  locator: Figure 1, Figure 4A, Figure 4B, Figure 4C, Figure 4D
+  assay: UNRESOLVED:spectral flow cytometry with unsupervised clustering
+  design: controlled_laboratory_experiment
+  context_id: ctx_tumor
+  reported_n: 4
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12886383.e02
+  locator: Figure 2A, Figure 2B, Figure 2C, Figure 2D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tumor
+  reported_n: 4
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12886383.e03
+  locator: Figure 3A, Figure 3B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tumor
+  reported_n: 4
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12886383.e04
+  locator: Figure 3C, Figure 3D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_lung
+  reported_n: 4
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12886383.e05
+  locator: Figure 4E, Figure 4F
+  assay: UNRESOLVED:spectral flow cytometry with unsupervised clustering
+  design: controlled_laboratory_experiment
+  context_id: ctx_tumor
+  reported_n: 4
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12886383.e06
+  locator: Figure 5A, Figure 5B, Figure 5C, Figure 5D
+  assay: UNRESOLVED:spectral flow cytometry on two instruments
+  design: controlled_laboratory_experiment
+  context_id: ctx_tumor
+  reported_n: 4
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
