@@ -4,7 +4,7 @@ claims:
 - claim_id: PMC10431960.c01
   subject:
     kind: measured_outcome
-    label: UCell expression score of HLA class II genes in antigen-presenting cells
+    label: UCell HLA class II gene score
   predicate: differs_between
   object:
     kind: other
@@ -33,7 +33,7 @@ claims:
 - claim_id: PMC10431960.c02
   subject:
     kind: measured_outcome
-    label: UCell expression score of HLA class I genes in antigen-presenting cells
+    label: UCell HLA class I gene score
   predicate: differs_between
   object:
     kind: other
@@ -118,7 +118,7 @@ claims:
 - claim_id: PMC10431960.c05
   subject:
     kind: measured_outcome
-    label: number of differentially expressed genes between non-responders and high responders
+    label: number of differentially expressed genes
   predicate: differs_between
   object:
     kind: cell_type
@@ -146,7 +146,7 @@ claims:
 - claim_id: PMC10431960.c06
   subject:
     kind: measured_outcome
-    label: UCell expression score of MAPK pathway genes in naive and memory B cells
+    label: UCell MAPK pathway gene score
   predicate: differs_between
   object:
     kind: other
@@ -205,7 +205,7 @@ claims:
 - claim_id: PMC10431960.c08
   subject:
     kind: measured_outcome
-    label: number of differentially expressed genes shared by all seven T cell subsets
+    label: number of shared differentially expressed genes
   predicate: occurs_in
   object:
     kind: cell_type
@@ -257,7 +257,7 @@ claims:
 - claim_id: PMC10431960.c10
   subject:
     kind: measured_outcome
-    label: UCell cell activity score of CD8+ effector memory, CD4+ effector and CD8+ effector T cells
+    label: UCell cell activity score
   predicate: differs_between
   object:
     kind: other
@@ -378,7 +378,7 @@ claims:
 - claim_id: PMC10431960.c14
   subject:
     kind: measured_outcome
-    label: UCell cytotoxicity score of CD3-high CD16-low KLRG1-high NKT cells
+    label: UCell cytotoxicity score
   predicate: differs_between
   object:
     kind: other
@@ -437,7 +437,7 @@ claims:
 - claim_id: PMC10431960.c16
   subject:
     kind: measured_outcome
-    label: proportion of each NK and NKT cell subset among NK and NKT cells
+    label: proportion of each NK or NKT subset
   predicate: not_associated_with
   object:
     kind: other
