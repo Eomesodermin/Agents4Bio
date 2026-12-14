@@ -1,0 +1,262 @@
+schema_version: "0.4"
+paper_id: PMC13315798
+models:
+- model_id: m_tdtom
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: other
+    entity: {kind: gene, id: ENSMUSG00000029275, label: Gfi1}
+    detail: tdTomato reporter knock-in expressed from the endogenous Gfi1 promoter
+  delivery: {mode: germline}
+  models_disease: []
+- model_id: m_gfi1ko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity: {kind: gene, id: ENSMUSG00000029275, label: Gfi1}
+    detail: Ncr1-iCre-driven conditional deletion of floxed Gfi1 in NK cells
+  delivery: {mode: conditional, driver: {label: "Ncr1tm1.1(icre)Viv (NcriCre)", cell_type: [{kind: cell_type, id: CL:0000623, label: natural killer cell}]}}
+  models_disease: []
+- model_id: m_foxo1ko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity: {kind: gene, id: ENSMUSG00000044167, label: Foxo1}
+    detail: Ncr1-iCre-driven conditional deletion of floxed Foxo1 in NK cells
+  delivery: {mode: conditional, driver: {label: "Ncr1tm1.1(icre)Viv (NcriCre)", cell_type: [{kind: cell_type, id: CL:0000623, label: natural killer cell}]}}
+  models_disease: []
+- model_id: m_dko
+  taxon: NCBITaxon:10090
+  perturbations:
+  - action: knockout
+    entity: {kind: gene, id: ENSMUSG00000029275, label: Gfi1}
+    detail: Ncr1-iCre-driven conditional deletion of floxed Gfi1 in NK cells
+  - action: knockout
+    entity: {kind: gene, id: ENSMUSG00000044167, label: Foxo1}
+    detail: Ncr1-iCre-driven conditional deletion of floxed Foxo1 in NK cells
+  delivery: {mode: conditional, driver: {label: "Ncr1tm1.1(icre)Viv (NcriCre)", cell_type: [{kind: cell_type, id: CL:0000623, label: natural killer cell}]}}
+  models_disease: []
+contexts:
+- context_id: ctx_tdtom_spleen
+  taxon: NCBITaxon:10090
+  model_id: m_tdtom
+  anatomy: [{kind: anatomy, id: UBERON:0002106, label: spleen}]
+  cell_type: [{kind: cell_type, id: CL:0000623, label: natural killer cell}]
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6-12 weeks old adult
+  disease_state: null
+- context_id: ctx_gfi1ko_spleen
+  taxon: NCBITaxon:10090
+  model_id: m_gfi1ko
+  anatomy: [{kind: anatomy, id: UBERON:0002106, label: spleen}]
+  cell_type: [{kind: cell_type, id: CL:0000623, label: natural killer cell}]
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6-12 weeks old adult
+  disease_state: null
+- context_id: ctx_chimera_spleen
+  taxon: NCBITaxon:10090
+  model_id: m_gfi1ko
+  anatomy: [{kind: anatomy, id: UBERON:0002106, label: spleen}]
+  cell_type: [{kind: cell_type, id: CL:0000623, label: natural killer cell}]
+  model_system: animal_in_vivo
+  strain_or_population: mixed bone marrow chimeras of NcriCreT/+ and NcriCreT/+Gfi1fl/fl donor marrow in CD45.1+ hosts
+  sex: mixed
+  age_or_stage: 6-12 weeks old adult
+  disease_state: null
+- context_id: ctx_gfi1ko_culture
+  taxon: NCBITaxon:10090
+  model_id: m_gfi1ko
+  anatomy: [{kind: anatomy, id: UBERON:0002106, label: spleen}]
+  cell_type: [{kind: cell_type, id: CL:0000623, label: natural killer cell}]
+  model_system: animal_primary_ex_vivo
+  sex: mixed
+  age_or_stage: 6-12 weeks old adult
+  disease_state: null
+- context_id: ctx_gfi1ko_tumour_lung
+  taxon: NCBITaxon:10090
+  model_id: m_gfi1ko
+  anatomy: [{kind: anatomy, id: UBERON:0002048, label: lung}]
+  cell_type: [{kind: cell_type, id: CL:0000623, label: natural killer cell}]
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6-12 weeks old adult
+  disease_state: {kind: disease, label: melanoma, id: MONDO:0005105}
+- context_id: ctx_tdtom_mcmv
+  taxon: NCBITaxon:10090
+  model_id: m_tdtom
+  anatomy: [{kind: anatomy, id: UBERON:0002106, label: spleen}]
+  cell_type: [{kind: cell_type, id: CL:0000623, label: natural killer cell}]
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6-12 weeks old adult
+  disease_state: null
+- context_id: ctx_gfi1ko_mcmv
+  taxon: NCBITaxon:10090
+  model_id: m_gfi1ko
+  anatomy:
+  - {kind: anatomy, id: UBERON:0002106, label: spleen}
+  - {kind: anatomy, id: UBERON:0002048, label: lung}
+  cell_type: []
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6-12 weeks old adult
+  disease_state: null
+- context_id: ctx_dko_spleen
+  taxon: NCBITaxon:10090
+  model_id: m_dko
+  anatomy: [{kind: anatomy, id: UBERON:0002106, label: spleen}]
+  cell_type: [{kind: cell_type, id: CL:0000623, label: natural killer cell}]
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6-12 weeks old adult
+  disease_state: null
+- context_id: ctx_dko_tumour_lung
+  taxon: NCBITaxon:10090
+  model_id: m_dko
+  anatomy: [{kind: anatomy, id: UBERON:0002048, label: lung}]
+  cell_type: [{kind: cell_type, id: CL:0000623, label: natural killer cell}]
+  model_system: animal_in_vivo
+  sex: mixed
+  age_or_stage: 6-12 weeks old adult
+  disease_state: {kind: disease, label: melanoma, id: MONDO:0005105}
+experiments:
+- experiment_id: PMC13315798.e01
+  locator: Fig. 1b
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx_tdtom_spleen
+  reported_n: 5
+  reported_unit: animal
+  data_availability: {kind: source_data_file, accession_or_file: Source Data}
+- experiment_id: PMC13315798.e02
+  locator: Fig. 1c, Fig. 1d
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_gfi1ko_spleen
+  reported_n: 6
+  reported_unit: animal
+  data_availability: {kind: source_data_file, accession_or_file: Source Data}
+- experiment_id: PMC13315798.e03
+  locator: Fig. 1f, Fig. 1g, Fig. 1h, Fig. 1i
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_chimera_spleen
+  reported_n: 8
+  reported_unit: animal
+  data_availability: {kind: source_data_file, accession_or_file: Source Data}
+- experiment_id: PMC13315798.e04
+  locator: Fig. 2a, Fig. 2b, Fig. 2c, Fig. 2d, Fig. 2e, Fig. 2f, Fig. 2g, Fig. 2h, Fig. 2i
+  assay: UNRESOLVED:single-cell paired RNA and ATAC multiomic sequencing
+  design: controlled_laboratory_experiment
+  context_id: ctx_gfi1ko_spleen
+  reported_n: 11879
+  reported_unit: cell
+  data_availability: {kind: deposited_accession, accession_or_file: GSE313719}
+  datasets:
+  - {dataset_id: GSE313719, repository: GEO, use: deposited, described_as: single-cell multiomic-seq of splenic NK cells, source_kind: repository, locatable: true}
+- experiment_id: PMC13315798.e05
+  locator: Fig. 3c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_gfi1ko_spleen
+  reported_n: 5
+  reported_unit: animal
+  data_availability: {kind: source_data_file, accession_or_file: Source Data}
+- experiment_id: PMC13315798.e06
+  locator: Fig. 3e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_gfi1ko_culture
+  reported_n: 3
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity: {kind: protein, id: ENSMUSG00000031712, label: Il15}
+    detail: recombinant IL-15 added to sorted NK cell cultures for 5 days
+    dose: {min: 25, max: 50, unit: ng/mL}
+    delivery: {mode: in_culture}
+  data_availability: {kind: source_data_file, accession_or_file: Source Data}
+- experiment_id: PMC13315798.e07
+  locator: Fig. 3j
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_gfi1ko_spleen
+  reported_n: 6
+  reported_unit: animal
+  data_availability: {kind: source_data_file, accession_or_file: Source Data}
+- experiment_id: PMC13315798.e08
+  locator: Fig. 4c
+  assay: UNRESOLVED:enumeration of lung tumour metastases by dissecting microscope
+  design: controlled_laboratory_experiment
+  context_id: ctx_gfi1ko_tumour_lung
+  reported_n: 17
+  reported_unit: animal
+  data_availability: {kind: source_data_file, accession_or_file: Source Data}
+- experiment_id: PMC13315798.e09
+  locator: Fig. 4j
+  assay: UNRESOLVED:in vitro calcein-AM release killing assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_gfi1ko_culture
+  reported_n: 5
+  reported_unit: animal
+  data_availability: {kind: source_data_file, accession_or_file: Source Data}
+- experiment_id: PMC13315798.e10
+  locator: Fig. 5a, Fig. 5b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tdtom_mcmv
+  reported_n: 4
+  reported_unit: animal
+  variable:
+    action: other
+    entity: {kind: other, label: murine cytomegalovirus, description: murine cytomegalovirus (MCMV) inoculum given intraperitoneally}
+    detail: intraperitoneal infection with 2 x 10^5 PFU of MCMV
+    delivery: {mode: systemic}
+  data_availability: {kind: source_data_file, accession_or_file: Source Data}
+- experiment_id: PMC13315798.e11
+  locator: Fig. 5l
+  assay: UNRESOLVED:plaque-forming assay for MCMV titre
+  design: controlled_laboratory_experiment
+  context_id: ctx_gfi1ko_mcmv
+  reported_n: 8
+  reported_unit: animal
+  variable:
+    action: other
+    entity: {kind: other, label: murine cytomegalovirus, description: murine cytomegalovirus (MCMV) inoculum given intraperitoneally}
+    detail: intraperitoneal infection with 1 x 10^6 PFU of MCMV, analysed at day 3
+    delivery: {mode: systemic}
+  data_availability: {kind: source_data_file, accession_or_file: Source Data}
+- experiment_id: PMC13315798.e12
+  locator: Fig. 6b, Fig. 6c, Fig. 6i
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_dko_spleen
+  reported_n: 10
+  reported_unit: animal
+  data_availability: {kind: source_data_file, accession_or_file: Source Data}
+- experiment_id: PMC13315798.e13
+  locator: Fig. 7c, Fig. 7g, Fig. 7h
+  assay: UNRESOLVED:enumeration of lung tumour metastases by dissecting microscope
+  design: controlled_laboratory_experiment
+  context_id: ctx_dko_tumour_lung
+  reported_n: 6
+  reported_unit: animal
+  data_availability: {kind: source_data_file, accession_or_file: Source Data}
+- experiment_id: PMC13315798.e14
+  locator: Fig. 6b
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_gfi1ko_spleen
+  reported_n: 8
+  reported_unit: animal
+  data_availability: {kind: source_data_file, accession_or_file: Source Data}
+- experiment_id: PMC13315798.e15
+  locator: Fig. 7c
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_dko_spleen
+  reported_n: 3
+  reported_unit: animal
+  data_availability: {kind: source_data_file, accession_or_file: Source Data}

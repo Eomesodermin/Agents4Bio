@@ -1,0 +1,753 @@
+schema_version: "0.4"
+paper_id: "PMC12630530"
+claims:
+- claim_id: PMC12630530.c01
+  subject:
+    kind: measured_outcome
+    label: 7-day survival after cecal ligation and puncture
+  predicate: differs_between
+  object:
+    kind: other
+    label: high-grade sepsis
+    description: CLP with proximal 75% cecal ligation, the arm with 100% mortality within 7 days
+  direction: decrease
+  context_id: ctx2
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  significance: significant
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: 'Male C57BL/6 mice aged 8–10 weeks (Junbiotech Inc., Gyeonggi-do, South Korea) were randomly divided into three groups: (1) sham control (N = 28), (2) mid-grade sepsis (MGS) with 30–40% 7-day survival (N = 45), and (3) high-grade sepsis (HGS) with 100% mortality within 1 week after CLP (N = 45) (Fig. 1A).'
+  comparison:
+    type: two_group
+    comparator:
+      label: mid-grade sepsis
+- claim_id: PMC12630530.c02
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cecal ligation and puncture, mid-grade
+      description: Mid-grade CLP sepsis surgery with 50% cecal ligation, 30-40% 7-day survival
+  predicate: decreases
+  object:
+    kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  direction: decrease
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  significance: significant
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: NK1.1 mRNA and NK cell frequencies were acutely suppressed on day 1 in both sepsis groups compared to sham, with more pronounced and persistent suppression in the HGS group.
+  comparison:
+    type: two_group
+    comparator:
+      label: sham-operated mice
+    time:
+      value: 1
+      unit: days
+- claim_id: PMC12630530.c03
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cecal ligation and puncture, high-grade
+      description: High-grade CLP sepsis surgery with proximal 75% cecal ligation, 100% mortality within 7 days
+  predicate: decreases
+  object:
+    kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  direction: decrease
+  context_id: ctx2
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  significance: significant
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: NK1.1 mRNA and NK cell frequencies were acutely suppressed on day 1 in both sepsis groups compared to sham, with more pronounced and persistent suppression in the HGS group.
+  comparison:
+    type: two_group
+    comparator:
+      label: sham-operated mice
+    time:
+      value: 1
+      unit: days
+- claim_id: PMC12630530.c04
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cecal ligation and puncture, mid-grade
+      description: Mid-grade CLP sepsis surgery with 50% cecal ligation, 30-40% 7-day survival
+  predicate: increases
+  object:
+    kind: rna
+    label: Klrb1c
+    id: ENSMUSG00000030325
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  significance: significant
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: In MGS, NK1.1 mRNA levels gradually rebounded over time, surpassing sham levels by day 7 across all tissues (all P < 0.001), indicating recovery of NK cell populations.
+  comparison:
+    type: time_course
+    time:
+      min: 1
+      max: 7
+      unit: days
+- claim_id: PMC12630530.c05
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cecal ligation and puncture, high-grade
+      description: High-grade CLP sepsis surgery with proximal 75% cecal ligation, 100% mortality within 7 days
+  predicate: decreases
+  object:
+    kind: rna
+    label: Klrb1c
+    id: ENSMUSG00000030325
+  direction: decrease
+  context_id: ctx2
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  significance: significant
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: In contrast, HGS mice showed continued reduction in NK1.1 expression on day 3, consistent with a severity-driven impairment in NK cell restoration (Fig. 2).
+  comparison:
+    type: two_group
+    comparator:
+      label: sham-operated mice
+    time:
+      value: 3
+      unit: days
+- claim_id: PMC12630530.c06
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cecal ligation and puncture, mid-grade
+      description: Mid-grade CLP sepsis surgery with 50% cecal ligation, 30-40% 7-day survival
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD11b-positive CD27-negative NK cell percentage
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  significance: significant
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: In the MGS group, the percentage of CD11b⁺/CD27⁻ terminally differentiated, cytolytic NK cells progressively increased on days 3 and 7 across all tissues examined, including WB, BM, LNs, spleen, and liver (all P < 0.001), suggesting active maturation toward cytolytic phenotypes in the context of moderate sepsis.
+  comparison:
+    type: time_course
+    time:
+      min: 1
+      max: 7
+      unit: days
+- claim_id: PMC12630530.c07
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cecal ligation and puncture, high-grade
+      description: High-grade CLP sepsis surgery with proximal 75% cecal ligation, 100% mortality within 7 days
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CD11b-positive CD27-negative NK cell percentage
+  direction: decrease
+  context_id: ctx2
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  significance: significant
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: In contrast, this subset was significantly reduced on day 3 in the HGS group, reflecting a failure to acquire terminal NK cell features under lethal inflammatory conditions.
+  comparison:
+    type: time_course
+    time:
+      min: 1
+      max: 3
+      unit: days
+- claim_id: PMC12630530.c08
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cecal ligation and puncture, mid-grade
+      description: Mid-grade CLP sepsis surgery with 50% cecal ligation, 30-40% 7-day survival
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CD11b-negative CD27-positive NK cell percentage
+  direction: decrease
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e06
+  significance: significant
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: Conversely, immature, cytokine-producing CD11b⁻/CD27⁺ NK cells progressively declined in the MGS group (all P < 0.001), whereas their sustained presence or increase in the HGS group indicates that HGS may hinder NK cell maturation and promote the accumulation of immature subsets (Table 3 and Fig. S3).
+  comparison:
+    type: time_course
+    time:
+      min: 1
+      max: 7
+      unit: days
+- claim_id: PMC12630530.c09
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cecal ligation and puncture, high-grade
+      description: High-grade CLP sepsis surgery with proximal 75% cecal ligation, 100% mortality within 7 days
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: CD11b-negative CD27-positive NK cell percentage
+  direction: increase
+  context_id: ctx2
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e07
+  significance: significant
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Table 3
+    quote: Conversely, immature, cytokine-producing CD11b⁻/CD27⁺ NK cells progressively declined in the MGS group (all P < 0.001), whereas their sustained presence or increase in the HGS group indicates that HGS may hinder NK cell maturation and promote the accumulation of immature subsets (Table 3 and Fig. S3).
+  comparison:
+    type: time_course
+    time:
+      min: 1
+      max: 3
+      unit: days
+- claim_id: PMC12630530.c10
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cecal ligation and puncture, mid-grade
+      description: Mid-grade CLP sepsis surgery with 50% cecal ligation, 30-40% 7-day survival
+  predicate: increases
+  object:
+    kind: rna
+    label: Klra3
+    id: ENSMUSG00000067591
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  significance: significant
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: In the MGS group, inhibitory receptors Ly49C and Ly49G2 mRNA levels were transiently elevated on day 1 in WB-, LNs-, and BM-resident NK cells compared to the sham group (all P < 0.001), but declined significantly on days 3 and 7 (P < 0.001 vs. day 1).
+  comparison:
+    type: two_group
+    comparator:
+      label: sham-operated mice
+    time:
+      value: 1
+      unit: days
+- claim_id: PMC12630530.c11
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cecal ligation and puncture, mid-grade
+      description: Mid-grade CLP sepsis surgery with 50% cecal ligation, 30-40% 7-day survival
+  predicate: increases
+  object:
+    kind: rna
+    label: Klra7
+    id: ENSMUSG00000067599
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  significance: significant
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: In the MGS group, inhibitory receptors Ly49C and Ly49G2 mRNA levels were transiently elevated on day 1 in WB-, LNs-, and BM-resident NK cells compared to the sham group (all P < 0.001), but declined significantly on days 3 and 7 (P < 0.001 vs. day 1).
+  comparison:
+    type: two_group
+    comparator:
+      label: sham-operated mice
+    time:
+      value: 1
+      unit: days
+- claim_id: PMC12630530.c12
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cecal ligation and puncture, high-grade
+      description: High-grade CLP sepsis surgery with proximal 75% cecal ligation, 100% mortality within 7 days
+  predicate: increases
+  object:
+    kind: rna
+    label: Klra3
+    id: ENSMUSG00000067591
+  direction: increase
+  context_id: ctx2
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  significance: significant
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: In contrast, the HGS group showed a persistent and further increase in these inhibitory NKR transcripts on day 3 (all P < 0.001), suggesting sustained elevation under severe septic condition.
+  comparison:
+    type: time_course
+    time:
+      min: 1
+      max: 3
+      unit: days
+- claim_id: PMC12630530.c13
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cecal ligation and puncture, high-grade
+      description: High-grade CLP sepsis surgery with proximal 75% cecal ligation, 100% mortality within 7 days
+  predicate: increases
+  object:
+    kind: rna
+    label: Klra7
+    id: ENSMUSG00000067599
+  direction: increase
+  context_id: ctx2
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  significance: significant
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: In contrast, the HGS group showed a persistent and further increase in these inhibitory NKR transcripts on day 3 (all P < 0.001), suggesting sustained elevation under severe septic condition.
+  comparison:
+    type: time_course
+    time:
+      min: 1
+      max: 3
+      unit: days
+- claim_id: PMC12630530.c14
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cecal ligation and puncture, mid-grade
+      description: Mid-grade CLP sepsis surgery with 50% cecal ligation, 30-40% 7-day survival
+  predicate: increases
+  object:
+    kind: rna
+    label: Klra4
+    id: ENSMUSG00000079852
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  significance: significant
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: Activating receptors Ly49D and Ly49H were markedly increased in WB-, BM-, and LNs-resident NK cells on days 3 and 7 after MGS (all P < 0.001), whereas no significant change occurred in HGS between days 1 and 3.
+  comparison:
+    type: time_course
+    time:
+      min: 1
+      max: 7
+      unit: days
+- claim_id: PMC12630530.c15
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cecal ligation and puncture, mid-grade
+      description: Mid-grade CLP sepsis surgery with 50% cecal ligation, 30-40% 7-day survival
+  predicate: increases
+  object:
+    kind: rna
+    label: Klra8
+    id: ENSMUSG00000089727
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  significance: significant
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: Activating receptors Ly49D and Ly49H were markedly increased in WB-, BM-, and LNs-resident NK cells on days 3 and 7 after MGS (all P < 0.001), whereas no significant change occurred in HGS between days 1 and 3.
+  comparison:
+    type: time_course
+    time:
+      min: 1
+      max: 7
+      unit: days
+- claim_id: PMC12630530.c16
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cecal ligation and puncture, high-grade
+      description: High-grade CLP sepsis surgery with proximal 75% cecal ligation, 100% mortality within 7 days
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Klra4
+    id: ENSMUSG00000079852
+  direction: 'null'
+  context_id: ctx2
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  significance: not_significant
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: Activating receptors Ly49D and Ly49H were markedly increased in WB-, BM-, and LNs-resident NK cells on days 3 and 7 after MGS (all P < 0.001), whereas no significant change occurred in HGS between days 1 and 3.
+  comparison:
+    type: time_course
+    time:
+      min: 1
+      max: 3
+      unit: days
+- claim_id: PMC12630530.c17
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cecal ligation and puncture, high-grade
+      description: High-grade CLP sepsis surgery with proximal 75% cecal ligation, 100% mortality within 7 days
+  predicate: no_effect_on
+  object:
+    kind: rna
+    label: Klra8
+    id: ENSMUSG00000089727
+  direction: 'null'
+  context_id: ctx2
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e09
+  significance: not_significant
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: Activating receptors Ly49D and Ly49H were markedly increased in WB-, BM-, and LNs-resident NK cells on days 3 and 7 after MGS (all P < 0.001), whereas no significant change occurred in HGS between days 1 and 3.
+  comparison:
+    type: time_course
+    time:
+      min: 1
+      max: 3
+      unit: days
+- claim_id: PMC12630530.c18
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cecal ligation and puncture, mid-grade
+      description: Mid-grade CLP sepsis surgery with 50% cecal ligation, 30-40% 7-day survival
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: activating-receptor-dominant NK cell subset proportion
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - e10
+  significance: significant
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: These transcriptional patterns were mirrored by Boolean flow cytometric analysis, which revealed parallel shifts in NK cell subsets defined by NKR combinations (Fig. 4A, B).
+  comparison:
+    type: two_group
+    comparator:
+      label: sham-operated mice
+- claim_id: PMC12630530.c19
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cecal ligation and puncture, mid-grade
+      description: Mid-grade CLP sepsis surgery with 50% cecal ligation, 30-40% 7-day survival
+  predicate: increases
+  object:
+    kind: protein
+    label: Gzmb
+    id: ENSMUSG00000015437
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e11
+  significance: significant
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: Upon IL-12/IL-18 stimulation, NK cells from both MGS and HGS mice secreted significantly higher levels of GzmB and IFN-γ compared to sham (all P < 0.001).
+  comparison:
+    type: two_group
+    comparator:
+      label: sham-operated mice
+- claim_id: PMC12630530.c20
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cecal ligation and puncture, mid-grade
+      description: Mid-grade CLP sepsis surgery with 50% cecal ligation, 30-40% 7-day survival
+  predicate: increases
+  object:
+    kind: protein
+    label: Ifng
+    id: ENSMUSG00000055170
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e11
+  significance: significant
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: Upon IL-12/IL-18 stimulation, NK cells from both MGS and HGS mice secreted significantly higher levels of GzmB and IFN-γ compared to sham (all P < 0.001).
+  comparison:
+    type: two_group
+    comparator:
+      label: sham-operated mice
+- claim_id: PMC12630530.c21
+  subject:
+    kind: protein
+    label: Gzmb
+    id: ENSMUSG00000015437
+  predicate: differs_between
+  object:
+    kind: other
+    label: high-grade sepsis
+    description: CLP with proximal 75% cecal ligation, the arm with 100% mortality within 7 days
+  direction: decrease
+  context_id: ctx2
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e12
+  significance: significant
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: Notably, GzmB levels in HGS were consistently lower, and IFN-γ levels consistently higher, than those in MGS at all comparable time points (all P < 0.001) (Fig. 5A).
+  comparison:
+    type: two_group
+    comparator:
+      label: mid-grade sepsis
+- claim_id: PMC12630530.c22
+  subject:
+    kind: protein
+    label: Ifng
+    id: ENSMUSG00000055170
+  predicate: differs_between
+  object:
+    kind: other
+    label: high-grade sepsis
+    description: CLP with proximal 75% cecal ligation, the arm with 100% mortality within 7 days
+  direction: increase
+  context_id: ctx2
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e12
+  significance: significant
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5A
+    quote: Notably, GzmB levels in HGS were consistently lower, and IFN-γ levels consistently higher, than those in MGS at all comparable time points (all P < 0.001) (Fig. 5A).
+  comparison:
+    type: two_group
+    comparator:
+      label: mid-grade sepsis
+- claim_id: PMC12630530.c23
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cecal ligation and puncture, mid-grade
+      description: Mid-grade CLP sepsis surgery with 50% cecal ligation, 30-40% 7-day survival
+  predicate: increases
+  object:
+    kind: rna
+    label: Gzmb
+    id: ENSMUSG00000015437
+  direction: increase
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e13
+  significance: significant
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5B
+    quote: Consistent with these findings, GzmB mRNA expression in the MGS group increased over time in WB and LNs (two- to sevenfold), decreased in the spleen after an initial peak, and remained unchanged in BM and liver.
+  comparison:
+    type: time_course
+    time:
+      min: 1
+      max: 7
+      unit: days
+- claim_id: PMC12630530.c24
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: cecal ligation and puncture, mid-grade
+      description: Mid-grade CLP sepsis surgery with 50% cecal ligation, 30-40% 7-day survival
+  predicate: no_effect_on
+  object:
+    kind: gene_set
+    label: Ly49 receptors profiled in this study
+    defined_as: 'The four Ly49-family NK receptor transcripts assayed here: Ly49C, Ly49G2, Ly49D and Ly49H'
+  direction: 'null'
+  context_id: ctx1
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - e08
+  significance: not_significant
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: Notably, the expression of all four receptors remained unchanged in the spleen and liver across both groups and all time points (Fig. 3).
+  comparison:
+    type: time_course
+    time:
+      min: 1
+      max: 7
+      unit: days
+- claim_id: PMC12630530.c25
+  subject:
+    kind: measured_outcome
+    label: sustained NK cell phenotypic impairment
+  predicate: associated_with
+  object:
+    kind: other
+    label: high-grade sepsis
+    description: CLP with proximal 75% cecal ligation, the arm with 100% mortality within 7 days
+  direction: not_stated
+  context_id: ctx2
+  claim_type: interpretation
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - e07
+  - e12
+  rests_on: text
+  locator:
+    section: Conclusion
+    quote: The sustained impairment of NK cell phenotype is associated with lethal outcomes in sepsis.
+  supported_by_claims:
+  - PMC12630530.c07
+  - PMC12630530.c21
+  notes: Authors read the failure of NK maturation and granzyme B output in high-grade sepsis as a correlate of lethal outcome.

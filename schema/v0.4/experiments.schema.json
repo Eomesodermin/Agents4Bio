@@ -353,6 +353,16 @@
           "$ref": "#/$defs/taxon",
           "description": "The host species of a graft, when it differs from taxon."
         },
+        "co_taxa": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/taxon"
+          },
+          "description": "Additional organism taxa co-cultured or co-present in this context (such as a symbiont, pathogen or commensal alongside taxon). Gene, RNA and protein participants from a co_taxa species may carry that explicit taxon without setting host_taxon."
+        },
         "strain_or_population": {
           "type": [
             "string",

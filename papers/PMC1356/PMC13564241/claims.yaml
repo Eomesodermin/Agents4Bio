@@ -64,6 +64,7 @@ claims:
   subject:
     kind: measured_outcome
     label: overall survival
+    id: EFO:0000638
   predicate: negatively_associated_with
   object:
     kind: rna
@@ -1283,6 +1284,7 @@ claims:
   object:
     kind: protein
     label: PI3K
+    id: FPLX:PI3K
     form:
       modifications:
       - type: phosphorylation
@@ -1384,6 +1386,7 @@ claims:
   object:
     kind: protein
     label: PI3K
+    id: FPLX:PI3K
     form:
       modifications:
       - type: phosphorylation
@@ -1423,6 +1426,7 @@ claims:
   object:
     kind: protein
     label: PI3K
+    id: FPLX:PI3K
     form:
       modifications:
       - type: phosphorylation
@@ -1456,6 +1460,7 @@ claims:
   object:
     kind: protein
     label: PI3K
+    id: FPLX:PI3K
     form:
       modifications:
       - type: phosphorylation
@@ -1495,6 +1500,7 @@ claims:
   object:
     kind: protein
     label: PI3K
+    id: FPLX:PI3K
     form:
       modifications:
       - type: phosphorylation

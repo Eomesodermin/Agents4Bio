@@ -359,6 +359,7 @@ claims:
   object:
     kind: measured_outcome
     label: heart rate
+    id: OBA:1001087
   direction: 'null'
   context_id: ctx_mouse_heart
   claim_type: quantitative_result
@@ -1369,6 +1370,7 @@ claims:
   object:
     kind: cellular_component
     label: cytoplasm
+    id: GO:0005737
   direction: present
   context_id: ctx_hl1
   claim_type: qualitative_result
@@ -1392,6 +1394,7 @@ claims:
   object:
     kind: cellular_component
     label: membrane
+    id: GO:0016020
   direction: present
   context_id: ctx_hl1
   claim_type: qualitative_result

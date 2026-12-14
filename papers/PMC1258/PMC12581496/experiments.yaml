@@ -1,0 +1,135 @@
+schema_version: '0.4'
+paper_id: PMC12581496
+models: []
+contexts:
+- context_id: ctx_pre
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  - kind: anatomy
+    id: UBERON:0002358
+    label: peritoneum
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005512
+    label: malignant peritoneal mesothelioma
+- context_id: ctx_post
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  - kind: anatomy
+    id: UBERON:0002358
+    label: peritoneum
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005512
+    label: malignant peritoneal mesothelioma
+experiments:
+- experiment_id: PMC12581496.e01
+  locator: Fig. 1A, Fig. 1B
+  assay: OBI:0000699
+  design: retrospective_cohort
+  context_id: ctx_pre
+  reported_n: 80
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12581496.e02
+  locator: Fig. 2A, Fig. 2B
+  assay: OBI:0000699
+  design: retrospective_cohort
+  context_id: ctx_post
+  reported_n: 64
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12581496.e03
+  locator: Table 4
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx_pre
+  reported_n: 80
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12581496.e04
+  locator: Table 4
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx_post
+  reported_n: 64
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12581496.e05
+  locator: Table 5
+  assay: UNRESOLVED:multivariable logistic regression
+  design: retrospective_cohort
+  context_id: ctx_pre
+  reported_n: 80
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12581496.e06
+  locator: Table 5
+  assay: UNRESOLVED:multivariable logistic regression
+  design: retrospective_cohort
+  context_id: ctx_post
+  reported_n: 64
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12581496.e07
+  locator: Table 6
+  assay: UNRESOLVED:Cox proportional hazards regression
+  design: retrospective_cohort
+  context_id: ctx_pre
+  reported_n: 80
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12581496.e08
+  locator: Table 6
+  assay: UNRESOLVED:Cox proportional hazards regression
+  design: retrospective_cohort
+  context_id: ctx_post
+  reported_n: 64
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12581496.e09
+  locator: Table 7
+  assay: UNRESOLVED:weighted least squares regression
+  design: retrospective_cohort
+  context_id: ctx_post
+  reported_n: 64
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

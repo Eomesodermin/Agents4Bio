@@ -1,0 +1,687 @@
+schema_version: '0.4'
+paper_id: PMC13004022
+claims:
+- claim_id: PMC13004022.c01
+  subject:
+    kind: measured_outcome
+    label: CD4 to CD8 T cell ratio in the skin
+  predicate: differs_between
+  object:
+    kind: disease
+    label: dengue disease
+    id: MONDO:0005502
+  direction: decrease
+  context_id: ctx_dengue_skin
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy volunteers without serological evidence of prior dengue
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13004022.e01
+  notes: Blood ratios were similar between groups; the authors read the lower skin ratio as expansion or influx of CD8+ T
+    cells. Significance is reported only as asterisks, with no numeric p value in the text.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Fig. 2C
+    quote: CD4+:CD8+ T cell ratios in the blood were similar in healthy volunteers and patients with dengue, while those in
+      the skin of patients with dengue were lower compared with that of healthy volunteers, suggesting an expansion or influx
+      of CD8+ T cells into the skin compartment during DENV infection (Fig.
+- claim_id: PMC13004022.c02
+  subject:
+    kind: measured_outcome
+    label: frequency of HLA-DR+ CD38+ CD8+ T cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: skin of patients with dengue
+    description: T cells recovered from skin suction blister fluid of patients with acute dengue, days 7 to 10 from fever
+      onset
+  direction: increase
+  context_id: ctx_dengue_skin
+  comparison:
+    type: two_group
+    comparator:
+      label: matched blood of the same patients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13004022.e02
+  notes: Wilcoxon matched-pairs signed rank test on paired skin and blood samples; p values are given as asterisks only.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Fig. 2G
+    quote: Furthermore, CD4+ and CD8+ T cells in the skin of patients with dengue displayed increased activation and proliferation
+      compared with their blood counterparts (Fig.
+- claim_id: PMC13004022.c03
+  subject:
+    kind: measured_outcome
+    label: frequency of Ki-67+ CD8+ T cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: skin of patients with dengue
+    description: T cells recovered from skin suction blister fluid of patients with acute dengue, days 7 to 10 from fever
+      onset
+  direction: increase
+  context_id: ctx_dengue_skin
+  comparison:
+    type: two_group
+    comparator:
+      label: matched blood of the same patients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13004022.e02
+  notes: Same paired comparison as the activation markers; the sentence covers Fig. 2 D, E and G to I together.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Fig. 2H
+    quote: Furthermore, CD4+ and CD8+ T cells in the skin of patients with dengue displayed increased activation and proliferation
+      compared with their blood counterparts (Fig.
+- claim_id: PMC13004022.c04
+  subject:
+    kind: measured_outcome
+    label: frequency of granzyme B+ CD8+ T cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: skin of patients with dengue
+    description: T cells recovered from skin suction blister fluid of patients with acute dengue, days 7 to 10 from fever
+      onset
+  direction: increase
+  context_id: ctx_dengue_skin
+  comparison:
+    type: two_group
+    comparator:
+      label: matched blood of the same patients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13004022.e02
+  notes: Seen in patients with dengue but not in healthy volunteers, whose skin and blood granzyme B levels did not differ.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Fig. 2J
+    quote: In patients with dengue, but not in healthy volunteers, skin CD4+ and CD8+ T cells contained higher frequencies
+      of granzyme B+ cells compared with their blood counterparts (Fig.
+- claim_id: PMC13004022.c05
+  subject:
+    kind: measured_outcome
+    label: frequency of GPR56+ CD8+ T cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: blood of patients with dengue
+    description: peripheral blood mononuclear cells of the same patients, days 7 to 10 from fever onset
+  direction: increase
+  context_id: ctx_dengue_blood
+  comparison:
+    type: two_group
+    comparator:
+      label: matched skin of the same patients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13004022.e03
+  notes: The one cytotoxicity-associated marker higher in blood than skin in dengue; expression was similar across compartments
+    in healthy volunteers.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Fig. 2K
+    quote: GPR56, a G protein-coupled receptor described to mark blood cytotoxic T cells (25, 26), was expressed at higher
+      levels in blood compared with skin CD4+ and CD8+ T cells of patients with dengue, while expression was similar across
+      these two compartments in T cells from healthy volunteers (Fig.
+- claim_id: PMC13004022.c06
+  subject:
+    kind: measured_outcome
+    label: frequency of CD69+ CD8+ T cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: skin of patients with dengue
+    description: T cells recovered from skin suction blister fluid of patients with acute dengue, days 7 to 10 from fever
+      onset
+  direction: increase
+  context_id: ctx_dengue_skin
+  comparison:
+    type: two_group
+    comparator:
+      label: matched blood of the same patients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13004022.e02
+  notes: Higher in skin in both patients and healthy volunteers, with a proportion of skin CD69+ cells also expressing CD103.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Fig. 2L
+    quote: Skin CD4+ and CD8+ T cells from both patients with dengue and healthy volunteers expressed significantly higher
+      levels of CD69 compared with their blood counterparts, with a proportion of skin CD69+ cells coexpressing CD103 (Fig.
+- claim_id: PMC13004022.c07
+  subject:
+    kind: measured_outcome
+    label: frequency of activated granzyme B-high CLA+ CD69+ T cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: skin of patients with dengue
+    description: T cells recovered from skin suction blister fluid of patients with acute dengue, days 7 to 10 from fever
+      onset
+  direction: increase
+  context_id: ctx_dengue_skin
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy volunteers without serological evidence of prior dengue
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13004022.e04
+  notes: Phenograph clusters 2 and 9 of CD8+ and CD4+ T cells; present at lower frequencies in matched blood and largely absent
+    in healthy volunteers. The authors call these cells responding T cells on phenotypic grounds, not antigen specificity.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Fig. 3E
+    quote: These cells were enriched in the skin of patients with dengue, were present, albeit at lower frequencies, in their
+      blood counterparts, and were largely absent in healthy volunteers (Fig.
+- claim_id: PMC13004022.c08
+  subject:
+    kind: measured_outcome
+    label: frequency of DENV pentamer+ CD8+ T cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: skin of patients with dengue
+    description: T cells recovered from skin suction blister fluid of patients with acute dengue, days 7 to 10 from fever
+      onset
+  direction: increase
+  context_id: ctx_dengue_skin
+  comparison:
+    type: two_group
+    comparator:
+      label: matched blood of the same patients
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13004022.e05
+  reported_stats:
+    numerator: 6
+    denominator: 8
+  notes: HLA-A*11:01 NS3 and NS5 pentamers in eight HLA-A*11:01+ patients; higher in skin in six of eight, with no p value
+    reported in the text.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Fig. 4B
+    quote: The frequencies of CD8+ HLA-A*11:01-NS31608-1617/NS52610-2618 pentamer+ cells varied between patients but were
+      consistently higher in the skin compared with the blood in six of eight patients, supporting our above findings of a
+      more robust T cell response in the skin (Fig.
+- claim_id: PMC13004022.c09
+  subject:
+    kind: measured_outcome
+    label: frequency of Ki-67+ CLA+ T cell clusters
+  predicate: differs_between
+  object:
+    kind: other
+    label: skin of patients with dengue
+    description: T cells recovered from skin suction blister fluid of patients with acute dengue, days 7 to 10 from fever
+      onset
+  direction: increase
+  context_id: ctx_dengue_skin
+  comparison:
+    type: two_group
+    comparator:
+      label: matched blood of the same patients
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13004022.e06
+  notes: All five Ki-67+ CLA+ clusters from two patients with sufficient events; a descriptive cluster-frequency comparison
+    with no test reported.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Fig. 4E
+    quote: All five clusters of Ki-67+ CLA+ T cells were more abundant in the skin compared with matched blood Fig.
+- claim_id: PMC13004022.c10
+  subject:
+    kind: measured_outcome
+    label: frequency of Ki-67+ CLA+ CD8+ T cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: skin of patients with dengue
+    description: T cells recovered from skin suction blister fluid of patients with acute dengue, days 7 to 10 from fever
+      onset
+  direction: increase
+  context_id: ctx_dengue_skin
+  comparison:
+    type: two_group
+    comparator:
+      label: matched blood of the same patients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13004022.e07
+  notes: 78 matched skin and blood samples from 29 patients; the same sentence also reports the patient-versus-healthy-volunteer
+    difference.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Fig. 5A
+    quote: The frequencies of Ki-67+ CLA+ T cells were notably higher in patients with dengue compared with healthy volunteers
+      and in skin compared with blood (Fig.
+- claim_id: PMC13004022.c11
+  subject:
+    kind: measured_outcome
+    label: frequency of Ki-67+ CLA+ CD8+ T cells
+  predicate: differs_between
+  object:
+    kind: disease
+    label: dengue disease
+    id: MONDO:0005502
+  direction: increase
+  context_id: ctx_dengue_skin
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy volunteers without serological evidence of prior dengue
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13004022.e07
+  notes: Patients with dengue against 10 healthy volunteers by Mann-Whitney test; the text says notably higher without giving
+    a p value.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Fig. 5A
+    quote: The frequencies of Ki-67+ CLA+ T cells were notably higher in patients with dengue compared with healthy volunteers
+      and in skin compared with blood (Fig.
+- claim_id: PMC13004022.c12
+  subject:
+    kind: measured_outcome
+    label: frequency of granzyme B+ Ki-67+ CLA+ CD8+ T cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: skin of patients with dengue
+    description: T cells recovered from skin suction blister fluid of patients with acute dengue, days 7 to 10 from fever
+      onset
+  direction: increase
+  context_id: ctx_dengue_skin
+  comparison:
+    type: two_group
+    comparator:
+      label: matched blood of the same patients
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13004022.e07
+  notes: PD-1 and CD69/CD103 behaved the same way in the same panels.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Fig. 5E
+    quote: However, the frequencies of cells expressing PD-1, granzyme B, and the skin residency markers CD69/CD103 were significantly
+      higher in skin than in blood Ki-67+ CLA+ CD4+ and CD8+ T cells (Fig.
+- claim_id: PMC13004022.c13
+  subject:
+    kind: measured_outcome
+    label: blood Ki-67+ CLA+ CD8+ T cell frequency
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: skin Ki-67+ CLA+ CD8+ T cell frequency
+  direction: increase
+  context_id: ctx_dengue_skin
+  comparison:
+    type: continuous
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13004022.e08
+  notes: Spearman rank correlation across 29 patients; the authors read it as possible recirculation between compartments,
+    which the correlation itself cannot establish.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Fig. 5K
+    quote: In contrast, the frequencies of Ki-67+ CLA+ CD8+ T in the skin directly correlated with those present in the blood,
+      suggesting that there may be recirculation of these cells between the two compartments (Fig.
+- claim_id: PMC13004022.c14
+  subject:
+    kind: measured_outcome
+    label: blood Ki-67+ CLA+ CD4+ T cell frequency
+  predicate: not_associated_with
+  object:
+    kind: measured_outcome
+    label: skin Ki-67+ CLA+ CD4+ T cell frequency
+  direction: 'null'
+  context_id: ctx_dengue_skin
+  comparison:
+    type: continuous
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13004022.e08
+  notes: In contrast to the CD8+ compartment; the authors suggest independent control of skin CD4+ responses.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Fig. 5J
+    quote: The frequencies of skin Ki-67+ CLA+ CD4+ T cells varied largely amongst patients and did not correlate with those
+      present in matched blood, suggesting that generation of these cells may be independently controlled (Fig.
+- claim_id: PMC13004022.c15
+  subject:
+    kind: measured_outcome
+    label: frequency of skin Ki-67+ CLA+ CD8+ T cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients with dengue requiring hospitalisation
+    description: inpatients, admitted after clinical assessment; hospitalisation tracked warning signs, thrombocytopenia and
+      low platelet count in this cohort
+  direction: decrease
+  context_id: ctx_dengue_skin
+  comparison:
+    type: two_group
+    comparator:
+      label: outpatients not requiring hospitalisation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13004022.e09
+  notes: Both blood and skin frequencies were higher in outpatients; the authors read this as a protective role for CD8+ T
+    cells, which this cross-sectional design cannot establish.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Fig. 5N
+    quote: In contrast, outpatients displayed higher frequencies of both blood and skin Ki-67+ CLA+ CD8+ T cells compared
+      with inpatients.
+- claim_id: PMC13004022.c16
+  subject:
+    kind: protein
+    label: IL2
+    id: ENSG00000109471
+    taxon: NCBITaxon:9606
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients with dengue requiring hospitalisation
+    description: inpatients, admitted after clinical assessment; hospitalisation tracked warning signs, thrombocytopenia and
+      low platelet count in this cohort
+  direction: decrease
+  context_id: ctx_dengue_skin
+  comparison:
+    type: two_group
+    comparator:
+      label: outpatients not requiring hospitalisation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13004022.e10
+  notes: Olink Target 48 measurement in skin blister fluid of 69 patients; IL-17A, IL-17F and IL-17C behaved the same way,
+    with a stepwise decrease across outpatient, outpatient/inpatient and inpatient groups.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Fig. 6A
+    quote: Outpatients displayed higher levels of interleukin-2 (IL-2), IL-17A, IL-17F, and IL-17C in the skin compared with
+      inpatients, with a stepwise decrease of these cytokines from outpatients to outpatients/inpatients and inpatients (Fig.
+- claim_id: PMC13004022.c17
+  subject:
+    kind: protein
+    label: IL17A
+    id: ENSG00000112115
+    taxon: NCBITaxon:9606
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients with dengue requiring hospitalisation
+    description: inpatients, admitted after clinical assessment; hospitalisation tracked warning signs, thrombocytopenia and
+      low platelet count in this cohort
+  direction: decrease
+  context_id: ctx_dengue_skin
+  comparison:
+    type: two_group
+    comparator:
+      label: outpatients not requiring hospitalisation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13004022.e10
+  notes: One-way ANOVA across the three hospitalisation groups; no numeric p value is given in the text.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Fig. 6B
+    quote: Outpatients displayed higher levels of interleukin-2 (IL-2), IL-17A, IL-17F, and IL-17C in the skin compared with
+      inpatients, with a stepwise decrease of these cytokines from outpatients to outpatients/inpatients and inpatients (Fig.
+- claim_id: PMC13004022.c18
+  subject:
+    kind: protein
+    label: IL27
+    id: ENSG00000197272
+    taxon: NCBITaxon:9606
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients with dengue requiring hospitalisation
+    description: inpatients, admitted after clinical assessment; hospitalisation tracked warning signs, thrombocytopenia and
+      low platelet count in this cohort
+  direction: decrease
+  context_id: ctx_dengue_skin
+  comparison:
+    type: two_group
+    comparator:
+      label: outpatients not requiring hospitalisation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13004022.e10
+  notes: Higher in outpatients than in both the outpatient/inpatient and inpatient groups.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Fig. 6E
+    quote: The levels of IL-27, a member of the IL-12 cytokine family, which supports T cell differentiation, were also higher
+      in outpatients compared with outpatients/inpatients and inpatients (Fig.
+- claim_id: PMC13004022.c19
+  subject:
+    kind: protein
+    label: CCL19
+    id: ENSG00000172724
+    taxon: NCBITaxon:9606
+  predicate: differs_between
+  object:
+    kind: other
+    label: patients with dengue requiring hospitalisation
+    description: inpatients, admitted after clinical assessment; hospitalisation tracked warning signs, thrombocytopenia and
+      low platelet count in this cohort
+  direction: decrease
+  context_id: ctx_dengue_skin
+  comparison:
+    type: two_group
+    comparator:
+      label: outpatients not requiring hospitalisation
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13004022.e10
+  notes: Reported together with HGF and TNFSF12 as higher in outpatients.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Fig. 6H
+    quote: Outpatients also displayed higher levels of hepatocyte growth factor (HGF), tumor necrosis factor superfamily member
+      12 (TNFSF12), and CCL-19, a chemokine that mediates recruitment of CCR7+ T cells (Fig.
+- claim_id: PMC13004022.c20
+  subject:
+    kind: rna
+    label: GZMB
+    id: ENSG00000100453
+  predicate: differs_between
+  object:
+    kind: other
+    label: skin CD8+ T cells
+    description: HLA-DR+ CD38+ CD8+ T cells sorted from skin blister fluid of three patients with dengue
+  direction: increase
+  context_id: ctx_dengue_skin
+  comparison:
+    type: two_group
+    comparator:
+      label: matched blood activated CD8+ T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13004022.e11
+  notes: GNLY and PRF1 moved the same way; one-way ANOVA with Benjamini-Hochberg correction, significance shown as asterisks
+    on the panel.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Fig. 7B
+    quote: Skin CD8+ T cells displayed increased expression of genes encoding for granzyme B (GZMB), granulysin (GNLY), and
+      perforin (PRF1), which are critical for cellular cytotoxicity, with granulysin and granzyme B expression progressively
+      increasing in clusters corresponding to blood, blood cycling, skin, and skin cycling CD8+ T cells.
+- claim_id: PMC13004022.c21
+  subject:
+    kind: rna
+    label: NKG7
+    id: ENSG00000105374
+  predicate: differs_between
+  object:
+    kind: other
+    label: blood CD8+ T cells
+    description: HLA-DR+ CD38+ CD8+ T cells sorted from matched blood of the same three patients
+  direction: increase
+  context_id: ctx_dengue_skin
+  comparison:
+    type: two_group
+    comparator:
+      label: matched skin activated CD8+ T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13004022.e11
+  notes: 'NKG7 runs opposite to GZMB, GNLY and PRF1 here: it was higher in blood than in skin CD8+ T cells, as were SRGN and
+    GZMH. Measured in sorted activated CD8+ T cells of three patients only.'
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Fig. 7B
+    quote: However, other genes also linked to cytotoxicity displayed increased expression in blood CD8+ T cells compared
+      with their skin counterparts [serglycin (SRGN), natural killer cell granule protein 7 (NKG7), and granzyme H (GZMH)]
+      (Fig.
+- claim_id: PMC13004022.c22
+  subject:
+    kind: rna
+    label: ITGAE
+    id: ENSG00000083457
+  predicate: differs_between
+  object:
+    kind: other
+    label: skin CD8+ T cells
+    description: HLA-DR+ CD38+ CD8+ T cells sorted from skin blister fluid of three patients with dengue
+  direction: increase
+  context_id: ctx_dengue_skin
+  comparison:
+    type: two_group
+    comparator:
+      label: matched blood activated CD8+ T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13004022.e11
+  notes: Reported with CD69, ITGA1, CXCR6 and PDCD1 as residency markers raised in skin.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Fig. 7C
+    quote: Skin CD8+ T cells displayed increased expression of the skin and peripheral tissue residency markers CD69, CD103
+      (ITGAE), CD49 (ITGA1), CXCR6, and PD-1 (PDCD1), compared with their blood counterparts.
+- claim_id: PMC13004022.c23
+  subject:
+    kind: rna
+    label: KLF2
+    id: ENSG00000127528
+  predicate: differs_between
+  object:
+    kind: other
+    label: skin CD8+ T cells
+    description: HLA-DR+ CD38+ CD8+ T cells sorted from skin blister fluid of three patients with dengue
+  direction: decrease
+  context_id: ctx_dengue_skin
+  comparison:
+    type: two_group
+    comparator:
+      label: matched blood activated CD8+ T cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13004022.e11
+  notes: Reported with EOMES, TBX21 and S1PR1, the set of transcripts known to fall in tissue-resident memory T cells.
+  rests_on: both
+  locator:
+    section: RESULTS
+    figure_or_table: Fig. 7C
+    quote: Conversely, EOMES, KLF2, and TBX21, which encode for transcription factors described to be down-regulated in TRM
+      cells [respectively, Eomes, Krüppel factor 2 (KLF2), and T-bet] and S1PR1 (sphingosine-1-phosphate receptor 1), displayed
+      decreased expression in skin compared with blood CD8+ T cells.

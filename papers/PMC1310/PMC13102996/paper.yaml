@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13102996"
+kind: research
+pmid: "42020832"
+pmcid: "PMC13102996"
+doi: "10.1007/s00262-026-04393-0"
+title: "Neutral sphingomyelinases restrict natural killer cells activity against lung cancer"
+year: 2026
+journal: "Cancer Immunology, Immunotherapy : CII"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

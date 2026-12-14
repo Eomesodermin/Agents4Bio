@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13399741"
+kind: research
+pmid: "41928407"
+pmcid: "PMC13399741"
+doi: "10.1002/kjm2.70209"
+title: "Triggering Receptor Expressed on Myeloid Cells‐2 Regulates Innate Lymphoid Cell Levels in Bleomycin‐Induced Pulmonary Fibrosis"
+year: 2026
+journal: "The Kaohsiung Journal of Medical Sciences"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

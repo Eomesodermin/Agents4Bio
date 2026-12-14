@@ -1,0 +1,396 @@
+schema_version: "0.4"
+paper_id: PMC12912133
+claims:
+- claim_id: PMC12912133.c01
+  subject:
+    kind: rna
+    id: ENSG00000103855
+    label: CD276
+  predicate: differs_between
+  object:
+    kind: disease
+    id: MONDO:0005008
+    label: colorectal adenocarcinoma
+  direction: increase
+  context_id: ctx_colon_tissue
+  comparison:
+    type: two_group
+    comparator:
+      label: normal colon tissue from GTEx, n = 308
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12912133.e01
+  notes: Public TCGA, TARGET and GTEx expression compared through the UCSC Xena platform, 288 primary adenocarcinoma specimens against 308 normal colon samples.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1A
+    quote: The results demonstrated significantly elevated CD276 mRNA levels in adenocarcinoma relative to normal tissues (Figure 1A).
+- claim_id: PMC12912133.c02
+  subject:
+    kind: protein
+    id: ENSG00000103855
+    label: CD276
+  predicate: expressed_in
+  object:
+    kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  direction: present
+  context_id: ctx_crc_lines
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12912133.e02
+  notes: Surface staining of CaCo2, Colo-205, HCT-116, HT-29 and SW620 colorectal cancer lines against isotype control, representative histograms from three independent experiments.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1B
+    quote: Flow cytometry indicated high CD276 protein levels in all tested cell lines (Figure 1B).
+- claim_id: PMC12912133.c03
+  subject:
+    kind: other
+    label: 8H8_SDIE
+    description: chimeric human IgG1 anti-CD276 monoclonal antibody carrying the S239D/I332E Fc substitutions
+  predicate: binds
+  object:
+    kind: protein
+    id: ENSG00000103855
+    label: CD276
+  direction: present
+  context_id: ctx_crc_lines
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12912133.e03
+  notes: Dose titration on the colorectal cancer lines; staining intensity rose up to 1 ug/mL and saturated between 1 and 10 ug/mL. The authors state that binding was read qualitatively and not used to compare affinities.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1D
+    quote: Binding intensity, measured as MFI, increased up to 1 μg/mL and reached saturation between 1 and 10 μg/mL across all tested CRC cell lines, (Figure 1D).
+- claim_id: PMC12912133.c04
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: 8H8_SDIE
+      description: chimeric human IgG1 anti-CD276 monoclonal antibody carrying the S239D/I332E Fc substitutions
+    dose:
+      value: 1
+      unit: ug/mL
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000110848
+    label: CD69
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: MOPC_SDIE isotype control antibody at the same concentration
+    time:
+      value: 24
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12912133.e04
+  notes: CD3-CD56+ NK cells within PBMCs from four healthy donors co-cultured with CaCo2, Colo-205 and HT-29 cells at an effector-to-target ratio of 2.5:1.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2A, Figure 2B
+    quote: After 24 h of incubation, flow cytometric results showed a marked increase in CD69 expression, an early marker of NK cell activation, in cells treated with 8H8_SDIE compared to MOPC_SDIE (Figure 2A and B).
+- claim_id: PMC12912133.c05
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: 8H8_SDIE
+      description: chimeric human IgG1 anti-CD276 monoclonal antibody carrying the S239D/I332E Fc substitutions
+    dose:
+      value: 1
+      unit: ug/mL
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000134460
+    label: IL2RA
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: MOPC_SDIE isotype control antibody at the same concentration
+    time:
+      value: 72
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12912133.e04
+  notes: CD25 surface expression on NK cells after 72 h of co-culture; the authors report no such effect with the isotype control.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2C, Figure 2D
+    quote: Prolonged co-culture for 72 h further demonstrated a notable upregulation of CD25, which is linked to sustained NK cell stimulation and proliferative capacity, again specifically in 8H8_SDIE-treated NK cells.
+- claim_id: PMC12912133.c06
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: 8H8_SDIE
+      description: chimeric human IgG1 anti-CD276 monoclonal antibody carrying the S239D/I332E Fc substitutions
+    dose:
+      value: 1
+      unit: ug/mL
+  predicate: increases
+  object:
+    kind: protein
+    id: ENSG00000185896
+    label: LAMP1
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: MOPC_SDIE isotype control antibody at the same concentration
+    time:
+      value: 4
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12912133.e05
+  notes: Surface CD107a on NK cells after 4 h of co-culture, read as degranulation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3A, Figure 3B
+    quote: NK cells co-cultured with CRC cells in the presence of 8H8_SDIE exhibited a substantial increase in CD107a expression relative to those threated with the control antibody (Figure 3A and B).
+- claim_id: PMC12912133.c07
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: 8H8_SDIE
+      description: chimeric human IgG1 anti-CD276 monoclonal antibody carrying the S239D/I332E Fc substitutions
+    dose:
+      value: 1
+      unit: ug/mL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: intracellular IFN-gamma and TNF in NK cells
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: MOPC_SDIE isotype control antibody at the same concentration
+    time:
+      value: 4
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12912133.e06
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3C
+    quote: A clear enhancement of these cytokines was noted in NK cells exposed to 8H8_SDIE when compared to MOPC_SDIE-treated cells (Figure 3C).
+- claim_id: PMC12912133.c08
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: 8H8_SDIE
+      description: chimeric human IgG1 anti-CD276 monoclonal antibody carrying the S239D/I332E Fc substitutions
+    dose:
+      value: 1
+      unit: ug/mL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: secreted cytokines and cytotoxic effector proteins
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: MOPC_SDIE isotype control antibody at the same concentration
+    time:
+      value: 24
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12912133.e07
+  notes: Multiplex bead assay on 24 h supernatants covering IFN-gamma, TNF, granulysin, granzyme A, granzyme B and perforin; results are shown as per-donor and per-cell-line heatmaps for four donors.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3D, Figure 3E
+    quote: In line with these results, multiplex assays conducted on supernatants harvested after 24 h revealed elevated concentrations of IFNγ, TNF, and cytotoxic effector proteins such as granulysin, granzyme A, granzyme B, and perforin (Figure 3D and E).
+- claim_id: PMC12912133.c09
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: 8H8_SDIE
+      description: chimeric human IgG1 anti-CD276 monoclonal antibody carrying the S239D/I332E Fc substitutions
+    dose:
+      value: 1
+      unit: ug/mL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: specific lysis of colorectal cancer cells
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: co-culture without antibody or with MOPC_SDIE
+    time:
+      value: 2
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12912133.e08
+  notes: Europium release assay across effector-to-target ratios, pooled at 40:1 for CaCo2, Colo-205 and HT-29 with two to four PBMC donors.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4A
+    quote: Significant target cell lysis of CRC cells was observed in the presence of 8H8_SDIE (Figure 4A).
+- claim_id: PMC12912133.c10
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: 8H8_SDIE
+      description: chimeric human IgG1 anti-CD276 monoclonal antibody carrying the S239D/I332E Fc substitutions
+    dose:
+      value: 1
+      unit: ug/mL
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: viable colorectal cancer cell number
+  direction: decrease
+  context_id: ctx_cocult
+  comparison:
+    type: two_group
+    comparator:
+      label: MOPC_SDIE isotype control antibody at the same concentration
+    time:
+      value: 24
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12912133.e09
+  notes: Flow cytometric counts of 7-AAD-negative tumour cells after 24 h, covering CaCo2, Colo-205, HT-29, HCT-116 and SW620 with three to four PBMC donors.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4B, Figure 4C
+    quote: A marked decline in viable CRC cell numbers was observed in 8H8_SDIE-treated samples as compared to those exposed to MOPC_SDIE (Figure 4B and C).
+- claim_id: PMC12912133.c11
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: 8H8_SDIE
+      description: chimeric human IgG1 anti-CD276 monoclonal antibody carrying the S239D/I332E Fc substitutions
+    dose:
+      value: 1
+      unit: ug/mL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: impedance-based cytolysis over 150 hours
+  direction: increase
+  context_id: ctx_cocult
+  comparison:
+    type: time_course
+    comparator:
+      label: MOPC_SDIE isotype control antibody at the same concentration
+    time:
+      min: 0
+      max: 150
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC12912133.e10
+  notes: xCELLigence real-time analysis at an effector-to-target ratio of 40:1, pooled from four donors.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: Complementary real-time cytotoxicity profiling using the impedance-based xCELLigence system over a 150-hour period further substantiated the cytolytic capacity of 8H8_SDIE (Figure 4D).
+- claim_id: PMC12912133.c12
+  subject:
+    action: treatment
+    entity:
+      kind: other
+      label: 8H8_SDIE
+      description: chimeric human IgG1 anti-CD276 monoclonal antibody carrying the S239D/I332E Fc substitutions
+    dose:
+      value: 1
+      unit: ug/mL
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: NK cell-mediated lysis of colorectal cancer cells
+  direction: increase
+  context_id: ctx_cocult
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: demonstrated
+  significance: not_tested
+  backed_by:
+  - PMC12912133.e08
+  - PMC12912133.e09
+  - PMC12912133.e10
+  supported_by_claims:
+  - PMC12912133.c09
+  - PMC12912133.c10
+  - PMC12912133.c11
+  notes: The authors read the short- and long-term killing assays together as support for the Fc-optimized antibody as a therapeutic candidate in colorectal cancer.
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure 4D
+    quote: Collectively, these data indicate that CRC cell lysis mediated by NK cells is significantly boosted by 8H8_SDIE in both short and long-term assays, underscoring its potential as a viable therapeutic candidate for colorectal cancer.

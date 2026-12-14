@@ -645,6 +645,7 @@ claims:
   object:
     kind: protein
     label: AMPK
+    id: FPLX:AMPK
     form:
       modifications:
       - type: phosphorylation

@@ -35,6 +35,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: C2C12
+    id: CVCL_0188
 - context_id: ctx4
   taxon: NCBITaxon:9606
   anatomy: []
@@ -45,6 +46,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293T
+    id: CVCL_0063
 - context_id: ctx5
   taxon: NCBITaxon:10090
   anatomy: []

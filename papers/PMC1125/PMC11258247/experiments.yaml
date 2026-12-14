@@ -1,0 +1,221 @@
+schema_version: '0.4'
+paper_id: PMC11258247
+models: []
+contexts:
+- context_id: ctx_sc
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002373
+    label: palatine tonsil
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    label: CD3+CD4+CD45RA-CXCR5+ T cell
+  model_system: human_primary_ex_vivo
+  strain_or_population: 3 tonsil donors, 2 healthy individuals before and after tetanus booster vaccination, 2 allogeneic HSCT recipients during and after cyclosporin A prophylaxis
+  sex: mixed
+  age_or_stage: children and adults
+  disease_state: null
+- context_id: ctx_flow_pb
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0000178
+    label: blood
+  cell_type:
+  - kind: cell_type
+    label: CD3+CD4+CD45RA-CXCR5+ T cell
+  model_system: human_primary_ex_vivo
+  strain_or_population: healthy blood and tonsil donors, 5 to 8 per panel
+  sex: mixed
+  age_or_stage: children and adults
+  disease_state: null
+- context_id: ctx_tonsil_culture
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002373
+    label: palatine tonsil
+  cell_type:
+  - kind: cell_type
+    label: CD3+CD4+CXCR5+PD-1+ T cell
+  model_system: human_primary_ex_vivo
+  strain_or_population: whole adenoid or tonsil cell cultures from 4 donors
+  sex: mixed
+  age_or_stage: children and adults
+  disease_state: null
+- context_id: ctx_tissue
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0013688
+    label: tonsil germinal center
+  cell_type:
+  - kind: cell_type
+    label: CD4+BCL-6+TIA-1+ T cell
+  model_system: human_primary_ex_vivo
+  strain_or_population: formalin-fixed tonsil sections from habitual snoring donors, 30 follicles scored
+  sex: mixed
+  age_or_stage: children and adults
+  disease_state: null
+experiments:
+- experiment_id: e01
+  locator: Fig. 1a, Fig. 1b
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx_sc
+  reported_n: 11
+  reported_unit: donor
+  datasets:
+  - dataset_id: GSE218131
+    repository: GEO
+    use: deposited
+    described_as: scRNAseq, CITEseq and TCRseq read counts after mapping and filtering
+    source_kind: repository
+    locatable: true
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE218131
+- experiment_id: e02
+  locator: Fig. 1c, Fig. 1d
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx_sc
+  reported_n: 11
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE218131
+- experiment_id: e03
+  locator: Fig. 2a
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx_sc
+  reported_n: 11
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE218131
+- experiment_id: e04
+  locator: Fig. 2b
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx_flow_pb
+  reported_n: 8
+  reported_unit: donor
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: Supplementary Data 2
+- experiment_id: e05
+  locator: Fig. 2c
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx_flow_pb
+  reported_n: 8
+  reported_unit: donor
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: Supplementary Data 2
+- experiment_id: e06
+  locator: Fig. 3a, Fig. 3b
+  assay: UNRESOLVED:CITE-seq surface protein profiling
+  design: cross_sectional
+  context_id: ctx_sc
+  reported_n: 11
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE218131
+- experiment_id: e07
+  locator: Fig. 3c, Fig. 3d
+  assay: OBI:0000916
+  design: cross_sectional
+  context_id: ctx_flow_pb
+  reported_n: 5
+  reported_unit: donor
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: Supplementary Data 2
+- experiment_id: e08
+  locator: Fig. 4a
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_tonsil_culture
+  reported_n: 4
+  reported_unit: donor
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: Supplementary Data 2
+- experiment_id: e09
+  locator: Fig. 4b, Fig. 4c, Fig. 4d, Fig. 4e
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx_sc
+  reported_n: 2
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE218131
+- experiment_id: e10
+  locator: Fig. 5a, Fig. 5b
+  assay: EFO:0008913
+  design: cross_sectional
+  context_id: ctx_sc
+  reported_n: 11
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE218131
+- experiment_id: e11
+  locator: Fig. 6a, Fig. 6b
+  assay: EFO:0022944
+  design: cross_sectional
+  context_id: ctx_tissue
+  reported_n: 30
+  reported_unit: population
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: Supplementary Data 2
+- experiment_id: e12
+  locator: Fig. 7a
+  assay: UNRESOLVED:single-cell T cell receptor repertoire sequencing
+  design: cross_sectional
+  context_id: ctx_sc
+  reported_n: 11
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE218131
+- experiment_id: e13
+  locator: Fig. 7b, Fig. 7c, Fig. 7d, Fig. 7e
+  assay: UNRESOLVED:single-cell T cell receptor repertoire sequencing
+  design: cross_sectional
+  context_id: ctx_sc
+  reported_n: 11
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE218131
+- experiment_id: e14
+  locator: Fig. 8a
+  assay: UNRESOLVED:RNA velocity analysis
+  design: cross_sectional
+  context_id: ctx_sc
+  reported_n: 2
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE218131
+- experiment_id: e15
+  locator: Fig. 8b, Fig. 8c
+  assay: UNRESOLVED:single-cell T cell receptor repertoire sequencing
+  design: cross_sectional
+  context_id: ctx_sc
+  reported_n: 11
+  reported_unit: donor
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE218131

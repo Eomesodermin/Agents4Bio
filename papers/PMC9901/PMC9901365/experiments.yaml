@@ -1,0 +1,171 @@
+schema_version: "0.4"
+paper_id: "PMC9901365"
+models:
+- model_id: m_smarta
+  taxon: "NCBITaxon:10090"
+  perturbations:
+  - action: other
+    entity:
+      kind: other
+      label: SMARTA T cell receptor transgene
+      description: CD90.1 TCR transgene recognising the H2-I-Ab restricted LCMV GP61-80 epitope, crossed onto each Tbx21 genotype
+  delivery:
+    mode: germline
+  models_disease: []
+contexts:
+- context_id: ctx_vitro
+  taxon: "NCBITaxon:10090"
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0002106"
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000624"
+    label: CD4-positive, alpha-beta T cell
+  model_system: animal_primary_ex_vivo
+  strain_or_population: C57BL/6 mice of five Tbx21 genotypes
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_vivo
+  taxon: "NCBITaxon:10090"
+  model_id: m_smarta
+  anatomy:
+  - kind: anatomy
+    id: "UBERON:0002106"
+    label: spleen
+  cell_type:
+  - kind: cell_type
+    id: "CL:0000624"
+    label: CD4-positive, alpha-beta T cell
+  model_system: animal_in_vivo
+  strain_or_population: SMARTA CD90.1 donor cells transferred into CD90.2 C57BL/6 hosts infected with 200 pfu LCMV WE
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: "MONDO:0001449"
+    label: lymphocytic choriomeningitis
+experiments:
+- experiment_id: PMC9901365.e01
+  locator: "Figure 1E, Figure 1F"
+  assay: "OBI:0000916"
+  design: controlled_laboratory_experiment
+  context_id: ctx_vitro
+  reported_n: 3
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000032446
+      label: Eomes
+    detail: Eomes knocked into one Tbx21 allele (Tbx21E), which is simultaneously a Tbx21 null allele
+    delivery:
+      mode: germline
+- experiment_id: PMC9901365.e02
+  locator: "Figure 2D, Figure 2E, Figure 2F"
+  assay: "OBI:0000916"
+  design: controlled_laboratory_experiment
+  context_id: ctx_vivo
+  reported_n: 5
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000032446
+      label: Eomes
+    detail: Eomes knocked into one Tbx21 allele (Tbx21E), which is simultaneously a Tbx21 null allele
+    delivery:
+      mode: germline
+- experiment_id: PMC9901365.e03
+  locator: "Figure 3B, Figure 3C, Figure 3D"
+  assay: "OBI:0000916"
+  design: controlled_laboratory_experiment
+  context_id: ctx_vivo
+  reported_n: 5
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000032446
+      label: Eomes
+    detail: Eomes knocked into one Tbx21 allele (Tbx21E), which is simultaneously a Tbx21 null allele
+    delivery:
+      mode: germline
+- experiment_id: PMC9901365.e04
+  locator: "Figure 4A, Figure 4B, Figure 4C"
+  assay: "OBI:0001177"
+  design: controlled_laboratory_experiment
+  context_id: ctx_vivo
+  reported_n: 4
+  reported_unit: animal
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE213980
+  datasets:
+  - dataset_id: GSE213980
+    repository: GEO
+    use: deposited
+    described_as: RNA sequencing of sorted SMARTA CD4 T cells of four Tbx21 genotypes on day 8 of LCMV WE infection
+    source_kind: repository
+    locatable: true
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000032446
+      label: Eomes
+    detail: Eomes knocked into one Tbx21 allele (Tbx21E), which is simultaneously a Tbx21 null allele
+    delivery:
+      mode: germline
+- experiment_id: PMC9901365.e05
+  locator: Figure 4D
+  assay: "UNRESOLVED:RT-qPCR"
+  design: controlled_laboratory_experiment
+  context_id: ctx_vivo
+  reported_n: 4
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000032446
+      label: Eomes
+    detail: Eomes knocked into one Tbx21 allele (Tbx21E), which is simultaneously a Tbx21 null allele
+    delivery:
+      mode: germline
+- experiment_id: PMC9901365.e06
+  locator: "Figure 5A, Figure 5B, Figure 5C, Figure 5D, Figure 5E, Figure 5F"
+  assay: "UNRESOLVED:gene set enrichment analysis against published signatures"
+  design: in_silico_reanalysis
+  context_id: ctx_vivo
+  reported_n: 4
+  reported_unit: animal
+  data_availability:
+    kind: deposited_accession
+    accession_or_file: GSE213980
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSMUSG00000032446
+      label: Eomes
+    detail: Eomes knocked into one Tbx21 allele (Tbx21E), which is simultaneously a Tbx21 null allele
+    delivery:
+      mode: germline

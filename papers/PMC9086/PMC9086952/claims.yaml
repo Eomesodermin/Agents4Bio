@@ -360,6 +360,7 @@ claims:
   object:
     kind: cellular_component
     label: basement membrane
+    id: GO:0005604
   direction: present
   context_id: ctx_pair
   claim_type: quantitative_result
@@ -402,6 +403,7 @@ claims:
   object:
     kind: cellular_component
     label: external encapsulating structure
+    id: GO:0030312
   direction: present
   context_id: ctx_pair
   claim_type: quantitative_result
@@ -444,6 +446,7 @@ claims:
   object:
     kind: cellular_component
     label: extracellular matrix
+    id: GO:0031012
   direction: present
   context_id: ctx_pair
   claim_type: quantitative_result
@@ -488,6 +491,7 @@ claims:
   object:
     kind: cellular_component
     label: extracellular region
+    id: GO:0005576
   direction: present
   context_id: ctx_pair
   claim_type: quantitative_result
@@ -530,6 +534,7 @@ claims:
   object:
     kind: cellular_component
     label: intracellular anatomical structure
+    id: GO:0005622
   direction: decrease
   context_id: ctx_pair
   claim_type: quantitative_result
@@ -572,6 +577,7 @@ claims:
   object:
     kind: cellular_component
     label: organelle
+    id: GO:0043226
   direction: decrease
   context_id: ctx_pair
   claim_type: quantitative_result
@@ -614,6 +620,7 @@ claims:
   object:
     kind: cellular_component
     label: intracellular organelle
+    id: GO:0043229
   direction: decrease
   context_id: ctx_pair
   claim_type: quantitative_result
@@ -656,6 +663,7 @@ claims:
   object:
     kind: cellular_component
     label: intracellular membrane-bounded organelle
+    id: GO:0043231
   direction: decrease
   context_id: ctx_pair
   claim_type: quantitative_result
@@ -1052,6 +1060,7 @@ claims:
   object:
     kind: cellular_component
     label: cell surface
+    id: GO:0009986
   direction: present
   context_id: ctx_pair
   claim_type: quantitative_result
@@ -1097,6 +1106,7 @@ claims:
   object:
     kind: cellular_component
     label: extracellular region
+    id: GO:0005576
   direction: present
   context_id: ctx_pair
   claim_type: quantitative_result
@@ -1449,6 +1459,7 @@ claims:
   object:
     kind: pathway_or_process
     label: immune response
+    id: GO:0006955
   direction: decrease
   context_id: ctx_pair
   claim_type: qualitative_result

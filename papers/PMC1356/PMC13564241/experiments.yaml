@@ -88,6 +88,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: LoVo
+    id: CVCL_0399
   disease_state:
     kind: disease
     label: colon cancer

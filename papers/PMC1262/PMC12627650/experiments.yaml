@@ -1,0 +1,396 @@
+schema_version: "0.4"
+paper_id: PMC12627650
+models: []
+contexts:
+- context_id: ctx_patients
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    id: UBERON:0002048
+    label: lung
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    id: MONDO:0005233
+    label: non-small cell lung carcinoma
+- context_id: ctx_pnk
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: null
+- context_id: ctx_nk92
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_cell_line
+  cell_line:
+    kind: cell_line
+    label: NK-92
+    id: CVCL_2142
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_tumour_lines
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state:
+    kind: disease
+    id: MONDO:0005233
+    label: non-small cell lung carcinoma
+- context_id: ctx_xeno
+  taxon: NCBITaxon:9606
+  host_taxon: NCBITaxon:10090
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0001063
+    label: neoplastic cell
+  model_system: animal_in_vivo
+  strain_or_population: C-NKG mice lacking T, B and NK cells, carrying PC-9 subcutaneous tumours
+  sex: not_reported
+  age_or_stage: not_reported
+  disease_state: null
+experiments:
+- experiment_id: PMC12627650.e01
+  locator: Fig. 1a
+  assay: UNRESOLVED:lactate dehydrogenase release cytotoxicity assay
+  design: case_control
+  context_id: ctx_pnk
+  reported_n: 8
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12627650.e02
+  locator: Fig. 1b, Fig. 1c
+  assay: UNRESOLVED:single-cell RNA sequencing of tumour and adjacent lung
+  design: case_control
+  context_id: ctx_patients
+  reported_n: 3
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: available from the corresponding author on reasonable request
+- experiment_id: PMC12627650.e03
+  locator: Fig. 1d, Fig. 1e, Fig. 1f
+  assay: OBI:0000916
+  design: case_control
+  context_id: ctx_pnk
+  reported_n: 8
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12627650.e04
+  locator: Fig. 1g, Fig. 1h
+  assay: UNRESOLVED:lactate dehydrogenase release cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: soluble B7H6
+      description: soluble NKp30 ligand used to block NKp30 before co-culture with A549 cells
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12627650.e05
+  locator: Fig. 2a, Fig. 2b
+  assay: UNRESOLVED:differential expression and pathway enrichment analysis
+  design: case_control
+  context_id: ctx_patients
+  reported_n: 3
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: available from the corresponding author on reasonable request
+- experiment_id: PMC12627650.e06
+  locator: Fig. 2c
+  assay: UNRESOLVED:multiplex bead-based plasma cytokine assay
+  design: case_control
+  context_id: ctx_patients
+  reported_n: 24
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: 11 NSCLC patients and 13 healthy volunteers
+- experiment_id: PMC12627650.e07
+  locator: Fig. 3a, Fig. 3b, Fig. 3c
+  assay: UNRESOLVED:public expression and survival analysis
+  design: retrospective_cohort
+  context_id: ctx_patients
+  reported_n: not reported
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: GEPIA platform built on TCGA and GTEx
+  datasets:
+  - use: reused
+    described_as: TCGA and GTEx lung expression and survival data accessed through GEPIA
+    source_kind: web_tool
+    locatable: false
+- experiment_id: PMC12627650.e08
+  locator: Fig. 3d
+  assay: UNRESOLVED:flow cytometry and plasma IL-6 correlation
+  design: cross_sectional
+  context_id: ctx_patients
+  reported_n: 9
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12627650.e09
+  locator: Fig. 4b, Fig. 4c
+  assay: OBI:0001977
+  design: controlled_laboratory_experiment
+  context_id: ctx_tumour_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: other
+    entity:
+      kind: exposure
+      label: hypoxia or ER stress induction
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12627650.e10
+  locator: Fig. 4d, Fig. 4e
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: tumour-conditioned medium
+      description: supernatant of A549 or PC-9 cells grown under hypoxia or treated with tunicamycin or thapsigargin
+    time:
+      value: 24
+      unit: hours
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12627650.e11
+  locator: Fig. 4f, Fig. 4g
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: tocilizumab
+      description: IL-6 receptor neutralising antibody added to NK cells in tumour-conditioned medium
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12627650.e12
+  locator: Fig. 5a, Fig. 5b, Fig. 5e
+  assay: UNRESOLVED:pathway enrichment and immunofluorescence of tumour tissue
+  design: case_control
+  context_id: ctx_patients
+  reported_n: not reported
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12627650.e13
+  locator: Fig. 5c, Fig. 5f, Fig. 5g, Fig. 5h
+  assay: OBI:0001977
+  design: controlled_laboratory_experiment
+  context_id: ctx_tumour_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: 4u8C
+      description: IRE1alpha-XBP1s pathway inhibitor given to hypoxic or ER-stressed tumour cells
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12627650.e14
+  locator: Fig. 5i
+  assay: UNRESOLVED:luciferase reporter assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_tumour_lines
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      id: ENSG00000100219
+      label: XBP1
+    detail: XBP1-expressing vector against control vector with IL6 promoter reporters
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12627650.e15
+  locator: Fig. 6a, Fig. 6b, Fig. 6c, Fig. 6d
+  assay: UNRESOLVED:western blot and RT-qPCR of NKp30
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: tumour-conditioned medium
+      description: supernatant of A549 or PC-9 cells treated with tunicamycin or thapsigargin
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12627650.e16
+  locator: Fig. 6e, Fig. 6f
+  assay: UNRESOLVED:cycloheximide chase and proteasome inhibition western blot
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: tumour-conditioned medium with cycloheximide or MG-132
+      description: A549 conditioned medium with the protein synthesis inhibitor cycloheximide or the proteasome inhibitor MG-132
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12627650.e17
+  locator: Fig. 7a, Fig. 7b, Fig. 7c, Fig. 7d
+  assay: UNRESOLVED:RT-qPCR, western blot and immunofluorescence of UBE2S
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: tumour-conditioned medium
+      description: supernatant of A549 or PC-9 cells treated with tunicamycin or thapsigargin
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12627650.e18
+  locator: Fig. 7e
+  assay: UNRESOLVED:co-immunoprecipitation and ubiquitination immunoblot
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000108106
+      label: UBE2S
+    detail: UBE2S-deficient NK92 cells stimulated with A549 or PC-9 conditioned medium
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12627650.e19
+  locator: Fig. 7f, Fig. 7g, Fig. 7h, Fig. 7i, Fig. 7j
+  assay: UNRESOLVED:western blot of STAT3 phosphorylation
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: tumour-conditioned medium with or without tocilizumab
+      description: conditioned medium from hypoxic or ER-stressed A549 and PC-9 cells, with 10 ug/mL tocilizumab where indicated
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12627650.e20
+  locator: Fig. 7k
+  assay: UNRESOLVED:western blot of UBE2S after STAT3 knockdown
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: knockdown
+    entity:
+      kind: gene
+      id: ENSG00000168610
+      label: STAT3
+    detail: siRNA knockdown in NK92 cells treated with A549 or PC-9 conditioned medium
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC12627650.e21
+  locator: Supplementary Fig. 7a, Supplementary Fig. 7b, Supplementary Fig. 7c, Supplementary Fig. 7d
+  assay: UNRESOLVED:xenograft tumour growth and tumour-infiltrating NK cell analysis
+  design: controlled_laboratory_experiment
+  context_id: ctx_xeno
+  reported_n: not reported
+  reported_unit: animal
+  variable:
+    action: treatment
+    entity:
+      kind: other
+      label: tocilizumab with or without soluble B7H6
+      description: IL-6 receptor neutralising antibody given to tumour-bearing mice receiving NK92 cells, with NKp30 blocked by soluble B7H6 in one arm
+    delivery:
+      mode: systemic
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

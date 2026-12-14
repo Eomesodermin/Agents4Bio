@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13334858"
+kind: research
+pmid: "41972457"
+pmcid: "PMC13334858"
+doi: "10.1002/advs.202520095"
+title: "A Microbial Lipid-ATP Synthase Axis Fuels NK Cell Antitumor Activity"
+year: 2026
+journal: "Advanced Science"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"

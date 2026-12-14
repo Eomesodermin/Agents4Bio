@@ -1,0 +1,218 @@
+schema_version: "0.4"
+paper_id: "PMC13269568"
+models:
+- model_id: m_bap1_ko
+  taxon: NCBITaxon:9606
+  perturbations:
+  - action: knockout
+    entity: {kind: gene, id: ENSG00000163930, label: BAP1}
+    detail: CRISPR/Cas9 monoclonal knockout clones of K562 cells
+  delivery: {mode: in_culture}
+  models_disease: []
+- model_id: m_bap1_kd
+  taxon: NCBITaxon:9606
+  perturbations:
+  - action: knockdown
+    entity: {kind: gene, id: ENSG00000163930, label: BAP1}
+    detail: Dicer-substrate siRNA delivered by electroporation to myeloid leukemia cell lines
+  delivery: {mode: in_culture}
+  models_disease: []
+contexts:
+- context_id: ctx_screen
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: [{kind: cell_type, id: CL:0001063, label: neoplastic cell}]
+  model_system: human_cell_line
+  cell_line: {kind: cell_line, label: K562}
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_k562_ko
+  taxon: NCBITaxon:9606
+  model_id: m_bap1_ko
+  anatomy: []
+  cell_type: [{kind: cell_type, id: CL:0001063, label: neoplastic cell}]
+  model_system: human_cell_line
+  cell_line: {kind: cell_line, label: K562}
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_nk_k562
+  taxon: NCBITaxon:9606
+  model_id: m_bap1_ko
+  anatomy: []
+  cell_type:
+  - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+  - {kind: cell_type, id: CL:0001063, label: neoplastic cell}
+  model_system: human_cell_line
+  cell_line: {kind: cell_line, label: K562}
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_meg01_kd
+  taxon: NCBITaxon:9606
+  model_id: m_bap1_kd
+  anatomy: []
+  cell_type: [{kind: cell_type, id: CL:0001063, label: neoplastic cell}]
+  model_system: human_cell_line
+  cell_line: {kind: cell_line, label: MEG-01, id: CVCL_0425}
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_nk_meg01
+  taxon: NCBITaxon:9606
+  model_id: m_bap1_kd
+  anatomy: []
+  cell_type:
+  - {kind: cell_type, id: CL:0000623, label: natural killer cell}
+  - {kind: cell_type, id: CL:0001063, label: neoplastic cell}
+  model_system: human_cell_line
+  cell_line: {kind: cell_line, label: MEG-01, id: CVCL_0425}
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_aml_patients
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  model_system: human_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: {kind: disease, id: MONDO:0018874, label: acute myeloid leukemia}
+experiments:
+- experiment_id: PMC13269568.e01
+  locator: "Fig. 1a, Fig. 1b"
+  assay: "UNRESOLVED:genome-wide CRISPR knockout screen reanalysis"
+  design: in_silico_reanalysis
+  context_id: ctx_screen
+  reported_n: "not reported"
+  reported_unit: not_reported
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13269568.e02
+  locator: "Fig. 1c"
+  assay: "UNRESOLVED:dual-target flow cytometry cytotoxicity assay"
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_k562
+  reported_n: 7
+  reported_unit: donor
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13269568.e03
+  locator: "Fig. 1c"
+  assay: "UNRESOLVED:dual-target flow cytometry cytotoxicity assay"
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_k562
+  variable: {action: treatment, entity: {kind: protein, id: ENSG00000111537, label: IFNG}, detail: recombinant human IFN-gamma pre-treatment of target cells, dose: {value: 50, unit: ng/ml}, time: {value: 20, unit: h}, delivery: {mode: in_culture}}
+  reported_n: 8
+  reported_unit: donor
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13269568.e04
+  locator: "Fig. 1d"
+  assay: "UNRESOLVED:CD107a degranulation assay by flow cytometry"
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_k562
+  reported_n: 8
+  reported_unit: donor
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13269568.e05
+  locator: "Fig. 1e"
+  assay: "UNRESOLVED:CD107a degranulation assay by flow cytometry"
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_k562
+  variable: {action: treatment, entity: {kind: protein, id: ENSG00000111537, label: IFNG}, detail: recombinant human IFN-gamma pre-treatment of target cells, dose: {value: 50, unit: ng/ml}, time: {value: 20, unit: h}, delivery: {mode: in_culture}}
+  reported_n: 7
+  reported_unit: donor
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13269568.e06
+  locator: "Fig. 2a, Fig. 2b, Fig. 2c, Fig. 2g"
+  assay: "UNRESOLVED:tandem mass tag quantitative mass spectrometry"
+  design: controlled_laboratory_experiment
+  context_id: ctx_k562_ko
+  variable: {action: treatment, entity: {kind: protein, id: ENSG00000111537, label: IFNG}, detail: recombinant human IFN-gamma pre-treatment, delivery: {mode: in_culture}}
+  reported_n: 4
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13269568.e07
+  locator: "Fig. 2e"
+  assay: "UNRESOLVED:surface staining flow cytometry"
+  design: controlled_laboratory_experiment
+  context_id: ctx_k562_ko
+  variable: {action: treatment, entity: {kind: protein, id: ENSG00000111537, label: IFNG}, detail: recombinant human IFN-gamma pre-treatment, delivery: {mode: in_culture}}
+  reported_n: 5
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13269568.e08
+  locator: "Fig. 2f"
+  assay: "UNRESOLVED:surface staining flow cytometry"
+  design: controlled_laboratory_experiment
+  context_id: ctx_k562_ko
+  variable: {action: treatment, entity: {kind: protein, id: ENSG00000111537, label: IFNG}, detail: recombinant human IFN-gamma pre-treatment, delivery: {mode: in_culture}}
+  reported_n: 4
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13269568.e09
+  locator: "Fig. 3a"
+  assay: "UNRESOLVED:intracellular staining flow cytometry"
+  design: controlled_laboratory_experiment
+  context_id: ctx_k562_ko
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13269568.e10
+  locator: "Fig. 3b"
+  assay: "UNRESOLVED:phosphoflow cytometry"
+  design: controlled_laboratory_experiment
+  context_id: ctx_k562_ko
+  variable: {action: treatment, entity: {kind: protein, id: ENSG00000111537, label: IFNG}, detail: recombinant human IFN-gamma treatment, delivery: {mode: in_culture}}
+  reported_n: 5
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13269568.e11
+  locator: "Fig. 3d"
+  assay: "UNRESOLVED:surface staining flow cytometry"
+  design: controlled_laboratory_experiment
+  context_id: ctx_k562_ko
+  reported_n: 8
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13269568.e12
+  locator: "Fig. 3e"
+  assay: "UNRESOLVED:RT-qPCR"
+  design: controlled_laboratory_experiment
+  context_id: ctx_k562_ko
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13269568.e13
+  locator: "Fig. 4a"
+  assay: "UNRESOLVED:bulk RNA sequencing reanalysis"
+  design: in_silico_reanalysis
+  context_id: ctx_aml_patients
+  reported_n: "not reported"
+  reported_unit: patient
+  data_availability: {kind: not_deposited, accession_or_file: null}
+  datasets:
+  - {use: reused, described_as: "OHSU bulk RNA sequencing dataset of AML patients with defined mutations (2022)", source_kind: consortium, locatable: false}
+- experiment_id: PMC13269568.e14
+  locator: "Fig. 4c"
+  assay: "UNRESOLVED:surface staining flow cytometry"
+  design: controlled_laboratory_experiment
+  context_id: ctx_meg01_kd
+  reported_n: 9
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13269568.e15
+  locator: "Fig. 4d"
+  assay: "UNRESOLVED:surface staining flow cytometry"
+  design: controlled_laboratory_experiment
+  context_id: ctx_meg01_kd
+  reported_n: 9
+  reported_unit: independent_culture
+  data_availability: {kind: not_deposited, accession_or_file: null}
+- experiment_id: PMC13269568.e16
+  locator: "Fig. 4e"
+  assay: "UNRESOLVED:CD107a degranulation assay by flow cytometry"
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk_meg01
+  reported_n: 7
+  reported_unit: donor
+  data_availability: {kind: not_deposited, accession_or_file: null}

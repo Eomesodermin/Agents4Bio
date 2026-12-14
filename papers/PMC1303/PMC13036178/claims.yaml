@@ -3138,6 +3138,7 @@ claims:
   object:
     kind: cell_line
     label: Beas-2B
+    id: CVCL_0168
   direction: present
   context_id: ctx_beas2b
   significance: not_tested

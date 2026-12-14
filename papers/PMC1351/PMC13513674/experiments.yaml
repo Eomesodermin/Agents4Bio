@@ -25,6 +25,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: HEK293
+    id: CVCL_0045
 - context_id: ctx_hek_ko
   taxon: NCBITaxon:9606
   model_id: m_cchcr1_ko
@@ -48,6 +49,7 @@ contexts:
   cell_line:
     kind: cell_line
     label: U2OS
+    id: CVCL_0042
 - context_id: ctx_cell_free
   taxon: NCBITaxon:9606
   strain_or_population: recombinant human proteins expressed in Escherichia coli BL21(DE3)
