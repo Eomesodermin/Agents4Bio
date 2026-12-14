@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC9945585"
+kind: research
+pmid: "36845675"
+pmcid: "PMC9945585"
+doi: "10.3389/fonc.2023.1077780"
+title: "CXCL9 correlates with antitumor immunity and is predictive of a favorable prognosis in uterine corpus endometrial carcinoma"
+year: 2023
+journal: "Frontiers in Oncology"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
