@@ -172,7 +172,7 @@ experiments:
       mode: in_culture
 - experiment_id: PMC13612562.e09
   locator: Figure 8C, Figure 8D
-  assay: UNRESOLVED:enzyme-linked immunosorbent assay
+  assay: OBI:0000661
   design: controlled_laboratory_experiment
   context_id: ctx_lines
   reported_n: 3

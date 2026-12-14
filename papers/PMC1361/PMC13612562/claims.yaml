@@ -23,11 +23,13 @@ claims:
   backed_by:
   - PMC13612562.e01
   magnitude: 20.0% of Tumor cells against 66.5% of Normal cells
-  notes: All single-cell comparisons come from one patient (HCC07), so the unit of replication is a single donor and the percentages are not evidence of a difference between patients.
+  notes: All single-cell comparisons come from one patient (HCC07), so the unit of replication is a single donor and the percentages
+    are not evidence of a difference between patients.
   rests_on: both
   locator:
     section: Results
-    quote: T/NK cells represented 66.5% of Normal cells, compared with 12.9% of PVTT cells and 20.0% of Tumor cells (Figure 2C).
+    quote: T/NK cells represented 66.5% of Normal cells, compared with 12.9% of PVTT cells and 20.0% of Tumor cells (Figure
+      2C).
     figure_or_table: Figure 2C
 - claim_id: PMC13612562.c02
   subject:
@@ -51,11 +53,13 @@ claims:
   backed_by:
   - PMC13612562.e01
   magnitude: 12.9% of PVTT cells against 66.5% of Normal cells
-  notes: All single-cell comparisons come from one patient (HCC07), so the unit of replication is a single donor and the percentages are not evidence of a difference between patients.
+  notes: All single-cell comparisons come from one patient (HCC07), so the unit of replication is a single donor and the percentages
+    are not evidence of a difference between patients.
   rests_on: both
   locator:
     section: Results
-    quote: T/NK cells represented 66.5% of Normal cells, compared with 12.9% of PVTT cells and 20.0% of Tumor cells (Figure 2C).
+    quote: T/NK cells represented 66.5% of Normal cells, compared with 12.9% of PVTT cells and 20.0% of Tumor cells (Figure
+      2C).
     figure_or_table: Figure 2C
 - claim_id: PMC13612562.c03
   subject:
@@ -79,11 +83,13 @@ claims:
   backed_by:
   - PMC13612562.e02
   magnitude: 17.1% against 4.9%
-  notes: All single-cell comparisons come from one patient (HCC07), so the unit of replication is a single donor and the percentages are not evidence of a difference between patients.
+  notes: All single-cell comparisons come from one patient (HCC07), so the unit of replication is a single donor and the percentages
+    are not evidence of a difference between patients.
   rests_on: both
   locator:
     section: Results
-    quote: 'Cell-cycle phase composition varied across the three tissue compartments: Normal: G1 66.4%, S 28.7%, and G2/M 4.9%, PVTT: G1 59.4%, S 23.6%, and G2/M 17.1%, and Tumor: G1 63.3%, S 22.0%, and G2/M 14.7% (Figure 3A).'
+    quote: 'Cell-cycle phase composition varied across the three tissue compartments: Normal: G1 66.4%, S 28.7%, and G2/M
+      4.9%, PVTT: G1 59.4%, S 23.6%, and G2/M 17.1%, and Tumor: G1 63.3%, S 22.0%, and G2/M 14.7% (Figure 3A).'
     figure_or_table: Figure 3A
 - claim_id: PMC13612562.c04
   subject:
@@ -106,11 +112,13 @@ claims:
   backed_by:
   - PMC13612562.e03
   magnitude: r = 0.46
-  notes: Pearson correlation across single cells of one patient, retained by a 0.30 absolute-correlation threshold. No p value is given and no correction for the number of gene pairs is reported.
+  notes: Pearson correlation across single cells of one patient, retained by a 0.30 absolute-correlation threshold. No p value
+    is given and no correction for the number of gene pairs is reported.
   rests_on: both
   locator:
     section: Results
-    quote: Thresholded gene-correlation analysis retained TNFRSF18-TNFRSF4 (r = 0.46) and MASP2-AKR7A3 (r = 0.38) among the displayed highly variable genes (Figure 4D).
+    quote: Thresholded gene-correlation analysis retained TNFRSF18-TNFRSF4 (r = 0.46) and MASP2-AKR7A3 (r = 0.38) among the
+      displayed highly variable genes (Figure 4D).
     figure_or_table: Figure 4D
 - claim_id: PMC13612562.c05
   subject:
@@ -130,11 +138,13 @@ claims:
   author_certainty: demonstrated
   backed_by:
   - PMC13612562.e04
-  notes: NKG7 signal falls in the region of the shared UMAP embedding annotated as T/NK cells. The resource annotation merges T and NK cells into one label, so this does not separate NK cells from T cells.
+  notes: NKG7 signal falls in the region of the shared UMAP embedding annotated as T/NK cells. The resource annotation merges
+    T and NK cells into one label, so this does not separate NK cells from T cells.
   rests_on: both
   locator:
     section: Results
-    quote: Feature plots localized CD3D, CD8A, NKG7, and CD14 expression to distinct regions of the shared UMAP embedding (Figure 5A).
+    quote: Feature plots localized CD3D, CD8A, NKG7, and CD14 expression to distinct regions of the shared UMAP embedding
+      (Figure 5A).
     figure_or_table: Figure 5A
 - claim_id: PMC13612562.c06
   subject:
@@ -160,7 +170,10 @@ claims:
   - PMC13612562.e05
   reported_stats:
     read_from_figure: true
-  notes: 'Read from the panels: in Figure 6D the Normal density carries a broad high-NKG7 shoulder that the Tumor and PVTT densities lack, and in Figure 6E NKG7 is the strongest positive block in the Normal columns. The text names the panels without stating a direction. All single-cell comparisons come from one patient (HCC07), so the unit of replication is a single donor and the percentages are not evidence of a difference between patients.'
+  notes: 'Read from the panels: in Figure 6D the Normal density carries a broad high-NKG7 shoulder that the Tumor and PVTT
+    densities lack, and in Figure 6E NKG7 is the strongest positive block in the Normal columns. The text names the panels
+    without stating a direction. All single-cell comparisons come from one patient (HCC07), so the unit of replication is
+    a single donor and the percentages are not evidence of a difference between patients.'
   rests_on: figure
   locator:
     section: Results
@@ -190,7 +203,9 @@ claims:
   - PMC13612562.e05
   reported_stats:
     read_from_figure: true
-  notes: Read from the Figure 6E clustermap, where CD3D is positive across the Normal columns and negative across the PVTT and Tumor columns. All single-cell comparisons come from one patient (HCC07), so the unit of replication is a single donor and the percentages are not evidence of a difference between patients.
+  notes: Read from the Figure 6E clustermap, where CD3D is positive across the Normal columns and negative across the PVTT
+    and Tumor columns. All single-cell comparisons come from one patient (HCC07), so the unit of replication is a single donor
+    and the percentages are not evidence of a difference between patients.
   rests_on: figure
   locator:
     section: Results
@@ -218,11 +233,14 @@ claims:
   backed_by:
   - PMC13612562.e06
   magnitude: 46.5% against 22.4%
-  notes: All single-cell comparisons come from one patient (HCC07), so the unit of replication is a single donor and the percentages are not evidence of a difference between patients.
+  notes: All single-cell comparisons come from one patient (HCC07), so the unit of replication is a single donor and the percentages
+    are not evidence of a difference between patients.
   rests_on: both
   locator:
     section: Results
-    quote: In the observed samples, T/NK cells accounted for 66.5% of Normal cells and 20.0% of Tumor cells, whereas the corresponding Normal and Tumor percentages were 22.4% and 46.5% for Myeloid cells, 1.4% and 16.7% for Hepatocyte cells, and 4.6% and 14.7% for B cells (Figure 7E).
+    quote: In the observed samples, T/NK cells accounted for 66.5% of Normal cells and 20.0% of Tumor cells, whereas the corresponding
+      Normal and Tumor percentages were 22.4% and 46.5% for Myeloid cells, 1.4% and 16.7% for Hepatocyte cells, and 4.6% and
+      14.7% for B cells (Figure 7E).
     figure_or_table: Figure 7E
 - claim_id: PMC13612562.c09
   subject:
@@ -246,11 +264,14 @@ claims:
   backed_by:
   - PMC13612562.e06
   magnitude: 16.7% against 1.4%
-  notes: All single-cell comparisons come from one patient (HCC07), so the unit of replication is a single donor and the percentages are not evidence of a difference between patients.
+  notes: All single-cell comparisons come from one patient (HCC07), so the unit of replication is a single donor and the percentages
+    are not evidence of a difference between patients.
   rests_on: both
   locator:
     section: Results
-    quote: In the observed samples, T/NK cells accounted for 66.5% of Normal cells and 20.0% of Tumor cells, whereas the corresponding Normal and Tumor percentages were 22.4% and 46.5% for Myeloid cells, 1.4% and 16.7% for Hepatocyte cells, and 4.6% and 14.7% for B cells (Figure 7E).
+    quote: In the observed samples, T/NK cells accounted for 66.5% of Normal cells and 20.0% of Tumor cells, whereas the corresponding
+      Normal and Tumor percentages were 22.4% and 46.5% for Myeloid cells, 1.4% and 16.7% for Hepatocyte cells, and 4.6% and
+      14.7% for B cells (Figure 7E).
     figure_or_table: Figure 7E
 - claim_id: PMC13612562.c10
   subject:
@@ -274,11 +295,14 @@ claims:
   backed_by:
   - PMC13612562.e06
   magnitude: 14.7% against 4.6%
-  notes: All single-cell comparisons come from one patient (HCC07), so the unit of replication is a single donor and the percentages are not evidence of a difference between patients.
+  notes: All single-cell comparisons come from one patient (HCC07), so the unit of replication is a single donor and the percentages
+    are not evidence of a difference between patients.
   rests_on: both
   locator:
     section: Results
-    quote: In the observed samples, T/NK cells accounted for 66.5% of Normal cells and 20.0% of Tumor cells, whereas the corresponding Normal and Tumor percentages were 22.4% and 46.5% for Myeloid cells, 1.4% and 16.7% for Hepatocyte cells, and 4.6% and 14.7% for B cells (Figure 7E).
+    quote: In the observed samples, T/NK cells accounted for 66.5% of Normal cells and 20.0% of Tumor cells, whereas the corresponding
+      Normal and Tumor percentages were 22.4% and 46.5% for Myeloid cells, 1.4% and 16.7% for Hepatocyte cells, and 4.6% and
+      14.7% for B cells (Figure 7E).
     figure_or_table: Figure 7E
 - claim_id: PMC13612562.c11
   subject:
@@ -303,11 +327,15 @@ claims:
   backed_by:
   - PMC13612562.e07
   magnitude: mean-expression ratio −5.54 at the Normal end of the ranking
-  notes: KLRF1 encodes NKp80, an NK cell receptor, and sits among the three genes most shifted towards adjacent normal liver. The ranking statistic is a mean-expression ratio, not a tested fold change. All single-cell comparisons come from one patient (HCC07), so the unit of replication is a single donor and the percentages are not evidence of a difference between patients.
+  notes: KLRF1 encodes NKp80, an NK cell receptor, and sits among the three genes most shifted towards adjacent normal liver.
+    The ranking statistic is a mean-expression ratio, not a tested fold change. All single-cell comparisons come from one
+    patient (HCC07), so the unit of replication is a single donor and the percentages are not evidence of a difference between
+    patients.
   rests_on: both
   locator:
     section: Results
-    quote: The mean-expression ratio ranking placed SPP1 (6.20), IGHV3-73 (6.07), and IGLV1-44 (5.97) at the Tumor end of the display and FCN3 (−5.90), CD5L (−5.90), and KLRF1 (−5.54) at the Normal end (Figure 1A).
+    quote: The mean-expression ratio ranking placed SPP1 (6.20), IGHV3-73 (6.07), and IGLV1-44 (5.97) at the Tumor end of
+      the display and FCN3 (−5.90), CD5L (−5.90), and KLRF1 (−5.54) at the Normal end (Figure 1A).
     figure_or_table: Figure 1A
 - claim_id: PMC13612562.c12
   subject:
@@ -332,11 +360,13 @@ claims:
   backed_by:
   - PMC13612562.e07
   magnitude: mean-expression ratio 6.20 at the Tumor end of the ranking
-  notes: All single-cell comparisons come from one patient (HCC07), so the unit of replication is a single donor and the percentages are not evidence of a difference between patients.
+  notes: All single-cell comparisons come from one patient (HCC07), so the unit of replication is a single donor and the percentages
+    are not evidence of a difference between patients.
   rests_on: both
   locator:
     section: Results
-    quote: The mean-expression ratio ranking placed SPP1 (6.20), IGHV3-73 (6.07), and IGLV1-44 (5.97) at the Tumor end of the display and FCN3 (−5.90), CD5L (−5.90), and KLRF1 (−5.54) at the Normal end (Figure 1A).
+    quote: The mean-expression ratio ranking placed SPP1 (6.20), IGHV3-73 (6.07), and IGLV1-44 (5.97) at the Tumor end of
+      the display and FCN3 (−5.90), CD5L (−5.90), and KLRF1 (−5.54) at the Normal end (Figure 1A).
     figure_or_table: Figure 1A
 - claim_id: PMC13612562.c13
   subject:
@@ -367,11 +397,14 @@ claims:
       value: 0.001
       relation: below
   magnitude: 3.47-fold in HepG2 and 3.29-fold in Huh-7
-  notes: n = 3 independent cultures per line; the authors call these results hypothesis-generating because of the limited power.
+  notes: n = 3 independent cultures per line; the authors call these results hypothesis-generating because of the limited
+    power.
   rests_on: both
   locator:
     section: Results
-    quote: 'M2-conditioned cells demonstrated significant upregulation of SPP1 (HepG2: 3.47-fold, Huh-7: 3.29-fold; both p < 0.001), CXCL8 (4.15-fold; 3.88-fold; p < 0.001), APOE (2.82-fold; 2.67-fold; p < 0.01), and CCL3 (2.61-fold; 2.44-fold; p < 0.01) compared to controls.'
+    quote: 'M2-conditioned cells demonstrated significant upregulation of SPP1 (HepG2: 3.47-fold, Huh-7: 3.29-fold; both p
+      < 0.001), CXCL8 (4.15-fold; 3.88-fold; p < 0.001), APOE (2.82-fold; 2.67-fold; p < 0.01), and CCL3 (2.61-fold; 2.44-fold;
+      p < 0.01) compared to controls.'
     figure_or_table: Figure 8A, Figure 8B
 - claim_id: PMC13612562.c14
   subject:
@@ -405,7 +438,9 @@ claims:
   rests_on: both
   locator:
     section: Results
-    quote: 'M2-conditioned cells demonstrated significant upregulation of SPP1 (HepG2: 3.47-fold, Huh-7: 3.29-fold; both p < 0.001), CXCL8 (4.15-fold; 3.88-fold; p < 0.001), APOE (2.82-fold; 2.67-fold; p < 0.01), and CCL3 (2.61-fold; 2.44-fold; p < 0.01) compared to controls.'
+    quote: 'M2-conditioned cells demonstrated significant upregulation of SPP1 (HepG2: 3.47-fold, Huh-7: 3.29-fold; both p
+      < 0.001), CXCL8 (4.15-fold; 3.88-fold; p < 0.001), APOE (2.82-fold; 2.67-fold; p < 0.01), and CCL3 (2.61-fold; 2.44-fold;
+      p < 0.01) compared to controls.'
     figure_or_table: Figure 8A, Figure 8B
 - claim_id: PMC13612562.c15
   subject:
@@ -439,7 +474,9 @@ claims:
   rests_on: both
   locator:
     section: Results
-    quote: 'M2-conditioned cells demonstrated significant upregulation of SPP1 (HepG2: 3.47-fold, Huh-7: 3.29-fold; both p < 0.001), CXCL8 (4.15-fold; 3.88-fold; p < 0.001), APOE (2.82-fold; 2.67-fold; p < 0.01), and CCL3 (2.61-fold; 2.44-fold; p < 0.01) compared to controls.'
+    quote: 'M2-conditioned cells demonstrated significant upregulation of SPP1 (HepG2: 3.47-fold, Huh-7: 3.29-fold; both p
+      < 0.001), CXCL8 (4.15-fold; 3.88-fold; p < 0.001), APOE (2.82-fold; 2.67-fold; p < 0.01), and CCL3 (2.61-fold; 2.44-fold;
+      p < 0.01) compared to controls.'
     figure_or_table: Figure 8A, Figure 8B
 - claim_id: PMC13612562.c16
   subject:
@@ -470,11 +507,13 @@ claims:
       value: 0.01
       relation: below
   magnitude: elevated in culture supernatant of both lines
-  notes: ELISA on supernatant; the text gives no fold change. IL-10, VEGFA, TGF-beta1, CXCL8 and CCL3 proteins were reported in the same direction.
+  notes: ELISA on supernatant; the text gives no fold change. IL-10, VEGFA, TGF-beta1, CXCL8 and CCL3 proteins were reported
+    in the same direction.
   rests_on: both
   locator:
     section: Results
-    quote: ELISA quantification confirmed elevated protein levels of SPP1 (osteopontin), CXCL8 (IL-8), CCL3 (MIP-1α), IL-10, VEGFA, and TGF-β1 in culture supernatants from both conditioned cell lines versus controls (all p < 0.01).
+    quote: ELISA quantification confirmed elevated protein levels of SPP1 (osteopontin), CXCL8 (IL-8), CCL3 (MIP-1α), IL-10,
+      VEGFA, and TGF-β1 in culture supernatants from both conditioned cell lines versus controls (all p < 0.01).
     figure_or_table: Figure 8C, Figure 8D
 - claim_id: PMC13612562.c17
   subject:
@@ -504,11 +543,14 @@ claims:
   reported_stats:
     read_from_figure: true
   magnitude: dose-dependent across 4 to 12 Gy
-  notes: The text asserts dose dependence for calreticulin exposure, HMGB1 secretion and ATP release without giving a trend statistic.
+  notes: The text asserts dose dependence for calreticulin exposure, HMGB1 secretion and ATP release without giving a trend
+    statistic.
   rests_on: both
   locator:
     section: Results
-    quote: Radiation dose-response experiments further demonstrated that irradiation (4–12 Gy) induced calreticulin surface exposure, HMGB1 secretion, and ATP release in both HepG2 and Huh-7 cell lines in a dose-dependent manner, confirming radiation-driven ICD signaling in HCC cells.
+    quote: Radiation dose-response experiments further demonstrated that irradiation (4–12 Gy) induced calreticulin surface
+      exposure, HMGB1 secretion, and ATP release in both HepG2 and Huh-7 cell lines in a dose-dependent manner, confirming
+      radiation-driven ICD signaling in HCC cells.
     figure_or_table: Figure 8E
 - claim_id: PMC13612562.c18
   subject:
@@ -550,5 +592,6 @@ claims:
   rests_on: both
   locator:
     section: Results
-    quote: However, co-treatment with M2-conditioned medium attenuated radiation-induced calreticulin exposure by approximately 40% (p < 0.05)
+    quote: However, co-treatment with M2-conditioned medium attenuated radiation-induced calreticulin exposure by approximately
+      40% (p < 0.05)
     figure_or_table: Figure 8E
