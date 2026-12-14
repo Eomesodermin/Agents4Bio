@@ -1,0 +1,20 @@
+# Starter paper.yaml staged by `a4b prep-paper`.
+# Scientific judgment fields (kind here; models_disease, contexts, claims in experiments.yaml/claims.yaml)
+# are left as placeholders. Verify licence and entry with: a4b check-paper --verify-licence
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13789283"
+kind: research
+pmid: "43067666"
+pmcid: "PMC13789283"
+doi: "10.1186/s13048-026-02349-7"
+title: "Targeting tumor antigen Mesothelin by CAR-NK-92 cells as an effective therapy against ovarian cancer cells"
+year: 2026
+journal: "Journal of Ovarian Research"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
