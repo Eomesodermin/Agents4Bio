@@ -82,7 +82,7 @@ claims:
     asserted_strength: causal
     author_certainty: demonstrated
     backed_by: [PMC12960536.e04]
-    notes: "Measured as the percentage of IFN gamma-positive cells among hepatic TIGIT-expressing NK cells by intracellular flow cytometry."
+    notes: "The sentence attributes the fall to TIGIT-positive NK cells, while the Figure 1 legend labels panels I and J as percentages of IFN gamma-positive and granzyme B-positive NK cells at different infection stages."
     rests_on: both
     locator:
       section: Results
@@ -100,7 +100,7 @@ claims:
     asserted_strength: causal
     author_certainty: demonstrated
     backed_by: [PMC12960536.e04]
-    notes: "Measured as the percentage of granzyme B-positive cells among hepatic NK cells by intracellular flow cytometry."
+    notes: "Read out as the percentage of granzyme B-positive hepatic NK cells across infection stages; the sentence attributes the fall to TIGIT-positive NK cells."
     rests_on: both
     locator:
       section: Results
@@ -206,6 +206,7 @@ claims:
     asserted_strength: causal
     author_certainty: demonstrated
     backed_by: [PMC12960536.e11]
+    notes: "Methods and Results describe untreated NK92 cells as the comparator; the Discussion instead describes the antagonist as reversing the knockdown-driven rise in Ifi30."
     rests_on: both
     locator:
       section: Results
