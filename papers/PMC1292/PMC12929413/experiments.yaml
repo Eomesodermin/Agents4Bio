@@ -1,0 +1,222 @@
+schema_version: "0.4"
+paper_id: "PMC12929413"
+models: []
+contexts:
+  - context_id: ctx_seqc
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: []
+    model_system: human_in_vivo
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: {kind: disease, label: neuroblastoma, id: "MONDO:0005072"}
+  - context_id: ctx_cangelosi
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: []
+    model_system: human_in_vivo
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: {kind: disease, label: neuroblastoma, id: "MONDO:0005072"}
+  - context_id: ctx_nb_panel
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: []
+    model_system: human_cell_line
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: {kind: disease, label: neuroblastoma, id: "MONDO:0005072"}
+  - context_id: ctx_skn_as
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: []
+    model_system: human_cell_line
+    cell_line: {kind: cell_line, label: "SK-N-AS", id: "CVCL_1700"}
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: {kind: disease, label: neuroblastoma, id: "MONDO:0005072"}
+  - context_id: ctx_nk92_cocult
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: [{kind: cell_type, label: natural killer cell, id: "CL:0000623"}]
+    model_system: human_cell_line
+    sex: not_reported
+    age_or_stage: not_reported
+    disease_state: {kind: disease, label: neuroblastoma, id: "MONDO:0005072"}
+  - context_id: ctx_pnk_cocult
+    taxon: "NCBITaxon:9606"
+    anatomy: []
+    cell_type: [{kind: cell_type, label: natural killer cell, id: "CL:0000623"}]
+    model_system: human_primary_ex_vivo
+    sex: not_reported
+    age_or_stage: adult
+    disease_state: {kind: disease, label: neuroblastoma, id: "MONDO:0005072"}
+experiments:
+  - experiment_id: e01
+    locator: "Figures 1A, B"
+    assay: "UNRESOLVED:Kaplan-Meier overall survival analysis"
+    design: retrospective_cohort
+    context_id: ctx_seqc
+    reported_n: 498
+    reported_unit: patient
+    data_availability: {kind: not_deposited}
+    datasets:
+      - {use: reused, described_as: "Tumor Neuroblastoma SEQC 498 expression and survival data in the R2 platform", source_kind: web_tool, locatable: false}
+  - experiment_id: e02
+    locator: "Figures 1C, D"
+    assay: "UNRESOLVED:Kaplan-Meier overall survival analysis"
+    design: retrospective_cohort
+    context_id: ctx_cangelosi
+    reported_n: 786
+    reported_unit: patient
+    data_availability: {kind: not_deposited}
+    datasets:
+      - {use: reused, described_as: "Cangelosi 786 custom neuroblastoma expression and survival data in the R2 platform", source_kind: web_tool, locatable: false}
+  - experiment_id: e03
+    locator: "Figure 2A"
+    assay: "UNRESOLVED:resazurin cell viability assay"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nb_panel
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: erastin, id: "CHEBI:94287"}
+      dose: {min: 0.05, max: 10.0, unit: uM}
+      time: {value: 72, unit: hours}
+      delivery: {mode: in_culture}
+  - experiment_id: e04
+    locator: "Figure 2B"
+    assay: "UNRESOLVED:foci formation assay"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nb_panel
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: erastin, id: "CHEBI:94287"}
+      dose: {label: "1 or 5 micromolar"}
+      time: {value: 14, unit: days}
+      delivery: {mode: in_culture}
+  - experiment_id: e05
+    locator: "Figure 3A"
+    assay: "UNRESOLVED:resazurin cell viability assay"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nb_panel
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: erastin, id: "CHEBI:94287"}
+      detail: "given alone or together with the ferroptosis inhibitor liproxstatin-1"
+      time: {value: 72, unit: hours}
+      delivery: {mode: in_culture}
+  - experiment_id: e06
+    locator: "Figure 3B"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nb_panel
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: erastin, id: "CHEBI:94287"}
+      detail: "1.5 micromolar for KELLY and 3 micromolar for SK-N-AS, SK-N-BE(2) and SK-N-FI"
+      delivery: {mode: in_culture}
+  - experiment_id: e07
+    locator: "Figures 4A-C"
+    assay: "OBI:0001177"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nb_panel
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: deposited_accession, accession_or_file: "GSE317656"}
+    datasets:
+      - {dataset_id: "GSE317656", repository: "GEO", use: deposited, described_as: "RNA-seq of KELLY and SK-N-AS neuroblastoma cells treated with erastin for 24 hours", source_kind: repository, locatable: true}
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: erastin, id: "CHEBI:94287"}
+      detail: "1 micromolar in KELLY and 2 micromolar in SK-N-AS"
+      time: {value: 24, unit: hours}
+      delivery: {mode: in_culture}
+  - experiment_id: e08
+    locator: "Supplementary Figure 2"
+    assay: "OBI:0000854"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nb_panel
+    reported_n: "not reported"
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable:
+      action: knockdown
+      entity: {kind: gene, label: ATF4, id: ENSG00000128272}
+      detail: "Silencer Select siRNA transfection with a scrambled siRNA control"
+      time: {value: 48, unit: hours}
+      delivery: {mode: in_culture}
+  - experiment_id: e09
+    locator: "Figures 5A-D"
+    assay: "UNRESOLVED:Kaplan-Meier overall survival analysis"
+    design: retrospective_cohort
+    context_id: ctx_seqc
+    reported_n: 498
+    reported_unit: patient
+    data_availability: {kind: not_deposited}
+    datasets:
+      - {use: reused, described_as: "Tumor Neuroblastoma SEQC 498 expression and survival data in the R2 platform", source_kind: web_tool, locatable: false}
+  - experiment_id: e10
+    locator: "Figure 6A"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nb_panel
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: erastin, id: "CHEBI:94287"}
+      detail: "1.5 micromolar for KELLY and 3 micromolar for the other three lines"
+      delivery: {mode: in_culture}
+  - experiment_id: e11
+    locator: "Supplementary Figure 5B"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_skn_as
+    reported_n: "not reported"
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: erastin, id: "CHEBI:94287"}
+      delivery: {mode: in_culture}
+  - experiment_id: e12
+    locator: "Figure 6B"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_nk92_cocult
+    reported_n: 3
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: erastin, id: "CHEBI:94287"}
+      detail: "1 or 1.5 micromolar for 48 hours before a three hour co-culture with NK-92 cells at an effector to target ratio of 8 to 1"
+      time: {value: 48, unit: hours}
+      delivery: {mode: in_culture}
+  - experiment_id: e13
+    locator: "Supplementary Figures 5D, E"
+    assay: "OBI:0000916"
+    design: controlled_laboratory_experiment
+    context_id: ctx_pnk_cocult
+    reported_n: "not reported"
+    reported_unit: independent_culture
+    data_availability: {kind: not_deposited}
+    variable:
+      action: treatment
+      entity: {kind: chemical, label: erastin, id: "CHEBI:94287"}
+      detail: "KELLY cells pretreated with 1 micromolar erastin before a three hour co-culture with interleukin 2 stimulated primary NK cells"
+      dose: {value: 1, unit: uM}
+      delivery: {mode: in_culture}
