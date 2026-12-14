@@ -1,0 +1,355 @@
+schema_version: '0.4'
+paper_id: PMC13116091
+models: []
+contexts:
+- context_id: ctx1
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    label: blood
+    id: UBERON:0000178
+  cell_type:
+  - kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  model_system: human_primary_ex_vivo
+  sex: not_reported
+  age_or_stage: adult
+  strain_or_population: PBMC-derived primary human NK cells transduced with CD19 CAR constructs
+  disease_state: healthy
+- context_id: ctx2
+  taxon: NCBITaxon:9606
+  host_taxon: NCBITaxon:10090
+  anatomy:
+  - kind: anatomy
+    label: blood
+    id: UBERON:0000178
+  - kind: anatomy
+    label: spleen
+    id: UBERON:0002106
+  cell_type:
+  - kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  model_system: animal_in_vivo
+  sex: not_reported
+  age_or_stage: adult
+  strain_or_population: M-NSG mice bearing disseminated Nalm6-GL leukaemia and treated with CAR-NK cells
+  cell_line:
+    kind: cell_line
+    label: Nalm6-GL
+  disease_state:
+    kind: disease
+    label: B-cell acute lymphoblastic leukemia
+    id: MONDO:0004947
+experiments:
+- experiment_id: e01
+  locator: Figure 1E
+  assay: UNRESOLVED:ELISA of culture supernatant
+  design: controlled_laboratory_experiment
+  context_id: ctx1
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      label: IL15
+      id: ENSG00000164136
+    detail: RLI fusion of the IL-15Ralpha sushi domain to IL-15, co-expressed with the CD19 CAR via a P2A peptide
+    delivery:
+      mode: in_culture
+- experiment_id: e02
+  locator: Figure 1F
+  assay: UNRESOLVED:ELISA of culture supernatant
+  design: controlled_laboratory_experiment
+  context_id: ctx1
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e03
+  locator: Figure 1H
+  assay: UNRESOLVED:cell counting and viability assay
+  design: controlled_laboratory_experiment
+  context_id: ctx1
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      label: IL15
+      id: ENSG00000164136
+    detail: RLI fusion co-expressed with the CD19 CAR, tested after withdrawal of recombinant human IL-2
+    delivery:
+      mode: in_culture
+- experiment_id: e04
+  locator: Figure 1I
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx1
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      label: IL15
+      id: ENSG00000164136
+    detail: RLI fusion co-expressed with the CD19 CAR, CFSE dilution during co-culture with Raji cells
+    delivery:
+      mode: in_culture
+- experiment_id: e05
+  locator: Figure 2C
+  assay: UNRESOLVED:luciferase-based cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx1
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e06
+  locator: Figure 2D
+  assay: UNRESOLVED:luciferase-based cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx1
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      label: IL15
+      id: ENSG00000164136
+    detail: RLI fusion co-expressed with the CD19 CAR, tested at E:T ratios of 1:10, 1:20 and 1:40
+    delivery:
+      mode: in_culture
+- experiment_id: e07
+  locator: Figure 2G
+  assay: UNRESOLVED:luciferase-based tumour rechallenge assay
+  design: controlled_laboratory_experiment
+  context_id: ctx1
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      label: IL15
+      id: ENSG00000164136
+    detail: RLI fusion co-expressed with the CD19 CAR, four rounds of fresh Nalm6 challenge every 24 h
+    delivery:
+      mode: in_culture
+- experiment_id: e08
+  locator: Figure 3
+  assay: UNRESOLVED:transwell migration assay
+  design: controlled_laboratory_experiment
+  context_id: ctx1
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      label: IL15
+      id: ENSG00000164136
+    detail: RLI fusion co-expressed with the CD19 CAR, migration toward conditioned medium through a 5 um pore
+    delivery:
+      mode: in_culture
+- experiment_id: e09
+  locator: Figure 4B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx1
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      label: IL15
+      id: ENSG00000164136
+    detail: RLI fusion co-expressed with the CD19 CAR, CD107a measured after 4 h at an E:T ratio of 1:4
+    delivery:
+      mode: in_culture
+- experiment_id: e10
+  locator: Figure 4
+  assay: UNRESOLVED:cytometric bead array of culture supernatant
+  design: controlled_laboratory_experiment
+  context_id: ctx1
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      label: IL15
+      id: ENSG00000164136
+    detail: RLI fusion co-expressed with the CD19 CAR, supernatant taken after two rounds of Nalm6 rechallenge
+    delivery:
+      mode: in_culture
+- experiment_id: e11
+  locator: Figure 4
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx1
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: overexpression
+    entity:
+      kind: gene
+      label: IL15
+      id: ENSG00000164136
+    detail: RLI fusion co-expressed with the CD19 CAR, exhaustion markers after two rounds of Nalm6 rechallenge
+    delivery:
+      mode: in_culture
+- experiment_id: e12
+  locator: Figures 5B-G
+  assay: UNRESOLVED:in vivo bioluminescence imaging
+  design: controlled_laboratory_experiment
+  context_id: ctx2
+  reported_n: 5
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: cell_type
+      label: IL15-armored CD19 CAR-NK cells
+      id: CL:0000623
+    dose:
+      value: 5000000
+      unit: cells
+    detail: single intravenous dose of 5 x 10^6 NT, 19zeta-IL15, 19zeta-mbIL15 or 19zeta-RLI cells
+    delivery:
+      mode: systemic
+- experiment_id: e13
+  locator: Figure 5I
+  assay: OBI:0000699
+  design: controlled_laboratory_experiment
+  context_id: ctx2
+  reported_n: 5
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: cell_type
+      label: IL15-armored CD19 CAR-NK cells
+      id: CL:0000623
+    dose:
+      value: 5000000
+      unit: cells
+    detail: single intravenous dose of 5 x 10^6 NT, 19zeta-IL15, 19zeta-mbIL15 or 19zeta-RLI cells
+    delivery:
+      mode: systemic
+- experiment_id: e14
+  locator: Figures 6A, B, D
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx2
+  reported_n: varies between groups, indicated above each bar
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: cell_type
+      label: IL15-armored CD19 CAR-NK cells
+      id: CL:0000623
+    detail: necropsy analysis of blood, bone marrow, liver, spleen and lung
+    delivery:
+      mode: systemic
+- experiment_id: e15
+  locator: Figure 6C
+  assay: UNRESOLVED:ELISA of plasma
+  design: controlled_laboratory_experiment
+  context_id: ctx2
+  reported_n: varies between groups, indicated above each bar
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: cell_type
+      label: IL15-armored CD19 CAR-NK cells
+      id: CL:0000623
+    delivery:
+      mode: systemic
+- experiment_id: e16
+  locator: Figures 6E-G
+  assay: UNRESOLVED:histopathology and immunohistochemistry
+  design: controlled_laboratory_experiment
+  context_id: ctx2
+  reported_n: varies between groups, indicated above each bar
+  reported_unit: animal
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: cell_type
+      label: IL15-armored CD19 CAR-NK cells
+      id: CL:0000623
+    delivery:
+      mode: systemic
+- experiment_id: e17
+  locator: Figures 7A-C, G-I
+  assay: UNRESOLVED:bulk RNA sequencing
+  design: controlled_laboratory_experiment
+  context_id: ctx2
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: e18
+  locator: Figures 7D-F
+  assay: UNRESOLVED:GO, KEGG and GSEA enrichment analysis
+  design: in_silico_reanalysis
+  context_id: ctx2
+  reported_n: not reported
+  reported_unit: not_reported
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
