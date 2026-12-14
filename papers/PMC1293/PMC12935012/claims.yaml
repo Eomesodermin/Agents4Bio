@@ -1,0 +1,509 @@
+schema_version: '0.4'
+paper_id: PMC12935012
+claims:
+- claim_id: PMC12935012.c01
+  subject:
+    kind: measured_outcome
+    label: white blood cell count
+    unit: cells per litre
+  predicate: differs_between
+  object:
+    kind: other
+    label: decompensated congestive heart failure
+    description: Dogs with myxomatous mitral valve disease in decompensated, clinically unstable congestive heart failure
+      (ACVIM C or D).
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control dogs
+    adjusted_for: [{kind: other, label: sex, description: "Sex of the dog."}, {kind: phenotype, label: age, id: "EFO:0000246", unit: years}]
+  significance: significant
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+    ci:
+      low: 1.21
+      high: 2.33
+      level: 95
+  magnitude: GMR = 1.68
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1
+    quote: Dogs in decompensated CHF had 68% higher white blood cell count (WBC) than the healthy group (GMR = 1.68; 95% CI,
+      1.21-2.33; Wald t = 4.19; degrees of freedom [df] = 75; P < .001), 75% higher than the preclinical group (GMR = 1.75;
+      95% CI, 1.35-2.26; Wald t = 5.70; df = 75; P < .001), and 73% higher than the compensated CHF group (GMR = 1.73; 95%
+      CI, 1.33-2.25; Wald t = 5.51; df = 75; P < .001).
+- claim_id: PMC12935012.c02
+  subject:
+    kind: measured_outcome
+    label: blood neutrophil concentration
+  predicate: differs_between
+  object:
+    kind: other
+    label: decompensated congestive heart failure
+    description: Dogs with myxomatous mitral valve disease in decompensated, clinically unstable congestive heart failure
+      (ACVIM C or D).
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: preclinical (ACVIM B2) myxomatous mitral valve disease
+    adjusted_for: [{kind: other, label: sex, description: "Sex of the dog."}, {kind: phenotype, label: age, id: "EFO:0000246", unit: years}]
+  significance: significant
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+    ci:
+      low: 1.43
+      high: 2.69
+      level: 95
+  magnitude: GMR = 1.96
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1
+    quote: Neutrophil concentrations in the decompensated CHF group were approximately twice those of both the preclinical
+      group (GMR = 1.96; 95% CI, 1.43-2.69; Wald t = 5.58; df = 75; P < .001) and compensated CHF group (GMR = 1.98; 95% CI,
+      1.44-2.74; Wald t = 5.60; df = 75; P < .001) and were 1.7-fold higher in comparison with the healthy group (GMR = 1.71;
+      95% CI, 1.15-2.56; Wald t = 3.53; df = 75; P = .004).
+- claim_id: PMC12935012.c03
+  subject:
+    kind: measured_outcome
+    label: percentage of monocytes in white blood cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: compensated congestive heart failure
+    description: Dogs with myxomatous mitral valve disease in clinically stable, compensated congestive heart failure.
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: preclinical (ACVIM B2) myxomatous mitral valve disease
+    adjusted_for: [{kind: other, label: sex, description: "Sex of the dog."}, {kind: phenotype, label: age, id: "EFO:0000246", unit: years}]
+  significance: significant
+  reported_stats:
+    p_value: 0.001
+    ci:
+      low: 1.13
+      high: 1.82
+      level: 95
+  magnitude: GMR = 1.44
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1
+    quote: The percentage of monocytes was 44% higher in the compensated group (GMR = 1.44; 95% CI, 1.13-1.82; Wald t = 4.01;
+      df = 75; P = .001) and 41% higher in the decompensated CHF group (GMR = 1.41; 95% CI, 1.11-1.79; Wald t = 3.72; df =
+      75; P = .002) compared with the preclinical group, whereas the monocyte percentage was 29% lower in the preclinical
+      group than in the healthy group (GMR = 0.71; 95% CI, 0.53-0.95; Wald t = −3.13; df = 75; P = .01).
+- claim_id: PMC12935012.c04
+  subject:
+    kind: measured_outcome
+    label: percentage of monocytes in white blood cells
+  predicate: differs_between
+  object:
+    kind: other
+    label: preclinical myxomatous mitral valve disease
+    description: Dogs with preclinical ACVIM stage B2 myxomatous mitral valve disease.
+  direction: decrease
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control dogs
+    adjusted_for: [{kind: other, label: sex, description: "Sex of the dog."}, {kind: phenotype, label: age, id: "EFO:0000246", unit: years}]
+  significance: significant
+  reported_stats:
+    p_value: 0.01
+    ci:
+      low: 0.53
+      high: 0.95
+      level: 95
+  magnitude: GMR = 0.71
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e01
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1
+    quote: The percentage of monocytes was 44% higher in the compensated group (GMR = 1.44; 95% CI, 1.13-1.82; Wald t = 4.01;
+      df = 75; P = .001) and 41% higher in the decompensated CHF group (GMR = 1.41; 95% CI, 1.11-1.79; Wald t = 3.72; df =
+      75; P = .002) compared with the preclinical group, whereas the monocyte percentage was 29% lower in the preclinical
+      group than in the healthy group (GMR = 0.71; 95% CI, 0.53-0.95; Wald t = −3.13; df = 75; P = .01).
+- claim_id: PMC12935012.c05
+  subject:
+    kind: measured_outcome
+    label: plasma NT-proBNP concentration
+    unit: pmol/L
+  predicate: differs_between
+  object:
+    kind: other
+    label: decompensated congestive heart failure
+    description: Dogs with myxomatous mitral valve disease in decompensated, clinically unstable congestive heart failure
+      (ACVIM C or D).
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: preclinical (ACVIM B2) myxomatous mitral valve disease
+    adjusted_for: [{kind: other, label: sex, description: "Sex of the dog."}, {kind: phenotype, label: age, id: "EFO:0000246", unit: years}]
+  significance: significant
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+    ci:
+      low: 2.51
+      high: 6.13
+      level: 95
+  magnitude: GMR = 3.92
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: The concentration of NT-proBNP was almost four-fold higher in the decompensated CHF group than in the preclinical
+      group (GMR = 3.92; 95% CI, 2.51-6.13; Wald t = 8.06; df = 75; P < .001), 63% higher than in the compensated CHF group
+      (GMR = 1.63; 95% CI, 1.03-2.56; Wald t = 2.82; df = 75; P = .03) and approximately 4.8 times higher than in the healthy
+      group (GMR = 4.78; 95% CI, 2.73-8.40; Wald t = 7.31; df = 75; P < .001).
+- claim_id: PMC12935012.c06
+  subject:
+    kind: protein
+    label: CRP
+    id: ENSCAFG00845030990
+  predicate: differs_between
+  object:
+    kind: other
+    label: decompensated congestive heart failure
+    description: Dogs with myxomatous mitral valve disease in decompensated, clinically unstable congestive heart failure
+      (ACVIM C or D).
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: preclinical (ACVIM B2) myxomatous mitral valve disease
+    adjusted_for: [{kind: other, label: sex, description: "Sex of the dog."}, {kind: phenotype, label: age, id: "EFO:0000246", unit: years}]
+  significance: significant
+  reported_stats:
+    p_value: 0.002
+    ci:
+      low: 1.93
+      high: 37.3
+      level: 95
+  magnitude: GMR = 8.47
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e02
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2
+    quote: The concentration of CRP was more than eight-fold higher in the decompensated CHF group compared with the preclinical
+      group (GMR = 8.47; 95% CI, 1.93-37.30; Wald z = 3.71; P = .002) and approximately 7.9 times higher than in the healthy
+      group (GMR = 7.87; 95% CI, 1.60-38.67; Wald z = 3.33; P = .01).
+- claim_id: PMC12935012.c07
+  subject:
+    kind: measured_outcome
+    label: activated T lymphocyte percentage
+  predicate: differs_between
+  object:
+    kind: other
+    label: compensated congestive heart failure
+    description: Dogs with myxomatous mitral valve disease in clinically stable, compensated congestive heart failure.
+  direction: decrease
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: preclinical (ACVIM B2) myxomatous mitral valve disease
+    adjusted_for: [{kind: other, label: sex, description: "Sex of the dog."}, {kind: phenotype, label: age, id: "EFO:0000246", unit: years}]
+  significance: significant
+  reported_stats:
+    p_value: 0.001
+    ci:
+      low: 0.47
+      high: 0.82
+      level: 95
+  magnitude: GMR = 0.62
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: The percentage of CD3+CD25+ lymphocytes was 38% lower in the compensated CHF group than in the preclinical group
+      (GMR = 0.62; 95% CI, 0.47-0.82; Wald t = −4.43; df = 75; P = .001), whereas it was 44% higher in the decompensated CHF
+      group compared with the compensated CHF group (GMR = 1.44; 95% CI, 1.08-1.93; Wald t = 3.28; df = 75; P = .01).
+- claim_id: PMC12935012.c08
+  subject:
+    kind: measured_outcome
+    label: activated T helper lymphocyte percentage
+  predicate: differs_between
+  object:
+    kind: other
+    label: compensated congestive heart failure
+    description: Dogs with myxomatous mitral valve disease in clinically stable, compensated congestive heart failure.
+  direction: decrease
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: healthy control dogs
+    adjusted_for: [{kind: other, label: sex, description: "Sex of the dog."}, {kind: phenotype, label: age, id: "EFO:0000246", unit: years}]
+  significance: significant
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+    ci:
+      low: 0.29
+      high: 0.59
+      level: 95
+  magnitude: GMR = 0.41
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: The percentage of CD3+CD4+CD25+ lymphocytes in the compensated CHF group was less than half of that in the healthy
+      (GMR = 0.41; 95% CI, 0.29-0.59; Wald t = −6.60; df = 75; P < .001) and in the preclinical group (GMR = 0.40; 95% CI,
+      0.31-0.52; Wald t = −9.14; df = 75; P < .001) and the decompensated CHF group (GMR = 0.45; 95% CI, 0.34-0.59; Wald t
+      = −7.68; df = 75; P < .001).
+- claim_id: PMC12935012.c09
+  subject:
+    kind: measured_outcome
+    label: percentage of CD11b+ total monocytes
+  predicate: differs_between
+  object:
+    kind: other
+    label: compensated congestive heart failure
+    description: Dogs with myxomatous mitral valve disease in clinically stable, compensated congestive heart failure.
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: preclinical (ACVIM B2) myxomatous mitral valve disease
+    adjusted_for: [{kind: other, label: sex, description: "Sex of the dog."}, {kind: phenotype, label: age, id: "EFO:0000246", unit: years}]
+  significance: significant
+  reported_stats:
+    p_value: 0.001
+    ci:
+      low: 1.17
+      high: 2.14
+      level: 95
+  magnitude: GMR = 1.58
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: The percentage of total monocytes (CD11b+) was 60% higher in both the compensated (GMR = 1.58; 95% CI, 1.17-2.14;
+      Wald t = 3.94; df = 75; P = .001) and decompensated CHF group (GMR = 1.59; 95% CI, 1.17-2.18; Wald t = 3.94; df = 75;
+      P = .001) in comparison with the preclinical group.
+- claim_id: PMC12935012.c10
+  subject:
+    kind: measured_outcome
+    label: percentage of natural killer cells
+  predicate: not_associated_with
+  object:
+    kind: other
+    label: myxomatous mitral valve disease stage
+    description: 'Stage group of myxomatous mitral valve disease: healthy, preclinical, compensated or decompensated congestive
+      heart failure.'
+  direction: 'null'
+  context_id: ctx1
+  comparison:
+    type: multi_level
+    adjusted_for: [{kind: other, label: sex, description: "Sex of the dog."}, {kind: phenotype, label: age, id: "EFO:0000246", unit: years}]
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e03
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3
+    quote: No significant differences were found in the percentages of different monocyte subtypes, natural killer (NK) cells,
+      cytotoxic and regulatory T lymphocytes, or B lymphocytes between the groups.
+  notes: All three NK characterizations (NK1, NK2, NK3) were measured; none differed between groups, as did monocyte subtypes,
+    cytotoxic and regulatory T lymphocytes and B lymphocytes.
+- claim_id: PMC12935012.c11
+  subject:
+    kind: protein
+    label: CCL2
+    id: ENSCAFG00845011375
+  predicate: differs_between
+  object:
+    kind: other
+    label: decompensated congestive heart failure
+    description: Dogs with myxomatous mitral valve disease in decompensated, clinically unstable congestive heart failure
+      (ACVIM C or D).
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: preclinical (ACVIM B2) myxomatous mitral valve disease
+    adjusted_for: [{kind: other, label: sex, description: "Sex of the dog."}, {kind: phenotype, label: age, id: "EFO:0000246", unit: years}]
+  significance: significant
+  reported_stats:
+    p_value:
+      value: 0.001
+      relation: below
+    ci:
+      low: 398.8
+      high: 1297.8
+      level: 95
+  magnitude: 848.0 pg/mL higher on average
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: 'The concentration of MCP-1 was, on average, 848.0 pg/mL higher in the decompensated CHF group than in the preclinical
+      group (95% CI: 398.8-1297.8 pg/mL; Wald z = 4.85; P < .001), 791.9 pg/mL higher than in the compensated CHF group (95%
+      CI: 335.6-1248.3 pg/mL; Wald z = 4.46; P < .001) and 778.6 pg/mL higher than in the healthy group (95% CI, 206.9-1347.3
+      pg/mL; Wald z = 3.52; P = .004).'
+- claim_id: PMC12935012.c12
+  subject:
+    kind: measured_outcome
+    label: serum KC-like chemokine concentration
+    unit: pg/mL
+  predicate: differs_between
+  object:
+    kind: other
+    label: decompensated congestive heart failure
+    description: Dogs with myxomatous mitral valve disease in decompensated, clinically unstable congestive heart failure
+      (ACVIM C or D).
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: two_group
+    comparator:
+      label: preclinical (ACVIM B2) myxomatous mitral valve disease
+    adjusted_for: [{kind: other, label: sex, description: "Sex of the dog."}, {kind: phenotype, label: age, id: "EFO:0000246", unit: years}]
+  significance: significant
+  reported_stats:
+    p_value: 0.02
+    ci:
+      low: 18.3
+      high: 210.9
+      level: 95
+  magnitude: 114.6 pg/mL higher on average
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e04
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4
+    quote: The concentration of KC-like was, on average, 114.6 pg/mL higher in dogs with decompensated CHF than in preclinical
+      dogs (95% CI, 18.3-210.9 pg/mL; Wald z = 3.06; P = .02).
+- claim_id: PMC12935012.c13
+  subject:
+    kind: measured_outcome
+    label: early to late mitral inflow velocity ratio
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: percentage of NK3 natural killer cells
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: continuous
+  significance: significant
+  reported_stats:
+    p_value: 0.03
+  magnitude: rho = 0.27
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure S7
+    quote: The NK3 characterization of NK cells was positively correlated with E/A (ρ = 0.27, P = .03), whereas the NK2 subtype
+      was positively correlated with tricuspid regurgitation-derived pressure gradient (TRPG) (ρ = 0.28, P = .04).
+- claim_id: PMC12935012.c14
+  subject:
+    kind: measured_outcome
+    label: percentage of NK2 natural killer cells
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: tricuspid regurgitation pressure gradient
+  direction: increase
+  context_id: ctx1
+  comparison:
+    type: continuous
+  significance: significant
+  reported_stats:
+    p_value: 0.04
+  magnitude: rho = 0.28
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: demonstrated
+  backed_by:
+  - e05
+  rests_on: text
+  locator:
+    section: Results
+    figure_or_table: Figure S7
+    quote: The NK3 characterization of NK cells was positively correlated with E/A (ρ = 0.27, P = .03), whereas the NK2 subtype
+      was positively correlated with tricuspid regurgitation-derived pressure gradient (TRPG) (ρ = 0.28, P = .04).
