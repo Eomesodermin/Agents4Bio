@@ -14,4 +14,7 @@ journal: "Frontiers in Immunology"
 access_status: "open_access_reuse"
 license: "CC-BY-4.0"
 retracted: false
-provenance: {contributor: Eomesodermin, agent: claude-code, model: "Opus 5"}
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
