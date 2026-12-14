@@ -1,0 +1,308 @@
+schema_version: "0.4"
+paper_id: PMC13193545
+models:
+- model_id: m_car19
+  taxon: NCBITaxon:9606
+  perturbations:
+  - action: other
+    entity:
+      kind: other
+      label: second-generation CD19 chimeric antigen receptor
+      description: lentivirally delivered 19BBz CAR made of an anti-CD19 single-chain variable fragment with 4-1BB and CD3 zeta signalling domains
+  delivery:
+    mode: in_culture
+  models_disease: []
+- model_id: m_car19_il15
+  taxon: NCBITaxon:9606
+  perturbations:
+  - action: other
+    entity:
+      kind: other
+      label: CD19 chimeric antigen receptor co-expressing IL-15
+      description: lentivirally delivered 19BBz-IL15 CAR in which a hybrid human IL-15 sequence is linked to the anti-CD19 scFv-4-1BB-CD3 zeta CAR by a T2A peptide
+  delivery:
+    mode: in_culture
+  models_disease: []
+contexts:
+- context_id: ctx_producer
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type: []
+  model_system: human_cell_line
+  cell_line:
+    kind: cell_line
+    label: Lenti-X 293T
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_nk92_car
+  taxon: NCBITaxon:9606
+  model_id: m_car19
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_cell_line
+  cell_line:
+    kind: cell_line
+    label: NK92
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_nk92_car_il15
+  taxon: NCBITaxon:9606
+  model_id: m_car19_il15
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_cell_line
+  cell_line:
+    kind: cell_line
+    label: NK92
+  sex: not_reported
+  age_or_stage: not_applicable
+  disease_state: null
+- context_id: ctx_enk_car
+  taxon: NCBITaxon:9606
+  model_id: m_car19
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  strain_or_population: healthy adult blood donors, ex vivo expanded peripheral blood NK cells
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: healthy
+- context_id: ctx_enk_car_il15
+  taxon: NCBITaxon:9606
+  model_id: m_car19_il15
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  model_system: human_primary_ex_vivo
+  strain_or_population: healthy adult blood donors, ex vivo expanded peripheral blood NK cells
+  sex: not_reported
+  age_or_stage: adult
+  disease_state: healthy
+experiments:
+- experiment_id: PMC13193545.e01
+  locator: Fig 1B
+  assay: OBI:0000893
+  design: controlled_laboratory_experiment
+  context_id: ctx_producer
+  reported_n: 5
+  reported_unit: independent_culture
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: envelope glycoprotein used for lentiviral pseudotyping
+      description: BaEV, VSV-G or a 1 to 1 mixture of both envelope plasmids co-transfected into the producer cells
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13193545.e02
+  locator: Fig 1C
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92_car
+  reported_n: 5
+  reported_unit: independent_culture
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: envelope glycoprotein of the CAR lentiviral vector
+      description: NK92 cells transduced with equal genome copies of BaEV-, VSV-G- or Combo-pseudotyped CAR lentivirus
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13193545.e03
+  locator: Fig 1D
+  assay: UNRESOLVED:flow cytometry based short-term cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92_car
+  reported_n: 4
+  reported_unit: independent_culture
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: envelope glycoprotein of the CAR lentiviral vector
+      description: NK92 cells transduced with BaEV-, VSV-G- or Combo-pseudotyped CAR lentivirus, assayed on day 7
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13193545.e04
+  locator: Fig 1E
+  assay: OBI:0000893
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92_car
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: envelope glycoprotein of the CAR lentiviral vector
+      description: NK92 cells transduced with BaEV-, VSV-G- or Combo-pseudotyped CAR lentivirus, CAR mRNA measured on days 7 and 14
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13193545.e05
+  locator: Fig 1F
+  assay: UNRESOLVED:gel electrophoresis of PCR from genomic DNA
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92_car
+  reported_n: not reported
+  reported_unit: not_reported
+  variable:
+    action: other
+    entity:
+      kind: other
+      label: envelope glycoprotein of the CAR lentiviral vector
+      description: NK92 cells transduced with BaEV-, VSV-G- or Combo-pseudotyped CAR lentivirus, total cellular genomic DNA sampled on days 7 and 14
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: supplementary_table
+    accession_or_file: S4_raw_images.pdf
+- experiment_id: PMC13193545.e06
+  locator: Fig 2B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92_car_il15
+  reported_n: 6
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13193545.e07
+  locator: Fig 2C
+  assay: OBI:0000661
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92_car_il15
+  reported_n: 4
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13193545.e08
+  locator: Fig 2D
+  assay: OBI:0003583
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92_car_il15
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13193545.e09
+  locator: Fig 2E
+  assay: UNRESOLVED:flow cytometry based short-term cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92_car_il15
+  reported_n: 5
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13193545.e10
+  locator: Fig 2F
+  assay: UNRESOLVED:flow cytometry based long-term cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92_car_il15
+  reported_n: 6
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13193545.e11
+  locator: Fig 2G, Fig 2H
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92_car_il15
+  reported_n: 3
+  reported_unit: independent_culture
+  variable:
+    action: other
+    entity:
+      kind: exposure
+      label: cryopreservation and overnight thaw culture
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13193545.e12
+  locator: Fig 3A
+  assay: OBI:0003583
+  design: controlled_laboratory_experiment
+  context_id: ctx_enk_car
+  reported_n: 4
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13193545.e13
+  locator: Fig 3B
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_enk_car_il15
+  reported_n: 8
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13193545.e14
+  locator: Fig 3C
+  assay: UNRESOLVED:flow cytometry based short-term cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_enk_car_il15
+  reported_n: 3
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13193545.e15
+  locator: Fig 3D
+  assay: UNRESOLVED:flow cytometry based long-term cytotoxicity assay
+  design: controlled_laboratory_experiment
+  context_id: ctx_enk_car_il15
+  reported_n: 7
+  reported_unit: donor
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+- experiment_id: PMC13193545.e16
+  locator: Fig 3E, Fig 3F
+  assay: OBI:0000916
+  design: controlled_laboratory_experiment
+  context_id: ctx_enk_car_il15
+  reported_n: 4
+  reported_unit: donor
+  variable:
+    action: other
+    entity:
+      kind: exposure
+      label: cryopreservation and overnight thaw culture
+    delivery:
+      mode: in_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null

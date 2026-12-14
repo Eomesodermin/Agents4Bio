@@ -1,0 +1,487 @@
+schema_version: "0.4"
+paper_id: PMC13193545
+claims:
+- claim_id: PMC13193545.c01
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: VSV-G or Combo pseudotyping of the lentiviral vector
+      description: packaging the CAR lentivirus with VSV-G, or with a 1 to 1 mixture of VSV-G and BaEV, instead of BaEV alone
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: lentiviral genome titer of the vector stock
+  direction: increase
+  context_id: ctx_producer
+  comparison:
+    type: multi_level
+    comparator:
+      label: BaEV-pseudotyped vector stocks
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC13193545.e01
+  magnitude: "about two-fold, from 3.3 x 10^10 viral copies/mL for BaEV to 6.7 x 10^10 for VSV-G and 6.9 x 10^10 for Combo"
+  notes: The authors describe this only as a tendency and give no p value for the titer comparison in the text; they also note that BaEV stocks varied less between replicates.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 1B
+    quote: VSV-G and Combo pseudotypes tended to yield two-fold higher titers, whereas BaEV pseudotype exhibited reduced inter-replicate variability.
+- claim_id: PMC13193545.c02
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: BaEV pseudotyping of the CAR lentiviral vector
+      description: transducing NK92 cells with the same CAR transfer vector packaged with baboon envelope glycoprotein rather than VSV-G or a VSV-G/BaEV mixture, at equal viral genome copies
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: surface CAR-positive NK92 cells two weeks after transduction
+  direction: increase
+  context_id: ctx_nk92_car
+  comparison:
+    type: multi_level
+    comparator:
+      label: VSV-G- and Combo-pseudotyped CAR lentivirus
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13193545.e02
+  magnitude: VSV-G CAR expression fell to 2 per cent by day 14 while BaEV expression was maintained
+  notes: CAR expression was comparable between pseudotypes on day 3, so the difference is in persistence rather than initial transduction; Combo-LVs behaved like VSV-G-LVs.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 1C
+    quote: Although the CAR expression was comparable on day 3, only the BaEV-CAR-NK92 cells maintained their CAR expression level over two weeks, whereas the expression by VSV-G-CAR-NK92 significantly declined to 2%.
+- claim_id: PMC13193545.c03
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: BaEV pseudotyping of the CAR lentiviral vector
+      description: transducing NK92 cells with the CAR transfer vector packaged with baboon envelope glycoprotein rather than VSV-G or a VSV-G/BaEV mixture
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: killing of CD19-positive Nalm-6 cells on day 7
+  direction: increase
+  context_id: ctx_nk92_car
+  comparison:
+    type: multi_level
+    comparator:
+      label: VSV-G- and Combo-CAR-NK92 cells
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13193545.e03
+  magnitude: 49 per cent lysis at an effector to target ratio of 4 to 1
+  notes: The figure legend reports no statistical test for this panel; the authors describe the cytotoxicity of the VSV-G and Combo groups as markedly reduced and link it to the loss of CAR expression.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 1D
+    quote: In cytotoxicity assays on day 7 post-transduction, BaEV-CAR-NK92 cells exhibited robust CD19-specific killing (49% lysis at an E:T ratio of 4:1 against Nalm-6 on day 7), whereas cytotoxicity was markedly reduced in VSV-G- and Combo-CAR-NK92 cells in parallel with the loss of CAR expression (Fig 1
+- claim_id: PMC13193545.c04
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: VSV-G or Combo pseudotyping of the CAR lentiviral vector
+      description: transducing NK92 cells with the CAR transfer vector packaged with VSV-G, or with a 1 to 1 VSV-G and BaEV mixture, instead of BaEV alone
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: CAR transcript level in transduced NK92 cells
+  direction: decrease
+  context_id: ctx_nk92_car
+  comparison:
+    type: time_course
+    time:
+      min: 7
+      max: 14
+      unit: days
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13193545.e04
+  notes: CD19 scFv mRNA measured by qRT-PCR against GAPDH on days 7 and 14 after transduction; BaEV-transduced cells held their level through day 14.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 1E
+    quote: Both mRNA and genomic DNA levels significantly decreased over time in VSV-G- and Combo-CAR-NK92 cells, while BaEV-CAR-NK92 cells retained stable gene expression through day 14 (Fig 1E, F).
+- claim_id: PMC13193545.c05
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: VSV-G or Combo pseudotyping of the CAR lentiviral vector
+      description: transducing NK92 cells with the CAR transfer vector packaged with VSV-G, or with a 1 to 1 VSV-G and BaEV mixture, instead of BaEV alone
+  predicate: decreases
+  object:
+    kind: measured_outcome
+    label: vector-derived CAR DNA in cellular genomic DNA
+  direction: decrease
+  context_id: ctx_nk92_car
+  comparison:
+    type: time_course
+    time:
+      min: 7
+      max: 14
+      unit: days
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13193545.e05
+  notes: Read from end-point PCR gels rather than a quantitative assay, and the authors state that the extracted total genomic DNA may also contain non-integrated residual viral genomes, so the panel speaks to vector persistence rather than to integration alone.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 1F
+    quote: Both mRNA and genomic DNA levels significantly decreased over time in VSV-G- and Combo-CAR-NK92 cells, while BaEV-CAR-NK92 cells retained stable gene expression through day 14 (Fig 1E, F).
+- claim_id: PMC13193545.c06
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: IL-15 co-expression in the CAR vector
+      description: use of the 19BBz-IL15 BaEV-pseudotyped vector in place of the 19BBz vector for NK92 transduction
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: CAR-positive NK92 cells on day 7 after transduction
+  direction: "null"
+  context_id: ctx_nk92_car_il15
+  comparison:
+    type: two_group
+    comparator:
+      label: NK92 cells transduced with the 19BBz CAR vector
+  significance: not_reported
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13193545.e06
+  magnitude: 82 to 84 per cent CAR-positive cells for both vectors
+  notes: No statistical test is reported for this panel; the authors simply call the transduction efficiencies comparable.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 2B
+    quote: Using either the 19BBz CAR or 19BBz-IL15 CAR vector, both CAR-NK92 cell types displayed comparable transduction efficiencies (82-84%; Fig 2B).
+- claim_id: PMC13193545.c07
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: IL-15 co-expression in the CAR vector
+      description: use of the 19BBz-IL15 BaEV-pseudotyped vector in place of the 19BBz vector for NK92 transduction
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: IL-15 in the culture supernatant
+  direction: increase
+  context_id: ctx_nk92_car_il15
+  comparison:
+    type: multi_level
+    comparator:
+      label: untransduced and 19BBz CAR-NK92 cells
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13193545.e07
+  notes: ELISA on supernatant collected at 24 and 48 hours of culture without exogenous cytokine; IL-15 was detected only in the IL-15-encoding group.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 2C
+    quote: Secretion of IL-15 was detected only in 19BBz-IL15 CAR-NK92 cells (Fig 2C).
+- claim_id: PMC13193545.c08
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: IL-15 co-expression in the CAR vector
+      description: use of the 19BBz-IL15 BaEV-pseudotyped vector in place of the 19BBz vector for NK92 transduction
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: live CAR-NK92 cell number during cytokine withdrawal
+  direction: increase
+  context_id: ctx_nk92_car_il15
+  comparison:
+    type: two_group
+    comparator:
+      label: 19BBz CAR-NK92 cells under the same starvation
+  conditions:
+  - role: under
+    entity:
+      action: other
+      entity:
+        kind: exposure
+        label: culture for 7 days without exogenous cytokine
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13193545.e08
+  magnitude: over 50 per cent viability at day 7
+  notes: Absolute live cell counts with counting beads on days 0, 4 and 7 of IL-2-free culture, compared by two-tailed unpaired t-test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 2D
+    quote: The 19BBz-IL15 CAR-NK92 cells showed prolonged survival and steady proliferation without IL-2, maintaining over 50% viability at day 7 (Fig 2D).
+- claim_id: PMC13193545.c09
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: IL-15 co-expression in the CAR vector
+      description: use of the 19BBz-IL15 BaEV-pseudotyped vector in place of the 19BBz vector for NK92 transduction
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: 4-hour killing of CD19-positive Nalm-6 cells
+  direction: "null"
+  context_id: ctx_nk92_car_il15
+  comparison:
+    type: two_group
+    comparator:
+      label: 19BBz CAR-NK92 cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13193545.e09
+  notes: Short-term assay across effector to target ratios; both CAR types killed the CD19-positive line while the CD19-negative K562 line served as the specificity control. No test is reported for this panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 2E
+    quote: In short-term assays, both CAR-NK92 types exhibited similar CAR-specific killing of Nalm-6 targets (Fig 2E).
+- claim_id: PMC13193545.c10
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: IL-15 co-expression in the CAR vector
+      description: use of the 19BBz-IL15 BaEV-pseudotyped vector in place of the 19BBz vector for NK92 transduction
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: long-term control of tumour target cells
+  direction: increase
+  context_id: ctx_nk92_car_il15
+  comparison:
+    type: time_course
+    time:
+      min: 24
+      max: 72
+      unit: hours
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13193545.e10
+  magnitude: 10 per cent of target cells still alive at 72 hours
+  notes: Co-culture at an effector to target ratio of 0.25 to 1 with no added cytokine, compared by two-way ANOVA with Tukey's test.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 2F
+    quote: In contrast, long-term assays revealed that IL-15 secretion significantly improved tumor control, with persistent target killing by 19BBz-IL15 CAR-NK92 cells (10% of live target cells at 72 h) (Fig 2F).
+- claim_id: PMC13193545.c11
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: cryopreservation and overnight thaw culture
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: CAR-positive CAR-NK92 cells
+  direction: "null"
+  context_id: ctx_nk92_car_il15
+  comparison:
+    type: two_group
+    comparator:
+      label: the same CAR-NK92 cells before freezing
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13193545.e11
+  notes: Holds for both the 19BBz and the 19BBz-IL15 CAR-NK92 cells; the same thawed cells still lysed CD19-positive targets in a 4-hour assay (Fig 2H).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 2G
+    quote: Notably, both 19BBz and 19BBz-IL15 CAR-NK92 cells exhibited CAR expression levels comparable to those of fresh cells (Fig 2G) and demonstrated CAR-mediated target cell lysis post-thaw after one day of culture in complete medium (Fig 2H).
+- claim_id: PMC13193545.c12
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: BaEV-LV transduction with the 19BBz CAR vector
+      description: transduction of ex vivo expanded primary NK cells with the BaEV-pseudotyped 19BBz CAR lentivirus
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: proliferation of expanded primary NK cells
+  direction: "null"
+  context_id: ctx_enk_car
+  comparison:
+    type: two_group
+    comparator:
+      label: untransduced expanded NK cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13193545.e12
+  notes: Cell counts after transduction on day 7 of expansion; no statistical test is reported for this panel.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 3A
+    quote: Transduction of eNK cells with BaEV-LVs encoding the 19BBz CAR did not impair their proliferation when compared to UTD eNK cells (Fig 3A).
+- claim_id: PMC13193545.c13
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: IL-15 co-expression in the CAR vector
+      description: use of the 19BBz-IL15 BaEV-pseudotyped vector in place of the 19BBz vector for transduction of expanded primary NK cells
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: 4-hour killing of CD19-positive Nalm-6 cells
+  direction: "null"
+  context_id: ctx_enk_car_il15
+  comparison:
+    type: two_group
+    comparator:
+      label: 19BBz CAR-eNK cells
+  significance: not_reported
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13193545.e14
+  notes: Assayed 7 days after transduction, when CAR expression in eNK cells was about 43 per cent for 19BBz and 32 per cent for 19BBz-IL15 (Fig 3B).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 3C
+    quote: The short-term cytotoxicity assay showed similar Nalm-6 target cell lysis rates between both CAR-eNK cell groups (Fig 3C).
+- claim_id: PMC13193545.c14
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: IL-15 co-expression in the CAR vector
+      description: use of the 19BBz-IL15 BaEV-pseudotyped vector in place of the 19BBz vector for transduction of expanded primary NK cells
+  predicate: increases
+  object:
+    kind: measured_outcome
+    label: long-term control of tumour target cells
+  direction: increase
+  context_id: ctx_enk_car_il15
+  comparison:
+    type: time_course
+    time:
+      min: 24
+      max: 72
+      unit: hours
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13193545.e15
+  notes: The authors read the near-complete loss of the CD19-negative K562 line as its high NK susceptibility and the better Nalm-6 clearance as IL-15 supporting eNK survival under cytokine starvation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 3D
+    quote: However, 19BBz-IL15 CAR-eNK cells achieved long-term control of both CD19-negative K562 and CD19-positive Nalm-6 targets over 72 hours.
+- claim_id: PMC13193545.c15
+  subject:
+    action: other
+    entity:
+      kind: exposure
+      label: cryopreservation and overnight thaw culture
+  predicate: no_effect_on
+  object:
+    kind: measured_outcome
+    label: CAR-positive CAR-eNK cells
+  direction: "null"
+  context_id: ctx_enk_car_il15
+  comparison:
+    type: two_group
+    comparator:
+      label: the same CAR-eNK cells before freezing
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13193545.e16
+  notes: CAR-mediated killing survived the freeze-thaw as well, but overall cytotoxicity was moderately lower than in fresh cells, falling from 21 to 3 per cent for untransduced cells against Nalm-6 at a 4 to 1 ratio (Fig 3F).
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Fig 3E
+    quote: After cryopreservation, CAR-eNK cells retained CAR expression levels comparable to those of fresh cells (Fig 3E) and preserved CAR-mediated cytotoxicity, although overall activity was moderately reduced when compared to fresh NK cells (from 21% to 3% in UTD against Nalm-6 at an E
+- claim_id: PMC13193545.c16
+  subject:
+    action: other
+    entity:
+      kind: other
+      label: BaEV pseudotyping of the CAR lentiviral vector
+      description: packaging the CAR transfer vector with baboon envelope glycoprotein rather than VSV-G
+  predicate: required_for
+  object:
+    kind: measured_outcome
+    label: durable CAR expression in NK cells
+  direction: present
+  context_id: ctx_nk92_car
+  significance: not_tested
+  claim_type: interpretation
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13193545.e02
+  - PMC13193545.e04
+  - PMC13193545.e05
+  supported_by_claims:
+  - PMC13193545.c02
+  - PMC13193545.c04
+  - PMC13193545.c05
+  notes: The authors read the early VSV-G signal as transient expression from residual episomal vector DNA, and conclude that lasting CAR expression needs efficient genomic integration, which in their hands BaEV-LVs provided.
+  rests_on: text
+  locator:
+    section: Discussion
+    quote: Consequently, our data indicate that short-term expression can occur with VSV-G-LVs, but durable CAR expression requires efficient genomic integration, achieved by BaEV-LVs.
