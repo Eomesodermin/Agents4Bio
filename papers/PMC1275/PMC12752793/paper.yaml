@@ -1,0 +1,20 @@
+# Starter paper.yaml staged by `a4b prep-paper`.
+# Scientific judgment fields (kind here; models_disease, contexts, claims in experiments.yaml/claims.yaml)
+# are left as placeholders. Verify licence and entry with: a4b check-paper --verify-licence
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC12752793"
+kind: "research"  # research | method_or_resource | review | meta_analysis | case_report
+pmid: "41477550"
+pmcid: "PMC12752793"
+doi: "10.1016/j.omton.2025.201095"
+title: "Development of potent Affitin-based bispecific NK cell engagers for the therapy of MSLN-expressing cancers"
+year: 2025
+journal: "Molecular Therapy Oncology"
+access_status: "open_access_reuse"  # draft; verify with a4b check-paper --verify-licence
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
