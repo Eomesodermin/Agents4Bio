@@ -1,0 +1,320 @@
+schema_version: '0.4'
+paper_id: PMC13781434
+models: []
+contexts:
+- context_id: ctx_luad_sc_nk
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    label: lung
+    id: UBERON:0002048
+  cell_type:
+  - kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    label: lung adenocarcinoma
+    id: MONDO:0005061
+- context_id: ctx_nsclc_multiome_nk
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    label: lung
+    id: UBERON:0002048
+  cell_type:
+  - kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  model_system: human_primary_ex_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    label: non-small cell lung carcinoma
+    id: MONDO:0005233
+- context_id: ctx_luad_bulk
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    label: lung
+    id: UBERON:0002048
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    label: lung adenocarcinoma
+    id: MONDO:0005061
+- context_id: ctx_nsclc_ici
+  taxon: NCBITaxon:9606
+  anatomy:
+  - kind: anatomy
+    label: lung
+    id: UBERON:0002048
+  cell_type: []
+  model_system: human_in_vivo
+  sex: mixed
+  age_or_stage: adult
+  disease_state:
+    kind: disease
+    label: non-small cell lung carcinoma
+    id: MONDO:0005233
+- context_id: ctx_nk92
+  taxon: NCBITaxon:9606
+  anatomy: []
+  cell_type:
+  - kind: cell_type
+    label: natural killer cell
+    id: CL:0000623
+  model_system: human_cell_line
+  sex: not_reported
+  age_or_stage: not_reported
+  cell_line:
+    kind: cell_line
+    label: NK-92
+    id: CVCL_2142
+  disease_state: null
+experiments:
+- experiment_id: PMC13781434.e01
+  locator: Figure 1A-C
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_luad_sc_nk
+  reported_n: 10
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - dataset_id: GSE131907
+    repository: GEO
+    use: reused
+    described_as: discovery scRNA-seq cohort of matched uninvolved lung and primary LUAD
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13781434.e02
+  locator: Figure 1D-F
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_luad_sc_nk
+  reported_n: 12
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - dataset_id: E-MTAB-13526
+    repository: ArrayExpress
+    use: reused
+    described_as: independent scRNA-seq replication cohort of matched tumour and background lung
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13781434.e03
+  locator: Figure 2
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_luad_sc_nk
+  reported_n: 22
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - dataset_id: GSE131907
+    repository: GEO
+    use: reused
+    described_as: discovery cohort used for paired NK pseudobulk differential expression
+    source_kind: repository
+    locatable: true
+  - dataset_id: E-MTAB-13526
+    repository: ArrayExpress
+    use: reused
+    described_as: replication cohort used for paired NK pseudobulk differential expression
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13781434.e04
+  locator: Figure 3A,B
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_nsclc_multiome_nk
+  reported_n: 11
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - dataset_id: GSE304741
+    repository: GEO
+    use: reused
+    described_as: single-cell GEX-ATAC multiome cohort of tumour-associated NK cells
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13781434.e05
+  locator: Figure 4B,C
+  assay: EFO:0010891
+  design: in_silico_reanalysis
+  context_id: ctx_nsclc_multiome_nk
+  reported_n: 11
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - dataset_id: GSE304741
+    repository: GEO
+    use: reused
+    described_as: promoter accessibility from scATAC fragments in CD16-negative and CD16-positive NK cells
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13781434.e06
+  locator: Figure 4D
+  assay: EFO:0008913
+  design: in_silico_reanalysis
+  context_id: ctx_luad_sc_nk
+  reported_n: 22
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - dataset_id: GSE131907
+    repository: GEO
+    use: reused
+    described_as: PROGENy pathway activity inferred from paired NK pseudobulk profiles
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13781434.e07
+  locator: Figure 5A
+  assay: OBI:0001177
+  design: in_silico_reanalysis
+  context_id: ctx_luad_bulk
+  reported_n: 58
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - dataset_id: TCGA-LUAD
+    repository: UCSC Xena
+    use: reused
+    described_as: bulk RNA-seq with 58 matched tumour-normal pairs
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13781434.e08
+  locator: Figure 5B,C
+  assay: OBI:0001177
+  design: in_silico_reanalysis
+  context_id: ctx_nsclc_ici
+  reported_n: 119
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - dataset_id: GSE161537
+    repository: GEO
+    use: reused
+    described_as: pretreatment bulk transcriptomes of LUAD patients given immune checkpoint inhibitors
+    source_kind: repository
+    locatable: true
+  - dataset_id: GSE190265
+    repository: GEO
+    use: reused
+    described_as: pretreatment bulk transcriptomes of non-squamous NSCLC patients
+    source_kind: repository
+    locatable: true
+  - dataset_id: GSE190266
+    repository: GEO
+    use: reused
+    described_as: pretreatment bulk transcriptomes of non-squamous NSCLC patients
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13781434.e09
+  locator: Figure 5D
+  assay: OBI:0001177
+  design: in_silico_reanalysis
+  context_id: ctx_luad_bulk
+  reported_n: 503
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - dataset_id: TCGA-LUAD
+    repository: UCSC Xena
+    use: reused
+    described_as: bulk RNA-seq with overall survival follow-up for 503 primary tumours
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13781434.e10
+  locator: Figure 6
+  assay: EFO:0008994
+  design: in_silico_reanalysis
+  context_id: ctx_luad_bulk
+  reported_n: 5
+  reported_unit: patient
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  datasets:
+  - dataset_id: E-MTAB-13530
+    repository: ArrayExpress
+    use: reused
+    described_as: Visium spatial transcriptomics of paired LUAD and background lung sections
+    source_kind: repository
+    locatable: true
+- experiment_id: PMC13781434.e11
+  locator: Figure 7A
+  assay: OBI:0000854
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: TGFB1
+      id: ENSG00000105329
+      taxon: NCBITaxon:9606
+    dose:
+      value: 5
+      unit: ng/mL
+    time:
+      value: 30
+      unit: min
+    delivery:
+      mode: in_culture
+- experiment_id: PMC13781434.e12
+  locator: Figure 7B
+  assay: OBI:0000854
+  design: controlled_laboratory_experiment
+  context_id: ctx_nk92
+  reported_n: 3
+  reported_unit: independent_culture
+  data_availability:
+    kind: not_deposited
+    accession_or_file: null
+  variable:
+    action: treatment
+    entity:
+      kind: protein
+      label: TGFB1
+      id: ENSG00000105329
+      taxon: NCBITaxon:9606
+    dose:
+      value: 5
+      unit: ng/mL
+    time:
+      value: 48
+      unit: hours
+    delivery:
+      mode: in_culture
