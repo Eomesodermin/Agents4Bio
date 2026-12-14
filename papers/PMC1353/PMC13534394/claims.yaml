@@ -112,6 +112,7 @@ claims:
       label: pre-pregnancy body mass index
     - kind: other
       label: gestational age
+      id: "EFO:0005112"
       description: gestational age at delivery
   significance: significant
   claim_type: quantitative_result
