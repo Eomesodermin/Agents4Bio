@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC10207749"
+kind: research
+pmid: "37221570"
+pmcid: "PMC10207749"
+doi: "10.1186/s13027-023-00507-w"
+title: "Pyroptosis patterns influence the clinical outcome and immune microenvironment characterization in HPV-positive head and neck squamous cell carcinoma"
+year: 2023
+journal: "Infectious Agents and Cancer"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
