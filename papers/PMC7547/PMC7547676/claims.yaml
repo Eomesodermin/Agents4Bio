@@ -1,0 +1,257 @@
+schema_version: "0.4"
+paper_id: "PMC7547676"
+claims:
+  - claim_id: PMC7547676.c01
+    subject: {kind: rna, label: "AC007128.1"}
+    predicate: differs_between
+    object: {kind: disease, label: "lung adenocarcinoma", id: "MONDO:0005061"}
+    direction: increase
+    context_id: ctx_bcca
+    comparison: {type: two_group, comparator: {label: "matched non-malignant lung tissue"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e01, e02]
+    rests_on: figure
+    locator: {section: Results, figure_or_table: "Table 2", sentence_id: 121}
+    notes: "Top of the 273 lncRNAs deregulated concordantly in both cohorts. The tabulated fold changes are implausible as printed (3.13E+39 in BCCA, 3.13E+31 in TCGA), so only the direction is entered; significance rests on the stated Benjamini-Hochberg corrected p < 0.05 cutoff."
+  - claim_id: PMC7547676.c02
+    subject: {kind: rna, label: LINC00861, id: ENSG00000245164}
+    predicate: positively_associated_with
+    object: {kind: rna, label: PTPRC, id: ENSG00000081237}
+    direction: increase
+    context_id: ctx_tcga
+    comparison: {type: continuous}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e03]
+    reported_stats: {p_value: {value: 0.0001, relation: below}, ci: {low: 0.6851, high: 0.7723, level: 95}}
+    magnitude: "Spearman R = 0.7317"
+    rests_on: figure
+    locator: {section: Results, figure_or_table: "Table 3", sentence_id: 133}
+    notes: "PTPRC encodes CD45 and is used here as a leukocyte marker, so the authors read the correlation as evidence that LINC00861 comes from infiltrating immune cells rather than tumour cells."
+  - claim_id: PMC7547676.c03
+    subject: {kind: rna, label: LINC00861, id: ENSG00000245164}
+    predicate: negatively_associated_with
+    object: {kind: measured_outcome, label: "LUMP tumour purity score in TCGA-LUAD"}
+    direction: decrease
+    context_id: ctx_tcga
+    comparison: {type: continuous}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e04]
+    reported_stats: {p_value: {value: 0.0001, relation: below}, ci: {low: -0.6248, high: -0.4866, level: 95}}
+    magnitude: "Spearman R = -0.5596"
+    rests_on: figure
+    locator: {section: Results, figure_or_table: "Table 4, Fig. 2C", sentence_id: 134}
+    notes: "The paper describes LUMP both as a measure of tumour cellularity and as a marker of immune infiltrate; the correlation is entered against the score as named, without resolving that wording."
+  - claim_id: PMC7547676.c04
+    subject: {kind: rna, label: LINC00861, id: ENSG00000245164}
+    predicate: differs_between
+    object: {kind: disease, label: "lung adenocarcinoma", id: "MONDO:0005061"}
+    direction: decrease
+    context_id: ctx_bcca
+    comparison: {type: two_group, comparator: {label: "matched non-malignant lung tissue"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e05]
+    reported_stats: {p_value: 0.02, read_from_figure: true}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 2A", sentence_id: 163}
+    notes: "Microdissected BCCA-LUAD tumours, over 80% tumour cell content, which the authors read as loss of an immune-derived transcript rather than tumour-intrinsic downregulation."
+  - claim_id: PMC7547676.c05
+    subject: {kind: rna, label: LINC00861, id: ENSG00000245164}
+    predicate: expressed_in
+    object: {kind: cell_type, label: "natural killer cell", id: "CL:0000623"}
+    direction: present
+    context_id: ctx_scrna
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [e06]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 2D", sentence_id: 174}
+    notes: "Highest in the NK cluster, intermediate in CD4-positive and CD8-positive clusters and present in the regulatory T cell cluster; cluster identity comes from the marker genes of the original E-MTAB-6149 analysis."
+  - claim_id: PMC7547676.c06
+    subject: {kind: rna, label: LINC00861, id: ENSG00000245164}
+    predicate: positively_associated_with
+    object: {kind: measured_outcome, label: "five-year overall survival in LUAD"}
+    direction: increase
+    context_id: ctx_tcga
+    comparison: {type: survival, comparator: {label: "lower tertile of linc00861 expression"}, adjusted_for: [{kind: other, label: "age at diagnosis", description: "patient age at diagnosis in the TCGA-LUAD cohort"}, {kind: other, label: sex, description: "patient sex in the TCGA-LUAD cohort"}, {kind: other, label: "smoking history", description: "patient smoking history in the TCGA-LUAD cohort"}, {kind: other, label: stage, description: "tumour stage in the TCGA-LUAD cohort"}]}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e07]
+    reported_stats: {p_value: 0.0273, read_from_figure: true}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 2E", sentence_id: 178}
+    notes: "Log-rank test on top against bottom tertile of 502 TCGA-LUAD patients; a multivariate Cox model left stage as the only clinical variable associated with survival (p = 0.0000107)."
+  - claim_id: PMC7547676.c07
+    subject: {kind: measured_outcome, label: "share of genes expressed in one immune cell type only"}
+    predicate: differs_between
+    object: {kind: other, label: "long non-coding RNAs", description: "13,006 Ensembl v89 annotated lncRNA genes assessed in the sorted immune cell cohort"}
+    direction: increase
+    context_id: ctx_blood
+    comparison: {type: two_group, comparator: {label: "protein-coding genes"}}
+    significance: not_reported
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e08]
+    magnitude: "15% of lncRNAs against 3% of protein-coding genes"
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 3B", sentence_id: 190}
+    notes: "No statistical test is reported for the 15% against 3% comparison. Of the 4,919 expressed lncRNAs, about 25% were found in every immune cell type; that set size is not entered as a claim."
+  - claim_id: PMC7547676.c08
+    subject: {kind: rna, label: "AC008750.1"}
+    predicate: expressed_in
+    object: {kind: cell_type, label: "natural killer cell", id: "CL:0000623"}
+    direction: present
+    context_id: ctx_blood
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [e09]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 4A", sentence_id: 204}
+    notes: "A 492 base pair transcript at 19q13.41, about 20 kb upstream of NKG7; expression was highest in NK cells and intermediate in CD8-positive T cells."
+  - claim_id: PMC7547676.c09
+    claim_kind: absent
+    subject: {kind: rna, label: "AC008750.1"}
+    predicate: expressed_in
+    object: {kind: cell_type, label: monocyte, id: "CL:0000576"}
+    direction: absent
+    context_id: ctx_blood
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [e09]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 4A", sentence_id: 204}
+    notes: "The authors call AC008750.1 exclusive to CD8-positive T cells and NK cells among the sorted populations, so B cells, CD4-positive T cells, monocytes and neutrophils were looked at and found negative."
+  - claim_id: PMC7547676.c10
+    subject: {kind: rna, label: NKG7, id: ENSG00000105374}
+    predicate: expressed_in
+    object: {kind: cell_type, label: "natural killer cell", id: "CL:0000623"}
+    direction: present
+    context_id: ctx_blood
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [e09]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 4B", sentence_id: 208}
+    notes: "High in NK cells, intermediate in CD8-positive T cells and little to none elsewhere, matching the pattern of the neighbouring AC008750.1 transcript."
+  - claim_id: PMC7547676.c11
+    subject: {kind: rna, label: SIGLEC10, id: ENSG00000142512}
+    predicate: expressed_in
+    object: {kind: cell_type, label: "B cell", id: "CL:0000236"}
+    direction: present
+    context_id: ctx_blood
+    significance: not_tested
+    claim_type: qualitative_result
+    asserted_strength: descriptive
+    author_certainty: demonstrated
+    backed_by: [e09]
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 4C", sentence_id: 211}
+    notes: "SIGLEC10 overlaps AC008750.1 on the chromosome and was used as a locus control: high in B cells, granulocytes and monocytes and low in CD4-positive and CD8-positive T cells, so the AC008750.1 pattern is not explained by amplification of the region."
+  - claim_id: PMC7547676.c12
+    subject: {action: treatment, entity: {kind: chemical, label: "phorbol 13-acetate 12-myristate", id: "CHEBI:37537"}, dose: {value: 100, unit: "ng/mL"}, time: {value: 4, unit: hours}}
+    predicate: increases
+    object: {kind: rna, label: "AC008750.1"}
+    direction: increase
+    context_id: ctx_nk92
+    conditions:
+      - role: with
+        entity: {action: treatment, entity: {kind: chemical, label: ionomycin, id: "CHEBI:63954"}, dose: {value: 0.5, unit: "uM"}}
+    comparison: {type: two_group, comparator: {label: "unstimulated NK92 cells"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e10]
+    reported_stats: {stars: 4, read_from_figure: true}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 5A", sentence_id: 219}
+    notes: "Anti-NKG2D and IL-2 with IL-15 also induced AC008750.1 in the same qPCR experiment; delta CT values are shown without a stated test."
+  - claim_id: PMC7547676.c13
+    subject: {kind: rna, label: "AC008750.1"}
+    predicate: positively_associated_with
+    object: {kind: rna, label: NKG7, id: ENSG00000105374}
+    direction: increase
+    context_id: ctx_nk92
+    comparison: {type: continuous}
+    significance: asserted_without_test
+    claim_type: qualitative_result
+    asserted_strength: associational
+    author_certainty: demonstrated
+    backed_by: [e11]
+    magnitude: "R squared = 0.872"
+    reported_stats: {read_from_figure: true}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 5B", sentence_id: 221}
+    notes: "Correlation across the stimulation conditions of Fig. 5A; the panel reports R squared = 0.872 and no p value."
+  - claim_id: PMC7547676.c14
+    subject: {action: knockdown, entity: {kind: rna, label: "AC008750.1"}, detail: "custom small interfering RNA against AC008750.1"}
+    predicate: decreases
+    object: {kind: rna, label: NKG7, id: ENSG00000105374}
+    direction: decrease
+    context_id: ctx_nk92
+    conditions:
+      - role: under
+        entity: {action: treatment, entity: {kind: chemical, label: "phorbol 13-acetate 12-myristate", id: "CHEBI:37537"}, dose: {value: 100, unit: "ng/mL"}}
+    comparison: {type: two_group, comparator: {label: "non-targeting control siRNA"}}
+    significance: significant
+    claim_type: quantitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e12]
+    reported_stats: {p_value: 0.001, read_from_figure: true}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 5C", sentence_id: 223}
+    notes: "Stated as a reduced ability to upregulate NKG7 on stimulation rather than a drop in baseline NKG7; no test statistic is given."
+  - claim_id: PMC7547676.c15
+    subject: {action: knockdown, entity: {kind: rna, label: "AC008750.1"}, detail: "custom small interfering RNA against AC008750.1"}
+    predicate: decreases
+    object: {kind: measured_outcome, label: "NK92 cytotoxicity against A549 lung adenocarcinoma cells"}
+    direction: decrease
+    context_id: ctx_cocult
+    comparison: {type: two_group, comparator: {label: "non-targeting control siRNA"}}
+    significance: significant
+    claim_type: qualitative_result
+    asserted_strength: causal
+    author_certainty: demonstrated
+    backed_by: [e13]
+    reported_stats: {stars: 3, read_from_figure: true}
+    rests_on: both
+    locator: {section: Results, figure_or_table: "Fig. 5D", sentence_id: 226}
+    notes: "Lactate dehydrogenase release after 4 h of co-culture, lower at all three target-to-effector ratios tested, 1:1, 5:1 and 20:1."
+  - claim_id: PMC7547676.c16
+    subject: {kind: rna, label: "AC008750.1"}
+    predicate: associated_with
+    object: {kind: gene, label: NKG7, id: ENSG00000105374}
+    direction: not_stated
+    context_id: ctx_blood
+    significance: not_tested
+    claim_type: interpretation
+    asserted_strength: associational
+    author_certainty: speculated
+    backed_by: [e09]
+    supported_by_claims: [PMC7547676.c08, PMC7547676.c10, PMC7547676.c11, PMC7547676.c13, PMC7547676.c14]
+    rests_on: text
+    locator: {section: Results, figure_or_table: "Fig. 4C", sentence_id: 213}
+    notes: "The authors put forward a cis-regulatory relationship between the lncRNA and the neighbouring NKG7 locus as a possibility, resting on shared expression pattern, the discordant SIGLEC10 control and the knockdown; no mechanism is tested."
