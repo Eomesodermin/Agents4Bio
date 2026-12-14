@@ -1,0 +1,17 @@
+schema_version: "0.4"
+registry_version: "2026.12.ensembl-verified-v0.2"
+paper_id: "PMC13198289"
+kind: research
+pmid: "41999749"
+pmcid: "PMC13198289"
+doi: "10.1016/j.xcrm.2026.102753"
+title: "A MICA/B GAALIE-mutant antibody elicits potent natural killer cell-driven immunity in solid and hematologic malignancy models"
+year: 2026
+journal: "Cell Reports Medicine"
+access_status: "open_access_reuse"
+license: "CC-BY-4.0"
+retracted: false
+provenance:
+  contributor: "Eomesodermin"
+  agent: "claude-code"
+  model: "Opus 5"
