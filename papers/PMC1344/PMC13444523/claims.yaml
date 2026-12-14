@@ -1,0 +1,760 @@
+schema_version: '0.4'
+paper_id: PMC13444523
+claims:
+- subject:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: allogeneic human umbilical-cord-derived mesenchymal stromal cells infused intravenously
+  predicate: decreases
+  object:
+    kind: cell_type
+    id: CL:0000236
+    label: B cell
+  direction: decrease
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13444523.e01
+  reported_stats:
+    p_value:
+      value: 0.032
+      relation: equal
+  notes: Proportion of all PBMCs at 2 months. Randomised trial of 12 participants, 7 treated and 5 placebo, compared by Mann-Whitney U test on single-cell proportions.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1f
+    quote: At 2 months, the treated group exhibited a significant reduction in B cell proportions compared to placebo (p = 0.032; Figure 1f), accompanied by downregulation of B cell-specific markers (CD79A, MS4A1; p < 0.0001; Figure 1g).
+  claim_id: PMC13444523.c01
+- subject:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: allogeneic human umbilical-cord-derived mesenchymal stromal cells infused intravenously
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000105369
+    label: CD79A
+  direction: decrease
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13444523.e01
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  notes: B-cell-specific marker, measured at 2 months alongside the fall in B cell proportion. Randomised trial of 12 participants, 7 treated and 5 placebo, compared by Mann-Whitney U test on single-cell proportions.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1g
+    quote: At 2 months, the treated group exhibited a significant reduction in B cell proportions compared to placebo (p = 0.032; Figure 1f), accompanied by downregulation of B cell-specific markers (CD79A, MS4A1; p < 0.0001; Figure 1g).
+  claim_id: PMC13444523.c02
+- subject:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: allogeneic human umbilical-cord-derived mesenchymal stromal cells infused intravenously
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000156738
+    label: MS4A1
+  direction: decrease
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13444523.e01
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  notes: B-cell-specific marker, measured at 2 months alongside the fall in B cell proportion. Randomised trial of 12 participants, 7 treated and 5 placebo, compared by Mann-Whitney U test on single-cell proportions.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1g
+    quote: At 2 months, the treated group exhibited a significant reduction in B cell proportions compared to placebo (p = 0.032; Figure 1f), accompanied by downregulation of B cell-specific markers (CD79A, MS4A1; p < 0.0001; Figure 1g).
+  claim_id: PMC13444523.c03
+- subject:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: allogeneic human umbilical-cord-derived mesenchymal stromal cells infused intravenously
+  predicate: no_effect_on
+  object:
+    kind: cell_type
+    id: CL:0000623
+    label: natural killer cell
+  direction: 'null'
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13444523.e01
+  reported_stats:
+    p_at_most: 0.05
+  notes: Inter-group differences across the non-B-cell clusters were all non-significant at p > .05. Randomised trial of 12 participants, 7 treated and 5 placebo, compared by Mann-Whitney U test on single-cell proportions.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 1f
+    quote: Megakaryocyte abundance also trended lower in the HUC-MSCs group at the final follow-up, though inter-group differences across other clusters were non-significant (Mann-Whitney U test, p>0.05; Figure 1f).
+  claim_id: PMC13444523.c04
+- subject:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: allogeneic human umbilical-cord-derived mesenchymal stromal cells infused intravenously
+  predicate: decreases
+  object:
+    kind: cell_type
+    id: CL:0000788
+    label: naive B cell
+  direction: decrease
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13444523.e02
+  reported_stats:
+    p_value:
+      value: 0.036
+      relation: equal
+  notes: Proportion within the B cell compartment at 2 months; no matching rise in memory B cells was seen. Randomised trial of 12 participants, 7 treated and 5 placebo, compared by Mann-Whitney U test on single-cell proportions.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2c
+    quote: Longitudinal analysis revealed a significant reduction in naïve B cell frequency in the HUC-MSCs group at 2 months post-treatment compared to placebo (p = 0.036; Figure 2c), accompanied by upregulated IGHD and IL4R expression (p < 0.0001; Figure 2d).
+  claim_id: PMC13444523.c05
+- subject:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: allogeneic human umbilical-cord-derived mesenchymal stromal cells infused intravenously
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000211898
+    label: IGHD
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13444523.e02
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  notes: A naive B cell marker rising in the same arm in which naive B cell frequency fell; the paper does not reconcile the two directions.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2d
+    quote: Longitudinal analysis revealed a significant reduction in naïve B cell frequency in the HUC-MSCs group at 2 months post-treatment compared to placebo (p = 0.036; Figure 2c), accompanied by upregulated IGHD and IL4R expression (p < 0.0001; Figure 2d).
+  claim_id: PMC13444523.c06
+- subject:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: allogeneic human umbilical-cord-derived mesenchymal stromal cells infused intravenously
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000077238
+    label: IL4R
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13444523.e02
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  notes: A naive B cell marker rising in the same arm in which naive B cell frequency fell; the paper does not reconcile the two directions.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2d
+    quote: Longitudinal analysis revealed a significant reduction in naïve B cell frequency in the HUC-MSCs group at 2 months post-treatment compared to placebo (p = 0.036; Figure 2c), accompanied by upregulated IGHD and IL4R expression (p < 0.0001; Figure 2d).
+  claim_id: PMC13444523.c07
+- subject:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: allogeneic human umbilical-cord-derived mesenchymal stromal cells infused intravenously
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000110848
+    label: CD69
+  direction: decrease
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC13444523.e02
+  notes: Read off a volcano plot of B cell differentially expressed genes; the text gives no p value or effect size for either activation marker. The oxidative-stress genes TXNIP and HSPA1B moved the same way.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2e
+    quote: Notably, this naïve B cell decline correlated with suppressed activation markers (CD69, CD83; Figure 2e) and downregulated oxidative stress-associated genes (TXNIP, HSPA1B; Figure 2e), suggesting HUC-MSCs attenuate B cell activation while promoting an anti-inflammatory state.
+  claim_id: PMC13444523.c08
+- subject:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: allogeneic human umbilical-cord-derived mesenchymal stromal cells infused intravenously
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000112149
+    label: CD83
+  direction: decrease
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC13444523.e02
+  notes: Read off a volcano plot of B cell differentially expressed genes; the text gives no p value or effect size for either activation marker. The oxidative-stress genes TXNIP and HSPA1B moved the same way.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 2e
+    quote: Notably, this naïve B cell decline correlated with suppressed activation markers (CD69, CD83; Figure 2e) and downregulated oxidative stress-associated genes (TXNIP, HSPA1B; Figure 2e), suggesting HUC-MSCs attenuate B cell activation while promoting an anti-inflammatory state.
+  claim_id: PMC13444523.c09
+- subject:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: allogeneic human umbilical-cord-derived mesenchymal stromal cells infused intravenously
+  predicate: no_effect_on
+  object:
+    kind: cell_type
+    id: CL:0000556
+    label: megakaryocyte
+  direction: 'null'
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: not_significant
+  claim_type: quantitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13444523.e03
+  reported_stats:
+    p_value:
+      value: 0.08
+      relation: equal
+  notes: The authors describe this as a trend toward reduced abundance at 1 month; at p = .08 it does not reach their own threshold, so it is entered as a null with the direction noted here rather than asserted.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3c
+    quote: The HUC-MSCs group exhibited a trend toward reduced megakaryocyte abundance at 1 month (p = 0.08), accompanied by upregulated TUBB1 (a β-tubulin isoform critical for cytoskeletal integrity) expression (p = 0.018), suggesting cytoskeletal reorganization (Figures 3c, d).
+  claim_id: PMC13444523.c10
+- subject:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: allogeneic human umbilical-cord-derived mesenchymal stromal cells infused intravenously
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000101162
+    label: TUBB1
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13444523.e03
+  reported_stats:
+    p_value:
+      value: 0.018
+      relation: equal
+  notes: Measured in megakaryocytes. The authors read it as enhanced maturation and cytoskeletal reorganisation but state that this interpretation needs mechanistic validation.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3d
+    quote: The HUC-MSCs group exhibited a trend toward reduced megakaryocyte abundance at 1 month (p = 0.08), accompanied by upregulated TUBB1 (a β-tubulin isoform critical for cytoskeletal integrity) expression (p = 0.018), suggesting cytoskeletal reorganization (Figures 3c, d).
+  claim_id: PMC13444523.c11
+- subject:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: allogeneic human umbilical-cord-derived mesenchymal stromal cells infused intravenously
+  predicate: no_effect_on
+  object:
+    kind: cell_type
+    id: CL:0000576
+    label: monocyte
+  direction: 'null'
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: not_significant
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13444523.e03
+  reported_stats:
+    p_at_most: 0.05
+  notes: Both NK subsets and monocytes held stable proportions after treatment. Randomised trial of 12 participants, 7 treated and 5 placebo, compared by Mann-Whitney U test on single-cell proportions.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 3c
+    quote: NK1/NK2 subsets and monocytes maintained stable proportions post-treatment (p>0.05), while transcriptomic profiling revealed nuanced functional alterations, such as PTGDS+ NK2 cells associated with lipid mediator synthesis.
+  claim_id: PMC13444523.c12
+- subject:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: allogeneic human umbilical-cord-derived mesenchymal stromal cells infused intravenously
+  predicate: increases
+  object:
+    kind: cell_type
+    id: CL:0000940
+    label: mucosal-associated invariant T cell
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13444523.e04
+  reported_stats:
+    p_value:
+      value: 0.049
+      relation: equal
+  notes: A transient rise at 1 week that returned to baseline by 1 to 2 months. At p = .049 against 7 versus 5 participants this sits on the threshold, and the authors call the downstream functional roles untested hypotheses.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4c
+    quote: Strikingly, MAIT cell frequency in peripheral blood surged at 1-week post-HUC-MSC treatment (p = 0.049; Figure 4c), accompanied by upregulated markers KLRB1, NCR3, and SLC4A10 (p < 0.0001; Figure 4d).
+  claim_id: PMC13444523.c13
+- subject:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: allogeneic human umbilical-cord-derived mesenchymal stromal cells infused intravenously
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000111796
+    label: KLRB1
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13444523.e04
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  notes: MAIT cell marker measured at the 1-week peak.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4d
+    quote: Strikingly, MAIT cell frequency in peripheral blood surged at 1-week post-HUC-MSC treatment (p = 0.049; Figure 4c), accompanied by upregulated markers KLRB1, NCR3, and SLC4A10 (p < 0.0001; Figure 4d).
+  claim_id: PMC13444523.c14
+- subject:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: allogeneic human umbilical-cord-derived mesenchymal stromal cells infused intravenously
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000204475
+    label: NCR3
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13444523.e04
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  notes: MAIT cell marker measured at the 1-week peak.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4d
+    quote: Strikingly, MAIT cell frequency in peripheral blood surged at 1-week post-HUC-MSC treatment (p = 0.049; Figure 4c), accompanied by upregulated markers KLRB1, NCR3, and SLC4A10 (p < 0.0001; Figure 4d).
+  claim_id: PMC13444523.c15
+- subject:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: allogeneic human umbilical-cord-derived mesenchymal stromal cells infused intravenously
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000144290
+    label: SLC4A10
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: significant
+  claim_type: quantitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13444523.e04
+  reported_stats:
+    p_value:
+      value: 0.0001
+      relation: below
+  notes: MAIT cell marker measured at the 1-week peak.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4d
+    quote: Strikingly, MAIT cell frequency in peripheral blood surged at 1-week post-HUC-MSC treatment (p = 0.049; Figure 4c), accompanied by upregulated markers KLRB1, NCR3, and SLC4A10 (p < 0.0001; Figure 4d).
+  claim_id: PMC13444523.c16
+- subject:
+    kind: gene
+    id: ENSG00000105374
+    label: NKG7
+  predicate: marker_of
+  object:
+    kind: cell_type
+    id: CL:0000913
+    label: effector memory CD8-positive, alpha-beta T cell
+  direction: present
+  context_id: ctx_pbmc
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13444523.e04
+  notes: From differential expression across T cell subsets; the authors read it as cytotoxic potential but measured no cytotoxic function. No statistic is given for the subset contrast.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4e
+    quote: Differential gene expression analysis (Figure 4e; Supplementary Table 5) revealed proliferative signatures in CD4+ TEM and naïve subsets (CRIP1+, S100A4+), while CD8+ TEM exhibited cytotoxic potential marked by CCL5 and NKG7 overexpression.
+  claim_id: PMC13444523.c17
+- subject:
+    kind: gene
+    id: ENSG00000271503
+    label: CCL5
+  predicate: marker_of
+  object:
+    kind: cell_type
+    id: CL:0000913
+    label: effector memory CD8-positive, alpha-beta T cell
+  direction: present
+  context_id: ctx_pbmc
+  significance: not_tested
+  claim_type: qualitative_result
+  asserted_strength: descriptive
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13444523.e04
+  notes: From differential expression across T cell subsets; the authors read it as cytotoxic potential but measured no cytotoxic function. No statistic is given for the subset contrast.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 4e
+    quote: Differential gene expression analysis (Figure 4e; Supplementary Table 5) revealed proliferative signatures in CD4+ TEM and naïve subsets (CRIP1+, S100A4+), while CD8+ TEM exhibited cytotoxic potential marked by CCL5 and NKG7 overexpression.
+  claim_id: PMC13444523.c18
+- subject:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: allogeneic human umbilical-cord-derived mesenchymal stromal cells infused intravenously
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000111796
+    label: KLRB1
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13444523.e05
+  notes: Measured in T cells and sustained at every post-treatment timepoint, with differentially expressed genes called at adjusted p < .05; the text gives no per-gene statistic. T cells changed less overall than B or NK cells.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5b
+    quote: T cells exhibited relatively fewer transcriptional changes compared to B and NK cells (Figure 5a and Supplementary Figure 2a; Supplementary Table 2), with sustained upregulation of KLRB1—which encodes an inhibitory receptor—across all time points (Figure 5b).
+  claim_id: PMC13444523.c19
+- subject:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: allogeneic human umbilical-cord-derived mesenchymal stromal cells infused intravenously
+  predicate: increases
+  object:
+    kind: gene
+    id: ENSG00000115523
+    label: GNLY
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13444523.e05
+  notes: Measured in NK cells, which carried the largest number of differentially expressed genes at 1 week. The authors attribute enriched cell-killing and cytokine-production terms to this gene, which is an inference from enrichment rather than a measured function.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5c, Figure 5f
+    quote: Functional enrichment analysis revealed enhanced cytotoxic capabilities, including increased cell killing and cytokine production (Figure 5f), attributed to the upregulation of GNLY (Figure 5c).
+  claim_id: PMC13444523.c20
+- subject:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: allogeneic human umbilical-cord-derived mesenchymal stromal cells infused intravenously
+  predicate: decreases
+  object:
+    kind: gene
+    id: ENSG00000105374
+    label: NKG7
+  direction: decrease
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: significant
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: demonstrated
+  backed_by:
+  - PMC13444523.e05
+  notes: Measured in B cells. The authors group NKG7 with HLA-DRB5, HLA-DQA2 and HLA-C as antigen presentation genes, which NKG7 is not; the grouping is theirs and the claim records only the measured direction. No per-gene statistic is given beyond the adjusted p < .05 cutoff for calling differentially expressed genes.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 5e
+    quote: B cells demonstrated a distinct pattern of activation and modulation, characterized by the downregulation of antigen presentation genes (HLA-DRB5, HLA-DQA2, HLA-C, and NKG7) and the upregulation of activation markers (HLA-DRB1, RPS26, JUND, IGLC2, and EZR) (Figure 5e).
+  claim_id: PMC13444523.c21
+- subject:
+    action: treatment
+    entity:
+      kind: other
+      label: human umbilical cord mesenchymal stromal cells
+      description: allogeneic human umbilical-cord-derived mesenchymal stromal cells infused intravenously
+  predicate: increases
+  object:
+    kind: pathway_or_process
+    label: EPHA receptor signalling between immune cells
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: two_group
+    comparator:
+      label: placebo
+  significance: asserted_without_test
+  claim_type: qualitative_result
+  asserted_strength: causal
+  author_certainty: suggested
+  backed_by:
+  - PMC13444523.e06
+  notes: CellChat information flow, with the EFNA2-EPHA2 ligand-receptor pair named as the primary driver and CD4 effector memory, MAIT and NKT cells as the dominant senders. These are inferred interactions from expression, not measured binding, and no test statistic is reported.
+  rests_on: both
+  locator:
+    section: Results
+    figure_or_table: Figure 6c, Figure 6g
+    quote: Central to this reorganization was the EFNA2-EPHA2 ligand-receptor pair, which emerged as the primary driver of EPHA pathway activation, underscoring ephrin-mediated cellular remodeling as a key mechanism (Figure 6g).
+  claim_id: PMC13444523.c22
+- subject:
+    kind: cell_type
+    id: CL:0000815
+    label: regulatory T cell
+  predicate: positively_associated_with
+  object:
+    kind: measured_outcome
+    label: five-times sit-to-stand test improvement
+  direction: increase
+  context_id: ctx_pbmc
+  comparison:
+    type: continuous
+  significance: nominal
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13444523.e07
+  reported_stats:
+    p_value:
+      value: 0.019
+      relation: equal
+  magnitude: Spearman rho +0.66, n = 12, at 1 month
+  notes: 'Nominal only: the authors report that 10 of 204 exploratory pairwise correlations reached p < .05, close to the 10.2 expected by chance, and that none survived Benjamini-Hochberg correction. They call the results hypothesis-generating.'
+  rests_on: text
+  locator:
+    section: Results
+    quote: At 1-month post-treatment, expansion of regulatory T cells (Tregs) positively correlated with improvement in the FTSST (ρ = +0.66, p = 0.019, n = 12), suggesting that greater Treg increases were associated with greater gains in lower-limb function.
+  claim_id: PMC13444523.c23
+- subject:
+    kind: cell_type
+    id: CL:0000787
+    label: memory B cell
+  predicate: negatively_associated_with
+  object:
+    kind: measured_outcome
+    label: grip strength improvement
+  direction: decrease
+  context_id: ctx_pbmc
+  comparison:
+    type: continuous
+  significance: nominal
+  claim_type: quantitative_result
+  asserted_strength: associational
+  author_certainty: suggested
+  backed_by:
+  - PMC13444523.e07
+  reported_stats:
+    p_value:
+      value: 0.013
+      relation: equal
+  magnitude: Spearman rho -0.72, n = 11, at 2 months
+  notes: 'Nominal only: the authors report that 10 of 204 exploratory pairwise correlations reached p < .05, close to the 10.2 expected by chance, and that none survived Benjamini-Hochberg correction. They call the results hypothesis-generating.'
+  rests_on: text
+  locator:
+    section: Results
+    quote: Decreases in memory B cell (ρ = −0.72, p = 0.013, n = 11) and naïve B cell proportions (ρ = −0.61, p = 0.047, n = 11) correlated with greater improvement in grip strength, consistent with the attenuation of B cell hyperactivation noted in Section 3.2.
+  claim_id: PMC13444523.c24
